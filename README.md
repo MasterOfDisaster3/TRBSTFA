@@ -95,6 +95,16 @@ Hintergrund und Recherche: siehe `docs/`.
   stehen in `.gitignore`.
 - Live-Handel ist in dieser Version gesperrt (`trading_stage = "live"` wird abgelehnt).
 
+## Risikoregler 1–10
+
+In `config.toml` legt jeder Anwender `risk_level` fest. 1 ist sehr defensiv („Sparbuch“: nur ruhige Titel, kleine Positionen, enge Stops), 5 der Standard, 10 sehr spekulativ (auch hochvolatile Titel, große Positionen, weite Stops). Das Ziel bleibt auf jeder Stufe gleich: möglichst wenig Verlust bei möglichst hoher Rendite. Strategien werden deshalb nach Rendite je Prozent größtem Rückgang bewertet.
+
+> **Risikohinweis:** Je höher die Stufe, desto wahrscheinlicher sind große Verluste bis hin zum Totalverlust des eingesetzten Geldes. Backtests und Paper-Trading garantieren keine künftigen Gewinne.
+
+## Meldungen
+
+Der Bot meldet Meilensteine (+5 %, +10 %, +15 % …) und ehrlich auch Verlustschwellen (−3 %, −5 %, −10 % …): als Mitteilung auf dem Mac und optional als Push aufs Handy über die kostenlose App ntfy (Umgebungsvariable `TRBSTFA_NTFY_TOPIC` mit einem langen, zufälligen Themennamen).
+
 ## Dauerbetrieb auf dem eigenen Rechner
 
 ```bash

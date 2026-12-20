@@ -2,6 +2,11 @@
 # config.toml wird von Git ignoriert. API-Schlüssel stehen NICHT hier,
 # sondern in Umgebungsvariablen (siehe api_key_env).
 
+# Risikoregler 1 (sehr defensiv, "Sparbuch") bis 10 (sehr spekulativ, hochvolatile Titel).
+# Ziel auf jeder Stufe: möglichst wenig Verlust bei möglichst hoher Rendite.
+# RISIKOHINWEIS: Je höher die Stufe, desto wahrscheinlicher sind große Verluste bis zum Totalverlust.
+risk_level = 5
+
 mode = "portfolio"          # "single_stock" | "portfolio" | "fund"
 trading_stage = "paper"     # "backtest" | "paper" | "live" (live nur nach Freigabe)
 base_currency = "EUR"

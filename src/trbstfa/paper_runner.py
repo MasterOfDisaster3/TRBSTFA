@@ -102,8 +102,14 @@ class RepertoireBrain(Brain):
         if not held and wants_in and snapshot.symbol in getattr(self, "blocked", set()):
             return None
         if not held and wants_in:
-            return Proposal(snapshot.symbol, Side.BUY, 0.8, price, price * (1 - STOP_PCT),
-                            price * (1 + TARGET_PCT), f"{regime}: {spec.label()}")
+            prof = getattr(self, "profile", None)
+            stop, target = (prof.stop_pct, prof.target_pct) if prof else (STOP_PCT, TARGET_PCT)
+            if prof and prof.max_volatility is not None:
+                from .risk_profile import annual_volatility
+                if annual_volatility(closes) > prof.max_volatility:
+                    return None  # Titel schwankt zu stark für die gewählte Risikostufe
+            return Proposal(snapshot.symbol, Side.BUY, 0.8, price, price * (1 - stop),
+                            price * (1 + target), f"{regime}: {spec.label()}")
         return None
 
     def _complete(self, system: str, user: str) -> str:  # pragma: no cover
@@ -249,12 +255,12 @@ def _unusual_move(symbol, bars, runner, news_brain, brain, now) -> str:
     return f"{item['title']}, {review['by']}: {review['decision']} ({review['reason']})"
 
 
-def _broker_from_state(data: dict, fees: FeeModel, starting_cash: float) -> PaperBroker:
-    broker = PaperBroker(cash=data.get("cash", starting_cash), fees=fees, trail_pct=TRAIL_PCT)
+def _broker_from_state(data: dict, fees: FeeModel, starting_cash: float, trail_pct: float = TRAIL_PCT) -> PaperBroker:
+    broker = PaperBroker(cash=data.get("cash", starting_cash), fees=fees, trail_pct=trail_pct)
     broker.positions = {s: _Position(**p) for s, p in data.get("positions", {}).items()}
     for pos in broker.positions.values():  # bestehende Positionen auf Trailing-Stop umstellen
         if pos.trail_pct is None:
-            pos.trail_pct, pos.high_water = TRAIL_PCT, pos.avg_price
+            pos.trail_pct, pos.high_water = trail_pct, pos.avg_price
     broker.last_prices = data.get("last_prices", {})
     return broker
 
@@ -358,7 +364,8 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
 
 def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
                    starting_cash: float = 10_000.0, fx_symbol: str = "EURUSD=X", intraday: bool = False,
-                   live_price=None, news_fetch=None, news_brain: Brain | None = None, decide: bool = True) -> str:
+                   live_price=None, news_fetch=None, news_brain: Brain | None = None, decide: bool = True,
+                   risk_level: int = 5, notify=None) -> str:
     """Tageslauf (nach Börsenschluss): Strategien entscheiden über Käufe und Verkäufe.
     Intraday-Lauf (GitHub-Sicherung alle 15 Minuten): nur Kurse und offene Orders prüfen.
     Live-Lauf (live_price gesetzt, Dauerbetrieb): aktueller Kurs gilt als vorläufiger Tagesschluss,
@@ -368,7 +375,9 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     state_dir.mkdir(parents=True, exist_ok=True)
     repertoire = _load(state_dir / "repertoire.json", {})
     runner = _load(state_dir / "runner.json", {"processed": {}, "open": {}, "regime_stats": {}, "closed": []})
-    broker = _broker_from_state(_load(state_dir / "broker.json", {}), fees, starting_cash)
+    from .risk_profile import profile
+    prof = profile(risk_level)
+    broker = _broker_from_state(_load(state_dir / "broker.json", {}), fees, starting_cash, prof.stop_pct)
     journal = Journal(state_dir / "journal.sqlite")
 
     try:
@@ -382,7 +391,10 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     blocked = {sym for sym, until in runner.get("news_block", {}).items() if until >= today_iso}
     blocked |= {sym for sym, day in runner.get("sold_on", {}).items() if day == today_iso}  # kein Rückkauf am Verkaufstag
     brain.blocked = blocked
-    engine = Engine(brain, RiskManager(RiskConfig(max_position_pct=10.0), fees), broker, journal, Mode.SINGLE_STOCK)
+    brain.profile = prof
+    engine = Engine(brain, RiskManager(RiskConfig(max_position_pct=prof.max_position_pct,
+                                                  max_daily_loss_pct=prof.max_daily_loss_pct), fees),
+                    broker, journal, Mode.SINGLE_STOCK)
     engine.day_start_equity = runner.get("last_equity", broker.equity())
 
     log = [f"# Paper-Trading {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC (Spielgeld, keine echten Orders)", ""]
@@ -477,9 +489,22 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     runner["last_equity"] = equity
     runner.setdefault("start_capital", starting_cash)
     runner.setdefault("start_date", datetime.now(timezone.utc).date().isoformat())
+    runner["risk_level"] = risk_level
     runner.setdefault("equity_curve", []).append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                                   "equity": round(equity, 2)})
     del runner["equity_curve"][:-5000]
+    from .notify import message, milestones, send
+    ret_pct = (equity / runner["start_capital"] - 1) * 100
+    reached = runner.setdefault("milestones", [])
+    for step in milestones(ret_pct, reached):
+        title, body = message(step, ret_pct, equity, runner["start_capital"])
+        channels = (notify or send)(title, body)
+        if not channels:
+            continue  # kein Kanal erreichbar (z. B. GitHub-Server): später erneut melden
+        reached.append(step)
+        runner.setdefault("notifications", []).append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                                       "title": title, "body": body, "channels": channels})
+        log.append(f"- Meldung: {title}")
     benchmark = None
     try:
         spy = fetch(BENCHMARK)[-1].close

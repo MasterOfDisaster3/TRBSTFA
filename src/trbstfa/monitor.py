@@ -28,6 +28,13 @@ from .paper_runner import _load, _save, run_lab, run_paper_step
 VIENNA = ZoneInfo("Europe/Vienna")
 
 
+def risk_level_from_config(path: str | Path | None) -> int:
+    if not path or not Path(path).exists():
+        return 5
+    from .config import load_config
+    return load_config(path).risk_level
+
+
 def brain_from_config(path: str | Path | None):
     """Sprachmodell aus config.toml (z. B. lokal über Ollama). Ohne Datei oder bei rule_based: None."""
     if not path or not Path(path).exists():
@@ -63,24 +70,26 @@ def sync_up(state: Path, label: str) -> None:
         _git(state, "push", "--quiet", "origin", "HEAD:paper-state")
 
 
-def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime) -> str:
+def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, level: int = 5) -> str:
     """Ein Durchlauf; gibt die Art des Laufs zurück."""
     local = now.astimezone(VIENNA)
     weekday = local.weekday() < 5
     runner = _load(state / "runner.json", {})
     kind = "ruhe"
     if weekday and 8 <= local.hour < 22:
-        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=decide)
+        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=decide,
+                       risk_level=level)
         kind = "handel"
     elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
-        run_paper_step(state, watchlist)
+        run_paper_step(state, watchlist, risk_level=level)
         run_lab(state, watchlist, brain=brain)
         runner = _load(state / "runner.json", {})
         runner["daily_done"] = local.date().isoformat()
         _save(state / "runner.json", runner)
         kind = "tagesabschluss"
     else:
-        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=False)
+        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=False,
+                       risk_level=level)
         kind = "nachrichten"
     runner = _load(state / "runner.json", {})
     relab = runner.pop("relab", [])
@@ -96,6 +105,10 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime)
 def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes: int = 60,
           config: str | None = "config.toml", once: bool = False) -> None:
     brain = brain_from_config(config)
+    from .risk_profile import DISCLAIMER, watchlist_for
+    level = risk_level_from_config(config)
+    watchlist = watchlist_for(watchlist, level)
+    print(f"Risikostufe {level}/10. {DISCLAIMER}", flush=True)
     print(f"TRBSTFA Dauerbetrieb: Takt {interval} s, Strategie-Entscheidung alle {decide_minutes} Min., "
           f"Sprachmodell: {'ja' if brain else 'nein (Stichwortregel)'}", flush=True)
     last_decision = 0.0
@@ -107,7 +120,7 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
         decide = started - last_decision >= decide_minutes * 60 - 5
         try:
             sync_down(state)
-            kind = cycle(state, watchlist, brain, decide, now)
+            kind = cycle(state, watchlist, brain, decide, now, level)
             if kind.startswith("handel") and decide:
                 last_decision = started
             sync_up(state, kind)

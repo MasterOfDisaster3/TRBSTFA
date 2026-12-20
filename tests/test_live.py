@@ -191,6 +191,32 @@ class CapitalStudyTests(unittest.TestCase):
         self.assertIn("| 50 |", text)
 
 
+class RiskAndNotifyTests(unittest.TestCase):
+    def test_profile_levels(self):
+        from trbstfa.risk_profile import profile, watchlist_for
+        p5 = profile(5)
+        self.assertEqual((p5.max_position_pct, round(p5.stop_pct, 2), round(p5.target_pct, 2)), (10.0, 0.08, 0.3))
+        self.assertLess(profile(1).max_position_pct, profile(10).max_position_pct)
+        self.assertIsNone(profile(10).max_volatility)
+        self.assertIn("TSLA", watchlist_for(["AAPL"], 9))
+        with self.assertRaises(ValueError):
+            profile(11)
+
+    def test_milestones_both_directions(self):
+        from trbstfa.notify import message, milestones
+        self.assertEqual(milestones(11.0, [5]), [10])
+        self.assertEqual(milestones(-6.0, []), [-3, -5])
+        self.assertIn("Glückwunsch", message(10, 11.0, 11_100, 10_000)[1])
+        self.assertIn("Achtung", message(-5, -6.0, 9_400, 10_000)[1])
+
+    def test_lab_score_prefers_less_drawdown(self):
+        from trbstfa.backtest import Result
+        from trbstfa.lab import score
+        calm = Result(10, 0, 4, 5, 1, 1, 50)
+        wild = Result(12, 0, 20, 5, 1, 1, 50)
+        self.assertGreater(score(calm), score(wild))
+
+
 class TimeframeStudyTests(unittest.TestCase):
     def test_study_sections(self):
         from trbstfa.tfstudy import run_tf_study

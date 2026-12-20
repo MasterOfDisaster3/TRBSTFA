@@ -29,6 +29,8 @@ class Config:
     fees: FeeModel = field(default_factory=FeeModel)
     broker: str = "paper"
     starting_cash: float = 10_000.0
+    risk_level: int = 5  # Risikoregler 1 (defensiv) bis 10 (spekulativ)
+    notify_ntfy_topic_env: str = "TRBSTFA_NTFY_TOPIC"
 
 
 def load_config(path: str | Path) -> Config:
@@ -49,4 +51,12 @@ def load_config(path: str | Path) -> Config:
         fees=FeeModel(**raw.get("fees", {})),
         broker=broker.get("name", "paper"),
         starting_cash=float(broker.get("starting_cash", 10_000.0)),
+        risk_level=_risk_level(raw.get("risk_level", 5)),
     )
+
+
+def _risk_level(value) -> int:
+    level = int(value)
+    if not 1 <= level <= 10:
+        raise ValueError("risk_level muss zwischen 1 und 10 liegen")
+    return level

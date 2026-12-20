@@ -65,6 +65,11 @@ class SymbolReport:
     outcomes: list[RegimeOutcome] = field(default_factory=list)
 
 
+def score(r: Result) -> float:
+    """Leitziel: möglichst wenig Verlust bei möglichst hoher Rendite -> Rendite je Prozent größtem Rückgang."""
+    return r.net_return_pct / max(r.max_drawdown_pct, 1.0)
+
+
 def _gated(signal: list[int], regimes: list[str | None], regime: str) -> list[int]:
     return [s if r == regime else 0 for s, r in zip(signal, regimes)]
 
@@ -219,7 +224,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
                     variants_tested += 1
                     if (ev and ev.passes and ev.train.trades >= MIN_TRAIN_TRADES
                             and ev.train.sharpe > best.train.sharpe
-                            and ev.test.net_return_pct > best.test.net_return_pct):
+                            and score(ev.test) > score(best.test)):
                         best, improved = ev, True
                         break
 
@@ -240,7 +245,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
 
         if best and old_ev and old_ev.spec == best.spec:
             outcome = RegimeOutcome(regime, best, "behalten", "Weiterhin bester Kandidat")
-        elif best and old_ev and old_ev.test.net_return_pct >= best.test.net_return_pct:
+        elif best and old_ev and score(old_ev.test) >= score(best.test):
             outcome = RegimeOutcome(regime, old_ev, "behalten", "Bestehende Strategie bleibt besser")
         elif best and old:
             outcome = RegimeOutcome(regime, best, "verbessert", f"Ersetzt {old['family']}{tuple(old['params'])}")

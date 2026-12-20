@@ -124,14 +124,17 @@ def main(argv: list[str] | None = None) -> int:
         print(run_lab(Path(args.state), args.symbols.split(","), brain=brain_from_config(args.config)))
         return 0
     if args.command == "paper-step":
+        from .monitor import risk_level_from_config
         if args.live:
             from .data import fetch_live
             from .monitor import brain_from_config
             from .news import fetch_news
             print(run_paper_step(Path(args.state), args.symbols.split(","), live_price=fetch_live,
-                                 news_fetch=fetch_news, news_brain=brain_from_config("config.toml")))
+                                 news_fetch=fetch_news, news_brain=brain_from_config("config.toml"),
+                                 risk_level=risk_level_from_config("config.toml")))
         else:
-            print(run_paper_step(Path(args.state), args.symbols.split(","), intraday=args.intraday))
+            print(run_paper_step(Path(args.state), args.symbols.split(","), intraday=args.intraday,
+                                 risk_level=risk_level_from_config("config.toml")))
         return 0
     if args.command == "check-config":
         cfg = load_config(args.path)
