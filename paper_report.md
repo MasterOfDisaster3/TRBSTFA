@@ -39,8 +39,8 @@ Bisher 3 Transaktionen: 3 Käufe, 0 Verkäufe.
 
 | Datum | Wertpapier | Art | Stück | Ausführungskurs USD | Kurswert USD | Gebühr USD | Grund |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-18 | KO | Kauf | 10 | 93.43 | 934.27 | 0.35 | aufwaerts: trend_rsi(4, 30, 50, 100) |
-| 2026-12-18 | JPM | Kauf | 3 | 304.38 | 913.15 | 0.35 | seitwaerts: rsi_reversion(5, 10, 70) |
-| 2026-12-18 | AAPL | Kauf | 2 | 337.93 | 675.86 | 0.35 | aufwaerts: rsi_reversion(5, 20, 70) |
+| 2026-12-18 | KO | Kauf | 10 | 93.43 | 934.27 | 0.35 | Marktlage: Aufwärtstrend (Kurs über dem steigenden 200-Tage-Durchschnitt). Kaufsignal: Rücksetzer im Trend: RSI über 4 Tage unter 30 und Kurs über dem Durchschnitt der letzten 100 Tage. Verkaufsbedingung: RSI steigt über 50 oder Kurs fällt unter diesen Durchschnitt. |
+| 2026-12-18 | JPM | Kauf | 3 | 304.38 | 913.15 | 0.35 | Marktlage: Seitwärtsphase (kein klarer Trend). Kaufsignal: Kurzer Rücksetzer: RSI über 5 Tage fällt unter 10 (überverkauft). Verkaufsbedingung: RSI steigt über 70 (Erholung abgeschlossen). |
+| 2026-12-18 | AAPL | Kauf | 2 | 337.93 | 675.86 | 0.35 | Marktlage: Aufwärtstrend (Kurs über dem steigenden 200-Tage-Durchschnitt). Kaufsignal: Kurzer Rücksetzer: RSI über 5 Tage fällt unter 20 (überverkauft). Verkaufsbedingung: RSI steigt über 70 (Erholung abgeschlossen). |
 
 Geschlossene Positionen mit realisiertem G/V: 0
