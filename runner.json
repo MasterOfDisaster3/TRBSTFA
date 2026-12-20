@@ -88,6 +88,10 @@
     {
       "time": "2026-12-20T18:22:01+00:00",
       "equity": 9997.69
+    },
+    {
+      "time": "2026-12-20T18:28:46+00:00",
+      "equity": 9997.69
     }
   ],
   "start_capital": 10000.0,
@@ -95,6 +99,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "38a13159-d223-32c0-aae2-cc0af43d864d",
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "22075657-d014-3aff-8b88-6529de4a63ca",
@@ -105,7 +110,6 @@
       "dec4816d-7665-371c-9d45-afcb0d30a1c6",
       "65022c06-bcae-30ce-8ab5-47330f741e91",
       "03c70833-c318-36c0-b86d-eabfc97ec1b7",
-      "dceb4e1c-130a-388c-baec-452f2003cb3c",
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
       "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6",
@@ -113,7 +117,8 @@
       "7762be55-c2ea-367b-adb6-4788d6ec2b96",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
-      "10aa1fae-0329-3474-ab6c-fb58eb183739"
+      "10aa1fae-0329-3474-ab6c-fb58eb183739",
+      "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
       "cd8e37dd-d1d7-35ca-ba27-a75b26ccafa3",
@@ -122,17 +127,18 @@
       "756d8910-4433-3416-84f2-ea94aec34af4",
       "71839fc0-a8c5-36f9-8339-0772365f180c",
       "db459965-26ad-3b39-be7f-a8ffa67c6611",
+      "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "67168073-18ad-3986-a7b1-5d4ac4694df4",
       "537a810c-604b-34f1-9262-9e817ee79c8a",
-      "5ac47ded-b0f9-36fc-9404-88a5af651ca5",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "d71937bd-0bab-3e23-960c-4a690817150d",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "c514df22-3e72-492c-908d-ef1a54619390",
-      "2be02fe0-9679-49ed-9ed2-c19b28a20a82"
+      "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
       "d80b7387-a0d1-414d-8aa7-34feffd3a3f8",
@@ -286,9 +292,9 @@
     ],
     "SPY": [
       "015f2b99-62da-318a-b2cc-4f5545e650ea",
+      "38a13159-d223-32c0-aae2-cc0af43d864d",
       "96e5dee8-fa17-302f-946b-d2c7b93e5181",
       "2448ecca-32ef-3cfe-b15f-7b215ef61766",
-      "1afc0b85-677c-3e97-8277-7e85a546d545",
       "c65b5095-2759-3bb9-8ba0-736d86b08031",
       "a133d944-0e12-3af8-806c-196961ea2174",
       "6cdc73eb-0f68-3263-b75a-a44bd2856706",
@@ -305,6 +311,7 @@
       "7ae5c79b-bbec-3032-921e-f929e1716040",
       "83515ddc-a10a-3cad-8571-35cb9e907aff",
       "e0f4868c-28a0-343c-a275-99d2e66a5ba3",
+      "1afc0b85-677c-3e97-8277-7e85a546d545",
       "af0dab32-1429-3063-b7f5-d1822a11ca14"
     ]
   },
@@ -345,6 +352,45 @@
         {
           "title": "Netflix Said It Didn't Need Big Sports Rights. Then It Won the World Cup.",
           "link": "https://www.fool.com/investing/2026/12/20/netflix-said-it-didn-t-need-big-sports-rights-then-it-won-the-world-cup/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "Steve Liesman Says Americans Feel Better Than Any Time Since February. Retirees With $1 Million Should Watch One Number Instead",
+          "link": "https://247wallst.com/investing/2026/12/20/steve-liesman-says-americans-feel-better-than-any-time-since-february-retirees-with-1-million-should-watch-one-number-instead/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "CrowdStrike leads a stock rally few saw coming",
+          "link": "https://www.thestreet.com/investing/stocks/crowdstrike-leads-a-stock-rally-few-saw-coming?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "Steve Liesman Says Americans Feel Better Than Any Time Since February. Retirees With $1 Million Should Watch One Number Instead",
+          "link": "https://247wallst.com/investing/2026/12/20/steve-liesman-says-americans-feel-better-than-any-time-since-february-retirees-with-1-million-should-watch-one-number-instead/?.tsrc=rss"
         }
       ]
     }
