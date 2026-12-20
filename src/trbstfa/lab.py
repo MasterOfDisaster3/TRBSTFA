@@ -103,6 +103,16 @@ def robust_ok(windows: list[float | None]) -> bool:
     return not traded or sum(w > 0 for w in traded) * 2 >= len(traded)
 
 
+def falsification(ev: Evaluation) -> dict:
+    """Nullhypothese: ab wann gilt die Strategie im Paper-Trading als widerlegt?
+
+    Abgeleitet aus Training und Test: mehr Verlusttrades in Folge als je im Backtest (mindestens 3)
+    oder ein Gesamtverlust deutlich über dem größten Rückgang im Backtest (mindestens 5 %)."""
+    worst = max(ev.train.max_losses_in_row, ev.test.max_losses_in_row)
+    dd = max(ev.train.max_drawdown_pct, ev.test.max_drawdown_pct)
+    return {"verluste_in_folge": max(3, worst + 1), "verlust_pct": round(-max(5.0, 1.5 * dd), 1)}
+
+
 def mutate(spec: StrategySpec) -> list[StrategySpec]:
     """Varianten: jeder Parameter einzeln etwas kleiner und etwas größer."""
     variants = []
@@ -271,6 +281,7 @@ def update_repertoire(repertoire: dict, report: SymbolReport) -> dict:
                 "test": o.evaluation.test.as_dict(),
                 "test_buy_hold": o.evaluation.test_bh.as_dict(),
                 "robust_windows": o.robust,
+                "widerlegt_wenn": falsification(o.evaluation),
             }
         history.append({"time": now, "symbol": report.symbol, "regime": o.regime, "action": o.action, "note": o.note,
                          "strategy": None if o.evaluation is None else o.evaluation.spec.label()})

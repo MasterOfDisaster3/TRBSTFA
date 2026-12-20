@@ -118,6 +118,44 @@ class StandingOrderTests(unittest.TestCase):
         self.assertEqual(fills[0].order_reason, "Stop-Loss")
 
 
+class FalsificationTests(unittest.TestCase):
+    def _setup(self):
+        rep = {"AAA": {"aufwaerts": {"family": "rsi_reversion", "params": [5, 20, 70], "since": "2026-01-01",
+                                     "widerlegt_wenn": {"verluste_in_folge": 3, "verlust_pct": -5.0}}}}
+        runner = {"closed": [{"symbol": "AAA", "regime": "aufwaerts", "strategy": "rsi_reversion(5, 20, 70)",
+                              "day": f"2026-02-0{i}", "pnl": -10.0} for i in range(1, 4)]}
+        return rep, runner
+
+    def test_without_model_strategy_is_falsified(self):
+        from trbstfa.paper_runner import _check_falsification
+        rep, runner = self._setup()
+        with tempfile.TemporaryDirectory() as tmp:
+            note = _check_falsification("AAA", runner["closed"][-1], runner, rep, None, 10_000, Path(tmp),
+                                        datetime(2026, 2, 3, tzinfo=timezone.utc))
+        self.assertIn("widerlegt", note)
+        self.assertNotIn("aufwaerts", rep["AAA"])
+        self.assertEqual(runner["relab"], ["AAA"])
+
+    def test_model_can_reject_falsification(self):
+        from trbstfa.paper_runner import _check_falsification
+        rep, runner = self._setup()
+
+        class Calm:
+            def _complete(self, s, u):
+                return '{"widerlegt": false, "reason": "normale Pechsträhne"}'
+        with tempfile.TemporaryDirectory() as tmp:
+            note = _check_falsification("AAA", runner["closed"][-1], runner, rep, Calm(), 10_000, Path(tmp),
+                                        datetime(2026, 2, 3, tzinfo=timezone.utc))
+        self.assertIn("nicht widerlegt", note)
+        self.assertEqual(rep["AAA"]["aufwaerts"]["widerlegt_wenn"]["verluste_in_folge"], 4)
+
+    def test_backtest_reports_loss_streak(self):
+        from trbstfa.backtest import run
+        closes = [100, 100, 90, 90, 100, 100, 90, 90, 100, 100]
+        r = run(closes, [1, 0, 0, 1, 0, 0, 1, 0, 0, 0], 0, 10, FeeModel())
+        self.assertGreaterEqual(r.max_losses_in_row, 1)
+
+
 class TimeframeStudyTests(unittest.TestCase):
     def test_study_sections(self):
         from trbstfa.tfstudy import run_tf_study

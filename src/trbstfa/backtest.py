@@ -21,6 +21,8 @@ class Result:
     fees_paid: float
     sharpe: float
     exposure_pct: float
+    win_rate_pct: float = 0.0
+    max_losses_in_row: int = 0
 
     def as_dict(self) -> dict:
         return {k: round(v, 3) if isinstance(v, float) else v for k, v in self.__dict__.items()}
@@ -40,6 +42,7 @@ def run(closes: list[float], positions: list[int], start: int, end: int,
     cash, shares, equity_peak, max_dd = capital, 0.0, capital, 0.0
     trades, fees_paid, invested_days = 0, 0.0, 0
     daily, prev_equity = [], capital
+    entry_value, wins, closed, streak, worst_streak = 0.0, 0, 0, 0, 0
     impact = (fees.spread_bps + fees.slippage_bps) / 10_000
 
     for t in range(start, end):
@@ -50,11 +53,16 @@ def run(closes: list[float], positions: list[int], start: int, end: int,
             if qty > 0:
                 cost = fees.commission(qty, price)
                 cash -= qty * price * (1 + impact) + cost
+                entry_value = qty * price * (1 + impact) + cost
                 shares, trades, fees_paid = qty, trades + 1, fees_paid + cost + qty * price * impact
         elif target == 0 and shares > 0:
             cost = fees.commission(shares, price)
             cash += shares * price * (1 - impact) - cost
             fees_paid += cost + shares * price * impact
+            won = shares * price * (1 - impact) - cost > entry_value
+            closed, wins = closed + 1, wins + won
+            streak = 0 if won else streak + 1
+            worst_streak = max(worst_streak, streak)
             shares, trades = 0.0, trades + 1
         equity = cash + shares * price
         invested_days += shares > 0
@@ -73,6 +81,8 @@ def run(closes: list[float], positions: list[int], start: int, end: int,
         fees_paid=fees_paid,
         sharpe=_sharpe(daily, periods_per_year),
         exposure_pct=invested_days / days * 100,
+        win_rate_pct=wins / closed * 100 if closed else 0.0,
+        max_losses_in_row=worst_streak,
     )
 
 
