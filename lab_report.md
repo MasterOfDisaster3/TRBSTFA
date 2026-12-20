@@ -1,4 +1,4 @@
-# Laborbericht 2026-12-20 18:04 UTC
+# Laborbericht 2026-12-20 18:10 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 

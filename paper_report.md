@@ -13,16 +13,6 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23
-- XOM (seitwaerts): hold – Kurs 154.31
-- KO (aufwaerts): hold – Kurs 93.38
-- SPY (volatil): hold – Kurs 727.39
 
 ## Portfolio (gehaltene Wertpapiere)
 
@@ -36,11 +26,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| AAPL | Stop-Loss-Order (Verkauf) | 2 | bei 310.74 USD oder tiefer |
+| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 337.93 | 2 | bei 310.74 USD oder tiefer |
 | AAPL | Take-Profit-Order (Limit-Verkauf) | 2 | bei 439.09 USD oder höher |
-| JPM | Stop-Loss-Order (Verkauf) | 3 | bei 279.89 USD oder tiefer |
+| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 304.38 | 3 | bei 279.89 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
-| KO | Stop-Loss-Order (Verkauf) | 10 | bei 85.91 USD oder tiefer |
+| KO | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 93.43 | 10 | bei 85.91 USD oder tiefer |
 | KO | Take-Profit-Order (Limit-Verkauf) | 10 | bei 121.39 USD oder höher |
 
 ## Transaktionen (Trades: ausgeführte Käufe und Verkäufe)
