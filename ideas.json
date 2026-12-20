@@ -36,5 +36,43 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-20T21:41:49+00:00",
+    "comment": "Die aktuellen Strategien haben keine zufriedenstellenden Ergebnisse erzielt, da sie keine Trades abgeschlossen haben und keine Kursbewegungen verpasst oder falsch gehandelt wurden. Wir müssen neue Strategien entwickeln, die den Handel aktivieren und gleichzeitig den Profit erzielen können.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 10, 80)",
+        "why": "RSI-Folgerücksetzungen mit kürzerer Periode für schnelleres Handeln",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 20, 70, 150)",
+        "why": "RSI-Trenderkennung mit erweitertem Trenddauerwert für längere Positionen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 80)",
+        "why": "RSI-Folgerücksetzungen mit erweiterten Käufereingriffswerten für längere Positionen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 30, 80, 200)",
+        "why": "RSI-Trenderkennung mit erweiterten Käufereingriffswerten für längere Positionen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

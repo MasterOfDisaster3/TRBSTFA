@@ -119,5 +119,24 @@
     "missing_info": [],
     "missed": [],
     "time": "2026-12-20T19:41:14+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Keine Gewinne trotz fehlender closed_trades deuten auf eine Mangelhaftigkeit in der Strategie hin."
+    ],
+    "missing_info": [],
+    "missed": [
+      "Aktie: Unbekannte Ursache, da keine Kursbewegungen und Nachrichten analysiert wurden."
+    ],
+    "time": "2026-12-20T21:41:18+00:00"
   }
 ]

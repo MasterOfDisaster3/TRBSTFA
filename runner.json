@@ -150,6 +150,10 @@
     {
       "time": "2026-12-20T21:11:14+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-20T21:41:16+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -201,6 +205,7 @@
     "NVDA": [
       "d80b7387-a0d1-414d-8aa7-34feffd3a3f8",
       "2452fbc5-2b65-43e6-9dac-43ea79cdc838",
+      "77f44396-a3c4-3617-a9b0-c54b9aedf12a",
       "c01fa474-5ff3-349f-9deb-75dd9e449333",
       "0e9ed9dd-39ca-30b6-8efe-5be02413d5a0",
       "dcc2548a-54e2-3fc6-92b3-57cbe3756b05",
@@ -209,16 +214,17 @@
       "79dbb7f2-f422-3ccc-942c-814698bbfbbb",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "79531553-c678-302f-b733-2e9a983b781b",
-      "5054db77-22dc-33c5-968c-f278524d5f2d",
+      "8621d85f-ef53-3900-b989-d01ddbc517d8",
       "dd6b83fb-4bea-3b0c-9498-20e4100d876f",
       "42c01f7d-6114-3c79-a182-2a6682758ae2",
       "1c0425d0-4bf8-304b-9f8b-7e256ec81352",
       "06becae8-23b0-3970-94b2-ff6ccee336e2",
       "8cbcd1d8-aa79-3b89-8686-4adaeb5f9fb7",
       "913b39fb-2602-3e03-8ae1-a100481469be",
-      "b104fdf0-062d-34dd-bf22-0acdb333726a",
       "d47727f9-4685-36cb-8865-1fd7cfb474a4",
       "957b99c5-48a7-3b21-b2b8-708566306026",
+      "5054db77-22dc-33c5-968c-f278524d5f2d",
+      "b104fdf0-062d-34dd-bf22-0acdb333726a",
       "763a07d3-c6ef-3dc1-97ce-b65287024e06",
       "7ae803d9-7dfa-3a20-ae8d-24bcb454431a",
       "d35712a4-4324-34e4-8894-61c83445e02f",
@@ -243,14 +249,16 @@
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
-      "17c17f75-aef1-3ced-88d6-bd9a6e5a6d5c",
+      "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "7214da93-467f-3991-9ec0-7f862f475838",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "ceb5c042-c99e-3b66-82e0-7696a72054c4",
+      "17c17f75-aef1-3ced-88d6-bd9a6e5a6d5c",
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "0801210d-76a7-3a8a-94a9-92b965cb48d0",
       "01f94420-c1b9-31e3-97a1-29f88e208373",
       "3e3d016d-5877-305f-b52b-ec4fc5280824",
@@ -361,6 +369,7 @@
       "b5256d93-8801-3700-9930-a67bdb295094"
     ],
     "SPY": [
+      "f19f759b-701c-3f9b-b80a-a6a0e74a86b6",
       "015f2b99-62da-318a-b2cc-4f5545e650ea",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
       "96e5dee8-fa17-302f-946b-d2c7b93e5181",
@@ -613,6 +622,62 @@
         {
           "title": "Warren Buffett Said Pricing Power Is What Matters Most. These 3 Consumer Stocks Have Plenty of It.",
           "link": "https://www.fool.com/investing/2026/12/20/warren-buffett-said-pricing-power-is-what-matters-most-these-3-consumer-stocks-have-plenty-of-it/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung und Marktreaktionen",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia (NVDA) Unveils AI Chip Revenue Sharing As Senate Passes Export Curbs",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-nvda-unveils-ai-chip-210703562.html?.tsrc=rss"
+        },
+        {
+          "title": "SpaceX's 2 Biggest AI Customers Pay It Billions of Dollars a Year. Here's What Happens to the Stock if AI Spending Stalls.",
+          "link": "https://www.fool.com/investing/2026/12/20/spacexs-2-biggest-ai-customers-pay-it-billions-of-dollars-a-year-heres-what-happens-to-the-stock-if-ai-spending-stalls/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Musk erwähnt Grok 4.9 und Anthropic, was keinen direkten Einfluss auf Amazon hat. Die andere Marktdaten weisen keine dringenden Anhaltspunkte für Amazon auf.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Musk: “All Signs Suggest” Grok 4.9 “Will Be Strong,” Due in About a Month. Anthropic Should Watch January",
+          "link": "https://www.tikr.com/blog/musk-all-signs-suggest-grok-4-9-will-be-strong-due-in-about-a-month-anthropic-should-watch-january?ref=yahoofinance&tlnk=yf-261220-jhr3xwjw&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Musk's statement about Grok 4.9 does not provide specific financial implications for GOOGL and is not urgent enough to affect the current strategy.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Musk: “All Signs Suggest” Grok 4.9 “Will Be Strong,” Due in About a Month. Anthropic Should Watch January",
+          "link": "https://www.tikr.com/blog/musk-all-signs-suggest-grok-4-9-will-be-strong-due-in-about-a-month-anthropic-should-watch-january?ref=yahoofinance&tlnk=yf-261220-jhr3xwjw&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "SPY-Holdern zahlt jährlich hohe Gebühren, aber SPYM bietet eine günstigere Alternative, was die laufende Strategie nicht beeinträchtigt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "SPY Holders Pay About $687.4 Million a Year in Fees. SPYM Tracks the Same S&P 500 for Less Than a Quarter of SPY’s Rate",
+          "link": "https://247wallst.com/investing/etf/2026/12/20/spy-holders-pay-about-687-4-million-a-year-in-fees-spym-tracks-the-same-sp-500-for-less-than-a-quarter-of-spys-rate/?.tsrc=rss"
         }
       ]
     }

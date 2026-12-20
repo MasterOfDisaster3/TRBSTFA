@@ -1,10 +1,10 @@
-# Laborbericht 2026-12-20 19:41 UTC
+# Laborbericht 2026-12-20 21:41 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NVDA | aufwaerts | neu | trend_rsi(5, 30, 60, 200) | 7.6 | -2.9 | 0.38 / 0.11 | 4/4 im Plus (+7.0, +29.4, +28.6, +9.4) | Neu ins Repertoire aufgenommen |
+| NVDA | aufwaerts | verbessert | trend_rsi(2, 20, 70, 150) | 8.9 | -2.9 | 0.44 / 0.11 | 4/4 im Plus (+23.5, +24.3, +36.5, +22.3) | Ersetzt trend_rsi(5, 30, 60, 200) |
 | NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.4 | 0.13 / -0.64 | 2/2 im Plus (–, –, +11.1, +12.5) | Weiterhin bester Kandidat |
@@ -14,8 +14,10 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 Geschlossene Trades seit 2026-12-20: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot hat keine Trades abgeschlossen, was zu einem Total-Profit-and-Loss (PnL) von 0 führt.
-- Es sind keine Kursbewegungen registriert, die der Bot verpasst oder falsch gehandelt hätte, da der 'big_moves' Array leer ist.
+- Keine Gewinne trotz fehlender closed_trades deuten auf eine Mangelhaftigkeit in der Strategie hin.
+
+**Verpasste oder falsch gehandelte Bewegungen:**
+- Aktie: Unbekannte Ursache, da keine Kursbewegungen und Nachrichten analysiert wurden.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
@@ -23,15 +25,15 @@ Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.5 %, Rohöl Brent (BZ=F) +3.6 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| NVDA | neutral | Die aktuellen Makroindikatoren weisen gemischte Trends auf, insbesondere die signifikante Fallquote des Erdgases. Geopolitische Spannungen und trade-Konflikte könnten Unsicherheit stiften. Die Aktie von NVDA hat eine positive Entwicklung gezeigt, ist jedoch verbunden mit wachsenden Risiken im Chip-Markt und bei Wettbewerbern. | AMD, MSFT, TXN, INTC, CL=F, Semikonduktortechnologie, Technologie-Markt, Globaler Wirtschaftswachstum, Trade-Konflikte |
+| NVDA | neutral | Die Makro-Indikatoren weisen gemischte Tendenzen auf, mit erhöhten Rohöl- und Weizenpreisen sowie einem Rückgang des Erdgaspreises. Die Aktie NVDA hat einen starken Anstieg in den letzten Tagen, was positiv erscheint. Die Schlagzeilen deuten auf aktive politische Maßnahmen und optimistische Prognosen hin, was ebenfalls positiv ist. Allerdings gibt es auch einige Risiken, wie etwa die US-Chinashandelsbeziehungen und die semikundiererkrise, die negativ beeinflussen können. | AMD, MSFT, AAPL, INTC, semiconductor shortage, chipmaker performance, technology sector outlook, US-China trade relations |
 
 ## Ideen des Sprachmodells
 
-Die Strategien scheinen aufgrund der fehlenden Trades und den geringen Sharpe-Verhältnissen in einigen Fällen nicht optimal zu funktionieren. Es ist notwendig, neue Parametervarianten zu prüfen, um den Profit zu verbessern.
+Die aktuellen Strategien haben keine zufriedenstellenden Ergebnisse erzielt, da sie keine Trades abgeschlossen haben und keine Kursbewegungen verpasst oder falsch gehandelt wurden. Wir müssen neue Strategien entwickeln, die den Handel aktivieren und gleichzeitig den Profit erzielen können.
 
-- rsi_reversion(5, 10, 75): Eine höhere Periode könnte die Anpassungsfähigkeit verbessern.
-- trend_rsi(2, 30, 70, 150): Eine längere Tagesperiode könnte die Trends besser identifizieren.
-- rsi_reversion(10, 20, 80): Eine längere Periode könnte den RSI-Index stabilisieren und seltene, aber starken Trends besser erkennen.
-- trend_rsi(5, 30, 60, 200): Eine kürzere Periode könnte schneller Sensitivität an sich aufbauen und Trends erkennen.
+- rsi_reversion(2, 10, 80): RSI-Folgerücksetzungen mit kürzerer Periode für schnelleres Handeln
+- trend_rsi(2, 20, 70, 150): RSI-Trenderkennung mit erweitertem Trenddauerwert für längere Positionen
+- rsi_reversion(14, 30, 80): RSI-Folgerücksetzungen mit erweiterten Käufereingriffswerten für längere Positionen
+- trend_rsi(2, 30, 80, 200): RSI-Trenderkennung mit erweiterten Käufereingriffswerten für längere Positionen
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).
