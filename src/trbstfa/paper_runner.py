@@ -22,7 +22,7 @@ from .data import fetch_bars
 from .engine import Engine
 from .fees import FeeModel
 from .journal import Journal
-from .lab import research_symbol, update_repertoire
+from .lab import pooled_ranking, research_symbol, update_repertoire
 from .models import Bar, MarketSnapshot, Mode, Proposal, Side
 from .regime import classify
 from .risk import RiskConfig, RiskManager
@@ -119,14 +119,16 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     lines = [f"# Laborbericht {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC", "",
              "| Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Hinweis |",
              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    series: dict[str, list[float]] = {}
     for symbol in watchlist:
         try:
-            closes = [b.close for b in fetch(symbol)]
+            series[symbol] = [b.close for b in fetch(symbol)]
         except Exception as exc:  # Datenquelle ausgefallen: Aktie diesmal überspringen
             lines.append(f"| {symbol} | – | Fehler | – | – | – | – | {exc} |")
-            continue
+    ranking = pooled_ranking(series, fees)
+    for symbol, closes in series.items():
         report = research_symbol(symbol, closes, fees, repertoire.get(symbol, {}),
-                                 runner.get("regime_stats", {}).get(symbol, {}))
+                                 runner.get("regime_stats", {}).get(symbol, {}), ranking=ranking)
         update_repertoire(repertoire, report)
         for o in report.outcomes:
             ev = o.evaluation
@@ -136,6 +138,12 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
             else:
                 lines.append(f"| {symbol} | {o.regime} | {o.action} | – | – | – | – | {o.note} |")
     _save(rep_path, repertoire)
+    from .pine import to_pine
+    pine_dir = state_dir / "pine"
+    pine_dir.mkdir(exist_ok=True)
+    for symbol, entries in repertoire.items():
+        if symbol != "_history" and entries:
+            (pine_dir / f"{symbol}.pine").write_text(to_pine(symbol, entries))
     text = "\n".join(lines) + "\n"
     (state_dir / "lab_report.md").write_text(text)
     return text

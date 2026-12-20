@@ -60,9 +60,11 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
 
 - **Marktlagen:** aufwärts, abwärts, seitwärts, volatil (`regime.py`). Für jede Lage
   sucht das Labor eine eigene Strategie, sodass ein Repertoire entsteht.
-- **Entwickeln und prüfen:** Rund 90 Kandidaten aus vier Familien (Trendfolge,
+- **Entwickeln und prüfen:** Rund 60 Kandidaten aus vier Familien (Trendfolge,
   RSI-Rücksetzer, Ausbruch, RSI mit Trendfilter) werden auf 70 % der Historie
-  optimiert und auf den letzten 30 % geprüft. Übernommen wird nur, was dort netto
+  bewertet und auf den letzten 30 % geprüft. Die Reihenfolge der Kandidaten ergibt
+  sich aus ihrem Abschneiden über alle Aktien zusammen, nicht über eine einzelne
+  (die Backtest-Studie zeigte, dass Einzelsieger im Test kaum besser als Zufall sind). Übernommen wird nur, was dort netto
   im Plus ist und ein spürbar besseres Rendite-Risiko-Verhältnis als
   Kaufen-und-Halten hat (Gleichstand reicht nicht).
 - **Verbessern:** Vom Gewinner werden Varianten getestet. Eine Variante ersetzt

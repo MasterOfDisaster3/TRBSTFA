@@ -100,8 +100,48 @@ def mutate(spec: StrategySpec) -> list[StrategySpec]:
     return variants
 
 
+# Erkenntnisse der Backtest-Studie vom 2026-12-20 (33 Werte): Ausbruchsstrategien waren in allen
+# Marktlagen am schwächsten, Trendfolge per SMA war seitwärts klar negativ.
+EXCLUDED = {
+    "aufwaerts": {"breakout"},
+    "abwaerts": {"breakout"},
+    "seitwaerts": {"breakout", "sma_cross"},
+    "volatil": {"breakout"},
+}
+
+
+def pooled_ranking(series: dict[str, list[float]], fees: FeeModel, train_share: float = 0.7) -> dict[str, list[StrategySpec]]:
+    """Ordnet Kandidaten je Marktlage nach ihrem Median-Sharpe im Training über ALLE Aktien.
+
+    Die Studie zeigte: Der beste Kandidat einer einzelnen Aktie ist im Test kaum besser als Zufall
+    (Rangkorrelation Training->Test um 0). Was über viele Aktien funktioniert, ist robuster.
+    """
+    from statistics import median
+
+    scores: dict[tuple[str, StrategySpec], list[float]] = {}
+    for closes in series.values():
+        if len(closes) < WARMUP + 300:
+            continue
+        regimes = classify(closes)
+        split = WARMUP + int((len(closes) - WARMUP) * train_share)
+        for spec in candidate_grid():
+            raw = spec.build()(closes)
+            for regime in REGIMES:
+                if spec.family in EXCLUDED.get(regime, set()):
+                    continue
+                train = run(closes, _gated(raw, regimes, regime), WARMUP, split, fees)
+                if train.trades >= MIN_TRAIN_TRADES:
+                    scores.setdefault((regime, spec), []).append(train.sharpe)
+    ranking: dict[str, list[StrategySpec]] = {}
+    for regime in REGIMES:
+        items = [(median(v), spec) for (r, spec), v in scores.items() if r == regime and len(v) >= 3]
+        ranking[regime] = [spec for _, spec in sorted(items, key=lambda x: x[0], reverse=True)]
+    return ranking
+
+
 def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: dict | None = None,
-                    paper_stats: dict | None = None, train_share: float = 0.7) -> SymbolReport:
+                    paper_stats: dict | None = None, train_share: float = 0.7,
+                    ranking: dict[str, list[StrategySpec]] | None = None) -> SymbolReport:
     existing = existing or {}
     paper_stats = paper_stats or {}
     report = SymbolReport(symbol)
@@ -117,10 +157,16 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         # 1. Entwickeln
         scored = []
         for spec in grid:
+            if spec.family in EXCLUDED.get(regime, set()):
+                continue
             ev = _evaluate(spec, closes, regimes, regime, split, fees)
             if ev and ev.train.trades >= MIN_TRAIN_TRADES:
                 scored.append(ev)
-        scored.sort(key=lambda e: e.train.sharpe, reverse=True)
+        if ranking and ranking.get(regime):
+            order = {spec: i for i, spec in enumerate(ranking[regime])}
+            scored.sort(key=lambda e: order.get(e.spec, len(order)))  # robust über viele Aktien zuerst
+        else:
+            scored.sort(key=lambda e: e.train.sharpe, reverse=True)
 
         # 2. Prüfen
         best = next((e for e in scored[:TOP_K] if e.passes), None)

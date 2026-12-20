@@ -111,3 +111,13 @@ class StudyTests(unittest.TestCase):
         text = run_study(data)
         for heading in ("## 1.", "## 2.", "## 3.", "## 4.", "## 5."):
             self.assertIn(heading, text)
+
+
+class PineTests(unittest.TestCase):
+    def test_pine_export(self):
+        from trbstfa.pine import to_pine
+        text = to_pine("AAPL", {"aufwaerts": {"family": "trend_rsi", "params": [2, 10, 50, 200]},
+                                "seitwaerts": {"family": "sma_cross", "params": [5, 50]}})
+        self.assertIn("//@version=5", text)
+        self.assertIn('regime == "aufwaerts"', text)
+        self.assertIn("ta.rsi(close, 2)", text)
