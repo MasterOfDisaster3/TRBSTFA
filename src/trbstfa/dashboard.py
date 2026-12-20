@@ -89,6 +89,11 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
     for p in positions:
         buys = [f for f in fills if f.symbol == p["symbol"] and f.side.value == "buy"]
         p["why_buy"] = reason_text(buys[-1].order_reason) if buys else "–"
+        ipo = runner.get("ipo", {}).get(p["symbol"])
+        if ipo:
+            p["hold"] = (f"IPO-Regeln: {ipo.get('why')}. Verkauf bei Schlusskurs unter dem Anker {ipo.get('anchor')} $ "
+                         "(VWAP seit Börsengang) oder über den Trailing-Stop (2 x Tagesspanne).")
+            continue
         regime = symbols.get(p["symbol"], {}).get("current_regime")
         entry = repertoire.get(p["symbol"], {}).get(regime) if regime else None
         if entry:
@@ -125,6 +130,7 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
         "symbols": symbols,
         "history": [h for h in repertoire.get("_history", []) if h.get("action") != "keine"][-40:],
         "settings": _settings(runner),
+        "ipo": [{"symbol": k, **v} for k, v in runner.get("ipo", {}).items()],
         "events": _events(runner),
         "research": [{"symbol": k, "bias": v.get("bias"), "reason": v.get("reason"), "time": v.get("time", "")[:10]}
                      for k, v in _load(state_dir / "research.json", {}).items() if not k.startswith("_")],
@@ -172,6 +178,7 @@ footer{color:var(--mute);font-size:12px;margin:20px 0}a{color:#1565c0}
 <section class="card"><h2>Offene Orders</h2><div class="sub">Erteilte, noch nicht ausgeführte Orders, die auf ihren Auslösekurs warten</div><div class="scroll"><table id="orders"></table></div></section>
 <section class="card"><h2>Realisierte Gewinne und Verluste</h2><div class="sub">Geschlossene Positionen: gekauft und wieder verkauft, Ergebnis nach Gebühren</div><div class="scroll"><table id="closed"></table></div></section>
 <section class="card"><h2>Meldungen, Nachrichten und Widerlegungen</h2><div class="sub">Was der Bot selbst bemerkt und wie er reagiert hat</div><div class="scroll"><table id="events"></table></div></section>
+<section class="card"><h2>Frische Börsengänge (IPO-Regeln)</h2><div class="sub">Eigene feste Regeln, solange die Historie für das Labor zu kurz ist. Kauf nur in der Kaufzone oder bei Ausbruch mit hohem Volumen, nie rund um Indexaufnahme oder Lock-up-Ende.</div><div class="scroll"><table id="ipo"></table></div></section>
 <section class="card"><h2>Lagebild je Aktie</h2><div class="sub">Einschätzung des Sprachmodells aus Makrolage, Geopolitik und Abhängigkeiten. „negativ“ sperrt neue Käufe.</div><div class="scroll"><table id="research"></table></div></section>
 <section class="card"><h2>Letzte Nachbetrachtung</h2><div class="sub" id="lessons"></div></section>
 <section class="card"><h2>Labor: letzte Änderungen am Repertoire</h2><div class="scroll"><table id="history"></table></div></section>
@@ -257,6 +264,7 @@ const st = D.settings;
 document.getElementById('settings').textContent = 'Risikostufe ' + st.level + '/10 · bis ' + fmt(st.position,0) + ' % je Aktie · Stop/Trailing-Stop ' + fmt(st.stop,0) + ' % · Cash-Reserve ' + fmt(st.reserve,0) + ' % · Nachkauf bei Panik: ' + (st.dip ? 'ja' : 'nein') + ' · Anlagehorizont: ' + (st.horizon_end ? 'bis ' + st.horizon_end : 'unbefristet') + ' · Nur Spot, kein Leerverkauf. Je höher die Risikostufe, desto wahrscheinlicher sind große Verluste.';
 table('events', ['Zeit','Art','Aktie','Inhalt'], D.events.map(e => [[e.time.slice(0,16).replace('T',' ')],[e.kind],[e.symbol],[e.text,'why']]), 'Noch keine Ereignisse');
 table('research', ['Aktie','Einschätzung','Begründung','Stand'], D.research.map(r => [[r.symbol],[r.bias||'–', r.bias==='positiv'?'pos':r.bias==='negativ'?'neg':''],[r.reason||'–','why'],[r.time]]), 'Noch kein Lagebild (braucht das Sprachmodell)');
+table('ipo', ['Aktie','Kurs $','Anker $','Kaufzone $','Entscheidung','Begründung','Nullhypothese'], D.ipo.map(i => [[i.symbol],[fmt(i.last)],[fmt(i.anchor)],[i.zone ? fmt(i.zone[0]) + '–' + fmt(i.zone[1]) : '–'],[i.action],[i.why,'why'],[i.refuted ? 'widerlegt: ' + i.refuted : 'intakt']]), 'Noch keine IPO-Analyse');
 const L = D.lessons || {};
 const LL = [].concat(L.lessons||[], L.missing_info||[], L.missed||[]);
 document.getElementById('lessons').textContent = L.time ? (L.time.slice(0,10) + ' (' + L.by + '): ' + (LL.length ? LL.join(' · ') : 'keine Auffälligkeiten')) : 'Noch keine Nachbetrachtung';

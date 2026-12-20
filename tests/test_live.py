@@ -285,6 +285,35 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(cfg.brain.provider, "openai_compatible")
 
 
+class IpoTests(unittest.TestCase):
+    def _bars(self):
+        start = datetime(2026, 11, 19, 21, tzinfo=timezone.utc)
+        out, p = [], 90.0
+        for i in range(21):
+            p *= 1.03 if i % 4 else 0.97
+            out.append(Bar(start + timedelta(days=i), p * 0.99, p * 1.03, p * 0.96, p, 1e6 * (1 + i % 3)))
+        return out
+
+    def test_event_window_blocks_and_zone_buys(self):
+        from trbstfa.ipo import decide, plan
+        bars = self._bars()
+        info = {"ipo_date": "2026-11-19", "ipo_price": 83.0, "events": [{"date": "2026-12-21", "what": "Index"}]}
+        p = plan(bars, info)
+        lo, hi = p["zone"]
+        self.assertEqual(decide(p, (lo + hi) / 2, datetime(2026, 12, 22).date(), info, 1e6)[0], "abwarten")
+        self.assertEqual(decide(p, (lo + hi) / 2, datetime(2026, 12, 30).date(), info, 1e6)[0], "kaufen")
+        self.assertEqual(decide(p, p["anchor"] * 0.9, datetime(2026, 12, 30).date(), info, 1e6)[0], "verkaufen_wenn_gehalten")
+
+    def test_ipo_symbol_bypasses_repertoire(self):
+        bars = self._bars()
+        data = {"ANT": bars, "EURUSD=X": synthetic(10, 4), "SPY": synthetic(300, 3)}
+        with tempfile.TemporaryDirectory() as tmp:
+            text = run_paper_step(Path(tmp), ["ANT"], fetch=lambda s: data[s])
+            runner = json.loads((Path(tmp) / "runner.json").read_text())
+        self.assertIn("ANT", runner["ipo"])
+        self.assertIn("ANT", text)
+
+
 class TimeframeStudyTests(unittest.TestCase):
     def test_study_sections(self):
         from trbstfa.tfstudy import run_tf_study
