@@ -1,0 +1,30 @@
+# Kopiere diese Datei nach config.toml und trage deine Werte ein.
+# config.toml wird von Git ignoriert. API-Schlüssel stehen NICHT hier,
+# sondern in Umgebungsvariablen (siehe api_key_env).
+
+mode = "portfolio"          # "single_stock" | "portfolio" | "fund"
+trading_stage = "paper"     # "backtest" | "paper" | "live" (live nur nach Freigabe)
+base_currency = "EUR"
+
+[brain]
+provider = "anthropic"      # "anthropic" | "openai_compatible" | "rule_based"
+model = "claude-sonnet-5-5"
+api_key_env = "TRBSTFA_BRAIN_API_KEY"
+# base_url = "https://api.openai.com/v1"   # nur für openai_compatible (auch lokale Modelle)
+
+[risk]
+max_position_pct = 10.0        # max. Anteil am Depot je Position in %
+max_daily_loss_pct = 2.0       # Notaus: kein neuer Trade nach diesem Tagesverlust
+max_open_positions = 10
+min_reward_to_cost_ratio = 3.0 # erwarteter Gewinn muss >= 3x Gesamtkosten sein
+require_stop_loss = true
+min_confidence = 0.6
+
+[fees]
+model = "ibkr_tiered"          # "ibkr_tiered" | "ibkr_fixed"
+spread_bps = 5.0               # angenommener halber Spread in Basispunkten
+slippage_bps = 5.0
+
+[broker]
+name = "paper"                 # "paper" | "ibkr" (folgt)
+starting_cash = 10000.0

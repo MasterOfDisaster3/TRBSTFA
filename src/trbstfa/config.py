@@ -1,0 +1,52 @@
+"""Konfiguration aus config.toml. API-Schlüssel kommen ausschließlich aus Umgebungsvariablen."""
+
+from __future__ import annotations
+
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .fees import FeeModel
+from .models import Mode, Stage
+from .risk import RiskConfig
+
+
+@dataclass(frozen=True)
+class BrainConfig:
+    provider: str = "rule_based"
+    model: str = ""
+    api_key_env: str = "TRBSTFA_BRAIN_API_KEY"
+    base_url: str | None = None
+
+
+@dataclass(frozen=True)
+class Config:
+    mode: Mode = Mode.PORTFOLIO
+    stage: Stage = Stage.PAPER
+    base_currency: str = "EUR"
+    brain: BrainConfig = field(default_factory=BrainConfig)
+    risk: RiskConfig = field(default_factory=RiskConfig)
+    fees: FeeModel = field(default_factory=FeeModel)
+    broker: str = "paper"
+    starting_cash: float = 10_000.0
+
+
+def load_config(path: str | Path) -> Config:
+    with open(path, "rb") as fh:
+        raw = tomllib.load(fh)
+    if any("api_key" == k or k.endswith("_secret") for k in raw.get("brain", {})):
+        raise ValueError("API-Schlüssel gehören nicht in config.toml, sondern in eine Umgebungsvariable")
+    stage = Stage(raw.get("trading_stage", "paper"))
+    if stage is Stage.LIVE:
+        raise ValueError("Live-Handel ist in dieser Version noch nicht freigegeben")
+    broker = raw.get("broker", {})
+    return Config(
+        mode=Mode(raw.get("mode", "portfolio")),
+        stage=stage,
+        base_currency=raw.get("base_currency", "EUR"),
+        brain=BrainConfig(**raw.get("brain", {})),
+        risk=RiskConfig(**raw.get("risk", {})),
+        fees=FeeModel(**raw.get("fees", {})),
+        broker=broker.get("name", "paper"),
+        starting_cash=float(broker.get("starting_cash", 10_000.0)),
+    )

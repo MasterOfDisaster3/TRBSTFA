@@ -1,0 +1,22 @@
+# Zugangsdaten und lokale Einstellungen – niemals einchecken
+config.toml
+.env
+*.key
+secrets/
+
+# Laufzeitdaten
+data/
+journal*.sqlite
+*.sqlite3
+reports/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+build/
+dist/

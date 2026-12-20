@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trbstfa"
+version = "0.1.0"
+description = "Automatisierter Aktien-Trading-Bot: austauschbares KI-Gehirn, deterministische Ausführung, Paper-Trading zuerst."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+authors = [{ name = "Fabian (MasterOfDisaster3)" }, { name = "Stanislaus (Teydra)" }]
+dependencies = []
+
+[project.scripts]
+trbstfa = "trbstfa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
