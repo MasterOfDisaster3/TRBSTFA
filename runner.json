@@ -76,6 +76,10 @@
     {
       "time": "2026-12-20T18:12:19+00:00",
       "equity": 9997.69
+    },
+    {
+      "time": "2026-12-20T18:14:50+00:00",
+      "equity": 9997.69
     }
   ],
   "start_capital": 10000.0,
@@ -155,14 +159,15 @@
       "9a4b3d3e-af75-3b26-b7dc-3567d94aa03e",
       "d64832df-c44d-31c2-a708-9efb890e1713",
       "67a374f8-0c55-3849-9e71-de5380e1f6a9",
-      "a43241f5-3e88-36c7-8992-7ed2ce8c3919",
+      "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "17c17f75-aef1-3ced-88d6-bd9a6e5a6d5c",
       "7214da93-467f-3991-9ec0-7f862f475838",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
-      "ceb5c042-c99e-3b66-82e0-7696a72054c4"
+      "ceb5c042-c99e-3b66-82e0-7696a72054c4",
+      "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
       "0801210d-76a7-3a8a-94a9-92b965cb48d0",
@@ -319,6 +324,19 @@
         {
           "title": "He Moves His $1.2 Million 401(k) to Cash at 61 After a Hedge Fund Trader Sees Signs of 1929. That Billionaire Made His Fortune Doing the Opposite",
           "link": "https://247wallst.com/personal-finance/2026/12/20/he-moves-his-1-2-million-401k-to-cash-at-61-after-a-hedge-fund-trader-sees-signs-of-1929-that-billionaire-made-his-fortune-doing-the-opposite/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "Netflix Said It Didn't Need Big Sports Rights. Then It Won the World Cup.",
+          "link": "https://www.fool.com/investing/2026/12/20/netflix-said-it-didn-t-need-big-sports-rights-then-it-won-the-world-cup/?.tsrc=rss"
         }
       ]
     }
