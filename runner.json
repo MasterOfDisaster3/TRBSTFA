@@ -142,6 +142,10 @@
     {
       "time": "2026-12-20T20:11:15+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-20T20:41:16+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -193,6 +197,8 @@
     "NVDA": [
       "d80b7387-a0d1-414d-8aa7-34feffd3a3f8",
       "2452fbc5-2b65-43e6-9dac-43ea79cdc838",
+      "c01fa474-5ff3-349f-9deb-75dd9e449333",
+      "0e9ed9dd-39ca-30b6-8efe-5be02413d5a0",
       "dcc2548a-54e2-3fc6-92b3-57cbe3756b05",
       "819754fb-881f-3ac6-b08e-4aab179ee1a3",
       "870826b5-e111-3062-bb64-d32df6906ee6",
@@ -200,7 +206,6 @@
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "79531553-c678-302f-b733-2e9a983b781b",
       "5054db77-22dc-33c5-968c-f278524d5f2d",
-      "d35712a4-4324-34e4-8894-61c83445e02f",
       "42c01f7d-6114-3c79-a182-2a6682758ae2",
       "1c0425d0-4bf8-304b-9f8b-7e256ec81352",
       "06becae8-23b0-3970-94b2-ff6ccee336e2",
@@ -208,9 +213,10 @@
       "913b39fb-2602-3e03-8ae1-a100481469be",
       "b104fdf0-062d-34dd-bf22-0acdb333726a",
       "763a07d3-c6ef-3dc1-97ce-b65287024e06",
-      "6c7e5061-c1ee-3cd6-afd4-b22e4cf691d6",
       "957b99c5-48a7-3b21-b2b8-708566306026",
       "7ae803d9-7dfa-3a20-ae8d-24bcb454431a",
+      "d35712a4-4324-34e4-8894-61c83445e02f",
+      "6c7e5061-c1ee-3cd6-afd4-b22e4cf691d6",
       "220246d4-5237-3683-84e6-c0372404fec2",
       "f9a65d5a-3995-3953-9b94-8f1f47f57f27",
       "0a82d174-62f6-3a6f-95e6-4960c585da9b",
@@ -336,6 +342,7 @@
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
       "7031073b-b0ea-3b99-9e55-20e798349f20",
       "8df86ce9-712a-3ff7-98ca-0b1e9492423e",
+      "2c729285-ca13-3652-b709-0b5ae4cf5e62",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "a52618f2-4d9b-35d9-98ec-a90274b546f0",
       "43933f4c-dcaa-3339-bc8c-1f4587669a29",
@@ -553,6 +560,36 @@
         {
           "title": "“Close to a Trillion Dollars” of AI Debt Is Coming. Oracle and CoreWeave Will Pay Up to Get Theirs",
           "link": "https://www.tikr.com/blog/close-to-a-trillion-dollars-of-ai-debt-is-coming-oracle-and-coreweave-will-pay-up-to-get-theirs?ref=yahoofinance&tlnk=yf-261220-c83mr8p3&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf allgemeine Marktentwicklungen und Rangierungen, die für die aktuelle Strategie von NVDA noch nicht relevant sind. Der aktuelle Lagebild-Bericht weist jedoch auf wachsende Risiken im Chip-Markt hin, die die Strategie prüfen lassen sollten, falls neue Aktivitäten vor",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Unresolved questions orbit Kazakhstan’s Data Center Valley megaproject",
+          "link": ""
+        },
+        {
+          "title": "The \"Magnificent Seven\" Ranked: Which Stocks to Buy and Which to Avoid in 2027",
+          "link": "https://www.fool.com/investing/2026/12/20/magnificent-seven-ranked-stocks-buy-and-which-avoid-in-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile referiert nur allgemeine Vorschläge für Anleger bezüglich Inflation und Zinssatzsteigerung, was keinen direkten Einfluss auf die Aktie KO hat.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "3 US Defensive Stocks for Investors Worried About Inflation and Higher Rates",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/3-us-defensive-stocks-investors-200556794.html?.tsrc=rss"
         }
       ]
     }

@@ -15,13 +15,13 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Space Stocks im Allgemeinen und hat keinerlei direkte Bezug zur Aktie NVDA. Derzeitiger Makrolage bleibt neutral mit gemischten Trends.)
+- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf allgemeine Marktentwicklungen und Rangierungen, die für die aktuelle Strategie von NVDA noch nicht relevant sind. Der aktuelle Lagebild-Bericht weist jedoch auf wachsende Risiken im Chip-Markt hin, die die Strategie prüfen lassen sollten, falls neue Aktivitäten vor)
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
-- KO (aufwaerts): hold – Kurs 93.38
+- KO (aufwaerts): hold – Kurs 93.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile referiert nur allgemeine Vorschläge für Anleger bezüglich Inflation und Zinssatzsteigerung, was keinen direkten Einfluss auf die Aktie KO hat.)
 - SPY (volatil): hold – Kurs 727.39
 - SH (volatil): hold – Kurs 34.01
 - PSQ (volatil): hold – Kurs 26.79
