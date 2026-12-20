@@ -146,6 +146,10 @@
     {
       "time": "2026-12-20T20:41:16+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-20T21:11:14+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -206,14 +210,16 @@
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "79531553-c678-302f-b733-2e9a983b781b",
       "5054db77-22dc-33c5-968c-f278524d5f2d",
+      "dd6b83fb-4bea-3b0c-9498-20e4100d876f",
       "42c01f7d-6114-3c79-a182-2a6682758ae2",
       "1c0425d0-4bf8-304b-9f8b-7e256ec81352",
       "06becae8-23b0-3970-94b2-ff6ccee336e2",
       "8cbcd1d8-aa79-3b89-8686-4adaeb5f9fb7",
       "913b39fb-2602-3e03-8ae1-a100481469be",
       "b104fdf0-062d-34dd-bf22-0acdb333726a",
-      "763a07d3-c6ef-3dc1-97ce-b65287024e06",
+      "d47727f9-4685-36cb-8865-1fd7cfb474a4",
       "957b99c5-48a7-3b21-b2b8-708566306026",
+      "763a07d3-c6ef-3dc1-97ce-b65287024e06",
       "7ae803d9-7dfa-3a20-ae8d-24bcb454431a",
       "d35712a4-4324-34e4-8894-61c83445e02f",
       "6c7e5061-c1ee-3cd6-afd4-b22e4cf691d6",
@@ -590,6 +596,23 @@
         {
           "title": "3 US Defensive Stocks for Investors Worried About Inflation and Higher Rates",
           "link": "https://finance.yahoo.com/markets/stocks/articles/3-us-defensive-stocks-investors-200556794.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neuen Nachrichten beziehen sich auf andere Unternehmen (NuScale und verbraucherorientierte Unternehmen) und haben keinen direkten Einfluss auf NVDA. Die Makroindikatoren weisen gemischte Trends auf, was die laufende Strategie nicht beeinflusst.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "NuScale Stock Has Lost About 80% in 2026. Here's the Price I Expect at the End of 2027.",
+          "link": "https://www.fool.com/investing/2026/12/20/nuscale-stock-has-lost-about-80-in-2026-here-s-the-price-i-expect-at-the-end-of-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Warren Buffett Said Pricing Power Is What Matters Most. These 3 Consumer Stocks Have Plenty of It.",
+          "link": "https://www.fool.com/investing/2026/12/20/warren-buffett-said-pricing-power-is-what-matters-most-these-3-consumer-stocks-have-plenty-of-it/?.tsrc=rss"
         }
       ]
     }
