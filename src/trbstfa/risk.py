@@ -17,6 +17,7 @@ class RiskConfig:
     require_stop_loss: bool = True
     min_confidence: float = 0.6
     min_cash_reserve_pct: float = 0.0  # dieser Anteil des Depots bleibt immer als Liquidität
+    allow_short: bool = False  # Leerverkauf erst ab hoher Risikostufe
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,26 @@ class RiskManager:
         if proposal.confidence < c.min_confidence:
             return RiskDecision(False, f"Zuversicht {proposal.confidence:.2f} unter {c.min_confidence}")
 
+        held_now = account.open_positions.get(proposal.symbol, 0.0)
+        if proposal.side is Side.BUY and held_now < 0:  # Short eindecken: immer erlaubt
+            return RiskDecision(True, "Short eindecken",
+                                Order(proposal.symbol, Side.BUY, -held_now, None, None, None, proposal.reasoning))
+        if proposal.side is Side.SELL and held_now <= 0 and c.allow_short:
+            if held_now < 0:
+                return RiskDecision(False, "Short-Position besteht bereits")
+            if proposal.stop_loss is None or proposal.stop_loss <= proposal.entry_price:
+                return RiskDecision(False, "Leerverkauf ohne Stop-Loss über dem Einstiegskurs")
+            budget = min(account.equity * c.max_position_pct / 100,
+                         account.cash - account.equity * c.min_cash_reserve_pct / 100)
+            quantity = float(int(budget // proposal.entry_price))
+            if quantity <= 0:
+                return RiskDecision(False, "Budget reicht nicht für einen Leerverkauf")
+            cost = self.fees.round_trip_cost(quantity, proposal.entry_price)
+            if proposal.take_profit is None or (proposal.entry_price - proposal.take_profit) * quantity < c.min_reward_to_cost_ratio * cost:
+                return RiskDecision(False, "Erwarteter Gewinn deckt die Kosten des Leerverkaufs nicht")
+            return RiskDecision(True, "Leerverkauf freigegeben", Order(proposal.symbol, Side.SELL, quantity, None,
+                                                                        proposal.stop_loss, proposal.take_profit,
+                                                                        proposal.reasoning))
         if proposal.side is Side.SELL:
             held = account.open_positions.get(proposal.symbol, 0.0)
             if held <= 0:

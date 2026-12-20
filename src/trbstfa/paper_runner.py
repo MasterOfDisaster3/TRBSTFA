@@ -29,7 +29,7 @@ from .regime import classify
 from .risk import RiskConfig, RiskManager
 from .strategies import StrategySpec
 
-DEFAULT_WATCHLIST = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "KO", "SPY"]
+DEFAULT_WATCHLIST = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "KO", "SPY", "SH", "PSQ"]
 STOP_PCT = 0.08
 TARGET_PCT = 0.30
 TRAIL_PCT = 0.08  # Trailing-Stop: Stop-Loss folgt dem Höchstkurs seit Kauf mit 8 % Abstand
@@ -93,30 +93,37 @@ class RepertoireBrain(Brain):
         self.last_regime[snapshot.symbol] = regime
         spec = StrategySpec(entry["family"], tuple(entry["params"])) if entry else None
         self.last_strategy[snapshot.symbol] = spec.label() if spec else None
-        wants_in = bool(spec and spec.build()(closes)[-1] == 1)
-        held = self.holdings.get(snapshot.symbol, 0) > 0
+        signal = spec.build()(closes)[-1] if spec else 0
+        prof = getattr(self, "profile", None)
+        if signal == -1 and not (prof and prof.allow_short):
+            signal = 0  # Leerverkauf auf dieser Risikostufe nicht erlaubt
+        qty = self.holdings.get(snapshot.symbol, 0)
         price = snapshot.price
-        if held and not wants_in:
-            why = f"{regime}: {spec.label()} steigt aus" if spec else f"{regime}: keine Strategie für diese Marktlage"
+        label = spec.label() if spec else None
+        if qty > 0 and signal != 1:
+            why = f"{regime}: {label} steigt aus" if spec else f"{regime}: keine Strategie für diese Marktlage"
             return Proposal(snapshot.symbol, Side.SELL, 1.0, price, None, None, why)
-        if not held and wants_in and snapshot.symbol in getattr(self, "blocked", set()):
+        if qty < 0 and signal != -1:
+            why = f"{regime}: {label} deckt ein" if spec else f"{regime}: keine Strategie für diese Marktlage, Short eindecken"
+            return Proposal(snapshot.symbol, Side.BUY, 1.0, price, None, None, why)
+        if qty != 0 or signal == 0 or snapshot.symbol in getattr(self, "blocked", set()):
             return None
-        if not held and wants_in:
-            from .risk_profile import allowed_for_horizon
-            days_left = getattr(self, "days_left", None)
-            if days_left is not None and days_left <= 2:
-                return None  # Anlagehorizont endet: keine neuen Käufe mehr
-            if not allowed_for_horizon(spec.family, spec.params, days_left):
-                return None  # Strategie hält zu lange für den verbleibenden Anlagehorizont
-            prof = getattr(self, "profile", None)
-            stop, target = (prof.stop_pct, prof.target_pct) if prof else (STOP_PCT, TARGET_PCT)
-            if prof and prof.max_volatility is not None:
-                from .risk_profile import annual_volatility
-                if annual_volatility(closes) > prof.max_volatility:
-                    return None  # Titel schwankt zu stark für die gewählte Risikostufe
+        from .risk_profile import allowed_for_horizon
+        days_left = getattr(self, "days_left", None)
+        if days_left is not None and days_left <= 2:
+            return None  # Anlagehorizont endet: keine neuen Positionen mehr
+        if not allowed_for_horizon(spec.family, spec.params, days_left):
+            return None  # Strategie hält zu lange für den verbleibenden Anlagehorizont
+        stop, target = (prof.stop_pct, prof.target_pct) if prof else (STOP_PCT, TARGET_PCT)
+        if prof and prof.max_volatility is not None:
+            from .risk_profile import annual_volatility
+            if annual_volatility(closes) > prof.max_volatility:
+                return None  # Titel schwankt zu stark für die gewählte Risikostufe
+        if signal == 1:
             return Proposal(snapshot.symbol, Side.BUY, 0.8, price, price * (1 - stop),
-                            price * (1 + target), f"{regime}: {spec.label()}")
-        return None
+                            price * (1 + target), f"{regime}: {label}")
+        return Proposal(snapshot.symbol, Side.SELL, 0.8, price, price * (1 + stop),
+                        price * (1 - min(target, 0.5)), f"{regime}: {label} (Leerverkauf)")
 
     def _complete(self, system: str, user: str) -> str:  # pragma: no cover
         raise NotImplementedError
@@ -384,6 +391,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     from .risk_profile import profile
     prof = profile(risk_level)
     broker = _broker_from_state(_load(state_dir / "broker.json", {}), fees, starting_cash, prof.stop_pct)
+    broker.allow_short = prof.allow_short
     journal = Journal(state_dir / "journal.sqlite")
 
     try:
@@ -411,7 +419,8 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     brain.days_left = days_left
     engine = Engine(brain, RiskManager(RiskConfig(max_position_pct=prof.max_position_pct,
                                                   max_daily_loss_pct=prof.max_daily_loss_pct,
-                                                  min_cash_reserve_pct=prof.cash_reserve_pct), fees),
+                                                  min_cash_reserve_pct=prof.cash_reserve_pct,
+                                                  allow_short=prof.allow_short), fees),
                     broker, journal, Mode.SINGLE_STOCK)
     engine.day_start_equity = runner.get("last_equity", broker.equity())
 
@@ -477,30 +486,37 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
             runner["processed"][symbol] = last_day
             regime = brain.last_regime.get(symbol)
 
+        after = broker.open_positions().get(symbol, 0)
         for fill in journal.fills()[-3:]:
             if fill.symbol != symbol or fill.time != stamp:
                 continue
-            if fill.side is Side.BUY:
-                runner["open"][symbol] = {"regime": regime, "cost": fill.quantity * fill.price + fill.fees,
-                                          "strategy": brain.last_strategy.get(symbol)}
-            elif symbol in runner["open"]:
+            signed = fill.quantity if fill.side is Side.BUY else -fill.quantity
+            value = fill.quantity * fill.price
+            if symbol not in runner["open"] and after != 0:  # Position eröffnet (long oder short)
+                runner["open"][symbol] = {"regime": regime, "strategy": brain.last_strategy.get(symbol),
+                                          "direction": "long" if signed > 0 else "short",
+                                          "cost": value + fill.fees if signed > 0 else -(value - fill.fees)}
+            elif symbol in runner["open"] and after == 0:  # Position geschlossen
                 opened = runner["open"].pop(symbol)
-                pnl = fill.quantity * fill.price - fill.fees - opened["cost"]
+                pnl = (value - fill.fees - opened["cost"]) if signed < 0 else (-opened["cost"] - value - fill.fees)
                 stats = runner["regime_stats"].setdefault(symbol, {}).setdefault(opened["regime"], {"pnl": 0.0, "trades": 0})
                 stats["pnl"] += pnl
                 stats["trades"] += 1
                 stats["return_pct"] = stats["pnl"] / (starting_cash * 0.10) * 100
                 runner["closed"].append({"symbol": symbol, "day": last_day, "pnl": round(pnl, 2), **opened})
+                runner.setdefault("dip_buys", {}).pop(symbol, None)
                 note = _check_falsification(symbol, opened, runner, repertoire, news_brain, starting_cash,
                                             state_dir, fill.time)
                 if note:
                     log.append(f"- **{symbol}**: {note}")
-            if fill.side is Side.SELL:
                 runner.setdefault("sold_on", {})[symbol] = fill.time.date().isoformat()
+            elif symbol in runner["open"] and signed > 0 and runner["open"][symbol].get("direction") == "long":
+                runner["open"][symbol]["cost"] += value + fill.fees  # Nachkauf
 
-        if days_left is not None and days_left <= 0 and broker.open_positions().get(symbol, 0) > 0:
+        if days_left is not None and days_left <= 0 and broker.open_positions().get(symbol, 0) != 0:
             from .models import Order
-            fill = broker.place_order(Order(symbol, Side.SELL, broker.open_positions()[symbol], None, None, None,
+            q = broker.open_positions()[symbol]
+            fill = broker.place_order(Order(symbol, Side.SELL if q > 0 else Side.BUY, abs(q), None, None, None,
                                             "Anlagehorizont erreicht"))
             journal.record_fill(fill)
             result = StepResult(symbol, "executed", "Anlagehorizont erreicht, Position verkauft", fill)

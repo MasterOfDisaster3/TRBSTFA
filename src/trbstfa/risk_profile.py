@@ -30,7 +30,9 @@ class RiskProfile:
     target_pct: float         # Abstand Kursziel
     max_volatility: float | None  # höchste zulässige Jahresschwankung eines Titels (None = keine Grenze)
     max_daily_loss_pct: float
-    cash_reserve_pct: float   # bleibt auf jeder Stufe als Liquidität
+    cash_reserve_pct: float   # bleibt auf jeder Stufe als Liquidität (hoch auch für Nachkäufe bei Panik)
+    allow_short: bool         # Leerverkauf (Margin): vorerst aus, technisch vorbereitet
+    dip_buy: bool             # Nachkauf bei Panikverkäufen erst ab Stufe 6
 
 
 def profile(level: int = 5) -> RiskProfile:
@@ -44,7 +46,9 @@ def profile(level: int = 5) -> RiskProfile:
         target_pct=(10 + 4 * level) / 100,
         max_volatility=_VOL_CAP.get(level),
         max_daily_loss_pct=1.0 + 0.4 * level,
-        cash_reserve_pct=30.0 - 2.0 * level,
+        cash_reserve_pct=10.0 + 3.0 * abs(level - 5),
+        allow_short=False,  # Entscheidung 2026-12-20: nur Spot-Konten, Margin/Leerverkauf später
+        dip_buy=level >= 6,
     )
 
 
@@ -68,8 +72,16 @@ def allowed_for_horizon(family: str, params, days_left: int | None) -> bool:
     return days_left is None or days_left >= 60 or strategy_speed(family, params) == "kurzfristig"
 
 
+# Auf fallende Kurse setzen ohne Margin: inverse ETFs (steigen, wenn der Index fällt). Im Paper-Betrieb
+# US-ETFs wegen guter Kursdaten; für echten Handel aus der EU braucht es UCITS-Varianten (PRIIPs/KID).
+INVERSE_ETFS = ["SH", "PSQ"]
+
+
 def watchlist_for(base: list[str], level: int) -> list[str]:
-    return base + [s for s in HIGH_VOL_WATCHLIST if s not in base] if level >= 8 else base
+    out = [s for s in base if level >= 4 or s not in INVERSE_ETFS]
+    if level >= 8:
+        out += [s for s in HIGH_VOL_WATCHLIST if s not in out]
+    return out
 
 
 def annual_volatility(closes: list[float], days: int = 60) -> float:

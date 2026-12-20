@@ -1,4 +1,5 @@
-"""Strategie-Bausteine. Jede Strategie liefert je Kerze eine Zielposition: 1 = investiert, 0 = Cash.
+"""Strategie-Bausteine. Jede Strategie liefert je Kerze eine Zielposition:
+1 = investiert (long), 0 = Cash, -1 = Leerverkauf (short, setzt auf fallende Kurse).
 
 Alle Signale verwenden nur Daten bis einschließlich der aktuellen Kerze (kein Blick in die Zukunft).
 """
@@ -86,6 +87,32 @@ def trend_filtered_rsi(period: int, buy_below: float, sell_above: float, trend: 
     return signal
 
 
+def short_sma_cross(fast: int, slow: int) -> Signal:
+    """Short im Abwärtstrend: schneller Durchschnitt unter dem langsamen."""
+    def signal(closes: list[float]) -> list[int]:
+        f, s = _sma(closes, fast), _sma(closes, slow)
+        return [-1 if a is not None and b is not None and a < b else 0 for a, b in zip(f, s)]
+    return signal
+
+
+def short_rsi(period: int, short_above: float, cover_below: float, trend: int) -> Signal:
+    """Short auf Erholungen im Abwärtstrend: RSI überkauft und Kurs unter dem Trend-Durchschnitt."""
+    def signal(closes: list[float]) -> list[int]:
+        rsi, sma, pos, out = _rsi(closes, period), _sma(closes, trend), 0, []
+        for r, c, m in zip(rsi, closes, sma):
+            if r is not None and m is not None:
+                if pos == 0 and r > short_above and c < m:
+                    pos = -1
+                elif pos == -1 and (r < cover_below or c > m):
+                    pos = 0
+            out.append(pos)
+        return out
+    return signal
+
+
+SHORT_FAMILIES = {"short_sma_cross", "short_rsi"}
+
+
 @dataclass(frozen=True)
 class StrategySpec:
     family: str
@@ -103,6 +130,8 @@ FAMILIES: dict[str, Callable[..., Signal]] = {
     "rsi_reversion": rsi_reversion,
     "breakout": breakout,
     "trend_rsi": trend_filtered_rsi,
+    "short_sma_cross": short_sma_cross,
+    "short_rsi": short_rsi,
 }
 
 
@@ -111,4 +140,11 @@ def candidate_grid() -> list[StrategySpec]:
     specs += [StrategySpec("rsi_reversion", p) for p in product((2, 5, 14), (10, 20, 30), (50, 70))]
     specs += [StrategySpec("breakout", p) for p in product((20, 55, 100), (10, 20, 50)) if p[1] < p[0]]
     specs += [StrategySpec("trend_rsi", p) for p in product((2, 5), (10, 20, 30), (50, 70), (100, 200))]
+    return specs
+
+
+def short_grid() -> list[StrategySpec]:
+    """Leerverkaufs-Kandidaten. Vorerst nicht im Labor (Entscheidung: nur Spot-Konten, kein Margin)."""
+    specs = [StrategySpec("short_sma_cross", (f, s)) for f, s in product((5, 10, 20), (50, 100)) if f < s]
+    specs += [StrategySpec("short_rsi", p) for p in product((2, 5), (70, 80), (30, 50), (50, 200))]
     return specs

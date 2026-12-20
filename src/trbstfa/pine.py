@@ -34,6 +34,19 @@ def _signal(var: str, family: str, params: list) -> list[str]:
             f"{var}_p == 1 and close < ta.lowest(close, {exit_})[1] ? 0 : {var}_p",
             f"{var} = {var}_p == 1",
         ]
+    if family == "short_sma_cross":
+        f, s = params
+        return [f"{var} = ta.sma(close, {f}) < ta.sma(close, {s})"]
+    if family == "short_rsi":
+        n, hi, lo, trend = params
+        return [
+            f"var int {var}_p = 0",
+            f"{var}_r = ta.rsi(close, {n})",
+            f"{var}_m = ta.sma(close, {trend})",
+            f"{var}_p := {var}_p == 0 and {var}_r > {hi} and close < {var}_m ? 1 : "
+            f"{var}_p == 1 and ({var}_r < {lo} or close > {var}_m) ? 0 : {var}_p",
+            f"{var} = {var}_p == 1",
+        ]
     raise ValueError(family)
 
 
@@ -55,7 +68,7 @@ def to_pine(symbol: str, entries: dict) -> str:
         'close < sma200 and not rising ? "abwaerts" : "seitwaerts"',
         "",
     ]
-    conds = []
+    conds, shorts = [], []
     for i, regime in enumerate(REGIMES):
         entry = entries.get(regime)
         if not entry:
@@ -63,7 +76,7 @@ def to_pine(symbol: str, entries: dict) -> str:
         var = f"s{i}"
         lines.append(f"// {regime}: {entry['family']}{tuple(entry['params'])}")
         lines += _signal(var, entry["family"], entry["params"])
-        conds.append(f'(regime == "{regime}" and {var})')
+        (shorts if entry["family"].startswith("short_") else conds).append(f'(regime == "{regime}" and {var})')
     lines += [
         "",
         f"want = {' or '.join(conds) if conds else 'false'}",
@@ -71,6 +84,11 @@ def to_pine(symbol: str, entries: dict) -> str:
         '    strategy.entry("Long", strategy.long)',
         'if not want and strategy.position_size > 0',
         '    strategy.close("Long")',
+        f"want_short = {' or '.join(shorts) if shorts else 'false'}",
+        'if want_short and strategy.position_size == 0',
+        '    strategy.entry("Short", strategy.short)',
+        'if not want_short and strategy.position_size < 0',
+        '    strategy.close("Short")',
         'bgcolor(regime == "aufwaerts" ? color.new(color.green, 92) : regime == "abwaerts" ? '
         'color.new(color.red, 92) : regime == "volatil" ? color.new(color.orange, 92) : na)',
     ]

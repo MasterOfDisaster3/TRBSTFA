@@ -217,6 +217,29 @@ class RiskAndNotifyTests(unittest.TestCase):
         self.assertGreater(score(calm), score(wild))
 
 
+class ShortInfrastructureTests(unittest.TestCase):
+    def test_paper_short_and_cover(self):
+        from trbstfa.broker import PaperBroker
+        from trbstfa.models import Order, Side
+        b = PaperBroker(cash=10_000, fees=FeeModel(slippage_bps=0))
+        b.update_price("AAA", 100.0)
+        with self.assertRaises(ValueError):
+            b.place_order(Order("AAA", Side.SELL, 10, None, 108.0, 70.0, "x"))  # Spot: kein Leerverkauf
+        b.allow_short = True
+        b.place_order(Order("AAA", Side.SELL, 10, None, 108.0, 70.0, "x"))
+        self.assertEqual(b.positions["AAA"].quantity, -10)
+        fills = b.update_price("AAA", 109.0, high=110.0, low=101.0, open_=101.0)
+        self.assertEqual(fills[0].side, Side.BUY)
+        self.assertAlmostEqual(fills[0].price, 108.0)
+        self.assertNotIn("AAA", b.positions)
+
+    def test_backtest_short_profits_in_decline(self):
+        from trbstfa.backtest import run
+        closes = [100.0 - i for i in range(30)]
+        r = run(closes, [-1] * 30, 0, 30, FeeModel())
+        self.assertGreater(r.net_return_pct, 0)
+
+
 class TimeframeStudyTests(unittest.TestCase):
     def test_study_sections(self):
         from trbstfa.tfstudy import run_tf_study

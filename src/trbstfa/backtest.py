@@ -50,26 +50,40 @@ def run(closes: list[float], positions: list[int], start: int, end: int,
     for t in range(start, end):
         price = closes[t]
         target = positions[t - 1] if t - 1 >= 0 else 0
-        if target == 1 and shares == 0:
+        side = (shares > 0) - (shares < 0)
+        if side != 0 and target != side:  # bestehende Position schließen (Verkauf bzw. Eindeckung)
+            qty = abs(shares)
+            cost = fees.commission(qty, price)
+            if side > 0:
+                proceeds = qty * price * (1 - impact) - cost
+                cash += proceeds
+                won = proceeds > entry_value
+            else:
+                outlay = qty * price * (1 + impact) + cost
+                cash -= outlay
+                won = outlay < entry_value
+            fees_paid += cost + qty * price * impact
+            closed, wins = closed + 1, wins + won
+            streak = 0 if won else streak + 1
+            worst_streak = max(worst_streak, streak)
+            shares, trades, side = 0.0, trades + 1, 0
+        if side == 0 and target in (1, -1):
             budget = cash - fees.commission(max(cash / price, 1e-9), price)
             raw_qty = budget / (price * (1 + impact))
             qty = math.floor(raw_qty * 10_000) / 10_000 if fractional else math.floor(raw_qty)
             if qty > 0:
                 cost = fees.commission(qty, price)
-                cash -= qty * price * (1 + impact) + cost
-                entry_value = qty * price * (1 + impact) + cost
-                shares, trades, fees_paid = qty, trades + 1, fees_paid + cost + qty * price * impact
-        elif target == 0 and shares > 0:
-            cost = fees.commission(shares, price)
-            cash += shares * price * (1 - impact) - cost
-            fees_paid += cost + shares * price * impact
-            won = shares * price * (1 - impact) - cost > entry_value
-            closed, wins = closed + 1, wins + won
-            streak = 0 if won else streak + 1
-            worst_streak = max(worst_streak, streak)
-            shares, trades = 0.0, trades + 1
+                if target == 1:
+                    cash -= qty * price * (1 + impact) + cost
+                    entry_value = qty * price * (1 + impact) + cost
+                    shares = qty
+                else:  # Leerverkauf: Erlös gutgeschrieben, Rückkauf später
+                    cash += qty * price * (1 - impact) - cost
+                    entry_value = qty * price * (1 - impact) - cost
+                    shares = -qty
+                trades, fees_paid = trades + 1, fees_paid + cost + qty * price * impact
         equity = cash + shares * price
-        invested_days += shares > 0
+        invested_days += shares != 0
         daily.append(equity / prev_equity - 1)
         prev_equity = equity
         equity_peak = max(equity_peak, equity)
