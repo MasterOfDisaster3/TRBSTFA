@@ -19,13 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      # Das Repository nutzt SHA-256-Objekte; actions/checkout unterstützt das nicht,
+      # daher ein direkter git clone.
+      - name: Code holen
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          echo "REPO=$GITHUB_WORKSPACE/repo" >> "$GITHUB_ENV"
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Zustand vom Branch paper-state laden
+        working-directory: repo
         run: |
           if git ls-remote --exit-code --heads origin paper-state >/dev/null; then
             git fetch --depth 1 origin paper-state
@@ -37,9 +45,11 @@ jobs:
           fi
 
       - name: Installieren
+        working-directory: repo
         run: pip install -e .
 
       - name: Strategie-Labor (bei manuellem Start)
+        working-directory: repo
         if: ${{ github.event_name == 'workflow_dispatch' }}
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
@@ -47,6 +57,7 @@ jobs:
           trbstfa lab --state state | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Strategie-Labor (Wochenrhythmus)
+        working-directory: repo
         if: ${{ github.event_name == 'schedule' }}
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
@@ -56,11 +67,13 @@ jobs:
           fi
 
       - name: Paper-Trading-Tag
+        working-directory: repo
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
         run: trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Zustand speichern
+        working-directory: repo
         run: |
           cd state
           git config user.name "trbstfa-bot"
