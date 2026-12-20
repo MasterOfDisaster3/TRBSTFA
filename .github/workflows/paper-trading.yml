@@ -4,7 +4,8 @@ name: Paper-Trading
 
 on:
   schedule:
-    - cron: "30 22 * * 1-5"   # Mo-Fr 22:30 UTC, nach US-Börsenschluss
+    - cron: "30 22 * * 1-5"         # Tageslauf: Mo-Fr 22:30 UTC, nach US-Börsenschluss
+    - cron: "*/15 7-21 * * 1-5"     # Kursabfrage alle 15 Min.: Xetra (ab 08:00 MEZ) bis US-Schluss (22:00 MEZ)
   workflow_dispatch:   # manueller Start: Labor + Paper-Tag, optional Studie
     inputs:
       studie:
@@ -63,7 +64,7 @@ jobs:
 
       - name: Strategie-Labor (Wochenrhythmus)
         working-directory: repo
-        if: ${{ github.event_name == 'schedule' }}
+        if: ${{ github.event.schedule == '30 22 * * 1-5' }}
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
         run: |
@@ -80,7 +81,12 @@ jobs:
         working-directory: repo
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
-        run: trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          if [ "${{ github.event.schedule }}" = "*/15 7-21 * * 1-5" ]; then
+            trbstfa paper-step --state state --intraday | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Dashboard erzeugen
         working-directory: repo
@@ -93,5 +99,5 @@ jobs:
           git config user.name "trbstfa-bot"
           git config user.email "trbstfa-bot@users.noreply.github.com"
           git add -A
-          git commit -m "Paper-Trading $(date -u +%Y-%m-%d)" || exit 0
+          git commit -m "Paper-Trading $(date -u +%Y-%m-%d\ %H:%M)" || exit 0
           git push origin HEAD:paper-state

@@ -32,6 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     paper = sub.add_parser("paper-step", help="Einen Paper-Trading-Tag verarbeiten")
     paper.add_argument("--state", default="state")
     paper.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
+    paper.add_argument("--intraday", action="store_true", help="nur Kurse und offene Orders prüfen")
 
     study = sub.add_parser("study", help="Backtest-Studie über viele Aktien und alle Strategien")
     study.add_argument("--out", default="state/study_report.md")
@@ -64,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         print(run_lab(Path(args.state), args.symbols.split(",")))
         return 0
     if args.command == "paper-step":
-        print(run_paper_step(Path(args.state), args.symbols.split(",")))
+        print(run_paper_step(Path(args.state), args.symbols.split(","), intraday=args.intraday))
         return 0
     if args.command == "check-config":
         cfg = load_config(args.path)

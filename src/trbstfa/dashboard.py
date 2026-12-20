@@ -67,11 +67,13 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
     spy_curve = []
     if "SPY" in symbols and runner.get("benchmark_start"):
         base = runner["benchmark_start"]
-        spy_curve = [{"time": b["time"], "value": round(start * b["close"] / base, 2)}
+        spy_curve = [{"time": int(datetime.fromisoformat(b["time"] + "T21:00:00+00:00").timestamp()),
+                      "value": round(start * b["close"] / base, 2)}
                      for b in symbols["SPY"]["bars"] if b["time"] >= runner.get("start_date", "")]
     equity = {}
     for point in runner.get("equity_curve", []):
-        equity[point["time"][:10]] = point["equity"]  # letzter Wert je Tag
+        ts = int(datetime.fromisoformat(point["time"]).timestamp())
+        equity[ts] = point["equity"]
 
     return {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -115,9 +117,9 @@ footer{color:var(--mute);font-size:12px;margin:20px 0}a{color:#1565c0}
 <div class="sub" id="meta"></div>
 <div class="kpis" id="kpis"></div>
 
-<section class="card"><h2>Trades</h2><div class="sub" id="tradecount"></div><div class="scroll"><table id="trades"></table></div></section>
+<section class="card"><h2>Transaktionen (Trades)</h2><div class="sub" id="tradecount"></div><div class="scroll"><table id="trades"></table></div></section>
 
-<section class="card"><h2>Wertentwicklung</h2><div class="sub">Gesamtwert des Depots gegen S&amp;P 500 (SPY) mit gleichem Startkapital</div><div id="equity" class="chart small"></div></section>
+<section class="card"><h2>Wertentwicklung</h2><div class="sub">Depotwert gesamt gegen S&amp;P 500 (SPY) mit gleichem Startkapital</div><div id="equity" class="chart small"></div></section>
 
 <section class="card"><h2>Kurs, Trades und Marktlage</h2>
 <select id="sym"></select> <span class="sub" id="regnow"></span>
@@ -125,9 +127,9 @@ footer{color:var(--mute);font-size:12px;margin:20px 0}a{color:#1565c0}
 <div id="price" class="chart"></div>
 <div class="scroll"><table id="rep"></table></div></section>
 
-<section class="card"><h2>Bestand (gekaufte Aktien)</h2><div class="sub">Bereits gekauft und ausgeführt</div><div class="scroll"><table id="positions"></table></div></section>
-<section class="card"><h2>Offene Orders</h2><div class="sub">Noch nicht ausgeführt: Verkaufsaufträge, die beim Broker auf ihren Kurs warten</div><div class="scroll"><table id="orders"></table></div></section>
-<section class="card"><h2>Ergebnisse verkaufter Bestände</h2><div class="sub">Aktie gekauft und wieder verkauft, Gewinn oder Verlust nach Gebühren</div><div class="scroll"><table id="closed"></table></div></section>
+<section class="card"><h2>Portfolio</h2><div class="sub">Gehaltene Wertpapiere aus ausgeführten Kauforders</div><div class="scroll"><table id="positions"></table></div></section>
+<section class="card"><h2>Offene Orders</h2><div class="sub">Erteilte, noch nicht ausgeführte Orders, die auf ihren Auslösekurs warten</div><div class="scroll"><table id="orders"></table></div></section>
+<section class="card"><h2>Realisierte Gewinne und Verluste</h2><div class="sub">Geschlossene Positionen: gekauft und wieder verkauft, Ergebnis nach Gebühren</div><div class="scroll"><table id="closed"></table></div></section>
 <section class="card"><h2>Labor: letzte Änderungen am Repertoire</h2><div class="scroll"><table id="history"></table></div></section>
 <footer>Spielgeld, keine echten Orders, keine Anlageberatung. Lizenz PolyForm Noncommercial 1.0.0 – Fabian (MasterOfDisaster3) und Stanislaus (Teydra).
 Charts: <a href="https://www.tradingview.com/lightweight-charts/" rel="noopener">TradingView Lightweight Charts™</a> (Apache-2.0).</footer>
@@ -144,10 +146,10 @@ const REG = {aufwaerts:['Aufwärts','#2e7d32'], abwaerts:['Abwärts','#c62828'],
 
 document.getElementById('meta').textContent = 'Depot eröffnet am ' + (D.start_date || '–') + ' · Stand ' + D.generated;
 const s = D.summary, fx = s.fx;
-const kpis = [['Startkapital', s.start], ['Wert des Bestands', s.positions], ['Cash-Reserve', s.cash], ['Gesamtwert', s.total]];
+const kpis = [['Startkapital', s.start], ['Marktwert Portfolio', s.positions], ['Liquidität (Cash)', s.cash], ['Depotwert gesamt', s.total]];
 const k = document.getElementById('kpis');
 for (const [label, v] of kpis) { const d = el('div', undefined, 'kpi'); d.append(el('div', label, 'l'), el('div', fmt(v) + ' $', 'v'), el('div', '≈ ' + fmt(v*fx) + ' €', 'e')); k.append(d); }
-const r = el('div', undefined, 'kpi'); r.append(el('div', s.return_pct >= 0 ? 'Rendite seit Start' : 'Verlust seit Start', 'l'),
+const r = el('div', undefined, 'kpi'); r.append(el('div', s.return_pct >= 0 ? 'Performance seit Start' : 'Performance seit Start', 'l'),
   el('div', (s.return_pct >= 0 ? '+' : '') + fmt(s.return_pct) + ' %', 'v ' + (s.return_pct >= 0 ? 'pos' : 'neg')),
   el('div', (s.total - s.start >= 0 ? '+' : '') + fmt(s.total - s.start) + ' $', 'e')); k.append(r);
 
@@ -191,20 +193,20 @@ function table(id, cols, rows, empty) {
   if (!rows.length) { const tr = el('tr'); const td = el('td', empty); td.colSpan = cols.length; tr.append(td); t.append(tr); }
   for (const row of rows) { const tr = el('tr'); for (const [v, cls] of row) tr.append(el('td', v, cls)); t.append(tr); }
 }
-table('positions', ['Aktie','Stück','Einstand $','Kurs $','Marktwert $','G/V %'],
-  D.positions.map(p => [[p.symbol],[fmt(p.qty,0)],[fmt(p.avg)],[fmt(p.price)],[fmt(p.value)],[(p.pnl_pct>=0?'+':'')+fmt(p.pnl_pct), p.pnl_pct>=0?'pos':'neg']]), 'Kein Bestand');
+table('positions', ['Wertpapier','Stück','Einstandskurs $','Aktueller Kurs $','Marktwert $','Unrealisierter G/V %'],
+  D.positions.map(p => [[p.symbol],[fmt(p.qty,0)],[fmt(p.avg)],[fmt(p.price)],[fmt(p.value)],[(p.pnl_pct>=0?'+':'')+fmt(p.pnl_pct), p.pnl_pct>=0?'pos':'neg']]), 'Portfolio leer');
 const orders = [];
 for (const p of D.positions) {
-  if (p.stop) orders.push([[p.symbol],['Stop-Loss-Verkauf'],[fmt(p.qty,0)],['bei ' + fmt(p.stop) + ' $ oder tiefer'],[fmt((p.stop/p.price-1)*100) + ' %']]);
-  if (p.target) orders.push([[p.symbol],['Ziel-Verkauf'],[fmt(p.qty,0)],['bei ' + fmt(p.target) + ' $ oder höher'],['+' + fmt((p.target/p.price-1)*100) + ' %']]);
+  if (p.stop) orders.push([[p.symbol],['Stop-Loss-Order (Verkauf)'],[fmt(p.qty,0)],['bei ' + fmt(p.stop) + ' $ oder tiefer'],[fmt((p.stop/p.price-1)*100) + ' %']]);
+  if (p.target) orders.push([[p.symbol],['Take-Profit-Order (Limit-Verkauf)'],[fmt(p.qty,0)],['bei ' + fmt(p.target) + ' $ oder höher'],['+' + fmt((p.target/p.price-1)*100) + ' %']]);
 }
-table('orders', ['Aktie','Auftrag','Stück','Auslöser','Abstand zum Kurs'], orders, 'Keine offenen Orders');
+table('orders', ['Wertpapier','Ordertyp','Stück','Auslösekurs','Abstand zum aktuellen Kurs'], orders, 'Keine offenen Orders');
 const nb = D.trades.filter(t => t.side === 'Kauf').length, ns = D.trades.length - nb;
-document.getElementById('tradecount').textContent = 'Jeder Kauf und jeder Verkauf ist ein Trade. Bisher ' + D.trades.length + ' Trades: ' + nb + ' Käufe, ' + ns + ' Verkäufe.';
-table('trades', ['Tag','Aktie','Art','Stück','Kurs $','Betrag $','Gebühr $','Grund'],
-  D.trades.map(t => [[t.day],[t.symbol],[t.side, t.side === 'Kauf' ? 'pos' : 'neg'],[fmt(t.qty,0)],[fmt(t.price)],[fmt(t.amount)],[fmt(t.fees)],[t.reason || '–']]), 'Noch keine Trades');
-table('closed', ['Verkauft am','Aktie','Marktlage','Strategie','Ergebnis $'],
-  D.closed.slice().reverse().map(c => [[c.day],[c.symbol],[c.regime||'–'],[c.strategy||'–'],[(c.pnl>=0?'+':'')+fmt(c.pnl), c.pnl>=0?'pos':'neg']]), 'Noch keine Position wieder verkauft');
+document.getElementById('tradecount').textContent = 'Jede ausgeführte Order, Kauf oder Verkauf, ist eine Transaktion. Bisher ' + D.trades.length + ': ' + nb + ' Käufe, ' + ns + ' Verkäufe.';
+table('trades', ['Datum','Wertpapier','Art','Stück','Ausführungskurs $','Kurswert $','Gebühr $','Grund'],
+  D.trades.map(t => [[t.day],[t.symbol],[t.side, t.side === 'Kauf' ? 'pos' : 'neg'],[fmt(t.qty,0)],[fmt(t.price)],[fmt(t.amount)],[fmt(t.fees)],[t.reason || '–']]), 'Noch keine Transaktionen');
+table('closed', ['Verkauft am','Wertpapier','Marktlage','Strategie','Realisierter G/V $'],
+  D.closed.slice().reverse().map(c => [[c.day],[c.symbol],[c.regime||'–'],[c.strategy||'–'],[(c.pnl>=0?'+':'')+fmt(c.pnl), c.pnl>=0?'pos':'neg']]), 'Noch keine realisierten Gewinne oder Verluste');
 table('history', ['Zeit','Aktie','Marktlage','Aktion','Strategie','Hinweis'],
   D.history.slice().reverse().map(h => [[h.time.slice(0,16).replace('T',' ')],[h.symbol],[h.regime],[h.action],[h.strategy||'–'],[h.note]]), 'Noch keine Laborläufe');
 })();

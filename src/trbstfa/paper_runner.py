@@ -19,7 +19,7 @@ from .brain.base import Brain
 from .broker import PaperBroker
 from .broker.paper import _Position
 from .data import fetch_bars
-from .engine import Engine
+from .engine import Engine, StepResult
 from .fees import FeeModel
 from .journal import Journal
 from .lab import pooled_ranking, research_symbol, update_repertoire
@@ -49,10 +49,10 @@ def _summary(broker: PaperBroker, runner: dict, benchmark_pct: float | None) -> 
         "| Kennzahl | USD | EUR |",
         "| --- | --- | --- |",
         f"| Startkapital | {start:,.2f} | {start * fx:,.2f} |",
-        f"| Wert des Bestands | {positions:,.2f} | {positions * fx:,.2f} |",
-        f"| Cash-Reserve | {broker.cash:,.2f} | {broker.cash * fx:,.2f} |",
-        f"| **Gesamtwert** | **{total:,.2f}** | **{total * fx:,.2f}** |",
-        f"| **{'Rendite' if ret >= 0 else 'Verlust'} seit Start** | **{total - start:+,.2f} ({ret:+.2f} %)** | |",
+        f"| Marktwert Portfolio | {positions:,.2f} | {positions * fx:,.2f} |",
+        f"| Liquidität (Cash) | {broker.cash:,.2f} | {broker.cash * fx:,.2f} |",
+        f"| **Depotwert gesamt** | **{total:,.2f}** | **{total * fx:,.2f}** |",
+        f"| **Performance seit Start** | **{total - start:+,.2f} ({ret:+.2f} %)** | |",
     ]
     if benchmark_pct is not None:
         rows.append(f"| Vergleich S&P 500 (SPY) seit Start | {benchmark_pct:+.2f} % | |")
@@ -150,7 +150,10 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
 
 
 def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
-                   starting_cash: float = 10_000.0, fx_symbol: str = "EURUSD=X") -> str:
+                   starting_cash: float = 10_000.0, fx_symbol: str = "EURUSD=X", intraday: bool = False) -> str:
+    """Tageslauf (nach Börsenschluss): Strategien entscheiden über Käufe und Verkäufe.
+    Intraday-Lauf (alle 15 Minuten während der Handelszeit): nur Kurse aktualisieren und
+    offene Orders (Stop-Loss, Take-Profit) prüfen; keine neuen Strategie-Entscheidungen."""
     fees = fees or FeeModel()
     state_dir.mkdir(parents=True, exist_ok=True)
     repertoire = _load(state_dir / "repertoire.json", {})
@@ -168,7 +171,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     engine = Engine(brain, RiskManager(RiskConfig(max_position_pct=10.0), fees), broker, journal, Mode.SINGLE_STOCK)
     engine.day_start_equity = runner.get("last_equity", broker.equity())
 
-    log = [f"# Paper-Trading {datetime.now(timezone.utc):%Y-%m-%d} (Spielgeld, keine echten Orders)", ""]
+    log = [f"# Paper-Trading {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC (Spielgeld, keine echten Orders)", ""]
     for symbol in watchlist:
         try:
             bars: list[Bar] = fetch(symbol)
@@ -176,17 +179,27 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
             log.append(f"- {symbol}: keine Kursdaten ({exc})")
             continue
         last_day = bars[-1].time.date().isoformat()
-        if runner["processed"].get(symbol) == last_day:
-            continue  # diesen Handelstag schon verarbeitet
-        brain.holdings = broker.open_positions()
-        snapshot = MarketSnapshot(symbol, "USD", bars[-1].close, {"1d": bars}, time=bars[-1].time)
         held_before = broker.open_positions().get(symbol, 0)
-        result = engine.step(snapshot)
-        runner["processed"][symbol] = last_day
-        regime = brain.last_regime.get(symbol)
+        if intraday:
+            stamp = datetime.now(timezone.utc).replace(microsecond=0)
+            fills = broker.update_price(symbol, bars[-1].close, stamp)
+            for fill in fills:
+                journal.record_fill(fill)
+            regime = classify([b.close for b in bars])[-1]
+            result = StepResult(symbol, "executed" if fills else "hold",
+                                fills[0].order_reason + "-Order ausgeführt" if fills else f"Kurs {bars[-1].close:,.2f}")
+        else:
+            if runner["processed"].get(symbol) == last_day:
+                continue  # diesen Handelstag schon verarbeitet
+            stamp = bars[-1].time
+            brain.holdings = broker.open_positions()
+            snapshot = MarketSnapshot(symbol, "USD", bars[-1].close, {"1d": bars}, time=stamp)
+            result = engine.step(snapshot)
+            runner["processed"][symbol] = last_day
+            regime = brain.last_regime.get(symbol)
 
         for fill in journal.fills()[-3:]:
-            if fill.symbol != symbol or fill.time != bars[-1].time:
+            if fill.symbol != symbol or fill.time != stamp:
                 continue
             if fill.side is Side.BUY:
                 runner["open"][symbol] = {"regime": regime, "cost": fill.quantity * fill.price + fill.fees,
@@ -219,8 +232,8 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     except Exception:
         pass
     log = _summary(broker, runner, benchmark) + log[1:] + [
-        "", "## Bestand (gekaufte Aktien, ausgeführt)", "",
-        "| Aktie | Stück | Einstand USD | Kurs USD | Marktwert USD | Gewinn/Verlust % |",
+        "", "## Portfolio (gehaltene Wertpapiere)", "",
+        "| Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
     for sym, pos in sorted(broker.positions.items()):
@@ -229,27 +242,27 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
                    f"{(price / pos.avg_price - 1) * 100:+.2f} |")
     if not broker.positions:
         log.append("| – | – | – | – | – | – |")
-    log += ["", "## Offene Orders (noch nicht ausgeführt)", "",
-            "| Aktie | Auftrag | Stück | Auslöser |", "| --- | --- | --- | --- |"]
+    log += ["", "## Offene Orders (erteilt, noch nicht ausgeführt)", "",
+            "| Wertpapier | Ordertyp | Stück | Auslösekurs |", "| --- | --- | --- | --- |"]
     for sym, pos in sorted(broker.positions.items()):
         if pos.stop_loss:
-            log.append(f"| {sym} | Stop-Loss-Verkauf | {pos.quantity:g} | bei {pos.stop_loss:,.2f} USD oder tiefer |")
+            log.append(f"| {sym} | Stop-Loss-Order (Verkauf) | {pos.quantity:g} | bei {pos.stop_loss:,.2f} USD oder tiefer |")
         if pos.take_profit:
-            log.append(f"| {sym} | Ziel-Verkauf | {pos.quantity:g} | bei {pos.take_profit:,.2f} USD oder höher |")
+            log.append(f"| {sym} | Take-Profit-Order (Limit-Verkauf) | {pos.quantity:g} | bei {pos.take_profit:,.2f} USD oder höher |")
     if not broker.positions:
         log.append("| – | – | – | – |")
     all_fills = journal.fills()
     buys = sum(f.side is Side.BUY for f in all_fills)
-    log += ["", "## Trades (jeder Kauf und jeder Verkauf)", "",
-            f"Bisher {len(all_fills)} Trades: {buys} Käufe, {len(all_fills) - buys} Verkäufe.", "",
-            "| Tag | Aktie | Art | Stück | Kurs USD | Betrag USD | Gebühr USD | Grund |",
+    log += ["", "## Transaktionen (Trades: ausgeführte Käufe und Verkäufe)", "",
+            f"Bisher {len(all_fills)} Transaktionen: {buys} Käufe, {len(all_fills) - buys} Verkäufe.", "",
+            "| Datum | Wertpapier | Art | Stück | Ausführungskurs USD | Kurswert USD | Gebühr USD | Grund |",
             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for f in reversed(all_fills[-30:]):
         log.append(f"| {f.time.date()} | {f.symbol} | {'Kauf' if f.side is Side.BUY else 'Verkauf'} | {f.quantity:g} | "
                    f"{f.price:,.2f} | {f.quantity * f.price:,.2f} | {f.fees:,.2f} | {f.order_reason or '–'} |")
     if not all_fills:
         log.append("| – | – | – | – | – | – | – | – |")
-    log += ["", f"Verkaufte Bestände mit Ergebnis (gekauft und wieder verkauft): {len(runner['closed'])}"]
+    log += ["", f"Geschlossene Positionen mit realisiertem G/V: {len(runner['closed'])}"]
     _save(state_dir / "broker.json", _broker_to_state(broker))
     _save(state_dir / "runner.json", runner)
     text = "\n".join(log) + "\n"
