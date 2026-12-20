@@ -78,5 +78,28 @@
     "missing_info": [],
     "missed": [],
     "time": "2026-12-20T18:31:22+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [
+        {
+          "symbol": "AAPL",
+          "move_pct": 2.75,
+          "sigma_x": 2.2,
+          "held": true,
+          "missed": false
+        }
+      ],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Regel",
+    "lessons": [],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-20T18:33:58+00:00"
   }
 ]

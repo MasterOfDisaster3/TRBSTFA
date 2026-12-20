@@ -1,4 +1,4 @@
-# Laborbericht 2026-12-20 18:31 UTC
+# Laborbericht 2026-12-20 18:33 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
@@ -23,7 +23,7 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | GOOGL | aufwaerts | behalten | rsi_reversion(14, 30, 62) | 15.2 | 29.5 | 1.71 / 0.90 | 1/1 im Plus (–, –, +7.3, –) | Weiterhin bester Kandidat |
 | GOOGL | abwaerts | behalten | rsi_reversion(2, 10, 50) | 4.8 | -4.3 | 0.77 / -0.46 | 2/2 im Plus (+8.3, –, –, +14.0) | Kein besserer Kandidat gefunden |
 | GOOGL | seitwaerts | behalten | sma_cross(12, 200) | 5.3 | -7.8 | 0.77 / -0.45 | 4/4 im Plus (+21.1, +2.8, +1.2, +8.2) | Kein besserer Kandidat gefunden |
-| GOOGL | volatil | neu | rsi_reversion(14, 30, 70) | 5.2 | -2.9 | 0.42 / -0.13 | 1/1 im Plus (–, –, –, +7.3) | Neu ins Repertoire aufgenommen |
+| GOOGL | volatil | behalten | rsi_reversion(14, 30, 70) | 5.2 | -2.9 | 0.42 / -0.13 | 1/1 im Plus (–, –, –, +7.3) | Weiterhin bester Kandidat |
 | META | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | META | abwaerts | behalten | rsi_reversion(2, 20, 40) | 21.9 | 24.4 | 1.12 / 0.77 | 1/1 im Plus (+21.4, –, –, –) | Weiterhin bester Kandidat |
 | META | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
@@ -47,11 +47,11 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | SH | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SH | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SH | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| SH | volatil | neu | trend_rsi(2, 20, 50, 100) | 4.4 | -0.1 | 1.53 / 0.03 | 1/1 im Plus (–, –, –, +0.2) | Neu ins Repertoire aufgenommen |
+| SH | volatil | behalten | trend_rsi(2, 20, 50, 100) | 4.4 | -0.1 | 1.53 / 0.03 | 1/1 im Plus (–, –, –, +0.2) | Weiterhin bester Kandidat |
 | PSQ | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | PSQ | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | PSQ | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| PSQ | volatil | neu | trend_rsi(2, 20, 50, 100) | 7.6 | -3.9 | 1.54 / -0.16 | 0/2 im Plus (–, –, -0.3, -3.5) | Neu ins Repertoire aufgenommen |
+| PSQ | volatil | behalten | trend_rsi(2, 20, 50, 100) | 7.6 | -3.9 | 1.54 / -0.16 | 0/2 im Plus (–, –, -0.3, -3.5) | Weiterhin bester Kandidat |
 
 ## Nachbetrachtung (Regel)
 
