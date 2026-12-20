@@ -90,6 +90,7 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
 _PAGE = """<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRBSTFA Dashboard</title>
+<meta name="claude:search" content="Dashboard eines Aktien-Trading-Bots im Paper-Trading mit Spielgeld. Zeigt Startkapital, Cash, Gesamtwert und Rendite, die Wertentwicklung gegen den S&amp;P 500 sowie Kerzencharts je Aktie mit Kauf- und Verkaufspfeilen und farbiger Marktlage. Darunter Strategie-Repertoire, offene und abgeschlossene Trades und die Laborhistorie.">
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e4df;--pos:#2e7d32;--neg:#c62828}
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
