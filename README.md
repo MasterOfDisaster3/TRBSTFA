@@ -63,8 +63,8 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
 - **Entwickeln und prüfen:** Rund 90 Kandidaten aus vier Familien (Trendfolge,
   RSI-Rücksetzer, Ausbruch, RSI mit Trendfilter) werden auf 70 % der Historie
   optimiert und auf den letzten 30 % geprüft. Übernommen wird nur, was dort netto
-  im Plus ist und ein mindestens so gutes Rendite-Risiko-Verhältnis wie
-  Kaufen-und-Halten hat.
+  im Plus ist und ein spürbar besseres Rendite-Risiko-Verhältnis als
+  Kaufen-und-Halten hat (Gleichstand reicht nicht).
 - **Verbessern:** Vom Gewinner werden Varianten getestet. Eine Variante ersetzt
   ihn nur, wenn sie im Training und im Test besser ist.
 - **Verwerfen:** Jede Strategie wird bei jedem Laborlauf neu geprüft und fliegt

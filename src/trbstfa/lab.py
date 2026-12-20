@@ -4,8 +4,8 @@ Ablauf je Aktie und Marktlage (aufwaerts, abwaerts, seitwaerts, volatil):
 1. Entwickeln: alle Kandidaten aus dem Baukasten werden auf dem Trainingszeitraum getestet,
    aktiv nur an Tagen mit dieser Marktlage.
 2. Prüfen: die besten Kandidaten müssen auf einem späteren Testzeitraum bestehen, den die
-   Optimierung nie gesehen hat (gegen Overfitting): netto im Plus und mindestens so gutes
-   Rendite-Risiko-Verhältnis (Sharpe) wie Kaufen-und-Halten in derselben Marktlage.
+   Optimierung nie gesehen hat (gegen Overfitting): netto im Plus und ein spürbar besseres
+   Rendite-Risiko-Verhältnis (Sharpe) als Kaufen-und-Halten in derselben Marktlage.
 3. Verbessern: vom Gewinner werden Varianten erzeugt (Parameter verschoben). Eine Variante
    ersetzt ihn nur, wenn sie im Training besser ist UND im Test besteht und mehr verdient.
 4. Behalten oder verwerfen: bestehende Repertoire-Strategien werden bei jedem Lauf neu geprüft.
@@ -28,6 +28,7 @@ WARMUP = 220
 MIN_TRAIN_TRADES = 3
 MIN_TEST_TRADES = 1
 TOP_K = 5
+MIN_SHARPE_EDGE = 0.05  # muss Kaufen-und-Halten echt schlagen, Gleichstand reicht nicht
 MAX_PAPER_LOSS_PCT = -5.0  # verwirft eine Strategie, wenn sie im Paper-Trading so viel verliert
 
 
@@ -43,7 +44,7 @@ class Evaluation:
         return (
             self.test.trades >= MIN_TEST_TRADES
             and self.test.net_return_pct > 0
-            and self.test.sharpe >= self.test_bh.sharpe
+            and self.test.sharpe >= self.test_bh.sharpe + MIN_SHARPE_EDGE
         )
 
 
