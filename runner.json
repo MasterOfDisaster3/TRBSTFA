@@ -110,6 +110,10 @@
     {
       "time": "2026-12-20T18:31:32+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-20T18:31:55+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -231,18 +235,19 @@
       "b341ee31-1008-3eb8-bc13-9f992eb93bad",
       "571279be-b82f-3b01-9d13-2b8110b5c149",
       "32121e9d-0c88-379b-a38e-14d3823c42df",
-      "648c3266-dc2f-34f6-b51b-562b10826121",
       "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160",
       "a280e04c-8d5e-3e7f-91cf-2652330d9389",
       "78896f75-5a8c-39fd-9650-7cfed0a1b070",
+      "5287167c-2c1e-319d-925d-1b3cb8af0aee",
       "01f94420-c1b9-31e3-97a1-29f88e208373",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "89aa833f-10a2-3870-9b1f-9ce36b3bf6a8",
       "f1d799f6-373b-3cc8-9115-5b76513d2d73",
       "10aa1fae-0329-3474-ab6c-fb58eb183739",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
-      "2be02fe0-9679-49ed-9ed2-c19b28a20a82"
+      "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
       "7214da93-467f-3991-9ec0-7f862f475838",
@@ -331,6 +336,27 @@
       "e0f4868c-28a0-343c-a275-99d2e66a5ba3",
       "1afc0b85-677c-3e97-8277-7e85a546d545",
       "af0dab32-1429-3063-b7f5-d1822a11ca14"
+    ],
+    "SH": [
+      "e4e27e2e-7483-371e-b81a-68c317d13d11",
+      "ce827a3f-d3f5-34f1-92fe-a6017c76fe9f",
+      "d8c4cc1e-5849-3842-90c0-31caf46e48a1",
+      "f83e5a9d-d422-3d2c-8e38-f789ba920118",
+      "8825d6e2-d32d-36dd-a1fb-ec5f0b9990fc",
+      "a1c11832-20c7-3040-9c23-b53f0d92bbc9",
+      "aaf3cb24-e303-361d-ad4b-4f2cc7a3d815",
+      "7897b6d1-1790-3f97-8f0c-c9a489b60b9f",
+      "ff200742-6acb-3a0f-b40f-65fddfef7696"
+    ],
+    "PSQ": [
+      "e4e27e2e-7483-371e-b81a-68c317d13d11",
+      "f83e5a9d-d422-3d2c-8e38-f789ba920118",
+      "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
+      "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
+      "1c63d493-1b30-3681-b129-49c501499158",
+      "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
+      "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ]
   },
   "last_check": {
@@ -343,7 +369,9 @@
     "JPM": "2026-12-18T21:00:00+00:00",
     "XOM": "2026-12-18T21:00:00+00:00",
     "KO": "2026-12-18T21:00:00+00:00",
-    "SPY": "2026-12-18T21:00:00+00:00"
+    "SPY": "2026-12-18T21:00:00+00:00",
+    "SH": "2026-12-18T21:00:00+00:00",
+    "PSQ": "2026-12-18T21:00:00+00:00"
   },
   "unusual": {},
   "news_log": [
@@ -409,6 +437,19 @@
         {
           "title": "Steve Liesman Says Americans Feel Better Than Any Time Since February. Retirees With $1 Million Should Watch One Number Instead",
           "link": "https://247wallst.com/investing/2026/12/20/steve-liesman-says-americans-feel-better-than-any-time-since-february-retirees-with-1-million-should-watch-one-number-instead/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "A Retiree Who Puts $300,000 Into Three Preferred Stock Funds Gets Paid Before Common Shareholders. The Catch Is How Hard Rates Can Hit the Price",
+          "link": "https://247wallst.com/personal-finance/2026/12/20/a-retiree-who-puts-300000-into-three-preferred-stock-funds-gets-paid-before-common-shareholders-the-catch-is-how-hard-rates-can-hit-the-price/?.tsrc=rss"
         }
       ]
     }

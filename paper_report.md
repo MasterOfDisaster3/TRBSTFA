@@ -13,8 +13,18 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 
-- **SH** (volatil): executed – volatil: trend_rsi(2, 20, 50, 100)
-- **PSQ** (volatil): executed – volatil: trend_rsi(2, 20, 50, 100)
+- AAPL (aufwaerts): hold – Kurs 337.76
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22
+- AMZN (aufwaerts): hold – Kurs 264.38
+- GOOGL (abwaerts): hold – Kurs 282.49
+- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- JPM (seitwaerts): hold – Kurs 304.23
+- XOM (seitwaerts): hold – Kurs 154.31
+- KO (aufwaerts): hold – Kurs 93.38
+- SPY (volatil): hold – Kurs 727.39
+- SH (volatil): hold – Kurs 34.01
+- PSQ (volatil): hold – Kurs 26.79
 
 ## Portfolio (gehaltene Wertpapiere)
 
@@ -36,9 +46,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
 | KO | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 94.19 | 10 | bei 86.66 USD oder tiefer |
 | KO | Take-Profit-Order (Limit-Verkauf) | 10 | bei 121.39 USD oder höher |
-| PSQ | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 26.80 | 37 | bei 24.65 USD oder tiefer |
+| PSQ | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 27.37 | 37 | bei 25.18 USD oder tiefer |
 | PSQ | Take-Profit-Order (Limit-Verkauf) | 37 | bei 34.83 USD oder höher |
-| SH | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 34.03 | 29 | bei 31.29 USD oder tiefer |
+| SH | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 34.62 | 29 | bei 31.85 USD oder tiefer |
 | SH | Take-Profit-Order (Limit-Verkauf) | 29 | bei 44.21 USD oder höher |
 
 ## Transaktionen (Trades: ausgeführte Käufe und Verkäufe)

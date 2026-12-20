@@ -28,18 +28,18 @@
     "SH": {
       "quantity": 29.0,
       "avg_price": 34.02700332069397,
-      "stop_loss": 31.28919845581055,
+      "stop_loss": 31.846535034179688,
       "take_profit": 44.21299781799316,
       "trail_pct": 0.08,
-      "high_water": 34.02700332069397
+      "high_water": 34.61579895019531
     },
     "PSQ": {
       "quantity": 37.0,
       "avg_price": 26.803395915985107,
-      "stop_loss": 24.646800842285156,
+      "stop_loss": 25.18040077209473,
       "take_profit": 34.82700119018555,
       "trail_pct": 0.08,
-      "high_water": 26.803395915985107
+      "high_water": 27.3700008392334
     }
   },
   "last_prices": {
