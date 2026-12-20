@@ -1,4 +1,4 @@
-# Laborbericht 2026-12-20 15:28 UTC
+# Laborbericht 2026-12-20 17:52 UTC
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- |
