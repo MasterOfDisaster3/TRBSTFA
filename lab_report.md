@@ -1,11 +1,11 @@
-# Laborbericht 2026-12-20 13:57 UTC
+# Laborbericht 2026-12-20 14:12 UTC
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AAPL | aufwaerts | behalten | rsi_reversion(5, 20, 70) | 8.4 | 7.2 | 0.65 / 0.37 | Weiterhin bester Kandidat |
 | AAPL | abwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| AAPL | seitwaerts | verworfen | – | – | – | – | Verworfen: besteht den Test nicht mehr |
-| AAPL | volatil | verworfen | – | – | – | – | Verworfen: besteht den Test nicht mehr |
+| AAPL | seitwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| AAPL | volatil | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | MSFT | aufwaerts | behalten | rsi_reversion(2, 8, 50) | 2.6 | -17.0 | 0.26 / -0.93 | Weiterhin bester Kandidat |
 | MSFT | abwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | MSFT | seitwaerts | behalten | rsi_reversion(2, 20, 70) | 3.8 | -11.0 | 0.47 / -0.69 | Weiterhin bester Kandidat |
@@ -15,7 +15,7 @@
 | NVDA | seitwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.2 | 0.13 / -0.64 | Weiterhin bester Kandidat |
 | AMZN | aufwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| AMZN | abwaerts | verworfen | – | – | – | – | Verworfen: besteht den Test nicht mehr |
+| AMZN | abwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | AMZN | seitwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | AMZN | volatil | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | GOOGL | aufwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
@@ -24,7 +24,7 @@
 | GOOGL | volatil | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | META | aufwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | META | abwaerts | behalten | rsi_reversion(2, 20, 40) | 20.3 | 22.3 | 1.09 / 0.75 | Weiterhin bester Kandidat |
-| META | seitwaerts | verworfen | – | – | – | – | Verworfen: besteht den Test nicht mehr |
+| META | seitwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | META | volatil | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | JPM | aufwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | JPM | abwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
@@ -40,5 +40,5 @@
 | KO | volatil | behalten | rsi_reversion(2, 38, 62) | 5.3 | 7.0 | 0.96 / 0.77 | Weiterhin bester Kandidat |
 | SPY | aufwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SPY | abwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| SPY | seitwaerts | verworfen | – | – | – | – | Verworfen: besteht den Test nicht mehr |
+| SPY | seitwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SPY | volatil | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
