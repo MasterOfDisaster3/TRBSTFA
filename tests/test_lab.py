@@ -121,3 +121,18 @@ class PineTests(unittest.TestCase):
         self.assertIn("//@version=5", text)
         self.assertIn('regime == "aufwaerts"', text)
         self.assertIn("ta.rsi(close, 2)", text)
+
+
+class DashboardTests(unittest.TestCase):
+    def test_dashboard_renders_self_contained(self):
+        from trbstfa.dashboard import build_dashboard
+        data = {"AAA": synthetic(1300, 2), "SPY": synthetic(1300, 3), "EURUSD=X": synthetic(10, 4)}
+        fetch = lambda s: data[s]
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            run_lab(state, ["AAA", "SPY"], fetch=fetch)
+            run_paper_step(state, ["AAA", "SPY"], fetch=fetch)
+            html = build_dashboard(state, ["AAA", "SPY"], fetch).read_text()
+            self.assertIn("LightweightCharts", html)
+            self.assertNotIn("__DATA__", html)
+            self.assertNotIn("https://unpkg", html)

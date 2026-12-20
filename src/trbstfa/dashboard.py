@@ -1,0 +1,206 @@
+"""Dashboard als eine einzige HTML-Datei (ohne Server, auch am Handy lesbar).
+
+Charts: TradingView Lightweight Charts™ (Apache-2.0, https://www.tradingview.com/lightweight-charts/),
+eingebettet aus assets/. Alle Daten stehen als JSON in der Seite; Texte werden per textContent
+gesetzt, nicht als HTML.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .journal import Journal
+from .regime import REGIMES, classify
+
+ASSET = Path(__file__).parent / "assets" / "lightweight-charts.standalone.production.js"
+REGIME_COLORS = {"aufwaerts": "#2e7d32", "abwaerts": "#c62828", "seitwaerts": "#9e9e9e", "volatil": "#ef6c00"}
+
+
+def _load(path: Path, default):
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 300) -> dict:
+    runner = _load(state_dir / "runner.json", {})
+    broker = _load(state_dir / "broker.json", {})
+    repertoire = _load(state_dir / "repertoire.json", {})
+    fills = Journal(state_dir / "journal.sqlite").fills() if (state_dir / "journal.sqlite").exists() else []
+
+    start = runner.get("start_capital", 10_000.0)
+    cash = broker.get("cash", start)
+    prices = broker.get("last_prices", {})
+    positions = []
+    for sym, p in sorted(broker.get("positions", {}).items()):
+        price = prices.get(sym, p["avg_price"])
+        positions.append({"symbol": sym, "qty": p["quantity"], "avg": p["avg_price"], "price": price,
+                          "value": p["quantity"] * price, "pnl_pct": (price / p["avg_price"] - 1) * 100,
+                          "stop": p.get("stop_loss"), "target": p.get("take_profit")})
+    pos_value = sum(p["value"] for p in positions)
+    total = cash + pos_value
+
+    symbols = {}
+    for sym in watchlist:
+        try:
+            bars = fetch(sym)
+        except Exception:
+            continue
+        closes = [b.close for b in bars]
+        regimes = classify(closes)
+        bars, regimes = bars[-history_days:], regimes[-history_days:]
+        symbols[sym] = {
+            "bars": [{"time": b.time.date().isoformat(), "open": round(b.open, 4), "high": round(b.high, 4),
+                      "low": round(b.low, 4), "close": round(b.close, 4)} for b in bars],
+            "regimes": [{"time": b.time.date().isoformat(), "value": 1,
+                         "color": REGIME_COLORS.get(r or "", "#e0e0e0")} for b, r in zip(bars, regimes)],
+            "current_regime": regimes[-1] if regimes else None,
+            "markers": [{"time": f.time.date().isoformat(),
+                         "position": "belowBar" if f.side.value == "buy" else "aboveBar",
+                         "color": "#1565c0" if f.side.value == "buy" else "#ad1457",
+                         "shape": "arrowUp" if f.side.value == "buy" else "arrowDown",
+                         "text": ("Kauf " if f.side.value == "buy" else "Verkauf ") + f"{f.quantity:g}"}
+                        for f in fills if f.symbol == sym],
+            "repertoire": {r: repertoire.get(sym, {}).get(r) for r in REGIMES},
+        }
+
+    spy_curve = []
+    if "SPY" in symbols and runner.get("benchmark_start"):
+        base = runner["benchmark_start"]
+        spy_curve = [{"time": b["time"], "value": round(start * b["close"] / base, 2)}
+                     for b in symbols["SPY"]["bars"] if b["time"] >= runner.get("start_date", "")]
+    equity = {}
+    for point in runner.get("equity_curve", []):
+        equity[point["time"][:10]] = point["equity"]  # letzter Wert je Tag
+
+    return {
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "start_date": runner.get("start_date"),
+        "summary": {"start": start, "positions": pos_value, "cash": cash, "total": total,
+                    "return_pct": (total / start - 1) * 100, "fx": broker.get("fx_rate_to_eur") or runner.get("fx_rate_to_eur", 0.92)},
+        "equity": [{"time": t, "value": v} for t, v in sorted(equity.items())],
+        "spy": spy_curve,
+        "positions": positions,
+        "closed": runner.get("closed", [])[-50:],
+        "symbols": symbols,
+        "history": [h for h in repertoire.get("_history", []) if h.get("action") != "keine"][-40:],
+    }
+
+
+_PAGE = """<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRBSTFA Dashboard</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e4df;--pos:#2e7d32;--neg:#c62828}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--mute);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi .l{color:var(--mute);font-size:12px}.kpi .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.kpi .e{color:var(--mute);font-size:12px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}.scroll{overflow-x:auto}
+.chart{height:340px}.small{height:240px}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.legend span{display:inline-block;margin-right:12px;font-size:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+footer{color:var(--mute);font-size:12px;margin:20px 0}a{color:#1565c0}
+</style></head><body><main>
+<h1>TRBSTFA – Paper-Trading</h1>
+<div class="sub" id="meta"></div>
+<div class="kpis" id="kpis"></div>
+
+<section class="card"><h2>Wertentwicklung</h2><div class="sub">Gesamtwert des Depots gegen S&amp;P 500 (SPY) mit gleichem Startkapital</div><div id="equity" class="chart small"></div></section>
+
+<section class="card"><h2>Kurs, Trades und Marktlage</h2>
+<select id="sym"></select> <span class="sub" id="regnow"></span>
+<div class="legend" id="legend"></div>
+<div id="price" class="chart"></div>
+<div class="scroll"><table id="rep"></table></div></section>
+
+<section class="card"><h2>Offene Positionen</h2><div class="scroll"><table id="positions"></table></div></section>
+<section class="card"><h2>Abgeschlossene Trades</h2><div class="scroll"><table id="closed"></table></div></section>
+<section class="card"><h2>Labor: letzte Änderungen am Repertoire</h2><div class="scroll"><table id="history"></table></div></section>
+<footer>Spielgeld, keine echten Orders, keine Anlageberatung. Lizenz PolyForm Noncommercial 1.0.0 – Fabian (MasterOfDisaster3) und Stanislaus (Teydra).
+Charts: <a href="https://www.tradingview.com/lightweight-charts/" rel="noopener">TradingView Lightweight Charts™</a> (Apache-2.0).</footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>__LIB__</script>
+<script>
+(function(){
+const D = JSON.parse(document.getElementById('data').textContent);
+const LC = window.LightweightCharts;
+const fmt = (v, d=2) => Number(v).toLocaleString('de-AT', {minimumFractionDigits:d, maximumFractionDigits:d});
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const REG = {aufwaerts:['Aufwärts','#2e7d32'], abwaerts:['Abwärts','#c62828'], seitwaerts:['Seitwärts','#9e9e9e'], volatil:['Volatil','#ef6c00']};
+
+document.getElementById('meta').textContent = 'Depot eröffnet am ' + (D.start_date || '–') + ' · Stand ' + D.generated;
+const s = D.summary, fx = s.fx;
+const kpis = [['Startkapital', s.start], ['Wert der Positionen', s.positions], ['Cash-Reserve', s.cash], ['Gesamtwert', s.total]];
+const k = document.getElementById('kpis');
+for (const [label, v] of kpis) { const d = el('div', undefined, 'kpi'); d.append(el('div', label, 'l'), el('div', fmt(v) + ' $', 'v'), el('div', '≈ ' + fmt(v*fx) + ' €', 'e')); k.append(d); }
+const r = el('div', undefined, 'kpi'); r.append(el('div', s.return_pct >= 0 ? 'Rendite seit Start' : 'Verlust seit Start', 'l'),
+  el('div', (s.return_pct >= 0 ? '+' : '') + fmt(s.return_pct) + ' %', 'v ' + (s.return_pct >= 0 ? 'pos' : 'neg')),
+  el('div', (s.total - s.start >= 0 ? '+' : '') + fmt(s.total - s.start) + ' $', 'e')); k.append(r);
+
+const base = {layout:{background:{color:'#fff'}, textColor:'#1d1d1b', attributionLogo:true}, grid:{vertLines:{color:'#f0f0ec'}, horzLines:{color:'#f0f0ec'}},
+  rightPriceScale:{borderColor:'#e4e4df'}, timeScale:{borderColor:'#e4e4df'}, autoSize:true};
+
+const eq = LC.createChart(document.getElementById('equity'), base);
+eq.addSeries(LC.LineSeries, {color:'#1565c0', lineWidth:2, title:'Bot'}).setData(D.equity);
+if (D.spy.length) eq.addSeries(LC.LineSeries, {color:'#9e9e9e', lineWidth:1, title:'SPY'}).setData(D.spy);
+eq.timeScale().fitContent();
+
+const legend = document.getElementById('legend');
+for (const [key, [name, color]] of Object.entries(REG)) { const sp = el('span'); const dot = el('span', undefined, 'dot'); dot.style.background = color; sp.append(dot, document.createTextNode(name)); legend.append(sp); }
+
+const pc = LC.createChart(document.getElementById('price'), base);
+const candles = pc.addSeries(LC.CandlestickSeries, {upColor:'#2e7d32', downColor:'#c62828', borderVisible:false, wickUpColor:'#2e7d32', wickDownColor:'#c62828'});
+const regime = pc.addSeries(LC.HistogramSeries, {priceScaleId:'regime', lastValueVisible:false, priceLineVisible:false});
+pc.priceScale('regime').applyOptions({scaleMargins:{top:0.93, bottom:0}, visible:false});
+const markers = LC.createSeriesMarkers(candles, []);
+
+const sel = document.getElementById('sym');
+for (const sym of Object.keys(D.symbols)) sel.append(el('option', sym));
+function show(sym) {
+  const x = D.symbols[sym]; if (!x) return;
+  candles.setData(x.bars); regime.setData(x.regimes); markers.setMarkers(x.markers); pc.timeScale().fitContent();
+  document.getElementById('regnow').textContent = 'Aktuelle Marktlage: ' + (REG[x.current_regime] ? REG[x.current_regime][0] : '–');
+  const t = document.getElementById('rep'); t.replaceChildren();
+  const h = el('tr'); for (const c of ['Marktlage','Strategie im Repertoire','Test netto %','Kaufen-und-Halten %','Seit']) h.append(el('th', c)); t.append(h);
+  for (const [key, [name]] of Object.entries(REG)) {
+    const e = x.repertoire[key]; const tr = el('tr');
+    tr.append(el('td', name), el('td', e ? e.family + '(' + e.params.join(', ') + ')' : '– (bleibt in Cash)'),
+      el('td', e ? fmt(e.test.net_return_pct) : '–'), el('td', e ? fmt(e.test_buy_hold.net_return_pct) : '–'), el('td', e ? e.since.slice(0,10) : '–'));
+    t.append(tr);
+  }
+}
+sel.addEventListener('change', () => show(sel.value));
+if (sel.options.length) show(sel.value);
+
+function table(id, cols, rows, empty) {
+  const t = document.getElementById(id); const h = el('tr'); for (const c of cols) h.append(el('th', c)); t.append(h);
+  if (!rows.length) { const tr = el('tr'); const td = el('td', empty); td.colSpan = cols.length; tr.append(td); t.append(tr); }
+  for (const row of rows) { const tr = el('tr'); for (const [v, cls] of row) tr.append(el('td', v, cls)); t.append(tr); }
+}
+table('positions', ['Aktie','Stück','Einstand $','Kurs $','Marktwert $','G/V %','Stop $','Ziel $'],
+  D.positions.map(p => [[p.symbol],[fmt(p.qty,0)],[fmt(p.avg)],[fmt(p.price)],[fmt(p.value)],[(p.pnl_pct>=0?'+':'')+fmt(p.pnl_pct), p.pnl_pct>=0?'pos':'neg'],[p.stop?fmt(p.stop):'–'],[p.target?fmt(p.target):'–']]), 'Keine offenen Positionen');
+table('closed', ['Tag','Aktie','Marktlage','Strategie','Ergebnis $'],
+  D.closed.slice().reverse().map(c => [[c.day],[c.symbol],[c.regime||'–'],[c.strategy||'–'],[(c.pnl>=0?'+':'')+fmt(c.pnl), c.pnl>=0?'pos':'neg']]), 'Noch keine abgeschlossenen Trades');
+table('history', ['Zeit','Aktie','Marktlage','Aktion','Strategie','Hinweis'],
+  D.history.slice().reverse().map(h => [[h.time.slice(0,16).replace('T',' ')],[h.symbol],[h.regime],[h.action],[h.strategy||'–'],[h.note]]), 'Noch keine Laborläufe');
+})();
+</script></body></html>
+"""
+
+
+def render(data: dict) -> str:
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    lib = ASSET.read_text(encoding="utf-8").replace("</script", "<\\/script")
+    return _PAGE.replace("__DATA__", payload).replace("__LIB__", lib)
+
+
+def build_dashboard(state_dir: Path, watchlist: list[str], fetch, out: Path | None = None) -> Path:
+    out = out or state_dir / "dashboard.html"
+    out.write_text(render(collect(state_dir, watchlist, fetch)), encoding="utf-8")
+    return out

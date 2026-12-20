@@ -82,6 +82,10 @@ jobs:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
         run: trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Dashboard erzeugen
+        working-directory: repo
+        run: trbstfa dashboard --state state
+
       - name: Zustand speichern
         working-directory: repo
         run: |

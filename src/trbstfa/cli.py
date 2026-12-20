@@ -36,7 +36,16 @@ def main(argv: list[str] | None = None) -> int:
     study = sub.add_parser("study", help="Backtest-Studie über viele Aktien und alle Strategien")
     study.add_argument("--out", default="state/study_report.md")
 
+    dash = sub.add_parser("dashboard", help="Dashboard als HTML-Datei erzeugen")
+    dash.add_argument("--state", default="state")
+    dash.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
+
     args = parser.parse_args(argv)
+    if args.command == "dashboard":
+        from .dashboard import build_dashboard
+        from .data import fetch_bars
+        print(build_dashboard(Path(args.state), args.symbols.split(","), fetch_bars))
+        return 0
     if args.command == "study":
         from .data import fetch_bars
         from .study import STUDY_UNIVERSE, run_study
