@@ -14,8 +14,8 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf einen spezifischen Deal von IREN mit Microsoft und deutet an, dass Microsoft noch immer positive Perspektiven hat, ohne direkte Kursbewegungen oder Makroereignisse zu verbreiten. Es gibt keinen eindeutigen Grund, die Strategie zu ändern.)
-- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Aktie NVDA hat einen starken Anstieg, dabei stehen jedoch Risiken wie Semikundiererkrise und US-Chinashandelsbeziehungen. Die Schlagzeilen deuten auf optimistische Prognosen hin, aber auch auf aktive politische Maßnahmen. Neben den makroökonomischen Indikatoren gibt es Anzeiche)
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
