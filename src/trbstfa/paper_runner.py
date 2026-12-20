@@ -31,6 +31,33 @@ from .strategies import StrategySpec
 DEFAULT_WATCHLIST = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "KO", "SPY"]
 STOP_PCT = 0.08
 TARGET_PCT = 0.30
+BENCHMARK = "SPY"
+
+
+def _summary(broker: PaperBroker, runner: dict, benchmark_pct: float | None) -> list[str]:
+    """Kopf jedes Berichts: Startkapital, Positionen, Cash, Gesamtwert und Rendite."""
+    start = runner["start_capital"]
+    positions = broker.equity() - broker.cash
+    total = broker.equity()
+    ret = (total / start - 1) * 100
+    fx = broker.fx_rate_to_eur
+    rows = [
+        f"# Paper-Trading {datetime.now(timezone.utc):%Y-%m-%d} (Spielgeld, keine echten Orders)",
+        "",
+        f"Depot eröffnet am {runner['start_date']}.",
+        "",
+        "| Kennzahl | USD | EUR |",
+        "| --- | --- | --- |",
+        f"| Startkapital | {start:,.2f} | {start * fx:,.2f} |",
+        f"| Wert der Positionen | {positions:,.2f} | {positions * fx:,.2f} |",
+        f"| Cash-Reserve | {broker.cash:,.2f} | {broker.cash * fx:,.2f} |",
+        f"| **Gesamtwert** | **{total:,.2f}** | **{total * fx:,.2f}** |",
+        f"| **{'Rendite' if ret >= 0 else 'Verlust'} seit Start** | **{total - start:+,.2f} ({ret:+.2f} %)** | |",
+    ]
+    if benchmark_pct is not None:
+        rows.append(f"| Vergleich S&P 500 (SPY) seit Start | {benchmark_pct:+.2f} % | |")
+    rows.append(f"\nEUR umgerechnet zum aktuellen Kurs 1 USD = {fx:.4f} EUR.")
+    return rows
 
 
 def _load(path: Path, default):
@@ -172,11 +199,29 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
 
     equity = broker.equity()
     runner["last_equity"] = equity
+    runner.setdefault("start_capital", starting_cash)
+    runner.setdefault("start_date", datetime.now(timezone.utc).date().isoformat())
     runner.setdefault("equity_curve", []).append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                                   "equity": round(equity, 2)})
-    log += ["", f"Depotwert: {equity:,.2f} USD (Start {starting_cash:,.0f}), Cash {broker.cash:,.2f}",
-            f"Offene Positionen: {broker.open_positions() or 'keine'}",
-            f"Abgeschlossene Trades bisher: {len(runner['closed'])}"]
+    benchmark = None
+    try:
+        spy = fetch(BENCHMARK)[-1].close
+        runner.setdefault("benchmark_start", spy)
+        benchmark = (spy / runner["benchmark_start"] - 1) * 100
+    except Exception:
+        pass
+    log = _summary(broker, runner, benchmark) + log[1:] + [
+        "", "## Offene Positionen", "",
+        "| Aktie | Stück | Einstand USD | Kurs USD | Marktwert USD | Gewinn/Verlust % |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for sym, pos in sorted(broker.positions.items()):
+        price = broker.last_prices.get(sym, pos.avg_price)
+        log.append(f"| {sym} | {pos.quantity:g} | {pos.avg_price:,.2f} | {price:,.2f} | {pos.quantity * price:,.2f} | "
+                   f"{(price / pos.avg_price - 1) * 100:+.2f} |")
+    if not broker.positions:
+        log.append("| – | – | – | – | – | – |")
+    log += ["", f"Abgeschlossene Trades bisher: {len(runner['closed'])}"]
     _save(state_dir / "broker.json", _broker_to_state(broker))
     _save(state_dir / "runner.json", runner)
     text = "\n".join(log) + "\n"

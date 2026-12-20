@@ -33,7 +33,24 @@ def main(argv: list[str] | None = None) -> int:
     paper.add_argument("--state", default="state")
     paper.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
 
+    study = sub.add_parser("study", help="Backtest-Studie über viele Aktien und alle Strategien")
+    study.add_argument("--out", default="state/study_report.md")
+
     args = parser.parse_args(argv)
+    if args.command == "study":
+        from .data import fetch_bars
+        from .study import STUDY_UNIVERSE, run_study
+        data = {}
+        for sym in STUDY_UNIVERSE:
+            try:
+                data[sym] = [b.close for b in fetch_bars(sym)]
+            except Exception as exc:
+                print(f"{sym}: keine Daten ({exc})")
+        text = run_study(data)
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(text)
+        print(text)
+        return 0
     if args.command == "lab":
         print(run_lab(Path(args.state), args.symbols.split(",")))
         return 0

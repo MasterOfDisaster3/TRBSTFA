@@ -102,3 +102,12 @@ class RunnerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StudyTests(unittest.TestCase):
+    def test_study_report_sections(self):
+        from trbstfa.study import run_study
+        data = {"AAA": [b.close for b in synthetic(1100, 5)], "BBB": [b.close for b in synthetic(1100, 6)]}
+        text = run_study(data)
+        for heading in ("## 1.", "## 2.", "## 3.", "## 4.", "## 5."):
+            self.assertIn(heading, text)
