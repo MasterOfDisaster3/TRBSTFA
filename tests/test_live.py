@@ -176,6 +176,21 @@ class LearningTests(unittest.TestCase):
         self.assertEqual(out["missing_info"], ["Termine"])
 
 
+class CapitalStudyTests(unittest.TestCase):
+    def test_small_capital_and_fractional(self):
+        from trbstfa.backtest import run
+        from trbstfa.capstudy import run_cap_study
+        closes = [500.0 + i for i in range(10)]
+        whole = run(closes, [1] * 10, 0, 10, FeeModel(), capital=100)
+        frac = run(closes, [1] * 10, 0, 10, FeeModel(), capital=100, fractional=True)
+        self.assertEqual(whole.trades, 0)  # 100 reichen nicht für ein ganzes Stück zu 500
+        self.assertEqual(frac.trades, 1)
+        self.assertAlmostEqual(FeeModel(model="ibkr_eu").commission(1, 100.0), 1.25)
+        text = run_cap_study({"AAA": [b.close for b in synthetic(1300, 8)], "BBB.DE": [b.close for b in synthetic(1300, 9)]})
+        self.assertIn("Mindestkapital je Aktie", text)
+        self.assertIn("| 50 |", text)
+
+
 class TimeframeStudyTests(unittest.TestCase):
     def test_study_sections(self):
         from trbstfa.tfstudy import run_tf_study

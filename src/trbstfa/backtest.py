@@ -37,7 +37,9 @@ def _sharpe(daily: list[float], periods_per_year: int = 252) -> float:
 
 
 def run(closes: list[float], positions: list[int], start: int, end: int,
-        fees: FeeModel, capital: float = 10_000.0, periods_per_year: int = 252) -> Result:
+        fees: FeeModel, capital: float = 10_000.0, periods_per_year: int = 252,
+        fractional: bool = False) -> Result:
+    """fractional=True: Bruchstücke erlaubt (z. B. IBKR bei US-Aktien), sonst nur ganze Stücke."""
     """Simuliert Kerzen [start, end). positions[t] ist das Signal am Schluss von t."""
     cash, shares, equity_peak, max_dd = capital, 0.0, capital, 0.0
     trades, fees_paid, invested_days = 0, 0.0, 0
@@ -49,7 +51,9 @@ def run(closes: list[float], positions: list[int], start: int, end: int,
         price = closes[t]
         target = positions[t - 1] if t - 1 >= 0 else 0
         if target == 1 and shares == 0:
-            qty = math.floor(cash / (price * (1 + impact)) - 1)
+            budget = cash - fees.commission(max(cash / price, 1e-9), price)
+            raw_qty = budget / (price * (1 + impact))
+            qty = math.floor(raw_qty * 10_000) / 10_000 if fractional else math.floor(raw_qty)
             if qty > 0:
                 cost = fees.commission(qty, price)
                 cash -= qty * price * (1 + impact) + cost

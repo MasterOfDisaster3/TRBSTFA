@@ -52,6 +52,10 @@ def main(argv: list[str] | None = None) -> int:
     tfs.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
     tfs.add_argument("--out", default="state/tf_study_report.md")
 
+    cap = sub.add_parser("cap-study", help="Depotgrößen-Studie: ab welchem Kapital lohnt sich welche Strategie")
+    cap.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST + ["F", "NOK", "SOFI", "PLUG", "RHM.DE", "SAP.DE"]))
+    cap.add_argument("--out", default="state/cap_study_report.md")
+
     dash = sub.add_parser("dashboard", help="Dashboard als HTML-Datei erzeugen")
     dash.add_argument("--state", default="state")
     dash.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
@@ -79,6 +83,20 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "watch":
         from .monitor import watch as run_watch
         run_watch(Path(args.state), args.symbols.split(","), args.interval, args.decide_minutes, args.config, args.once)
+        return 0
+    if args.command == "cap-study":
+        from .capstudy import run_cap_study
+        from .data import fetch_bars
+        series = {}
+        for sym in args.symbols.split(","):
+            try:
+                series[sym] = [b.close for b in fetch_bars(sym)]
+            except Exception as exc:
+                print(f"{sym}: keine Daten ({exc})")
+        text = run_cap_study(series)
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(text)
+        print(text)
         return 0
     if args.command == "tf-study":
         import json

@@ -26,6 +26,10 @@ class FeeModel:
         if self.model == "ibkr_fixed":
             fee = max(0.005 * abs(quantity), 1.0)
             return min(fee, 0.01 * value)
+        if self.model == "ibkr_eu":  # IBKR Xetra/europäische Börsen: 0,05 %, mind. 1,25, max. 29
+            return min(max(0.0005 * value, 1.25), 29.0)
+        if self.model == "flat_1":  # Vergleich: Pauschale 1,00 je Order (z. B. Neobroker)
+            return 1.0
         if self.model == "ibkr_tiered":
             fee = max(self.tiered_per_share * abs(quantity), self.tiered_min)
             return min(fee, 0.01 * value)

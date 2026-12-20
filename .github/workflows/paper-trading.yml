@@ -17,6 +17,10 @@ on:
         description: "Timeframe-Studie: bestes Zeitraster und Prüfintervall"
         type: boolean
         default: false
+      depot_studie:
+        description: "Depotgrößen-Studie: ab welchem Kapital lohnt sich welche Strategie"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -86,6 +90,11 @@ jobs:
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
         run: trbstfa lab --state state | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Depotgrößen-Studie
+        working-directory: repo
+        if: ${{ inputs.depot_studie }}
+        run: trbstfa cap-study --out state/cap_study_report.md | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Timeframe-Studie
         working-directory: repo
