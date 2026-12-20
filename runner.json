@@ -118,6 +118,10 @@
     {
       "time": "2026-12-20T18:34:08+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-20T18:37:49+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -168,13 +172,13 @@
     ],
     "NVDA": [
       "d80b7387-a0d1-414d-8aa7-34feffd3a3f8",
+      "2452fbc5-2b65-43e6-9dac-43ea79cdc838",
       "79dbb7f2-f422-3ccc-942c-814698bbfbbb",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "79531553-c678-302f-b733-2e9a983b781b",
       "5054db77-22dc-33c5-968c-f278524d5f2d",
       "d35712a4-4324-34e4-8894-61c83445e02f",
       "220246d4-5237-3683-84e6-c0372404fec2",
-      "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
       "1c0425d0-4bf8-304b-9f8b-7e256ec81352",
       "06becae8-23b0-3970-94b2-ff6ccee336e2",
       "8cbcd1d8-aa79-3b89-8686-4adaeb5f9fb7",
@@ -186,7 +190,8 @@
       "0a82d174-62f6-3a6f-95e6-4960c585da9b",
       "4b3240b6-6750-370b-82fa-9cab67ca6032",
       "957b99c5-48a7-3b21-b2b8-708566306026",
-      "7ae803d9-7dfa-3a20-ae8d-24bcb454431a"
+      "7ae803d9-7dfa-3a20-ae8d-24bcb454431a",
+      "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
       "3e3d016d-5877-305f-b52b-ec4fc5280824",
@@ -454,6 +459,19 @@
         {
           "title": "A Retiree Who Puts $300,000 Into Three Preferred Stock Funds Gets Paid Before Common Shareholders. The Catch Is How Hard Rates Can Hit the Price",
           "link": "https://247wallst.com/personal-finance/2026/12/20/a-retiree-who-puts-300000-into-three-preferred-stock-funds-gets-paid-before-common-shareholders-the-catch-is-how-hard-rates-can-hit-the-price/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "'Holiday lights after all': Wall Street eyes odds of a Santa Claus rally amid recent AI trade shakiness",
+          "link": "https://finance.yahoo.com/markets/article/holiday-lights-after-all-wall-street-eyes-odds-of-santa-claus-rally-amid-recent-ai-trade-shakiness-182942624.html?.tsrc=rss"
         }
       ]
     }
