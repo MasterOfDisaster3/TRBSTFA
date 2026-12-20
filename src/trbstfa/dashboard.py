@@ -23,6 +23,26 @@ def _load(path: Path, default):
     return json.loads(path.read_text()) if path.exists() else default
 
 
+def _settings(runner: dict) -> dict:
+    from .risk_profile import profile
+    level = runner.get("risk_level", 5)
+    prof = profile(level)
+    return {"level": level, "position": prof.max_position_pct, "stop": prof.stop_pct * 100,
+            "reserve": prof.cash_reserve_pct, "dip": prof.dip_buy, "horizon_end": runner.get("horizon_end")}
+
+
+def _events(runner: dict) -> list[dict]:
+    ev = [{"time": n.get("time", ""), "kind": "Meldung", "symbol": "–", "text": f"{n['title']}: {n['body']}"}
+          for n in runner.get("notifications", [])]
+    ev += [{"time": n.get("time", ""), "kind": "Nachricht", "symbol": n.get("symbol", ""),
+            "text": f"{n.get('decision')} ({n.get('by')}): {n.get('reason')} – "
+                    + "; ".join(h['title'] for h in n.get('headlines', [])[:2])} for n in runner.get("news_log", [])]
+    ev += [{"time": f.get("time", ""), "kind": "Widerlegung", "symbol": f.get("symbol", ""),
+            "text": f"{f.get('strategy')}: {'widerlegt' if f.get('widerlegt') else 'nicht widerlegt'} – {f.get('reason')}"}
+           for f in runner.get("falsify_log", [])]
+    return sorted(ev, key=lambda e: e["time"], reverse=True)[:40]
+
+
 def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 300) -> dict:
     runner = _load(state_dir / "runner.json", {})
     broker = _load(state_dir / "broker.json", {})
@@ -104,6 +124,11 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
                    for f in reversed(fills)][:200],
         "symbols": symbols,
         "history": [h for h in repertoire.get("_history", []) if h.get("action") != "keine"][-40:],
+        "settings": _settings(runner),
+        "events": _events(runner),
+        "research": [{"symbol": k, "bias": v.get("bias"), "reason": v.get("reason"), "time": v.get("time", "")[:10]}
+                     for k, v in _load(state_dir / "research.json", {}).items() if not k.startswith("_")],
+        "lessons": (_load(state_dir / "learnings.json", [{}]) or [{}])[-1],
     }
 
 
@@ -142,9 +167,13 @@ footer{color:var(--mute);font-size:12px;margin:20px 0}a{color:#1565c0}
 <div id="price" class="chart"></div>
 <div class="scroll"><table id="rep"></table></div></section>
 
+<section class="card"><h2>Einstellungen des Bots</h2><div class="sub" id="settings"></div></section>
 <section class="card"><h2>Portfolio</h2><div class="sub">Gehaltene Wertpapiere aus ausgeführten Kauforders</div><div class="scroll"><table id="positions"></table></div></section>
 <section class="card"><h2>Offene Orders</h2><div class="sub">Erteilte, noch nicht ausgeführte Orders, die auf ihren Auslösekurs warten</div><div class="scroll"><table id="orders"></table></div></section>
 <section class="card"><h2>Realisierte Gewinne und Verluste</h2><div class="sub">Geschlossene Positionen: gekauft und wieder verkauft, Ergebnis nach Gebühren</div><div class="scroll"><table id="closed"></table></div></section>
+<section class="card"><h2>Meldungen, Nachrichten und Widerlegungen</h2><div class="sub">Was der Bot selbst bemerkt und wie er reagiert hat</div><div class="scroll"><table id="events"></table></div></section>
+<section class="card"><h2>Lagebild je Aktie</h2><div class="sub">Einschätzung des Sprachmodells aus Makrolage, Geopolitik und Abhängigkeiten. „negativ“ sperrt neue Käufe.</div><div class="scroll"><table id="research"></table></div></section>
+<section class="card"><h2>Letzte Nachbetrachtung</h2><div class="sub" id="lessons"></div></section>
 <section class="card"><h2>Labor: letzte Änderungen am Repertoire</h2><div class="scroll"><table id="history"></table></div></section>
 <footer>Spielgeld, keine echten Orders, keine Anlageberatung. Lizenz PolyForm Noncommercial 1.0.0 – Fabian (MasterOfDisaster3) und Stanislaus (Teydra).
 Charts: <a href="https://www.tradingview.com/lightweight-charts/" rel="noopener">TradingView Lightweight Charts™</a> (Apache-2.0).</footer>
@@ -224,6 +253,12 @@ table('closed', ['Verkauft am','Wertpapier','Marktlage','Strategie','Realisierte
   D.closed.slice().reverse().map(c => [[c.day],[c.symbol],[c.regime||'–'],[c.strategy||'–'],[(c.pnl>=0?'+':'')+fmt(c.pnl), c.pnl>=0?'pos':'neg']]), 'Noch keine realisierten Gewinne oder Verluste');
 table('history', ['Zeit','Aktie','Marktlage','Aktion','Strategie','Hinweis'],
   D.history.slice().reverse().map(h => [[h.time.slice(0,16).replace('T',' ')],[h.symbol],[h.regime],[h.action],[h.strategy||'–'],[h.note]]), 'Noch keine Laborläufe');
+const st = D.settings;
+document.getElementById('settings').textContent = 'Risikostufe ' + st.level + '/10 · bis ' + fmt(st.position,0) + ' % je Aktie · Stop/Trailing-Stop ' + fmt(st.stop,0) + ' % · Cash-Reserve ' + fmt(st.reserve,0) + ' % · Nachkauf bei Panik: ' + (st.dip ? 'ja' : 'nein') + ' · Anlagehorizont: ' + (st.horizon_end ? 'bis ' + st.horizon_end : 'unbefristet') + ' · Nur Spot, kein Leerverkauf. Je höher die Risikostufe, desto wahrscheinlicher sind große Verluste.';
+table('events', ['Zeit','Art','Aktie','Inhalt'], D.events.map(e => [[e.time.slice(0,16).replace('T',' ')],[e.kind],[e.symbol],[e.text,'why']]), 'Noch keine Ereignisse');
+table('research', ['Aktie','Einschätzung','Begründung','Stand'], D.research.map(r => [[r.symbol],[r.bias||'–', r.bias==='positiv'?'pos':r.bias==='negativ'?'neg':''],[r.reason||'–','why'],[r.time]]), 'Noch kein Lagebild (braucht das Sprachmodell)');
+const L = D.lessons || {};
+document.getElementById('lessons').textContent = L.time ? (L.time.slice(0,10) + ' (' + L.by + '): ' + [].concat(L.lessons||[], L.missing_info||[], L.missed||[]).join(' · ') || 'keine Auffälligkeiten') : 'Noch keine Nachbetrachtung';
 })();
 </script></body></html>
 """
