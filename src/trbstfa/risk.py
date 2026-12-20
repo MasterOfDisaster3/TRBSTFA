@@ -63,7 +63,11 @@ class RiskManager:
         if proposal.symbol not in account.open_positions and len(account.open_positions) >= c.max_open_positions:
             return RiskDecision(False, "Maximale Anzahl offener Positionen erreicht")
 
-        budget = min(account.equity * c.max_position_pct / 100, account.cash)
+        held_value = account.open_positions.get(proposal.symbol, 0.0) * proposal.entry_price
+        room = account.equity * c.max_position_pct / 100 - held_value
+        if room < proposal.entry_price:
+            return RiskDecision(False, "Positionsgrenze für diese Aktie bereits ausgeschöpft")
+        budget = min(room, account.cash)
         quantity = float(int(budget // proposal.entry_price))
         if quantity <= 0:
             return RiskDecision(False, "Budget reicht nicht für eine Aktie")

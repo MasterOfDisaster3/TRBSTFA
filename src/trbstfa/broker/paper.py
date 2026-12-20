@@ -29,9 +29,13 @@ class PaperBroker:
     positions: dict[str, _Position] = field(default_factory=dict)
     last_prices: dict[str, float] = field(default_factory=dict)
 
-    def update_price(self, symbol: str, price: float) -> list[Fill]:
+    clock: datetime | None = None  # im Backtest/Paper: Zeit des aktuellen Kurses
+
+    def update_price(self, symbol: str, price: float, time: datetime | None = None) -> list[Fill]:
         """Neuer Kurs; löst Stop-Loss oder Take-Profit aus, wie es der Broker tun würde."""
         self.last_prices[symbol] = price
+        if time is not None:
+            self.clock = time
         pos = self.positions.get(symbol)
         if not pos:
             return []
@@ -77,7 +81,7 @@ class PaperBroker:
                 del self.positions[order.symbol]
 
         return Fill(
-            time=datetime.now(timezone.utc),
+            time=self.clock or datetime.now(timezone.utc),
             symbol=order.symbol,
             side=order.side,
             quantity=order.quantity,

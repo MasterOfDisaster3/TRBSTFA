@@ -31,7 +31,7 @@ class Engine:
         self.day_start_equity = self.broker.equity()
 
     def step(self, snapshot: MarketSnapshot) -> StepResult:
-        for fill in self.broker.update_price(snapshot.symbol, snapshot.price):
+        for fill in self.broker.update_price(snapshot.symbol, snapshot.price, snapshot.time):
             self.journal.record_fill(fill)
             log.info("%s ausgelöst für %s", fill.order_reason, fill.symbol)
 

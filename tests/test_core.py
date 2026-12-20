@@ -73,6 +73,12 @@ class RiskTests(unittest.TestCase):
         d = self.risk.evaluate(self.proposal(), account(equity=9_700, day_start=10_000))
         self.assertFalse(d.approved)
 
+    def test_position_limit_per_symbol(self):
+        # bereits 10 Stück zu 100 = 10 % des Depots -> kein Nachkauf
+        d = self.risk.evaluate(self.proposal(), account(positions={"AAPL": 10}, cash=9_000))
+        self.assertFalse(d.approved)
+        self.assertIn("Positionsgrenze", d.reason)
+
     def test_low_confidence(self):
         self.assertFalse(self.risk.evaluate(self.proposal(confidence=0.3), account()).approved)
 

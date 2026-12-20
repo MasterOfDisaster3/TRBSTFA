@@ -57,6 +57,7 @@ class MarketSnapshot:
     bars: dict[str, list[Bar]] = field(default_factory=dict)  # Timeframe -> Kerzen
     news: list[NewsItem] = field(default_factory=list)
     news_history: list[str] = field(default_factory=list)  # Event-Study-Zusammenfassungen
+    time: datetime | None = None  # Zeitpunkt des Kurses (Backtest/Paper)
 
 
 @dataclass(frozen=True)
