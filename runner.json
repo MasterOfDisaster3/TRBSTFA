@@ -134,6 +134,10 @@
     {
       "time": "2026-12-20T19:11:10+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-20T19:41:12+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -185,7 +189,9 @@
     "NVDA": [
       "d80b7387-a0d1-414d-8aa7-34feffd3a3f8",
       "2452fbc5-2b65-43e6-9dac-43ea79cdc838",
+      "dcc2548a-54e2-3fc6-92b3-57cbe3756b05",
       "819754fb-881f-3ac6-b08e-4aab179ee1a3",
+      "870826b5-e111-3062-bb64-d32df6906ee6",
       "79dbb7f2-f422-3ccc-942c-814698bbfbbb",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "79531553-c678-302f-b733-2e9a983b781b",
@@ -199,10 +205,10 @@
       "b104fdf0-062d-34dd-bf22-0acdb333726a",
       "763a07d3-c6ef-3dc1-97ce-b65287024e06",
       "6c7e5061-c1ee-3cd6-afd4-b22e4cf691d6",
-      "f9a65d5a-3995-3953-9b94-8f1f47f57f27",
-      "0a82d174-62f6-3a6f-95e6-4960c585da9b",
       "957b99c5-48a7-3b21-b2b8-708566306026",
       "7ae803d9-7dfa-3a20-ae8d-24bcb454431a",
+      "f9a65d5a-3995-3953-9b94-8f1f47f57f27",
+      "0a82d174-62f6-3a6f-95e6-4960c585da9b",
       "4b3240b6-6750-370b-82fa-9cab67ca6032",
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
@@ -376,8 +382,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ]
   },
@@ -498,6 +504,23 @@
         {
           "title": "Wall Street's \"Shadow Banks\" Are Quietly Paying Up to 11% in Dividends. Did the Fed Just Give Them a 2027 Tailwind?",
           "link": "https://www.fool.com/investing/2026/12/20/wall-street-s-shadow-banks-are-quietly-paying-up-to-11-in-dividends-did-the-fed-just-give-them-a-2027-tailwind/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "3 Things That Will Determine What Happens to Nvidia Stock in 2027",
+          "link": "https://www.fool.com/investing/2026/12/20/3-things-that-will-determine-what-happens-to-nvidia-stock-in-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Lutnick Faces Fresh Republican Criticism Over Nvidia Chips",
+          "link": "https://finance.yahoo.com/technology/articles/lutnick-faces-fresh-republican-criticism-182408718.html?.tsrc=rss"
         }
       ]
     }

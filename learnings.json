@@ -101,5 +101,23 @@
     "missing_info": [],
     "missed": [],
     "time": "2026-12-20T18:33:58+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine Trades abgeschlossen, was zu einem Total-Profit-and-Loss (PnL) von 0 führt.",
+      "Es sind keine Kursbewegungen registriert, die der Bot verpasst oder falsch gehandelt hätte, da der 'big_moves' Array leer ist."
+    ],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-20T19:41:14+00:00"
   }
 ]

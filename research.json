@@ -1,6 +1,6 @@
 {
   "_makro": {
-    "time": "2026-12-20T18:33:59+00:00",
+    "time": "2026-12-20T19:41:16+00:00",
     "werte": {
       "Rohöl WTI (CL=F)": 4.52,
       "Rohöl Brent (BZ=F)": 3.57,
@@ -11,5 +11,28 @@
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
       "Euro in Dollar (EURUSD=X)": -1.08
     }
+  },
+  "NVDA": {
+    "time": "2026-12-20T19:41:29+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuellen Makroindikatoren weisen gemischte Trends auf, insbesondere die signifikante Fallquote des Erdgases. Geopolitische Spannungen und trade-Konflikte könnten Unsicherheit stiften. Die Aktie von NVDA hat eine positive Entwicklung gezeigt, ist jedoch verbunden mit wachsenden Risiken im Chip-Markt und bei Wettbewerbern.",
+    "risks": [
+      "Fallquote von Erdgas (NG=F) könnte indirekt auf die Konjunktur im technologischen Sektor reagieren.",
+      "Geopolitische Spannungen und trade-Konflikte könnten kurzfristig Unsicherheit stiften.",
+      "Wettbewerber wie AMD haben signifikante positive Trends gezeigt, was Konkurrenzpression erhöhen könnte."
+    ],
+    "related": [
+      "AMD",
+      "MSFT",
+      "TXN",
+      "INTC",
+      "CL=F"
+    ],
+    "topics": [
+      "Semikonduktortechnologie",
+      "Technologie-Markt",
+      "Globaler Wirtschaftswachstum",
+      "Trade-Konflikte"
+    ]
   }
 }

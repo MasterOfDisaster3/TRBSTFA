@@ -1,0 +1,40 @@
+[
+  {
+    "time": "2026-12-20T19:41:44+00:00",
+    "comment": "Die Strategien scheinen aufgrund der fehlenden Trades und den geringen Sharpe-Verhältnissen in einigen Fällen nicht optimal zu funktionieren. Es ist notwendig, neue Parametervarianten zu prüfen, um den Profit zu verbessern.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(5, 10, 75)",
+        "why": "Eine höhere Periode könnte die Anpassungsfähigkeit verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 30, 70, 150)",
+        "why": "Eine längere Tagesperiode könnte die Trends besser identifizieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(10, 20, 80)",
+        "why": "Eine längere Periode könnte den RSI-Index stabilisieren und seltene, aber starken Trends besser erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(5, 30, 60, 200)",
+        "why": "Eine kürzere Periode könnte schneller Sensitivität an sich aufbauen und Trends erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -5.0
+        }
+      }
+    ]
+  }
+]
