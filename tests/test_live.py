@@ -61,13 +61,16 @@ class NewsAndIdeasTests(unittest.TestCase):
         class IdeaBrain:
             def _complete(self, s, u):
                 return json.dumps({"comment": "Mehr Rücksetzer testen.",
-                                   "ideas": [{"family": "rsi_reversion", "params": [3, 12, 65], "why": "kürzer"},
+                                   "ideas": [{"family": "rsi_reversion", "params": [3, 12, 65], "why": "kürzer",
+                                              "widerlegt_wenn": {"verluste_in_folge": 4, "verlust_pct": -6}},
                                              {"family": "evil", "params": [1]}]})
         with tempfile.TemporaryDirectory() as tmp:
             text = run_lab(Path(tmp), list(data), fetch=lambda s: data[s], brain=IdeaBrain())
             self.assertIn("Ideen des Sprachmodells", text)
             ideas = json.loads((Path(tmp) / "ideas.json").read_text())
             self.assertEqual([i["strategy"] for i in ideas[0]["ideas"]], ["rsi_reversion(3, 12, 65)"])
+            self.assertEqual(ideas[0]["ideas"][0]["widerlegt_wenn"]["verluste_in_folge"], 4)
+            self.assertTrue((Path(tmp) / "learnings.json").exists())
 
 
 class LiveTests(unittest.TestCase):
@@ -154,6 +157,23 @@ class FalsificationTests(unittest.TestCase):
         closes = [100, 100, 90, 90, 100, 100, 90, 90, 100, 100]
         r = run(closes, [1, 0, 0, 1, 0, 0, 1, 0, 0, 0], 0, 10, FeeModel())
         self.assertGreaterEqual(r.max_losses_in_row, 1)
+
+
+class LearningTests(unittest.TestCase):
+    def test_review_flags_missed_moves_and_uses_model(self):
+        from trbstfa.learn import collect_facts, review
+        closes = [100.0 + (i % 2) * 0.5 for i in range(30)] + [110.0]
+        facts = collect_facts({"closed": [{"symbol": "AAA", "day": "2026-12-20", "pnl": 1.0}]}, {"AAA": closes}, {}, "2026-12-01")
+        self.assertTrue(facts["big_moves"][0]["missed"])
+        out = review(None, facts, fees_paid=5.0)
+        self.assertIn("Gebühren", out["lessons"][0])
+
+        class Critic:
+            def _complete(self, s, u):
+                return '{"lessons": ["Quartalszahlen fehlen"], "missing_info": ["Termine"], "missed": []}'
+        out = review(Critic(), facts, 5.0)
+        self.assertEqual(out["by"], "Sprachmodell")
+        self.assertEqual(out["missing_info"], ["Termine"])
 
 
 class TimeframeStudyTests(unittest.TestCase):

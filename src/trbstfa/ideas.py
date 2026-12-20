@@ -20,9 +20,11 @@ Verfügbare Bausteine (nur diese!):
 - trend_rsi [periode 2-30, kaufen_unter 5-45, verkaufen_ueber 40-90, trend_tage 20-250]
 - sma_cross [schnell 2-100, langsam 10-300, schnell < langsam]
 - breakout [einstieg_tage 5-200, ausstieg_tage 3-100, ausstieg < einstieg]
-Bewerte kurz, was schwach ist, und schlage bis zu 8 neue Parametervarianten vor.
+Berücksichtige die Lehren aus den letzten Nachbetrachtungen. Bewerte kritisch, was schwach ist, und schlage
+bis zu 8 neue Parametervarianten vor. Lege für jede Idee ihre Nullhypothese fest: ab wann gilt sie als widerlegt?
 Antworte ausschließlich mit JSON:
-{"comment": "2-3 Sätze auf Deutsch", "ideas": [{"family": "...", "params": [..], "why": "ein Satz"}]}"""
+{"comment": "2-3 Sätze auf Deutsch", "ideas": [{"family": "...", "params": [..], "why": "ein Satz",
+ "widerlegt_wenn": {"verluste_in_folge": 2-10, "verlust_pct": -1 bis -30}}]}"""
 
 LIMITS = {
     "rsi_reversion": [(2, 30), (5, 45), (40, 90)],
@@ -65,12 +67,27 @@ def summarize(repertoire: dict, regime_stats: dict) -> str:
     return "\n".join(rows) or "Repertoire leer"
 
 
-def ask_ideas(brain, repertoire: dict, regime_stats: dict) -> tuple[str, list[tuple[StrategySpec, str]]]:
-    raw = brain._complete(IDEAS_PROMPT, summarize(repertoire, regime_stats))
+def validate_falsification(rule) -> dict | None:
+    try:
+        n, pct = int(rule["verluste_in_folge"]), float(rule["verlust_pct"])
+    except (TypeError, KeyError, ValueError):
+        return None
+    return {"verluste_in_folge": n, "verlust_pct": round(pct, 1)} if 2 <= n <= 10 and -30 <= pct <= -1 else None
+
+
+def ask_ideas(brain, repertoire: dict, regime_stats: dict, lessons: list[str] | None = None
+              ) -> tuple[str, list[tuple[StrategySpec, str]], dict[str, dict]]:
+    context = summarize(repertoire, regime_stats)
+    if lessons:
+        context += "\nLehren aus den Nachbetrachtungen:\n" + "\n".join(f"- {l}" for l in lessons[-15:])
+    raw = brain._complete(IDEAS_PROMPT, context)
     data = json.loads(re.search(r"\{.*\}", raw, re.DOTALL).group(0))
-    ideas = []
+    ideas, rules = [], {}
     for idea in data.get("ideas", [])[:8]:
         spec = validate(idea) if isinstance(idea, dict) else None
         if spec:
             ideas.append((spec, str(idea.get("why", ""))[:200]))
-    return str(data.get("comment", ""))[:600], ideas
+            rule = validate_falsification(idea.get("widerlegt_wenn"))
+            if rule:
+                rules[spec.label()] = rule
+    return str(data.get("comment", ""))[:600], ideas, rules

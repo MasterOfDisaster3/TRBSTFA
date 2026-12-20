@@ -273,14 +273,42 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     runner = _load(state_dir / "runner.json", {})
     extra: list[StrategySpec] = []
     idea_lines: list[str] = []
+    # Nachbetrachtung: Fakten sammelt der Bot, das Sprachmodell (falls vorhanden) bewertet kritisch
+    from .learn import collect_facts, review
+    learnings = _load(state_dir / "learnings.json", [])
+    since = learnings[-1]["time"][:10] if learnings else "0000"
+    series_for_review = {}
+    for symbol in watchlist:
+        try:
+            series_for_review[symbol] = [b.close for b in fetch(symbol)]
+        except Exception:
+            pass
+    broker_state = _load(state_dir / "broker.json", {})
+    holdings = {s: p["quantity"] for s, p in broker_state.get("positions", {}).items()}
+    fees_paid = 0.0
+    if (state_dir / "journal.sqlite").exists():
+        fees_paid = sum(f.fees for f in Journal(state_dir / "journal.sqlite").fills() if f.time.date().isoformat() >= since)
+    learned = review(brain, collect_facts(runner, series_for_review, holdings, since), fees_paid)
+    learned["time"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    learnings.append(learned)
+    _save(state_dir / "learnings.json", learnings[-200:])
+    lessons = [l for entry in learnings[-10:] for l in entry.get("lessons", []) + entry.get("missing_info", [])]
+    learn_lines = ["", f"## Nachbetrachtung ({learned['by']})", "",
+                   f"Geschlossene Trades seit {since}: {len(learned['facts']['closed_trades'])}, Ergebnis "
+                   f"{learned['facts']['pnl_total']:+.2f} USD, Gebühren {learned['fees_paid']:.2f} USD."]
+    for title, key in (("Lehren", "lessons"), ("Fehlende Informationen", "missing_info"), ("Verpasste oder falsch gehandelte Bewegungen", "missed")):
+        if learned[key]:
+            learn_lines += ["", f"**{title}:**"] + [f"- {x}" for x in learned[key]]
+    rules: dict[str, dict] = {}
     if brain is not None:  # Sprachmodell prüft das Repertoire und schlägt neue Kandidaten vor
         from .ideas import ask_ideas
         try:
-            comment, ideas = ask_ideas(brain, repertoire, runner.get("regime_stats", {}))
+            comment, ideas, rules = ask_ideas(brain, repertoire, runner.get("regime_stats", {}), lessons)
             extra = [spec for spec, _ in ideas]
             log_ideas = _load(state_dir / "ideas.json", [])
             log_ideas.append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "comment": comment,
-                              "ideas": [{"strategy": spec.label(), "why": why} for spec, why in ideas]})
+                              "ideas": [{"strategy": spec.label(), "why": why, "widerlegt_wenn": rules.get(spec.label())}
+                                        for spec, why in ideas]})
             _save(state_dir / "ideas.json", log_ideas[-100:])
             idea_lines = ["", "## Ideen des Sprachmodells", "", comment, ""] + [
                 f"- {spec.label()}: {why}" for spec, why in ideas] + [
@@ -309,6 +337,13 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
                              f"{ev.test_bh.net_return_pct:.1f} | {ev.test.sharpe:.2f} / {ev.test_bh.sharpe:.2f} | {_robust_cell(o.robust)} | {o.note} |")
             else:
                 lines.append(f"| {symbol} | {o.regime} | {o.action} | – | – | – | – | – | {o.note} |")
+    for symbol, entries in repertoire.items():  # Nullhypothese des Sprachmodells für seine übernommenen Ideen
+        if symbol.startswith("_"):
+            continue
+        for entry in entries.values():
+            label = f"{entry['family']}{tuple(entry['params'])}"
+            if label in rules:
+                entry["widerlegt_wenn"], entry["quelle"] = rules[label], "Sprachmodell"
     _save(rep_path, repertoire)
     from .pine import to_pine
     pine_dir = state_dir / "pine"
@@ -316,7 +351,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     for symbol, entries in repertoire.items():
         if symbol != "_history" and entries:
             (pine_dir / f"{symbol}.pine").write_text(to_pine(symbol, entries))
-    text = "\n".join(lines + idea_lines) + "\n"
+    text = "\n".join(lines + learn_lines + idea_lines) + "\n"
     (state_dir / "lab_report.md").write_text(text)
     return text
 
