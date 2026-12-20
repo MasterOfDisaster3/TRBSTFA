@@ -1,0 +1,15 @@
+{
+  "_makro": {
+    "time": "2026-12-20T18:31:23+00:00",
+    "werte": {
+      "Rohöl WTI (CL=F)": 4.52,
+      "Rohöl Brent (BZ=F)": 3.57,
+      "Weizen (ZW=F)": 2.95,
+      "Gold (GC=F)": -1.76,
+      "Erdgas (NG=F)": -10.07,
+      "Volatilitätsindex VIX (^VIX)": -25.2,
+      "US-Zinsen 10 Jahre (^TNX)": 1.97,
+      "Euro in Dollar (EURUSD=X)": -1.08
+    }
+  }
+}

@@ -21,4 +21,9 @@ if want and strategy.position_size == 0
     strategy.entry("Long", strategy.long)
 if not want and strategy.position_size > 0
     strategy.close("Long")
+want_short = false
+if want_short and strategy.position_size == 0
+    strategy.entry("Short", strategy.short)
+if not want_short and strategy.position_size < 0
+    strategy.close("Short")
 bgcolor(regime == "aufwaerts" ? color.new(color.green, 92) : regime == "abwaerts" ? color.new(color.red, 92) : regime == "volatil" ? color.new(color.orange, 92) : na)

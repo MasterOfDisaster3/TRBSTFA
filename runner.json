@@ -9,7 +9,9 @@
     "JPM": "2026-12-18",
     "XOM": "2026-12-18",
     "KO": "2026-12-18",
-    "SPY": "2026-12-18"
+    "SPY": "2026-12-18",
+    "SH": "2026-12-18",
+    "PSQ": "2026-12-18"
   },
   "open": {
     "AAPL": {
@@ -26,12 +28,24 @@
       "regime": "aufwaerts",
       "cost": 934.6168725204467,
       "strategy": "trend_rsi(4, 30, 50, 100)"
+    },
+    "SH": {
+      "regime": "volatil",
+      "strategy": "trend_rsi(2, 20, 50, 100)",
+      "direction": "long",
+      "cost": 987.1330963001252
+    },
+    "PSQ": {
+      "regime": "volatil",
+      "strategy": "trend_rsi(2, 20, 50, 100)",
+      "direction": "long",
+      "cost": 992.075648891449
     }
   },
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.9372999806251745,
-  "last_equity": 9997.68899498749,
+  "last_equity": 9996.000234994888,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -92,6 +106,10 @@
     {
       "time": "2026-12-20T18:28:46+00:00",
       "equity": 9997.69
+    },
+    {
+      "time": "2026-12-20T18:31:32+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
