@@ -1,0 +1,31 @@
+// TRBSTFA – automatisch erzeugt aus dem Strategie-Repertoire des Bots
+// Lizenz: PolyForm Noncommercial 1.0.0 – Fabian (MasterOfDisaster3) und Stanislaus (Teydra)
+//@version=5
+strategy("TRBSTFA XOM", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=10, commission_type=strategy.commission.cash_per_order, commission_value=0.35, slippage=1)
+
+// Marktlage wie im Bot
+sma200 = ta.sma(close, 200)
+rising = sma200 > sma200[20]
+vol20 = ta.stdev(math.log(close / close[1]), 20)
+volavg = ta.sma(vol20, 252)
+regime = vol20 > 1.5 * volavg ? "volatil" : close > sma200 and rising ? "aufwaerts" : close < sma200 and not rising ? "abwaerts" : "seitwaerts"
+
+// aufwaerts: sma_cross(6, 50)
+s0 = ta.sma(close, 6) > ta.sma(close, 50)
+// seitwaerts: rsi_reversion(5, 10, 50)
+var int s2_p = 0
+s2_r = ta.rsi(close, 5)
+s2_p := s2_p == 0 and s2_r < 10 ? 1 : s2_p == 1 and s2_r > 50 ? 0 : s2_p
+s2 = s2_p == 1
+// volatil: rsi_reversion(2, 10, 70)
+var int s3_p = 0
+s3_r = ta.rsi(close, 2)
+s3_p := s3_p == 0 and s3_r < 10 ? 1 : s3_p == 1 and s3_r > 70 ? 0 : s3_p
+s3 = s3_p == 1
+
+want = (regime == "aufwaerts" and s0) or (regime == "seitwaerts" and s2) or (regime == "volatil" and s3)
+if want and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+if not want and strategy.position_size > 0
+    strategy.close("Long")
+bgcolor(regime == "aufwaerts" ? color.new(color.green, 92) : regime == "abwaerts" ? color.new(color.red, 92) : regime == "volatil" ? color.new(color.orange, 92) : na)
