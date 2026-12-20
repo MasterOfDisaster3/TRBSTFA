@@ -1,0 +1,36 @@
+[
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [
+        {
+          "symbol": "AAPL",
+          "move_pct": 2.75,
+          "sigma_x": 2.2,
+          "held": true,
+          "missed": false
+        }
+      ],
+      "news": [
+        {
+          "symbol": "SPY",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)"
+        }
+      ],
+      "falsified": []
+    },
+    "fees_paid": 1.05,
+    "by": "Regel",
+    "lessons": [],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-20T18:16:45+00:00"
+  }
+]
