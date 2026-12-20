@@ -49,7 +49,7 @@ def _summary(broker: PaperBroker, runner: dict, benchmark_pct: float | None) -> 
         "| Kennzahl | USD | EUR |",
         "| --- | --- | --- |",
         f"| Startkapital | {start:,.2f} | {start * fx:,.2f} |",
-        f"| Wert der Positionen | {positions:,.2f} | {positions * fx:,.2f} |",
+        f"| Wert des Bestands | {positions:,.2f} | {positions * fx:,.2f} |",
         f"| Cash-Reserve | {broker.cash:,.2f} | {broker.cash * fx:,.2f} |",
         f"| **Gesamtwert** | **{total:,.2f}** | **{total * fx:,.2f}** |",
         f"| **{'Rendite' if ret >= 0 else 'Verlust'} seit Start** | **{total - start:+,.2f} ({ret:+.2f} %)** | |",
@@ -219,7 +219,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     except Exception:
         pass
     log = _summary(broker, runner, benchmark) + log[1:] + [
-        "", "## Offene Positionen", "",
+        "", "## Bestand (gekaufte Aktien, ausgeführt)", "",
         "| Aktie | Stück | Einstand USD | Kurs USD | Marktwert USD | Gewinn/Verlust % |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
@@ -229,7 +229,27 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
                    f"{(price / pos.avg_price - 1) * 100:+.2f} |")
     if not broker.positions:
         log.append("| – | – | – | – | – | – |")
-    log += ["", f"Abgeschlossene Trades bisher: {len(runner['closed'])}"]
+    log += ["", "## Offene Orders (noch nicht ausgeführt)", "",
+            "| Aktie | Auftrag | Stück | Auslöser |", "| --- | --- | --- | --- |"]
+    for sym, pos in sorted(broker.positions.items()):
+        if pos.stop_loss:
+            log.append(f"| {sym} | Stop-Loss-Verkauf | {pos.quantity:g} | bei {pos.stop_loss:,.2f} USD oder tiefer |")
+        if pos.take_profit:
+            log.append(f"| {sym} | Ziel-Verkauf | {pos.quantity:g} | bei {pos.take_profit:,.2f} USD oder höher |")
+    if not broker.positions:
+        log.append("| – | – | – | – |")
+    all_fills = journal.fills()
+    buys = sum(f.side is Side.BUY for f in all_fills)
+    log += ["", "## Trades (jeder Kauf und jeder Verkauf)", "",
+            f"Bisher {len(all_fills)} Trades: {buys} Käufe, {len(all_fills) - buys} Verkäufe.", "",
+            "| Tag | Aktie | Art | Stück | Kurs USD | Betrag USD | Gebühr USD | Grund |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for f in reversed(all_fills[-30:]):
+        log.append(f"| {f.time.date()} | {f.symbol} | {'Kauf' if f.side is Side.BUY else 'Verkauf'} | {f.quantity:g} | "
+                   f"{f.price:,.2f} | {f.quantity * f.price:,.2f} | {f.fees:,.2f} | {f.order_reason or '–'} |")
+    if not all_fills:
+        log.append("| – | – | – | – | – | – | – | – |")
+    log += ["", f"Verkaufte Bestände mit Ergebnis (gekauft und wieder verkauft): {len(runner['closed'])}"]
     _save(state_dir / "broker.json", _broker_to_state(broker))
     _save(state_dir / "runner.json", runner)
     text = "\n".join(log) + "\n"
