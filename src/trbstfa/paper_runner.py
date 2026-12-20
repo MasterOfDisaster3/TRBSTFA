@@ -1,0 +1,184 @@
+"""Täglicher Paper-Trading-Lauf und wöchentlicher Laborlauf mit gespeichertem Zustand.
+
+Zustand liegt in einem Ordner (Standard: state/):
+- repertoire.json  Strategien je Aktie und Marktlage, mit Historie
+- broker.json      Cash und Positionen des Paper-Kontos
+- runner.json      zuletzt verarbeiteter Handelstag, offene Trades, Ergebnisse je Marktlage
+- journal.sqlite   alle Ausführungen (Grundlage für den Steuerbericht)
+- lab_report.md / paper_report.md  lesbare Berichte
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .brain.base import Brain
+from .broker import PaperBroker
+from .broker.paper import _Position
+from .data import fetch_bars
+from .engine import Engine
+from .fees import FeeModel
+from .journal import Journal
+from .lab import research_symbol, update_repertoire
+from .models import Bar, MarketSnapshot, Mode, Proposal, Side
+from .regime import classify
+from .risk import RiskConfig, RiskManager
+from .strategies import StrategySpec
+
+DEFAULT_WATCHLIST = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "KO", "SPY"]
+STOP_PCT = 0.08
+TARGET_PCT = 0.30
+
+
+def _load(path: Path, default):
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def _save(path: Path, data) -> None:
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str))
+
+
+class RepertoireBrain(Brain):
+    """Gehirn ohne KI: wählt aus dem Repertoire die Strategie für die aktuelle Marktlage."""
+
+    def __init__(self, repertoire: dict, holdings: dict[str, float]):
+        self.repertoire, self.holdings = repertoire, holdings
+        self.last_regime: dict[str, str | None] = {}
+        self.last_strategy: dict[str, str | None] = {}
+
+    def propose(self, snapshot: MarketSnapshot, mode: Mode):  # type: ignore[override]
+        closes = [b.close for b in snapshot.bars["1d"]]
+        regime = classify(closes)[-1]
+        entry = self.repertoire.get(snapshot.symbol, {}).get(regime) if regime else None
+        self.last_regime[snapshot.symbol] = regime
+        spec = StrategySpec(entry["family"], tuple(entry["params"])) if entry else None
+        self.last_strategy[snapshot.symbol] = spec.label() if spec else None
+        wants_in = bool(spec and spec.build()(closes)[-1] == 1)
+        held = self.holdings.get(snapshot.symbol, 0) > 0
+        price = snapshot.price
+        if held and not wants_in:
+            why = f"{regime}: {spec.label()} steigt aus" if spec else f"{regime}: keine Strategie für diese Marktlage"
+            return Proposal(snapshot.symbol, Side.SELL, 1.0, price, None, None, why)
+        if not held and wants_in:
+            return Proposal(snapshot.symbol, Side.BUY, 0.8, price, price * (1 - STOP_PCT),
+                            price * (1 + TARGET_PCT), f"{regime}: {spec.label()}")
+        return None
+
+    def _complete(self, system: str, user: str) -> str:  # pragma: no cover
+        raise NotImplementedError
+
+
+def _broker_from_state(data: dict, fees: FeeModel, starting_cash: float) -> PaperBroker:
+    broker = PaperBroker(cash=data.get("cash", starting_cash), fees=fees)
+    broker.positions = {s: _Position(**p) for s, p in data.get("positions", {}).items()}
+    broker.last_prices = data.get("last_prices", {})
+    return broker
+
+
+def _broker_to_state(broker: PaperBroker) -> dict:
+    return {"cash": broker.cash, "positions": {s: asdict(p) for s, p in broker.positions.items()},
+            "last_prices": broker.last_prices}
+
+
+def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None) -> str:
+    fees = fees or FeeModel()
+    state_dir.mkdir(parents=True, exist_ok=True)
+    rep_path = state_dir / "repertoire.json"
+    repertoire = _load(rep_path, {})
+    runner = _load(state_dir / "runner.json", {})
+    lines = [f"# Laborbericht {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC", "",
+             "| Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Hinweis |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for symbol in watchlist:
+        try:
+            closes = [b.close for b in fetch(symbol)]
+        except Exception as exc:  # Datenquelle ausgefallen: Aktie diesmal überspringen
+            lines.append(f"| {symbol} | – | Fehler | – | – | – | – | {exc} |")
+            continue
+        report = research_symbol(symbol, closes, fees, repertoire.get(symbol, {}),
+                                 runner.get("regime_stats", {}).get(symbol, {}))
+        update_repertoire(repertoire, report)
+        for o in report.outcomes:
+            ev = o.evaluation
+            if ev:
+                lines.append(f"| {symbol} | {o.regime} | {o.action} | {ev.spec.label()} | {ev.test.net_return_pct:.1f} | "
+                             f"{ev.test_bh.net_return_pct:.1f} | {ev.test.sharpe:.2f} / {ev.test_bh.sharpe:.2f} | {o.note} |")
+            else:
+                lines.append(f"| {symbol} | {o.regime} | {o.action} | – | – | – | – | {o.note} |")
+    _save(rep_path, repertoire)
+    text = "\n".join(lines) + "\n"
+    (state_dir / "lab_report.md").write_text(text)
+    return text
+
+
+def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
+                   starting_cash: float = 10_000.0, fx_symbol: str = "EURUSD=X") -> str:
+    fees = fees or FeeModel()
+    state_dir.mkdir(parents=True, exist_ok=True)
+    repertoire = _load(state_dir / "repertoire.json", {})
+    runner = _load(state_dir / "runner.json", {"processed": {}, "open": {}, "regime_stats": {}, "closed": []})
+    broker = _broker_from_state(_load(state_dir / "broker.json", {}), fees, starting_cash)
+    journal = Journal(state_dir / "journal.sqlite")
+
+    try:
+        broker.fx_rate_to_eur = 1 / fetch(fx_symbol)[-1].close
+    except Exception:
+        broker.fx_rate_to_eur = runner.get("fx_rate_to_eur", 0.92)
+    runner["fx_rate_to_eur"] = broker.fx_rate_to_eur
+
+    brain = RepertoireBrain(repertoire, broker.open_positions())
+    engine = Engine(brain, RiskManager(RiskConfig(max_position_pct=10.0), fees), broker, journal, Mode.SINGLE_STOCK)
+    engine.day_start_equity = runner.get("last_equity", broker.equity())
+
+    log = [f"# Paper-Trading {datetime.now(timezone.utc):%Y-%m-%d} (Spielgeld, keine echten Orders)", ""]
+    for symbol in watchlist:
+        try:
+            bars: list[Bar] = fetch(symbol)
+        except Exception as exc:
+            log.append(f"- {symbol}: keine Kursdaten ({exc})")
+            continue
+        last_day = bars[-1].time.date().isoformat()
+        if runner["processed"].get(symbol) == last_day:
+            continue  # diesen Handelstag schon verarbeitet
+        brain.holdings = broker.open_positions()
+        snapshot = MarketSnapshot(symbol, "USD", bars[-1].close, {"1d": bars}, time=bars[-1].time)
+        held_before = broker.open_positions().get(symbol, 0)
+        result = engine.step(snapshot)
+        runner["processed"][symbol] = last_day
+        regime = brain.last_regime.get(symbol)
+
+        for fill in journal.fills()[-3:]:
+            if fill.symbol != symbol or fill.time != bars[-1].time:
+                continue
+            if fill.side is Side.BUY:
+                runner["open"][symbol] = {"regime": regime, "cost": fill.quantity * fill.price + fill.fees,
+                                          "strategy": brain.last_strategy.get(symbol)}
+            elif symbol in runner["open"]:
+                opened = runner["open"].pop(symbol)
+                pnl = fill.quantity * fill.price - fill.fees - opened["cost"]
+                stats = runner["regime_stats"].setdefault(symbol, {}).setdefault(opened["regime"], {"pnl": 0.0, "trades": 0})
+                stats["pnl"] += pnl
+                stats["trades"] += 1
+                stats["return_pct"] = stats["pnl"] / (starting_cash * 0.10) * 100
+                runner["closed"].append({"symbol": symbol, "day": last_day, "pnl": round(pnl, 2), **opened})
+
+        if result.action == "executed" or held_before != broker.open_positions().get(symbol, 0):
+            log.append(f"- **{symbol}** ({regime}): {result.action} – {result.detail}")
+        else:
+            log.append(f"- {symbol} ({regime}): {result.action} – {result.detail}")
+
+    equity = broker.equity()
+    runner["last_equity"] = equity
+    runner.setdefault("equity_curve", []).append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                                  "equity": round(equity, 2)})
+    log += ["", f"Depotwert: {equity:,.2f} USD (Start {starting_cash:,.0f}), Cash {broker.cash:,.2f}",
+            f"Offene Positionen: {broker.open_positions() or 'keine'}",
+            f"Abgeschlossene Trades bisher: {len(runner['closed'])}"]
+    _save(state_dir / "broker.json", _broker_to_state(broker))
+    _save(state_dir / "runner.json", runner)
+    text = "\n".join(log) + "\n"
+    (state_dir / "paper_report.md").write_text(text)
+    return text

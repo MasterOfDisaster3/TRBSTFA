@@ -51,11 +51,36 @@ python -m unittest discover -s tests
 Für den KI-Anbieter braucht der Bot einen **API-Schlüssel**. Ein Chat-Abo
 (z. B. Claude Pro, ChatGPT Plus) reicht nicht.
 
+## Strategie-Labor und Paper-Trading
+
+```bash
+trbstfa lab --state state          # Repertoire entwickeln, prüfen, verbessern
+trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
+```
+
+- **Marktlagen:** aufwärts, abwärts, seitwärts, volatil (`regime.py`). Für jede Lage
+  sucht das Labor eine eigene Strategie, sodass ein Repertoire entsteht.
+- **Entwickeln und prüfen:** Rund 90 Kandidaten aus vier Familien (Trendfolge,
+  RSI-Rücksetzer, Ausbruch, RSI mit Trendfilter) werden auf 70 % der Historie
+  optimiert und auf den letzten 30 % geprüft. Übernommen wird nur, was dort netto
+  im Plus ist und ein mindestens so gutes Rendite-Risiko-Verhältnis wie
+  Kaufen-und-Halten hat.
+- **Verbessern:** Vom Gewinner werden Varianten getestet. Eine Variante ersetzt
+  ihn nur, wenn sie im Training und im Test besser ist.
+- **Verwerfen:** Jede Strategie wird bei jedem Laborlauf neu geprüft und fliegt
+  raus, wenn sie nicht mehr besteht oder im Paper-Trading mehr als 5 % ihres
+  Budgets verliert.
+- **Dauerbetrieb:** `.github/workflows/paper-trading.yml` läuft Mo–Fr nach
+  US-Börsenschluss auf GitHub-Servern, das Labor montags. Der Zustand (Repertoire,
+  Paper-Konto, Journal, Berichte) liegt im Branch `paper-state`.
+- **Kursdaten:** Yahoo Finance ohne Schlüssel. Fällt die Quelle aus, nutzt der Bot
+  Twelve Data, sofern das Repository-Secret `TRBSTFA_TWELVEDATA_KEY` gesetzt ist.
+
 ## Fahrplan
 
 1. Grundgerüst: Konfiguration, KI-Adapter, Risiko, Paper-Broker, Journal, Steuerbericht ✔
-2. Marktdaten und News (mehrere Timeframes, Event-Datenbank für historische News-Reaktionen)
-3. Backtest-Engine mit netto gerechneten Ergebnissen
+2. Kursdaten, Backtest, Strategie-Labor mit Repertoire je Marktlage, Paper-Trading-Dauerlauf ✔
+3. News und mehrere Timeframes (Event-Datenbank für historische News-Reaktionen), KI-Gehirn im Labor
 4. Interactive-Brokers-Adapter (zuerst Paper-Konto)
 5. Strategie-Labor: Strategien automatisch erzeugen, im Backtest und Paper-Trading prüfen
 6. Fondsmodus

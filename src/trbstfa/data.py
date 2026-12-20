@@ -1,0 +1,94 @@
+"""Marktdaten ohne Broker-Konto.
+
+Standardquelle: öffentliche Chart-Schnittstelle von Yahoo Finance (kein Schlüssel nötig,
+inoffiziell, nur für private Tests und Paper-Trading gedacht; Kurse können verzögert sein).
+Optional: Twelve Data mit eigenem Schlüssel (TRBSTFA_TWELVEDATA_KEY, kostenloser Plan verfügbar).
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import os
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .models import Bar
+
+_UA = {"user-agent": "Mozilla/5.0 (trbstfa paper-trading bot)"}
+
+
+def _get_json(url: str, timeout: float = 30.0) -> dict:
+    req = urllib.request.Request(url, headers=_UA)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read())
+
+
+def fetch_yahoo(symbol: str, range_: str = "5y", interval: str = "1d") -> list[Bar]:
+    url = (
+        f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}"
+        f"?range={range_}&interval={interval}&includePrePost=false"
+    )
+    data = _get_json(url)["chart"]["result"][0]
+    quote = data["indicators"]["quote"][0]
+    bars = []
+    for i, ts in enumerate(data.get("timestamp", [])):
+        o, h, l, c, v = (quote[k][i] for k in ("open", "high", "low", "close", "volume"))
+        if None in (o, h, l, c):
+            continue  # Lücken (Feiertage, unvollständige Kerzen) überspringen
+        bars.append(Bar(datetime.fromtimestamp(ts, tz=timezone.utc), o, h, l, c, v or 0.0))
+    return bars
+
+
+def fetch_twelvedata(symbol: str, outputsize: int = 1250, interval: str = "1day") -> list[Bar]:
+    key = os.environ.get("TRBSTFA_TWELVEDATA_KEY")
+    if not key:
+        raise RuntimeError("TRBSTFA_TWELVEDATA_KEY fehlt")
+    query = urllib.parse.urlencode(
+        {"symbol": symbol, "interval": interval, "outputsize": outputsize, "apikey": key, "order": "ASC"}
+    )
+    data = _get_json(f"https://api.twelvedata.com/time_series?{query}")
+    if data.get("status") != "ok":
+        raise RuntimeError(data.get("message", "Twelve Data Fehler"))
+    return [
+        Bar(
+            datetime.fromisoformat(v["datetime"]).replace(tzinfo=timezone.utc),
+            float(v["open"]), float(v["high"]), float(v["low"]), float(v["close"]), float(v.get("volume", 0)),
+        )
+        for v in data["values"]
+    ]
+
+
+def fetch_bars(symbol: str, source: str = "auto") -> list[Bar]:
+    if source == "auto":
+        try:
+            return fetch_yahoo(symbol)
+        except Exception:
+            if os.environ.get("TRBSTFA_TWELVEDATA_KEY") and "=" not in symbol:
+                return fetch_twelvedata(symbol)
+            raise
+    if source == "yahoo":
+        return fetch_yahoo(symbol)
+    if source == "twelvedata":
+        return fetch_twelvedata(symbol)
+    raise ValueError(f"Unbekannte Datenquelle: {source}")
+
+
+def save_csv(bars: list[Bar], path: str | Path) -> None:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["time", "open", "high", "low", "close", "volume"])
+        for b in bars:
+            w.writerow([b.time.isoformat(), b.open, b.high, b.low, b.close, b.volume])
+
+
+def load_csv(path: str | Path) -> list[Bar]:
+    with open(path, newline="") as fh:
+        return [
+            Bar(datetime.fromisoformat(r["time"]), float(r["open"]), float(r["high"]),
+                float(r["low"]), float(r["close"]), float(r["volume"]))
+            for r in csv.DictReader(fh)
+        ]

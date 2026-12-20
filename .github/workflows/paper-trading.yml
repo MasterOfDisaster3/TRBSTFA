@@ -1,0 +1,70 @@
+# Paper-Trading im Dauerbetrieb: läuft auf GitHub-Servern, nicht auf eurem Rechner.
+# Spielgeld, keine Broker-Verbindung, keine echten Orders.
+name: Paper-Trading
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"   # Mo-Fr 22:30 UTC, nach US-Börsenschluss
+  workflow_dispatch:   # manueller Start: Labor + Paper-Tag
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Zustand vom Branch paper-state laden
+        run: |
+          if git ls-remote --exit-code --heads origin paper-state >/dev/null; then
+            git fetch --depth 1 origin paper-state
+            git worktree add state origin/paper-state
+          else
+            git worktree add --detach state
+            git -C state checkout --orphan paper-state
+            git -C state rm -rf --quiet . || true
+          fi
+
+      - name: Installieren
+        run: pip install -e .
+
+      - name: Strategie-Labor (bei manuellem Start)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
+        run: |
+          trbstfa lab --state state | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Strategie-Labor (Wochenrhythmus)
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ ! -f state/repertoire.json ]; then
+            trbstfa lab --state state | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Paper-Trading-Tag
+        env:
+          TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
+        run: trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Zustand speichern
+        run: |
+          cd state
+          git config user.name "trbstfa-bot"
+          git config user.email "trbstfa-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Paper-Trading $(date -u +%Y-%m-%d)" || exit 0
+          git push origin HEAD:paper-state

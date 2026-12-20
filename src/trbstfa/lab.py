@@ -1,0 +1,204 @@
+"""Strategie-Labor: baut je Aktie ein Repertoire von Strategien für verschiedene Marktlagen.
+
+Ablauf je Aktie und Marktlage (aufwaerts, abwaerts, seitwaerts, volatil):
+1. Entwickeln: alle Kandidaten aus dem Baukasten werden auf dem Trainingszeitraum getestet,
+   aktiv nur an Tagen mit dieser Marktlage.
+2. Prüfen: die besten Kandidaten müssen auf einem späteren Testzeitraum bestehen, den die
+   Optimierung nie gesehen hat (gegen Overfitting): netto im Plus und mindestens so gutes
+   Rendite-Risiko-Verhältnis (Sharpe) wie Kaufen-und-Halten in derselben Marktlage.
+3. Verbessern: vom Gewinner werden Varianten erzeugt (Parameter verschoben). Eine Variante
+   ersetzt ihn nur, wenn sie im Training besser ist UND im Test besteht und mehr verdient.
+4. Behalten oder verwerfen: bestehende Repertoire-Strategien werden bei jedem Lauf neu geprüft.
+   Wer nicht mehr besteht oder im Paper-Trading zu viel verliert, fliegt raus.
+
+Ergebnisse sind Forschungsbefunde, kein Gewinnversprechen.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+
+from .backtest import Result, run
+from .fees import FeeModel
+from .regime import REGIMES, classify
+from .strategies import FAMILIES, StrategySpec, candidate_grid
+
+WARMUP = 220
+MIN_TRAIN_TRADES = 3
+MIN_TEST_TRADES = 1
+TOP_K = 5
+MAX_PAPER_LOSS_PCT = -5.0  # verwirft eine Strategie, wenn sie im Paper-Trading so viel verliert
+
+
+@dataclass
+class Evaluation:
+    spec: StrategySpec
+    train: Result
+    test: Result
+    test_bh: Result
+
+    @property
+    def passes(self) -> bool:
+        return (
+            self.test.trades >= MIN_TEST_TRADES
+            and self.test.net_return_pct > 0
+            and self.test.sharpe >= self.test_bh.sharpe
+        )
+
+
+@dataclass
+class RegimeOutcome:
+    regime: str
+    evaluation: Evaluation | None
+    action: str  # "neu", "verbessert", "behalten", "verworfen", "keine"
+    note: str
+    candidates_tested: int = 0
+    variants_tested: int = 0
+
+
+@dataclass
+class SymbolReport:
+    symbol: str
+    outcomes: list[RegimeOutcome] = field(default_factory=list)
+
+
+def _gated(signal: list[int], regimes: list[str | None], regime: str) -> list[int]:
+    return [s if r == regime else 0 for s, r in zip(signal, regimes)]
+
+
+def _evaluate(spec: StrategySpec, closes, regimes, regime, split, fees) -> Evaluation | None:
+    try:
+        raw = spec.build()(closes)
+    except (ValueError, ZeroDivisionError):
+        return None
+    pos = _gated(raw, regimes, regime)
+    bh = _gated([1] * len(closes), regimes, regime)
+    return Evaluation(
+        spec,
+        run(closes, pos, WARMUP, split, fees),
+        run(closes, pos, split, len(closes), fees),
+        run(closes, bh, split, len(closes), fees),
+    )
+
+
+def mutate(spec: StrategySpec) -> list[StrategySpec]:
+    """Varianten: jeder Parameter einzeln etwas kleiner und etwas größer."""
+    variants = []
+    for i, p in enumerate(spec.params):
+        for factor in (0.8, 1.25):
+            new = round(p * factor) if isinstance(p, int) else round(p * factor, 1)
+            if new == p or new <= 0:
+                continue
+            params = spec.params[:i] + (new,) + spec.params[i + 1:]
+            if spec.family == "sma_cross" and params[0] >= params[1]:
+                continue
+            if spec.family == "breakout" and params[1] >= params[0]:
+                continue
+            variants.append(StrategySpec(spec.family, params))
+    return variants
+
+
+def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: dict | None = None,
+                    paper_stats: dict | None = None, train_share: float = 0.7) -> SymbolReport:
+    existing = existing or {}
+    paper_stats = paper_stats or {}
+    report = SymbolReport(symbol)
+    if len(closes) < WARMUP + 300:
+        report.outcomes.append(RegimeOutcome("alle", None, "keine", "Zu wenig Kursdaten"))
+        return report
+
+    regimes = classify(closes)
+    split = WARMUP + int((len(closes) - WARMUP) * train_share)
+    grid = candidate_grid()
+
+    for regime in REGIMES:
+        # 1. Entwickeln
+        scored = []
+        for spec in grid:
+            ev = _evaluate(spec, closes, regimes, regime, split, fees)
+            if ev and ev.train.trades >= MIN_TRAIN_TRADES:
+                scored.append(ev)
+        scored.sort(key=lambda e: e.train.sharpe, reverse=True)
+
+        # 2. Prüfen
+        best = next((e for e in scored[:TOP_K] if e.passes), None)
+
+        # 3. Verbessern
+        variants_tested = 0
+        if best:
+            improved = True
+            while improved:
+                improved = False
+                for v in mutate(best.spec):
+                    ev = _evaluate(v, closes, regimes, regime, split, fees)
+                    variants_tested += 1
+                    if (ev and ev.passes and ev.train.trades >= MIN_TRAIN_TRADES
+                            and ev.train.sharpe > best.train.sharpe
+                            and ev.test.net_return_pct > best.test.net_return_pct):
+                        best, improved = ev, True
+                        break
+
+        # 4. Bestehende Strategie neu prüfen
+        old = existing.get(regime)
+        old_ev = None
+        if old:
+            old_ev = _evaluate(StrategySpec(old["family"], tuple(old["params"])), closes, regimes, regime, split, fees)
+            paper = paper_stats.get(regime, {})
+            if paper.get("return_pct", 0.0) <= MAX_PAPER_LOSS_PCT:
+                old_ev = None
+                note_old = f"Paper-Verlust {paper['return_pct']:.1f} %"
+            elif old_ev and not old_ev.passes:
+                old_ev = None
+                note_old = "besteht den Test nicht mehr"
+            else:
+                note_old = ""
+
+        if best and old_ev and old_ev.spec == best.spec:
+            outcome = RegimeOutcome(regime, best, "behalten", "Weiterhin bester Kandidat")
+        elif best and old_ev and old_ev.test.net_return_pct >= best.test.net_return_pct:
+            outcome = RegimeOutcome(regime, old_ev, "behalten", "Bestehende Strategie bleibt besser")
+        elif best and old:
+            outcome = RegimeOutcome(regime, best, "verbessert", f"Ersetzt {old['family']}{tuple(old['params'])}")
+        elif best:
+            outcome = RegimeOutcome(regime, best, "neu", "Neu ins Repertoire aufgenommen")
+        elif old_ev:
+            outcome = RegimeOutcome(regime, old_ev, "behalten", "Kein besserer Kandidat gefunden")
+        elif old:
+            outcome = RegimeOutcome(regime, None, "verworfen", f"Verworfen: {note_old}")
+        else:
+            outcome = RegimeOutcome(regime, None, "keine", "Kein Kandidat besteht den Test, Bot bleibt in Cash")
+        outcome.candidates_tested, outcome.variants_tested = len(grid), variants_tested
+        report.outcomes.append(outcome)
+    return report
+
+
+def update_repertoire(repertoire: dict, report: SymbolReport) -> dict:
+    """Schreibt das Laborergebnis ins Repertoire (JSON-fähiges dict) und führt eine Historie."""
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    entry = repertoire.setdefault(report.symbol, {})
+    history = repertoire.setdefault("_history", [])
+    for o in report.outcomes:
+        if o.regime not in REGIMES:
+            continue
+        if o.evaluation is None:
+            entry.pop(o.regime, None)
+        else:
+            prev = entry.get(o.regime, {})
+            same = prev.get("family") == o.evaluation.spec.family and tuple(prev.get("params", ())) == o.evaluation.spec.params
+            entry[o.regime] = {
+                "family": o.evaluation.spec.family,
+                "params": list(o.evaluation.spec.params),
+                "since": prev.get("since", now) if same else now,
+                "generation": prev.get("generation", 0) + (0 if same else 1),
+                "train": o.evaluation.train.as_dict(),
+                "test": o.evaluation.test.as_dict(),
+                "test_buy_hold": o.evaluation.test_bh.as_dict(),
+            }
+        history.append({"time": now, "symbol": report.symbol, "regime": o.regime, "action": o.action, "note": o.note,
+                         "strategy": None if o.evaluation is None else o.evaluation.spec.label()})
+    del history[:-500]
+    return repertoire
+
+
+__all__ = ["FAMILIES", "research_symbol", "update_repertoire", "mutate"]

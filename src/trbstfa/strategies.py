@@ -1,0 +1,114 @@
+"""Strategie-Bausteine. Jede Strategie liefert je Kerze eine Zielposition: 1 = investiert, 0 = Cash.
+
+Alle Signale verwenden nur Daten bis einschließlich der aktuellen Kerze (kein Blick in die Zukunft).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import product
+from typing import Callable
+
+Signal = Callable[[list[float]], list[int]]
+
+
+def _sma(values: list[float], n: int) -> list[float | None]:
+    out: list[float | None] = [None] * len(values)
+    total = 0.0
+    for i, v in enumerate(values):
+        total += v
+        if i >= n:
+            total -= values[i - n]
+        if i >= n - 1:
+            out[i] = total / n
+    return out
+
+
+def _rsi(values: list[float], n: int) -> list[float | None]:
+    out: list[float | None] = [None] * len(values)
+    gain = loss = 0.0
+    for i in range(1, len(values)):
+        change = values[i] - values[i - 1]
+        g, l = max(change, 0.0), max(-change, 0.0)
+        if i <= n:
+            gain += g / n
+            loss += l / n
+            if i < n:
+                continue
+        else:
+            gain = (gain * (n - 1) + g) / n
+            loss = (loss * (n - 1) + l) / n
+        out[i] = 100.0 if loss == 0 else 100 - 100 / (1 + gain / loss)
+    return out
+
+
+def sma_cross(fast: int, slow: int) -> Signal:
+    def signal(closes: list[float]) -> list[int]:
+        f, s = _sma(closes, fast), _sma(closes, slow)
+        return [1 if a is not None and b is not None and a > b else 0 for a, b in zip(f, s)]
+    return signal
+
+
+def rsi_reversion(period: int, buy_below: float, sell_above: float) -> Signal:
+    def signal(closes: list[float]) -> list[int]:
+        rsi, pos, out = _rsi(closes, period), 0, []
+        for r in rsi:
+            if r is not None:
+                if pos == 0 and r < buy_below:
+                    pos = 1
+                elif pos == 1 and r > sell_above:
+                    pos = 0
+            out.append(pos)
+        return out
+    return signal
+
+
+def breakout(entry: int, exit_: int) -> Signal:
+    def signal(closes: list[float]) -> list[int]:
+        pos, out = 0, []
+        for i, c in enumerate(closes):
+            if i >= entry and pos == 0 and c > max(closes[i - entry:i]):
+                pos = 1
+            elif i >= exit_ and pos == 1 and c < min(closes[i - exit_:i]):
+                pos = 0
+            out.append(pos)
+        return out
+    return signal
+
+
+def trend_filtered_rsi(period: int, buy_below: float, sell_above: float, trend: int) -> Signal:
+    """RSI-Rücksetzer kaufen, aber nur über dem langfristigen Durchschnitt."""
+    base = rsi_reversion(period, buy_below, sell_above)
+
+    def signal(closes: list[float]) -> list[int]:
+        sma = _sma(closes, trend)
+        return [p if s is not None and c > s else 0 for p, c, s in zip(base(closes), closes, sma)]
+    return signal
+
+
+@dataclass(frozen=True)
+class StrategySpec:
+    family: str
+    params: tuple
+
+    def build(self) -> Signal:
+        return FAMILIES[self.family](*self.params)
+
+    def label(self) -> str:
+        return f"{self.family}{self.params}"
+
+
+FAMILIES: dict[str, Callable[..., Signal]] = {
+    "sma_cross": sma_cross,
+    "rsi_reversion": rsi_reversion,
+    "breakout": breakout,
+    "trend_rsi": trend_filtered_rsi,
+}
+
+
+def candidate_grid() -> list[StrategySpec]:
+    specs = [StrategySpec("sma_cross", (f, s)) for f, s in product((5, 10, 20, 50), (30, 50, 100, 200)) if f < s]
+    specs += [StrategySpec("rsi_reversion", p) for p in product((2, 5, 14), (10, 20, 30), (50, 70))]
+    specs += [StrategySpec("breakout", p) for p in product((20, 55, 100), (10, 20, 50)) if p[1] < p[0]]
+    specs += [StrategySpec("trend_rsi", p) for p in product((2, 5), (10, 20, 30), (50, 70), (100, 200))]
+    return specs
