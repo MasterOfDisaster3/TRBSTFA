@@ -1,4 +1,4 @@
-# Laborbericht 2026-12-20 18:16 UTC
+# Laborbericht 2026-12-20 18:21 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
@@ -10,7 +10,7 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | AAPL | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | MSFT | aufwaerts | behalten | rsi_reversion(2, 8, 50) | 2.7 | -17.9 | 0.26 / -0.93 | 3/4 im Plus (+13.1, +4.4, +3.2, -0.5) | Kein besserer Kandidat gefunden |
 | MSFT | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| MSFT | seitwaerts | behalten | rsi_reversion(2, 20, 70) | 4.0 | -11.5 | 0.47 / -0.69 | 2/3 im Plus (-1.0, –, +13.9, +2.0) | Bestehende Strategie bleibt besser |
+| MSFT | seitwaerts | verbessert | trend_rsi(2, 30, 56, 250) | 3.1 | -11.5 | 0.66 / -0.69 | 2/3 im Plus (-2.2, –, +6.2, +1.0) | Ersetzt rsi_reversion(2, 20, 70) |
 | MSFT | volatil | behalten | sma_cross(6, 200) | 5.0 | -6.0 | 0.82 / -0.25 | 2/2 im Plus (–, –, +0.3, +3.8) | Kein besserer Kandidat gefunden |
 | NVDA | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
@@ -20,7 +20,7 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | AMZN | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | AMZN | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | AMZN | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| GOOGL | aufwaerts | behalten | rsi_reversion(11, 30, 50) | 22.1 | 29.5 | 1.53 / 0.90 | 1/2 im Plus (–, +13.5, -0.0, –) | Weiterhin bester Kandidat |
+| GOOGL | aufwaerts | verbessert | rsi_reversion(14, 30, 62) | 15.2 | 29.5 | 1.71 / 0.90 | 1/1 im Plus (–, –, +7.3, –) | Ersetzt rsi_reversion(11, 30, 50) |
 | GOOGL | abwaerts | behalten | rsi_reversion(2, 10, 50) | 4.8 | -4.3 | 0.77 / -0.46 | 2/2 im Plus (+8.3, –, –, +14.0) | Kein besserer Kandidat gefunden |
 | GOOGL | seitwaerts | behalten | sma_cross(12, 200) | 5.3 | -7.8 | 0.77 / -0.45 | 4/4 im Plus (+21.1, +2.8, +1.2, +8.2) | Kein besserer Kandidat gefunden |
 | GOOGL | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
@@ -40,11 +40,11 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | KO | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | KO | seitwaerts | behalten | sma_cross(5, 50) | 5.2 | 8.3 | 1.23 / 1.05 | 3/4 im Plus (+5.6, -6.3, +2.2, +5.5) | Kein besserer Kandidat gefunden |
 | KO | volatil | behalten | trend_rsi(2, 25, 70, 100) | 8.4 | 7.1 | 1.33 / 0.77 | 1/1 im Plus (–, –, –, +5.0) | Weiterhin bester Kandidat |
-| SPY | aufwaerts | behalten | trend_rsi(5, 20, 98, 125) | 13.3 | 5.9 | 0.99 / 0.45 | 4/4 im Plus (+10.9, +5.1, +9.1, +10.3) | Weiterhin bester Kandidat |
+| SPY | aufwaerts | verbessert | trend_rsi(5, 20, 62, 125) | 4.6 | 5.9 | 1.03 / 0.45 | 3/4 im Plus (+0.5, +3.0, +6.5, -1.1) | Ersetzt trend_rsi(5, 20, 98, 125) |
 | SPY | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SPY | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SPY | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 
 ## Nachbetrachtung (Regel)
 
-Geschlossene Trades seit 0000: 0, Ergebnis +0.00 USD, Gebühren 1.05 USD.
+Geschlossene Trades seit 2026-12-20: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
