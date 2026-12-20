@@ -138,6 +138,10 @@
     {
       "time": "2026-12-20T19:41:12+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-20T20:11:15+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -197,7 +201,7 @@
       "79531553-c678-302f-b733-2e9a983b781b",
       "5054db77-22dc-33c5-968c-f278524d5f2d",
       "d35712a4-4324-34e4-8894-61c83445e02f",
-      "220246d4-5237-3683-84e6-c0372404fec2",
+      "42c01f7d-6114-3c79-a182-2a6682758ae2",
       "1c0425d0-4bf8-304b-9f8b-7e256ec81352",
       "06becae8-23b0-3970-94b2-ff6ccee336e2",
       "8cbcd1d8-aa79-3b89-8686-4adaeb5f9fb7",
@@ -207,6 +211,7 @@
       "6c7e5061-c1ee-3cd6-afd4-b22e4cf691d6",
       "957b99c5-48a7-3b21-b2b8-708566306026",
       "7ae803d9-7dfa-3a20-ae8d-24bcb454431a",
+      "220246d4-5237-3683-84e6-c0372404fec2",
       "f9a65d5a-3995-3953-9b94-8f1f47f57f27",
       "0a82d174-62f6-3a6f-95e6-4960c585da9b",
       "4b3240b6-6750-370b-82fa-9cab67ca6032",
@@ -263,6 +268,7 @@
       "b341ee31-1008-3eb8-bc13-9f992eb93bad",
       "571279be-b82f-3b01-9d13-2b8110b5c149",
       "32121e9d-0c88-379b-a38e-14d3823c42df",
+      "fcb907d4-a153-30c5-813b-304d2d5166a6",
       "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160",
       "a280e04c-8d5e-3e7f-91cf-2652330d9389",
@@ -272,9 +278,9 @@
       "c514df22-3e72-492c-908d-ef1a54619390",
       "89aa833f-10a2-3870-9b1f-9ce36b3bf6a8",
       "f1d799f6-373b-3cc8-9115-5b76513d2d73",
-      "10aa1fae-0329-3474-ab6c-fb58eb183739",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "10aa1fae-0329-3474-ab6c-fb58eb183739",
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
@@ -382,8 +388,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ]
   },
@@ -521,6 +527,32 @@
         {
           "title": "Lutnick Faces Fresh Republican Criticism Over Nvidia Chips",
           "link": "https://finance.yahoo.com/technology/articles/lutnick-faces-fresh-republican-criticism-182408718.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Space Stocks im Allgemeinen und hat keinerlei direkte Bezug zur Aktie NVDA. Derzeitiger Makrolage bleibt neutral mit gemischten Trends.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "2 Space Stocks That Have Lost More Than Half Their Value Since May. I Think Both Are Worth Owning Through 2030.",
+          "link": "https://www.fool.com/investing/2026/12/20/2-space-stocks-that-have-lost-more-than-half-their-value-since-may-i-think-both-are-worth-owning-through-2030/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "“Close to a Trillion Dollars” of AI Debt Is Coming. Oracle and CoreWeave Will Pay Up to Get Theirs",
+          "link": "https://www.tikr.com/blog/close-to-a-trillion-dollars-of-ai-debt-is-coming-oracle-and-coreweave-will-pay-up-to-get-theirs?ref=yahoofinance&tlnk=yf-261220-c83mr8p3&.tsrc=rss"
         }
       ]
     }
