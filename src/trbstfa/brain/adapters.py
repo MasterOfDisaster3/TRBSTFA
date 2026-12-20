@@ -69,7 +69,11 @@ class OpenAICompatibleBrain(Brain):
             {
                 "model": self.model,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                # erzwingt gültiges JSON (OpenAI, Ollama); spürbar zuverlässiger bei kleinen lokalen Modellen
+                "response_format": {"type": "json_object"},
+                "max_tokens": 1500,
             },
+            timeout=180.0,
         )
         try:
             return data["choices"][0]["message"]["content"]
