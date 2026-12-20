@@ -1,0 +1,17 @@
+{
+  "ANT": {
+    "name": "Anthropic, PBC (Nasdaq)",
+    "ipo_date": "2026-11-19",
+    "ipo_price": 83.0,
+    "events": [
+      {
+        "date": "2026-12-21",
+        "what": "Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung)"
+      },
+      {
+        "date": "2027-01-05",
+        "what": "Ende der zweiten Lock-up-Tranche (rund 303 Mio. Aktien frei handelbar)"
+      }
+    ]
+  }
+}

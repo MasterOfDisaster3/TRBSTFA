@@ -13,18 +13,7 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung und Marktreaktionen)
-- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Musk erwähnt Grok 4.9 und Anthropic, was keinen direkten Einfluss auf Amazon hat. Die andere Marktdaten weisen keine dringenden Anhaltspunkte für Amazon auf.)
-- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Musk's statement about Grok 4.9 does not provide specific financial implications for GOOGL and is not urgent enough to affect the current strategy.)
-- META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23
-- XOM (seitwaerts): hold – Kurs 154.31
-- KO (aufwaerts): hold – Kurs 93.38
-- SPY (volatil): hold – Kurs 727.39; 1 neue Meldung(en), Sprachmodell: unveraendert (SPY-Holdern zahlt jährlich hohe Gebühren, aber SPYM bietet eine günstigere Alternative, was die laufende Strategie nicht beeinträchtigt.)
-- SH (volatil): hold – Kurs 34.01
-- PSQ (volatil): hold – Kurs 26.79
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
