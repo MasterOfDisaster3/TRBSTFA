@@ -56,38 +56,6 @@
   },
   "_history": [
     {
-      "time": "2026-12-20T14:12:03+00:00",
-      "symbol": "AMZN",
-      "regime": "aufwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T14:12:03+00:00",
-      "symbol": "AMZN",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T14:12:03+00:00",
-      "symbol": "AMZN",
-      "regime": "seitwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T14:12:03+00:00",
-      "symbol": "AMZN",
-      "regime": "volatil",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
       "time": "2026-12-20T14:12:04+00:00",
       "symbol": "GOOGL",
       "regime": "aufwaerts",
@@ -4054,6 +4022,38 @@
       "action": "behalten",
       "note": "Weiterhin bester Kandidat",
       "strategy": "trend_rsi(2, 20, 50, 100)"
+    },
+    {
+      "time": "2026-12-20T22:54:03+00:00",
+      "symbol": "NVDA",
+      "regime": "aufwaerts",
+      "action": "behalten",
+      "note": "Bestehende Strategie bleibt besser",
+      "strategy": "trend_rsi(2, 20, 70, 150)"
+    },
+    {
+      "time": "2026-12-20T22:54:03+00:00",
+      "symbol": "NVDA",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-20T22:54:03+00:00",
+      "symbol": "NVDA",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-20T22:54:03+00:00",
+      "symbol": "NVDA",
+      "regime": "volatil",
+      "action": "behalten",
+      "note": "Weiterhin bester Kandidat",
+      "strategy": "rsi_reversion(5, 30, 50)"
     }
   ],
   "MSFT": {
@@ -4535,9 +4535,10 @@
         7.29
       ],
       "widerlegt_wenn": {
-        "verluste_in_folge": 3,
-        "verlust_pct": -16.5
-      }
+        "verluste_in_folge": 2,
+        "verlust_pct": -15.0
+      },
+      "quelle": "Sprachmodell"
     }
   },
   "META": {

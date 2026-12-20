@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,366.00 |
-| Marktwert Portfolio | 4,499.53 | 4,214.26 |
-| Liquidität (Cash) | 5,496.47 | 5,147.99 |
-| **Depotwert gesamt** | **9,996.00** | **9,362.25** |
+| Startkapital | 10,000.00 | 9,369.00 |
+| Marktwert Portfolio | 4,499.53 | 4,215.61 |
+| Liquidität (Cash) | 5,496.47 | 5,149.64 |
+| **Depotwert gesamt** | **9,996.00** | **9,365.25** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Robert Kiyosaki und seine Aussage zu Crypto und weist keine direkten Kursrelevanz auf. Die gegebenen Makroindikatoren deuten auch keine direkten Einflüsse auf AAPL.)
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22
+- AAPL (aufwaerts): hold – Kurs 337.76
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf einen spezifischen Deal von IREN mit Microsoft und deutet an, dass Microsoft noch immer positive Perspektiven hat, ohne direkte Kursbewegungen oder Makroereignisse zu verbreiten. Es gibt keinen eindeutigen Grund, die Strategie zu ändern.)
+- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Aktie NVDA hat einen starken Anstieg, dabei stehen jedoch Risiken wie Semikundiererkrise und US-Chinashandelsbeziehungen. Die Schlagzeilen deuten auf optimistische Prognosen hin, aber auch auf aktive politische Maßnahmen. Neben den makroökonomischen Indikatoren gibt es Anzeiche)
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46

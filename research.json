@@ -1,6 +1,6 @@
 {
   "_makro": {
-    "time": "2026-12-20T21:48:55+00:00",
+    "time": "2026-12-20T22:53:26+00:00",
     "werte": {
       "Rohöl WTI (CL=F)": 4.52,
       "Rohöl Brent (BZ=F)": 3.57,
@@ -9,29 +9,31 @@
       "Erdgas (NG=F)": -10.07,
       "Volatilitätsindex VIX (^VIX)": -25.2,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -1.08
+      "Euro in Dollar (EURUSD=X)": -1.01
     }
   },
   "NVDA": {
-    "time": "2026-12-20T21:41:32+00:00",
+    "time": "2026-12-20T22:53:42+00:00",
     "bias": "neutral",
-    "reason": "Die Makro-Indikatoren weisen gemischte Tendenzen auf, mit erhöhten Rohöl- und Weizenpreisen sowie einem Rückgang des Erdgaspreises. Die Aktie NVDA hat einen starken Anstieg in den letzten Tagen, was positiv erscheint. Die Schlagzeilen deuten auf aktive politische Maßnahmen und optimistische Prognosen hin, was ebenfalls positiv ist. Allerdings gibt es auch einige Risiken, wie etwa die US-Chinashandelsbeziehungen und die semikundiererkrise, die negativ beeinflussen können.",
+    "reason": "Die aktuellen Markttrends und Schlagzeilen zeigen eine Mischung verschiedener Faktoren, die sowohl positive als auch negative Auswirkungen auf die Aktie NVDA haben könnten. Es gibt ein positives Signal durch die positive Entwicklung der Aktie selbst und die Unterstützung durch AMD, jedoch gibt es auch Risiken wie die Unstabilität in der Technologiebranche und höhere Zinssätze.",
     "risks": [
-      "Semikundiererkrise und talentmangel",
-      "US-Chinashandelsbeziehungen",
-      "Risiko von Rückschritten in der AI-Technologie"
+      "Geopolitische Unsicherheit im Nahen Osten könnte zu weiteren Unsicherheiten und Marktdisruptionen führen, was das Wachstum der technologischen Branche belasten könnte.",
+      "Höhere Zinssätze könnten den Wert von Aktien senken, insbesondere bei Unternehmen mit hohem Schuldendehmen.",
+      "Die Abhängigkeit von den Semikondensoren könnte weiterhin Risiken mit sich bringen, da die Verkäufe der US-Senate für die exportierten KI-Chips Einschränkungen einleiten könnten.",
+      "Die Unstabilität in der Technologiebranche, besonders bei Microsoft und Google, könnte einen negativen Einfluss auf die Werte dieser Unternehmen haben, was auch die Aktie NVDA beeinflussen könnte."
     ],
     "related": [
       "AMD",
       "MSFT",
-      "AAPL",
-      "INTC"
+      "GOOGL",
+      "CL=F",
+      "OIL"
     ],
     "topics": [
-      "semiconductor shortage",
-      "chipmaker performance",
-      "technology sector outlook",
-      "US-China trade relations"
+      "Semikonductoren-Markt",
+      "Technologie-Industrie",
+      "Energiepreise",
+      "Geopolitik im Nahen Osten"
     ]
   }
 }

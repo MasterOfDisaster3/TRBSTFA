@@ -161,5 +161,29 @@
     "missing_info": [],
     "missed": [],
     "time": "2026-12-20T21:48:54+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine Transaktionen abgeschlossen, sodass keine direkten Ergebnisse oder Lektionen aus den Handelsdaten abgeleitet werden können. Das könnte darauf hindeuten, dass der Trade-Regelungskodex nicht korrekt eingerichtet oder eine fehlende Information wie Termine, Makrodaten oder Sektortrends",
+      "Die gesamte Bilanz (PNL Total) und Gebühren (Fees Paid) sind null. Dies deutet darauf hin, dass entweder der Bot keine Handelsgeschehnisse hatte oder die Handelsregeln nicht aktiviert wurden."
+    ],
+    "missing_info": [
+      "Termine wie Quartalszahlen",
+      "Makrodaten"
+    ],
+    "missed": [
+      "Aktie: Keine Kursbewegungen wurden erfasst, da keine Handelsgeschehnisse protokolliert wurden.",
+      "Aktie: Der Bot hat keine großen Kursbewegungen verpasst, da keine Handelsgeschehnisse protokolliert wurden."
+    ],
+    "time": "2026-12-20T22:53:24+00:00"
   }
 ]

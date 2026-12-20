@@ -74,5 +74,59 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-20T22:54:02+00:00",
+    "comment": "Betrachtung der aktuellen Strategien und die Identifikation von Schwachstellen, um neue, optimierte Varianten zu entwickeln.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(3, 15, 65)",
+        "why": "Ein Kompromiss zwischen RSI-Überkaufs-Signalen und den überkompensierten Signalen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(8, 150)",
+        "why": "Mittlere Kurskorsing-Signale, um den zu oft angeschnittenen Trend zu vermeiden.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 20, 70, 200)",
+        "why": "Mehrfache Anwendung des RSI-Verfahrens, um den Trend zu bestätigen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 200)",
+        "why": "SMA-Überkorsing mit langem Langssignal, um langfristige Trends zu erfassen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 30, 65, 200)",
+        "why": "Trend_rsi mit kürzerem Einsteigungszeitraum, um schnellere Signale zu erhalten.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 70)",
+        "why": "Langfristige RSI-Überkaufs-Signale, um potenziell stärkere Anreizwerte zu erzeugen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]
