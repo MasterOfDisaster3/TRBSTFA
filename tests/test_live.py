@@ -80,7 +80,8 @@ class LiveTests(unittest.TestCase):
             state = Path(tmp)
             (state / "repertoire.json").write_text(json.dumps(rep))
             now = data["AAA"][-1].time + timedelta(hours=15)
-            live = lambda s: (data["AAA"][-1].close * 1.001, now)
+            px = data["AAA"][-1].close * 1.001
+            live = lambda s: [Bar(now, px, px, px, px, 1)]
             run_paper_step(state, ["AAA"], fetch=lambda s: data[s], live_price=live, news_fetch=lambda s: headlines[0])
             runner = json.loads((state / "runner.json").read_text())
             self.assertNotIn("news_log", runner)  # erste Meldungen werden nur gemerkt
@@ -90,6 +91,31 @@ class LiveTests(unittest.TestCase):
             self.assertEqual(runner["news_log"][-1]["decision"], "neu_pruefen")
             self.assertEqual(runner["relab"], ["AAA"])
             self.assertIn("neu_pruefen", report)
+
+
+class StandingOrderTests(unittest.TestCase):
+    def test_stop_triggers_on_interval_low_at_stop_price(self):
+        from trbstfa.broker import PaperBroker
+        from trbstfa.models import Order, Side
+        fees = FeeModel(slippage_bps=0)
+        b = PaperBroker(cash=10_000, fees=fees, trail_pct=0.08)
+        b.update_price("AAA", 100.0)
+        b.place_order(Order("AAA", Side.BUY, 10, 100.0, 92.0, 130.0, "x"))
+        self.assertEqual(b.update_price("AAA", 110.0, high=120.0, low=105.0), [])
+        self.assertAlmostEqual(b.positions["AAA"].stop_loss, 120.0 * 0.92)  # Trailing-Stop nachgezogen
+        fills = b.update_price("AAA", 112.0, high=113.0, low=109.0, open_=112.5)
+        self.assertEqual(fills[0].order_reason, "Trailing-Stop")
+        self.assertAlmostEqual(fills[0].price, 110.4)  # zum Orderkurs, nicht zum Schlusskurs
+
+    def test_gap_below_stop_fills_at_open(self):
+        from trbstfa.broker import PaperBroker
+        from trbstfa.models import Order, Side
+        b = PaperBroker(cash=10_000, fees=FeeModel(slippage_bps=0))
+        b.update_price("AAA", 100.0)
+        b.place_order(Order("AAA", Side.BUY, 10, 100.0, 92.0, 130.0, "x"))
+        fills = b.update_price("AAA", 88.0, high=89.0, low=85.0, open_=89.0)
+        self.assertAlmostEqual(fills[0].price, 89.0)
+        self.assertEqual(fills[0].order_reason, "Stop-Loss")
 
 
 class TimeframeStudyTests(unittest.TestCase):

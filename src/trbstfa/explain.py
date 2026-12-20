@@ -45,8 +45,9 @@ def reason_text(reason: str | None) -> str:
     """Übersetzt ein Order-Kürzel wie 'aufwaerts: rsi_reversion(5, 20, 70)' in einen Satz."""
     if not reason:
         return "–"
-    if reason in ("Stop-Loss", "Take-Profit"):
+    if reason in ("Stop-Loss", "Take-Profit", "Trailing-Stop"):
         return {"Stop-Loss": "Stop-Loss-Order ausgelöst (Verlustbegrenzung)",
+                "Trailing-Stop": "Trailing-Stop-Order ausgelöst (Kurs fiel um den festgelegten Abstand unter sein Hoch seit dem Kauf)",
                 "Take-Profit": "Take-Profit-Order ausgelöst (Kursziel erreicht, Gewinn gesichert)"}[reason]
     m = _REASON.match(reason)
     if not m:

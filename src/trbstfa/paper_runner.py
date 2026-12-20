@@ -32,6 +32,7 @@ from .strategies import StrategySpec
 DEFAULT_WATCHLIST = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "KO", "SPY"]
 STOP_PCT = 0.08
 TARGET_PCT = 0.30
+TRAIL_PCT = 0.08  # Trailing-Stop: Stop-Loss folgt dem Höchstkurs seit Kauf mit 8 % Abstand
 BENCHMARK = "SPY"
 
 
@@ -152,8 +153,11 @@ def _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, 
 
 
 def _broker_from_state(data: dict, fees: FeeModel, starting_cash: float) -> PaperBroker:
-    broker = PaperBroker(cash=data.get("cash", starting_cash), fees=fees)
+    broker = PaperBroker(cash=data.get("cash", starting_cash), fees=fees, trail_pct=TRAIL_PCT)
     broker.positions = {s: _Position(**p) for s, p in data.get("positions", {}).items()}
+    for pos in broker.positions.values():  # bestehende Positionen auf Trailing-Stop umstellen
+        if pos.trail_pct is None:
+            pos.trail_pct, pos.high_water = TRAIL_PCT, pos.avg_price
     broker.last_prices = data.get("last_prices", {})
     return broker
 
@@ -260,12 +264,19 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
         news_note = ""
         if live_price is not None:
             try:
-                price, t = live_price(symbol)
+                minute_bars = live_price(symbol)
+                last_check = runner.setdefault("last_check", {}).get(symbol)
+                seg = [m for m in minute_bars if last_check is None or m.time.isoformat() > last_check] or minute_bars[-1:]
             except Exception as exc:
                 log.append(f"- {symbol}: kein aktueller Kurs ({exc})")
                 continue
+            price, t = seg[-1].close, seg[-1].time
+            runner["last_check"][symbol] = t.isoformat()
             bars = [b for b in bars if b.time.date() < t.date()] + [Bar(t, price, price, price, price, 0.0)]
-            broker.last_prices[symbol], broker.clock = price, t
+            # Stehende Orders gegen Hoch und Tief seit der letzten Prüfung
+            for fill in broker.update_price(symbol, price, t, high=max(m.high for m in seg),
+                                            low=min(m.low for m in seg), open_=seg[0].open):
+                journal.record_fill(fill)
             if news_fetch is not None:
                 news_note = _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, engine, t)
         last_day = bars[-1].time.date().isoformat()
@@ -354,7 +365,9 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
             "| Wertpapier | Ordertyp | Stück | Auslösekurs |", "| --- | --- | --- | --- |"]
     for sym, pos in sorted(broker.positions.items()):
         if pos.stop_loss:
-            log.append(f"| {sym} | Stop-Loss-Order (Verkauf) | {pos.quantity:g} | bei {pos.stop_loss:,.2f} USD oder tiefer |")
+            kind = (f"Trailing-Stop-Order (Verkauf), {pos.trail_pct * 100:.0f} % unter Höchstkurs {pos.high_water:,.2f}"
+                    if pos.trail_pct and pos.high_water else "Stop-Loss-Order (Verkauf)")
+            log.append(f"| {sym} | {kind} | {pos.quantity:g} | bei {pos.stop_loss:,.2f} USD oder tiefer |")
         if pos.take_profit:
             log.append(f"| {sym} | Take-Profit-Order (Limit-Verkauf) | {pos.quantity:g} | bei {pos.take_profit:,.2f} USD oder höher |")
     if not broker.positions:

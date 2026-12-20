@@ -37,7 +37,8 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
         price = prices.get(sym, p["avg_price"])
         positions.append({"symbol": sym, "qty": p["quantity"], "avg": p["avg_price"], "price": price,
                           "value": p["quantity"] * price, "pnl_pct": (price / p["avg_price"] - 1) * 100,
-                          "stop": p.get("stop_loss"), "target": p.get("take_profit")})
+                          "stop": p.get("stop_loss"), "target": p.get("take_profit"),
+                          "trail": p.get("trail_pct"), "high_water": p.get("high_water")})
     pos_value = sum(p["value"] for p in positions)
     total = cash + pos_value
 
@@ -211,7 +212,7 @@ table('positions', ['Wertpapier','Stück','Einstandskurs $','Aktueller Kurs $','
   D.positions.map(p => [[p.symbol],[fmt(p.qty,0)],[fmt(p.avg)],[fmt(p.price)],[fmt(p.value)],[(p.pnl_pct>=0?'+':'')+fmt(p.pnl_pct), p.pnl_pct>=0?'pos':'neg'],[p.why_buy,'why'],[p.hold,'why']]), 'Portfolio leer');
 const orders = [];
 for (const p of D.positions) {
-  if (p.stop) orders.push([[p.symbol],['Stop-Loss-Order (Verkauf)'],[fmt(p.qty,0)],['bei ' + fmt(p.stop) + ' $ oder tiefer'],[fmt((p.stop/p.price-1)*100) + ' %']]);
+  if (p.stop) orders.push([[p.symbol],[p.trail ? 'Trailing-Stop-Order (Verkauf), ' + fmt(p.trail*100,0) + ' % unter Höchstkurs ' + fmt(p.high_water) + ' $' : 'Stop-Loss-Order (Verkauf)'],[fmt(p.qty,0)],['bei ' + fmt(p.stop) + ' $ oder tiefer'],[fmt((p.stop/p.price-1)*100) + ' %']]);
   if (p.target) orders.push([[p.symbol],['Take-Profit-Order (Limit-Verkauf)'],[fmt(p.qty,0)],['bei ' + fmt(p.target) + ' $ oder höher'],['+' + fmt((p.target/p.price-1)*100) + ' %']]);
 }
 table('orders', ['Wertpapier','Ordertyp','Stück','Auslösekurs','Abstand zum aktuellen Kurs'], orders, 'Keine offenen Orders');

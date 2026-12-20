@@ -21,3 +21,27 @@ Bericht: Branch `paper-state`, Datei `study_report.md`.
 
 Offene Ideen: Walk-Forward mit mehreren Testfenstern, Kombination mehrerer Strategien je
 Marktlage, News und KI-Gehirn als zusätzlicher Filter, Intraday-Daten.
+
+## Timeframe-Studie (2026-12-20, 10 US-Werte)
+
+**A. Zeitraster der Strategie** (alle Kandidaten, 70/30 Training/Test, netto):
+
+| Zeitraster | bestanden | Median Test netto | Ø Kosten im Test |
+| --- | --- | --- | --- |
+| Tag | 26 % | +1,91 % | 1,97 % |
+| Stunde | 15 % | −4,37 % | 6,12 % |
+| 15 Minuten | 24 % | −1,33 % | 1,61 % |
+| 5 Minuten | 16 % | −3,37 % | 5,39 % |
+
+Strategien auf Intraday-Kerzen verlieren nach Gebühren meist. Die Strategien bleiben deshalb auf Tageskerzen.
+
+**B. Prüfintervall** (Tagesstrategien des Repertoires, letzte ca. 60 Tage, 9 Werte):
+
+| Entscheidung | Ø netto | Ø Trades je Aktie | Ø Kosten |
+| --- | --- | --- | --- |
+| einmal täglich | +0,38 % | 4,0 | 38 $ |
+| stündlich | +3,09 % | 6,1 | 61 $ |
+| alle 15 Minuten | +1,91 % | 11,2 | 110 $ |
+| alle 5 Minuten | +0,92 % | 16,6 | 161 $ |
+
+Stündliches Nachprüfen der Tagesstrategie mit dem aktuellen Kurs war am besten. Häufiger erzeugt mehr Hin und Her, und die Gebühren fressen den Vorteil. Die Stichprobe ist klein (60 Tage). Stop-Loss, Trailing-Stop und Kursziel sind deshalb stehende Orders und werden alle 5 Minuten gegen Hoch und Tief der Minutenkerzen geprüft.

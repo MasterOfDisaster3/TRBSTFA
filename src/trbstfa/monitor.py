@@ -93,7 +93,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime)
     return kind
 
 
-def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes: int = 15,
+def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes: int = 60,
           config: str | None = "config.toml", once: bool = False) -> None:
     brain = brain_from_config(config)
     print(f"TRBSTFA Dauerbetrieb: Takt {interval} s, Strategie-Entscheidung alle {decide_minutes} Min., "

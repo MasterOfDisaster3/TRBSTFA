@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     watch.add_argument("--state", default="state")
     watch.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
     watch.add_argument("--interval", type=int, default=300, help="Sekunden zwischen zwei Kursabrufen")
-    watch.add_argument("--decide-minutes", type=int, default=15, help="Minuten zwischen zwei Strategie-Entscheidungen")
+    watch.add_argument("--decide-minutes", type=int, default=60, help="Minuten zwischen zwei Strategie-Entscheidungen")
     watch.add_argument("--config", default="config.toml", help="für das Sprachmodell (optional)")
     watch.add_argument("--once", action="store_true", help="nur einen Durchlauf")
 

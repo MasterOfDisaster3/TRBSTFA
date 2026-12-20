@@ -18,6 +18,8 @@ class _Position:
     avg_price: float
     stop_loss: float | None = None
     take_profit: float | None = None
+    trail_pct: float | None = None  # Trailing-Stop: Stop folgt dem Höchstkurs mit diesem Abstand
+    high_water: float | None = None
 
 
 @dataclass
@@ -30,19 +32,34 @@ class PaperBroker:
     last_prices: dict[str, float] = field(default_factory=dict)
 
     clock: datetime | None = None  # im Backtest/Paper: Zeit des aktuellen Kurses
+    trail_pct: float | None = None  # Standard für neue Positionen (None = fester Stop-Loss)
 
-    def update_price(self, symbol: str, price: float, time: datetime | None = None) -> list[Fill]:
-        """Neuer Kurs; löst Stop-Loss oder Take-Profit aus, wie es der Broker tun würde."""
+    def update_price(self, symbol: str, price: float, time: datetime | None = None,
+                     high: float | None = None, low: float | None = None, open_: float | None = None) -> list[Fill]:
+        """Neuer Kurs bzw. neues Kursintervall (Eröffnung, Hoch, Tief, Schluss seit der letzten Prüfung).
+
+        Stop-Loss und Take-Profit sind stehende Orders: Sie werden ausgelöst, sobald Hoch oder Tief
+        des Intervalls den Orderkurs erreicht, und zum Orderkurs ausgeführt (bei einer Kurslücke zum
+        ersten Kurs danach). Berühren beide Orders dasselbe Intervall, zählt vorsichtshalber der Stop."""
         self.last_prices[symbol] = price
         if time is not None:
             self.clock = time
         pos = self.positions.get(symbol)
         if not pos:
             return []
-        if pos.stop_loss is not None and price <= pos.stop_loss:
-            return [self._execute(Order(symbol, Side.SELL, pos.quantity, None, None, None, "Stop-Loss"), price)]
-        if pos.take_profit is not None and price >= pos.take_profit:
-            return [self._execute(Order(symbol, Side.SELL, pos.quantity, None, None, None, "Take-Profit"), price)]
+        hi = max(price, high) if high is not None else price
+        lo = min(price, low) if low is not None else price
+        first = open_ if open_ is not None else price
+        if pos.stop_loss is not None and lo <= pos.stop_loss:
+            fill_at = min(pos.stop_loss, first)
+            reason = "Trailing-Stop" if pos.trail_pct else "Stop-Loss"
+            return [self._execute(Order(symbol, Side.SELL, pos.quantity, None, None, None, reason), fill_at)]
+        if pos.take_profit is not None and hi >= pos.take_profit:
+            fill_at = max(pos.take_profit, first)
+            return [self._execute(Order(symbol, Side.SELL, pos.quantity, None, None, None, "Take-Profit"), fill_at)]
+        if pos.trail_pct:
+            pos.high_water = max(pos.high_water or pos.avg_price, hi)
+            pos.stop_loss = max(pos.stop_loss or 0.0, pos.high_water * (1 - pos.trail_pct))
         return []
 
     def place_order(self, order: Order) -> Fill:
@@ -70,7 +87,8 @@ class PaperBroker:
                 pos.quantity = new_qty
                 pos.stop_loss, pos.take_profit = order.stop_loss, order.take_profit
             else:
-                self.positions[order.symbol] = _Position(order.quantity, exec_price, order.stop_loss, order.take_profit)
+                self.positions[order.symbol] = _Position(order.quantity, exec_price, order.stop_loss, order.take_profit,
+                                                         self.trail_pct, exec_price if self.trail_pct else None)
         else:
             pos = self.positions.get(order.symbol)
             if not pos or pos.quantity < order.quantity:

@@ -84,10 +84,10 @@ def fetch_intraday(symbol: str, interval: str = "15m") -> list[Bar]:
     return fetch_yahoo(symbol, INTRADAY_RANGE[interval], interval)
 
 
-def fetch_live(symbol: str) -> tuple[float, datetime]:
-    """Letzter Kurs der Minutenkerzen (US-Werte nahezu in Echtzeit, europäische Börsen meist 15 Min. verzögert)."""
-    bar = fetch_yahoo(symbol, "1d", "1m")[-1]
-    return bar.close, bar.time
+def fetch_live(symbol: str) -> list[Bar]:
+    """Minutenkerzen des laufenden Handelstags (US-Werte nahezu in Echtzeit, europäische Börsen meist
+    15 Min. verzögert). Der Bot wertet Hoch und Tief seit der letzten Prüfung aus."""
+    return fetch_yahoo(symbol, "1d", "1m")
 
 
 def save_csv(bars: list[Bar], path: str | Path) -> None:

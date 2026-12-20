@@ -95,6 +95,17 @@ Hintergrund und Recherche: siehe `docs/`.
   stehen in `.gitignore`.
 - Live-Handel ist in dieser Version gesperrt (`trading_stage = "live"` wird abgelehnt).
 
+## Dauerbetrieb auf dem eigenen Rechner
+
+```bash
+trbstfa watch --state state --config config.toml --interval 300 --decide-minutes 60
+```
+
+- Mo–Fr 08:00–22:00 (Wien): alle 5 Minuten Kurs, stehende Orders (Stop-Loss, Trailing-Stop 8 %, Kursziel) gegen Hoch und Tief seit der letzten Prüfung und neue Nachrichten. Stündlich entscheidet er neu über die Strategie.
+- Ab 22:15 Tagesabschluss mit offiziellem Schlusskurs, danach Strategie-Labor mit Backtest-Gegenprüfung und, falls ein Sprachmodell angebunden ist, dessen Strategie-Ideen.
+- Sprachmodell optional und kostenlos lokal, z. B. Ollama (`provider = "openai_compatible"`, `base_url = "http://localhost:11434/v1"`). Ohne Modell entscheidet eine Stichwortregel über Nachrichten.
+- Liegt `state` in einem Git-Worktree des Branches `paper-state`, wird jeder Durchlauf gepusht. GitHub Actions springt nur ein, wenn der Rechner länger als 30 Minuten schweigt.
+
 ## Lizenz
 
 **PolyForm Noncommercial License 1.0.0** – siehe [LICENSE](LICENSE) und [NOTICE](NOTICE).
