@@ -36,8 +36,8 @@ jobs:
         working-directory: repo
         run: |
           if git ls-remote --exit-code --heads origin paper-state >/dev/null; then
-            git fetch --depth 1 origin paper-state
-            git worktree add state origin/paper-state
+            git fetch --depth 1 origin paper-state:refs/remotes/origin/paper-state
+            git worktree add --detach state origin/paper-state
           else
             git worktree add --detach state
             git -C state checkout --orphan paper-state
