@@ -11,6 +11,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .explain import REGIME_TEXT, reason_text, strategy_text
 from .journal import Journal
 from .regime import REGIMES, classify
 
@@ -64,6 +65,18 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
             "repertoire": {r: repertoire.get(sym, {}).get(r) for r in REGIMES},
         }
 
+    for p in positions:
+        buys = [f for f in fills if f.symbol == p["symbol"] and f.side.value == "buy"]
+        p["why_buy"] = reason_text(buys[-1].order_reason) if buys else "–"
+        regime = symbols.get(p["symbol"], {}).get("current_regime")
+        entry = repertoire.get(p["symbol"], {}).get(regime) if regime else None
+        if entry:
+            p["hold"] = (f"Aktuell {REGIME_TEXT.get(regime, regime)}. Halten, solange die Strategie investiert bleibt. "
+                         f"Verkaufsbedingung: {strategy_text(entry['family'], entry['params'])[1]}.")
+        else:
+            p["hold"] = (f"Aktuell {REGIME_TEXT.get(regime, regime or 'unbekannt')}: keine geprüfte Strategie für diese "
+                         "Marktlage, daher Verkauf beim nächsten Prüflauf.")
+        p["hold"] += f" Stop-Loss {p['stop']:,.2f} $, Kursziel {p['target']:,.2f} $." if p.get("stop") and p.get("target") else ""
     spy_curve = []
     if "SPY" in symbols and runner.get("benchmark_start"):
         base = runner["benchmark_start"]
@@ -86,7 +99,7 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
         "closed": runner.get("closed", [])[-50:],
         "trades": [{"day": f.time.date().isoformat(), "symbol": f.symbol,
                     "side": "Kauf" if f.side.value == "buy" else "Verkauf", "qty": f.quantity, "price": f.price,
-                    "amount": f.quantity * f.price, "fees": f.fees, "reason": f.order_reason}
+                    "amount": f.quantity * f.price, "fees": f.fees, "reason": reason_text(f.order_reason)}
                    for f in reversed(fills)][:200],
         "symbols": symbols,
         "history": [h for h in repertoire.get("_history", []) if h.get("action") != "keine"][-40:],
@@ -106,6 +119,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
 .kpi .l{color:var(--mute);font-size:12px}.kpi .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.kpi .e{color:var(--mute);font-size:12px}
 .pos{color:var(--pos)}.neg{color:var(--neg)}
+td.why{min-width:240px;max-width:380px;white-space:normal;font-size:12px;line-height:1.4}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
 th{color:var(--mute);font-weight:500}.scroll{overflow-x:auto}
 .chart{height:340px}.small{height:240px}
@@ -193,8 +207,8 @@ function table(id, cols, rows, empty) {
   if (!rows.length) { const tr = el('tr'); const td = el('td', empty); td.colSpan = cols.length; tr.append(td); t.append(tr); }
   for (const row of rows) { const tr = el('tr'); for (const [v, cls] of row) tr.append(el('td', v, cls)); t.append(tr); }
 }
-table('positions', ['Wertpapier','Stück','Einstandskurs $','Aktueller Kurs $','Marktwert $','Unrealisierter G/V %'],
-  D.positions.map(p => [[p.symbol],[fmt(p.qty,0)],[fmt(p.avg)],[fmt(p.price)],[fmt(p.value)],[(p.pnl_pct>=0?'+':'')+fmt(p.pnl_pct), p.pnl_pct>=0?'pos':'neg']]), 'Portfolio leer');
+table('positions', ['Wertpapier','Stück','Einstandskurs $','Aktueller Kurs $','Marktwert $','Unrealisierter G/V %','Warum gekauft','Warum gehalten / wann verkauft'],
+  D.positions.map(p => [[p.symbol],[fmt(p.qty,0)],[fmt(p.avg)],[fmt(p.price)],[fmt(p.value)],[(p.pnl_pct>=0?'+':'')+fmt(p.pnl_pct), p.pnl_pct>=0?'pos':'neg'],[p.why_buy,'why'],[p.hold,'why']]), 'Portfolio leer');
 const orders = [];
 for (const p of D.positions) {
   if (p.stop) orders.push([[p.symbol],['Stop-Loss-Order (Verkauf)'],[fmt(p.qty,0)],['bei ' + fmt(p.stop) + ' $ oder tiefer'],[fmt((p.stop/p.price-1)*100) + ' %']]);
@@ -204,7 +218,7 @@ table('orders', ['Wertpapier','Ordertyp','Stück','Auslösekurs','Abstand zum ak
 const nb = D.trades.filter(t => t.side === 'Kauf').length, ns = D.trades.length - nb;
 document.getElementById('tradecount').textContent = 'Jede ausgeführte Order, Kauf oder Verkauf, ist eine Transaktion. Bisher ' + D.trades.length + ': ' + nb + ' Käufe, ' + ns + ' Verkäufe.';
 table('trades', ['Datum','Wertpapier','Art','Stück','Ausführungskurs $','Kurswert $','Gebühr $','Grund'],
-  D.trades.map(t => [[t.day],[t.symbol],[t.side, t.side === 'Kauf' ? 'pos' : 'neg'],[fmt(t.qty,0)],[fmt(t.price)],[fmt(t.amount)],[fmt(t.fees)],[t.reason || '–']]), 'Noch keine Transaktionen');
+  D.trades.map(t => [[t.day],[t.symbol],[t.side, t.side === 'Kauf' ? 'pos' : 'neg'],[fmt(t.qty,0)],[fmt(t.price)],[fmt(t.amount)],[fmt(t.fees)],[t.reason || '–','why']]), 'Noch keine Transaktionen');
 table('closed', ['Verkauft am','Wertpapier','Marktlage','Strategie','Realisierter G/V $'],
   D.closed.slice().reverse().map(c => [[c.day],[c.symbol],[c.regime||'–'],[c.strategy||'–'],[(c.pnl>=0?'+':'')+fmt(c.pnl), c.pnl>=0?'pos':'neg']]), 'Noch keine realisierten Gewinne oder Verluste');
 table('history', ['Zeit','Aktie','Marktlage','Aktion','Strategie','Hinweis'],

@@ -56,6 +56,7 @@ class RegimeOutcome:
     note: str
     candidates_tested: int = 0
     variants_tested: int = 0
+    robust: list | None = None
 
 
 @dataclass
@@ -81,6 +82,25 @@ def _evaluate(spec: StrategySpec, closes, regimes, regime, split, fees) -> Evalu
         run(closes, pos, split, len(closes), fees),
         run(closes, bh, split, len(closes), fees),
     )
+
+
+def robustness(spec: StrategySpec, closes, regimes, regime, split, fees, windows: int = 4) -> list[float | None]:
+    """Gegenprobe in der Vergangenheit: Netto-Ergebnis in mehreren früheren Zeitfenstern.
+
+    "Hätte die Strategie auch früher funktioniert?" None = in diesem Fenster kein Trade."""
+    raw = _gated(spec.build()(closes), regimes, regime)
+    size = (split - WARMUP) // windows
+    out: list[float | None] = []
+    for w in range(windows):
+        a, b = WARMUP + w * size, WARMUP + (w + 1) * size
+        r = run(closes, raw, a, b, fees)
+        out.append(None if r.trades == 0 else round(r.net_return_pct, 2))
+    return out
+
+
+def robust_ok(windows: list[float | None]) -> bool:
+    traded = [w for w in windows if w is not None]
+    return not traded or sum(w > 0 for w in traded) * 2 >= len(traded)
 
 
 def mutate(spec: StrategySpec) -> list[StrategySpec]:
@@ -141,7 +161,8 @@ def pooled_ranking(series: dict[str, list[float]], fees: FeeModel, train_share: 
 
 def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: dict | None = None,
                     paper_stats: dict | None = None, train_share: float = 0.7,
-                    ranking: dict[str, list[StrategySpec]] | None = None) -> SymbolReport:
+                    ranking: dict[str, list[StrategySpec]] | None = None,
+                    extra: list[StrategySpec] | None = None) -> SymbolReport:
     existing = existing or {}
     paper_stats = paper_stats or {}
     report = SymbolReport(symbol)
@@ -151,7 +172,8 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
 
     regimes = classify(closes)
     split = WARMUP + int((len(closes) - WARMUP) * train_share)
-    grid = candidate_grid()
+    extra = [e for e in (extra or []) if e.family in FAMILIES]
+    grid = candidate_grid() + [e for e in extra if e not in candidate_grid()]
 
     for regime in REGIMES:
         # 1. Entwickeln
@@ -169,7 +191,12 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
             scored.sort(key=lambda e: e.train.sharpe, reverse=True)
 
         # 2. Prüfen
-        best = next((e for e in scored[:TOP_K] if e.passes), None)
+        # Die besten Kandidaten plus alle Ideen des Sprachmodells müssen den Test bestehen
+        shortlist = scored[:TOP_K] + [e for e in scored[TOP_K:] if e.spec in extra]
+        passing = [e for e in shortlist if e.passes]
+        best = next((e for e in passing
+                     if robust_ok(robustness(e.spec, closes, regimes, regime, split, fees))), None) \
+            or (passing[0] if passing else None)
 
         # 3. Verbessern
         variants_tested = 0
@@ -216,6 +243,8 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         else:
             outcome = RegimeOutcome(regime, None, "keine", "Kein Kandidat besteht den Test, Bot bleibt in Cash")
         outcome.candidates_tested, outcome.variants_tested = len(grid), variants_tested
+        if outcome.evaluation:
+            outcome.robust = robustness(outcome.evaluation.spec, closes, regimes, regime, split, fees)
         report.outcomes.append(outcome)
     return report
 
@@ -241,6 +270,7 @@ def update_repertoire(repertoire: dict, report: SymbolReport) -> dict:
                 "train": o.evaluation.train.as_dict(),
                 "test": o.evaluation.test.as_dict(),
                 "test_buy_hold": o.evaluation.test_bh.as_dict(),
+                "robust_windows": o.robust,
             }
         history.append({"time": now, "symbol": report.symbol, "regime": o.regime, "action": o.action, "note": o.note,
                          "strategy": None if o.evaluation is None else o.evaluation.spec.label()})

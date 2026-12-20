@@ -28,14 +28,29 @@ def main(argv: list[str] | None = None) -> int:
     lab = sub.add_parser("lab", help="Strategie-Labor: Repertoire entwickeln, prüfen, verbessern")
     lab.add_argument("--state", default="state")
     lab.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
+    lab.add_argument("--config", default="config.toml", help="Sprachmodell für Strategie-Ideen (optional)")
 
     paper = sub.add_parser("paper-step", help="Einen Paper-Trading-Tag verarbeiten")
     paper.add_argument("--state", default="state")
     paper.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
     paper.add_argument("--intraday", action="store_true", help="nur Kurse und offene Orders prüfen")
+    paper.add_argument("--live", action="store_true", help="aktueller Kurs, Nachrichten und Strategie-Entscheidung")
 
     study = sub.add_parser("study", help="Backtest-Studie über viele Aktien und alle Strategien")
     study.add_argument("--out", default="state/study_report.md")
+
+    watch = sub.add_parser("watch", help="Dauerbetrieb: Kurse, Orders, Nachrichten und Strategie laufend prüfen")
+    watch.add_argument("--state", default="state")
+    watch.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
+    watch.add_argument("--interval", type=int, default=300, help="Sekunden zwischen zwei Kursabrufen")
+    watch.add_argument("--decide-minutes", type=int, default=15, help="Minuten zwischen zwei Strategie-Entscheidungen")
+    watch.add_argument("--config", default="config.toml", help="für das Sprachmodell (optional)")
+    watch.add_argument("--once", action="store_true", help="nur einen Durchlauf")
+
+    tfs = sub.add_parser("tf-study", help="Timeframe-Studie: bestes Zeitraster und Prüfintervall")
+    tfs.add_argument("--state", default="state")
+    tfs.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
+    tfs.add_argument("--out", default="state/tf_study_report.md")
 
     dash = sub.add_parser("dashboard", help="Dashboard als HTML-Datei erzeugen")
     dash.add_argument("--state", default="state")
@@ -61,11 +76,44 @@ def main(argv: list[str] | None = None) -> int:
         Path(args.out).write_text(text)
         print(text)
         return 0
+    if args.command == "watch":
+        from .monitor import watch as run_watch
+        run_watch(Path(args.state), args.symbols.split(","), args.interval, args.decide_minutes, args.config, args.once)
+        return 0
+    if args.command == "tf-study":
+        import json
+        from .data import fetch_bars, fetch_intraday
+        from .tfstudy import run_tf_study
+        data = {}
+        for sym in args.symbols.split(","):
+            by_tf = {}
+            try:
+                by_tf["1d"] = fetch_bars(sym)
+                for tf in ("60m", "15m", "5m"):
+                    by_tf[tf] = fetch_intraday(sym, tf)
+            except Exception as exc:
+                print(f"{sym}: keine Daten ({exc})")
+            data[sym] = by_tf
+        rep_path = Path(args.state) / "repertoire.json"
+        repertoire = json.loads(rep_path.read_text()) if rep_path.exists() else {}
+        text = run_tf_study(data, {k: v for k, v in repertoire.items() if not k.startswith("_")})
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(text)
+        print(text)
+        return 0
     if args.command == "lab":
-        print(run_lab(Path(args.state), args.symbols.split(",")))
+        from .monitor import brain_from_config
+        print(run_lab(Path(args.state), args.symbols.split(","), brain=brain_from_config(args.config)))
         return 0
     if args.command == "paper-step":
-        print(run_paper_step(Path(args.state), args.symbols.split(","), intraday=args.intraday))
+        if args.live:
+            from .data import fetch_live
+            from .monitor import brain_from_config
+            from .news import fetch_news
+            print(run_paper_step(Path(args.state), args.symbols.split(","), live_price=fetch_live,
+                                 news_fetch=fetch_news, news_brain=brain_from_config("config.toml")))
+        else:
+            print(run_paper_step(Path(args.state), args.symbols.split(","), intraday=args.intraday))
         return 0
     if args.command == "check-config":
         cfg = load_config(args.path)

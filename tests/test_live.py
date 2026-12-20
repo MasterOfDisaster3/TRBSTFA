@@ -1,0 +1,117 @@
+import json
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from test_lab import synthetic
+
+from trbstfa.explain import reason_text, strategy_text
+from trbstfa.fees import FeeModel
+from trbstfa.ideas import validate
+from trbstfa.lab import robust_ok, robustness
+from trbstfa.models import Bar
+from trbstfa.news import model_review, rule_review
+from trbstfa.paper_runner import run_lab, run_paper_step
+from trbstfa.regime import classify
+from trbstfa.strategies import StrategySpec
+
+
+class ExplainTests(unittest.TestCase):
+    def test_reason_in_plain_language(self):
+        text = reason_text("aufwaerts: rsi_reversion(5, 20, 70)")
+        self.assertIn("Aufwärtstrend", text)
+        self.assertIn("unter 20", text)
+        self.assertIn("über 70", text)
+        self.assertIn("Verlustbegrenzung", reason_text("Stop-Loss"))
+        self.assertEqual(len(strategy_text("trend_rsi", (4, 30, 50, 100))), 2)
+
+
+class NewsAndIdeasTests(unittest.TestCase):
+    def test_rule_review(self):
+        self.assertEqual(rule_review([{"title": "Company faces fraud allegations"}])["decision"], "verkaufen")
+        self.assertEqual(rule_review([{"title": "Regulators open probe into unit"}])["decision"], "kauf_pausieren")
+        self.assertEqual(rule_review([{"title": "X agrees to acquire Y"}])["decision"], "neu_pruefen")
+        self.assertEqual(rule_review([{"title": "Shares edge higher"}])["decision"], "unveraendert")
+
+    def test_model_review_falls_back_on_garbage(self):
+        class Bad:
+            def _complete(self, s, u):
+                return "ich weiß nicht"
+        r = model_review(Bad(), "AAA", "x", [{"title": "Shares edge higher", "time": ""}])
+        self.assertEqual(r["by"], "Regel")
+
+    def test_validate_ideas(self):
+        self.assertEqual(validate({"family": "rsi_reversion", "params": [3, 15, 60]}), StrategySpec("rsi_reversion", (3, 15, 60)))
+        self.assertIsNone(validate({"family": "rsi_reversion", "params": [3, 80, 60]}))
+        self.assertIsNone(validate({"family": "sma_cross", "params": [50, 20]}))
+        self.assertIsNone(validate({"family": "os.system", "params": []}))
+
+    def test_robustness_windows(self):
+        closes = [b.close for b in synthetic(1300, 5)]
+        regimes = classify(closes)
+        w = robustness(StrategySpec("rsi_reversion", (5, 20, 70)), closes, regimes, "aufwaerts", 1000, FeeModel())
+        self.assertEqual(len(w), 4)
+        self.assertTrue(robust_ok([None, None]))
+        self.assertFalse(robust_ok([-1.0, -2.0, 3.0]))
+
+    def test_lab_uses_model_ideas(self):
+        data = {"AAA": synthetic(1300, 2), "BBB": synthetic(1300, 3), "CCC": synthetic(1300, 6)}
+
+        class IdeaBrain:
+            def _complete(self, s, u):
+                return json.dumps({"comment": "Mehr Rücksetzer testen.",
+                                   "ideas": [{"family": "rsi_reversion", "params": [3, 12, 65], "why": "kürzer"},
+                                             {"family": "evil", "params": [1]}]})
+        with tempfile.TemporaryDirectory() as tmp:
+            text = run_lab(Path(tmp), list(data), fetch=lambda s: data[s], brain=IdeaBrain())
+            self.assertIn("Ideen des Sprachmodells", text)
+            ideas = json.loads((Path(tmp) / "ideas.json").read_text())
+            self.assertEqual([i["strategy"] for i in ideas[0]["ideas"]], ["rsi_reversion(3, 12, 65)"])
+
+
+class LiveTests(unittest.TestCase):
+    def test_live_step_with_news(self):
+        data = {"AAA": synthetic(1300, 2), "EURUSD=X": synthetic(10, 4)}
+        rep = {"AAA": {r: {"family": "sma_cross", "params": [2, 3], "test": {"net_return_pct": 1, "sharpe": 1},
+                           "test_buy_hold": {"sharpe": 0}} for r in ("aufwaerts", "abwaerts", "seitwaerts", "volatil")}}
+        headlines = [[{"id": "1", "title": "Old news", "time": "", "link": ""}]]
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            (state / "repertoire.json").write_text(json.dumps(rep))
+            now = data["AAA"][-1].time + timedelta(hours=15)
+            live = lambda s: (data["AAA"][-1].close * 1.001, now)
+            run_paper_step(state, ["AAA"], fetch=lambda s: data[s], live_price=live, news_fetch=lambda s: headlines[0])
+            runner = json.loads((state / "runner.json").read_text())
+            self.assertNotIn("news_log", runner)  # erste Meldungen werden nur gemerkt
+            headlines[0] = [{"id": "2", "title": "AAA agrees to acquire BBB", "time": "", "link": ""}] + headlines[0]
+            report = run_paper_step(state, ["AAA"], fetch=lambda s: data[s], live_price=live, news_fetch=lambda s: headlines[0])
+            runner = json.loads((state / "runner.json").read_text())
+            self.assertEqual(runner["news_log"][-1]["decision"], "neu_pruefen")
+            self.assertEqual(runner["relab"], ["AAA"])
+            self.assertIn("neu_pruefen", report)
+
+
+class TimeframeStudyTests(unittest.TestCase):
+    def test_study_sections(self):
+        from trbstfa.tfstudy import run_tf_study
+        daily = synthetic(1300, 7)
+        start = daily[-20].time
+        intraday = {}
+        for tf, step in (("60m", 60), ("15m", 15), ("5m", 5)):
+            bars, t, p = [], start, daily[-20].close
+            for d in range(19):
+                for k in range(390 // step):
+                    p *= 1 + 0.001 * ((k * 7 + d) % 5 - 2)
+                    bars.append(Bar(start + timedelta(days=d, hours=14, minutes=30 + k * step), p, p * 1.001, p * 0.999, p, 1))
+            intraday[tf] = bars
+        data = {"AAA": {"1d": daily[:-19], **intraday}}
+        rep = {"AAA": {"aufwaerts": {"family": "rsi_reversion", "params": [5, 20, 70]},
+                       "seitwaerts": {"family": "rsi_reversion", "params": [5, 20, 70]}}}
+        text = run_tf_study(data, rep)
+        self.assertIn("Zeitraster", text)
+        self.assertIn("Alle 15 Minuten", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

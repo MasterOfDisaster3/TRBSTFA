@@ -1,0 +1,120 @@
+"""Dauerbetrieb auf einem eigenen Rechner (z. B. Laptop): `trbstfa watch`.
+
+Takt (Wiener Zeit):
+- Mo–Fr 08:00–22:00: alle `interval` Sekunden aktueller Kurs, Stop-Loss/Take-Profit, neue Nachrichten;
+  alle `decide_minutes` Minuten zusätzlich Strategie-Entscheidung mit dem aktuellen Kurs.
+- Mo–Fr ab 22:15: einmal Tagesabschluss mit offiziellem Schlusskurs, danach Strategie-Labor
+  (Backtest-Gegenprüfung des ganzen Repertoires, Ideen des Sprachmodells falls angebunden).
+- Sonst alle 30 Minuten Nachrichten prüfen.
+- Aktien mit strukturellen Nachrichten werden beim nächsten Durchlauf im Labor neu geprüft.
+
+Liegt der Zustandsordner in einem Git-Worktree des Branches paper-state, wird nach jedem Durchlauf
+committet und gepusht. GitHub Actions springt nur ein, wenn der Rechner länger als 30 Minuten schweigt.
+"""
+
+from __future__ import annotations
+
+import subprocess
+import time
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from .data import fetch_bars, fetch_live
+from .news import fetch_news
+from .paper_runner import _load, _save, run_lab, run_paper_step
+
+VIENNA = ZoneInfo("Europe/Vienna")
+
+
+def brain_from_config(path: str | Path | None):
+    """Sprachmodell aus config.toml (z. B. lokal über Ollama). Ohne Datei oder bei rule_based: None."""
+    if not path or not Path(path).exists():
+        return None
+    from .brain.adapters import create_brain
+    from .config import load_config
+    cfg = load_config(path)
+    if cfg.brain.provider == "rule_based":
+        return None
+    return create_brain(cfg.brain.provider, cfg.brain.model, cfg.brain.api_key_env, cfg.brain.base_url)
+
+
+def _git(state: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(state), *args], capture_output=True, text=True, timeout=120)
+
+
+def sync_down(state: Path) -> None:
+    """Hat GitHub in der Zwischenzeit übernommen, dessen Stand übernehmen."""
+    if not (state / ".git").exists():
+        return
+    _git(state, "fetch", "--quiet", "origin", "paper-state:refs/remotes/origin/paper-state")
+    if _git(state, "merge-base", "--is-ancestor", "refs/remotes/origin/paper-state", "HEAD").returncode != 0:
+        _git(state, "reset", "--quiet", "--hard", "refs/remotes/origin/paper-state")
+
+
+def sync_up(state: Path, label: str) -> None:
+    if not (state / ".git").exists():
+        return
+    _git(state, "add", "-A")
+    stamp = datetime.now(VIENNA).strftime("%Y-%m-%d %H:%M")
+    if _git(state, "-c", "user.name=trbstfa-laptop", "-c", "user.email=trbstfa-laptop@users.noreply.github.com",
+            "commit", "--quiet", "-m", f"Laptop {label} {stamp}").returncode == 0:
+        _git(state, "push", "--quiet", "origin", "HEAD:paper-state")
+
+
+def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime) -> str:
+    """Ein Durchlauf; gibt die Art des Laufs zurück."""
+    local = now.astimezone(VIENNA)
+    weekday = local.weekday() < 5
+    runner = _load(state / "runner.json", {})
+    kind = "ruhe"
+    if weekday and 8 <= local.hour < 22:
+        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=decide)
+        kind = "handel"
+    elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
+        run_paper_step(state, watchlist)
+        run_lab(state, watchlist, brain=brain)
+        runner = _load(state / "runner.json", {})
+        runner["daily_done"] = local.date().isoformat()
+        _save(state / "runner.json", runner)
+        kind = "tagesabschluss"
+    else:
+        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=False)
+        kind = "nachrichten"
+    runner = _load(state / "runner.json", {})
+    relab = runner.pop("relab", [])
+    if relab:
+        _save(state / "runner.json", runner)
+        run_lab(state, relab, brain=brain)
+        kind += "+labor"
+    from .dashboard import build_dashboard
+    build_dashboard(state, watchlist, fetch_bars)
+    return kind
+
+
+def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes: int = 15,
+          config: str | None = "config.toml", once: bool = False) -> None:
+    brain = brain_from_config(config)
+    print(f"TRBSTFA Dauerbetrieb: Takt {interval} s, Strategie-Entscheidung alle {decide_minutes} Min., "
+          f"Sprachmodell: {'ja' if brain else 'nein (Stichwortregel)'}", flush=True)
+    last_decision = 0.0
+    while True:
+        started = time.time()
+        now = datetime.now(timezone.utc)
+        local = now.astimezone(VIENNA)
+        trading = local.weekday() < 5 and 8 <= local.hour < 22
+        decide = started - last_decision >= decide_minutes * 60 - 5
+        try:
+            sync_down(state)
+            kind = cycle(state, watchlist, brain, decide, now)
+            if kind.startswith("handel") and decide:
+                last_decision = started
+            sync_up(state, kind)
+            print(f"{local:%Y-%m-%d %H:%M:%S} {kind}", flush=True)
+        except Exception:
+            traceback.print_exc()
+        if once:
+            return
+        pause = interval if trading else 1800
+        time.sleep(max(10, pause - (time.time() - started)))

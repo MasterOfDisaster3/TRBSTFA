@@ -26,16 +26,16 @@ class Result:
         return {k: round(v, 3) if isinstance(v, float) else v for k, v in self.__dict__.items()}
 
 
-def _sharpe(daily: list[float]) -> float:
+def _sharpe(daily: list[float], periods_per_year: int = 252) -> float:
     if len(daily) < 2:
         return 0.0
     mean = sum(daily) / len(daily)
     var = sum((d - mean) ** 2 for d in daily) / (len(daily) - 1)
-    return 0.0 if var == 0 else mean / math.sqrt(var) * math.sqrt(252)
+    return 0.0 if var == 0 else mean / math.sqrt(var) * math.sqrt(periods_per_year)
 
 
 def run(closes: list[float], positions: list[int], start: int, end: int,
-        fees: FeeModel, capital: float = 10_000.0) -> Result:
+        fees: FeeModel, capital: float = 10_000.0, periods_per_year: int = 252) -> Result:
     """Simuliert Kerzen [start, end). positions[t] ist das Signal am Schluss von t."""
     cash, shares, equity_peak, max_dd = capital, 0.0, capital, 0.0
     trades, fees_paid, invested_days = 0, 0.0, 0
@@ -71,10 +71,10 @@ def run(closes: list[float], positions: list[int], start: int, end: int,
         max_drawdown_pct=max_dd * 100,
         trades=trades,
         fees_paid=fees_paid,
-        sharpe=_sharpe(daily),
+        sharpe=_sharpe(daily, periods_per_year),
         exposure_pct=invested_days / days * 100,
     )
 
 
-def buy_hold_sharpe(closes: list[float], start: int, end: int) -> float:
-    return _sharpe([closes[t] / closes[t - 1] - 1 for t in range(max(start, 1), end)])
+def buy_hold_sharpe(closes: list[float], start: int, end: int, periods_per_year: int = 252) -> float:
+    return _sharpe([closes[t] / closes[t - 1] - 1 for t in range(max(start, 1), end)], periods_per_year)

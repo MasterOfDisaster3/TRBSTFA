@@ -76,6 +76,20 @@ def fetch_bars(symbol: str, source: str = "auto") -> list[Bar]:
     raise ValueError(f"Unbekannte Datenquelle: {source}")
 
 
+INTRADAY_RANGE = {"1m": "5d", "5m": "60d", "15m": "60d", "60m": "730d"}
+
+
+def fetch_intraday(symbol: str, interval: str = "15m") -> list[Bar]:
+    """Intraday-Kerzen (kostenlos nur begrenzt rückwirkend, siehe INTRADAY_RANGE)."""
+    return fetch_yahoo(symbol, INTRADAY_RANGE[interval], interval)
+
+
+def fetch_live(symbol: str) -> tuple[float, datetime]:
+    """Letzter Kurs der Minutenkerzen (US-Werte nahezu in Echtzeit, europäische Börsen meist 15 Min. verzögert)."""
+    bar = fetch_yahoo(symbol, "1d", "1m")[-1]
+    return bar.close, bar.time
+
+
 def save_csv(bars: list[Bar], path: str | Path) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="") as fh:

@@ -1,4 +1,5 @@
-# Paper-Trading im Dauerbetrieb: läuft auf GitHub-Servern, nicht auf eurem Rechner.
+# Paper-Trading auf GitHub-Servern: Sicherung für den Dauerbetrieb auf dem Laptop (`trbstfa watch`).
+# Läuft der Laptop (Commit von trbstfa-laptop in den letzten 30 Minuten), setzt GitHub aus.
 # Spielgeld, keine Broker-Verbindung, keine echten Orders.
 name: Paper-Trading
 
@@ -10,6 +11,10 @@ on:
     inputs:
       studie:
         description: "Zusätzlich Backtest-Studie über ~30 Werte ausführen"
+        type: boolean
+        default: false
+      timeframe_studie:
+        description: "Timeframe-Studie: bestes Zeitraster und Prüfintervall"
         type: boolean
         default: false
 
@@ -50,7 +55,20 @@ jobs:
             git -C state rm -rf --quiet . || true
           fi
 
+      - name: Laptop aktiv?
+        working-directory: repo
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -d state ] && \
+             [ "$(git -C state log -1 --format=%cn 2>/dev/null)" = "trbstfa-laptop" ]; then
+            age=$(( $(date +%s) - $(git -C state log -1 --format=%ct) ))
+            if [ "$age" -lt 1800 ]; then
+              echo "Laptop hat vor $((age / 60)) Minuten gearbeitet, GitHub setzt aus." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "SKIP=1" >> "$GITHUB_ENV"
+            fi
+          fi
+
       - name: Installieren
+        if: ${{ env.SKIP != '1' }}
         working-directory: repo
         run: pip install -e .
 
@@ -62,37 +80,42 @@ jobs:
         run: |
           trbstfa lab --state state | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Strategie-Labor (Wochenrhythmus)
+      - name: Strategie-Labor (täglich, Backtest-Gegenprüfung des Repertoires)
         working-directory: repo
-        if: ${{ github.event.schedule == '30 22 * * 1-5' }}
+        if: ${{ github.event.schedule == '30 22 * * 1-5' && env.SKIP != '1' }}
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
-        run: |
-          if [ "$(date -u +%u)" = "1" ] || [ ! -f state/repertoire.json ]; then
-            trbstfa lab --state state | tee -a "$GITHUB_STEP_SUMMARY"
-          fi
+        run: trbstfa lab --state state | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Timeframe-Studie
+        working-directory: repo
+        if: ${{ inputs.timeframe_studie }}
+        run: trbstfa tf-study --state state --out state/tf_study_report.md | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Backtest-Studie
         working-directory: repo
         if: ${{ inputs.studie }}
         run: trbstfa study --out state/study_report.md | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Paper-Trading-Tag
+      - name: Paper-Trading
+        if: ${{ env.SKIP != '1' }}
         working-directory: repo
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
         run: |
           if [ "${{ github.event.schedule }}" = "*/15 7-21 * * 1-5" ]; then
-            trbstfa paper-step --state state --intraday | tee -a "$GITHUB_STEP_SUMMARY"
+            trbstfa paper-step --state state --live | tee -a "$GITHUB_STEP_SUMMARY"
           else
             trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Dashboard erzeugen
+        if: ${{ env.SKIP != '1' }}
         working-directory: repo
         run: trbstfa dashboard --state state
 
       - name: Zustand speichern
+        if: ${{ env.SKIP != '1' }}
         working-directory: repo
         run: |
           cd state
