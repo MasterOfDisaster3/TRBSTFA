@@ -240,6 +240,51 @@ class ShortInfrastructureTests(unittest.TestCase):
         self.assertGreater(r.net_return_pct, 0)
 
 
+class ResearchAndDipTests(unittest.TestCase):
+    def test_assess_two_step_research(self):
+        from trbstfa.research import assess_symbol
+        calls = []
+
+        class Analyst:
+            def _complete(self, system, user):
+                calls.append(user)
+                if len(calls) == 1:
+                    return '{"related": ["CL=F", "bad ticker!"], "topics": ["Waffenstillstand Ukraine"]}'
+                return '{"bias": "negativ", "reason": "Friedensdruck steigt.", "risks": ["Zahlungsausfälle"]}'
+        data = {"RHM.DE": synthetic(30, 1), "CL=F": synthetic(30, 2)}
+        res = assess_symbol(Analyst(), "RHM.DE", {}, lambda t: data[t],
+                            ticker_news=lambda t: [f"{t} headline"], topic_news=lambda q: [f"{q} news"])
+        self.assertEqual(res["bias"], "negativ")
+        self.assertEqual(res["related"], ["CL=F"])
+        self.assertIn("Waffenstillstand Ukraine news", calls[1])
+
+    def test_dip_buy_is_bounded(self):
+        from trbstfa.broker import PaperBroker
+        from trbstfa.journal import Journal
+        from trbstfa.paper_runner import _dip_buy
+        from trbstfa.risk_profile import profile
+        with tempfile.TemporaryDirectory() as tmp:
+            b = PaperBroker(cash=10_000, fees=FeeModel())
+            b.update_price("AAA", 50.0)
+            runner, prof, j = {}, profile(8), Journal(Path(tmp) / "j.sqlite")
+            note = _dip_buy("AAA", 50.0, runner, b, j, prof, "Panik")
+            self.assertIn("Nachkauf", note)
+            self.assertLessEqual(b.positions["AAA"].quantity * 50.0, 10_000 * prof.max_position_pct / 100 * 1.5)
+            self.assertIn("Grenze", _dip_buy("AAA", 45.0, runner, b, j, prof, "Panik"))
+
+
+class SetupTests(unittest.TestCase):
+    def test_wizard_writes_valid_config(self):
+        from trbstfa.config import load_config
+        from trbstfa.setup_wizard import run_setup
+        answers = iter(["5000", "8", "ja", "monate", "ja"])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = run_setup(Path(tmp) / "config.toml", ask=lambda _: next(answers), say=lambda *_: None)
+            cfg = load_config(path)
+        self.assertEqual((cfg.risk_level, cfg.horizon_days, cfg.starting_cash), (8, 120, 5000.0))
+        self.assertEqual(cfg.brain.provider, "openai_compatible")
+
+
 class TimeframeStudyTests(unittest.TestCase):
     def test_study_sections(self):
         from trbstfa.tfstudy import run_tf_study

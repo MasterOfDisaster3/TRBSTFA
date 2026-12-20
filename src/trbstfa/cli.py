@@ -17,6 +17,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="trbstfa")
     sub = parser.add_subparsers(dest="command", required=True)
 
+    setup = sub.add_parser("setup", help="Einrichtungsassistent: Kapital, Risikostufe, Anlagehorizont")
+    setup.add_argument("--out", default="config.toml")
+
     check = sub.add_parser("check-config", help="config.toml prüfen")
     check.add_argument("path", nargs="?", default="config.toml")
 
@@ -79,6 +82,10 @@ def main(argv: list[str] | None = None) -> int:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(text)
         print(text)
+        return 0
+    if args.command == "setup":
+        from .setup_wizard import run_setup
+        run_setup(args.out)
         return 0
     if args.command == "watch":
         from .monitor import watch as run_watch

@@ -129,6 +129,17 @@ class RepertoireBrain(Brain):
         raise NotImplementedError
 
 
+def _lagebild(brain, symbol: str) -> str:
+    research = getattr(brain, "research", {}) or {}
+    r, macro = research.get(symbol), research.get("_makro", {}).get("werte")
+    parts = []
+    if r:
+        parts.append(f"Lagebild ({r['time'][:10]}): {r['bias']}. {r['reason']} Risiken: {', '.join(r.get('risks', []))}")
+    if macro:
+        parts.append("Makro 5 Tage: " + ", ".join(f"{k} {v:+.1f} %" for k, v in macro.items() if v is not None))
+    return "\n".join(parts)
+
+
 def _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, engine, now) -> str:
     """Neue Schlagzeilen prüfen und die Empfehlung deterministisch umsetzen. Gibt eine Notiz zurück."""
     from .news import model_review, rule_review
@@ -144,7 +155,8 @@ def _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, 
     if first or not new:
         return ""  # beim ersten Abruf nur merken, alte Meldungen nicht nachträglich bewerten
     strategy = brain.last_strategy.get(symbol) or "keine aktive Strategie"
-    review = model_review(news_brain, symbol, strategy, new) if news_brain is not None else rule_review(new)
+    review = (model_review(news_brain, symbol, strategy, new, _lagebild(brain, symbol))
+              if news_brain is not None else rule_review(new))
     entry = {"time": now.isoformat(timespec="seconds"), "symbol": symbol, **review,
              "headlines": [{"title": i["title"], "link": i["link"]} for i in new[:5]]}
     runner.setdefault("news_log", []).append(entry)
@@ -234,7 +246,7 @@ def _check_falsification(symbol, opened, runner, repertoire, brain, starting_cas
     return f"Widerlegungsbedingung für {strategy} erreicht, {verdict['by']}: nicht widerlegt ({verdict['reason']})"
 
 
-def _unusual_move(symbol, bars, runner, news_brain, brain, now) -> str:
+def _unusual_move(symbol, bars, runner, news_brain, brain, now, broker=None, journal=None, prof=None) -> str:
     """Unvorhergesehenes Ereignis: Kursbewegung heute größer als das Dreifache der üblichen Tagesschwankung."""
     from statistics import pstdev
     from .news import model_review
@@ -252,11 +264,18 @@ def _unusual_move(symbol, bars, runner, news_brain, brain, now) -> str:
     recent = [{"title": h["title"], "time": n["time"], "link": ""} for n in runner.get("news_log", [])
               if n["symbol"] == symbol for h in n.get("headlines", [])][-5:]
     if news_brain is not None:
-        review = model_review(news_brain, symbol, brain.last_strategy.get(symbol) or "keine", [item] + recent)
+        review = model_review(news_brain, symbol, brain.last_strategy.get(symbol) or "keine", [item] + recent,
+                              _lagebild(brain, symbol))
     else:
-        review = {"decision": "kauf_pausieren" if move < 0 else "unveraendert",
-                  "reason": "Regel: starker Kursrückgang, keine neuen Käufe bis zur Klärung" if move < 0
-                  else "Regel: starker Anstieg, Trailing-Stop sichert ab", "by": "Regel"}
+        recent_bad = any(n["symbol"] == symbol and n.get("decision") in ("kauf_pausieren", "verkaufen")
+                         and n.get("time", "") >= (now.date().isoformat()) for n in runner.get("news_log", []))
+        if move < 0 and prof is not None and prof.dip_buy and not recent_bad:
+            review = {"decision": "nachkaufen", "reason": "Regel: Panikrückgang ohne negative Meldung, begrenzter Nachkauf",
+                      "by": "Regel"}
+        else:
+            review = {"decision": "kauf_pausieren" if move < 0 else "unveraendert",
+                      "reason": "Regel: starker Kursrückgang, keine neuen Käufe bis zur Klärung" if move < 0
+                      else "Regel: starker Anstieg, Trailing-Stop sichert ab", "by": "Regel"}
     runner.setdefault("news_log", []).append({"time": now.isoformat(timespec="seconds"), "symbol": symbol, **review,
                                               "headlines": [{"title": item["title"], "link": ""}]})
     if review["decision"] in ("kauf_pausieren", "verkaufen"):
@@ -265,7 +284,40 @@ def _unusual_move(symbol, bars, runner, news_brain, brain, now) -> str:
         brain.blocked.add(symbol)
     if review["decision"] == "neu_pruefen" and symbol not in runner.setdefault("relab", []):
         runner["relab"].append(symbol)
-    return f"{item['title']}, {review['by']}: {review['decision']} ({review['reason']})"
+    note = f"{item['title']}, {review['by']}: {review['decision']} ({review['reason']})"
+    if review["decision"] == "nachkaufen" and move < 0 and broker is not None and prof is not None and prof.dip_buy:
+        note += _dip_buy(symbol, closes[-1], runner, broker, journal, prof, review["reason"])
+    return note
+
+
+DIP_MAX_PER_POSITION = 1      # höchstens ein Nachkauf je Position
+DIP_SHARE_OF_RESERVE = 0.5    # höchstens die Hälfte der Cash-Reserve
+DIP_MAX_POSITION_FACTOR = 1.5 # Position darf durch Nachkauf höchstens 1,5-fach der normalen Grenze werden
+
+
+def _dip_buy(symbol, price, runner, broker, journal, prof, reason) -> str:
+    """Begrenzter Nachkauf bei Panikverkäufen ("Blut auf der Straße"), nur mit festen Grenzen."""
+    import math
+    from .models import Order
+    done = runner.setdefault("dip_buys", {})
+    if done.get(symbol, 0) >= DIP_MAX_PER_POSITION:
+        return "; Nachkauf-Grenze erreicht"
+    equity = broker.equity()
+    held_value = max(broker.open_positions().get(symbol, 0), 0) * price
+    room = equity * prof.max_position_pct / 100 * DIP_MAX_POSITION_FACTOR - held_value
+    reserve = equity * prof.cash_reserve_pct / 100
+    budget = min(room, broker.cash - reserve * (1 - DIP_SHARE_OF_RESERVE))
+    qty = math.floor(budget / price) if budget > 0 else 0
+    if qty <= 0:
+        return "; kein Spielraum für Nachkauf"
+    cost = broker.fees.round_trip_cost(qty, price)
+    if qty * price * prof.stop_pct < cost:  # Kosten im Verhältnis zur möglichen Bewegung zu hoch
+        return "; Nachkauf lohnt sich nach Gebühren nicht"
+    fill = broker.place_order(Order(symbol, Side.BUY, qty, price * 1.01, price * (1 - prof.stop_pct),
+                                    price * (1 + prof.target_pct), f"Nachkauf bei Panik: {reason}"))
+    journal.record_fill(fill)
+    done[symbol] = done.get(symbol, 0) + 1
+    return f"; Nachkauf {qty:g} Stück zu {fill.price:,.2f}"
 
 
 def _broker_from_state(data: dict, fees: FeeModel, starting_cash: float, trail_pct: float = TRAIL_PCT) -> PaperBroker:
@@ -318,6 +370,8 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     for title, key in (("Lehren", "lessons"), ("Fehlende Informationen", "missing_info"), ("Verpasste oder falsch gehandelte Bewegungen", "missed")):
         if learned[key]:
             learn_lines += ["", f"**{title}:**"] + [f"- {x}" for x in learned[key]]
+    from .research import run_research
+    learn_lines += run_research(state_dir, watchlist, brain, fetch)
     rules: dict[str, dict] = {}
     if brain is not None:  # Sprachmodell prüft das Repertoire und schlägt neue Kandidaten vor
         from .ideas import ask_ideas
@@ -404,6 +458,9 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     today_iso = datetime.now(timezone.utc).date().isoformat()
     blocked = {sym for sym, until in runner.get("news_block", {}).items() if until >= today_iso}
     blocked |= {sym for sym, day in runner.get("sold_on", {}).items() if day == today_iso}  # kein Rückkauf am Verkaufstag
+    research = _load(state_dir / "research.json", {})
+    brain.research = research
+    blocked |= {sym for sym, r in research.items() if not sym.startswith("_") and r.get("bias") == "negativ"}
     brain.blocked = blocked
     brain.profile = prof
     runner.setdefault("start_date", datetime.now(timezone.utc).date().isoformat())
@@ -448,7 +505,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
             for fill in broker.update_price(symbol, price, t, high=max(m.high for m in seg),
                                             low=min(m.low for m in seg), open_=seg[0].open):
                 journal.record_fill(fill)
-            news_note = _unusual_move(symbol, bars, runner, news_brain, brain, t)
+            news_note = _unusual_move(symbol, bars, runner, news_brain, brain, t, broker, journal, prof)
             if news_fetch is not None:
                 news_note += _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, engine, t)
         last_day = bars[-1].time.date().isoformat()

@@ -95,6 +95,18 @@ Hintergrund und Recherche: siehe `docs/`.
   stehen in `.gitignore`.
 - Live-Handel ist in dieser Version gesperrt (`trading_stage = "live"` wird abgelehnt).
 
+## Einrichten
+
+```bash
+trbstfa setup     # fragt Startkapital, Risikostufe, Anlagehorizont und Sprachmodell ab, schreibt config.toml
+```
+
+## Lagebild, Nachkauf und fallende Kurse
+
+- **Lagebild:** Das Sprachmodell nennt je Aktie, was es verfolgen will (Zulieferer, Kunden, Rohstoffe, geopolitische Themen). Der Bot holt dazu Kurse und Schlagzeilen (Yahoo, Google News), das Modell bewertet die Lage (positiv, neutral, negativ). „Negativ“ sperrt neue Käufe. Makrolage: Öl, Weizen, Gold, Erdgas, VIX, Zinsen, Euro.
+- **Nachkauf bei Panik** (ab Stufe 6): Fällt eine Aktie ungewöhnlich stark ohne negative Meldung, kauft der Bot begrenzt nach: höchstens einmal je Position, höchstens die Hälfte der Cash-Reserve, Position höchstens 1,5-fach der normalen Grenze.
+- **Fallende Kurse:** Vorerst nur Spot-Konten, deshalb inverse ETFs (SH, PSQ; für echten Handel aus der EU UCITS-Varianten nötig). Leerverkauf über Margin ist technisch vorbereitet, aber abgeschaltet.
+
 ## Risikoregler 1–10
 
 In `config.toml` legt jeder Anwender `risk_level` fest. 1 ist sehr defensiv („Sparbuch“: nur ruhige Titel, kleine Positionen, enge Stops), 5 der Standard, 10 sehr spekulativ (auch hochvolatile Titel, große Positionen, weite Stops). Das Ziel bleibt auf jeder Stufe gleich: möglichst wenig Verlust bei möglichst hoher Rendite. Strategien werden deshalb nach Rendite je Prozent größtem Rückgang bewertet.
