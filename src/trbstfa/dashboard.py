@@ -258,7 +258,8 @@ document.getElementById('settings').textContent = 'Risikostufe ' + st.level + '/
 table('events', ['Zeit','Art','Aktie','Inhalt'], D.events.map(e => [[e.time.slice(0,16).replace('T',' ')],[e.kind],[e.symbol],[e.text,'why']]), 'Noch keine Ereignisse');
 table('research', ['Aktie','Einschätzung','Begründung','Stand'], D.research.map(r => [[r.symbol],[r.bias||'–', r.bias==='positiv'?'pos':r.bias==='negativ'?'neg':''],[r.reason||'–','why'],[r.time]]), 'Noch kein Lagebild (braucht das Sprachmodell)');
 const L = D.lessons || {};
-document.getElementById('lessons').textContent = L.time ? (L.time.slice(0,10) + ' (' + L.by + '): ' + [].concat(L.lessons||[], L.missing_info||[], L.missed||[]).join(' · ') || 'keine Auffälligkeiten') : 'Noch keine Nachbetrachtung';
+const LL = [].concat(L.lessons||[], L.missing_info||[], L.missed||[]);
+document.getElementById('lessons').textContent = L.time ? (L.time.slice(0,10) + ' (' + L.by + '): ' + (LL.length ? LL.join(' · ') : 'keine Auffälligkeiten')) : 'Noch keine Nachbetrachtung';
 })();
 </script></body></html>
 """
