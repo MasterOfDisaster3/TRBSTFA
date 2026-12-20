@@ -4,26 +4,26 @@
     "AAPL": {
       "quantity": 2.0,
       "avg_price": 337.9288897705078,
-      "stop_loss": 310.739208984375,
+      "stop_loss": 311.5120056152344,
       "take_profit": 439.0880126953125,
       "trail_pct": 0.08,
-      "high_water": 337.9288897705078
+      "high_water": 338.6000061035156
     },
     "JPM": {
       "quantity": 3.0,
       "avg_price": 304.3821259918213,
-      "stop_loss": 279.8916101074219,
+      "stop_loss": 282.108701171875,
       "take_profit": 395.4990142822266,
       "trail_pct": 0.08,
-      "high_water": 304.3821259918213
+      "high_water": 306.639892578125
     },
     "KO": {
       "quantity": 10.0,
       "avg_price": 93.42668725204467,
-      "stop_loss": 85.90959747314453,
+      "stop_loss": 86.65939971923828,
       "take_profit": 121.39399642944336,
       "trail_pct": 0.08,
-      "high_water": 93.42668725204467
+      "high_water": 94.19499969482422
     }
   },
   "last_prices": {
