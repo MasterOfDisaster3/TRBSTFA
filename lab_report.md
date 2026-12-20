@@ -1,4 +1,4 @@
-# Laborbericht 2026-12-20 14:14 UTC
+# Laborbericht 2026-12-20 15:28 UTC
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -18,27 +18,27 @@
 | AMZN | abwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | AMZN | seitwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | AMZN | volatil | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| GOOGL | aufwaerts | neu | rsi_reversion(11, 30, 50) | 21.4 | 28.9 | 1.53 / 0.90 | Neu ins Repertoire aufgenommen |
+| GOOGL | aufwaerts | behalten | rsi_reversion(11, 30, 50) | 21.4 | 28.9 | 1.53 / 0.90 | Weiterhin bester Kandidat |
 | GOOGL | abwaerts | behalten | rsi_reversion(2, 10, 50) | 4.7 | -4.2 | 0.77 / -0.47 | Kein besserer Kandidat gefunden |
 | GOOGL | seitwaerts | behalten | sma_cross(12, 200) | 5.1 | -7.5 | 0.77 / -0.46 | Kein besserer Kandidat gefunden |
 | GOOGL | volatil | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | META | aufwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | META | abwaerts | behalten | rsi_reversion(2, 20, 40) | 20.3 | 22.3 | 1.09 / 0.75 | Weiterhin bester Kandidat |
 | META | seitwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| META | volatil | neu | trend_rsi(2, 30, 70, 100) | 0.3 | -0.3 | 0.66 / -0.01 | Neu ins Repertoire aufgenommen |
+| META | volatil | behalten | trend_rsi(2, 30, 70, 100) | 0.3 | -0.3 | 0.66 / -0.01 | Weiterhin bester Kandidat |
 | JPM | aufwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | JPM | abwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | JPM | seitwaerts | behalten | rsi_reversion(5, 10, 70) | 4.5 | 9.2 | 1.26 / 0.77 | Bestehende Strategie bleibt besser |
 | JPM | volatil | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| XOM | aufwaerts | neu | sma_cross(6, 50) | 35.6 | 33.3 | 1.29 / 1.05 | Neu ins Repertoire aufgenommen |
+| XOM | aufwaerts | behalten | sma_cross(6, 50) | 35.6 | 33.3 | 1.29 / 1.05 | Weiterhin bester Kandidat |
 | XOM | abwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| XOM | seitwaerts | verbessert | rsi_reversion(5, 10, 50) | 4.9 | -1.2 | 1.24 / -0.14 | Ersetzt trend_rsi(2, 10, 50, 200) |
+| XOM | seitwaerts | behalten | rsi_reversion(5, 10, 50) | 4.9 | -1.2 | 1.24 / -0.14 | Weiterhin bester Kandidat |
 | XOM | volatil | behalten | rsi_reversion(2, 10, 70) | 1.7 | 0.1 | 1.44 / 0.08 | Bestehende Strategie bleibt besser |
-| KO | aufwaerts | verbessert | sma_cross(20, 160) | 16.4 | 13.4 | 0.88 / 0.73 | Ersetzt trend_rsi(4, 30, 50, 100) |
+| KO | aufwaerts | behalten | sma_cross(20, 160) | 16.4 | 13.4 | 0.88 / 0.73 | Weiterhin bester Kandidat |
 | KO | abwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | KO | seitwaerts | behalten | sma_cross(5, 50) | 5.2 | 8.2 | 1.23 / 1.05 | Kein besserer Kandidat gefunden |
-| KO | volatil | verbessert | trend_rsi(2, 25, 70, 100) | 8.3 | 7.0 | 1.33 / 0.77 | Ersetzt rsi_reversion(2, 38, 62) |
-| SPY | aufwaerts | neu | trend_rsi(5, 20, 98, 125) | 12.3 | 5.5 | 1.00 / 0.45 | Neu ins Repertoire aufgenommen |
+| KO | volatil | behalten | trend_rsi(2, 25, 70, 100) | 8.3 | 7.0 | 1.33 / 0.77 | Weiterhin bester Kandidat |
+| SPY | aufwaerts | behalten | trend_rsi(5, 20, 98, 125) | 12.3 | 5.5 | 1.00 / 0.45 | Weiterhin bester Kandidat |
 | SPY | abwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SPY | seitwaerts | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SPY | volatil | keine | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
