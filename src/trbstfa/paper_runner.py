@@ -102,6 +102,12 @@ class RepertoireBrain(Brain):
         if not held and wants_in and snapshot.symbol in getattr(self, "blocked", set()):
             return None
         if not held and wants_in:
+            from .risk_profile import allowed_for_horizon
+            days_left = getattr(self, "days_left", None)
+            if days_left is not None and days_left <= 2:
+                return None  # Anlagehorizont endet: keine neuen Käufe mehr
+            if not allowed_for_horizon(spec.family, spec.params, days_left):
+                return None  # Strategie hält zu lange für den verbleibenden Anlagehorizont
             prof = getattr(self, "profile", None)
             stop, target = (prof.stop_pct, prof.target_pct) if prof else (STOP_PCT, TARGET_PCT)
             if prof and prof.max_volatility is not None:
@@ -365,7 +371,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
 def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
                    starting_cash: float = 10_000.0, fx_symbol: str = "EURUSD=X", intraday: bool = False,
                    live_price=None, news_fetch=None, news_brain: Brain | None = None, decide: bool = True,
-                   risk_level: int = 5, notify=None) -> str:
+                   risk_level: int = 5, notify=None, horizon_days: int = 0) -> str:
     """Tageslauf (nach Börsenschluss): Strategien entscheiden über Käufe und Verkäufe.
     Intraday-Lauf (GitHub-Sicherung alle 15 Minuten): nur Kurse und offene Orders prüfen.
     Live-Lauf (live_price gesetzt, Dauerbetrieb): aktueller Kurs gilt als vorläufiger Tagesschluss,
@@ -392,8 +398,20 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     blocked |= {sym for sym, day in runner.get("sold_on", {}).items() if day == today_iso}  # kein Rückkauf am Verkaufstag
     brain.blocked = blocked
     brain.profile = prof
+    runner.setdefault("start_date", datetime.now(timezone.utc).date().isoformat())
+    if horizon_days and not runner.get("horizon_end"):
+        from datetime import date, timedelta
+        runner["horizon_end"] = (date.fromisoformat(runner["start_date"]) + timedelta(days=horizon_days)).isoformat()
+    if not horizon_days:
+        runner.pop("horizon_end", None)
+    days_left = None
+    if runner.get("horizon_end"):
+        from datetime import date
+        days_left = (date.fromisoformat(runner["horizon_end"]) - datetime.now(timezone.utc).date()).days
+    brain.days_left = days_left
     engine = Engine(brain, RiskManager(RiskConfig(max_position_pct=prof.max_position_pct,
-                                                  max_daily_loss_pct=prof.max_daily_loss_pct), fees),
+                                                  max_daily_loss_pct=prof.max_daily_loss_pct,
+                                                  min_cash_reserve_pct=prof.cash_reserve_pct), fees),
                     broker, journal, Mode.SINGLE_STOCK)
     engine.day_start_equity = runner.get("last_equity", broker.equity())
 
@@ -480,6 +498,12 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
             if fill.side is Side.SELL:
                 runner.setdefault("sold_on", {})[symbol] = fill.time.date().isoformat()
 
+        if days_left is not None and days_left <= 0 and broker.open_positions().get(symbol, 0) > 0:
+            from .models import Order
+            fill = broker.place_order(Order(symbol, Side.SELL, broker.open_positions()[symbol], None, None, None,
+                                            "Anlagehorizont erreicht"))
+            journal.record_fill(fill)
+            result = StepResult(symbol, "executed", "Anlagehorizont erreicht, Position verkauft", fill)
         if result.action == "executed" or held_before != broker.open_positions().get(symbol, 0):
             log.append(f"- **{symbol}** ({regime}): {result.action} – {result.detail}")
         else:

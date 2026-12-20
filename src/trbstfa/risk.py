@@ -16,6 +16,7 @@ class RiskConfig:
     min_reward_to_cost_ratio: float = 3.0
     require_stop_loss: bool = True
     min_confidence: float = 0.6
+    min_cash_reserve_pct: float = 0.0  # dieser Anteil des Depots bleibt immer als Liquidität
 
 
 @dataclass(frozen=True)
@@ -67,7 +68,7 @@ class RiskManager:
         room = account.equity * c.max_position_pct / 100 - held_value
         if room < proposal.entry_price:
             return RiskDecision(False, "Positionsgrenze für diese Aktie bereits ausgeschöpft")
-        budget = min(room, account.cash)
+        budget = min(room, account.cash - account.equity * c.min_cash_reserve_pct / 100)
         quantity = float(int(budget // proposal.entry_price))
         if quantity <= 0:
             return RiskDecision(False, "Budget reicht nicht für eine Aktie")

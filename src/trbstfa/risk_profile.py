@@ -30,6 +30,7 @@ class RiskProfile:
     target_pct: float         # Abstand Kursziel
     max_volatility: float | None  # höchste zulässige Jahresschwankung eines Titels (None = keine Grenze)
     max_daily_loss_pct: float
+    cash_reserve_pct: float   # bleibt auf jeder Stufe als Liquidität
 
 
 def profile(level: int = 5) -> RiskProfile:
@@ -43,7 +44,28 @@ def profile(level: int = 5) -> RiskProfile:
         target_pct=(10 + 4 * level) / 100,
         max_volatility=_VOL_CAP.get(level),
         max_daily_loss_pct=1.0 + 0.4 * level,
+        cash_reserve_pct=30.0 - 2.0 * level,
     )
+
+
+HORIZONS = {"tage": 7, "wochen": 30, "monate": 120, "jahr": 365, "unbefristet": 0}
+
+
+def strategy_speed(family: str, params) -> str:
+    """Grobe Haltedauer einer Strategie: kurzfristig (Tage) oder langfristig (Wochen bis Monate)."""
+    p = list(params)
+    if family == "sma_cross" and p[1] >= 100:
+        return "langfristig"
+    if family == "trend_rsi" and p[3] >= 200:
+        return "langfristig"
+    if family == "breakout" and p[0] >= 55:
+        return "langfristig"
+    return "kurzfristig"
+
+
+def allowed_for_horizon(family: str, params, days_left: int | None) -> bool:
+    """Bei kurzem Restzeitraum (< 60 Tage) nur Strategien mit kurzer Haltedauer."""
+    return days_left is None or days_left >= 60 or strategy_speed(family, params) == "kurzfristig"
 
 
 def watchlist_for(base: list[str], level: int) -> list[str]:

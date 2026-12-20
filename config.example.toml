@@ -7,6 +7,10 @@
 # RISIKOHINWEIS: Je höher die Stufe, desto wahrscheinlicher sind große Verluste bis zum Totalverlust.
 risk_level = 5
 
+# Anlagehorizont: wie lange soll der Bot arbeiten dürfen? In Tagen, 0 = unbefristet.
+# Kurzer Horizont (< 60 Tage): nur Strategien mit kurzer Haltedauer; am Ende verkauft er alles.
+horizon_days = 0
+
 mode = "portfolio"          # "single_stock" | "portfolio" | "fund"
 trading_stage = "paper"     # "backtest" | "paper" | "live" (live nur nach Freigabe)
 base_currency = "EUR"
