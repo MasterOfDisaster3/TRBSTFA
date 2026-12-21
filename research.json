@@ -1,38 +1,37 @@
 {
   "_makro": {
-    "time": "2026-12-21T03:23:19+00:00",
+    "time": "2026-12-21T03:53:21+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.49,
-      "Rohöl Brent (BZ=F)": 3.81,
-      "Weizen (ZW=F)": 5.91,
-      "Gold (GC=F)": -0.62,
-      "Erdgas (NG=F)": -10.84,
+      "Rohöl WTI (CL=F)": 4.62,
+      "Rohöl Brent (BZ=F)": 3.93,
+      "Weizen (ZW=F)": 5.77,
+      "Gold (GC=F)": -0.55,
+      "Erdgas (NG=F)": -10.94,
       "Volatilitätsindex VIX (^VIX)": -25.2,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
       "Euro in Dollar (EURUSD=X)": -0.95
     }
   },
   "NVDA": {
-    "time": "2026-12-21T01:23:28+00:00",
-    "bias": "neutral",
-    "reason": "Die recenten positive Trends bei Nvidia (NVDA) sind eindeutig, jedoch gibt es auch einige riskante Faktoren wie die Fallstricke im Rohöl-Preis. Zusätzlich ist die Volatilität der Börsenkurse im Moment ungewöhnlich niedrig, was sowohl Chancen als auch Risiken suggeriert.",
+    "time": "2026-12-21T03:53:33+00:00",
+    "bias": "positiv",
+    "reason": "Die Aktie NVDA hat einen starken Anstieg von 10.73% in den letzten 5 Tagen. Die positiven Schlagzeilen deuten auf eine mögliche wachsende Nachfrage hin. Neben der Verbundenheit mit AMD, die ebenfalls stark anstieg, bleibt das Makroumfeld im Wesentlichen neutral zu positiv, was das Potenzial für weitere Anstiege unterstützt.",
     "risks": [
-      "Niedriger Rohölpreis, der sich negativ auf die Gewinne des Unternehmens auswirken könnte.",
-      "Veränderungen in den Exportbeschränkungen, die den Chipsektor allgemein und Nvidia insbesondere beeinflussen könnten.",
-      "Unstabile Marktstimmung, die sich auf die Kursentwicklung auswirken kann."
+      "Risiko des Marktdurchbruchs bei AMD: Obwohl AMD stark ansteigt, stellt dies ein Risiko dar, da die beiden Unternehmen miteinander verbunden sind und potenzielle Abhängigkeiten entstehen könnten.",
+      "Schwankungen durch geopolitische Ereignisse: Die politische Umgebung, insbesondere die möglichen Auswirkungen auf die AI-Exportregelungen, können instabile Schwankungen verursachen.",
+      "Fallender Erdgaspreis: Der steile Fall des Erdgaspreises könnte ein Indikator für allgemeine Wirtschaftsschwierigkeiten sein, die auch die tech-Sektoren betreffen könnten."
     ],
     "related": [
+      "AMD",
       "MSFT",
       "GOOGL",
-      "AMZN",
-      "APPL",
       "CL=F"
     ],
     "topics": [
-      "Semiconductor Industry Trends",
-      "Tech Market Sentiment",
-      "Economic Growth",
-      "Interest Rates"
+      "chipmkt",
+      "semiconductors",
+      "tech",
+      "oilprices"
     ]
   },
   "JPM": {

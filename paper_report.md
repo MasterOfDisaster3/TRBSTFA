@@ -13,13 +13,13 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9361 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf Allgemeinheiten und nicht spezifisch auf NVDA. Das aktuelle Lagebild bleibt neutral und keine klaren Trends oder riskanten Faktoren beeinflussen NVDA im Moment.)
+- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs)
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Neuigkeit über einen möglichen äußerst profitablen Geschäftsmodell für Nvidia, zusammen mit riskanten geopolitischen und makroökonomischen Faktoren.)
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23
+- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Nachricht bezieht sich auf eine positive Finanzreservenstatus von JPM und betraf bereits die laufende Strategie oder war eingepreist. Das makroökonomische Lagebild bleibt neutral, ohne kürzliche Kursbewegungen, die eine Änderung der Strategie erfordern.)
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39

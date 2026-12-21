@@ -1,39 +1,45 @@
-# Laborbericht 2026-12-21 03:23 UTC
+# Laborbericht 2026-12-21 03:53 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MSFT | aufwaerts | behalten | rsi_reversion(2, 8, 50) | 2.7 | -17.9 | 0.26 / -0.93 | 3/4 im Plus (+13.1, +4.4, +3.2, -0.5) | Weiterhin bester Kandidat |
-| MSFT | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| MSFT | seitwaerts | behalten | trend_rsi(2, 30, 56, 250) | 3.1 | -11.5 | 0.66 / -0.69 | 2/3 im Plus (-2.2, –, +6.2, +1.0) | Bestehende Strategie bleibt besser |
-| MSFT | volatil | behalten | sma_cross(6, 200) | 5.0 | -6.0 | 0.82 / -0.25 | 2/2 im Plus (–, –, +0.3, +3.8) | Kein besserer Kandidat gefunden |
+| NVDA | aufwaerts | behalten | trend_rsi(2, 20, 70, 150) | 8.9 | -2.9 | 0.44 / 0.11 | 4/4 im Plus (+23.5, +24.3, +36.5, +22.3) | Bestehende Strategie bleibt besser |
+| NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.4 | 0.13 / -0.64 | 2/2 im Plus (–, –, +11.1, +12.5) | Weiterhin bester Kandidat |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot hat keine Gewinne erzielt, was darauf hindeutet, dass der Algorithmus möglicherweise ineffektiv war oder dass die Marktmovements nicht vorausgesagt wurden.
+- Der Bot benötigt einen Mindestgewinn, der den Gebühren und Risiken entspricht.
+- Es muss eine Strategie geben, um Kursbewegungen zu erkennen und zu profitieren.
+
+**Fehlende Informationen:**
+- Keine Informationen über Quartalszahlen oder Makrodaten zur Verfügung.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- {'Aktie': 'Fehlen Marktdepressionsperioden', 'Ursache': 'Der Bot hat keine Kursbewegungen verpasst, da keine geschlossenen Trades aufgeführt sind. Dies könnte darauf hindeuten, dass der Bot in Ruhephasen nicht handelt.'}
+- Aktie: Ursache - Es wurden keine Kursbewegungen beobachtet, um Handlungen zu ergreifen.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.5 %, Rohöl Brent (BZ=F) +3.8 %, Weizen (ZW=F) +5.9 %, Gold (GC=F) -0.6 %, Erdgas (NG=F) -10.8 %, Volatilitätsindex VIX (^VIX) -25.2 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.9 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.6 %, Rohöl Brent (BZ=F) +3.9 %, Weizen (ZW=F) +5.8 %, Gold (GC=F) -0.6 %, Erdgas (NG=F) -10.9 %, Volatilitätsindex VIX (^VIX) -25.2 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.9 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| MSFT | neutral | Die aktuelle Entwicklung der Microsoft-Aktie ist auf neutral geprägt. Obwohl es positive Schlagzeilen gibt, die auf ein starker Wachstum potenziell hindeuten, gibt es auch keinen klaren Negativdruck. Die Zusammenhänge mit anderen Unternehmen und Märkten sind gemischt, und es gibt keine überwiegend positive oder negative Trends, die die Aktie massiv beeinflussen würden. | INTC, AMZN, GOOGL, CL=F, OIL, Semikundenzulieferer, Online-Handel, Suchmaschinen, Energiepreise |
+| NVDA | positiv | Die Aktie NVDA hat einen starken Anstieg von 10.73% in den letzten 5 Tagen. Die positiven Schlagzeilen deuten auf eine mögliche wachsende Nachfrage hin. Neben der Verbundenheit mit AMD, die ebenfalls stark anstieg, bleibt das Makroumfeld im Wesentlichen neutral zu positiv, was das Potenzial für weitere Anstiege unterstützt. | AMD, MSFT, GOOGL, CL=F, chipmkt, semiconductors, tech, oilprices |
 
 ## Ideen des Sprachmodells
 
-Die Strategie-Bot-Resultate zeigen, dass derzeit keine geschlossenen Trades vorhanden sind, was zu nullem PnL und Sharpe-Verhältnis führt. Es sind keine eindeutigen Lektionen abzuleiten, da der Bot keine Handelsgeschehnisse hatte. Basierend auf den Ergebnissen wird eine Optimierung der Parameter vorgeschlagen, um Gewinne zu erzielen.
+Die fehlenden geschlossenen Trades und Kursbewegungen deuten darauf hin, dass die Strategie möglicherweise nicht optimal eingerichtet ist. Insbesondere die fehlenden Kursbewegungen könnten darauf hindeuten, dass die Trade-Regeln nicht ausreichend sensibel eingestellt sind.
 
-- rsi_reversion(5, 25, 80): Erweiterung der Kupferperiode, um Reversionsmechanismen besser zu nutzen.
-- trend_rsi(2, 20, 70, 200): Erhöhung der Trendtage, um längere Trends besser zu erkennen.
-- rsi_reversion(10, 35, 70): Verkürzung der Kupferperiode, um aktuelleren Reversionsmechanismen zu folgen.
-- trend_rsi(2, 25, 75, 250): Erhöhung der Periode und der Trendtage, um längere Trends besser zu erkennen.
+- rsi_reversion(2, 10, 60): Die RSI-Regression könnte mit einem kleineren RSI-Wert und einer niedrigeren Verkaufsbedingung effektiver sein, um kleinere Kursbewegungen zu erkennen.
+- sma_cross(3, 200): Ein kleineres Schnell-SMA könnte schneller auf Kursbewegungen reagieren und somit die Handelschancen verbessern.
+- rsi_reversion(14, 30, 70): Ein langerer RSI-Wert könnte besser auf langfristige Trends reagieren und somit Kursbewegungen erkennen.
+- trend_rsi(2, 20, 60, 100): Ein kleineres RSI-Wert und ein längeres Trend-Beobachtungszeitfenster könnten effektiver sein, um kurzfristige Trends zu erkennen.
+- sma_cross(8, 150): Ein kleineres Schnell-SMA könnte schneller auf Kursbewegungen reagieren und somit die Handelschancen verbessern.
+- rsi_reversion(2, 20, 60): Die RSI-Regression könnte mit einem kleineren RSI-Wert und einer niedrigeren Verkaufsbedingung effektiver sein, um kleinere Kursbewegungen zu erkennen.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

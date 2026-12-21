@@ -219,5 +219,59 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T03:53:50+00:00",
+    "comment": "Die fehlenden geschlossenen Trades und Kursbewegungen deuten darauf hin, dass die Strategie möglicherweise nicht optimal eingerichtet ist. Insbesondere die fehlenden Kursbewegungen könnten darauf hindeuten, dass die Trade-Regeln nicht ausreichend sensibel eingestellt sind.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 10, 60)",
+        "why": "Die RSI-Regression könnte mit einem kleineren RSI-Wert und einer niedrigeren Verkaufsbedingung effektiver sein, um kleinere Kursbewegungen zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(3, 200)",
+        "why": "Ein kleineres Schnell-SMA könnte schneller auf Kursbewegungen reagieren und somit die Handelschancen verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 70)",
+        "why": "Ein langerer RSI-Wert könnte besser auf langfristige Trends reagieren und somit Kursbewegungen erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 20, 60, 100)",
+        "why": "Ein kleineres RSI-Wert und ein längeres Trend-Beobachtungszeitfenster könnten effektiver sein, um kurzfristige Trends zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(8, 150)",
+        "why": "Ein kleineres Schnell-SMA könnte schneller auf Kursbewegungen reagieren und somit die Handelschancen verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 20, 60)",
+        "why": "Die RSI-Regression könnte mit einem kleineren RSI-Wert und einer niedrigeren Verkaufsbedingung effektiver sein, um kleinere Kursbewegungen zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

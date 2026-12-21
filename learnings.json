@@ -242,5 +242,27 @@
       "{'Aktie': 'Fehlen Marktdepressionsperioden', 'Ursache': 'Der Bot hat keine Kursbewegungen verpasst, da keine geschlossenen Trades aufgeführt sind. Dies könnte darauf hindeuten, dass der Bot in Ruhephasen nicht handelt.'}"
     ],
     "time": "2026-12-21T03:23:17+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot benötigt einen Mindestgewinn, der den Gebühren und Risiken entspricht.",
+      "Es muss eine Strategie geben, um Kursbewegungen zu erkennen und zu profitieren."
+    ],
+    "missing_info": [
+      "Keine Informationen über Quartalszahlen oder Makrodaten zur Verfügung."
+    ],
+    "missed": [
+      "Aktie: Ursache - Es wurden keine Kursbewegungen beobachtet, um Handlungen zu ergreifen."
+    ],
+    "time": "2026-12-21T03:53:20+00:00"
   }
 ]

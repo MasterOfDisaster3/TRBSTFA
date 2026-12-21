@@ -207,6 +207,10 @@
     {
       "time": "2026-12-21T03:23:14+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T03:53:17+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -230,10 +234,11 @@
       "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
       "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6",
       "e03606a0-adb3-332a-b075-cf38e3720338",
-      "7762be55-c2ea-367b-adb6-4788d6ec2b96",
+      "23154427-206f-3f14-b6c0-db38a9043946",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "10aa1fae-0329-3474-ab6c-fb58eb183739",
+      "7762be55-c2ea-367b-adb6-4788d6ec2b96",
       "65022c06-bcae-30ce-8ab5-47330f741e91",
       "03c70833-c318-36c0-b86d-eabfc97ec1b7",
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
@@ -243,7 +248,7 @@
       "cd8e37dd-d1d7-35ca-ba27-a75b26ccafa3",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "31876e60-8bf4-36e1-a277-edd4aef4d774",
-      "837851c0-0d47-3242-8889-f8cfb242f148",
+      "756d8910-4433-3416-84f2-ea94aec34af4",
       "71839fc0-a8c5-36f9-8339-0772365f180c",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "8d273f13-beff-3cfb-949b-086083b3f057",
@@ -256,11 +261,12 @@
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
-      "756d8910-4433-3416-84f2-ea94aec34af4",
+      "837851c0-0d47-3242-8889-f8cfb242f148",
       "db459965-26ad-3b39-be7f-a8ffa67c6611",
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "bb7fb1bc-a5e8-38f4-9a11-b3727c592763",
       "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21",
       "741fecd9-cddc-31cd-b01f-7abde34e048e",
       "1cec7b51-2118-33bd-af6b-830c7f959194",
@@ -269,7 +275,6 @@
       "c01fa474-5ff3-349f-9deb-75dd9e449333",
       "0e9ed9dd-39ca-30b6-8efe-5be02413d5a0",
       "dcc2548a-54e2-3fc6-92b3-57cbe3756b05",
-      "819754fb-881f-3ac6-b08e-4aab179ee1a3",
       "46870289-90c4-38b0-bccd-bd7106248436",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "600b3096-c0b2-39a7-b207-ba76da727f0d",
@@ -278,6 +283,7 @@
       "42c01f7d-6114-3c79-a182-2a6682758ae2",
       "efec6922-0a03-34d6-88bb-0bbc000dca55",
       "d47727f9-4685-36cb-8865-1fd7cfb474a4",
+      "819754fb-881f-3ac6-b08e-4aab179ee1a3",
       "2452fbc5-2b65-43e6-9dac-43ea79cdc838",
       "870826b5-e111-3062-bb64-d32df6906ee6",
       "79dbb7f2-f422-3ccc-942c-814698bbfbbb",
@@ -373,6 +379,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "f3d572bc-7793-304f-97b2-a5aab8f7d4b6",
       "91ffbb33-e860-3f94-b9d7-c6692bbf6908",
       "7214da93-467f-3991-9ec0-7f862f475838",
       "8128214d-9c4e-302b-a586-f720b598708f",
@@ -385,12 +392,12 @@
       "91d78fbb-1909-39ad-a652-d43060b798f7",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "b5c837fa-14bf-381e-abbd-ce90f7510a81",
-      "3938c765-3830-3063-af1d-6952ed6a4545",
       "9a8bffc9-ed94-3f5b-b95a-98e2daa18bec",
       "de7a1367-4904-3e8c-98e8-dbade28fc97d",
       "0e386626-acf3-3ae2-8c83-ee6485fe5ca2",
       "04159ca1-696c-336d-b358-a081ea415ec7",
       "1965748e-1894-32ef-9c70-5c84cfbbf15b",
+      "3938c765-3830-3063-af1d-6952ed6a4545",
       "43cb220c-bf45-379b-a6e8-2eeb593207a4",
       "f612f8f1-8117-3a29-bc40-937be07ceb0a"
     ],
@@ -496,12 +503,13 @@
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
       "694766cf-62be-3e17-aff9-d1ed1f2f673e",
-      "9480eb75-7661-325c-9631-b97b34fe7853",
+      "23154427-206f-3f14-b6c0-db38a9043946",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "487a09f4-1b54-387c-811a-537d69ecab1a",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "d3fe7e3f-4ab6-3dc8-9bf3-49d85ca8ec87",
       "22075657-d014-3aff-8b88-6529de4a63ca",
+      "9480eb75-7661-325c-9631-b97b34fe7853",
       "ceb5c042-c99e-3b66-82e0-7696a72054c4",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "076ef0f2-7dc0-3787-b98a-e417c403c58b",
@@ -1018,6 +1026,58 @@
         {
           "title": "Jim Cramer names 3 crushed stocks to buy amid market sell-off",
           "link": "https://www.thestreet.com/investing/stocks/jim-cramer-3-crushed-stocks-buy-market-sell-off?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-rise-ai-optimism-034204998.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Strategie neu testen: Neuigkeit über einen möglichen äußerst profitablen Geschäftsmodell für Nvidia, zusammen mit riskanten geopolitischen und makroökonomischen Faktoren.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia’s Chips Rental Model Could Offer ‘Substantially More Attractive Economics,’ Bernstein Says – As AI Export Rules Face House Test On Monday",
+          "link": "https://stocktwits.com/news-articles/markets/equity/nvidia-s-chips-rental-model-could-offer-substantially-more-attractive-economics-bernstein-says-as-ai-export-rules-face-house-test-on-monday/cNdfuYSRadM?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Die neue Nachricht bezieht sich auf eine positive Finanzreservenstatus von JPM und betraf bereits die laufende Strategie oder war eingepreist. Das makroökonomische Lagebild bleibt neutral, ohne kürzliche Kursbewegungen, die eine Änderung der Strategie erfordern.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "JPMorgan Chase’s $32 Billion Cushion Against Bad Loans",
+          "link": "https://www.fool.com/investing/2026/12/20/jpmorgan-chase-s-usd32-billion-cushion-against-bad-loans/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-rise-ai-optimism-034204998.html?.tsrc=rss"
         }
       ]
     }
