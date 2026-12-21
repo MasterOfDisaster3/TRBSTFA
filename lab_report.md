@@ -1,46 +1,51 @@
-# Laborbericht 2026-12-21 18:10 UTC
+# Laborbericht 2026-12-21 18:30 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| JPM | aufwaerts | verbessert | rsi_reversion(2, 19, 60) | 8.3 | -14.2 | 0.74 / -0.53 | 2/4 im Plus (+8.2, -13.5, +1.0, -13.8) | Ersetzt rsi_reversion(5, 20, 70) |
-| JPM | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| JPM | seitwaerts | behalten | rsi_reversion(5, 10, 70) | 5.3 | 10.2 | 1.41 / 0.82 | 2/2 im Plus (–, +4.6, –, +0.4) | Weiterhin bester Kandidat |
-| JPM | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| AMZN | aufwaerts | behalten | rsi_reversion(4, 25, 70) | 22.0 | -19.0 | 1.16 / -0.54 | 2/3 im Plus (–, +11.7, +1.1, -4.8) | Bestehende Strategie bleibt besser |
+| AMZN | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| AMZN | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| AMZN | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| SPY | aufwaerts | behalten | trend_rsi(5, 20, 62, 125) | 4.6 | 5.3 | 1.03 / 0.42 | 3/4 im Plus (+0.5, +3.0, +7.8, -1.6) | Bestehende Strategie bleibt besser |
+| SPY | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| SPY | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| SPY | volatil | behalten | rsi_reversion(2, 20, 80) | 3.6 | -1.2 | 0.42 / -0.08 | 1/2 im Plus (–, –, +3.6, -1.5) | Kein besserer Kandidat gefunden |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot hat sich auf negative Marktreaktionen wie bei ANT reagiert, was vermutlich auf eine schnelle Handlung hindeutet.
-- Die laufenden Strategien haben keine Kursbewegungen im großen Maßstab verpasst, was zeigt, dass sie stabil sind.
-- Es gibt keine klaren Kursbewegungen, die den Bot veranlasst hätten, seine Handlungsstrategien zu ändern, was einen Fokus auf schnellere Reaktionen nötig macht.
+- Die Strategie sollte auf Kursbewegungen reagieren, anstatt statisch zu bleiben.
+- Innovationen und spezifische Ereignisse wie der von X-energy könnten in der Zukunft strategisch relevant sein.
+- Mehr Fokus auf makroökonomische Indikatoren wäre sinnvoll, um die allgemeine Kursentwicklung besser zu verstehen.
 
 **Fehlende Informationen:**
-- Termine wie Quartalszahlen oder Makrodaten, die direkt die Werte der Aktien beeinflussen, fehlen.
+- Termine wie Quartalszahlen und Makrodaten
+- Sektortrends und spezifische Marktreaktionen
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- GOOGL: Die positiven Nachrichten über den positiven Entwicklungshorizont könnten zu einer Handlung führen, da sie den Kurs beeinflussen könnten.
-- AAPL: Der positive Trend für AI-Technologien sollte in Betracht gezogen werden, da es potenzielle Anreize für die Aktie gibt.
-- MSFT: Die Nachrichten über Anthropic könnten den Markt beeinflussen, obwohl sie MSFT direkt nicht betreffen, könnten sie den technologischen Sektor insgesamt verändern.
-- NVDA: Obwohl Anthropic und AMD nicht direkt auf Nvidia einwirken, könnten sie den technologischen Sektor beeinflussen, was die Strategie anpassen lassen könnte.
+- X-energy: Keine Reaktion auf einen signifikanten Kursanstieg.
+- AMZN: Schlagzeilen über ein Amazon-Backed Projekt hätten strategische Relevanz.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.8 %, Rohöl Brent (BZ=F) +3.9 %, Weizen (ZW=F) +5.5 %, Gold (GC=F) -1.4 %, Erdgas (NG=F) -11.0 %, Volatilitätsindex VIX (^VIX) -29.5 %, US-Zinsen 10 Jahre (^TNX) +3.2 %, Euro in Dollar (EURUSD=X) -0.8 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.8 %, Rohöl Brent (BZ=F) +3.9 %, Weizen (ZW=F) +5.7 %, Gold (GC=F) -1.6 %, Erdgas (NG=F) -10.9 %, Volatilitätsindex VIX (^VIX) -29.8 %, US-Zinsen 10 Jahre (^TNX) +3.3 %, Euro in Dollar (EURUSD=X) -0.8 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| JPM | positiv | JPMorgan hat positive Nachrichten veröffentlicht, die auf Steigerung der Aktie hindeuten. Die Marktzahlen sind in der Regel positiv, da sie auf die Wachstumsprognosen der Bank hindeuten. Allerdings gibt es auch einige Risiken, da die Zinssprüche steigen, was das Kostenvorhaben der Banken beeinträchtigen kann. | JPM, US-Wirtschaft, Bundesreserverekozahlung, Bankenregulierung |
+| AMZN | neutral | Der aktuelle Markt ist von verschiedenen positiven und negativen Faktoren getragen, wobei die Auswirkungen auf Amazon unklar bleiben. Wirtschaftliche Daten deuten eher auf eine stabilisierte Situation hin, während technische Indikatoren positive Dynamik zeigen. Schlagzeilen sind gemischt, was die aktuelle Situation unbestimmt lässt. | AMZN, AMZN.DE, ADBE, NFLX, CL=F, Kaufkraft von Konsumgütern, Digitale Streaming-Dienste, Wirtschaftswachstum, Monopooliberalisierung |
+| SPY | neutral | Die Schlagzeilen weisen keine klaren negativen oder positiven Tendenzen auf. Der Fall von SPY von 9.5% in den letzten fünf Tagen und die steigenden Kurse anderer ETFs deuten weder auf optimistische noch pessimistische Trends hin. | QQQ, DIA, EEM, TLT, IEF, US-Bond-Yield, Fed-Schnupperung, Technologie-Markt, Emerging-Markets |
 
 ## Ideen des Sprachmodells
 
-Basierend auf den Testergebnissen und der Nachbetrachtung, sind einige Schwachstellen identifiziert. Insbesondere die fehlenden Marktreaktionen auf wichtige Ereignisse, wie Quartalszahlen oder Makrodaten, und die langsame Reaktion auf negative Marktreaktionen bedürfen einer Überprüfung. Wir schlagen neue Strategien vor, um diese Defizite zu überwinden.
+Basierend auf den Ergebnissen und den Erkenntnissen aus den Nachbetrachtungen, werden kritisch betrachtete Parametervarianten vorgeschlagen, die schneller reagieren können und fokussiert auf Kursbewegungen sind. Zusätzlich werden makroökonomische Indikatoren berücksichtigt, um die allgemeine Kursentwicklung besser zu verstehen.
 
-- rsi_reversion(2, 15, 60): Höhere Sensibilität für kurzfristige Marktrüttelung
-- trend_rsi(2, 10, 65, 75): Bessere Reaktion auf negative Marktreaktionen
-- sma_cross(5, 100): Schnellere Kursbewegungen in Bezug auf langfristige Trends
+- rsi_reversion(2, 10, 50): Fokussiert auf schnellere Reaktionen in negativer Richtung, um schnelle Marktreaktionen aufzuzeichnen.
+- trend_rsi(2, 5, 40, 50): Raffiniertere Trenderkennung, die den allgemeinen Marktstatus berücksichtigt.
+- rsi_reversion(2, 15, 60): Schnellere Reaktion auf negative Marktreaktionen, um schnellere Handlungen zu ermöglichen.
+- trend_rsi(2, 10, 55, 75): Fokussiert auf langfristige Trends, um makroökonomische Indikatoren zu berücksichtigen.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

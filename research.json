@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T18:09:53+00:00",
+    "time": "2026-12-21T18:29:50+00:00",
     "werte": {
       "Rohöl WTI (CL=F)": 4.77,
-      "Rohöl Brent (BZ=F)": 3.89,
-      "Weizen (ZW=F)": 5.53,
-      "Gold (GC=F)": -1.37,
-      "Erdgas (NG=F)": -10.99,
-      "Volatilitätsindex VIX (^VIX)": -29.46,
-      "US-Zinsen 10 Jahre (^TNX)": 3.17,
-      "Euro in Dollar (EURUSD=X)": -0.79
+      "Rohöl Brent (BZ=F)": 3.9,
+      "Weizen (ZW=F)": 5.72,
+      "Gold (GC=F)": -1.57,
+      "Erdgas (NG=F)": -10.94,
+      "Volatilitätsindex VIX (^VIX)": -29.83,
+      "US-Zinsen 10 Jahre (^TNX)": 3.31,
+      "Euro in Dollar (EURUSD=X)": -0.77
     }
   },
   "NVDA": {
@@ -77,25 +77,26 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T18:00:05+00:00",
+    "time": "2026-12-21T18:30:03+00:00",
     "bias": "neutral",
-    "reason": "Die Kursentwicklung ist stabil, aber es gibt weder positive noch negative Trends, die die Aktie deutlich beeinflussen. Makroökonomische Indikatoren wie die Kursentwicklung der Aktie selbst und die Schlagzeilen deuten auf Stabilität hin, während geopolitische und makroökonomische Faktoren variieren und kein klarer Trend aufweisen.",
+    "reason": "Der aktuelle Markt ist von verschiedenen positiven und negativen Faktoren getragen, wobei die Auswirkungen auf Amazon unklar bleiben. Wirtschaftliche Daten deuten eher auf eine stabilisierte Situation hin, während technische Indikatoren positive Dynamik zeigen. Schlagzeilen sind gemischt, was die aktuelle Situation unbestimmt lässt.",
     "risks": [
-      "Die Chipmangel, der sich auch auf den Automobilsektor auswirkt, könnte negative Folgen für die KI-Nachfrage haben.",
-      "Logistikprobleme könnten die Versandkapazitäten und -leistungen beeinträchtigen, was für Amazon potenziell negative Auswirkungen hat.",
-      "Die E-Commerce-Sektoren, in denen Amazon tätig ist, unterliegen wachsendem Wettbewerbsdruck und strategischen Veränderungen."
+      "Volatilität im Erdgasmarkt und mögliche Preissteigerungen könnten negativen Einfluss haben.",
+      "Geopolitische Unsicherheiten könnten durch Konflikte in der Region beeinträchtigt werden.",
+      "Bezüge zu anderen Tech-Unternehmen, insbesondere in Bezug auf AI, sind fluktuant und könnten in der Zukunft Schwankungen verursachen."
     ],
     "related": [
-      "EBAY",
-      "GOOGL",
-      "CL=F",
-      "OIL"
+      "AMZN",
+      "AMZN.DE",
+      "ADBE",
+      "NFLX",
+      "CL=F"
     ],
     "topics": [
-      "Chip-Mangel",
-      "Logistikprobleme",
-      "E-Commerce",
-      "Ölpreisfluktuationen"
+      "Kaufkraft von Konsumgütern",
+      "Digitale Streaming-Dienste",
+      "Wirtschaftswachstum",
+      "Monopooliberalisierung"
     ]
   },
   "GOOGL": {
@@ -191,26 +192,26 @@
     ]
   },
   "SPY": {
-    "time": "2026-12-21T11:43:52+00:00",
+    "time": "2026-12-21T18:30:16+00:00",
     "bias": "neutral",
-    "reason": "Der Makro-Markt zeiget gemischte Trends, mit einigen steigenden Preisen wie Rohöl und Weizen, und einen signifikanten Fall von Erdgas. Das VIX, ein Indikator für Marktvorsorge, ist stark abgesunken, was die Gemütlichkeit des Marktes unterstützt. Die Sektorenspezifischen Themen und die Aktien des S&P 500 deuten auf eine Mischung von positiven und negativen Faktoren hin, was eine neutral-biasede Einschätzung für die kommenden Wochen rechtfertigt.",
+    "reason": "Die Schlagzeilen weisen keine klaren negativen oder positiven Tendenzen auf. Der Fall von SPY von 9.5% in den letzten fünf Tagen und die steigenden Kurse anderer ETFs deuten weder auf optimistische noch pessimistische Trends hin.",
     "risks": [
-      "Fallender Erdgaspreis könnte negative Wirkung auf energieintensive Unternehmen und deren Aktien haben.",
-      "Steigende Rohöl- und Weizenpreise könnten zu Inflation und Preissteigerungen führen, was den Zinssatzkurs beeinflussen könnte.",
-      "Die gemischten Schlagzeilen im Sektoren und Aktien-Teil deuten auf ein unentschlossenes Marktverhalten hin, was zukünftige Unsicherheit hervorrufen könnte."
+      "Fallender Kurs von SPY (9.5% in den letzten fünf Tagen) ist ein Risiko.",
+      "Die steigenden Rohstoffpreise könnten den Markteintritt beeinträchtigen.",
+      "Die volatilitätssenkende Entwicklung des VIX könnte eine Kursstabilisierung anzeigen, aber auch kurzfristige Volatilität verursachen."
     ],
     "related": [
-      "GOOG",
-      "AMZN",
-      "MSFT",
-      "AAPL",
-      "TLT"
+      "QQQ",
+      "DIA",
+      "EEM",
+      "TLT",
+      "IEF"
     ],
     "topics": [
-      "Technologie-Sektoren",
-      "Digitalisierung",
-      "Cloud-Dienste",
-      "Künstliche Intelligenz"
+      "US-Bond-Yield",
+      "Fed-Schnupperung",
+      "Technologie-Markt",
+      "Emerging-Markets"
     ]
   },
   "AAPL": {

@@ -2346,5 +2346,31 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T18:30:38+00:00",
+    "comment": "Basierend auf den Ergebnissen und den Erkenntnissen aus den Nachbetrachtungen, werden kritisch betrachtete Parametervarianten vorgeschlagen, die schneller reagieren können und fokussiert auf Kursbewegungen sind. Zusätzlich werden makroökonomische Indikatoren berücksichtigt, um die allgemeine Kursentwicklung besser zu verstehen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 10, 50)",
+        "why": "Fokussiert auf schnellere Reaktionen in negativer Richtung, um schnelle Marktreaktionen aufzuzeichnen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "trend_rsi(2, 5, 40, 50)",
+        "why": "Raffiniertere Trenderkennung, die den allgemeinen Marktstatus berücksichtigt.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "rsi_reversion(2, 15, 60)",
+        "why": "Schnellere Reaktion auf negative Marktreaktionen, um schnellere Handlungen zu ermöglichen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 55, 75)",
+        "why": "Fokussiert auf langfristige Trends, um makroökonomische Indikatoren zu berücksichtigen.",
+        "widerlegt_wenn": null
+      }
+    ]
   }
 ]

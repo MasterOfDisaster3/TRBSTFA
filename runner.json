@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 9996.106798563003,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 9997.059542093277,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -707,6 +707,10 @@
     {
       "time": "2026-12-21T18:24:37+00:00",
       "equity": 9996.11
+    },
+    {
+      "time": "2026-12-21T18:29:42+00:00",
+      "equity": 9997.06
     }
   ],
   "start_capital": 10000.0,
@@ -850,6 +854,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "1e99e11a-db2f-3ea6-bdb2-f1b09c7dc799",
       "d8d1b69e-4b09-3657-a6a2-fdbb387a9013",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "13b01166-e6ff-39ec-9cdf-83f4f91e9ee0",
@@ -865,11 +870,11 @@
       "760ca9aa-e512-3910-ab3c-313e0a4746c0",
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
-      "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
       "3a4fac08-e694-33d0-ab72-35d0994191b2",
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "b30ba984-f085-3448-9184-7309a4cd8e67",
+      "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "50c353b3-b416-324e-beea-47c38ad98f23",
       "ca9a8325-14a9-3cc5-b0f6-a63050412128",
@@ -1053,6 +1058,7 @@
     "AMZN": [
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
+      "db25752b-1416-3cda-8bbf-389e9dec2af8",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
@@ -1140,6 +1146,8 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "4c4ba5f5-4bcf-39ab-8564-5fef6a7e036c",
+      "d92f7275-9232-355d-951e-5a6837030ec0",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "5fa33326-c65a-3376-8255-bd2839ecd7a0",
@@ -1236,13 +1244,14 @@
       "70746e8f-9de4-4f29-9950-03e66d55e390",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "235376db-7315-3ec7-967f-ff0cfd4b038f",
+      "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "0e7e8726-ad5e-3156-8231-f454c9a3a711",
-      "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "af6573c8-b529-3998-a7ac-efd54c09830c",
       "9b0503b9-7223-38cc-8577-06952b388253",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
@@ -1382,6 +1391,7 @@
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
+      "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "80ea10f7-74de-3e87-9072-0e827f753e48",
       "a12dee24-3aad-3d93-bde6-16c2c0054a38",
       "d9fcbbaf-fd77-3bac-860d-865a3dd17cb9",
@@ -1428,8 +1438,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1551,91 +1561,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T18:24:19+00:00",
-    "MSFT": "2026-12-21T18:24:22+00:00",
-    "NVDA": "2026-12-21T18:24:22+00:00",
-    "AMZN": "2026-12-21T18:24:25+00:00",
-    "GOOGL": "2026-12-21T18:24:28+00:00",
-    "META": "2026-12-21T18:24:27+00:00",
-    "JPM": "2026-12-21T18:24:31+00:00",
-    "XOM": "2026-12-21T18:24:19+00:00",
-    "KO": "2026-12-21T18:24:31+00:00",
-    "SPY": "2026-12-21T18:24:33+00:00",
-    "SH": "2026-12-21T18:24:14+00:00",
-    "PSQ": "2026-12-21T18:24:03+00:00",
-    "ANT": "2026-12-21T18:24:36+00:00"
+    "AAPL": "2026-12-21T18:29:20+00:00",
+    "MSFT": "2026-12-21T18:29:22+00:00",
+    "NVDA": "2026-12-21T18:29:21+00:00",
+    "AMZN": "2026-12-21T18:29:25+00:00",
+    "GOOGL": "2026-12-21T18:29:28+00:00",
+    "META": "2026-12-21T18:29:28+00:00",
+    "JPM": "2026-12-21T18:29:33+00:00",
+    "XOM": "2026-12-21T18:29:34+00:00",
+    "KO": "2026-12-21T18:29:30+00:00",
+    "SPY": "2026-12-21T18:29:36+00:00",
+    "SH": "2026-12-21T18:29:10+00:00",
+    "PSQ": "2026-12-21T18:29:33+00:00",
+    "ANT": "2026-12-21T18:29:41+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich auf lokale politische Ereignisse und den Satelliten- und Kommunikationssektor, was keine direkte kausale Verbindung zur Aktie AMZN aufweist. Die Makro-Indikatoren weisen gemischte Trends auf, was keine klare Handelsstrategie rechtfertigt. Die laufende Strategie bl",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "‘Fewer Jobs, Less Tax Revenue, Higher Cost Of Living’: Anthony Pompliano Slams NYC Delivery Bill As Mamdani Celebrates Win Over Amazon",
-          "link": "https://finance.yahoo.com/economy/policy/articles/fewer-jobs-less-tax-revenue-123005868.html?.tsrc=rss"
-        },
-        {
-          "title": "3 Stocks to Watch From the Satellite and Communication Industry",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/3-stocks-watch-satellite-communication-122700933.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf ein Ereignis für einen zukünftigen Konferenzbesuch und wirkt neutral auf die laufende Strategie von JPM ein.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Ingersoll Rand to Present at the J.P. Morgan 2027 Healthcare Conference",
-          "link": "https://finance.yahoo.com/healthcare/articles/ingersoll-rand-present-j-p-133000917.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "What Is One of the Best Beverage Stocks Besides Coca-Cola to Buy Right Now?",
-          "link": "https://www.fool.com/investing/2026/12/21/best-beverage-stocks-besides-coca-cola-to-buy-right-now/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf ein Vergleich der Leistung von internationalen ETFs im Vergleich zum US-Markt und bietet keine direkten Kursrelevanten Informationen, die die laufende Strategie beeinflussen könnten.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "5 International ETFs That Beat the U.S. Market in 2026",
-          "link": "https://finance.yahoo.com/markets/world-indices/articles/5-international-etfs-beat-u-123000358.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen: Cyberangriffe mit AI und Wettbewerbsfähigkeit verstärkt aufgrund der AI-Spekulationen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Every Big AI Lab but OpenAI Is “Now Public,” per Elad Gil. OpenAI’s Tougher Lenders Are Microsoft’s Problem",
-          "link": "https://www.tikr.com/blog/every-big-ai-lab-but-openai-is-now-public-per-elad-gil-openais-tougher-lenders-are-microsofts-problem?ref=yahoofinance&tlnk=yf-261221-rq6582hg&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4670,6 +4611,75 @@
           "link": "https://www.investopedia.com/circular-financing-oil-and-warren-buffett-here-are-investopedia-s-2026-terms-of-the-year-12394073?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T18:29:21+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "neben den positiven Kursentwicklungen der vergangenen 5 Tage besteht aktuell kein klares Kursrelevantes Ereignis, das die Strategie beeinflussen würde.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Prediction: This Artificial Intelligence (AI) Chipmaker Will Be the Top-Performing Semiconductor Stock in 2027 (Hint: It's Not Nvidia)",
+          "link": "https://www.fool.com/investing/2026/12/21/prediction-this-artificial-intelligence-ai-chipmaker-will-be-the-top-performing-semiconductor-stock-in-2027-hint-it-s-not-nvidia/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:29:25+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "X-energy Stock Surges 17% on Amazon-Backed Nuclear Project",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "X-energy Stock Surges 17% on Amazon-Backed Nuclear Project",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/x-energy-stock-surges-17-180207088.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:29:28+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf andere Unternehmen und haben keinen direkten Einfluss auf GOOGL.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Adobe vs. Axon Enterprise: Is the Software Publisher or Taser Maker Seeing the Better Revenue Trend?",
+          "link": "https://www.fool.com/coverage/charts/2026/12/21/adobe-vs-axon-enterprise-is-the-software-publisher-or-taser-maker-seeing-the-better-revenue-trend/?.tsrc=rss"
+        },
+        {
+          "title": "How Long Can Rumble Keep Burning Cash?",
+          "link": "https://www.trefis.com/stock/rum/articles/637195/how-long-can-rumble-keep-burning-cash/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:29:28+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf Corning, einen unabhängigen Hersteller, der keine direkte Auswirkung auf Meta hat. Das Lagebild zeigt stabilisierte Rohstoffe und Marktdynamiken, was für Meta neutral ist.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Corning Once Fell 99%; Optical Now Half Of Sales",
+          "link": "https://www.trefis.com/stock/glw/articles/636938/corning-fell-99-when-fiber-was-72-of-sales-ai-fiber-is-49-now/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:29:36+00:00",
+      "symbol": "SPY",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung in der Geschäftsstrategie oder Struktur von Corning, das Unternehmen ist ein Zulieferer für viele Unternehmen im S&P 500, was die zukünftige Abhängigkeit und Marktkonkurrenz beeinflussen könnte.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Corning Once Fell 99%; Optical Now Half Of Sales",
+          "link": "https://www.trefis.com/stock/glw/articles/636938/corning-fell-99-when-fiber-was-72-of-sales-ai-fiber-is-49-now/2026-12-21?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4677,15 +4687,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.76,
+      "last": 144.79,
       "anchor": 109.45,
       "zone": [
         129.43,
-        139.59
+        139.6
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T18:24:36+00:00"
+      "time": "2026-12-21T18:29:41+00:00"
     }
   },
   "news_block": {
