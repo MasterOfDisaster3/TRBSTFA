@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,339.00 |
-| Marktwert Portfolio | 4,501.68 | 4,204.12 |
-| Liquidität (Cash) | 5,496.47 | 5,133.15 |
-| **Depotwert gesamt** | **9,998.15** | **9,337.27** |
-| **Performance seit Start** | **-1.85 (-0.02 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.46 % | |
+| Startkapital | 10,000.00 | 9,342.00 |
+| Marktwert Portfolio | 4,501.32 | 4,205.13 |
+| Liquidität (Cash) | 5,496.47 | 5,134.80 |
+| **Depotwert gesamt** | **9,997.79** | **9,339.93** |
+| **Performance seit Start** | **-2.21 (-0.02 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.37 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile berichtet über einen strategischen Schritt bei Amazon, der jedoch nicht direkt auf Apple einwirkt. Das Lagebild bleibt positiv, und es gibt keinerlei Indikatoren für negative Auswirkungen auf Apple.)
-- MSFT (aufwaerts): hold – Kurs 465.20
-- NVDA (volatil): hold – Kurs 141.58; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten betreffen andere Unternehmen und die Strategie für NVDA ist derzeit nicht aktiv.)
-- AMZN (aufwaerts): hold – Kurs 267.47; 2 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung (neue AI-Strategie und Geschäftsidee))
-- GOOGL (abwaerts): hold – Kurs 292.08; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile bezieht sich auf Booking Holdings und hat keinen direkten Einfluss auf GOOGL. Der aktuelle Lagebildbericht ist neutral und zeigt potenzielle positive Trends für Google, die Makro-Indikatoren sind gemischt, aber stabil. Es gibt keine neuen Kursrelevanten Informationen, die die St)
-- META (seitwaerts): hold – Kurs 731.45; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Booking Holdings und weisen keinen direkten Einfluss auf Meta auf. Das Lagebild zeigt gemischte Trends, aber keine klaren Anzeichen für eine negative Entwicklung von Meta. Die Makro-Move sind auch nicht eindeutig negativ, wobei der Fallende Erdgas-Kurs zu potenziel)
-- JPM (seitwaerts): hold – Kurs 305.97
-- XOM (seitwaerts): hold – Kurs 155.68
-- KO (aufwaerts): hold – Kurs 92.61
-- SPY (volatil): hold – Kurs 730.75
-- SH (volatil): hold – Kurs 33.86
-- PSQ (volatil): hold – Kurs 26.86
+- AAPL (aufwaerts): hold – Kurs 340.47
+- MSFT (aufwaerts): hold – Kurs 464.58
+- NVDA (volatil): hold – Kurs 141.29; 3 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen betreffen Anthropic und den politischen Hintergrund, reisen aber nicht direkt in das Geschäftsbereich von NVIDIA ein. Das Makrolagebild bleibt ziemlich stabil, mit einigen kleinen Schwankungen in den Rohstoffpreisen und der Volatilität, was den langfristigen Trend von NVIDIA n)
+- AMZN (aufwaerts): hold – Kurs 267.64
+- GOOGL (abwaerts): hold – Kurs 291.73
+- META (seitwaerts): hold – Kurs 730.48
+- JPM (seitwaerts): hold – Kurs 305.67; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Innovations- und Growth-Chancen im Bereich AI und Wealth Management, Zusammenhang mit semikonductortechnologischen Firmen, was die strategische Richtung des Unternehmens beeinflussen könnte.)
+- XOM (seitwaerts): hold – Kurs 155.52
+- KO (aufwaerts): hold – Kurs 92.59
+- SPY (volatil): hold – Kurs 730.09
+- SH (volatil): hold – Kurs 33.88
+- PSQ (volatil): hold – Kurs 26.89
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.95 | 681.90 | +0.89 |
-| JPM | 3 | 304.38 | 305.97 | 917.91 | +0.52 |
-| KO | 10 | 93.43 | 92.61 | 926.10 | -0.87 |
-| PSQ | 37 | 26.80 | 26.86 | 993.82 | +0.21 |
-| SH | 29 | 34.03 | 33.86 | 981.94 | -0.49 |
+| AAPL | 2 | 337.93 | 340.47 | 680.94 | +0.75 |
+| JPM | 3 | 304.38 | 305.67 | 917.01 | +0.42 |
+| KO | 10 | 93.43 | 92.59 | 925.92 | -0.89 |
+| PSQ | 37 | 26.80 | 26.89 | 994.93 | +0.32 |
+| SH | 29 | 34.03 | 33.88 | 982.52 | -0.43 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

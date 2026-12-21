@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9338999710654494,
-  "last_equity": 9998.146845254898,
+  "fx_rate_to_eur": 0.9342000228076177,
+  "last_equity": 9997.788717660904,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -615,6 +615,10 @@
     {
       "time": "2026-12-21T16:29:48+00:00",
       "equity": 9998.15
+    },
+    {
+      "time": "2026-12-21T16:34:35+00:00",
+      "equity": 9997.79
     }
   ],
   "start_capital": 10000.0,
@@ -744,7 +748,9 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
-      "e609c1e6-79de-382e-91f4-8406686ada71",
+      "489b5bd8-280b-357a-9126-586f9ec948af",
+      "10b4547d-e857-32fb-af3e-eb0174f82d26",
+      "f17e7368-0891-38b1-86c7-1fd8620d1f59",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "bbd358b0-08d5-3027-aa98-5070d3f06c5a",
       "d2d549b9-c5c0-3882-b049-91a6ec1abd1e",
@@ -752,7 +758,6 @@
       "3e095f88-1ae6-38a8-9d85-4313d0ac55bb",
       "9ba46430-5e9d-3b61-b2b2-6721b5dcd43b",
       "9da5a91e-3d0b-3a67-9319-b1f618e2e1eb",
-      "91c170d1-b429-348f-a4a0-2724b09eadf7",
       "9d1e1f15-bbf9-3465-91b3-55c1041e1878",
       "f102c516-4af8-37ed-b712-5725f1693f4a",
       "7732697a-e13f-3ce8-bd76-f312126dae33",
@@ -763,6 +768,8 @@
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "e609c1e6-79de-382e-91f4-8406686ada71",
+      "91c170d1-b429-348f-a4a0-2724b09eadf7",
       "8f868f50-2a99-3434-a9c9-6bb2b492a374",
       "d34f309d-5f89-31e2-9683-e1eb66d1d33e",
       "e2263d8b-6dd6-3802-9171-2dc3eee49426",
@@ -1107,6 +1114,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "fc8839a5-00cd-3584-946f-8d3dec0ca7cf",
       "b51ab110-2abe-30e5-8e99-315a3e86e25e",
       "a0ff945a-3494-3cba-9319-0ed3014c5460",
       "ff766e0f-5815-35c2-8710-930bc2d5603d",
@@ -1246,8 +1254,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1347,48 +1355,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T16:29:19+00:00",
-    "MSFT": "2026-12-21T16:29:24+00:00",
-    "NVDA": "2026-12-21T16:29:26+00:00",
-    "AMZN": "2026-12-21T16:29:28+00:00",
-    "GOOGL": "2026-12-21T16:29:31+00:00",
-    "META": "2026-12-21T16:29:36+00:00",
-    "JPM": "2026-12-21T16:29:35+00:00",
-    "XOM": "2026-12-21T16:29:39+00:00",
-    "KO": "2026-12-21T16:29:41+00:00",
-    "SPY": "2026-12-21T16:29:39+00:00",
-    "SH": "2026-12-21T16:29:08+00:00",
-    "PSQ": "2026-12-21T16:29:36+00:00",
-    "ANT": "2026-12-21T16:29:45+00:00"
+    "AAPL": "2026-12-21T16:34:19+00:00",
+    "MSFT": "2026-12-21T16:34:20+00:00",
+    "NVDA": "2026-12-21T16:34:20+00:00",
+    "AMZN": "2026-12-21T16:34:23+00:00",
+    "GOOGL": "2026-12-21T16:34:25+00:00",
+    "META": "2026-12-21T16:34:25+00:00",
+    "JPM": "2026-12-21T16:34:23+00:00",
+    "XOM": "2026-12-21T16:34:25+00:00",
+    "KO": "2026-12-21T16:34:23+00:00",
+    "SPY": "2026-12-21T16:34:31+00:00",
+    "SH": "2026-12-21T16:34:24+00:00",
+    "PSQ": "2026-12-21T16:34:31+00:00",
+    "ANT": "2026-12-21T16:34:34+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia (NVDA) Stock Looks Like A Bargain On Earnings",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-stock-looks-bargain-110605757.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf eine mögliche Verlangsamung des CapEx-Wachstums bei Hyperscalern, was keine klaren Kursrelevanten Auswirkungen für MSFT hat. Das Lagebild ist weiter neutral, und es gibt keine deutlichen signifikanten positive oder negativen Indikatoren.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Hyperscaler CapEx Growth Could Slow More Than Consensus Expects, Says Saxo — Flags Deteriorating Free Cash Flow",
-          "link": "https://stocktwits.com/news-articles/markets/equity/hyperscaler-capex-growth-could-slow-more-than-consensus-expects-says-saxo-flags-deteriorating-free-cash-flow/cNdQEchRa3o?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4438,6 +4420,40 @@
           "link": "https://www.trefis.com/stock/amzn/articles/637132/amazon-s-300-billion-anthropic-stake-now-swings-its-profit/2026-12-21?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T16:34:20+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen betreffen Anthropic und den politischen Hintergrund, reisen aber nicht direkt in das Geschäftsbereich von NVIDIA ein. Das Makrolagebild bleibt ziemlich stabil, mit einigen kleinen Schwankungen in den Rohstoffpreisen und der Volatilität, was den langfristigen Trend von NVIDIA n",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic's Expansion Runs Into Fresh Complications",
+          "link": "https://finance.yahoo.com/technology/ai/articles/anthropics-expansion-runs-fresh-complications-162807863.html?.tsrc=rss"
+        },
+        {
+          "title": "President Donald Trump Is About to Enter the Third Year of His Presidency. History Has Fantastic News for Stock Market Investors",
+          "link": "https://www.fool.com/investing/2026/12/21/president-donald-trump-is-about-to-enter-the-third-year-of-his-presidency-history-has-fantastic-news-for-stock-market-investors/?.tsrc=rss"
+        },
+        {
+          "title": "Why Energy Fuels Stock Popped Then Dropped Today",
+          "link": "https://www.fool.com/investing/2026/12/21/why-energy-fuels-stock-popped-then-dropped-today/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:34:23+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "Innovations- und Growth-Chancen im Bereich AI und Wealth Management, Zusammenhang mit semikonductortechnologischen Firmen, was die strategische Richtung des Unternehmens beeinflussen könnte.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "JPMorgan Names Top 7 Semiconductor Stocks for 2027",
+          "link": "https://finance.yahoo.com/technology/articles/jpmorgan-names-top-7-semiconductor-162414023.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4445,15 +4461,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 140.1,
+      "last": 139.68,
       "anchor": 109.45,
       "zone": [
-        128.96,
-        138.66
+        128.92,
+        138.57
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T16:29:45+00:00"
+      "time": "2026-12-21T16:34:34+00:00"
     }
   },
   "news_block": {

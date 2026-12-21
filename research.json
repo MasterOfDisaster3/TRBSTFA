@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T16:29:57+00:00",
+    "time": "2026-12-21T16:34:43+00:00",
     "werte": {
       "Rohöl WTI (CL=F)": 4.53,
-      "Rohöl Brent (BZ=F)": 3.64,
-      "Weizen (ZW=F)": 5.67,
+      "Rohöl Brent (BZ=F)": 3.6,
+      "Weizen (ZW=F)": 5.63,
       "Gold (GC=F)": -1.19,
       "Erdgas (NG=F)": -12.44,
-      "Volatilitätsindex VIX (^VIX)": -29.54,
-      "US-Zinsen 10 Jahre (^TNX)": 3.27,
-      "Euro in Dollar (EURUSD=X)": -0.72
+      "Volatilitätsindex VIX (^VIX)": -28.69,
+      "US-Zinsen 10 Jahre (^TNX)": 3.13,
+      "Euro in Dollar (EURUSD=X)": -0.75
     }
   },
   "NVDA": {
@@ -36,22 +36,25 @@
     ]
   },
   "JPM": {
-    "time": "2026-12-21T15:35:51+00:00",
-    "bias": "neutral",
-    "reason": "Die aktuellen Marktindikatoren deuten weder auf eine klare positive noch negative Entwicklung hin. Die steigenden Rohstoffpreise und die Verringerung des VIX-Index könnten eine positive Auswirkung auf JPM haben, während niedrige Erdgaspreise potenziell negativ wirken könnten. Die aktuellen Schlagzeilen deuteln jedoch positiv, da sie auf Innovations- und Growth-Chancen im Bereich AI und Wealth Management hinweisen.",
+    "time": "2026-12-21T16:34:55+00:00",
+    "bias": "positiv",
+    "reason": "Die kürzliche Steigerung der Aktie JPM ist positiv, unterstützt durch relevante Schlagzeilen, die auf wachsende technologische Fähigkeiten und Wachstum in der Semikundenschicht hinweisen. Der zinslose VIX-Index und die ansteigenden Zinssätze könnten den Markt stabilisieren und positive Auswirkungen auf JPM haben.",
     "risks": [
-      "Die steigenden Rohstoffpreise könnten zu höheren Kosten führen, was negative Auswirkungen auf Gewinne haben könnte.",
-      "Niedrige Erdgaspreise könnten zu Einschränkungen bei der Rentabilität von JPMs Geschäftsaktivitäten führen.",
-      "Gegebenenfalls könnten steigende Zinssätze zu zusätzlichen Kostenausgaben für JPM führen, was zu einer Vermindern von Gewinnen führen könnte."
+      "Fallende Erdgaspreise könnten negative Rückwirkungen auf die Einnahmen von JPM, da sie einen Großteil ihrer Einnahmen aus der Energiesektors-Unterstützung bezieht.",
+      "Geopolitische Unsicherheiten könnten den Markteinheiten wie JPM, insbesondere im Bereich Semikundenschiff, zusätzliche Risiken bringen."
     ],
     "related": [
-      "JPM"
+      "JPMW",
+      "JPMC",
+      "BP",
+      "WFC",
+      "CL=F"
     ],
     "topics": [
-      "US-Erdöl-Futures",
-      "US-Wirtschaftskonditionen",
-      "BANKNIFTY",
-      "US-IR"
+      "US-Wirtschaft",
+      "Börsen-Indizes",
+      "Ölpreise",
+      "Banken"
     ]
   },
   "MSFT": {
