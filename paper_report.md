@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,340.00 |
-| Marktwert Portfolio | 4,499.40 | 4,202.44 |
-| Liquidität (Cash) | 5,496.47 | 5,133.70 |
-| **Depotwert gesamt** | **9,995.87** | **9,336.14** |
+| Startkapital | 10,000.00 | 9,339.00 |
+| Marktwert Portfolio | 4,499.40 | 4,201.99 |
+| Liquidität (Cash) | 5,496.47 | 5,133.15 |
+| **Depotwert gesamt** | **9,995.87** | **9,335.14** |
 | **Performance seit Start** | **-4.13 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01
+- AAPL (aufwaerts): hold – Kurs 342.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betrifft eine strategische Entscheidung von Apple bezüglich der Nutzung von Siri und den iCloud+ Upgrades. Obwohl dies potenziell Einfluss auf die Zukunftskursentwicklung haben kann, ist derzeit keine klare Kursrichtung abzuleiten. Da die allgemeine Lage für AAPL positiv ist und kein)
 - MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 3 neue Meldung(en), Sprachmodell: kauf_pausieren (Geopolitische Unsicherheiten und trade-relevante Maßnahmen)
-- AMZN (aufwaerts): hold – Kurs 269.62
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Gene Munster ist neutral bis positiv, was keinesfalls kursrelevant ist. Die Währungs- und Rohstoffentwicklungen weisen keinen starken Trends auf, der Markt ist neutral.)
+- NVDA (volatil): hold – Kurs 141.44; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten beziehen sich nicht direkt auf NVDA und sind im Moment neutral bis positiv für den Markt. Geopolitische Unsicherheiten bleiben als Risiko bestehen, aber es gibt keine klaren Indikatoren für eine Änderung der Strategie.)
+- AMZN (aufwaerts): hold – Kurs 269.62; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine positive Marktstimmung hin, die jedoch keine klaren Kursrelevanz für AMZN hat. Das Lagebild bleibt neutral, und es gibt keine Anhaltspunkte für eine Änderung der Strategie.)
+- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine allgemeine positive Marktstimmung hin, die sich jedoch nicht direkt auf GOOGL auswirkt. Das Lagebild bleibt positiv, und es gibt keinerlei Hinweise auf spezifische Risiken, die eine Veränderung der Strategie rechtfertigen würden.)
 - META (seitwaerts): hold – Kurs 722.49
-- JPM (seitwaerts): hold – Kurs 305.93
+- JPM (seitwaerts): hold – Kurs 305.93; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine stabil gehaltene Kapitalreserveforderung hin, was keinen direkten negativen Einfluss auf JPMorgan hat und bereits im Preis eingepreist ist. Das Makrolagebild ist gemischt, was eine aktive Strategie nicht rechtfertigt.)
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78
-- SPY (volatil): hold – Kurs 731.48; 1 neue Meldung(en), Sprachmodell: unveraendert (Die aktuellen Nachrichten beinhalten ein positives Zeugnis von Morgan Stanley’s Wilson, der die Wiederaufnahme des Bullenmarkts annimmt. Allerdings gibt es gleichzeitig negative Indikatoren wie die umgefallene Erdgaspreis- und VIX-Werte. Die aktuelle Strategie, da keine aktive Strategie besteht, ble)
+- SPY (volatil): hold – Kurs 731.48
 - SH (volatil): hold – Kurs 33.82
 - PSQ (volatil): hold – Kurs 26.73
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
