@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9336999743440337,
-  "last_equity": 9997.577204141617,
+  "fx_rate_to_eur": 0.9337999619961611,
+  "last_equity": 9998.555447015762,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -607,6 +607,10 @@
     {
       "time": "2026-12-21T16:19:33+00:00",
       "equity": 9997.58
+    },
+    {
+      "time": "2026-12-21T16:24:56+00:00",
+      "equity": 9998.56
     }
   ],
   "start_capital": 10000.0,
@@ -623,16 +627,17 @@
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "45e63ea4-d53a-31ab-906e-b86aaf656d28",
       "7a73256f-e539-3344-a5ac-33ee2c386cea",
-      "7cf8d1e7-358b-3ee1-8a54-369222d78e8e",
       "e609c1e6-79de-382e-91f4-8406686ada71",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "bcba770f-147d-362a-82e8-fe08f90db90c",
       "4eb69a93-66e0-3386-b48b-26aa60248ba1",
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
+      "7cf8d1e7-358b-3ee1-8a54-369222d78e8e",
       "e25a8021-7321-3cc7-8789-fa9089689d0c",
       "49c41a70-bce4-3941-abbc-efdcbb3e742f",
       "23154427-206f-3f14-b6c0-db38a9043946",
@@ -665,8 +670,10 @@
       "a3bd8641-a05e-3bd9-8868-0def59ddf8c6",
       "86868486-a09b-3a42-b4ca-934289bbdc47",
       "366a9411-7f5e-364e-b87b-7147863d17f9",
+      "683c2eed-2999-3b99-81e5-139a05248b50",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
+      "bcba770f-147d-362a-82e8-fe08f90db90c",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
@@ -741,16 +748,17 @@
       "9ba46430-5e9d-3b61-b2b2-6721b5dcd43b",
       "9da5a91e-3d0b-3a67-9319-b1f618e2e1eb",
       "91c170d1-b429-348f-a4a0-2724b09eadf7",
-      "e2263d8b-6dd6-3802-9171-2dc3eee49426",
       "7732697a-e13f-3ce8-bd76-f312126dae33",
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
       "60889807-7cf8-3988-8791-ba8ae9a4a5fc",
       "e8b65f3b-838a-3f3a-90a6-5372de8932ec",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
+      "8f868f50-2a99-3434-a9c9-6bb2b492a374",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "d34f309d-5f89-31e2-9683-e1eb66d1d33e",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "e2263d8b-6dd6-3802-9171-2dc3eee49426",
       "e1c5a8f0-c217-3d24-8a93-c3f72fef5350",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "64ceab13-5e47-4cdb-a155-d8be3273e92d",
@@ -908,12 +916,13 @@
       "861b2759-6efc-3167-9c6d-191ea16472e8",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "cf9fffea-3c1d-3222-9c78-1944d07adcff",
+      "bcba770f-147d-362a-82e8-fe08f90db90c",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "1a758bbf-71bb-3971-a6fd-561f1ad082d9",
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
-      "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "b1686519-1047-3ff4-9e36-c4217f3f1269",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
@@ -963,6 +972,8 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "bcba770f-147d-362a-82e8-fe08f90db90c",
+      "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "39c05c3c-5dac-3665-9584-28e293cb0a17",
       "335b5f2b-1cf7-346e-ab99-eefe03882d61",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
@@ -1224,31 +1235,33 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
       "bf07146c-5197-4da0-b4b5-beaa0e2e259c",
       "0041c13a-f446-4514-9870-44cc74a6fade",
+      "55b54d0b-e361-3006-8f8c-4c2523778753",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "53c48ab6-f4b7-3762-b02b-d30660737006",
       "adfe3ccf-aed0-3109-a0ee-40ae60fef5c8",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
-      "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
-      "467b670c-e221-3ff1-9e53-89d2233334c1",
+      "683c2eed-2999-3b99-81e5-139a05248b50",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
       "753e1536-189f-49df-b7ff-fb910815e88c",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "94a9ce32-d148-3811-aea4-717baf9b6f9c",
+      "467b670c-e221-3ff1-9e53-89d2233334c1",
       "7a066073-eb7e-3b26-b849-8946212af17e",
       "0e7e8726-ad5e-3156-8231-f454c9a3a711",
       "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
@@ -1322,116 +1335,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T16:19:19+00:00",
-    "MSFT": "2026-12-21T16:19:16+00:00",
-    "NVDA": "2026-12-21T16:19:21+00:00",
-    "AMZN": "2026-12-21T16:19:21+00:00",
-    "GOOGL": "2026-12-21T16:19:22+00:00",
-    "META": "2026-12-21T16:19:22+00:00",
-    "JPM": "2026-12-21T16:19:23+00:00",
-    "XOM": "2026-12-21T16:19:21+00:00",
-    "KO": "2026-12-21T16:19:20+00:00",
-    "SPY": "2026-12-21T16:19:26+00:00",
-    "SH": "2026-12-21T16:18:45+00:00",
-    "PSQ": "2026-12-21T16:19:16+00:00",
-    "ANT": "2026-12-21T16:19:31+00:00"
+    "AAPL": "2026-12-21T16:24:19+00:00",
+    "MSFT": "2026-12-21T16:24:19+00:00",
+    "NVDA": "2026-12-21T16:24:30+00:00",
+    "AMZN": "2026-12-21T16:24:32+00:00",
+    "GOOGL": "2026-12-21T16:24:36+00:00",
+    "META": "2026-12-21T16:24:40+00:00",
+    "JPM": "2026-12-21T16:24:41+00:00",
+    "XOM": "2026-12-21T16:24:40+00:00",
+    "KO": "2026-12-21T16:24:43+00:00",
+    "SPY": "2026-12-21T16:24:47+00:00",
+    "SH": "2026-12-21T16:24:30+00:00",
+    "PSQ": "2026-12-21T16:24:42+00:00",
+    "ANT": "2026-12-21T16:24:53+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf positive technologische Entwicklungen und sind eher neutral. Die Makroindikatoren weisen auf verstärkte Preisbewegungen hin, aber die VIX-Index sinkt, was den Markt stabil erscheinen lässt. Geopolitische Spannungen und Volatilität im Energemarkt stellen aktue",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "GitHub Pushes Could Hit “36, 40 or More” Billion in 2027 After 18 Billion This Year. That’s Great News for Microsoft",
-          "link": "https://www.tikr.com/blog/github-pushes-could-hit-36-40-or-more-billion-in-2027-after-18-billion-this-year-thats-great-news-for-microsoft?ref=yahoofinance&tlnk=yf-261221-29jw386h&.tsrc=rss"
-        },
-        {
-          "title": "Nvidia, Broadcom, Microsoft and Micron Will Deliver “Half of the Expected 16% Growth” in S&P Earnings, Talkington Says",
-          "link": "https://www.tikr.com/blog/nvidia-broadcom-microsoft-and-micron-will-deliver-half-of-the-expected-16-growth-in-sp-earnings-talkington-says?ref=yahoofinance&tlnk=yf-261221-58358943&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen. Neue positiv relevante Nachrichten über Nvidia (Stock addition) und technologische Herausforderungen (Anthropic’s New Claude) könnten die laufende Strategie beeinflussen. Geopolitische Risiken bleiben bestehen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia stock just added $700 billion in six days, and the bulls have a new argument",
-          "link": "https://finance.yahoo.com/markets/article/nvidia-stock-just-added-700-billion-in-six-days-and-the-bulls-have-a-new-argument-104554916.html?.tsrc=rss"
-        },
-        {
-          "title": "The Zacks Analyst Blog Highlights NVIDIA and Micron Technology",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-nvidia-091200478.html?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic’s New Claude Rules Spark Accusations of AI Hypocrisy",
-          "link": "https://beincrypto.com/anthropic-claude-research-limits-backlash/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
-        },
-        {
-          "title": "US Senate Passes Proposed Chip Export Control Legislation",
-          "link": "https://finance.yahoo.com/technology/ai/articles/us-senate-passes-proposed-chip-103030409.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "positiver Fundamentalsatz mit geringem Marktbezug, keine direkte Strategieeinflussfaktoren",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "After the AI efficiency drive, will 2027 be the year marketers rediscover human creativity?",
-          "link": "https://finance.yahoo.com/media-advertising/articles/ai-efficiency-drive-2027-marketers-080000281.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen weisen keine kürzermäßigen Kursbewegungen oder strukturellen Änderungen auf. Die Rohstoffpreisentwicklung zeigte eine leichte Veränderung, aber kein starkes Risiko für Anthropic. Die Geopolitik und die Kritik an der AI-Firma sind allgemein eher langfristig relevant.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "‘Bull Markets Die From Too Much Supply,’ Jim Cramer Warned. Anthropic Joins the Nasdaq-100 Today With About 1 Billion More Shares Free to Sell by Feb. 2",
-          "link": "https://247wallst.com/investing/2026/12/21/bull-markets-die-from-too-much-supply-jim-cramer-warned-anthropic-joins-the-nasdaq-100-today-with-about-1-billion-more-shares-free-to-sell-by-feb-2/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeile bezieht sich auf einen Nasdaq ETF und hat keinen direkten Einfluss auf NVDA.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "If I Were in My 20s, I'd Buy This Nasdaq ETF on the Dip and Hold It Forever",
-          "link": "https://www.fool.com/investing/2026/12/21/if-i-were-my-20s-buy-nasdaq-etf-on-dip-hold-forever/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Global chip stocks climb as Asian gains spark hopes for AI rebound",
-          "link": "https://finance.yahoo.com/technology/ai/articles/global-chip-stocks-climb-asian-105806785.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "META",
@@ -4417,6 +4336,96 @@
           "link": "https://247wallst.com/investing/etf/2026/12/21/everyone-knows-spy-the-second-etf-ever-launched-has-returned-more-than-1100-over-the-past-27-years-yet-few-investors-talk-about-it/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T16:24:19+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf Google's Parent Company Alphabet und weisen keinen direkten Einfluss auf Apple aus. Das positive Makrolagebild und die aktive Strategie bleiben unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Alphabet is Overvalued at 18.84X P/E: Buy, Sell or Hold the Stock?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/alphabet-overvalued-18-84x-p-151300132.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:24:19+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf OpenAI und Anthropic, die nicht direkt auf Microsoft (MSFT) zutreffen. Das Lagebild zeigt mehrere Risiken, insbesondere den fallenden Erdgas-Kurs, aber der Makro-Indikator VIX ist tief und zeigt aktuell keine erhöhte Marktvoltäglichkeit. Die strategische Position d",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Top Midday Stories: OpenAI Reportedly to Let Select Customers Use Unreleased AI Models; Anthropic Shares Down Over 9%",
+          "link": "https://finance.yahoo.com/technology/ai/articles/top-midday-stories-openai-reportedly-161505904.html?.tsrc=rss"
+        },
+        {
+          "title": "Alphabet is Overvalued at 18.84X P/E: Buy, Sell or Hold the Stock?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/alphabet-overvalued-18-84x-p-151300132.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:24:30+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "IREN Expands AI Cloud & Texas Power Projects: What's Next for the Stock?",
+          "link": "https://finance.yahoo.com/technology/ai/articles/iren-expands-ai-cloud-texas-150900644.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:24:32+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile betrifft Alphabet und weist keine direkte Kursrelevantheit für Amazon auf. Der Marktrückgang ist verbindungslos, und die Rohstoffpreisbewegungen sind gemischt. Zudem gibt es keine strukturellen Änderungen im Lagebild, die eine Neuauswertung erfordern würden.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Alphabet is Overvalued at 18.84X P/E: Buy, Sell or Hold the Stock?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/alphabet-overvalued-18-84x-p-151300132.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:24:36+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich hauptsächlich auf Alphabet/GOOGL und deuten insgesamt neutral bis positiv, ohne klare Anweisungen für Handel.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Alphabet is Overvalued at 18.84X P/E: Buy, Sell or Hold the Stock?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/alphabet-overvalued-18-84x-p-151300132.html?.tsrc=rss"
+        },
+        {
+          "title": "Amazon opens storefront to AI assistant Instinct in notable strategic shift",
+          "link": "https://finance.yahoo.com/technology/ai/articles/amazon-opens-storefront-ai-assistant-161827088.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:24:53+00:00",
+      "symbol": "ANT",
+      "decision": "kauf_pausieren",
+      "reason": "unsichere Markttrend und negative Nachrichten über Anthropic, mögliche Air-Pockets in AI-Infrastruktur-Verbrauch",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic shares sink on first day in Nasdaq 100",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-shares-sink-first-day-161518755.html?.tsrc=rss"
+        },
+        {
+          "title": "Top Midday Stories: OpenAI Reportedly to Let Select Customers Use Unreleased AI Models; Anthropic Shares Down Over 9%",
+          "link": "https://finance.yahoo.com/technology/ai/articles/top-midday-stories-openai-reportedly-161505904.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4424,15 +4433,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 139.18,
+      "last": 139.6,
       "anchor": 109.45,
       "zone": [
-        128.87,
-        138.47
+        128.91,
+        138.56
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T16:19:31+00:00"
+      "time": "2026-12-21T16:24:53+00:00"
     }
   },
   "news_block": {

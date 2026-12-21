@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,337.00 |
-| Marktwert Portfolio | 4,501.11 | 4,202.68 |
-| Liquidität (Cash) | 5,496.47 | 5,132.05 |
-| **Depotwert gesamt** | **9,997.58** | **9,334.74** |
-| **Performance seit Start** | **-2.42 (-0.02 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.47 % | |
+| Startkapital | 10,000.00 | 9,338.00 |
+| Marktwert Portfolio | 4,502.09 | 4,204.05 |
+| Liquidität (Cash) | 5,496.47 | 5,132.60 |
+| **Depotwert gesamt** | **9,998.56** | **9,336.65** |
+| **Performance seit Start** | **-1.44 (-0.01 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.42 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.71
-- MSFT (aufwaerts): hold – Kurs 464.21
-- NVDA (volatil): hold – Kurs 141.62
-- AMZN (aufwaerts): hold – Kurs 267.57
-- GOOGL (abwaerts): hold – Kurs 292.43
-- META (seitwaerts): hold – Kurs 730.35
-- JPM (seitwaerts): hold – Kurs 305.80
-- XOM (seitwaerts): hold – Kurs 155.10
-- KO (aufwaerts): hold – Kurs 92.60
-- SPY (volatil): hold – Kurs 730.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Der ETF SPY hat einen langfristigen guten Leistungsrekorde, wird aber nicht von vielen investors diskutiert. Dieses Ereignis ist eher informativ und nicht kursrelevant für die laufende Strategie.)
-- SH (volatil): hold – Kurs 33.87
-- PSQ (volatil): hold – Kurs 26.87
+- AAPL (aufwaerts): hold – Kurs 340.98; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich auf Google's Parent Company Alphabet und weisen keinen direkten Einfluss auf Apple aus. Das positive Makrolagebild und die aktive Strategie bleiben unverändert.)
+- MSFT (aufwaerts): hold – Kurs 464.74; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf OpenAI und Anthropic, die nicht direkt auf Microsoft (MSFT) zutreffen. Das Lagebild zeigt mehrere Risiken, insbesondere den fallenden Erdgas-Kurs, aber der Makro-Indikator VIX ist tief und zeigt aktuell keine erhöhte Marktvoltäglichkeit. Die strategische Position d)
+- NVDA (volatil): hold – Kurs 141.34; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- AMZN (aufwaerts): hold – Kurs 267.30; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betrifft Alphabet und weist keine direkte Kursrelevantheit für Amazon auf. Der Marktrückgang ist verbindungslos, und die Rohstoffpreisbewegungen sind gemischt. Zudem gibt es keine strukturellen Änderungen im Lagebild, die eine Neuauswertung erfordern würden.)
+- GOOGL (abwaerts): hold – Kurs 292.25; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich hauptsächlich auf Alphabet/GOOGL und deuten insgesamt neutral bis positiv, ohne klare Anweisungen für Handel.)
+- META (seitwaerts): hold – Kurs 730.00
+- JPM (seitwaerts): hold – Kurs 305.79
+- XOM (seitwaerts): hold – Kurs 155.42
+- KO (aufwaerts): hold – Kurs 92.62
+- SPY (volatil): hold – Kurs 730.60
+- SH (volatil): hold – Kurs 33.86
+- PSQ (volatil): hold – Kurs 26.88
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.71 | 681.42 | +0.82 |
-| JPM | 3 | 304.38 | 305.80 | 917.39 | +0.46 |
-| KO | 10 | 93.43 | 92.60 | 926.00 | -0.88 |
-| PSQ | 37 | 26.80 | 26.87 | 994.22 | +0.25 |
-| SH | 29 | 34.03 | 33.87 | 982.09 | -0.48 |
+| AAPL | 2 | 337.93 | 340.98 | 681.97 | +0.90 |
+| JPM | 3 | 304.38 | 305.79 | 917.37 | +0.46 |
+| KO | 10 | 93.43 | 92.62 | 926.25 | -0.86 |
+| PSQ | 37 | 26.80 | 26.88 | 994.56 | +0.29 |
+| SH | 29 | 34.03 | 33.86 | 981.94 | -0.49 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
