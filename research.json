@@ -1,38 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-21T17:29:45+00:00",
+    "time": "2026-12-21T17:34:56+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.54,
-      "Rohöl Brent (BZ=F)": 3.64,
-      "Weizen (ZW=F)": 5.48,
-      "Gold (GC=F)": -1.34,
+      "Rohöl WTI (CL=F)": 4.63,
+      "Rohöl Brent (BZ=F)": 3.72,
+      "Weizen (ZW=F)": 5.44,
+      "Gold (GC=F)": -1.37,
       "Erdgas (NG=F)": -11.35,
       "Volatilitätsindex VIX (^VIX)": -27.14,
-      "US-Zinsen 10 Jahre (^TNX)": 3.17,
-      "Euro in Dollar (EURUSD=X)": -0.82
+      "US-Zinsen 10 Jahre (^TNX)": 3.13,
+      "Euro in Dollar (EURUSD=X)": -0.8
     }
   },
   "NVDA": {
-    "time": "2026-12-21T17:29:58+00:00",
-    "bias": "neutral",
-    "reason": "Die aktuellen Daten weisen sowohl positive als auch negative Indikatoren für Nvidia (NVDA) auf. Der Aktienkurs hat sich in den letzten 5 Tagen stark erhöht, was positive Indikationen bietet. Allerdings gibt es auch negative Nachrichten, wie die Warnungen von tech-Investoren und die Fluktuationen in den Rohstoffpreisen, insbesondere Erdgas, die potenzielle Risiken darstellen.",
+    "time": "2026-12-21T17:35:07+00:00",
+    "bias": "negativ",
+    "reason": "Die Schlagzeilen deuten auf mögliche Herausforderungen hin, die Nvidia in den kommenden Wochen zu meistern hat. Neben den positiven Kursentwicklungen der vergangenen 5 Tage (14.49%) besteht ein Risiko durch Geopolitik und Abhängigkeiten von anderen Unternehmen, insbesondere AMD und Microsoft.",
     "risks": [
-      "Geopolitische Spannungen und Energiepreisfluktuationen könnten den Markt instabil machen.",
-      "Schwankungen in den Preisen für KI-Entwicklung und HPC-Anwendungen könnten kurzfristige Marktunterschläge verursachen.",
-      "Warnungen von tech-Investoren und die Entwicklung von KI könnten langfristig negative Auswirkungen haben."
+      "Geopolitische Herausforderungen",
+      "Wettbewerbsbedingungen",
+      "Technologien anderer Unternehmen"
     ],
     "related": [
       "AMD",
       "MSFT",
+      "GOOGL",
       "INTC",
-      "CL=F",
-      "ES=F"
+      "CL=F"
     ],
     "topics": [
-      "Semikonduktoren-Markt",
-      "AI-Entwicklung",
-      "HPC-Anwendungen",
-      "Energiepreise"
+      "半導体短缺",
+      "科技股表现",
+      "半导体行业动态",
+      "全球经济增长"
     ]
   },
   "JPM": {

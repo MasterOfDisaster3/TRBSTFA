@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.934899990894636,
-  "last_equity": 9995.353369150162,
+  "fx_rate_to_eur": 0.9346999822722951,
+  "last_equity": 9996.018553171158,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -663,6 +663,10 @@
     {
       "time": "2026-12-21T17:29:37+00:00",
       "equity": 9995.35
+    },
+    {
+      "time": "2026-12-21T17:34:44+00:00",
+      "equity": 9996.02
     }
   ],
   "start_capital": 10000.0,
@@ -682,6 +686,7 @@
       "e609c1e6-79de-382e-91f4-8406686ada71",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "f7c5a914-fce4-3b80-b69d-41462ac1cc56",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
@@ -797,6 +802,7 @@
     ],
     "NVDA": [
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
+      "285a0225-7b97-37d8-86c6-848ac065494b",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "1563e0a0-9d4b-3f3d-aec6-f544309a7552",
       "fdf509de-fdf6-30c7-ad19-cdecd5dcd700",
@@ -804,8 +810,7 @@
       "2c9f849b-f70d-39b1-92a9-2c30b5603159",
       "716f4318-0f76-323a-8e26-b709b70f813c",
       "489b5bd8-280b-357a-9126-586f9ec948af",
-      "10b4547d-e857-32fb-af3e-eb0174f82d26",
-      "f17e7368-0891-38b1-86c7-1fd8620d1f59",
+      "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
       "50c353b3-b416-324e-beea-47c38ad98f23",
       "ca9a8325-14a9-3cc5-b0f6-a63050412128",
@@ -816,6 +821,8 @@
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "a734422d-929a-3f9c-8f04-5a13966896ad",
       "445ece18-d158-3e23-bcb2-93f24e6faa6e",
+      "10b4547d-e857-32fb-af3e-eb0174f82d26",
+      "f17e7368-0891-38b1-86c7-1fd8620d1f59",
       "e609c1e6-79de-382e-91f4-8406686ada71",
       "f102c516-4af8-37ed-b712-5725f1693f4a",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
@@ -987,9 +994,9 @@
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "c6a72e64-42e7-323f-bf5d-dfb3a75d7238",
       "a9c133ae-dcf2-30c2-97fd-a0fee97c749d",
-      "484d6d26-72ff-3067-b4a8-be9a22d103c9",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
+      "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
@@ -999,6 +1006,7 @@
       "1a758bbf-71bb-3971-a6fd-561f1ad082d9",
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "484d6d26-72ff-3067-b4a8-be9a22d103c9",
       "861b2759-6efc-3167-9c6d-191ea16472e8",
       "19d6614b-709c-363a-908f-a492d30f1510",
       "a26c8237-f701-3d0e-bffb-685080180634",
@@ -1057,6 +1065,7 @@
     ],
     "GOOGL": [
       "bcba770f-147d-362a-82e8-fe08f90db90c",
+      "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "c33fc52e-45f7-36fd-9159-511ad3299db4",
@@ -1331,12 +1340,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
+      "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "95cbe335-6295-3e33-ae44-0b27d7bb75b1",
       "e4d9bd4c-8c72-3426-ac1d-b7ece60c1865",
       "62621b64-38fb-332f-b397-32aab8be5c1e",
@@ -1346,7 +1356,6 @@
       "55b54d0b-e361-3006-8f8c-4c2523778753",
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
-      "97197dde-2dbf-337c-a425-c2491c0d2289",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "be9434fc-2865-3401-bd39-dab9907d9784",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
@@ -1355,6 +1364,7 @@
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
       "683c2eed-2999-3b99-81e5-139a05248b50",
+      "97197dde-2dbf-337c-a425-c2491c0d2289",
       "bf07146c-5197-4da0-b4b5-beaa0e2e259c",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "53c48ab6-f4b7-3762-b02b-d30660737006",
@@ -1443,95 +1453,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T17:29:19+00:00",
-    "MSFT": "2026-12-21T17:29:21+00:00",
-    "NVDA": "2026-12-21T17:29:22+00:00",
-    "AMZN": "2026-12-21T17:29:18+00:00",
-    "GOOGL": "2026-12-21T17:29:26+00:00",
-    "META": "2026-12-21T17:29:25+00:00",
-    "JPM": "2026-12-21T17:29:14+00:00",
-    "XOM": "2026-12-21T17:29:29+00:00",
-    "KO": "2026-12-21T17:29:24+00:00",
-    "SPY": "2026-12-21T17:29:31+00:00",
-    "SH": "2026-12-21T17:29:33+00:00",
-    "PSQ": "2026-12-21T17:29:17+00:00",
-    "ANT": "2026-12-21T17:29:35+00:00"
+    "AAPL": "2026-12-21T17:34:18+00:00",
+    "MSFT": "2026-12-21T17:34:16+00:00",
+    "NVDA": "2026-12-21T17:34:23+00:00",
+    "AMZN": "2026-12-21T17:34:26+00:00",
+    "GOOGL": "2026-12-21T17:34:30+00:00",
+    "META": "2026-12-21T17:34:34+00:00",
+    "JPM": "2026-12-21T17:34:30+00:00",
+    "XOM": "2026-12-21T17:34:30+00:00",
+    "KO": "2026-12-21T17:34:38+00:00",
+    "SPY": "2026-12-21T17:34:37+00:00",
+    "SH": "2026-12-21T17:34:37+00:00",
+    "PSQ": "2026-12-21T17:34:30+00:00",
+    "ANT": "2026-12-21T17:34:41+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "keine relevanten Details in der Nachricht",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "AP Top Financial News at 7:21 a.m. EST",
-          "link": "https://finance.yahoo.com/technology/ai/articles/ap-top-financial-news-7-050000982.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "PDN Intelligence Targets First AI Computing Revenue in January 2027 as It Prepares to Launch GPU Services",
-          "link": "https://finance.yahoo.com/technology/ai/articles/pdn-intelligence-targets-first-ai-121800449.html?.tsrc=rss"
-        },
-        {
-          "title": "ARM Holdings Has More Than Halved Over Half a Year: Barclays Says 70% Returns Within Reach",
-          "link": "https://247wallst.com/investing/2026/12/21/arm-holdings-has-more-than-halved-over-half-a-year-barclays-says-70-returns-within-reach/?.tsrc=rss"
-        },
-        {
-          "title": "Why Broadcom Is Stepping In as Lenders Tighten the Leash on OpenAI",
-          "link": "https://247wallst.com/investing/2026/12/21/why-broadcom-is-stepping-in-as-lenders-tighten-the-leash-on-openai/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf OpenAI und nicht direkt auf Amazon. Der Markt und die Abhängigkeiten sind im Moment gemischt, was keine klare Handlungsempfehlung ergibt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Why Broadcom Is Stepping In as Lenders Tighten the Leash on OpenAI",
-          "link": "https://247wallst.com/investing/2026/12/21/why-broadcom-is-stepping-in-as-lenders-tighten-the-leash-on-openai/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht betrifft Unternehmen (Broadcom, OpenAI) und Finanzmärkte, die nicht direkt mit ANT verbunden sind. Das Lagebild bleibt neutral, mit gemischten makroökonomischen Indikatoren, die die laufende Strategie nicht beeinflussen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Why Broadcom Is Stepping In as Lenders Tighten the Leash on OpenAI",
-          "link": "https://247wallst.com/investing/2026/12/21/why-broadcom-is-stepping-in-as-lenders-tighten-the-leash-on-openai/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Apple lawsuit: How to claim part of $250m iPhone 16 settlement",
-          "link": "https://www.independent.co.uk/tech/apple-lawsuit-iphone-settlement-claim-form-b3106204.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4558,6 +4495,75 @@
           "link": "https://finance.yahoo.com/media-advertising/articles/coca-cola-revamps-marketing-model-161800920.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T17:34:18+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "der Artikel bezieht sich wahrscheinlich auf eine Analyse der Eigentümerstruktur und nicht direkt auf Apple oder die AI-Technologie-Industrie. Die aktuelle Marktstimmung und die positiven Indikatoren wie die Erwartungen an AI-Trends bleiben unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Who Really Owns 5 of America’s Biggest Companies?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/really-owns-5-america-biggest-171606701.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:34:23+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderungen und geopolitische Spannungen im Lagebild, die die zukünftige Marktposition von Nvidia beeinflussen könnten. Neuigkeiten über AI-Chips und die Auswirkungen von Exportkontrollen sind kursrelevant und erfordern eine strategische Überprüfung.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia Stock Alternatives In AI Chips As Export Controls Reshape China Exposure",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-stock-alternatives-ai-chips-171103907.html?.tsrc=rss"
+        },
+        {
+          "title": "Anthropic is taking over the AI trade. Nvidia still powers it",
+          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-taking-over-ai-trade-172101919.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:34:26+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile 'Who Really Owns 5 of America’s Biggest Companies?' behandelte die Anlagenvorlieben großer Investoren und ist insbesondere für die längsfristige Ausrichtung relevant, beeinflusst aber die kurzfristige Aktienbewegung von AMZN nicht deutlich.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Who Really Owns 5 of America’s Biggest Companies?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/really-owns-5-america-biggest-171606701.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:34:30+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "der Artikel bezieht sich wahrscheinlich auf eine allgemeine Analyse der Anlagenaufbaue von fünf großen amerikanischen Unternehmen und tritt nicht direkt auf Google zu. Das Lagebild bleibt positiv, wobei geopolitische Risiken und makroökonomische Faktoren beachtet werden sollten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Who Really Owns 5 of America’s Biggest Companies?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/really-owns-5-america-biggest-171606701.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:34:41+00:00",
+      "symbol": "ANT",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic is taking over the AI trade. Nvidia still powers it",
+          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-taking-over-ai-trade-172101919.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4565,15 +4571,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.18,
+      "last": 144.07,
       "anchor": 109.45,
       "zone": [
-        129.37,
-        139.47
+        129.36,
+        139.45
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T17:29:35+00:00"
+      "time": "2026-12-21T17:34:41+00:00"
     }
   },
   "news_block": {

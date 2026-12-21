@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,349.00 |
-| Marktwert Portfolio | 4,498.88 | 4,206.01 |
-| Liquidität (Cash) | 5,496.47 | 5,138.65 |
-| **Depotwert gesamt** | **9,995.35** | **9,344.66** |
-| **Performance seit Start** | **-4.65 (-0.05 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.27 % | |
+| Startkapital | 10,000.00 | 9,347.00 |
+| Marktwert Portfolio | 4,499.55 | 4,205.73 |
+| Liquidität (Cash) | 5,496.47 | 5,137.55 |
+| **Depotwert gesamt** | **9,996.02** | **9,343.28** |
+| **Performance seit Start** | **-3.98 (-0.04 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.30 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9349 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 339.40
-- MSFT (aufwaerts): hold – Kurs 461.21; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betrifft den Eigentum von amerikanischen Unternehmen und wirkt neutral. Es gibt aktuell keine Kursrelevanten Informationen, die die Strategie beeinflussen.)
-- NVDA (volatil): hold – Kurs 141.50; 2 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung (Übernahme, Aufspaltung, neue Geschäftsstrategie))
-- AMZN (aufwaerts): hold – Kurs 267.78
-- GOOGL (abwaerts): hold – Kurs 289.36
-- META (seitwaerts): hold – Kurs 728.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft ein internes Prozessmanagement und zeigt keine direkte Kursrelevanz für Meta Aktien. Die laufende Strategie bleibt unverändert.)
-- JPM (seitwaerts): hold – Kurs 305.21
-- XOM (seitwaerts): hold – Kurs 155.39
-- KO (aufwaerts): hold – Kurs 92.68; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Coca-Cola hat seine Markenstrategie überarbeitet, was eine strukturelle Änderung darstellt. Die Strategie sollte neu überprüft werden, um zu sehen, ob sie das Unternehmen positiv oder negativ beeinflusst.)
-- SPY (volatil): hold – Kurs 729.34
-- SH (volatil): hold – Kurs 33.92
-- PSQ (volatil): hold – Kurs 26.87
+- AAPL (aufwaerts): hold – Kurs 339.87; 1 neue Meldung(en), Sprachmodell: unveraendert (der Artikel bezieht sich wahrscheinlich auf eine Analyse der Eigentümerstruktur und nicht direkt auf Apple oder die AI-Technologie-Industrie. Die aktuelle Marktstimmung und die positiven Indikatoren wie die Erwartungen an AI-Trends bleiben unverändert.)
+- MSFT (aufwaerts): hold – Kurs 461.20
+- NVDA (volatil): hold – Kurs 141.60; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strukturelle Änderungen und geopolitische Spannungen im Lagebild, die die zukünftige Marktposition von Nvidia beeinflussen könnten. Neuigkeiten über AI-Chips und die Auswirkungen von Exportkontrollen sind kursrelevant und erfordern eine strategische Überprüfung.)
+- AMZN (aufwaerts): hold – Kurs 267.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile 'Who Really Owns 5 of America’s Biggest Companies?' behandelte die Anlagenvorlieben großer Investoren und ist insbesondere für die längsfristige Ausrichtung relevant, beeinflusst aber die kurzfristige Aktienbewegung von AMZN nicht deutlich.)
+- GOOGL (abwaerts): hold – Kurs 289.44; 1 neue Meldung(en), Sprachmodell: unveraendert (der Artikel bezieht sich wahrscheinlich auf eine allgemeine Analyse der Anlagenaufbaue von fünf großen amerikanischen Unternehmen und tritt nicht direkt auf Google zu. Das Lagebild bleibt positiv, wobei geopolitische Risiken und makroökonomische Faktoren beachtet werden sollten.)
+- META (seitwaerts): hold – Kurs 728.23
+- JPM (seitwaerts): hold – Kurs 305.27
+- XOM (seitwaerts): hold – Kurs 155.45
+- KO (aufwaerts): hold – Kurs 92.71
+- SPY (volatil): hold – Kurs 729.59
+- SH (volatil): hold – Kurs 33.91
+- PSQ (volatil): hold – Kurs 26.85
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 339.40 | 678.81 | +0.44 |
-| JPM | 3 | 304.38 | 305.21 | 915.63 | +0.27 |
-| KO | 10 | 93.43 | 92.68 | 926.75 | -0.80 |
-| PSQ | 37 | 26.80 | 26.87 | 994.02 | +0.23 |
-| SH | 29 | 34.03 | 33.92 | 983.68 | -0.31 |
+| AAPL | 2 | 337.93 | 339.87 | 679.74 | +0.57 |
+| JPM | 3 | 304.38 | 305.27 | 915.82 | +0.29 |
+| KO | 10 | 93.43 | 92.71 | 927.15 | -0.76 |
+| PSQ | 37 | 26.80 | 26.85 | 993.45 | +0.17 |
+| SH | 29 | 34.03 | 33.91 | 983.39 | -0.34 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
