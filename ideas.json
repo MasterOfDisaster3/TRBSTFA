@@ -1704,5 +1704,51 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T15:45:31+00:00",
+    "comment": "Es ist deutlich, dass spezifische Marktreaktionen und politische Ereignisse, wie auch Sektortrends und spezifische Konkurrenzinformationen, eine wichtige Rolle spielen. Die Strategie sollte flexibler sein, um auf wichtige Marktänderungen und Nachrichten zu reagieren.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 10, 85)",
+        "why": "Um die RSI-Regression bei volatiler Marktaktivität zu optimieren, bei der eine frühere Version nicht profitabel war.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 70, 120)",
+        "why": "Um den Trends im Tech-Sektor besser zu folgen, insbesondere bei Unternehmen wie Anthropic und NVIDIA.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 62)",
+        "why": "Um den RSI-Regression-Effect in abweichenden Marktphasen genauer zu nutzen, wie bei GOOGL.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 60, 72)",
+        "why": "Um den RSI-Regression-Effect bei seitweisen Marktphänomenen optimierter zu nutzen, wie bei NVDA.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 10, 88)",
+        "why": "Um den RSI-Regression-Effect bei abweichenden Marktphasen genauer zu nutzen, wie bei GOOGL.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

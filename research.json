@@ -1,14 +1,14 @@
 {
   "_makro": {
-    "time": "2026-12-21T15:35:11+00:00",
+    "time": "2026-12-21T15:44:54+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.69,
-      "Rohöl Brent (BZ=F)": 4.69,
-      "Weizen (ZW=F)": 5.82,
-      "Gold (GC=F)": -1.47,
-      "Erdgas (NG=F)": -11.3,
-      "Volatilitätsindex VIX (^VIX)": -29.46,
-      "US-Zinsen 10 Jahre (^TNX)": 3.4,
+      "Rohöl WTI (CL=F)": 5.35,
+      "Rohöl Brent (BZ=F)": 4.44,
+      "Weizen (ZW=F)": 5.91,
+      "Gold (GC=F)": -1.41,
+      "Erdgas (NG=F)": -11.6,
+      "Volatilitätsindex VIX (^VIX)": -29.42,
+      "US-Zinsen 10 Jahre (^TNX)": 3.35,
       "Euro in Dollar (EURUSD=X)": -0.67
     }
   },
@@ -77,25 +77,25 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T14:48:21+00:00",
-    "bias": "positiv",
-    "reason": "Amazon profitiert möglicherweise von einem nuklearen Energieprojekt und hat positive Prognosen von Analysten. Die Technologie-Sektore sind auch positiv gestimmt, was Amazon zu Gunsten ziehen könnte.",
+    "time": "2026-12-21T15:45:09+00:00",
+    "bias": "neutral",
+    "reason": "Die Makroindikatoren zeigen gemischte Trends, wobei einige Ressourcenpreise steigen, während andere fallen. Amazon selbst zeigte in den letzten Tagen ein positives Performance-Spektrum, was jedoch durch schlagzeilenträchtige Berichte verdeckt wird. Die Abhängigkeiten von anderen Technologie-Unternehmen deuten positiv, aber auch negative Aspekte sind zu berücksichtigen, insbesondere bezüglich AI und der Halbleiterkrise.",
     "risks": [
-      "Fallende Erdgaspreise könnten negativ auf Amazon’s Cloud-Dienste einwirken, da sie ein wichtiger Kunde des Erdgases sind.",
-      "Konzernzusammenschlüsse könnten zu Wettbewerbsbeschränkungen führen, die Amazon’s Geschäftsmodelle bedrohen."
+      "Niedrigere Rohstoffpreise könnten zu Produktionskostenreduzierungen führen, aber gleichzeitig den Umverteilungsbedarf verringern und den Umsatz reduzieren.",
+      "Die AI-Kritik könnte zu kurzfristigen Ressourcen und Kapazitätsreduzierung führen, was den Umsatz negativ beeinflussen kann.",
+      "Die Halbleiterkrise stellt langfristige Risiken dar, da sie die Fähigkeit von Amazon, neue Technologien zu integrieren, einschränken könnte."
     ],
     "related": [
-      "AMZN.DE",
-      "NFLX",
+      "AMZN.SUPP",
+      "AMZN.CUST",
+      "AAPL",
       "GOOGL",
-      "FB",
       "CL=F"
     ],
     "topics": [
-      "Konzernzusammenschlüsse",
-      "Streaming-Markt",
-      "Kaufhäuser",
-      "Digitale Werbung"
+      "Semiconductor Shortage",
+      "E-commerce Trends",
+      "Cloud Services Competition"
     ]
   },
   "GOOGL": {

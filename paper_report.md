@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,336.00 |
-| Marktwert Portfolio | 4,493.41 | 4,195.04 |
-| Liquidität (Cash) | 5,496.47 | 5,131.50 |
-| **Depotwert gesamt** | **9,989.88** | **9,326.55** |
-| **Performance seit Start** | **-10.12 (-0.10 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.53 % | |
+| Startkapital | 10,000.00 | 9,335.00 |
+| Marktwert Portfolio | 4,493.33 | 4,194.53 |
+| Liquidität (Cash) | 5,496.47 | 5,130.95 |
+| **Depotwert gesamt** | **9,989.80** | **9,325.48** |
+| **Performance seit Start** | **-10.20 (-0.10 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.59 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.07; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf selten Erdöhränder und haben keine direkte Beziehung zu Apple oder den AI-Technologien, auf die der Markt sich ausrichtet. Das Lagebild und die Makroindikatoren bleiben weiterhin positiv.)
-- MSFT (aufwaerts): hold – Kurs 463.90
-- NVDA (volatil): hold – Kurs 143.72; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen betreffen andere Unternehmen und die Makro-Lage weist noch keine direkten Auswirkungen auf NVDA hin.)
-- AMZN (aufwaerts): hold – Kurs 267.80
-- GOOGL (abwaerts): hold – Kurs 295.74; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten sind vor allem in den Vorpässen positiv und geben eine allgemeine Stimmungslage, während der Analystbeschluss für GOOGL unentscheidend ist. Die Makroökonomie zeigt gemischte Indikatoren, aber die positiven Entwicklungen für den Cloud-Business von Google bleiben unverändert.)
-- META (seitwaerts): hold – Kurs 732.18; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten berichten über vorbeugende Markttrends und geben keine klaren Indikationen für eine Änderung der Strategie für META.)
-- JPM (seitwaerts): hold – Kurs 305.30
-- XOM (seitwaerts): hold – Kurs 155.33
-- KO (aufwaerts): hold – Kurs 92.21
-- SPY (volatil): hold – Kurs 731.29
-- SH (volatil): hold – Kurs 33.83
-- PSQ (volatil): hold – Kurs 26.82
+- AAPL (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf Nvidia und SPUS, was die laufende Strategie für Apple nicht direkt beeinflusst. Das positive Makrolagebild und die strategische Ausrichtung auf AI-Technologien bleiben unverändert.)
+- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen sind eher neutral und die Meldung über SPUS ist irrelevant für MSFT. Die negativen Indikatoren wie fallendes Erdgas-Kapazitäts und steigende Zinssätze könnten aber kurzfristig negative Auswirkungen haben.)
+- NVDA (volatil): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: kauf_pausieren (Unsicherheiten bezüglich AI-Projekte und geopolitische Spannungen könnten kurzfristig negative Auswirkungen haben, obwohl die makroökonomischen Indikatoren insgesamt positiv sind. Der VIX-Index weist auf potenzielle Kursinstabilität hin.)
+- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- GOOGL (abwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Nvidia und SPUS, die Aktien von Google nicht betreffen. Das Lagebild bleibt neutral und deutet auf positive Entwicklungen im Cloud-Business hin. Die Makroökonomie zeigt gemischte Indikatoren, aber nichts, das eine Änderung der Strategie rechtfertigen würde.)
+- META (seitwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (seitwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (volatil): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (volatil): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.07 | 682.13 | +0.93 |
-| JPM | 3 | 304.38 | 305.30 | 915.91 | +0.30 |
-| KO | 10 | 93.43 | 92.21 | 922.10 | -1.30 |
-| PSQ | 37 | 26.80 | 26.82 | 992.34 | +0.06 |
-| SH | 29 | 34.03 | 33.83 | 980.93 | -0.59 |
+| AAPL | 2 | 337.93 | 340.63 | 681.26 | +0.80 |
+| JPM | 3 | 304.38 | 305.60 | 916.80 | +0.40 |
+| KO | 10 | 93.43 | 92.25 | 922.50 | -1.26 |
+| PSQ | 37 | 26.80 | 26.82 | 992.16 | +0.04 |
+| SH | 29 | 34.03 | 33.81 | 980.62 | -0.62 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
