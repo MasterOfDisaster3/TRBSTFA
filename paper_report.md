@@ -15,14 +15,14 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.22
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
-- SPY (volatil): hold – Kurs 727.39
+- SPY (volatil): hold – Kurs 727.39; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Death Cross an der Nasdaq hat die Aktien geprägt, aber es gibt keine direkten Auswirkungen auf die S&P 500 oder die SPY. Das Lagebild bleibt neutral, mit gemischten makroökonomischen Indikatoren und einer gemischten Marktstimmung.)
 - SH (volatil): hold – Kurs 34.01
 - PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch

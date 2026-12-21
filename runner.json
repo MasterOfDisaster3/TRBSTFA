@@ -443,6 +443,10 @@
     {
       "time": "2026-12-21T12:13:11+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T12:18:12+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -782,6 +786,7 @@
       "38a13159-d223-32c0-aae2-cc0af43d864d",
       "96e5dee8-fa17-302f-946b-d2c7b93e5181",
       "2448ecca-32ef-3cfe-b15f-7b215ef61766",
+      "260317b2-de36-38b1-931e-fcc5ebac80c5",
       "e8bead0b-bb39-3526-bada-831891af1d18",
       "c65b5095-2759-3bb9-8ba0-736d86b08031",
       "a133d944-0e12-3af8-806c-196961ea2174",
@@ -2729,6 +2734,19 @@
         {
           "title": "Wall Street’s Santa Claus Rally Faces Inflation Test, Bitcoin Trails Stocks, ANT Shares  Join Nasdaq-100 – 3 Charts To Watch This Week",
           "link": "https://stocktwits.com/news-articles/markets/equity/pce-inflation-bitcoin-slump-ant-stock-nasdaq-100-debut-3-charts-to-watch-this-week/cNdQIfYRa3t?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Der Death Cross an der Nasdaq hat die Aktien geprägt, aber es gibt keine direkten Auswirkungen auf die S&P 500 oder die SPY. Das Lagebild bleibt neutral, mit gemischten makroökonomischen Indikatoren und einer gemischten Marktstimmung.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The Nasdaq Got a Death Cross and Stocks Took Off. Is the S&P 500 Next?",
+          "link": "https://247wallst.com/investing/2026/12/21/the-nasdaq-got-a-death-cross-and-stocks-took-off-is-the-sp-500-next/?.tsrc=rss"
         }
       ]
     }
