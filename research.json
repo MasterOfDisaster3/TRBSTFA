@@ -1,37 +1,37 @@
 {
   "_makro": {
-    "time": "2026-12-21T12:38:29+00:00",
+    "time": "2026-12-21T12:48:20+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.66,
+      "Rohöl WTI (CL=F)": 4.61,
       "Rohöl Brent (BZ=F)": 4.0,
-      "Weizen (ZW=F)": 5.72,
-      "Gold (GC=F)": -0.88,
-      "Erdgas (NG=F)": -11.35,
-      "Volatilitätsindex VIX (^VIX)": -28.85,
+      "Weizen (ZW=F)": 5.63,
+      "Gold (GC=F)": -0.96,
+      "Erdgas (NG=F)": -11.37,
+      "Volatilitätsindex VIX (^VIX)": -29.26,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
       "Euro in Dollar (EURUSD=X)": -0.69
     }
   },
   "NVDA": {
-    "time": "2026-12-21T12:38:52+00:00",
-    "bias": "neutral",
-    "reason": "Die Aktie NVDA hat eine positive Tagesentwicklung, wird jedoch von negativen Trends im Erdgasmarkt und in der Makroökonomie beeinflusst. Es gibt auch spezifische Risiken im Semikonduktor-Sektor und in der Energieentwicklung.",
+    "time": "2026-12-21T12:48:31+00:00",
+    "bias": "positiv",
+    "reason": "Die Aktie NVIDIA (NVDA) zeigt eine positive Entwicklung in den letzten fünf Tagen. Zudem gibt es positive Schlagzeilen, die auf die Nachfrage nach AI-Technologie hinweisen, und sie ist eng mit anderen technologischen Aktien verbunden, die auch gut absagen. Das Philadelphia Semiconductor Index ist weiterhin stabil und weist ansteigende Trends auf.",
     "risks": [
-      "Fallende Erdgaspreise: Dies könnte die Kosten für Fabriken erhöhen und die Gewinnmargen komprimieren.",
-      "Gewisse Risiken in der AI-Entwicklung: Verschiedene Berichte warnen vor möglichen negativen Auswirkungen und Kontrollproblemen.",
-      "Geopolitische Unsicherheit: Dies kann den Marktteilnahme und der Kursstabilität beeinträchtigen."
+      "Fallender Erdgas-Kurs könnte auf die Kosten für die Produktion von NVIDIA-Elektronik Einfluss nehmen, obwohl derzeit noch kein direkter Zusammenhang deutlich wird.",
+      "Geopolitische Spannungen könnten potenzielle Verzögerungen in der Lieferkette bewirken, insbesondere bei den Elektroforschungsaktivitäten.",
+      "Der Volatilitätsindex VIX ist sehr niedrig, was einen Überhang an Kursinstabilität voraussagen könnte."
     ],
     "related": [
-      "AMD",
+      "TSLA",
       "MSFT",
-      "GOOGL",
-      "CL=F"
+      "AAPL",
+      "GDX"
     ],
     "topics": [
-      "Semikonductoren-Markt",
-      "AI-Entwicklung",
-      "Technologie-Unternehmenszusammenhänge",
-      "Energiepreisentwicklung"
+      "ELEKTROFORSCHUNG",
+      "SMARTFONE",
+      "SEMICONDUCTOR_INDEX",
+      "ELEKTROFORSCHUNG_GEO"
     ]
   },
   "JPM": {

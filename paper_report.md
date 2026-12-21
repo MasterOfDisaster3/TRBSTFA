@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,337.00 |
-| Marktwert Portfolio | 4,499.53 | 4,201.21 |
-| Liquidität (Cash) | 5,496.47 | 5,132.05 |
-| **Depotwert gesamt** | **9,996.00** | **9,333.27** |
+| Startkapital | 10,000.00 | 9,336.00 |
+| Marktwert Portfolio | 4,499.53 | 4,200.76 |
+| Liquidität (Cash) | 5,496.47 | 5,131.50 |
+| **Depotwert gesamt** | **9,996.00** | **9,332.27** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bespricht das Volatilitätsspektrum von Alphabet und nicht direkt die Aktie NVDA. Der negativer Auswirkungen des Erdgasrückganges auf NVDA wurde bereits berücksichtigt und im Lagebild aufgeführt. Da keine aktive Strategie läuft, wird die Lage unverändert beibehalten.)
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile bezieht sich auf BlackBerry und hat keine direkte Beziehung zu Microsoft (MSFT). Der Marktstatus ist neutral, und es gibt keine neuen Informationen, die die laufende Strategie beeinflussen.)
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betont einen allgemeinen Volatilitätserlebnis von Alphabet in 2026, was im Lagebild bereits berücksichtigt ist. Da keine spezifischen Kursbeeinflussenden Neuigkeiten vorhanden sind, wird die Strategie beibehalten.)
+- GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23
+- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Bericht über die Fortschritte in der Post-Quantenkryptografie von JPM ist neutral und bezieht sich auf eine zukünftige Strategie, die noch nicht in den aktuell relevanten Marktbedingungen einfließt. Die laufenden geopolitischen und makroökonomischen Risiken bleiben bestehen.)
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39

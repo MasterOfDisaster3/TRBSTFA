@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9336999743440337,
+  "fx_rate_to_eur": 0.9336000081021881,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -467,6 +467,10 @@
     {
       "time": "2026-12-21T12:43:13+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T12:48:13+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -522,6 +526,7 @@
       "bada5dd9-18fe-3f89-a45d-c09e67e36b27",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
+      "9a6d3e62-581a-36e3-8a96-fa8c83c18ada",
       "f2e8257b-4f3b-3a91-b37f-848c916170ed",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
@@ -546,6 +551,7 @@
     ],
     "NVDA": [
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "dc9dc2e5-646c-3c7e-9c75-df4ce2c87359",
       "583c0e84-1814-36db-91b2-436cb368affb",
       "11f618d5-cb4b-35c3-acb2-f19350f23b81",
       "4541e0e9-8262-3fcb-9213-5c34be7d11d2",
@@ -753,6 +759,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "0f117e9d-79de-325b-9048-aaabd49d9bd7",
       "ea8eaa92-c72d-319f-8011-107baf0c2b8a",
       "13bf3e95-b05c-340c-a245-3337a599f24c",
       "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
@@ -870,8 +877,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3074,6 +3081,45 @@
         {
           "title": "Alphabet Stock Has Had a Volatile Ride in 2026. Here Are 3 Takeaways Before 2027.",
           "link": "https://www.fool.com/investing/2026/12/21/alphabet-stock-volatile-ride-2026-3-takeaways-before-2027-googl/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile bezieht sich auf BlackBerry und hat keine direkte Beziehung zu Microsoft (MSFT). Der Marktstatus ist neutral, und es gibt keine neuen Informationen, die die laufende Strategie beeinflussen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "What Is Behind BlackBerry Stock's Big Climb?",
+          "link": "https://www.trefis.com/stock/bb/articles/637049/what-is-behind-blackberry-stock-s-big-climb/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Market Chatter: Nvidia Boosted Sales in Southeast Asia Through Customers With Ties to China",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-nvidia-boosted-sales-123239681.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Der Bericht über die Fortschritte in der Post-Quantenkryptografie von JPM ist neutral und bezieht sich auf eine zukünftige Strategie, die noch nicht in den aktuell relevanten Marktbedingungen einfließt. Die laufenden geopolitischen und makroökonomischen Risiken bleiben bestehen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "JPMorgan sets July target for post-quantum encryption work – report",
+          "link": "https://www.retailbankerinternational.com/news/jpmorgan-post-quantum-encryption-work/?.tsrc=rss"
         }
       ]
     }

@@ -788,5 +788,29 @@
     ],
     "missed": [],
     "time": "2026-12-21T12:38:27+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine Trades abgeschlossen, was eine wichtige Lehre darstellt, dass eine fehlende Handelssignale oder ein defekter Algo zu diesem Ergebnis führen konnte.",
+      "Das Gesamtergebnis (PnL total) beträgt 0, was einen Hinweis darauf gibt, dass die Handelssignale oder der Algo möglicherweise nicht optimal waren.",
+      "Es gibt keine großen Kursbewegungen (big_moves) verpasst oder falsch gehandelt, was eine positive Note in diesem Fall ist, da es keine verpassten Gelegenheiten gibt."
+    ],
+    "missing_info": [
+      "Es fehlen wichtige Informationen, die der Bot für optimale Entscheidungen benötigen würde, wie z.B. Termine wie Quartalszahlen, Makrodaten oder Sektortrends, die das Handeln beeinflussen könnten."
+    ],
+    "missed": [
+      "Aktie: Die fehlende Handelsaktivität kann darauf hinweisen, dass der Algo nicht in der Lage war, relevante Handelsanlagen zu identifizieren.",
+      "Ursache: Fehlende oder unzureichende Handelsanregungen oder ein defekter Algo, der die Handelsanregungen nicht optimiert."
+    ],
+    "time": "2026-12-21T12:48:18+00:00"
   }
 ]
