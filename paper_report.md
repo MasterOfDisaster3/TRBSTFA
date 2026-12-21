@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,339.00 |
-| Marktwert Portfolio | 4,497.07 | 4,199.81 |
-| Liquidität (Cash) | 5,496.47 | 5,133.15 |
-| **Depotwert gesamt** | **9,993.54** | **9,332.96** |
-| **Performance seit Start** | **-6.46 (-0.06 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.74 % | |
+| Startkapital | 10,000.00 | 9,340.00 |
+| Marktwert Portfolio | 4,499.39 | 4,202.43 |
+| Liquidität (Cash) | 5,496.47 | 5,133.70 |
+| **Depotwert gesamt** | **9,995.86** | **9,336.13** |
+| **Performance seit Start** | **-4.14 (-0.04 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.68 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.40
-- MSFT (aufwaerts): hold – Kurs 465.52
-- NVDA (volatil): hold – Kurs 142.46
-- AMZN (aufwaerts): hold – Kurs 268.57; 2 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung (AI-Kritik und Nasdaq-100 Debut))
-- GOOGL (abwaerts): hold – Kurs 295.42; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen andere Streaming-Gesellschaften und haben kein direktes Kursrelevantes für GOOGL. Die positive Dynamik im Cloud-Business und die stabile Makroökonomie bleiben unverändert.)
-- META (seitwaerts): hold – Kurs 729.97
-- JPM (seitwaerts): hold – Kurs 306.04
-- XOM (seitwaerts): hold – Kurs 155.22
-- KO (aufwaerts): hold – Kurs 92.65
-- SPY (volatil): hold – Kurs 732.62
-- SH (volatil): hold – Kurs 33.76
-- PSQ (volatil): hold – Kurs 26.77
+- AAPL (aufwaerts): hold – Kurs 341.62
+- MSFT (aufwaerts): hold – Kurs 465.26; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Palantir und weisen keine direkten Kursbewegungen für Microsoft zu.)
+- NVDA (volatil): hold – Kurs 142.52; 5 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich hauptsächlich auf andere Unternehmen oder Themen wie die AI-Trade und die Untersuchungen. Es gibt keine direkten Meldungen über NVIDIA (NVDA), die die laufende Strategie betreffen könnten. Die makroökonomischen Indikatoren weisen ein gemischtes Bild auf, aber es gibt k)
+- AMZN (aufwaerts): hold – Kurs 268.74
+- GOOGL (abwaerts): hold – Kurs 295.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Tesla und Elon Musk und weisen keine direkte Einflussnahme auf Google aus. Das Lagebild bleibt neutral mit potenziell positiven Makroindikatoren für Google.)
+- META (seitwaerts): hold – Kurs 730.62
+- JPM (seitwaerts): hold – Kurs 306.02
+- XOM (seitwaerts): hold – Kurs 155.25
+- KO (aufwaerts): hold – Kurs 92.71
+- SPY (volatil): hold – Kurs 732.26
+- SH (volatil): hold – Kurs 33.78
+- PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.40 | 682.80 | +1.03 |
-| JPM | 3 | 304.38 | 306.04 | 918.12 | +0.54 |
-| KO | 10 | 93.43 | 92.65 | 926.50 | -0.83 |
-| PSQ | 37 | 26.80 | 26.77 | 990.49 | -0.12 |
-| SH | 29 | 34.03 | 33.76 | 979.16 | -0.77 |
+| AAPL | 2 | 337.93 | 341.62 | 683.24 | +1.09 |
+| JPM | 3 | 304.38 | 306.02 | 918.06 | +0.54 |
+| KO | 10 | 93.43 | 92.71 | 927.10 | -0.77 |
+| PSQ | 37 | 26.80 | 26.79 | 991.23 | -0.05 |
+| SH | 29 | 34.03 | 33.78 | 979.76 | -0.71 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

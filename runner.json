@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9338999710654494,
-  "last_equity": 9993.537626657486,
+  "fx_rate_to_eur": 0.9340000015587807,
+  "last_equity": 9995.86146203041,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -595,6 +595,10 @@
     {
       "time": "2026-12-21T16:04:33+00:00",
       "equity": 9993.54
+    },
+    {
+      "time": "2026-12-21T16:09:37+00:00",
+      "equity": 9995.86
     }
   ],
   "start_capital": 10000.0,
@@ -654,17 +658,18 @@
       "08692748-0c8c-3374-829e-a00493637660",
       "1bca1512-dd9f-3652-883e-342b693dfbad",
       "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
+      "6700319c-07fb-3c89-a0c4-eb9897e340cd",
+      "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
+      "86868486-a09b-3a42-b4ca-934289bbdc47",
+      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "2e863df0-01b9-30ac-9056-f76db8afc1f3",
+      "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
       "555e37a5-891c-3142-b7c7-3f24e17c58ad",
       "af03db32-a4fa-39d0-9543-eca9d046b8f0",
       "086a2fad-a07b-3604-af37-0efc53098ec0",
       "851508d1-7a31-302c-989b-e7052eb2c530",
-      "6700319c-07fb-3c89-a0c4-eb9897e340cd",
-      "86868486-a09b-3a42-b4ca-934289bbdc47",
-      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
-      "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
-      "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
       "a26c8237-f701-3d0e-bffb-685080180634",
       "a1a7c681-1a34-32c1-8b71-cda7293475a3",
       "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
@@ -718,25 +723,30 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
-      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
-      "64ceab13-5e47-4cdb-a155-d8be3273e92d",
+      "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "bbd358b0-08d5-3027-aa98-5070d3f06c5a",
+      "d2d549b9-c5c0-3882-b049-91a6ec1abd1e",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "3e095f88-1ae6-38a8-9d85-4313d0ac55bb",
       "9ba46430-5e9d-3b61-b2b2-6721b5dcd43b",
       "9da5a91e-3d0b-3a67-9319-b1f618e2e1eb",
       "91c170d1-b429-348f-a4a0-2724b09eadf7",
       "e2263d8b-6dd6-3802-9171-2dc3eee49426",
-      "4ebb4a48-66ae-3c66-879b-9677521acb3e",
+      "7732697a-e13f-3ce8-bd76-f312126dae33",
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
+      "60889807-7cf8-3988-8791-ba8ae9a4a5fc",
+      "e8b65f3b-838a-3f3a-90a6-5372de8932ec",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
-      "ec495b44-f677-3644-a160-6ef1b9ede788",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "d34f309d-5f89-31e2-9683-e1eb66d1d33e",
       "e1c5a8f0-c217-3d24-8a93-c3f72fef5350",
-      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "64ceab13-5e47-4cdb-a155-d8be3273e92d",
+      "4ebb4a48-66ae-3c66-879b-9677521acb3e",
+      "ec495b44-f677-3644-a160-6ef1b9ede788",
+      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "086a2fad-a07b-3604-af37-0efc53098ec0",
       "1beb2b14-e4ef-37a5-b73a-2ad695a40e6e",
@@ -941,7 +951,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
-      "0e7e8726-ad5e-3156-8231-f454c9a3a711",
+      "335b5f2b-1cf7-346e-ab99-eefe03882d61",
       "7acee19c-eb7a-4b91-bcd3-0bc958b837e5",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
@@ -954,6 +964,7 @@
       "64ceab13-5e47-4cdb-a155-d8be3273e92d",
       "3c19e668-b759-34e3-93a7-e27a3701dd3a",
       "555e37a5-891c-3142-b7c7-3f24e17c58ad",
+      "0e7e8726-ad5e-3156-8231-f454c9a3a711",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
@@ -1015,7 +1026,6 @@
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "9488a200-5648-3e85-9b21-0ce12daca5bf",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
-      "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "235376db-7315-3ec7-967f-ff0cfd4b038f",
@@ -1029,6 +1039,7 @@
       "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
       "c65761e8-a795-4b27-bf41-28d4308e5223",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "353ae5a7-09b2-377e-9263-228160e63f7b",
@@ -1210,6 +1221,7 @@
       "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "7a066073-eb7e-3b26-b849-8946212af17e",
+      "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
@@ -1219,8 +1231,8 @@
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
       "753e1536-189f-49df-b7ff-fb910815e88c",
-      "0e7e8726-ad5e-3156-8231-f454c9a3a711",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "0e7e8726-ad5e-3156-8231-f454c9a3a711",
       "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
       "a005d354-f9f5-4d4c-a22f-6ac486bab32d",
       "acf49044-8f15-337e-b7d8-5eb61374f708",
@@ -1292,82 +1304,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T16:04:17+00:00",
-    "MSFT": "2026-12-21T16:04:20+00:00",
-    "NVDA": "2026-12-21T16:04:16+00:00",
-    "AMZN": "2026-12-21T16:04:21+00:00",
-    "GOOGL": "2026-12-21T16:04:23+00:00",
-    "META": "2026-12-21T16:04:23+00:00",
-    "JPM": "2026-12-21T16:04:26+00:00",
-    "XOM": "2026-12-21T16:04:26+00:00",
-    "KO": "2026-12-21T16:04:27+00:00",
-    "SPY": "2026-12-21T16:04:28+00:00",
-    "SH": "2026-12-21T16:04:16+00:00",
-    "PSQ": "2026-12-21T16:04:31+00:00",
-    "ANT": "2026-12-21T16:04:32+00:00"
+    "AAPL": "2026-12-21T16:09:17+00:00",
+    "MSFT": "2026-12-21T16:09:18+00:00",
+    "NVDA": "2026-12-21T16:09:21+00:00",
+    "AMZN": "2026-12-21T16:09:19+00:00",
+    "GOOGL": "2026-12-21T16:09:24+00:00",
+    "META": "2026-12-21T16:09:26+00:00",
+    "JPM": "2026-12-21T16:09:26+00:00",
+    "XOM": "2026-12-21T16:09:16+00:00",
+    "KO": "2026-12-21T16:09:26+00:00",
+    "SPY": "2026-12-21T16:09:31+00:00",
+    "SH": "2026-12-21T16:08:36+00:00",
+    "PSQ": "2026-12-21T16:09:22+00:00",
+    "ANT": "2026-12-21T16:09:34+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht deutet lediglich auf die verbreitete Präsenz von AI-Stocks in Portfolio's hin und weist keine klaren kursrelevanten Informationen aus. Die laufende Strategie bleibt unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Even if you've never bought AI stocks, they're probably in your portfolio",
-          "link": "https://finance.yahoo.com/markets/article/even-if-youve-never-bought-ai-stocks-theyre-probably-in-your-portfolio-100000480.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "strukturelle Änderung durch neue Nuclear-Projekt-Partnerschaften, die strategische Richtung und zukünftige Einnahmequellen beeinflussen könnten.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Vistra, Amazon, and X-energy Partner to Advance Development of 1-Gigawatt Advanced Nuclear Project in PJM",
-          "link": "https://finance.yahoo.com/energy/articles/vistra-amazon-x-energy-partner-100000909.html?.tsrc=rss"
-        },
-        {
-          "title": "X-energy, Amazon, Vistra Announce 1 GW Advanced SMR Project in Pennsylvania",
-          "link": "https://finance.yahoo.com/energy/articles/x-energy-amazon-vistra-announce-100000362.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Taiwan Semiconductor und ihre zukünftigen Prognosen für 2027. Sie betrifft nicht Apple (AAPL) direkt und ist daher unwahrscheinlich, dass sie die laufende strategische Position beeinflusst. Die gegebenen Makroindikatoren deuten auch nicht auf eine Änderung der Strate",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Prediction: This Will Be Taiwan Semiconductor's Stock Price at the End of 2027",
-          "link": "https://www.fool.com/investing/2026/12/21/predict-taiwan-semiconductor-tsmc-stock-price-at-end-2027/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf zukünftige Szenarien und Warnings, die bereits in den Markt gefallen sein könnten. Es gibt keine klaren Kursrelevanten Nachrichten, die die laufende Strategie beeinflussen. Die geopolitischen Risiken und technologischen Herausforderungen bleiben als Risikofaktoren ",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "A Former Top Wall Street Semiconductor Analyst Just Issued a Major Warning on Nvidia and Other AI Infrastructure Stocks. Is Now the Time to Sell?",
-          "link": "https://www.fool.com/investing/2026/12/21/a-former-top-wall-street-semiconductor-analyst-just-issued-a-major-warning-on-nvidia-and-other-ai-infrastructure-stocks-is-now-the-time-to-sell/?.tsrc=rss"
-        },
-        {
-          "title": "Prediction: This Will Be Taiwan Semiconductor's Stock Price at the End of 2027",
-          "link": "https://www.fool.com/investing/2026/12/21/predict-taiwan-semiconductor-tsmc-stock-price-at-end-2027/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "ANT",
@@ -4387,6 +4339,74 @@
           "link": "https://www.tikr.com/blog/ai-legislation-protects-their-monopoly-at-anthropic-says-trumps-former-ai-czar-thats-a-risk-on-its-nasdaq-100-debut?ref=yahoofinance&tlnk=yf-261221-4w7jp8r3&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T16:09:18+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Palantir und weisen keine direkten Kursbewegungen für Microsoft zu.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Is Palantir Stock Overvalued?",
+          "link": "https://www.trefis.com/stock/pltr/articles/637161/is-palantir-stock-overvalued/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:09:21+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich hauptsächlich auf andere Unternehmen oder Themen wie die AI-Trade und die Untersuchungen. Es gibt keine direkten Meldungen über NVIDIA (NVDA), die die laufende Strategie betreffen könnten. Die makroökonomischen Indikatoren weisen ein gemischtes Bild auf, aber es gibt k",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Is the “AI trade” now just the Anthropic trade?",
+          "link": "https://www.fool.com/investing/2026/12/21/is-the-ai-trade-now-just-the-anthropic-trade/?.tsrc=rss"
+        },
+        {
+          "title": "Own Nvidia? Watch The Investigations, Not China",
+          "link": "https://www.trefis.com/stock/nvda/articles/637126/own-nvidia-watch-the-investigations-not-china/2026-12-21?.tsrc=rss"
+        },
+        {
+          "title": "BYD Just Sold Half a Million Vehicles in a Month. Here's the Bad News.",
+          "link": "https://www.fool.com/investing/2026/12/21/byd-sold-half-million-vehicles-in-month-the-bad-news/?.tsrc=rss"
+        },
+        {
+          "title": "Why Angel Studios Stock Popped Today",
+          "link": "https://www.fool.com/investing/2026/12/21/why-angel-studios-stock-popped-today/?.tsrc=rss"
+        },
+        {
+          "title": "Why Cars.com Stock Shot Higher Today",
+          "link": "https://www.fool.com/investing/2026/12/21/why-cars-com-stock-shot-higher-today/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:09:24+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Tesla und Elon Musk und weisen keine direkte Einflussnahme auf Google aus. Das Lagebild bleibt neutral mit potenziell positiven Makroindikatoren für Google.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "‘Tesla Is a Granny Shot,’ Says Tom Lee. TSLA Is Up 14% in a Week as Elon Musk Says Used Tesla Prices Are ‘Rising Fast’",
+          "link": "https://247wallst.com/investing/2026/12/21/tesla-is-a-granny-shot-says-tom-lee-tsla-is-up-14-in-a-week-as-elon-musk-says-used-tesla-prices-are-rising-fast/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:09:34+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Der neue Schlagzettel bezieht sich auf den einzelnen Aktienhändler Anthropic und zeigt kein Kursrelevantes Ereignis für ANT. Die aktuelle Makrolage zeigt eine gemischte Dynamik, was der Routine keinen Anlass gibt, die Strategie zu ändern.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Is the “AI trade” now just the Anthropic trade?",
+          "link": "https://www.fool.com/investing/2026/12/21/is-the-ai-trade-now-just-the-anthropic-trade/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4394,15 +4414,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 141.14,
+      "last": 141.28,
       "anchor": 109.45,
       "zone": [
-        129.07,
-        138.87
+        129.08,
+        138.89
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T16:04:32+00:00"
+      "time": "2026-12-21T16:09:34+00:00"
     }
   },
   "news_block": {
