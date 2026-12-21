@@ -9,23 +9,22 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 5,496.47 | 5,143.60 |
 | **Depotwert gesamt** | **9,996.00** | **9,354.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9358 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: nachkaufen (starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.)
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23
-- XOM (seitwaerts): hold – Kurs 154.31
-- KO (aufwaerts): hold – Kurs 93.38
-- SPY (volatil): hold – Kurs 727.39
-- SH (volatil): hold – Kurs 34.01
-- PSQ (volatil): hold – Kurs 26.79
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
+- AAPL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- MSFT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- NVDA: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- AMZN: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- GOOGL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- META: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- JPM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- XOM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- KO: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- SPY: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- SH: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- PSQ: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- ANT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
 
 ## Portfolio (gehaltene Wertpapiere)
 
