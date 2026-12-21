@@ -4,27 +4,27 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,350.00 |
-| Marktwert Portfolio | 4,499.53 | 4,207.06 |
-| Liquidität (Cash) | 5,496.47 | 5,139.20 |
-| **Depotwert gesamt** | **9,996.00** | **9,346.26** |
+| Startkapital | 10,000.00 | 9,352.00 |
+| Marktwert Portfolio | 4,499.53 | 4,207.96 |
+| Liquidität (Cash) | 5,496.47 | 5,140.30 |
+| **Depotwert gesamt** | **9,996.00** | **9,348.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9350 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9352 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Vertrag mit Zipline für die Lieferungen mit Drohnen stellt eine positive Nachricht dar, da er die innovative Logistik von Amazon stärkt. Allerdings ist die Implementierung erst ab 2027 geplant und hat keine direkte Kurswirkung. Das aktuelle Lagebild bleibt neutral, sodass keine Änderung der Stra)
-- GOOGL (abwaerts): hold – Kein Signal
-- META (seitwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (seitwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (volatil): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (volatil): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 337.76
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22
+- AMZN (aufwaerts): hold – Kurs 264.38
+- GOOGL (abwaerts): hold – Kurs 282.49
+- META (seitwaerts): hold – Kurs 712.46
+- JPM (seitwaerts): hold – Kurs 304.23
+- XOM (seitwaerts): hold – Kurs 154.31
+- KO (aufwaerts): hold – Kurs 93.38
+- SPY (volatil): hold – Kurs 727.39
+- SH (volatil): hold – Kurs 34.01
+- PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
