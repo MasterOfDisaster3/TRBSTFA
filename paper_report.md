@@ -4,44 +4,44 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,345.00 |
-| Marktwert Portfolio | 4,504.68 | 4,209.62 |
-| Liquidität (Cash) | 5,496.47 | 5,136.45 |
-| **Depotwert gesamt** | **10,001.15** | **9,346.07** |
-| **Performance seit Start** | **+1.15 (+0.01 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.53 % | |
+| Startkapital | 10,000.00 | 9,346.00 |
+| Marktwert Portfolio | 4,505.76 | 4,211.09 |
+| Liquidität (Cash) | 5,496.47 | 5,137.00 |
+| **Depotwert gesamt** | **10,002.23** | **9,348.09** |
+| **Performance seit Start** | **+2.23 (+0.02 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.52 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9346 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen (AI in Healthcare Market Forecast to Grow from $53.7 Billion (2026) to $510.3 Billion by 2033, Profiling Microsoft, NVIDIA, Siemens Healthineers & 7 Other Key Players)
-- NVDA (volatil): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen betreffen andere Unternehmen und die Prognosen liegen in der Zukunft, daher hat dies aktuell keine direkte Auswirkung auf NVDA.)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?)
-- META (seitwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (seitwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (volatil): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (volatil): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 342.24
+- MSFT (aufwaerts): hold – Kurs 458.96
+- NVDA (volatil): hold – Kurs 141.12
+- AMZN (aufwaerts): hold – Kurs 269.64
+- GOOGL (abwaerts): hold – Kurs 290.05
+- META (seitwaerts): hold – Kurs 723.22
+- JPM (seitwaerts): hold – Kurs 306.39
+- XOM (seitwaerts): hold – Kurs 156.12
+- KO (aufwaerts): hold – Kurs 92.89
+- SPY (volatil): hold – Kurs 731.16
+- SH (volatil): hold – Kurs 33.84
+- PSQ (volatil): hold – Kurs 26.81
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 342.07 | 684.14 | +1.23 |
-| JPM | 3 | 304.38 | 306.35 | 919.05 | +0.65 |
-| KO | 10 | 93.43 | 92.92 | 929.15 | -0.55 |
-| PSQ | 37 | 26.80 | 26.80 | 991.42 | -0.03 |
-| SH | 29 | 34.03 | 33.83 | 980.93 | -0.59 |
+| AAPL | 2 | 337.93 | 342.24 | 684.48 | +1.28 |
+| JPM | 3 | 304.38 | 306.39 | 919.17 | +0.66 |
+| KO | 10 | 93.43 | 92.89 | 928.85 | -0.58 |
+| PSQ | 37 | 26.80 | 26.81 | 991.97 | +0.02 |
+| SH | 29 | 34.03 | 33.84 | 981.29 | -0.56 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 342.15 | 2 | bei 314.78 USD oder tiefer |
+| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 342.24 | 2 | bei 314.86 USD oder tiefer |
 | AAPL | Take-Profit-Order (Limit-Verkauf) | 2 | bei 439.09 USD oder höher |
 | JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 306.64 | 3 | bei 282.11 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
