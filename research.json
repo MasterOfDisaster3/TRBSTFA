@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T16:54:42+00:00",
+    "time": "2026-12-21T16:59:45+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.86,
-      "Rohöl Brent (BZ=F)": 3.82,
-      "Weizen (ZW=F)": 5.67,
+      "Rohöl WTI (CL=F)": 5.1,
+      "Rohöl Brent (BZ=F)": 4.01,
+      "Weizen (ZW=F)": 5.91,
       "Gold (GC=F)": -1.24,
-      "Erdgas (NG=F)": -11.58,
-      "Volatilitätsindex VIX (^VIX)": -28.57,
-      "US-Zinsen 10 Jahre (^TNX)": 3.13,
-      "Euro in Dollar (EURUSD=X)": -0.81
+      "Erdgas (NG=F)": -10.76,
+      "Volatilitätsindex VIX (^VIX)": -27.96,
+      "US-Zinsen 10 Jahre (^TNX)": 3.05,
+      "Euro in Dollar (EURUSD=X)": -0.8
     }
   },
   "NVDA": {
@@ -103,27 +103,27 @@
     ]
   },
   "GOOGL": {
-    "time": "2026-12-21T13:58:39+00:00",
-    "bias": "neutral",
-    "reason": "Die Makroökonomie zeigt gemischte Indikatoren, mit einer allgemeinen Stabilisierung des VIX und steigenden Rohölpreisen, die Google möglicherweise positiv beeinflussen könnten. Die Schlagzeilen sind vor allem positiv für Google und zeigen potenzielle wachsende Verwendungen des Cloud-Business. Allerdings ist es wichtig zu beachten, dass andere Tech-Unternehmen ähnliche Entwicklungen erleben, was die Konkurrenz auf dem Markt stärken könnte.",
+    "time": "2026-12-21T16:59:59+00:00",
+    "bias": "positiv",
+    "reason": "Die positiven Schlagzeilen um OpenAI und die hohen Kurssteigerungen von 5% in fünf Tagen deuten auf eine optimistische Sichtweise hin. Neben den positiven Makroindikatoren wie der Verfall des VIX, die eine niedrige Volatilität signalisiert, und der Stärkung des US-Dollars, wirkt sich auch der positive Makro-Background positiv auf die Aktie aus.",
     "risks": [
-      "Volatilität im Markt",
-      "Konkurrenz aus Cloud-Dienstleistern",
-      "Regulierungen in der Cloud-Industrie"
+      "Geopolitische Spannungen könnten negativ auf die Aktie wirken, insbesondere wenn sie die Cloud-Dienste oder den E-Commerce-Betrieb beeinträchtigen.",
+      "Die E-Commerce-Branchen sind besonders stark mit Viren und Rechtsstreitigkeiten verbunden, die unerwartete Herausforderungen verursachen könnten.",
+      "Die Regulierungen im Bereich Social Media könnten negative Auswirkungen auf Google haben, insbesondere wenn sie auf eine Verringerung der Markttätigkeit oder zusätzliche Kosten hindeuten."
     ],
     "related": [
       "GOOGL",
       "AMZN",
       "FB",
-      "AAPL",
       "NFLX",
-      "MSFT"
+      "META",
+      "CL=F"
     ],
     "topics": [
-      "Wirtschaftswachstum",
-      "Cloud-Dienstleistungen",
-      "Online-Handel",
-      "Digitalisierung"
+      "Cloud-Dienste",
+      "E-Commerce",
+      "Social Media",
+      "Filminhalte"
     ]
   },
   "XOM": {
@@ -148,26 +148,27 @@
     ]
   },
   "ANT": {
-    "time": "2026-12-21T16:30:28+00:00",
+    "time": "2026-12-21T17:00:10+00:00",
     "bias": "neutral",
-    "reason": "Die Kursentwicklung von ANT ist positiv, obwohl es ein 10%-Sturz auf dem ersten Tag in der Nasdaq-100 gab. Die Schlagzeilen deuten auf wachsende Interaktionen in der AI-Szene hin, was zukünftige Chancen suggeriert, trotz der negativen Nachrichten. Makrobedingungen sind jedoch ziemlich neutral, da einige Rohstoffe steigen, andere fallen, was den Trend unbestimmt lässt.",
+    "reason": "Die aktuelle Situation ist mixed. Anthropic profitiert kurzfristig von steigenden Rohstoffpreisen und einem stärkeren US-Dollar, was negativ für den Aktien-Kurs wirkt. Allerdings dehnen sich positive Trends im AI-Bereich aus, was kurzfristig positive Impulse verspricht. Die zukünftigen Risiken sind jedoch hoch, da die Abhängigkeit von technologischen Lizenzen und die wachsende Konkurrenz zu Unsicherheiten führen können.",
     "risks": [
-      "Markterwartungen auf der Basis von AI-Exklusivität könnten sich schnell ändern, wenn andere Unternehmen ähnliche Fortschritte machen.",
-      "Die volatilen Rohstoffpreise könnten kurzfristige Schwankungen verursachen, aber langfristig haben sie einen geringeren Einfluss.",
-      "Die wachsende Konkurrenz in der AI-Branche könnte zu einer Erosion von Markthäfen führen."
+      "AI-Konkurrenz und Lizenzen",
+      "Marktunruhe durch geopolitische Unsicherheiten",
+      "Steigende Rohstoffkosten",
+      "Potential für fallende Kurse"
     ],
     "related": [
       "ANTG",
-      "VOD",
-      "NTT",
+      "AMD",
+      "NVDA",
       "CL=F",
-      "OIL"
+      "OIH"
     ],
     "topics": [
-      "5G-Technologie",
-      "Corona-Impfung",
-      "Digitalisierung",
-      "Globaler Wettbewerb"
+      "半導体行业",
+      "全球贸易关系",
+      "半导体短缺",
+      "能源价格波动"
     ]
   },
   "META": {

@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9348000800562355,
-  "last_equity": 9994.710842523575,
+  "fx_rate_to_eur": 0.9346999822722951,
+  "last_equity": 9994.943329248428,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -635,6 +635,10 @@
     {
       "time": "2026-12-21T16:54:33+00:00",
       "equity": 9994.71
+    },
+    {
+      "time": "2026-12-21T16:59:36+00:00",
+      "equity": 9994.94
     }
   ],
   "start_capital": 10000.0,
@@ -765,6 +769,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "716f4318-0f76-323a-8e26-b709b70f813c",
       "489b5bd8-280b-357a-9126-586f9ec948af",
       "10b4547d-e857-32fb-af3e-eb0174f82d26",
@@ -775,7 +780,6 @@
       "d2d549b9-c5c0-3882-b049-91a6ec1abd1e",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "3e095f88-1ae6-38a8-9d85-4313d0ac55bb",
-      "9ba46430-5e9d-3b61-b2b2-6721b5dcd43b",
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
       "9d1e1f15-bbf9-3465-91b3-55c1041e1878",
       "f102c516-4af8-37ed-b712-5725f1693f4a",
@@ -785,6 +789,7 @@
       "e8b65f3b-838a-3f3a-90a6-5372de8932ec",
       "445ece18-d158-3e23-bcb2-93f24e6faa6e",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
+      "9ba46430-5e9d-3b61-b2b2-6721b5dcd43b",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
@@ -944,10 +949,10 @@
       "c6a72e64-42e7-323f-bf5d-dfb3a75d7238",
       "a9c133ae-dcf2-30c2-97fd-a0fee97c749d",
       "484d6d26-72ff-3067-b4a8-be9a22d103c9",
-      "19d6614b-709c-363a-908f-a492d30f1510",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "861b2759-6efc-3167-9c6d-191ea16472e8",
+      "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "cf9fffea-3c1d-3222-9c78-1944d07adcff",
@@ -956,6 +961,7 @@
       "1a758bbf-71bb-3971-a6fd-561f1ad082d9",
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "19d6614b-709c-363a-908f-a492d30f1510",
       "a26c8237-f701-3d0e-bffb-685080180634",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "57f03668-c517-3ef1-bebe-ed9c9f5d6c72",
@@ -1012,6 +1018,8 @@
     ],
     "GOOGL": [
       "bcba770f-147d-362a-82e8-fe08f90db90c",
+      "14011f58-17dc-4bc9-9890-9cd7f1002e13",
+      "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "c33fc52e-45f7-36fd-9159-511ad3299db4",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "090aa511-a612-39f7-b880-c5e983026b2f",
@@ -1091,6 +1099,7 @@
       "dadeb448-f945-37cf-94d6-7fd59bb04395",
       "54a940ee-86c5-325b-abaf-5943fb4736d6",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
+      "9488a200-5648-3e85-9b21-0ce12daca5bf",
       "090aa511-a612-39f7-b880-c5e983026b2f",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
@@ -1105,7 +1114,6 @@
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
-      "9488a200-5648-3e85-9b21-0ce12daca5bf",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
@@ -1297,12 +1305,14 @@
       "53c48ab6-f4b7-3762-b02b-d30660737006",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "adfe3ccf-aed0-3109-a0ee-40ae60fef5c8",
-      "2e863df0-01b9-30ac-9056-f76db8afc1f3",
+      "be9434fc-2865-3401-bd39-dab9907d9784",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "1df02c1d-2bba-3dd9-971f-88444a5b9f7e",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
+      "14011f58-17dc-4bc9-9890-9cd7f1002e13",
       "683c2eed-2999-3b99-81e5-139a05248b50",
+      "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
@@ -1385,74 +1395,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T16:54:13+00:00",
-    "MSFT": "2026-12-21T16:54:19+00:00",
-    "NVDA": "2026-12-21T16:54:18+00:00",
-    "AMZN": "2026-12-21T16:54:22+00:00",
-    "GOOGL": "2026-12-21T16:54:22+00:00",
-    "META": "2026-12-21T16:54:26+00:00",
-    "JPM": "2026-12-21T16:54:26+00:00",
-    "XOM": "2026-12-21T16:54:26+00:00",
-    "KO": "2026-12-21T16:54:24+00:00",
-    "SPY": "2026-12-21T16:54:19+00:00",
-    "SH": "2026-12-21T16:54:27+00:00",
-    "PSQ": "2026-12-21T16:54:19+00:00",
-    "ANT": "2026-12-21T16:54:32+00:00"
+    "AAPL": "2026-12-21T16:59:14+00:00",
+    "MSFT": "2026-12-21T16:59:19+00:00",
+    "NVDA": "2026-12-21T16:59:21+00:00",
+    "AMZN": "2026-12-21T16:59:20+00:00",
+    "GOOGL": "2026-12-21T16:59:25+00:00",
+    "META": "2026-12-21T16:59:27+00:00",
+    "JPM": "2026-12-21T16:59:26+00:00",
+    "XOM": "2026-12-21T16:59:30+00:00",
+    "KO": "2026-12-21T16:59:19+00:00",
+    "SPY": "2026-12-21T16:59:29+00:00",
+    "SH": "2026-12-21T16:59:15+00:00",
+    "PSQ": "2026-12-21T16:59:19+00:00",
+    "ANT": "2026-12-21T16:59:33+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf einen strukturellen Punkt bei Anthropic und ist bisher noch nicht eindeutig negativ für die Betriebsfähigkeit der Firma. Die momentane Makro-Lage zeigt eine gemischte Dynamik, wobei die verfolgbar positive Entwicklung von Anthropic sich noch nicht ändern lässt. Es be",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nscale Investigates Partial Structural Collapse at West Virginia Data Centre Site for Anthropic",
-          "link": "https://investorshub.advfn.com/market-news/article/42255/nscale-investigates-partial-structural-collapse-at-west-virginia-data-centre-site-for-anthropic?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Is USA Rare Earth the Next Millionaire-Maker Stock? Here's What Has to Go Right.",
-          "link": "https://www.fool.com/investing/2026/12/21/is-usa-rare-earth-next-millionaire-maker-stock-what-has-to-go-right/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Mark Gurman's Bericht über die AI-Frist bei Apple ist zukunftsweisend, aber keine direkte Kursreaktion. Der Fokus liegt auf langfristigen Planungen und gibt aktuell keine Anhaltspunkte für Kursbewegungen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Apple’s AI Deadline Is 2027. Miss It and There Are “Some Tough Conversations,” per Mark Gurman. Holders Should Keep Score.",
-          "link": "https://www.tikr.com/blog/apples-ai-deadline-is-2027-miss-it-and-there-are-some-tough-conversations-per-mark-gurman-holders-should-keep-score?ref=yahoofinance&tlnk=yf-261221-h2qm7f93&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Meta und nicht direkt auf NVDA. Der Markt zeigt eine gemischte Reaktion, wobei sich die Kursentwicklungen von NVDA und AMD auf das semikoduktorenmarkt beziehen, was im Lagebild bereits erwähnt wurde. Die Rohstoffpreis- und Makro-Indikatoren weisen auf angespannte B",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Meta’s Bonds Trade Like They’re “Two or Three Notches Lower,” per Marathon’s CEO. Its Capex Bill Is Why",
-          "link": "https://www.tikr.com/blog/metas-bonds-trade-like-theyre-two-or-three-notches-lower-per-marathons-ceo-its-capex-bill-is-why?ref=yahoofinance&tlnk=yf-261221-jx32gvj4&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "GOOGL",
@@ -4492,6 +4450,66 @@
           "link": "https://www.fool.com/investing/2026/12/21/why-alphabet-stock-rallied-on-monday/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T16:59:21+00:00",
+      "symbol": "NVDA",
+      "decision": "kauf_pausieren",
+      "reason": "Unsicherheit wegen angekündigter Schwierigkeiten im kommenden Jahr",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia stock faces 'a lot of headwinds' heading into 2027, tech investor Dan Niles says",
+          "link": "https://finance.yahoo.com/technology/article/nvidia-stock-faces-a-lot-of-headwinds-heading-into-2027-tech-investor-dan-niles-says-165508348.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:59:20+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf Nvidia und haben keinen direkten Einfluss auf Amazon. Die aktuelle Lage bildung ist neutral und die Makroindikatoren sind gemischt, was keine klare Kursbewegung für AMZN verursachen würde.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia stock faces 'a lot of headwinds' heading into 2027, tech investor Dan Niles says",
+          "link": "https://finance.yahoo.com/technology/article/nvidia-stock-faces-a-lot-of-headwinds-heading-into-2027-tech-investor-dan-niles-says-165508348.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:59:25+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "Strategie wegen potenzieller Veränderungen durch die Entwicklungen in der Cloud-Industrie und Konkurrenz aus OpenAI und Nvidia zu neu testen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "OpenAI launches Voyager partner program, giving some organizations early access to its top models",
+          "link": "https://finance.yahoo.com/technology/article/openai-launches-voyager-partner-program-giving-some-organizations-early-access-to-its-top-models-165720987.html?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia stock faces 'a lot of headwinds' heading into 2027, tech investor Dan Niles says",
+          "link": "https://finance.yahoo.com/technology/article/nvidia-stock-faces-a-lot-of-headwinds-heading-into-2027-tech-investor-dan-niles-says-165508348.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:59:33+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung (neue Partnerprogramme und Klarstellung von AI-Praktiken)",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Musk: “Training on Your Data” Just Means Fixing Grok Bot’s Mistakes. Corporate Buyers Will Want That in Writing",
+          "link": "https://www.tikr.com/blog/musk-training-on-your-data-just-means-fixing-grok-bots-mistakes-corporate-buyers-will-want-that-in-writing?ref=yahoofinance&tlnk=yf-261221-589p2v43&.tsrc=rss"
+        },
+        {
+          "title": "OpenAI launches Voyager partner program, giving some organizations early access to its top models",
+          "link": "https://finance.yahoo.com/technology/article/openai-launches-voyager-partner-program-giving-some-organizations-early-access-to-its-top-models-165720987.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4499,15 +4517,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.5,
+      "last": 142.97,
       "anchor": 109.45,
       "zone": [
-        129.2,
-        139.14
+        129.25,
+        139.23
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T16:54:32+00:00"
+      "time": "2026-12-21T16:59:33+00:00"
     }
   },
   "news_block": {

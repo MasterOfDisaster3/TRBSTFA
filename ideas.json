@@ -1969,5 +1969,67 @@
     "time": "2026-12-21T16:55:13+00:00",
     "comment": "Basierend auf den Ergebnissen und den nachgesehenen Lehren, ist die Strategie für einigen Aktien zu allgemein und profitiert möglicherweise nicht genügend von spezifischen Nachrichten und Ereignissen. Diese Schwächen können durch die Einführung von spezifischeren Indikatoren und die Berücksichtigung von relevanter Nachrichtenanalyse ausgeschlossen werden.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-21T17:00:26+00:00",
+    "comment": "Basierend auf den Ergebnissen und den erkannten M Mustern, können wir spezifische Parametervarianten vorschlagen, um die Leistung zu verbessern. Es ist wichtig, zusätzliche Informationen wie Makrodaten, Sektortrends und spezifische Firmen- und Branchen-News in Betracht zu ziehen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 30, 75)",
+        "why": "Kürzere Perioden könnten Reversals früher erkennen und Verluste reduzieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(20, 200)",
+        "why": "Langfristiger SMA kann die Stabilität der Strategie erhöhen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(5, 30, 60, 75)",
+        "why": "Erhöhung der Tagesperiode könnte langfristige Tendenz besser erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 65)",
+        "why": "Verlängerte Perioden könnten Reversals in schwierigeren Marktbedingungen besser erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 6,
+          "verlust_pct": -12.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(5, 20, 70, 100)",
+        "why": "Kürzere Perioden könnten schneller auf Kursbewegungen reagieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 20, 70)",
+        "why": "Kürzere Perioden könnten Reversals in schwierigeren Marktbedingungen besser erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 150)",
+        "why": "Kürzere Periode für schnelles SMA könnte schneller auf Kursbewegungen reagieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -8.0
+        }
+      }
+    ]
   }
 ]
