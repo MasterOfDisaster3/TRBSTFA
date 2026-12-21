@@ -46,7 +46,7 @@
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.9336000081021881,
-  "last_equity": 9989.472393426895,
+  "last_equity": 9989.876539621353,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -571,6 +571,10 @@
     {
       "time": "2026-12-21T15:34:55+00:00",
       "equity": 9989.47
+    },
+    {
+      "time": "2026-12-21T15:39:43+00:00",
+      "equity": 9989.88
     }
   ],
   "start_capital": 10000.0,
@@ -590,13 +594,14 @@
       "7cf8d1e7-358b-3ee1-8a54-369222d78e8e",
       "e25a8021-7321-3cc7-8789-fa9089689d0c",
       "49c41a70-bce4-3941-abbc-efdcbb3e742f",
-      "996243a5-a6ba-3d7f-b5ac-08041db41ff9",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "4eb69a93-66e0-3386-b48b-26aa60248ba1",
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "23154427-206f-3f14-b6c0-db38a9043946",
+      "996243a5-a6ba-3d7f-b5ac-08041db41ff9",
       "e024708a-caff-38c5-8496-0cd6b5220b80",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
       "8d273f13-beff-3cfb-949b-086083b3f057",
@@ -696,15 +701,17 @@
       "086a2fad-a07b-3604-af37-0efc53098ec0",
       "1beb2b14-e4ef-37a5-b73a-2ad695a40e6e",
       "9ad8e9f3-e8c2-3bb1-b5ac-bc414229a9e2",
+      "a914898a-a82d-371f-9da7-fa0b06183cb2",
+      "472a6908-3df4-330e-8b1e-bca1d9eeec56",
       "ec495b44-f677-3644-a160-6ef1b9ede788",
       "7979e1b5-9bc4-3ef9-8d6d-65609e87c7a8",
       "d34f309d-5f89-31e2-9683-e1eb66d1d33e",
       "e1c5a8f0-c217-3d24-8a93-c3f72fef5350",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "5724d055-9743-3a78-8543-a3cbd07a0f7c",
-      "235376db-7315-3ec7-967f-ff0cfd4b038f",
+      "0e7e8726-ad5e-3156-8231-f454c9a3a711",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
-      "a914898a-a82d-371f-9da7-fa0b06183cb2",
+      "235376db-7315-3ec7-967f-ff0cfd4b038f",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
       "dffa54ad-fa56-45df-baf4-0cbc6849b53f",
       "25039981-2442-4757-9b78-bd00b7403cf1",
@@ -896,6 +903,8 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "0e7e8726-ad5e-3156-8231-f454c9a3a711",
+      "472a6908-3df4-330e-8b1e-bca1d9eeec56",
       "9c6b257e-009a-304d-9330-67585681898a",
       "a3bd8641-a05e-3bd9-8868-0def59ddf8c6",
       "7acee19c-eb7a-4b91-bcd3-0bc958b837e5",
@@ -968,15 +977,16 @@
       "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
       "235376db-7315-3ec7-967f-ff0cfd4b038f",
-      "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
+      "0e7e8726-ad5e-3156-8231-f454c9a3a711",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "9b0503b9-7223-38cc-8577-06952b388253",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "353ae5a7-09b2-377e-9263-228160e63f7b",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "7227b122-3724-3234-9c58-f85626e9bdf1",
@@ -1154,7 +1164,6 @@
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "7a066073-eb7e-3b26-b849-8946212af17e",
       "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
-      "bd419c05-52d9-303c-acd6-3b419757d10f",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
@@ -1163,10 +1172,12 @@
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "753e1536-189f-49df-b7ff-fb910815e88c",
+      "0e7e8726-ad5e-3156-8231-f454c9a3a711",
       "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "25039981-2442-4757-9b78-bd00b7403cf1",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "bd419c05-52d9-303c-acd6-3b419757d10f",
       "bd5e9cb2-57cf-3604-a652-afd72b96be32",
       "3573807a-3893-3505-860d-4543a0154f72",
       "23e405f4-1edc-3608-9a14-72310352de1f",
@@ -1230,87 +1241,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T15:34:18+00:00",
-    "MSFT": "2026-12-21T15:34:19+00:00",
-    "NVDA": "2026-12-21T15:34:24+00:00",
-    "AMZN": "2026-12-21T15:34:26+00:00",
-    "GOOGL": "2026-12-21T15:34:31+00:00",
-    "META": "2026-12-21T15:34:34+00:00",
-    "JPM": "2026-12-21T15:34:34+00:00",
-    "XOM": "2026-12-21T15:34:40+00:00",
-    "KO": "2026-12-21T15:34:40+00:00",
-    "SPY": "2026-12-21T15:34:46+00:00",
-    "SH": "2026-12-21T15:34:35+00:00",
-    "PSQ": "2026-12-21T15:34:47+00:00",
-    "ANT": "2026-12-21T15:34:52+00:00"
+    "AAPL": "2026-12-21T15:39:19+00:00",
+    "MSFT": "2026-12-21T15:39:21+00:00",
+    "NVDA": "2026-12-21T15:39:23+00:00",
+    "AMZN": "2026-12-21T15:39:25+00:00",
+    "GOOGL": "2026-12-21T15:39:26+00:00",
+    "META": "2026-12-21T15:39:30+00:00",
+    "JPM": "2026-12-21T15:39:33+00:00",
+    "XOM": "2026-12-21T15:39:23+00:00",
+    "KO": "2026-12-21T15:39:35+00:00",
+    "SPY": "2026-12-21T15:39:37+00:00",
+    "SH": "2026-12-21T15:39:22+00:00",
+    "PSQ": "2026-12-21T15:39:35+00:00",
+    "ANT": "2026-12-21T15:39:40+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
-          "link": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf eine positive Empfehlung für Europäische Finanzaktien und betraf JPMorgan selbst, was die laufende Strategie nicht direkt beeinträchtigt. Die aktuelle Makrolage zeigt wachsende Preise für Rohöl und erhöhte Zinssätze, was Risiken mit sich bringt, aber keine direkte Ve",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "JPMorgan picks top 7 European financial stocks for 2027",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-picks-top-7-european-065829574.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "XOM",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "3 U.S. Oil Stocks With Cash Flow Leverage to Higher Oil Prices",
-          "link": "https://finance.yahoo.com/energy/articles/3-u-oil-stocks-cash-060849157.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "NVIDIA und Anthropic betreffen keine direkten Abhängigkeiten von ANT. Der Fokus liegt auf AI-Forschung und hat keinen direkten Einfluss auf den Markt von ANT.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "'Trying to Restrict Research Confuses Us': Nvidia Slams Anthropic's Decision to Restrict AI Research Using Claude, Wins Elon Musk's Backing",
-          "link": "https://finance.yahoo.com/technology/ai/articles/trying-restrict-research-confuses-us-053455166.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Strukturelle Änderungen und geopolitische Risiken könnten die langfristige Strategie beeinflussen. Anthropic’s Eintritt in den Nasdaq-100 und neue AI-Exportgesetze könnten die Technologiebranche und speziell Nvidia beeinflussen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic’s Nasdaq-100 Entry, New AI Export Legislation In Focus As Holidays Approach",
-          "link": "https://stocktwits.com/news-articles/markets/equity/anthropic-s-nasdaq-100-entry-new-ai-export-legislation-in-focus-as-holidays-approach/cNdQbznRa3O?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "ANT",
@@ -4285,6 +4231,79 @@
           "link": "https://247wallst.com/investing/2026/12/21/if-openai-doesnt-have-ipo-anthropic-will-soar/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T15:39:19+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf selten Erdöhränder und haben keine direkte Beziehung zu Apple oder den AI-Technologien, auf die der Markt sich ausrichtet. Das Lagebild und die Makroindikatoren bleiben weiterhin positiv.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "MP vs. UUUU: Which Rare Earth Stock is a Better Pick Now?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/mp-vs-uuuu-rare-earth-143000681.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T15:39:23+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen betreffen andere Unternehmen und die Makro-Lage weist noch keine direkten Auswirkungen auf NVDA hin.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Alphabet's Shares Are Down 16% in 2026, but 1 Analyst Thinks the Stock Has 27% Upside. Time to Buy?",
+          "link": "https://www.fool.com/investing/2026/12/21/alphabet-shares-down-16-2026-analyst-thinks-stock-has-upside-time-to-buy/?.tsrc=rss"
+        },
+        {
+          "title": "Do Investors See Santa Claus? Pre-Markets Up",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-see-santa-claus-pre-142500985.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T15:39:26+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die neuen Nachrichten sind vor allem in den Vorpässen positiv und geben eine allgemeine Stimmungslage, während der Analystbeschluss für GOOGL unentscheidend ist. Die Makroökonomie zeigt gemischte Indikatoren, aber die positiven Entwicklungen für den Cloud-Business von Google bleiben unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Do Investors See Santa Claus? Pre-Markets Up",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-see-santa-claus-pre-142500985.html?.tsrc=rss"
+        },
+        {
+          "title": "Alphabet's Shares Are Down 16% in 2026, but 1 Analyst Thinks the Stock Has 27% Upside. Time to Buy?",
+          "link": "https://www.fool.com/investing/2026/12/21/alphabet-shares-down-16-2026-analyst-thinks-stock-has-upside-time-to-buy/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T15:39:30+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten berichten über vorbeugende Markttrends und geben keine klaren Indikationen für eine Änderung der Strategie für META.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Do Investors See Santa Claus? Pre-Markets Up",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-see-santa-claus-pre-142500985.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T15:39:40+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeile bezieht sich auf einen allgemeinen Morgenbewegungsantrieb und weist keine spezifischen Kursbewegungen auf, die die laufende Strategie betreffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Do Investors See Santa Claus? Pre-Markets Up",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-see-santa-claus-pre-142500985.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4292,15 +4311,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.82,
+      "last": 137.8,
       "anchor": 109.45,
       "zone": [
-        128.63,
-        138.0
+        128.73,
+        138.2
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T15:34:52+00:00"
+      "time": "2026-12-21T15:39:40+00:00"
     }
   },
   "news_block": {

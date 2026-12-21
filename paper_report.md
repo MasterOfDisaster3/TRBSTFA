@@ -5,37 +5,37 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,336.00 |
-| Marktwert Portfolio | 4,493.00 | 4,194.67 |
+| Marktwert Portfolio | 4,493.41 | 4,195.04 |
 | Liquidität (Cash) | 5,496.47 | 5,131.50 |
-| **Depotwert gesamt** | **9,989.47** | **9,326.17** |
-| **Performance seit Start** | **-10.53 (-0.11 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.52 % | |
+| **Depotwert gesamt** | **9,989.88** | **9,326.55** |
+| **Performance seit Start** | **-10.12 (-0.10 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.53 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.90; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- MSFT (aufwaerts): hold – Kurs 465.03; 12 neue Meldung(en), Sprachmodell: neu_pruefen (Microsoft wird durch verstärkte Marktprospekte in verschiedenen AI- und Software-segmenten profiliert. Dies könnte eine zukünftige Chancenfront darstellen und die laufende Strategie überprüfen erfordern.)
-- NVDA (volatil): hold – Kurs 143.39; 13 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich hauptsächlich auf die AI-Technologie-Branche und spezifische Marktreaktionen, ohne klare Kursbewegungen oder eindeutige Risiken für NVIDIA zu identifizieren. Das allgemeine Lagebild bleibt positiv.)
-- AMZN (aufwaerts): hold – Kurs 268.08; 5 neue Meldung(en), Sprachmodell: unveraendert (Die Nachrichten beziehen sich vorwiegend auf das AI-Bereich und wechselnde Meinungen von Analysten und Investoren, was für Amazon, der sich in verschiedenen Branchen und Technologien engagiert, insgesamt keine klaren Kursanweisungen liefert. Das geopolitische Szenario bleibt im Wesentlichen stabil, )
-- GOOGL (abwaerts): hold – Kurs 295.33; 7 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- META (seitwaerts): hold – Kurs 733.60; 3 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten beziehen sich auf andere Unternehmen (Lightbridge, Meta, OpenAI, Anthropic) und weisen keine direkte relevante Auswirkung auf META auf. Die aktuelle negative Lage von META wird durch das zukunftsmäßig wichtige Umfeld und den negativen Makro-Betrieb bestärkt, der keine klare Ver)
-- JPM (seitwaerts): hold – Kurs 304.95; 1 neue Meldung(en), Sprachmodell: neu_pruefen (JPM organisiert sich durch die Einführung von AI-Agenten, was potenziell ein neues Geschäftsmodell im Wealth Management Sektor bedeuten kann. Dies könnte die Strategie betreffen und ein weiteres Risiko oder Vorteil darstellen, je nach Umsetzung und Wirkung.)
-- XOM (seitwaerts): hold – Kurs 155.34; 1 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- KO (aufwaerts): hold – Kurs 92.23
-- SPY (volatil): hold – Kurs 731.23; 2 neue Meldung(en), Sprachmodell: unveraendert (Der Marktrückgang und die gemischten Schlagzeilen deuten auf kurzfristige Unsicherheit hin, aber kein eindeutiger Kursbewegungsantrieb. Der VIX-Abfall unterstreicht, dass der Markt gemütlicher ist, was zurzeit keine klaren Handlungsanweisungen gibt.)
-- SH (volatil): hold – Kurs 33.84
-- PSQ (volatil): hold – Kurs 26.83
+- AAPL (aufwaerts): hold – Kurs 341.07; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf selten Erdöhränder und haben keine direkte Beziehung zu Apple oder den AI-Technologien, auf die der Markt sich ausrichtet. Das Lagebild und die Makroindikatoren bleiben weiterhin positiv.)
+- MSFT (aufwaerts): hold – Kurs 463.90
+- NVDA (volatil): hold – Kurs 143.72; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen betreffen andere Unternehmen und die Makro-Lage weist noch keine direkten Auswirkungen auf NVDA hin.)
+- AMZN (aufwaerts): hold – Kurs 267.80
+- GOOGL (abwaerts): hold – Kurs 295.74; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten sind vor allem in den Vorpässen positiv und geben eine allgemeine Stimmungslage, während der Analystbeschluss für GOOGL unentscheidend ist. Die Makroökonomie zeigt gemischte Indikatoren, aber die positiven Entwicklungen für den Cloud-Business von Google bleiben unverändert.)
+- META (seitwaerts): hold – Kurs 732.18; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten berichten über vorbeugende Markttrends und geben keine klaren Indikationen für eine Änderung der Strategie für META.)
+- JPM (seitwaerts): hold – Kurs 305.30
+- XOM (seitwaerts): hold – Kurs 155.33
+- KO (aufwaerts): hold – Kurs 92.21
+- SPY (volatil): hold – Kurs 731.29
+- SH (volatil): hold – Kurs 33.83
+- PSQ (volatil): hold – Kurs 26.82
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.90 | 681.80 | +0.88 |
-| JPM | 3 | 304.38 | 304.95 | 914.84 | +0.18 |
-| KO | 10 | 93.43 | 92.23 | 922.30 | -1.28 |
-| PSQ | 37 | 26.80 | 26.83 | 992.71 | +0.10 |
-| SH | 29 | 34.03 | 33.84 | 981.36 | -0.55 |
+| AAPL | 2 | 337.93 | 341.07 | 682.13 | +0.93 |
+| JPM | 3 | 304.38 | 305.30 | 915.91 | +0.30 |
+| KO | 10 | 93.43 | 92.21 | 922.10 | -1.30 |
+| PSQ | 37 | 26.80 | 26.82 | 992.34 | +0.06 |
+| SH | 29 | 34.03 | 33.83 | 980.93 | -0.59 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
