@@ -1,10 +1,10 @@
-# Laborbericht 2026-12-21 04:53 UTC
+# Laborbericht 2026-12-21 05:24 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NVDA | aufwaerts | verbessert | trend_rsi(2, 10, 56, 160) | 14.4 | -2.9 | 0.71 / 0.11 | 4/4 im Plus (+14.0, +27.5, +10.1, +7.3) | Ersetzt trend_rsi(2, 20, 70, 150) |
+| NVDA | aufwaerts | behalten | trend_rsi(2, 10, 56, 160) | 14.4 | -2.9 | 0.71 / 0.11 | 4/4 im Plus (+14.0, +27.5, +10.1, +7.3) | Bestehende Strategie bleibt besser |
 | NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.4 | 0.13 / -0.64 | 2/2 im Plus (–, –, +11.1, +12.5) | Weiterhin bester Kandidat |
@@ -14,31 +14,27 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Derzeit gibt es keine Lektionen basierend auf dem vorhandenen Datenpunkt, da keine geschlossenen Trade-Transactions oder Gewinn-Verlust (PnL) Informationen vorliegen.
-
-**Fehlende Informationen:**
-- Termine wie Quartalszahlen, Makrodaten, Sektortrend
-
-**Verpasste oder falsch gehandelte Bewegungen:**
-- Aktie: Ursache: Keine Trade-Transactions vorliegen, sodass keine Kursbewegungen, an denen der Bot verpasst oder falsch gehandelt hat, identifiziert werden können.
+- Der Bot hat keine Trades abgeschlossen, was einen nullen Gewinn-Nebenverlust-Betrag (PnL) erzeugt.
+- Es gibt keine großen Kursbewegungen, die der Bot verpasst hat, da die Liste der verpassten Bewegungen leer ist.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.9 %, Rohöl Brent (BZ=F) +4.2 %, Weizen (ZW=F) +5.9 %, Gold (GC=F) -0.2 %, Erdgas (NG=F) -10.8 %, Volatilitätsindex VIX (^VIX) -25.2 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.9 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.8 %, Rohöl Brent (BZ=F) +4.1 %, Weizen (ZW=F) +6.0 %, Gold (GC=F) -0.2 %, Erdgas (NG=F) -10.9 %, Volatilitätsindex VIX (^VIX) -25.2 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.9 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| NVDA | neutral | Der Aktienpreis von NVDA hat sich in den letzten 5 Tagen signifikant erhöht, während andere technische Aktien wie AMD und Intel ebenfalls positive Trends zeigen. Allerdings gibt es auch kritische Stimmen und Warnsignale, insbesondere in Bezug auf den Wert der Aktie. Die geopolitischen Spannungen und die wirtschaftlichen Herausforderungen könnten sowohl positive als auch negative Auswirkungen haben. | AMD, MSFT, GOOGL, INTC, CL=F, 半导体行业动态, 科技巨头动向, 全球经济复苏, 地缘政治紧张 |
+| NVDA | neutral | Die aktuellen Schlagzeilen weisen sowohl positive als auch negative Aspekte auf. Nvidia steht unter Druck, da es Fragen zu seinem Preis entlastet und ein negativer Kursentwicklungsbericht existiert. Aber es gibt auch positive Nachrichten wie die positive Einschätzung durch Bernstein. | AMD, MSFT, TSLA, INTC, CL=F, chipmktr, semiconductor, autonomous vehicles, AI |
 
 ## Ideen des Sprachmodells
 
-Basisstrategien für verschiedene Aktien und Marktlagen wurden getestet. Allerdings fehlen geschlossene Trades und detaillierte Handelsgeschichte, was die Bewertung der Strategien schwierig macht. Ohne diese Informationen ist es schwer, detaillierte Konklusionen zu ziehen. Dennoch werden kritische Punkte und neue Strategien vorgeschlagen.
+Aufgrund der fehlenden geschlossenen Trades und der fehlenden Informationen über Quartalszahlen, Makrodaten und Sektortrend, ist es schwierig, konkrete Strategien zu entwickeln. Dennoch können wir einige Ideen vorstellen, die auf den vorhandenen Daten basieren und die Schwächen auffangen, die wir identifiziert haben.
 
-- rsi_reversion(2, 5, 75): Kürzere Periode und niedrigere Kaufgrenze, um schnelle Reaktionen auf Kursbewegungen zu erzielen.
-- trend_rsi(2, 10, 70, 200): Kürzere Periode und längere Ausstiegsperiode, um schnellere Tendenzänderungen zu erkennen.
-- sma_cross(5, 100): Kürzere schnelle SMA, um schneller zu handeln, bei langsame SMA, um langfristige Tendenz zu erkennen.
-- rsi_reversion(10, 30, 60): Mittlere Periode und Anpassung der Käufereingrenze, um Abwärtstrend Reaktionen zu optimieren.
-- trend_rsi(5, 20, 70, 150): Kürzere Periode und längere Ausstiegsperiode, um Kursbewegungen zu erkennen.
-- sma_cross(8, 200): Kürzere schnelle SMA, um schneller Handlungen auszuführen.
+- rsi_reversion(14, 30, 70): Die RSI-Reversion kann in schwankenden Märkten gut funktionieren, indem sie sich auf Überkaufs- oder Überverkaufsbereiche konzentriert.
+- sma_cross(20, 100): Die SMA-Cross Strategie kann Kursänderungen besser erkennen, indem sie sich auf das Überschneiden der Schnell- und Langsamen SMA konzentriert.
+- trend_rsi(2, 20, 50, 150): Trend RSI kann in volatilen Marktbedingungen gut funktionieren, indem es sich auf die RSI-Werte über einen längeren Zeitraum konzentriert.
+- rsi_reversion(2, 10, 50): RSI Reversion kann in kurzfristigen Kursbewegungen gut funktionieren, indem sie sich auf die Rückkehr von Überkaufs- oder Überverkaufsbereichen konzentriert.
+- trend_rsi(2, 20, 60, 100): Die Trend RSI Strategie kann in langfristigen Tendenzen gut funktionieren, indem sie sich auf das RSI über einen längeren Zeitraum konzentriert.
+- sma_cross(10, 30): Die SMA Cross Strategie kann Kursänderungen in der Nähe von Kursrängen gut erkennen, indem sie sich auf die Schnell- und Langsamen SMA konzentriert.
+- rsi_reversion(14, 30, 80): Die RSI Reversion kann in extrem schwankenden Märkten gut funktionieren, indem sie sich auf extreme Überkaufs- oder Überverkaufsbereiche konzentriert.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

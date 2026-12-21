@@ -306,5 +306,23 @@
       "Aktie: Ursache: Keine Trade-Transactions vorliegen, sodass keine Kursbewegungen, an denen der Bot verpasst oder falsch gehandelt hat, identifiziert werden können."
     ],
     "time": "2026-12-21T04:53:19+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine Trades abgeschlossen, was einen nullen Gewinn-Nebenverlust-Betrag (PnL) erzeugt.",
+      "Es gibt keine großen Kursbewegungen, die der Bot verpasst hat, da die Liste der verpassten Bewegungen leer ist."
+    ],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-21T05:23:20+00:00"
   }
 ]

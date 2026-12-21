@@ -380,5 +380,67 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T05:24:04+00:00",
+    "comment": "Aufgrund der fehlenden geschlossenen Trades und der fehlenden Informationen über Quartalszahlen, Makrodaten und Sektortrend, ist es schwierig, konkrete Strategien zu entwickeln. Dennoch können wir einige Ideen vorstellen, die auf den vorhandenen Daten basieren und die Schwächen auffangen, die wir identifiziert haben.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(14, 30, 70)",
+        "why": "Die RSI-Reversion kann in schwankenden Märkten gut funktionieren, indem sie sich auf Überkaufs- oder Überverkaufsbereiche konzentriert.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(20, 100)",
+        "why": "Die SMA-Cross Strategie kann Kursänderungen besser erkennen, indem sie sich auf das Überschneiden der Schnell- und Langsamen SMA konzentriert.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 20, 50, 150)",
+        "why": "Trend RSI kann in volatilen Marktbedingungen gut funktionieren, indem es sich auf die RSI-Werte über einen längeren Zeitraum konzentriert.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -8.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 10, 50)",
+        "why": "RSI Reversion kann in kurzfristigen Kursbewegungen gut funktionieren, indem sie sich auf die Rückkehr von Überkaufs- oder Überverkaufsbereichen konzentriert.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -6.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 20, 60, 100)",
+        "why": "Die Trend RSI Strategie kann in langfristigen Tendenzen gut funktionieren, indem sie sich auf das RSI über einen längeren Zeitraum konzentriert.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -9.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 30)",
+        "why": "Die SMA Cross Strategie kann Kursänderungen in der Nähe von Kursrängen gut erkennen, indem sie sich auf die Schnell- und Langsamen SMA konzentriert.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -8.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 80)",
+        "why": "Die RSI Reversion kann in extrem schwankenden Märkten gut funktionieren, indem sie sich auf extreme Überkaufs- oder Überverkaufsbereiche konzentriert.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]
