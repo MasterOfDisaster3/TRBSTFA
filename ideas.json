@@ -2557,5 +2557,67 @@
     "time": "2026-12-21T21:37:59+00:00",
     "comment": "Basierend auf den Nachbetrachtungen wurden schwache Punkte identifiziert, darunter die Abwesenheit relevanter makroökonomischer Indikatoren, das Ignorieren von Kursbewegungen und die Präzision der Nachrichteninterpretation. Neue Strategie-Ideen sind darauf ausgelegt, diese Schwachstellen zu adressieren.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-21T22:05:59+00:00",
+    "comment": "Die Strategie-Berater sieht die Vor- und Nachteile der bisherigen Strategien und schlägt neue Vorschläge mit deutlichem Fokus auf die Verbesserung der Schlagzeilenanalyse und die Berücksichtigung von Makro-Indikatoren.",
+    "ideas": [
+      {
+        "strategy": "trend_rsi(2, 20, 60, 100)",
+        "why": "Verbesserte Trenderkennung, um Kursbewegungen auf Panikmärsche zu reagieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 15, 50)",
+        "why": "Kurze RSI-Reversionen, um schnell handelbare Kursbewegungen zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(6, 200)",
+        "why": "Langfristige SMA-Kreuzungen, um makroökonomische Trends zu berücksichtigen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 30, 60)",
+        "why": "Logischer Kursbewegungsansatz, um schnell handelbare Kursbewegungen aufzufangen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 8,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 70, 100)",
+        "why": "Verbesserte Trenderkennung für Kursbewegungen auf Panikmärsche.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(4, 25, 60)",
+        "why": "Erhöhte Sensitivität für kurzfristige RSI-Reversionen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 80, 100)",
+        "why": "Verbesserte Trenderkennung, um Kursbewegungen auf Panikmärsche zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -25.0
+        }
+      }
+    ]
   }
 ]

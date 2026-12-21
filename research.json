@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T21:34:43+00:00",
+    "time": "2026-12-21T22:05:12+00:00",
     "werte": {
       "Rohöl WTI (CL=F)": 5.51,
-      "Rohöl Brent (BZ=F)": 4.64,
+      "Rohöl Brent (BZ=F)": 4.65,
       "Weizen (ZW=F)": 5.39,
-      "Gold (GC=F)": -1.45,
+      "Gold (GC=F)": -1.47,
       "Erdgas (NG=F)": -11.58,
       "Volatilitätsindex VIX (^VIX)": -30.92,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
-      "Euro in Dollar (EURUSD=X)": -0.78
+      "Euro in Dollar (EURUSD=X)": -0.77
     }
   },
   "NVDA": {
@@ -56,27 +56,26 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T21:35:11+00:00",
+    "time": "2026-12-21T22:05:26+00:00",
     "bias": "neutral",
-    "reason": "Die Makro-Marktbedingungen zeigen eine gemischte Dynamik, mit positiven Trends in einigen Werten und negativen in anderen. Die aktuelle Aktienbewegung von Microsoft ist stark, aber es gibt auch bedenkliche Schlagzeilen und verbundenen Aktienbewegungen in der Branche. Die Themen um Cloud Computing und Semiconductor Industry bieten Möglichkeiten, jedoch stehen auch riskante Faktoren im Vordergrund.",
+    "reason": "Die aktuellen Makroindikatoren weisen eine gemischte Dynamik auf, mit steigenden Rohstoffpreisen und niedrigeren Zinsen, was für Microsoft insgesamt neutrale Auswirkungen haben könnte. Die Schlagzeilen zeigen gemischte Entwicklungen, mit positiven und negativen Aspekten für den Markt. Microsoft selbst hat eine positive Trendbewegung in den letzten 5 Tagen.",
     "risks": [
-      "Risiko der Cloud Computing Konkurrenz: Amazon (AMZN) und andere führen möglicherweise zu wettbewerbsbedingten Preiskürzungen.",
-      "Semiconductor Market Konkurrenz: TSMC und Micron investieren massiv, was zu preiswettbewerbsstreitigkeiten führen kann.",
-      "AI Investment Risiken: AI-Projekte in Tech-Unternehmen sind riskant und können investitionsgläubigeren Käufern unangenehm sein.",
-      "Geopolitische Risiken: Die Trade Relations und die EU-Trade Agreements könnten zu unvorhergesehbaren Veränderungen führen."
+      "Wettbewerbsdruck durch Google und andere Tech-Konkurrenten",
+      "Risiko der Einkommenssteuerreform und deren Auswirkungen auf die Wirtschaft",
+      "Unbestimmtheit in Bezug auf AI-Sicherheitsvorgänge und ihre Folgen"
     ],
     "related": [
       "INTC",
-      "AMZN",
       "GOOGL",
-      "AAPL",
-      "TSLA"
+      "AMZN",
+      "NVDA",
+      "AAPL"
     ],
     "topics": [
-      "Semiconductor Industry",
-      "Cloud Computing Market",
-      "Economic Growth",
-      "Trade Relations"
+      "Semikundenschatten",
+      "Suchmaschinenmarkt",
+      "Cloud-Dienste",
+      "Einkommenssteuerreform"
     ]
   },
   "AMZN": {
@@ -171,26 +170,27 @@
     ]
   },
   "META": {
-    "time": "2026-12-21T21:36:05+00:00",
+    "time": "2026-12-21T22:05:39+00:00",
     "bias": "neutral",
-    "reason": "Die Makroindikatoren weisen eine Mischung positiver und negativer Trends auf, was für die Aktie von Meta eine neutrale Perspektive liefert. Schlagzeilen deuten auf positive Entwicklungen hin, insbesondere in Bezug auf den Anstieg von Meta-Aktien und den Antrieb durch die Digitalisierung und KI, aber auch auf negative Aspekte wie die Abhängigkeit von geopolitischen Spannungen in Asien.",
+    "reason": "Die aktuellen Entwicklungstrends sind ausgewogen, mit einige positiven und negative Indikatoren. Die kürzliche Ansteigerung von Meta war stark, aber es gibt auch einige Risiken, insbesondere die mögliche Nachwirkung von Zinskürzungen und wachsende Konkurrenz.",
     "risks": [
-      "Risiko geopolitischer Spannungen: Asien ist ein wichtiges Markt für Meta, und politische Unsicherheiten können diese Markteintrittsstrategie beeinträchtigen.",
-      "Risiko von Abhängigkeiten: Meta ist stark von technologischen Entwicklungen abhängig, insbesondere in Bezug auf AI und Chips, die sich durch geopolitische Spannungen und Wettbewerber beeinflussen könn"
+      "Mögliche Nachwirkungen von Zinskürzungen",
+      "Wachsende Konkurrenz durch OpenAI und andere Technologie-Unternehmen",
+      "Durchsetzung von Daten-Center-Kräften könnte vorteilhaft sein, aber auch Risiken darstellen",
+      "Unbestimmtheiten in der AI-Branche können Risiken für die Aktie bieten"
     ],
     "related": [
       "FB",
       "AMZN",
-      "GOOGL",
-      "INTC",
-      "CL=F",
-      "OIL"
+      "NFLX",
+      "AAPL",
+      "GOOGL"
     ],
     "topics": [
-      "digitalisierung",
-      "werbeanzeigengewerbe",
-      "chips",
-      "geopolitische Spannungen in Asien"
+      "Apple",
+      "Cloud Services",
+      "Advertising Market",
+      "Enterprise Software"
     ]
   },
   "SPY": {
