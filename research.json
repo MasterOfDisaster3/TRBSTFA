@@ -1,39 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-20T22:53:26+00:00",
+    "time": "2026-12-21T01:23:17+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.52,
-      "Rohöl Brent (BZ=F)": 3.57,
-      "Weizen (ZW=F)": 2.95,
-      "Gold (GC=F)": -1.76,
-      "Erdgas (NG=F)": -10.07,
+      "Rohöl WTI (CL=F)": 4.66,
+      "Rohöl Brent (BZ=F)": 3.95,
+      "Weizen (ZW=F)": 5.39,
+      "Gold (GC=F)": 0.01,
+      "Erdgas (NG=F)": -10.69,
       "Volatilitätsindex VIX (^VIX)": -25.2,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -1.01
+      "Euro in Dollar (EURUSD=X)": -0.89
     }
   },
   "NVDA": {
-    "time": "2026-12-20T22:53:42+00:00",
+    "time": "2026-12-21T01:23:28+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Markttrends und Schlagzeilen zeigen eine Mischung verschiedener Faktoren, die sowohl positive als auch negative Auswirkungen auf die Aktie NVDA haben könnten. Es gibt ein positives Signal durch die positive Entwicklung der Aktie selbst und die Unterstützung durch AMD, jedoch gibt es auch Risiken wie die Unstabilität in der Technologiebranche und höhere Zinssätze.",
+    "reason": "Die recenten positive Trends bei Nvidia (NVDA) sind eindeutig, jedoch gibt es auch einige riskante Faktoren wie die Fallstricke im Rohöl-Preis. Zusätzlich ist die Volatilität der Börsenkurse im Moment ungewöhnlich niedrig, was sowohl Chancen als auch Risiken suggeriert.",
     "risks": [
-      "Geopolitische Unsicherheit im Nahen Osten könnte zu weiteren Unsicherheiten und Marktdisruptionen führen, was das Wachstum der technologischen Branche belasten könnte.",
-      "Höhere Zinssätze könnten den Wert von Aktien senken, insbesondere bei Unternehmen mit hohem Schuldendehmen.",
-      "Die Abhängigkeit von den Semikondensoren könnte weiterhin Risiken mit sich bringen, da die Verkäufe der US-Senate für die exportierten KI-Chips Einschränkungen einleiten könnten.",
-      "Die Unstabilität in der Technologiebranche, besonders bei Microsoft und Google, könnte einen negativen Einfluss auf die Werte dieser Unternehmen haben, was auch die Aktie NVDA beeinflussen könnte."
+      "Niedriger Rohölpreis, der sich negativ auf die Gewinne des Unternehmens auswirken könnte.",
+      "Veränderungen in den Exportbeschränkungen, die den Chipsektor allgemein und Nvidia insbesondere beeinflussen könnten.",
+      "Unstabile Marktstimmung, die sich auf die Kursentwicklung auswirken kann."
     ],
     "related": [
-      "AMD",
       "MSFT",
       "GOOGL",
-      "CL=F",
-      "OIL"
+      "AMZN",
+      "APPL",
+      "CL=F"
     ],
     "topics": [
-      "Semikonductoren-Markt",
-      "Technologie-Industrie",
-      "Energiepreise",
-      "Geopolitik im Nahen Osten"
+      "Semiconductor Industry Trends",
+      "Tech Market Sentiment",
+      "Economic Growth",
+      "Interest Rates"
     ]
   }
 }

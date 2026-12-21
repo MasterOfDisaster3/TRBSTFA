@@ -185,5 +185,26 @@
       "Aktie: Der Bot hat keine großen Kursbewegungen verpasst, da keine Handelsgeschehnisse protokolliert wurden."
     ],
     "time": "2026-12-20T22:53:24+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Derzeit fehlen ausreichende geschlossene Trades, um konkrete Lektionen zu ziehen."
+    ],
+    "missing_info": [
+      "Mehr Informationen zur Handelsgeschichte und Kursbewegungen sind notwendig, um Fehlern auf der Spur zu bleiben."
+    ],
+    "missed": [
+      "{'Aktie': 'Unbekannt', 'Ursache': 'Keine geschlossenen Trades zur Verfügung.'}"
+    ],
+    "time": "2026-12-21T01:23:15+00:00"
   }
 ]
