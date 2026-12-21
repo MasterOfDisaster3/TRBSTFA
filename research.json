@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T18:29:50+00:00",
+    "time": "2026-12-21T18:54:51+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.77,
-      "Rohöl Brent (BZ=F)": 3.9,
-      "Weizen (ZW=F)": 5.72,
-      "Gold (GC=F)": -1.57,
-      "Erdgas (NG=F)": -10.94,
-      "Volatilitätsindex VIX (^VIX)": -29.83,
-      "US-Zinsen 10 Jahre (^TNX)": 3.31,
-      "Euro in Dollar (EURUSD=X)": -0.77
+      "Rohöl WTI (CL=F)": 5.17,
+      "Rohöl Brent (BZ=F)": 4.25,
+      "Weizen (ZW=F)": 5.67,
+      "Gold (GC=F)": -1.28,
+      "Erdgas (NG=F)": -11.2,
+      "Volatilitätsindex VIX (^VIX)": -30.27,
+      "US-Zinsen 10 Jahre (^TNX)": 3.23,
+      "Euro in Dollar (EURUSD=X)": -0.76
     }
   },
   "NVDA": {
@@ -54,49 +54,49 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T15:35:40+00:00",
+    "time": "2026-12-21T18:55:06+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen sind eher neutral und positiv, da sie zukünftige Marktgrowth und technische Entwicklungen betreffen. Dennoch gibt es einige Risiken wie volatiles Rohöl und Erdgas, was ein negatives Indikator sein könnte.",
+    "reason": "Die Aktie MSFT zeigte in den letzten fünf Tagen einen positiven Trend, trotz der gemischten Schlagzeilen. Das makroökonomische Szenario zeigt einige Unsicherheiten, insbesondere in Bezug auf Erdgaspreise, was einen möglichen negativen Einfluss auf die Aktie haben könnte.",
     "risks": [
-      "Fallender Erdgas-Kurs (−11.3%) könnte Indizes überwinden, wenn dies weiterhin ein negativer Trend ist.",
-      "Geopolitische Unruhen im Energiesektor könnten kurzfristig unvorhergesehene Volatilität verursachen.",
-      "Zunehmende Zinsraten (3.4%) könnten den Aktienmarkt insgesamt negativ beeinflussen."
+      "Niedriger Erdgaspreis: Obwohl der Erdgasmarkt in den letzten Tagen stark gesunken ist, könnte dies im Langfristigen negative Wirkungen auf MSFT haben, da es Energieintensive ist.",
+      "Technologie-Sektor-Schwankungen: Nach einer anhaltenden Steigerung der Tech-Stocks zeigt sich eine Verlagerung zu einer Abkühlung, was für MSFT mögliche Schwankungen im kortfristigen Szenario bedeuten",
+      "Geopolitische Unsicherheiten: Die Wiederkehr von Konflikten im Nahen Osten und die damit verbundenen Preisanstiege könnten langfristige Risiken für die Aktie darstellen."
     ],
     "related": [
       "INTC",
       "AMZN",
       "GOOGL",
-      "CL=F",
-      "OIL"
-    ],
-    "topics": [
-      "Semikonditorbranche",
-      "E-Commerce",
-      "Suchmaschinen",
-      "Energiesektor"
-    ]
-  },
-  "AMZN": {
-    "time": "2026-12-21T18:30:03+00:00",
-    "bias": "neutral",
-    "reason": "Der aktuelle Markt ist von verschiedenen positiven und negativen Faktoren getragen, wobei die Auswirkungen auf Amazon unklar bleiben. Wirtschaftliche Daten deuten eher auf eine stabilisierte Situation hin, während technische Indikatoren positive Dynamik zeigen. Schlagzeilen sind gemischt, was die aktuelle Situation unbestimmt lässt.",
-    "risks": [
-      "Volatilität im Erdgasmarkt und mögliche Preissteigerungen könnten negativen Einfluss haben.",
-      "Geopolitische Unsicherheiten könnten durch Konflikte in der Region beeinträchtigt werden.",
-      "Bezüge zu anderen Tech-Unternehmen, insbesondere in Bezug auf AI, sind fluktuant und könnten in der Zukunft Schwankungen verursachen."
-    ],
-    "related": [
-      "AMZN",
-      "AMZN.DE",
-      "ADBE",
-      "NFLX",
+      "FB",
       "CL=F"
     ],
     "topics": [
-      "Kaufkraft von Konsumgütern",
-      "Digitale Streaming-Dienste",
-      "Wirtschaftswachstum",
-      "Monopooliberalisierung"
+      "Semiconductor Sector",
+      "Cloud Services Market",
+      "Economic Growth",
+      "Monetary Policy"
+    ]
+  },
+  "AMZN": {
+    "time": "2026-12-21T18:55:19+00:00",
+    "bias": "neutral",
+    "reason": "Die Makro-Marktindikatoren weisen weder deutlich positive noch negative Trends auf, was die Aktie von Amazon neutral aussehe. Neben positiven Trends in den Schlagzeilen sind auch kritische Anmerkungen zu AI-Innovationen und möglichen Risiken vorhanden.",
+    "risks": [
+      "Kritik an AI-Strategie und Potenzieller Machtverlust",
+      "Semikundenschmuck, der die Fähigkeiten von Amazon beeinträchtigen könnte",
+      "Wettbewerbsmotive in der E-Commerce-Industrie"
+    ],
+    "related": [
+      "AMZN.DE",
+      "GOOGL",
+      "NFLX",
+      "INTC",
+      "CL=F"
+    ],
+    "topics": [
+      "Semiconductor shortages",
+      "E-commerce trends",
+      "Cloud computing market",
+      "Remote work impacts"
     ]
   },
   "GOOGL": {

@@ -46,7 +46,7 @@
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.9343000135323347,
-  "last_equity": 9997.24964562416,
+  "last_equity": 9998.083034906387,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -727,6 +727,10 @@
     {
       "time": "2026-12-21T18:49:37+00:00",
       "equity": 9997.25
+    },
+    {
+      "time": "2026-12-21T18:54:41+00:00",
+      "equity": 9998.08
     }
   ],
   "start_capital": 10000.0,
@@ -787,6 +791,7 @@
     ],
     "MSFT": [
       "3552bcbf-a399-3831-bdba-439044ec5d85",
+      "25e5350f-2fa1-3857-b694-93a8463b0c57",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "c244ec13-b138-3bc4-b6e9-ee5e4fc7b0b0",
       "8f4f78fc-b1b1-39e5-a116-a3c5db50676b",
@@ -802,9 +807,9 @@
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
-      "bcba770f-147d-362a-82e8-fe08f90db90c",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "bcba770f-147d-362a-82e8-fe08f90db90c",
       "86868486-a09b-3a42-b4ca-934289bbdc47",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "366a9411-7f5e-364e-b87b-7147863d17f9",
@@ -872,6 +877,7 @@
     ],
     "NVDA": [
       "3552bcbf-a399-3831-bdba-439044ec5d85",
+      "8baa32df-7c64-3a0e-98fd-42f94c7fa355",
       "81d2d628-da02-30e7-81b6-f70f7e4b3929",
       "1e99e11a-db2f-3ea6-bdb2-f1b09c7dc799",
       "d8d1b69e-4b09-3657-a6a2-fdbb387a9013",
@@ -879,16 +885,19 @@
       "13b01166-e6ff-39ec-9cdf-83f4f91e9ee0",
       "481c0a10-3963-3b88-83ed-d7ecc825a429",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
-      "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace",
-      "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
+      "a0306553-0cff-3574-afe0-62f13250c01f",
       "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
       "059eed2b-c67b-35f5-be55-7ba6ad16fb35",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "646253a5-0dab-3c51-bb49-72e42d547f0a",
       "760ca9aa-e512-3910-ab3c-313e0a4746c0",
-      "f78da209-7103-3e9b-9b11-9c1bf99809a7",
+      "22e96c00-1d7a-3a10-9cfe-f65f56d3c17a",
+      "32c12e33-b07e-39fb-8d11-b1185d481b8a",
       "3a4fac08-e694-33d0-ab72-35d0994191b2",
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
+      "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace",
+      "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
+      "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "b30ba984-f085-3448-9184-7309a4cd8e67",
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
@@ -1076,6 +1085,7 @@
     ],
     "AMZN": [
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "a0306553-0cff-3574-afe0-62f13250c01f",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "db25752b-1416-3cda-8bbf-389e9dec2af8",
       "f2df3611-077e-3164-b6fd-d41d70031779",
@@ -1084,7 +1094,6 @@
       "9c749674-c704-3544-a320-ac266a61ab43",
       "e12a871f-a0e7-39cd-ac24-311d0bf71589",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
-      "605af28d-09d1-34e9-9928-4fc093d2960d",
       "844e8c28-bb89-3728-a24e-f626250f13aa",
       "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
       "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
@@ -1095,6 +1104,7 @@
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
+      "605af28d-09d1-34e9-9928-4fc093d2960d",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
@@ -1167,6 +1177,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "f23340d8-cc4c-38d5-a611-6d521240dcf5",
       "11777987-ba33-3b5a-8b21-81427c52c184",
       "4c4ba5f5-4bcf-39ab-8564-5fef6a7e036c",
       "d92f7275-9232-355d-951e-5a6837030ec0",
@@ -1415,6 +1426,7 @@
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
+      "878cec22-3dfa-33bb-9c7b-4ae2539ed6fa",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "80ea10f7-74de-3e87-9072-0e827f753e48",
       "a12dee24-3aad-3d93-bde6-16c2c0054a38",
@@ -1588,91 +1600,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T18:49:20+00:00",
-    "MSFT": "2026-12-21T18:49:22+00:00",
-    "NVDA": "2026-12-21T18:49:24+00:00",
-    "AMZN": "2026-12-21T18:49:26+00:00",
-    "GOOGL": "2026-12-21T18:49:25+00:00",
-    "META": "2026-12-21T18:49:26+00:00",
-    "JPM": "2026-12-21T18:49:25+00:00",
-    "XOM": "2026-12-21T18:49:30+00:00",
-    "KO": "2026-12-21T18:49:24+00:00",
-    "SPY": "2026-12-21T18:49:30+00:00",
-    "SH": "2026-12-21T18:47:45+00:00",
-    "PSQ": "2026-12-21T18:49:03+00:00",
-    "ANT": "2026-12-21T18:49:35+00:00"
+    "AAPL": "2026-12-21T18:54:20+00:00",
+    "MSFT": "2026-12-21T18:54:20+00:00",
+    "NVDA": "2026-12-21T18:54:23+00:00",
+    "AMZN": "2026-12-21T18:54:25+00:00",
+    "GOOGL": "2026-12-21T18:54:27+00:00",
+    "META": "2026-12-21T18:54:31+00:00",
+    "JPM": "2026-12-21T18:54:27+00:00",
+    "XOM": "2026-12-21T18:54:32+00:00",
+    "KO": "2026-12-21T18:54:34+00:00",
+    "SPY": "2026-12-21T18:54:33+00:00",
+    "SH": "2026-12-21T18:54:21+00:00",
+    "PSQ": "2026-12-21T18:54:20+00:00",
+    "ANT": "2026-12-21T18:54:39+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf AI-Unternehmen Microsoft, Anthropic und Gemini Helium, ohne direkte Beziehung zu GOOGL. Die makroökonomischen Indikatoren zeigen gemischte Trends, aber es gibt keine klaren negative oder positive Einflüsse auf GOOGL. Die gegenwärtige strategische Position bleibt un",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "AI’s Revenue Math “Would Require a 10% Reduction in Compensation Across the OECD.” Can Microsoft Get There?",
-          "link": "https://www.tikr.com/blog/microsoft-ai-revenue-math-10-percent-oecd-compensation?ref=yahoofinance&tlnk=yf-261221-w4wvgp56&.tsrc=rss"
-        },
-        {
-          "title": "Gemini Helium Is “Far Cheaper per Token” Than Anthropic’s Opus 5.5, per SemiAnalysis. That’s a Problem for Anthropic’s Premium",
-          "link": "https://www.tikr.com/blog/gemini-helium-is-far-cheaper-per-token-than-anthropics-opus-5-5-per-semianalysis-thats-a-problem-for-anthropics-premium?ref=yahoofinance&tlnk=yf-261221-5mxg892q&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen. Rohölpreissteigerungen und Analystenwarnungen haben negative Auswirkungen, aber der Kurs ist momentan aus Panik gefallen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic shares fall on Nasdaq-100 debut as $19 billion buying boost fades",
-          "link": "https://www.proactiveinvestors.com/companies/news/1103902/anthropic-shares-fall-on-nasdaq-100-debut-as-19-billion-buying-boost-fades-1103902.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die neue Nachricht bezieht sich auf Google und hat keine direkte Auswirkung auf Apple. Das Lagebild bleibt neutral, und es gibt keine Kursrelevanten Ereignisse, die die Strategie verändern würden.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Google’s Cloud Business Could Change How Investors Value Alphabet",
-          "link": "https://247wallst.com/investing/2026/12/21/googles-cloud-business-could-change-how-investors-value-alphabet/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Oracle und weisen keine direkten Kursbewegungen oder Risiken für Microsoft aus. Die aktuellen geopolitischen Spannungen und Makroentwicklungen haben bisher keine klaren Auswirkungen. Die strategische Inaktivität bleibt für den Moment gerechtfertigt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Can Oracle Stock Hit $170?",
-          "link": "https://www.trefis.com/stock/orcl/articles/637057/can-oracle-stock-hit-170/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "strukturelle Änderung in der Cloud-Branche könnte die Bewertung von Alphabet verändern, was die Strategie neu in Betracht ziehen lässt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Google’s Cloud Business Could Change How Investors Value Alphabet",
-          "link": "https://247wallst.com/investing/2026/12/21/googles-cloud-business-could-change-how-investors-value-alphabet/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "XOM",
@@ -4699,6 +4642,83 @@
           "link": "https://finance.yahoo.com/technology/articles/sector-tech-stocks-decline-monday-184002461.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T18:54:20+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "Risiken durch geopolitische Unruhen im Energiesektor und fallenden Erdgas-Kurs. Neue Nachricht über Potenziale Kosten für Microsoft könnte die Strategie beeinflussen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Microsoft CEO Satya Nadella warns costs of defending against AI hackers could impose ‘permanent tax on the world’",
+          "link": "https://nypost.com/2026/12/21/business/microsoft-ceo-satya-nadella-warns-cost-of-defending-against-ai-hackers-could-impose-permanent-tax-on-the-world/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:54:23+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "keine Kursrelevanten Nachrichten zur Nvidia vorhanden, Schlagzeilen beziehen sich auf andere Unternehmen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Forget the Magnificent Seven. These 3 Boring Stocks Could Be Magnificent Investments in 2027.",
+          "link": "https://www.fool.com/investing/2026/12/21/forget-the-magnificent-seven-these-3-boring-stocks-could-be-magnificent-investments-in-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Vistra Just Teamed Up With Amazon and X-Energy on a Nuclear Project. Is VST Stock a Buy for 2027?",
+          "link": "https://www.fool.com/investing/2026/12/21/vistra-just-teamed-up-with-amazon-and-x-energy-on-a-nuclear-project-is-vst-stock-a-buy-for-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Meet the 3 Healthcare Stocks Crushing the \"Magnificent Seven\" in 2026",
+          "link": "https://www.fool.com/investing/2026/12/21/meet-the-3-healthcare-stocks-crushing-the-magnificent-seven-in-2026/?.tsrc=rss"
+        },
+        {
+          "title": "The 1 AI Infrastructure Stock I'd Buy Before 2027",
+          "link": "https://www.fool.com/investing/2026/12/21/the-1-ai-infrastructure-stock-id-buy-before-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:54:25+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Vistra Just Teamed Up With Amazon and X-Energy on a Nuclear Project. Is VST Stock a Buy for 2027?",
+          "link": "https://www.fool.com/investing/2026/12/21/vistra-just-teamed-up-with-amazon-and-x-energy-on-a-nuclear-project-is-vst-stock-a-buy-for-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:54:27+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile berichtet über die Behebung einer Schwachstelle in einem Laptop-Produkt von Google. Dieses Ereignis scheint insbesondere für den hardwarebezogenen Teil des Geschäftsfeldes relevant, trifft aber nicht auf die strategischen oder makroökonomischen Faktoren zu, die die Aktie GOOGL in die",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Google fixes a major weakness in its $899 laptop bet",
+          "link": "https://www.thestreet.com/investing/google-fixes-a-major-weakness-in-its-899-laptop-bet?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:54:33+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeile betreibt kein relevantes Ereignis für die aktuelle Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "A Decade Ago, $1,000 in TJX Companies Would Have Become More Than $4,000, Even With Shares Down More Than 7% This Year",
+          "link": "https://247wallst.com/investing/2026/12/21/a-decade-ago-1000-in-tjx-companies-would-have-become-more-than-4000-even-with-shares-down-more-than-7-this-year/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4706,15 +4726,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.32,
+      "last": 144.13,
       "anchor": 109.45,
       "zone": [
-        129.38,
-        139.5
+        129.36,
+        139.46
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T18:49:35+00:00"
+      "time": "2026-12-21T18:54:39+00:00"
     }
   },
   "news_block": {

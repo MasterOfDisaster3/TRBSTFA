@@ -5,25 +5,25 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,343.00 |
-| Marktwert Portfolio | 4,500.78 | 4,205.08 |
+| Marktwert Portfolio | 4,501.61 | 4,205.86 |
 | Liquidität (Cash) | 5,496.47 | 5,135.35 |
-| **Depotwert gesamt** | **9,997.25** | **9,340.43** |
-| **Performance seit Start** | **-2.75 (-0.03 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.46 % | |
+| **Depotwert gesamt** | **9,998.08** | **9,341.21** |
+| **Performance seit Start** | **-1.92 (-0.02 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.45 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.61
-- MSFT (aufwaerts): hold – Kurs 459.91; 1 neue Meldung(en), Sprachmodell: unveraendert (neutral_positiv_zukuenftige_entwicklung)
-- NVDA (volatil): hold – Kurs 141.64; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine allgemeine Minderung von Tech-aktien und weist keine spezifischen Herausforderungen für Nvidia aus. Da bereits 5 Tages positive Entwicklungen vorliegen und keine klaren Anhaltspunkte für negativen Einfluss auf Nvidia vorhanden sind, wird die Strategie nicht geän)
-- AMZN (aufwaerts): hold – Kurs 268.39
-- GOOGL (abwaerts): hold – Kurs 290.15
-- META (seitwaerts): hold – Kurs 725.01
-- JPM (seitwaerts): hold – Kurs 305.78
-- XOM (seitwaerts): hold – Kurs 155.76
-- KO (aufwaerts): hold – Kurs 92.66
-- SPY (volatil): hold – Kurs 730.71
-- SH (volatil): hold – Kurs 33.85
+- AAPL (aufwaerts): hold – Kurs 341.30
+- MSFT (aufwaerts): hold – Kurs 459.80; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Risiken durch geopolitische Unruhen im Energiesektor und fallenden Erdgas-Kurs. Neue Nachricht über Potenziale Kosten für Microsoft könnte die Strategie beeinflussen.)
+- NVDA (volatil): hold – Kurs 141.51; 4 neue Meldung(en), Sprachmodell: unveraendert (keine Kursrelevanten Nachrichten zur Nvidia vorhanden, Schlagzeilen beziehen sich auf andere Unternehmen.)
+- AMZN (aufwaerts): hold – Kurs 268.30; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- GOOGL (abwaerts): hold – Kurs 289.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile berichtet über die Behebung einer Schwachstelle in einem Laptop-Produkt von Google. Dieses Ereignis scheint insbesondere für den hardwarebezogenen Teil des Geschäftsfeldes relevant, trifft aber nicht auf die strategischen oder makroökonomischen Faktoren zu, die die Aktie GOOGL in die)
+- META (seitwaerts): hold – Kurs 724.22
+- JPM (seitwaerts): hold – Kurs 305.90
+- XOM (seitwaerts): hold – Kurs 155.98
+- KO (aufwaerts): hold – Kurs 92.74
+- SPY (volatil): hold – Kurs 730.69; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeile betreibt kein relevantes Ereignis für die aktuelle Strategie.)
+- SH (volatil): hold – Kurs 33.86
 - PSQ (volatil): hold – Kurs 26.81
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
@@ -31,11 +31,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.61 | 683.23 | +1.09 |
-| JPM | 3 | 304.38 | 305.78 | 917.33 | +0.46 |
-| KO | 10 | 93.43 | 92.66 | 926.60 | -0.82 |
+| AAPL | 2 | 337.93 | 341.30 | 682.60 | +1.00 |
+| JPM | 3 | 304.38 | 305.90 | 917.70 | +0.50 |
+| KO | 10 | 93.43 | 92.74 | 927.40 | -0.74 |
 | PSQ | 37 | 26.80 | 26.81 | 991.97 | +0.02 |
-| SH | 29 | 34.03 | 33.85 | 981.65 | -0.52 |
+| SH | 29 | 34.03 | 33.86 | 981.94 | -0.49 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
