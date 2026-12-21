@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9346999822722951,
-  "last_equity": 9996.018553171158,
+  "fx_rate_to_eur": 0.9344999551053664,
+  "last_equity": 9994.12993279457,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -667,6 +667,10 @@
     {
       "time": "2026-12-21T17:34:44+00:00",
       "equity": 9996.02
+    },
+    {
+      "time": "2026-12-21T17:39:34+00:00",
+      "equity": 9994.13
     }
   ],
   "start_capital": 10000.0,
@@ -802,6 +806,7 @@
     ],
     "NVDA": [
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
+      "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace",
       "285a0225-7b97-37d8-86c6-848ac065494b",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "1563e0a0-9d4b-3f3d-aec6-f544309a7552",
@@ -816,10 +821,11 @@
       "ca9a8325-14a9-3cc5-b0f6-a63050412128",
       "f586bb2b-fa21-3679-b884-682b51832b50",
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
-      "9d1e1f15-bbf9-3465-91b3-55c1041e1878",
+      "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "a734422d-929a-3f9c-8f04-5a13966896ad",
+      "9d1e1f15-bbf9-3465-91b3-55c1041e1878",
       "445ece18-d158-3e23-bcb2-93f24e6faa6e",
       "10b4547d-e857-32fb-af3e-eb0174f82d26",
       "f17e7368-0891-38b1-86c7-1fd8620d1f59",
@@ -1340,8 +1346,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1453,35 +1459,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T17:34:18+00:00",
-    "MSFT": "2026-12-21T17:34:16+00:00",
-    "NVDA": "2026-12-21T17:34:23+00:00",
-    "AMZN": "2026-12-21T17:34:26+00:00",
-    "GOOGL": "2026-12-21T17:34:30+00:00",
-    "META": "2026-12-21T17:34:34+00:00",
-    "JPM": "2026-12-21T17:34:30+00:00",
-    "XOM": "2026-12-21T17:34:30+00:00",
-    "KO": "2026-12-21T17:34:38+00:00",
-    "SPY": "2026-12-21T17:34:37+00:00",
-    "SH": "2026-12-21T17:34:37+00:00",
-    "PSQ": "2026-12-21T17:34:30+00:00",
-    "ANT": "2026-12-21T17:34:41+00:00"
+    "AAPL": "2026-12-21T17:39:19+00:00",
+    "MSFT": "2026-12-21T17:39:21+00:00",
+    "NVDA": "2026-12-21T17:39:21+00:00",
+    "AMZN": "2026-12-21T17:39:24+00:00",
+    "GOOGL": "2026-12-21T17:39:24+00:00",
+    "META": "2026-12-21T17:39:25+00:00",
+    "JPM": "2026-12-21T17:39:26+00:00",
+    "XOM": "2026-12-21T17:39:27+00:00",
+    "KO": "2026-12-21T17:39:26+00:00",
+    "SPY": "2026-12-21T17:39:30+00:00",
+    "SH": "2026-12-21T17:38:41+00:00",
+    "PSQ": "2026-12-21T17:39:32+00:00",
+    "ANT": "2026-12-21T17:39:33+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "strukturelle Änderung oder neue Geschäftsstrategie angedeutet",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "There's More to Nvidia Than Just Its Numbers, and That's the Real Problem",
-          "link": "https://www.fool.com/investing/2026/12/21/theres-more-to-nvidia-than-just-its-numbers-and-thats-the-real-problem/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "JPM",
@@ -4564,6 +4557,23 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-taking-over-ai-trade-172101919.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T17:39:21+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf Vergleich von ETFs und eventuelle Vorteile von Aktien im nächsten Jahr. Dies ist nicht direkt relevant für die laufende Strategie von NVDA und gibt keine Kursanweisungen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia or VanEck Semiconductor ETF: Which One Should You Buy in 2027?",
+          "link": "https://www.fool.com/investing/2026/12/21/nvidia-or-vaneck-semiconductor-etf-which-one-should-you-buy-in-2027/?.tsrc=rss"
+        },
+        {
+          "title": "The Fed Is Raising Rates. 3 Stocks That Could Benefit in 2027.",
+          "link": "https://www.fool.com/investing/2026/12/21/the-fed-is-raising-rates-3-stocks-that-could-benefit-in-2027/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4571,15 +4581,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.07,
+      "last": 143.93,
       "anchor": 109.45,
       "zone": [
-        129.36,
-        139.45
+        129.34,
+        139.42
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T17:34:41+00:00"
+      "time": "2026-12-21T17:39:33+00:00"
     }
   },
   "news_block": {
