@@ -1,14 +1,14 @@
 {
   "_makro": {
-    "time": "2026-12-21T16:59:45+00:00",
+    "time": "2026-12-21T17:04:49+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.1,
-      "Rohöl Brent (BZ=F)": 4.01,
+      "Rohöl WTI (CL=F)": 5.07,
+      "Rohöl Brent (BZ=F)": 4.05,
       "Weizen (ZW=F)": 5.91,
       "Gold (GC=F)": -1.24,
-      "Erdgas (NG=F)": -10.76,
-      "Volatilitätsindex VIX (^VIX)": -27.96,
-      "US-Zinsen 10 Jahre (^TNX)": 3.05,
+      "Erdgas (NG=F)": -11.07,
+      "Volatilitätsindex VIX (^VIX)": -28.2,
+      "US-Zinsen 10 Jahre (^TNX)": 3.13,
       "Euro in Dollar (EURUSD=X)": -0.8
     }
   },
@@ -172,27 +172,26 @@
     ]
   },
   "META": {
-    "time": "2026-12-21T16:15:00+00:00",
+    "time": "2026-12-21T17:05:03+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen weisen weder deutliche positive noch negative Trends, sondern zeigen eher gemischte Perspektiven. Die Makro-Move sind auch nicht eindeutig, da einige Indikatoren positiv, andere negativ laufen.",
+    "reason": "Die Aktienmärkte scheinen sich stabil zu halten, was positiv für Meta ist. Allerdings gibt es auch einige Risiken, insbesondere in Bezug auf die Wachstumsprognosen und die Wettbewerbslage.",
     "risks": [
-      "Fallender Erdgas-Kurs könnte Konkurrenz für Meta im Bereich der Cloud und AI bereichern, da Cloud-Anbieter oft von niedrigeren Energiekosten profitieren.",
-      "Die Voraussage eines massiven Investitionsabbuchs könnte zu einer Unterperformance von Meta führen, da es sich auf die kurzfristige Finanzplanung des Unternehmens auswirken könnte.",
-      "Die geopolitischen Spannungen, insbesondere in Bezug auf soziale Medien und AI, könnten zu steigenden Risiken führen, da Meta in diese Bereiche tief eingeschärft ist."
+      "Risiko von Wachstumskürzungen durch Meta, wie vorausgesagt durch Scott Galloway.",
+      "Risiko von Anpassungen auf den Markt für Wolke-Dienste und 5G-Technologie, insbesondere bei Verantwortungsfällen wie bei Facebook.",
+      "Risiko von Anpassungen im Social Media-Markt, insbesondere bei Marktanteilen und privacypolitischen Entwicklungen."
     ],
     "related": [
       "FB",
+      "NFLX",
       "AMZN",
       "GOOGL",
-      "INTC",
-      "MSFT",
-      "AAPL"
+      "INTC"
     ],
     "topics": [
-      "digitale Transformation",
-      "Soziale Medien",
-      "Weltwirtschaft",
-      "Technologie"
+      "5G-Technologie",
+      "Wolke-Dienste",
+      "Privacypolitiken",
+      "Marktanteile im Social Media-Bereich"
     ]
   },
   "SPY": {
