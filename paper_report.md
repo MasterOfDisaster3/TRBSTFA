@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,338.00 |
-| Marktwert Portfolio | 4,499.53 | 4,201.66 |
-| Liquidität (Cash) | 5,496.47 | 5,132.60 |
-| **Depotwert gesamt** | **9,996.00** | **9,334.26** |
+| Startkapital | 10,000.00 | 9,340.00 |
+| Marktwert Portfolio | 4,499.53 | 4,202.56 |
+| Liquidität (Cash) | 5,496.47 | 5,133.70 |
+| **Depotwert gesamt** | **9,996.00** | **9,336.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf zukünftige Vorhersagen und generelle Marktdebatte und weisen keine kürzlich eingetretenen Ereignisse auf, die die laufende Strategie beeinflussen.)
+- NVDA (volatil): hold – Kurs 141.22
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf ein Präsentationstermin bei der J.P. Morgan Healthcare Conference und ist nicht von kursrelevantem Gewicht.)
+- JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39
