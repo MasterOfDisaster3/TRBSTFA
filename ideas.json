@@ -1120,5 +1120,35 @@
     "time": "2026-12-21T12:28:46+00:00",
     "comment": "Es ist klar, dass der aktuelle Strategie-Repertoire nicht optimal funktioniert hat, da der Bot keine Transaktionen durchgeführt hat und keine signifikanten Gewinne erzielt hat. Es fehlen wichtige Informationen und Analysemaßnahmen, wie z.B. Makrodaten, Quartalszahlen und Sektortrends, die den Handel beeinflussen könnten. Hier sind 8 neue Strategie-Ideen, um diese Lücken zu schließen und die Leistung des Bots zu verbessern.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-21T12:34:00+00:00",
+    "comment": "Betrachtung der erzielten Ergebnisse und Fehlende Handlungsmöglichkeiten in den Test- und Paper-Tradingphasen, um neue Strategie-Parametervarianten zu identifizieren.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 10, 90)",
+        "why": "Erhöhung der RSI-Periode um 5 Tage, um größere Trends zu erkennen und zu profi-tieren, ohne sich übermäßig auf kurzfristige Schwankungen auszusetzen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 5, 70, 150)",
+        "why": "Verkürzung des 'trend_tage' um 100 Tage, um schneller auf Kursbewegungen zu reagieren und höhere Sharpe-Ratios zu erzielen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 65, 120)",
+        "why": "Erhöhung der 'trend_tage' um 80 Tage, um Kursbewegungen in längeren Zeiträumen zu erkennen und langfristige Trends zu profitieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]

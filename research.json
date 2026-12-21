@@ -1,25 +1,25 @@
 {
   "_makro": {
-    "time": "2026-12-21T12:28:18+00:00",
+    "time": "2026-12-21T12:33:19+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.64,
-      "Rohöl Brent (BZ=F)": 3.93,
-      "Weizen (ZW=F)": 5.63,
-      "Gold (GC=F)": -0.85,
-      "Erdgas (NG=F)": -11.55,
-      "Volatilitätsindex VIX (^VIX)": -28.48,
+      "Rohöl WTI (CL=F)": 4.7,
+      "Rohöl Brent (BZ=F)": 4.03,
+      "Weizen (ZW=F)": 5.67,
+      "Gold (GC=F)": -0.91,
+      "Erdgas (NG=F)": -11.4,
+      "Volatilitätsindex VIX (^VIX)": -28.57,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.67
+      "Euro in Dollar (EURUSD=X)": -0.69
     }
   },
   "NVDA": {
-    "time": "2026-12-21T12:28:29+00:00",
+    "time": "2026-12-21T12:33:42+00:00",
     "bias": "neutral",
-    "reason": "Die Aktie NVIDIA (NVDA) zeigt momentan positive Entwicklung, wobei negative Nachrichten über das Unternehmen vorhanden sind. Die Verbindung zu AMD ist positiv, während Microsoft und Apple weniger relevant sind. Die Themen Semikondukteurbranche und AI-Entwicklung haben zukunftsweisende Potenzial, jedoch auch Risiken. Geopolitische Aspekte beeinflussen den Markt allgemein.",
+    "reason": "Die aktuellen Entwicklungslinien sind gemischt, weder stark positiv noch negativ. Die technischen Indikatoren und die Schlagzeilen zeigen gemischte Tendenzen, die sowohl Vorteile als auch Risiken mit sich bringen.",
     "risks": [
-      "Négative Schlagzeilen und gezielte kritische Berichte",
-      "Wettbewerbspression durch AMD",
-      "Geopolitische Unsicherheiten"
+      "Niedrigere Erdgaskurse könnten den Earnings Potenzial von NVDA beeinträchtigen, da die Firma Energiekosten im Rahmen ihrer Operationen hat.",
+      "Geopolitische Spannungen könnten die semikoduemarkt-Chancen von NVDA beeinträchtigen, insbesondere wenn sie sich auf internationale Lieferketten auswirken.",
+      "Der Schwerpunkt auf KI und AI bei anderen Technologie-Großkonzernen könnte kurzfristig die Aktienkurse von NVDA beeinträchtigen, da der Markt sich an die Fortschritte anderer Unternehmen orientiert."
     ],
     "related": [
       "AMD",
@@ -28,10 +28,10 @@
       "INTC"
     ],
     "topics": [
-      "Semikondukteurbranche",
-      "AI-Entwicklung",
-      "Technologie-Markt",
-      "Geopolitik"
+      "Chipmärkte",
+      "Technologie-Großkonzernen",
+      "半导体供应链",
+      "全球经济状况"
     ]
   },
   "JPM": {
@@ -219,6 +219,30 @@
       "Digitalisierung",
       "Cloud-Dienste",
       "Künstliche Intelligenz"
+    ]
+  },
+  "AAPL": {
+    "time": "2026-12-21T12:33:31+00:00",
+    "bias": "neutral",
+    "reason": "Apple's stock performance is currently showing a slight negative trend, but positive market sentiment and ongoing developments in the semiconductor industry provide potential opportunities. However, geopolitical tensions and trade issues could pose risks.",
+    "risks": [
+      "Geopolitische Spannungen und Handelskriege könnten die globalen Marktzüge beeinträchtigen und damit auch Apple’s Leistung beeinflussen.",
+      "Die weiterhin verknappte Chipversorgung könnte langfristig Nachteile für Apple haben, wenn die Produktion von Semikodern weiterhin knapp bleibt.",
+      "Die US-Inflation ist stabil, aber höhere Zinsen könnten die Kursentwicklung beeinflussen.",
+      "Apple befindet sich in einem Prozess, um Teil des $250m iPhone 16-Abwicklungsvertrages zu erhalten, was möglicherweise das aktuelle Geschäftsumfang beeinträchtigen könnte."
+    ],
+    "related": [
+      "TSLA",
+      "GOOGL",
+      "AMZN",
+      "MSFT",
+      "TGT"
+    ],
+    "topics": [
+      "Semiconductors Index",
+      "Chip Shortages",
+      "US Inflation",
+      "Trade Wars"
     ]
   }
 }

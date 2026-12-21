@@ -740,5 +740,33 @@
       "Aktie: Keine Kursbewegungen, der Bot hat keine Trades abgeschlossen."
     ],
     "time": "2026-12-21T12:28:16+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [
+        {
+          "symbol": "AAPL",
+          "move_pct": 2.75,
+          "sigma_x": 2.2,
+          "held": true,
+          "missed": false
+        }
+      ],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat sich bei der großen Kursbewegung in AAPL nicht bewährt, da er die Bewegung nicht profitabel nutzte.",
+      "Es könnte Vorteile bringen, eine stärker reagierende Strategie zu implementieren, um größere Kursbewegungen zu nutzen."
+    ],
+    "missing_info": [],
+    "missed": [
+      "{'Aktie': 'AAPL', 'Ursache': 'Die Strategie des Bots vermutlich zu langsam reagiert, um eine kürzere, aber starke Kursbewegung zu nutzen.'}"
+    ],
+    "time": "2026-12-21T12:33:17+00:00"
   }
 ]

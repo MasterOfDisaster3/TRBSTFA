@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9336000081021881,
+  "fx_rate_to_eur": 0.9336999743440337,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -455,6 +455,10 @@
     {
       "time": "2026-12-21T12:28:14+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T12:33:13+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -462,6 +466,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "45e63ea4-d53a-31ab-906e-b86aaf656d28",
       "7a73256f-e539-3344-a5ac-33ee2c386cea",
       "7cf8d1e7-358b-3ee1-8a54-369222d78e8e",
       "e25a8021-7321-3cc7-8789-fa9089689d0c",
@@ -474,13 +479,13 @@
       "7058c50a-7c5c-313b-8bfd-c482b6285463",
       "4130efef-eced-3e5a-800d-ae57f98b76eb",
       "2f0a06cd-fa71-3c36-a1da-7e742773e4c3",
-      "4f4b3b49-ce36-3763-a2d1-e2349af460df",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
+      "4f4b3b49-ce36-3763-a2d1-e2349af460df",
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
       "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6",
@@ -528,6 +533,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "583c0e84-1814-36db-91b2-436cb368affb",
       "11f618d5-cb4b-35c3-acb2-f19350f23b81",
       "4541e0e9-8262-3fcb-9213-5c34be7d11d2",
       "d1e4d6c5-6a37-3242-86d9-4c6e7d5bb67d",
@@ -536,7 +542,6 @@
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "16879dac-a53e-3666-9689-f2c641de60b9",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
-      "148b4a35-db07-38da-9b95-5de70ed9b565",
       "6decf190-a6fc-3e46-8eec-1202b42fc468",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "4fc12dd1-ee83-39ae-bf4c-953dfee33675",
@@ -547,6 +552,7 @@
       "e146106c-783d-3696-8d30-62157dc08caf",
       "a80d6de5-c694-3de8-9cd7-db401adff721",
       "e9bd401a-7375-3822-a2aa-ef7cb0518d09",
+      "148b4a35-db07-38da-9b95-5de70ed9b565",
       "efb23efb-1883-3ff7-a0dc-d57bbc3f1e9f",
       "aab0f041-63be-3136-afe0-488552175d83",
       "0c1f8bc7-3289-33a7-a70a-f1278346b4c9",
@@ -724,6 +730,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "ea8eaa92-c72d-319f-8011-107baf0c2b8a",
       "13bf3e95-b05c-340c-a245-3337a599f24c",
       "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
       "f3d572bc-7793-304f-97b2-a5aab8f7d4b6",
@@ -840,8 +847,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2849,6 +2856,45 @@
         {
           "title": "Why Broadcom Is Stepping In as Lenders Tighten the Leash on OpenAI",
           "link": "https://247wallst.com/investing/2026/12/21/why-broadcom-is-stepping-in-as-lenders-tighten-the-leash-on-openai/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Apple lawsuit: How to claim part of $250m iPhone 16 settlement",
+          "link": "https://www.independent.co.uk/tech/apple-lawsuit-iphone-settlement-claim-form-b3106204.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung oder neue Geschäftsstrategie angedeutet",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "There's More to Nvidia Than Just Its Numbers, and That's the Real Problem",
+          "link": "https://www.fool.com/investing/2026/12/21/theres-more-to-nvidia-than-just-its-numbers-and-thats-the-real-problem/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "BAC, JPM & C: Who Can Best Absorb the Rising Cybersecurity Costs?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/bac-jpm-c-best-absorb-111700466.html?.tsrc=rss"
         }
       ]
     }
