@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9337999619961611,
-  "last_equity": 9992.624866876602,
+  "fx_rate_to_eur": 0.9334999593821186,
+  "last_equity": 9992.415388498306,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -555,6 +555,10 @@
     {
       "time": "2026-12-21T14:38:07+00:00",
       "equity": 9992.62
+    },
+    {
+      "time": "2026-12-21T14:43:00+00:00",
+      "equity": 9992.42
     }
   ],
   "start_capital": 10000.0,
@@ -614,14 +618,15 @@
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "a87976e1-24e3-3c60-8897-1c05b316ce53",
-      "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
+      "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "811436f8-55b7-3bae-a923-e27398d13560",
       "f74f7c25-4bf1-3945-96cf-697abd96b93d",
       "9a6d3e62-581a-36e3-8a96-fa8c83c18ada",
       "f2e8257b-4f3b-3a91-b37f-848c916170ed",
+      "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
       "8963d9a0-a5c7-303e-a99e-0db50c8b6175",
@@ -669,13 +674,15 @@
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "8c4d6cfe-1180-361c-b681-ea1144d0381e",
-      "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
+      "5724d055-9743-3a78-8543-a3cbd07a0f7c",
       "235376db-7315-3ec7-967f-ff0cfd4b038f",
       "bf3f2a43-2d86-3e98-bac0-41d9b1dd5cc1",
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "de7a3a3b-c92c-323d-bd92-e11fa5cad6cc",
-      "e1400044-088b-302e-b0e7-d2be8cfee1c3",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
+      "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
+      "e1400044-088b-302e-b0e7-d2be8cfee1c3",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
       "95faf345-9ddb-3f92-9a67-2792a8852cb1",
@@ -843,6 +850,8 @@
     ],
     "GOOGL": [
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
+      "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
       "467b670c-e221-3ff1-9e53-89d2233334c1",
       "dbc6aebb-ed10-39e4-a93e-31c0344ba9de",
       "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
@@ -851,18 +860,18 @@
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "23e405f4-1edc-3608-9a14-72310352de1f",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "17661088-ceea-3f49-87fc-661a3159ffdd",
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
-      "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "57ab89a0-83b7-3e88-9b0d-7c74fc92955f",
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "85fc9ef1-b018-3882-a20b-04cfb54ca323",
       "455adaba-ea76-3688-a693-2d657b1075c2",
+      "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
-      "23e405f4-1edc-3608-9a14-72310352de1f",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "13bf3e95-b05c-340c-a245-3337a599f24c",
       "e25a8021-7321-3cc7-8789-fa9089689d0c",
@@ -911,6 +920,7 @@
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "826d5166-c443-3a87-85d4-36f805b5e391",
+      "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
       "fcb907d4-a153-30c5-813b-304d2d5166a6",
       "5287167c-2c1e-319d-925d-1b3cb8af0aee",
       "01f94420-c1b9-31e3-97a1-29f88e208373",
@@ -1067,8 +1077,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1085,13 +1095,14 @@
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "ee68afd5-8333-3907-b137-20d0db4ebb37",
+      "753e1536-189f-49df-b7ff-fb910815e88c",
       "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "25039981-2442-4757-9b78-bd00b7403cf1",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "d2cfed23-3770-3739-a82a-1afca8ee7599",
-      "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
@@ -1147,111 +1158,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T14:37:35+00:00",
-    "MSFT": "2026-12-21T14:37:38+00:00",
-    "NVDA": "2026-12-21T14:37:42+00:00",
-    "AMZN": "2026-12-21T14:37:45+00:00",
-    "GOOGL": "2026-12-21T14:37:50+00:00",
-    "META": "2026-12-21T14:37:52+00:00",
-    "JPM": "2026-12-21T14:37:54+00:00",
-    "XOM": "2026-12-21T14:37:55+00:00",
-    "KO": "2026-12-21T14:37:56+00:00",
-    "SPY": "2026-12-21T14:37:57+00:00",
-    "SH": "2026-12-21T14:37:56+00:00",
-    "PSQ": "2026-12-21T14:37:11+00:00",
-    "ANT": "2026-12-21T14:38:02+00:00"
+    "AAPL": "2026-12-21T14:42:35+00:00",
+    "MSFT": "2026-12-21T14:42:35+00:00",
+    "NVDA": "2026-12-21T14:42:39+00:00",
+    "AMZN": "2026-12-21T14:42:44+00:00",
+    "GOOGL": "2026-12-21T14:42:45+00:00",
+    "META": "2026-12-21T14:42:48+00:00",
+    "JPM": "2026-12-21T14:42:51+00:00",
+    "XOM": "2026-12-21T14:42:48+00:00",
+    "KO": "2026-12-21T14:42:53+00:00",
+    "SPY": "2026-12-21T14:42:55+00:00",
+    "SH": "2026-12-21T14:42:42+00:00",
+    "PSQ": "2026-12-21T14:42:24+00:00",
+    "ANT": "2026-12-21T14:42:58+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf eine individuelle finanzielle Entscheidung und hat keinen direkten Einfluss auf die Aktie NVDA.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "He Moves $300,000 of His 401(k) Out of Stocks and Into Copper to Escape the AI Hype. Copper Sinks Nearly 20% Anyway, Because the Metal Was Riding the Same Bet",
-          "link": "https://247wallst.com/personal-finance/2026/12/20/he-moves-300000-of-his-401k-out-of-ai-stocks-and-into-copper-to-escape-the-hype-copper-sinks-nearly-20-anyway-because-the-metal-was-riding-the-same-bet/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Asienische Börsen starten die Woche mit einem Anstieg, was kein direktes Kursrelevantes Ereignis für Apple darstellt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Asian stocks start week on front foot to extend rebound",
-          "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-start-week-front-023847975.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Nvidia Stock Is Down 48%. Is It a No-Brainer Buy at $125 or a Value Trap?",
-          "link": "https://www.fool.com/investing/2026/12/20/nvidia-stock-is-down-48-is-it-a-no-brainer-buy-at-usd125-or-a-value-trap/?.tsrc=rss"
-        },
-        {
-          "title": "SPCX, NVDA, TSLA, MU, ORCL: Why Retail Traders Couldn't Take Their Eyes Off These Stocks Last Week",
-          "link": "https://stocktwits.com/news-articles/markets/equity/spcx-nvda-tsla-mu-orcl-why-retail-traders-couldnt-take-their-eyes-off-these-stocks-last-week/cNdfsuBRadF?.tsrc=rss"
-        },
-        {
-          "title": "Citadel Turns ‘Bull-ai-sh’ On AI For First Time Since Summer – Sees AI Agents Driving 2027",
-          "link": "https://stocktwits.com/news-articles/markets/equity/citadel-turns-bull-ai-sh-on-ai-for-first-time-since-summer-sees-ai-agents-driving-2027/cNdfsuPRadn?.tsrc=rss"
-        },
-        {
-          "title": "Asian stocks start week on front foot to extend rebound",
-          "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-start-week-front-023847975.html?.tsrc=rss"
-        },
-        {
-          "title": "5 Blue-Chip Dividend Stocks I Think Are Worth Holding for 2027 and Beyond",
-          "link": "https://www.fool.com/investing/2026/12/20/5-blue-chip-dividend-stocks-i-think-are-worth-holding-for-2027-and-beyond/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen. Geheimdienstbericht über potenzielle Sicherheitsrisiken und Technologie-Update von JPMorgan könnte die zukünftige Geschäftsstrategie stark verändern.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Jamie Dimon Sounds Quantum Encryption Alarm, Sets July 2027 Target for JPMorgan’s Security Revamp: Report",
-          "link": "https://finance.yahoo.com/technology/ai/articles/jamie-dimon-sounds-quantum-encryption-013004512.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Nachrichten beziehen sich auf Allgemeinwirtschaft und technologische Entwicklungen, die keinen direkten Einfluss auf ANT haben. Die Kursbewegungen sind vorbehaltlich weiterer Informationen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Why Piper Sandler Just Joined the Ranks of Anthropic Stock Bulls",
-          "link": "https://www.barchart.com/story/news/9372794/why-piper-sandler-just-joined-the-ranks-of-anthropic-stock-bulls?.tsrc=rss"
-        },
-        {
-          "title": "OpenAI pauses experimental AI model after agents started pursuing their own goals",
-          "link": "https://finance.yahoo.com/markets/article/openai-pauses-expermitanal-ai-model-after-agents-started-pursuing-their-own-goals-025137558.html?.tsrc=rss"
-        },
-        {
-          "title": "Asian stocks start week on front foot to extend rebound",
-          "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-start-week-front-023847975.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "MSFT",
@@ -4138,6 +4060,79 @@
           "link": "https://www.tikr.com/blog/openais-momentum-is-distinctly-negative-after-losing-no-1-to-anthropic-per-scott-galloway-thats-bad-news-for-microsoft?ref=yahoofinance&tlnk=yf-261221-wxrpfxvv&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T14:42:35+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Oracle und weisen keine direkten Einflüsse auf Microsoft aus. Die aktuelle positive Lage für Microsoft bleibt unverändert, da die genannten Risiken noch nicht aufgelöst sind, aber auch keine negativen Entwicklungen eingetreten sind.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Oracle stock rises on AI trade optimism, US government data initiative",
+          "link": "https://finance.yahoo.com/markets/article/oracle-stock-extends-gains-as-ai-trade-rebounds-143718155.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:42:39+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf zukünftige Entwicklungslinien und spezifische Ereignisse und weisen keinen direkten Einfluss auf die laufende Strategie oder den aktuell positiven Marktzustand von NVIDIA (NVDA) hin. Die geographischen und makroökonomischen Indikatoren weisen auf eine weiterh",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Air Taxis Were Supposed to Carry Paying Passengers in 2026. They Didn't. Here's the Realistic Timeline Now.",
+          "link": "https://www.fool.com/investing/2026/12/21/air-taxis-were-supposed-to-carry-paying-passengers-in-2026-they-didnt-heres-the-realistic-timeline-now/?.tsrc=rss"
+        },
+        {
+          "title": "Futures up as Nvidia and Alphabet fuel rally, OpenAI stops training of experimental model",
+          "link": "https://finance.yahoo.com/video/futures-up-as-nvidia-and-alphabet-fuel-rally-openai-stops-training-of-experimental-model-143949397.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:42:45+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich hauptsächlich auf andere Unternehmen (Nvidia, Alphabet, Oracle) und OpenAI. Es gibt keine direkten negativen oder positiven Nachrichten für Google. Die makroökonomischen Indikatoren weisen gemischte Tendenzen auf, aber keine, die Google besonders stark beeinflussen. Da",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Futures up as Nvidia and Alphabet fuel rally, OpenAI stops training of experimental model",
+          "link": "https://finance.yahoo.com/video/futures-up-as-nvidia-and-alphabet-fuel-rally-openai-stops-training-of-experimental-model-143949397.html?.tsrc=rss"
+        },
+        {
+          "title": "Oracle stock rises on AI trade optimism, US government data initiative",
+          "link": "https://finance.yahoo.com/markets/article/oracle-stock-extends-gains-as-ai-trade-rebounds-143718155.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:42:48+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen betreffen Oracle und zeigen positive Trends in der AI-Branchenoptimismus und US-Regierung. Diese Informationen haben keine direkte Einfluss auf META und die gegebenen Marktindikatoren weisen ebenfalls keine klaren Trends für eine Aktionserweiterung auf.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Oracle stock rises on AI trade optimism, US government data initiative",
+          "link": "https://finance.yahoo.com/markets/article/oracle-stock-extends-gains-as-ai-trade-rebounds-143718155.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:42:58+00:00",
+      "symbol": "ANT",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Why AI guardrails could spark a Congressional fight",
+          "link": "https://finance.yahoo.com/video/why-ai-guardrails-could-spark-a-congressional-fight-143703108.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4145,15 +4140,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 143.71,
+      "last": 142.9,
       "anchor": 109.45,
       "zone": [
-        129.32,
-        139.38
+        129.24,
+        139.22
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T14:38:02+00:00"
+      "time": "2026-12-21T14:42:58+00:00"
     }
   },
   "news_block": {

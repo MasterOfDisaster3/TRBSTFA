@@ -4,44 +4,44 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,338.00 |
-| Marktwert Portfolio | 4,496.15 | 4,198.51 |
-| Liquidität (Cash) | 5,496.47 | 5,132.60 |
-| **Depotwert gesamt** | **9,992.62** | **9,331.11** |
-| **Performance seit Start** | **-7.38 (-0.07 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.63 % | |
+| Startkapital | 10,000.00 | 9,335.00 |
+| Marktwert Portfolio | 4,495.95 | 4,196.96 |
+| Liquidität (Cash) | 5,496.47 | 5,130.95 |
+| **Depotwert gesamt** | **9,992.42** | **9,327.92** |
+| **Performance seit Start** | **-7.58 (-0.08 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.45 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.11; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Apple ist in einem Prozess, um Teil des iPhone 16-Abwicklungsvertrages zu werden, und die Schlagzeile weist auf positive Entwicklungen in der AI-Tech-Szene hin, die die Aktie potenziell positiv beeinflussen könnte.)
-- MSFT (aufwaerts): hold – Kurs 461.61; 3 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen. Geopolitische und technologische Entwicklungen, insbesondere in Bezug auf AI, könnten die Geschäftsprosspekte von Microsoft stark beeinflussen. Zusätzlich treten Risiken auf, die mit Unstabilität in der Wirtschaft und möglichen Marktreaktionen verknüpft sind.)
-- NVDA (volatil): hold – Kurs 142.73; 7 neue Meldung(en), Sprachmodell: unveraendert (Die neue Nachrichten beziehen sich hauptsächlich auf die Allgemeinlage und andere Aktien, ohne direktes Einflusspotenzial auf NVDA. Die strategische Position bleibt unverändert, da keine Kursrelevanten Ereignisse aufgezeigt werden.)
-- AMZN (aufwaerts): hold – Kurs 268.87; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf zukünftige Projekte und positive Prognosen, die im Moment noch keinen direkten Einfluss auf die Aktienentwicklung haben. Die Makro-Marktindikatoren weisen keine klare Tendenz auf, und es gibt gemischte Nachrichten bezüglich Amazon. Da keine klare Aktionsempfehlung )
-- GOOGL (abwaerts): hold – Kurs 294.96; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf positive Entwicklungen im Cloud-Business, was das Unternehmen positiv beeinflussen könnte. Allerdings sind die makroökonomischen Indikatoren gemischt und es gibt weiterhin Risiken wie Konkurrenz und Regulierungen. Da keine aktive Strategie laufft, bleibt die Strate)
-- META (seitwaerts): hold – Kurs 726.72; 1 neue Meldung(en), Sprachmodell: nachkaufen (starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.)
-- JPM (seitwaerts): hold – Kurs 305.02
-- XOM (seitwaerts): hold – Kurs 154.75
-- KO (aufwaerts): hold – Kurs 93.23
-- SPY (volatil): hold – Kurs 731.98; 1 neue Meldung(en), Sprachmodell: unveraendert (Markt ist neutral, VIX abgesunken, gemischte Makrotrends. Neuigkeit bezieht sich auf politischen Bereich und hat bisher keinen direkten Einfluss auf die Strategie.)
-- SH (volatil): hold – Kurs 33.81
-- PSQ (volatil): hold – Kurs 26.70
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Oracle und weisen keine direkten Einflüsse auf Microsoft aus. Die aktuelle positive Lage für Microsoft bleibt unverändert, da die genannten Risiken noch nicht aufgelöst sind, aber auch keine negativen Entwicklungen eingetreten sind.)
+- NVDA (volatil): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf zukünftige Entwicklungslinien und spezifische Ereignisse und weisen keinen direkten Einfluss auf die laufende Strategie oder den aktuell positiven Marktzustand von NVIDIA (NVDA) hin. Die geographischen und makroökonomischen Indikatoren weisen auf eine weiterh)
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich hauptsächlich auf andere Unternehmen (Nvidia, Alphabet, Oracle) und OpenAI. Es gibt keine direkten negativen oder positiven Nachrichten für Google. Die makroökonomischen Indikatoren weisen gemischte Tendenzen auf, aber keine, die Google besonders stark beeinflussen. Da)
+- META (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen Oracle und zeigen positive Trends in der AI-Branchenoptimismus und US-Regierung. Diese Informationen haben keine direkte Einfluss auf META und die gegebenen Marktindikatoren weisen ebenfalls keine klaren Trends für eine Aktionserweiterung auf.)
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (seitwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (volatil): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (volatil): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.11 | 680.22 | +0.65 |
-| JPM | 3 | 304.38 | 305.02 | 915.06 | +0.21 |
-| KO | 10 | 93.43 | 93.23 | 932.30 | -0.21 |
-| PSQ | 37 | 26.80 | 26.70 | 988.08 | -0.37 |
-| SH | 29 | 34.03 | 33.81 | 980.49 | -0.64 |
+| AAPL | 2 | 337.93 | 341.12 | 682.24 | +0.94 |
+| JPM | 3 | 304.38 | 304.01 | 912.02 | -0.12 |
+| KO | 10 | 93.43 | 92.92 | 929.20 | -0.54 |
+| PSQ | 37 | 26.80 | 26.78 | 990.83 | -0.09 |
+| SH | 29 | 34.03 | 33.85 | 981.65 | -0.52 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 340.70 | 2 | bei 313.44 USD oder tiefer |
+| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 341.12 | 2 | bei 313.83 USD oder tiefer |
 | AAPL | Take-Profit-Order (Limit-Verkauf) | 2 | bei 439.09 USD oder höher |
 | JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 306.64 | 3 | bei 282.11 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
