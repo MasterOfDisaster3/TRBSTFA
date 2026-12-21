@@ -842,5 +842,43 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T11:34:04+00:00",
+    "comment": "Die aktuellen Strategien haben alle in Test und Paper-Trading keine Gewinne erzielt, was auf ineffektive Handelslogik hindeutet. Es wird vorgeschlagen, neue Parametervarianten zu prüfen, um diese Situation zu verbessern.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(3, 10, 80)",
+        "why": "Eine kürzere Periode für RSI und ein höherer Verkaufs-Threshold sollten Kürzere Trendänderungen und -reaktionen ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 40, 80)",
+        "why": "Ein kürzere Periode für RSI und ein niedrigerer Verkaufs-Threshold sollten Kürzere Trendänderungen und -reaktionen ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(10, 20, 80)",
+        "why": "Eine längere Periode für RSI sollte langanhaltende Trends besser identifizieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 40, 100)",
+        "why": "Ein niedrigerer Verkaufs-Threshold sollte Kürzere Trends und -reaktionen einfangen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

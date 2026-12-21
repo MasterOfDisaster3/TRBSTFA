@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,336.00 |
-| Marktwert Portfolio | 4,499.53 | 4,200.76 |
-| Liquidität (Cash) | 5,496.47 | 5,131.50 |
-| **Depotwert gesamt** | **9,996.00** | **9,332.27** |
+| Startkapital | 10,000.00 | 9,335.00 |
+| Marktwert Portfolio | 4,499.53 | 4,200.31 |
+| Liquidität (Cash) | 5,496.47 | 5,130.95 |
+| **Depotwert gesamt** | **9,996.00** | **9,331.27** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf eine mögliche Verlangsamung des CapEx-Wachstums bei Hyperscalern, was keine klaren Kursrelevanten Auswirkungen für MSFT hat. Das Lagebild ist weiter neutral, und es gibt keine deutlichen signifikanten positive oder negativen Indikatoren.)
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: nachkaufen (Die Schlagzeile deutet auf mögliche Einschränkungen der freien Geschäftskapitalströme hin, was bei der aktuellen Makro-Lage mit fallenden Erdgaspreisen und geopolitischen Risiken besorgniserregend sein könnte. Allerdings bleibt das Lagebild für Nvidia im Allgemeinen positiv, sodass ein Käufersignal )
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet auf mögliche Anpassungen in den Investitionen von Hyperscalern hin, was für Amazon potentiell relevant sein könnte. Allerdings liegt noch kein klares Negativsignal vor, und die aktuelle strategische Richtung bleibt unverändert.)
+- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Zunehmende Sorgen um die Überbordung der Digitalregulierung und die mögliche Verlangsamung des Free-Cash-Flow-Wachstums könnten die strategische Richtung des Unternehmens beeinflussen. Dies erfordert eine Neubewertung der laufenden Strategie.)
+- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet auf mögliche Verringern von Investitionen in Kapazitätsaufstockung bei Hyperskalern hin, was in der aktuellen stabilen Lage und positiven Aktienbewegung nicht als kursrelevant einzuordnen ist. Zudem gibt es keine direkten Angriffe auf Meta oder seine Zulieferer.)
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38

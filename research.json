@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T11:28:23+00:00",
+    "time": "2026-12-21T11:33:28+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.13,
-      "Rohöl Brent (BZ=F)": 3.67,
-      "Weizen (ZW=F)": 5.39,
-      "Gold (GC=F)": -0.73,
-      "Erdgas (NG=F)": -10.15,
-      "Volatilitätsindex VIX (^VIX)": -27.83,
+      "Rohöl WTI (CL=F)": 4.32,
+      "Rohöl Brent (BZ=F)": 3.81,
+      "Weizen (ZW=F)": 5.48,
+      "Gold (GC=F)": -0.75,
+      "Erdgas (NG=F)": -10.1,
+      "Volatilitätsindex VIX (^VIX)": -27.92,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.69
+      "Euro in Dollar (EURUSD=X)": -0.67
     }
   },
   "NVDA": {
@@ -104,25 +104,27 @@
     ]
   },
   "GOOGL": {
-    "time": "2026-12-21T08:41:28+00:00",
+    "time": "2026-12-21T11:33:43+00:00",
     "bias": "neutral",
-    "reason": "Die Werte sind gemischten Art, wobei einige positive Indikatoren wie die Steigerung von Google-Aktien und die Wachstumsthemen wie Digitalisierung und Wirtschaftswachstum vorhanden sind. Allerdings fallen auch negative Indikatoren wie die fallenden Erdgaspreise und die Zinsen ins Gewicht. Die Schlagzeilen deuten weder eindeutig positiv noch negativ, was eine neutrale Bewertung rechtfertigt.",
+    "reason": "Der aktuelle Makro-Background weist sowohl positiv als auch negativ auswirkende Faktoren auf. Einige Rohstoffpreissteigerungen könnten negativ wirken, während niedrigere Erdgaspreise positive Auswirkungen haben könnten. Die zukünftige AI-Kapitalexpansionsbilanz könnte sowohl für Google als auch für seine Konkurrenten in die Zukunft laufen. Schlagzeilen deuten auf eine leichte Stärkung hin, aber auch auf zukünftige Herausforderungen.",
     "risks": [
-      "Fallende Erdgaspreise könnten den Energiesektor negativ beeinflussen, was auch bei Verbündeten von Google wie Amazon und Meta deutlich wird.",
-      "Zunehmende Sorgen um die Überbordung der Digitalregulierung könnten den Markt allgemein belasten und speziell für Google potenzielle Risiken darstellen."
+      "Varianz in Rohstoffpreisen und deren Wirkung auf Kostensätze",
+      "Kapitalexpansionsbilanz in AI und die damit verbundenen Herausforderungen",
+      "Regulativänderungen und deren Auswirkungen auf den E-Commerce- und Social-Media-Bereich"
     ],
     "related": [
       "GOOGL",
-      "GOOG",
       "AMZN",
-      "AAPL",
-      "FB"
+      "FB",
+      "NFLX",
+      "INTC",
+      "MSFT"
     ],
     "topics": [
-      "Wirtschaftswachstum",
-      "Digitalisierung",
-      "Handelskonflikte",
-      "Digitalregulierung"
+      "AWS",
+      "E-Commerce",
+      "Social Media",
+      "Streaming"
     ]
   },
   "XOM": {

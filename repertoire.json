@@ -58,38 +58,6 @@
   "_history": [
     {
       "time": "2026-12-20T15:28:39+00:00",
-      "symbol": "GOOGL",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "rsi_reversion(11, 30, 50)"
-    },
-    {
-      "time": "2026-12-20T15:28:39+00:00",
-      "symbol": "GOOGL",
-      "regime": "abwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "rsi_reversion(2, 10, 50)"
-    },
-    {
-      "time": "2026-12-20T15:28:39+00:00",
-      "symbol": "GOOGL",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "sma_cross(12, 200)"
-    },
-    {
-      "time": "2026-12-20T15:28:39+00:00",
-      "symbol": "GOOGL",
-      "regime": "volatil",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T15:28:39+00:00",
       "symbol": "META",
       "regime": "aufwaerts",
       "action": "keine",
@@ -4055,6 +4023,38 @@
       "action": "behalten",
       "note": "Weiterhin bester Kandidat",
       "strategy": "rsi_reversion(5, 30, 50)"
+    },
+    {
+      "time": "2026-12-21T11:34:05+00:00",
+      "symbol": "GOOGL",
+      "regime": "aufwaerts",
+      "action": "behalten",
+      "note": "Bestehende Strategie bleibt besser",
+      "strategy": "rsi_reversion(14, 30, 62)"
+    },
+    {
+      "time": "2026-12-21T11:34:05+00:00",
+      "symbol": "GOOGL",
+      "regime": "abwaerts",
+      "action": "behalten",
+      "note": "Bestehende Strategie bleibt besser",
+      "strategy": "rsi_reversion(2, 10, 88)"
+    },
+    {
+      "time": "2026-12-21T11:34:05+00:00",
+      "symbol": "GOOGL",
+      "regime": "seitwaerts",
+      "action": "behalten",
+      "note": "Kein besserer Kandidat gefunden",
+      "strategy": "sma_cross(12, 200)"
+    },
+    {
+      "time": "2026-12-21T11:34:05+00:00",
+      "symbol": "GOOGL",
+      "regime": "volatil",
+      "action": "behalten",
+      "note": "Kein besserer Kandidat gefunden",
+      "strategy": "rsi_reversion(3, 20, 65)"
     }
   ],
   "MSFT": {
@@ -4591,10 +4591,9 @@
         3.63
       ],
       "widerlegt_wenn": {
-        "verluste_in_folge": 2,
-        "verlust_pct": -15.0
-      },
-      "quelle": "Sprachmodell"
+        "verluste_in_folge": 3,
+        "verlust_pct": -5.0
+      }
     }
   },
   "META": {
