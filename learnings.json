@@ -206,5 +206,22 @@
       "{'Aktie': 'Unbekannt', 'Ursache': 'Keine geschlossenen Trades zur Verfügung.'}"
     ],
     "time": "2026-12-21T01:23:15+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Ohne abgeschlossene Trades ist es schwierig, detaillierte Strategie-Lektionen zu ziehen, aber das Ergebnis von 0€ Gewinn deutet darauf hin, dass der Bot möglicherweise nicht in der Lage ist, Gewinne zu erzielen."
+    ],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-21T02:53:20+00:00"
   }
 ]

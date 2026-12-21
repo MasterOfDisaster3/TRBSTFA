@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,355.00 |
-| Marktwert Portfolio | 4,499.53 | 4,209.31 |
-| Liquidität (Cash) | 5,496.47 | 5,141.95 |
-| **Depotwert gesamt** | **9,996.00** | **9,351.26** |
+| Startkapital | 10,000.00 | 9,359.00 |
+| Marktwert Portfolio | 4,499.53 | 4,211.11 |
+| Liquidität (Cash) | 5,496.47 | 5,144.15 |
+| **Depotwert gesamt** | **9,996.00** | **9,355.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9355 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9359 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
+- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Asienische Börsen starten die Woche mit einem Anstieg, was kein direktes Kursrelevantes Ereignis für Apple darstellt.)
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine individuelle finanzielle Entscheidung und hat keinen direkten Einfluss auf die Aktie NVDA.)
+- NVDA (volatil): hold – Kurs 141.22; 5 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23
+- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen. Geheimdienstbericht über potenzielle Sicherheitsrisiken und Technologie-Update von JPMorgan könnte die zukünftige Geschäftsstrategie stark verändern.)
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39

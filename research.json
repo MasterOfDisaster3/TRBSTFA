@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T01:23:17+00:00",
+    "time": "2026-12-21T02:53:22+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.66,
-      "Rohöl Brent (BZ=F)": 3.95,
-      "Weizen (ZW=F)": 5.39,
-      "Gold (GC=F)": 0.01,
-      "Erdgas (NG=F)": -10.69,
+      "Rohöl WTI (CL=F)": 4.79,
+      "Rohöl Brent (BZ=F)": 4.1,
+      "Weizen (ZW=F)": 6.0,
+      "Gold (GC=F)": -0.65,
+      "Erdgas (NG=F)": -10.87,
       "Volatilitätsindex VIX (^VIX)": -25.2,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.89
+      "Euro in Dollar (EURUSD=X)": -0.93
     }
   },
   "NVDA": {
@@ -33,6 +33,30 @@
       "Tech Market Sentiment",
       "Economic Growth",
       "Interest Rates"
+    ]
+  },
+  "JPM": {
+    "time": "2026-12-21T02:53:33+00:00",
+    "bias": "neutral",
+    "reason": "Die Kursentwicklung von JPM ist stabil, jedoch gibt es einige negativ ausgerichtete Schlagzeilen und ein wachsender WTI-Preis. Die geopolitische Situation und die Wiederaufnahme von Öl-Exporten könnten zu instabilen Kursbewegungen führen, während der Zinssatzanstieg und die Debanking-Reporte ein weiteres Risiko darstellen.",
+    "risks": [
+      "Negativwirksame Schlagzeilen wie der Alarm über Quantenkryptografie und das Debanking-Report",
+      "Starker Kursanstieg des WTI-Ölpreises",
+      "Erhöhung der US-Zinsen",
+      "Debanking-Report von Trumps Justizministerium"
+    ],
+    "related": [
+      "JPM.C",
+      "WFC",
+      "MS",
+      "CL=F",
+      "ES=F"
+    ],
+    "topics": [
+      "US-Elektionsprozess",
+      "Bundesreserverate",
+      "US-Dollar-Index",
+      "Kreditmarktprozession"
     ]
   }
 }

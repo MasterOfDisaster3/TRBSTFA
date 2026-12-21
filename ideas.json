@@ -176,5 +176,10 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T02:53:50+00:00",
+    "comment": "Die Strategien haben in den Tests gute Ergebnisse gezeigt, aber es fehlen geschlossene Trades. Um Fehlern auf der Spur zu bleiben, werden neue Strategie-Ideen vorgeschlagen, die Kursbewegungen besser einbeziehen und potenziell Transaktionen ermöglichen.",
+    "ideas": []
   }
 ]
