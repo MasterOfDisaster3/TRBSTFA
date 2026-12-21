@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,348.00 |
-| Marktwert Portfolio | 4,497.36 | 4,204.14 |
-| Liquidität (Cash) | 5,496.47 | 5,138.10 |
-| **Depotwert gesamt** | **9,993.83** | **9,342.24** |
-| **Performance seit Start** | **-6.17 (-0.06 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.25 % | |
+| Startkapital | 10,000.00 | 9,350.00 |
+| Marktwert Portfolio | 4,499.16 | 4,206.71 |
+| Liquidität (Cash) | 5,496.47 | 5,139.20 |
+| **Depotwert gesamt** | **9,995.63** | **9,345.91** |
+| **Performance seit Start** | **-4.37 (-0.04 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.14 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9348 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9350 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 339.17
-- MSFT (aufwaerts): hold – Kurs 461.14
-- NVDA (volatil): hold – Kurs 141.66; 1 neue Meldung(en), Sprachmodell: nachkaufen (Die Schlagzeile deutet auf mögliche Auswirkungen von AI-Entwicklungen auf NVDA hin, was zu Panikverkaufsgerüchten führen könnte, obwohl das Unternehmen selbst nicht unmittelbar getroffen ist. Der positive Makrolage und die aktuelle Stärke des Kurses deuten auf eine kurzfristige Reaktion hin, die sic)
-- AMZN (aufwaerts): hold – Kurs 268.24
-- GOOGL (abwaerts): hold – Kurs 290.27
-- META (seitwaerts): hold – Kurs 729.42
-- JPM (seitwaerts): hold – Kurs 305.23
-- XOM (seitwaerts): hold – Kurs 155.53
+- AAPL (aufwaerts): hold – Kurs 338.96
+- MSFT (aufwaerts): hold – Kurs 460.57; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeile bezieht sich auf die Personalebene und hat keine direkte Auswirkung auf den Aktienkurs von MSFT.)
+- NVDA (volatil): hold – Kurs 141.20; 4 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen den Vorstand und die Zukunftsperspektiven von NVDA, jedoch nicht direkt die laufende Aktienstrategie. Das positive Lagebild und die Makrolage bleiben unverändert.)
+- AMZN (aufwaerts): hold – Kurs 267.76
+- GOOGL (abwaerts): hold – Kurs 290.08
+- META (seitwaerts): hold – Kurs 727.47
+- JPM (seitwaerts): hold – Kurs 305.16
+- XOM (seitwaerts): hold – Kurs 155.44; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine hypothetische Einnahmequelle durch Dividendendividenden und bietet keine direkten Informationen über die finanzielle Situation oder den Kurs von XOM. Das Lagebild zeigt eine Mischung von positiven und negativen Trends, aber keine klaren Anzeichen für eine Änderu)
 - KO (aufwaerts): hold – Kurs 92.51
-- SPY (volatil): hold – Kurs 729.18
-- SH (volatil): hold – Kurs 33.92
-- PSQ (volatil): hold – Kurs 26.88
+- SPY (volatil): hold – Kurs 728.46
+- SH (volatil): hold – Kurs 33.97
+- PSQ (volatil): hold – Kurs 26.91
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 339.17 | 678.33 | +0.37 |
-| JPM | 3 | 304.38 | 305.23 | 915.69 | +0.28 |
+| AAPL | 2 | 337.93 | 338.96 | 677.93 | +0.31 |
+| JPM | 3 | 304.38 | 305.16 | 915.48 | +0.26 |
 | KO | 10 | 93.43 | 92.51 | 925.10 | -0.98 |
-| PSQ | 37 | 26.80 | 26.88 | 994.56 | +0.29 |
-| SH | 29 | 34.03 | 33.92 | 983.68 | -0.31 |
+| PSQ | 37 | 26.80 | 26.91 | 995.66 | +0.40 |
+| SH | 29 | 34.03 | 33.97 | 984.99 | -0.18 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

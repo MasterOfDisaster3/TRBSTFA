@@ -2093,5 +2093,59 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T17:15:12+00:00",
+    "comment": "Betrachtung der Testergebnisse und Nachbetrachtungen führt zu neuen Hypothesen, die spezifischer und dynamischer sind. Dabei werden insbesondere zukunftsweisende Branchen und Makroindikatoren integriert, um die Strategie zu verbessern.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 20, 70)",
+        "why": "Basis- und Anpassungsparameter mit hohem Potenzial in stabilen Marktphasen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 60, 100)",
+        "why": "Kombination von RSI-Reversion und Trendfolge für volatilere Marktphasen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 65)",
+        "why": "Verwendung der RSI-Reversion für Aktien mit starken Trends, um maximale Nutzen aus den Trends zu ziehen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 60, 72)",
+        "why": "Optimierung der Trendfolge für volatilere Marktphasen, um schnellere Reaktionen auf Trends zu ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(4, 25, 70)",
+        "why": "Kombination von RSI-Reversion und stabilen Marktphasen für maximale Profitabilität.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(20, 160)",
+        "why": "Berechnet Kurskreuzung basierend auf langfristigen Trends, um langfristige Trends zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -20.0
+        }
+      }
+    ]
   }
 ]

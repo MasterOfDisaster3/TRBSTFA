@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T17:04:49+00:00",
+    "time": "2026-12-21T17:14:47+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.07,
-      "Rohöl Brent (BZ=F)": 4.05,
-      "Weizen (ZW=F)": 5.91,
-      "Gold (GC=F)": -1.24,
-      "Erdgas (NG=F)": -11.07,
-      "Volatilitätsindex VIX (^VIX)": -28.2,
-      "US-Zinsen 10 Jahre (^TNX)": 3.13,
-      "Euro in Dollar (EURUSD=X)": -0.8
+      "Rohöl WTI (CL=F)": 4.7,
+      "Rohöl Brent (BZ=F)": 3.73,
+      "Weizen (ZW=F)": 5.77,
+      "Gold (GC=F)": -1.27,
+      "Erdgas (NG=F)": -11.17,
+      "Volatilitätsindex VIX (^VIX)": -28.04,
+      "US-Zinsen 10 Jahre (^TNX)": 3.17,
+      "Euro in Dollar (EURUSD=X)": -0.83
     }
   },
   "NVDA": {
@@ -148,27 +148,28 @@
     ]
   },
   "ANT": {
-    "time": "2026-12-21T17:00:10+00:00",
-    "bias": "neutral",
-    "reason": "Die aktuelle Situation ist mixed. Anthropic profitiert kurzfristig von steigenden Rohstoffpreisen und einem stärkeren US-Dollar, was negativ für den Aktien-Kurs wirkt. Allerdings dehnen sich positive Trends im AI-Bereich aus, was kurzfristig positive Impulse verspricht. Die zukünftigen Risiken sind jedoch hoch, da die Abhängigkeit von technologischen Lizenzen und die wachsende Konkurrenz zu Unsicherheiten führen können.",
+    "time": "2026-12-21T17:14:58+00:00",
+    "bias": "negativ",
+    "reason": "Die Aktie ANT hat einen erheblichen Fall von mehr als 10% erlebt, was auf negative Marktreaktionen hinweist. Zusätzlich gibt es Schlagzeilen, die darauf hinweisen, dass die Aktie an ihrem Marktdebüt schwierig umsteigen muss. Das Schlagzeileneinschläge deuten auch auf politische und technologische Herausforderungen hin, die die Aktie beeinträchtigen könnten.",
     "risks": [
-      "AI-Konkurrenz und Lizenzen",
-      "Marktunruhe durch geopolitische Unsicherheiten",
-      "Steigende Rohstoffkosten",
-      "Potential für fallende Kurse"
+      "Marktreaktionen nach dem Marktdebüt",
+      "Wettbewerbsbedingungen im AI-Sektor",
+      "Chipmangel, der sich auch im Automobilbereich manifestiert",
+      "Reformbedarf in der Digitalisierung",
+      "Volatilität in der Rohöl- und Rohgasmarktpreise",
+      "US-Zinsen steigen, was zu höhere Kapitalkosten führen kann"
     ],
     "related": [
-      "ANTG",
-      "AMD",
-      "NVDA",
-      "CL=F",
-      "OIH"
+      "AAPL",
+      "GOOGL",
+      "MSFT",
+      "AMZN",
+      "NVDA"
     ],
     "topics": [
-      "半導体行业",
-      "全球贸易关系",
-      "半导体短缺",
-      "能源价格波动"
+      "Semikonduktortechnologie",
+      "Chipmangel",
+      "Digitalisierung"
     ]
   },
   "META": {

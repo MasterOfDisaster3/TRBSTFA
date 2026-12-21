@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9348000800562355,
-  "last_equity": 9993.83319893837,
+  "fx_rate_to_eur": 0.9350000273078688,
+  "last_equity": 9995.62704506874,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -647,6 +647,10 @@
     {
       "time": "2026-12-21T17:09:35+00:00",
       "equity": 9993.83
+    },
+    {
+      "time": "2026-12-21T17:14:38+00:00",
+      "equity": 9995.63
     }
   ],
   "start_capital": 10000.0,
@@ -710,6 +714,7 @@
       "366a9411-7f5e-364e-b87b-7147863d17f9",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
+      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "bcba770f-147d-362a-82e8-fe08f90db90c",
@@ -779,6 +784,9 @@
     ],
     "NVDA": [
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
+      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
+      "1563e0a0-9d4b-3f3d-aec6-f544309a7552",
+      "fdf509de-fdf6-30c7-ad19-cdecd5dcd700",
       "6a11a919-0a3f-3352-88e9-851dfd424fb1",
       "2c9f849b-f70d-39b1-92a9-2c30b5603159",
       "716f4318-0f76-323a-8e26-b709b70f813c",
@@ -787,17 +795,18 @@
       "f17e7368-0891-38b1-86c7-1fd8620d1f59",
       "e609c1e6-79de-382e-91f4-8406686ada71",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
-      "bbd358b0-08d5-3027-aa98-5070d3f06c5a",
+      "ca9a8325-14a9-3cc5-b0f6-a63050412128",
       "f586bb2b-fa21-3679-b884-682b51832b50",
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
       "9d1e1f15-bbf9-3465-91b3-55c1041e1878",
       "f102c516-4af8-37ed-b712-5725f1693f4a",
-      "7732697a-e13f-3ce8-bd76-f312126dae33",
-      "3aaad1b8-78a7-4594-b759-002f2d683e50",
-      "60889807-7cf8-3988-8791-ba8ae9a4a5fc",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "a734422d-929a-3f9c-8f04-5a13966896ad",
       "445ece18-d158-3e23-bcb2-93f24e6faa6e",
+      "bbd358b0-08d5-3027-aa98-5070d3f06c5a",
+      "7732697a-e13f-3ce8-bd76-f312126dae33",
+      "3aaad1b8-78a7-4594-b759-002f2d683e50",
+      "60889807-7cf8-3988-8791-ba8ae9a4a5fc",
       "e8b65f3b-838a-3f3a-90a6-5372de8932ec",
       "d2d549b9-c5c0-3882-b049-91a6ec1abd1e",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
@@ -1197,6 +1206,7 @@
     "XOM": [
       "86cb77b6-c01d-3368-a819-5e71ee3bbb72",
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
+      "3851e4f3-8d39-3a84-be95-4729e1e9d242",
       "de002e52-dee3-3481-9524-cf00cec4bde2",
       "e0ddf50b-6892-348d-8451-163686e59fb6",
       "76ce955f-05a1-3644-aff3-f2f7cabc176d",
@@ -1301,8 +1311,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1317,15 +1327,16 @@
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
-      "53c48ab6-f4b7-3762-b02b-d30660737006",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "be9434fc-2865-3401-bd39-dab9907d9784",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "1df02c1d-2bba-3dd9-971f-88444a5b9f7e",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
+      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
       "683c2eed-2999-3b99-81e5-139a05248b50",
+      "53c48ab6-f4b7-3762-b02b-d30660737006",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "0041c13a-f446-4514-9870-44cc74a6fade",
       "adfe3ccf-aed0-3109-a0ee-40ae60fef5c8",
@@ -1411,86 +1422,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T17:09:20+00:00",
-    "MSFT": "2026-12-21T17:09:20+00:00",
-    "NVDA": "2026-12-21T17:09:21+00:00",
-    "AMZN": "2026-12-21T17:09:25+00:00",
-    "GOOGL": "2026-12-21T17:09:25+00:00",
-    "META": "2026-12-21T17:09:18+00:00",
-    "JPM": "2026-12-21T17:09:24+00:00",
-    "XOM": "2026-12-21T17:09:03+00:00",
-    "KO": "2026-12-21T17:09:28+00:00",
-    "SPY": "2026-12-21T17:09:29+00:00",
-    "SH": "2026-12-21T17:08:50+00:00",
-    "PSQ": "2026-12-21T17:09:22+00:00",
-    "ANT": "2026-12-21T17:09:32+00:00"
+    "AAPL": "2026-12-21T17:14:19+00:00",
+    "MSFT": "2026-12-21T17:14:21+00:00",
+    "NVDA": "2026-12-21T17:14:22+00:00",
+    "AMZN": "2026-12-21T17:14:25+00:00",
+    "GOOGL": "2026-12-21T17:14:26+00:00",
+    "META": "2026-12-21T17:14:23+00:00",
+    "JPM": "2026-12-21T17:14:24+00:00",
+    "XOM": "2026-12-21T17:14:25+00:00",
+    "KO": "2026-12-21T17:14:26+00:00",
+    "SPY": "2026-12-21T17:14:32+00:00",
+    "SH": "2026-12-21T17:14:19+00:00",
+    "PSQ": "2026-12-21T17:14:23+00:00",
+    "ANT": "2026-12-21T17:14:35+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf allgemeine Trends und Ereignisse im AI-Bereich und ETF-Distributionen. Diese sind bislang nicht direkt mit der Aktie NVDA in Verbindung gebracht und weisen keine klaren Kursrelevanz auf. Die Makro-Indikatoren deuten eher auf positive Tendenz hin, da der Erdgaspreis",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Worrying News For Nvidia Stock Investors",
-          "link": "https://finance.yahoo.com/technology/ai/articles/worrying-news-nvidia-stock-investors-114717765.html?.tsrc=rss"
-        },
-        {
-          "title": "AI Chips Today - AI-Driven Clinical Trials Revolutionize Data Management in Life Sciences",
-          "link": "https://finance.yahoo.com/technology/ai/articles/ai-chips-today-ai-driven-113717959.html?.tsrc=rss"
-        },
-        {
-          "title": "YieldMax® ETFs Announces Distributions on MSST, NVIT, and TEST",
-          "link": "https://finance.yahoo.com/markets/options/articles/yieldmax-etfs-announces-distributions-msst-115500921.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf einen technologischen Fortschritt, der im Medium- und Langfristigen positiv für Amazon wirken könnte. Der aktuelle Makro-Lage ist gemischt, aber keine dringenden Handlungsempfehlungen liegen vor.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "AI is exposing errors in human scientific papers",
-          "link": "https://finance.yahoo.com/video/ai-exposing-errors-human-scientific-120000491.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "AI is exposing errors in human scientific papers",
-          "link": "https://finance.yahoo.com/video/ai-exposing-errors-human-scientific-120000491.html?.tsrc=rss"
-        },
-        {
-          "title": "Google Loses Another Veteran AI Researcher as Safety Questions Intensify",
-          "link": "https://finance.yahoo.com/technology/ai/articles/google-loses-another-veteran-ai-114904514.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Der neue Schlagzeile bezieht sich auf Microsoft und AI und scheint keine direkte Kursrelevanz für JPM zu haben.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Microsoft’s CEO Asks Whether AI Is ‘Breaking More Things Than We’re Building’",
-          "link": "https://247wallst.com/investing/2026/12/21/microsofts-ceo-asks-whether-ai-is-breaking-more-things-than-were-building/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "ANT",
@@ -4530,6 +4477,70 @@
           "link": "https://stocktwits.com/news-articles/markets/equity/ant-stock-on-track-for-worst-day-since-ipo-sheds-over-200-b-on-nasdaq-100-debut/cNdQgCbRaEB?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T17:14:21+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Neue Schlagzeile bezieht sich auf die Personalebene und hat keine direkte Auswirkung auf den Aktienkurs von MSFT.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Decrypt’s Person of the Year 2026: Jensen Huang, the Man the AI Industry Can’t Afford to Lose",
+          "link": "https://decrypt.co/385280/decrypt-person-year-2026-nvidia-jensen-huang?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:14:22+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen betreffen den Vorstand und die Zukunftsperspektiven von NVDA, jedoch nicht direkt die laufende Aktienstrategie. Das positive Lagebild und die Makrolage bleiben unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Decrypt’s Person of the Year 2026: Jensen Huang, the Man the AI Industry Can’t Afford to Lose",
+          "link": "https://decrypt.co/385280/decrypt-person-year-2026-nvidia-jensen-huang?.tsrc=rss"
+        },
+        {
+          "title": "Jensen Huang Thinks Robots Will Be Nvidia's Next Big Market. Here's What $10,000 Invested in the Chipmaker Today Could Become.",
+          "link": "https://www.fool.com/investing/2026/12/21/jensen-huang-thinks-robots-will-be-nvidia-s-next-big-market-here-s-what-usd10-000-invested-in-the-chipmaker-today-could-become/?.tsrc=rss"
+        },
+        {
+          "title": "‘The Knives Are Going to Be Sharper,’ Says Dan Ives of NVIDIA’s Washington Fight. The Stock Is Up 11% in a Week. Here’s What It Means for a 65-Year-Old With $150,000 in NVDA",
+          "link": "https://247wallst.com/investing/2026/12/21/the-knives-are-going-to-be-sharper-says-dan-ives-of-nvidias-washington-fight-the-stock-is-up-11-in-a-week-heres-what-it-means-for-a-65-year-old-with-150000-in-nvda/?.tsrc=rss"
+        },
+        {
+          "title": "Why Ondas Stock Is Skyrocketing Today",
+          "link": "https://www.fool.com/investing/2026/12/21/why-ondas-stock-is-skyrocketing-today/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:14:25+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf eine hypothetische Einnahmequelle durch Dividendendividenden und bietet keine direkten Informationen über die finanzielle Situation oder den Kurs von XOM. Das Lagebild zeigt eine Mischung von positiven und negativen Trends, aber keine klaren Anzeichen für eine Änderu",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Oil Majors Replace a $9,385 Yearly Income? A $250K Dividend Test",
+          "link": "https://247wallst.com/personal-finance/2026/12/21/can-250000-in-big-oil-dividends-ride-out-the-next-oil-price-crash/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:14:35+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "Die Ernennung von Jensen Huang als Person des Jahres im Bereich Kryptowährungen könnte den AI-Bereich positiv beeinflussen und die Strategie betreffen, da Huang eine wichtige Figur in der AI-Technologie ist.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Decrypt’s Person of the Year 2026: Jensen Huang, the Man the AI Industry Can’t Afford to Lose",
+          "link": "https://decrypt.co/385280/decrypt-person-year-2026-nvidia-jensen-huang?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4537,15 +4548,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.48,
+      "last": 142.88,
       "anchor": 109.45,
       "zone": [
-        129.2,
-        139.13
+        129.24,
+        139.21
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T17:09:32+00:00"
+      "time": "2026-12-21T17:14:35+00:00"
     }
   },
   "news_block": {
