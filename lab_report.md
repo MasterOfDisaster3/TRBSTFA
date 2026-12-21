@@ -1,82 +1,45 @@
-# Laborbericht 2026-12-21 17:15 UTC
+# Laborbericht 2026-12-21 17:30 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ANT | alle | keine | – | – | – | – | – | Zu wenig Kursdaten |
+| NVDA | aufwaerts | behalten | trend_rsi(2, 15, 60, 72) | 13.0 | -3.2 | 0.75 / 0.10 | 4/4 im Plus (+21.2, +21.8, +7.5, +9.0) | Kein besserer Kandidat gefunden |
+| NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.2 | 0.13 / -0.63 | 2/2 im Plus (–, –, +11.1, +12.5) | Weiterhin bester Kandidat |
+| KO | aufwaerts | behalten | sma_cross(20, 160) | 15.7 | 12.6 | 0.85 / 0.69 | 1/3 im Plus (-8.3, –, +0.4, -8.0) | Kein besserer Kandidat gefunden |
+| KO | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| KO | seitwaerts | behalten | sma_cross(5, 50) | 5.2 | 8.8 | 1.23 / 1.11 | 3/4 im Plus (+5.6, -6.3, +2.2, +5.5) | Kein besserer Kandidat gefunden |
+| KO | volatil | behalten | trend_rsi(2, 25, 70, 100) | 8.4 | 7.1 | 1.33 / 0.77 | 1/1 im Plus (–, –, –, +5.0) | Bestehende Strategie bleibt besser |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Die Strategie sollte Sensibilität gegenüber Kursbewegungen in der Cloud-Industrie und AI-Technologien steigern.
-- Untersuchungen in Bezug auf AI-Entwicklungen und deren Auswirkungen auf Unternehmen sind notwendig.
-- Die Analyse von Nachrichten sollte tiefer gehen, um sicherzustellen, dass keine relevanten Informationen übersehen werden.
-- Die Strategie sollte flexibler sein, um schneller auf geänderte Marktbedingungen reagieren zu können.
+- Die Strategie sollte klarere Handlungsempfehlungen basierend auf den Nachrichtentexten und Makrodaten geben, um Panikverkaufsgerüchte zu entscheiden.
+- Strategie-Regeln sollten flexibel sein, um Reaktionen auf strukturelle Änderungen oder erhebliche Ereignisse zu erzwingen.
 
 **Fehlende Informationen:**
-- Termine wie Quartalszahlen und Makrodaten, die potenziell Kursbewegungen verursachen könnten.
-- Spezifische AI-Entwicklungen und ihre Auswirkungen auf bestimmte Unternehmen.
+- Termine wie Quartalszahlen oder Sektortrends, die möglicherweise die Marktrichtungen beeinflussen, fehlen.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- GOOGL: Potenzielle Veränderungen durch Cloud-Industrie-Entwicklungen und Konkurrenz aus OpenAI und Nvidia.
-- NVDA: Mögliche Auswirkungen von AI-Entwicklungen und Panikverkaufsgerüchten.
-- META: Neue Partnerschaft mit Amazon und mögliche Veränderungen im Geschäftsmodell.
-- ANT: Ernennung von Jensen Huang als Person des Jahres im Bereich Kryptowährungen.
-
-## IPO-Analyse ANT
-
-Seit Börsengang 2026-11-19 (22 Handelstage): Kurs 142.86 USD, Ausgabepreis 83.0 USD (+72.1 %).
-Schwankung (annualisiert) 100 %, durchschnittliche Tagesspanne (ATR) 11.75 USD.
-
-| Marke | USD |
-| --- | --- |
-| Allzeithoch | 155.99 |
-| 5-Tage-Schnitt | 139.21 |
-| 10-Tage-Schnitt | 129.24 |
-| Anker (VWAP seit IPO) | 110.33 |
-| Kaufzone | 129.24–139.21 |
-| Stop-Abstand (2 x ATR) | 23.51 |
-
-**Entscheidung jetzt:** abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
-
-**Termine:**
-- 2026-12-21: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung)
-- 2027-01-05: Ende der zweiten Lock-up-Tranche (rund 303 Mio. Aktien frei handelbar)
-
-**Lerntest kurzer Strategien auf Stundenkerzen** (sehr kurze Historie, nur Hinweis):
-
-| Strategie | Training % | Test % | Trades Test | max. Rückgang Test % | Kaufen und Halten Test % |
-| --- | --- | --- | --- | --- | --- |
-| sma_cross(5, 20) | +20.1 | +15.9 | 1 | 11.3 | +15.9 |
-| sma_cross(8, 35) | +18.9 | +15.9 | 1 | 11.3 | +15.9 |
-| rsi_reversion(2, 10, 60) | +1.5 | +0.0 | 0 | 0.0 | +15.9 |
-| rsi_reversion(5, 25, 70) | +4.9 | +0.0 | 0 | 0.0 | +15.9 |
-| breakout(20, 10) | +9.4 | +15.9 | 1 | 11.3 | +15.9 |
-| breakout(35, 14) | +11.9 | +15.9 | 1 | 11.3 | +15.9 |
-
-Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker oder zwei Verlusttrades in Folge.
-
+- NVDA: Schlagzeilen über AI-Entwicklungen sollten eine Reaktion der Strategie ausgelöst haben, da es sich um eine relevante Industrie ist.
+- ANT: Die Ernennung von Jensen Huang als Person des Jahres im Bereich Kryptowährungen sollte eine Reaktion auf die Strategie ausgelöst haben.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.7 %, Rohöl Brent (BZ=F) +3.7 %, Weizen (ZW=F) +5.8 %, Gold (GC=F) -1.3 %, Erdgas (NG=F) -11.2 %, Volatilitätsindex VIX (^VIX) -28.0 %, US-Zinsen 10 Jahre (^TNX) +3.2 %, Euro in Dollar (EURUSD=X) -0.8 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.5 %, Rohöl Brent (BZ=F) +3.6 %, Weizen (ZW=F) +5.5 %, Gold (GC=F) -1.3 %, Erdgas (NG=F) -11.3 %, Volatilitätsindex VIX (^VIX) -27.1 %, US-Zinsen 10 Jahre (^TNX) +3.2 %, Euro in Dollar (EURUSD=X) -0.8 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| ANT | negativ | Die Aktie ANT hat einen erheblichen Fall von mehr als 10% erlebt, was auf negative Marktreaktionen hinweist. Zusätzlich gibt es Schlagzeilen, die darauf hinweisen, dass die Aktie an ihrem Marktdebüt schwierig umsteigen muss. Das Schlagzeileneinschläge deuten auch auf politische und technologische Herausforderungen hin, die die Aktie beeinträchtigen könnten. | AAPL, GOOGL, MSFT, AMZN, NVDA, Semikonduktortechnologie, Chipmangel, Digitalisierung |
+| NVDA | neutral | Die aktuellen Daten weisen sowohl positive als auch negative Indikatoren für Nvidia (NVDA) auf. Der Aktienkurs hat sich in den letzten 5 Tagen stark erhöht, was positive Indikationen bietet. Allerdings gibt es auch negative Nachrichten, wie die Warnungen von tech-Investoren und die Fluktuationen in den Rohstoffpreisen, insbesondere Erdgas, die potenzielle Risiken darstellen. | AMD, MSFT, INTC, CL=F, ES=F, Semikonduktoren-Markt, AI-Entwicklung, HPC-Anwendungen, Energiepreise |
+| KO | neutral | Die aktuellen Makroindikatoren weisen weder klare positive noch negative Trends auf, was die aktuelle Lage von Coca-Cola (KO) neutral erscheinen lässt. Schlagzeilen zeigen, dass es aktuell keine überwiegend positiven oder negativen Nachrichten gibt, die die Aktie stark beeinflussen könnten. | AAPL, PEP, GD, CL=F, OIH, US-Elektronik-Produktion, Getränke-Branchenentwicklung, Verbraucherpsychologie, Energiepreise |
 
 ## Ideen des Sprachmodells
 
-Betrachtung der Testergebnisse und Nachbetrachtungen führt zu neuen Hypothesen, die spezifischer und dynamischer sind. Dabei werden insbesondere zukunftsweisende Branchen und Makroindikatoren integriert, um die Strategie zu verbessern.
+Bewertung der aktuellen Strategien und Vorschläge für Verbesserungen basierend auf den Nachbetrachtungen.
 
-- rsi_reversion(2, 20, 70): Basis- und Anpassungsparameter mit hohem Potenzial in stabilen Marktphasen.
-- trend_rsi(2, 10, 60, 100): Kombination von RSI-Reversion und Trendfolge für volatilere Marktphasen.
-- rsi_reversion(14, 30, 65): Verwendung der RSI-Reversion für Aktien mit starken Trends, um maximale Nutzen aus den Trends zu ziehen.
-- trend_rsi(2, 15, 60, 72): Optimierung der Trendfolge für volatilere Marktphasen, um schnellere Reaktionen auf Trends zu ermöglichen.
-- rsi_reversion(4, 25, 70): Kombination von RSI-Reversion und stabilen Marktphasen für maximale Profitabilität.
-- sma_cross(20, 160): Berechnet Kurskreuzung basierend auf langfristigen Trends, um langfristige Trends zu erkennen.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

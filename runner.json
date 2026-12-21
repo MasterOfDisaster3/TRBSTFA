@@ -46,7 +46,7 @@
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.934899990894636,
-  "last_equity": 9996.012281808853,
+  "last_equity": 9995.353369150162,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -659,6 +659,10 @@
     {
       "time": "2026-12-21T17:24:33+00:00",
       "equity": 9996.01
+    },
+    {
+      "time": "2026-12-21T17:29:37+00:00",
+      "equity": 9995.35
     }
   ],
   "start_capital": 10000.0,
@@ -722,6 +726,7 @@
       "366a9411-7f5e-364e-b87b-7147863d17f9",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
+      "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
@@ -801,16 +806,18 @@
       "489b5bd8-280b-357a-9126-586f9ec948af",
       "10b4547d-e857-32fb-af3e-eb0174f82d26",
       "f17e7368-0891-38b1-86c7-1fd8620d1f59",
-      "e609c1e6-79de-382e-91f4-8406686ada71",
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
+      "50c353b3-b416-324e-beea-47c38ad98f23",
       "ca9a8325-14a9-3cc5-b0f6-a63050412128",
       "f586bb2b-fa21-3679-b884-682b51832b50",
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
       "9d1e1f15-bbf9-3465-91b3-55c1041e1878",
-      "f102c516-4af8-37ed-b712-5725f1693f4a",
+      "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "a734422d-929a-3f9c-8f04-5a13966896ad",
       "445ece18-d158-3e23-bcb2-93f24e6faa6e",
+      "e609c1e6-79de-382e-91f4-8406686ada71",
+      "f102c516-4af8-37ed-b712-5725f1693f4a",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "bbd358b0-08d5-3027-aa98-5070d3f06c5a",
       "7732697a-e13f-3ce8-bd76-f312126dae33",
@@ -1127,9 +1134,9 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
+      "be73331e-82f3-3995-96b6-c8cc1cd0dbcd",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "dadeb448-f945-37cf-94d6-7fd59bb04395",
-      "54a940ee-86c5-325b-abaf-5943fb4736d6",
       "af6573c8-b529-3998-a7ac-efd54c09830c",
       "090aa511-a612-39f7-b880-c5e983026b2f",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
@@ -1145,6 +1152,7 @@
       "9b0503b9-7223-38cc-8577-06952b388253",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "54a940ee-86c5-325b-abaf-5943fb4736d6",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "9488a200-5648-3e85-9b21-0ce12daca5bf",
@@ -1248,10 +1256,10 @@
       "0702a52e-ceab-3641-a4b9-415ed068e3b5",
       "717f47b4-e46b-3b39-aac4-7642f54c65a8",
       "f391d87d-e429-3b43-ac77-57ffbbfb76db",
-      "dec2189f-6a4f-3eb3-8c2a-3f0accccd901",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
       "7031073b-b0ea-3b99-9e55-20e798349f20",
       "8df86ce9-712a-3ff7-98ca-0b1e9492423e",
+      "0b4f87ca-8fab-31fd-8df4-2592be8e4580",
       "2c729285-ca13-3652-b709-0b5ae4cf5e62",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "a52618f2-4d9b-35d9-98ec-a90274b546f0",
@@ -1261,6 +1269,7 @@
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "dec2189f-6a4f-3eb3-8c2a-3f0accccd901",
       "eebd7dfd-68f3-381a-b3f1-edbbd87b1dc6",
       "8851170a-7827-3d4d-8d38-bc8dee488468",
       "35f3de90-5296-346f-896c-a40d21734cf8",
@@ -1434,74 +1443,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T17:24:19+00:00",
-    "MSFT": "2026-12-21T17:24:15+00:00",
-    "NVDA": "2026-12-21T17:24:17+00:00",
-    "AMZN": "2026-12-21T17:24:22+00:00",
-    "GOOGL": "2026-12-21T17:24:25+00:00",
-    "META": "2026-12-21T17:24:24+00:00",
-    "JPM": "2026-12-21T17:24:26+00:00",
-    "XOM": "2026-12-21T17:24:26+00:00",
-    "KO": "2026-12-21T17:24:25+00:00",
-    "SPY": "2026-12-21T17:24:26+00:00",
-    "SH": "2026-12-21T17:24:10+00:00",
-    "PSQ": "2026-12-21T17:24:27+00:00",
-    "ANT": "2026-12-21T17:24:32+00:00"
+    "AAPL": "2026-12-21T17:29:19+00:00",
+    "MSFT": "2026-12-21T17:29:21+00:00",
+    "NVDA": "2026-12-21T17:29:22+00:00",
+    "AMZN": "2026-12-21T17:29:18+00:00",
+    "GOOGL": "2026-12-21T17:29:26+00:00",
+    "META": "2026-12-21T17:29:25+00:00",
+    "JPM": "2026-12-21T17:29:14+00:00",
+    "XOM": "2026-12-21T17:29:29+00:00",
+    "KO": "2026-12-21T17:29:24+00:00",
+    "SPY": "2026-12-21T17:29:31+00:00",
+    "SH": "2026-12-21T17:29:33+00:00",
+    "PSQ": "2026-12-21T17:29:17+00:00",
+    "ANT": "2026-12-21T17:29:35+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf einen allgemeinen Markttest der Inflation hin und weisen keine spezifischen Kursbewegungen oder Risiken für ANT auf. Die Aktie ist Teil des Nasdaq-100 und wird von positiven Aspekten begleitet, obwohl auch negative Trends existieren. Der gegenwärtige Zustand bleibt stabil",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Wall Street’s Santa Claus Rally Faces Inflation Test, Bitcoin Trails Stocks, ANT Shares  Join Nasdaq-100 – 3 Charts To Watch This Week",
-          "link": "https://stocktwits.com/news-articles/markets/equity/pce-inflation-bitcoin-slump-ant-stock-nasdaq-100-debut-3-charts-to-watch-this-week/cNdQIfYRa3t?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Der Death Cross an der Nasdaq hat die Aktien geprägt, aber es gibt keine direkten Auswirkungen auf die S&P 500 oder die SPY. Das Lagebild bleibt neutral, mit gemischten makroökonomischen Indikatoren und einer gemischten Marktstimmung.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "The Nasdaq Got a Death Cross and Stocks Took Off. Is the S&P 500 Next?",
-          "link": "https://247wallst.com/investing/2026/12/21/the-nasdaq-got-a-death-cross-and-stocks-took-off-is-the-sp-500-next/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf passiven Einnahme durch Dividenden und haben keine direkte Einfluss auf die Aktie NVDA. Die negativen Marktbedingungen wie der Kursrückgang von Erdgas und die warnenden Nachrichten von Analysten sind im Lagebild bereits berücksichtigt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "How to Build $1,000 in Monthly Passive Income With Just 3 Dividend Stocks",
-          "link": "https://www.fool.com/investing/2026/12/21/how-to-build-1000-in-monthly-passive-income-with-just-3-dividend-stocks/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "XE Stock Rockets As X-Energy Partners With Vistra, Amazon On 960MW Nuclear Project",
-          "link": "https://stocktwits.com/news-articles/markets/equity/xe-stock-rockets-after-x-energy-teams-up-with-vistra-amazon-for-960-mw-smr-nuclear-project-in-pennsylvania/cNdQIKLRa3M?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "MSFT",
@@ -4545,6 +4502,62 @@
           "link": "https://www.fool.com/investing/2026/12/21/if-you-bought-usd1-000-of-spacex-at-its-usd150-opening-trade-here-s-what-you-d-have-now-and-what-i-d-do-next/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T17:29:21+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile betrifft den Eigentum von amerikanischen Unternehmen und wirkt neutral. Es gibt aktuell keine Kursrelevanten Informationen, die die Strategie beeinflussen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Who Really Owns 5 of America’s Biggest Companies?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/really-owns-5-america-biggest-171606701.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:29:22+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung (Übernahme, Aufspaltung, neue Geschäftsstrategie)",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "6 Big Funds Bought Semtech Last Quarter. It’s Down 33% Since. Time to Buy?",
+          "link": "https://www.tikr.com/blog/6-big-funds-bought-semtech-last-quarter-its-down-33-since-time-to-buy?ref=yahoofinance&tlnk=yf-261221-m3j62fxg&.tsrc=rss"
+        },
+        {
+          "title": "Who Really Owns 5 of America’s Biggest Companies?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/really-owns-5-america-biggest-171606701.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:29:25+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht betrifft ein internes Prozessmanagement und zeigt keine direkte Kursrelevanz für Meta Aktien. Die laufende Strategie bleibt unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Meta (META) Approved a Stock With No Votes. Who Signed Off?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/meta-meta-approved-stock-no-171603061.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:29:24+00:00",
+      "symbol": "KO",
+      "decision": "neu_pruefen",
+      "reason": "Coca-Cola hat seine Markenstrategie überarbeitet, was eine strukturelle Änderung darstellt. Die Strategie sollte neu überprüft werden, um zu sehen, ob sie das Unternehmen positiv oder negativ beeinflusst.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Coca-Cola Revamps Its Marketing Model: Can Engagement Improve?",
+          "link": "https://finance.yahoo.com/media-advertising/articles/coca-cola-revamps-marketing-model-161800920.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4552,15 +4565,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 143.78,
+      "last": 144.18,
       "anchor": 109.45,
       "zone": [
-        129.33,
-        139.39
+        129.37,
+        139.47
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T17:24:32+00:00"
+      "time": "2026-12-21T17:29:35+00:00"
     }
   },
   "news_block": {
