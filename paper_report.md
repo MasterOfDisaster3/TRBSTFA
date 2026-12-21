@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 4,499.53 | 4,203.46 |
-| Liquidität (Cash) | 5,496.47 | 5,134.80 |
-| **Depotwert gesamt** | **9,996.00** | **9,338.26** |
+| Startkapital | 10,000.00 | 9,338.00 |
+| Marktwert Portfolio | 4,499.53 | 4,201.66 |
+| Liquidität (Cash) | 5,496.47 | 5,132.60 |
+| **Depotwert gesamt** | **9,996.00** | **9,334.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine technologische Entwicklung im Bereich KI und Software, die Apple als führender Technologieanbieter möglicherweise profitieren kann. Da die aktuelle strategische Position und die makroökonomischen Indikatoren variabel sind, erfolgt keine Änderung der Strategie.)
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf andere Unternehmen (Netflix, Costco) und haben keinen direkten Einfluss auf NVIDIA. Die Lagebilddaten indizieren eine positive Entwicklung der Aktie im Rahmen eines stabilen makroökonomischen Kontexts.)
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AAPL (aufwaerts): hold – Kurs 337.76
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen verweisen auf positive Trends in der Technologiebranche und insbesondere bei NVIDIA. Der Volatilitätsindex VIX ist sehr niedrig, was den Kursstabilität von NVDA vorbehaltlos positiv auswirkt. Der Fallende Erdgas-Kurs könnte potenziell negative Auswirkungen haben, aber derzeit ist ke)
+- AMZN (aufwaerts): hold – Kurs 264.38; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf zukünftige Technologietrends und Strategien, ohne einen direkten Einfluss auf die aktuelle Geschäftslage zu haben. Die Makro-Marktindikatoren weisen gemischte Trends auf, was eine klarere Strategie zur Notwendigkeit veranlasst. Derzeit gibt es keine Kursrelevanten )
+- GOOGL (abwaerts): hold – Kurs 282.49; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf AI-Unternehmen Microsoft, Anthropic und Gemini Helium, ohne direkte Beziehung zu GOOGL. Die makroökonomischen Indikatoren zeigen gemischte Trends, aber es gibt keine klaren negative oder positive Einflüsse auf GOOGL. Die gegenwärtige strategische Position bleibt un)
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31

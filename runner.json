@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9342000228076177,
+  "fx_rate_to_eur": 0.9337999619961611,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -519,6 +519,10 @@
     {
       "time": "2026-12-21T13:48:15+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T13:53:23+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -537,7 +541,6 @@
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "22075657-d014-3aff-8b88-6529de4a63ca",
-      "7058c50a-7c5c-313b-8bfd-c482b6285463",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
@@ -545,6 +548,7 @@
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
+      "7058c50a-7c5c-313b-8bfd-c482b6285463",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "4130efef-eced-3e5a-800d-ae57f98b76eb",
       "2f0a06cd-fa71-3c36-a1da-7e742773e4c3",
@@ -567,6 +571,7 @@
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "a87976e1-24e3-3c60-8897-1c05b316ce53",
+      "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
       "8963d9a0-a5c7-303e-a99e-0db50c8b6175",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
@@ -575,10 +580,10 @@
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
       "bada5dd9-18fe-3f89-a45d-c09e67e36b27",
-      "8a531c00-a267-3001-85b0-38f6f771cc81",
       "9a6d3e62-581a-36e3-8a96-fa8c83c18ada",
       "f2e8257b-4f3b-3a91-b37f-848c916170ed",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
+      "8a531c00-a267-3001-85b0-38f6f771cc81",
       "fad37706-6829-3b18-8eb8-59efdaded48e",
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
       "be73af04-789e-3c96-a9c2-135a1ca33bd3",
@@ -609,19 +614,21 @@
       "95faf345-9ddb-3f92-9a67-2792a8852cb1",
       "3573807a-3893-3505-860d-4543a0154f72",
       "c07c2688-8836-380e-8d5e-6cd57b80f22e",
+      "17661088-ceea-3f49-87fc-661a3159ffdd",
       "c6bf6201-ae20-3937-8352-d69bab15883a",
       "dc9dc2e5-646c-3c7e-9c75-df4ce2c87359",
       "583c0e84-1814-36db-91b2-436cb368affb",
       "11f618d5-cb4b-35c3-acb2-f19350f23b81",
       "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "8c4d6cfe-1180-361c-b681-ea1144d0381e",
+      "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "755d36d8-ddce-3c23-9b74-437eba5abbdf",
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
-      "6decf190-a6fc-3e46-8eec-1202b42fc468",
-      "e43fdc8a-f808-30b4-bad2-236727fefd81",
       "3b149bf7-46e2-39a4-b4f6-2ca85be943f8",
       "ff8239ea-2123-3f73-986f-b53005f9a866",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
+      "6decf190-a6fc-3e46-8eec-1202b42fc468",
+      "e43fdc8a-f808-30b4-bad2-236727fefd81",
       "4541e0e9-8262-3fcb-9213-5c34be7d11d2",
       "7c0b822d-7c62-368a-af5c-7cb6445f2d98",
       "fb5bbf8f-0685-30ad-94ba-2236501db933",
@@ -714,6 +721,7 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "195dde37-7519-37e0-b17a-324b96711dc4",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
@@ -721,17 +729,18 @@
       "dd7b5373-9ace-3582-8f18-cdf4da028b3a",
       "d0c17c3d-68b5-35bc-bc9b-8b850265f971",
       "826d5166-c443-3a87-85d4-36f805b5e391",
-      "d9c7922d-79af-3740-8b5d-4e589801a425",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "406f5d9e-4f62-3857-8db2-a6ff8e28b955",
+      "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
-      "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "d9c7922d-79af-3740-8b5d-4e589801a425",
+      "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "c007b001-6459-3f03-809f-7c5a39257c7a",
       "e308811a-17fa-3d04-a287-3c92fcf8cd6a",
       "4ec310eb-430b-396a-afb0-6ff136bf0491",
@@ -772,12 +781,14 @@
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "85fc9ef1-b018-3882-a20b-04cfb54ca323",
       "455adaba-ea76-3688-a693-2d657b1075c2",
+      "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "13bf3e95-b05c-340c-a245-3337a599f24c",
       "e25a8021-7321-3cc7-8789-fa9089689d0c",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
+      "a5ba9123-59b1-35e9-89e5-7896ea80cd61",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
@@ -970,6 +981,7 @@
     "ANT": [
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "bd419c05-52d9-303c-acd6-3b419757d10f",
       "bd5e9cb2-57cf-3604-a652-afd72b96be32",
       "3573807a-3893-3505-860d-4543a0154f72",
       "745fd136-4198-307a-94b1-c446168bd5ae",
@@ -978,7 +990,6 @@
       "bba207f7-868a-323a-9fea-a24e77116f8e",
       "94b06b46-7ffb-3981-9ddd-1711495e547a",
       "826d5166-c443-3a87-85d4-36f805b5e391",
-      "ed419e06-500e-307d-968f-9292f3625f17",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "ee68afd5-8333-3907-b137-20d0db4ebb37",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
@@ -988,6 +999,7 @@
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
+      "ed419e06-500e-307d-968f-9292f3625f17",
       "16879dac-a53e-3666-9689-f2c641de60b9",
       "f2d505dc-0665-3a43-9d30-b0ddf85001ff",
       "b8e34616-309e-3196-b256-a04eb3b10ebd",
@@ -3718,6 +3730,83 @@
         {
           "title": "Buy 4 Tech Stocks Under $10 With Solid Growth Potential for 2027",
           "link": "https://finance.yahoo.com/markets/stocks/articles/buy-4-tech-stocks-under-123700837.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "AI’s Revenue Math “Would Require a 10% Reduction in Compensation Across the OECD.” Can Microsoft Get There?",
+          "link": "https://www.tikr.com/blog/microsoft-ai-revenue-math-10-percent-oecd-compensation?ref=yahoofinance&tlnk=yf-261221-w4wvgp56&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen verweisen auf positive Trends in der Technologiebranche und insbesondere bei NVIDIA. Der Volatilitätsindex VIX ist sehr niedrig, was den Kursstabilität von NVDA vorbehaltlos positiv auswirkt. Der Fallende Erdgas-Kurs könnte potenziell negative Auswirkungen haben, aber derzeit ist ke",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Buy 4 Tech Stocks Under $10 With Solid Growth Potential for 2027",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/buy-4-tech-stocks-under-123700837.html?.tsrc=rss"
+        },
+        {
+          "title": "Jim Cramer: Jassy Sees Inference Costs Falling “at Least Another 90%.” That Plays to Amazon’s Trainium",
+          "link": "https://www.tikr.com/blog/amazon-trainium-jassy-inference-costs-fall-90-percent-cramer?ref=yahoofinance&tlnk=yf-261221-v5mrcfx6&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf zukünftige Technologietrends und Strategien, ohne einen direkten Einfluss auf die aktuelle Geschäftslage zu haben. Die Makro-Marktindikatoren weisen gemischte Trends auf, was eine klarere Strategie zur Notwendigkeit veranlasst. Derzeit gibt es keine Kursrelevanten ",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Jim Cramer: Jassy Sees Inference Costs Falling “at Least Another 90%.” That Plays to Amazon’s Trainium",
+          "link": "https://www.tikr.com/blog/amazon-trainium-jassy-inference-costs-fall-90-percent-cramer?ref=yahoofinance&tlnk=yf-261221-v5mrcfx6&.tsrc=rss"
+        },
+        {
+          "title": "AI’s Revenue Math “Would Require a 10% Reduction in Compensation Across the OECD.” Can Microsoft Get There?",
+          "link": "https://www.tikr.com/blog/microsoft-ai-revenue-math-10-percent-oecd-compensation?ref=yahoofinance&tlnk=yf-261221-w4wvgp56&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf AI-Unternehmen Microsoft, Anthropic und Gemini Helium, ohne direkte Beziehung zu GOOGL. Die makroökonomischen Indikatoren zeigen gemischte Trends, aber es gibt keine klaren negative oder positive Einflüsse auf GOOGL. Die gegenwärtige strategische Position bleibt un",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "AI’s Revenue Math “Would Require a 10% Reduction in Compensation Across the OECD.” Can Microsoft Get There?",
+          "link": "https://www.tikr.com/blog/microsoft-ai-revenue-math-10-percent-oecd-compensation?ref=yahoofinance&tlnk=yf-261221-w4wvgp56&.tsrc=rss"
+        },
+        {
+          "title": "Gemini Helium Is “Far Cheaper per Token” Than Anthropic’s Opus 5.5, per SemiAnalysis. That’s a Problem for Anthropic’s Premium",
+          "link": "https://www.tikr.com/blog/gemini-helium-is-far-cheaper-per-token-than-anthropics-opus-5-5-per-semianalysis-thats-a-problem-for-anthropics-premium?ref=yahoofinance&tlnk=yf-261221-5mxg892q&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen. Rohölpreissteigerungen und Analystenwarnungen haben negative Auswirkungen, aber der Kurs ist momentan aus Panik gefallen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic shares fall on Nasdaq-100 debut as $19 billion buying boost fades",
+          "link": "https://www.proactiveinvestors.com/companies/news/1103902/anthropic-shares-fall-on-nasdaq-100-debut-as-19-billion-buying-boost-fades-1103902.html?.tsrc=rss"
         }
       ]
     }
