@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9350000273078688,
+  "fx_rate_to_eur": 0.9346999822722951,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -359,6 +359,10 @@
     {
       "time": "2026-12-21T10:06:28+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T10:11:28+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -382,6 +386,7 @@
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
       "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6",
+      "92f99598-f30f-3258-8609-3816b4ffe7da",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
@@ -421,14 +426,15 @@
     ],
     "NVDA": [
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
+      "340a37d0-0f45-3951-9745-66732c6b7625",
       "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff",
       "ceac3f00-e018-3ccc-a1ec-282c76aba8ce",
       "91084d5f-1cb0-391d-8769-4fbcfbb5f15c",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "c60bf58b-e8f3-3429-a7d3-094412cc5e2d",
       "6e3392bb-557f-3803-bc77-0457646ab5a6",
-      "25fb6b80-0ed5-36a3-8c99-d9b1795279f2",
       "2b521288-bf97-46eb-9cb5-bf4529813d2c",
+      "92f99598-f30f-3258-8609-3816b4ffe7da",
       "48340a73-f182-3a9c-ab27-1612018162fc",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
@@ -437,6 +443,7 @@
       "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
+      "25fb6b80-0ed5-36a3-8c99-d9b1795279f2",
       "3f32acd6-d240-338e-9864-3b54d5a957f1",
       "62064beb-6591-3fbd-a189-d8f75a44ba7d",
       "bb7fb1bc-a5e8-38f4-9a11-b3727c592763",
@@ -693,13 +700,14 @@
       "553e668a-d126-36d6-a846-8a1936fa558d",
       "957b99c5-48a7-3b21-b2b8-708566306026",
       "3e3d016d-5877-305f-b52b-ec4fc5280824",
-      "7214da93-467f-3991-9ec0-7f862f475838",
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
+      "340a37d0-0f45-3951-9745-66732c6b7625",
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "487a09f4-1b54-387c-811a-537d69ecab1a",
+      "7214da93-467f-3991-9ec0-7f862f475838",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "694766cf-62be-3e17-aff9-d1ed1f2f673e",
@@ -1817,6 +1825,49 @@
         {
           "title": "X-energy, Amazon, Vistra Announce 1 GW Advanced SMR Project in Pennsylvania",
           "link": "https://finance.yahoo.com/energy/articles/x-energy-amazon-vistra-announce-100000362.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Taiwan Semiconductor und ihre zukünftigen Prognosen für 2027. Sie betrifft nicht Apple (AAPL) direkt und ist daher unwahrscheinlich, dass sie die laufende strategische Position beeinflusst. Die gegebenen Makroindikatoren deuten auch nicht auf eine Änderung der Strate",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Prediction: This Will Be Taiwan Semiconductor's Stock Price at the End of 2027",
+          "link": "https://www.fool.com/investing/2026/12/21/predict-taiwan-semiconductor-tsmc-stock-price-at-end-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf zukünftige Szenarien und Warnings, die bereits in den Markt gefallen sein könnten. Es gibt keine klaren Kursrelevanten Nachrichten, die die laufende Strategie beeinflussen. Die geopolitischen Risiken und technologischen Herausforderungen bleiben als Risikofaktoren ",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "A Former Top Wall Street Semiconductor Analyst Just Issued a Major Warning on Nvidia and Other AI Infrastructure Stocks. Is Now the Time to Sell?",
+          "link": "https://www.fool.com/investing/2026/12/21/a-former-top-wall-street-semiconductor-analyst-just-issued-a-major-warning-on-nvidia-and-other-ai-infrastructure-stocks-is-now-the-time-to-sell/?.tsrc=rss"
+        },
+        {
+          "title": "Prediction: This Will Be Taiwan Semiconductor's Stock Price at the End of 2027",
+          "link": "https://www.fool.com/investing/2026/12/21/predict-taiwan-semiconductor-tsmc-stock-price-at-end-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderung in der Semiconductor-Industrie mit potenzieller Auswirkung auf AI-Infrastruktur-Unternehmen",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "A Former Top Wall Street Semiconductor Analyst Just Issued a Major Warning on Nvidia and Other AI Infrastructure Stocks. Is Now the Time to Sell?",
+          "link": "https://www.fool.com/investing/2026/12/21/a-former-top-wall-street-semiconductor-analyst-just-issued-a-major-warning-on-nvidia-and-other-ai-infrastructure-stocks-is-now-the-time-to-sell/?.tsrc=rss"
         }
       ]
     }

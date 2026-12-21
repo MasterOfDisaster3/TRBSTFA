@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T10:06:34+00:00",
+    "time": "2026-12-21T10:11:38+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 3.74,
-      "Rohöl Brent (BZ=F)": 3.1,
+      "Rohöl WTI (CL=F)": 3.95,
+      "Rohöl Brent (BZ=F)": 3.23,
       "Weizen (ZW=F)": 5.58,
-      "Gold (GC=F)": -0.57,
-      "Erdgas (NG=F)": -10.59,
-      "Volatilitätsindex VIX (^VIX)": -27.63,
+      "Gold (GC=F)": -0.62,
+      "Erdgas (NG=F)": -10.71,
+      "Volatilitätsindex VIX (^VIX)": -27.75,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.83
+      "Euro in Dollar (EURUSD=X)": -0.79
     }
   },
   "NVDA": {
@@ -147,6 +147,29 @@
       "Kohlenwasserstoffpreise",
       "Klimapolitik",
       "OPEC+"
+    ]
+  },
+  "ANT": {
+    "time": "2026-12-21T10:11:50+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuelle Entwicklung zeigt eine verfolgbar positive Dynamik bei Anthropic (ANT) an den ersten fünf Tagen. Allerdings zeichnet sich eine breite Unsicherheit auf dem Rohstoffmarkt ab, insbesondere bei Erdgas und Rohöl, was ein potenzielles Risiko darstellt. Schlagzeilen weisen sowohl positive als auch negative Tendenzen auf, wobei die Metaverse-Thematik in den Vergleich gestellt wird.",
+    "risks": [
+      "Risiko der fallenden Erdgaspreise, da sie sich negativ auf die Firma auswirken könnten.",
+      "Geopolitische Unsicherheiten und potenzielle Schwellenwerte im Rohstoffmarkt",
+      "Kritik an der AI-Firma Anthropic und mögliche Regulierungsmaßnahmen"
+    ],
+    "related": [
+      "ANTG",
+      "META",
+      "GOOGL",
+      "FB",
+      "CL=F"
+    ],
+    "topics": [
+      "Metaverse-Entwicklung",
+      "Social Media Marktbekleidung",
+      "Metaverse-Großkunden",
+      "Rohstoffpreisentwicklung"
     ]
   }
 }

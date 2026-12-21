@@ -677,5 +677,43 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T10:12:11+00:00",
+    "comment": "Wir sehen, dass einige Strategien erfolgreich waren, insbesondere bei RSI-Reverse und Trend-RSI. Allerdings haben wir keine großen Kursbewegungen und keine Handelsbeweise, um abzuschätzen, ob der Bot effektiv war. Basierend auf diesen Informationen schießen wir neue Varianten vor.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(5, 25, 75)",
+        "why": "Aufbauend auf den erfolgreichsten RSI-Reverse-Strategien mit leicht veränderten Kriterien.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 60, 200)",
+        "why": "Trend-RSI-Strategie mit kürzeren Zeitrahmen und geringeren Kauf- und Verkaufs-Kriterien.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(10, 35, 60)",
+        "why": "RSI-Reverse mit erhöhter RSI-Wertigkeit, um schwankende Kursbewegungen besser zu identifizieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 25, 75, 200)",
+        "why": "Trend-RSI mit mittleren Kriterien, um sowohl kurz- als auch langfristige Trends zu berücksichtigen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]
