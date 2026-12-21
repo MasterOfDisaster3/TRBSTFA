@@ -2377,5 +2377,67 @@
     "time": "2026-12-21T18:55:40+00:00",
     "comment": "Die aktuellen Strategien scheinen stabil und haben in den Test- und Paper-Trading-Szenarien gute Ergebnisse erzielt. Allerdings gibt es Raum für Verbesserungen, insbesondere durch eine schnellere Reaktion auf Kursbewegungen und ein besseres Verständnis des allgemeinen Marktumfelds, das durch makroökonomische Indikatoren und spezifische Ereignisse unterstützt werden kann. Hier sind einige neue Vorschläge für Strategien, die diese Aspekte berücksichtigen.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-21T19:35:30+00:00",
+    "comment": "Betrachtet werden sollten strategische Verbesserungen, die die Reaktion auf spezifische Ereignisse und Kursbewegungen verbessern. Es wird empfohlen, den Fokus auf langfristige Trends zu legen, um die Kursbewegungen besser zu verstehen. Zudem sollte die Analyse von Nachrichten und makroökonomischen Indikatoren stärker integriert werden, um Kursbewegungen zu präziseren Reaktionen zu verbinden.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 20, 90)",
+        "why": "Eine geringere Periode und ein höherer Verkaufs-Signalwert könnten Kursbewegungen besser abfangen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(5, 200)",
+        "why": "Ein Kürzerer Kürzel-Periodenwert und ein längeres Langsam-Periodenwert könnten die Reaktion auf kurzfristige Kursbewegungen verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 90, 120)",
+        "why": "Ein Kürzerer Kürzel-Periodenwert und ein längeres Trend-Tage-Wert könnten die Reaktion auf kurzfristige Kursbewegungen verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 8,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(4, 30, 75)",
+        "why": "Eine geringere Periode und ein mittlerer Verkaufs-Signalwert könnten Kursbewegungen besser abfangen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 7,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 65, 80)",
+        "why": "Ein Kürzerer Kürzel-Periodenwert und ein geringeres Verkaufs-Signalwert könnten Kursbewegungen besser abfangen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 9,
+          "verlust_pct": -12.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 200)",
+        "why": "Ein längeres Langsam-Periodenwert könnten Kursbewegungen besser abfangen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 7,
+          "verlust_pct": -14.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 20, 60)",
+        "why": "Ein Kürzerer Kürzel-Periodenwert und ein geringeres Verkaufs-Signalwert könnten Kursbewegungen besser abfangen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 8,
+          "verlust_pct": -13.0
+        }
+      }
+    ]
   }
 ]

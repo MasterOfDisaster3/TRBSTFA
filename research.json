@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T18:54:51+00:00",
+    "time": "2026-12-21T19:34:55+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.17,
-      "Rohöl Brent (BZ=F)": 4.25,
-      "Weizen (ZW=F)": 5.67,
-      "Gold (GC=F)": -1.28,
-      "Erdgas (NG=F)": -11.2,
-      "Volatilitätsindex VIX (^VIX)": -30.27,
-      "US-Zinsen 10 Jahre (^TNX)": 3.23,
-      "Euro in Dollar (EURUSD=X)": -0.76
+      "Rohöl WTI (CL=F)": 5.03,
+      "Rohöl Brent (BZ=F)": 4.18,
+      "Weizen (ZW=F)": 5.39,
+      "Gold (GC=F)": -1.48,
+      "Erdgas (NG=F)": -11.12,
+      "Volatilitätsindex VIX (^VIX)": -30.48,
+      "US-Zinsen 10 Jahre (^TNX)": 3.13,
+      "Euro in Dollar (EURUSD=X)": -0.78
     }
   },
   "NVDA": {
@@ -77,26 +77,26 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T18:55:19+00:00",
+    "time": "2026-12-21T19:35:07+00:00",
     "bias": "neutral",
-    "reason": "Die Makro-Marktindikatoren weisen weder deutlich positive noch negative Trends auf, was die Aktie von Amazon neutral aussehe. Neben positiven Trends in den Schlagzeilen sind auch kritische Anmerkungen zu AI-Innovationen und möglichen Risiken vorhanden.",
+    "reason": "Die Makroindikatoren deuten auf eine mehr oder weniger stabil gehaltene Wirtschaftslandschaft hin, ohne ausgeprägte Trends. Amazon profitiert möglicherweise von neuen Deals, obwohl geopolitische Unsicherheiten und fallende Kurse von Abhängigen eine gewisse Unsicherheit schaffen.",
     "risks": [
-      "Kritik an AI-Strategie und Potenzieller Machtverlust",
-      "Semikundenschmuck, der die Fähigkeiten von Amazon beeinträchtigen könnte",
-      "Wettbewerbsmotive in der E-Commerce-Industrie"
+      "Geopolitische Unsicherheiten und potenzielle Zöllen",
+      "Fallender Kurs von Abhängigen wie Adobe",
+      "Schwankungen aufgrund von Cloud-Wettbewerben"
     ],
     "related": [
-      "AMZN.DE",
-      "GOOGL",
+      "AMZN.Z",
+      "ADBE",
       "NFLX",
       "INTC",
       "CL=F"
     ],
     "topics": [
-      "Semiconductor shortages",
-      "E-commerce trends",
-      "Cloud computing market",
-      "Remote work impacts"
+      "China-US Handelskrieg",
+      "Digitalisierung",
+      "Nutzernumer",
+      "Cloud-Dienste"
     ]
   },
   "GOOGL": {
