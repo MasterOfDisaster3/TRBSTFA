@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 4,501.32 | 4,205.13 |
-| Liquidität (Cash) | 5,496.47 | 5,134.80 |
-| **Depotwert gesamt** | **9,997.79** | **9,339.93** |
-| **Performance seit Start** | **-2.21 (-0.02 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.37 % | |
+| Startkapital | 10,000.00 | 9,344.00 |
+| Marktwert Portfolio | 4,499.37 | 4,204.21 |
+| Liquidität (Cash) | 5,496.47 | 5,135.90 |
+| **Depotwert gesamt** | **9,995.84** | **9,340.11** |
+| **Performance seit Start** | **-4.16 (-0.04 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.39 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.47
-- MSFT (aufwaerts): hold – Kurs 464.58
-- NVDA (volatil): hold – Kurs 141.29; 3 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen betreffen Anthropic und den politischen Hintergrund, reisen aber nicht direkt in das Geschäftsbereich von NVIDIA ein. Das Makrolagebild bleibt ziemlich stabil, mit einigen kleinen Schwankungen in den Rohstoffpreisen und der Volatilität, was den langfristigen Trend von NVIDIA n)
-- AMZN (aufwaerts): hold – Kurs 267.64
-- GOOGL (abwaerts): hold – Kurs 291.73
-- META (seitwaerts): hold – Kurs 730.48
-- JPM (seitwaerts): hold – Kurs 305.67; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Innovations- und Growth-Chancen im Bereich AI und Wealth Management, Zusammenhang mit semikonductortechnologischen Firmen, was die strategische Richtung des Unternehmens beeinflussen könnte.)
-- XOM (seitwaerts): hold – Kurs 155.52
-- KO (aufwaerts): hold – Kurs 92.59
-- SPY (volatil): hold – Kurs 730.09
-- SH (volatil): hold – Kurs 33.88
-- PSQ (volatil): hold – Kurs 26.89
+- AAPL (aufwaerts): hold – Kurs 340.11
+- MSFT (aufwaerts): hold – Kurs 464.33
+- NVDA (volatil): hold – Kurs 141.56
+- AMZN (aufwaerts): hold – Kurs 267.68; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeile berichtet über eine wichtige Arbeitsrechtliche Entscheidung, die Potenzial hat, die Geschäftsstrategie und -modelle von Amazon zu beeinflussen. Dies könnte zur Notwendigkeit einer strategischen Neuprüfung führen.)
+- GOOGL (abwaerts): hold – Kurs 291.77
+- META (seitwaerts): hold – Kurs 730.27
+- JPM (seitwaerts): hold – Kurs 305.70
+- XOM (seitwaerts): hold – Kurs 155.71
+- KO (aufwaerts): hold – Kurs 92.56
+- SPY (volatil): hold – Kurs 730.23
+- SH (volatil): hold – Kurs 33.87
+- PSQ (volatil): hold – Kurs 26.87
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.47 | 680.94 | +0.75 |
-| JPM | 3 | 304.38 | 305.67 | 917.01 | +0.42 |
-| KO | 10 | 93.43 | 92.59 | 925.92 | -0.89 |
-| PSQ | 37 | 26.80 | 26.89 | 994.93 | +0.32 |
-| SH | 29 | 34.03 | 33.88 | 982.52 | -0.43 |
+| AAPL | 2 | 337.93 | 340.11 | 680.22 | +0.65 |
+| JPM | 3 | 304.38 | 305.70 | 917.10 | +0.43 |
+| KO | 10 | 93.43 | 92.56 | 925.60 | -0.93 |
+| PSQ | 37 | 26.80 | 26.87 | 994.22 | +0.25 |
+| SH | 29 | 34.03 | 33.87 | 982.23 | -0.46 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

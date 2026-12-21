@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T16:34:43+00:00",
+    "time": "2026-12-21T16:39:45+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.53,
-      "Rohöl Brent (BZ=F)": 3.6,
-      "Weizen (ZW=F)": 5.63,
-      "Gold (GC=F)": -1.19,
-      "Erdgas (NG=F)": -12.44,
-      "Volatilitätsindex VIX (^VIX)": -28.69,
+      "Rohöl WTI (CL=F)": 4.81,
+      "Rohöl Brent (BZ=F)": 3.81,
+      "Weizen (ZW=F)": 5.58,
+      "Gold (GC=F)": -1.24,
+      "Erdgas (NG=F)": -12.54,
+      "Volatilitätsindex VIX (^VIX)": -28.52,
       "US-Zinsen 10 Jahre (^TNX)": 3.13,
-      "Euro in Dollar (EURUSD=X)": -0.75
+      "Euro in Dollar (EURUSD=X)": -0.77
     }
   },
   "NVDA": {
@@ -81,27 +81,26 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T16:30:12+00:00",
+    "time": "2026-12-21T16:39:56+00:00",
     "bias": "neutral",
-    "reason": "Die positiven Schlagzeilen und die steigenden Kurse bei Amazon und seinen verwandten Aktien deuten auf gute Wachstumspotenziale hin, trotz der steigenden Ölpreise. Die geopolitischen Unsicherheiten und die höhere Volatilität könnten aber Risiken darstellen.",
+    "reason": "Die aktuellen makroökonomischen Indikatoren sind gemischt, mit einigen Anzeichen von Stabilität und einigen, die das Wachstum beeinträchtigen könnten. Die Schlagzeilen zeigen eine Mischung von positiven und negativen Aspekten, was die Aktie AMZN in den kommenden Wochen nicht eindeutig positiv oder negativ beeinflusst.",
     "risks": [
-      "Steigende Ölpreise könnten für Logistikkosten steigen und die Profitabilität reduzieren.",
-      "Die geopolitische Instabilität könnte zu weiteren Unsicherheiten führen.",
-      "Die wachsenden Anforderungen an Streamingdienste könnten die Konkurrenz verstärken."
+      "Mikroökonomische Veränderungen in den Streamingservices-Sektoren könnten negativ beeinflussen.",
+      "Wirtschaftswachstum und Inflationstrends könnten das Allgemeine Wirtschaftsklima beeinflussen.",
+      "Geopolitische Unsicherheiten könnten kurzfristig Rückschläge verursachen."
     ],
     "related": [
-      "AMZN",
-      "AMZN.P",
-      "GOOGL",
+      "AMZN.Z",
       "NFLX",
+      "GOOGL",
       "CL=F",
       "OIL"
     ],
     "topics": [
-      "Cloud Services",
-      "E-commerce",
-      "Streaming Services",
-      "Oil Prices"
+      "Konzensummarkt",
+      "Streaming-Dienste",
+      "Wolke",
+      "Energiepreise"
     ]
   },
   "GOOGL": {

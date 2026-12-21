@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9342000228076177,
-  "last_equity": 9997.788717660904,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 9995.838983926773,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -619,6 +619,10 @@
     {
       "time": "2026-12-21T16:34:35+00:00",
       "equity": 9997.79
+    },
+    {
+      "time": "2026-12-21T16:39:35+00:00",
+      "equity": 9995.84
     }
   ],
   "start_capital": 10000.0,
@@ -751,13 +755,13 @@
       "489b5bd8-280b-357a-9126-586f9ec948af",
       "10b4547d-e857-32fb-af3e-eb0174f82d26",
       "f17e7368-0891-38b1-86c7-1fd8620d1f59",
+      "e609c1e6-79de-382e-91f4-8406686ada71",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "bbd358b0-08d5-3027-aa98-5070d3f06c5a",
       "d2d549b9-c5c0-3882-b049-91a6ec1abd1e",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "3e095f88-1ae6-38a8-9d85-4313d0ac55bb",
       "9ba46430-5e9d-3b61-b2b2-6721b5dcd43b",
-      "9da5a91e-3d0b-3a67-9319-b1f618e2e1eb",
       "9d1e1f15-bbf9-3465-91b3-55c1041e1878",
       "f102c516-4af8-37ed-b712-5725f1693f4a",
       "7732697a-e13f-3ce8-bd76-f312126dae33",
@@ -768,7 +772,7 @@
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
-      "e609c1e6-79de-382e-91f4-8406686ada71",
+      "9da5a91e-3d0b-3a67-9319-b1f618e2e1eb",
       "91c170d1-b429-348f-a4a0-2724b09eadf7",
       "8f868f50-2a99-3434-a9c9-6bb2b492a374",
       "d34f309d-5f89-31e2-9683-e1eb66d1d33e",
@@ -917,6 +921,7 @@
     ],
     "AMZN": [
       "bab0fe40-409e-4564-aaec-5a1e4162fbcd",
+      "605af28d-09d1-34e9-9928-4fc093d2960d",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "c6a72e64-42e7-323f-bf5d-dfb3a75d7238",
@@ -924,7 +929,6 @@
       "484d6d26-72ff-3067-b4a8-be9a22d103c9",
       "19d6614b-709c-363a-908f-a492d30f1510",
       "a26c8237-f701-3d0e-bffb-685080180634",
-      "57f03668-c517-3ef1-bebe-ed9c9f5d6c72",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "861b2759-6efc-3167-9c6d-191ea16472e8",
@@ -936,6 +940,7 @@
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "57f03668-c517-3ef1-bebe-ed9c9f5d6c72",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
@@ -1260,8 +1265,10 @@
     ],
     "ANT": [
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
-      "bf07146c-5197-4da0-b4b5-beaa0e2e259c",
       "0041c13a-f446-4514-9870-44cc74a6fade",
+      "489b5bd8-280b-357a-9126-586f9ec948af",
+      "d8848175-50c7-3fde-8104-35ae962a58a3",
+      "5703a417-99d5-38cd-8d91-59f760974c79",
       "55b54d0b-e361-3006-8f8c-4c2523778753",
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
@@ -1270,12 +1277,14 @@
       "adfe3ccf-aed0-3109-a0ee-40ae60fef5c8",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
+      "1df02c1d-2bba-3dd9-971f-88444a5b9f7e",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "bf07146c-5197-4da0-b4b5-beaa0e2e259c",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
@@ -1355,48 +1364,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T16:34:19+00:00",
-    "MSFT": "2026-12-21T16:34:20+00:00",
-    "NVDA": "2026-12-21T16:34:20+00:00",
-    "AMZN": "2026-12-21T16:34:23+00:00",
-    "GOOGL": "2026-12-21T16:34:25+00:00",
-    "META": "2026-12-21T16:34:25+00:00",
-    "JPM": "2026-12-21T16:34:23+00:00",
-    "XOM": "2026-12-21T16:34:25+00:00",
-    "KO": "2026-12-21T16:34:23+00:00",
-    "SPY": "2026-12-21T16:34:31+00:00",
-    "SH": "2026-12-21T16:34:24+00:00",
-    "PSQ": "2026-12-21T16:34:31+00:00",
-    "ANT": "2026-12-21T16:34:34+00:00"
+    "AAPL": "2026-12-21T16:39:19+00:00",
+    "MSFT": "2026-12-21T16:39:14+00:00",
+    "NVDA": "2026-12-21T16:39:20+00:00",
+    "AMZN": "2026-12-21T16:39:22+00:00",
+    "GOOGL": "2026-12-21T16:39:25+00:00",
+    "META": "2026-12-21T16:39:22+00:00",
+    "JPM": "2026-12-21T16:39:21+00:00",
+    "XOM": "2026-12-21T16:38:57+00:00",
+    "KO": "2026-12-21T16:39:28+00:00",
+    "SPY": "2026-12-21T16:39:26+00:00",
+    "SH": "2026-12-21T16:38:01+00:00",
+    "PSQ": "2026-12-21T16:39:31+00:00",
+    "ANT": "2026-12-21T16:39:32+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "nachkaufen",
-      "reason": "Die Schlagzeile deutet auf mögliche Einschränkungen der freien Geschäftskapitalströme hin, was bei der aktuellen Makro-Lage mit fallenden Erdgaspreisen und geopolitischen Risiken besorgniserregend sein könnte. Allerdings bleibt das Lagebild für Nvidia im Allgemeinen positiv, sodass ein Käufersignal ",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Hyperscaler CapEx Growth Could Slow More Than Consensus Expects, Says Saxo — Flags Deteriorating Free Cash Flow",
-          "link": "https://stocktwits.com/news-articles/markets/equity/hyperscaler-capex-growth-could-slow-more-than-consensus-expects-says-saxo-flags-deteriorating-free-cash-flow/cNdQEchRa3o?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet auf mögliche Anpassungen in den Investitionen von Hyperscalern hin, was für Amazon potentiell relevant sein könnte. Allerdings liegt noch kein klares Negativsignal vor, und die aktuelle strategische Richtung bleibt unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Hyperscaler CapEx Growth Could Slow More Than Consensus Expects, Says Saxo — Flags Deteriorating Free Cash Flow",
-          "link": "https://stocktwits.com/news-articles/markets/equity/hyperscaler-capex-growth-could-slow-more-than-consensus-expects-says-saxo-flags-deteriorating-free-cash-flow/cNdQEchRa3o?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "GOOGL",
@@ -4454,6 +4437,44 @@
           "link": "https://finance.yahoo.com/technology/articles/jpmorgan-names-top-7-semiconductor-162414023.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T16:39:22+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "Die Schlagzeile berichtet über eine wichtige Arbeitsrechtliche Entscheidung, die Potenzial hat, die Geschäftsstrategie und -modelle von Amazon zu beeinflussen. Dies könnte zur Notwendigkeit einer strategischen Neuprüfung führen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "NLRB: AMAZON IS EMPLOYER OF DSP DRIVERS, MUST BARGAIN WITH TEAMSTERS UNION",
+          "link": "https://finance.yahoo.com/economy/policy/articles/nlrb-amazon-employer-dsp-drivers-162700501.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:39:32+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Nachrichten beziehen sich auf Anthropic und zeigen wachsende Interaktionen in der AI-Szene, was zukünftige Chancen suggeriert. Obwohl Anthropic einige Schwierigkeiten hat, ist der Kursreaktion bereits eingepreist. Die Makrobedingungen sind ziemlich neutral, was einen veränderten Handelsweg",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic's Expansion Runs Into Fresh Complications",
+          "link": "https://finance.yahoo.com/technology/ai/articles/anthropics-expansion-runs-fresh-complications-162807863.html?.tsrc=rss"
+        },
+        {
+          "title": "Anthropic Stock Faces a Looming Billion-Share Test",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-faces-looming-billion-162230171.html?.tsrc=rss"
+        },
+        {
+          "title": "Burry Eyes an Anthropic Short as Anthropic Stock Sinks 9% in Nasdaq-100 Debut",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/burry-eyes-anthropic-short-anthropic-161750585.html?.tsrc=rss"
+        },
+        {
+          "title": "SpaceX Paid $60 Billion for Cursor. Its Users Keep Picking Claude Over Grok",
+          "link": "https://247wallst.com/investing/2026/12/21/spacex-paid-60-billion-for-cursor-its-users-keep-picking-claude-over-grok/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4461,15 +4482,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 139.68,
+      "last": 140.79,
       "anchor": 109.45,
       "zone": [
-        128.92,
-        138.57
+        129.03,
+        138.8
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T16:34:34+00:00"
+      "time": "2026-12-21T16:39:32+00:00"
     }
   },
   "news_block": {
