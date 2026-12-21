@@ -1,38 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-21T07:31:20+00:00",
+    "time": "2026-12-21T08:21:10+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 3.91,
-      "Rohöl Brent (BZ=F)": 3.3,
-      "Weizen (ZW=F)": 5.72,
-      "Gold (GC=F)": -0.68,
-      "Erdgas (NG=F)": -11.47,
+      "Rohöl WTI (CL=F)": 3.88,
+      "Rohöl Brent (BZ=F)": 3.28,
+      "Weizen (ZW=F)": 5.77,
+      "Gold (GC=F)": -0.72,
+      "Erdgas (NG=F)": -11.04,
       "Volatilitätsindex VIX (^VIX)": -25.2,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.93
+      "Euro in Dollar (EURUSD=X)": -1.01
     }
   },
   "NVDA": {
-    "time": "2026-12-21T05:23:41+00:00",
-    "bias": "neutral",
-    "reason": "Die aktuellen Schlagzeilen weisen sowohl positive als auch negative Aspekte auf. Nvidia steht unter Druck, da es Fragen zu seinem Preis entlastet und ein negativer Kursentwicklungsbericht existiert. Aber es gibt auch positive Nachrichten wie die positive Einschätzung durch Bernstein.",
+    "time": "2026-12-21T08:21:24+00:00",
+    "bias": "negativ",
+    "reason": "Der aktuelle Trend ist eher negativ, da NVDA einen signifikanten Anstieg von 10.73% in den letzten fünf Tagen registriert hat. Zudem weisen Schlagzeilen auf potenzielle Risiken hin, insbesondere in Bezug auf die AI-Chip-Schulden von SpaceX und Warnungen über AI-Valuierungsoverheating von Paul Isaac. Zusätzlich besteht die Gefahr eines möglichen Abkommens von Microsoft, das potenziell für die Börse negativ wirken könnte.",
     "risks": [
-      "Kursanpassungen bei Konkurrenten: AMD und INTC zeigen sich stark im positiven Bereich, was die Marktwettbewerbsfähigkeit von NVDA beeinflussen könnte.",
-      "Volatilität im Ölmarkt: Obwohl die Rohstoffkurse in den letzten Tagen gestiegen sind, können künftige Schwankungen den Kurs von NVDA beeinflussen.",
-      "Geopolitische Risiken: Die Schlagzeilen über Iran und die Geopolitik im Osten Asiens könnten langfristige Auswirkungen haben."
+      "Hochrechnungswahrscheinlichkeit bei NVDA aufgrund von AI-Valuierungsoverheating",
+      "Geopolitische Unsicherheiten und ihre möglichen Auswirkungen auf den Markt",
+      "Mögliche Wettbewerbsveränderungen durch Microsofts Cloud-Dienste und Azure-Ausfall"
     ],
     "related": [
-      "AMD",
       "MSFT",
-      "TSLA",
+      "AMZN",
       "INTC",
+      "APPL",
       "CL=F"
     ],
     "topics": [
-      "chipmktr",
-      "semiconductor",
-      "autonomous vehicles",
-      "AI"
+      "Semikonductoren-Markt",
+      "Technologie-Industrie",
+      "Cloud-Dienste",
+      "Geopolitik"
     ]
   },
   "JPM": {

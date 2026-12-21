@@ -349,5 +349,27 @@
       "Ursache: Da keine Handelstransaktionen erfolgt sind, kann keine Ursache für den Verpassen von Kursbewegungen identifiziert werden."
     ],
     "time": "2026-12-21T07:31:18+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine Trades abgeschlossen, sodass keine Einnahmen oder Verluste registriert wurden. Dies könnte darauf hindeuten, dass der Algorithmus noch nicht ausreichend trainiert wurde oder dass die Handelsmöglichkeiten in der Datenbasis mangelhaft sind.",
+      "Keine Gebühren wurden gezahlt, was möglicherweise darauf schließen lässt, dass der Bot noch nicht aktiv in handelbarem Umfang arbeitet oder dass die Datenbank keine aktiven Transaktionen enthält."
+    ],
+    "missing_info": [
+      "Keine Informationen vorhanden, um spezifische Fehlereinfüllungen oder fehlende Daten zu identifizieren."
+    ],
+    "missed": [
+      "Keine Informationen vorhanden, um spezifische Kursbewegungen zu identifizieren, die verpasst wurden."
+    ],
+    "time": "2026-12-21T08:21:07+00:00"
   }
 ]

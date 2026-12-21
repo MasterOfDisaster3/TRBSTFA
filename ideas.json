@@ -480,5 +480,59 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T08:21:40+00:00",
+    "comment": "Hier sind einige neue Strategie-Ideen, basierend auf den vorhandenen Daten und der Fehlersuche, sowie der Beobachtung, dass der Bot noch nicht aktuell genug ist, um Handelsbewegungen zu erkennen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 10, 80)",
+        "why": "Für die aktuellsten Trends mit einem RSI-Verfall, der in der Anfangsphase stark sein kann.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "sma_cross(20, 100)",
+        "why": "Eine einfache SMA-Kreuzung für längere Trends, die möglicherweise nicht in den vorhandenen Strategien abgedeckt sind.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -30.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 20, 60, 150)",
+        "why": "Für langfristige Trends, die sich langsam entwickeln, können diese Parameter besser aufnehmen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 68)",
+        "why": "Eine konsistente Anwendung des RSI-Verfalls, um in den zukünftigen Trends zu investieren, bei denen eine Kursinkreisung zu erwarten ist.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 30, 75, 120)",
+        "why": "Für eine genauere Abgrenzung der Trends, die sich langsam entwickeln, können diese Parameter besser aufnehmen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 150)",
+        "why": "Eine längere Langschnell-Kreuzung, die sich gut für Langfristinvestitionen eignet.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -30.0
+        }
+      }
+    ]
   }
 ]

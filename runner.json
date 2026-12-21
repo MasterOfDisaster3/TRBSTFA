@@ -275,6 +275,10 @@
     {
       "time": "2026-12-21T08:15:57+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T08:21:03+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -341,15 +345,16 @@
       "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21",
       "741fecd9-cddc-31cd-b01f-7abde34e048e",
       "1cec7b51-2118-33bd-af6b-830c7f959194",
-      "89083b13-8d46-3e93-b708-e5d86a2c29a3",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "021440cb-09e8-3564-a074-ceb767267f78",
       "3f32acd6-d240-338e-9864-3b54d5a957f1",
       "62064beb-6591-3fbd-a189-d8f75a44ba7d",
       "46870289-90c4-38b0-bccd-bd7106248436",
       "600b3096-c0b2-39a7-b207-ba76da727f0d",
+      "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "50c09f67-9e3e-3937-8f1e-aa14d1792210",
       "efec6922-0a03-34d6-88bb-0bbc000dca55",
+      "89083b13-8d46-3e93-b708-e5d86a2c29a3",
       "77f44396-a3c4-3617-a9b0-c54b9aedf12a",
       "8621d85f-ef53-3900-b989-d01ddbc517d8",
       "d47727f9-4685-36cb-8865-1fd7cfb474a4",
@@ -571,11 +576,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "b800351d-a099-3c50-bdb5-a202189582d3",
       "6e3392bb-557f-3803-bc77-0457646ab5a6",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
@@ -587,11 +593,11 @@
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
-      "694766cf-62be-3e17-aff9-d1ed1f2f673e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "487a09f4-1b54-387c-811a-537d69ecab1a",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
+      "694766cf-62be-3e17-aff9-d1ed1f2f673e",
       "d3fe7e3f-4ab6-3dc8-9bf3-49d85ca8ec87",
       "22075657-d014-3aff-8b88-6529de4a63ca",
       "9480eb75-7661-325c-9631-b97b34fe7853",
@@ -1391,6 +1397,32 @@
         {
           "title": "'Trying to Restrict Research Confuses Us': Nvidia Slams Anthropic's Decision to Restrict AI Research Using Claude, Wins Elon Musk's Backing",
           "link": "https://finance.yahoo.com/technology/ai/articles/trying-restrict-research-confuses-us-053455166.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderungen und geopolitische Risiken könnten die langfristige Strategie beeinflussen. Anthropic’s Eintritt in den Nasdaq-100 und neue AI-Exportgesetze könnten die Technologiebranche und speziell Nvidia beeinflussen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic’s Nasdaq-100 Entry, New AI Export Legislation In Focus As Holidays Approach",
+          "link": "https://stocktwits.com/news-articles/markets/equity/anthropic-s-nasdaq-100-entry-new-ai-export-legislation-in-focus-as-holidays-approach/cNdQbznRa3O?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf das Eintreten von Anthropic in den Nasdaq-100 und mögliche AI-Exportgesetze, was weder direkte Abhängigkeiten von ANT noch Kursveränderungen von Marktpreisen oder Makroindikatoren anzeigt. Deshalb wird die Strategie unverändert gelassen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic’s Nasdaq-100 Entry, New AI Export Legislation In Focus As Holidays Approach",
+          "link": "https://stocktwits.com/news-articles/markets/equity/anthropic-s-nasdaq-100-entry-new-ai-export-legislation-in-focus-as-holidays-approach/cNdQbznRa3O?.tsrc=rss"
         }
       ]
     }
