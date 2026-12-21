@@ -607,5 +607,28 @@
     "missing_info": [],
     "missed": [],
     "time": "2026-12-21T11:43:18+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot sollte Trade-Aktionen starten, um Gewinne zu erzielen.",
+      "Es muss eine positive PnL (Profit and Loss) erreicht werden, um den Wert des Bots zu steigern."
+    ],
+    "missing_info": [
+      "Es wurden keine wichtigen Makrodaten oder Quartalszahlen berücksichtigt, die das Handeln beeinflussen könnten."
+    ],
+    "missed": [
+      "Aktie: Ursache: Keine Trade-Aktionen wurden ausgeführt, da keine zu handelnden Kursbewegungen identifiziert wurden.",
+      "Aktie: Ursache: Fehlen von relevanten Nachrichten oder Daten, die die Trade-Strategie beeinflusst hätten."
+    ],
+    "time": "2026-12-21T11:48:13+00:00"
   }
 ]

@@ -1,37 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-21T11:43:20+00:00",
+    "time": "2026-12-21T11:48:15+00:00",
     "werte": {
       "Rohöl WTI (CL=F)": 4.51,
-      "Rohöl Brent (BZ=F)": 3.88,
-      "Weizen (ZW=F)": 5.39,
-      "Gold (GC=F)": -0.66,
-      "Erdgas (NG=F)": -10.48,
-      "Volatilitätsindex VIX (^VIX)": -28.0,
+      "Rohöl Brent (BZ=F)": 3.89,
+      "Weizen (ZW=F)": 5.34,
+      "Gold (GC=F)": -0.73,
+      "Erdgas (NG=F)": -10.03,
+      "Volatilitätsindex VIX (^VIX)": -28.04,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.72
+      "Euro in Dollar (EURUSD=X)": -0.73
     }
   },
   "NVDA": {
-    "time": "2026-12-21T11:28:43+00:00",
-    "bias": "positiv",
-    "reason": "Die aktuelle Entwicklung der Aktie Nvidia (NVDA) zeigt positive Trends, wobei die KI-Märkte und der Chipsektor im Allgemeinen aufsteigen. Das in den Schlagzeilen erwähnte Wachstum in nur sechs Tagen deutet auf starke Anträge hin. Das Verbundungspotential mit AMD, Microsoft und Intel sowie die breiten Anwendungen in der KI-Technologie lassen zuversichtliche Prognosen zu.",
+    "time": "2026-12-21T11:48:30+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuellen Daten zeigen eine gemischte Reaktion auf die Aktie NVDA. Während der Aktienmarkt als günstig beziehungsweise stabil betrachtet wird, gibt es gleichzeitig auch einige Risiken und negative Indikationen, insbesondere im Bereich der Semikondukteurbranche und der Technologie-Marktallianzen.",
     "risks": [
-      "Fallende Erdgaspreise könnten die Energiesektorinvestitionen beeinträchtigen, was die Gesamteconomie negativ beeinflussen könnte.",
-      "Geopolitische Spannungen könnten die internationalen Handelsbeziehungen und somit den Chipsektor belasten.",
-      "Risiko von Steuerungs- und Datenschutzgesetzen, die den KI-Technologieanbieter einschränken könnten."
+      "Die Kurssteigerung von NVDA und AMD zeigt, dass der Markt für semikoduktoren immer noch sehr angespannt ist, aber gleichzeitig existiert das Risiko einer möglichen Korrektur, wie es bereits bei andere",
+      "Das Auftreten einer KI-Blase könnte zu einem Marktbruch führen, was sowohl für NVDA als auch für seine Verbündeten wie AMD und Microsoft einen potenziellen Risikofaktor darstellen könnte.",
+      "Die instabilen Erdölpreise könnten die Wirtschaftsgesundheit beeinträchtigen und damit den technologischen Markt negativ beeinflussen, insbesondere wenn es zu weiteren Instabilitätstendenzen kommt."
     ],
     "related": [
       "AMD",
       "MSFT",
-      "INTC",
-      "GAAN"
+      "GOOGL",
+      "OIL",
+      "CL=F"
     ],
     "topics": [
-      "Chipmärkte",
-      "Technologie",
-      "Gewinneprozentsätze",
-      "Geopolitik"
+      "Semikondukteurbranche",
+      "Technologie-Markt",
+      "Cloud-Dienste",
+      "Erdölpreise"
     ]
   },
   "JPM": {

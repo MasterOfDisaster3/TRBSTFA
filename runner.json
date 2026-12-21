@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9338999710654494,
+  "fx_rate_to_eur": 0.9340000015587807,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -419,6 +419,10 @@
     {
       "time": "2026-12-21T11:43:16+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T11:48:09+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -495,6 +499,7 @@
       "16879dac-a53e-3666-9689-f2c641de60b9",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "148b4a35-db07-38da-9b95-5de70ed9b565",
+      "dba0f514-93fa-35e9-a39a-293e1b68b84f",
       "efb23efb-1883-3ff7-a0dc-d57bbc3f1e9f",
       "df8c6157-3333-3ac7-8848-c3aa67b366d1",
       "a80d6de5-c694-3de8-9cd7-db401adff721",
@@ -777,8 +782,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2423,6 +2428,19 @@
         {
           "title": "Nscale Investigates Partial Structural Collapse at West Virginia Data Centre Site for Anthropic",
           "link": "https://investorshub.advfn.com/market-news/article/42255/nscale-investigates-partial-structural-collapse-at-west-virginia-data-centre-site-for-anthropic?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Is USA Rare Earth the Next Millionaire-Maker Stock? Here's What Has to Go Right.",
+          "link": "https://www.fool.com/investing/2026/12/21/is-usa-rare-earth-next-millionaire-maker-stock-what-has-to-go-right/?.tsrc=rss"
         }
       ]
     }

@@ -1,45 +1,42 @@
-# Laborbericht 2026-12-21 11:44 UTC
+# Laborbericht 2026-12-21 11:48 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MSFT | aufwaerts | behalten | trend_rsi(2, 8, 50, 100) | 2.3 | -17.9 | 0.28 / -0.93 | 3/4 im Plus (+13.1, +2.2, +3.1, -0.5) | Bestehende Strategie bleibt besser |
-| MSFT | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| MSFT | seitwaerts | behalten | rsi_reversion(5, 30, 40) | 6.8 | -11.5 | 0.84 / -0.69 | 3/3 im Plus (+0.2, –, +9.7, +2.0) | Bestehende Strategie bleibt besser |
-| MSFT | volatil | behalten | sma_cross(6, 200) | 5.0 | -6.0 | 0.82 / -0.25 | 2/2 im Plus (–, –, +0.3, +3.8) | Bestehende Strategie bleibt besser |
-| SPY | aufwaerts | behalten | trend_rsi(5, 20, 62, 125) | 4.6 | 5.9 | 1.03 / 0.45 | 3/4 im Plus (+0.5, +3.0, +6.5, -1.1) | Bestehende Strategie bleibt besser |
-| SPY | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| SPY | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| SPY | volatil | neu | rsi_reversion(2, 20, 80) | 3.6 | -1.5 | 0.42 / -0.11 | 1/2 im Plus (–, –, +3.6, -1.5) | Neu ins Repertoire aufgenommen |
+| NVDA | aufwaerts | behalten | trend_rsi(2, 15, 60, 72) | 13.0 | -2.9 | 0.75 / 0.11 | 4/4 im Plus (+21.2, +21.8, +7.5, +9.0) | Bestehende Strategie bleibt besser |
+| NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.4 | 0.13 / -0.64 | 2/2 im Plus (–, –, +11.1, +12.5) | Weiterhin bester Kandidat |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- keine Gewinne durch fehlende Trade-Aktivitäten
-- keine Gebühren wurden gezahlt
+- Der Bot sollte Trade-Aktionen starten, um Gewinne zu erzielen.
+- Es muss eine positive PnL (Profit and Loss) erreicht werden, um den Wert des Bots zu steigern.
+
+**Fehlende Informationen:**
+- Es wurden keine wichtigen Makrodaten oder Quartalszahlen berücksichtigt, die das Handeln beeinflussen könnten.
+
+**Verpasste oder falsch gehandelte Bewegungen:**
+- Aktie: Ursache: Keine Trade-Aktionen wurden ausgeführt, da keine zu handelnden Kursbewegungen identifiziert wurden.
+- Aktie: Ursache: Fehlen von relevanten Nachrichten oder Daten, die die Trade-Strategie beeinflusst hätten.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.5 %, Rohöl Brent (BZ=F) +3.9 %, Weizen (ZW=F) +5.4 %, Gold (GC=F) -0.7 %, Erdgas (NG=F) -10.5 %, Volatilitätsindex VIX (^VIX) -28.0 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.7 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.5 %, Rohöl Brent (BZ=F) +3.9 %, Weizen (ZW=F) +5.3 %, Gold (GC=F) -0.7 %, Erdgas (NG=F) -10.0 %, Volatilitätsindex VIX (^VIX) -28.0 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.7 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| MSFT | neutral | Der aktuelle Markt und die Gesamtlage sind momentan ausgewogen, da positive Faktoren wie die steigenden Aktienkurse von Microsoft und das positive Kursgewinnungspotenzial bei den verbundenen Unternehmen wie Intel und Google auf der einen Seite und negative Faktoren wie die fallenden Rohstoffpreise und die zunehmende Geopolitik auf der anderen Seite wirken. | INTC, GOOGL, AMZN, META, CL=F, Russland-Ukraine-Konflikt, Inflation, Zinsen |
-| SPY | neutral | Der Makro-Markt zeiget gemischte Trends, mit einigen steigenden Preisen wie Rohöl und Weizen, und einen signifikanten Fall von Erdgas. Das VIX, ein Indikator für Marktvorsorge, ist stark abgesunken, was die Gemütlichkeit des Marktes unterstützt. Die Sektorenspezifischen Themen und die Aktien des S&P 500 deuten auf eine Mischung von positiven und negativen Faktoren hin, was eine neutral-biasede Einschätzung für die kommenden Wochen rechtfertigt. | GOOG, AMZN, MSFT, AAPL, TLT, Technologie-Sektoren, Digitalisierung, Cloud-Dienste, Künstliche Intelligenz |
+| NVDA | neutral | Die aktuellen Daten zeigen eine gemischte Reaktion auf die Aktie NVDA. Während der Aktienmarkt als günstig beziehungsweise stabil betrachtet wird, gibt es gleichzeitig auch einige Risiken und negative Indikationen, insbesondere im Bereich der Semikondukteurbranche und der Technologie-Marktallianzen. | AMD, MSFT, GOOGL, OIL, CL=F, Semikondukteurbranche, Technologie-Markt, Cloud-Dienste, Erdölpreise |
 
 ## Ideen des Sprachmodells
 
-Es zeigt sich, dass der Bot in vielen Fällen keine Gewinne erzielt hat, was auf ineffektive Handelslogik hinweist. Es fehlen große Kursbewegungen und geschlossene Trades, sodass die Leistung des Bots nicht prüfbar ist. Basierend auf den bisherigen Ergebnissen sind neue Strategie-Ideen vorgeschlagen, die eine bessere Reaktion auf marktbedingte Ereignisse erlauben.
+Basierend auf den Ergebnissen und den Nachbetrachtungen, können wir einige Schwächen identifizieren. Der Bot hat keine geschlossenen Trades, und es gibt keine signifikanten Gewinne. Dies deutet darauf hin, dass die Handelsstrategien möglicherweise zu sehr auf technische Indikatoren konzentriert sind und wichtige makroökonomische Faktoren übersehen. Um dies zu verbessern, können wir zusätzliche Faktoren in die Strategien integrieren, wie beispielsweise Quartalszahlen und Makrodaten.
 
-- rsi_reversion(2, 20, 80): Erweiterung der RSI-Periode für eine bessere Reaktion auf marktbedingte Ereignisse.
-- trend_rsi(2, 10, 60, 150): Erweiterung der RSI-Periode und Verkaufsperiode, um bessere Trends zu erkennen.
-- sma_cross(5, 150): Kürzerer Schnell-SMA mit längeren Langsam-SMAs, um schnellere Kursänderungen zu erkennen.
-- rsi_reversion(15, 40, 75): Verwendung längerer RSI-Periode, um starke Marktbewegungen zu erkennen.
-- trend_rsi(3, 15, 75, 200): Bessere Reaktion auf langfristige Trends durch Verlängerung der RSI-Periode und Verkaufsperiode.
-- sma_cross(10, 200): Bessere Verbindung von kurzfristigen Kursänderungen und langfristigen Trends.
-- rsi_reversion(5, 30, 65): Kurze RSI-Periode, um schnelle Marktreaktionen zu erkennen.
+- rsi_reversion(5, 30, 60): RSI-Reversion kann Kursruckungen identifizieren.
+- trend_rsi(2, 15, 60, 100): Trend-Identifikation durch RSI kann langfristige Trends präziser erkennen.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

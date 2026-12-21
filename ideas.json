@@ -942,5 +942,27 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T11:48:52+00:00",
+    "comment": "Basierend auf den Ergebnissen und den Nachbetrachtungen, können wir einige Schwächen identifizieren. Der Bot hat keine geschlossenen Trades, und es gibt keine signifikanten Gewinne. Dies deutet darauf hin, dass die Handelsstrategien möglicherweise zu sehr auf technische Indikatoren konzentriert sind und wichtige makroökonomische Faktoren übersehen. Um dies zu verbessern, können wir zusätzliche Faktoren in die Strategien integrieren, wie beispielsweise Quartalszahlen und Makrodaten.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(5, 30, 60)",
+        "why": "RSI-Reversion kann Kursruckungen identifizieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 60, 100)",
+        "why": "Trend-Identifikation durch RSI kann langfristige Trends präziser erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -7.0
+        }
+      }
+    ]
   }
 ]
