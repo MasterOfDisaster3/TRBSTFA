@@ -4,27 +4,27 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,347.00 |
-| Marktwert Portfolio | 4,499.54 | 4,205.72 |
-| Liquidität (Cash) | 5,496.47 | 5,137.55 |
-| **Depotwert gesamt** | **9,996.01** | **9,343.27** |
-| **Performance seit Start** | **-3.99 (-0.04 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.57 % | |
+| Startkapital | 10,000.00 | 9,345.00 |
+| Marktwert Portfolio | 4,499.40 | 4,204.69 |
+| Liquidität (Cash) | 5,496.47 | 5,136.45 |
+| **Depotwert gesamt** | **9,995.87** | **9,341.14** |
+| **Performance seit Start** | **-4.13 (-0.04 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Oracle's Off-Book Promises Equal 6.9 Years Of Cash. Diese Nachricht betrifft Oracle und könnte potenzielle finanzielle Missstände anzeigen, was für MSFT unmittelbar nicht relevant ist. Die Strategie sollte daher unverändert bleiben, da es sich um ein nicht direktes Ereignis handelt.)
-- NVDA (volatil): hold – Kurs 141.44
-- AMZN (aufwaerts): hold – Kurs 269.62; 1 neue Meldung(en), Sprachmodell: unveraendert (Oracle's Off-Book Promises Equal 6.9 Years Of Cash. Diese Nachricht betrifft Oracle und zeigt möglicherweise finanzielle Unsicherheiten im Unternehmen an. Da Amazon keine direkte Abhängigkeit von Oracle hat und die Nachricht unsicherheitserregend, aber nicht kursrelevant für Amazon ist, ändert sie d)
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Oracle und ist nicht direkt relevant für GOOGL. Der aktuelle positive Makro-Lage und die stabile Kursentwicklung weisen auf keinerlei Anlass hin, die Strategie zu ändern.)
-- META (seitwaerts): hold – Kurs 722.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft Oracle und gibt keine direkten Informationen über Meta. Die Marktlage bleibt im Moment stabil.)
-- JPM (seitwaerts): hold – Kurs 305.92
-- XOM (seitwaerts): hold – Kurs 155.93
-- KO (aufwaerts): hold – Kurs 92.76
-- SPY (volatil): hold – Kurs 731.55; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf ein übernatürlichen Phänomen und weisen keine kursrelevanten Informationen für die Aktie SPY hin. Der aktuelle Lagebild und Makrolage deuten keine klaren Trends oder Risiken auf, die eine strategische Änderung erfordern.)
-- SH (volatil): hold – Kurs 33.82
-- PSQ (volatil): hold – Kurs 26.74
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (seitwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (seitwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (volatil): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (volatil): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
@@ -32,9 +32,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
 | AAPL | 2 | 337.93 | 342.01 | 684.02 | +1.21 |
-| JPM | 3 | 304.38 | 305.92 | 917.76 | +0.51 |
-| KO | 10 | 93.43 | 92.76 | 927.60 | -0.71 |
-| PSQ | 37 | 26.80 | 26.74 | 989.38 | -0.24 |
+| JPM | 3 | 304.38 | 305.93 | 917.79 | +0.51 |
+| KO | 10 | 93.43 | 92.78 | 927.80 | -0.69 |
+| PSQ | 37 | 26.80 | 26.73 | 989.01 | -0.27 |
 | SH | 29 | 34.03 | 33.82 | 980.78 | -0.61 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
