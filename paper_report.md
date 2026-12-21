@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,364.00 |
-| Marktwert Portfolio | 4,499.53 | 4,213.36 |
-| Liquidität (Cash) | 5,496.47 | 5,146.89 |
-| **Depotwert gesamt** | **9,996.00** | **9,360.25** |
+| Startkapital | 10,000.00 | 9,363.00 |
+| Marktwert Portfolio | 4,499.53 | 4,212.91 |
+| Liquidität (Cash) | 5,496.47 | 5,146.34 |
+| **Depotwert gesamt** | **9,996.00** | **9,359.25** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Comeback-Vorschlag für Palantir hat keinen direkten Einfluss auf NVDA. Das Lagebild und die Makro-Marktindikatoren weisen in einer gemischten Richtung und geben keine klaren Anhaltspunkte für eine strategische Aktion.)
+- NVDA (volatil): hold – Kurs 141.22
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
