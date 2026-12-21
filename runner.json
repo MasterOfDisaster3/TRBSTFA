@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9336000081021881,
-  "last_equity": 9996.000234994888,
+  "fx_rate_to_eur": 0.9336999743440337,
+  "last_equity": 9987.511890802383,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -547,6 +547,10 @@
     {
       "time": "2026-12-21T14:28:06+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T14:32:49+00:00",
+      "equity": 9987.51
     }
   ],
   "start_capital": 10000.0,
@@ -822,6 +826,7 @@
     ],
     "GOOGL": [
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "dbc6aebb-ed10-39e4-a93e-31c0344ba9de",
       "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
       "bcdeedb0-0b5a-3ad7-a5d7-fb8729af2240",
       "25039981-2442-4757-9b78-bd00b7403cf1",
@@ -1042,8 +1047,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1116,35 +1121,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-18T21:00:00+00:00",
-    "MSFT": "2026-12-18T21:00:00+00:00",
-    "NVDA": "2026-12-18T21:00:00+00:00",
-    "AMZN": "2026-12-18T21:00:00+00:00",
-    "GOOGL": "2026-12-18T21:00:00+00:00",
-    "META": "2026-12-18T21:00:00+00:00",
-    "JPM": "2026-12-18T21:00:00+00:00",
-    "XOM": "2026-12-18T21:00:00+00:00",
-    "KO": "2026-12-18T21:00:00+00:00",
-    "SPY": "2026-12-18T21:00:00+00:00",
-    "SH": "2026-12-18T21:00:00+00:00",
-    "PSQ": "2026-12-18T21:00:00+00:00",
-    "ANT": "2026-12-18T21:00:00+00:00"
+    "AAPL": "2026-12-21T14:32:35+00:00",
+    "MSFT": "2026-12-21T14:32:33+00:00",
+    "NVDA": "2026-12-21T14:32:34+00:00",
+    "AMZN": "2026-12-21T14:32:37+00:00",
+    "GOOGL": "2026-12-21T14:32:40+00:00",
+    "META": "2026-12-21T14:32:42+00:00",
+    "JPM": "2026-12-21T14:32:42+00:00",
+    "XOM": "2026-12-21T14:32:13+00:00",
+    "KO": "2026-12-21T14:32:44+00:00",
+    "SPY": "2026-12-21T14:32:46+00:00",
+    "SH": "2026-12-21T14:32:34+00:00",
+    "PSQ": "2026-12-21T14:32:47+00:00",
+    "ANT": "2026-12-21T14:32:48+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Cerebras und haben keine direkte Auswirkung auf NVDA.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Susquehanna Is Bullish on Cerebras and Set a $150 Price Target. What This Means for CBRS Stock.",
-          "link": "https://www.barchart.com/story/news/9371677/susquehanna-is-bullish-on-cerebras-and-set-a-150-price-target-what-this-means-for-cbrs-stock?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "AAPL",
@@ -4071,6 +4063,19 @@
           "link": "https://247wallst.com/investing/etf/2026/12/21/2-signals-that-will-determine-whether-pffs-income-holds-up-in-2027/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T14:32:40+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf SpaceX und haben keine direkte Auswirkung auf Google.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Here's the Price Where I'd Buy SpaceX Stock Now That Its $104 Billion Insider Unlock Is Behind It",
+          "link": "https://www.fool.com/investing/2026/12/21/here-s-the-price-where-i-d-buy-spacex-stock-now-that-its-usd104-billion-insider-unlock-is-behind-it/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4078,15 +4083,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 155.07,
-      "anchor": 104.41,
+      "last": 146.7,
+      "anchor": 109.45,
       "zone": [
-        126.52,
-        135.28
+        129.62,
+        139.98
       ],
       "action": "abwarten",
-      "why": "Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch",
-      "time": "2026-12-18T21:00:00+00:00"
+      "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
+      "time": "2026-12-21T14:32:48+00:00"
     }
   }
 }

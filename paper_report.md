@@ -4,44 +4,44 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,336.00 |
-| Marktwert Portfolio | 4,499.53 | 4,200.76 |
-| Liquidität (Cash) | 5,496.47 | 5,131.50 |
-| **Depotwert gesamt** | **9,996.00** | **9,332.27** |
-| **Performance seit Start** | **-4.00 (-0.04 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
+| Startkapital | 10,000.00 | 9,337.00 |
+| Marktwert Portfolio | 4,491.04 | 4,193.29 |
+| Liquidität (Cash) | 5,496.47 | 5,132.05 |
+| **Depotwert gesamt** | **9,987.51** | **9,325.34** |
+| **Performance seit Start** | **-12.49 (-0.12 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.69 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf das Leistungsverhältnis von Micron Technology im Vergleich zu Apple und Google im letzten Quartal. Dies betrifft keine direkte Aktie von Apple und ist insbesondere in einem neutralen Marktstimmungskontext nicht ausschlaggebend für die laufende Strategie.)
-- MSFT (aufwaerts): hold – Kurs 452.15; 2 neue Meldung(en), Sprachmodell: unveraendert (Der Artikel über Microsofts Haltung zur Grid-Fee für Datenzentren ist reiner Geschäftsentscheidung und hat keine direkte Kursrelevanz. Der zweite Artikel bezieht sich auf Cloudflare und OpenAI und zeigt eher ein strategisches Risiko für Cloudflare, das Microsoft nicht betreffen sollte. Das Lagebild )
-- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen die Politik und einen Verkaufsbewegung von Cathie Wood, aber keinen direkten Einfluss auf die Kursentwicklung oder die strategische Position von NVIDIA. Das Lagebild bleibt positiv, und es gibt keine klaren Risiken, die die Strategie beeinflussen würden.)
-- AMZN (aufwaerts): hold – Kurs 264.38; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf ein anderes Unternehmen (Micron) und haben keinen direkten Einfluss auf Google.)
-- META (seitwaerts): hold – Kurs 712.46; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen andere Aktien und spekulativen Anlagenberaten und deuten keinen direkten Einfluss auf META an. Die Makroindikatoren weisen gemischtes Verhalten auf, was die aktuelle Strategie nicht beeinflusst. Das negative Lagebild von META bleibt bestehen, was keine handelbare Informati)
-- JPM (seitwaerts): hold – Kurs 304.23
-- XOM (seitwaerts): hold – Kurs 154.31
-- KO (aufwaerts): hold – Kurs 93.38
-- SPY (volatil): hold – Kurs 727.39
-- SH (volatil): hold – Kurs 34.01
-- PSQ (volatil): hold – Kurs 26.79
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
+- AAPL (aufwaerts): hold – Kurs 339.71
+- MSFT (aufwaerts): hold – Kurs 464.17
+- NVDA (volatil): hold – Kurs 145.38
+- AMZN (aufwaerts): hold – Kurs 268.54
+- GOOGL (abwaerts): hold – Kurs 295.81; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf SpaceX und haben keine direkte Auswirkung auf Google.)
+- META (seitwaerts): hold – Kurs 730.57
+- JPM (seitwaerts): hold – Kurs 304.82
+- XOM (seitwaerts): hold – Kurs 154.00
+- KO (aufwaerts): hold – Kurs 93.17
+- SPY (volatil): hold – Kurs 732.46
+- SH (volatil): hold – Kurs 33.75
+- PSQ (volatil): hold – Kurs 26.67
+- ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 337.76 | 675.52 | -0.05 |
-| JPM | 3 | 304.38 | 304.23 | 912.69 | -0.05 |
-| KO | 10 | 93.43 | 93.38 | 933.80 | -0.05 |
-| PSQ | 37 | 26.80 | 26.79 | 991.23 | -0.05 |
-| SH | 29 | 34.03 | 34.01 | 986.29 | -0.05 |
+| AAPL | 2 | 337.93 | 339.71 | 679.42 | +0.53 |
+| JPM | 3 | 304.38 | 304.82 | 914.46 | +0.14 |
+| KO | 10 | 93.43 | 93.17 | 931.70 | -0.27 |
+| PSQ | 37 | 26.80 | 26.67 | 986.79 | -0.50 |
+| SH | 29 | 34.03 | 33.75 | 978.67 | -0.82 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 338.60 | 2 | bei 311.51 USD oder tiefer |
+| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 339.71 | 2 | bei 312.53 USD oder tiefer |
 | AAPL | Take-Profit-Order (Limit-Verkauf) | 2 | bei 439.09 USD oder höher |
 | JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 306.64 | 3 | bei 282.11 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
