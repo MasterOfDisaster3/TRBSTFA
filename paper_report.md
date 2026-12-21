@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,344.00 |
-| Marktwert Portfolio | 4,500.95 | 4,205.69 |
-| Liquidität (Cash) | 5,496.47 | 5,135.90 |
-| **Depotwert gesamt** | **9,997.42** | **9,341.59** |
-| **Performance seit Start** | **-2.58 (-0.03 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.43 % | |
+| Startkapital | 10,000.00 | 9,346.00 |
+| Marktwert Portfolio | 4,501.15 | 4,206.78 |
+| Liquidität (Cash) | 5,496.47 | 5,137.00 |
+| **Depotwert gesamt** | **9,997.62** | **9,343.78** |
+| **Performance seit Start** | **-2.38 (-0.02 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.42 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9346 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.80; 1 neue Meldung(en), Sprachmodell: unveraendert (Aktuelle Schlagzeilen deuten auf positive Trends für AI-Technologien hin, aber da die laufende Strategie keine aktive Strategie ist, werden die neuen Nachrichten noch nicht berücksichtigt. Die Makroindikatoren sind im positiven Bereich, was auch für Apple vorteilhaft sein könnte, aber insgesamt best)
-- MSFT (aufwaerts): hold – Kurs 461.48; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf langfristige Prognosen und Warnungen, die die laufende Strategie noch nicht beeinflusst haben. Der momentan neutrale Lagebildstatus und die volatilen Rohstoffpreise sind derzeit die dominanten Faktoren.)
-- NVDA (volatil): hold – Kurs 142.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Anthropic, ein unabhängiges Unternehmen, und gibt keinen direkten Einfluss auf Nvidia. Das Lagebild deutet zwar auf verschiedene Risiken hin, aber es gibt aktuell keine Kursrelevanten Anhaltspunkte.)
-- AMZN (aufwaerts): hold – Kurs 268.41; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf AI-Gewinner und haben keinen direkten Einfluss auf Amazon. Der aktuelle Makroökonomiestatus weist keine deutlichen Trends auf, die die Aktie beeinflussen.)
-- GOOGL (abwaerts): hold – Kurs 290.48; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- META (seitwaerts): hold – Kurs 724.73
-- JPM (seitwaerts): hold – Kurs 306.26
-- XOM (seitwaerts): hold – Kurs 155.49
-- KO (aufwaerts): hold – Kurs 92.63
-- SPY (volatil): hold – Kurs 730.55
-- SH (volatil): hold – Kurs 33.86
-- PSQ (volatil): hold – Kurs 26.82
+- AAPL (aufwaerts): hold – Kurs 340.64
+- MSFT (aufwaerts): hold – Kurs 461.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen berichten über den ersten Tag von Anthropic im Nasdaq 100 und betreffen nicht direkt Microsoft (MSFT). Die Marktlage bleibt im Moment neutral, da keine klaren negativen oder positiven Indikatoren für MSFT vorliegen.)
+- NVDA (volatil): hold – Kurs 141.97; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten beziehen sich auf andere Unternehmen (Anthropic, AMD) und sind nicht direkt auf Nvidia ausgerichtet. Der momentane negativen Lagebedarf für eine strategische Änderung.)
+- AMZN (aufwaerts): hold – Kurs 268.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Spielzeugpreissteigerungen und den Anbieter Hasbro, was keinen direkten Einfluss auf Amazon hat. Die makroökonomischen Indikatoren weisen auf eine stabile, aber unentschiedene Lage hin, sodass aktuelle Strategie beibehalten wird.)
+- GOOGL (abwaerts): hold – Kurs 290.07
+- META (seitwaerts): hold – Kurs 724.57
+- JPM (seitwaerts): hold – Kurs 306.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- XOM (seitwaerts): hold – Kurs 155.51
+- KO (aufwaerts): hold – Kurs 92.62; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeile zeigt einen Allzeit-Hoch im November, was keine klaren Anhaltzeichen für eine veränderte Strategie bietet.)
+- SPY (volatil): hold – Kurs 730.31
+- SH (volatil): hold – Kurs 33.88
+- PSQ (volatil): hold – Kurs 26.83
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.80 | 681.61 | +0.85 |
-| JPM | 3 | 304.38 | 306.26 | 918.77 | +0.62 |
-| KO | 10 | 93.43 | 92.63 | 926.30 | -0.85 |
-| PSQ | 37 | 26.80 | 26.82 | 992.34 | +0.06 |
-| SH | 29 | 34.03 | 33.86 | 981.94 | -0.49 |
+| AAPL | 2 | 337.93 | 340.64 | 681.28 | +0.80 |
+| JPM | 3 | 304.38 | 306.22 | 918.66 | +0.60 |
+| KO | 10 | 93.43 | 92.62 | 926.20 | -0.86 |
+| PSQ | 37 | 26.80 | 26.83 | 992.53 | +0.08 |
+| SH | 29 | 34.03 | 33.88 | 982.49 | -0.44 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344000256640632,
-  "last_equity": 9997.421533975601,
+  "fx_rate_to_eur": 0.9346000100494529,
+  "last_equity": 9997.623556528091,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -691,6 +691,10 @@
     {
       "time": "2026-12-21T18:04:43+00:00",
       "equity": 9997.42
+    },
+    {
+      "time": "2026-12-21T18:09:42+00:00",
+      "equity": 9997.62
     }
   ],
   "start_capital": 10000.0,
@@ -758,6 +762,7 @@
       "9c6b257e-009a-304d-9330-67585681898a",
       "a3bd8641-a05e-3bd9-8868-0def59ddf8c6",
       "86868486-a09b-3a42-b4ca-934289bbdc47",
+      "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
@@ -765,9 +770,9 @@
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "bcba770f-147d-362a-82e8-fe08f90db90c",
-      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "366a9411-7f5e-364e-b87b-7147863d17f9",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "08692748-0c8c-3374-829e-a00493637660",
@@ -832,8 +837,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
-      "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
+      "13b01166-e6ff-39ec-9cdf-83f4f91e9ee0",
       "481c0a10-3963-3b88-83ed-d7ecc825a429",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace",
@@ -841,17 +846,19 @@
       "285a0225-7b97-37d8-86c6-848ac065494b",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "1563e0a0-9d4b-3f3d-aec6-f544309a7552",
-      "fdf509de-fdf6-30c7-ad19-cdecd5dcd700",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "760ca9aa-e512-3910-ab3c-313e0a4746c0",
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
       "50c353b3-b416-324e-beea-47c38ad98f23",
       "ca9a8325-14a9-3cc5-b0f6-a63050412128",
+      "3a4fac08-e694-33d0-ab72-35d0994191b2",
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "b30ba984-f085-3448-9184-7309a4cd8e67",
+      "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
+      "fdf509de-fdf6-30c7-ad19-cdecd5dcd700",
       "f586bb2b-fa21-3679-b884-682b51832b50",
       "6a11a919-0a3f-3352-88e9-851dfd424fb1",
       "a734422d-929a-3f9c-8f04-5a13966896ad",
@@ -1036,16 +1043,17 @@
       "605af28d-09d1-34e9-9928-4fc093d2960d",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "2964555b-d93b-3160-b353-77d15952fdf3",
-      "c6a72e64-42e7-323f-bf5d-dfb3a75d7238",
       "844e8c28-bb89-3728-a24e-f626250f13aa",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
+      "1339381b-adf1-382f-bf42-00b5dac99292",
       "e29734db-0e53-3272-988b-b372a8bb9df6",
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
+      "c6a72e64-42e7-323f-bf5d-dfb3a75d7238",
       "a9c133ae-dcf2-30c2-97fd-a0fee97c749d",
       "cf9fffea-3c1d-3222-9c78-1944d07adcff",
       "bcba770f-147d-362a-82e8-fe08f90db90c",
@@ -1267,12 +1275,13 @@
       "91ffbb33-e860-3f94-b9d7-c6692bbf6908",
       "7214da93-467f-3991-9ec0-7f862f475838",
       "8128214d-9c4e-302b-a586-f720b598708f",
-      "70feb5ac-02d7-354b-8a8e-cd70c5b55ace",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
+      "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
       "9a8bffc9-ed94-3f5b-b95a-98e2daa18bec",
+      "70feb5ac-02d7-354b-8a8e-cd70c5b55ace",
       "de7a1367-4904-3e8c-98e8-dbade28fc97d",
       "b5c837fa-14bf-381e-abbd-ce90f7510a81",
       "0e386626-acf3-3ae2-8c83-ee6485fe5ca2",
@@ -1315,6 +1324,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "735561fa-642d-3e5e-bebb-9a3230c0c2be",
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
       "e0ddf50b-6892-348d-8451-163686e59fb6",
       "bc011b10-232a-3b68-a341-a6b9626d3306",
@@ -1332,9 +1342,9 @@
       "43933f4c-dcaa-3339-bc8c-1f4587669a29",
       "62af6c31-4d85-3fcd-9ac0-3b7d988a78fd",
       "cadaef6f-416e-30c3-b708-8783aec57f2a",
-      "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "dec2189f-6a4f-3eb3-8c2a-3f0accccd901",
       "eebd7dfd-68f3-381a-b3f1-edbbd87b1dc6",
       "8851170a-7827-3d4d-8d38-bc8dee488468",
@@ -1398,12 +1408,14 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "215ef4b6-8ff0-4660-90e5-c7e564ff1d7e",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
+      "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "392c5b80-30cb-3b75-b636-f1a90bf95f8a",
       "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
@@ -1414,14 +1426,14 @@
       "e4d9bd4c-8c72-3426-ac1d-b7ece60c1865",
       "62621b64-38fb-332f-b397-32aab8be5c1e",
       "489b5bd8-280b-357a-9126-586f9ec948af",
-      "d8848175-50c7-3fde-8104-35ae962a58a3",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "be9434fc-2865-3401-bd39-dab9907d9784",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
-      "1df02c1d-2bba-3dd9-971f-88444a5b9f7e",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
+      "d8848175-50c7-3fde-8104-35ae962a58a3",
+      "1df02c1d-2bba-3dd9-971f-88444a5b9f7e",
       "5703a417-99d5-38cd-8d91-59f760974c79",
       "55b54d0b-e361-3006-8f8c-4c2523778753",
       "2964555b-d93b-3160-b353-77d15952fdf3",
@@ -1518,108 +1530,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T18:04:20+00:00",
-    "MSFT": "2026-12-21T18:04:24+00:00",
-    "NVDA": "2026-12-21T18:04:27+00:00",
-    "AMZN": "2026-12-21T18:04:20+00:00",
-    "GOOGL": "2026-12-21T18:04:32+00:00",
-    "META": "2026-12-21T18:04:33+00:00",
-    "JPM": "2026-12-21T18:04:35+00:00",
-    "XOM": "2026-12-21T18:04:31+00:00",
-    "KO": "2026-12-21T18:04:35+00:00",
-    "SPY": "2026-12-21T18:04:35+00:00",
-    "SH": "2026-12-21T18:03:57+00:00",
-    "PSQ": "2026-12-21T18:04:35+00:00",
-    "ANT": "2026-12-21T18:04:41+00:00"
+    "AAPL": "2026-12-21T18:09:18+00:00",
+    "MSFT": "2026-12-21T18:09:22+00:00",
+    "NVDA": "2026-12-21T18:09:15+00:00",
+    "AMZN": "2026-12-21T18:09:26+00:00",
+    "GOOGL": "2026-12-21T18:09:28+00:00",
+    "META": "2026-12-21T18:09:30+00:00",
+    "JPM": "2026-12-21T18:09:27+00:00",
+    "XOM": "2026-12-21T18:09:31+00:00",
+    "KO": "2026-12-21T18:09:30+00:00",
+    "SPY": "2026-12-21T18:09:36+00:00",
+    "SH": "2026-12-21T18:09:17+00:00",
+    "PSQ": "2026-12-21T18:09:33+00:00",
+    "ANT": "2026-12-21T18:09:39+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Anthropic, einen nicht direkt mit Amazon verbundenen Unternehmen. Das Ereignis wirkt eher als Interne Entwicklung und hat keine direkte Auswirkung auf AMZN.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Mythos “Would Have Been Minting Money,” Says Anthropic CEO Dario Amodei. Anthropic Is Leaving That Revenue on the Table",
-          "link": "https://www.tikr.com/blog/anthropic-mythos-minting-money-dario-amodei-revenue?ref=yahoofinance&tlnk=yf-261221-fp8vhrg3&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Anthropic, eine unabhängige AI-Firma, und hat keine direkte Auswirkung auf Google.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Mythos “Would Have Been Minting Money,” Says Anthropic CEO Dario Amodei. Anthropic Is Leaving That Revenue on the Table",
-          "link": "https://www.tikr.com/blog/anthropic-mythos-minting-money-dario-amodei-revenue?ref=yahoofinance&tlnk=yf-261221-fp8vhrg3&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "XOM",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf BP und ihre zukünftigen Operatoren, was ExxonMobil nicht direkt betrifft. Die aktuelle Marktlage ist gemischt, und die strategische Richtung von ExxonMobil ist derzeit nicht direkt betroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "How Can BP's Upstream Operations Drive Stronger Cash Flow Into 2030?",
-          "link": "https://finance.yahoo.com/energy/articles/bps-upstream-operations-drive-stronger-121400645.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf allgemeine Marktmeldungen und Marktteile, die für ANT direkt nicht kursrelevant sind. Der Fokus liegt auf Rohölpreisgesteigerungen und makroökonomischen Indikatoren, die für eine aktive Strategie zu früh sind. Der Sektorklima und spezifische Risiken wie FDA-B",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Mythos “Would Have Been Minting Money,” Says Anthropic CEO Dario Amodei. Anthropic Is Leaving That Revenue on the Table",
-          "link": "https://www.tikr.com/blog/anthropic-mythos-minting-money-dario-amodei-revenue?ref=yahoofinance&tlnk=yf-261221-fp8vhrg3&.tsrc=rss"
-        },
-        {
-          "title": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-today-p-130756097.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Nvidia's one-day stock swing does not directly impact Apple's strategic or financial performance.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
-          "link": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich hauptsächlich auf die Unterstützung von AI-Unternehmen durch Microsoft und eine Warnung des CEO. Dies ist keine direkte Kursbewegung für MSFT und ist bereits in den Markt integriert. Das Lagebild bleibt neutral, mit gemischten positiven und negativen Aspekten und ",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
-          "link": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html?.tsrc=rss"
-        },
-        {
-          "title": "Microsoft Backs OpenAI and Anthropic as Nadella Warns AI Could Cost Everyone More for Cybersecurity",
-          "link": "https://247wallst.com/investing/2026/12/21/microsoft-backs-openai-and-anthropic-as-nadella-warns-ai-could-cost-everyone-more-for-cybersecurity/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4625,6 +4551,92 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/anthropics-ai-hiring-spree-sends-175942407.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T18:09:22+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen berichten über den ersten Tag von Anthropic im Nasdaq 100 und betreffen nicht direkt Microsoft (MSFT). Die Marktlage bleibt im Moment neutral, da keine klaren negativen oder positiven Indikatoren für MSFT vorliegen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic Slides 7% on Its First Day in the Nasdaq 100, Snapping a Six-Day Winning Streak as Index-Driven Support Is Put to the Test",
+          "link": "https://247wallst.com/investing/2026/12/21/anthropic-slides-7-on-its-first-day-in-the-nasdaq-100-snapping-a-six-day-winning-streak-as-index-driven-support-is-put-to-the-test/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:09:15+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neuen Nachrichten beziehen sich auf andere Unternehmen (Anthropic, AMD) und sind nicht direkt auf Nvidia ausgerichtet. Der momentane negativen Lagebedarf für eine strategische Änderung.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Tom Gardner Thinks Anthropic Stock Can Top $250 Within 5 Years",
+          "link": "https://www.fool.com/investing/2026/12/21/tom-gardner-thinks-anthropic-stock-can-top-usd250-within-5-years/?.tsrc=rss"
+        },
+        {
+          "title": "Cathie Wood’s ARK Boosted Its AMD Stake by 14% in Two Weeks. The Chip Stock Just Fell 3% Today After an 18% Weekly Surge",
+          "link": "https://247wallst.com/investing/2026/12/21/cathie-woods-ark-boosted-its-amd-stake-by-14-in-two-weeks-the-chip-stock-just-fell-3-today-after-an-18-weekly-surge/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:09:26+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Spielzeugpreissteigerungen und den Anbieter Hasbro, was keinen direkten Einfluss auf Amazon hat. Die makroökonomischen Indikatoren weisen auf eine stabile, aber unentschiedene Lage hin, sodass aktuelle Strategie beibehalten wird.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Toy Prices Jumped 8.7% And Hasbro Rose 37%",
+          "link": "https://www.trefis.com/stock/has/articles/636960/toy-prices-jumped-8-7-the-most-since-1981-hasbro-is-up-37-mattel-down-30/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:09:27+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Elon Musk’s SpaceX Could Reach $500 in 2027, Says JPMorgan. Here’s the One Shift Behind the Call",
+          "link": "https://247wallst.com/investing/2026/12/21/elon-musks-spacex-could-reach-500-in-2027-says-jpmorgan-heres-the-one-shift-behind-the-call/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:09:30+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeile zeigt einen Allzeit-Hoch im November, was keine klaren Anhaltzeichen für eine veränderte Strategie bietet.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Coca-Cola Stock Hit an All-Time High in November. Is It Too Late to Buy?",
+          "link": "https://www.fool.com/investing/2026/12/21/coca-cola-stock-all-time-high-november-too-late-to-buy-ko/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:09:39+00:00",
+      "symbol": "ANT",
+      "decision": "kauf_pausieren",
+      "reason": "Unsicherheit hinsichtlich der Wettbewerbsfähigkeit und des Marktpotenzials von Anthropic, zusammen mit einer klaren Marktreaktion auf das Debüt der Aktie, deutet auf Unsicherheit hin, die eine Pausierung der Strategie rechtfertigt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Anthropic's numbers justify its valuation hype?",
+          "link": "https://finance.yahoo.com/video/can-anthropics-numbers-justify-its-valuation-hype-180516238.html?.tsrc=rss"
+        },
+        {
+          "title": "Anthropic Slides 7% on Its First Day in the Nasdaq 100, Snapping a Six-Day Winning Streak as Index-Driven Support Is Put to the Test",
+          "link": "https://247wallst.com/investing/2026/12/21/anthropic-slides-7-on-its-first-day-in-the-nasdaq-100-snapping-a-six-day-winning-streak-as-index-driven-support-is-put-to-the-test/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4632,15 +4644,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.75,
+      "last": 144.64,
       "anchor": 109.45,
       "zone": [
-        129.43,
-        139.59
+        129.42,
+        139.57
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T18:04:41+00:00"
+      "time": "2026-12-21T18:09:39+00:00"
     }
   },
   "news_block": {

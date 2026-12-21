@@ -2316,5 +2316,35 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T18:10:19+00:00",
+    "comment": "Basierend auf den Testergebnissen und der Nachbetrachtung, sind einige Schwachstellen identifiziert. Insbesondere die fehlenden Marktreaktionen auf wichtige Ereignisse, wie Quartalszahlen oder Makrodaten, und die langsame Reaktion auf negative Marktreaktionen bedürfen einer Überprüfung. Wir schlagen neue Strategien vor, um diese Defizite zu überwinden.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 15, 60)",
+        "why": "Höhere Sensibilität für kurzfristige Marktrüttelung",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 65, 75)",
+        "why": "Bessere Reaktion auf negative Marktreaktionen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(5, 100)",
+        "why": "Schnellere Kursbewegungen in Bezug auf langfristige Trends",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]

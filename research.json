@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T18:04:52+00:00",
+    "time": "2026-12-21T18:09:53+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.76,
-      "Rohöl Brent (BZ=F)": 3.9,
-      "Weizen (ZW=F)": 5.72,
-      "Gold (GC=F)": -1.32,
-      "Erdgas (NG=F)": -10.97,
-      "Volatilitätsindex VIX (^VIX)": -29.54,
-      "US-Zinsen 10 Jahre (^TNX)": 3.23,
-      "Euro in Dollar (EURUSD=X)": -0.77
+      "Rohöl WTI (CL=F)": 4.77,
+      "Rohöl Brent (BZ=F)": 3.89,
+      "Weizen (ZW=F)": 5.53,
+      "Gold (GC=F)": -1.37,
+      "Erdgas (NG=F)": -10.99,
+      "Volatilitätsindex VIX (^VIX)": -29.46,
+      "US-Zinsen 10 Jahre (^TNX)": 3.17,
+      "Euro in Dollar (EURUSD=X)": -0.79
     }
   },
   "NVDA": {
@@ -36,25 +36,21 @@
     ]
   },
   "JPM": {
-    "time": "2026-12-21T16:34:55+00:00",
+    "time": "2026-12-21T18:10:02+00:00",
     "bias": "positiv",
-    "reason": "Die kürzliche Steigerung der Aktie JPM ist positiv, unterstützt durch relevante Schlagzeilen, die auf wachsende technologische Fähigkeiten und Wachstum in der Semikundenschicht hinweisen. Der zinslose VIX-Index und die ansteigenden Zinssätze könnten den Markt stabilisieren und positive Auswirkungen auf JPM haben.",
+    "reason": "JPMorgan hat positive Nachrichten veröffentlicht, die auf Steigerung der Aktie hindeuten. Die Marktzahlen sind in der Regel positiv, da sie auf die Wachstumsprognosen der Bank hindeuten. Allerdings gibt es auch einige Risiken, da die Zinssprüche steigen, was das Kostenvorhaben der Banken beeinträchtigen kann.",
     "risks": [
-      "Fallende Erdgaspreise könnten negative Rückwirkungen auf die Einnahmen von JPM, da sie einen Großteil ihrer Einnahmen aus der Energiesektors-Unterstützung bezieht.",
-      "Geopolitische Unsicherheiten könnten den Markteinheiten wie JPM, insbesondere im Bereich Semikundenschiff, zusätzliche Risiken bringen."
+      "Zinssteigerungen können Kostenerhöhungen bei JPMorgan führen.",
+      "Die Bankenregulierung kann die Geschäftsaktivitäten einschränken.",
+      "Geopolitische Unsicherheiten könnten die Bankwirtschaft beeinträchtigen."
     ],
     "related": [
-      "JPMW",
-      "JPMC",
-      "BP",
-      "WFC",
-      "CL=F"
+      "JPM"
     ],
     "topics": [
       "US-Wirtschaft",
-      "Börsen-Indizes",
-      "Ölpreise",
-      "Banken"
+      "Bundesreserverekozahlung",
+      "Bankenregulierung"
     ]
   },
   "MSFT": {
