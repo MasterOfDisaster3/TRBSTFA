@@ -487,6 +487,10 @@
     {
       "time": "2026-12-21T13:08:10+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T13:13:11+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -678,7 +682,6 @@
       "e308811a-17fa-3d04-a287-3c92fcf8cd6a",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
-      "8a531c00-a267-3001-85b0-38f6f771cc81",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "c007b001-6459-3f03-809f-7c5a39257c7a",
       "4ec310eb-430b-396a-afb0-6ff136bf0491",
@@ -687,6 +690,7 @@
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "8a531c00-a267-3001-85b0-38f6f771cc81",
       "bfbcf74b-d687-3f7c-939a-611ebbd7860d",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "71053f09-73af-3b09-8801-75d8b13e3411",
@@ -910,7 +914,7 @@
     "ANT": [
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
-      "00f629ff-fed5-43b5-8086-c405ed67093e",
+      "bd5e9cb2-57cf-3604-a652-afd72b96be32",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
       "18c197bf-1084-36d0-9287-8e60197df2e0",
       "bba207f7-868a-323a-9fea-a24e77116f8e",
@@ -928,6 +932,7 @@
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
+      "00f629ff-fed5-43b5-8086-c405ed67093e",
       "011d5d14-b226-335e-b775-e0dc7bdef14e",
       "340a37d0-0f45-3951-9745-66732c6b7625",
       "c4de1b4c-2320-3d16-8953-2065dd468789",
@@ -3259,6 +3264,19 @@
         {
           "title": "8 Losing Months and Still a Winning Year? It Would Be an S&P 500 First Since at Least 1928",
           "link": "https://247wallst.com/investing/2026/12/21/8-losing-months-and-still-a-winning-year-it-would-be-an-sp-500-first-since-at-least-1928/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic Stockholders: Circle January 5 if You Own ANT Stock",
+          "link": "https://247wallst.com/investing/2026/12/21/anthropic-stockholders-circle-january-5-if-you-own-ant-stock/?.tsrc=rss"
         }
       ]
     }

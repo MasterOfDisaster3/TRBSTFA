@@ -1,12 +1,12 @@
 {
   "_makro": {
-    "time": "2026-12-21T13:03:25+00:00",
+    "time": "2026-12-21T13:13:17+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.77,
-      "Rohöl Brent (BZ=F)": 4.08,
-      "Weizen (ZW=F)": 5.67,
-      "Gold (GC=F)": -1.02,
-      "Erdgas (NG=F)": -11.27,
+      "Rohöl WTI (CL=F)": 4.82,
+      "Rohöl Brent (BZ=F)": 4.23,
+      "Weizen (ZW=F)": 5.77,
+      "Gold (GC=F)": -0.91,
+      "Erdgas (NG=F)": -11.7,
       "Volatilitätsindex VIX (^VIX)": -29.38,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
       "Euro in Dollar (EURUSD=X)": -0.7
@@ -148,28 +148,27 @@
     ]
   },
   "ANT": {
-    "time": "2026-12-21T12:03:55+00:00",
+    "time": "2026-12-21T13:13:29+00:00",
     "bias": "neutral",
-    "reason": "Die aktuelle Situation ist komplex und zeigt both positive und negative Aspekte. Positive Trends umfassen den Eingang von ANT in den Nasdaq-100 und eine starke Aktienbewertung. Negative Faktoren sind die abnehmenden Kurse von verbundenen Unternehmen und die Anzeichen für mögliche Lieferkettenschwierigkeiten. Makro-Indikatoren sind gemischt, was die Bilanz insgesamt stabil hält.",
+    "reason": "Die Schlagzeilen weisen unterschiedliche Tendenzen auf, was einen neutralen Standpunkt nahelegt. Die Kursbewegung der Anteile ist stark und könnte weiter steigen, aber gleichzeitig gibt es auch Risiken durch mögliche Kursabschläge und geopolitische Unsicherheiten.",
     "risks": [
-      "Abhängigkeit von verbundenen Unternehmen mit negativen Trends",
-      "Lieferkettenschwierigkeiten in technischen Sektoren",
-      "Unruhe in der ökonomischen Entwicklung",
-      "Variationen in Ölpreisen",
-      "Politische Risiken in Supply-Chain-Management"
+      "Fallende Kurse durch Warnungen von Analysten und mögliche Schwankungen im AI-Sektor",
+      "Geopolitische Risiken und Energiepreisfluktuationen",
+      "Schwankungen im Streaming-Markt",
+      "Fallende Erdgas-Kurse, die den Gesamtkurs beeinflussen könnten"
     ],
     "related": [
       "ANTG",
-      "DELL",
-      "NVDA",
+      "NFLX",
+      "GOOGL",
       "CL=F",
-      "OIH"
+      "OIL"
     ],
     "topics": [
-      "Semiconductor Sector",
-      "Tech Supply Chain",
-      "Economic Growth",
-      "Oil Prices"
+      "Streaming-Dienste",
+      "Netzwerke",
+      "Technologie-Markt",
+      "Energiepreise"
     ]
   },
   "META": {

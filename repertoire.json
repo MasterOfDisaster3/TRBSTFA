@@ -49,9 +49,10 @@
         1.88
       ],
       "widerlegt_wenn": {
-        "verluste_in_folge": 3,
-        "verlust_pct": -11.8
-      }
+        "verluste_in_folge": 2,
+        "verlust_pct": -10.0
+      },
+      "quelle": "Sprachmodell"
     }
   },
   "_history": [

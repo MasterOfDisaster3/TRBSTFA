@@ -1279,5 +1279,43 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T13:13:46+00:00",
+    "comment": "Basis ist, dass der Bot in den vorliegenden Tests keine Transaktionen absolviert hat. Deshalb ist es wichtig, neue Strategien zu entwickeln, die effektivere Handelssignale erzeugen und eventuelle große Kursbewegungen besser erkennen. Zusätzlich sind Makroökonomische Ereignisse oder wichtige Informationen zu berücksichtigen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(3, 25, 75)",
+        "why": "Mittlere RSI-Periode und eine relative hohe Ausstiegs-Marke, um Kursbewegungen besser zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 60, 80)",
+        "why": "Kurze RSI-Periode und hohe Ausstiegs-Marke, um schnelle Kursbewegungen zu erkennen und zu reagieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 20, 70)",
+        "why": "Optimale RSI-Periode mit einer geringen Ausstiegs-Marke, um schnell reagieren zu können.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 20, 60, 100)",
+        "why": "Kurze RSI-Periode und hohe Ausstiegs-Marke, um schnelle Kursbewegungen zu erkennen und zu reagieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]
