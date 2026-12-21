@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9343000135323347,
-  "last_equity": 10001.728228006363,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 9999.872570428848,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -787,6 +787,10 @@
     {
       "time": "2026-12-21T20:04:44+00:00",
       "equity": 10001.73
+    },
+    {
+      "time": "2026-12-21T20:10:01+00:00",
+      "equity": 9999.87
     }
   ],
   "start_capital": 10000.0,
@@ -856,11 +860,11 @@
       "c244ec13-b138-3bc4-b6e9-ee5e4fc7b0b0",
       "8f4f78fc-b1b1-39e5-a116-a3c5db50676b",
       "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
-      "005ac9be-705f-3c47-ae8a-5f9e0d316619",
       "a50602f0-4bc1-36ca-a599-098847190ff3",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
+      "bb2c2534-87cc-3268-8d39-6a532d5891bd",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "e2387fa0-b7cc-3a70-aff9-c8a26de64816",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
@@ -869,6 +873,7 @@
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "005ac9be-705f-3c47-ae8a-5f9e0d316619",
       "9c6b257e-009a-304d-9330-67585681898a",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
       "a3bd8641-a05e-3bd9-8868-0def59ddf8c6",
@@ -939,6 +944,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "27cd8fc3-da6c-4d45-8ebe-99fa898bf1c8",
       "7086a3db-4854-3b68-939a-3947f9b47459",
       "6697a2a4-9444-3570-9832-3e044d039a60",
       "1b48fcdd-abe8-39cf-b554-5d45847fb1e5",
@@ -949,13 +955,14 @@
       "5444c30d-8e87-3f2f-b75a-d0ef787a2c2f",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "8baa32df-7c64-3a0e-98fd-42f94c7fa355",
-      "81d2d628-da02-30e7-81b6-f70f7e4b3929",
       "2832bc47-5607-33c1-91d4-51092bc7432f",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "a0306553-0cff-3574-afe0-62f13250c01f",
+      "bb2c2534-87cc-3268-8d39-6a532d5891bd",
       "55299968-4f54-393c-a600-37c722182f47",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "22e96c00-1d7a-3a10-9cfe-f65f56d3c17a",
+      "81d2d628-da02-30e7-81b6-f70f7e4b3929",
       "32c12e33-b07e-39fb-8d11-b1185d481b8a",
       "1e99e11a-db2f-3ea6-bdb2-f1b09c7dc799",
       "d8d1b69e-4b09-3657-a6a2-fdbb387a9013",
@@ -1258,6 +1265,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "96526e07-7dc1-365a-aeda-58f1cc7e258e",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
@@ -1566,12 +1574,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "215ef4b6-8ff0-4660-90e5-c7e564ff1d7e",
+      "96526e07-7dc1-365a-aeda-58f1cc7e258e",
       "956f6deb-143b-36d8-9c47-bb37eea22233",
       "10064c38-4e68-36cb-8558-d167f3082ef5",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
@@ -1581,13 +1590,13 @@
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "392c5b80-30cb-3b75-b636-f1a90bf95f8a",
-      "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
       "2ef1a97d-95a4-3dd3-acab-112d86508328",
       "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "6cb88cc4-f565-4854-9ffc-e0b965cb2e07",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
+      "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
       "e8ebe05a-e518-3889-8408-519f5e32aed2",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
@@ -1700,82 +1709,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T20:04:28+00:00",
-    "MSFT": "2026-12-21T20:04:30+00:00",
-    "NVDA": "2026-12-21T20:04:29+00:00",
-    "AMZN": "2026-12-21T20:04:32+00:00",
-    "GOOGL": "2026-12-21T20:04:30+00:00",
-    "META": "2026-12-21T20:04:33+00:00",
-    "JPM": "2026-12-21T20:04:28+00:00",
-    "XOM": "2026-12-21T20:04:31+00:00",
-    "KO": "2026-12-21T20:04:37+00:00",
-    "SPY": "2026-12-21T20:04:36+00:00",
-    "SH": "2026-12-21T20:04:10+00:00",
-    "PSQ": "2026-12-21T20:03:48+00:00",
-    "ANT": "2026-12-21T20:04:40+00:00"
+    "AAPL": "2026-12-21T20:09:20+00:00",
+    "MSFT": "2026-12-21T20:09:22+00:00",
+    "NVDA": "2026-12-21T20:09:26+00:00",
+    "AMZN": "2026-12-21T20:09:28+00:00",
+    "GOOGL": "2026-12-21T20:09:30+00:00",
+    "META": "2026-12-21T20:09:32+00:00",
+    "JPM": "2026-12-21T20:09:34+00:00",
+    "XOM": "2026-12-21T20:09:32+00:00",
+    "KO": "2026-12-21T20:09:25+00:00",
+    "SPY": "2026-12-21T20:09:34+00:00",
+    "SH": "2026-12-21T20:09:02+00:00",
+    "PSQ": "2026-12-21T20:09:31+00:00",
+    "ANT": "2026-12-21T20:09:39+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T14:42:39+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf zukünftige Entwicklungslinien und spezifische Ereignisse und weisen keinen direkten Einfluss auf die laufende Strategie oder den aktuell positiven Marktzustand von NVIDIA (NVDA) hin. Die geographischen und makroökonomischen Indikatoren weisen auf eine weiterh",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Air Taxis Were Supposed to Carry Paying Passengers in 2026. They Didn't. Here's the Realistic Timeline Now.",
-          "link": "https://www.fool.com/investing/2026/12/21/air-taxis-were-supposed-to-carry-paying-passengers-in-2026-they-didnt-heres-the-realistic-timeline-now/?.tsrc=rss"
-        },
-        {
-          "title": "Futures up as Nvidia and Alphabet fuel rally, OpenAI stops training of experimental model",
-          "link": "https://finance.yahoo.com/video/futures-up-as-nvidia-and-alphabet-fuel-rally-openai-stops-training-of-experimental-model-143949397.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:42:45+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich hauptsächlich auf andere Unternehmen (Nvidia, Alphabet, Oracle) und OpenAI. Es gibt keine direkten negativen oder positiven Nachrichten für Google. Die makroökonomischen Indikatoren weisen gemischte Tendenzen auf, aber keine, die Google besonders stark beeinflussen. Da",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Futures up as Nvidia and Alphabet fuel rally, OpenAI stops training of experimental model",
-          "link": "https://finance.yahoo.com/video/futures-up-as-nvidia-and-alphabet-fuel-rally-openai-stops-training-of-experimental-model-143949397.html?.tsrc=rss"
-        },
-        {
-          "title": "Oracle stock rises on AI trade optimism, US government data initiative",
-          "link": "https://finance.yahoo.com/markets/article/oracle-stock-extends-gains-as-ai-trade-rebounds-143718155.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:42:48+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen betreffen Oracle und zeigen positive Trends in der AI-Branchenoptimismus und US-Regierung. Diese Informationen haben keine direkte Einfluss auf META und die gegebenen Marktindikatoren weisen ebenfalls keine klaren Trends für eine Aktionserweiterung auf.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Oracle stock rises on AI trade optimism, US government data initiative",
-          "link": "https://finance.yahoo.com/markets/article/oracle-stock-extends-gains-as-ai-trade-rebounds-143718155.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:42:58+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Why AI guardrails could spark a Congressional fight",
-          "link": "https://finance.yahoo.com/video/why-ai-guardrails-could-spark-a-congressional-fight-143703108.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T14:47:38+00:00",
       "symbol": "NVDA",
@@ -4727,6 +4676,62 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-growing-faster-ever-195700430.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T20:09:22+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf SpaceX und Paccar und bietet keine direkte relevante Information für Microsoft. Die aktuelle makroökonomische Unsicherheit, insbesondere die Veränderungen im Erdgasmarkt, bleibt das Hauptrisiko.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Why Is SpaceX Worth 34 Times Paccar?",
+          "link": "https://www.trefis.com/stock/spcx/articles/636975/why-is-spacex-worth-34-times-paccar/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:09:26+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen deuten lediglich auf innenfirmäre Entwicklungen hin und weisen keine klaren Kursbewegungsantriebe oder strukturelle Änderungen auf. Die Geopolitik und die Abhängigkeiten bleiben für den Moment stabil.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia CEO Jensen Huang apologizes again, says he's 'all in' with year-end message to employees",
+          "link": "https://finance.yahoo.com/technology/article/nvidia-ceo-jensen-huang-apologizes-again-says-hes-all-in-with-year-end-message-to-employees-200618536.html?.tsrc=rss"
+        },
+        {
+          "title": "Why Is SpaceX Worth 34 Times Paccar?",
+          "link": "https://www.trefis.com/stock/spcx/articles/636975/why-is-spacex-worth-34-times-paccar/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:09:30+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Anthropic und ihre Beteiligung an der Nasdaq 100. Da diese Information nicht direkt auf GOOGL einwirkt, weist das Lagebild weiterhin positive Indikatoren auf, bleibt die Strategie unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic shares plunge 11% after stock joins Nasdaq 100 index",
+          "link": "https://nypost.com/2026/12/21/business/anthropic-shares-plunge-11-after-stock-joins-nasdaq-100-index/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:09:39+00:00",
+      "symbol": "ANT",
+      "decision": "kauf_pausieren",
+      "reason": "Unsicherheit hinsichtlich der Marktreaktion auf die Einreichung in den Nasdaq 100, zusätzliche geopolitische und technologische Herausforderungen, sowie hohe Marktvolatilität.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic shares plunge 11% after stock joins Nasdaq 100 index",
+          "link": "https://nypost.com/2026/12/21/business/anthropic-shares-plunge-11-after-stock-joins-nasdaq-100-index/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4734,15 +4739,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 146.11,
+      "last": 147.35,
       "anchor": 109.45,
       "zone": [
-        129.56,
-        139.86
+        129.69,
+        140.11
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T20:04:40+00:00"
+      "time": "2026-12-21T20:09:39+00:00"
     }
   },
   "news_block": {
