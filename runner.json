@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9337999619961611,
+  "fx_rate_to_eur": 0.9336999743440337,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -395,6 +395,10 @@
     {
       "time": "2026-12-21T11:13:13+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T11:18:17+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -445,6 +449,7 @@
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
+      "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "d71937bd-0bab-3e23-960c-4a690817150d",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
@@ -466,16 +471,19 @@
       "340a37d0-0f45-3951-9745-66732c6b7625",
       "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff",
       "ceac3f00-e018-3ccc-a1ec-282c76aba8ce",
-      "57d1d5ae-f3f0-3e00-88ec-3bc4e4dcefa6",
-      "2b521288-bf97-46eb-9cb5-bf4529813d2c",
+      "efb23efb-1883-3ff7-a0dc-d57bbc3f1e9f",
       "df8c6157-3333-3ac7-8848-c3aa67b366d1",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "48340a73-f182-3a9c-ab27-1612018162fc",
+      "a80d6de5-c694-3de8-9cd7-db401adff721",
+      "aab0f041-63be-3136-afe0-488552175d83",
       "9dd0e27a-ef3d-3ec0-b1ab-5a5b7b496268",
+      "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
       "d8885d5e-06ac-3cde-a15e-70be44cdf8b1",
       "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "0c1f8bc7-3289-33a7-a70a-f1278346b4c9",
-      "aab0f041-63be-3136-afe0-488552175d83",
+      "57d1d5ae-f3f0-3e00-88ec-3bc4e4dcefa6",
+      "2b521288-bf97-46eb-9cb5-bf4529813d2c",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
@@ -595,12 +603,12 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
+      "c65761e8-a795-4b27-bf41-28d4308e5223",
       "353ae5a7-09b2-377e-9263-228160e63f7b",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "90a06bfc-005a-3881-97d4-80da92dff861",
-      "122ccc82-3420-3db0-bb79-4f3c4219bfa3",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "7227b122-3724-3234-9c58-f85626e9bdf1",
       "fcb907d4-a153-30c5-813b-304d2d5166a6",
@@ -613,6 +621,7 @@
       "89aa833f-10a2-3870-9b1f-9ce36b3bf6a8",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "122ccc82-3420-3db0-bb79-4f3c4219bfa3",
       "a3483d0e-76d7-3ac3-be08-367482fa8fab",
       "b341ee31-1008-3eb8-bc13-9f992eb93bad",
       "571279be-b82f-3b01-9d13-2b8110b5c149",
@@ -742,6 +751,7 @@
     ],
     "ANT": [
       "00f629ff-fed5-43b5-8086-c405ed67093e",
+      "b8e34616-309e-3196-b256-a04eb3b10ebd",
       "0de4975d-3b9a-3ba1-a360-0037d1908c96",
       "df8c6157-3333-3ac7-8848-c3aa67b366d1",
       "011d5d14-b226-335e-b775-e0dc7bdef14e",
@@ -2141,6 +2151,66 @@
         {
           "title": "Cantor Fitzgerald’s Top 3 Chip Stocks for 2027 -- and the 1 Stock on the List I’d Dump",
           "link": "https://www.fool.com/investing/2026/12/21/cantor-fitzgerald-s-top-3-chip-stocks-for-2027-and-the-1-stock-on-the-list-i-d-dump/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf die Earnings-Growth von Micron im S&P, was keinen direkten Einfluss auf MSFT hat. Der Makro-Lagebildunterschied in der Volatilität des VIX und der steigenden Zinssätze bleibt neutral, da keine klaren Anzeichen für einen Kursverlauf bei MSFT vorhanden sind.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Micron Is “Two and a Half Full Percentage Points” of S&P Earnings Growth, Talkington Says. Index Funds Ride Memory Prices",
+          "link": "https://www.tikr.com/blog/micron-is-two-and-a-half-full-percentage-points-of-sp-earnings-growth-talkington-says-index-funds-ride-memory-prices?ref=yahoofinance&tlnk=yf-261221-3j96fgr7&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen weisen keine direkten, kursrelevanten Einflüsse auf NVDA auf. Das Lagebild zeigt trotz einiger Warnsignale einen neutralen Standpunkt und einen ansteigenden Aktienkurs. Die gegebenen Schlagzeilen beziehen sich auf allgemeine Marktentwicklungen und nicht spezifisch auf NVDA.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "5 winners and 5 losers that helped or hurt your portfolio in 2026",
+          "link": "https://financialpost.com/investing/5-winners-losers-helped-hurt-portfolio-2026/?.tsrc=rss"
+        },
+        {
+          "title": "Tech on Deck to Lift Wall Street Pre-Bell; Asia, Europe Up",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/tech-deck-lift-wall-street-110903561.html?.tsrc=rss"
+        },
+        {
+          "title": "Micron Is “Two and a Half Full Percentage Points” of S&P Earnings Growth, Talkington Says. Index Funds Ride Memory Prices",
+          "link": "https://www.tikr.com/blog/micron-is-two-and-a-half-full-percentage-points-of-sp-earnings-growth-talkington-says-index-funds-ride-memory-prices?ref=yahoofinance&tlnk=yf-261221-3j96fgr7&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf einen Persönlichkeitsforscher und sprechen nicht direkt über Meta oder die technischen Aspekte des Unternehmens. Die aktuelle Lage und Makrolage deuten eher positiv und stabil auf, was die laufende Strategie nicht beeinflusst.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Stop buying crap: Stacy London's new rules of smart shopping",
+          "link": "https://finance.yahoo.com/video/stop-buying-crap-stacy-londons-110000419.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf die nächste Woche und bieten keine klaren Anhaltspunkte für die laufende Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Five things to watch in markets in the week ahead",
+          "link": "https://finance.yahoo.com/markets/articles/five-things-watch-markets-week-110334869.html?.tsrc=rss"
         }
       ]
     }

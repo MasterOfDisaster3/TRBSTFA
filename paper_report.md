@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,338.00 |
-| Marktwert Portfolio | 4,499.53 | 4,201.66 |
-| Liquidität (Cash) | 5,496.47 | 5,132.60 |
-| **Depotwert gesamt** | **9,996.00** | **9,334.26** |
+| Startkapital | 10,000.00 | 9,337.00 |
+| Marktwert Portfolio | 4,499.53 | 4,201.21 |
+| Liquidität (Cash) | 5,496.47 | 5,132.05 |
+| **Depotwert gesamt** | **9,996.00** | **9,333.27** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen enthalten keine offensichtlich kursrelevanten Informationen, die die laufende Strategie beeinflussen könnten. Die Nachrichten sind eher allgemein und beziehen sich auf die zukünftige Analyse von Analysten. Der momentane Trend der Aktie NVDA ist ansteigend, und die makroökonomischen )
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf die Earnings-Growth von Micron im S&P, was keinen direkten Einfluss auf MSFT hat. Der Makro-Lagebildunterschied in der Volatilität des VIX und der steigenden Zinssätze bleibt neutral, da keine klaren Anzeichen für einen Kursverlauf bei MSFT vorhanden sind.)
+- NVDA (volatil): hold – Kurs 141.22; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen keine direkten, kursrelevanten Einflüsse auf NVDA auf. Das Lagebild zeigt trotz einiger Warnsignale einen neutralen Standpunkt und einen ansteigenden Aktienkurs. Die gegebenen Schlagzeilen beziehen sich auf allgemeine Marktentwicklungen und nicht spezifisch auf NVDA.)
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46
+- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf einen Persönlichkeitsforscher und sprechen nicht direkt über Meta oder die technischen Aspekte des Unternehmens. Die aktuelle Lage und Makrolage deuten eher positiv und stabil auf, was die laufende Strategie nicht beeinflusst.)
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
