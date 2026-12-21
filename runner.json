@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.934099949467831,
+  "fx_rate_to_eur": 0.9340000015587807,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -843,6 +843,10 @@
     {
       "time": "2026-12-21T22:05:00+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-21T22:34:53+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -910,23 +914,27 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "ddc2580e-46a8-386a-b501-45bf0015b94d",
       "af2cfd65-c95c-3cdd-8ddc-04654660a6e1",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "5a163987-3090-38c5-8a40-bc332343f670",
       "b53c7526-06bf-376a-a595-0c4c2bed0b92",
       "d330ce3b-05ea-3d6a-b41e-72225a39d4a8",
       "39f9dfda-6a76-3dfd-8657-be0568a7e3fa",
+      "c9708846-5590-306e-86a3-90f2e7bd9924",
       "e09198fb-4029-3538-bc30-258add0d6521",
-      "3552bcbf-a399-3831-bdba-439044ec5d85",
-      "25e5350f-2fa1-3857-b694-93a8463b0c57",
       "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
       "a50602f0-4bc1-36ca-a599-098847190ff3",
+      "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "e22de729-96a8-3548-a243-b920805e7269",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
+      "3552bcbf-a399-3831-bdba-439044ec5d85",
+      "25e5350f-2fa1-3857-b694-93a8463b0c57",
       "e2387fa0-b7cc-3a70-aff9-c8a26de64816",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "f2df3611-077e-3164-b6fd-d41d70031779",
@@ -1013,22 +1021,26 @@
     ],
     "NVDA": [
       "b2f51ee4-7210-488c-850b-9e08b8555b95",
+      "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
       "e8f92278-09a2-3df4-9c47-7e300375a761",
       "f7fba3a2-1476-36c4-9abc-b4d82e198806",
       "0bc23b4b-f7d0-398f-b622-b3cab1d2bc57",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "c72e3051-d475-3cd4-a586-8cb50d1c3d94",
+      "abcee58e-70f1-3a12-95dd-4cbe04bad54c",
       "e994f777-e67e-3e1b-b341-e2f1cc62094b",
       "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
-      "5a163987-3090-38c5-8a40-bc332343f670",
-      "b53c7526-06bf-376a-a595-0c4c2bed0b92",
+      "8d90f000-8bea-3571-991b-7f8c8540b807",
       "56a4eb30-2e1c-32a3-a421-783e6bcefc7a",
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "8406af53-4e98-3113-968b-7525cd7ee5ad",
-      "5a957e61-4819-3a30-aec3-b4dcf7244db0",
       "dff00df9-2c26-3c20-ae42-59cbbdb10a5f",
+      "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "9115f4ef-5892-302f-a8dc-f1126ab95296",
+      "5a163987-3090-38c5-8a40-bc332343f670",
+      "b53c7526-06bf-376a-a595-0c4c2bed0b92",
+      "5a957e61-4819-3a30-aec3-b4dcf7244db0",
       "56a11e1d-067b-38a7-9eb6-476a1b94b7fb",
       "27cd8fc3-da6c-4d45-8ebe-99fa898bf1c8",
       "3baf50a1-e4dc-3e12-b65b-5844ee52d449",
@@ -1258,7 +1270,7 @@
     ],
     "AMZN": [
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
-      "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a2e99f29-9ff8-3ea6-bdb7-01067f3de9c2",
@@ -1268,15 +1280,17 @@
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "db25752b-1416-3cda-8bbf-389e9dec2af8",
       "f2df3611-077e-3164-b6fd-d41d70031779",
+      "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "e22de729-96a8-3548-a243-b920805e7269",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
       "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
-      "1339381b-adf1-382f-bf42-00b5dac99292",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "1339381b-adf1-382f-bf42-00b5dac99292",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
       "e29734db-0e53-3272-988b-b372a8bb9df6",
@@ -1361,6 +1375,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "7247f536-b131-3b81-bfee-5eb1840f976e",
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "63b41581-5595-4e28-9860-af316581ef20",
       "38ffc1b8-6187-38da-a699-ac623998f077",
@@ -1463,10 +1478,11 @@
     ],
     "META": [
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "42c7b8e4-b597-3666-8a98-36de63abe278",
       "be73331e-82f3-3995-96b6-c8cc1cd0dbcd",
-      "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
+      "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "e22de729-96a8-3548-a243-b920805e7269",
       "bce00462-c5c1-3f2c-b579-312832198b80",
@@ -1475,11 +1491,13 @@
       "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
       "55b54d0b-e361-3006-8f8c-4c2523778753",
       "090aa511-a612-39f7-b880-c5e983026b2f",
-      "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
+      "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
+      "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
+      "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "dadeb448-f945-37cf-94d6-7fd59bb04395",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
@@ -1594,6 +1612,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "0cc3c2e2-ceb5-3111-8200-e47bd259c3e6",
       "7aafc815-4d81-3740-a733-27580f955a45",
       "e804d221-b499-3fcf-97fd-37bc6cc12a91",
       "735561fa-642d-3e5e-bebb-9a3230c0c2be",
@@ -1603,17 +1622,18 @@
       "6c559ddf-5754-3ea5-8567-3befa01cbc96",
       "0702a52e-ceab-3641-a4b9-415ed068e3b5",
       "717f47b4-e46b-3b39-aac4-7642f54c65a8",
-      "f391d87d-e429-3b43-ac77-57ffbbfb76db",
       "f31c2ef5-044c-3aea-89fe-e0963ab4c58c",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
+      "0930fd11-45b1-32a5-aab8-b11ad98fd536",
       "b7f1d856-00db-3bf3-837c-9023149883d4",
       "0b4f87ca-8fab-31fd-8df4-2592be8e4580",
       "2c729285-ca13-3652-b709-0b5ae4cf5e62",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "a52618f2-4d9b-35d9-98ec-a90274b546f0",
-      "43933f4c-dcaa-3339-bc8c-1f4587669a29",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "f391d87d-e429-3b43-ac77-57ffbbfb76db",
+      "43933f4c-dcaa-3339-bc8c-1f4587669a29",
       "62af6c31-4d85-3fcd-9ac0-3b7d988a78fd",
       "7031073b-b0ea-3b99-9e55-20e798349f20",
       "cadaef6f-416e-30c3-b708-8783aec57f2a",
@@ -1635,6 +1655,7 @@
       "e884888d-84bb-35a6-a18b-3d381f7153bd",
       "c778c546-d23e-3741-b021-f8e848cf985e",
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
+      "aa8090a7-4424-317d-b653-28d694735d36",
       "df695399-d77e-33d0-b562-b9d07155d7d1",
       "a5f168c6-54b5-3344-9f76-454cd5ec6ff1",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
@@ -1692,14 +1713,15 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
       "51c8cc74-bf1e-4821-8f87-a26b95e56134",
+      "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "38ffc1b8-6187-38da-a699-ac623998f077",
@@ -1708,13 +1730,14 @@
       "b9ad60e1-c2e2-3149-8f5b-9344d52d22ff",
       "96526e07-7dc1-365a-aeda-58f1cc7e258e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
-      "2ef1a97d-95a4-3dd3-acab-112d86508328",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "5a163987-3090-38c5-8a40-bc332343f670",
       "c1033b6b-443c-4cf7-bb45-10573ca51a99",
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "a4de0c5c-47d9-3932-a24e-95bd96a788b7",
+      "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "2ef1a97d-95a4-3dd3-acab-112d86508328",
       "956f6deb-143b-36d8-9c47-bb37eea22233",
       "10064c38-4e68-36cb-8558-d167f3082ef5",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
@@ -1858,134 +1881,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T16:09:18+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Palantir und weisen keine direkten Kursbewegungen für Microsoft zu.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Is Palantir Stock Overvalued?",
-          "link": "https://www.trefis.com/stock/pltr/articles/637161/is-palantir-stock-overvalued/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:09:21+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich hauptsächlich auf andere Unternehmen oder Themen wie die AI-Trade und die Untersuchungen. Es gibt keine direkten Meldungen über NVIDIA (NVDA), die die laufende Strategie betreffen könnten. Die makroökonomischen Indikatoren weisen ein gemischtes Bild auf, aber es gibt k",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Is the “AI trade” now just the Anthropic trade?",
-          "link": "https://www.fool.com/investing/2026/12/21/is-the-ai-trade-now-just-the-anthropic-trade/?.tsrc=rss"
-        },
-        {
-          "title": "Own Nvidia? Watch The Investigations, Not China",
-          "link": "https://www.trefis.com/stock/nvda/articles/637126/own-nvidia-watch-the-investigations-not-china/2026-12-21?.tsrc=rss"
-        },
-        {
-          "title": "BYD Just Sold Half a Million Vehicles in a Month. Here's the Bad News.",
-          "link": "https://www.fool.com/investing/2026/12/21/byd-sold-half-million-vehicles-in-month-the-bad-news/?.tsrc=rss"
-        },
-        {
-          "title": "Why Angel Studios Stock Popped Today",
-          "link": "https://www.fool.com/investing/2026/12/21/why-angel-studios-stock-popped-today/?.tsrc=rss"
-        },
-        {
-          "title": "Why Cars.com Stock Shot Higher Today",
-          "link": "https://www.fool.com/investing/2026/12/21/why-cars-com-stock-shot-higher-today/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:09:24+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Tesla und Elon Musk und weisen keine direkte Einflussnahme auf Google aus. Das Lagebild bleibt neutral mit potenziell positiven Makroindikatoren für Google.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "‘Tesla Is a Granny Shot,’ Says Tom Lee. TSLA Is Up 14% in a Week as Elon Musk Says Used Tesla Prices Are ‘Rising Fast’",
-          "link": "https://247wallst.com/investing/2026/12/21/tesla-is-a-granny-shot-says-tom-lee-tsla-is-up-14-in-a-week-as-elon-musk-says-used-tesla-prices-are-rising-fast/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:09:34+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Der neue Schlagzettel bezieht sich auf den einzelnen Aktienhändler Anthropic und zeigt kein Kursrelevantes Ereignis für ANT. Die aktuelle Makrolage zeigt eine gemischte Dynamik, was der Routine keinen Anlass gibt, die Strategie zu ändern.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Is the “AI trade” now just the Anthropic trade?",
-          "link": "https://www.fool.com/investing/2026/12/21/is-the-ai-trade-now-just-the-anthropic-trade/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:14:18+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf die Pläne von NinjaTrader und die Anfrage nach Single-Stock-Perps für Nvidia, was weder direkt Apple noch den breiteren Markt betreffen und keine Kursrelevanten Informationen enthält.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "NinjaTrader plans more single-stock perps as Nvidia leads early demand",
-          "link": "https://finance.yahoo.com/markets/options/articles/ninjatrader-plans-more-single-stock-161001065.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:14:22+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf die Pläne von NinjaTrader und beinhaltet keinen direkten Einfluss auf NVIDIA. Die aktuelle positiv ausgerichtete Lage bild und das Makrolage bleiben unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "NinjaTrader plans more single-stock perps as Nvidia leads early demand",
-          "link": "https://finance.yahoo.com/markets/options/articles/ninjatrader-plans-more-single-stock-161001065.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:14:23+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten beziehen sich auf andere Unternehmen und sind eher spekulativ, ohne direkten Einfluss auf Amazon.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Opinion: A “Massive CapEx Cut” Would Spark AI’s Biggest Rally, per Scott Galloway. So Where Does That Leave Meta?",
-          "link": "https://www.tikr.com/blog/opinion-a-massive-capex-cut-would-spark-ais-biggest-rally-per-scott-galloway-so-where-does-that-leave-meta?ref=yahoofinance&tlnk=yf-261221-m9w49w7v&.tsrc=rss"
-        },
-        {
-          "title": "MELI's Argentina Loyalty Expansion Tests Its Free Shipping Playbook",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/melis-argentina-loyalty-expansion-tests-145700985.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:14:22+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen betreffen positive Entwicklungen für Google im Cloud-Business und weisen keine Kursrelevanz für eine aktive Strategie auf. Die gemischten Makroökonomikindikatoren und die allgemeine Stabilisierung des VIX haben keinen direkten Einfluss auf die Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Google's Cheaper Gemini Helium Lifts Alphabet Stock as Cloud Backlog Hits $561 Billion",
-          "link": "https://finance.yahoo.com/technology/ai/articles/googles-cheaper-gemini-helium-lifts-160122311.html?.tsrc=rss"
-        },
-        {
-          "title": "Opinion: A “Massive CapEx Cut” Would Spark AI’s Biggest Rally, per Scott Galloway. So Where Does That Leave Meta?",
-          "link": "https://www.tikr.com/blog/opinion-a-massive-capex-cut-would-spark-ais-biggest-rally-per-scott-galloway-so-where-does-that-leave-meta?ref=yahoofinance&tlnk=yf-261221-m9w49w7v&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T16:14:27+00:00",
       "symbol": "META",
@@ -4819,6 +4714,154 @@
         {
           "title": "Why I’m Bearish on Anthropic (ANT) Despite Claude’s Growth",
           "link": "https://finance.yahoo.com/technology/ai/articles/why-m-bearish-anthropic-ant-212100671.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crises —then cashing in on it",
+          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-ceo-blasts-ai-labs-215548637.html?.tsrc=rss"
+        },
+        {
+          "title": "Microsoft CEO warns AI could impose 'permanent tax' on cyber defense",
+          "link": "https://www.foxbusiness.com/technology/microsoft-ceo-warns-ai-could-impose-permanent-tax-cyber-defense?.tsrc=rss"
+        },
+        {
+          "title": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
+          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/?.tsrc=rss"
+        },
+        {
+          "title": "Opinion: “Rates Are Not the Wall. Time Is the Wall.” Amazon and Meta Need Their AI to Pay Off Sooner",
+          "link": "https://www.tikr.com/blog/opinion-rates-are-not-the-wall-time-is-the-wall-amazon-and-meta-need-their-ai-to-pay-off-sooner?ref=yahoofinance&tlnk=yf-261221-c4r6pvg9&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "keine direkten Nachrichten zu NVIDIA, nur allgemeine Markenews ohne Kursrelevanz",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "If a Stock Market Crash Is Coming, Warren Buffett Said This Is the No. 1 Move Investors Should Make",
+          "link": "https://www.fool.com/investing/2026/12/21/if-a-stock-market-crash-is-coming-warren-buffett-said-this-is-the-no-1-move-investors-should-make/?.tsrc=rss"
+        },
+        {
+          "title": "Top Stock Reports for NVIDIA, Walmart & Merck",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/top-stock-reports-nvidia-walmart-210500612.html?.tsrc=rss"
+        },
+        {
+          "title": "Micron Is Moving Beyond Memory Chips Into Custom HBM. Here's Why It Matters.",
+          "link": "https://www.fool.com/investing/2026/12/21/micron-moving-beyond-memory-chips-custom-hbm-why-matters/?.tsrc=rss"
+        },
+        {
+          "title": "2027 Market Outlook: Why Stocks Could Keep Climbing",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/2027-market-outlook-why-stocks-212300107.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen weisen auf langfristige Herausforderungen hin, jedoch gibt es keine klaren negativen Indikatoren für Amazon. Die strategische Richtung bleibt unklar, und es gibt keine dringenden Anhaltspunkte für eine aktive Handlung.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Opinion: “Rates Are Not the Wall. Time Is the Wall.” Amazon and Meta Need Their AI to Pay Off Sooner",
+          "link": "https://www.tikr.com/blog/opinion-rates-are-not-the-wall-time-is-the-wall-amazon-and-meta-need-their-ai-to-pay-off-sooner?ref=yahoofinance&tlnk=yf-261221-c4r6pvg9&.tsrc=rss"
+        },
+        {
+          "title": "2027 Market Outlook: Why Stocks Could Keep Climbing",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/2027-market-outlook-why-stocks-212300107.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
+          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich hauptsächlich auf Google und andere Unternehmen und weisen keine klaren, kursrelevanten Informationen für Meta hin. Der aktuelle Makro-Context zeigt eine gemischte Entwicklung, was im Lagebild bereits berücksichtigt ist. Die zukunftsweisenden AI-Anwendungen werden erwä",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Opinion: “Rates Are Not the Wall. Time Is the Wall.” Amazon and Meta Need Their AI to Pay Off Sooner",
+          "link": "https://www.tikr.com/blog/opinion-rates-are-not-the-wall-time-is-the-wall-amazon-and-meta-need-their-ai-to-pay-off-sooner?ref=yahoofinance&tlnk=yf-261221-c4r6pvg9&.tsrc=rss"
+        },
+        {
+          "title": "Gene Munster Is Now 'Cautiously Optimistic' About Google After Move to Restrict Muse and Grok",
+          "link": "https://finance.yahoo.com/technology/ai/articles/gene-munster-now-cautiously-optimistic-213004556.html?.tsrc=rss"
+        },
+        {
+          "title": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
+          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen betreffen keine Kursrelevanten Ereignisse für KO. Der Sprite-Launch ist ein Geschäftsupdate, das in der Laufenden Strategie bereits berücksichtigt sein könnte, und das Ermitteln der besten Blue-Chip Dividend Stocks ist allgemein relevant und nicht spezifisch für KO.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "What Is Coca-Cola (KO) Planning With Its New Exclusive Sprite Launch?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-ko-planning-exclusive-220654870.html?.tsrc=rss"
+        },
+        {
+          "title": "Best Blue-Chip Dividend Stocks to Buy for 2027 and Beyond",
+          "link": "https://www.kiplinger.com/investing/best-blue-chip-dividend-stocks-to-buy?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Der Text bezieht sich auf eine persönliche Finanzstrategie und bringt keine kursrelevanten Informationen für den ETF SPY.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "He’s Gen X and Has Survived Three Market Crashes, So at 58 He Keeps His $800,000 401(k) in Cash. Playing It Safe Costs Him About $308,000 Before He Even Retires",
+          "link": "https://247wallst.com/personal-finance/2026/12/21/hes-gen-x-and-has-survived-three-market-crashes-so-at-58-he-keeps-his-800000-401k-in-cash-playing-it-safe-costs-him-about-308000-before-he-even-retires/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Anthropic's Claude und Google, die aktuelle Strategie betreffen nicht direkt. Der makroökonomische und geopolitische Kontext ist negativ, was die Strategie für Anthropic nicht beeinflusst.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Tenable Demonstrates the Power of Anthropic’s Claude Opus 5.6 to Prioritize Critical Cyber Attack Paths",
+          "link": "https://finance.yahoo.com/technology/ai/articles/tenable-demonstrates-power-anthropic-claude-221900909.html?.tsrc=rss"
+        },
+        {
+          "title": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
+          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/?.tsrc=rss"
         }
       ]
     }

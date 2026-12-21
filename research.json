@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T22:05:12+00:00",
+    "time": "2026-12-21T22:35:05+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.51,
-      "Rohöl Brent (BZ=F)": 4.65,
+      "Rohöl WTI (CL=F)": 5.53,
+      "Rohöl Brent (BZ=F)": 4.66,
       "Weizen (ZW=F)": 5.39,
-      "Gold (GC=F)": -1.47,
-      "Erdgas (NG=F)": -11.58,
+      "Gold (GC=F)": -1.49,
+      "Erdgas (NG=F)": -11.55,
       "Volatilitätsindex VIX (^VIX)": -30.92,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
-      "Euro in Dollar (EURUSD=X)": -0.77
+      "Euro in Dollar (EURUSD=X)": -0.73
     }
   },
   "NVDA": {
@@ -103,27 +103,26 @@
     ]
   },
   "GOOGL": {
-    "time": "2026-12-21T21:35:50+00:00",
-    "bias": "neutral",
-    "reason": "Der aktuelle Markt und die Aktien des betrachteten Portfolios zeigen eine gemischte Dynamik, wobei einige Aktien wie INTT und MSFT in positiver Richtung weisen, während andere wie GOOGL und NFLX neutral bleiben. Makroereignisse und geopolitische Unsicherheiten wirken sich auf die Marktentwicklung aus, jedoch gibt es keine klaren Trends.",
+    "time": "2026-12-21T22:35:18+00:00",
+    "bias": "positiv",
+    "reason": "Die Aktie Google (GOOGL) profitiert von positiven Schlagzeilen über neue AI-Modelle und positiven Kursentwicklungen. Das makroökonomische Szenario ist neutral, da es keine deutlichen Trends in Richtung inflationärer oder deflationärer Entwicklung gibt.",
     "risks": [
-      "Schwankungen aufgrund von geopolitischen Unsicherheiten und Handelskriegen",
-      "Makroökonomische Unsicherheiten infolge volatiler Rohstoffpreise",
-      "Wettbewerbsdruck in der Cloud-Branche"
+      "Risiko hinsichtlich wachsender Konkurrenz, insbesondere von OpenAI und Anthropic, die gleichzeitig neue Modelle einsetzen.",
+      "Volatilität des Marktes, da der Kurs in den letzten fünf Tagen stark gestiegen ist.",
+      "Unsicherheiten im geopolitischen Bereich, wie beispielsweise der Krieg in der Ukraine, könnten negative Wirkungen auf die Börsenkurse haben."
     ],
     "related": [
       "GOOGL",
       "AMZN",
+      "MSFT",
       "FB",
-      "NFLX",
-      "INTC",
-      "MSFT"
+      "INTC"
     ],
     "topics": [
-      "Cloud-Dienste",
-      "Wirtschaftswachstum",
-      "Handelskriege",
-      "Technologie-Gegenzüge"
+      "Währung",
+      "Trade Krieg",
+      "Digitaler Marketingsegmentierung",
+      "Cloud-Rechnungszahlungen"
     ]
   },
   "XOM": {
