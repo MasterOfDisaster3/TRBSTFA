@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9360000035705567,
+  "fx_rate_to_eur": 0.9355000090331436,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -183,6 +183,10 @@
     {
       "time": "2026-12-21T00:23:13+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T00:53:12+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -191,6 +195,7 @@
   "news_seen": {
     "AAPL": [
       "996243a5-a6ba-3d7f-b5ac-08041db41ff9",
+      "e024708a-caff-38c5-8496-0cd6b5220b80",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
@@ -201,7 +206,6 @@
       "4f4b3b49-ce36-3763-a2d1-e2349af460df",
       "dec4816d-7665-371c-9d45-afcb0d30a1c6",
       "65022c06-bcae-30ce-8ab5-47330f741e91",
-      "03c70833-c318-36c0-b86d-eabfc97ec1b7",
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
       "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6",
@@ -210,6 +214,7 @@
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "10aa1fae-0329-3474-ab6c-fb58eb183739",
+      "03c70833-c318-36c0-b86d-eabfc97ec1b7",
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
@@ -819,6 +824,19 @@
         {
           "title": "Coca-Cola Stock Has Ended Its Longest Losing Streak in More Than 3 Years. History Says What It Usually Does Next.",
           "link": "https://www.fool.com/investing/2026/12/20/coca-cola-stock-has-ended-its-longest-losing-streak-in-more-than-3-years-history-says-what-it-usually-does-next/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf ein Event für Micron Technologies (MU), nicht für Apple (AAPL). Derzeit besteht keine aktive Strategie für AAPL.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Apple Has Given Micron an $8.5 Billion Opportunity. 3 Missing Details Matter for MU Stock.",
+          "link": "https://www.barchart.com/story/news/9372424/apple-has-given-micron-an-8-5-billion-opportunity-3-missing-details-matter-for-mu-stock?.tsrc=rss"
         }
       ]
     }

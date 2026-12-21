@@ -4,16 +4,16 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,360.00 |
-| Marktwert Portfolio | 4,499.53 | 4,211.56 |
-| Liquidität (Cash) | 5,496.47 | 5,144.70 |
-| **Depotwert gesamt** | **9,996.00** | **9,356.26** |
+| Startkapital | 10,000.00 | 9,355.00 |
+| Marktwert Portfolio | 4,499.53 | 4,209.31 |
+| Liquidität (Cash) | 5,496.47 | 5,141.95 |
+| **Depotwert gesamt** | **9,996.00** | **9,351.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9355 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
+- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf ein Event für Micron Technologies (MU), nicht für Apple (AAPL). Derzeit besteht keine aktive Strategie für AAPL.)
 - MSFT (aufwaerts): hold – Kurs 452.15
 - NVDA (volatil): hold – Kurs 141.22
 - AMZN (aufwaerts): hold – Kurs 264.38
@@ -21,7 +21,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
-- KO (aufwaerts): hold – Kurs 93.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft eine historische Wiederherstellung des Aktienpreises von Coca-Cola nach einem langen Verluststreik und weist auf zukunftsgewisse Trends hin, die aber nicht direkt kursrelevant sind. Momentan ist keine aktive Strategie aktiviert.)
+- KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39
 - SH (volatil): hold – Kurs 34.01
 - PSQ (volatil): hold – Kurs 26.79
