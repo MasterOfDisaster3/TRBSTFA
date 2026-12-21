@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9334999593821186,
+  "fx_rate_to_eur": 0.9336000081021881,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -543,6 +543,10 @@
     {
       "time": "2026-12-21T14:23:01+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T14:28:06+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -550,6 +554,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
       "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
@@ -561,7 +566,6 @@
       "996243a5-a6ba-3d7f-b5ac-08041db41ff9",
       "e024708a-caff-38c5-8496-0cd6b5220b80",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
-      "8d273f13-beff-3cfb-949b-086083b3f057",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
@@ -569,6 +573,7 @@
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "23154427-206f-3f14-b6c0-db38a9043946",
+      "8d273f13-beff-3cfb-949b-086083b3f057",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "22075657-d014-3aff-8b88-6529de4a63ca",
@@ -590,7 +595,9 @@
     ],
     "MSFT": [
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "a1a7c681-1a34-32c1-8b71-cda7293475a3",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
+      "63a0d1aa-9182-370f-a369-5675ff687dd9",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
@@ -601,12 +608,12 @@
       "8963d9a0-a5c7-303e-a99e-0db50c8b6175",
       "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
-      "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "811436f8-55b7-3bae-a923-e27398d13560",
       "f74f7c25-4bf1-3945-96cf-697abd96b93d",
       "9a6d3e62-581a-36e3-8a96-fa8c83c18ada",
       "f2e8257b-4f3b-3a91-b37f-848c916170ed",
+      "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "bd5e16cf-8f22-3a38-af56-4e19bacb2c05",
@@ -638,16 +645,17 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "dffa54ad-fa56-45df-baf4-0cbc6849b53f",
       "25039981-2442-4757-9b78-bd00b7403cf1",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
+      "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "60e9d04d-2e44-3dee-abbb-4bfdb17c457b",
       "537bcb6a-6007-31f6-a334-bbac17057540",
       "84b922ad-e1b1-3e51-910f-25a9a9ed6410",
       "95faf345-9ddb-3f92-9a67-2792a8852cb1",
       "3573807a-3893-3505-860d-4543a0154f72",
       "23e405f4-1edc-3608-9a14-72310352de1f",
-      "c07c2688-8836-380e-8d5e-6cd57b80f22e",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "8c4d6cfe-1180-361c-b681-ea1144d0381e",
@@ -656,6 +664,7 @@
       "61f432f5-73b8-3e33-a406-bafb7de4476b",
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "de7a3a3b-c92c-323d-bd92-e11fa5cad6cc",
+      "c07c2688-8836-380e-8d5e-6cd57b80f22e",
       "3b149bf7-46e2-39a4-b4f6-2ca85be943f8",
       "17661088-ceea-3f49-87fc-661a3159ffdd",
       "c6bf6201-ae20-3937-8352-d69bab15883a",
@@ -759,6 +768,7 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "57f03668-c517-3ef1-bebe-ed9c9f5d6c72",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
@@ -771,6 +781,7 @@
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "406f5d9e-4f62-3857-8db2-a6ff8e28b955",
       "c98efa18-518b-3a3c-a086-286b0ddac85e",
+      "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "745fd136-4198-307a-94b1-c446168bd5ae",
@@ -811,6 +822,7 @@
     ],
     "GOOGL": [
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
       "bcdeedb0-0b5a-3ad7-a5d7-fb8729af2240",
       "25039981-2442-4757-9b78-bd00b7403cf1",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
@@ -871,6 +883,8 @@
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "7227b122-3724-3234-9c58-f85626e9bdf1",
       "fcb907d4-a153-30c5-813b-304d2d5166a6",
+      "c652671b-b37e-3151-ba5f-4837d8d636c0",
+      "9b0503b9-7223-38cc-8577-06952b388253",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "826d5166-c443-3a87-85d4-36f805b5e391",
@@ -1028,11 +1042,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "a005d354-f9f5-4d4c-a22f-6ac486bab32d",
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "bd419c05-52d9-303c-acd6-3b419757d10f",
@@ -1052,7 +1067,6 @@
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
-      "a005d354-f9f5-4d4c-a22f-6ac486bab32d",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "bba207f7-868a-323a-9fea-a24e77116f8e",
       "94b06b46-7ffb-3981-9ddd-1711495e547a",
@@ -1118,92 +1132,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile referiert nur allgemeine Vorschläge für Anleger bezüglich Inflation und Zinssatzsteigerung, was keinen direkten Einfluss auf die Aktie KO hat.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "3 US Defensive Stocks for Investors Worried About Inflation and Higher Rates",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/3-us-defensive-stocks-investors-200556794.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich auf andere Unternehmen (NuScale und verbraucherorientierte Unternehmen) und haben keinen direkten Einfluss auf NVDA. Die Makroindikatoren weisen gemischte Trends auf, was die laufende Strategie nicht beeinflusst.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "NuScale Stock Has Lost About 80% in 2026. Here's the Price I Expect at the End of 2027.",
-          "link": "https://www.fool.com/investing/2026/12/20/nuscale-stock-has-lost-about-80-in-2026-here-s-the-price-i-expect-at-the-end-of-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Warren Buffett Said Pricing Power Is What Matters Most. These 3 Consumer Stocks Have Plenty of It.",
-          "link": "https://www.fool.com/investing/2026/12/20/warren-buffett-said-pricing-power-is-what-matters-most-these-3-consumer-stocks-have-plenty-of-it/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "strukturelle Änderung und Marktreaktionen",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia (NVDA) Unveils AI Chip Revenue Sharing As Senate Passes Export Curbs",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-nvda-unveils-ai-chip-210703562.html?.tsrc=rss"
-        },
-        {
-          "title": "SpaceX's 2 Biggest AI Customers Pay It Billions of Dollars a Year. Here's What Happens to the Stock if AI Spending Stalls.",
-          "link": "https://www.fool.com/investing/2026/12/20/spacexs-2-biggest-ai-customers-pay-it-billions-of-dollars-a-year-heres-what-happens-to-the-stock-if-ai-spending-stalls/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Musk erwähnt Grok 4.9 und Anthropic, was keinen direkten Einfluss auf Amazon hat. Die andere Marktdaten weisen keine dringenden Anhaltspunkte für Amazon auf.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Musk: “All Signs Suggest” Grok 4.9 “Will Be Strong,” Due in About a Month. Anthropic Should Watch January",
-          "link": "https://www.tikr.com/blog/musk-all-signs-suggest-grok-4-9-will-be-strong-due-in-about-a-month-anthropic-should-watch-january?ref=yahoofinance&tlnk=yf-261220-jhr3xwjw&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Musk's statement about Grok 4.9 does not provide specific financial implications for GOOGL and is not urgent enough to affect the current strategy.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Musk: “All Signs Suggest” Grok 4.9 “Will Be Strong,” Due in About a Month. Anthropic Should Watch January",
-          "link": "https://www.tikr.com/blog/musk-all-signs-suggest-grok-4-9-will-be-strong-due-in-about-a-month-anthropic-should-watch-january?ref=yahoofinance&tlnk=yf-261220-jhr3xwjw&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "SPY-Holdern zahlt jährlich hohe Gebühren, aber SPYM bietet eine günstigere Alternative, was die laufende Strategie nicht beeinträchtigt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "SPY Holders Pay About $687.4 Million a Year in Fees. SPYM Tracks the Same S&P 500 for Less Than a Quarter of SPY’s Rate",
-          "link": "https://247wallst.com/investing/etf/2026/12/20/spy-holders-pay-about-687-4-million-a-year-in-fees-spym-tracks-the-same-sp-500-for-less-than-a-quarter-of-spys-rate/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4047,6 +3975,100 @@
         {
           "title": "Anthropic to block Claude from use in AI pre-training research",
           "link": "https://finance.yahoo.com/video/anthropic-to-block-claude-from-use-in-ai-pre-training-research-142106957.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf das Leistungsverhältnis von Micron Technology im Vergleich zu Apple und Google im letzten Quartal. Dies betrifft keine direkte Aktie von Apple und ist insbesondere in einem neutralen Marktstimmungskontext nicht ausschlaggebend für die laufende Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Micron Made More Than Apple and Google Last Quarter, and It Wasn’t Even Close",
+          "link": "https://247wallst.com/investing/2026/12/21/micron-made-more-than-apple-and-google-last-quarter-and-it-wasnt-even-close/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Der Artikel über Microsofts Haltung zur Grid-Fee für Datenzentren ist reiner Geschäftsentscheidung und hat keine direkte Kursrelevanz. Der zweite Artikel bezieht sich auf Cloudflare und OpenAI und zeigt eher ein strategisches Risiko für Cloudflare, das Microsoft nicht betreffen sollte. Das Lagebild ",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Microsoft (MSFT) Backs UK Grid Fees For Data Centres",
+          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-msft-backs-uk-grid-140801163.html?.tsrc=rss"
+        },
+        {
+          "title": "Forget Microsoft: Cloudflare Has More to Lose From OpenAI’s Tougher Lenders",
+          "link": "https://www.tikr.com/blog/forget-microsoft-cloudflare-has-more-to-lose-from-openais-tougher-lenders?ref=yahoofinance&tlnk=yf-261221-j3jwgf5v&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen betreffen die Politik und einen Verkaufsbewegung von Cathie Wood, aber keinen direkten Einfluss auf die Kursentwicklung oder die strategische Position von NVIDIA. Das Lagebild bleibt positiv, und es gibt keine klaren Risiken, die die Strategie beeinflussen würden.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Senate passes bill tightening chip export controls: What to know",
+          "link": "https://finance.yahoo.com/video/senate-passes-bill-tightening-chip-export-controls-what-to-know-141744559.html?.tsrc=rss"
+        },
+        {
+          "title": "Cathie Wood Sells $48.9 Million in Nvidia Stock, Bets on Biotech",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-48-9-141627784.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "Amazon Stock Climbs on Major Nuclear Energy Deal",
+          "link": "https://finance.yahoo.com/energy/articles/amazon-stock-climbs-major-nuclear-140430170.html?.tsrc=rss"
+        },
+        {
+          "title": "Cathie Wood Sells $48.9 Million in Nvidia Stock, Bets on Biotech",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-48-9-141627784.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf ein anderes Unternehmen (Micron) und haben keinen direkten Einfluss auf Google.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Micron Made More Than Apple and Google Last Quarter, and It Wasn’t Even Close",
+          "link": "https://247wallst.com/investing/2026/12/21/micron-made-more-than-apple-and-google-last-quarter-and-it-wasnt-even-close/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen betreffen andere Aktien und spekulativen Anlagenberaten und deuten keinen direkten Einfluss auf META an. Die Makroindikatoren weisen gemischtes Verhalten auf, was die aktuelle Strategie nicht beeinflusst. Das negative Lagebild von META bleibt bestehen, was keine handelbare Informati",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Cathie Wood Sells $48.9 Million in Nvidia Stock, Bets on Biotech",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-48-9-141627784.html?.tsrc=rss"
+        },
+        {
+          "title": "2 Signals That Will Determine Whether PFF’s Income Holds Up in 2027",
+          "link": "https://247wallst.com/investing/etf/2026/12/21/2-signals-that-will-determine-whether-pffs-income-holds-up-in-2027/?.tsrc=rss"
         }
       ]
     }
