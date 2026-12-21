@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,339.00 |
-| Marktwert Portfolio | 4,499.53 | 4,202.11 |
-| Liquidität (Cash) | 5,496.47 | 5,133.15 |
-| **Depotwert gesamt** | **9,996.00** | **9,335.26** |
+| Startkapital | 10,000.00 | 9,338.00 |
+| Marktwert Portfolio | 4,499.53 | 4,201.66 |
+| Liquidität (Cash) | 5,496.47 | 5,132.60 |
+| **Depotwert gesamt** | **9,996.00** | **9,334.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15; 2 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung (Neuigkeiten über potenzielle Risiken durch AI-Cyberangriffe und Kritik an der Entwicklung von AI könnten die Geschäftsstrategie und das Unternehmensrisiko beeinflussen))
-- NVDA (volatil): hold – Kurs 141.22; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf allgemeine Trends und Ereignisse im AI-Bereich und ETF-Distributionen. Diese sind bislang nicht direkt mit der Aktie NVDA in Verbindung gebracht und weisen keine klaren Kursrelevanz auf. Die Makro-Indikatoren deuten eher auf positive Tendenz hin, da der Erdgaspreis)
-- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf einen technologischen Fortschritt, der im Medium- und Langfristigen positiv für Amazon wirken könnte. Der aktuelle Makro-Lage ist gemischt, aber keine dringenden Handlungsempfehlungen liegen vor.)
-- GOOGL (abwaerts): hold – Kurs 282.49; 2 neue Meldung(en), Sprachmodell: nachkaufen (starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.)
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Der neue Schlagzeile bezieht sich auf Microsoft und AI und scheint keine direkte Kursrelevanz für JPM zu haben.)
+- JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39

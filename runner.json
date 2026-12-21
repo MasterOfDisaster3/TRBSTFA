@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9338999710654494,
+  "fx_rate_to_eur": 0.9337999619961611,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -435,6 +435,10 @@
     {
       "time": "2026-12-21T12:03:19+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T12:08:16+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -596,6 +600,7 @@
     ],
     "AMZN": [
       "dd7b5373-9ace-3582-8f18-cdf4da028b3a",
+      "d0c17c3d-68b5-35bc-bc9b-8b850265f971",
       "d9c7922d-79af-3740-8b5d-4e589801a425",
       "e308811a-17fa-3d04-a287-3c92fcf8cd6a",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
@@ -810,13 +815,15 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "00f629ff-fed5-43b5-8086-c405ed67093e",
       "18c197bf-1084-36d0-9287-8e60197df2e0",
+      "bba207f7-868a-323a-9fea-a24e77116f8e",
+      "94b06b46-7ffb-3981-9ddd-1711495e547a",
       "ed419e06-500e-307d-968f-9292f3625f17",
       "16879dac-a53e-3666-9689-f2c641de60b9",
       "f2d505dc-0665-3a43-9d30-b0ddf85001ff",
@@ -832,9 +839,8 @@
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "340a37d0-0f45-3951-9745-66732c6b7625",
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
-      "23154427-206f-3f14-b6c0-db38a9043946",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
-      "bba207f7-868a-323a-9fea-a24e77116f8e",
+      "23154427-206f-3f14-b6c0-db38a9043946",
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
       "487a09f4-1b54-387c-811a-537d69ecab1a",
@@ -2665,6 +2671,32 @@
         {
           "title": "Five Market Events to Watch This Week: Nasdaq-100 Rebalancing, US Inflation and Asian Monetary Policy",
           "link": "https://investorshub.advfn.com/market-news/article/42267/five-market-events-to-watch-this-week-nasdaq-100-rebalancing-us-inflation-and-asian-monetary-policy?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "Vistra and X-Energy Shares Rise Following Amazon Agreement to Explore 960 MW Nuclear Power Development at Beaver Valley",
+          "link": "https://investorshub.advfn.com/market-news/article/42261/vistra-and-x-energy-shares-rise-following-amazon-agreement-to-explore-960-mw-nuclear-power-development-at-beaver-valley?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht betrifft Anthropic, ein unabhängiges Unternehmen, und hat keinen direkten Einfluss auf ANT. Die laufende Strategie bleibt unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic Shares Fall More Than 2% in Premarket Trading Following Nasdaq-100 Inclusion",
+          "link": "https://investorshub.advfn.com/market-news/article/42263/anthropic-shares-fall-more-than-2-in-premarket-trading-following-nasdaq-100-inclusion?.tsrc=rss"
         }
       ]
     }
