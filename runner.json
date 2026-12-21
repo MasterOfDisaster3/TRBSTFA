@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9357000471050894,
+  "fx_rate_to_eur": 0.9358000460280298,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -227,6 +227,10 @@
     {
       "time": "2026-12-21T05:53:11+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T06:23:17+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -290,6 +294,7 @@
       "1cec7b51-2118-33bd-af6b-830c7f959194",
       "89083b13-8d46-3e93-b708-e5d86a2c29a3",
       "77f44396-a3c4-3617-a9b0-c54b9aedf12a",
+      "021440cb-09e8-3564-a074-ceb767267f78",
       "3f32acd6-d240-338e-9864-3b54d5a957f1",
       "62064beb-6591-3fbd-a189-d8f75a44ba7d",
       "46870289-90c4-38b0-bccd-bd7106248436",
@@ -513,11 +518,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "b800351d-a099-3c50-bdb5-a202189582d3",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "2f6567e7-ab75-32b7-b006-40849b2cfcd3",
       "553e668a-d126-36d6-a846-8a1936fa558d",
@@ -1202,6 +1208,32 @@
         {
           "title": "Home Depot Stock in 2030: The Bull, Base, and Bear Cases",
           "link": "https://www.fool.com/investing/2026/12/20/home-depot-stock-in-2030-the-bull-base-and-bear-cases/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "‘Big Short’ Steve Eisman Says CoreWeave Could Go Bankrupt — Here’s How Wall Street Could Bet $100M Against Its Debt",
+          "link": "https://stocktwits.com/news-articles/markets/equity/big-short-steve-eisman-coreweave-bankrupt-how-wall-street-bet-100m-debt/cNdfUg9Ra3G?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile berichtet über eine Strategie von Anthropic, um das AI-Bildungsgebiet zu kontrollieren. Es gibt keine direkte Einflussnahme auf Anthos Technologie oder Geschäftsmodelle.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic Wants To Control Who Builds AI With Claude — And Is Using It To Build Its Own Software Empire",
+          "link": "https://stocktwits.com/news-articles/markets/equity/anthropic-wants-to-control-who-builds-ai-with-claude/cNdfU1cRa3b?.tsrc=rss"
         }
       ]
     }
