@@ -1,45 +1,45 @@
-# Laborbericht 2026-12-21 08:21 UTC
+# Laborbericht 2026-12-21 08:41 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NVDA | aufwaerts | behalten | trend_rsi(2, 10, 56, 160) | 14.4 | -2.9 | 0.71 / 0.11 | 4/4 im Plus (+14.0, +27.5, +10.1, +7.3) | Bestehende Strategie bleibt besser |
-| NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.4 | 0.13 / -0.64 | 2/2 im Plus (–, –, +11.1, +12.5) | Weiterhin bester Kandidat |
+| GOOGL | aufwaerts | behalten | rsi_reversion(14, 30, 62) | 15.2 | 29.5 | 1.71 / 0.90 | 1/1 im Plus (–, –, +7.3, –) | Bestehende Strategie bleibt besser |
+| GOOGL | abwaerts | behalten | rsi_reversion(2, 10, 88) | 6.2 | -4.3 | 0.96 / -0.46 | 2/2 im Plus (+19.8, –, –, +14.5) | Bestehende Strategie bleibt besser |
+| GOOGL | seitwaerts | behalten | sma_cross(12, 200) | 5.3 | -7.8 | 0.77 / -0.45 | 4/4 im Plus (+21.1, +2.8, +1.2, +8.2) | Kein besserer Kandidat gefunden |
+| GOOGL | volatil | verbessert | rsi_reversion(3, 20, 65) | 18.1 | -2.9 | 1.41 / -0.13 | 1/1 im Plus (–, –, –, +3.6) | Ersetzt rsi_reversion(2, 15, 80) |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot hat keine Trades abgeschlossen, sodass keine Einnahmen oder Verluste registriert wurden. Dies könnte darauf hindeuten, dass der Algorithmus noch nicht ausreichend trainiert wurde oder dass die Handelsmöglichkeiten in der Datenbasis mangelhaft sind.
-- Keine Gebühren wurden gezahlt, was möglicherweise darauf schließen lässt, dass der Bot noch nicht aktiv in handelbarem Umfang arbeitet oder dass die Datenbank keine aktiven Transaktionen enthält.
+- Der Bot sollte mindestens eine Transaktion durchgeführt haben, um seine Leistung bewerten zu können.
+- Der PnL (Profit and Loss) Total bei 0 deutet darauf hin, dass weder Gewinne noch Verluste erzielt wurden.
+- Es wurden keine großen Kursbewegungen (big_moves) verzeichnet, was bedeutet, dass der Bot möglicherweise keine effektiven Handlungen durchgeführt hat.
 
 **Fehlende Informationen:**
-- Keine Informationen vorhanden, um spezifische Fehlereinfüllungen oder fehlende Daten zu identifizieren.
+- Termine wie Quartalszahlen oder Makrodaten, die die Handelsdecisions beeinflussen könnten.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- Keine Informationen vorhanden, um spezifische Kursbewegungen zu identifizieren, die verpasst wurden.
+- Aktie: Der Bot hat keine Transaktionen durchgeführt, und es wurden keine großen Kursbewegungen verpasst, da keine existieren. Ursache: Es fehlen Informationen, die die Handelsdecisions beeinflussen.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +3.9 %, Rohöl Brent (BZ=F) +3.3 %, Weizen (ZW=F) +5.8 %, Gold (GC=F) -0.7 %, Erdgas (NG=F) -11.0 %, Volatilitätsindex VIX (^VIX) -25.2 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -1.0 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +3.8 %, Rohöl Brent (BZ=F) +3.2 %, Weizen (ZW=F) +5.7 %, Gold (GC=F) -0.8 %, Erdgas (NG=F) -10.8 %, Volatilitätsindex VIX (^VIX) -27.8 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -1.0 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| NVDA | negativ | Der aktuelle Trend ist eher negativ, da NVDA einen signifikanten Anstieg von 10.73% in den letzten fünf Tagen registriert hat. Zudem weisen Schlagzeilen auf potenzielle Risiken hin, insbesondere in Bezug auf die AI-Chip-Schulden von SpaceX und Warnungen über AI-Valuierungsoverheating von Paul Isaac. Zusätzlich besteht die Gefahr eines möglichen Abkommens von Microsoft, das potenziell für die Börse negativ wirken könnte. | MSFT, AMZN, INTC, APPL, CL=F, Semikonductoren-Markt, Technologie-Industrie, Cloud-Dienste, Geopolitik |
+| GOOGL | neutral | Die Werte sind gemischten Art, wobei einige positive Indikatoren wie die Steigerung von Google-Aktien und die Wachstumsthemen wie Digitalisierung und Wirtschaftswachstum vorhanden sind. Allerdings fallen auch negative Indikatoren wie die fallenden Erdgaspreise und die Zinsen ins Gewicht. Die Schlagzeilen deuten weder eindeutig positiv noch negativ, was eine neutrale Bewertung rechtfertigt. | GOOGL, GOOG, AMZN, AAPL, FB, Wirtschaftswachstum, Digitalisierung, Handelskonflikte, Digitalregulierung |
 
 ## Ideen des Sprachmodells
 
-Hier sind einige neue Strategie-Ideen, basierend auf den vorhandenen Daten und der Fehlersuche, sowie der Beobachtung, dass der Bot noch nicht aktuell genug ist, um Handelsbewegungen zu erkennen.
+Basierend auf den Ergebnissen und Nachbetrachtungen, sind die Strategien im Moment noch nicht ausreichend erprobt. Es fehlen aktive Handelsstrategien und relevantes Handelspotential. Wir sollten fokussieren, Strategien zu identifizieren, die sowohl bei Kursbewegungen als auch bei stabilen Marktlagen Leistungen erbringen.
 
-- rsi_reversion(2, 10, 80): Für die aktuellsten Trends mit einem RSI-Verfall, der in der Anfangsphase stark sein kann.
-- sma_cross(20, 100): Eine einfache SMA-Kreuzung für längere Trends, die möglicherweise nicht in den vorhandenen Strategien abgedeckt sind.
-- trend_rsi(2, 20, 60, 150): Für langfristige Trends, die sich langsam entwickeln, können diese Parameter besser aufnehmen.
-- rsi_reversion(14, 30, 68): Eine konsistente Anwendung des RSI-Verfalls, um in den zukünftigen Trends zu investieren, bei denen eine Kursinkreisung zu erwarten ist.
-- trend_rsi(2, 30, 75, 120): Für eine genauere Abgrenzung der Trends, die sich langsam entwickeln, können diese Parameter besser aufnehmen.
-- sma_cross(10, 150): Eine längere Langschnell-Kreuzung, die sich gut für Langfristinvestitionen eignet.
+- rsi_reversion(3, 20, 65): RSI-Verkehr in der Mitte der Zahlen kann Kursänderungen ankündigen.
+- trend_rsi(2, 5, 50, 100): RSI-Gefälle können Trends in den frühen Phasen erkennen.
+- rsi_reversion(10, 30, 75): Langfristig verkehrter RSI kann langfristig in Kursstiegen münden.
+- rsi_reversion(5, 20, 70): Kurzfristige RSI-Verkehrstrend kann schnell in Kursbewegungen münden.
+- trend_rsi(3, 10, 60, 100): RSI-Gefälle in Kombination mit Trenderkennung kann langfristige Kurssteigerungen ankündigen.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

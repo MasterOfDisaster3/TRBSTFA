@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9362999433997033,
+  "fx_rate_to_eur": 0.9360000035705567,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -291,6 +291,10 @@
     {
       "time": "2026-12-21T08:36:00+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T08:41:06+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -324,13 +328,13 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "bd5e16cf-8f22-3a38-af56-4e19bacb2c05",
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
       "d8b74d2a-73e2-3255-b878-5cc710eca6db",
       "cd8e37dd-d1d7-35ca-ba27-a75b26ccafa3",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "31876e60-8bf4-36e1-a277-edd4aef4d774",
-      "837851c0-0d47-3242-8889-f8cfb242f148",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
@@ -341,6 +345,7 @@
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "837851c0-0d47-3242-8889-f8cfb242f148",
       "756d8910-4433-3416-84f2-ea94aec34af4",
       "71839fc0-a8c5-36f9-8339-0772365f180c",
       "537a810c-604b-34f1-9262-9e817ee79c8a",
@@ -359,13 +364,14 @@
       "1cec7b51-2118-33bd-af6b-830c7f959194",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
+      "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "021440cb-09e8-3564-a074-ceb767267f78",
       "3f32acd6-d240-338e-9864-3b54d5a957f1",
       "62064beb-6591-3fbd-a189-d8f75a44ba7d",
       "46870289-90c4-38b0-bccd-bd7106248436",
-      "600b3096-c0b2-39a7-b207-ba76da727f0d",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "50c09f67-9e3e-3937-8f1e-aa14d1792210",
+      "600b3096-c0b2-39a7-b207-ba76da727f0d",
       "efec6922-0a03-34d6-88bb-0bbc000dca55",
       "89083b13-8d46-3e93-b708-e5d86a2c29a3",
       "77f44396-a3c4-3617-a9b0-c54b9aedf12a",
@@ -404,6 +410,7 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "bfbcf74b-d687-3f7c-939a-611ebbd7860d",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
@@ -412,7 +419,6 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
       "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
       "372c22ae-deaf-3a7b-a407-0bdb63279c3d",
-      "9f9b0f2f-5b2c-3429-96cb-7b4f97dbe0fa",
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
@@ -421,6 +427,7 @@
       "c514df22-3e72-492c-908d-ef1a54619390",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "ceb5c042-c99e-3b66-82e0-7696a72054c4",
+      "9f9b0f2f-5b2c-3429-96cb-7b4f97dbe0fa",
       "219c6c77-713a-3372-b450-93e6d4616c02",
       "9a4b3d3e-af75-3b26-b7dc-3567d94aa03e",
       "d64832df-c44d-31c2-a708-9efb890e1713",
@@ -429,6 +436,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
@@ -589,8 +597,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1449,6 +1457,58 @@
         {
           "title": "Will Palantir Be the Comeback Stock of the Year in 2027?",
           "link": "https://www.fool.com/investing/2026/12/21/will-palantir-be-the-comeback-stock-of-the-year-in-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "Microsoft, Amazon, and Google Renting AI Power to China? Former Biden Official Chris McGuire Says ‘They Still Do’",
+          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-amazon-google-renting-ai-073038263.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Microsoft, Amazon, and Google Renting AI Power to China? Former Biden Official Chris McGuire Says ‘They Still Do’",
+          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-amazon-google-renting-ai-073038263.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht betrifft die Nutzung der AI-Fähigkeiten durch große Technologieunternehmen in China und weist keine klaren Kursbewegungsantriebe auf. Die aktuelle Makrolage bleibt gemischt, und die Strategie bleibt vorerst unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Microsoft, Amazon, and Google Renting AI Power to China? Former Biden Official Chris McGuire Says ‘They Still Do’",
+          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-amazon-google-renting-ai-073038263.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Microsoft, Amazon, and Google Renting AI Power to China? Former Biden Official Chris McGuire Says ‘They Still Do’",
+          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-amazon-google-renting-ai-073038263.html?.tsrc=rss"
         }
       ]
     }

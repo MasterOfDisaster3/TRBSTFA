@@ -371,5 +371,28 @@
       "Keine Informationen vorhanden, um spezifische Kursbewegungen zu identifizieren, die verpasst wurden."
     ],
     "time": "2026-12-21T08:21:07+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot sollte mindestens eine Transaktion durchgeführt haben, um seine Leistung bewerten zu können.",
+      "Der PnL (Profit and Loss) Total bei 0 deutet darauf hin, dass weder Gewinne noch Verluste erzielt wurden.",
+      "Es wurden keine großen Kursbewegungen (big_moves) verzeichnet, was bedeutet, dass der Bot möglicherweise keine effektiven Handlungen durchgeführt hat."
+    ],
+    "missing_info": [
+      "Termine wie Quartalszahlen oder Makrodaten, die die Handelsdecisions beeinflussen könnten."
+    ],
+    "missed": [
+      "Aktie: Der Bot hat keine Transaktionen durchgeführt, und es wurden keine großen Kursbewegungen verpasst, da keine existieren. Ursache: Es fehlen Informationen, die die Handelsdecisions beeinflussen."
+    ],
+    "time": "2026-12-21T08:41:10+00:00"
   }
 ]

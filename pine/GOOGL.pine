@@ -22,10 +22,10 @@ s1_p := s1_p == 0 and s1_r < 10 ? 1 : s1_p == 1 and s1_r > 88 ? 0 : s1_p
 s1 = s1_p == 1
 // seitwaerts: sma_cross(12, 200)
 s2 = ta.sma(close, 12) > ta.sma(close, 200)
-// volatil: rsi_reversion(2, 15, 80)
+// volatil: rsi_reversion(3, 20, 65)
 var int s3_p = 0
-s3_r = ta.rsi(close, 2)
-s3_p := s3_p == 0 and s3_r < 15 ? 1 : s3_p == 1 and s3_r > 80 ? 0 : s3_p
+s3_r = ta.rsi(close, 3)
+s3_p := s3_p == 0 and s3_r < 20 ? 1 : s3_p == 1 and s3_r > 65 ? 0 : s3_p
 s3 = s3_p == 1
 
 want = (regime == "aufwaerts" and s0) or (regime == "abwaerts" and s1) or (regime == "seitwaerts" and s2) or (regime == "volatil" and s3)

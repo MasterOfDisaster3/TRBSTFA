@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T08:21:10+00:00",
+    "time": "2026-12-21T08:41:13+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 3.88,
-      "Rohöl Brent (BZ=F)": 3.28,
-      "Weizen (ZW=F)": 5.77,
-      "Gold (GC=F)": -0.72,
-      "Erdgas (NG=F)": -11.04,
-      "Volatilitätsindex VIX (^VIX)": -25.2,
+      "Rohöl WTI (CL=F)": 3.77,
+      "Rohöl Brent (BZ=F)": 3.16,
+      "Weizen (ZW=F)": 5.67,
+      "Gold (GC=F)": -0.77,
+      "Erdgas (NG=F)": -10.76,
+      "Volatilitätsindex VIX (^VIX)": -27.79,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -1.01
+      "Euro in Dollar (EURUSD=X)": -0.96
     }
   },
   "NVDA": {
@@ -110,27 +110,25 @@
     ]
   },
   "GOOGL": {
-    "time": "2026-12-21T07:31:49+00:00",
+    "time": "2026-12-21T08:41:28+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Makroindikatoren weisen nur kleine Wechselschwankungen auf, während die aktienbezogenen Indikatoren in verschiedenen Richtungen weisen. Die positiven Schlagzeilen wie die Aussagen von Elon Musk über Grok 4.9 und die steigenden Futures-Frakturen des Nasdaq und S&P 500 deuten auf eine positive Stimmung hin, die jedoch von negativen Faktoren wie den sinkenden Erdgaspreisen und den wachsenden Sorgen um die KI-Gewichtung gemildert wird.",
+    "reason": "Die Werte sind gemischten Art, wobei einige positive Indikatoren wie die Steigerung von Google-Aktien und die Wachstumsthemen wie Digitalisierung und Wirtschaftswachstum vorhanden sind. Allerdings fallen auch negative Indikatoren wie die fallenden Erdgaspreise und die Zinsen ins Gewicht. Die Schlagzeilen deuten weder eindeutig positiv noch negativ, was eine neutrale Bewertung rechtfertigt.",
     "risks": [
-      "Erdgaspreiserholung",
-      "Sorge um KI-Gewichtung",
-      "Regulierungsrisiken in der Social-Media-Sektor",
-      "Niedrigere Wachstumserwartungen in bestimmten Regionen"
+      "Fallende Erdgaspreise könnten den Energiesektor negativ beeinflussen, was auch bei Verbündeten von Google wie Amazon und Meta deutlich wird.",
+      "Zunehmende Sorgen um die Überbordung der Digitalregulierung könnten den Markt allgemein belasten und speziell für Google potenzielle Risiken darstellen."
     ],
     "related": [
       "GOOGL",
-      "FB",
+      "GOOG",
       "AMZN",
       "AAPL",
-      "NFLX"
+      "FB"
     ],
     "topics": [
+      "Wirtschaftswachstum",
       "Digitalisierung",
-      "Social Media",
-      "Online-Streaming",
-      "Wirtschaftswachstum"
+      "Handelskonflikte",
+      "Digitalregulierung"
     ]
   },
   "XOM": {

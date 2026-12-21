@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,363.00 |
-| Marktwert Portfolio | 4,499.53 | 4,212.91 |
-| Liquidität (Cash) | 5,496.47 | 5,146.34 |
-| **Depotwert gesamt** | **9,996.00** | **9,359.25** |
+| Startkapital | 10,000.00 | 9,360.00 |
+| Marktwert Portfolio | 4,499.53 | 4,211.56 |
+| Liquidität (Cash) | 5,496.47 | 5,144.70 |
+| **Depotwert gesamt** | **9,996.00** | **9,356.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: nachkaufen (starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.)
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft die Nutzung der AI-Fähigkeiten durch große Technologieunternehmen in China und weist keine klaren Kursbewegungsantriebe auf. Die aktuelle Makrolage bleibt gemischt, und die Strategie bleibt vorerst unverändert.)
+- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31

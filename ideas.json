@@ -534,5 +534,51 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T08:41:47+00:00",
+    "comment": "Basierend auf den Ergebnissen und Nachbetrachtungen, sind die Strategien im Moment noch nicht ausreichend erprobt. Es fehlen aktive Handelsstrategien und relevantes Handelspotential. Wir sollten fokussieren, Strategien zu identifizieren, die sowohl bei Kursbewegungen als auch bei stabilen Marktlagen Leistungen erbringen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(3, 20, 65)",
+        "why": "RSI-Verkehr in der Mitte der Zahlen kann Kursänderungen ankündigen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 5, 50, 100)",
+        "why": "RSI-Gefälle können Trends in den frühen Phasen erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(10, 30, 75)",
+        "why": "Langfristig verkehrter RSI kann langfristig in Kursstiegen münden.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 20, 70)",
+        "why": "Kurzfristige RSI-Verkehrstrend kann schnell in Kursbewegungen münden.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 10, 60, 100)",
+        "why": "RSI-Gefälle in Kombination mit Trenderkennung kann langfristige Kurssteigerungen ankündigen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]
