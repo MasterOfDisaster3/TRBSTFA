@@ -4,27 +4,28 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,358.00 |
-| Marktwert Portfolio | 4,499.53 | 4,210.66 |
-| Liquidität (Cash) | 5,496.47 | 5,143.60 |
-| **Depotwert gesamt** | **9,996.00** | **9,354.26** |
+| Startkapital | 10,000.00 | 9,360.00 |
+| Marktwert Portfolio | 4,499.53 | 4,211.56 |
+| Liquidität (Cash) | 5,496.47 | 5,144.70 |
+| **Depotwert gesamt** | **9,996.00** | **9,356.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9358 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
 
-- AAPL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- MSFT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- NVDA: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- AMZN: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- GOOGL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- META: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- JPM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- XOM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- KO: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- SPY: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- SH: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- PSQ: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- ANT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- AAPL (aufwaerts): hold – Kurs 337.76
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.22; 4 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen sind überwiegend wertneutral und beziehen sich hauptsächlich auf andere Unternehmen wie SpaceX oder Google. Die erwähnten Risiken und Chancen für Nvidia sind bereits in der Lagestehung enthalten. Die volatilitätsreiche Makroumgebung könnte Kursbewegungen beeinflussen, aber das)
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Schlagzeile wird keine direkte Kursreaktion vorausgesagt. Es handelt sich um einen gemischten Informationsfluss mit potenziellen positiven und negativen Aspekten, aber keine klare Richtung gibt.)
+- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen)
+- META (seitwaerts): hold – Kurs 712.46
+- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine positive Empfehlung für Europäische Finanzaktien und betraf JPMorgan selbst, was die laufende Strategie nicht direkt beeinträchtigt. Die aktuelle Makrolage zeigt wachsende Preise für Rohöl und erhöhte Zinssätze, was Risiken mit sich bringt, aber keine direkte Ve)
+- XOM (seitwaerts): hold – Kurs 154.31; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- KO (aufwaerts): hold – Kurs 93.38
+- SPY (volatil): hold – Kurs 727.39
+- SH (volatil): hold – Kurs 34.01
+- PSQ (volatil): hold – Kurs 26.79
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 

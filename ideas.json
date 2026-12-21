@@ -442,5 +442,43 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T07:32:18+00:00",
+    "comment": "Basierend auf den bereitgestellten Informationen sind einige Schwächen der aktuellen Strategie zu identifizieren. Es fehlen Gebühren, abgeschlossene Trades und signifikante Kursbewegungen, um die Leistung der Strategien zu bewerten. Deshalb werden neue Parametervarianten vorgeschlagen, um diese Lücken zu schließen und die Strategie zu verbessern.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 15, 80)",
+        "why": "Zur Verbesserung der RSI-Regression bei geringen RSI-Werten",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 10, 70)",
+        "why": "Zu kurze RSI-Zeitreihen für hohe RSI-Werte",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 30, 50, 200)",
+        "why": "Zu hohe RSI-Werte für Verkaufszeichen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 30, 40, 100)",
+        "why": "Zu niedrige RSI-Werte für Kaufsignale",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

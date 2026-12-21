@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T05:23:22+00:00",
+    "time": "2026-12-21T07:31:20+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.81,
-      "Rohöl Brent (BZ=F)": 4.12,
-      "Weizen (ZW=F)": 5.96,
-      "Gold (GC=F)": -0.21,
-      "Erdgas (NG=F)": -10.89,
+      "Rohöl WTI (CL=F)": 3.91,
+      "Rohöl Brent (BZ=F)": 3.3,
+      "Weizen (ZW=F)": 5.72,
+      "Gold (GC=F)": -0.68,
+      "Erdgas (NG=F)": -11.47,
       "Volatilitätsindex VIX (^VIX)": -25.2,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.94
+      "Euro in Dollar (EURUSD=X)": -0.93
     }
   },
   "NVDA": {
@@ -60,27 +60,29 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T03:23:30+00:00",
+    "time": "2026-12-21T07:31:34+00:00",
     "bias": "neutral",
-    "reason": "Die aktuelle Entwicklung der Microsoft-Aktie ist auf neutral geprägt. Obwohl es positive Schlagzeilen gibt, die auf ein starker Wachstum potenziell hindeuten, gibt es auch keinen klaren Negativdruck. Die Zusammenhänge mit anderen Unternehmen und Märkten sind gemischt, und es gibt keine überwiegend positive oder negative Trends, die die Aktie massiv beeinflussen würden.",
+    "reason": "Die Schlagzeilen zeigen eine Mischung von positiven und negativen Aspekten, was einen neutrale Auswirkung auf die Aktie hat. Die makroökonomischen Indikatoren weisen eine Mischung von positiven und negativen Bewegungen auf, die sich insgesamt auf neutral auswirken.",
     "risks": [
-      "Erfolg von Rivalen in der Cloud-Branche",
-      "Regulierung und Wettbewerb in der Suchmaschinenbranche",
-      "Energiekosten und ihre Auswirkungen auf die Geschäftsprozesse",
-      "Marktkonkurrenz von Semikundenzulieferern"
+      "Volatilität im Markt",
+      "Steigerung der Zinsraten",
+      "Erhöhung der Rohstoffpreise",
+      "Steigerung der Geopolitischen Spannungen",
+      "Wettbewerbsentwicklung in der E-Commerce-Sektor",
+      "Integrität von KI-Technologien"
     ],
     "related": [
       "INTC",
       "AMZN",
       "GOOGL",
-      "CL=F",
-      "OIL"
+      "APPL",
+      "CL=F"
     ],
     "topics": [
-      "Semikundenzulieferer",
-      "Online-Handel",
-      "Suchmaschinen",
-      "Energiepreise"
+      "Semikonduktorteilnahmen",
+      "E-Commerce",
+      "Wettbewerbsentwicklung",
+      "iOS-Integration"
     ]
   },
   "AMZN": {
@@ -105,6 +107,49 @@
       "E-Commerce",
       "Quantencomputing",
       "Regulierungsrisiken"
+    ]
+  },
+  "GOOGL": {
+    "time": "2026-12-21T07:31:49+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuellen Makroindikatoren weisen nur kleine Wechselschwankungen auf, während die aktienbezogenen Indikatoren in verschiedenen Richtungen weisen. Die positiven Schlagzeilen wie die Aussagen von Elon Musk über Grok 4.9 und die steigenden Futures-Frakturen des Nasdaq und S&P 500 deuten auf eine positive Stimmung hin, die jedoch von negativen Faktoren wie den sinkenden Erdgaspreisen und den wachsenden Sorgen um die KI-Gewichtung gemildert wird.",
+    "risks": [
+      "Erdgaspreiserholung",
+      "Sorge um KI-Gewichtung",
+      "Regulierungsrisiken in der Social-Media-Sektor",
+      "Niedrigere Wachstumserwartungen in bestimmten Regionen"
+    ],
+    "related": [
+      "GOOGL",
+      "FB",
+      "AMZN",
+      "AAPL",
+      "NFLX"
+    ],
+    "topics": [
+      "Digitalisierung",
+      "Social Media",
+      "Online-Streaming",
+      "Wirtschaftswachstum"
+    ]
+  },
+  "XOM": {
+    "time": "2026-12-21T07:32:01+00:00",
+    "bias": "neutral",
+    "reason": "Die Aktienbewegungen der Unternehmen sind gemischt, wobei ExxonMobil ein positiveres Ergebnis zeigte. Schlagzeilen beziehen sich auf geopolitische Entwicklungen in Iraq, die sowohl Chancen als auch Risiken mit sich bringen. Die Klimapolitik bleibt eine potenzielle Unsicherheit, ohne direkte Auswirkungen auf die Aktie.",
+    "risks": [
+      "Geopolitische Unsicherheiten in Iraq könnten zu Unstabilität führen, was negative Auswirkungen auf Rohstoffpreise haben könnte.",
+      "Die Klimapolitik und die weiterfallenden Erdgaspreise könnten langfristige Geschäftsmodelle bedrohen und negativen Druck auf die Aktie ausüben."
+    ],
+    "related": [
+      "CVX",
+      "BP",
+      "SNP"
+    ],
+    "topics": [
+      "Kohlenwasserstoffpreise",
+      "Klimapolitik",
+      "OPEC+"
     ]
   }
 }

@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9358000460280298,
+  "fx_rate_to_eur": 0.9360000035705567,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -235,6 +235,10 @@
     {
       "time": "2026-12-21T07:25:42+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T07:31:09+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -268,12 +272,13 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "bd5e16cf-8f22-3a38-af56-4e19bacb2c05",
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
       "d8b74d2a-73e2-3255-b878-5cc710eca6db",
       "cd8e37dd-d1d7-35ca-ba27-a75b26ccafa3",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "31876e60-8bf4-36e1-a277-edd4aef4d774",
-      "756d8910-4433-3416-84f2-ea94aec34af4",
+      "837851c0-0d47-3242-8889-f8cfb242f148",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
@@ -284,29 +289,33 @@
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "756d8910-4433-3416-84f2-ea94aec34af4",
       "71839fc0-a8c5-36f9-8339-0772365f180c",
       "537a810c-604b-34f1-9262-9e817ee79c8a",
-      "837851c0-0d47-3242-8889-f8cfb242f148",
       "db459965-26ad-3b39-be7f-a8ffa67c6611",
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "91084d5f-1cb0-391d-8769-4fbcfbb5f15c",
+      "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
+      "c60bf58b-e8f3-3429-a7d3-094412cc5e2d",
+      "6e3392bb-557f-3803-bc77-0457646ab5a6",
       "25fb6b80-0ed5-36a3-8c99-d9b1795279f2",
       "bb7fb1bc-a5e8-38f4-9a11-b3727c592763",
       "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21",
       "741fecd9-cddc-31cd-b01f-7abde34e048e",
       "1cec7b51-2118-33bd-af6b-830c7f959194",
       "89083b13-8d46-3e93-b708-e5d86a2c29a3",
-      "77f44396-a3c4-3617-a9b0-c54b9aedf12a",
+      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "021440cb-09e8-3564-a074-ceb767267f78",
       "3f32acd6-d240-338e-9864-3b54d5a957f1",
       "62064beb-6591-3fbd-a189-d8f75a44ba7d",
       "46870289-90c4-38b0-bccd-bd7106248436",
-      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "600b3096-c0b2-39a7-b207-ba76da727f0d",
-      "8621d85f-ef53-3900-b989-d01ddbc517d8",
       "50c09f67-9e3e-3937-8f1e-aa14d1792210",
       "efec6922-0a03-34d6-88bb-0bbc000dca55",
+      "77f44396-a3c4-3617-a9b0-c54b9aedf12a",
+      "8621d85f-ef53-3900-b989-d01ddbc517d8",
       "d47727f9-4685-36cb-8865-1fd7cfb474a4",
       "dd6b83fb-4bea-3b0c-9498-20e4100d876f",
       "c01fa474-5ff3-349f-9deb-75dd9e449333",
@@ -341,6 +350,7 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "bfbcf74b-d687-3f7c-939a-611ebbd7860d",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "3e3d016d-5877-305f-b52b-ec4fc5280824",
@@ -349,7 +359,6 @@
       "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
       "372c22ae-deaf-3a7b-a407-0bdb63279c3d",
       "9f9b0f2f-5b2c-3429-96cb-7b4f97dbe0fa",
-      "219c6c77-713a-3372-b450-93e6d4616c02",
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
@@ -358,6 +367,7 @@
       "c514df22-3e72-492c-908d-ef1a54619390",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "ceb5c042-c99e-3b66-82e0-7696a72054c4",
+      "219c6c77-713a-3372-b450-93e6d4616c02",
       "9a4b3d3e-af75-3b26-b7dc-3567d94aa03e",
       "d64832df-c44d-31c2-a708-9efb890e1713",
       "67a374f8-0c55-3849-9e71-de5380e1f6a9",
@@ -365,6 +375,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "0801210d-76a7-3a8a-94a9-92b965cb48d0",
@@ -413,6 +424,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
       "f3d572bc-7793-304f-97b2-a5aab8f7d4b6",
       "91ffbb33-e860-3f94-b9d7-c6692bbf6908",
       "7214da93-467f-3991-9ec0-7f862f475838",
@@ -423,7 +435,6 @@
       "6748c728-f779-33e6-ba4f-a77901e9ed7b",
       "25d72f1d-84f0-3568-bd76-48afecc278ba",
       "57c348cf-1fc5-3232-9054-25879b5a23b3",
-      "91d78fbb-1909-39ad-a652-d43060b798f7",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "b5c837fa-14bf-381e-abbd-ce90f7510a81",
       "9a8bffc9-ed94-3f5b-b95a-98e2daa18bec",
@@ -431,6 +442,7 @@
       "0e386626-acf3-3ae2-8c83-ee6485fe5ca2",
       "04159ca1-696c-336d-b358-a081ea415ec7",
       "1965748e-1894-32ef-9c70-5c84cfbbf15b",
+      "91d78fbb-1909-39ad-a652-d43060b798f7",
       "3938c765-3830-3063-af1d-6952ed6a4545",
       "43cb220c-bf45-379b-a6e8-2eeb593207a4",
       "f612f8f1-8117-3a29-bc40-937be07ceb0a"
@@ -439,6 +451,7 @@
       "86cb77b6-c01d-3368-a819-5e71ee3bbb72",
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
       "56ded6ea-14bd-30ed-8e65-f27f987e7d29",
+      "476da84d-560a-3006-84e8-3f32a381c655",
       "8fcb05e0-039d-33e0-ac01-762ddf3fe49a",
       "cadaef6f-416e-30c3-b708-8783aec57f2a",
       "cc2f6b7a-82b8-371d-97ca-cadd8b2b4920",
@@ -528,6 +541,7 @@
     ],
     "ANT": [
       "b800351d-a099-3c50-bdb5-a202189582d3",
+      "6e3392bb-557f-3803-bc77-0457646ab5a6",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "2f6567e7-ab75-32b7-b006-40849b2cfcd3",
       "553e668a-d126-36d6-a846-8a1936fa558d",
@@ -538,8 +552,8 @@
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
       "694766cf-62be-3e17-aff9-d1ed1f2f673e",
-      "23154427-206f-3f14-b6c0-db38a9043946",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
+      "23154427-206f-3f14-b6c0-db38a9043946",
       "487a09f4-1b54-387c-811a-537d69ecab1a",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "d3fe7e3f-4ab6-3dc8-9bf3-49d85ca8ec87",
@@ -1238,6 +1252,109 @@
         {
           "title": "Anthropic Wants To Control Who Builds AI With Claude — And Is Using It To Build Its Own Software Empire",
           "link": "https://stocktwits.com/news-articles/markets/equity/anthropic-wants-to-control-who-builds-ai-with-claude/cNdfU1cRa3b?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "‘Why Buy Fire Extinguisher From Arsonists?’ Microsoft CEO Calls for Affordable AI Access As Cyber Risks Grow — Bill Ackman Calls It ‘Compelling Case’",
+          "link": "https://stocktwits.com/news-articles/markets/equity/why-buy-fire-extinguisher-from-arsonists-microsoft-ceo-calls-for-affordable-ai-access-as-cyber-risks-grow-bill-ackman-calls-it-compelling-case/cNdf6fXRa3e?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen sind überwiegend wertneutral und beziehen sich hauptsächlich auf andere Unternehmen wie SpaceX oder Google. Die erwähnten Risiken und Chancen für Nvidia sind bereits in der Lagestehung enthalten. Die volatilitätsreiche Makroumgebung könnte Kursbewegungen beeinflussen, aber das",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "What Does SpaceX (SPCX) Risk With $44 Billion In AI Chip Debt?",
+          "link": "https://finance.yahoo.com/technology/ai/articles/does-spacex-spcx-risk-44-070732732.html?.tsrc=rss"
+        },
+        {
+          "title": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
+          "link": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss"
+        },
+        {
+          "title": "Beth Kindig Flags NVDA, AVGO In 2027 AI Race — Here’s Why She Sees AI Networking As A Trickier Bet Than Memory",
+          "link": "https://stocktwits.com/news-articles/markets/equity/beth-kindig-nvda-avgo-2027-ai-race-ai-networking-trickier-bet-than-memory/cNdfzBrRa3T?.tsrc=rss"
+        },
+        {
+          "title": "'Trying to Restrict Research Confuses Us': Nvidia Slams Anthropic's Decision to Restrict AI Research Using Claude, Wins Elon Musk's Backing",
+          "link": "https://finance.yahoo.com/technology/ai/articles/trying-restrict-research-confuses-us-053455166.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Der Schlagzeile wird keine direkte Kursreaktion vorausgesagt. Es handelt sich um einen gemischten Informationsfluss mit potenziellen positiven und negativen Aspekten, aber keine klare Richtung gibt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
+          "link": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "Strategie neu testen",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
+          "link": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf eine positive Empfehlung für Europäische Finanzaktien und betraf JPMorgan selbst, was die laufende Strategie nicht direkt beeinträchtigt. Die aktuelle Makrolage zeigt wachsende Preise für Rohöl und erhöhte Zinssätze, was Risiken mit sich bringt, aber keine direkte Ve",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "JPMorgan picks top 7 European financial stocks for 2027",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-picks-top-7-european-065829574.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "XOM",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "3 U.S. Oil Stocks With Cash Flow Leverage to Higher Oil Prices",
+          "link": "https://finance.yahoo.com/energy/articles/3-u-oil-stocks-cash-060849157.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "NVIDIA und Anthropic betreffen keine direkten Abhängigkeiten von ANT. Der Fokus liegt auf AI-Forschung und hat keinen direkten Einfluss auf den Markt von ANT.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "'Trying to Restrict Research Confuses Us': Nvidia Slams Anthropic's Decision to Restrict AI Research Using Claude, Wins Elon Musk's Backing",
+          "link": "https://finance.yahoo.com/technology/ai/articles/trying-restrict-research-confuses-us-053455166.html?.tsrc=rss"
         }
       ]
     }
