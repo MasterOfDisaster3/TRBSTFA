@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,344.00 |
-| Marktwert Portfolio | 4,499.37 | 4,204.21 |
-| Liquidität (Cash) | 5,496.47 | 5,135.90 |
-| **Depotwert gesamt** | **9,995.84** | **9,340.11** |
-| **Performance seit Start** | **-4.16 (-0.04 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.39 % | |
+| Startkapital | 10,000.00 | 9,346.00 |
+| Marktwert Portfolio | 4,500.04 | 4,205.74 |
+| Liquidität (Cash) | 5,496.47 | 5,137.00 |
+| **Depotwert gesamt** | **9,996.51** | **9,342.74** |
+| **Performance seit Start** | **-3.49 (-0.03 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.27 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9346 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.11
-- MSFT (aufwaerts): hold – Kurs 464.33
-- NVDA (volatil): hold – Kurs 141.56
-- AMZN (aufwaerts): hold – Kurs 267.68; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeile berichtet über eine wichtige Arbeitsrechtliche Entscheidung, die Potenzial hat, die Geschäftsstrategie und -modelle von Amazon zu beeinflussen. Dies könnte zur Notwendigkeit einer strategischen Neuprüfung führen.)
-- GOOGL (abwaerts): hold – Kurs 291.77
-- META (seitwaerts): hold – Kurs 730.27
-- JPM (seitwaerts): hold – Kurs 305.70
-- XOM (seitwaerts): hold – Kurs 155.71
-- KO (aufwaerts): hold – Kurs 92.56
-- SPY (volatil): hold – Kurs 730.23
-- SH (volatil): hold – Kurs 33.87
-- PSQ (volatil): hold – Kurs 26.87
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf andere Unternehmen und haben keine direkte Auswirkung auf NVIDIA (NVDA). Das Lagebild bleibt positiv, und die Makroindikatoren weisen auch keine negativen Trends hin.)
+- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Artikel berichtet über Konkurrenz zwischen Jeff Bezos und Elon Musk und bringt keine direkten Kursrelevanten Informationen für AMZN.)
+- GOOGL (abwaerts): hold – Kein Signal
+- META (seitwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (seitwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Artikel vergleicht die Wertentwicklung von Coca-Cola und PepsiCo bis Dezember 2027 und bietet keine aktuelle, kursrelevanten Nachrichten. Die Makroindikatoren weisen auf eine variierende Wirkung der Rohstoffpreissteigerung hin, mit negativen Trends im Erdgasmarkt und positiven in den Rohölmarkte)
+- SPY (volatil): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (volatil): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.11 | 680.22 | +0.65 |
-| JPM | 3 | 304.38 | 305.70 | 917.10 | +0.43 |
-| KO | 10 | 93.43 | 92.56 | 925.60 | -0.93 |
-| PSQ | 37 | 26.80 | 26.87 | 994.22 | +0.25 |
-| SH | 29 | 34.03 | 33.87 | 982.23 | -0.46 |
+| AAPL | 2 | 337.93 | 339.58 | 679.16 | +0.49 |
+| JPM | 3 | 304.38 | 305.73 | 917.19 | +0.44 |
+| KO | 10 | 93.43 | 92.49 | 924.85 | -1.01 |
+| PSQ | 37 | 26.80 | 26.90 | 995.31 | +0.36 |
+| SH | 29 | 34.03 | 33.92 | 983.54 | -0.33 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
