@@ -46,7 +46,7 @@
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.9346000100494529,
-  "last_equity": 9998.917358789444,
+  "last_equity": 9998.121944818497,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -799,6 +799,10 @@
     {
       "time": "2026-12-21T20:19:41+00:00",
       "equity": 9998.92
+    },
+    {
+      "time": "2026-12-21T20:24:42+00:00",
+      "equity": 9998.12
     }
   ],
   "start_capital": 10000.0,
@@ -806,6 +810,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "8fce78f5-659b-3678-ab53-282b196cfeca",
       "a09a3159-9dfa-3231-8621-9acc188cc6b8",
       "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
@@ -813,7 +818,6 @@
       "a26c8237-f701-3d0e-bffb-685080180634",
       "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
       "0f133e5f-648f-381d-8acb-a0e0122a9c89",
-      "4c9d12e9-0d78-365a-9a82-382380d77862",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
@@ -826,6 +830,7 @@
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
       "bcba770f-147d-362a-82e8-fe08f90db90c",
       "4eb69a93-66e0-3386-b48b-26aa60248ba1",
+      "4c9d12e9-0d78-365a-9a82-382380d77862",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
@@ -862,6 +867,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "39f9dfda-6a76-3dfd-8657-be0568a7e3fa",
       "e09198fb-4029-3538-bc30-258add0d6521",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "25e5350f-2fa1-3857-b694-93a8463b0c57",
@@ -880,8 +886,8 @@
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
-      "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "005ac9be-705f-3c47-ae8a-5f9e0d316619",
       "9c6b257e-009a-304d-9330-67585681898a",
@@ -1588,11 +1594,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "51c8cc74-bf1e-4821-8f87-a26b95e56134",
       "d25bc592-4a2d-4c8c-9eaf-293be8f63509",
       "215ef4b6-8ff0-4660-90e5-c7e564ff1d7e",
       "96526e07-7dc1-365a-aeda-58f1cc7e258e",
@@ -1603,13 +1610,13 @@
       "28fc4701-3ee1-39a0-b1c8-6bb57439be24",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
-      "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "2ef1a97d-95a4-3dd3-acab-112d86508328",
       "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "6cb88cc4-f565-4854-9ffc-e0b965cb2e07",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
+      "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "392c5b80-30cb-3b75-b636-f1a90bf95f8a",
       "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
       "e8ebe05a-e518-3889-8408-519f5e32aed2",
@@ -1724,65 +1731,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T20:19:23+00:00",
-    "MSFT": "2026-12-21T20:19:26+00:00",
-    "NVDA": "2026-12-21T20:19:26+00:00",
-    "AMZN": "2026-12-21T20:19:30+00:00",
-    "GOOGL": "2026-12-21T20:19:31+00:00",
-    "META": "2026-12-21T20:19:31+00:00",
-    "JPM": "2026-12-21T20:19:33+00:00",
-    "XOM": "2026-12-21T20:19:33+00:00",
-    "KO": "2026-12-21T20:19:31+00:00",
-    "SPY": "2026-12-21T20:19:36+00:00",
-    "SH": "2026-12-21T20:19:36+00:00",
-    "PSQ": "2026-12-21T20:16:49+00:00",
-    "ANT": "2026-12-21T20:19:39+00:00"
+    "AAPL": "2026-12-21T20:24:23+00:00",
+    "MSFT": "2026-12-21T20:24:24+00:00",
+    "NVDA": "2026-12-21T20:24:30+00:00",
+    "AMZN": "2026-12-21T20:24:31+00:00",
+    "GOOGL": "2026-12-21T20:24:32+00:00",
+    "META": "2026-12-21T20:24:29+00:00",
+    "JPM": "2026-12-21T20:24:24+00:00",
+    "XOM": "2026-12-21T20:24:29+00:00",
+    "KO": "2026-12-21T20:24:31+00:00",
+    "SPY": "2026-12-21T20:24:37+00:00",
+    "SH": "2026-12-21T20:24:08+00:00",
+    "PSQ": "2026-12-21T20:24:29+00:00",
+    "ANT": "2026-12-21T20:24:31+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T14:52:44+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Nvidia und gibt keine Kursrelevanten Informationen für META. Das Lagebild und die Makro-Entwicklungen bleiben negativ und stabilisieren sich nicht, sodass eine aktive Strategie nicht gerechtfertigt ist.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Six catalysts contributing to Nvidia's latest stock rally",
-          "link": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:52:32+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen betreffen keine direkten Nachrichten über JPM. Sie handeln über die Leistung von SpaceX und Anthropic im Nasdaq-100.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "SpaceX Stock Fell 22% in Its First Month in the Nasdaq-100. Now It’s Anthropic’s Turn",
-          "link": "https://247wallst.com/investing/2026/12/21/spacex-stock-fell-22-in-its-first-month-in-the-nasdaq-100-now-its-anthropics-turn/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:52:47+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "SpaceX Stock Fell 22% in Its First Month in the Nasdaq-100. Now It’s Anthropic’s Turn",
-          "link": "https://247wallst.com/investing/2026/12/21/spacex-stock-fell-22-in-its-first-month-in-the-nasdaq-100-now-its-anthropics-turn/?.tsrc=rss"
-        },
-        {
-          "title": "Six catalysts contributing to Nvidia's latest stock rally",
-          "link": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T15:34:18+00:00",
       "symbol": "AAPL",
@@ -4751,6 +4715,45 @@
           "link": "https://247wallst.com/investing/2026/12/21/voo-vs-spy-one-pulled-in-about-200-billion-in-2026-the-other-got-just-422-million/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T20:24:23+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "What Could Apple (AAPL) Opening iPhone Replies to Rival Watches Mean in Japan?",
+          "link": "https://finance.yahoo.com/technology/articles/could-apple-aapl-opening-iphone-200627610.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:24:24+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf die AI-Industrie im Allgemeinen und stellt keine direkte Gefahr für MSFT dar. Der aktuelle positive Trend und die neutral geartete Lagebilddaten sorgen für Stabilität in der Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Global AI Leaders Alliance Names the 2026 Top Global Enterprise AI Leaders at Its Annual Summit in New York",
+          "link": "https://finance.yahoo.com/technology/ai/articles/global-ai-leaders-alliance-names-201700314.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:24:31+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf private Spenden und dankt nicht direkt dem Unternehmen ANT oder seine Branchen. Der negativer als 10% gefallene Aktienkurs und die erwähnten Makro- und geopolitischen Risiken bleiben bestehen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Trump thanks Musk, Dells, Anthropic co-founder for Account contributions",
+          "link": "https://finance.yahoo.com/video/trump-thanks-musk-dells-anthropic-co-founder-for-account-contributions-202149116.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4758,15 +4761,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 146.98,
+      "last": 146.9,
       "anchor": 109.45,
       "zone": [
-        129.65,
-        140.03
+        129.64,
+        140.02
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T20:19:39+00:00"
+      "time": "2026-12-21T20:24:31+00:00"
     }
   },
   "news_block": {
