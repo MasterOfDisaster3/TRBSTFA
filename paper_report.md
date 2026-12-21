@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,344.00 |
-| Marktwert Portfolio | 4,503.40 | 4,207.98 |
-| Liquidität (Cash) | 5,496.47 | 5,135.90 |
-| **Depotwert gesamt** | **9,999.87** | **9,343.88** |
-| **Performance seit Start** | **-0.13 (-0.00 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.49 % | |
+| Startkapital | 10,000.00 | 9,345.00 |
+| Marktwert Portfolio | 4,502.42 | 4,207.51 |
+| Liquidität (Cash) | 5,496.47 | 5,136.45 |
+| **Depotwert gesamt** | **9,998.89** | **9,343.96** |
+| **Performance seit Start** | **-1.11 (-0.01 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.64
-- MSFT (aufwaerts): hold – Kurs 459.80; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf SpaceX und Paccar und bietet keine direkte relevante Information für Microsoft. Die aktuelle makroökonomische Unsicherheit, insbesondere die Veränderungen im Erdgasmarkt, bleibt das Hauptrisiko.)
-- NVDA (volatil): hold – Kurs 140.96; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen deuten lediglich auf innenfirmäre Entwicklungen hin und weisen keine klaren Kursbewegungsantriebe oder strukturelle Änderungen auf. Die Geopolitik und die Abhängigkeiten bleiben für den Moment stabil.)
-- AMZN (aufwaerts): hold – Kurs 269.39
-- GOOGL (abwaerts): hold – Kurs 289.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Anthropic und ihre Beteiligung an der Nasdaq 100. Da diese Information nicht direkt auf GOOGL einwirkt, weist das Lagebild weiterhin positive Indikatoren auf, bleibt die Strategie unverändert.)
-- META (seitwaerts): hold – Kurs 723.70
-- JPM (seitwaerts): hold – Kurs 305.74
-- XOM (seitwaerts): hold – Kurs 156.09
-- KO (aufwaerts): hold – Kurs 93.04
-- SPY (volatil): hold – Kurs 730.99
-- SH (volatil): hold – Kurs 33.85
-- PSQ (volatil): hold – Kurs 26.78
+- AAPL (aufwaerts): hold – Kurs 341.60
+- MSFT (aufwaerts): hold – Kurs 460.00
+- NVDA (volatil): hold – Kurs 141.04
+- AMZN (aufwaerts): hold – Kurs 269.46
+- GOOGL (abwaerts): hold – Kurs 290.04
+- META (seitwaerts): hold – Kurs 723.72
+- JPM (seitwaerts): hold – Kurs 305.84
+- XOM (seitwaerts): hold – Kurs 156.05
+- KO (aufwaerts): hold – Kurs 93.08
+- SPY (volatil): hold – Kurs 731.32
+- SH (volatil): hold – Kurs 33.82
+- PSQ (volatil): hold – Kurs 26.76
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.64 | 683.28 | +1.10 |
-| JPM | 3 | 304.38 | 305.74 | 917.22 | +0.45 |
-| KO | 10 | 93.43 | 93.04 | 930.40 | -0.41 |
-| PSQ | 37 | 26.80 | 26.78 | 991.00 | -0.07 |
-| SH | 29 | 34.03 | 33.85 | 981.51 | -0.53 |
+| AAPL | 2 | 337.93 | 341.60 | 683.20 | +1.09 |
+| JPM | 3 | 304.38 | 305.84 | 917.52 | +0.48 |
+| KO | 10 | 93.43 | 93.08 | 930.80 | -0.37 |
+| PSQ | 37 | 26.80 | 26.76 | 990.12 | -0.16 |
+| SH | 29 | 34.03 | 33.82 | 980.78 | -0.61 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
