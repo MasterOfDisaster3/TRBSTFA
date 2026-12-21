@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9334999593821186,
+  "fx_rate_to_eur": 0.9337999619961611,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -411,6 +411,10 @@
     {
       "time": "2026-12-21T11:33:23+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T11:38:12+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -481,6 +485,7 @@
     "NVDA": [
       "62c3424a-9e7f-4b9a-a316-c996932f5eb4",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
+      "7b16c11b-a25c-3c7b-9b91-9a709846dbf4",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "148b4a35-db07-38da-9b95-5de70ed9b565",
       "340a37d0-0f45-3951-9745-66732c6b7625",
@@ -492,8 +497,8 @@
       "9dd0e27a-ef3d-3ec0-b1ab-5a5b7b496268",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
       "d8885d5e-06ac-3cde-a15e-70be44cdf8b1",
-      "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "0c1f8bc7-3289-33a7-a70a-f1278346b4c9",
+      "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "48340a73-f182-3a9c-ab27-1612018162fc",
       "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff",
       "ceac3f00-e018-3ccc-a1ec-282c76aba8ce",
@@ -769,6 +774,7 @@
     ],
     "ANT": [
       "00f629ff-fed5-43b5-8086-c405ed67093e",
+      "ed419e06-500e-307d-968f-9292f3625f17",
       "f2d505dc-0665-3a43-9d30-b0ddf85001ff",
       "b8e34616-309e-3196-b256-a04eb3b10ebd",
       "0de4975d-3b9a-3ba1-a360-0037d1908c96",
@@ -778,7 +784,6 @@
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "b800351d-a099-3c50-bdb5-a202189582d3",
       "6e3392bb-557f-3803-bc77-0457646ab5a6",
-      "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "5a1c10c1-14a2-4184-99f2-fba5407495c8",
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
@@ -787,6 +792,7 @@
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "487a09f4-1b54-387c-811a-537d69ecab1a",
+      "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "2f6567e7-ab75-32b7-b006-40849b2cfcd3",
       "553e668a-d126-36d6-a846-8a1936fa558d",
       "957b99c5-48a7-3b21-b2b8-708566306026",
@@ -2321,6 +2327,32 @@
         {
           "title": "Thinking Of Buying Anthropic? The Funds Already Moved It",
           "link": "https://www.trefis.com/stock/ant/articles/637136/thinking-of-buying-anthropic-the-funds-already-moved-it/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung und positive Trends im Chipsektor sowie Vorhersagen zur zukünftigen Wertsteigerung deuten auf stabile Kursentwicklung hin, ohne aktive Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Prediction: A $20,000 Investment in Nvidia Made Now Will Be Worth This Much by the End of 2028",
+          "link": "https://www.fool.com/investing/2026/12/21/prediction-a-usd20-000-investment-in-nvidia-made-now-will-be-worth-this-much-by-the-end-of-2028/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet lediglich an, dass Anthropic Aktien in den Nasdaq-100 index aufgenommen wurden. Dies ist ein normaler Teil des Handelns auf der Börse und hat keine direkte negativen oder positiven Auswirkungen auf den Kurs. Da die Strategie bereits keine aktive Handlung beinhaltet, wird sie u",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic shares slip after joining the Nasdaq-100 index",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-shares-slip-joining-nasdaq-112652727.html?.tsrc=rss"
         }
       ]
     }
