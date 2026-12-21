@@ -383,6 +383,10 @@
     {
       "time": "2026-12-21T10:58:14+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T11:03:11+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -462,6 +466,7 @@
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
+      "9dd0e27a-ef3d-3ec0-b1ab-5a5b7b496268",
       "d8885d5e-06ac-3cde-a15e-70be44cdf8b1",
       "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
@@ -2073,6 +2078,19 @@
         {
           "title": "‘Bull Markets Die From Too Much Supply,’ Jim Cramer Warned. Anthropic Joins the Nasdaq-100 Today With About 1 Billion More Shares Free to Sell by Feb. 2",
           "link": "https://247wallst.com/investing/2026/12/21/bull-markets-die-from-too-much-supply-jim-cramer-warned-anthropic-joins-the-nasdaq-100-today-with-about-1-billion-more-shares-free-to-sell-by-feb-2/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeile bezieht sich auf einen Nasdaq ETF und hat keinen direkten Einfluss auf NVDA.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "If I Were in My 20s, I'd Buy This Nasdaq ETF on the Dip and Hold It Forever",
+          "link": "https://www.fool.com/investing/2026/12/21/if-i-were-my-20s-buy-nasdaq-etf-on-dip-hold-forever/?.tsrc=rss"
         }
       ]
     }
