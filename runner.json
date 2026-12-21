@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9360000035705567,
+  "fx_rate_to_eur": 0.9362999433997033,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -294,6 +294,10 @@
     },
     {
       "time": "2026-12-21T08:41:06+00:00",
+      "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T08:46:00+00:00",
       "equity": 9996.0
     }
   ],
@@ -597,11 +601,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "c4de1b4c-2320-3d16-8953-2065dd468789",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "b800351d-a099-3c50-bdb5-a202189582d3",
       "6e3392bb-557f-3803-bc77-0457646ab5a6",
@@ -1509,6 +1514,19 @@
         {
           "title": "Microsoft, Amazon, and Google Renting AI Power to China? Former Biden Official Chris McGuire Says ‘They Still Do’",
           "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-amazon-google-renting-ai-073038263.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Geopolitik, Makrolage und Abhängigkeiten sind in den Nachrichten nicht direkt betroffen. Die Schlagzeile bezieht sich auf eine spezifische AI-Firma und hat keinen allgemeinen Einfluss auf den Aktienmarkt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "‘Big Short’ Michael Burry Is Getting Closer To Shorting Anthropic — Says 2027 Will Reveal AI Bubble Has Already Popped",
+          "link": "https://stocktwits.com/news-articles/markets/equity/big-short-michael-burry-closer-to-shorting-anthropic-2027-reveal-ai-bubble-already-popped/cNdQRFqRa3X?.tsrc=rss"
         }
       ]
     }
