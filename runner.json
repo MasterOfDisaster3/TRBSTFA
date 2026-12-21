@@ -46,7 +46,7 @@
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.9346000100494529,
-  "last_equity": 10001.142258081436,
+  "last_equity": 10001.265264902115,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -811,6 +811,10 @@
     {
       "time": "2026-12-21T20:34:39+00:00",
       "equity": 10001.14
+    },
+    {
+      "time": "2026-12-21T20:39:37+00:00",
+      "equity": 10001.27
     }
   ],
   "start_capital": 10000.0,
@@ -875,6 +879,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "d330ce3b-05ea-3d6a-b41e-72225a39d4a8",
       "39f9dfda-6a76-3dfd-8657-be0568a7e3fa",
       "e09198fb-4029-3538-bc30-258add0d6521",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
@@ -885,7 +890,6 @@
       "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
       "a50602f0-4bc1-36ca-a599-098847190ff3",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
-      "683c2eed-2999-3b99-81e5-139a05248b50",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
@@ -895,6 +899,7 @@
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "683c2eed-2999-3b99-81e5-139a05248b50",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "005ac9be-705f-3c47-ae8a-5f9e0d316619",
@@ -1609,8 +1614,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1747,35 +1752,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T20:34:22+00:00",
-    "MSFT": "2026-12-21T20:34:23+00:00",
-    "NVDA": "2026-12-21T20:34:25+00:00",
-    "AMZN": "2026-12-21T20:34:28+00:00",
-    "GOOGL": "2026-12-21T20:34:29+00:00",
-    "META": "2026-12-21T20:34:27+00:00",
-    "JPM": "2026-12-21T20:34:28+00:00",
-    "XOM": "2026-12-21T20:34:27+00:00",
-    "KO": "2026-12-21T20:34:32+00:00",
-    "SPY": "2026-12-21T20:34:31+00:00",
-    "SH": "2026-12-21T20:34:34+00:00",
-    "PSQ": "2026-12-21T20:34:37+00:00",
-    "ANT": "2026-12-21T20:34:38+00:00"
+    "AAPL": "2026-12-21T20:39:12+00:00",
+    "MSFT": "2026-12-21T20:39:24+00:00",
+    "NVDA": "2026-12-21T20:39:26+00:00",
+    "AMZN": "2026-12-21T20:39:26+00:00",
+    "GOOGL": "2026-12-21T20:39:28+00:00",
+    "META": "2026-12-21T20:39:29+00:00",
+    "JPM": "2026-12-21T20:39:27+00:00",
+    "XOM": "2026-12-21T20:39:29+00:00",
+    "KO": "2026-12-21T20:39:32+00:00",
+    "SPY": "2026-12-21T20:39:33+00:00",
+    "SH": "2026-12-21T20:39:34+00:00",
+    "PSQ": "2026-12-21T20:37:45+00:00",
+    "ANT": "2026-12-21T20:39:36+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T15:34:34+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "JPM organisiert sich durch die Einführung von AI-Agenten, was potenziell ein neues Geschäftsmodell im Wealth Management Sektor bedeuten kann. Dies könnte die Strategie betreffen und ein weiteres Risiko oder Vorteil darstellen, je nach Umsetzung und Wirkung.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "JPMorgan Launches AI Agents: Can Wealth Management Growth Accelerate?",
-          "link": "https://finance.yahoo.com/technology/ai/articles/jpmorgan-launches-ai-agents-wealth-134900408.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T15:34:40+00:00",
       "symbol": "XOM",
@@ -4706,6 +4698,19 @@
           "link": "https://www.trefis.com/stock/spy/articles/636902/services-held-in-5-of-6-recessions-your-s-p-500-fund-fell-up-to-54/2026-12-21?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T20:39:24+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile betrifft OpenAI, nicht Microsoft. Geopolitische Unsicherheiten und makroökonomische Faktoren bleiben im Neutralitätsbereich.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "OpenAI Shut Down an AI After Its Agents Got “Married” and Trained a “Daughter”",
+          "link": "https://247wallst.com/investing/2026/12/21/openai-shut-down-an-ai-after-its-agents-got-married-and-trained-a-daughter/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4713,15 +4718,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.57,
+      "last": 145.68,
       "anchor": 109.45,
       "zone": [
-        129.41,
-        139.55
+        129.52,
+        139.77
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T20:34:38+00:00"
+      "time": "2026-12-21T20:39:36+00:00"
     }
   },
   "news_block": {

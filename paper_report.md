@@ -5,37 +5,37 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,346.00 |
-| Marktwert Portfolio | 4,504.67 | 4,210.07 |
+| Marktwert Portfolio | 4,504.80 | 4,210.18 |
 | Liquidität (Cash) | 5,496.47 | 5,137.00 |
-| **Depotwert gesamt** | **10,001.14** | **9,347.07** |
-| **Performance seit Start** | **+1.14 (+0.01 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.47 % | |
+| **Depotwert gesamt** | **10,001.27** | **9,347.18** |
+| **Performance seit Start** | **+1.27 (+0.01 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.50 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9346 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.60
-- MSFT (aufwaerts): hold – Kurs 459.09
-- NVDA (volatil): hold – Kurs 140.77; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf langfristige Wachstumsmöglichkeiten hin und geben keine Kürze der aktuellen positiven Kursentwicklung oder klaren negativen Ereignisse preis, die die Strategie beeinflussen würden.)
-- AMZN (aufwaerts): hold – Kurs 269.29
-- GOOGL (abwaerts): hold – Kurs 289.92
-- META (seitwaerts): hold – Kurs 722.99
-- JPM (seitwaerts): hold – Kurs 306.11
-- XOM (seitwaerts): hold – Kurs 156.17
-- KO (aufwaerts): hold – Kurs 92.93
-- SPY (volatil): hold – Kurs 730.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile bezieht sich auf die Allgemeine Wirtschaftslage und den S&P 500, was für die SPY-Aktie nicht direkt relevant ist. Das Lagebild bleibt neutral, und es gibt keine klaren Indikatoren für einen Kauf oder Verkauf.)
+- AAPL (aufwaerts): hold – Kurs 341.65
+- MSFT (aufwaerts): hold – Kurs 458.88; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betrifft OpenAI, nicht Microsoft. Geopolitische Unsicherheiten und makroökonomische Faktoren bleiben im Neutralitätsbereich.)
+- NVDA (volatil): hold – Kurs 140.98
+- AMZN (aufwaerts): hold – Kurs 269.31
+- GOOGL (abwaerts): hold – Kurs 289.84
+- META (seitwaerts): hold – Kurs 723.80
+- JPM (seitwaerts): hold – Kurs 306.23
+- XOM (seitwaerts): hold – Kurs 156.23
+- KO (aufwaerts): hold – Kurs 92.97
+- SPY (volatil): hold – Kurs 731.02
 - SH (volatil): hold – Kurs 33.85
-- PSQ (volatil): hold – Kurs 26.82
+- PSQ (volatil): hold – Kurs 26.80
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.60 | 683.19 | +1.08 |
-| JPM | 3 | 304.38 | 306.11 | 918.33 | +0.57 |
-| KO | 10 | 93.43 | 92.93 | 929.35 | -0.53 |
-| PSQ | 37 | 26.80 | 26.82 | 992.16 | +0.04 |
-| SH | 29 | 34.03 | 33.85 | 981.65 | -0.52 |
+| AAPL | 2 | 337.93 | 341.65 | 683.30 | +1.10 |
+| JPM | 3 | 304.38 | 306.23 | 918.69 | +0.61 |
+| KO | 10 | 93.43 | 92.97 | 929.70 | -0.49 |
+| PSQ | 37 | 26.80 | 26.80 | 991.60 | -0.01 |
+| SH | 29 | 34.03 | 33.85 | 981.51 | -0.53 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
