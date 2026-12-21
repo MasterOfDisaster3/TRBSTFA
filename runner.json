@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344000256640632,
-  "last_equity": 9997.767677698135,
+  "fx_rate_to_eur": 0.9343000135323347,
+  "last_equity": 9996.99861374855,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -719,6 +719,10 @@
     {
       "time": "2026-12-21T18:39:36+00:00",
       "equity": 9997.77
+    },
+    {
+      "time": "2026-12-21T18:44:39+00:00",
+      "equity": 9997.0
     }
   ],
   "start_capital": 10000.0,
@@ -862,6 +866,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "81d2d628-da02-30e7-81b6-f70f7e4b3929",
       "1e99e11a-db2f-3ea6-bdb2-f1b09c7dc799",
       "d8d1b69e-4b09-3657-a6a2-fdbb387a9013",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
@@ -870,7 +875,6 @@
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace",
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
-      "285a0225-7b97-37d8-86c6-848ac065494b",
       "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
       "059eed2b-c67b-35f5-be55-7ba6ad16fb35",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
@@ -882,6 +886,7 @@
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "b30ba984-f085-3448-9184-7309a4cd8e67",
+      "285a0225-7b97-37d8-86c6-848ac065494b",
       "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "50c353b3-b416-324e-beea-47c38ad98f23",
@@ -1074,8 +1079,8 @@
       "e12a871f-a0e7-39cd-ac24-311d0bf71589",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "605af28d-09d1-34e9-9928-4fc093d2960d",
-      "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "844e8c28-bb89-3728-a24e-f626250f13aa",
+      "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
       "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "1339381b-adf1-382f-bf42-00b5dac99292",
@@ -1084,6 +1089,7 @@
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
+      "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
@@ -1372,9 +1378,9 @@
       "0702a52e-ceab-3641-a4b9-415ed068e3b5",
       "717f47b4-e46b-3b39-aac4-7642f54c65a8",
       "f391d87d-e429-3b43-ac77-57ffbbfb76db",
+      "f31c2ef5-044c-3aea-89fe-e0963ab4c58c",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
       "7031073b-b0ea-3b99-9e55-20e798349f20",
-      "8df86ce9-712a-3ff7-98ca-0b1e9492423e",
       "0b4f87ca-8fab-31fd-8df4-2592be8e4580",
       "2c729285-ca13-3652-b709-0b5ae4cf5e62",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
@@ -1384,6 +1390,7 @@
       "cadaef6f-416e-30c3-b708-8783aec57f2a",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "8df86ce9-712a-3ff7-98ca-0b1e9492423e",
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "dec2189f-6a4f-3eb3-8c2a-3f0accccd901",
       "eebd7dfd-68f3-381a-b3f1-edbbd87b1dc6",
@@ -1455,6 +1462,7 @@
     ],
     "ANT": [
       "215ef4b6-8ff0-4660-90e5-c7e564ff1d7e",
+      "28fc4701-3ee1-39a0-b1c8-6bb57439be24",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
@@ -1472,7 +1480,6 @@
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
       "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
-      "28fc4701-3ee1-39a0-b1c8-6bb57439be24",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "489b5bd8-280b-357a-9126-586f9ec948af",
       "d8848175-50c7-3fde-8104-35ae962a58a3",
@@ -1573,65 +1580,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T18:39:19+00:00",
-    "MSFT": "2026-12-21T18:39:22+00:00",
-    "NVDA": "2026-12-21T18:39:22+00:00",
-    "AMZN": "2026-12-21T18:39:24+00:00",
-    "GOOGL": "2026-12-21T18:39:26+00:00",
-    "META": "2026-12-21T18:39:28+00:00",
-    "JPM": "2026-12-21T18:39:28+00:00",
-    "XOM": "2026-12-21T18:39:28+00:00",
-    "KO": "2026-12-21T18:39:29+00:00",
-    "SPY": "2026-12-21T18:39:30+00:00",
-    "SH": "2026-12-21T18:39:31+00:00",
-    "PSQ": "2026-12-21T18:38:22+00:00",
-    "ANT": "2026-12-21T18:39:32+00:00"
+    "AAPL": "2026-12-21T18:44:20+00:00",
+    "MSFT": "2026-12-21T18:44:18+00:00",
+    "NVDA": "2026-12-21T18:44:21+00:00",
+    "AMZN": "2026-12-21T18:44:25+00:00",
+    "GOOGL": "2026-12-21T18:44:30+00:00",
+    "META": "2026-12-21T18:44:26+00:00",
+    "JPM": "2026-12-21T18:44:31+00:00",
+    "XOM": "2026-12-21T18:44:30+00:00",
+    "KO": "2026-12-21T18:44:31+00:00",
+    "SPY": "2026-12-21T18:44:35+00:00",
+    "SH": "2026-12-21T18:44:34+00:00",
+    "PSQ": "2026-12-21T18:43:26+00:00",
+    "ANT": "2026-12-21T18:44:37+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf eine technologische Entwicklung im Bereich KI und Software, die Apple als führender Technologieanbieter möglicherweise profitieren kann. Da die aktuelle strategische Position und die makroökonomischen Indikatoren variabel sind, erfolgt keine Änderung der Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "XIOS/3 Unveils the Format AI Will Write Software in, Instead of Code",
-          "link": "https://finance.yahoo.com/technology/ai/articles/xios-3-unveils-format-ai-134400969.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf andere Unternehmen (Netflix, Costco) und haben keinen direkten Einfluss auf NVIDIA. Die Lagebilddaten indizieren eine positive Entwicklung der Aktie im Rahmen eines stabilen makroökonomischen Kontexts.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "History Says What Netflix Stock Usually Does After Its January Earnings Report. The Next One Is Jan. 21.",
-          "link": "https://www.fool.com/investing/2026/12/21/history-says-what-netflix-stock-usually-does-after-its-january-earnings-report-the-next-one-is-jan-21/?.tsrc=rss"
-        },
-        {
-          "title": "Costco Just Reported Earnings. Is Now a Good Time to Buy the Stock?",
-          "link": "https://www.fool.com/investing/2026/12/21/costco-reported-earnings-now-good-time-to-buy-stock/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Buy 4 Tech Stocks Under $10 With Solid Growth Potential for 2027",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/buy-4-tech-stocks-under-123700837.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "MSFT",
@@ -4692,6 +4656,45 @@
           "link": "https://www.fool.com/investing/2026/12/21/anthropic-is-plummeting-today-is-the-artificial-intelligence-ai-stock-a-buy-for-2027/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T18:44:21+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf die CEO von The Motley Fool und spricht über eine unbeachtete Chancenmeldung im AI Boom. Dies ist ein persönlicher Standpunkt und bezieht sich nicht direkt auf Nvidia. Gegeben die aktuelle negativen Trends und die Abhängigkeiten, bleibt die Strategie derzeit inakti",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The Motley Fool's CEO Sees an Overlooked Opportunity in the AI Boom",
+          "link": "https://www.fool.com/investing/2026/12/21/the-motley-fool-s-ceo-sees-an-overlooked-opportunity-in-the-ai-boom/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:44:25+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf UPS und FedEx und bieten keine Kursrelevanten Informationen für Amazon. Der aktuelle Markt ist neutral, wobei technische Indikatoren positive Dynamik zeigen, aber auch Risiken wie Volatilität im Erdgasmarkt und geopolitische Unsicherheiten bestehen. Da keine ",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Steve Liesman Says Long-Term Investors Want FedEx Over UPS. UPS Pays Retirees 5.9% and Hasn’t Raised Since Early 2025",
+          "link": "https://247wallst.com/investing/2026/12/21/steve-liesman-says-long-term-investors-want-fedex-over-ups-ups-pays-retirees-5-9-and-hasnt-raised-since-early-2025/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:44:31+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeile zeigte keine klare Kursbewegungsmotivation und die Makroindikatoren sind neutral.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Coke Is Crushing Pepsi in 2026. Which Stock Should You Own in 2027?",
+          "link": "https://247wallst.com/investing/2026/12/21/coke-is-crushing-pepsi-in-2026-which-stock-should-you-own-in-2027/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4699,15 +4702,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.73,
+      "last": 144.51,
       "anchor": 109.45,
       "zone": [
-        129.42,
-        139.58
+        129.4,
+        139.54
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T18:39:32+00:00"
+      "time": "2026-12-21T18:44:37+00:00"
     }
   },
   "news_block": {

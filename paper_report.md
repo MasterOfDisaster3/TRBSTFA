@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,344.00 |
-| Marktwert Portfolio | 4,501.30 | 4,206.01 |
-| Liquidität (Cash) | 5,496.47 | 5,135.90 |
-| **Depotwert gesamt** | **9,997.77** | **9,341.91** |
-| **Performance seit Start** | **-2.23 (-0.02 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.41 % | |
+| Startkapital | 10,000.00 | 9,343.00 |
+| Marktwert Portfolio | 4,500.53 | 4,204.84 |
+| Liquidität (Cash) | 5,496.47 | 5,135.35 |
+| **Depotwert gesamt** | **9,997.00** | **9,340.20** |
+| **Performance seit Start** | **-3.00 (-0.03 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.44 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.61
-- MSFT (aufwaerts): hold – Kurs 459.43
-- NVDA (volatil): hold – Kurs 141.76
-- AMZN (aufwaerts): hold – Kurs 267.89; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Vistra und Bank of America, die keine direkte Beziehung zu Amazon haben. Die Lagebildanalyse weist keine spezifischen Risiken oder Chancen für Amazon hin, die eine Änderung der Strategie erfordern würden.)
-- GOOGL (abwaerts): hold – Kurs 289.81
-- META (seitwaerts): hold – Kurs 724.90
-- JPM (seitwaerts): hold – Kurs 305.70
-- XOM (seitwaerts): hold – Kurs 155.85
-- KO (aufwaerts): hold – Kurs 92.67
-- SPY (volatil): hold – Kurs 730.41
-- SH (volatil): hold – Kurs 33.88
-- PSQ (volatil): hold – Kurs 26.81
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf die CEO von The Motley Fool und spricht über eine unbeachtete Chancenmeldung im AI Boom. Dies ist ein persönlicher Standpunkt und bezieht sich nicht direkt auf Nvidia. Gegeben die aktuelle negativen Trends und die Abhängigkeiten, bleibt die Strategie derzeit inakti)
+- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf UPS und FedEx und bieten keine Kursrelevanten Informationen für Amazon. Der aktuelle Markt ist neutral, wobei technische Indikatoren positive Dynamik zeigen, aber auch Risiken wie Volatilität im Erdgasmarkt und geopolitische Unsicherheiten bestehen. Da keine )
+- GOOGL (abwaerts): hold – Kein Signal
+- META (seitwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (seitwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeile zeigte keine klare Kursbewegungsmotivation und die Makroindikatoren sind neutral.)
+- SPY (volatil): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (volatil): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.61 | 683.23 | +1.09 |
-| JPM | 3 | 304.38 | 305.70 | 917.11 | +0.43 |
-| KO | 10 | 93.43 | 92.67 | 926.70 | -0.81 |
-| PSQ | 37 | 26.80 | 26.81 | 991.88 | +0.02 |
-| SH | 29 | 34.03 | 33.88 | 982.38 | -0.45 |
+| AAPL | 2 | 337.93 | 341.54 | 683.08 | +1.07 |
+| JPM | 3 | 304.38 | 305.78 | 917.34 | +0.46 |
+| KO | 10 | 93.43 | 92.64 | 926.45 | -0.84 |
+| PSQ | 37 | 26.80 | 26.80 | 991.72 | -0.00 |
+| SH | 29 | 34.03 | 33.86 | 981.94 | -0.49 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
