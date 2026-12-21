@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,336.00 |
-| Marktwert Portfolio | 4,499.53 | 4,200.76 |
-| Liquidität (Cash) | 5,496.47 | 5,131.50 |
-| **Depotwert gesamt** | **9,996.00** | **9,332.27** |
+| Startkapital | 10,000.00 | 9,339.00 |
+| Marktwert Portfolio | 4,499.53 | 4,202.11 |
+| Liquidität (Cash) | 5,496.47 | 5,133.15 |
+| **Depotwert gesamt** | **9,996.00** | **9,335.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile bezieht sich auf BlackBerry und hat keine direkte Beziehung zu Microsoft (MSFT). Der Marktstatus ist neutral, und es gibt keine neuen Informationen, die die laufende Strategie beeinflussen.)
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Bericht über die Fortschritte in der Post-Quantenkryptografie von JPM ist neutral und bezieht sich auf eine zukünftige Strategie, die noch nicht in den aktuell relevanten Marktbedingungen einfließt. Die laufenden geopolitischen und makroökonomischen Risiken bleiben bestehen.)
+- JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39
