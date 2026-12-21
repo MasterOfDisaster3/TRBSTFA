@@ -4,37 +4,37 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 4,501.14 | 4,204.51 |
-| Liquidität (Cash) | 5,496.47 | 5,134.25 |
-| **Depotwert gesamt** | **9,997.61** | **9,338.76** |
-| **Performance seit Start** | **-2.39 (-0.02 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.39 % | |
+| Startkapital | 10,000.00 | 9,342.00 |
+| Marktwert Portfolio | 4,502.24 | 4,205.99 |
+| Liquidität (Cash) | 5,496.47 | 5,134.80 |
+| **Depotwert gesamt** | **9,998.71** | **9,340.79** |
+| **Performance seit Start** | **-1.29 (-0.01 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.41 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.05
-- MSFT (aufwaerts): hold – Kurs 459.97
-- NVDA (volatil): hold – Kurs 140.99
-- AMZN (aufwaerts): hold – Kurs 268.97
-- GOOGL (abwaerts): hold – Kurs 289.51
-- META (seitwaerts): hold – Kurs 723.37
-- JPM (seitwaerts): hold – Kurs 305.52
-- XOM (seitwaerts): hold – Kurs 155.92
-- KO (aufwaerts): hold – Kurs 92.78; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten weisen weder klare positive noch negative Trends auf, was die aktuelle Lage von Coca-Cola neutral erscheinen lässt. Die Schlagzeile bezieht sich auf Investitionsratgeber und hat keinen direkten Einfluss auf die Aktie KO.)
-- SPY (volatil): hold – Kurs 730.23
+- AAPL (aufwaerts): hold – Kurs 340.94
+- MSFT (aufwaerts): hold – Kurs 459.89
+- NVDA (volatil): hold – Kurs 141.04
+- AMZN (aufwaerts): hold – Kurs 269.23
+- GOOGL (abwaerts): hold – Kurs 289.48
+- META (seitwaerts): hold – Kurs 723.16
+- JPM (seitwaerts): hold – Kurs 305.83
+- XOM (seitwaerts): hold – Kurs 155.95
+- KO (aufwaerts): hold – Kurs 92.86
+- SPY (volatil): hold – Kurs 730.41
 - SH (volatil): hold – Kurs 33.87
-- PSQ (volatil): hold – Kurs 26.82
+- PSQ (volatil): hold – Kurs 26.81
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.05 | 682.10 | +0.92 |
-| JPM | 3 | 304.38 | 305.52 | 916.56 | +0.37 |
-| KO | 10 | 93.43 | 92.78 | 927.75 | -0.70 |
-| PSQ | 37 | 26.80 | 26.82 | 992.50 | +0.08 |
+| AAPL | 2 | 337.93 | 340.94 | 681.88 | +0.89 |
+| JPM | 3 | 304.38 | 305.83 | 917.50 | +0.48 |
+| KO | 10 | 93.43 | 92.86 | 928.65 | -0.60 |
+| PSQ | 37 | 26.80 | 26.81 | 991.97 | +0.02 |
 | SH | 29 | 34.03 | 33.87 | 982.23 | -0.46 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
