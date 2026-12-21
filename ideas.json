@@ -580,5 +580,59 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T09:36:40+00:00",
+    "comment": "Bewertung der bisherigen Strategien und Vorschläge für optimierte Parametervarianten.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 30, 80)",
+        "why": "Erhöhung der RSI-Periode kann eine bessere Kursreversion aufweisen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 8, 50, 100)",
+        "why": "Besteht die Tendenz, dann sollte das Kaufsignal aktiver ausgeführt werden.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 100)",
+        "why": "Schnellere SMA-Kreuzungskombination kann schneller Reaktionen ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 40, 60)",
+        "why": "Ermöglicht eine bessere Anpassung an langfristige Trends.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 10, 50, 150)",
+        "why": "Verringert die RSI-Periode, um schnellerere Tendenzänderungen zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(20, 100)",
+        "why": "Längere Zeitspannen ermöglichen eine bessere Abwägung zwischen Lang- und Kurzfrist.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

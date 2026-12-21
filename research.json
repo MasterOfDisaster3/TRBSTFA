@@ -1,38 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-21T08:41:13+00:00",
+    "time": "2026-12-21T09:36:09+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 3.77,
-      "Rohöl Brent (BZ=F)": 3.16,
+      "Rohöl WTI (CL=F)": 3.95,
+      "Rohöl Brent (BZ=F)": 3.27,
       "Weizen (ZW=F)": 5.67,
-      "Gold (GC=F)": -0.77,
-      "Erdgas (NG=F)": -10.76,
-      "Volatilitätsindex VIX (^VIX)": -27.79,
+      "Gold (GC=F)": -0.78,
+      "Erdgas (NG=F)": -10.92,
+      "Volatilitätsindex VIX (^VIX)": -27.92,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.96
+      "Euro in Dollar (EURUSD=X)": -0.85
     }
   },
   "NVDA": {
-    "time": "2026-12-21T08:21:24+00:00",
-    "bias": "negativ",
-    "reason": "Der aktuelle Trend ist eher negativ, da NVDA einen signifikanten Anstieg von 10.73% in den letzten fünf Tagen registriert hat. Zudem weisen Schlagzeilen auf potenzielle Risiken hin, insbesondere in Bezug auf die AI-Chip-Schulden von SpaceX und Warnungen über AI-Valuierungsoverheating von Paul Isaac. Zusätzlich besteht die Gefahr eines möglichen Abkommens von Microsoft, das potenziell für die Börse negativ wirken könnte.",
+    "time": "2026-12-21T09:36:22+00:00",
+    "bias": "neutral",
+    "reason": "Die Makroindikatoren deuten auf eine instabile Umgebung hin, wobei die Volatilität abnimmt. Die positiven Schlagzeilen bezüglich Nvidia und AMD deuten auf Chancen hin, jedoch bestehen auch Risiken, insbesondere in Bezug auf geopolitische Spannungen und technologische Herausforderungen.",
     "risks": [
-      "Hochrechnungswahrscheinlichkeit bei NVDA aufgrund von AI-Valuierungsoverheating",
-      "Geopolitische Unsicherheiten und ihre möglichen Auswirkungen auf den Markt",
-      "Mögliche Wettbewerbsveränderungen durch Microsofts Cloud-Dienste und Azure-Ausfall"
+      "Geopolitische Spannungen und cybernetische Risiken könnten negative Auswirkungen haben.",
+      "Fallende Kurse der Rohstoffe könnten das Geschäftsklima negativ beeinflussen.",
+      "Technologische Herausforderungen und Abhängigkeiten könnten zu Unsicherheiten führen."
     ],
     "related": [
+      "AMD",
       "MSFT",
-      "AMZN",
-      "INTC",
-      "APPL",
-      "CL=F"
+      "FSLY",
+      "CL=F",
+      "ES=F"
     ],
     "topics": [
-      "Semikonductoren-Markt",
-      "Technologie-Industrie",
-      "Cloud-Dienste",
-      "Geopolitik"
+      "Semikundenschatten",
+      "Technologie-Markt",
+      "FPGA-Entwicklung",
+      "Energiefutures"
     ]
   },
   "JPM": {

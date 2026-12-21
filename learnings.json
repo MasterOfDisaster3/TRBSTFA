@@ -394,5 +394,28 @@
       "Aktie: Der Bot hat keine Transaktionen durchgeführt, und es wurden keine großen Kursbewegungen verpasst, da keine existieren. Ursache: Es fehlen Informationen, die die Handelsdecisions beeinflussen."
     ],
     "time": "2026-12-21T08:41:10+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine Trade-Abschlüsse, daher kann keine Bewertung des Gesamtgewinns gegeben werden.",
+      "In der Liste der großen Kursbewegungen fehlen Einträge, was die Analyse erschwert."
+    ],
+    "missing_info": [
+      "Es fehlen Trade-Daten, um spezifische Handelsstrategien zu evaluieren."
+    ],
+    "missed": [
+      "Aktie: Keine Daten verfügbar",
+      "Bereits festgestellt, dass keine spezifischen Kursbewegungen oder trade-Abgeschlossenen trades vorhanden sind"
+    ],
+    "time": "2026-12-21T09:36:07+00:00"
   }
 ]

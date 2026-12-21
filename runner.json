@@ -335,6 +335,10 @@
     {
       "time": "2026-12-21T09:31:02+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T09:36:03+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -343,6 +347,7 @@
   "news_seen": {
     "AAPL": [
       "7a73256f-e539-3344-a5ac-33ee2c386cea",
+      "7cf8d1e7-358b-3ee1-8a54-369222d78e8e",
       "996243a5-a6ba-3d7f-b5ac-08041db41ff9",
       "e024708a-caff-38c5-8496-0cd6b5220b80",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
@@ -357,11 +362,11 @@
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
       "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6",
-      "e03606a0-adb3-332a-b075-cf38e3720338",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "10aa1fae-0329-3474-ab6c-fb58eb183739",
+      "e03606a0-adb3-332a-b075-cf38e3720338",
       "dec4816d-7665-371c-9d45-afcb0d30a1c6",
       "7762be55-c2ea-367b-adb6-4788d6ec2b96",
       "65022c06-bcae-30ce-8ab5-47330f741e91",
@@ -394,13 +399,14 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff",
+      "ceac3f00-e018-3ccc-a1ec-282c76aba8ce",
       "91084d5f-1cb0-391d-8769-4fbcfbb5f15c",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "c60bf58b-e8f3-3429-a7d3-094412cc5e2d",
       "6e3392bb-557f-3803-bc77-0457646ab5a6",
       "25fb6b80-0ed5-36a3-8c99-d9b1795279f2",
-      "bb7fb1bc-a5e8-38f4-9a11-b3727c592763",
-      "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21",
+      "48340a73-f182-3a9c-ab27-1612018162fc",
       "2b521288-bf97-46eb-9cb5-bf4529813d2c",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
@@ -408,8 +414,11 @@
       "021440cb-09e8-3564-a074-ceb767267f78",
       "3f32acd6-d240-338e-9864-3b54d5a957f1",
       "62064beb-6591-3fbd-a189-d8f75a44ba7d",
-      "46870289-90c4-38b0-bccd-bd7106248436",
+      "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
+      "bb7fb1bc-a5e8-38f4-9a11-b3727c592763",
+      "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21",
+      "46870289-90c4-38b0-bccd-bd7106248436",
       "50c09f67-9e3e-3937-8f1e-aa14d1792210",
       "741fecd9-cddc-31cd-b01f-7abde34e048e",
       "1cec7b51-2118-33bd-af6b-830c7f959194",
@@ -643,8 +652,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1661,6 +1670,44 @@
         {
           "title": "Anthropic adds new safeguards to limit Claude AI research",
           "link": "https://www.verdict.co.uk/anthropic-adds-new-safeguards-claude/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf eine zukünftige Übersicht und weist keine direkt kursrelevanten Ereignisse für Apple (AAPL) aus. Der Fokus liegt auf Micro und Apple, was jedoch keine aktiven Handlungen erfordert, da bereits keine Strategie laufen ist. Die aktuelle Marktlage und Rohstoffentwicklungen ",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Zacks Investment Ideas feature highlights: Micro and Apple",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-investment-ideas-feature-highlights-082700846.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderungen und Marktstimmungsmäßigkeiten im Lagebild, wie potenzielle Geopolitische Auswirkungen und Wettbewerbsveränderungen, erfordern eine neue Bewertung der Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The Stock Market Is Doing Something Right Now That Hasn't Been Witnessed in 85 Years, and History Says a Big Move Is Imminent",
+          "link": "https://www.fool.com/investing/2026/12/21/stock-market-is-doing-something-that-hasnt-been-witnessed-in-85-years-history-says-big-move-is-imminent/?.tsrc=rss"
+        },
+        {
+          "title": "Could Nvidia Stock Double By the End of 2027? Here’s My Honest Take.",
+          "link": "https://www.fool.com/investing/2026/12/21/could-nvidia-stock-double-by-the-end-of-2027-here-s-my-honest-take/?.tsrc=rss"
+        },
+        {
+          "title": "After Micron's Latest Earnings, Here's My Prediction for the Stock Price by the End of 2027",
+          "link": "https://www.fool.com/investing/2026/12/21/after-microns-latest-earnings-heres-my-prediction-for-the-stock-price-by-the-end-of-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Senate passes AI chip export controls; OpenAI halts model - what’s moving markets",
+          "link": "https://finance.yahoo.com/technology/ai/articles/senate-passes-ai-chip-export-092848429.html?.tsrc=rss"
         }
       ]
     }
