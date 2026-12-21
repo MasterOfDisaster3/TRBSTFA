@@ -4,27 +4,27 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,336.00 |
-| Marktwert Portfolio | 4,499.53 | 4,200.76 |
-| Liquidität (Cash) | 5,496.47 | 5,131.50 |
-| **Depotwert gesamt** | **9,996.00** | **9,332.27** |
+| Startkapital | 10,000.00 | 9,337.00 |
+| Marktwert Portfolio | 4,499.53 | 4,201.21 |
+| Liquidität (Cash) | 5,496.47 | 5,132.05 |
+| **Depotwert gesamt** | **9,996.00** | **9,333.27** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf die Auswahl von Tech-Stocks von Yorkville Ives und beeinträchtigt die laufende Strategie von Apple nicht direkt. Der aktuelle Lagebild-Einfluss bleibt neutral, da keine neuen Kursrelevanten Ereignisse aufgezeigt werden.)
-- MSFT (aufwaerts): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeilen deuten auf potenzielle Innovationen und Entwicklungen in den Bereichen KI und Cybersecurity hin, die die Geschäftsstrategie und das Wachstum von Microsoft beeinflussen könnten. Dies erfordert eine neue Bewertung der laufenden Strategie.)
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeilen weisen auf eine mögliche Zunahme des Energiesektors hin, was den erwähnten Risiken von niedrigeren Erdgaskursen entgegenwirken könnte. Dies könnte die strategische Position von NVDA positiv beeinflussen, und es lohnt sich, die aktuelle Lage erneut zu prüfen.)
-- AMZN (aufwaerts): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich hauptsächlich auf Allgemeinwissen und opiniosen über die Technologiebranche, ohne einen klaren Einfluss auf die spezifische Aktie Amazon zu deuten. Die Makroindikatoren weisen auf positive Tendenzen hin, aber die negativen Indikatoren wie die fallenden Erdgasprei)
-- GOOGL (abwaerts): hold – Kein Signal; 4 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen. Schlagzeilen deuten auf potenzielle Wandelbedingungen hin, wie z.B. die Eignung von Google für AI-Power-Neuigkeiten und die Herausforderungen an Anthropic, was die zukünftige AI-Bilanz und Marktposition von Google beeinflusst.)
-- META (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Nachricht bezieht sich auf Gary Marcus' Meinung über Amazon's Anthropic und legt keinen negativen Druck auf META. Der Makro-Faktor zeigt ziemlich starke Volatilität, was jedoch nicht direkt auf META einwirkt, außer durch Indirekteinflüsse. Die negative Entwicklung von META basiert vor allem)
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (seitwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (volatil): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (volatil): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 337.76
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bespricht das Volatilitätsspektrum von Alphabet und nicht direkt die Aktie NVDA. Der negativer Auswirkungen des Erdgasrückganges auf NVDA wurde bereits berücksichtigt und im Lagebild aufgeführt. Da keine aktive Strategie läuft, wird die Lage unverändert beibehalten.)
+- AMZN (aufwaerts): hold – Kurs 264.38
+- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betont einen allgemeinen Volatilitätserlebnis von Alphabet in 2026, was im Lagebild bereits berücksichtigt ist. Da keine spezifischen Kursbeeinflussenden Neuigkeiten vorhanden sind, wird die Strategie beibehalten.)
+- META (seitwaerts): hold – Kurs 712.46
+- JPM (seitwaerts): hold – Kurs 304.23
+- XOM (seitwaerts): hold – Kurs 154.31
+- KO (aufwaerts): hold – Kurs 93.38
+- SPY (volatil): hold – Kurs 727.39
+- SH (volatil): hold – Kurs 34.01
+- PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)

@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9336000081021881,
+  "fx_rate_to_eur": 0.9336999743440337,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -463,6 +463,10 @@
     {
       "time": "2026-12-21T12:38:24+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T12:43:13+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -550,7 +554,7 @@
       "7b16c11b-a25c-3c7b-9b91-9a709846dbf4",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "16879dac-a53e-3666-9689-f2c641de60b9",
-      "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
+      "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "6decf190-a6fc-3e46-8eec-1202b42fc468",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "4fc12dd1-ee83-39ae-bf4c-953dfee33675",
@@ -558,8 +562,9 @@
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "7c0b822d-7c62-368a-af5c-7cb6445f2d98",
       "e146106c-783d-3696-8d30-62157dc08caf",
-      "a80d6de5-c694-3de8-9cd7-db401adff721",
       "e9bd401a-7375-3822-a2aa-ef7cb0518d09",
+      "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
+      "a80d6de5-c694-3de8-9cd7-db401adff721",
       "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
       "148b4a35-db07-38da-9b95-5de70ed9b565",
       "efb23efb-1883-3ff7-a0dc-d57bbc3f1e9f",
@@ -678,6 +683,7 @@
     ],
     "GOOGL": [
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "57ab89a0-83b7-3e88-9b0d-7c74fc92955f",
       "85fc9ef1-b018-3882-a20b-04cfb54ca323",
@@ -759,7 +765,6 @@
       "de83ffb3-9cee-3d2c-86de-179cdd5df3ac",
       "6748c728-f779-33e6-ba4f-a77901e9ed7b",
       "25d72f1d-84f0-3568-bd76-48afecc278ba",
-      "57c348cf-1fc5-3232-9054-25879b5a23b3",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "b5c837fa-14bf-381e-abbd-ce90f7510a81",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
@@ -767,6 +772,7 @@
       "de7a1367-4904-3e8c-98e8-dbade28fc97d",
       "0e386626-acf3-3ae2-8c83-ee6485fe5ca2",
       "04159ca1-696c-336d-b358-a081ea415ec7",
+      "57c348cf-1fc5-3232-9054-25879b5a23b3",
       "1965748e-1894-32ef-9c70-5c84cfbbf15b",
       "91d78fbb-1909-39ad-a652-d43060b798f7",
       "3938c765-3830-3063-af1d-6952ed6a4545",
@@ -3042,6 +3048,32 @@
         {
           "title": "Yorkville Ives picks five tech stocks for 2027",
           "link": "https://www.proactiveinvestors.com/companies/news/1103898/yorkville-ives-picks-five-tech-stocks-for-2027-1103898.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bespricht das Volatilitätsspektrum von Alphabet und nicht direkt die Aktie NVDA. Der negativer Auswirkungen des Erdgasrückganges auf NVDA wurde bereits berücksichtigt und im Lagebild aufgeführt. Da keine aktive Strategie läuft, wird die Lage unverändert beibehalten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Alphabet Stock Has Had a Volatile Ride in 2026. Here Are 3 Takeaways Before 2027.",
+          "link": "https://www.fool.com/investing/2026/12/21/alphabet-stock-volatile-ride-2026-3-takeaways-before-2027-googl/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile betont einen allgemeinen Volatilitätserlebnis von Alphabet in 2026, was im Lagebild bereits berücksichtigt ist. Da keine spezifischen Kursbeeinflussenden Neuigkeiten vorhanden sind, wird die Strategie beibehalten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Alphabet Stock Has Had a Volatile Ride in 2026. Here Are 3 Takeaways Before 2027.",
+          "link": "https://www.fool.com/investing/2026/12/21/alphabet-stock-volatile-ride-2026-3-takeaways-before-2027-googl/?.tsrc=rss"
         }
       ]
     }
