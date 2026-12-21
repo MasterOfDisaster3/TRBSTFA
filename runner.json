@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9346000100494529,
-  "last_equity": 10002.2335476017,
+  "fx_rate_to_eur": 0.9344999551053664,
+  "last_equity": 10003.455164346695,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -823,6 +823,10 @@
     {
       "time": "2026-12-21T20:49:36+00:00",
       "equity": 10002.23
+    },
+    {
+      "time": "2026-12-21T20:54:52+00:00",
+      "equity": 10003.46
     }
   ],
   "start_capital": 10000.0,
@@ -830,6 +834,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "960bfea0-559d-3d9f-a8e6-4ced8b821470",
       "8fce78f5-659b-3678-ab53-282b196cfeca",
       "a09a3159-9dfa-3231-8621-9acc188cc6b8",
       "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
@@ -837,7 +842,6 @@
       "9c6b257e-009a-304d-9330-67585681898a",
       "a26c8237-f701-3d0e-bffb-685080180634",
       "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
-      "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
@@ -850,6 +854,7 @@
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
       "bcba770f-147d-362a-82e8-fe08f90db90c",
       "4eb69a93-66e0-3386-b48b-26aa60248ba1",
+      "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
@@ -899,14 +904,15 @@
       "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
       "a50602f0-4bc1-36ca-a599-098847190ff3",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
+      "252fe277-e001-39b0-9b73-673ec0e3d303",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "e2387fa0-b7cc-3a70-aff9-c8a26de64816",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
-      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
@@ -1214,6 +1220,7 @@
     ],
     "AMZN": [
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "252fe277-e001-39b0-9b73-673ec0e3d303",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a2e99f29-9ff8-3ea6-bdb7-01067f3de9c2",
       "9f64b46b-677d-3191-accb-0d1728a0d13e",
@@ -1224,7 +1231,6 @@
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
-      "844e8c28-bb89-3728-a24e-f626250f13aa",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
       "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
@@ -1233,6 +1239,7 @@
       "e29734db-0e53-3272-988b-b372a8bb9df6",
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "844e8c28-bb89-3728-a24e-f626250f13aa",
       "9c749674-c704-3544-a320-ac266a61ab43",
       "e12a871f-a0e7-39cd-ac24-311d0bf71589",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
@@ -1313,6 +1320,7 @@
     ],
     "GOOGL": [
       "56a11e1d-067b-38a7-9eb6-476a1b94b7fb",
+      "252fe277-e001-39b0-9b73-673ec0e3d303",
       "96526e07-7dc1-365a-aeda-58f1cc7e258e",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
@@ -1420,11 +1428,12 @@
       "090aa511-a612-39f7-b880-c5e983026b2f",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
-      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "252fe277-e001-39b0-9b73-673ec0e3d303",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
+      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "235376db-7315-3ec7-967f-ff0cfd4b038f",
@@ -1571,12 +1580,12 @@
       "f52db108-4133-3af6-a925-37f7c910416b",
       "9b7a0735-12d4-3aa5-a668-d2b87fa58f98",
       "71a340a8-5612-3a8d-a3fa-c428b629886b",
-      "f19f759b-701c-3f9b-b80a-a6a0e74a86b6",
       "e884888d-84bb-35a6-a18b-3d381f7153bd",
       "c778c546-d23e-3741-b021-f8e848cf985e",
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
-      "38a13159-d223-32c0-aae2-cc0af43d864d",
+      "252fe277-e001-39b0-9b73-673ec0e3d303",
+      "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "aa0c4b86-3461-3067-8b09-028d0b8a906c",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "878cec22-3dfa-33bb-9c7b-4ae2539ed6fa",
@@ -1588,6 +1597,8 @@
       "cd33517c-0cf2-3a12-9e3f-8540b74444c0",
       "260317b2-de36-38b1-931e-fcc5ebac80c5",
       "e8bead0b-bb39-3526-bada-831891af1d18",
+      "f19f759b-701c-3f9b-b80a-a6a0e74a86b6",
+      "38a13159-d223-32c0-aae2-cc0af43d864d",
       "c65b5095-2759-3bb9-8ba0-736d86b08031",
       "a133d944-0e12-3af8-806c-196961ea2174",
       "6cdc73eb-0f68-3263-b75a-a44bd2856706",
@@ -1634,7 +1645,6 @@
     "ANT": [
       "51c8cc74-bf1e-4821-8f87-a26b95e56134",
       "d25bc592-4a2d-4c8c-9eaf-293be8f63509",
-      "215ef4b6-8ff0-4660-90e5-c7e564ff1d7e",
       "b9ad60e1-c2e2-3149-8f5b-9344d52d22ff",
       "96526e07-7dc1-365a-aeda-58f1cc7e258e",
       "956f6deb-143b-36d8-9c47-bb37eea22233",
@@ -1645,10 +1655,12 @@
       "2ef1a97d-95a4-3dd3-acab-112d86508328",
       "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
       "c1033b6b-443c-4cf7-bb45-10573ca51a99",
+      "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "6cb88cc4-f565-4854-9ffc-e0b965cb2e07",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
+      "215ef4b6-8ff0-4660-90e5-c7e564ff1d7e",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
@@ -1766,133 +1778,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T20:49:23+00:00",
-    "MSFT": "2026-12-21T20:49:24+00:00",
-    "NVDA": "2026-12-21T20:49:26+00:00",
-    "AMZN": "2026-12-21T20:49:26+00:00",
-    "GOOGL": "2026-12-21T20:49:26+00:00",
-    "META": "2026-12-21T20:49:28+00:00",
-    "JPM": "2026-12-21T20:49:23+00:00",
-    "XOM": "2026-12-21T20:49:30+00:00",
-    "KO": "2026-12-21T20:49:27+00:00",
-    "SPY": "2026-12-21T20:49:33+00:00",
-    "SH": "2026-12-21T20:49:29+00:00",
-    "PSQ": "2026-12-21T20:49:34+00:00",
-    "ANT": "2026-12-21T20:49:35+00:00"
+    "AAPL": "2026-12-21T20:54:24+00:00",
+    "MSFT": "2026-12-21T20:54:28+00:00",
+    "NVDA": "2026-12-21T20:54:32+00:00",
+    "AMZN": "2026-12-21T20:54:32+00:00",
+    "GOOGL": "2026-12-21T20:54:36+00:00",
+    "META": "2026-12-21T20:54:40+00:00",
+    "JPM": "2026-12-21T20:54:40+00:00",
+    "XOM": "2026-12-21T20:54:43+00:00",
+    "KO": "2026-12-21T20:54:44+00:00",
+    "SPY": "2026-12-21T20:54:44+00:00",
+    "SH": "2026-12-21T20:54:47+00:00",
+    "PSQ": "2026-12-21T20:54:49+00:00",
+    "ANT": "2026-12-21T20:54:50+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T15:39:23+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen betreffen andere Unternehmen und die Makro-Lage weist noch keine direkten Auswirkungen auf NVDA hin.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Alphabet's Shares Are Down 16% in 2026, but 1 Analyst Thinks the Stock Has 27% Upside. Time to Buy?",
-          "link": "https://www.fool.com/investing/2026/12/21/alphabet-shares-down-16-2026-analyst-thinks-stock-has-upside-time-to-buy/?.tsrc=rss"
-        },
-        {
-          "title": "Do Investors See Santa Claus? Pre-Markets Up",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-see-santa-claus-pre-142500985.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:39:26+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten sind vor allem in den Vorpässen positiv und geben eine allgemeine Stimmungslage, während der Analystbeschluss für GOOGL unentscheidend ist. Die Makroökonomie zeigt gemischte Indikatoren, aber die positiven Entwicklungen für den Cloud-Business von Google bleiben unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Do Investors See Santa Claus? Pre-Markets Up",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-see-santa-claus-pre-142500985.html?.tsrc=rss"
-        },
-        {
-          "title": "Alphabet's Shares Are Down 16% in 2026, but 1 Analyst Thinks the Stock Has 27% Upside. Time to Buy?",
-          "link": "https://www.fool.com/investing/2026/12/21/alphabet-shares-down-16-2026-analyst-thinks-stock-has-upside-time-to-buy/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:39:30+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten berichten über vorbeugende Markttrends und geben keine klaren Indikationen für eine Änderung der Strategie für META.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Do Investors See Santa Claus? Pre-Markets Up",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-see-santa-claus-pre-142500985.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:39:40+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeile bezieht sich auf einen allgemeinen Morgenbewegungsantrieb und weist keine spezifischen Kursbewegungen auf, die die laufende Strategie betreffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Do Investors See Santa Claus? Pre-Markets Up",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-see-santa-claus-pre-142500985.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:44:17+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf Nvidia und SPUS, was die laufende Strategie für Apple nicht direkt beeinflusst. Das positive Makrolagebild und die strategische Ausrichtung auf AI-Technologien bleiben unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Dan Niles Dumps Nvidia Stock and Warns of $8.4 Billion in AI Losses",
-          "link": "https://finance.yahoo.com/technology/ai/articles/dan-niles-dumps-nvidia-stock-153806580.html?.tsrc=rss"
-        },
-        {
-          "title": "Is SPUS Worth Buying After A 10% Drop?",
-          "link": "https://www.trefis.com/stock/spus/articles/637174/is-the-spus-etf-worth-buying-now-that-it-fell/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:44:21+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen sind eher neutral und die Meldung über SPUS ist irrelevant für MSFT. Die negativen Indikatoren wie fallendes Erdgas-Kapazitäts und steigende Zinssätze könnten aber kurzfristig negative Auswirkungen haben.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Is SPUS Worth Buying After A 10% Drop?",
-          "link": "https://www.trefis.com/stock/spus/articles/637174/is-the-spus-etf-worth-buying-now-that-it-fell/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:44:23+00:00",
-      "symbol": "NVDA",
-      "decision": "kauf_pausieren",
-      "reason": "Unsicherheiten bezüglich AI-Projekte und geopolitische Spannungen könnten kurzfristig negative Auswirkungen haben, obwohl die makroökonomischen Indikatoren insgesamt positiv sind. Der VIX-Index weist auf potenzielle Kursinstabilität hin.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Dan Niles Dumps Nvidia Stock and Warns of $8.4 Billion in AI Losses",
-          "link": "https://finance.yahoo.com/technology/ai/articles/dan-niles-dumps-nvidia-stock-153806580.html?.tsrc=rss"
-        },
-        {
-          "title": "Chip-equipment stocks slide as House readies vote on Senate’s China chip bill",
-          "link": "https://finance.yahoo.com/technology/articles/chip-equipment-stocks-slide-house-153554075.html?.tsrc=rss"
-        },
-        {
-          "title": "Is SPUS Worth Buying After A 10% Drop?",
-          "link": "https://www.trefis.com/stock/spus/articles/637174/is-the-spus-etf-worth-buying-now-that-it-fell/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T15:44:27+00:00",
       "symbol": "AMZN",
@@ -4713,6 +4614,101 @@
           "link": "https://finance.yahoo.com/economy/policy/article/uber-will-match-governments-1000-trump-account-contributions-for-drivers-children-202026441.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T20:54:24+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "Apple CEO John Ternus Just Made an $8.5 Billion Deal With Micron. Is Apple Stock a Buy in December?",
+          "link": "https://www.fool.com/investing/2026/12/21/apple-ceo-john-ternus-made-usd8-billion-deal-micron-apple-stock-buy-december/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:54:28+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Amazon und die Auswirkungen von Zinssatzanheften auf ihre AI-Build-Out. Dies hat kein direktes Beziehungsangebot zu Microsoft (MSFT) und betrifft eher den Wettbewerbsraum. Die positive Makrolage und die aktuelle Strategie bleiben unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Fed Hikes Stop Amazon's AI Build-Out?",
+          "link": "https://www.trefis.com/stock/amzn/articles/636900/can-fed-hikes-stop-the-ai-build-out-none-of-the-last-5-ended-that-way/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:54:32+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet auf eine potenzielle Wirkung von Zinshöhen des US-Federal Reserve Systems auf Amazons AI-Initiativen hin, was jedoch nicht als klares Kursrelevantes Ereignis gilt, da keine direkte Wirkung auf die Aktie festgestellt werden kann. Das Lagebild bleibt neutral, mit gemischten Makr",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Fed Hikes Stop Amazon's AI Build-Out?",
+          "link": "https://www.trefis.com/stock/amzn/articles/636900/can-fed-hikes-stop-the-ai-build-out-none-of-the-last-5-ended-that-way/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:54:36+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die neue Nachricht bezieht sich auf die US-Federal Reserve und Amazon's AI-Anstrengungen, was aktuell keine direkte Kursrelevanz für GOOGL hat. Das Lagebild bleibt weiterhin positiv, und es gibt keine deutlichen Anzeichen für eine Änderung der strategischen Richtung.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Fed Hikes Stop Amazon's AI Build-Out?",
+          "link": "https://www.trefis.com/stock/amzn/articles/636900/can-fed-hikes-stop-the-ai-build-out-none-of-the-last-5-ended-that-way/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:54:40+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Amazon und die Auswirkungen von Zinssatzanheften des US-Federalreserve. Dieses Ereignis hat keinen direkten Einfluss auf Meta und die laufende strategische Position des Bots.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Fed Hikes Stop Amazon's AI Build-Out?",
+          "link": "https://www.trefis.com/stock/amzn/articles/636900/can-fed-hikes-stop-the-ai-build-out-none-of-the-last-5-ended-that-way/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:54:44+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Die neuen Nachrichten beziehen sich auf allgemeine Marktentwicklungen und haben keine direkte Einflussnahme auf die Aktie SPY. Der Fall von SPY und die anderen ETFs weist keine klaren Kursbewegungen hin, die eine Strategieänderung rechtfertigen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Fed Hikes Stop Amazon's AI Build-Out?",
+          "link": "https://www.trefis.com/stock/amzn/articles/636900/can-fed-hikes-stop-the-ai-build-out-none-of-the-last-5-ended-that-way/2026-12-21?.tsrc=rss"
+        },
+        {
+          "title": "Anthropic, Inflation And Santa: 3 Things To Watch",
+          "link": "https://www.trefis.com/stock/ant/articles/636985/3-things-to-watch-this-week-anthropic-s-155-inflation-s-0-3-and-santa-s-3-year-miss/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:54:50+00:00",
+      "symbol": "ANT",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic, Inflation And Santa: 3 Things To Watch",
+          "link": "https://www.trefis.com/stock/ant/articles/636985/3-things-to-watch-this-week-anthropic-s-155-inflation-s-0-3-and-santa-s-3-year-miss/2026-12-21?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4720,15 +4716,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 145.34,
+      "last": 145.52,
       "anchor": 109.45,
       "zone": [
-        129.48,
-        139.71
+        129.5,
+        139.74
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T20:49:35+00:00"
+      "time": "2026-12-21T20:54:50+00:00"
     }
   },
   "news_block": {
