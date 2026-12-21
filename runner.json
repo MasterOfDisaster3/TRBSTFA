@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 9995.230238351822,
+  "fx_rate_to_eur": 0.9346999822722951,
+  "last_equity": 9996.010288629532,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -831,6 +831,10 @@
     {
       "time": "2026-12-21T20:59:40+00:00",
       "equity": 9995.23
+    },
+    {
+      "time": "2026-12-21T21:04:46+00:00",
+      "equity": 9996.01
     }
   ],
   "start_capital": 10000.0,
@@ -845,7 +849,6 @@
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "9c6b257e-009a-304d-9330-67585681898a",
       "a26c8237-f701-3d0e-bffb-685080180634",
-      "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
@@ -858,6 +861,7 @@
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
       "bcba770f-147d-362a-82e8-fe08f90db90c",
       "4eb69a93-66e0-3386-b48b-26aa60248ba1",
+      "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
       "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
@@ -906,9 +910,9 @@
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "c244ec13-b138-3bc4-b6e9-ee5e4fc7b0b0",
       "8f4f78fc-b1b1-39e5-a116-a3c5db50676b",
-      "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
       "a50602f0-4bc1-36ca-a599-098847190ff3",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
+      "e22de729-96a8-3548-a243-b920805e7269",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
@@ -916,6 +920,7 @@
       "e2387fa0-b7cc-3a70-aff9-c8a26de64816",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
@@ -1006,11 +1011,11 @@
       "b78cf33a-edd1-3b32-8529-60bb28dded0e",
       "2aeddc9b-12d7-349e-a6cb-424d86110a45",
       "5a957e61-4819-3a30-aec3-b4dcf7244db0",
-      "2832bc47-5607-33c1-91d4-51092bc7432f",
       "56a11e1d-067b-38a7-9eb6-476a1b94b7fb",
       "6405292b-6ff9-3b22-a851-7d1a5f058a86",
       "a31a69d0-e953-324e-8045-ad10c776f268",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
+      "2832bc47-5607-33c1-91d4-51092bc7432f",
       "3326476d-2ab5-33ed-9961-6dd244b8f7ab",
       "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
       "55299968-4f54-393c-a600-37c722182f47",
@@ -1237,14 +1242,15 @@
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
+      "e22de729-96a8-3548-a243-b920805e7269",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
       "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "1339381b-adf1-382f-bf42-00b5dac99292",
       "e29734db-0e53-3272-988b-b372a8bb9df6",
-      "df233b79-e883-3f7b-847b-2f78f9752713",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "df233b79-e883-3f7b-847b-2f78f9752713",
       "844e8c28-bb89-3728-a24e-f626250f13aa",
       "9c749674-c704-3544-a320-ac266a61ab43",
       "e12a871f-a0e7-39cd-ac24-311d0bf71589",
@@ -1325,6 +1331,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "e22de729-96a8-3548-a243-b920805e7269",
       "56a11e1d-067b-38a7-9eb6-476a1b94b7fb",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "96526e07-7dc1-365a-aeda-58f1cc7e258e",
@@ -1426,6 +1433,7 @@
       "be73331e-82f3-3995-96b6-c8cc1cd0dbcd",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "dadeb448-f945-37cf-94d6-7fd59bb04395",
+      "e22de729-96a8-3548-a243-b920805e7269",
       "bce00462-c5c1-3f2c-b579-312832198b80",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
@@ -1590,6 +1598,7 @@
       "c778c546-d23e-3741-b021-f8e848cf985e",
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
+      "a5f168c6-54b5-3344-9f76-454cd5ec6ff1",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "aa0c4b86-3461-3067-8b09-028d0b8a906c",
@@ -1786,99 +1795,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T20:59:20+00:00",
-    "MSFT": "2026-12-21T20:59:12+00:00",
-    "NVDA": "2026-12-21T20:59:22+00:00",
-    "AMZN": "2026-12-21T20:59:24+00:00",
-    "GOOGL": "2026-12-21T20:59:24+00:00",
-    "META": "2026-12-21T20:59:25+00:00",
-    "JPM": "2026-12-21T20:59:17+00:00",
-    "XOM": "2026-12-21T20:59:18+00:00",
-    "KO": "2026-12-21T20:59:19+00:00",
-    "SPY": "2026-12-21T20:59:20+00:00",
-    "SH": "2026-12-21T20:59:15+00:00",
-    "PSQ": "2026-12-21T20:59:19+00:00",
-    "ANT": "2026-12-21T20:59:30+00:00"
+    "AAPL": "2026-12-21T21:00:00+00:00",
+    "MSFT": "2026-12-21T21:00:00+00:00",
+    "NVDA": "2026-12-21T21:00:00+00:00",
+    "AMZN": "2026-12-21T21:00:00+00:00",
+    "GOOGL": "2026-12-21T21:00:00+00:00",
+    "META": "2026-12-21T21:00:00+00:00",
+    "JPM": "2026-12-21T21:00:00+00:00",
+    "XOM": "2026-12-21T21:00:00+00:00",
+    "KO": "2026-12-21T21:00:00+00:00",
+    "SPY": "2026-12-21T21:00:00+00:00",
+    "SH": "2026-12-21T20:59:00+00:00",
+    "PSQ": "2026-12-21T20:59:00+00:00",
+    "ANT": "2026-12-21T21:00:00+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T15:49:17+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "strukturelle Änderung und Geopolitik",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
-          "link": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia Stock Fell 50% in 10 Weeks. Here’s How Long It Could Take to Recover, According to History.",
-          "link": "https://www.fool.com/investing/2026/12/21/nvidia-stock-fell-50-how-long-it-could-take-to-recover-history/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:49:34+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Obwohl neue Schlagzeilen AI-Entwicklungen betreffen, sind sie vorerst neutral und weisen keine klaren negativen Auswirkungen auf ANT hin. Die steigenden Trends bei Verbündeten wie TSM und QCOM dehnen die positive Makrolage. Zudem gibt es keine direkten Verbindungen zur Aktie ANT, da sie sich auf AI-",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "As AI gets cheaper, OpenAI and Anthropic look to cash in on exclusivity",
-          "link": "https://finance.yahoo.com/technology/article/as-ai-gets-cheaper-openai-and-anthropic-look-to-cash-in-on-exclusivity-154720844.html?.tsrc=rss"
-        },
-        {
-          "title": "Futures up as Nvidia and Alphabet fuel rally, OpenAI stops training of experimental model",
-          "link": "https://finance.yahoo.com/video/futures-up-as-nvidia-and-alphabet-fuel-rally-openai-stops-training-of-experimental-model-143949397.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:54:19+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf allgemeine Risiken durch AI-cyberattacks und催化剂推动的AI交易策略。这些信息虽然涉及潜在风险，但并未直接针对微软（MSFT）的业务状况或市场地位产生直接影响。目前的宏观经济环境显示出一些不确定性和风险（如油价上涨、Zinssatzanstiege），但这些因素已在整体市场中被考虑。因此，没有足够的理由调整当前的无操作策略。",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Microsoft boss warns AI cyberattacks risk imposing a ‘permanent tax on the world’",
-          "link": "https://www.proactiveinvestors.com/companies/news/1103911/microsoft-boss-warns-ai-cyberattacks-risk-imposing-a-permanent-tax-on-the-world-1103911.html?.tsrc=rss"
-        },
-        {
-          "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
-          "link": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:54:22+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf AI, eine zukunftsweisende Technologie, die bei Nvidia eine positive Dynamik verursacht, während sie bei Amazon weniger relevant ist. Da keine direkten Veränderungen in Amazon's Lage bild erwähnt wurden, bleibt die Strategie unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
-          "link": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:54:25+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Nvidia und nicht direkt auf Google. Der aktuelle Lagebildausschnitt zeigt neutral-günstige Indikatoren für Google und gibt keinen direkten Anlass für eine strategische Änderung.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
-          "link": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T15:54:25+00:00",
       "symbol": "META",
@@ -4717,6 +4649,71 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-decline-afternoon-205002280.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash. Diese Nachricht betrifft Oracle und könnte potenzielle finanzielle Missstände anzeigen, was für MSFT unmittelbar nicht relevant ist. Die Strategie sollte daher unverändert bleiben, da es sich um ein nicht direktes Ereignis handelt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash",
+          "link": "https://www.trefis.com/stock/orcl/articles/636904/oracle-s-322-billion-promise-7-years-of-cash-off-the-books/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash. Diese Nachricht betrifft Oracle und zeigt möglicherweise finanzielle Unsicherheiten im Unternehmen an. Da Amazon keine direkte Abhängigkeit von Oracle hat und die Nachricht unsicherheitserregend, aber nicht kursrelevant für Amazon ist, ändert sie d",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash",
+          "link": "https://www.trefis.com/stock/orcl/articles/636904/oracle-s-322-billion-promise-7-years-of-cash-off-the-books/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Oracle und ist nicht direkt relevant für GOOGL. Der aktuelle positive Makro-Lage und die stabile Kursentwicklung weisen auf keinerlei Anlass hin, die Strategie zu ändern.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash",
+          "link": "https://www.trefis.com/stock/orcl/articles/636904/oracle-s-322-billion-promise-7-years-of-cash-off-the-books/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht betrifft Oracle und gibt keine direkten Informationen über Meta. Die Marktlage bleibt im Moment stabil.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash",
+          "link": "https://www.trefis.com/stock/orcl/articles/636904/oracle-s-322-billion-promise-7-years-of-cash-off-the-books/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf ein übernatürlichen Phänomen und weisen keine kursrelevanten Informationen für die Aktie SPY hin. Der aktuelle Lagebild und Makrolage deuten keine klaren Trends oder Risiken auf, die eine strategische Änderung erfordern.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Santa Skipped The S&P 500 Three Years Running",
+          "link": "https://www.trefis.com/stock/spy/articles/636957/santa-skipped-the-s-p-500-3-years-running-stocks-rose-the-next-year-after-12-of-17-misses/2026-12-21?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4724,15 +4721,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 148.39,
+      "last": 148.5,
       "anchor": 109.45,
       "zone": [
-        129.79,
-        140.32
+        129.8,
+        140.34
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T20:59:30+00:00"
+      "time": "2026-12-21T21:00:00+00:00"
     }
   },
   "news_block": {
