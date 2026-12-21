@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9350000273078688,
-  "last_equity": 9995.62704506874,
+  "fx_rate_to_eur": 0.934899990894636,
+  "last_equity": 9996.226221475601,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -651,6 +651,10 @@
     {
       "time": "2026-12-21T17:14:38+00:00",
       "equity": 9995.63
+    },
+    {
+      "time": "2026-12-21T17:19:37+00:00",
+      "equity": 9996.23
     }
   ],
   "start_capital": 10000.0,
@@ -964,6 +968,7 @@
     ],
     "AMZN": [
       "bab0fe40-409e-4564-aaec-5a1e4162fbcd",
+      "e12a871f-a0e7-39cd-ac24-311d0bf71589",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "605af28d-09d1-34e9-9928-4fc093d2960d",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
@@ -973,7 +978,6 @@
       "484d6d26-72ff-3067-b4a8-be9a22d103c9",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
-      "861b2759-6efc-3167-9c6d-191ea16472e8",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
@@ -983,6 +987,7 @@
       "1a758bbf-71bb-3971-a6fd-561f1ad082d9",
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "861b2759-6efc-3167-9c6d-191ea16472e8",
       "19d6614b-709c-363a-908f-a492d30f1510",
       "a26c8237-f701-3d0e-bffb-685080180634",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
@@ -1121,12 +1126,12 @@
       "dadeb448-f945-37cf-94d6-7fd59bb04395",
       "54a940ee-86c5-325b-abaf-5943fb4736d6",
       "af6573c8-b529-3998-a7ac-efd54c09830c",
-      "4c9d12e9-0d78-365a-9a82-382380d77862",
       "090aa511-a612-39f7-b880-c5e983026b2f",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "235376db-7315-3ec7-967f-ff0cfd4b038f",
+      "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
@@ -1134,8 +1139,9 @@
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "9b0503b9-7223-38cc-8577-06952b388253",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
-      "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "4c9d12e9-0d78-365a-9a82-382380d77862",
+      "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "9488a200-5648-3e85-9b21-0ce12daca5bf",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "826d5166-c443-3a87-85d4-36f805b5e391",
@@ -1311,13 +1317,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
-      "bf07146c-5197-4da0-b4b5-beaa0e2e259c",
+      "95cbe335-6295-3e33-ae44-0b27d7bb75b1",
       "e4d9bd4c-8c72-3426-ac1d-b7ece60c1865",
       "62621b64-38fb-332f-b397-32aab8be5c1e",
       "489b5bd8-280b-357a-9126-586f9ec948af",
@@ -1332,10 +1338,11 @@
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "1df02c1d-2bba-3dd9-971f-88444a5b9f7e",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
-      "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
       "683c2eed-2999-3b99-81e5-139a05248b50",
+      "bf07146c-5197-4da0-b4b5-beaa0e2e259c",
+      "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "53c48ab6-f4b7-3762-b02b-d30660737006",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "0041c13a-f446-4514-9870-44cc74a6fade",
@@ -1422,69 +1429,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T17:14:19+00:00",
-    "MSFT": "2026-12-21T17:14:21+00:00",
-    "NVDA": "2026-12-21T17:14:22+00:00",
-    "AMZN": "2026-12-21T17:14:25+00:00",
-    "GOOGL": "2026-12-21T17:14:26+00:00",
-    "META": "2026-12-21T17:14:23+00:00",
-    "JPM": "2026-12-21T17:14:24+00:00",
-    "XOM": "2026-12-21T17:14:25+00:00",
-    "KO": "2026-12-21T17:14:26+00:00",
-    "SPY": "2026-12-21T17:14:32+00:00",
-    "SH": "2026-12-21T17:14:19+00:00",
-    "PSQ": "2026-12-21T17:14:23+00:00",
-    "ANT": "2026-12-21T17:14:35+00:00"
+    "AAPL": "2026-12-21T17:19:10+00:00",
+    "MSFT": "2026-12-21T17:19:19+00:00",
+    "NVDA": "2026-12-21T17:19:21+00:00",
+    "AMZN": "2026-12-21T17:19:22+00:00",
+    "GOOGL": "2026-12-21T17:19:25+00:00",
+    "META": "2026-12-21T17:19:25+00:00",
+    "JPM": "2026-12-21T17:19:25+00:00",
+    "XOM": "2026-12-21T17:19:17+00:00",
+    "KO": "2026-12-21T17:19:25+00:00",
+    "SPY": "2026-12-21T17:19:30+00:00",
+    "SH": "2026-12-21T17:18:40+00:00",
+    "PSQ": "2026-12-21T17:19:20+00:00",
+    "ANT": "2026-12-21T17:19:34+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "Strukturelle Änderungen und Potenzialrisiken im Rohstoffmarkt, insbesondere das Fallende Erdgaspreisniveau, erfordern eine neuere Prüfung der Strategie. Zudem gibt es positive Entwicklungsmeldungen über Anthropic, die die strategische Richtung beeinflussen können.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic's Surprise Nasdaq-100 Entry Could Trigger Millions in ETF Buying",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropics-surprise-nasdaq-100-entry-115713184.html?.tsrc=rss"
-        },
-        {
-          "title": "AI is exposing errors in human scientific papers",
-          "link": "https://finance.yahoo.com/video/ai-exposing-errors-human-scientific-120000491.html?.tsrc=rss"
-        },
-        {
-          "title": "Five Market Events to Watch This Week: Nasdaq-100 Rebalancing, US Inflation and Asian Monetary Policy",
-          "link": "https://investorshub.advfn.com/market-news/article/42267/five-market-events-to-watch-this-week-nasdaq-100-rebalancing-us-inflation-and-asian-monetary-policy?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Vistra and X-Energy Shares Rise Following Amazon Agreement to Explore 960 MW Nuclear Power Development at Beaver Valley",
-          "link": "https://investorshub.advfn.com/market-news/article/42261/vistra-and-x-energy-shares-rise-following-amazon-agreement-to-explore-960-mw-nuclear-power-development-at-beaver-valley?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht betrifft Anthropic, ein unabhängiges Unternehmen, und hat keinen direkten Einfluss auf ANT. Die laufende Strategie bleibt unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic Shares Fall More Than 2% in Premarket Trading Following Nasdaq-100 Inclusion",
-          "link": "https://investorshub.advfn.com/market-news/article/42263/anthropic-shares-fall-more-than-2-in-premarket-trading-following-nasdaq-100-inclusion?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4541,6 +4501,45 @@
           "link": "https://decrypt.co/385280/decrypt-person-year-2026-nvidia-jensen-huang?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T17:19:22+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile zeigt positive Entwicklung in AWS und Cloud-Demand, was die Strategie nicht beeinflusst, da keine aktive Strategie läuft.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon (AMZN) Strengthens on AWS Backlog and Cloud Demand",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/amazon-amzn-strengthens-aws-backlog-171022273.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:19:25+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Hims & Hers und enthält keine Kursrelevanten Informationen für Meta. Der Marktrückgang von Hims & Hers wirkt sich nicht auf Meta aus.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Hims & Hers Near a 2-Year Low—Can New Treatments Revive the Stock?",
+          "link": "https://www.marketbeat.com/articles/hims-and-hers-near-a-2-year-low-can-new-treatments-revive-the-stock/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:19:34+00:00",
+      "symbol": "ANT",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic Slides as AI Lab Joins Nasdaq 100, Tigress Evaluates Growth Against Expected Volatility",
+          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-slides-ai-lab-joins-171047385.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4548,15 +4547,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.88,
+      "last": 143.11,
       "anchor": 109.45,
       "zone": [
-        129.24,
-        139.21
+        129.26,
+        139.26
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T17:14:35+00:00"
+      "time": "2026-12-21T17:19:34+00:00"
     }
   },
   "news_block": {
