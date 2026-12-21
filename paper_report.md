@@ -4,37 +4,37 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,345.00 |
-| Marktwert Portfolio | 4,501.59 | 4,206.74 |
-| Liquidität (Cash) | 5,496.47 | 5,136.45 |
-| **Depotwert gesamt** | **9,998.06** | **9,343.19** |
-| **Performance seit Start** | **-1.94 (-0.02 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.40 % | |
+| Startkapital | 10,000.00 | 9,346.00 |
+| Marktwert Portfolio | 4,501.10 | 4,206.73 |
+| Liquidität (Cash) | 5,496.47 | 5,137.00 |
+| **Depotwert gesamt** | **9,997.57** | **9,343.73** |
+| **Performance seit Start** | **-2.43 (-0.02 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.41 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9346 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten darauf hin, dass Apple im Vergleich zum S&P 500 einen überlegenen Leistungsbeitrag geliefert hat, was jedoch bisherige positive Marktdeutungen nicht negativ beeinflusst. Die geographischen und makroökonomischen Faktoren bleiben im positiven Bereich, was die laufende Strategie)
-- MSFT (aufwaerts): hold – Kurs 459.59; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine Überperformanz von MSFT im Vergleich zum S&P 500 und bietet keine klaren Anweisungen oder Indikationen, die die laufende Strategie beeinflussen. Das makroökonomische Szenario bleibt gemischt, mit potenziellen negativen und positiven Faktoren, was eine aktive Str)
-- NVDA (volatil): hold – Kurs 140.90; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen deuten nicht auf kürzfristig kursrelevantes Risiko hin. Die Lage ist bisher starr, und es gibt keinen klaren Anlass zur Strategieänderung.)
-- AMZN (aufwaerts): hold – Kurs 269.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf den Generalleistungsindex und weist keine direkten Kursbewegungen auf. Geopolitische Faktoren und Makroindikatoren sind ebenfalls neutral, sodass keine Änderung der Strategie notwendig erscheint.)
-- GOOGL (abwaerts): hold – Kurs 289.58; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich nicht spezifisch auf GOOGL und betreffen eher den Allgemeinen Marktstatus. Der aktuelle positive Lagebild und die stabilen Makro-Marktindikatoren deuten auf eine fortlaufende positive Entwicklung hin. Die erwähnten Marktbewegungen wirken sich im Moment nicht direkt auf)
-- META (seitwaerts): hold – Kurs 723.33
-- JPM (seitwaerts): hold – Kurs 305.64
-- XOM (seitwaerts): hold – Kurs 155.91
-- KO (aufwaerts): hold – Kurs 92.82
-- SPY (volatil): hold – Kurs 730.28; 1 neue Meldung(en), Sprachmodell: unveraendert (Der neue Bericht über den outperforierten Equal Weight Index deutet zwar auf positive Trends hin, ist aber kein direkter Indikator für die SPY-Aktie und wurde bereits eingepreist.)
+- AAPL (aufwaerts): hold – Kurs 340.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten darauf hin, dass Apple bereits erfolgreich war und dass Haltler neue Überzeugungen benötigen. Dieses Ereignis erscheint nicht kursrelevant und ist bereits in der Strategie berücksichtigt. Das positive Makrolagebild und die positiven Schlagzeilen in der Technologiebranche trag)
+- MSFT (aufwaerts): hold – Kurs 459.33
+- NVDA (volatil): hold – Kurs 140.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf die Motivation des CEOs und deutet auf positive Schritte zur Stabilisierung der Lage hin, jedoch gibt es insgesamt noch keinen klaren Kursentscheidungsgrund.)
+- AMZN (aufwaerts): hold – Kurs 269.02
+- GOOGL (abwaerts): hold – Kurs 289.25
+- META (seitwaerts): hold – Kurs 722.95
+- JPM (seitwaerts): hold – Kurs 305.62
+- XOM (seitwaerts): hold – Kurs 155.94
+- KO (aufwaerts): hold – Kurs 92.84
+- SPY (volatil): hold – Kurs 730.34
 - SH (volatil): hold – Kurs 33.87
-- PSQ (volatil): hold – Kurs 26.82
+- PSQ (volatil): hold – Kurs 26.81
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.01 | 682.02 | +0.91 |
-| JPM | 3 | 304.38 | 305.64 | 916.93 | +0.41 |
-| KO | 10 | 93.43 | 92.82 | 928.25 | -0.64 |
-| PSQ | 37 | 26.80 | 26.82 | 992.16 | +0.04 |
+| AAPL | 2 | 337.93 | 340.84 | 681.68 | +0.86 |
+| JPM | 3 | 304.38 | 305.62 | 916.86 | +0.41 |
+| KO | 10 | 93.43 | 92.84 | 928.35 | -0.63 |
+| PSQ | 37 | 26.80 | 26.81 | 991.97 | +0.03 |
 | SH | 29 | 34.03 | 33.87 | 982.23 | -0.46 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)

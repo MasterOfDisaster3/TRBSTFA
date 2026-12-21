@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 9998.060169610977,
+  "fx_rate_to_eur": 0.9346000100494529,
+  "last_equity": 9997.571077737808,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -755,6 +755,10 @@
     {
       "time": "2026-12-21T19:24:51+00:00",
       "equity": 9998.06
+    },
+    {
+      "time": "2026-12-21T19:29:38+00:00",
+      "equity": 9997.57
     }
   ],
   "start_capital": 10000.0,
@@ -762,6 +766,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "9c6b257e-009a-304d-9330-67585681898a",
       "a26c8237-f701-3d0e-bffb-685080180634",
@@ -903,6 +908,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "5444c30d-8e87-3f2f-b75a-d0ef787a2c2f",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "8baa32df-7c64-3a0e-98fd-42f94c7fa355",
       "81d2d628-da02-30e7-81b6-f70f7e4b3929",
@@ -910,7 +916,6 @@
       "d8d1b69e-4b09-3657-a6a2-fdbb387a9013",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "13b01166-e6ff-39ec-9cdf-83f4f91e9ee0",
-      "481c0a10-3963-3b88-83ed-d7ecc825a429",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "a0306553-0cff-3574-afe0-62f13250c01f",
       "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
@@ -922,6 +927,7 @@
       "22e96c00-1d7a-3a10-9cfe-f65f56d3c17a",
       "32c12e33-b07e-39fb-8d11-b1185d481b8a",
       "3a4fac08-e694-33d0-ab72-35d0994191b2",
+      "481c0a10-3963-3b88-83ed-d7ecc825a429",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "760ca9aa-e512-3910-ab3c-313e0a4746c0",
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
@@ -1511,8 +1517,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1641,56 +1647,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T19:24:21+00:00",
-    "MSFT": "2026-12-21T19:24:22+00:00",
-    "NVDA": "2026-12-21T19:24:31+00:00",
-    "AMZN": "2026-12-21T19:24:33+00:00",
-    "GOOGL": "2026-12-21T19:24:36+00:00",
-    "META": "2026-12-21T19:24:39+00:00",
-    "JPM": "2026-12-21T19:24:40+00:00",
-    "XOM": "2026-12-21T19:24:35+00:00",
-    "KO": "2026-12-21T19:24:41+00:00",
-    "SPY": "2026-12-21T19:24:42+00:00",
-    "SH": "2026-12-21T19:22:28+00:00",
-    "PSQ": "2026-12-21T19:24:46+00:00",
-    "ANT": "2026-12-21T19:24:47+00:00"
+    "AAPL": "2026-12-21T19:29:22+00:00",
+    "MSFT": "2026-12-21T19:29:22+00:00",
+    "NVDA": "2026-12-21T19:29:26+00:00",
+    "AMZN": "2026-12-21T19:29:27+00:00",
+    "GOOGL": "2026-12-21T19:29:30+00:00",
+    "META": "2026-12-21T19:29:20+00:00",
+    "JPM": "2026-12-21T19:29:25+00:00",
+    "XOM": "2026-12-21T19:29:25+00:00",
+    "KO": "2026-12-21T19:29:10+00:00",
+    "SPY": "2026-12-21T19:29:32+00:00",
+    "SH": "2026-12-21T19:27:58+00:00",
+    "PSQ": "2026-12-21T19:29:21+00:00",
+    "ANT": "2026-12-21T19:29:36+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Vision Pro's Entwicklung befindet sich offensichtlich im Rückgang, was jedoch ohne weiteres negativer Auswirkungen auf die Gesamtleistung von Apple zu veranschlagen ist. Die laufende strategische Position bleibt für den Moment unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Vision Pro Is “on Its Last Legs,” per Mark Gurman. Apple Holders Shouldn’t Mourn It",
-          "link": "https://www.tikr.com/blog/vision-pro-is-on-its-last-legs-per-mark-gurman-apple-holders-shouldnt-mourn-it?ref=yahoofinance&tlnk=yf-261221-v3h52wjw&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf zukünftige Entwicklungen und Marktentwicklungen und haben keinen direkten Einfluss auf die laufende Strategie von NVIDIA. Die aktuelle positive Entwicklung und die Verbindung zu anderen technologischen Aktien sowie das stabile Philadelphia Semiconductor Index under",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Embodied AI Main Control SoC Report 2026: Robot Shipments to Exceed 50,000 Units as Full-Stack Chip Platforms Emerge, Profiling NVIDIA, Qualcomm, SemiDrive & 23 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/ai/articles/embodied-ai-main-control-soc-141300771.html?.tsrc=rss"
-        },
-        {
-          "title": "Powell Industries and NVR have been highlighted as Zacks Bull and Bear of the Day",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/powell-industries-nvr-highlighted-zacks-130700371.html?.tsrc=rss"
-        },
-        {
-          "title": "Will Santa Break His Cold Streak in 2026? Why The Prospects for a Santa Claus Rally Are Better Than Ever This Year.",
-          "link": "https://www.fool.com/investing/2026/12/21/will-santa-break-his-cold-streak-in-2026-the-prospects-for-a-santa-claus-rally-are-better-than-ever-this-year/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "JPM",
@@ -4708,6 +4680,32 @@
           "link": "https://firstformoney.com/sp-500-rallies-ahead-of-christmas-but-could-still-face-historic-year-end-losing-streak/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T19:29:22+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten darauf hin, dass Apple bereits erfolgreich war und dass Haltler neue Überzeugungen benötigen. Dieses Ereignis erscheint nicht kursrelevant und ist bereits in der Strategie berücksichtigt. Das positive Makrolagebild und die positiven Schlagzeilen in der Technologiebranche trag",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Missed Apple's Run? What Holders Had To Believe",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/missed-apples-run-holders-had-190910920.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:29:26+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf die Motivation des CEOs und deutet auf positive Schritte zur Stabilisierung der Lage hin, jedoch gibt es insgesamt noch keinen klaren Kursentscheidungsgrund.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Jensen Huang Tries to Boost Morale at Nvidia, Says He’s ‘All In’",
+          "link": "https://finance.yahoo.com/technology/articles/jensen-huang-tries-boost-morale-184114015.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4715,15 +4713,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.99,
+      "last": 145.16,
       "anchor": 109.45,
       "zone": [
-        129.45,
-        139.64
+        129.47,
+        139.67
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T19:24:47+00:00"
+      "time": "2026-12-21T19:29:36+00:00"
     }
   },
   "news_block": {
