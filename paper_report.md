@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,337.00 |
-| Marktwert Portfolio | 4,499.53 | 4,201.21 |
-| Liquidität (Cash) | 5,496.47 | 5,132.05 |
-| **Depotwert gesamt** | **9,996.00** | **9,333.27** |
+| Startkapital | 10,000.00 | 9,339.00 |
+| Marktwert Portfolio | 4,499.53 | 4,202.11 |
+| Liquidität (Cash) | 5,496.47 | 5,133.15 |
+| **Depotwert gesamt** | **9,996.00** | **9,335.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeile bezieht sich auf einen Nasdaq ETF und hat keinen direkten Einfluss auf NVDA.)
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46
+- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine neue Werbungsmethode bei Meta hin und erwartet man eine positive Auswirkung auf dieROI. Allerdings ist dies in der neutralen Makrolage und den aktuellen positiven Trends nicht kursrelevant.)
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38

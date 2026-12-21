@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9336999743440337,
+  "fx_rate_to_eur": 0.9338999710654494,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -387,6 +387,10 @@
     {
       "time": "2026-12-21T11:03:11+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T11:08:11+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -464,11 +468,12 @@
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "48340a73-f182-3a9c-ab27-1612018162fc",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
-      "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
-      "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "9dd0e27a-ef3d-3ec0-b1ab-5a5b7b496268",
       "d8885d5e-06ac-3cde-a15e-70be44cdf8b1",
       "21eed5b6-d87a-3239-aee3-643b021ec7ed",
+      "0c1f8bc7-3289-33a7-a70a-f1278346b4c9",
+      "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
+      "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
       "91084d5f-1cb0-391d-8769-4fbcfbb5f15c",
@@ -585,12 +590,12 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
+      "353ae5a7-09b2-377e-9263-228160e63f7b",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "90a06bfc-005a-3881-97d4-80da92dff861",
       "122ccc82-3420-3db0-bb79-4f3c4219bfa3",
-      "a3483d0e-76d7-3ac3-be08-367482fa8fab",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "7227b122-3724-3234-9c58-f85626e9bdf1",
       "fcb907d4-a153-30c5-813b-304d2d5166a6",
@@ -603,6 +608,7 @@
       "89aa833f-10a2-3870-9b1f-9ce36b3bf6a8",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "a3483d0e-76d7-3ac3-be08-367482fa8fab",
       "b341ee31-1008-3eb8-bc13-9f992eb93bad",
       "571279be-b82f-3b01-9d13-2b8110b5c149",
       "f1d799f6-373b-3cc8-9115-5b76513d2d73",
@@ -731,6 +737,7 @@
     ],
     "ANT": [
       "00f629ff-fed5-43b5-8086-c405ed67093e",
+      "0de4975d-3b9a-3ba1-a360-0037d1908c96",
       "df8c6157-3333-3ac7-8848-c3aa67b366d1",
       "011d5d14-b226-335e-b775-e0dc7bdef14e",
       "c4de1b4c-2320-3d16-8953-2065dd468789",
@@ -742,7 +749,6 @@
       "5a1c10c1-14a2-4184-99f2-fba5407495c8",
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
-      "0de4975d-3b9a-3ba1-a360-0037d1908c96",
       "340a37d0-0f45-3951-9745-66732c6b7625",
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
@@ -2091,6 +2097,32 @@
         {
           "title": "If I Were in My 20s, I'd Buy This Nasdaq ETF on the Dip and Hold It Forever",
           "link": "https://www.fool.com/investing/2026/12/21/if-i-were-my-20s-buy-nasdaq-etf-on-dip-hold-forever/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Global chip stocks climb as Asian gains spark hopes for AI rebound",
+          "link": "https://finance.yahoo.com/technology/ai/articles/global-chip-stocks-climb-asian-105806785.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf eine neue Werbungsmethode bei Meta hin und erwartet man eine positive Auswirkung auf dieROI. Allerdings ist dies in der neutralen Makrolage und den aktuellen positiven Trends nicht kursrelevant.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Meta Will Use Muse Chats to Target Ads. Any Extra Ad ROI Is “Very, Very Valuable” for Meta",
+          "link": "https://www.tikr.com/blog/meta-will-use-muse-chats-to-target-ads-any-extra-ad-roi-is-very-very-valuable-for-meta?ref=yahoofinance&tlnk=yf-261221-gqfqjf7c&.tsrc=rss"
         }
       ]
     }

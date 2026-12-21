@@ -766,5 +766,51 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T11:08:49+00:00",
+    "comment": "Die Strategie-Berater beobachtet, dass der Bot keine geschlossenen Trades und ein Gesamtgewinnvermögen von 0 hatte. Es wurde vermutet, dass dies darauf hindeutet, dass seine Strategien ineffektiv waren oder dass keine Kursbewegungen stattfanden, um den Bot in Aktion zu bringen. Darüber hinaus wurden wichtige Marktdaten wie Quartalszahlen und Makrodaten nicht berücksichtigt.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(3, 15, 80)",
+        "why": "Eine kürzere RSI-Periode mit einem niedrigeren Verkaufs-Umkehrs-Umfang könnte frühere Kursbewegungen nutzen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 200)",
+        "why": "Eine schnellere Schnell-SMA mit einer langsameren Langsam-SMA könnte Kursbewegungen schneller erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 55, 150)",
+        "why": "Ein leicht gekürztes RSI-Trend-Modell könnte Marktbewegungen schneller identifizieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(4, 15, 60, 200)",
+        "why": "Ein leicht gekürztes RSI-Trend-Modell könnte Kursbewegungen schneller erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(8, 200)",
+        "why": "Ein schnelleres Schnell-SMA könnte Kursbewegungen schneller erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

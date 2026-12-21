@@ -527,5 +527,24 @@
       "Aktie: Keine Kursbewegungen, daher kann die Ursache nicht bestimmt werden"
     ],
     "time": "2026-12-21T10:48:17+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine Gewinne erzielt, was darauf hindeutet, dass die Handelssignale möglicherweise fehlerhaft oder ineffektiv waren."
+    ],
+    "missing_info": [],
+    "missed": [
+      "{'Aktie': 'UNKannt', 'Ursache': 'Es fehlen relevante Nachrichten oder Daten, die den Handel beeinflusst haben könnten.'}"
+    ],
+    "time": "2026-12-21T11:08:15+00:00"
   }
 ]

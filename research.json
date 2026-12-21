@@ -1,39 +1,37 @@
 {
   "_makro": {
-    "time": "2026-12-21T10:48:20+00:00",
+    "time": "2026-12-21T11:08:17+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.09,
-      "Rohöl Brent (BZ=F)": 3.51,
-      "Weizen (ZW=F)": 5.77,
-      "Gold (GC=F)": -0.78,
-      "Erdgas (NG=F)": -10.74,
-      "Volatilitätsindex VIX (^VIX)": -28.0,
+      "Rohöl WTI (CL=F)": 4.32,
+      "Rohöl Brent (BZ=F)": 3.85,
+      "Weizen (ZW=F)": 5.3,
+      "Gold (GC=F)": -0.77,
+      "Erdgas (NG=F)": -10.66,
+      "Volatilitätsindex VIX (^VIX)": -28.04,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.75
+      "Euro in Dollar (EURUSD=X)": -0.73
     }
   },
   "NVDA": {
-    "time": "2026-12-21T10:48:32+00:00",
+    "time": "2026-12-21T11:08:29+00:00",
     "bias": "neutral",
-    "reason": "Die aktuelle Makrolage zeigt eine Mischung von positiven und negativen Indikatoren. Die Aktie NVDA hat einen starken Anstieg in den letzten fünf Tagen, was positiv ist, aber es gibt auch kritische Schlagzeilen, die eine potenzielle Korrektur anzeigen. Die technische Dynamik des Marktes deutet ebenfalls auf eine Beruhigung in den Tech-Unternehmen hin, was neutral wirkt.",
+    "reason": "Die Schlagzeilen weisen sowohl positive als auch negative Aspekte auf, was einen neutralen Standpunkt unterstützt. Der aktuelle Trend der Aktie NVDA ist stark ansteigend, was im positiven Bereich liegt, trotz einiger Warnsignale in den Schlagzeilen.",
     "risks": [
-      "Korrektur des Börsenkurses",
-      "Geopolitische Unsicherheiten",
-      "Wettbewerbsrisiken",
-      "Regulierungsrisiken"
+      "Gezielte Verkündungen von Warnungen aufgrund von KI-Klagen bedrohen das Geschäftsmodell.",
+      "Die steigenden Zinsen und die Inflation könnten die Nachfrage nach Technologieprodukten beeinträchtigen.",
+      "Die Befürchtungen um Cyber-Risiken und AI-Regulierung könnten das Vertrauen der Investoren beeinträchtigen."
     ],
     "related": [
       "AMD",
       "MSFT",
-      "INTC",
-      "CL=F",
-      "OIH"
+      "AAPL",
+      "INTC"
     ],
     "topics": [
-      "chipmkt",
-      "techsector",
-      "semiconductor",
-      "oilprices"
+      "Semikonductoren",
+      "Technologie",
+      "Chipmobilität",
+      "Inflation"
     ]
   },
   "JPM": {
