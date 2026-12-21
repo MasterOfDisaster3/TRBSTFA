@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.934899990894636,
+  "fx_rate_to_eur": 0.9350000273078688,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -323,6 +323,10 @@
     {
       "time": "2026-12-21T09:16:03+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T09:21:00+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -517,6 +521,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "13bf3e95-b05c-340c-a245-3337a599f24c",
       "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
       "f3d572bc-7793-304f-97b2-a5aab8f7d4b6",
       "91ffbb33-e860-3f94-b9d7-c6692bbf6908",
@@ -591,6 +596,7 @@
       "38a13159-d223-32c0-aae2-cc0af43d864d",
       "96e5dee8-fa17-302f-946b-d2c7b93e5181",
       "2448ecca-32ef-3cfe-b15f-7b215ef61766",
+      "e8bead0b-bb39-3526-bada-831891af1d18",
       "c65b5095-2759-3bb9-8ba0-736d86b08031",
       "a133d944-0e12-3af8-806c-196961ea2174",
       "6cdc73eb-0f68-3263-b75a-a44bd2856706",
@@ -605,7 +611,6 @@
       "57c348cf-1fc5-3232-9054-25879b5a23b3",
       "7ae5c79b-bbec-3032-921e-f929e1716040",
       "83515ddc-a10a-3cad-8571-35cb9e907aff",
-      "e8bead0b-bb39-3526-bada-831891af1d18",
       "015f2b99-62da-318a-b2cc-4f5545e650ea",
       "1310816e-32af-378d-be85-911aa5771793",
       "e0f4868c-28a0-343c-a275-99d2e66a5ba3",
@@ -629,8 +634,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1607,6 +1612,19 @@
         {
           "title": "Retail Therapy — Consumer ETFs Diverge, But KMX, TSLA, FNKO Rally, WOOF, STLA, LEN Stocks Lead The Declines",
           "link": "https://stocktwits.com/news-articles/markets/equity/retail-therapy-consumer-etf-diverge-karmax-tesla-funko-rally-petco-stellantis-lennar-stocks-lead-the-declines/cNdQc8QRa3i?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen betreffen zukünftige Geschäftsmethoden und die wettbewerbsbezogene Strategie von JPMorgan und Hyperskalern. Dies hat keine direkte Kurswirkung und ist bereits in der Strategie integriert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "JPMorgan, Bernstein See AI Capex Boom Giving Way To Credit Discipline In 2027 — Meta, Google, Hyperscalers Better Placed To Reap Gain",
+          "link": "https://stocktwits.com/news-articles/markets/equity/jp-morgan-bernstein-see-ai-capex-boom-giving-way-to-credit-discipline-in-2027-meta-google-hyperscalers-better-placed-to-reap-gain/cNdQcNHRa3L?.tsrc=rss"
         }
       ]
     }

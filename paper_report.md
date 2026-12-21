@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,349.00 |
-| Marktwert Portfolio | 4,499.53 | 4,206.61 |
-| Liquidität (Cash) | 5,496.47 | 5,138.65 |
-| **Depotwert gesamt** | **9,996.00** | **9,345.26** |
+| Startkapital | 10,000.00 | 9,350.00 |
+| Marktwert Portfolio | 4,499.53 | 4,207.06 |
+| Liquidität (Cash) | 5,496.47 | 5,139.20 |
+| **Depotwert gesamt** | **9,996.00** | **9,346.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9349 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9350 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Zukunftsprognose ohne aktuellen Einfluss)
+- AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
 - NVDA (volatil): hold – Kurs 141.22
 - AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet lediglich auf eine mögliche Änderung des Kapazitätsaufbaus bei KI-Firmen hin und betont das Vorliegen von Kreditdisziplin. Dies hat keinen direkten Einfluss auf das Unternehmen Google und legt keinen Grund für eine strategische Änderung nahe.)
+- GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23
+- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen zukünftige Geschäftsmethoden und die wettbewerbsbezogene Strategie von JPMorgan und Hyperskalern. Dies hat keine direkte Kurswirkung und ist bereits in der Strategie integriert.)
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
-- SPY (volatil): hold – Kurs 727.39; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Konsumetfonds und spezifische Aktien und weisen keine direkte Kursrelevanz für SPY auf. Die Makroindikatoren zeigen volatiles Ölpreisniveau und ein abnehmendes Erdgaspreisniveau, aber keine offensichtlichen negativen Einflüsse auf SPY.)
+- SPY (volatil): hold – Kurs 727.39
 - SH (volatil): hold – Kurs 34.01
 - PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
