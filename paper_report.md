@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,347.00 |
-| Marktwert Portfolio | 4,499.53 | 4,205.71 |
-| Liquidität (Cash) | 5,496.47 | 5,137.55 |
-| **Depotwert gesamt** | **9,996.00** | **9,343.26** |
+| Startkapital | 10,000.00 | 9,345.00 |
+| Marktwert Portfolio | 4,499.53 | 4,204.81 |
+| Liquidität (Cash) | 5,496.47 | 5,136.45 |
+| **Depotwert gesamt** | **9,996.00** | **9,341.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Taiwan Semiconductor und ihre zukünftigen Prognosen für 2027. Sie betrifft nicht Apple (AAPL) direkt und ist daher unwahrscheinlich, dass sie die laufende strategische Position beeinflusst. Die gegebenen Makroindikatoren deuten auch nicht auf eine Änderung der Strate)
+- AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf zukünftige Szenarien und Warnings, die bereits in den Markt gefallen sein könnten. Es gibt keine klaren Kursrelevanten Nachrichten, die die laufende Strategie beeinflussen. Die geopolitischen Risiken und technologischen Herausforderungen bleiben als Risikofaktoren )
+- NVDA (volatil): hold – Kurs 141.22
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
