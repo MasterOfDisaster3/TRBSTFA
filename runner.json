@@ -46,7 +46,7 @@
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 10003.455164346695,
+  "last_equity": 9995.230238351822,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -827,6 +827,10 @@
     {
       "time": "2026-12-21T20:54:52+00:00",
       "equity": 10003.46
+    },
+    {
+      "time": "2026-12-21T20:59:40+00:00",
+      "equity": 9995.23
     }
   ],
   "start_capital": 10000.0,
@@ -892,6 +896,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "5a163987-3090-38c5-8a40-bc332343f670",
       "b53c7526-06bf-376a-a595-0c4c2bed0b92",
       "d330ce3b-05ea-3d6a-b41e-72225a39d4a8",
       "39f9dfda-6a76-3dfd-8657-be0568a7e3fa",
@@ -910,8 +915,8 @@
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "e2387fa0-b7cc-3a70-aff9-c8a26de64816",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
-      "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "683c2eed-2999-3b99-81e5-139a05248b50",
@@ -989,6 +994,7 @@
     ],
     "NVDA": [
       "27cd8fc3-da6c-4d45-8ebe-99fa898bf1c8",
+      "5a163987-3090-38c5-8a40-bc332343f670",
       "b53c7526-06bf-376a-a595-0c4c2bed0b92",
       "3baf50a1-e4dc-3e12-b65b-5844ee52d449",
       "7aeaf587-cdd0-3463-abc1-a7eb9d7fc8c7",
@@ -999,13 +1005,13 @@
       "1b48fcdd-abe8-39cf-b554-5d45847fb1e5",
       "b78cf33a-edd1-3b32-8529-60bb28dded0e",
       "2aeddc9b-12d7-349e-a6cb-424d86110a45",
-      "3326476d-2ab5-33ed-9961-6dd244b8f7ab",
       "5a957e61-4819-3a30-aec3-b4dcf7244db0",
       "2832bc47-5607-33c1-91d4-51092bc7432f",
       "56a11e1d-067b-38a7-9eb6-476a1b94b7fb",
       "6405292b-6ff9-3b22-a851-7d1a5f058a86",
       "a31a69d0-e953-324e-8045-ad10c776f268",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
+      "3326476d-2ab5-33ed-9961-6dd244b8f7ab",
       "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
       "55299968-4f54-393c-a600-37c722182f47",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
@@ -1638,28 +1644,30 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "51c8cc74-bf1e-4821-8f87-a26b95e56134",
-      "d25bc592-4a2d-4c8c-9eaf-293be8f63509",
+      "73af3342-9db3-3aaa-8bf0-2eefca605fd4",
       "b9ad60e1-c2e2-3149-8f5b-9344d52d22ff",
       "96526e07-7dc1-365a-aeda-58f1cc7e258e",
       "956f6deb-143b-36d8-9c47-bb37eea22233",
       "10064c38-4e68-36cb-8558-d167f3082ef5",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "8a909031-84de-3963-94f7-e1a728120437",
-      "28fc4701-3ee1-39a0-b1c8-6bb57439be24",
       "2ef1a97d-95a4-3dd3-acab-112d86508328",
       "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
+      "5a163987-3090-38c5-8a40-bc332343f670",
       "c1033b6b-443c-4cf7-bb45-10573ca51a99",
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "6cb88cc4-f565-4854-9ffc-e0b965cb2e07",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
+      "d25bc592-4a2d-4c8c-9eaf-293be8f63509",
+      "28fc4701-3ee1-39a0-b1c8-6bb57439be24",
       "215ef4b6-8ff0-4660-90e5-c7e564ff1d7e",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
@@ -1778,65 +1786,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T20:54:24+00:00",
-    "MSFT": "2026-12-21T20:54:28+00:00",
-    "NVDA": "2026-12-21T20:54:32+00:00",
-    "AMZN": "2026-12-21T20:54:32+00:00",
-    "GOOGL": "2026-12-21T20:54:36+00:00",
-    "META": "2026-12-21T20:54:40+00:00",
-    "JPM": "2026-12-21T20:54:40+00:00",
-    "XOM": "2026-12-21T20:54:43+00:00",
-    "KO": "2026-12-21T20:54:44+00:00",
-    "SPY": "2026-12-21T20:54:44+00:00",
-    "SH": "2026-12-21T20:54:47+00:00",
-    "PSQ": "2026-12-21T20:54:49+00:00",
-    "ANT": "2026-12-21T20:54:50+00:00"
+    "AAPL": "2026-12-21T20:59:20+00:00",
+    "MSFT": "2026-12-21T20:59:12+00:00",
+    "NVDA": "2026-12-21T20:59:22+00:00",
+    "AMZN": "2026-12-21T20:59:24+00:00",
+    "GOOGL": "2026-12-21T20:59:24+00:00",
+    "META": "2026-12-21T20:59:25+00:00",
+    "JPM": "2026-12-21T20:59:17+00:00",
+    "XOM": "2026-12-21T20:59:18+00:00",
+    "KO": "2026-12-21T20:59:19+00:00",
+    "SPY": "2026-12-21T20:59:20+00:00",
+    "SH": "2026-12-21T20:59:15+00:00",
+    "PSQ": "2026-12-21T20:59:19+00:00",
+    "ANT": "2026-12-21T20:59:30+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T15:44:27+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Oklo Rises 4%, NuScale Up 0.5% as Amazon Backs 12-Reactor X-energy Plant at Vistra’s Beaver Valley",
-          "link": "https://www.tikr.com/blog/oklo-rises-4-nuscale-up-0-5-as-amazon-backs-12-reactor-x-energy-plant-at-vistras-beaver-valley?ref=yahoofinance&tlnk=yf-261221-8h3cf4w3&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:44:29+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Nvidia und SPUS, die Aktien von Google nicht betreffen. Das Lagebild bleibt neutral und deutet auf positive Entwicklungen im Cloud-Business hin. Die Makroökonomie zeigt gemischte Indikatoren, aber nichts, das eine Änderung der Strategie rechtfertigen würde.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Dan Niles Dumps Nvidia Stock and Warns of $8.4 Billion in AI Losses",
-          "link": "https://finance.yahoo.com/technology/ai/articles/dan-niles-dumps-nvidia-stock-153806580.html?.tsrc=rss"
-        },
-        {
-          "title": "Is SPUS Worth Buying After A 10% Drop?",
-          "link": "https://www.trefis.com/stock/spus/articles/637174/is-the-spus-etf-worth-buying-now-that-it-fell/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:44:39+00:00",
-      "symbol": "ANT",
-      "decision": "kauf_pausieren",
-      "reason": "Unsicherheit durch Warnung von Dan Niles über potenzielle Verluste bei Nvidia und mögliche Auswirkungen auf AI-Infrastruktur-Verbrauch.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Dan Niles Dumps Nvidia Stock and Warns of $8.4 Billion in AI Losses",
-          "link": "https://finance.yahoo.com/technology/ai/articles/dan-niles-dumps-nvidia-stock-153806580.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T15:49:17+00:00",
       "symbol": "NVDA",
@@ -4709,6 +4674,49 @@
           "link": "https://www.trefis.com/stock/ant/articles/636985/3-things-to-watch-this-week-anthropic-s-155-inflation-s-0-3-and-santa-s-3-year-miss/2026-12-21?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T20:59:12+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Sector Update: Tech Stocks Decline Late Afternoon",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-decline-afternoon-205002280.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:59:22+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf einen allgemeinen Rückgang von Tech-aktien im Nachmittag und beeinträchtigt NVDA nicht spezifisch. Die laufende Strategie bleibt unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Sector Update: Tech Stocks Decline Late Afternoon",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-decline-afternoon-205002280.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:59:30+00:00",
+      "symbol": "ANT",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic Unveils Two AI Models Amid Rising Criticism Over Claude Restrictions",
+          "link": "https://stocktwits.com/news-articles/markets/equity/anthropic-unveils-two-ai-models-amid-rising-criticism-over-claude-restrictions/cNdQlOsRaE1?.tsrc=rss"
+        },
+        {
+          "title": "Sector Update: Tech Stocks Decline Late Afternoon",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-decline-afternoon-205002280.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4716,15 +4724,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 145.52,
+      "last": 148.39,
       "anchor": 109.45,
       "zone": [
-        129.5,
-        139.74
+        129.79,
+        140.32
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T20:54:50+00:00"
+      "time": "2026-12-21T20:59:30+00:00"
     }
   },
   "news_block": {

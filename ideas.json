@@ -2485,5 +2485,72 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T21:00:23+00:00",
+    "comment": "Die aktuellen Ergebnisse deuten darauf hin, dass die Strategie bei sehr hohem Makro-Risiko (wie bei NVDA) und bei starkem Trend (wie bei AMZN) besonders erfolgreich sein kann. Allerdings ist es wichtig, relevante Nachrichten und Marktindikatoren besser zu integrieren, um Missverständnisse zu vermeiden.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(14, 30, 65)",
+        "why": "Fokus auf den Trend in einer steigenden Marktphase",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(20, 200)",
+        "why": "Schwerpunkt auf langfristigen Durchbruchszeichen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 60, 72)",
+        "why": "Kombination von RSI-Verweichselung und Trenderkennung",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 20, 65)",
+        "why": "Optimierung für hohe Volatilität und Trendbewegungen",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "trend_rsi(2, 30, 70, 100)",
+        "why": "Basis für volatil und abwärts tendinge Markttrend",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(6, 200)",
+        "why": "Schwerpunkt auf langfristig stabilen Signalen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 20, 70)",
+        "why": "Kombination von kurzfristigen RSI-Verweichselungen und langfristigen Trends",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 8,
+          "verlust_pct": -12.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 86, 75)",
+        "why": "Kombination von RSI-Verweichselung und langfristigen Trends",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]

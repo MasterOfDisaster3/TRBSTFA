@@ -1,13 +1,13 @@
 {
   "_makro": {
-    "time": "2026-12-21T20:44:51+00:00",
+    "time": "2026-12-21T20:59:49+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.39,
-      "Rohöl Brent (BZ=F)": 4.6,
+      "Rohöl WTI (CL=F)": 5.37,
+      "Rohöl Brent (BZ=F)": 4.52,
       "Weizen (ZW=F)": 5.39,
-      "Gold (GC=F)": -1.58,
+      "Gold (GC=F)": -1.54,
       "Erdgas (NG=F)": -11.5,
-      "Volatilitätsindex VIX (^VIX)": -30.96,
+      "Volatilitätsindex VIX (^VIX)": -31.0,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
       "Euro in Dollar (EURUSD=X)": -0.78
     }
@@ -54,26 +54,26 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T20:45:05+00:00",
-    "bias": "positiv",
-    "reason": "Die Aktie MSFT profitiert von starkem wachsender AI- und Technologie-Markt, und die positiven Schlagzeilen vermitteln eine optimistische Sicht. Neben den ansteigenden Rohstoffkursen hat die Aktie MSFT in den letzten fünf Tagen erhebliche Gewinne erzielt, was auf eine positive Marktreaktion schließen lässt.",
+    "time": "2026-12-21T21:00:04+00:00",
+    "bias": "neutral",
+    "reason": "Die Schlagzeilen deuten sowohl auf positive Entwicklungen im Bereich Cloud Computing und AI, wie auch auf negative Trends wie den Rückgang von Rohölpreisen. Die makroökonomischen Indikatoren weisen ein gemischtes Bild auf, mit einigen positiven Entwicklungen wie der Rückgang des VIX-Index und einigen negativen wie den Anstieg der US-Zinsen. Die Aktie MSFT hat in den letzten fünf Tagen eine positive Entwicklung, was jedoch von der allgemeinen Mischung im Markt beeinflusst wird.",
     "risks": [
-      "Risiko der globalen Wirtschaftsentwicklung: Die gestiegenen Rohstoffkurse könnten langfristig Negativwirkungen auf die Aktie haben.",
-      "Technologie-Markt-Schwankungen: Die Marktbewegungen in verwandten Unternehmen könnten zu Schwankungen in MSFT führen.",
-      "Gesetzliche Risiken: Der FT-Verstoß könnte zu finanziellen Verlusten oder zusätzlichen Kosten führen."
+      "Kursrückgang bei Competitors: Intel und AMD haben positive Entwicklung, was MSFT als Konkurrenten beeinträchtigen könnte.",
+      "Regulatorische Herausforderungen: Der FT-Pak_ckel-Penalty gegen Google könnte die Marktkonkurrenz und -sentiment beeinträchtigen.",
+      "Marktvolatilität: Die allgemeine Marktinstabilität und die Steigerung der Zinsen könnten zu Kursbewegungen führen."
     ],
     "related": [
       "INTC",
-      "AMZN",
+      "AMD",
       "GOOGL",
-      "CL=F",
-      "UNG"
+      "META",
+      "CL=F"
     ],
     "topics": [
-      "Semiconductor Industry",
-      "E-commerce Trends",
-      "Tech Mergers and Acquisitions",
-      "Oil Prices"
+      "Semiconductor Industry Trends",
+      "Cloud Computing Market",
+      "Economic Growth",
+      "Interest Rates"
     ]
   },
   "AMZN": {
