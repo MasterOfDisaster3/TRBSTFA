@@ -15,12 +15,12 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Anthropic, einen nicht direkt mit Amazon verbundenen Unternehmen. Das Ereignis wirkt eher als Interne Entwicklung und hat keine direkte Auswirkung auf AMZN.)
+- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Anthropic, eine unabhängige AI-Firma, und hat keine direkte Auswirkung auf Google.)
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
-- XOM (seitwaerts): hold – Kurs 154.31
+- XOM (seitwaerts): hold – Kurs 154.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf BP und ihre zukünftigen Operatoren, was ExxonMobil nicht direkt betrifft. Die aktuelle Marktlage ist gemischt, und die strategische Richtung von ExxonMobil ist derzeit nicht direkt betroffen.)
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39
 - SH (volatil): hold – Kurs 34.01

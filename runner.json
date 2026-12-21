@@ -499,6 +499,10 @@
     {
       "time": "2026-12-21T13:23:10+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T13:28:21+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -582,12 +586,12 @@
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
       "3573807a-3893-3505-860d-4543a0154f72",
       "c07c2688-8836-380e-8d5e-6cd57b80f22e",
+      "c6bf6201-ae20-3937-8352-d69bab15883a",
       "dc9dc2e5-646c-3c7e-9c75-df4ce2c87359",
       "583c0e84-1814-36db-91b2-436cb368affb",
       "11f618d5-cb4b-35c3-acb2-f19350f23b81",
       "4541e0e9-8262-3fcb-9213-5c34be7d11d2",
       "fb5bbf8f-0685-30ad-94ba-2236501db933",
-      "d1e4d6c5-6a37-3242-86d9-4c6e7d5bb67d",
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "6decf190-a6fc-3e46-8eec-1202b42fc468",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
@@ -597,6 +601,7 @@
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "7c0b822d-7c62-368a-af5c-7cb6445f2d98",
       "e9bd401a-7375-3822-a2aa-ef7cb0518d09",
+      "d1e4d6c5-6a37-3242-86d9-4c6e7d5bb67d",
       "dba0f514-93fa-35e9-a39a-293e1b68b84f",
       "e146106c-783d-3696-8d30-62157dc08caf",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
@@ -691,15 +696,16 @@
       "d9c7922d-79af-3740-8b5d-4e589801a425",
       "e308811a-17fa-3d04-a287-3c92fcf8cd6a",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
-      "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "c007b001-6459-3f03-809f-7c5a39257c7a",
       "4ec310eb-430b-396a-afb0-6ff136bf0491",
+      "745fd136-4198-307a-94b1-c446168bd5ae",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "bfbcf74b-d687-3f7c-939a-611ebbd7860d",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
@@ -730,6 +736,7 @@
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "57ab89a0-83b7-3e88-9b0d-7c74fc92955f",
+      "745fd136-4198-307a-94b1-c446168bd5ae",
       "85fc9ef1-b018-3882-a20b-04cfb54ca323",
       "455adaba-ea76-3688-a693-2d657b1075c2",
       "826d5166-c443-3a87-85d4-36f805b5e391",
@@ -829,6 +836,7 @@
       "86cb77b6-c01d-3368-a819-5e71ee3bbb72",
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
       "56ded6ea-14bd-30ed-8e65-f27f987e7d29",
+      "76ce955f-05a1-3644-aff3-f2f7cabc176d",
       "476da84d-560a-3006-84e8-3f32a381c655",
       "8fcb05e0-039d-33e0-ac01-762ddf3fe49a",
       "cadaef6f-416e-30c3-b708-8783aec57f2a",
@@ -927,6 +935,7 @@
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "bd5e9cb2-57cf-3604-a652-afd72b96be32",
       "3573807a-3893-3505-860d-4543a0154f72",
+      "745fd136-4198-307a-94b1-c446168bd5ae",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
       "18c197bf-1084-36d0-9287-8e60197df2e0",
       "bba207f7-868a-323a-9fea-a24e77116f8e",
@@ -935,14 +944,15 @@
       "ed419e06-500e-307d-968f-9292f3625f17",
       "16879dac-a53e-3666-9689-f2c641de60b9",
       "f2d505dc-0665-3a43-9d30-b0ddf85001ff",
-      "b8e34616-309e-3196-b256-a04eb3b10ebd",
-      "0de4975d-3b9a-3ba1-a360-0037d1908c96",
       "ee68afd5-8333-3907-b137-20d0db4ebb37",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "d2cfed23-3770-3739-a82a-1afca8ee7599",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
+      "b8e34616-309e-3196-b256-a04eb3b10ebd",
+      "0de4975d-3b9a-3ba1-a360-0037d1908c96",
       "df8c6157-3333-3ac7-8848-c3aa67b366d1",
       "5a1c10c1-14a2-4184-99f2-fba5407495c8",
       "00f629ff-fed5-43b5-8086-c405ed67093e",
@@ -3337,6 +3347,75 @@
         {
           "title": "OpenAI Halts Experimental AI After Agents Pursue Own Goals",
           "link": "https://finance.yahoo.com/video/openai-halts-experimental-ai-agents-124056927.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "China Imported $31.4 Billion More AI Chips Than Taiwan Exported: “Probably All Smuggled Chips.” Nvidia Could Face a Fine",
+          "link": "https://www.tikr.com/blog/china-imported-31-4-billion-more-ai-chips-than-taiwan-exported-probably-all-smuggled-chips-nvidia-could-face-a-fine?ref=yahoofinance&tlnk=yf-261221-q8ghp7xf&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Anthropic, einen nicht direkt mit Amazon verbundenen Unternehmen. Das Ereignis wirkt eher als Interne Entwicklung und hat keine direkte Auswirkung auf AMZN.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Mythos “Would Have Been Minting Money,” Says Anthropic CEO Dario Amodei. Anthropic Is Leaving That Revenue on the Table",
+          "link": "https://www.tikr.com/blog/anthropic-mythos-minting-money-dario-amodei-revenue?ref=yahoofinance&tlnk=yf-261221-fp8vhrg3&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Anthropic, eine unabhängige AI-Firma, und hat keine direkte Auswirkung auf Google.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Mythos “Would Have Been Minting Money,” Says Anthropic CEO Dario Amodei. Anthropic Is Leaving That Revenue on the Table",
+          "link": "https://www.tikr.com/blog/anthropic-mythos-minting-money-dario-amodei-revenue?ref=yahoofinance&tlnk=yf-261221-fp8vhrg3&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf BP und ihre zukünftigen Operatoren, was ExxonMobil nicht direkt betrifft. Die aktuelle Marktlage ist gemischt, und die strategische Richtung von ExxonMobil ist derzeit nicht direkt betroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "How Can BP's Upstream Operations Drive Stronger Cash Flow Into 2030?",
+          "link": "https://finance.yahoo.com/energy/articles/bps-upstream-operations-drive-stronger-121400645.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf allgemeine Marktmeldungen und Marktteile, die für ANT direkt nicht kursrelevant sind. Der Fokus liegt auf Rohölpreisgesteigerungen und makroökonomischen Indikatoren, die für eine aktive Strategie zu früh sind. Der Sektorklima und spezifische Risiken wie FDA-B",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Mythos “Would Have Been Minting Money,” Says Anthropic CEO Dario Amodei. Anthropic Is Leaving That Revenue on the Table",
+          "link": "https://www.tikr.com/blog/anthropic-mythos-minting-money-dario-amodei-revenue?ref=yahoofinance&tlnk=yf-261221-fp8vhrg3&.tsrc=rss"
+        },
+        {
+          "title": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-today-p-130756097.html?.tsrc=rss"
         }
       ]
     }
