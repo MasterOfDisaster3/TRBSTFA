@@ -58,38 +58,6 @@
   "_history": [
     {
       "time": "2026-12-20T15:28:39+00:00",
-      "symbol": "AMZN",
-      "regime": "aufwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T15:28:39+00:00",
-      "symbol": "AMZN",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T15:28:39+00:00",
-      "symbol": "AMZN",
-      "regime": "seitwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T15:28:39+00:00",
-      "symbol": "AMZN",
-      "regime": "volatil",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T15:28:39+00:00",
       "symbol": "GOOGL",
       "regime": "aufwaerts",
       "action": "behalten",
@@ -4055,6 +4023,38 @@
       "action": "behalten",
       "note": "Weiterhin bester Kandidat",
       "strategy": "rsi_reversion(5, 30, 50)"
+    },
+    {
+      "time": "2026-12-21T11:29:31+00:00",
+      "symbol": "NVDA",
+      "regime": "aufwaerts",
+      "action": "verbessert",
+      "note": "Ersetzt trend_rsi(2, 10, 56, 160)",
+      "strategy": "trend_rsi(2, 15, 60, 72)"
+    },
+    {
+      "time": "2026-12-21T11:29:31+00:00",
+      "symbol": "NVDA",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T11:29:31+00:00",
+      "symbol": "NVDA",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T11:29:31+00:00",
+      "symbol": "NVDA",
+      "regime": "volatil",
+      "action": "behalten",
+      "note": "Weiterhin bester Kandidat",
+      "strategy": "rsi_reversion(5, 30, 50)"
     }
   ],
   "MSFT": {
@@ -4276,32 +4276,32 @@
       "family": "trend_rsi",
       "params": [
         2,
-        10,
-        56,
-        160
+        15,
+        60,
+        72
       ],
-      "since": "2026-12-21T04:53:50+00:00",
-      "generation": 3,
+      "since": "2026-12-21T11:29:31+00:00",
+      "generation": 4,
       "train": {
-        "net_return_pct": 71.716,
+        "net_return_pct": 72.782,
         "buy_hold_pct": 1218.605,
-        "max_drawdown_pct": 21.71,
+        "max_drawdown_pct": 14.129,
         "trades": 56,
-        "fees_paid": 807.865,
-        "sharpe": 1.053,
-        "exposure_pct": 11.188,
-        "win_rate_pct": 71.429,
-        "max_losses_in_row": 2
+        "fees_paid": 824.154,
+        "sharpe": 1.064,
+        "exposure_pct": 11.878,
+        "win_rate_pct": 75.0,
+        "max_losses_in_row": 3
       },
       "test": {
-        "net_return_pct": 14.438,
+        "net_return_pct": 13.015,
         "buy_hold_pct": -20.525,
-        "max_drawdown_pct": 9.231,
-        "trades": 22,
-        "fees_paid": 255.041,
-        "sharpe": 0.715,
-        "exposure_pct": 12.54,
-        "win_rate_pct": 72.727,
+        "max_drawdown_pct": 6.7,
+        "trades": 18,
+        "fees_paid": 202.853,
+        "sharpe": 0.746,
+        "exposure_pct": 9.646,
+        "win_rate_pct": 66.667,
         "max_losses_in_row": 1
       },
       "test_buy_hold": {
@@ -4316,14 +4316,14 @@
         "max_losses_in_row": 1
       },
       "robust_windows": [
-        13.99,
-        27.48,
-        10.11,
-        7.27
+        21.17,
+        21.77,
+        7.46,
+        8.97
       ],
       "widerlegt_wenn": {
-        "verluste_in_folge": 3,
-        "verlust_pct": -32.6
+        "verluste_in_folge": 4,
+        "verlust_pct": -21.2
       }
     }
   },

@@ -546,5 +546,27 @@
       "{'Aktie': 'UNKannt', 'Ursache': 'Es fehlen relevante Nachrichten oder Daten, die den Handel beeinflusst haben könnten.'}"
     ],
     "time": "2026-12-21T11:08:15+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Keine abgeschlossenen Trade, aber PnL Total = 0, könnte auf einen fehlerhaften Befehl oder eine unbehandelte Situation hinweisen.",
+      "Keine großen Kursbewegungen, aber auch keine verpassten oder falsifizierten Trade, könnte darauf hindeuten, dass der Bot aktuell keine relevanten Kursbewegungen erkannt hat."
+    ],
+    "missing_info": [
+      "Keine Nachrichten in den Daten, könnten wichtige Ereignisse oder Trends verpasst werden, wenn relevante Nachrichten nicht berücksichtigt werden."
+    ],
+    "missed": [
+      "Aktie: Fehlen relevante Kursbewegungen, kann darauf hindeuten, dass der Bot fehlende Informationen oder nicht optimale Regeln hat."
+    ],
+    "time": "2026-12-21T11:28:21+00:00"
   }
 ]

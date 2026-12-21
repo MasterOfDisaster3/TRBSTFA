@@ -1,37 +1,37 @@
 {
   "_makro": {
-    "time": "2026-12-21T11:08:17+00:00",
+    "time": "2026-12-21T11:28:23+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.32,
-      "Rohöl Brent (BZ=F)": 3.85,
-      "Weizen (ZW=F)": 5.3,
-      "Gold (GC=F)": -0.77,
-      "Erdgas (NG=F)": -10.66,
-      "Volatilitätsindex VIX (^VIX)": -28.04,
+      "Rohöl WTI (CL=F)": 4.13,
+      "Rohöl Brent (BZ=F)": 3.67,
+      "Weizen (ZW=F)": 5.39,
+      "Gold (GC=F)": -0.73,
+      "Erdgas (NG=F)": -10.15,
+      "Volatilitätsindex VIX (^VIX)": -27.83,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.73
+      "Euro in Dollar (EURUSD=X)": -0.69
     }
   },
   "NVDA": {
-    "time": "2026-12-21T11:08:29+00:00",
-    "bias": "neutral",
-    "reason": "Die Schlagzeilen weisen sowohl positive als auch negative Aspekte auf, was einen neutralen Standpunkt unterstützt. Der aktuelle Trend der Aktie NVDA ist stark ansteigend, was im positiven Bereich liegt, trotz einiger Warnsignale in den Schlagzeilen.",
+    "time": "2026-12-21T11:28:43+00:00",
+    "bias": "positiv",
+    "reason": "Die aktuelle Entwicklung der Aktie Nvidia (NVDA) zeigt positive Trends, wobei die KI-Märkte und der Chipsektor im Allgemeinen aufsteigen. Das in den Schlagzeilen erwähnte Wachstum in nur sechs Tagen deutet auf starke Anträge hin. Das Verbundungspotential mit AMD, Microsoft und Intel sowie die breiten Anwendungen in der KI-Technologie lassen zuversichtliche Prognosen zu.",
     "risks": [
-      "Gezielte Verkündungen von Warnungen aufgrund von KI-Klagen bedrohen das Geschäftsmodell.",
-      "Die steigenden Zinsen und die Inflation könnten die Nachfrage nach Technologieprodukten beeinträchtigen.",
-      "Die Befürchtungen um Cyber-Risiken und AI-Regulierung könnten das Vertrauen der Investoren beeinträchtigen."
+      "Fallende Erdgaspreise könnten die Energiesektorinvestitionen beeinträchtigen, was die Gesamteconomie negativ beeinflussen könnte.",
+      "Geopolitische Spannungen könnten die internationalen Handelsbeziehungen und somit den Chipsektor belasten.",
+      "Risiko von Steuerungs- und Datenschutzgesetzen, die den KI-Technologieanbieter einschränken könnten."
     ],
     "related": [
       "AMD",
       "MSFT",
-      "AAPL",
-      "INTC"
+      "INTC",
+      "GAAN"
     ],
     "topics": [
-      "Semikonductoren",
+      "Chipmärkte",
       "Technologie",
-      "Chipmobilität",
-      "Inflation"
+      "Gewinneprozentsätze",
+      "Geopolitik"
     ]
   },
   "JPM": {

@@ -403,6 +403,10 @@
     {
       "time": "2026-12-21T11:26:11+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T11:28:12+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -472,9 +476,8 @@
     "NVDA": [
       "62c3424a-9e7f-4b9a-a316-c996932f5eb4",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
+      "148b4a35-db07-38da-9b95-5de70ed9b565",
       "340a37d0-0f45-3951-9745-66732c6b7625",
-      "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff",
-      "ceac3f00-e018-3ccc-a1ec-282c76aba8ce",
       "efb23efb-1883-3ff7-a0dc-d57bbc3f1e9f",
       "df8c6157-3333-3ac7-8848-c3aa67b366d1",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
@@ -486,6 +489,8 @@
       "d8885d5e-06ac-3cde-a15e-70be44cdf8b1",
       "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "0c1f8bc7-3289-33a7-a70a-f1278346b4c9",
+      "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff",
+      "ceac3f00-e018-3ccc-a1ec-282c76aba8ce",
       "57d1d5ae-f3f0-3e00-88ec-3bc4e4dcefa6",
       "2b521288-bf97-46eb-9cb5-bf4529813d2c",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
@@ -2215,6 +2220,19 @@
         {
           "title": "Five things to watch in markets in the week ahead",
           "link": "https://finance.yahoo.com/markets/articles/five-things-watch-markets-week-110334869.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia (NVDA) Stock Looks Like A Bargain On Earnings",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-stock-looks-bargain-110605757.html?.tsrc=rss"
         }
       ]
     }
