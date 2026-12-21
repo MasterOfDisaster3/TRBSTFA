@@ -1750,5 +1750,58 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T15:50:17+00:00",
+    "comment": "Basierend auf den Ergebnissen und den durchgeführten Nachbetrachtungen, zeichnet sich ein Trend nach mehr Flexibilität und einem stärkeren Fokus auf makroökonomische und spezifische Unternehmensereignisse ab.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(5, 15, 75)",
+        "why": "Optimiertes Kompromiss zwischen über- und unterschreiten des RSI-Wertes.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 65, 90)",
+        "why": "Verbessertes Verhalten auf steigenden Trends.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "sma_cross(10, 100)",
+        "why": "Schnellere Kritzelei von SMA-Zeilen für rasche Reaktion.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 20, 85)",
+        "why": "Optimiertes Verhalten im extrem aufwärts gerichteten Markt.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "trend_rsi(2, 25, 60, 120)",
+        "why": "Verbesserte Reaktion auf seltene, aber starke Trends.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 10, 70)",
+        "why": "Verbesserte Reaktion im volatilen Markt.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "sma_cross(5, 50)",
+        "why": "Optimierung der Kritzelei für einen schnelleren Ein- und Ausgang.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]

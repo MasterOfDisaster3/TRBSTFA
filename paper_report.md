@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,335.00 |
-| Marktwert Portfolio | 4,493.33 | 4,194.53 |
-| Liquidität (Cash) | 5,496.47 | 5,130.95 |
-| **Depotwert gesamt** | **9,989.80** | **9,325.48** |
-| **Performance seit Start** | **-10.20 (-0.10 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.59 % | |
+| Startkapital | 10,000.00 | 9,337.00 |
+| Marktwert Portfolio | 4,494.37 | 4,196.39 |
+| Liquidität (Cash) | 5,496.47 | 5,132.05 |
+| **Depotwert gesamt** | **9,990.84** | **9,328.45** |
+| **Performance seit Start** | **-9.16 (-0.09 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.71 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf Nvidia und SPUS, was die laufende Strategie für Apple nicht direkt beeinflusst. Das positive Makrolagebild und die strategische Ausrichtung auf AI-Technologien bleiben unverändert.)
-- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen sind eher neutral und die Meldung über SPUS ist irrelevant für MSFT. Die negativen Indikatoren wie fallendes Erdgas-Kapazitäts und steigende Zinssätze könnten aber kurzfristig negative Auswirkungen haben.)
-- NVDA (volatil): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: kauf_pausieren (Unsicherheiten bezüglich AI-Projekte und geopolitische Spannungen könnten kurzfristig negative Auswirkungen haben, obwohl die makroökonomischen Indikatoren insgesamt positiv sind. Der VIX-Index weist auf potenzielle Kursinstabilität hin.)
-- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- GOOGL (abwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Nvidia und SPUS, die Aktien von Google nicht betreffen. Das Lagebild bleibt neutral und deutet auf positive Entwicklungen im Cloud-Business hin. Die Makroökonomie zeigt gemischte Indikatoren, aber nichts, das eine Änderung der Strategie rechtfertigen würde.)
-- META (seitwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (seitwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (volatil): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (volatil): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 340.92
+- MSFT (aufwaerts): hold – Kurs 464.31
+- NVDA (volatil): hold – Kurs 143.63; 2 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung und Geopolitik)
+- AMZN (aufwaerts): hold – Kurs 268.32
+- GOOGL (abwaerts): hold – Kurs 296.21
+- META (seitwaerts): hold – Kurs 730.80
+- JPM (seitwaerts): hold – Kurs 305.92
+- XOM (seitwaerts): hold – Kurs 155.38
+- KO (aufwaerts): hold – Kurs 92.43
+- SPY (volatil): hold – Kurs 732.55
+- SH (volatil): hold – Kurs 33.77
+- PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.63 | 681.26 | +0.80 |
-| JPM | 3 | 304.38 | 305.60 | 916.80 | +0.40 |
-| KO | 10 | 93.43 | 92.25 | 922.50 | -1.26 |
-| PSQ | 37 | 26.80 | 26.82 | 992.16 | +0.04 |
-| SH | 29 | 34.03 | 33.81 | 980.62 | -0.62 |
+| AAPL | 2 | 337.93 | 340.92 | 681.84 | +0.89 |
+| JPM | 3 | 304.38 | 305.92 | 917.76 | +0.51 |
+| KO | 10 | 93.43 | 92.43 | 924.25 | -1.07 |
+| PSQ | 37 | 26.80 | 26.79 | 991.23 | -0.05 |
+| SH | 29 | 34.03 | 33.77 | 979.29 | -0.76 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

@@ -1,37 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-21T15:44:54+00:00",
+    "time": "2026-12-21T15:49:50+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.35,
-      "Rohöl Brent (BZ=F)": 4.44,
-      "Weizen (ZW=F)": 5.91,
-      "Gold (GC=F)": -1.41,
-      "Erdgas (NG=F)": -11.6,
-      "Volatilitätsindex VIX (^VIX)": -29.42,
+      "Rohöl WTI (CL=F)": 5.24,
+      "Rohöl Brent (BZ=F)": 4.39,
+      "Weizen (ZW=F)": 5.86,
+      "Gold (GC=F)": -1.44,
+      "Erdgas (NG=F)": -11.81,
+      "Volatilitätsindex VIX (^VIX)": -29.78,
       "US-Zinsen 10 Jahre (^TNX)": 3.35,
-      "Euro in Dollar (EURUSD=X)": -0.67
+      "Euro in Dollar (EURUSD=X)": -0.69
     }
   },
   "NVDA": {
-    "time": "2026-12-21T12:48:31+00:00",
+    "time": "2026-12-21T15:50:04+00:00",
     "bias": "positiv",
-    "reason": "Die Aktie NVIDIA (NVDA) zeigt eine positive Entwicklung in den letzten fünf Tagen. Zudem gibt es positive Schlagzeilen, die auf die Nachfrage nach AI-Technologie hinweisen, und sie ist eng mit anderen technologischen Aktien verbunden, die auch gut absagen. Das Philadelphia Semiconductor Index ist weiterhin stabil und weist ansteigende Trends auf.",
+    "reason": "Die Aktie NVIDIA (NVDA) profitiert möglicherweise von einem starkeren Trend in der Technologie-Branche, insbesondere in Bezug auf KI-Technologien. Neben positiven Schlagzeilen gibt es auch wachsende Anliegen in der Branche, die KI-Technologien fördern, wie beispielsweise die Optimismus über KI in Asien. Die niedrige Zinsrendite und die stärkere Volatilität könnten ebenfalls positiv auswirken.",
     "risks": [
-      "Fallender Erdgas-Kurs könnte auf die Kosten für die Produktion von NVIDIA-Elektronik Einfluss nehmen, obwohl derzeit noch kein direkter Zusammenhang deutlich wird.",
-      "Geopolitische Spannungen könnten potenzielle Verzögerungen in der Lieferkette bewirken, insbesondere bei den Elektroforschungsaktivitäten.",
-      "Der Volatilitätsindex VIX ist sehr niedrig, was einen Überhang an Kursinstabilität voraussagen könnte."
+      "Mögliche Anpassungen der Regulierung der KI",
+      "Wettbewerbsaufstieg durch AMD",
+      "Märkte bleiben instabil und können plötzlich nach unten reagieren"
     ],
     "related": [
-      "TSLA",
+      "AMD",
       "MSFT",
+      "GOOGL",
       "AAPL",
-      "GDX"
+      "INTC"
     ],
     "topics": [
-      "ELEKTROFORSCHUNG",
-      "SMARTFONE",
-      "SEMICONDUCTOR_INDEX",
-      "ELEKTROFORSCHUNG_GEO"
+      "Semikondensator-Markt",
+      "Technologie-Branche",
+      "Wirtschaftswachstum",
+      "Geopolitische Spannungen"
     ]
   },
   "JPM": {
