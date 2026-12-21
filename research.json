@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T14:38:17+00:00",
+    "time": "2026-12-21T14:48:07+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.29,
-      "Rohöl Brent (BZ=F)": 4.51,
-      "Weizen (ZW=F)": 5.44,
-      "Gold (GC=F)": -1.32,
-      "Erdgas (NG=F)": -11.07,
-      "Volatilitätsindex VIX (^VIX)": -29.62,
-      "US-Zinsen 10 Jahre (^TNX)": 3.52,
-      "Euro in Dollar (EURUSD=X)": -0.69
+      "Rohöl WTI (CL=F)": 5.3,
+      "Rohöl Brent (BZ=F)": 4.46,
+      "Weizen (ZW=F)": 5.77,
+      "Gold (GC=F)": -1.2,
+      "Erdgas (NG=F)": -11.4,
+      "Volatilitätsindex VIX (^VIX)": -30.07,
+      "US-Zinsen 10 Jahre (^TNX)": 3.4,
+      "Euro in Dollar (EURUSD=X)": -0.65
     }
   },
   "NVDA": {
@@ -82,26 +82,25 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T13:03:39+00:00",
-    "bias": "neutral",
-    "reason": "Die Makro-Marktindikatoren weisen keine klare Tendenz auf, wobei einige negative Faktoren wie die Erdgas-Kursreduzierung vorhanden sind. Die Aktienentwicklung und die Schlagzeilen sind gemischt, wobei Amazon in positiven Nachrichten erwähnt ist, aber auch in einem Markt, der von fallenden Rohstoffpreisen beeinflusst wird.",
+    "time": "2026-12-21T14:48:21+00:00",
+    "bias": "positiv",
+    "reason": "Amazon profitiert möglicherweise von einem nuklearen Energieprojekt und hat positive Prognosen von Analysten. Die Technologie-Sektore sind auch positiv gestimmt, was Amazon zu Gunsten ziehen könnte.",
     "risks": [
-      "Fallende Erdgas-Kurse könnten einen negativen Einfluss auf die Gewinne von Amazon's E-Commerce-Teilchen haben, da Energiekosten ein Faktor sind.",
-      "Die Konkurrenz im Online-Handel kann zu Preiskämpfen und Einkommensreduzierung führen.",
-      "Die globalen Wirtschaftsentwicklungen und die Volatilität könnten durch die aktuelle Inflation und Zinssenkungen beeinträchtigt werden."
+      "Fallende Erdgaspreise könnten negativ auf Amazon’s Cloud-Dienste einwirken, da sie ein wichtiger Kunde des Erdgases sind.",
+      "Konzernzusammenschlüsse könnten zu Wettbewerbsbeschränkungen führen, die Amazon’s Geschäftsmodelle bedrohen."
     ],
     "related": [
-      "AMZN",
+      "AMZN.DE",
       "NFLX",
       "GOOGL",
-      "CL=F",
-      "OIH"
+      "FB",
+      "CL=F"
     ],
     "topics": [
-      "Cloud Services",
-      "E-Commerce Trends",
-      "Online Retail Competition",
-      "Energy Prices"
+      "Konzernzusammenschlüsse",
+      "Streaming-Markt",
+      "Kaufhäuser",
+      "Digitale Werbung"
     ]
   },
   "GOOGL": {

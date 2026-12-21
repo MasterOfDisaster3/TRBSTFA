@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9334999593821186,
-  "last_equity": 9992.415388498306,
+  "fx_rate_to_eur": 0.933300030095298,
+  "last_equity": 9993.678430948257,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -559,6 +559,10 @@
     {
       "time": "2026-12-21T14:43:00+00:00",
       "equity": 9992.42
+    },
+    {
+      "time": "2026-12-21T14:47:56+00:00",
+      "equity": 9993.68
     }
   ],
   "start_capital": 10000.0,
@@ -672,7 +676,6 @@
       "587ee272-f817-3029-a2ba-ad8073aedcb3",
       "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
-      "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "8c4d6cfe-1180-361c-b681-ea1144d0381e",
       "5724d055-9743-3a78-8543-a3cbd07a0f7c",
       "235376db-7315-3ec7-967f-ff0cfd4b038f",
@@ -680,7 +683,9 @@
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "de7a3a3b-c92c-323d-bd92-e11fa5cad6cc",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
+      "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "e1400044-088b-302e-b0e7-d2be8cfee1c3",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
@@ -795,6 +800,7 @@
     ],
     "AMZN": [
       "484d6d26-72ff-3067-b4a8-be9a22d103c9",
+      "19d6614b-709c-363a-908f-a492d30f1510",
       "a26c8237-f701-3d0e-bffb-685080180634",
       "57f03668-c517-3ef1-bebe-ed9c9f5d6c72",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
@@ -803,16 +809,17 @@
       "195dde37-7519-37e0-b17a-324b96711dc4",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "5f5bc05f-27b9-37c9-a067-ddf40f099ee0",
-      "dd7b5373-9ace-3582-8f18-cdf4da028b3a",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "406f5d9e-4f62-3857-8db2-a6ff8e28b955",
-      "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "861b2759-6efc-3167-9c6d-191ea16472e8",
+      "dd7b5373-9ace-3582-8f18-cdf4da028b3a",
+      "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "d0c17c3d-68b5-35bc-bc9b-8b850265f971",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
@@ -853,6 +860,7 @@
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
       "467b670c-e221-3ff1-9e53-89d2233334c1",
+      "861b2759-6efc-3167-9c6d-191ea16472e8",
       "dbc6aebb-ed10-39e4-a93e-31c0344ba9de",
       "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
       "bcdeedb0-0b5a-3ad7-a5d7-fb8729af2240",
@@ -1158,61 +1166,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T14:42:35+00:00",
-    "MSFT": "2026-12-21T14:42:35+00:00",
-    "NVDA": "2026-12-21T14:42:39+00:00",
-    "AMZN": "2026-12-21T14:42:44+00:00",
-    "GOOGL": "2026-12-21T14:42:45+00:00",
-    "META": "2026-12-21T14:42:48+00:00",
-    "JPM": "2026-12-21T14:42:51+00:00",
-    "XOM": "2026-12-21T14:42:48+00:00",
-    "KO": "2026-12-21T14:42:53+00:00",
-    "SPY": "2026-12-21T14:42:55+00:00",
-    "SH": "2026-12-21T14:42:42+00:00",
-    "PSQ": "2026-12-21T14:42:24+00:00",
-    "ANT": "2026-12-21T14:42:58+00:00"
+    "AAPL": "2026-12-21T14:47:35+00:00",
+    "MSFT": "2026-12-21T14:47:36+00:00",
+    "NVDA": "2026-12-21T14:47:38+00:00",
+    "AMZN": "2026-12-21T14:47:41+00:00",
+    "GOOGL": "2026-12-21T14:47:45+00:00",
+    "META": "2026-12-21T14:47:47+00:00",
+    "JPM": "2026-12-21T14:47:41+00:00",
+    "XOM": "2026-12-21T14:47:47+00:00",
+    "KO": "2026-12-21T14:47:50+00:00",
+    "SPY": "2026-12-21T14:47:51+00:00",
+    "SH": "2026-12-21T14:47:40+00:00",
+    "PSQ": "2026-12-21T14:47:40+00:00",
+    "ANT": "2026-12-21T14:47:54+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Microsoft and National Grid at odds over UK data centre rules",
-          "link": "https://www.telegraph.co.uk/business/2026/12/20/microsoft-national-grid-at-odds-over-uk-data-centre-rules/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf Allgemeinheiten und nicht spezifisch auf NVDA. Das aktuelle Lagebild bleibt neutral und keine klaren Trends oder riskanten Faktoren beeinflussen NVDA im Moment.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Jim Cramer names 3 crushed stocks to buy amid market sell-off",
-          "link": "https://www.thestreet.com/investing/stocks/jim-cramer-3-crushed-stocks-buy-market-sell-off?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-rise-ai-optimism-034204998.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4133,6 +4102,49 @@
           "link": "https://finance.yahoo.com/video/why-ai-guardrails-could-spark-a-congressional-fight-143703108.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T14:47:38+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen verweisen auf positive Zuwächse, die derzeitige positive Entwicklung bestätigen, aber keinen direkten Einfluss auf den Kurs haben. Die Makrolage zeigt einige Volatilität, insbesondere bei Erdgas, aber der VIX-Index deutet auf eine allgemeine Stabilität hin. Da keine eindeutigen Anze",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Six catalysts contributing to Nvidia's latest stock rally",
+          "link": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:47:41+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderung durch Nuklearbündnis und Studien, die Potenzial für langfristige Auswirkungen haben. Die Markttendenz ist gemischt, was einen Überblick erfordert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Vistra Soars 6% on 20-Year Amazon Nuclear Deal and 12-Reactor Beaver Valley Study",
+          "link": "https://www.tikr.com/blog/vistra-soars-6-on-20-year-amazon-nuclear-deal-and-12-reactor-beaver-valley-study?ref=yahoofinance&tlnk=yf-261221-934gq7w8&.tsrc=rss"
+        },
+        {
+          "title": "Cars.com Climbs, Alphabet Gains on New Model | Stock Movers",
+          "link": "https://finance.yahoo.com/video/cars-com-climbs-alphabet-gains-143127960.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:47:45+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen weisen auf positive Entwicklung für Google hin, doch es besteht keinerlei Druck zur Handlung, da keine aktive Strategie vorliegt und die Makrolage neutral bis positiv zu neigen scheint.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Cars.com Climbs, Alphabet Gains on New Model | Stock Movers",
+          "link": "https://finance.yahoo.com/video/cars-com-climbs-alphabet-gains-143127960.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4140,15 +4152,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.9,
+      "last": 141.08,
       "anchor": 109.45,
       "zone": [
-        129.24,
-        139.22
+        129.06,
+        138.85
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T14:42:58+00:00"
+      "time": "2026-12-21T14:47:54+00:00"
     }
   },
   "news_block": {

@@ -1645,5 +1645,10 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T14:48:40+00:00",
+    "comment": "Basisstrategien wie RSI-Reversion und SMACross haben gezeigt, dass sie sich in verschiedenen Marktphasen auf unterschiedliche Weise verhalten können. Um die Strategie zu verbessern, sollten wir diese Bausteine flexibil gestalten und zusätzliche Informationen integrieren, um bessere Handlungen zu ermöglichen.",
+    "ideas": []
   }
 ]
