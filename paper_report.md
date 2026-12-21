@@ -4,24 +4,24 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,335.00 |
-| Marktwert Portfolio | 4,499.53 | 4,200.31 |
-| Liquidität (Cash) | 5,496.47 | 5,130.95 |
-| **Depotwert gesamt** | **9,996.00** | **9,331.27** |
+| Startkapital | 10,000.00 | 9,330.00 |
+| Marktwert Portfolio | 4,499.53 | 4,198.06 |
+| Liquidität (Cash) | 5,496.47 | 5,128.21 |
+| **Depotwert gesamt** | **9,996.00** | **9,326.27** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9330 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Nachricht bezieht sich auf Google und hat keine direkte Auswirkung auf Apple. Das Lagebild bleibt neutral, und es gibt keine Kursrelevanten Ereignisse, die die Strategie verändern würden.)
-- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Oracle und weisen keine direkten Kursbewegungen oder Risiken für Microsoft aus. Die aktuellen geopolitischen Spannungen und Makroentwicklungen haben bisher keine klaren Auswirkungen. Die strategische Inaktivität bleibt für den Moment gerechtfertigt.)
-- NVDA (volatil): hold – Kurs 141.22
+- AAPL (aufwaerts): hold – Kurs 337.76
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen deuten auf eine positive Technologie-Rallye hin, die NVIDIA positiv beeinflusst, und der allgemeine Makro-Lage ist stabil.)
 - AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung in der Cloud-Branche könnte die Bewertung von Alphabet verändern, was die Strategie neu in Betracht ziehen lässt.)
+- GOOGL (abwaerts): hold – Kurs 282.49; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine positive Entwicklung für den Technologie-Bereich hin, insbesondere für Google (Alphabet), was den Kurspotenzial positiv beeinflussen könnte. Allerdings sind die Makroökonomieindikatoren und spezifisch für Google auch die Konkurrenz bedenklich, was die Situation stabi)
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
-- XOM (seitwaerts): hold – Kurs 154.31; 1 neue Meldung(en), Sprachmodell: unveraendert (die Schlagzeile bezieht sich auf eine interne Angelegenheit des Unternehmens und hat keinen direkten Einfluss auf die Aktienbewegungen oder den makroökonomischen Kontext.)
-- KO (aufwaerts): hold – Kurs 93.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betrifft die internen Vorgänge der Firma und gibt keine Kursrelevanten Informationen.)
+- XOM (seitwaerts): hold – Kurs 154.31
+- KO (aufwaerts): hold – Kurs 93.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf allgemeine Anlageempfehlungen und bet trifft keine spezifischen Ereignisse, die die laufende Strategie betreffen.)
 - SPY (volatil): hold – Kurs 727.39
 - SH (volatil): hold – Kurs 34.01
 - PSQ (volatil): hold – Kurs 26.79

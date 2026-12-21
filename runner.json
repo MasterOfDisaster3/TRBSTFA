@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9334999593821186,
+  "fx_rate_to_eur": 0.933000037259461,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -527,6 +527,10 @@
     {
       "time": "2026-12-21T13:58:18+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T14:03:18+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -615,16 +619,17 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "25039981-2442-4757-9b78-bd00b7403cf1",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
       "95faf345-9ddb-3f92-9a67-2792a8852cb1",
       "3573807a-3893-3505-860d-4543a0154f72",
+      "23e405f4-1edc-3608-9a14-72310352de1f",
       "c07c2688-8836-380e-8d5e-6cd57b80f22e",
       "17661088-ceea-3f49-87fc-661a3159ffdd",
       "c6bf6201-ae20-3937-8352-d69bab15883a",
       "dc9dc2e5-646c-3c7e-9c75-df4ce2c87359",
       "583c0e84-1814-36db-91b2-436cb368affb",
-      "11f618d5-cb4b-35c3-acb2-f19350f23b81",
       "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "8c4d6cfe-1180-361c-b681-ea1144d0381e",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
@@ -632,6 +637,7 @@
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "3b149bf7-46e2-39a4-b4f6-2ca85be943f8",
       "ff8239ea-2123-3f73-986f-b53005f9a866",
+      "11f618d5-cb4b-35c3-acb2-f19350f23b81",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "6decf190-a6fc-3e46-8eec-1202b42fc468",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
@@ -778,8 +784,10 @@
     ],
     "GOOGL": [
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "25039981-2442-4757-9b78-bd00b7403cf1",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "23e405f4-1edc-3608-9a14-72310352de1f",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "17661088-ceea-3f49-87fc-661a3159ffdd",
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
@@ -928,8 +936,9 @@
       "cadaef6f-416e-30c3-b708-8783aec57f2a",
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "eebd7dfd-68f3-381a-b3f1-edbbd87b1dc6",
-      "8851170a-7827-3d4d-8d38-bc8dee488468",
+      "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "8851170a-7827-3d4d-8d38-bc8dee488468",
       "35f3de90-5296-346f-896c-a40d21734cf8",
       "866e5108-3abc-3382-9a35-01e84aa71d04",
       "8c137480-99f0-3887-84c5-a6882698b3f5",
@@ -993,21 +1002,24 @@
       "bd419c05-52d9-303c-acd6-3b419757d10f",
       "bd5e9cb2-57cf-3604-a652-afd72b96be32",
       "3573807a-3893-3505-860d-4543a0154f72",
+      "23e405f4-1edc-3608-9a14-72310352de1f",
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
       "18c197bf-1084-36d0-9287-8e60197df2e0",
       "bba207f7-868a-323a-9fea-a24e77116f8e",
-      "94b06b46-7ffb-3981-9ddd-1711495e547a",
-      "826d5166-c443-3a87-85d4-36f805b5e391",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "ee68afd5-8333-3907-b137-20d0db4ebb37",
-      "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "25039981-2442-4757-9b78-bd00b7403cf1",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "d2cfed23-3770-3739-a82a-1afca8ee7599",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
+      "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
+      "94b06b46-7ffb-3981-9ddd-1711495e547a",
+      "826d5166-c443-3a87-85d4-36f805b5e391",
+      "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "ed419e06-500e-307d-968f-9292f3625f17",
       "16879dac-a53e-3666-9689-f2c641de60b9",
       "f2d505dc-0665-3a43-9d30-b0ddf85001ff",
@@ -3881,6 +3893,74 @@
         {
           "title": "The Part-Time Job Was Supposed to Last Until 70. Once It Ends, Dividends Have to Replace the $1,500 a Month It Paid",
           "link": "https://247wallst.com/personal-finance/2026/12/21/the-part-time-job-was-supposed-to-last-until-70-once-it-ends-dividends-have-to-replace-the-1500-a-month-it-paid/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen deuten auf eine positive Technologie-Rallye hin, die NVIDIA positiv beeinflusst, und der allgemeine Makro-Lage ist stabil.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Futures rise as Nvidia and Alphabet fuel Tech rally",
+          "link": "https://finance.yahoo.com/video/futures-rise-as-nvidia-and-alphabet-fuel-tech-rally-135543929.html?.tsrc=rss"
+        },
+        {
+          "title": "5 Things Investors Need to Know about Monday’s Markets",
+          "link": "https://www.investopedia.com/5-things-to-know-stock-market-december-21-2026-12392285?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf eine positive Entwicklung für den Technologie-Bereich hin, insbesondere für Google (Alphabet), was den Kurspotenzial positiv beeinflussen könnte. Allerdings sind die Makroökonomieindikatoren und spezifisch für Google auch die Konkurrenz bedenklich, was die Situation stabi",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Futures rise as Nvidia and Alphabet fuel Tech rally",
+          "link": "https://finance.yahoo.com/video/futures-rise-as-nvidia-and-alphabet-fuel-tech-rally-135543929.html?.tsrc=rss"
+        },
+        {
+          "title": "5 Things Investors Need to Know about Monday’s Markets",
+          "link": "https://www.investopedia.com/5-things-to-know-stock-market-december-21-2026-12392285?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf allgemeine Anlageempfehlungen und bet trifft keine spezifischen Ereignisse, die die laufende Strategie betreffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Skip the crowded AI trade for these 5 safer year-end stock picks",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/skip-crowded-ai-trade-5-135028920.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen enthalten keine direkt relevanten Informationen zur Aktie ANT, außer dass die Rohölpreissteigerung negativ wirken könnte. Es gibt keine klaren Anhaltspunkte für einen Kauf, Verkauf oder Pausenwechsel.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "5 Things Investors Need to Know about Monday’s Markets",
+          "link": "https://www.investopedia.com/5-things-to-know-stock-market-december-21-2026-12392285?.tsrc=rss"
+        },
+        {
+          "title": "Futures rise as Nvidia and Alphabet fuel Tech rally",
+          "link": "https://finance.yahoo.com/video/futures-rise-as-nvidia-and-alphabet-fuel-tech-rally-135543929.html?.tsrc=rss"
+        },
+        {
+          "title": "SAIL Announces Expansion of Leadership and Membership with Three Leading Global Technology Companies",
+          "link": "https://finance.yahoo.com/technology/ai/articles/sail-announces-expansion-leadership-membership-140000035.html?.tsrc=rss"
         }
       ]
     }
