@@ -264,5 +264,26 @@
       "Aktie: Ursache - Es wurden keine Kursbewegungen beobachtet, um Handlungen zu ergreifen."
     ],
     "time": "2026-12-21T03:53:20+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Ohne abgeschlossene Trades gibt es keine Bewertungsmöglichkeiten, sodass hier keine konkreten Lehren gezogen werden können."
+    ],
+    "missing_info": [
+      "Termine wie Quartalszahlen, Makrodaten, Sektortrend"
+    ],
+    "missed": [
+      "Aktie: Unbekannt, da keine abgeschlossenen Trades vorhanden sind"
+    ],
+    "time": "2026-12-21T04:23:19+00:00"
   }
 ]

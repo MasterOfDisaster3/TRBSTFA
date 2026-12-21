@@ -273,5 +273,67 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T04:23:51+00:00",
+    "comment": "Basierend auf den Testergebnissen, zeigt der Bot insgesamt eine Mangelhaftigkeit bei der Handelsaktivität. Ohne geschlossene Trades und Kursbewegungen sind detaillierte Strategie-Lehren schwer zu ziehen. Dennoch, einige Schwachstellen sind erkennbar, insbesondere bei der Mangelhaftigkeit der Handelsaktivität und der fehlenden Nutzung von Makrodaten und Quartalszahlen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 8, 75)",
+        "why": "Ein kürzerer Einstieg in die RSI-Regression kann den Bot möglicherweise schneller in Position bringen, wenn sich der Trend ändert.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 20, 80, 150)",
+        "why": "Ein erweitertes Anpassungszeitfenster und ein höherer Verkaufs-Signal-Schwellenwert könnten den Bot in sicheren Trends behalten, ohne unnötige Verkaufs-Signale zu generieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -30.0
+        }
+      },
+      {
+        "strategy": "sma_cross(2, 50)",
+        "why": "Ein kürzerer Kürzeparameter könnte den Bot ermöglichen, schneller auf Änderungen in den Trends zu reagieren, ohne unnötige Handlungen zu generieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 30, 70, 100)",
+        "why": "Ein kleineres Anpassungszeitfenster und ein niedrigerer Verkaufs-Signal-Schwellenwert könnten den Bot in sicheren Trends behalten, ohne unnötige Verkaufs-Signale zu generieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -30.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 10, 70)",
+        "why": "Ein kürzerer Einstieg in die RSI-Regression könnte den Bot möglicherweise schneller in Position bringen, wenn sich der Trend ändert.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 100)",
+        "why": "Ein kürzerer Kürzeparameter könnte den Bot ermöglichen, schneller auf Änderungen in den Trends zu reagieren, ohne unnötige Handlungen zu generieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 25, 70, 100)",
+        "why": "Ein kleineres Anpassungszeitfenster und ein niedrigerer Verkaufs-Signal-Schwellenwert könnten den Bot in sicheren Trends behalten, ohne unnötige Verkaufs-Signale zu generieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -30.0
+        }
+      }
+    ]
   }
 ]

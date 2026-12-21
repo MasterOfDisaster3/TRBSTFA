@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,361.00 |
-| Marktwert Portfolio | 4,499.53 | 4,212.01 |
-| Liquidität (Cash) | 5,496.47 | 5,145.25 |
-| **Depotwert gesamt** | **9,996.00** | **9,357.26** |
+| Startkapital | 10,000.00 | 9,360.00 |
+| Marktwert Portfolio | 4,499.53 | 4,211.56 |
+| Liquidität (Cash) | 5,496.47 | 5,144.70 |
+| **Depotwert gesamt** | **9,996.00** | **9,356.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9361 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs)
+- AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Neuigkeit über einen möglichen äußerst profitablen Geschäftsmodell für Nvidia, zusammen mit riskanten geopolitischen und makroökonomischen Faktoren.)
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Nachricht bezieht sich auf eine positive Finanzreservenstatus von JPM und betraf bereits die laufende Strategie oder war eingepreist. Das makroökonomische Lagebild bleibt neutral, ohne kürzliche Kursbewegungen, die eine Änderung der Strategie erfordern.)
+- NVDA (volatil): hold – Kurs 141.22
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Nachrichten beziehen sich auf allgemeine Marktmovierungen und sind kein direkter Einfluss auf GOOGL.)
+- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine allgemeine Stärkung der Wall-Street-Indizes hin, ohne spezifische negative Auswirkungen auf META zu zeigen. Zusätzlich steigt der VIX, was an Indikatoren für erhöhte Unsicherheit auf dem Markt erinnert, aber nicht spezifisch auf META hindeutet. Der Fokus liegt auf AN)
+- JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39

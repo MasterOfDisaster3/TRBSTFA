@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T03:53:21+00:00",
+    "time": "2026-12-21T04:23:21+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.62,
-      "Rohöl Brent (BZ=F)": 3.93,
-      "Weizen (ZW=F)": 5.77,
-      "Gold (GC=F)": -0.55,
-      "Erdgas (NG=F)": -10.94,
+      "Rohöl WTI (CL=F)": 4.93,
+      "Rohöl Brent (BZ=F)": 4.15,
+      "Weizen (ZW=F)": 5.91,
+      "Gold (GC=F)": -0.46,
+      "Erdgas (NG=F)": -10.71,
       "Volatilitätsindex VIX (^VIX)": -25.2,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.95
+      "Euro in Dollar (EURUSD=X)": -0.94
     }
   },
   "NVDA": {
@@ -80,6 +80,30 @@
       "Online-Handel",
       "Suchmaschinen",
       "Energiepreise"
+    ]
+  },
+  "AMZN": {
+    "time": "2026-12-21T04:23:33+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuellen Schlagzeilen und Makroindikatoren sind gemischt. Während es positive Nachrichten gibt, wie z.B. die starke Leistung von Amazon in den AI-Sektor, gibt es auch Risiken wie die Zunahme der Regulierungsrisiken. Der Makromarkt hat insgesamt eine leichte positive Tendenz, aber es gibt auch einige negative Aspekte wie das Sinken der Erdgaspreise, das könnte negativ auf Amazon’s Cloud-Dienste reagieren.",
+    "risks": [
+      "Regulierungsrisiken in verschiedenen Branchen",
+      "Fallende Erdgaspreise, die Potenzial zu einer Kostendrosselung in Cloud-Diensten darstellen",
+      "Mögliche Verluste im E-Commerce-Bereich",
+      "Unbestimmtheiten auf dem Quantencomputing-Markt"
+    ],
+    "related": [
+      "AMZN",
+      "AMZN.DE",
+      "ADBE",
+      "NFLX",
+      "CL=F"
+    ],
+    "topics": [
+      "Cloud-Dienste",
+      "E-Commerce",
+      "Quantencomputing",
+      "Regulierungsrisiken"
     ]
   }
 }

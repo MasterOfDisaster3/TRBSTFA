@@ -56,38 +56,6 @@
   },
   "_history": [
     {
-      "time": "2026-12-20T14:12:06+00:00",
-      "symbol": "KO",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "trend_rsi(4, 30, 50, 100)"
-    },
-    {
-      "time": "2026-12-20T14:12:06+00:00",
-      "symbol": "KO",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T14:12:06+00:00",
-      "symbol": "KO",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "sma_cross(5, 50)"
-    },
-    {
-      "time": "2026-12-20T14:12:06+00:00",
-      "symbol": "KO",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "rsi_reversion(2, 38, 62)"
-    },
-    {
       "time": "2026-12-20T14:12:07+00:00",
       "symbol": "SPY",
       "regime": "aufwaerts",
@@ -4054,6 +4022,38 @@
       "action": "behalten",
       "note": "Weiterhin bester Kandidat",
       "strategy": "rsi_reversion(5, 30, 50)"
+    },
+    {
+      "time": "2026-12-21T04:23:52+00:00",
+      "symbol": "AMZN",
+      "regime": "aufwaerts",
+      "action": "neu",
+      "note": "Neu ins Repertoire aufgenommen",
+      "strategy": "rsi_reversion(2, 10, 75)"
+    },
+    {
+      "time": "2026-12-21T04:23:52+00:00",
+      "symbol": "AMZN",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T04:23:52+00:00",
+      "symbol": "AMZN",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T04:23:52+00:00",
+      "symbol": "AMZN",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
     }
   ],
   "MSFT": {
@@ -4326,7 +4326,61 @@
       }
     }
   },
-  "AMZN": {},
+  "AMZN": {
+    "aufwaerts": {
+      "family": "rsi_reversion",
+      "params": [
+        2,
+        10,
+        75
+      ],
+      "since": "2026-12-21T04:23:52+00:00",
+      "generation": 1,
+      "train": {
+        "net_return_pct": -3.648,
+        "buy_hold_pct": 146.596,
+        "max_drawdown_pct": 18.298,
+        "trades": 33,
+        "fees_paid": 311.433,
+        "sharpe": -0.049,
+        "exposure_pct": 13.812,
+        "win_rate_pct": 56.25,
+        "max_losses_in_row": 3
+      },
+      "test": {
+        "net_return_pct": 8.912,
+        "buy_hold_pct": 21.192,
+        "max_drawdown_pct": 8.722,
+        "trades": 26,
+        "fees_paid": 274.912,
+        "sharpe": 0.585,
+        "exposure_pct": 17.042,
+        "win_rate_pct": 53.846,
+        "max_losses_in_row": 2
+      },
+      "test_buy_hold": {
+        "net_return_pct": -19.408,
+        "buy_hold_pct": 21.192,
+        "max_drawdown_pct": 27.016,
+        "trades": 19,
+        "fees_paid": 165.884,
+        "sharpe": -0.552,
+        "exposure_pct": 70.74,
+        "win_rate_pct": 22.222,
+        "max_losses_in_row": 6
+      },
+      "robust_windows": [
+        null,
+        -4.14,
+        -5.26,
+        3.89
+      ],
+      "widerlegt_wenn": {
+        "verluste_in_folge": 4,
+        "verlust_pct": -27.4
+      }
+    }
+  },
   "GOOGL": {
     "abwaerts": {
       "family": "rsi_reversion",
@@ -4645,9 +4699,10 @@
         null
       ],
       "widerlegt_wenn": {
-        "verluste_in_folge": 3,
-        "verlust_pct": -5.0
-      }
+        "verluste_in_folge": 10,
+        "verlust_pct": -30.0
+      },
+      "quelle": "Sprachmodell"
     }
   },
   "JPM": {
@@ -4808,9 +4863,10 @@
         4.92
       ],
       "widerlegt_wenn": {
-        "verluste_in_folge": 3,
-        "verlust_pct": -8.3
-      }
+        "verluste_in_folge": 5,
+        "verlust_pct": -20.0
+      },
+      "quelle": "Sprachmodell"
     },
     "aufwaerts": {
       "family": "sma_cross",
@@ -5021,9 +5077,10 @@
         4.97
       ],
       "widerlegt_wenn": {
-        "verluste_in_folge": 3,
-        "verlust_pct": -5.0
-      }
+        "verluste_in_folge": 10,
+        "verlust_pct": -30.0
+      },
+      "quelle": "Sprachmodell"
     }
   },
   "SPY": {

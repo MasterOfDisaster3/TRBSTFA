@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9360999621592168,
+  "fx_rate_to_eur": 0.9360000035705567,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -211,6 +211,10 @@
     {
       "time": "2026-12-21T03:53:17+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T04:23:17+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -311,6 +315,7 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "3e3d016d-5877-305f-b52b-ec4fc5280824",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
@@ -319,7 +324,6 @@
       "9f9b0f2f-5b2c-3429-96cb-7b4f97dbe0fa",
       "219c6c77-713a-3372-b450-93e6d4616c02",
       "9a4b3d3e-af75-3b26-b7dc-3567d94aa03e",
-      "d64832df-c44d-31c2-a708-9efb890e1713",
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
@@ -328,11 +332,13 @@
       "c514df22-3e72-492c-908d-ef1a54619390",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "ceb5c042-c99e-3b66-82e0-7696a72054c4",
+      "d64832df-c44d-31c2-a708-9efb890e1713",
       "67a374f8-0c55-3849-9e71-de5380e1f6a9",
       "17c17f75-aef1-3ced-88d6-bd9a6e5a6d5c",
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "0801210d-76a7-3a8a-94a9-92b965cb48d0",
       "01f94420-c1b9-31e3-97a1-29f88e208373",
@@ -356,6 +362,7 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
+      "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "90a06bfc-005a-3881-97d4-80da92dff861",
       "122ccc82-3420-3db0-bb79-4f3c4219bfa3",
@@ -366,7 +373,6 @@
       "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160",
       "a280e04c-8d5e-3e7f-91cf-2652330d9389",
-      "78896f75-5a8c-39fd-9650-7cfed0a1b070",
       "5287167c-2c1e-319d-925d-1b3cb8af0aee",
       "01f94420-c1b9-31e3-97a1-29f88e208373",
       "c514df22-3e72-492c-908d-ef1a54619390",
@@ -374,6 +380,7 @@
       "f1d799f6-373b-3cc8-9115-5b76513d2d73",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "78896f75-5a8c-39fd-9650-7cfed0a1b070",
       "32121e9d-0c88-379b-a38e-14d3823c42df",
       "10aa1fae-0329-3474-ab6c-fb58eb183739",
       "648c3266-dc2f-34f6-b51b-562b10826121"
@@ -1078,6 +1085,45 @@
         {
           "title": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
           "link": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-rise-ai-optimism-034204998.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dow-futures-slip-s-and-p-500-nasdaq-futures-climb-overnight-after-winning-week-on-wall-street-ant-meta-googl-amzn-stocks-in-focus/cNdfvjtRadu?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Nachrichten beziehen sich auf allgemeine Marktmovierungen und sind kein direkter Einfluss auf GOOGL.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dow-futures-slip-s-and-p-500-nasdaq-futures-climb-overnight-after-winning-week-on-wall-street-ant-meta-googl-amzn-stocks-in-focus/cNdfvjtRadu?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf eine allgemeine Stärkung der Wall-Street-Indizes hin, ohne spezifische negative Auswirkungen auf META zu zeigen. Zusätzlich steigt der VIX, was an Indikatoren für erhöhte Unsicherheit auf dem Markt erinnert, aber nicht spezifisch auf META hindeutet. Der Fokus liegt auf AN",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dow-futures-slip-s-and-p-500-nasdaq-futures-climb-overnight-after-winning-week-on-wall-street-ant-meta-googl-amzn-stocks-in-focus/cNdfvjtRadu?.tsrc=rss"
         }
       ]
     }
