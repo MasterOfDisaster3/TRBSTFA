@@ -4,26 +4,26 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 4,500.38 | 4,204.25 |
-| Liquidität (Cash) | 5,496.47 | 5,134.80 |
-| **Depotwert gesamt** | **9,996.85** | **9,339.06** |
-| **Performance seit Start** | **-3.15 (-0.03 %)** | |
+| Startkapital | 10,000.00 | 9,341.00 |
+| Marktwert Portfolio | 4,501.14 | 4,204.51 |
+| Liquidität (Cash) | 5,496.47 | 5,134.25 |
+| **Depotwert gesamt** | **9,997.61** | **9,338.76** |
+| **Performance seit Start** | **-2.39 (-0.02 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.39 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.02
-- MSFT (aufwaerts): hold – Kurs 460.15
-- NVDA (volatil): hold – Kurs 141.22
-- AMZN (aufwaerts): hold – Kurs 268.89; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile weist keine direkten Auswirkungen auf Amazon auf. Die technischen Indikatoren und das geopolitische Lagebild bleiben neutral, was eine Änderung der Strategie nicht rechtfertigt.)
-- GOOGL (abwaerts): hold – Kurs 289.68
-- META (seitwaerts): hold – Kurs 723.58
-- JPM (seitwaerts): hold – Kurs 305.47
-- XOM (seitwaerts): hold – Kurs 155.84
-- KO (aufwaerts): hold – Kurs 92.71
-- SPY (volatil): hold – Kurs 730.22
-- SH (volatil): hold – Kurs 33.88
+- AAPL (aufwaerts): hold – Kurs 341.05
+- MSFT (aufwaerts): hold – Kurs 459.97
+- NVDA (volatil): hold – Kurs 140.99
+- AMZN (aufwaerts): hold – Kurs 268.97
+- GOOGL (abwaerts): hold – Kurs 289.51
+- META (seitwaerts): hold – Kurs 723.37
+- JPM (seitwaerts): hold – Kurs 305.52
+- XOM (seitwaerts): hold – Kurs 155.92
+- KO (aufwaerts): hold – Kurs 92.78; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten weisen weder klare positive noch negative Trends auf, was die aktuelle Lage von Coca-Cola neutral erscheinen lässt. Die Schlagzeile bezieht sich auf Investitionsratgeber und hat keinen direkten Einfluss auf die Aktie KO.)
+- SPY (volatil): hold – Kurs 730.23
+- SH (volatil): hold – Kurs 33.87
 - PSQ (volatil): hold – Kurs 26.82
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
@@ -31,11 +31,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.02 | 682.04 | +0.91 |
-| JPM | 3 | 304.38 | 305.47 | 916.41 | +0.36 |
-| KO | 10 | 93.43 | 92.71 | 927.07 | -0.77 |
-| PSQ | 37 | 26.80 | 26.82 | 992.34 | +0.06 |
-| SH | 29 | 34.03 | 33.88 | 982.52 | -0.43 |
+| AAPL | 2 | 337.93 | 341.05 | 682.10 | +0.92 |
+| JPM | 3 | 304.38 | 305.52 | 916.56 | +0.37 |
+| KO | 10 | 93.43 | 92.78 | 927.75 | -0.70 |
+| PSQ | 37 | 26.80 | 26.82 | 992.50 | +0.08 |
+| SH | 29 | 34.03 | 33.87 | 982.23 | -0.46 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
