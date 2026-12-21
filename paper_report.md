@@ -4,44 +4,44 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,337.00 |
-| Marktwert Portfolio | 4,497.17 | 4,199.00 |
-| Liquidität (Cash) | 5,496.47 | 5,132.05 |
-| **Depotwert gesamt** | **9,993.64** | **9,331.06** |
-| **Performance seit Start** | **-6.36 (-0.06 %)** | |
+| Startkapital | 10,000.00 | 9,335.00 |
+| Marktwert Portfolio | 4,496.24 | 4,197.24 |
+| Liquidität (Cash) | 5,496.47 | 5,130.95 |
+| **Depotwert gesamt** | **9,992.71** | **9,328.20** |
+| **Performance seit Start** | **-7.29 (-0.07 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.73 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.19
-- MSFT (aufwaerts): hold – Kurs 464.55; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf allgemeine Risiken durch AI-cyberattacks und催化剂推动的AI交易策略。这些信息虽然涉及潜在风险，但并未直接针对微软（MSFT）的业务状况或市场地位产生直接影响。目前的宏观经济环境显示出一些不确定性和风险（如油价上涨、Zinssatzanstiege），但这些因素已在整体市场中被考虑。因此，没有足够的理由调整当前的无操作策略。)
-- NVDA (volatil): hold – Kurs 143.28
-- AMZN (aufwaerts): hold – Kurs 268.29; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf AI, eine zukunftsweisende Technologie, die bei Nvidia eine positive Dynamik verursacht, während sie bei Amazon weniger relevant ist. Da keine direkten Veränderungen in Amazon's Lage bild erwähnt wurden, bleibt die Strategie unverändert.)
-- GOOGL (abwaerts): hold – Kurs 295.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Nvidia und nicht direkt auf Google. Der aktuelle Lagebildausschnitt zeigt neutral-günstige Indikatoren für Google und gibt keinen direkten Anlass für eine strategische Änderung.)
-- META (seitwaerts): hold – Kurs 728.54; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten beziehen sich auf Nvidia und haben keine direkte Auswirkung auf META.)
-- JPM (seitwaerts): hold – Kurs 305.99
-- XOM (seitwaerts): hold – Kurs 155.60
-- KO (aufwaerts): hold – Kurs 92.62
-- SPY (volatil): hold – Kurs 732.58
-- SH (volatil): hold – Kurs 33.77
-- PSQ (volatil): hold – Kurs 26.79
+- AAPL (aufwaerts): hold – Kurs 341.67
+- MSFT (aufwaerts): hold – Kurs 465.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Arista Networks und richten sich an investorische Stimmung, nicht auf Microsoft (MSFT). Das Lagebild weist einige negative Indikatoren wie fallenden Erdgas-Kurs und steigende Zinsraten auf, was die strategische Richtung der Aktie MSFT nicht beeinflusst. Des Weitere)
+- NVDA (volatil): hold – Kurs 142.94; 3 neue Meldung(en), Sprachmodell: kauf_pausieren (Unsicherheit durch mögliche Strafverfolgung und Regulierungsanpassungen, jedoch positive makroökonomische Indikatoren.)
+- AMZN (aufwaerts): hold – Kurs 268.24
+- GOOGL (abwaerts): hold – Kurs 296.11
+- META (seitwaerts): hold – Kurs 728.28; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf Arista Networks und wecken keine Kursrelevanz für META auf. Die negativen Trends von META und der Makrokontext bleiben bestehen.)
+- JPM (seitwaerts): hold – Kurs 306.09
+- XOM (seitwaerts): hold – Kurs 155.34
+- KO (aufwaerts): hold – Kurs 92.50
+- SPY (volatil): hold – Kurs 732.71
+- SH (volatil): hold – Kurs 33.76
+- PSQ (volatil): hold – Kurs 26.77
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.19 | 682.38 | +0.97 |
-| JPM | 3 | 304.38 | 305.99 | 917.97 | +0.53 |
-| KO | 10 | 93.43 | 92.62 | 926.25 | -0.86 |
-| PSQ | 37 | 26.80 | 26.79 | 991.23 | -0.05 |
-| SH | 29 | 34.03 | 33.77 | 979.33 | -0.75 |
+| AAPL | 2 | 337.93 | 341.67 | 683.33 | +1.11 |
+| JPM | 3 | 304.38 | 306.09 | 918.27 | +0.56 |
+| KO | 10 | 93.43 | 92.50 | 925.05 | -0.99 |
+| PSQ | 37 | 26.80 | 26.77 | 990.55 | -0.12 |
+| SH | 29 | 34.03 | 33.76 | 979.04 | -0.78 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 341.44 | 2 | bei 314.12 USD oder tiefer |
+| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 341.92 | 2 | bei 314.57 USD oder tiefer |
 | AAPL | Take-Profit-Order (Limit-Verkauf) | 2 | bei 439.09 USD oder höher |
 | JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 306.64 | 3 | bei 282.11 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
