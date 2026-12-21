@@ -1,38 +1,39 @@
 {
   "_makro": {
-    "time": "2026-12-21T10:46:47+00:00",
+    "time": "2026-12-21T10:48:20+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.17,
-      "Rohöl Brent (BZ=F)": 3.6,
+      "Rohöl WTI (CL=F)": 4.09,
+      "Rohöl Brent (BZ=F)": 3.51,
       "Weizen (ZW=F)": 5.77,
-      "Gold (GC=F)": -0.81,
-      "Erdgas (NG=F)": -10.66,
-      "Volatilitätsindex VIX (^VIX)": -28.04,
+      "Gold (GC=F)": -0.78,
+      "Erdgas (NG=F)": -10.74,
+      "Volatilitätsindex VIX (^VIX)": -28.0,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.74
+      "Euro in Dollar (EURUSD=X)": -0.75
     }
   },
   "NVDA": {
-    "time": "2026-12-21T09:36:22+00:00",
+    "time": "2026-12-21T10:48:32+00:00",
     "bias": "neutral",
-    "reason": "Die Makroindikatoren deuten auf eine instabile Umgebung hin, wobei die Volatilität abnimmt. Die positiven Schlagzeilen bezüglich Nvidia und AMD deuten auf Chancen hin, jedoch bestehen auch Risiken, insbesondere in Bezug auf geopolitische Spannungen und technologische Herausforderungen.",
+    "reason": "Die aktuelle Makrolage zeigt eine Mischung von positiven und negativen Indikatoren. Die Aktie NVDA hat einen starken Anstieg in den letzten fünf Tagen, was positiv ist, aber es gibt auch kritische Schlagzeilen, die eine potenzielle Korrektur anzeigen. Die technische Dynamik des Marktes deutet ebenfalls auf eine Beruhigung in den Tech-Unternehmen hin, was neutral wirkt.",
     "risks": [
-      "Geopolitische Spannungen und cybernetische Risiken könnten negative Auswirkungen haben.",
-      "Fallende Kurse der Rohstoffe könnten das Geschäftsklima negativ beeinflussen.",
-      "Technologische Herausforderungen und Abhängigkeiten könnten zu Unsicherheiten führen."
+      "Korrektur des Börsenkurses",
+      "Geopolitische Unsicherheiten",
+      "Wettbewerbsrisiken",
+      "Regulierungsrisiken"
     ],
     "related": [
       "AMD",
       "MSFT",
-      "FSLY",
+      "INTC",
       "CL=F",
-      "ES=F"
+      "OIH"
     ],
     "topics": [
-      "Semikundenschatten",
-      "Technologie-Markt",
-      "FPGA-Entwicklung",
-      "Energiefutures"
+      "chipmkt",
+      "techsector",
+      "semiconductor",
+      "oilprices"
     ]
   },
   "JPM": {

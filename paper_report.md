@@ -4,27 +4,27 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,345.00 |
-| Marktwert Portfolio | 4,499.53 | 4,204.81 |
-| Liquidität (Cash) | 5,496.47 | 5,136.45 |
-| **Depotwert gesamt** | **9,996.00** | **9,341.26** |
+| Startkapital | 10,000.00 | 9,342.00 |
+| Marktwert Portfolio | 4,499.53 | 4,203.46 |
+| Liquidität (Cash) | 5,496.47 | 5,134.80 |
+| **Depotwert gesamt** | **9,996.00** | **9,338.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine andere Aktie und gibt keine direkte Einflussfaktoren für AAPL oder einen relevanten Makro-Ereignis an.)
-- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich nicht direkt auf Amazon und berichten über allgemeine Trends im AI-Bereich und eine spezifische Healthcare-Investition. Da die Strategie derzeit keine aktive Handlung ist, sind diese Nachrichten im Moment nicht kürzlich relevant.)
-- GOOGL (abwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen berichten über andere Unternehmen und Themen, die für Google nicht direkt relevant sind. Der Markt und die Rohstoffpreise weisen gemischte Tendenzen auf, die aktuelle Strategie nicht beeinflussen.)
-- META (seitwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strukturelle Änderung in der Industrie (AI, Hyperscaler) und potenzielle Marktgewinne (Netflix-Investor) könnten die laufende Strategie betreffen.)
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (seitwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (volatil): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (volatil): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 337.76
+- MSFT (aufwaerts): hold – Kurs 452.15; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf positive technologische Entwicklungen und sind eher neutral. Die Makroindikatoren weisen auf verstärkte Preisbewegungen hin, aber die VIX-Index sinkt, was den Markt stabil erscheinen lässt. Geopolitische Spannungen und Volatilität im Energemarkt stellen aktue)
+- NVDA (volatil): hold – Kurs 141.22; 4 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen. Neue positiv relevante Nachrichten über Nvidia (Stock addition) und technologische Herausforderungen (Anthropic’s New Claude) könnten die laufende Strategie beeinflussen. Geopolitische Risiken bleiben bestehen.)
+- AMZN (aufwaerts): hold – Kurs 264.38
+- GOOGL (abwaerts): hold – Kurs 282.49
+- META (seitwaerts): hold – Kurs 712.46
+- JPM (seitwaerts): hold – Kurs 304.23
+- XOM (seitwaerts): hold – Kurs 154.31
+- KO (aufwaerts): hold – Kurs 93.38
+- SPY (volatil): hold – Kurs 727.39
+- SH (volatil): hold – Kurs 34.01
+- PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)

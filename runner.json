@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344999551053664,
+  "fx_rate_to_eur": 0.9342000228076177,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -371,6 +371,10 @@
     {
       "time": "2026-12-21T10:46:39+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T10:48:14+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -411,10 +415,11 @@
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "bd5e16cf-8f22-3a38-af56-4e19bacb2c05",
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
+      "be73af04-789e-3c96-a9c2-135a1ca33bd3",
       "d8b74d2a-73e2-3255-b878-5cc710eca6db",
       "cd8e37dd-d1d7-35ca-ba27-a75b26ccafa3",
-      "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
+      "bada5dd9-18fe-3f89-a45d-c09e67e36b27",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "8d273f13-beff-3cfb-949b-086083b3f057",
@@ -424,6 +429,7 @@
       "d71937bd-0bab-3e23-960c-4a690817150d",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "c514df22-3e72-492c-908d-ef1a54619390",
+      "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
       "67168073-18ad-3986-a7b1-5d4ac4694df4",
       "31876e60-8bf4-36e1-a277-edd4aef4d774",
@@ -435,24 +441,28 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "62c3424a-9e7f-4b9a-a316-c996932f5eb4",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
       "340a37d0-0f45-3951-9745-66732c6b7625",
       "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff",
       "ceac3f00-e018-3ccc-a1ec-282c76aba8ce",
-      "91084d5f-1cb0-391d-8769-4fbcfbb5f15c",
-      "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
-      "c60bf58b-e8f3-3429-a7d3-094412cc5e2d",
-      "6e3392bb-557f-3803-bc77-0457646ab5a6",
+      "57d1d5ae-f3f0-3e00-88ec-3bc4e4dcefa6",
       "2b521288-bf97-46eb-9cb5-bf4529813d2c",
+      "df8c6157-3333-3ac7-8848-c3aa67b366d1",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "48340a73-f182-3a9c-ab27-1612018162fc",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
-      "021440cb-09e8-3564-a074-ceb767267f78",
+      "d8885d5e-06ac-3cde-a15e-70be44cdf8b1",
       "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
+      "91084d5f-1cb0-391d-8769-4fbcfbb5f15c",
+      "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
+      "c60bf58b-e8f3-3429-a7d3-094412cc5e2d",
+      "6e3392bb-557f-3803-bc77-0457646ab5a6",
+      "021440cb-09e8-3564-a074-ceb767267f78",
       "25fb6b80-0ed5-36a3-8c99-d9b1795279f2",
       "3f32acd6-d240-338e-9864-3b54d5a957f1",
       "62064beb-6591-3fbd-a189-d8f75a44ba7d",
@@ -701,8 +711,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1985,6 +1995,48 @@
         {
           "title": "Tiger Woods and Rory McIlroy's TMRW just made the anti-AI trade a $1.2 billion bet",
           "link": "https://finance.yahoo.com/markets/article/tiger-woods-and-rory-mcilroys-tmrw-just-made-the-anti-ai-trade-a-12-billion-bet-102637736.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf positive technologische Entwicklungen und sind eher neutral. Die Makroindikatoren weisen auf verstärkte Preisbewegungen hin, aber die VIX-Index sinkt, was den Markt stabil erscheinen lässt. Geopolitische Spannungen und Volatilität im Energemarkt stellen aktue",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "GitHub Pushes Could Hit “36, 40 or More” Billion in 2027 After 18 Billion This Year. That’s Great News for Microsoft",
+          "link": "https://www.tikr.com/blog/github-pushes-could-hit-36-40-or-more-billion-in-2027-after-18-billion-this-year-thats-great-news-for-microsoft?ref=yahoofinance&tlnk=yf-261221-29jw386h&.tsrc=rss"
+        },
+        {
+          "title": "Nvidia, Broadcom, Microsoft and Micron Will Deliver “Half of the Expected 16% Growth” in S&P Earnings, Talkington Says",
+          "link": "https://www.tikr.com/blog/nvidia-broadcom-microsoft-and-micron-will-deliver-half-of-the-expected-16-growth-in-sp-earnings-talkington-says?ref=yahoofinance&tlnk=yf-261221-58358943&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Strategie neu testen. Neue positiv relevante Nachrichten über Nvidia (Stock addition) und technologische Herausforderungen (Anthropic’s New Claude) könnten die laufende Strategie beeinflussen. Geopolitische Risiken bleiben bestehen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia stock just added $700 billion in six days, and the bulls have a new argument",
+          "link": "https://finance.yahoo.com/markets/article/nvidia-stock-just-added-700-billion-in-six-days-and-the-bulls-have-a-new-argument-104554916.html?.tsrc=rss"
+        },
+        {
+          "title": "The Zacks Analyst Blog Highlights NVIDIA and Micron Technology",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-nvidia-091200478.html?.tsrc=rss"
+        },
+        {
+          "title": "Anthropic’s New Claude Rules Spark Accusations of AI Hypocrisy",
+          "link": "https://beincrypto.com/anthropic-claude-research-limits-backlash/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
+        },
+        {
+          "title": "US Senate Passes Proposed Chip Export Control Legislation",
+          "link": "https://finance.yahoo.com/technology/ai/articles/us-senate-passes-proposed-chip-103030409.html?.tsrc=rss"
         }
       ]
     }

@@ -505,5 +505,27 @@
       "Aktie: Ursache: Einvernehmliche Fusion, der Bot hat die Signale für Verkauf oder Kauf nicht wahrgenommen oder die Dynamik der Marktkonditionen falsch eingeschätzt."
     ],
     "time": "2026-12-21T10:46:45+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine geschlossenen Trades, daher ist es schwer, konkrete Lektionen zu ziehen. Allerdings fehlen Daten, um die Leistung des Bots zu bewerten."
+    ],
+    "missing_info": [
+      "Keine geschlossenen Trades",
+      "Gesamtgewinn/Verlust fehlt"
+    ],
+    "missed": [
+      "Aktie: Keine Kursbewegungen, daher kann die Ursache nicht bestimmt werden"
+    ],
+    "time": "2026-12-21T10:48:17+00:00"
   }
 ]
