@@ -1486,5 +1486,64 @@
     "time": "2026-12-21T13:58:53+00:00",
     "comment": "Es gibt eine Mischung von strategischen Erfolgen und Fehlern. Die Strategien arbeiten in unterschiedlichen Kursbewegungen und Marklagen, aber es fehlen wichtige Informationen über große Kursbewegungen und eventuelle Markttrends. Ohne diese Informationen ist die Bewertung der Strategien begrenzt.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-21T14:13:44+00:00",
+    "comment": "Basierend auf den Ergebnissen und den bisherigen Problemen, sollten wir Strategien optimieren, die Stop-Loss- und Stop-Gewinn-Ordernpriorisieren, sowie Initialisierung von Positionen. Zudem sollten wir mehr auf Trends und RSI-Veränderungen konzentrieren, da diese in den Tests oft erfolgreich waren.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 20, 70)",
+        "why": "RSI-Verwerfung ist in verschiedenen Marktphasen erfolgreich.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 50, 100)",
+        "why": "Trend-Abmessung mit RSI kann präzise Trenderkennung ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -8.0
+        }
+      },
+      {
+        "strategy": "sma_cross(5, 50)",
+        "why": "Kreuzung von SMA kann sinnvolle Einstiegshäuser identifizieren.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 62)",
+        "why": "RSI-Verwerfung in volatilen Marktphasen wirkt sich positiv aus.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 20, 70, 200)",
+        "why": "Trend-Abmessung mit längeren Zeiträumen kann langfristige Trends erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -8.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 10, 40)",
+        "why": "RSI-Verwerfung in abwärtigen Marktphasen ist sinnvoll.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 30, 50)",
+        "why": "RSI-Verwerfung in aufwärtigen Marktphasen ist sinnvoll.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

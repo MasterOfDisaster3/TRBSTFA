@@ -1,40 +1,46 @@
-# Laborbericht 2026-12-21 13:58 UTC
+# Laborbericht 2026-12-21 14:13 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| GOOGL | aufwaerts | behalten | rsi_reversion(14, 30, 62) | 15.2 | 29.5 | 1.71 / 0.90 | 1/1 im Plus (–, –, +7.3, –) | Kein besserer Kandidat gefunden |
-| GOOGL | abwaerts | behalten | rsi_reversion(2, 10, 88) | 6.2 | -4.3 | 0.96 / -0.46 | 2/2 im Plus (+19.8, –, –, +14.5) | Bestehende Strategie bleibt besser |
-| GOOGL | seitwaerts | behalten | sma_cross(12, 200) | 5.3 | -7.8 | 0.77 / -0.45 | 4/4 im Plus (+21.1, +2.8, +1.2, +8.2) | Kein besserer Kandidat gefunden |
-| GOOGL | volatil | behalten | rsi_reversion(3, 20, 65) | 18.1 | -2.9 | 1.41 / -0.13 | 1/1 im Plus (–, –, –, +3.6) | Kein besserer Kandidat gefunden |
+| MSFT | aufwaerts | behalten | trend_rsi(2, 8, 50, 100) | 2.3 | -17.9 | 0.28 / -0.93 | 3/4 im Plus (+13.1, +2.2, +3.1, -0.5) | Bestehende Strategie bleibt besser |
+| MSFT | abwaerts | behalten | trend_rsi(2, 10, 60, 75) | 8.5 | 27.1 | 1.24 / 1.10 | 0/1 im Plus (-1.3, –, –, –) | Kein besserer Kandidat gefunden |
+| MSFT | seitwaerts | behalten | rsi_reversion(2, 20, 62) | 6.9 | -11.5 | 0.79 / -0.69 | 2/3 im Plus (-2.5, –, +11.3, +2.0) | Bestehende Strategie bleibt besser |
+| MSFT | volatil | behalten | sma_cross(6, 200) | 5.0 | -6.0 | 0.82 / -0.25 | 2/2 im Plus (–, –, +0.3, +3.8) | Weiterhin bester Kandidat |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Derzeit gibt es keine geöffneten oder abgeschlossenen Trades, was uns keine direkten Bewertungsmöglichkeiten bietet. Allerdings ist es wichtig, die Gebührenstruktur zu überprüfen, um sicherzustellen, dass sie im Verhältnis zum Gewinn akzeptabel sind.
-- Es gibt bisher keine signifikanten Kursbewegungen oder große Handelschancen, was den Bot keinen Handel ermöglicht hat. Dies könnte darauf hindeuten, dass die genutzten Algorithmen nicht in der Lage waren, die Markttrends zu erkennen oder zu prognostizieren.
-- Die Gebühren betragen 0, was in diesem Fall positiv ist, da sie sich im Verhältnis zum aktuellen Ergebnis nicht als ein Faktor herausstellen.
+- Der Bot sollte eine Initialisierung der Positionen einschließen, um Gewinne zu fixieren.
+- Es ist wichtig, Stop-Loss-Order zu integrieren, um Verluste zu begrenzen.
 
 **Fehlende Informationen:**
-- Termine wie Quartalszahlen, Makrodaten, Sektortrend
+- Keine Informationen über die Geschäftszeiten, die das System in Betrieb war.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- Aktie: Die fehlende Fähigkeit, Markttrends zu erkennen, vermutlich auf die fehlende oder unzureichende Information zurückzuführen, die der Bot zurzeit erhält. 
+- Aktie: Ursache: Der Bot hat keine Kursbewegungen verpasst, da keine trades abgeschlossen wurden.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +5.5 %, Rohöl Brent (BZ=F) +4.6 %, Weizen (ZW=F) +5.4 %, Gold (GC=F) -1.3 %, Erdgas (NG=F) -10.4 %, Volatilitätsindex VIX (^VIX) -29.5 %, US-Zinsen 10 Jahre (^TNX) +3.0 %, Euro in Dollar (EURUSD=X) -0.7 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +5.5 %, Rohöl Brent (BZ=F) +4.5 %, Weizen (ZW=F) +5.4 %, Gold (GC=F) -1.3 %, Erdgas (NG=F) -10.1 %, Volatilitätsindex VIX (^VIX) -29.2 %, US-Zinsen 10 Jahre (^TNX) +3.0 %, Euro in Dollar (EURUSD=X) -0.7 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| GOOGL | neutral | Die Makroökonomie zeigt gemischte Indikatoren, mit einer allgemeinen Stabilisierung des VIX und steigenden Rohölpreisen, die Google möglicherweise positiv beeinflussen könnten. Die Schlagzeilen sind vor allem positiv für Google und zeigen potenzielle wachsende Verwendungen des Cloud-Business. Allerdings ist es wichtig zu beachten, dass andere Tech-Unternehmen ähnliche Entwicklungen erleben, was die Konkurrenz auf dem Markt stärken könnte. | GOOGL, AMZN, FB, AAPL, NFLX, MSFT, Wirtschaftswachstum, Cloud-Dienstleistungen, Online-Handel, Digitalisierung |
+| MSFT | neutral | Derzeit gibt es weder klar negative noch positive Indikatoren. Der Markt reagiert auf die Vorkommnisse, insbesondere auf die AI-Entwicklung, die sowohl Chancen als auch Risiken mit sich bringt. | INTC, GOOGL, AMZN, NVDA, FB, Zulieferer Entwicklung, Großkunden Trends, Technologie Branchenentwicklung, Forschung und Entwicklung |
 
 ## Ideen des Sprachmodells
 
-Es gibt eine Mischung von strategischen Erfolgen und Fehlern. Die Strategien arbeiten in unterschiedlichen Kursbewegungen und Marklagen, aber es fehlen wichtige Informationen über große Kursbewegungen und eventuelle Markttrends. Ohne diese Informationen ist die Bewertung der Strategien begrenzt.
+Basierend auf den Ergebnissen und den bisherigen Problemen, sollten wir Strategien optimieren, die Stop-Loss- und Stop-Gewinn-Ordernpriorisieren, sowie Initialisierung von Positionen. Zudem sollten wir mehr auf Trends und RSI-Veränderungen konzentrieren, da diese in den Tests oft erfolgreich waren.
 
+- rsi_reversion(2, 20, 70): RSI-Verwerfung ist in verschiedenen Marktphasen erfolgreich.
+- trend_rsi(2, 10, 50, 100): Trend-Abmessung mit RSI kann präzise Trenderkennung ermöglichen.
+- sma_cross(5, 50): Kreuzung von SMA kann sinnvolle Einstiegshäuser identifizieren.
+- rsi_reversion(14, 30, 62): RSI-Verwerfung in volatilen Marktphasen wirkt sich positiv aus.
+- trend_rsi(3, 20, 70, 200): Trend-Abmessung mit längeren Zeiträumen kann langfristige Trends erkennen.
+- rsi_reversion(5, 10, 40): RSI-Verwerfung in abwärtigen Marktphasen ist sinnvoll.
+- rsi_reversion(5, 30, 50): RSI-Verwerfung in aufwärtigen Marktphasen ist sinnvoll.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.933000037259461,
+  "fx_rate_to_eur": 0.9334999593821186,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -531,6 +531,10 @@
     {
       "time": "2026-12-21T14:03:18+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T14:13:06+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -538,6 +542,8 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "0f133e5f-648f-381d-8acb-a0e0122a9c89",
+      "4c9d12e9-0d78-365a-9a82-382380d77862",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "45e63ea4-d53a-31ab-906e-b86aaf656d28",
       "7a73256f-e539-3344-a5ac-33ee2c386cea",
@@ -547,7 +553,6 @@
       "e024708a-caff-38c5-8496-0cd6b5220b80",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
       "8d273f13-beff-3cfb-949b-086083b3f057",
-      "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
@@ -555,6 +560,7 @@
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "23154427-206f-3f14-b6c0-db38a9043946",
+      "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "22075657-d014-3aff-8b88-6529de4a63ca",
       "7058c50a-7c5c-313b-8bfd-c482b6285463",
@@ -575,6 +581,7 @@
     ],
     "MSFT": [
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "4c9d12e9-0d78-365a-9a82-382380d77862",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
@@ -583,15 +590,18 @@
       "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
       "8963d9a0-a5c7-303e-a99e-0db50c8b6175",
-      "37ecbcf7-f935-34a0-b75d-296354dcccc7",
-      "bd5e16cf-8f22-3a38-af56-4e19bacb2c05",
+      "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
-      "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
+      "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "811436f8-55b7-3bae-a923-e27398d13560",
+      "f74f7c25-4bf1-3945-96cf-697abd96b93d",
       "9a6d3e62-581a-36e3-8a96-fa8c83c18ada",
       "f2e8257b-4f3b-3a91-b37f-848c916170ed",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
+      "37ecbcf7-f935-34a0-b75d-296354dcccc7",
+      "bd5e16cf-8f22-3a38-af56-4e19bacb2c05",
+      "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
       "bada5dd9-18fe-3f89-a45d-c09e67e36b27",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "fad37706-6829-3b18-8eb8-59efdaded48e",
@@ -622,20 +632,24 @@
       "25039981-2442-4757-9b78-bd00b7403cf1",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
+      "537bcb6a-6007-31f6-a334-bbac17057540",
+      "84b922ad-e1b1-3e51-910f-25a9a9ed6410",
       "95faf345-9ddb-3f92-9a67-2792a8852cb1",
       "3573807a-3893-3505-860d-4543a0154f72",
       "23e405f4-1edc-3608-9a14-72310352de1f",
       "c07c2688-8836-380e-8d5e-6cd57b80f22e",
       "17661088-ceea-3f49-87fc-661a3159ffdd",
       "c6bf6201-ae20-3937-8352-d69bab15883a",
-      "dc9dc2e5-646c-3c7e-9c75-df4ce2c87359",
-      "583c0e84-1814-36db-91b2-436cb368affb",
+      "4c9d12e9-0d78-365a-9a82-382380d77862",
       "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "8c4d6cfe-1180-361c-b681-ea1144d0381e",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "755d36d8-ddce-3c23-9b74-437eba5abbdf",
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
+      "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "3b149bf7-46e2-39a4-b4f6-2ca85be943f8",
+      "dc9dc2e5-646c-3c7e-9c75-df4ce2c87359",
+      "583c0e84-1814-36db-91b2-436cb368affb",
       "ff8239ea-2123-3f73-986f-b53005f9a866",
       "11f618d5-cb4b-35c3-acb2-f19350f23b81",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
@@ -733,6 +747,7 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "4c9d12e9-0d78-365a-9a82-382380d77862",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "195dde37-7519-37e0-b17a-324b96711dc4",
@@ -784,7 +799,9 @@
     ],
     "GOOGL": [
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "bcdeedb0-0b5a-3ad7-a5d7-fb8729af2240",
       "25039981-2442-4757-9b78-bd00b7403cf1",
+      "4c9d12e9-0d78-365a-9a82-382380d77862",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "23e405f4-1edc-3608-9a14-72310352de1f",
@@ -831,20 +848,24 @@
     ],
     "META": [
       "c65761e8-a795-4b27-bf41-28d4308e5223",
+      "54a940ee-86c5-325b-abaf-5943fb4736d6",
+      "4c9d12e9-0d78-365a-9a82-382380d77862",
       "9488a200-5648-3e85-9b21-0ce12daca5bf",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
       "353ae5a7-09b2-377e-9263-228160e63f7b",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
-      "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "7227b122-3724-3234-9c58-f85626e9bdf1",
       "fcb907d4-a153-30c5-813b-304d2d5166a6",
-      "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
+      "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
+      "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "5287167c-2c1e-319d-925d-1b3cb8af0aee",
       "01f94420-c1b9-31e3-97a1-29f88e208373",
+      "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
+      "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
@@ -947,11 +968,12 @@
     ],
     "SPY": [
       "f19f759b-701c-3f9b-b80a-a6a0e74a86b6",
+      "e884888d-84bb-35a6-a18b-3d381f7153bd",
+      "c778c546-d23e-3741-b021-f8e848cf985e",
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
       "96e5dee8-fa17-302f-946b-d2c7b93e5181",
-      "2448ecca-32ef-3cfe-b15f-7b215ef61766",
       "cd33517c-0cf2-3a12-9e3f-8540b74444c0",
       "260317b2-de36-38b1-931e-fcc5ebac80c5",
       "e8bead0b-bb39-3526-bada-831891af1d18",
@@ -965,6 +987,7 @@
       "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
       "e17ca587-407e-30b8-8282-f47842cf23b4",
       "53c85f78-1821-358a-9e7f-a96aedaf6802",
+      "2448ecca-32ef-3cfe-b15f-7b215ef61766",
       "5ad1fa57-1a8a-3a6a-b594-ec66ec4b876c",
       "57c348cf-1fc5-3232-9054-25879b5a23b3",
       "7ae5c79b-bbec-3032-921e-f929e1716040",
@@ -992,8 +1015,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1006,9 +1029,10 @@
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
       "18c197bf-1084-36d0-9287-8e60197df2e0",
-      "bba207f7-868a-323a-9fea-a24e77116f8e",
+      "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "ee68afd5-8333-3907-b137-20d0db4ebb37",
+      "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "25039981-2442-4757-9b78-bd00b7403cf1",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "d2cfed23-3770-3739-a82a-1afca8ee7599",
@@ -1016,7 +1040,7 @@
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
-      "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
+      "bba207f7-868a-323a-9fea-a24e77116f8e",
       "94b06b46-7ffb-3981-9ddd-1711495e547a",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
@@ -1080,110 +1104,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "He Moves His $1.2 Million 401(k) to Cash at 61 After a Hedge Fund Trader Sees Signs of 1929. That Billionaire Made His Fortune Doing the Opposite",
-          "link": "https://247wallst.com/personal-finance/2026/12/20/he-moves-his-1-2-million-401k-to-cash-at-61-after-a-hedge-fund-trader-sees-signs-of-1929-that-billionaire-made-his-fortune-doing-the-opposite/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Netflix Said It Didn't Need Big Sports Rights. Then It Won the World Cup.",
-          "link": "https://www.fool.com/investing/2026/12/20/netflix-said-it-didn-t-need-big-sports-rights-then-it-won-the-world-cup/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Steve Liesman Says Americans Feel Better Than Any Time Since February. Retirees With $1 Million Should Watch One Number Instead",
-          "link": "https://247wallst.com/investing/2026/12/20/steve-liesman-says-americans-feel-better-than-any-time-since-february-retirees-with-1-million-should-watch-one-number-instead/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "CrowdStrike leads a stock rally few saw coming",
-          "link": "https://www.thestreet.com/investing/stocks/crowdstrike-leads-a-stock-rally-few-saw-coming?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Steve Liesman Says Americans Feel Better Than Any Time Since February. Retirees With $1 Million Should Watch One Number Instead",
-          "link": "https://247wallst.com/investing/2026/12/20/steve-liesman-says-americans-feel-better-than-any-time-since-february-retirees-with-1-million-should-watch-one-number-instead/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "A Retiree Who Puts $300,000 Into Three Preferred Stock Funds Gets Paid Before Common Shareholders. The Catch Is How Hard Rates Can Hit the Price",
-          "link": "https://247wallst.com/personal-finance/2026/12/20/a-retiree-who-puts-300000-into-three-preferred-stock-funds-gets-paid-before-common-shareholders-the-catch-is-how-hard-rates-can-hit-the-price/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "'Holiday lights after all': Wall Street eyes odds of a Santa Claus rally amid recent AI trade shakiness",
-          "link": "https://finance.yahoo.com/markets/article/holiday-lights-after-all-wall-street-eyes-odds-of-santa-claus-rally-amid-recent-ai-trade-shakiness-182942624.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Wall Street's \"Shadow Banks\" Are Quietly Paying Up to 11% in Dividends. Did the Fed Just Give Them a 2027 Tailwind?",
-          "link": "https://www.fool.com/investing/2026/12/20/wall-street-s-shadow-banks-are-quietly-paying-up-to-11-in-dividends-did-the-fed-just-give-them-a-2027-tailwind/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -3961,6 +3881,158 @@
         {
           "title": "SAIL Announces Expansion of Leadership and Membership with Three Leading Global Technology Companies",
           "link": "https://finance.yahoo.com/technology/ai/articles/sail-announces-expansion-leadership-membership-140000035.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "keine Kursrelevanten Nachrichten",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "AI Solution for Blind People, Hiding in Plain Sight",
+          "link": "https://finance.yahoo.com/technology/ai/articles/ai-solution-blind-people-hiding-140000257.html?.tsrc=rss"
+        },
+        {
+          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
+          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "Strategie neu testen: Neues Management- und Technologie-Partnerschaften, geopolitische Risiken und variierende Makro-Indikatoren.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
+          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
+        },
+        {
+          "title": "AI Solution for Blind People, Hiding in Plain Sight",
+          "link": "https://finance.yahoo.com/technology/ai/articles/ai-solution-blind-people-hiding-140000257.html?.tsrc=rss"
+        },
+        {
+          "title": "SAIL Announces Expansion of Leadership and Membership with Three Leading Global Technology Companies",
+          "link": "https://finance.yahoo.com/technology/ai/articles/sail-announces-expansion-leadership-membership-140000035.html?.tsrc=rss"
+        },
+        {
+          "title": "Should Wealthy Seniors Lose Some Social Security? Scott Galloway Says It Could Save Up to $300 Billion",
+          "link": "https://finance.yahoo.com/economy/policy/articles/wealthy-seniors-lose-social-security-130007493.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen betreffen hauptsächlich den allgemeinen AI-Markt und spezifische Unternehmen wie Broadcom, ohne direkte Bezugnahme auf NVIDIA (NVDA). Derzeit gibt es keine spezifischen Nachrichten, die eine Änderung der laufenden Strategie rechtfertigen. Die Makroentwicklung zeigt eine Mischung von",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Global Physical AI Market Report 2027-2040 Maps Robotics, Autonomous Mobility and Humanoid Adoption, Profiling NVIDIA, Tesla, Boston Dynamics & 658 Other Key Players",
+          "link": "https://finance.yahoo.com/technology/ai/articles/global-physical-ai-market-report-140600096.html?.tsrc=rss"
+        },
+        {
+          "title": "These 2 Companies Are Expected to Be the Biggest Contributors to Earnings Growth in 2027",
+          "link": "https://www.fool.com/investing/2026/12/21/companies-expected-biggest-contributors-earnings-growth-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
+          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
+        },
+        {
+          "title": "Broadcom stock wavers after report reveals deeper financial ties to OpenAI",
+          "link": "https://finance.yahoo.com/markets/stocks/article/broadcom-stock-wavers-after-report-reveals-deeper-financial-ties-to-openai-140544391.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen weisen keine klaren Kursbewegungen auf und die Makro-Marktindikatoren sind gemischt. Amazon wird nicht direkt erwähnt, und der gegenwärtige Marktwechsel wegen fallender Erdgas-Kurse und Volatilitätstendenz macht eine klare Entscheidung schwierig.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
+          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf andere Unternehmen (HERE Technologies) und beinhalten keine direkt relevanten Nachrichten für Google. Das Makrolagebild zeigt eine allgemeine Stabilisierung, was die Strategie im Moment nicht beeinflusst.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "HERE Technologies again ranks #1 in Omdia's Location Platform Index, recognized for spatial intelligence leadership in the AI era across mapping, software-defined vehicles and automated driving",
+          "link": "https://finance.yahoo.com/technology/ai/articles/technologies-again-ranks-1-omdias-140000432.html?.tsrc=rss"
+        },
+        {
+          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
+          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich nicht direkt auf META und scheinen keine Kursrelevanten Informationen zu enthalten. Die negativen Trends in der Lagebildanalyse bleiben bestehen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Miami Agency Raging Agency Helps Red Light Bed Maker Trifecta Light Close Its First High-Ticket Bed Sale from Meta Ads in Two and a Half Weeks",
+          "link": "https://finance.yahoo.com/media-advertising/articles/miami-agency-raging-agency-helps-140000694.html?.tsrc=rss"
+        },
+        {
+          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
+          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
+        },
+        {
+          "title": "SAIL Announces Expansion of Leadership and Membership with Three Leading Global Technology Companies",
+          "link": "https://finance.yahoo.com/technology/ai/articles/sail-announces-expansion-leadership-membership-140000035.html?.tsrc=rss"
+        },
+        {
+          "title": "Is Reddit Stock Paying You Enough For The Swings?",
+          "link": "https://www.trefis.com/stock/rddt/articles/637067/is-reddit-stock-paying-you-enough-for-the-swings/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen deuten auf Routine-Marktbewegungen hin und erwarten Wichtiges Daten, das jedoch nicht direkt auf SPY einwirkt. Das VIX-Absinken unterstützt eine gemütliche Marktkonstellation, was aktuell keine Kursbewegungen induziert. Die gemischten makroökonomischen Trends und die neutral-bi",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Monday as Investors Await Key Inflation Data",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-140638797.html?.tsrc=rss"
+        },
+        {
+          "title": "Value ETF Beats Growth in 2026: What Lies Ahead in 2027?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/value-etf-beats-growth-2026-130000822.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf Broadcom und weisen keine direkten Kursrelevanten Informationen für ANT auf. Die Rohölpreisgestiege haben ein negatives Einfluss potential, aber das zukünftige FDA-Bescheid ist kritisch, und es gibt keine neuen makroökonomischen Entwicklungen, die die Strateg",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Broadcom stock wavers after report reveals deeper financial ties to OpenAI",
+          "link": "https://finance.yahoo.com/markets/stocks/article/broadcom-stock-wavers-after-report-reveals-deeper-financial-ties-to-openai-140544391.html?.tsrc=rss"
         }
       ]
     }

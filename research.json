@@ -1,13 +1,13 @@
 {
   "_makro": {
-    "time": "2026-12-21T13:58:25+00:00",
+    "time": "2026-12-21T14:13:12+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.48,
-      "Rohöl Brent (BZ=F)": 4.59,
+      "Rohöl WTI (CL=F)": 5.46,
+      "Rohöl Brent (BZ=F)": 4.55,
       "Weizen (ZW=F)": 5.44,
       "Gold (GC=F)": -1.28,
-      "Erdgas (NG=F)": -10.43,
-      "Volatilitätsindex VIX (^VIX)": -29.54,
+      "Erdgas (NG=F)": -10.13,
+      "Volatilitätsindex VIX (^VIX)": -29.18,
       "US-Zinsen 10 Jahre (^TNX)": 3.05,
       "Euro in Dollar (EURUSD=X)": -0.65
     }
@@ -59,25 +59,26 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T13:43:35+00:00",
+    "time": "2026-12-21T14:13:26+00:00",
     "bias": "neutral",
-    "reason": "Die kürzliche Entwicklung der Aktie MSFT ist positiv, da sie 2.78% gestiegen ist. Allerdings gibt es einige Risiken, da es auch Schlagzeilen gibt, die auf mögliche Herausforderungen hinweisen. Die geopolitischen Spannungen und die Abhängigkeiten von Verbundfirmen könnten negative Auswirkungen haben, wenn es zu Schwierigkeiten kommt.",
+    "reason": "Derzeit gibt es weder klar negative noch positive Indikatoren. Der Markt reagiert auf die Vorkommnisse, insbesondere auf die AI-Entwicklung, die sowohl Chancen als auch Risiken mit sich bringt.",
     "risks": [
-      "Geopolitische Spannungen, insbesondere zwischen China und der Westen, könnten den Marktzugang beeinträchtigen.",
-      "Die Cloud-Dienste-Abgabe, die niemand beschlossen hat, könnte negative Folgen für den Cloud-Markt haben.",
-      "Warnungen und Halts in der AI-Entwicklung könnten die Zuwächse der AI-Firmen einschränken."
+      "Hochsensible Technologie- und AI-Entwicklung kann zu unvorhersehbaren Marktbewegungen führen.",
+      "Zuliefererentwicklungen und Handelskonflikte können Unstabilität in der Wirtschaft generieren.",
+      "Fallende Rohöl- und Erdgaspreise könnten auf einen möglichen Wirtschaftswandel hinweisen, was die Zahlen für Microsoft unklar macht."
     ],
     "related": [
       "INTC",
+      "GOOGL",
       "AMZN",
-      "ADBE",
-      "FNGU"
+      "NVDA",
+      "FB"
     ],
     "topics": [
-      "semikondukteure",
-      "cloud-dienste",
-      "ai-entwicklung",
-      "chinesische-markt-zugang"
+      "Zulieferer Entwicklung",
+      "Großkunden Trends",
+      "Technologie Branchenentwicklung",
+      "Forschung und Entwicklung"
     ]
   },
   "AMZN": {
