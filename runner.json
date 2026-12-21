@@ -46,7 +46,7 @@
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.9346000100494529,
-  "last_equity": 9999.114540491104,
+  "last_equity": 10001.142258081436,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -807,6 +807,10 @@
     {
       "time": "2026-12-21T20:29:44+00:00",
       "equity": 9999.11
+    },
+    {
+      "time": "2026-12-21T20:34:39+00:00",
+      "equity": 10001.14
     }
   ],
   "start_capital": 10000.0,
@@ -965,6 +969,8 @@
     ],
     "NVDA": [
       "27cd8fc3-da6c-4d45-8ebe-99fa898bf1c8",
+      "3baf50a1-e4dc-3e12-b65b-5844ee52d449",
+      "7aeaf587-cdd0-3463-abc1-a7eb9d7fc8c7",
       "bce00462-c5c1-3f2c-b579-312832198b80",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "7086a3db-4854-3b68-939a-3947f9b47459",
@@ -975,12 +981,12 @@
       "3326476d-2ab5-33ed-9961-6dd244b8f7ab",
       "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
       "2832bc47-5607-33c1-91d4-51092bc7432f",
-      "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "6405292b-6ff9-3b22-a851-7d1a5f058a86",
       "a31a69d0-e953-324e-8045-ad10c776f268",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
       "55299968-4f54-393c-a600-37c722182f47",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
+      "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "a0306553-0cff-3574-afe0-62f13250c01f",
       "5444c30d-8e87-3f2f-b75a-d0ef787a2c2f",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
@@ -1553,6 +1559,7 @@
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
+      "aa0c4b86-3461-3067-8b09-028d0b8a906c",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "878cec22-3dfa-33bb-9c7b-4ae2539ed6fa",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
@@ -1602,8 +1609,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1740,72 +1747,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T20:29:24+00:00",
-    "MSFT": "2026-12-21T20:29:22+00:00",
-    "NVDA": "2026-12-21T20:29:25+00:00",
-    "AMZN": "2026-12-21T20:29:28+00:00",
-    "GOOGL": "2026-12-21T20:29:30+00:00",
-    "META": "2026-12-21T20:29:29+00:00",
-    "JPM": "2026-12-21T20:29:30+00:00",
-    "XOM": "2026-12-21T20:29:34+00:00",
-    "KO": "2026-12-21T20:29:35+00:00",
-    "SPY": "2026-12-21T20:29:35+00:00",
-    "SH": "2026-12-21T20:28:46+00:00",
-    "PSQ": "2026-12-21T20:28:02+00:00",
-    "ANT": "2026-12-21T20:29:40+00:00"
+    "AAPL": "2026-12-21T20:34:22+00:00",
+    "MSFT": "2026-12-21T20:34:23+00:00",
+    "NVDA": "2026-12-21T20:34:25+00:00",
+    "AMZN": "2026-12-21T20:34:28+00:00",
+    "GOOGL": "2026-12-21T20:34:29+00:00",
+    "META": "2026-12-21T20:34:27+00:00",
+    "JPM": "2026-12-21T20:34:28+00:00",
+    "XOM": "2026-12-21T20:34:27+00:00",
+    "KO": "2026-12-21T20:34:32+00:00",
+    "SPY": "2026-12-21T20:34:31+00:00",
+    "SH": "2026-12-21T20:34:34+00:00",
+    "PSQ": "2026-12-21T20:34:37+00:00",
+    "ANT": "2026-12-21T20:34:38+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T15:34:31+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Office Productivity Applications Market Forecast to Grow from $59.7 Billion (2026) to $92.64 Billion by 2030, Profiling Microsoft, Google, Apple & 17 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/articles/office-productivity-applications-market-forecast-152400986.html?.tsrc=rss"
-        },
-        {
-          "title": "Software Infrastructure Market Forecast to Grow from $21.84 Billion (2026) to $34.65 Billion by 2030, Profiling AWS, Microsoft, Google & 22 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/articles/software-infrastructure-market-forecast-grow-152200974.html?.tsrc=rss"
-        },
-        {
-          "title": "Berkshire Hathaway now owns 10% of Delta Air Lines",
-          "link": "https://finance.yahoo.com/markets/stocks/article/berkshire-hathaway-now-owns-10-of-delta-air-lines-151627573.html?.tsrc=rss"
-        },
-        {
-          "title": "Why the AI rally is accelerating",
-          "link": "https://finance.yahoo.com/video/why-the-ai-rally-is-accelerating-151211072.html?.tsrc=rss"
-        },
-        {
-          "title": "If OpenAI Doesn’t Have IPO, Anthropic Will Soar",
-          "link": "https://247wallst.com/investing/2026/12/21/if-openai-doesnt-have-ipo-anthropic-will-soar/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:34:34+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich auf andere Unternehmen (Lightbridge, Meta, OpenAI, Anthropic) und weisen keine direkte relevante Auswirkung auf META auf. Die aktuelle negative Lage von META wird durch das zukunftsmäßig wichtige Umfeld und den negativen Makro-Betrieb bestärkt, der keine klare Ver",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Following Lightbridge And Meta News Is Oklo (OKLO) Still Below Fair Value?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/following-lightbridge-meta-news-oklo-150803461.html?.tsrc=rss"
-        },
-        {
-          "title": "Why the AI rally is accelerating",
-          "link": "https://finance.yahoo.com/video/why-the-ai-rally-is-accelerating-151211072.html?.tsrc=rss"
-        },
-        {
-          "title": "If OpenAI Doesn’t Have IPO, Anthropic Will Soar",
-          "link": "https://247wallst.com/investing/2026/12/21/if-openai-doesnt-have-ipo-anthropic-will-soar/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T15:34:34+00:00",
       "symbol": "JPM",
@@ -4719,6 +4676,36 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-launches-two-ai-models-201819847.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T20:34:25+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf langfristige Wachstumsmöglichkeiten hin und geben keine Kürze der aktuellen positiven Kursentwicklung oder klaren negativen Ereignisse preis, die die Strategie beeinflussen würden.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Edge AI Medical Software Market Forecast to Grow from $1.3 Billion (2026) to $6.34 Billion by 2033, Profiling NVIDIA, GE HealthCare, Siemens Healthineers & 7 Other Key Players",
+          "link": "https://finance.yahoo.com/healthcare/articles/edge-ai-medical-software-market-202900057.html?.tsrc=rss"
+        },
+        {
+          "title": "If all roads run through Nvidia, buckle up",
+          "link": "https://pitchbook.com/news/articles/nvidia-ai-ecosystem-risks-2027?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:34:31+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile bezieht sich auf die Allgemeine Wirtschaftslage und den S&P 500, was für die SPY-Aktie nicht direkt relevant ist. Das Lagebild bleibt neutral, und es gibt keine klaren Indikatoren für einen Kauf oder Verkauf.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "A Services Economy Didn't Spare The S&P 500",
+          "link": "https://www.trefis.com/stock/spy/articles/636902/services-held-in-5-of-6-recessions-your-s-p-500-fund-fell-up-to-54/2026-12-21?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4726,15 +4713,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 146.06,
+      "last": 144.57,
       "anchor": 109.45,
       "zone": [
-        129.56,
-        139.85
+        129.41,
+        139.55
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T20:29:40+00:00"
+      "time": "2026-12-21T20:34:38+00:00"
     }
   },
   "news_block": {
