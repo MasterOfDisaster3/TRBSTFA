@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9351999558521291,
+  "fx_rate_to_eur": 0.934899990894636,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -339,6 +339,10 @@
     {
       "time": "2026-12-21T09:36:03+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T09:41:02+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -413,9 +417,10 @@
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "021440cb-09e8-3564-a074-ceb767267f78",
       "3f32acd6-d240-338e-9864-3b54d5a957f1",
-      "62064beb-6591-3fbd-a189-d8f75a44ba7d",
       "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
+      "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
+      "62064beb-6591-3fbd-a189-d8f75a44ba7d",
       "bb7fb1bc-a5e8-38f4-9a11-b3727c592763",
       "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21",
       "46870289-90c4-38b0-bccd-bd7106248436",
@@ -668,12 +673,13 @@
       "957b99c5-48a7-3b21-b2b8-708566306026",
       "3e3d016d-5877-305f-b52b-ec4fc5280824",
       "7214da93-467f-3991-9ec0-7f862f475838",
-      "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
+      "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "487a09f4-1b54-387c-811a-537d69ecab1a",
+      "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "694766cf-62be-3e17-aff9-d1ed1f2f673e",
       "d3fe7e3f-4ab6-3dc8-9bf3-49d85ca8ec87",
@@ -1708,6 +1714,32 @@
         {
           "title": "Senate passes AI chip export controls; OpenAI halts model - what’s moving markets",
           "link": "https://finance.yahoo.com/technology/ai/articles/senate-passes-ai-chip-export-092848429.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf ein spezifisches Ereignis bei Nscale und hat keine direkte Auswirkung auf NVDA. Die aktuelle Lage ist neutral, und es gibt keinerlei Indikative, die eine Änderung der Strategie rechtfertigen würden.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nscale’s Data Center for Anthropic Damaged Before Pause, Report Says",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nscale-data-center-anthropic-damaged-070758726.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Nscale und dessen Datenzentrum, was keine direkte Verbindung zu ANT und keinerlei Kursrelevantes für ANT bietet.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nscale’s Data Center for Anthropic Damaged Before Pause, Report Says",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nscale-data-center-anthropic-damaged-070758726.html?.tsrc=rss"
         }
       ]
     }
