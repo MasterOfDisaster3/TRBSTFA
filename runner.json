@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.933300030095298,
-  "last_equity": 9993.678430948257,
+  "fx_rate_to_eur": 0.9332000456554054,
+  "last_equity": 9992.485269937515,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -563,6 +563,10 @@
     {
       "time": "2026-12-21T14:47:56+00:00",
       "equity": 9993.68
+    },
+    {
+      "time": "2026-12-21T14:52:57+00:00",
+      "equity": 9992.49
     }
   ],
   "start_capital": 10000.0,
@@ -666,6 +670,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "dffa54ad-fa56-45df-baf4-0cbc6849b53f",
       "25039981-2442-4757-9b78-bd00b7403cf1",
       "acf49044-8f15-337e-b7d8-5eb61374f708",
@@ -683,7 +688,6 @@
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "de7a3a3b-c92c-323d-bd92-e11fa5cad6cc",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
-      "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
       "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
@@ -809,6 +813,8 @@
       "195dde37-7519-37e0-b17a-324b96711dc4",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "5f5bc05f-27b9-37c9-a067-ddf40f099ee0",
+      "86f34864-d14a-49c9-8bef-4eff55aa3084",
+      "861b2759-6efc-3167-9c6d-191ea16472e8",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "406f5d9e-4f62-3857-8db2-a6ff8e28b955",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
@@ -817,7 +823,6 @@
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
-      "861b2759-6efc-3167-9c6d-191ea16472e8",
       "dd7b5373-9ace-3582-8f18-cdf4da028b3a",
       "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "d0c17c3d-68b5-35bc-bc9b-8b850265f971",
@@ -856,7 +861,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
-      "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
       "467b670c-e221-3ff1-9e53-89d2233334c1",
@@ -875,6 +880,7 @@
       "57ab89a0-83b7-3e88-9b0d-7c74fc92955f",
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "85fc9ef1-b018-3882-a20b-04cfb54ca323",
+      "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "455adaba-ea76-3688-a693-2d657b1075c2",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "c98efa18-518b-3a3c-a086-286b0ddac85e",
@@ -919,16 +925,17 @@
       "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
       "353ae5a7-09b2-377e-9263-228160e63f7b",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
-      "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "235376db-7315-3ec7-967f-ff0cfd4b038f",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "7227b122-3724-3234-9c58-f85626e9bdf1",
+      "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "9b0503b9-7223-38cc-8577-06952b388253",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "fcb907d4-a153-30c5-813b-304d2d5166a6",
       "5287167c-2c1e-319d-925d-1b3cb8af0aee",
       "01f94420-c1b9-31e3-97a1-29f88e208373",
@@ -966,6 +973,7 @@
       "70feb5ac-02d7-354b-8a8e-cd70c5b55ace",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "b5c837fa-14bf-381e-abbd-ce90f7510a81",
+      "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
       "9a8bffc9-ed94-3f5b-b95a-98e2daa18bec",
@@ -1085,13 +1093,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "a005d354-f9f5-4d4c-a22f-6ac486bab32d",
-      "2431fb85-e062-4be0-b447-b3ee6d88282a",
+      "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "7a066073-eb7e-3b26-b849-8946212af17e",
       "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
       "bd419c05-52d9-303c-acd6-3b419757d10f",
@@ -1102,7 +1110,7 @@
       "acf49044-8f15-337e-b7d8-5eb61374f708",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
-      "ee68afd5-8333-3907-b137-20d0db4ebb37",
+      "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "753e1536-189f-49df-b7ff-fb910815e88c",
       "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
@@ -1110,6 +1118,8 @@
       "6741b734-af1a-35eb-85e6-767248d59021",
       "d2cfed23-3770-3739-a82a-1afca8ee7599",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "2431fb85-e062-4be0-b447-b3ee6d88282a",
+      "ee68afd5-8333-3907-b137-20d0db4ebb37",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "745fd136-4198-307a-94b1-c446168bd5ae",
@@ -1166,87 +1176,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T14:47:35+00:00",
-    "MSFT": "2026-12-21T14:47:36+00:00",
-    "NVDA": "2026-12-21T14:47:38+00:00",
-    "AMZN": "2026-12-21T14:47:41+00:00",
-    "GOOGL": "2026-12-21T14:47:45+00:00",
-    "META": "2026-12-21T14:47:47+00:00",
-    "JPM": "2026-12-21T14:47:41+00:00",
-    "XOM": "2026-12-21T14:47:47+00:00",
-    "KO": "2026-12-21T14:47:50+00:00",
-    "SPY": "2026-12-21T14:47:51+00:00",
-    "SH": "2026-12-21T14:47:40+00:00",
-    "PSQ": "2026-12-21T14:47:40+00:00",
-    "ANT": "2026-12-21T14:47:54+00:00"
+    "AAPL": "2026-12-21T14:52:35+00:00",
+    "MSFT": "2026-12-21T14:52:35+00:00",
+    "NVDA": "2026-12-21T14:52:38+00:00",
+    "AMZN": "2026-12-21T14:52:39+00:00",
+    "GOOGL": "2026-12-21T14:52:42+00:00",
+    "META": "2026-12-21T14:52:44+00:00",
+    "JPM": "2026-12-21T14:52:32+00:00",
+    "XOM": "2026-12-21T14:52:50+00:00",
+    "KO": "2026-12-21T14:52:51+00:00",
+    "SPY": "2026-12-21T14:52:46+00:00",
+    "SH": "2026-12-21T14:52:43+00:00",
+    "PSQ": "2026-12-21T14:52:14+00:00",
+    "ANT": "2026-12-21T14:52:47+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen: Neuigkeit über einen möglichen äußerst profitablen Geschäftsmodell für Nvidia, zusammen mit riskanten geopolitischen und makroökonomischen Faktoren.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia’s Chips Rental Model Could Offer ‘Substantially More Attractive Economics,’ Bernstein Says – As AI Export Rules Face House Test On Monday",
-          "link": "https://stocktwits.com/news-articles/markets/equity/nvidia-s-chips-rental-model-could-offer-substantially-more-attractive-economics-bernstein-says-as-ai-export-rules-face-house-test-on-monday/cNdfuYSRadM?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Die neue Nachricht bezieht sich auf eine positive Finanzreservenstatus von JPM und betraf bereits die laufende Strategie oder war eingepreist. Das makroökonomische Lagebild bleibt neutral, ohne kürzliche Kursbewegungen, die eine Änderung der Strategie erfordern.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "JPMorgan Chase’s $32 Billion Cushion Against Bad Loans",
-          "link": "https://www.fool.com/investing/2026/12/20/jpmorgan-chase-s-usd32-billion-cushion-against-bad-loans/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-rise-ai-optimism-034204998.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
-          "link": "https://stocktwits.com/news-articles/markets/equity/dow-futures-slip-s-and-p-500-nasdaq-futures-climb-overnight-after-winning-week-on-wall-street-ant-meta-googl-amzn-stocks-in-focus/cNdfvjtRadu?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Nachrichten beziehen sich auf allgemeine Marktmovierungen und sind kein direkter Einfluss auf GOOGL.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
-          "link": "https://stocktwits.com/news-articles/markets/equity/dow-futures-slip-s-and-p-500-nasdaq-futures-climb-overnight-after-winning-week-on-wall-street-ant-meta-googl-amzn-stocks-in-focus/cNdfvjtRadu?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "META",
@@ -4145,6 +4090,75 @@
           "link": "https://finance.yahoo.com/video/cars-com-climbs-alphabet-gains-143127960.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T14:52:39+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Nvidia und haben keine direkte Auswirkung auf Amazon. Die aktuelle positive Lage für Amazon bleibt unverändert, da die genannten Risiken und positive Faktoren weiterhin im Spiel sind.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Six catalysts contributing to Nvidia's latest stock rally",
+          "link": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:52:42+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Nvidia und bieten keine Kursrelevanten Informationen für GOOGL. Die Makroökonomie zeigt gemischte Indikatoren, die für GOOGL weder negativ noch positiv ausfallen. Es gibt keine Anhaltspunkte für eine Änderung der Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Six catalysts contributing to Nvidia's latest stock rally",
+          "link": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:52:44+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Nvidia und gibt keine Kursrelevanten Informationen für META. Das Lagebild und die Makro-Entwicklungen bleiben negativ und stabilisieren sich nicht, sodass eine aktive Strategie nicht gerechtfertigt ist.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Six catalysts contributing to Nvidia's latest stock rally",
+          "link": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:52:32+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen betreffen keine direkten Nachrichten über JPM. Sie handeln über die Leistung von SpaceX und Anthropic im Nasdaq-100.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "SpaceX Stock Fell 22% in Its First Month in the Nasdaq-100. Now It’s Anthropic’s Turn",
+          "link": "https://247wallst.com/investing/2026/12/21/spacex-stock-fell-22-in-its-first-month-in-the-nasdaq-100-now-its-anthropics-turn/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:52:47+00:00",
+      "symbol": "ANT",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "SpaceX Stock Fell 22% in Its First Month in the Nasdaq-100. Now It’s Anthropic’s Turn",
+          "link": "https://247wallst.com/investing/2026/12/21/spacex-stock-fell-22-in-its-first-month-in-the-nasdaq-100-now-its-anthropics-turn/?.tsrc=rss"
+        },
+        {
+          "title": "Six catalysts contributing to Nvidia's latest stock rally",
+          "link": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4152,15 +4166,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 141.08,
+      "last": 141.48,
       "anchor": 109.45,
       "zone": [
-        129.06,
-        138.85
+        129.1,
+        138.93
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T14:47:54+00:00"
+      "time": "2026-12-21T14:52:47+00:00"
     }
   },
   "news_block": {
