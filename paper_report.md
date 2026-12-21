@@ -5,37 +5,37 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,343.00 |
-| Marktwert Portfolio | 4,500.53 | 4,204.84 |
+| Marktwert Portfolio | 4,500.78 | 4,205.08 |
 | Liquidität (Cash) | 5,496.47 | 5,135.35 |
-| **Depotwert gesamt** | **9,997.00** | **9,340.20** |
-| **Performance seit Start** | **-3.00 (-0.03 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.44 % | |
+| **Depotwert gesamt** | **9,997.25** | **9,340.43** |
+| **Performance seit Start** | **-2.75 (-0.03 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.46 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf die CEO von The Motley Fool und spricht über eine unbeachtete Chancenmeldung im AI Boom. Dies ist ein persönlicher Standpunkt und bezieht sich nicht direkt auf Nvidia. Gegeben die aktuelle negativen Trends und die Abhängigkeiten, bleibt die Strategie derzeit inakti)
-- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf UPS und FedEx und bieten keine Kursrelevanten Informationen für Amazon. Der aktuelle Markt ist neutral, wobei technische Indikatoren positive Dynamik zeigen, aber auch Risiken wie Volatilität im Erdgasmarkt und geopolitische Unsicherheiten bestehen. Da keine )
-- GOOGL (abwaerts): hold – Kein Signal
-- META (seitwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (seitwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeile zeigte keine klare Kursbewegungsmotivation und die Makroindikatoren sind neutral.)
-- SPY (volatil): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (volatil): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 341.61
+- MSFT (aufwaerts): hold – Kurs 459.91; 1 neue Meldung(en), Sprachmodell: unveraendert (neutral_positiv_zukuenftige_entwicklung)
+- NVDA (volatil): hold – Kurs 141.64; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine allgemeine Minderung von Tech-aktien und weist keine spezifischen Herausforderungen für Nvidia aus. Da bereits 5 Tages positive Entwicklungen vorliegen und keine klaren Anhaltspunkte für negativen Einfluss auf Nvidia vorhanden sind, wird die Strategie nicht geän)
+- AMZN (aufwaerts): hold – Kurs 268.39
+- GOOGL (abwaerts): hold – Kurs 290.15
+- META (seitwaerts): hold – Kurs 725.01
+- JPM (seitwaerts): hold – Kurs 305.78
+- XOM (seitwaerts): hold – Kurs 155.76
+- KO (aufwaerts): hold – Kurs 92.66
+- SPY (volatil): hold – Kurs 730.71
+- SH (volatil): hold – Kurs 33.85
+- PSQ (volatil): hold – Kurs 26.81
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.54 | 683.08 | +1.07 |
-| JPM | 3 | 304.38 | 305.78 | 917.34 | +0.46 |
-| KO | 10 | 93.43 | 92.64 | 926.45 | -0.84 |
-| PSQ | 37 | 26.80 | 26.80 | 991.72 | -0.00 |
-| SH | 29 | 34.03 | 33.86 | 981.94 | -0.49 |
+| AAPL | 2 | 337.93 | 341.61 | 683.23 | +1.09 |
+| JPM | 3 | 304.38 | 305.78 | 917.33 | +0.46 |
+| KO | 10 | 93.43 | 92.66 | 926.60 | -0.82 |
+| PSQ | 37 | 26.80 | 26.81 | 991.97 | +0.02 |
+| SH | 29 | 34.03 | 33.85 | 981.65 | -0.52 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
