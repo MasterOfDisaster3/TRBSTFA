@@ -1,37 +1,37 @@
 {
   "_makro": {
-    "time": "2026-12-21T12:33:19+00:00",
+    "time": "2026-12-21T12:38:29+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.7,
-      "Rohöl Brent (BZ=F)": 4.03,
-      "Weizen (ZW=F)": 5.67,
-      "Gold (GC=F)": -0.91,
-      "Erdgas (NG=F)": -11.4,
-      "Volatilitätsindex VIX (^VIX)": -28.57,
+      "Rohöl WTI (CL=F)": 4.66,
+      "Rohöl Brent (BZ=F)": 4.0,
+      "Weizen (ZW=F)": 5.72,
+      "Gold (GC=F)": -0.88,
+      "Erdgas (NG=F)": -11.35,
+      "Volatilitätsindex VIX (^VIX)": -28.85,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
       "Euro in Dollar (EURUSD=X)": -0.69
     }
   },
   "NVDA": {
-    "time": "2026-12-21T12:33:42+00:00",
+    "time": "2026-12-21T12:38:52+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Entwicklungslinien sind gemischt, weder stark positiv noch negativ. Die technischen Indikatoren und die Schlagzeilen zeigen gemischte Tendenzen, die sowohl Vorteile als auch Risiken mit sich bringen.",
+    "reason": "Die Aktie NVDA hat eine positive Tagesentwicklung, wird jedoch von negativen Trends im Erdgasmarkt und in der Makroökonomie beeinflusst. Es gibt auch spezifische Risiken im Semikonduktor-Sektor und in der Energieentwicklung.",
     "risks": [
-      "Niedrigere Erdgaskurse könnten den Earnings Potenzial von NVDA beeinträchtigen, da die Firma Energiekosten im Rahmen ihrer Operationen hat.",
-      "Geopolitische Spannungen könnten die semikoduemarkt-Chancen von NVDA beeinträchtigen, insbesondere wenn sie sich auf internationale Lieferketten auswirken.",
-      "Der Schwerpunkt auf KI und AI bei anderen Technologie-Großkonzernen könnte kurzfristig die Aktienkurse von NVDA beeinträchtigen, da der Markt sich an die Fortschritte anderer Unternehmen orientiert."
+      "Fallende Erdgaspreise: Dies könnte die Kosten für Fabriken erhöhen und die Gewinnmargen komprimieren.",
+      "Gewisse Risiken in der AI-Entwicklung: Verschiedene Berichte warnen vor möglichen negativen Auswirkungen und Kontrollproblemen.",
+      "Geopolitische Unsicherheit: Dies kann den Marktteilnahme und der Kursstabilität beeinträchtigen."
     ],
     "related": [
       "AMD",
       "MSFT",
-      "AAPL",
-      "INTC"
+      "GOOGL",
+      "CL=F"
     ],
     "topics": [
-      "Chipmärkte",
-      "Technologie-Großkonzernen",
-      "半导体供应链",
-      "全球经济状况"
+      "Semikonductoren-Markt",
+      "AI-Entwicklung",
+      "Technologie-Unternehmenszusammenhänge",
+      "Energiepreisentwicklung"
     ]
   },
   "JPM": {
@@ -59,27 +59,26 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T12:03:42+00:00",
+    "time": "2026-12-21T12:38:42+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Makroindikatoren weisen gemischte Trends auf, was sowohl positive als auch negative Auswirkungen auf Microsoft haben könnte. Geheimdienstwarnungen und ständige Fragen zur Sicherheit könnten negative Konsequenzen haben, während Wachstumstreiber wie Cloud-Dienste und KI weiterhin positive Auswirkungen versprechen.",
+    "reason": "Die aktuellen Entwicklungstrende sind gemischt, wobei positive und negative Aspekte für Microsoft (MSFT) vorhanden sind. Die AI-Spekulationen und die positive Volatilitätsbewegung könnten kurzfristige Chancen bieten, aber auch Gefahren, wie bei den cyberangriffen, bestehen.",
     "risks": [
-      "Geheimdienstwarnungen und Sicherheitsfragen könnten negative Konsequenzen haben.",
-      "Konkurrenz von Unternehmen wie Nvidia und Intel könnte das Wachstum beeinträchtigen.",
-      "Die ständige Entwicklung in der KI- und Cloud-Branche erfordert ständige Innovation, um an der Spitze zu bleiben."
+      "Cyberangriffe mit AI: Microsoft ist ein wichtiger Anbieter von Cloud-Sicherheit und könnte direkte Bedrohungen durch AI-facilitierte Cyberangriffe erleiden.",
+      "Wettbewerbsfähigkeit: Die AI-Revolution könnte neue Konkurrenten generieren, die Microsoft im Wettbewerb verstärken.",
+      "Öko- und Umweltproteste: Die Ölpreisanstiege könnten in der Zukunft umweltbasierte Proteste nach sich ziehen, die Microsoft beeinflussen könnten."
     ],
     "related": [
       "INTC",
-      "GOOGL",
       "AMZN",
-      "AAPL",
-      "NVDA",
+      "ADBE",
+      "FB",
       "CL=F"
     ],
     "topics": [
-      "Semiconductor Warnings",
-      "Cloud Services Competition",
-      "Technology Sector Trends",
-      "Economic Growth Indicators"
+      "semiconductor shortage",
+      "cloud computing trends",
+      "technology sector performance",
+      "advertising market"
     ]
   },
   "AMZN": {
@@ -106,13 +105,13 @@
     ]
   },
   "GOOGL": {
-    "time": "2026-12-21T11:33:43+00:00",
+    "time": "2026-12-21T12:39:04+00:00",
     "bias": "neutral",
-    "reason": "Der aktuelle Makro-Background weist sowohl positiv als auch negativ auswirkende Faktoren auf. Einige Rohstoffpreissteigerungen könnten negativ wirken, während niedrigere Erdgaspreise positive Auswirkungen haben könnten. Die zukünftige AI-Kapitalexpansionsbilanz könnte sowohl für Google als auch für seine Konkurrenten in die Zukunft laufen. Schlagzeilen deuten auf eine leichte Stärkung hin, aber auch auf zukünftige Herausforderungen.",
+    "reason": "Die aktuelle Makroökonomie zeigt gemischte Trends, bei der Google-Aktie sind positive Schlagzeilen vorhanden, aber auch einige Risiken. Die Cloud-Dienste und AI-Entwicklung sind aktuelle Themen, die positiv sind, während Risiken wie fallende Rohstoffe und die volatilitätssenkende VIX anzeigt, dass das Marktgespür im Moment eher neutral ist.",
     "risks": [
-      "Varianz in Rohstoffpreisen und deren Wirkung auf Kostensätze",
-      "Kapitalexpansionsbilanz in AI und die damit verbundenen Herausforderungen",
-      "Regulativänderungen und deren Auswirkungen auf den E-Commerce- und Social-Media-Bereich"
+      "Fallende Rohstoffe und Zinsen",
+      "Volatilität im Markt",
+      "Schwankungen in AI-Entwicklung"
     ],
     "related": [
       "GOOGL",
@@ -123,10 +122,10 @@
       "MSFT"
     ],
     "topics": [
-      "AWS",
-      "E-Commerce",
-      "Social Media",
-      "Streaming"
+      "Cloud-Dienste",
+      "Online-Warenverkauf",
+      "Digitale Werbung",
+      "AI-Entwicklung"
     ]
   },
   "XOM": {

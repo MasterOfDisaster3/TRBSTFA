@@ -15,10 +15,10 @@ var int s0_p = 0
 s0_r = ta.rsi(close, 2)
 s0_p := s0_p == 0 and s0_r < 8 ? 1 : s0_p == 1 and s0_r > 50 ? 0 : s0_p
 s0 = s0_p == 1 and close > ta.sma(close, 100)
-// seitwaerts: rsi_reversion(5, 30, 40)
+// seitwaerts: rsi_reversion(2, 20, 62)
 var int s2_p = 0
-s2_r = ta.rsi(close, 5)
-s2_p := s2_p == 0 and s2_r < 30 ? 1 : s2_p == 1 and s2_r > 40 ? 0 : s2_p
+s2_r = ta.rsi(close, 2)
+s2_p := s2_p == 0 and s2_r < 20 ? 1 : s2_p == 1 and s2_r > 62 ? 0 : s2_p
 s2 = s2_p == 1
 // volatil: sma_cross(6, 200)
 s3 = ta.sma(close, 6) > ta.sma(close, 200)

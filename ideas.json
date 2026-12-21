@@ -1150,5 +1150,59 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T12:39:20+00:00",
+    "comment": "Die Strategie-Bot-Analyse zeigt, dass der Bot in den meisten Fällen fehlende Transaktionen und keine Gewinne erzielt hat. Dies deutet auf potenzielle Schwachstellen in der Handhabung, Analyse und Reaktion auf Kursbewegungen hin. Hier werden neueste Strategie-Varianten vorgeschlagen, um diese Schwachstellen zu überwinden.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 20, 70)",
+        "why": "Änderung der RSI-Periode, um schnelleren Anpassungsmechanismus zu ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 50, 120)",
+        "why": "Kürzere Einstiegstages- und langere Ausstiegstages-Periode um potenzielle Trends besser zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(8, 200)",
+        "why": "Verkürzte Kürzere SMA um schnelleren Signalreagierungsmechanismus zu ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 30, 80)",
+        "why": "Längere RSI-Periode um tiefsitzende Kursbewegungen besser zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 15, 65, 100)",
+        "why": "Verkürzte Einstiegstages- und verlängerte Ausstiegstages-Periode um potenzielle Trends besser zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(12, 200)",
+        "why": "Kürzere Kürzere SMA um schnelleren Signalreagierungsmechanismus zu ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]
