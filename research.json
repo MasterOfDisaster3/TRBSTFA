@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T15:49:50+00:00",
+    "time": "2026-12-21T16:04:41+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.24,
-      "Rohöl Brent (BZ=F)": 4.39,
-      "Weizen (ZW=F)": 5.86,
-      "Gold (GC=F)": -1.44,
-      "Erdgas (NG=F)": -11.81,
-      "Volatilitätsindex VIX (^VIX)": -29.78,
-      "US-Zinsen 10 Jahre (^TNX)": 3.35,
-      "Euro in Dollar (EURUSD=X)": -0.69
+      "Rohöl WTI (CL=F)": 4.95,
+      "Rohöl Brent (BZ=F)": 4.1,
+      "Weizen (ZW=F)": 6.05,
+      "Gold (GC=F)": -1.21,
+      "Erdgas (NG=F)": -12.16,
+      "Volatilitätsindex VIX (^VIX)": -30.31,
+      "US-Zinsen 10 Jahre (^TNX)": 3.31,
+      "Euro in Dollar (EURUSD=X)": -0.72
     }
   },
   "NVDA": {
@@ -78,25 +78,27 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T15:45:09+00:00",
+    "time": "2026-12-21T16:04:54+00:00",
     "bias": "neutral",
-    "reason": "Die Makroindikatoren zeigen gemischte Trends, wobei einige Ressourcenpreise steigen, während andere fallen. Amazon selbst zeigte in den letzten Tagen ein positives Performance-Spektrum, was jedoch durch schlagzeilenträchtige Berichte verdeckt wird. Die Abhängigkeiten von anderen Technologie-Unternehmen deuten positiv, aber auch negative Aspekte sind zu berücksichtigen, insbesondere bezüglich AI und der Halbleiterkrise.",
+    "reason": "Die aktuellen Makroindikatoren sind gemischt, mit steigenden Rohölpreisen und erwarteten Wachstum in Asien und Afrika, aber auch fallenden Erdgaspreisen. Amazon selbst hat positive und negative Nachrichten. Die Marktreaktionen sind positiv, aber verbindungslos mit den Themen, was auf ungewisse zukünftige Trends hinweist.",
     "risks": [
-      "Niedrigere Rohstoffpreise könnten zu Produktionskostenreduzierungen führen, aber gleichzeitig den Umverteilungsbedarf verringern und den Umsatz reduzieren.",
-      "Die AI-Kritik könnte zu kurzfristigen Ressourcen und Kapazitätsreduzierung führen, was den Umsatz negativ beeinflussen kann.",
-      "Die Halbleiterkrise stellt langfristige Risiken dar, da sie die Fähigkeit von Amazon, neue Technologien zu integrieren, einschränken könnte."
+      "Rohölpreissteigerungen könnten die Logistikkosten steigern, was zu höheren Kosten führen könnte.",
+      "Die positive Nachrichten aus dem E-Commerce-Markt sind auf andere Unternehmen beschränkt, was Amazon möglicherweise nur indirekt benefiziert.",
+      "Die zynischen Kommentare von Jeff Bezos könnten die Marktkonjunktur negativ beeinflussen, insbesondere wenn AI-Bubbles sich als tiefgreifender Schaden für die Branche erweisen."
     ],
     "related": [
-      "AMZN.SUPP",
-      "AMZN.CUST",
-      "AAPL",
+      "AMZN",
+      "AMZN.DE",
+      "ADS.DE",
       "GOOGL",
+      "NFLX",
       "CL=F"
     ],
     "topics": [
-      "Semiconductor Shortage",
-      "E-commerce Trends",
-      "Cloud Services Competition"
+      "Kaufkraft der Verbraucher",
+      "E-Commerce-Markt",
+      "Cloud-Dienste",
+      "Globaler Wirtschaftswachstum"
     ]
   },
   "GOOGL": {

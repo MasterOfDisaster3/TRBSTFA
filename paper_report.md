@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,335.00 |
-| Marktwert Portfolio | 4,496.24 | 4,197.24 |
-| Liquidität (Cash) | 5,496.47 | 5,130.95 |
-| **Depotwert gesamt** | **9,992.71** | **9,328.20** |
-| **Performance seit Start** | **-7.29 (-0.07 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.73 % | |
+| Startkapital | 10,000.00 | 9,339.00 |
+| Marktwert Portfolio | 4,497.07 | 4,199.81 |
+| Liquidität (Cash) | 5,496.47 | 5,133.15 |
+| **Depotwert gesamt** | **9,993.54** | **9,332.96** |
+| **Performance seit Start** | **-6.46 (-0.06 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.74 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.67
-- MSFT (aufwaerts): hold – Kurs 465.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Arista Networks und richten sich an investorische Stimmung, nicht auf Microsoft (MSFT). Das Lagebild weist einige negative Indikatoren wie fallenden Erdgas-Kurs und steigende Zinsraten auf, was die strategische Richtung der Aktie MSFT nicht beeinflusst. Des Weitere)
-- NVDA (volatil): hold – Kurs 142.94; 3 neue Meldung(en), Sprachmodell: kauf_pausieren (Unsicherheit durch mögliche Strafverfolgung und Regulierungsanpassungen, jedoch positive makroökonomische Indikatoren.)
-- AMZN (aufwaerts): hold – Kurs 268.24
-- GOOGL (abwaerts): hold – Kurs 296.11
-- META (seitwaerts): hold – Kurs 728.28; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf Arista Networks und wecken keine Kursrelevanz für META auf. Die negativen Trends von META und der Makrokontext bleiben bestehen.)
-- JPM (seitwaerts): hold – Kurs 306.09
-- XOM (seitwaerts): hold – Kurs 155.34
-- KO (aufwaerts): hold – Kurs 92.50
-- SPY (volatil): hold – Kurs 732.71
+- AAPL (aufwaerts): hold – Kurs 341.40
+- MSFT (aufwaerts): hold – Kurs 465.52
+- NVDA (volatil): hold – Kurs 142.46
+- AMZN (aufwaerts): hold – Kurs 268.57; 2 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung (AI-Kritik und Nasdaq-100 Debut))
+- GOOGL (abwaerts): hold – Kurs 295.42; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen andere Streaming-Gesellschaften und haben kein direktes Kursrelevantes für GOOGL. Die positive Dynamik im Cloud-Business und die stabile Makroökonomie bleiben unverändert.)
+- META (seitwaerts): hold – Kurs 729.97
+- JPM (seitwaerts): hold – Kurs 306.04
+- XOM (seitwaerts): hold – Kurs 155.22
+- KO (aufwaerts): hold – Kurs 92.65
+- SPY (volatil): hold – Kurs 732.62
 - SH (volatil): hold – Kurs 33.76
 - PSQ (volatil): hold – Kurs 26.77
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
@@ -31,11 +31,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.67 | 683.33 | +1.11 |
-| JPM | 3 | 304.38 | 306.09 | 918.27 | +0.56 |
-| KO | 10 | 93.43 | 92.50 | 925.05 | -0.99 |
-| PSQ | 37 | 26.80 | 26.77 | 990.55 | -0.12 |
-| SH | 29 | 34.03 | 33.76 | 979.04 | -0.78 |
+| AAPL | 2 | 337.93 | 341.40 | 682.80 | +1.03 |
+| JPM | 3 | 304.38 | 306.04 | 918.12 | +0.54 |
+| KO | 10 | 93.43 | 92.65 | 926.50 | -0.83 |
+| PSQ | 37 | 26.80 | 26.77 | 990.49 | -0.12 |
+| SH | 29 | 34.03 | 33.76 | 979.16 | -0.77 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

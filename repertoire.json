@@ -110,38 +110,6 @@
   "_history": [
     {
       "time": "2026-12-20T18:04:33+00:00",
-      "symbol": "GOOGL",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "rsi_reversion(11, 30, 50)"
-    },
-    {
-      "time": "2026-12-20T18:04:33+00:00",
-      "symbol": "GOOGL",
-      "regime": "abwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "rsi_reversion(2, 10, 50)"
-    },
-    {
-      "time": "2026-12-20T18:04:33+00:00",
-      "symbol": "GOOGL",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "sma_cross(12, 200)"
-    },
-    {
-      "time": "2026-12-20T18:04:33+00:00",
-      "symbol": "GOOGL",
-      "regime": "volatil",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T18:04:33+00:00",
       "symbol": "META",
       "regime": "aufwaerts",
       "action": "keine",
@@ -4107,6 +4075,38 @@
       "action": "behalten",
       "note": "Weiterhin bester Kandidat",
       "strategy": "rsi_reversion(5, 30, 50)"
+    },
+    {
+      "time": "2026-12-21T16:05:12+00:00",
+      "symbol": "AMZN",
+      "regime": "aufwaerts",
+      "action": "verbessert",
+      "note": "Ersetzt trend_rsi(3, 20, 70, 200)",
+      "strategy": "rsi_reversion(4, 25, 70)"
+    },
+    {
+      "time": "2026-12-21T16:05:12+00:00",
+      "symbol": "AMZN",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T16:05:12+00:00",
+      "symbol": "AMZN",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T16:05:12+00:00",
+      "symbol": "AMZN",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
     }
   ],
   "MSFT": {
@@ -4435,57 +4435,56 @@
   },
   "AMZN": {
     "aufwaerts": {
-      "family": "trend_rsi",
+      "family": "rsi_reversion",
       "params": [
-        3,
-        20,
-        70,
-        200
+        4,
+        25,
+        70
       ],
-      "since": "2026-12-21T10:07:11+00:00",
-      "generation": 2,
+      "since": "2026-12-21T16:05:12+00:00",
+      "generation": 3,
       "train": {
-        "net_return_pct": 18.899,
+        "net_return_pct": 8.98,
         "buy_hold_pct": 139.778,
-        "max_drawdown_pct": 13.61,
-        "trades": 33,
-        "fees_paid": 380.381,
-        "sharpe": 0.553,
-        "exposure_pct": 16.851,
-        "win_rate_pct": 68.75,
+        "max_drawdown_pct": 19.387,
+        "trades": 29,
+        "fees_paid": 322.203,
+        "sharpe": 0.29,
+        "exposure_pct": 15.331,
+        "win_rate_pct": 78.571,
         "max_losses_in_row": 2
       },
       "test": {
-        "net_return_pct": 16.87,
-        "buy_hold_pct": 21.977,
-        "max_drawdown_pct": 10.735,
-        "trades": 28,
-        "fees_paid": 314.59,
-        "sharpe": 0.913,
-        "exposure_pct": 21.543,
-        "win_rate_pct": 64.286,
+        "net_return_pct": 22.015,
+        "buy_hold_pct": 22.163,
+        "max_drawdown_pct": 10.736,
+        "trades": 24,
+        "fees_paid": 276.789,
+        "sharpe": 1.156,
+        "exposure_pct": 23.794,
+        "win_rate_pct": 75.0,
         "max_losses_in_row": 2
       },
       "test_buy_hold": {
-        "net_return_pct": -19.046,
-        "buy_hold_pct": 21.977,
+        "net_return_pct": -18.923,
+        "buy_hold_pct": 22.163,
         "max_drawdown_pct": 27.13,
         "trades": 19,
         "fees_paid": 163.487,
-        "sharpe": -0.542,
+        "sharpe": -0.537,
         "exposure_pct": 70.74,
         "win_rate_pct": 22.222,
         "max_losses_in_row": 6
       },
       "robust_windows": [
         null,
-        12.85,
-        5.63,
-        -1.9
+        11.72,
+        1.11,
+        -4.78
       ],
       "widerlegt_wenn": {
         "verluste_in_folge": 3,
-        "verlust_pct": -20.4
+        "verlust_pct": -29.1
       }
     }
   },

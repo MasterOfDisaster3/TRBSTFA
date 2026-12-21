@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9334999593821186,
-  "last_equity": 9992.713051233291,
+  "fx_rate_to_eur": 0.9338999710654494,
+  "last_equity": 9993.537626657486,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -591,6 +591,10 @@
     {
       "time": "2026-12-21T15:59:36+00:00",
       "equity": 9992.71
+    },
+    {
+      "time": "2026-12-21T16:04:33+00:00",
+      "equity": 9993.54
     }
   ],
   "start_capital": 10000.0,
@@ -654,7 +658,6 @@
       "af03db32-a4fa-39d0-9543-eca9d046b8f0",
       "086a2fad-a07b-3604-af37-0efc53098ec0",
       "851508d1-7a31-302c-989b-e7052eb2c530",
-      "a26c8237-f701-3d0e-bffb-685080180634",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "86868486-a09b-3a42-b4ca-934289bbdc47",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
@@ -662,6 +665,7 @@
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "a26c8237-f701-3d0e-bffb-685080180634",
       "a1a7c681-1a34-32c1-8b71-cda7293475a3",
       "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
@@ -879,9 +883,10 @@
       "57f03668-c517-3ef1-bebe-ed9c9f5d6c72",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
+      "97197dde-2dbf-337c-a425-c2491c0d2289",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "861b2759-6efc-3167-9c6d-191ea16472e8",
-      "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
+      "b1686519-1047-3ff4-9e36-c4217f3f1269",
       "cf9fffea-3c1d-3222-9c78-1944d07adcff",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
@@ -889,6 +894,7 @@
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "195dde37-7519-37e0-b17a-324b96711dc4",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
@@ -946,6 +952,7 @@
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "64ceab13-5e47-4cdb-a155-d8be3273e92d",
+      "3c19e668-b759-34e3-93a7-e27a3701dd3a",
       "555e37a5-891c-3142-b7c7-3f24e17c58ad",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
@@ -1197,12 +1204,12 @@
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
       "bf07146c-5197-4da0-b4b5-beaa0e2e259c",
       "0041c13a-f446-4514-9870-44cc74a6fade",
+      "97197dde-2dbf-337c-a425-c2491c0d2289",
       "53c48ab6-f4b7-3762-b02b-d30660737006",
       "adfe3ccf-aed0-3109-a0ee-40ae60fef5c8",
       "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "7a066073-eb7e-3b26-b849-8946212af17e",
-      "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
@@ -1214,6 +1221,7 @@
       "753e1536-189f-49df-b7ff-fb910815e88c",
       "0e7e8726-ad5e-3156-8231-f454c9a3a711",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
       "a005d354-f9f5-4d4c-a22f-6ac486bab32d",
       "acf49044-8f15-337e-b7d8-5eb61374f708",
       "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
@@ -1284,61 +1292,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T15:59:17+00:00",
-    "MSFT": "2026-12-21T15:59:19+00:00",
-    "NVDA": "2026-12-21T15:59:21+00:00",
-    "AMZN": "2026-12-21T15:59:24+00:00",
-    "GOOGL": "2026-12-21T15:59:22+00:00",
-    "META": "2026-12-21T15:59:26+00:00",
-    "JPM": "2026-12-21T15:59:22+00:00",
-    "XOM": "2026-12-21T15:59:29+00:00",
-    "KO": "2026-12-21T15:59:20+00:00",
-    "SPY": "2026-12-21T15:59:30+00:00",
-    "SH": "2026-12-21T15:59:31+00:00",
-    "PSQ": "2026-12-21T15:59:22+00:00",
-    "ANT": "2026-12-21T15:59:33+00:00"
+    "AAPL": "2026-12-21T16:04:17+00:00",
+    "MSFT": "2026-12-21T16:04:20+00:00",
+    "NVDA": "2026-12-21T16:04:16+00:00",
+    "AMZN": "2026-12-21T16:04:21+00:00",
+    "GOOGL": "2026-12-21T16:04:23+00:00",
+    "META": "2026-12-21T16:04:23+00:00",
+    "JPM": "2026-12-21T16:04:26+00:00",
+    "XOM": "2026-12-21T16:04:26+00:00",
+    "KO": "2026-12-21T16:04:27+00:00",
+    "SPY": "2026-12-21T16:04:28+00:00",
+    "SH": "2026-12-21T16:04:16+00:00",
+    "PSQ": "2026-12-21T16:04:31+00:00",
+    "ANT": "2026-12-21T16:04:32+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Nscale und dessen Datenzentrum, was keine direkte Verbindung zu ANT und keinerlei Kursrelevantes für ANT bietet.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nscale’s Data Center for Anthropic Damaged Before Pause, Report Says",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nscale-data-center-anthropic-damaged-070758726.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "Strukturelle Änderungen und Risiken wie Regulierungsrisiken und mögliche Kostendrosselung in Cloud-Diensten werden beachtet. Das News-Item bezieht sich auf potenzielle Veränderungen, die Amazon beeinflussen könnten, und legt daher eine neue Prüfung nahe.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "ORCL, AMZN Stocks In Focus As Lenders Reportedly Impose Terms On OpenAI — Broadcom Agrees To Backstop Jalapeno Chip Deployment",
-          "link": "https://stocktwits.com/news-articles/markets/equity/orcl-amzn-stocks-in-focus-as-lenders-reportedly-impose-terms-on-open-ai-broadcom-agrees-to-backstop-jalapeno-chip-deployment/cNdQ2gERa3k?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf AI-Stocks im Allgemeinen und weist keine direkten Kursrelevanten Implikationen für MSFT aus. Der aktuelle makroökonomische Stand steht ebenfalls im Neutralitätsbereich.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Even if you've never bought AI stocks, they're probably in your portfolio",
-          "link": "https://finance.yahoo.com/markets/article/even-if-youve-never-bought-ai-stocks-theyre-probably-in-your-portfolio-100000480.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4375,6 +4344,49 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-eyes-worst-drop-since-153052014.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T16:04:21+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung (AI-Kritik und Nasdaq-100 Debut)",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "AI Legislation “Protects Their Monopoly” at Anthropic, Says Trump’s Former AI Czar. That’s a Risk on Its Nasdaq-100 Debut",
+          "link": "https://www.tikr.com/blog/ai-legislation-protects-their-monopoly-at-anthropic-says-trumps-former-ai-czar-thats-a-risk-on-its-nasdaq-100-debut?ref=yahoofinance&tlnk=yf-261221-4w7jp8r3&.tsrc=rss"
+        },
+        {
+          "title": "FCL-X Fire & Safety Now Selling Its Proprietary Lithium-ion Battery Fire Extinguisher Line on Walmart Marketplace",
+          "link": "https://finance.yahoo.com/small-business/articles/fcl-x-fire-safety-now-130000585.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:04:23+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen betreffen andere Streaming-Gesellschaften und haben kein direktes Kursrelevantes für GOOGL. Die positive Dynamik im Cloud-Business und die stabile Makroökonomie bleiben unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Top 3 Streaming Stocks to Tap Rising Demand for Digital Content",
+          "link": "https://finance.yahoo.com/media-advertising/articles/top-3-streaming-stocks-tap-145200202.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:04:32+00:00",
+      "symbol": "ANT",
+      "decision": "kauf_pausieren",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "AI Legislation “Protects Their Monopoly” at Anthropic, Says Trump’s Former AI Czar. That’s a Risk on Its Nasdaq-100 Debut",
+          "link": "https://www.tikr.com/blog/ai-legislation-protects-their-monopoly-at-anthropic-says-trumps-former-ai-czar-thats-a-risk-on-its-nasdaq-100-debut?ref=yahoofinance&tlnk=yf-261221-4w7jp8r3&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4382,15 +4394,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 141.24,
+      "last": 141.14,
       "anchor": 109.45,
       "zone": [
         129.07,
-        138.89
+        138.87
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T15:59:33+00:00"
+      "time": "2026-12-21T16:04:32+00:00"
     }
   },
   "news_block": {

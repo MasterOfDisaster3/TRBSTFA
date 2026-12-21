@@ -1803,5 +1803,37 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T16:05:11+00:00",
+    "comment": "Basierend auf den Ergebnissen und den bisherigen Nachbetrachtungen, schlage ich mehrere neue Strategie-Optionen für einige der Aktien vor. Diese Strategien sind flexibler und berücksichtigen wichtige Marktänderungen und Nachrichten. Ich werde eine Nullhypothese für jede Idee festlegen, die den Zeitraum angibt, ab wann eine Strategie als widerlegt gilt.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(5, 25, 70)",
+        "why": "Aufwärts-Korrekturen nutzen, indem RSI unter 50 liegt, um schnelle Handlungen auszulösen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "trend_rsi(2, 8, 55, 100)",
+        "why": "Trendfolge anpassen, indem RSI unter 55 liegt, um langfristige Tendenz zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(10, 30, 75)",
+        "why": "Langfristige RSI-Korrekturen nutzen, um langfristige Kursbewegungen zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 60, 125)",
+        "why": "Trendfolge anpassen, um langfristige Tendenz zu erkennen, indem RSI unter 60 liegt.",
+        "widerlegt_wenn": null
+      }
+    ]
   }
 ]
