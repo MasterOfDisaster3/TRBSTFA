@@ -1,38 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-21T12:03:26+00:00",
+    "time": "2026-12-21T12:13:18+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.33,
-      "Rohöl Brent (BZ=F)": 3.72,
+      "Rohöl WTI (CL=F)": 4.45,
+      "Rohöl Brent (BZ=F)": 3.8,
       "Weizen (ZW=F)": 5.48,
-      "Gold (GC=F)": -0.83,
-      "Erdgas (NG=F)": -10.64,
-      "Volatilitätsindex VIX (^VIX)": -28.4,
+      "Gold (GC=F)": -0.9,
+      "Erdgas (NG=F)": -10.26,
+      "Volatilitätsindex VIX (^VIX)": -28.61,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.72
+      "Euro in Dollar (EURUSD=X)": -0.7
     }
   },
   "NVDA": {
-    "time": "2026-12-21T11:58:28+00:00",
-    "bias": "neutral",
-    "reason": "Die aktuelle Makrolage zeigt variierende Trends, insbesondere mit dem signifikanten Fall des Erdgaspreises. Die Schlagzeilen deuten sowohl auf positive als auch negative Aspekte hin, was eine neutrale Bilanz ergibt.",
+    "time": "2026-12-21T12:13:30+00:00",
+    "bias": "negativ",
+    "reason": "Die Schlagzeilen deuten auf wachsende Sorgen hin, die in den zuletzt 5 Tagen gemeldet wurden. Zudem zeigt der Aktienkurs von -10.26% für Erdgas einen signifikanten Abfall, was die Wirtschafts- und Marktbedingungen negativ beeinflusst. Auch die Schlagzeile 'Jefferies Has a Surprising Message for Nvidia Stock Investors' deutet auf potenzielle negative Entwicklungen hin.",
     "risks": [
-      "Fallender Erdgaspreis könnte den Gewinnstreuungen der Unternehmen negativ beeinflussen.",
-      "Geopolitische Unsicherheiten bleiben ein Risiko, da sie die globalen Marktkonstanten beeinflussen können.",
-      "Die abnehmenden Kurse von AMD und Intel deuten auf mögliche Konkurrenzressourcen hin, die Nvidia bedrohen könnten."
+      "Gezielte Kritik und Warnungen von Analysten",
+      "Markttrends zeigen Abwärtsschwankungen",
+      "Risiken in der Elektronikindustrie und im Chipmärkte"
     ],
     "related": [
-      "AMD",
+      "TSLA",
       "MSFT",
+      "AMD",
       "INTC",
-      "CL=F",
-      "OIH"
+      "CL=F"
     ],
     "topics": [
-      "AMD",
-      "Semikondensatoren",
-      "Microchips",
-      "Geopolitik"
+      "Elektronikindustrie",
+      "Autofahrzeugsektoren",
+      "Technologie-Markt",
+      "Semikondensatoren"
     ]
   },
   "JPM": {

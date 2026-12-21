@@ -1,77 +1,47 @@
-# Laborbericht 2026-12-21 12:04 UTC
+# Laborbericht 2026-12-21 12:13 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MSFT | aufwaerts | behalten | trend_rsi(2, 8, 50, 100) | 2.3 | -17.9 | 0.28 / -0.93 | 3/4 im Plus (+13.1, +2.2, +3.1, -0.5) | Bestehende Strategie bleibt besser |
-| MSFT | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| MSFT | seitwaerts | behalten | rsi_reversion(5, 30, 40) | 6.8 | -11.5 | 0.84 / -0.69 | 3/3 im Plus (+0.2, –, +9.7, +2.0) | Bestehende Strategie bleibt besser |
-| MSFT | volatil | behalten | sma_cross(6, 200) | 5.0 | -6.0 | 0.82 / -0.25 | 2/2 im Plus (–, –, +0.3, +3.8) | Weiterhin bester Kandidat |
-| ANT | alle | keine | – | – | – | – | – | Zu wenig Kursdaten |
+| NVDA | aufwaerts | behalten | trend_rsi(2, 15, 60, 72) | 13.0 | -2.9 | 0.75 / 0.11 | 4/4 im Plus (+21.2, +21.8, +7.5, +9.0) | Bestehende Strategie bleibt besser |
+| NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.4 | 0.13 / -0.64 | 2/2 im Plus (–, –, +11.1, +12.5) | Bestehende Strategie bleibt besser |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot hat keine Gewinne erzielt, was auf einen Mangel an effektiver Handelshandhabung oder fehlenden Marktnachrichten hinweist.
-- Es könnte sein, dass der Bot nicht in der Lage war, sich auf wichtige Kursbewegungen zu konzentrieren, da keine großen Bewegungen in den Daten vorhanden waren.
+- Der Bot hat keine trades abgeschlossen, was ein deutliches Indiz dafür ist, dass er möglicherweise in der Handhabung oder der Analyse der Daten Schwierigkeiten hatte.
+- Da der Gesamtertrag 0 ist, deutet dies darauf hin, dass der Bot in der Handhabung seiner Strategien nicht erfolgreich war.
 
 **Fehlende Informationen:**
-- Termine wie Quartalszahlen oder Makrodaten
-- Sektortrends
+- Es fehlen wichtige Informationen wie Quartalszahlen, Makrodaten und Sektortrends, die wahrscheinlich für die erfolgreiche Handhabung von Aktien entscheidend wären.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- Aktie: Der Bot hat keine großen Kursbewegungen verpasst, da keine in den Daten vorhanden waren.
-- Fehlen wichtiger Nachrichten, die eine Handlung hätten veranlassen können.
-
-## IPO-Analyse ANT
-
-Seit Börsengang 2026-11-19 (21 Handelstage): Kurs 155.07 USD, Ausgabepreis 83.0 USD (+86.8 %).
-Schwankung (annualisiert) 96 %, durchschnittliche Tagesspanne (ATR) 11.28 USD.
-
-| Marke | USD |
-| --- | --- |
-| Allzeithoch | 155.99 |
-| 5-Tage-Schnitt | 135.28 |
-| 10-Tage-Schnitt | 126.52 |
-| Anker (VWAP seit IPO) | 109.45 |
-| Kaufzone | 126.52–135.28 |
-| Stop-Abstand (2 x ATR) | 22.56 |
-
-**Entscheidung jetzt:** abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
-
-**Termine:**
-- 2026-12-21: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung)
-- 2027-01-05: Ende der zweiten Lock-up-Tranche (rund 303 Mio. Aktien frei handelbar)
-
-**Lerntest kurzer Strategien auf Stundenkerzen** (sehr kurze Historie, nur Hinweis):
-
-| Strategie | Training % | Test % | Trades Test | max. Rückgang Test % | Kaufen und Halten Test % |
-| --- | --- | --- | --- | --- | --- |
-| sma_cross(5, 20) | +20.7 | +20.1 | 1 | 4.5 | +20.1 |
-| sma_cross(8, 35) | +19.5 | +20.1 | 1 | 4.5 | +20.1 |
-| rsi_reversion(2, 10, 60) | +1.5 | +0.0 | 0 | 0.0 | +20.1 |
-| rsi_reversion(5, 25, 70) | +4.9 | +0.0 | 0 | 0.0 | +20.1 |
-| breakout(20, 10) | +10.0 | +20.1 | 1 | 4.5 | +20.1 |
-| breakout(35, 14) | +12.4 | +20.1 | 1 | 4.5 | +20.1 |
-
-Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker oder zwei Verlusttrades in Folge.
-
+- Aktie: Der Bot hat keine großen Kursbewegungen verpasst, da keine existieren, aber er hat auch keine trades abgeschlossen, was bedeutet, dass er möglicherweise Schwierigkeiten hatte, die richtigen Zeiten für Handel zu identifizieren.
+- Ursache: Möglicherweise fehlen ihm wichtige Informationen oder hat er Schwierigkeiten mit der Datenanalyse.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.3 %, Rohöl Brent (BZ=F) +3.7 %, Weizen (ZW=F) +5.5 %, Gold (GC=F) -0.8 %, Erdgas (NG=F) -10.6 %, Volatilitätsindex VIX (^VIX) -28.4 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.7 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.5 %, Rohöl Brent (BZ=F) +3.8 %, Weizen (ZW=F) +5.5 %, Gold (GC=F) -0.9 %, Erdgas (NG=F) -10.3 %, Volatilitätsindex VIX (^VIX) -28.6 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.7 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| MSFT | neutral | Die aktuellen Makroindikatoren weisen gemischte Trends auf, was sowohl positive als auch negative Auswirkungen auf Microsoft haben könnte. Geheimdienstwarnungen und ständige Fragen zur Sicherheit könnten negative Konsequenzen haben, während Wachstumstreiber wie Cloud-Dienste und KI weiterhin positive Auswirkungen versprechen. | INTC, GOOGL, AMZN, AAPL, NVDA, CL=F, Semiconductor Warnings, Cloud Services Competition, Technology Sector Trends, Economic Growth Indicators |
-| ANT | neutral | Die aktuelle Situation ist komplex und zeigt both positive und negative Aspekte. Positive Trends umfassen den Eingang von ANT in den Nasdaq-100 und eine starke Aktienbewertung. Negative Faktoren sind die abnehmenden Kurse von verbundenen Unternehmen und die Anzeichen für mögliche Lieferkettenschwierigkeiten. Makro-Indikatoren sind gemischt, was die Bilanz insgesamt stabil hält. | ANTG, DELL, NVDA, CL=F, OIH, Semiconductor Sector, Tech Supply Chain, Economic Growth, Oil Prices |
+| NVDA | negativ | Die Schlagzeilen deuten auf wachsende Sorgen hin, die in den zuletzt 5 Tagen gemeldet wurden. Zudem zeigt der Aktienkurs von -10.26% für Erdgas einen signifikanten Abfall, was die Wirtschafts- und Marktbedingungen negativ beeinflusst. Auch die Schlagzeile 'Jefferies Has a Surprising Message for Nvidia Stock Investors' deutet auf potenzielle negative Entwicklungen hin. | TSLA, MSFT, AMD, INTC, CL=F, Elektronikindustrie, Autofahrzeugsektoren, Technologie-Markt, Semikondensatoren |
 
 ## Ideen des Sprachmodells
 
-Basierend auf den vorliegenden Ergebnissen, lassen sich einige Schwächen erkennen, insbesondere den Mangel an Trade-Aktivität und den fehlenden Gewinn. Es könnte darauf hindeuten, dass die Strategien noch nicht optimal eingesetzt werden.
+Betrachtet die Ergebnisse und Tendenzen, wird vorgeschlagen, Strategien, die häufigere Handelshandhabung und die Berücksichtigung von Makrodaten und Quartalszahlen zu integrieren, um das Modell zu verbessern.
 
+- rsi_reversion(2, 15, 70): Kurze Zeiträume und hohe Sensitivität für Verkaufs- und Kaufsignalen könnten zu häufigeren und profitablen Transaktionen führen.
+- trend_rsi(3, 15, 65, 120): Mittlere Zeiträume und hohe Sensitivität könnten zu stärkeren Trends und besseren Handelssignalen führen.
+- sma_cross(15, 200): Langfristiger Schnell-SMA kann zu stärkeren Kursbewegungen führen und mehr Gewinnchancen eröffnen.
+- trend_rsi(5, 20, 70, 250): Erhöhte Anzahl der Tageskursbewegungen könnte zu besserem Timing und besseren Transaktionen führen.
+- rsi_reversion(3, 20, 80): Kurze Zeiträume und hohe Sensitivität könnten zu häufigeren und profitablen Transaktionen führen.
+- sma_cross(10, 150): Mittelwerte Zeiträume könnten zu stärkeren Kursbewegungen führen und mehr Gewinnchancen eröffnen.
+- trend_rsi(4, 20, 75, 100): Kurze Zeiträume und hohe Sensitivität könnten zu häufigeren und profitablen Transaktionen führen.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

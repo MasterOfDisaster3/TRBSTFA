@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9337999619961611,
+  "fx_rate_to_eur": 0.9338999710654494,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -439,6 +439,10 @@
     {
       "time": "2026-12-21T12:08:16+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T12:13:11+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -511,7 +515,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
-      "62c3424a-9e7f-4b9a-a316-c996932f5eb4",
+      "4541e0e9-8262-3fcb-9213-5c34be7d11d2",
       "d1e4d6c5-6a37-3242-86d9-4c6e7d5bb67d",
       "b9c2135f-a614-38a3-a9b0-3807f430e864",
       "7b16c11b-a25c-3c7b-9b91-9a709846dbf4",
@@ -529,6 +533,7 @@
       "aab0f041-63be-3136-afe0-488552175d83",
       "e9bd401a-7375-3822-a2aa-ef7cb0518d09",
       "0c1f8bc7-3289-33a7-a70a-f1278346b4c9",
+      "62c3424a-9e7f-4b9a-a316-c996932f5eb4",
       "9dd0e27a-ef3d-3ec0-b1ab-5a5b7b496268",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
       "d8885d5e-06ac-3cde-a15e-70be44cdf8b1",
@@ -612,10 +617,10 @@
       "4ec310eb-430b-396a-afb0-6ff136bf0491",
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
+      "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
-      "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "3e3d016d-5877-305f-b52b-ec4fc5280824",
       "7214da93-467f-3991-9ec0-7f862f475838",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
@@ -820,6 +825,7 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "00f629ff-fed5-43b5-8086-c405ed67093e",
       "18c197bf-1084-36d0-9287-8e60197df2e0",
       "bba207f7-868a-323a-9fea-a24e77116f8e",
@@ -834,12 +840,12 @@
       "c4de1b4c-2320-3d16-8953-2065dd468789",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "b800351d-a099-3c50-bdb5-a202189582d3",
-      "6e3392bb-557f-3803-bc77-0457646ab5a6",
       "5a1c10c1-14a2-4184-99f2-fba5407495c8",
+      "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "340a37d0-0f45-3951-9745-66732c6b7625",
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
-      "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "6e3392bb-557f-3803-bc77-0457646ab5a6",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
@@ -2697,6 +2703,32 @@
         {
           "title": "Anthropic Shares Fall More Than 2% in Premarket Trading Following Nasdaq-100 Inclusion",
           "link": "https://investorshub.advfn.com/market-news/article/42263/anthropic-shares-fall-more-than-2-in-premarket-trading-following-nasdaq-100-inclusion?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Jefferies Has a Surprising Message for Nvidia Stock Investors",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jefferies-surprising-message-nvidia-stock-120145786.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf einen allgemeinen Markttest der Inflation hin und weisen keine spezifischen Kursbewegungen oder Risiken für ANT auf. Die Aktie ist Teil des Nasdaq-100 und wird von positiven Aspekten begleitet, obwohl auch negative Trends existieren. Der gegenwärtige Zustand bleibt stabil",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Wall Street’s Santa Claus Rally Faces Inflation Test, Bitcoin Trails Stocks, ANT Shares  Join Nasdaq-100 – 3 Charts To Watch This Week",
+          "link": "https://stocktwits.com/news-articles/markets/equity/pce-inflation-bitcoin-slump-ant-stock-nasdaq-100-debut-3-charts-to-watch-this-week/cNdQIfYRa3t?.tsrc=rss"
         }
       ]
     }

@@ -695,5 +695,28 @@
       "Fehlen wichtiger Nachrichten, die eine Handlung hätten veranlassen können."
     ],
     "time": "2026-12-21T12:03:22+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine trades abgeschlossen, was ein deutliches Indiz dafür ist, dass er möglicherweise in der Handhabung oder der Analyse der Daten Schwierigkeiten hatte.",
+      "Da der Gesamtertrag 0 ist, deutet dies darauf hin, dass der Bot in der Handhabung seiner Strategien nicht erfolgreich war."
+    ],
+    "missing_info": [
+      "Es fehlen wichtige Informationen wie Quartalszahlen, Makrodaten und Sektortrends, die wahrscheinlich für die erfolgreiche Handhabung von Aktien entscheidend wären."
+    ],
+    "missed": [
+      "Aktie: Der Bot hat keine großen Kursbewegungen verpasst, da keine existieren, aber er hat auch keine trades abgeschlossen, was bedeutet, dass er möglicherweise Schwierigkeiten hatte, die richtigen Zeiten für Handel zu identifizieren.",
+      "Ursache: Möglicherweise fehlen ihm wichtige Informationen oder hat er Schwierigkeiten mit der Datenanalyse."
+    ],
+    "time": "2026-12-21T12:13:15+00:00"
   }
 ]
