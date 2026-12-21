@@ -1,73 +1,56 @@
-# Laborbericht 2026-12-21 14:23 UTC
+# Laborbericht 2026-12-21 14:39 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ANT | alle | keine | – | – | – | – | – | Zu wenig Kursdaten |
+| AAPL | aufwaerts | behalten | rsi_reversion(5, 20, 70) | 9.4 | 8.9 | 0.69 / 0.42 | 3/3 im Plus (–, +8.6, +12.8, +1.9) | Weiterhin bester Kandidat |
+| AAPL | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| AAPL | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| AAPL | volatil | neu | rsi_reversion(2, 15, 60) | 9.2 | 19.6 | 2.02 / 1.78 | 2/2 im Plus (–, –, +2.6, +0.5) | Neu ins Repertoire aufgenommen |
+| MSFT | aufwaerts | behalten | trend_rsi(2, 8, 50, 100) | 2.3 | -18.9 | 0.28 / -0.98 | 3/4 im Plus (+13.1, +2.2, +3.1, -0.5) | Bestehende Strategie bleibt besser |
+| MSFT | abwaerts | verbessert | trend_rsi(2, 10, 86, 75) | 11.0 | 27.1 | 1.46 / 1.10 | 0/1 im Plus (-0.9, –, –, –) | Ersetzt trend_rsi(2, 10, 60, 75) |
+| MSFT | seitwaerts | behalten | rsi_reversion(2, 20, 62) | 6.9 | -9.8 | 0.79 / -0.57 | 2/3 im Plus (-2.5, –, +12.5, +1.0) | Bestehende Strategie bleibt besser |
+| MSFT | volatil | behalten | sma_cross(6, 200) | 5.0 | -6.0 | 0.82 / -0.25 | 2/2 im Plus (–, –, +0.3, +3.8) | Weiterhin bester Kandidat |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot hat keine Gewinne oder Verluste erbracht, was bedeutet, dass er möglicherweise keine sinnvollen Handlungen ausgeführt hat. Dies deutet darauf hin, dass der Algo möglicherweise nicht korrekt oder fehlerhaft ist.
+- Die Schlagzeilen und Nachrichten sollten genauer analysiert werden, um relevante Informationen für die Handelsstrategie zu extrahieren.
+- Die Kursbewegungen der großen Aktien wurden nicht korrekt erkannt, was zu einem PnL von 0 führt.
+- Eine stärkere Integration von Makrodaten und spezifischen Nachrichten in die Handelsstrategie ist notwendig, um besser gezielt zu handeln.
+- Die Strategie sollte flexibler sein, um auf plötzliche Kursbewegungen wie die bei Meta reagieren zu können.
 
 **Fehlende Informationen:**
-- Keine Nachrichtentexte in den Daten sind vorhanden, um zu sehen, ob relevante Ereignisse unbearbeitet waren.
+- Quartalszahlen
+- Makrodaten
+- Sektortrends
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- {'Aktie': 'Unbekannt', 'Ursache': 'Der Bot konnte keine Handlungen ausführen, da keine trades abgeschlossen wurden. Möglicherweise fehlen ihm Kriterien zur Entscheidung für oder gegen eine Handlung.'}
-
-## IPO-Analyse ANT
-
-Seit Börsengang 2026-11-19 (21 Handelstage): Kurs 155.07 USD, Ausgabepreis 83.0 USD (+86.8 %).
-Schwankung (annualisiert) 96 %, durchschnittliche Tagesspanne (ATR) 11.28 USD.
-
-| Marke | USD |
-| --- | --- |
-| Allzeithoch | 155.99 |
-| 5-Tage-Schnitt | 135.28 |
-| 10-Tage-Schnitt | 126.52 |
-| Anker (VWAP seit IPO) | 109.45 |
-| Kaufzone | 126.52–135.28 |
-| Stop-Abstand (2 x ATR) | 22.56 |
-
-**Entscheidung jetzt:** abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
-
-**Termine:**
-- 2026-12-21: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung)
-- 2027-01-05: Ende der zweiten Lock-up-Tranche (rund 303 Mio. Aktien frei handelbar)
-
-**Lerntest kurzer Strategien auf Stundenkerzen** (sehr kurze Historie, nur Hinweis):
-
-| Strategie | Training % | Test % | Trades Test | max. Rückgang Test % | Kaufen und Halten Test % |
-| --- | --- | --- | --- | --- | --- |
-| sma_cross(5, 20) | +20.7 | +20.1 | 1 | 4.5 | +20.1 |
-| sma_cross(8, 35) | +19.5 | +20.1 | 1 | 4.5 | +20.1 |
-| rsi_reversion(2, 10, 60) | +1.5 | +0.0 | 0 | 0.0 | +20.1 |
-| rsi_reversion(5, 25, 70) | +4.9 | +0.0 | 0 | 0.0 | +20.1 |
-| breakout(20, 10) | +10.0 | +20.1 | 1 | 4.5 | +20.1 |
-| breakout(35, 14) | +12.4 | +20.1 | 1 | 4.5 | +20.1 |
-
-Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker oder zwei Verlusttrades in Folge.
-
+- META: Panikverkauf durch unzureichende Reaktion auf den starken Kursrückgang.
+- SPY: Fehlen relevante Informationen über Marktstimmung und Panikverkauf.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +5.5 %, Rohöl Brent (BZ=F) +4.6 %, Weizen (ZW=F) +5.4 %, Gold (GC=F) -1.3 %, Erdgas (NG=F) -10.9 %, Volatilitätsindex VIX (^VIX) -29.5 %, US-Zinsen 10 Jahre (^TNX) +3.1 %, Euro in Dollar (EURUSD=X) -0.7 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +5.3 %, Rohöl Brent (BZ=F) +4.5 %, Weizen (ZW=F) +5.4 %, Gold (GC=F) -1.3 %, Erdgas (NG=F) -11.1 %, Volatilitätsindex VIX (^VIX) -29.6 %, US-Zinsen 10 Jahre (^TNX) +3.5 %, Euro in Dollar (EURUSD=X) -0.7 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| ANT | negativ | Die Schlagzeilen weisen auf mögliche Risiken hin, insbesondere die Warnung von RBC über einen Kondensationsballon an AI-Infrastruktur-Verbrauch. Gleichzeitig zeigten die Aktien von Verbündeten wie TSM und QCOM aufsteigende Trends, was eine positive Dynamik für den Markt allgemein andeutet, aber für ANT eine herausfordernde Situation bedeutet. | ANTG, TSM, QCOM, CL=F, OIL, 5G-Technologie, Semikonduktoren, Ölpreise, Technologie-Markt |
+| AAPL | positiv | Die Schlagzeilen deuten auf positive Entwicklungsmöglichkeiten hin, insbesondere im Bereich der Technologie, was auch die 5-Tage-Performance von Apple (AAPL) unterstützt. Zusätzlich haben Unternehmen wie Microsoft (MSFT) und Google (GOOGL) positive Trends, die den Markt für Apple positiv beeinflussen könnten. | MSFT, AMZN, GOOGL, TSLA, NVDA, Semikundenschach, Technologie-Markt, E-ECommerce, Elektrofahrzeuge |
+| MSFT | positiv | Microsoft profitiert von der stärksten Ansteiger-Rate unter den betrachteten Aktien, was eine positive Entwicklung zeigt. Geopolitische Risiken sind gering, und die Schlagzeilen deuten auf zukünftige Chancen hin. | INTC, AMZN, ADBE, APPL, CL=F, Semikundenschäume, E-Commerce, Software-Markt, Apple |
 
 ## Ideen des Sprachmodells
 
-Basiert auf den Ergebnissen und den Nachbetrachtungen, werden neue Strategie-Ideen vorgeschlagen, die spezifischere Marktbedingungen berücksichtigen, Stop-Loss- und Gewinn-Aufnahmemechanismen einbinden sowie die Einführung von Positionen für Gewinnabzüge in Betracht ziehen.
+Betrachtet werden sollten strategische Anpassungen, um die Handelschancen zu verbessern, insbesondere durch die Berücksichtigung von Makrodaten, Sektortrends und Nachrichten. Flexibilität der Strategie ist ebenfalls entscheidend, um plötzliche Kursbewegungen wie bei Meta zu meistern.
 
-- rsi_reversion(2, 15, 65): Mittlere RSI-Werte mit einem hohen Verkaufs-Trigger, um scharfe RSI-Hochpunkte zu identifizieren.
-- trend_rsi(2, 20, 60, 150): Long-term-tendenz basierend auf RSI mit einem hohen Verkaufs-Trigger.
-- trend_rsi(5, 30, 70, 200): Long-term-tendenz basierend auf RSI mit einem niedrigen Verkaufs-Trigger.
-- rsi_reversion(3, 20, 60): Mittlere RSI-Werte mit einem niedrigen Verkaufs-Trigger, um RSI-Niedrigpunkte zu identifizieren.
+- rsi_reversion(2, 15, 60): Optimiertes Wiederkehren des RSI an Kriticalitätsniveaus
+- trend_rsi(3, 20, 75, 150): Erhöhter Trend-RSI mit längeren Trend-Filtern
+- sma_cross(5, 200): Kürzere Kürzungsperiode für schnelleres Handeln
+- rsi_reversion(10, 25, 80): Erhöhte RSI-Periode für längere Kursbewegungen
+- trend_rsi(2, 10, 55, 75): Kürzere RSI-Periode mit kürzeren Trend-Filtern
+- sma_cross(15, 120): Mittlere Kürzungsperiode für Balance zwischen Geschwindigkeit und Stabilität
+- rsi_reversion(5, 20, 60): Optimierte Wiederkehren des RSI an Kriticalitätsniveaus
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

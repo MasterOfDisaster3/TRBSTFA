@@ -4,44 +4,44 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,337.00 |
-| Marktwert Portfolio | 4,491.04 | 4,193.29 |
-| Liquidität (Cash) | 5,496.47 | 5,132.05 |
-| **Depotwert gesamt** | **9,987.51** | **9,325.34** |
-| **Performance seit Start** | **-12.49 (-0.12 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.69 % | |
+| Startkapital | 10,000.00 | 9,338.00 |
+| Marktwert Portfolio | 4,496.15 | 4,198.51 |
+| Liquidität (Cash) | 5,496.47 | 5,132.60 |
+| **Depotwert gesamt** | **9,992.62** | **9,331.11** |
+| **Performance seit Start** | **-7.38 (-0.07 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.63 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 339.71
-- MSFT (aufwaerts): hold – Kurs 464.17
-- NVDA (volatil): hold – Kurs 145.38
-- AMZN (aufwaerts): hold – Kurs 268.54
-- GOOGL (abwaerts): hold – Kurs 295.81; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf SpaceX und haben keine direkte Auswirkung auf Google.)
-- META (seitwaerts): hold – Kurs 730.57
-- JPM (seitwaerts): hold – Kurs 304.82
-- XOM (seitwaerts): hold – Kurs 154.00
-- KO (aufwaerts): hold – Kurs 93.17
-- SPY (volatil): hold – Kurs 732.46
-- SH (volatil): hold – Kurs 33.75
-- PSQ (volatil): hold – Kurs 26.67
+- AAPL (aufwaerts): hold – Kurs 340.11; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Apple ist in einem Prozess, um Teil des iPhone 16-Abwicklungsvertrages zu werden, und die Schlagzeile weist auf positive Entwicklungen in der AI-Tech-Szene hin, die die Aktie potenziell positiv beeinflussen könnte.)
+- MSFT (aufwaerts): hold – Kurs 461.61; 3 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen. Geopolitische und technologische Entwicklungen, insbesondere in Bezug auf AI, könnten die Geschäftsprosspekte von Microsoft stark beeinflussen. Zusätzlich treten Risiken auf, die mit Unstabilität in der Wirtschaft und möglichen Marktreaktionen verknüpft sind.)
+- NVDA (volatil): hold – Kurs 142.73; 7 neue Meldung(en), Sprachmodell: unveraendert (Die neue Nachrichten beziehen sich hauptsächlich auf die Allgemeinlage und andere Aktien, ohne direktes Einflusspotenzial auf NVDA. Die strategische Position bleibt unverändert, da keine Kursrelevanten Ereignisse aufgezeigt werden.)
+- AMZN (aufwaerts): hold – Kurs 268.87; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf zukünftige Projekte und positive Prognosen, die im Moment noch keinen direkten Einfluss auf die Aktienentwicklung haben. Die Makro-Marktindikatoren weisen keine klare Tendenz auf, und es gibt gemischte Nachrichten bezüglich Amazon. Da keine klare Aktionsempfehlung )
+- GOOGL (abwaerts): hold – Kurs 294.96; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf positive Entwicklungen im Cloud-Business, was das Unternehmen positiv beeinflussen könnte. Allerdings sind die makroökonomischen Indikatoren gemischt und es gibt weiterhin Risiken wie Konkurrenz und Regulierungen. Da keine aktive Strategie laufft, bleibt die Strate)
+- META (seitwaerts): hold – Kurs 726.72; 1 neue Meldung(en), Sprachmodell: nachkaufen (starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.)
+- JPM (seitwaerts): hold – Kurs 305.02
+- XOM (seitwaerts): hold – Kurs 154.75
+- KO (aufwaerts): hold – Kurs 93.23
+- SPY (volatil): hold – Kurs 731.98; 1 neue Meldung(en), Sprachmodell: unveraendert (Markt ist neutral, VIX abgesunken, gemischte Makrotrends. Neuigkeit bezieht sich auf politischen Bereich und hat bisher keinen direkten Einfluss auf die Strategie.)
+- SH (volatil): hold – Kurs 33.81
+- PSQ (volatil): hold – Kurs 26.70
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 339.71 | 679.42 | +0.53 |
-| JPM | 3 | 304.38 | 304.82 | 914.46 | +0.14 |
-| KO | 10 | 93.43 | 93.17 | 931.70 | -0.27 |
-| PSQ | 37 | 26.80 | 26.67 | 986.79 | -0.50 |
-| SH | 29 | 34.03 | 33.75 | 978.67 | -0.82 |
+| AAPL | 2 | 337.93 | 340.11 | 680.22 | +0.65 |
+| JPM | 3 | 304.38 | 305.02 | 915.06 | +0.21 |
+| KO | 10 | 93.43 | 93.23 | 932.30 | -0.21 |
+| PSQ | 37 | 26.80 | 26.70 | 988.08 | -0.37 |
+| SH | 29 | 34.03 | 33.81 | 980.49 | -0.64 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 339.71 | 2 | bei 312.53 USD oder tiefer |
+| AAPL | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 340.70 | 2 | bei 313.44 USD oder tiefer |
 | AAPL | Take-Profit-Order (Limit-Verkauf) | 2 | bei 439.09 USD oder höher |
 | JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 306.64 | 3 | bei 282.11 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |

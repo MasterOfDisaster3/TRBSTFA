@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9336999743440337,
-  "last_equity": 9987.511890802383,
+  "fx_rate_to_eur": 0.9337999619961611,
+  "last_equity": 9992.624866876602,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -551,6 +551,10 @@
     {
       "time": "2026-12-21T14:32:49+00:00",
       "equity": 9987.51
+    },
+    {
+      "time": "2026-12-21T14:38:07+00:00",
+      "equity": 9992.62
     }
   ],
   "start_capital": 10000.0,
@@ -558,6 +562,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "a26c8237-f701-3d0e-bffb-685080180634",
       "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
       "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
@@ -569,7 +574,6 @@
       "49c41a70-bce4-3941-abbc-efdcbb3e742f",
       "996243a5-a6ba-3d7f-b5ac-08041db41ff9",
       "e024708a-caff-38c5-8496-0cd6b5220b80",
-      "38a13159-d223-32c0-aae2-cc0af43d864d",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
@@ -577,6 +581,7 @@
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "23154427-206f-3f14-b6c0-db38a9043946",
+      "38a13159-d223-32c0-aae2-cc0af43d864d",
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
@@ -599,17 +604,17 @@
     ],
     "MSFT": [
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "851508d1-7a31-302c-989b-e7052eb2c530",
+      "a26c8237-f701-3d0e-bffb-685080180634",
       "a1a7c681-1a34-32c1-8b71-cda7293475a3",
+      "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "63a0d1aa-9182-370f-a369-5675ff687dd9",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
-      "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "a87976e1-24e3-3c60-8897-1c05b316ce53",
       "c98efa18-518b-3a3c-a086-286b0ddac85e",
-      "aeb5688a-1928-3932-b629-8aa25e8782f8",
-      "8963d9a0-a5c7-303e-a99e-0db50c8b6175",
       "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
@@ -617,6 +622,9 @@
       "f74f7c25-4bf1-3945-96cf-697abd96b93d",
       "9a6d3e62-581a-36e3-8a96-fa8c83c18ada",
       "f2e8257b-4f3b-3a91-b37f-848c916170ed",
+      "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "aeb5688a-1928-3932-b629-8aa25e8782f8",
+      "8963d9a0-a5c7-303e-a99e-0db50c8b6175",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
@@ -651,23 +659,30 @@
     "NVDA": [
       "dffa54ad-fa56-45df-baf4-0cbc6849b53f",
       "25039981-2442-4757-9b78-bd00b7403cf1",
-      "4cb2111a-3464-4e0e-83b8-23553396eeda",
-      "2431fb85-e062-4be0-b447-b3ee6d88282a",
+      "acf49044-8f15-337e-b7d8-5eb61374f708",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "60e9d04d-2e44-3dee-abbb-4bfdb17c457b",
       "537bcb6a-6007-31f6-a334-bbac17057540",
       "84b922ad-e1b1-3e51-910f-25a9a9ed6410",
-      "95faf345-9ddb-3f92-9a67-2792a8852cb1",
-      "3573807a-3893-3505-860d-4543a0154f72",
-      "23e405f4-1edc-3608-9a14-72310352de1f",
+      "587ee272-f817-3029-a2ba-ad8073aedcb3",
+      "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "8c4d6cfe-1180-361c-b681-ea1144d0381e",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
-      "755d36d8-ddce-3c23-9b74-437eba5abbdf",
-      "61f432f5-73b8-3e33-a406-bafb7de4476b",
+      "235376db-7315-3ec7-967f-ff0cfd4b038f",
+      "bf3f2a43-2d86-3e98-bac0-41d9b1dd5cc1",
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "de7a3a3b-c92c-323d-bd92-e11fa5cad6cc",
+      "e1400044-088b-302e-b0e7-d2be8cfee1c3",
+      "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "2431fb85-e062-4be0-b447-b3ee6d88282a",
+      "95faf345-9ddb-3f92-9a67-2792a8852cb1",
+      "3573807a-3893-3505-860d-4543a0154f72",
+      "23e405f4-1edc-3608-9a14-72310352de1f",
+      "755d36d8-ddce-3c23-9b74-437eba5abbdf",
+      "61f432f5-73b8-3e33-a406-bafb7de4476b",
       "c07c2688-8836-380e-8d5e-6cd57b80f22e",
       "3b149bf7-46e2-39a4-b4f6-2ca85be943f8",
       "17661088-ceea-3f49-87fc-661a3159ffdd",
@@ -772,6 +787,8 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "484d6d26-72ff-3067-b4a8-be9a22d103c9",
+      "a26c8237-f701-3d0e-bffb-685080180634",
       "57f03668-c517-3ef1-bebe-ed9c9f5d6c72",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
@@ -780,8 +797,6 @@
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "5f5bc05f-27b9-37c9-a067-ddf40f099ee0",
       "dd7b5373-9ace-3582-8f18-cdf4da028b3a",
-      "d0c17c3d-68b5-35bc-bc9b-8b850265f971",
-      "826d5166-c443-3a87-85d4-36f805b5e391",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "406f5d9e-4f62-3857-8db2-a6ff8e28b955",
       "c98efa18-518b-3a3c-a086-286b0ddac85e",
@@ -791,6 +806,8 @@
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "d0c17c3d-68b5-35bc-bc9b-8b850265f971",
+      "826d5166-c443-3a87-85d4-36f805b5e391",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "d9c7922d-79af-3740-8b5d-4e589801a425",
@@ -826,6 +843,7 @@
     ],
     "GOOGL": [
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "467b670c-e221-3ff1-9e53-89d2233334c1",
       "dbc6aebb-ed10-39e4-a93e-31c0344ba9de",
       "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
       "bcdeedb0-0b5a-3ad7-a5d7-fb8729af2240",
@@ -833,7 +851,6 @@
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
-      "23e405f4-1edc-3608-9a14-72310352de1f",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "17661088-ceea-3f49-87fc-661a3159ffdd",
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
@@ -845,6 +862,7 @@
       "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
+      "23e405f4-1edc-3608-9a14-72310352de1f",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "13bf3e95-b05c-340c-a245-3337a599f24c",
       "e25a8021-7321-3cc7-8789-fa9089689d0c",
@@ -885,14 +903,15 @@
       "353ae5a7-09b2-377e-9263-228160e63f7b",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
+      "235376db-7315-3ec7-967f-ff0cfd4b038f",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "7227b122-3724-3234-9c58-f85626e9bdf1",
-      "fcb907d4-a153-30c5-813b-304d2d5166a6",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "9b0503b9-7223-38cc-8577-06952b388253",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "826d5166-c443-3a87-85d4-36f805b5e391",
+      "fcb907d4-a153-30c5-813b-304d2d5166a6",
       "5287167c-2c1e-319d-925d-1b3cb8af0aee",
       "01f94420-c1b9-31e3-97a1-29f88e208373",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
@@ -1005,7 +1024,7 @@
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
-      "96e5dee8-fa17-302f-946b-d2c7b93e5181",
+      "1d90df91-9e93-3823-ad4d-89c80dfe57f5",
       "cd33517c-0cf2-3a12-9e3f-8540b74444c0",
       "260317b2-de36-38b1-931e-fcc5ebac80c5",
       "e8bead0b-bb39-3526-bada-831891af1d18",
@@ -1019,6 +1038,7 @@
       "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
       "e17ca587-407e-30b8-8282-f47842cf23b4",
       "53c85f78-1821-358a-9e7f-a96aedaf6802",
+      "96e5dee8-fa17-302f-946b-d2c7b93e5181",
       "2448ecca-32ef-3cfe-b15f-7b215ef61766",
       "5ad1fa57-1a8a-3a6a-b594-ec66ec4b876c",
       "57c348cf-1fc5-3232-9054-25879b5a23b3",
@@ -1054,22 +1074,28 @@
     "ANT": [
       "a005d354-f9f5-4d4c-a22f-6ac486bab32d",
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
-      "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "7a066073-eb7e-3b26-b849-8946212af17e",
+      "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
       "bd419c05-52d9-303c-acd6-3b419757d10f",
       "bd5e9cb2-57cf-3604-a652-afd72b96be32",
       "3573807a-3893-3505-860d-4543a0154f72",
       "23e405f4-1edc-3608-9a14-72310352de1f",
-      "745fd136-4198-307a-94b1-c446168bd5ae",
-      "e43fdc8a-f808-30b4-bad2-236727fefd81",
-      "18c197bf-1084-36d0-9287-8e60197df2e0",
+      "467b670c-e221-3ff1-9e53-89d2233334c1",
+      "acf49044-8f15-337e-b7d8-5eb61374f708",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "ee68afd5-8333-3907-b137-20d0db4ebb37",
+      "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "25039981-2442-4757-9b78-bd00b7403cf1",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "d2cfed23-3770-3739-a82a-1afca8ee7599",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
+      "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "745fd136-4198-307a-94b1-c446168bd5ae",
+      "e43fdc8a-f808-30b4-bad2-236727fefd81",
+      "18c197bf-1084-36d0-9287-8e60197df2e0",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
@@ -1121,134 +1147,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T14:32:35+00:00",
-    "MSFT": "2026-12-21T14:32:33+00:00",
-    "NVDA": "2026-12-21T14:32:34+00:00",
-    "AMZN": "2026-12-21T14:32:37+00:00",
-    "GOOGL": "2026-12-21T14:32:40+00:00",
-    "META": "2026-12-21T14:32:42+00:00",
-    "JPM": "2026-12-21T14:32:42+00:00",
-    "XOM": "2026-12-21T14:32:13+00:00",
-    "KO": "2026-12-21T14:32:44+00:00",
-    "SPY": "2026-12-21T14:32:46+00:00",
-    "SH": "2026-12-21T14:32:34+00:00",
-    "PSQ": "2026-12-21T14:32:47+00:00",
-    "ANT": "2026-12-21T14:32:48+00:00"
+    "AAPL": "2026-12-21T14:37:35+00:00",
+    "MSFT": "2026-12-21T14:37:38+00:00",
+    "NVDA": "2026-12-21T14:37:42+00:00",
+    "AMZN": "2026-12-21T14:37:45+00:00",
+    "GOOGL": "2026-12-21T14:37:50+00:00",
+    "META": "2026-12-21T14:37:52+00:00",
+    "JPM": "2026-12-21T14:37:54+00:00",
+    "XOM": "2026-12-21T14:37:55+00:00",
+    "KO": "2026-12-21T14:37:56+00:00",
+    "SPY": "2026-12-21T14:37:57+00:00",
+    "SH": "2026-12-21T14:37:56+00:00",
+    "PSQ": "2026-12-21T14:37:11+00:00",
+    "ANT": "2026-12-21T14:38:02+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Robert Kiyosaki und seine Aussage zu Crypto und weist keine direkten Kursrelevanz auf. Die gegebenen Makroindikatoren deuten auch keine direkten Einflüsse auf AAPL.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "We Decoded Robert Kiyosaki’s Cryptic Post After His Crypto Exit",
-          "link": "https://beincrypto.com/robert-kiyosaki-cryptic-x-post-decoded-crypto-exit/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf das Beginn der Handelshandling von Stock Futures und gibt keine spezifischen Informationen über ANT oder das makroökonomische Umfeld, das einen Einfluss auf die Aktie haben könnte.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Stock Futures Begin Trading After Best Market Rally Since April 2025",
-          "link": "https://finance.yahoo.com/m/72495b0c-d407-3c01-b5c9-322209f02842/stock-futures-begin-trading.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf einen spezifischen Deal von IREN mit Microsoft und deutet an, dass Microsoft noch immer positive Perspektiven hat, ohne direkte Kursbewegungen oder Makroereignisse zu verbreiten. Es gibt keinen eindeutigen Grund, die Strategie zu ändern.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "$1,000 in IREN Stock at Its Peak Is Now Worth About $174. Its $9.7 Billion Microsoft Deal Explains Why Bulls Haven’t Given Up.",
-          "link": "https://www.barchart.com/story/news/9371879/1-000-in-iren-stock-at-its-peak-is-now-worth-about-174-its-9-7-billion-microsoft-deal-explains-why-bulls-havent-given-up?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen: Aktie NVDA hat einen starken Anstieg, dabei stehen jedoch Risiken wie Semikundiererkrise und US-Chinashandelsbeziehungen. Die Schlagzeilen deuten auf optimistische Prognosen hin, aber auch auf aktive politische Maßnahmen. Neben den makroökonomischen Indikatoren gibt es Anzeiche",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Dow Jones Futures Due After Big Market Rally; CrowdStrike, Tesla, SpaceX Among 17 Buys",
-          "link": "https://finance.yahoo.com/m/1bf633b0-01d8-34d0-bb8b-ab2c3d19cc98/dow-jones-futures-due-after.html?.tsrc=rss"
-        },
-        {
-          "title": "$1,000 in IREN Stock at Its Peak Is Now Worth About $174. Its $9.7 Billion Microsoft Deal Explains Why Bulls Haven’t Given Up.",
-          "link": "https://www.barchart.com/story/news/9371879/1-000-in-iren-stock-at-its-peak-is-now-worth-about-174-its-9-7-billion-microsoft-deal-explains-why-bulls-havent-given-up?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht betrifft eine historische Wiederherstellung des Aktienpreises von Coca-Cola nach einem langen Verluststreik und weist auf zukunftsgewisse Trends hin, die aber nicht direkt kursrelevant sind. Momentan ist keine aktive Strategie aktiviert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Coca-Cola Stock Has Ended Its Longest Losing Streak in More Than 3 Years. History Says What It Usually Does Next.",
-          "link": "https://www.fool.com/investing/2026/12/20/coca-cola-stock-has-ended-its-longest-losing-streak-in-more-than-3-years-history-says-what-it-usually-does-next/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf ein Event für Micron Technologies (MU), nicht für Apple (AAPL). Derzeit besteht keine aktive Strategie für AAPL.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Apple Has Given Micron an $8.5 Billion Opportunity. 3 Missing Details Matter for MU Stock.",
-          "link": "https://www.barchart.com/story/news/9372424/apple-has-given-micron-an-8-5-billion-opportunity-3-missing-details-matter-for-mu-stock?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia Stock Is on Track to Do Something It Has Never Done in Its 27-Year History.",
-          "link": "https://www.fool.com/investing/2026/12/20/nvidia-stock-is-on-track-to-do-something-it-has-never-done-in-its-27-year-history/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf OpenAI und Anthropic, die nicht direkt mit der Aktie ANT verbunden sind. Aktuelle Makroereignisse wie die Preisanstiege von Rohstoffen und die volatilitätsreduzierte Stimmung haben mehr Einfluss auf die Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "OpenAI delayed its IPO while Anthropic went public during a selloff. Now lenders are getting squeamish. ‘There’s been a divergence between the two’",
-          "link": "https://finance.yahoo.com/technology/ai/articles/openai-delayed-ipo-while-anthropic-220601534.html?.tsrc=rss"
-        },
-        {
-          "title": "3 AI Infrastructure Stocks to Watch After Anthropic Tightens Claude Training Rules",
-          "link": "https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-watch-010830154.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4076,6 +3990,154 @@
           "link": "https://www.fool.com/investing/2026/12/21/here-s-the-price-where-i-d-buy-spacex-stock-now-that-its-usd104-billion-insider-unlock-is-behind-it/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T14:37:35+00:00",
+      "symbol": "AAPL",
+      "decision": "neu_pruefen",
+      "reason": "Strategie neu testen: Apple ist in einem Prozess, um Teil des iPhone 16-Abwicklungsvertrages zu werden, und die Schlagzeile weist auf positive Entwicklungen in der AI-Tech-Szene hin, die die Aktie potenziell positiv beeinflussen könnte.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Dan Ives Says Market Is Mispricing These 5 AI Tech Winners For 2027 — Names MSFT, PLTR, AAPL, CRWD, AMZN",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-says-market-is-mispricing-these-5-ai-tech-winners-for-2027-names-msft-pltr-aapl-crwd-amzn/cNdQ9C6Ra36?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:37:38+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "Strategie neu testen. Geopolitische und technologische Entwicklungen, insbesondere in Bezug auf AI, könnten die Geschäftsprosspekte von Microsoft stark beeinflussen. Zusätzlich treten Risiken auf, die mit Unstabilität in der Wirtschaft und möglichen Marktreaktionen verknüpft sind.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Microsoft CEO Warns of a 'Permanent Tax' From AI Cyberattacks",
+          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-ceo-warns-permanent-tax-143048456.html?.tsrc=rss"
+        },
+        {
+          "title": "Dan Ives Says Market Is Mispricing These 5 AI Tech Winners For 2027 — Names MSFT, PLTR, AAPL, CRWD, AMZN",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-says-market-is-mispricing-these-5-ai-tech-winners-for-2027-names-msft-pltr-aapl-crwd-amzn/cNdQ9C6Ra36?.tsrc=rss"
+        },
+        {
+          "title": "OpenAI’s Momentum Is “Distinctly Negative” After Losing No. 1 to Anthropic, per Scott Galloway. That’s Bad News for Microsoft",
+          "link": "https://www.tikr.com/blog/openais-momentum-is-distinctly-negative-after-losing-no-1-to-anthropic-per-scott-galloway-thats-bad-news-for-microsoft?ref=yahoofinance&tlnk=yf-261221-wxrpfxvv&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:37:42+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neue Nachrichten beziehen sich hauptsächlich auf die Allgemeinlage und andere Aktien, ohne direktes Einflusspotenzial auf NVDA. Die strategische Position bleibt unverändert, da keine Kursrelevanten Ereignisse aufgezeigt werden.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nasdaq Composite Today: What Investors Need to Know Before the Opening Bell",
+          "link": "https://247wallst.com/investing/2026/12/21/nasdaq-composite-today-what-investors-need-to-know-before-the-opening-bell-3/?.tsrc=rss"
+        },
+        {
+          "title": "Trump’s Commerce Chief Wants Nvidia’s Software to Ensure “It Can’t Go to China.” Southeast Asia Sales Feel It First",
+          "link": "https://www.tikr.com/blog/lutnick-nvidia-chips-china-software-lock-southeast-asia-sales?ref=yahoofinance&tlnk=yf-261221-v49fr3fj&.tsrc=rss"
+        },
+        {
+          "title": "Michael Burry Says He’s Getting Close to Shorting Anthropic After a 27% Weekly Surge. Here’s What It Means for a 65-Year-Old With $150,000 in ANT Stock",
+          "link": "https://247wallst.com/investing/2026/12/21/michael-burry-says-hes-getting-close-to-shorting-anthropic-after-a-27-weekly-surge-heres-what-it-means-for-a-65-year-old-with-150000-in-ant-stock/?.tsrc=rss"
+        },
+        {
+          "title": "‘Big Short’ Investor Steve Eisman Says CoreWeave Could Go Bankrupt and Sketched a $100 Million Bet Against Its Debt. CRWV Still Soared 36% Last Week",
+          "link": "https://247wallst.com/investing/2026/12/21/big-short-investor-steve-eisman-says-coreweave-could-go-bankrupt-and-sketched-a-100-million-bet-against-its-debt-crwv-still-soared-36-last-week/?.tsrc=rss"
+        },
+        {
+          "title": "‘As NVIDIA Goes, Goes the Market,’ Says Suze Orman. NVDA Stock Surged 11% Last Week as Bernstein Touted Its Chip Rental Plan",
+          "link": "https://247wallst.com/investing/2026/12/21/as-nvidia-goes-goes-the-market-says-suze-orman-nvda-stock-surged-11-last-week-as-bernstein-touted-its-chip-rental-plan/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:37:45+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf zukünftige Projekte und positive Prognosen, die im Moment noch keinen direkten Einfluss auf die Aktienentwicklung haben. Die Makro-Marktindikatoren weisen keine klare Tendenz auf, und es gibt gemischte Nachrichten bezüglich Amazon. Da keine klare Aktionsempfehlung ",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon Eyes 960 MW Nuclear Power Project With Vistra",
+          "link": "https://finance.yahoo.com/energy/articles/amazon-eyes-960-mw-nuclear-143200545.html?.tsrc=rss"
+        },
+        {
+          "title": "Dan Ives Says Market Is Mispricing These 5 AI Tech Winners For 2027 — Names MSFT, PLTR, AAPL, CRWD, AMZN",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-says-market-is-mispricing-these-5-ai-tech-winners-for-2027-names-msft-pltr-aapl-crwd-amzn/cNdQ9C6Ra36?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:37:50+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf positive Entwicklungen im Cloud-Business, was das Unternehmen positiv beeinflussen könnte. Allerdings sind die makroökonomischen Indikatoren gemischt und es gibt weiterhin Risiken wie Konkurrenz und Regulierungen. Da keine aktive Strategie laufft, bleibt die Strate",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Alphabet jumps as Google’s Gemini Helium wins praise for lower costs",
+          "link": "https://finance.yahoo.com/technology/ai/articles/alphabet-jumps-google-gemini-helium-143154785.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:37:52+00:00",
+      "symbol": "META",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "‘Big Short’ Investor Steve Eisman Says CoreWeave Could Go Bankrupt and Sketched a $100 Million Bet Against Its Debt. CRWV Still Soared 36% Last Week",
+          "link": "https://247wallst.com/investing/2026/12/21/big-short-investor-steve-eisman-says-coreweave-could-go-bankrupt-and-sketched-a-100-million-bet-against-its-debt-crwv-still-soared-36-last-week/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:37:57+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Markt ist neutral, VIX abgesunken, gemischte Makrotrends. Neuigkeit bezieht sich auf politischen Bereich und hat bisher keinen direkten Einfluss auf die Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Stock Market Today: Trump Demands Rate Cuts, but Fed Isn’t In the Mood",
+          "link": "https://247wallst.com/investing/2026/12/21/stock-market-today-trump-demands-rate-cuts-but-fed-isnt-in-the-mood/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T14:38:02+00:00",
+      "symbol": "ANT",
+      "decision": "kauf_pausieren",
+      "reason": "Mögliche Risiken durch Air-Pockets in AI-Infrastruktur-Verbrauch, geringerer Marktinteresse an ANT auf Nasdaq-100-Debüt und negative Entwicklung bei OpenAI. Neben den positiven Makroindikatoren wie steigendem Rohölpreis und VIX-Index gibt es signifikante Unsicherheiten, die einen erneuten Kauf zu pa",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic stock valuation and technical outlook after Nasdaq-100 inclusion",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-valuation-technical-outlook-142932438.html?.tsrc=rss"
+        },
+        {
+          "title": "Michael Burry Says He’s Getting Close to Shorting Anthropic After a 27% Weekly Surge. Here’s What It Means for a 65-Year-Old With $150,000 in ANT Stock",
+          "link": "https://247wallst.com/investing/2026/12/21/michael-burry-says-hes-getting-close-to-shorting-anthropic-after-a-27-weekly-surge-heres-what-it-means-for-a-65-year-old-with-150000-in-ant-stock/?.tsrc=rss"
+        },
+        {
+          "title": "Alphabet jumps as Google’s Gemini Helium wins praise for lower costs",
+          "link": "https://finance.yahoo.com/technology/ai/articles/alphabet-jumps-google-gemini-helium-143154785.html?.tsrc=rss"
+        },
+        {
+          "title": "Nasdaq Composite Today: What Investors Need to Know Before the Opening Bell",
+          "link": "https://247wallst.com/investing/2026/12/21/nasdaq-composite-today-what-investors-need-to-know-before-the-opening-bell-3/?.tsrc=rss"
+        },
+        {
+          "title": "OpenAI’s Momentum Is “Distinctly Negative” After Losing No. 1 to Anthropic, per Scott Galloway. That’s Bad News for Microsoft",
+          "link": "https://www.tikr.com/blog/openais-momentum-is-distinctly-negative-after-losing-no-1-to-anthropic-per-scott-galloway-thats-bad-news-for-microsoft?ref=yahoofinance&tlnk=yf-261221-wxrpfxvv&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4083,15 +4145,18 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 146.7,
+      "last": 143.71,
       "anchor": 109.45,
       "zone": [
-        129.62,
-        139.98
+        129.32,
+        139.38
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T14:32:48+00:00"
+      "time": "2026-12-21T14:38:02+00:00"
     }
+  },
+  "news_block": {
+    "ANT": "2026-12-24"
   }
 }

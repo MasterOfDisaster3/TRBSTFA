@@ -15,10 +15,10 @@ var int s0_p = 0
 s0_r = ta.rsi(close, 2)
 s0_p := s0_p == 0 and s0_r < 8 ? 1 : s0_p == 1 and s0_r > 50 ? 0 : s0_p
 s0 = s0_p == 1 and close > ta.sma(close, 100)
-// abwaerts: trend_rsi(2, 10, 60, 75)
+// abwaerts: trend_rsi(2, 10, 86, 75)
 var int s1_p = 0
 s1_r = ta.rsi(close, 2)
-s1_p := s1_p == 0 and s1_r < 10 ? 1 : s1_p == 1 and s1_r > 60 ? 0 : s1_p
+s1_p := s1_p == 0 and s1_r < 10 ? 1 : s1_p == 1 and s1_r > 86 ? 0 : s1_p
 s1 = s1_p == 1 and close > ta.sma(close, 75)
 // seitwaerts: rsi_reversion(2, 20, 62)
 var int s2_p = 0

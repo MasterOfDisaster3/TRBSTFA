@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T14:23:08+00:00",
+    "time": "2026-12-21T14:38:17+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.5,
-      "Rohöl Brent (BZ=F)": 4.6,
+      "Rohöl WTI (CL=F)": 5.29,
+      "Rohöl Brent (BZ=F)": 4.51,
       "Weizen (ZW=F)": 5.44,
       "Gold (GC=F)": -1.32,
-      "Erdgas (NG=F)": -10.92,
-      "Volatilitätsindex VIX (^VIX)": -29.46,
-      "US-Zinsen 10 Jahre (^TNX)": 3.13,
-      "Euro in Dollar (EURUSD=X)": -0.67
+      "Erdgas (NG=F)": -11.07,
+      "Volatilitätsindex VIX (^VIX)": -29.62,
+      "US-Zinsen 10 Jahre (^TNX)": 3.52,
+      "Euro in Dollar (EURUSD=X)": -0.69
     }
   },
   "NVDA": {
@@ -59,26 +59,26 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T14:13:26+00:00",
-    "bias": "neutral",
-    "reason": "Derzeit gibt es weder klar negative noch positive Indikatoren. Der Markt reagiert auf die Vorkommnisse, insbesondere auf die AI-Entwicklung, die sowohl Chancen als auch Risiken mit sich bringt.",
+    "time": "2026-12-21T14:38:48+00:00",
+    "bias": "positiv",
+    "reason": "Microsoft profitiert von der stärksten Ansteiger-Rate unter den betrachteten Aktien, was eine positive Entwicklung zeigt. Geopolitische Risiken sind gering, und die Schlagzeilen deuten auf zukünftige Chancen hin.",
     "risks": [
-      "Hochsensible Technologie- und AI-Entwicklung kann zu unvorhersehbaren Marktbewegungen führen.",
-      "Zuliefererentwicklungen und Handelskonflikte können Unstabilität in der Wirtschaft generieren.",
-      "Fallende Rohöl- und Erdgaspreise könnten auf einen möglichen Wirtschaftswandel hinweisen, was die Zahlen für Microsoft unklar macht."
+      "AI-Sicherheitsbedenken: Die Warnung von Microsofts CEO kann als Risiko betrachtet werden, insbesondere wenn AI-Sicherheitsprobleme zu ernsthaften Vorhaltungen führen könnten.",
+      "Mikroelektronik-Schwankungen: Obwohl es keine expliziten Risiken in der Mikroelektronik-Sektorinformationen gibt, kann die Instabilität in dieser Branche negative Auswirkungen haben.",
+      "Apple's Schwankungen: Obwohl Apple nicht direkt betroffen ist, kann die Instabilität im Apple-Sektor als Nebeneffekt eine Herausforderung darstellen."
     ],
     "related": [
       "INTC",
-      "GOOGL",
       "AMZN",
-      "NVDA",
-      "FB"
+      "ADBE",
+      "APPL",
+      "CL=F"
     ],
     "topics": [
-      "Zulieferer Entwicklung",
-      "Großkunden Trends",
-      "Technologie Branchenentwicklung",
-      "Forschung und Entwicklung"
+      "Semikundenschäume",
+      "E-Commerce",
+      "Software-Markt",
+      "Apple"
     ]
   },
   "AMZN": {
@@ -219,27 +219,26 @@
     ]
   },
   "AAPL": {
-    "time": "2026-12-21T12:33:31+00:00",
-    "bias": "neutral",
-    "reason": "Apple's stock performance is currently showing a slight negative trend, but positive market sentiment and ongoing developments in the semiconductor industry provide potential opportunities. However, geopolitical tensions and trade issues could pose risks.",
+    "time": "2026-12-21T14:38:32+00:00",
+    "bias": "positiv",
+    "reason": "Die Schlagzeilen deuten auf positive Entwicklungsmöglichkeiten hin, insbesondere im Bereich der Technologie, was auch die 5-Tage-Performance von Apple (AAPL) unterstützt. Zusätzlich haben Unternehmen wie Microsoft (MSFT) und Google (GOOGL) positive Trends, die den Markt für Apple positiv beeinflussen könnten.",
     "risks": [
-      "Geopolitische Spannungen und Handelskriege könnten die globalen Marktzüge beeinträchtigen und damit auch Apple’s Leistung beeinflussen.",
-      "Die weiterhin verknappte Chipversorgung könnte langfristig Nachteile für Apple haben, wenn die Produktion von Semikodern weiterhin knapp bleibt.",
-      "Die US-Inflation ist stabil, aber höhere Zinsen könnten die Kursentwicklung beeinflussen.",
-      "Apple befindet sich in einem Prozess, um Teil des $250m iPhone 16-Abwicklungsvertrages zu erhalten, was möglicherweise das aktuelle Geschäftsumfang beeinträchtigen könnte."
+      "Fallende Rohstoffkurse könnten negativen Druck auf die Aktie ausüben, insbesondere wenn sie sich auf die Geschäftsentwicklung der Firma auswirken.",
+      "Die geistige Eigentumsrechtsproblematik in der KI-Technologie könnte Risiken bieten, insbesondere wenn KI-Blasen oder Rechtsströme den Markt beeinträchtigen.",
+      "Die Konkurrenz im Elektrofahrzeugsektor könnte Risiken für Apple, insbesondere wenn die Chinesen mit ihren Elektrofahrzeugen marktanteilig werden."
     ],
     "related": [
-      "TSLA",
-      "GOOGL",
-      "AMZN",
       "MSFT",
-      "TGT"
+      "AMZN",
+      "GOOGL",
+      "TSLA",
+      "NVDA"
     ],
     "topics": [
-      "Semiconductors Index",
-      "Chip Shortages",
-      "US Inflation",
-      "Trade Wars"
+      "Semikundenschach",
+      "Technologie-Markt",
+      "E-ECommerce",
+      "Elektrofahrzeuge"
     ]
   }
 }
