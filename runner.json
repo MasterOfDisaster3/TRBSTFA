@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9342000228076177,
-  "last_equity": 9998.708008203506,
+  "fx_rate_to_eur": 0.9344999551053664,
+  "last_equity": 9998.060169610977,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -751,6 +751,10 @@
     {
       "time": "2026-12-21T19:19:34+00:00",
       "equity": 9998.71
+    },
+    {
+      "time": "2026-12-21T19:24:51+00:00",
+      "equity": 9998.06
     }
   ],
   "start_capital": 10000.0,
@@ -769,7 +773,7 @@
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "e609c1e6-79de-382e-91f4-8406686ada71",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
-      "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "f7c5a914-fce4-3b80-b69d-41462ac1cc56",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
@@ -777,6 +781,7 @@
       "bcba770f-147d-362a-82e8-fe08f90db90c",
       "4eb69a93-66e0-3386-b48b-26aa60248ba1",
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
+      "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "45e63ea4-d53a-31ab-906e-b86aaf656d28",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
@@ -821,6 +826,7 @@
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
+      "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "e2387fa0-b7cc-3a70-aff9-c8a26de64816",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
@@ -905,7 +911,6 @@
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "13b01166-e6ff-39ec-9cdf-83f4f91e9ee0",
       "481c0a10-3963-3b88-83ed-d7ecc825a429",
-      "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "a0306553-0cff-3574-afe0-62f13250c01f",
       "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
@@ -913,9 +918,11 @@
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "646253a5-0dab-3c51-bb49-72e42d547f0a",
       "55299968-4f54-393c-a600-37c722182f47",
+      "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "22e96c00-1d7a-3a10-9cfe-f65f56d3c17a",
       "32c12e33-b07e-39fb-8d11-b1185d481b8a",
       "3a4fac08-e694-33d0-ab72-35d0994191b2",
+      "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "760ca9aa-e512-3910-ab3c-313e0a4746c0",
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
       "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace",
@@ -1118,6 +1125,7 @@
       "9c749674-c704-3544-a320-ac266a61ab43",
       "e12a871f-a0e7-39cd-ac24-311d0bf71589",
       "844e8c28-bb89-3728-a24e-f626250f13aa",
+      "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
       "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
@@ -1125,8 +1133,8 @@
       "e29734db-0e53-3272-988b-b372a8bb9df6",
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
-      "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "605af28d-09d1-34e9-9928-4fc093d2960d",
@@ -1202,6 +1210,8 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "ee1064ac-fc6c-3988-b750-542cc565eb1f",
+      "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "f23340d8-cc4c-38d5-a611-6d521240dcf5",
       "11777987-ba33-3b5a-8b21-81427c52c184",
       "4c4ba5f5-4bcf-39ab-8564-5fef6a7e036c",
@@ -1452,6 +1462,7 @@
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
+      "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "878cec22-3dfa-33bb-9c7b-4ae2539ed6fa",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "80ea10f7-74de-3e87-9072-0e827f753e48",
@@ -1520,9 +1531,11 @@
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "95cbe335-6295-3e33-ae44-0b27d7bb75b1",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
+      "6cb88cc4-f565-4854-9ffc-e0b965cb2e07",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
-      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
+      "ee1064ac-fc6c-3988-b750-542cc565eb1f",
       "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
+      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
       "e4d9bd4c-8c72-3426-ac1d-b7ece60c1865",
@@ -1628,157 +1641,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T19:19:22+00:00",
-    "MSFT": "2026-12-21T19:19:21+00:00",
-    "NVDA": "2026-12-21T19:19:23+00:00",
-    "AMZN": "2026-12-21T19:19:24+00:00",
-    "GOOGL": "2026-12-21T19:19:24+00:00",
-    "META": "2026-12-21T19:19:26+00:00",
-    "JPM": "2026-12-21T19:19:26+00:00",
-    "XOM": "2026-12-21T19:19:23+00:00",
-    "KO": "2026-12-21T19:19:26+00:00",
-    "SPY": "2026-12-21T19:19:30+00:00",
-    "SH": "2026-12-21T19:19:26+00:00",
-    "PSQ": "2026-12-21T19:18:13+00:00",
-    "ANT": "2026-12-21T19:19:33+00:00"
+    "AAPL": "2026-12-21T19:24:21+00:00",
+    "MSFT": "2026-12-21T19:24:22+00:00",
+    "NVDA": "2026-12-21T19:24:31+00:00",
+    "AMZN": "2026-12-21T19:24:33+00:00",
+    "GOOGL": "2026-12-21T19:24:36+00:00",
+    "META": "2026-12-21T19:24:39+00:00",
+    "JPM": "2026-12-21T19:24:40+00:00",
+    "XOM": "2026-12-21T19:24:35+00:00",
+    "KO": "2026-12-21T19:24:41+00:00",
+    "SPY": "2026-12-21T19:24:42+00:00",
+    "SH": "2026-12-21T19:22:28+00:00",
+    "PSQ": "2026-12-21T19:24:46+00:00",
+    "ANT": "2026-12-21T19:24:47+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen: Neues Management- und Technologie-Partnerschaften, geopolitische Risiken und variierende Makro-Indikatoren.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
-          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
-        },
-        {
-          "title": "AI Solution for Blind People, Hiding in Plain Sight",
-          "link": "https://finance.yahoo.com/technology/ai/articles/ai-solution-blind-people-hiding-140000257.html?.tsrc=rss"
-        },
-        {
-          "title": "SAIL Announces Expansion of Leadership and Membership with Three Leading Global Technology Companies",
-          "link": "https://finance.yahoo.com/technology/ai/articles/sail-announces-expansion-leadership-membership-140000035.html?.tsrc=rss"
-        },
-        {
-          "title": "Should Wealthy Seniors Lose Some Social Security? Scott Galloway Says It Could Save Up to $300 Billion",
-          "link": "https://finance.yahoo.com/economy/policy/articles/wealthy-seniors-lose-social-security-130007493.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen betreffen hauptsächlich den allgemeinen AI-Markt und spezifische Unternehmen wie Broadcom, ohne direkte Bezugnahme auf NVIDIA (NVDA). Derzeit gibt es keine spezifischen Nachrichten, die eine Änderung der laufenden Strategie rechtfertigen. Die Makroentwicklung zeigt eine Mischung von",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Global Physical AI Market Report 2027-2040 Maps Robotics, Autonomous Mobility and Humanoid Adoption, Profiling NVIDIA, Tesla, Boston Dynamics & 658 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/ai/articles/global-physical-ai-market-report-140600096.html?.tsrc=rss"
-        },
-        {
-          "title": "These 2 Companies Are Expected to Be the Biggest Contributors to Earnings Growth in 2027",
-          "link": "https://www.fool.com/investing/2026/12/21/companies-expected-biggest-contributors-earnings-growth-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
-          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
-        },
-        {
-          "title": "Broadcom stock wavers after report reveals deeper financial ties to OpenAI",
-          "link": "https://finance.yahoo.com/markets/stocks/article/broadcom-stock-wavers-after-report-reveals-deeper-financial-ties-to-openai-140544391.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen weisen keine klaren Kursbewegungen auf und die Makro-Marktindikatoren sind gemischt. Amazon wird nicht direkt erwähnt, und der gegenwärtige Marktwechsel wegen fallender Erdgas-Kurse und Volatilitätstendenz macht eine klare Entscheidung schwierig.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
-          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf andere Unternehmen (HERE Technologies) und beinhalten keine direkt relevanten Nachrichten für Google. Das Makrolagebild zeigt eine allgemeine Stabilisierung, was die Strategie im Moment nicht beeinflusst.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "HERE Technologies again ranks #1 in Omdia's Location Platform Index, recognized for spatial intelligence leadership in the AI era across mapping, software-defined vehicles and automated driving",
-          "link": "https://finance.yahoo.com/technology/ai/articles/technologies-again-ranks-1-omdias-140000432.html?.tsrc=rss"
-        },
-        {
-          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
-          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich nicht direkt auf META und scheinen keine Kursrelevanten Informationen zu enthalten. Die negativen Trends in der Lagebildanalyse bleiben bestehen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Miami Agency Raging Agency Helps Red Light Bed Maker Trifecta Light Close Its First High-Ticket Bed Sale from Meta Ads in Two and a Half Weeks",
-          "link": "https://finance.yahoo.com/media-advertising/articles/miami-agency-raging-agency-helps-140000694.html?.tsrc=rss"
-        },
-        {
-          "title": "Only These 3 Magnificent 7 Stocks Are Up in 2026",
-          "link": "https://247wallst.com/investing/2026/12/21/only-these-3-magnificent-7-stocks-are-up-in-2026/?.tsrc=rss"
-        },
-        {
-          "title": "SAIL Announces Expansion of Leadership and Membership with Three Leading Global Technology Companies",
-          "link": "https://finance.yahoo.com/technology/ai/articles/sail-announces-expansion-leadership-membership-140000035.html?.tsrc=rss"
-        },
-        {
-          "title": "Is Reddit Stock Paying You Enough For The Swings?",
-          "link": "https://www.trefis.com/stock/rddt/articles/637067/is-reddit-stock-paying-you-enough-for-the-swings/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen deuten auf Routine-Marktbewegungen hin und erwarten Wichtiges Daten, das jedoch nicht direkt auf SPY einwirkt. Das VIX-Absinken unterstützt eine gemütliche Marktkonstellation, was aktuell keine Kursbewegungen induziert. Die gemischten makroökonomischen Trends und die neutral-bi",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Monday as Investors Await Key Inflation Data",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-140638797.html?.tsrc=rss"
-        },
-        {
-          "title": "Value ETF Beats Growth in 2026: What Lies Ahead in 2027?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/value-etf-beats-growth-2026-130000822.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf Broadcom und weisen keine direkten Kursrelevanten Informationen für ANT auf. Die Rohölpreisgestiege haben ein negatives Einfluss potential, aber das zukünftige FDA-Bescheid ist kritisch, und es gibt keine neuen makroökonomischen Entwicklungen, die die Strateg",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Broadcom stock wavers after report reveals deeper financial ties to OpenAI",
-          "link": "https://finance.yahoo.com/markets/stocks/article/broadcom-stock-wavers-after-report-reveals-deeper-financial-ties-to-openai-140544391.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "AAPL",
@@ -4731,6 +4609,105 @@
           "link": "https://247wallst.com/investing/2026/12/21/about-a-third-of-zoom-stocks-entire-value-is-now-its-anthropic-stake/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T19:24:21+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten darauf hin, dass Apple im Vergleich zum S&P 500 einen überlegenen Leistungsbeitrag geliefert hat, was jedoch bisherige positive Marktdeutungen nicht negativ beeinflusst. Die geographischen und makroökonomischen Faktoren bleiben im positiven Bereich, was die laufende Strategie",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Equal Weight Beat The S&P 500. Switch Now?",
+          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:24:22+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf eine Überperformanz von MSFT im Vergleich zum S&P 500 und bietet keine klaren Anweisungen oder Indikationen, die die laufende Strategie beeinflussen. Das makroökonomische Szenario bleibt gemischt, mit potenziellen negativen und positiven Faktoren, was eine aktive Str",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Equal Weight Beat The S&P 500. Switch Now?",
+          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:24:31+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen deuten nicht auf kürzfristig kursrelevantes Risiko hin. Die Lage ist bisher starr, und es gibt keinen klaren Anlass zur Strategieänderung.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Equal Weight Beat The S&P 500. Switch Now?",
+          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:24:33+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf den Generalleistungsindex und weist keine direkten Kursbewegungen auf. Geopolitische Faktoren und Makroindikatoren sind ebenfalls neutral, sodass keine Änderung der Strategie notwendig erscheint.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Equal Weight Beat The S&P 500. Switch Now?",
+          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:24:36+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich nicht spezifisch auf GOOGL und betreffen eher den Allgemeinen Marktstatus. Der aktuelle positive Lagebild und die stabilen Makro-Marktindikatoren deuten auf eine fortlaufende positive Entwicklung hin. Die erwähnten Marktbewegungen wirken sich im Moment nicht direkt auf",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "S&P 500 Rallies Ahead of Christmas, But Could Still Face Historic Year-End Losing Streak",
+          "link": "https://firstformoney.com/sp-500-rallies-ahead-of-christmas-but-could-still-face-historic-year-end-losing-streak/?.tsrc=rss"
+        },
+        {
+          "title": "Equal Weight Beat The S&P 500. Switch Now?",
+          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:24:42+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Der neue Bericht über den outperforierten Equal Weight Index deutet zwar auf positive Trends hin, ist aber kein direkter Indikator für die SPY-Aktie und wurde bereits eingepreist.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Equal Weight Beat The S&P 500. Switch Now?",
+          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:24:47+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten beziehen sich auf allgemeine Marktdeutungen und potenzielle Zukunftsmöglichkeiten, die bereits in der Strategie berücksichtigt sind. Es gibt kein klar negatives Ereignis, das die laufende Position beeinflussen würde.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "As AI creates a cybersecurity nightmare for companies, these stocks could make a fortune: BofA",
+          "link": "https://finance.yahoo.com/markets/stocks/article/as-ai-creates-a-cybersecurity-nightmare-for-companies-these-stocks-could-make-a-fortune-bofa-192003447.html?.tsrc=rss"
+        },
+        {
+          "title": "S&P 500 Rallies Ahead of Christmas, But Could Still Face Historic Year-End Losing Streak",
+          "link": "https://firstformoney.com/sp-500-rallies-ahead-of-christmas-but-could-still-face-historic-year-end-losing-streak/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4738,15 +4715,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.69,
+      "last": 144.99,
       "anchor": 109.45,
       "zone": [
-        129.42,
-        139.58
+        129.45,
+        139.64
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T19:19:33+00:00"
+      "time": "2026-12-21T19:24:47+00:00"
     }
   },
   "news_block": {

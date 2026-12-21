@@ -4,37 +4,37 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 4,502.24 | 4,205.99 |
-| Liquidität (Cash) | 5,496.47 | 5,134.80 |
-| **Depotwert gesamt** | **9,998.71** | **9,340.79** |
-| **Performance seit Start** | **-1.29 (-0.01 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.41 % | |
+| Startkapital | 10,000.00 | 9,345.00 |
+| Marktwert Portfolio | 4,501.59 | 4,206.74 |
+| Liquidität (Cash) | 5,496.47 | 5,136.45 |
+| **Depotwert gesamt** | **9,998.06** | **9,343.19** |
+| **Performance seit Start** | **-1.94 (-0.02 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.40 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.94
-- MSFT (aufwaerts): hold – Kurs 459.89
-- NVDA (volatil): hold – Kurs 141.04
-- AMZN (aufwaerts): hold – Kurs 269.23
-- GOOGL (abwaerts): hold – Kurs 289.48
-- META (seitwaerts): hold – Kurs 723.16
-- JPM (seitwaerts): hold – Kurs 305.83
-- XOM (seitwaerts): hold – Kurs 155.95
-- KO (aufwaerts): hold – Kurs 92.86
-- SPY (volatil): hold – Kurs 730.41
+- AAPL (aufwaerts): hold – Kurs 341.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten darauf hin, dass Apple im Vergleich zum S&P 500 einen überlegenen Leistungsbeitrag geliefert hat, was jedoch bisherige positive Marktdeutungen nicht negativ beeinflusst. Die geographischen und makroökonomischen Faktoren bleiben im positiven Bereich, was die laufende Strategie)
+- MSFT (aufwaerts): hold – Kurs 459.59; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine Überperformanz von MSFT im Vergleich zum S&P 500 und bietet keine klaren Anweisungen oder Indikationen, die die laufende Strategie beeinflussen. Das makroökonomische Szenario bleibt gemischt, mit potenziellen negativen und positiven Faktoren, was eine aktive Str)
+- NVDA (volatil): hold – Kurs 140.90; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen deuten nicht auf kürzfristig kursrelevantes Risiko hin. Die Lage ist bisher starr, und es gibt keinen klaren Anlass zur Strategieänderung.)
+- AMZN (aufwaerts): hold – Kurs 269.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf den Generalleistungsindex und weist keine direkten Kursbewegungen auf. Geopolitische Faktoren und Makroindikatoren sind ebenfalls neutral, sodass keine Änderung der Strategie notwendig erscheint.)
+- GOOGL (abwaerts): hold – Kurs 289.58; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich nicht spezifisch auf GOOGL und betreffen eher den Allgemeinen Marktstatus. Der aktuelle positive Lagebild und die stabilen Makro-Marktindikatoren deuten auf eine fortlaufende positive Entwicklung hin. Die erwähnten Marktbewegungen wirken sich im Moment nicht direkt auf)
+- META (seitwaerts): hold – Kurs 723.33
+- JPM (seitwaerts): hold – Kurs 305.64
+- XOM (seitwaerts): hold – Kurs 155.91
+- KO (aufwaerts): hold – Kurs 92.82
+- SPY (volatil): hold – Kurs 730.28; 1 neue Meldung(en), Sprachmodell: unveraendert (Der neue Bericht über den outperforierten Equal Weight Index deutet zwar auf positive Trends hin, ist aber kein direkter Indikator für die SPY-Aktie und wurde bereits eingepreist.)
 - SH (volatil): hold – Kurs 33.87
-- PSQ (volatil): hold – Kurs 26.81
+- PSQ (volatil): hold – Kurs 26.82
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.94 | 681.88 | +0.89 |
-| JPM | 3 | 304.38 | 305.83 | 917.50 | +0.48 |
-| KO | 10 | 93.43 | 92.86 | 928.65 | -0.60 |
-| PSQ | 37 | 26.80 | 26.81 | 991.97 | +0.02 |
+| AAPL | 2 | 337.93 | 341.01 | 682.02 | +0.91 |
+| JPM | 3 | 304.38 | 305.64 | 916.93 | +0.41 |
+| KO | 10 | 93.43 | 92.82 | 928.25 | -0.64 |
+| PSQ | 37 | 26.80 | 26.82 | 992.16 | +0.04 |
 | SH | 29 | 34.03 | 33.87 | 982.23 | -0.46 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
