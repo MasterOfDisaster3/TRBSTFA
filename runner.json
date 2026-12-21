@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10001.400488290787,
+  "fx_rate_to_eur": 0.9343000135323347,
+  "last_equity": 10001.728228006363,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -783,6 +783,10 @@
     {
       "time": "2026-12-21T19:59:43+00:00",
       "equity": 10001.4
+    },
+    {
+      "time": "2026-12-21T20:04:44+00:00",
+      "equity": 10001.73
     }
   ],
   "start_capital": 10000.0,
@@ -1254,6 +1258,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "f23340d8-cc4c-38d5-a611-6d521240dcf5",
@@ -1561,8 +1566,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1577,12 +1582,13 @@
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "392c5b80-30cb-3b75-b636-f1a90bf95f8a",
       "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
-      "e8ebe05a-e518-3889-8408-519f5e32aed2",
       "2ef1a97d-95a4-3dd3-acab-112d86508328",
       "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
+      "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "6cb88cc4-f565-4854-9ffc-e0b965cb2e07",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
+      "e8ebe05a-e518-3889-8408-519f5e32aed2",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "df233b79-e883-3f7b-847b-2f78f9752713",
@@ -1694,64 +1700,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T19:59:22+00:00",
-    "MSFT": "2026-12-21T19:59:24+00:00",
-    "NVDA": "2026-12-21T19:59:24+00:00",
-    "AMZN": "2026-12-21T19:59:29+00:00",
-    "GOOGL": "2026-12-21T19:59:31+00:00",
-    "META": "2026-12-21T19:59:32+00:00",
-    "JPM": "2026-12-21T19:59:25+00:00",
-    "XOM": "2026-12-21T19:59:10+00:00",
-    "KO": "2026-12-21T19:59:27+00:00",
-    "SPY": "2026-12-21T19:59:39+00:00",
-    "SH": "2026-12-21T19:58:33+00:00",
-    "PSQ": "2026-12-21T19:59:33+00:00",
-    "ANT": "2026-12-21T19:59:42+00:00"
+    "AAPL": "2026-12-21T20:04:28+00:00",
+    "MSFT": "2026-12-21T20:04:30+00:00",
+    "NVDA": "2026-12-21T20:04:29+00:00",
+    "AMZN": "2026-12-21T20:04:32+00:00",
+    "GOOGL": "2026-12-21T20:04:30+00:00",
+    "META": "2026-12-21T20:04:33+00:00",
+    "JPM": "2026-12-21T20:04:28+00:00",
+    "XOM": "2026-12-21T20:04:31+00:00",
+    "KO": "2026-12-21T20:04:37+00:00",
+    "SPY": "2026-12-21T20:04:36+00:00",
+    "SH": "2026-12-21T20:04:10+00:00",
+    "PSQ": "2026-12-21T20:03:48+00:00",
+    "ANT": "2026-12-21T20:04:40+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T14:38:02+00:00",
-      "symbol": "ANT",
-      "decision": "kauf_pausieren",
-      "reason": "Mögliche Risiken durch Air-Pockets in AI-Infrastruktur-Verbrauch, geringerer Marktinteresse an ANT auf Nasdaq-100-Debüt und negative Entwicklung bei OpenAI. Neben den positiven Makroindikatoren wie steigendem Rohölpreis und VIX-Index gibt es signifikante Unsicherheiten, die einen erneuten Kauf zu pa",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic stock valuation and technical outlook after Nasdaq-100 inclusion",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-valuation-technical-outlook-142932438.html?.tsrc=rss"
-        },
-        {
-          "title": "Michael Burry Says He’s Getting Close to Shorting Anthropic After a 27% Weekly Surge. Here’s What It Means for a 65-Year-Old With $150,000 in ANT Stock",
-          "link": "https://247wallst.com/investing/2026/12/21/michael-burry-says-hes-getting-close-to-shorting-anthropic-after-a-27-weekly-surge-heres-what-it-means-for-a-65-year-old-with-150000-in-ant-stock/?.tsrc=rss"
-        },
-        {
-          "title": "Alphabet jumps as Google’s Gemini Helium wins praise for lower costs",
-          "link": "https://finance.yahoo.com/technology/ai/articles/alphabet-jumps-google-gemini-helium-143154785.html?.tsrc=rss"
-        },
-        {
-          "title": "Nasdaq Composite Today: What Investors Need to Know Before the Opening Bell",
-          "link": "https://247wallst.com/investing/2026/12/21/nasdaq-composite-today-what-investors-need-to-know-before-the-opening-bell-3/?.tsrc=rss"
-        },
-        {
-          "title": "OpenAI’s Momentum Is “Distinctly Negative” After Losing No. 1 to Anthropic, per Scott Galloway. That’s Bad News for Microsoft",
-          "link": "https://www.tikr.com/blog/openais-momentum-is-distinctly-negative-after-losing-no-1-to-anthropic-per-scott-galloway-thats-bad-news-for-microsoft?ref=yahoofinance&tlnk=yf-261221-wxrpfxvv&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:42:35+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Oracle und weisen keine direkten Einflüsse auf Microsoft aus. Die aktuelle positive Lage für Microsoft bleibt unverändert, da die genannten Risiken noch nicht aufgelöst sind, aber auch keine negativen Entwicklungen eingetreten sind.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Oracle stock rises on AI trade optimism, US government data initiative",
-          "link": "https://finance.yahoo.com/markets/article/oracle-stock-extends-gains-as-ai-trade-rebounds-143718155.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T14:42:39+00:00",
       "symbol": "NVDA",
@@ -4737,6 +4701,32 @@
           "link": "https://247wallst.com/investing/2026/12/21/heres-what-300000-in-coca-cola-johnson-johnson-and-pepsico-pays-retirees-each-month/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T20:04:30+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeile bezieht sich auf Broadcom (AVGO) und hat keine direkte Auswirkung auf GOOGL.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Broadcom (AVGO) Is Growing Faster than Ever, and I Think the Stock Has Room to Run",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-growing-faster-ever-195700430.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:04:40+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten beziehen sich auf Broadcom und haben keinen direkten Einfluss auf ANT. Die strategische Richtung sollte bei der aktuellen Marktreaktion und den anderen Risikofaktoren bestehen bleiben.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Broadcom (AVGO) Is Growing Faster than Ever, and I Think the Stock Has Room to Run",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-growing-faster-ever-195700430.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4744,15 +4734,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 146.37,
+      "last": 146.11,
       "anchor": 109.45,
       "zone": [
-        129.59,
-        139.91
+        129.56,
+        139.86
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T19:59:42+00:00"
+      "time": "2026-12-21T20:04:40+00:00"
     }
   },
   "news_block": {

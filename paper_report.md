@@ -4,26 +4,26 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 4,504.93 | 4,208.06 |
-| Liquidität (Cash) | 5,496.47 | 5,134.25 |
-| **Depotwert gesamt** | **10,001.40** | **9,342.31** |
-| **Performance seit Start** | **+1.40 (+0.01 %)** | |
+| Startkapital | 10,000.00 | 9,343.00 |
+| Marktwert Portfolio | 4,505.26 | 4,209.26 |
+| Liquidität (Cash) | 5,496.47 | 5,135.35 |
+| **Depotwert gesamt** | **10,001.73** | **9,344.61** |
+| **Performance seit Start** | **+1.73 (+0.02 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.44 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.30; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betrifft einen Rechtsstreit und hat keinen großen Einfluss auf die strategische Richtung des Unternehmens im Hinblick auf die positive Marktdeutung von AI-Technologien und den positiven Makrozustand.)
-- MSFT (aufwaerts): hold – Kurs 459.20
-- NVDA (volatil): hold – Kurs 140.65; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf eine ungewöhnliche Steuernachricht, die sich wahrscheinlich auf einen Einzelfall bezieht und nicht den fundamentalen Wert von NVDA beeinflusst. Geopolitische Risiken und Wettbewerbsbedingungen sind weiterhin dominante Faktoren.)
-- AMZN (aufwaerts): hold – Kurs 268.77
-- GOOGL (abwaerts): hold – Kurs 289.26
-- META (seitwaerts): hold – Kurs 722.01
+- AAPL (aufwaerts): hold – Kurs 341.42
+- MSFT (aufwaerts): hold – Kurs 459.54
+- NVDA (volatil): hold – Kurs 140.56
+- AMZN (aufwaerts): hold – Kurs 268.99
+- GOOGL (abwaerts): hold – Kurs 289.61; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeile bezieht sich auf Broadcom (AVGO) und hat keine direkte Auswirkung auf GOOGL.)
+- META (seitwaerts): hold – Kurs 722.37
 - JPM (seitwaerts): hold – Kurs 306.02
-- XOM (seitwaerts): hold – Kurs 156.17; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine allgemeine Rückgänge in der Ölbranche hin, aber kein spezifisches negatives Ereignis für XOM.)
-- KO (aufwaerts): hold – Kurs 93.04; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Rentenzahlungen an Retired Shareholders und hat keine direkte Auswirkung auf die Kursentwicklung oder die Unternehmensstrategie.)
-- SPY (volatil): hold – Kurs 730.56
-- SH (volatil): hold – Kurs 33.86
+- XOM (seitwaerts): hold – Kurs 156.15
+- KO (aufwaerts): hold – Kurs 93.01
+- SPY (volatil): hold – Kurs 730.59
+- SH (volatil): hold – Kurs 33.87
 - PSQ (volatil): hold – Kurs 26.81
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
@@ -31,11 +31,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.30 | 682.60 | +1.00 |
+| AAPL | 2 | 337.93 | 341.42 | 682.84 | +1.03 |
 | JPM | 3 | 304.38 | 306.02 | 918.06 | +0.54 |
-| KO | 10 | 93.43 | 93.04 | 930.35 | -0.42 |
-| PSQ | 37 | 26.80 | 26.81 | 991.98 | +0.03 |
-| SH | 29 | 34.03 | 33.86 | 981.94 | -0.49 |
+| KO | 10 | 93.43 | 93.01 | 930.15 | -0.44 |
+| PSQ | 37 | 26.80 | 26.81 | 992.01 | +0.03 |
+| SH | 29 | 34.03 | 33.87 | 982.20 | -0.46 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
