@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 10001.266283426285,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 9999.9480423069,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -771,6 +771,10 @@
     {
       "time": "2026-12-21T19:44:36+00:00",
       "equity": 10001.27
+    },
+    {
+      "time": "2026-12-21T19:49:39+00:00",
+      "equity": 9999.95
     }
   ],
   "start_capital": 10000.0,
@@ -839,7 +843,7 @@
       "c244ec13-b138-3bc4-b6e9-ee5e4fc7b0b0",
       "8f4f78fc-b1b1-39e5-a116-a3c5db50676b",
       "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
-      "005ac9be-705f-3c47-ae8a-5f9e0d316619",
+      "a50602f0-4bc1-36ca-a599-098847190ff3",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
@@ -851,6 +855,7 @@
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "005ac9be-705f-3c47-ae8a-5f9e0d316619",
       "9c6b257e-009a-304d-9330-67585681898a",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
       "a3bd8641-a05e-3bd9-8868-0def59ddf8c6",
@@ -921,6 +926,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "6697a2a4-9444-3570-9832-3e044d039a60",
       "1b48fcdd-abe8-39cf-b554-5d45847fb1e5",
       "b78cf33a-edd1-3b32-8529-60bb28dded0e",
       "2aeddc9b-12d7-349e-a6cb-424d86110a45",
@@ -931,7 +937,6 @@
       "8baa32df-7c64-3a0e-98fd-42f94c7fa355",
       "81d2d628-da02-30e7-81b6-f70f7e4b3929",
       "1e99e11a-db2f-3ea6-bdb2-f1b09c7dc799",
-      "d8d1b69e-4b09-3657-a6a2-fdbb387a9013",
       "2832bc47-5607-33c1-91d4-51092bc7432f",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "a0306553-0cff-3574-afe0-62f13250c01f",
@@ -939,6 +944,7 @@
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "22e96c00-1d7a-3a10-9cfe-f65f56d3c17a",
       "32c12e33-b07e-39fb-8d11-b1185d481b8a",
+      "d8d1b69e-4b09-3657-a6a2-fdbb387a9013",
       "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
       "059eed2b-c67b-35f5-be55-7ba6ad16fb35",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
@@ -1676,72 +1682,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T19:44:21+00:00",
-    "MSFT": "2026-12-21T19:44:24+00:00",
-    "NVDA": "2026-12-21T19:44:16+00:00",
-    "AMZN": "2026-12-21T19:44:26+00:00",
-    "GOOGL": "2026-12-21T19:44:28+00:00",
-    "META": "2026-12-21T19:44:26+00:00",
-    "JPM": "2026-12-21T19:44:28+00:00",
-    "XOM": "2026-12-21T19:44:30+00:00",
-    "KO": "2026-12-21T19:44:24+00:00",
-    "SPY": "2026-12-21T19:44:32+00:00",
-    "SH": "2026-12-21T19:40:23+00:00",
-    "PSQ": "2026-12-21T19:44:03+00:00",
-    "ANT": "2026-12-21T19:44:35+00:00"
+    "AAPL": "2026-12-21T19:49:22+00:00",
+    "MSFT": "2026-12-21T19:49:25+00:00",
+    "NVDA": "2026-12-21T19:49:28+00:00",
+    "AMZN": "2026-12-21T19:49:31+00:00",
+    "GOOGL": "2026-12-21T19:49:29+00:00",
+    "META": "2026-12-21T19:49:31+00:00",
+    "JPM": "2026-12-21T19:49:32+00:00",
+    "XOM": "2026-12-21T19:49:23+00:00",
+    "KO": "2026-12-21T19:49:35+00:00",
+    "SPY": "2026-12-21T19:49:36+00:00",
+    "SH": "2026-12-21T19:49:23+00:00",
+    "PSQ": "2026-12-21T19:46:47+00:00",
+    "ANT": "2026-12-21T19:49:37+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T14:37:38+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen. Geopolitische und technologische Entwicklungen, insbesondere in Bezug auf AI, könnten die Geschäftsprosspekte von Microsoft stark beeinflussen. Zusätzlich treten Risiken auf, die mit Unstabilität in der Wirtschaft und möglichen Marktreaktionen verknüpft sind.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Microsoft CEO Warns of a 'Permanent Tax' From AI Cyberattacks",
-          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-ceo-warns-permanent-tax-143048456.html?.tsrc=rss"
-        },
-        {
-          "title": "Dan Ives Says Market Is Mispricing These 5 AI Tech Winners For 2027 — Names MSFT, PLTR, AAPL, CRWD, AMZN",
-          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-says-market-is-mispricing-these-5-ai-tech-winners-for-2027-names-msft-pltr-aapl-crwd-amzn/cNdQ9C6Ra36?.tsrc=rss"
-        },
-        {
-          "title": "OpenAI’s Momentum Is “Distinctly Negative” After Losing No. 1 to Anthropic, per Scott Galloway. That’s Bad News for Microsoft",
-          "link": "https://www.tikr.com/blog/openais-momentum-is-distinctly-negative-after-losing-no-1-to-anthropic-per-scott-galloway-thats-bad-news-for-microsoft?ref=yahoofinance&tlnk=yf-261221-wxrpfxvv&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:37:42+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neue Nachrichten beziehen sich hauptsächlich auf die Allgemeinlage und andere Aktien, ohne direktes Einflusspotenzial auf NVDA. Die strategische Position bleibt unverändert, da keine Kursrelevanten Ereignisse aufgezeigt werden.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nasdaq Composite Today: What Investors Need to Know Before the Opening Bell",
-          "link": "https://247wallst.com/investing/2026/12/21/nasdaq-composite-today-what-investors-need-to-know-before-the-opening-bell-3/?.tsrc=rss"
-        },
-        {
-          "title": "Trump’s Commerce Chief Wants Nvidia’s Software to Ensure “It Can’t Go to China.” Southeast Asia Sales Feel It First",
-          "link": "https://www.tikr.com/blog/lutnick-nvidia-chips-china-software-lock-southeast-asia-sales?ref=yahoofinance&tlnk=yf-261221-v49fr3fj&.tsrc=rss"
-        },
-        {
-          "title": "Michael Burry Says He’s Getting Close to Shorting Anthropic After a 27% Weekly Surge. Here’s What It Means for a 65-Year-Old With $150,000 in ANT Stock",
-          "link": "https://247wallst.com/investing/2026/12/21/michael-burry-says-hes-getting-close-to-shorting-anthropic-after-a-27-weekly-surge-heres-what-it-means-for-a-65-year-old-with-150000-in-ant-stock/?.tsrc=rss"
-        },
-        {
-          "title": "‘Big Short’ Investor Steve Eisman Says CoreWeave Could Go Bankrupt and Sketched a $100 Million Bet Against Its Debt. CRWV Still Soared 36% Last Week",
-          "link": "https://247wallst.com/investing/2026/12/21/big-short-investor-steve-eisman-says-coreweave-could-go-bankrupt-and-sketched-a-100-million-bet-against-its-debt-crwv-still-soared-36-last-week/?.tsrc=rss"
-        },
-        {
-          "title": "‘As NVIDIA Goes, Goes the Market,’ Says Suze Orman. NVDA Stock Surged 11% Last Week as Bernstein Touted Its Chip Rental Plan",
-          "link": "https://247wallst.com/investing/2026/12/21/as-nvidia-goes-goes-the-market-says-suze-orman-nvda-stock-surged-11-last-week-as-bernstein-touted-its-chip-rental-plan/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T14:37:45+00:00",
       "symbol": "AMZN",
@@ -4747,6 +4703,32 @@
           "link": "https://247wallst.com/investing/2026/12/21/28-of-30-chip-stocks-are-now-beating-nvidia/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T19:49:25+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf AI-Datageschäftskonkurrenten und weisen kein direktes Kursrelevantes Risiko für MSFT auf. Das aktuelle makroökonomische Szenario zeigt einige Unsicherheiten, insbesondere in Bezug auf Erdgaspreise, aber der Preis für Erdgas ist gestiegen, was ein geringeres Risiko ",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Palantir vs. Snowflake: The Rare Phenomenon That Revenue Trends Reveal to Investors About These AI Data Companies",
+          "link": "https://www.fool.com/coverage/charts/2026/12/21/palantir-vs-snowflake-the-rare-phenomenon-that-revenue-trends-reveal-to-investors-about-these-ai-data-companies/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:49:28+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Allgemeinwissenswertes und hat keine direkte Einwirkung auf Nvidia oder die laufende Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Warren Buffett Wrote That Investors Unwilling to Own a Stock for 10 Years Shouldn't Own It for 10 Minutes. The Stock Market's History Says He Was Right.",
+          "link": "https://www.fool.com/investing/2026/12/21/warren-buffett-wrote-that-investors-unwilling-to-own-a-stock-for-10-years-shouldn-t-own-it-for-10-minutes-the-stock-market-s-history-says-he-was-right/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4754,15 +4736,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 145.63,
+      "last": 145.4,
       "anchor": 109.45,
       "zone": [
-        129.51,
-        139.76
+        129.49,
+        139.72
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T19:44:35+00:00"
+      "time": "2026-12-21T19:49:37+00:00"
     }
   },
   "news_block": {
