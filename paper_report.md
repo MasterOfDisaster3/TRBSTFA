@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,344.00 |
-| Marktwert Portfolio | 4,500.91 | 4,205.65 |
-| Liquidität (Cash) | 5,496.47 | 5,135.90 |
-| **Depotwert gesamt** | **9,997.38** | **9,341.55** |
-| **Performance seit Start** | **-2.62 (-0.03 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.44 % | |
+| Startkapital | 10,000.00 | 9,343.00 |
+| Marktwert Portfolio | 4,500.73 | 4,205.03 |
+| Liquidität (Cash) | 5,496.47 | 5,135.35 |
+| **Depotwert gesamt** | **9,997.20** | **9,340.38** |
+| **Performance seit Start** | **-2.80 (-0.03 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.38 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.06
-- MSFT (aufwaerts): hold – Kurs 459.58
-- NVDA (volatil): hold – Kurs 141.50
-- AMZN (aufwaerts): hold – Kurs 268.39
-- GOOGL (abwaerts): hold – Kurs 289.81
-- META (seitwaerts): hold – Kurs 723.81
-- JPM (seitwaerts): hold – Kurs 305.92
-- XOM (seitwaerts): hold – Kurs 155.85
+- AAPL (aufwaerts): hold – Kurs 341.12
+- MSFT (aufwaerts): hold – Kurs 459.75; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Palantir und haben keinen direkten Einfluss auf MSFT.)
+- NVDA (volatil): hold – Kurs 141.00; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf Unternehmen (Anthropic und Mark Swan) die nicht direkt mit NVDA in Verbindung gebracht werden. Der Negativton des Lagebildes und die gegebenen Risiken bleiben unverändert, was die laufende Strategie der Aktivität in NVDA nicht beeinflusst.)
+- AMZN (aufwaerts): hold – Kurs 268.30; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile berichtet über einen Verringernährungsvertrag zwischen Vistra und Amazon, der das Utility-Sektor-ETF beeinträchtigen könnte, aber Amazon selbst hat keine direkte negative Auswirkung. Die Makro-Marktindikatoren weisen kein deutliches Trendsignal auf, sodass keine Änderung der Strategi)
+- GOOGL (abwaerts): hold – Kurs 289.48
+- META (seitwaerts): hold – Kurs 723.19
+- JPM (seitwaerts): hold – Kurs 305.41
+- XOM (seitwaerts): hold – Kurs 155.93
 - KO (aufwaerts): hold – Kurs 92.71
-- SPY (volatil): hold – Kurs 730.63
-- SH (volatil): hold – Kurs 33.86
-- PSQ (volatil): hold – Kurs 26.81
+- SPY (volatil): hold – Kurs 730.12
+- SH (volatil): hold – Kurs 33.89
+- PSQ (volatil): hold – Kurs 26.82
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.06 | 682.13 | +0.93 |
-| JPM | 3 | 304.38 | 305.92 | 917.76 | +0.51 |
-| KO | 10 | 93.43 | 92.71 | 927.10 | -0.77 |
-| PSQ | 37 | 26.80 | 26.81 | 991.98 | +0.03 |
-| SH | 29 | 34.03 | 33.86 | 981.94 | -0.49 |
+| AAPL | 2 | 337.93 | 341.12 | 682.24 | +0.94 |
+| JPM | 3 | 304.38 | 305.41 | 916.23 | +0.34 |
+| KO | 10 | 93.43 | 92.71 | 927.15 | -0.76 |
+| PSQ | 37 | 26.80 | 26.82 | 992.44 | +0.07 |
+| SH | 29 | 34.03 | 33.89 | 982.67 | -0.42 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
