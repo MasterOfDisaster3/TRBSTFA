@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T12:48:20+00:00",
+    "time": "2026-12-21T13:03:25+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.61,
-      "Rohöl Brent (BZ=F)": 4.0,
-      "Weizen (ZW=F)": 5.63,
-      "Gold (GC=F)": -0.96,
-      "Erdgas (NG=F)": -11.37,
-      "Volatilitätsindex VIX (^VIX)": -29.26,
+      "Rohöl WTI (CL=F)": 4.77,
+      "Rohöl Brent (BZ=F)": 4.08,
+      "Weizen (ZW=F)": 5.67,
+      "Gold (GC=F)": -1.02,
+      "Erdgas (NG=F)": -11.27,
+      "Volatilitätsindex VIX (^VIX)": -29.38,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.69
+      "Euro in Dollar (EURUSD=X)": -0.7
     }
   },
   "NVDA": {
@@ -82,26 +82,26 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T11:58:40+00:00",
+    "time": "2026-12-21T13:03:39+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen weisen auf positive Entwicklungsmöglichkeiten hin, insbesondere durch neue Partnereinrichtungen und Expansionen. Allerdings gibt es auch negative Indikatoren, wie fallende Erdgaspreise, die globale Wirtschaftszuordnungen und Klimapolitik. Die US-Wirtschaftsindikatoren sind gemischtsignaltrig.",
+    "reason": "Die Makro-Marktindikatoren weisen keine klare Tendenz auf, wobei einige negative Faktoren wie die Erdgas-Kursreduzierung vorhanden sind. Die Aktienentwicklung und die Schlagzeilen sind gemischt, wobei Amazon in positiven Nachrichten erwähnt ist, aber auch in einem Markt, der von fallenden Rohstoffpreisen beeinflusst wird.",
     "risks": [
-      "Fallende Erdgaspreise können zu reduziertem Profit an der Aktie führen.",
-      "Klimapolitik und E-Commerce-Regulierungen könnten zukünftige Wachstumsmöglichkeiten einschränken."
+      "Fallende Erdgas-Kurse könnten einen negativen Einfluss auf die Gewinne von Amazon's E-Commerce-Teilchen haben, da Energiekosten ein Faktor sind.",
+      "Die Konkurrenz im Online-Handel kann zu Preiskämpfen und Einkommensreduzierung führen.",
+      "Die globalen Wirtschaftsentwicklungen und die Volatilität könnten durch die aktuelle Inflation und Zinssenkungen beeinträchtigt werden."
     ],
     "related": [
-      "AMZN.ZS",
-      "ADS.DE",
-      "AMZN.O",
-      "AAPL",
+      "AMZN",
+      "NFLX",
       "GOOGL",
-      "CL=F"
+      "CL=F",
+      "OIH"
     ],
     "topics": [
-      "US-Wirtschaft",
-      "E-Commerce",
-      "Fachwarenhandel",
-      "Klimapolitik"
+      "Cloud Services",
+      "E-Commerce Trends",
+      "Online Retail Competition",
+      "Energy Prices"
     ]
   },
   "GOOGL": {

@@ -1209,5 +1209,75 @@
     "time": "2026-12-21T12:48:47+00:00",
     "comment": "Betrachtet werden die schwachen Punkte wie fehlende Transaktionen und das Fehlen von relevanten Informationen. Vorschläge zur Verbesserung wurden getroffen, um diese Schwachstellen auszubauen.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-21T13:03:54+00:00",
+    "comment": "Basis der neuen Vorschläge ist die Verbesserung der Sensitivität, um größere Kursbewegungen zu nutzten, und die Integration von Termindaten, Makroökonomie und Sektortrends.",
+    "ideas": [
+      {
+        "strategy": "trend_rsi(2, 8, 65, 120)",
+        "why": "Verbessertes Sensitivitätsniveau für größere Bewegungen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 70, 200)",
+        "why": "Verringertes Verkaufs-Trigger, um Kurskaskaden besser zu handeln",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 30, 70)",
+        "why": "Reduziertes Kauf-Trigger für eine reifere RSI-Reversion",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "sma_cross(6, 50)",
+        "why": "Geringere Sensitivität, um den Markt besser zu folgen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 20, 75)",
+        "why": "Verbesserte Sensitivität für RSI-Reversion",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 68)",
+        "why": "Verbesserte Sensitivität für RSI-Reversion mit hoher Genauigkeit",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "sma_cross(15, 150)",
+        "why": "Verbesserte Sensitivität für den Schnitt zwischen Lang- und Kurzfrist-SMA",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 25, 60)",
+        "why": "Verbesserte Sensitivität für RSI-Reversion mit hoher Genauigkeit",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

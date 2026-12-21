@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,336.00 |
-| Marktwert Portfolio | 4,499.53 | 4,200.76 |
-| Liquidität (Cash) | 5,496.47 | 5,131.50 |
-| **Depotwert gesamt** | **9,996.00** | **9,332.27** |
+| Startkapital | 10,000.00 | 9,337.00 |
+| Marktwert Portfolio | 4,499.53 | 4,201.21 |
+| Liquidität (Cash) | 5,496.47 | 5,132.05 |
+| **Depotwert gesamt** | **9,996.00** | **9,333.27** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 4 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten weisen keine klaren negative Auswirkungen auf NVIDIA auf. Die Berichte über mögliche Körperschaftskonflikte und die Warnung über potenzielle Blase in der AI-Infrastruktur sind insgesamt noch nicht verifiziert und haben bisher keinen deutlichen Einfluss auf die Aktienpreise. Die)
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten beziehen sich nicht direkt auf Microsoft (MSFT) und das Lagebild bleibt neutral. Die erwähnten Entwicklungstrends sind gemischt und es gibt keines der Kriterien, die eine aktive Strategie rechtfertigen.)
+- NVDA (volatil): hold – Kurs 141.22
+- AMZN (aufwaerts): hold – Kurs 264.38; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeilen deuten auf potenzielle neue Wachstumsmöglichkeiten hin, insbesondere durch neue Partnereinrichtungen und Expansionen. Allerdings besteht das Risiko durch fallende Erdgaspreise und zukünftige Wachstumseinschränkungen. Die gemischten Makroindikatoren und die aktuelle neutral-positive )
+- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Amazon und deutet nur auf einen möglichen Unternehmenswert zu. Für Google hat dies kein direktes Kursrelevanz. Gegeben die aktuelle neutral-beklemmte Makroökonomie und die fehlende aktive Strategie, wird die laufende Position unverändert gehalten.)
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
-- KO (aufwaerts): hold – Kurs 93.38
-- SPY (volatil): hold – Kurs 727.39
+- KO (aufwaerts): hold – Kurs 93.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Dividendenpolitik von Unternehmen und nicht direkt auf die Aktie KO. Der Fokus liegt auf langfristigen Trends und ist nicht aktuell kursrelevant.)
+- SPY (volatil): hold – Kurs 727.39; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Markt zeiget gemischte Trends, und die Schlagzeile bezieht sich eher auf einen historischen Merkmalstreit, der nicht direkt die laufende Strategie betreffen würde.)
 - SH (volatil): hold – Kurs 34.01
 - PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch

@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9336000081021881,
+  "fx_rate_to_eur": 0.9336999743440337,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -479,6 +479,10 @@
     {
       "time": "2026-12-21T12:58:15+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T13:03:19+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -529,14 +533,15 @@
       "fad37706-6829-3b18-8eb8-59efdaded48e",
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
       "be73af04-789e-3c96-a9c2-135a1ca33bd3",
+      "d2bd2816-5b50-38aa-8559-d06c17173757",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
       "bada5dd9-18fe-3f89-a45d-c09e67e36b27",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
-      "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "9a6d3e62-581a-36e3-8a96-fa8c83c18ada",
       "f2e8257b-4f3b-3a91-b37f-848c916170ed",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
+      "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "d8b74d2a-73e2-3255-b878-5cc710eca6db",
       "8d273f13-beff-3cfb-949b-086083b3f057",
@@ -659,6 +664,7 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "d2bd2816-5b50-38aa-8559-d06c17173757",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "5f5bc05f-27b9-37c9-a067-ddf40f099ee0",
       "dd7b5373-9ace-3582-8f18-cdf4da028b3a",
@@ -669,8 +675,7 @@
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
-      "bfbcf74b-d687-3f7c-939a-611ebbd7860d",
-      "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
+      "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "c007b001-6459-3f03-809f-7c5a39257c7a",
       "4ec310eb-430b-396a-afb0-6ff136bf0491",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
@@ -678,6 +683,8 @@
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "bfbcf74b-d687-3f7c-939a-611ebbd7860d",
+      "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
@@ -701,6 +708,7 @@
     ],
     "GOOGL": [
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "d2bd2816-5b50-38aa-8559-d06c17173757",
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "57ab89a0-83b7-3e88-9b0d-7c74fc92955f",
@@ -828,7 +836,6 @@
       "dec2189f-6a4f-3eb3-8c2a-3f0accccd901",
       "35f3de90-5296-346f-896c-a40d21734cf8",
       "866e5108-3abc-3382-9a35-01e84aa71d04",
-      "8c137480-99f0-3887-84c5-a6882698b3f5",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
       "7031073b-b0ea-3b99-9e55-20e798349f20",
       "8df86ce9-712a-3ff7-98ca-0b1e9492423e",
@@ -841,6 +848,8 @@
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "eebd7dfd-68f3-381a-b3f1-edbbd87b1dc6",
       "8851170a-7827-3d4d-8d38-bc8dee488468",
+      "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "8c137480-99f0-3887-84c5-a6882698b3f5",
       "4c2dbf53-bf92-375b-adb8-77b4e74256f5",
       "b5256d93-8801-3700-9930-a67bdb295094"
     ],
@@ -850,6 +859,7 @@
       "38a13159-d223-32c0-aae2-cc0af43d864d",
       "96e5dee8-fa17-302f-946b-d2c7b93e5181",
       "2448ecca-32ef-3cfe-b15f-7b215ef61766",
+      "cd33517c-0cf2-3a12-9e3f-8540b74444c0",
       "260317b2-de36-38b1-931e-fcc5ebac80c5",
       "e8bead0b-bb39-3526-bada-831891af1d18",
       "c65b5095-2759-3bb9-8ba0-736d86b08031",
@@ -3176,6 +3186,75 @@
         {
           "title": "Great Businesses Don’t “Stop at a Trillion,” per Todd Combs. At a $2 Trillion Market Cap, Anthropic Has to Prove It",
           "link": "https://www.tikr.com/blog/great-businesses-dont-stop-at-a-trillion-per-todd-combs-at-a-2-trillion-market-cap-anthropic-has-to-prove-it?ref=yahoofinance&tlnk=yf-261221-p2m438v8&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten beziehen sich nicht direkt auf Microsoft (MSFT) und das Lagebild bleibt neutral. Die erwähnten Entwicklungstrends sind gemischt und es gibt keines der Kriterien, die eine aktive Strategie rechtfertigen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon’s Retail Business Could Be Hiding a Much More Valuable Stock Story",
+          "link": "https://247wallst.com/investing/2026/12/21/amazons-retail-business-could-be-hiding-a-much-more-valuable-stock-story/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "Die Schlagzeilen deuten auf potenzielle neue Wachstumsmöglichkeiten hin, insbesondere durch neue Partnereinrichtungen und Expansionen. Allerdings besteht das Risiko durch fallende Erdgaspreise und zukünftige Wachstumseinschränkungen. Die gemischten Makroindikatoren und die aktuelle neutral-positive ",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon’s Retail Business Could Be Hiding a Much More Valuable Stock Story",
+          "link": "https://247wallst.com/investing/2026/12/21/amazons-retail-business-could-be-hiding-a-much-more-valuable-stock-story/?.tsrc=rss"
+        },
+        {
+          "title": "FCL-X Fire & Safety Now Selling Its Proprietary Lithium-ion Battery Fire Extinguisher Line on Walmart Marketplace",
+          "link": "https://finance.yahoo.com/small-business/articles/fcl-x-fire-safety-now-130000567.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Amazon und deutet nur auf einen möglichen Unternehmenswert zu. Für Google hat dies kein direktes Kursrelevanz. Gegeben die aktuelle neutral-beklemmte Makroökonomie und die fehlende aktive Strategie, wird die laufende Position unverändert gehalten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon’s Retail Business Could Be Hiding a Much More Valuable Stock Story",
+          "link": "https://247wallst.com/investing/2026/12/21/amazons-retail-business-could-be-hiding-a-much-more-valuable-stock-story/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Dividendenpolitik von Unternehmen und nicht direkt auf die Aktie KO. Der Fokus liegt auf langfristigen Trends und ist nicht aktuell kursrelevant.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "2 Dividend Stocks to Buy That Kept Paying Through Every Bear Market Since 2004",
+          "link": "https://www.fool.com/investing/2026/12/21/2-dividend-stocks-to-buy-that-kept-paying-through-every-bear-market-since-2004/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Der Markt zeiget gemischte Trends, und die Schlagzeile bezieht sich eher auf einen historischen Merkmalstreit, der nicht direkt die laufende Strategie betreffen würde.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "8 Losing Months and Still a Winning Year? It Would Be an S&P 500 First Since at Least 1928",
+          "link": "https://247wallst.com/investing/2026/12/21/8-losing-months-and-still-a-winning-year-it-would-be-an-sp-500-first-since-at-least-1928/?.tsrc=rss"
         }
       ]
     }

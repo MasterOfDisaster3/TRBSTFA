@@ -812,5 +812,30 @@
       "Ursache: Fehlende oder unzureichende Handelsanregungen oder ein defekter Algo, der die Handelsanregungen nicht optimiert."
     ],
     "time": "2026-12-21T12:48:18+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine geschlossenen Trades, sodass keine direkten Ergebnisse geliefert wurden.",
+      "Die gesamte Bilanz ist null, was darauf hindeutet, dass weder Gewinne noch Verluste aufgetreten sind.",
+      "Es gibt keine großen Kursbewegungen oder Nachrichten, die der Bot hätte berücksichtigen sollen.",
+      "Es wurden keine Gebühren verpflichtet, sodass das Budget unberührt blieb."
+    ],
+    "missing_info": [
+      "Termine wie Quartalszahlen oder Makrodaten, die eventuell Auswirkungen hätten.",
+      "Sektortrends, die eventuell Kursbewegungen verursacht hätten."
+    ],
+    "missed": [
+      "Aktie: Der Bot hat keine spezifischen Aktionen erledigt, daher konnte keine Kursbewegung verpasst oder falsch gehandelt werden."
+    ],
+    "time": "2026-12-21T13:03:23+00:00"
   }
 ]
