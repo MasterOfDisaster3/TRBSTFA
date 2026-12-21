@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9346999822722951,
-  "last_equity": 9998.058969888687,
+  "fx_rate_to_eur": 0.9346000100494529,
+  "last_equity": 9996.686876688003,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -699,6 +699,10 @@
     {
       "time": "2026-12-21T18:14:35+00:00",
       "equity": 9998.06
+    },
+    {
+      "time": "2026-12-21T18:19:46+00:00",
+      "equity": 9996.69
     }
   ],
   "start_capital": 10000.0,
@@ -769,6 +773,7 @@
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
+      "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
@@ -841,6 +846,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "d8d1b69e-4b09-3657-a6a2-fdbb387a9013",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "13b01166-e6ff-39ec-9cdf-83f4f91e9ee0",
       "481c0a10-3963-3b88-83ed-d7ecc825a429",
@@ -848,19 +854,22 @@
       "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace",
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
       "285a0225-7b97-37d8-86c6-848ac065494b",
-      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
+      "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
+      "059eed2b-c67b-35f5-be55-7ba6ad16fb35",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "646253a5-0dab-3c51-bb49-72e42d547f0a",
       "760ca9aa-e512-3910-ab3c-313e0a4746c0",
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
-      "50c353b3-b416-324e-beea-47c38ad98f23",
-      "ca9a8325-14a9-3cc5-b0f6-a63050412128",
+      "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
       "3a4fac08-e694-33d0-ab72-35d0994191b2",
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
-      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "b30ba984-f085-3448-9184-7309a4cd8e67",
+      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
+      "50c353b3-b416-324e-beea-47c38ad98f23",
+      "ca9a8325-14a9-3cc5-b0f6-a63050412128",
+      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "1563e0a0-9d4b-3f3d-aec6-f544309a7552",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "fdf509de-fdf6-30c7-ad19-cdecd5dcd700",
@@ -1039,6 +1048,7 @@
     ],
     "AMZN": [
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
@@ -1049,7 +1059,6 @@
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "844e8c28-bb89-3728-a24e-f626250f13aa",
-      "97197dde-2dbf-337c-a425-c2491c0d2289",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "1339381b-adf1-382f-bf42-00b5dac99292",
       "e29734db-0e53-3272-988b-b372a8bb9df6",
@@ -1058,6 +1067,7 @@
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
+      "97197dde-2dbf-337c-a425-c2491c0d2289",
       "c6a72e64-42e7-323f-bf5d-dfb3a75d7238",
       "a9c133ae-dcf2-30c2-97fd-a0fee97c749d",
       "cf9fffea-3c1d-3222-9c78-1944d07adcff",
@@ -1126,6 +1136,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "5fa33326-c65a-3376-8255-bd2839ecd7a0",
       "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
@@ -1430,13 +1441,14 @@
       "95cbe335-6295-3e33-ae44-0b27d7bb75b1",
       "e4d9bd4c-8c72-3426-ac1d-b7ece60c1865",
       "62621b64-38fb-332f-b397-32aab8be5c1e",
-      "489b5bd8-280b-357a-9126-586f9ec948af",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "be9434fc-2865-3401-bd39-dab9907d9784",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
+      "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
+      "489b5bd8-280b-357a-9126-586f9ec948af",
       "d8848175-50c7-3fde-8104-35ae962a58a3",
       "1df02c1d-2bba-3dd9-971f-88444a5b9f7e",
       "5703a417-99d5-38cd-8d91-59f760974c79",
@@ -1535,87 +1547,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T18:14:20+00:00",
-    "MSFT": "2026-12-21T18:14:16+00:00",
-    "NVDA": "2026-12-21T18:14:21+00:00",
-    "AMZN": "2026-12-21T18:14:23+00:00",
-    "GOOGL": "2026-12-21T18:14:15+00:00",
-    "META": "2026-12-21T18:14:26+00:00",
-    "JPM": "2026-12-21T18:14:24+00:00",
-    "XOM": "2026-12-21T18:14:27+00:00",
-    "KO": "2026-12-21T18:14:30+00:00",
-    "SPY": "2026-12-21T18:14:30+00:00",
-    "SH": "2026-12-21T18:14:26+00:00",
-    "PSQ": "2026-12-21T18:14:18+00:00",
-    "ANT": "2026-12-21T18:14:33+00:00"
+    "AAPL": "2026-12-21T18:19:19+00:00",
+    "MSFT": "2026-12-21T18:19:23+00:00",
+    "NVDA": "2026-12-21T18:19:26+00:00",
+    "AMZN": "2026-12-21T18:19:30+00:00",
+    "GOOGL": "2026-12-21T18:19:33+00:00",
+    "META": "2026-12-21T18:19:35+00:00",
+    "JPM": "2026-12-21T18:19:37+00:00",
+    "XOM": "2026-12-21T18:19:38+00:00",
+    "KO": "2026-12-21T18:19:38+00:00",
+    "SPY": "2026-12-21T18:19:39+00:00",
+    "SH": "2026-12-21T18:16:18+00:00",
+    "PSQ": "2026-12-21T18:18:50+00:00",
+    "ANT": "2026-12-21T18:19:42+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten beziehen sich auf Nvidia und weisen kein direktes Kursrelevanz auf Amazon. Die Makro-Marktindikatoren sind gemischt, was die Strategie stabil belassen lässt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
-          "link": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Nvidia und ist damit nicht direkt relevant für Google. Der Markt ist in neutraler Lage, und es gibt aktuelle positive Trends in den Cloud-Diensten und AI-Entwicklung.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
-          "link": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf.AI-Unternehmen und cybersecurity und haben keinen direkten Einfluss auf JPM. Die Kursentwicklung ist stabil und das Lagebild ist neutral.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Microsoft Backs OpenAI and Anthropic as Nadella Warns AI Could Cost Everyone More for Cybersecurity",
-          "link": "https://247wallst.com/investing/2026/12/21/microsoft-backs-openai-and-anthropic-as-nadella-warns-ai-could-cost-everyone-more-for-cybersecurity/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Microsoft Backs OpenAI and Anthropic as Nadella Warns AI Could Cost Everyone More for Cybersecurity",
-          "link": "https://247wallst.com/investing/2026/12/21/microsoft-backs-openai-and-anthropic-as-nadella-warns-ai-could-cost-everyone-more-for-cybersecurity/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neue Schlagzeile bezieht sich auf BlackBerry und hat keine direkte Auswirkung auf NVIDIA. Der aktuelle Makro-Lagebild und die positive Entwicklung von NVIDIA deuten weiterhin auf eine stabilere Situation hin.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "BlackBerry Bolsters FY2027 Outlook: Is QNX Driving the Upside?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-bolsters-fy2027-outlook-qnx-122800998.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "AMZN",
@@ -4642,6 +4589,83 @@
           "link": "https://www.tikr.com/blog/grieve-says-95-of-sales-engineers-at-trane-skip-data-centers-an-ai-pullback-would-hit-it-less-than-vertiv?ref=yahoofinance&tlnk=yf-261221-r64pfww9&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T18:19:23+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Amazon und Amazon Web Services (AWS), die Teil von Microsofts Wettbewerbslandschaft sind, jedoch gibt es bisher keine direkten Auswirkungen auf MSFT. Die Marktlage bleibt neutral.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Jeff Bezos Calls AI a Bubble While Amazon Spends $77 Billion a Quarter. Should Shareholders Worry?",
+          "link": "https://247wallst.com/investing/2026/12/21/jeff-bezos-calls-ai-a-bubble-while-amazon-spends-77-billion-a-quarter-should-shareholders-worry/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:19:26+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf Vergleiche in der AI-Chip-Sektor-Positionierung und auf andere Marktentwicklungen hin, sind jedoch nicht direkt kursrelevant für NVDA. Die geografischen und makroökonomischen Faktoren sind stabil, was eine fortgesetzte Routinestrategie rechtfertigt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia vs. Broadcom: Which Is the Better AI Chip Stock for 2027?",
+          "link": "https://www.fool.com/investing/2026/12/21/nvidia-vs-broadcom-which-is-the-better-ai-chip-stock-for-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Forget the Jordan Slump: Caitlin Clark's Shoe Is Winning Nike New Fans",
+          "link": "https://www.fool.com/investing/2026/12/21/forget-the-jordan-slump-caitlin-clark-s-shoe-is-winning-nike-new-fans/?.tsrc=rss"
+        },
+        {
+          "title": "The S&P 500 Just Entered Correction Territory for the Second Time Since Oct. 6. Here Are 3 Reasons Why I'm Not Worried.",
+          "link": "https://www.fool.com/investing/2026/12/21/the-s-and-p-500-just-entered-correction-territory-for-the-second-time-since-oct-6-here-are-3-reasons-why-i-m-not-worried/?.tsrc=rss"
+        },
+        {
+          "title": "Circular Financing, Oil and Warren Buffett: Here Are Investopedia’s 2026 Terms of the Year",
+          "link": "https://www.investopedia.com/circular-financing-oil-and-warren-buffett-here-are-investopedia-s-2026-terms-of-the-year-12394073?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:19:30+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten lediglich auf internen Managementschluss bezüglich KI an und weisen keine klaren negativen Auswirkungen auf das Geschäft oder die Finanzen von Amazon hin. Die Kursentwicklung ist stabil und es gibt keine Anhaltspunkte für einen Kursrückgang.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Jeff Bezos Calls AI a Bubble While Amazon Spends $77 Billion a Quarter. Should Shareholders Worry?",
+          "link": "https://247wallst.com/investing/2026/12/21/jeff-bezos-calls-ai-a-bubble-while-amazon-spends-77-billion-a-quarter-should-shareholders-worry/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:19:33+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf Amazon und deutet zwar ein Potentialanliegen im Bereich AI hin, hat jedoch keine direkte Auswirkung auf GOOGL. Das Makro-Lagebild bleibt weiterhin positiv.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Jeff Bezos Calls AI a Bubble While Amazon Spends $77 Billion a Quarter. Should Shareholders Worry?",
+          "link": "https://247wallst.com/investing/2026/12/21/jeff-bezos-calls-ai-a-bubble-while-amazon-spends-77-billion-a-quarter-should-shareholders-worry/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:19:42+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich nicht direkt auf die Aktie ANT und die erwähnten Marktreaktionen sind im Allgemeinen weniger relevant für die laufende Strategie, die derzeit keine aktive Tätigkeit durchführt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Circular Financing, Oil and Warren Buffett: Here Are Investopedia’s 2026 Terms of the Year",
+          "link": "https://www.investopedia.com/circular-financing-oil-and-warren-buffett-here-are-investopedia-s-2026-terms-of-the-year-12394073?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4649,15 +4673,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.57,
+      "last": 143.96,
       "anchor": 109.45,
       "zone": [
-        129.41,
-        139.55
+        129.35,
+        139.43
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T18:14:33+00:00"
+      "time": "2026-12-21T18:19:42+00:00"
     }
   },
   "news_block": {
