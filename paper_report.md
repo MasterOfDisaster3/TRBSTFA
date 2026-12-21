@@ -4,23 +4,23 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,360.00 |
-| Marktwert Portfolio | 4,499.53 | 4,211.56 |
-| Liquidität (Cash) | 5,496.47 | 5,144.70 |
-| **Depotwert gesamt** | **9,996.00** | **9,356.26** |
+| Startkapital | 10,000.00 | 9,358.00 |
+| Marktwert Portfolio | 4,499.53 | 4,210.66 |
+| Liquidität (Cash) | 5,496.47 | 5,143.60 |
+| **Depotwert gesamt** | **9,996.00** | **9,354.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9358 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- NVDA (volatil): hold – Kurs 141.22; 4 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen sind überwiegend wertneutral und beziehen sich hauptsächlich auf andere Unternehmen wie SpaceX oder Google. Die erwähnten Risiken und Chancen für Nvidia sind bereits in der Lagestehung enthalten. Die volatilitätsreiche Makroumgebung könnte Kursbewegungen beeinflussen, aber das)
-- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Schlagzeile wird keine direkte Kursreaktion vorausgesagt. Es handelt sich um einen gemischten Informationsfluss mit potenziellen positiven und negativen Aspekten, aber keine klare Richtung gibt.)
-- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen)
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22
+- AMZN (aufwaerts): hold – Kurs 264.38
+- GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine positive Empfehlung für Europäische Finanzaktien und betraf JPMorgan selbst, was die laufende Strategie nicht direkt beeinträchtigt. Die aktuelle Makrolage zeigt wachsende Preise für Rohöl und erhöhte Zinssätze, was Risiken mit sich bringt, aber keine direkte Ve)
-- XOM (seitwaerts): hold – Kurs 154.31; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- JPM (seitwaerts): hold – Kurs 304.23
+- XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39
 - SH (volatil): hold – Kurs 34.01
