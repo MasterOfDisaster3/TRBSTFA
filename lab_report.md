@@ -1,4 +1,4 @@
-# Laborbericht 2026-12-21 13:13 UTC
+# Laborbericht 2026-12-21 13:18 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
@@ -11,13 +11,15 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot hat keine Gewinne erzielt, was deutet darauf hin, dass keine Transaktionen stattgefunden haben. Dies könnte bedeuten, dass der Bot die richtigen Trading-Decisionen getroffen hat, oder dass die richtigen Handelsmomente nicht erschlossen wurden.
+- Keine Gewinne verzeichnet, die Strategie muss optimiert werden.
+- Ohne geöffnete trades sind keine handelbaren Trends zu beobachten.
+- Gebühren sind bei der momentanen Leistung nicht relevant.
 
 **Fehlende Informationen:**
-- Es fehlen Informationen über große Kursbewegungen, um zu bestimmen, ob der Bot wichtige Marktbewegungen verpasst hat.
+- Termine wie Quartalszahlen oder Makrodaten fehlen, die den Handel beeinflussen könnten.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- Aktie: Keine genauen Informationen verfügt, aber es deutet auf fehlende Handelschancen hin, da keine Transaktionen abgeschlossen wurden.
+- Aktie: Ursache - fehlende Kursbewegungen deuten darauf hin, dass keine handelbaren Trends existierten.
 
 ## IPO-Analyse ANT
 
@@ -55,19 +57,22 @@ Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker 
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.8 %, Rohöl Brent (BZ=F) +4.2 %, Weizen (ZW=F) +5.8 %, Gold (GC=F) -0.9 %, Erdgas (NG=F) -11.7 %, Volatilitätsindex VIX (^VIX) -29.4 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.7 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.7 %, Rohöl Brent (BZ=F) +4.2 %, Weizen (ZW=F) +5.8 %, Gold (GC=F) -0.8 %, Erdgas (NG=F) -11.2 %, Volatilitätsindex VIX (^VIX) -29.7 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.7 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| ANT | neutral | Die Schlagzeilen weisen unterschiedliche Tendenzen auf, was einen neutralen Standpunkt nahelegt. Die Kursbewegung der Anteile ist stark und könnte weiter steigen, aber gleichzeitig gibt es auch Risiken durch mögliche Kursabschläge und geopolitische Unsicherheiten. | ANTG, NFLX, GOOGL, CL=F, OIL, Streaming-Dienste, Netzwerke, Technologie-Markt, Energiepreise |
+| ANT | negativ | Die Aktie ANT zeigt einen starken Anstieg in den letzten Tagen, aber Schlagzeilen weisen auf mögliche Risiken hin. Darüber hinaus ist die Rohölpreisgesteigerung negativ für Antigenproduzenten wie ANT, insbesondere wenn dies zu Kostendruck führt. | VRTX, AMGN, GILD, CL=F, OIH, Pharmazeutische Marktpenken, Vaccinproduktion, Globaler Epidemien-Status, Crude Oil Preise |
 
 ## Ideen des Sprachmodells
 
-Basis ist, dass der Bot in den vorliegenden Tests keine Transaktionen absolviert hat. Deshalb ist es wichtig, neue Strategien zu entwickeln, die effektivere Handelssignale erzeugen und eventuelle große Kursbewegungen besser erkennen. Zusätzlich sind Makroökonomische Ereignisse oder wichtige Informationen zu berücksichtigen.
+Basisstrategien mit Anpassungen und neue Ideen zur Verbesserung der Leistung.
 
-- rsi_reversion(3, 25, 75): Mittlere RSI-Periode und eine relative hohe Ausstiegs-Marke, um Kursbewegungen besser zu erkennen.
-- trend_rsi(2, 10, 60, 80): Kurze RSI-Periode und hohe Ausstiegs-Marke, um schnelle Kursbewegungen zu erkennen und zu reagieren.
-- rsi_reversion(5, 20, 70): Optimale RSI-Periode mit einer geringen Ausstiegs-Marke, um schnell reagieren zu können.
-- trend_rsi(3, 20, 60, 100): Kurze RSI-Periode und hohe Ausstiegs-Marke, um schnelle Kursbewegungen zu erkennen und zu reagieren.
+- rsi_reversion(5, 20, 75): Bereich über 70 mit leicht erhöhtem Kauf- und Verkaufs-Signal unter 55.
+- trend_rsi(2, 10, 60, 150): Kürzere Periode und längere Trend-Perioden, um Reaktionen auf kurzfristige Schwankungen zu verbessern.
+- sma_cross(8, 200): Kürzere schnelle SMA, um Reaktionen auf Kursbewegungen zu verbessern.
+- rsi_reversion(10, 30, 70): Mittlere RSI-Periode und hohe Verkaufs-Signal um 70, um Reaktionen auf Trendendes zu verbessern.
+- trend_rsi(2, 5, 55, 200): Kürzere RSI-Periode und hohe Verkaufs-Signal um 55, um Reaktionen auf kurzfristige Schwankungen zu verbessern.
+- sma_cross(10, 300): Längere langsame SMA, um Reaktionen auf langfristige Trends zu verbessern.
+- rsi_reversion(14, 35, 75): Langere RSI-Periode und hoher Verkaufs-Signal um 75, um Reaktionen auf langfristige Trends zu verbessern.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

@@ -1,13 +1,13 @@
 {
   "_makro": {
-    "time": "2026-12-21T13:13:17+00:00",
+    "time": "2026-12-21T13:18:20+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.82,
-      "Rohöl Brent (BZ=F)": 4.23,
+      "Rohöl WTI (CL=F)": 4.73,
+      "Rohöl Brent (BZ=F)": 4.16,
       "Weizen (ZW=F)": 5.77,
-      "Gold (GC=F)": -0.91,
-      "Erdgas (NG=F)": -11.7,
-      "Volatilitätsindex VIX (^VIX)": -29.38,
+      "Gold (GC=F)": -0.77,
+      "Erdgas (NG=F)": -11.22,
+      "Volatilitätsindex VIX (^VIX)": -29.66,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
       "Euro in Dollar (EURUSD=X)": -0.7
     }
@@ -148,27 +148,26 @@
     ]
   },
   "ANT": {
-    "time": "2026-12-21T13:13:29+00:00",
-    "bias": "neutral",
-    "reason": "Die Schlagzeilen weisen unterschiedliche Tendenzen auf, was einen neutralen Standpunkt nahelegt. Die Kursbewegung der Anteile ist stark und könnte weiter steigen, aber gleichzeitig gibt es auch Risiken durch mögliche Kursabschläge und geopolitische Unsicherheiten.",
+    "time": "2026-12-21T13:18:32+00:00",
+    "bias": "negativ",
+    "reason": "Die Aktie ANT zeigt einen starken Anstieg in den letzten Tagen, aber Schlagzeilen weisen auf mögliche Risiken hin. Darüber hinaus ist die Rohölpreisgesteigerung negativ für Antigenproduzenten wie ANT, insbesondere wenn dies zu Kostendruck führt.",
     "risks": [
-      "Fallende Kurse durch Warnungen von Analysten und mögliche Schwankungen im AI-Sektor",
-      "Geopolitische Risiken und Energiepreisfluktuationen",
-      "Schwankungen im Streaming-Markt",
-      "Fallende Erdgas-Kurse, die den Gesamtkurs beeinflussen könnten"
+      "Steigende Rohölpreise können zu Kostendruck führen, was die Gewinnspanne der Firma einschränken kann.",
+      "Warnungen von Analysten wie RBC, dass die AI-Infrastruktur in der Cloud ein potenzielles Blasephänomen ist, könnte zu einer Rückgangswelle in diesem Sektor führen.",
+      "Schlagzeilen weisen auf mögliche zukünftige Schwierigkeiten hin, insbesondere wenn der FDA-Bescheid, der erwähnt wird, kritisch ausfällt."
     ],
     "related": [
-      "ANTG",
-      "NFLX",
-      "GOOGL",
+      "VRTX",
+      "AMGN",
+      "GILD",
       "CL=F",
-      "OIL"
+      "OIH"
     ],
     "topics": [
-      "Streaming-Dienste",
-      "Netzwerke",
-      "Technologie-Markt",
-      "Energiepreise"
+      "Pharmazeutische Marktpenken",
+      "Vaccinproduktion",
+      "Globaler Epidemien-Status",
+      "Crude Oil Preise"
     ]
   },
   "META": {

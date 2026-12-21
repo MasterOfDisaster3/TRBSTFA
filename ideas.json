@@ -1317,5 +1317,67 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T13:18:46+00:00",
+    "comment": "Basisstrategien mit Anpassungen und neue Ideen zur Verbesserung der Leistung.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(5, 20, 75)",
+        "why": "Bereich über 70 mit leicht erhöhtem Kauf- und Verkaufs-Signal unter 55.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 60, 150)",
+        "why": "Kürzere Periode und längere Trend-Perioden, um Reaktionen auf kurzfristige Schwankungen zu verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(8, 200)",
+        "why": "Kürzere schnelle SMA, um Reaktionen auf Kursbewegungen zu verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -12.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(10, 30, 70)",
+        "why": "Mittlere RSI-Periode und hohe Verkaufs-Signal um 70, um Reaktionen auf Trendendes zu verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 5, 55, 200)",
+        "why": "Kürzere RSI-Periode und hohe Verkaufs-Signal um 55, um Reaktionen auf kurzfristige Schwankungen zu verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 300)",
+        "why": "Längere langsame SMA, um Reaktionen auf langfristige Trends zu verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 35, 75)",
+        "why": "Langere RSI-Periode und hoher Verkaufs-Signal um 75, um Reaktionen auf langfristige Trends zu verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -12.0
+        }
+      }
+    ]
   }
 ]

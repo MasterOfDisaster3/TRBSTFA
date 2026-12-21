@@ -858,5 +858,28 @@
       "Aktie: Keine genauen Informationen verfügt, aber es deutet auf fehlende Handelschancen hin, da keine Transaktionen abgeschlossen wurden."
     ],
     "time": "2026-12-21T13:13:15+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Keine Gewinne verzeichnet, die Strategie muss optimiert werden.",
+      "Ohne geöffnete trades sind keine handelbaren Trends zu beobachten.",
+      "Gebühren sind bei der momentanen Leistung nicht relevant."
+    ],
+    "missing_info": [
+      "Termine wie Quartalszahlen oder Makrodaten fehlen, die den Handel beeinflussen könnten."
+    ],
+    "missed": [
+      "Aktie: Ursache - fehlende Kursbewegungen deuten darauf hin, dass keine handelbaren Trends existierten."
+    ],
+    "time": "2026-12-21T13:18:18+00:00"
   }
 ]
