@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T14:48:07+00:00",
+    "time": "2026-12-21T15:35:11+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.3,
-      "Rohöl Brent (BZ=F)": 4.46,
-      "Weizen (ZW=F)": 5.77,
-      "Gold (GC=F)": -1.2,
-      "Erdgas (NG=F)": -11.4,
-      "Volatilitätsindex VIX (^VIX)": -30.07,
+      "Rohöl WTI (CL=F)": 5.69,
+      "Rohöl Brent (BZ=F)": 4.69,
+      "Weizen (ZW=F)": 5.82,
+      "Gold (GC=F)": -1.47,
+      "Erdgas (NG=F)": -11.3,
+      "Volatilitätsindex VIX (^VIX)": -29.46,
       "US-Zinsen 10 Jahre (^TNX)": 3.4,
-      "Euro in Dollar (EURUSD=X)": -0.65
+      "Euro in Dollar (EURUSD=X)": -0.67
     }
   },
   "NVDA": {
@@ -35,50 +35,45 @@
     ]
   },
   "JPM": {
-    "time": "2026-12-21T02:53:33+00:00",
+    "time": "2026-12-21T15:35:51+00:00",
     "bias": "neutral",
-    "reason": "Die Kursentwicklung von JPM ist stabil, jedoch gibt es einige negativ ausgerichtete Schlagzeilen und ein wachsender WTI-Preis. Die geopolitische Situation und die Wiederaufnahme von Öl-Exporten könnten zu instabilen Kursbewegungen führen, während der Zinssatzanstieg und die Debanking-Reporte ein weiteres Risiko darstellen.",
+    "reason": "Die aktuellen Marktindikatoren deuten weder auf eine klare positive noch negative Entwicklung hin. Die steigenden Rohstoffpreise und die Verringerung des VIX-Index könnten eine positive Auswirkung auf JPM haben, während niedrige Erdgaspreise potenziell negativ wirken könnten. Die aktuellen Schlagzeilen deuteln jedoch positiv, da sie auf Innovations- und Growth-Chancen im Bereich AI und Wealth Management hinweisen.",
     "risks": [
-      "Negativwirksame Schlagzeilen wie der Alarm über Quantenkryptografie und das Debanking-Report",
-      "Starker Kursanstieg des WTI-Ölpreises",
-      "Erhöhung der US-Zinsen",
-      "Debanking-Report von Trumps Justizministerium"
+      "Die steigenden Rohstoffpreise könnten zu höheren Kosten führen, was negative Auswirkungen auf Gewinne haben könnte.",
+      "Niedrige Erdgaspreise könnten zu Einschränkungen bei der Rentabilität von JPMs Geschäftsaktivitäten führen.",
+      "Gegebenenfalls könnten steigende Zinssätze zu zusätzlichen Kostenausgaben für JPM führen, was zu einer Vermindern von Gewinnen führen könnte."
     ],
     "related": [
-      "JPM.C",
-      "WFC",
-      "MS",
-      "CL=F",
-      "ES=F"
+      "JPM"
     ],
     "topics": [
-      "US-Elektionsprozess",
-      "Bundesreserverate",
-      "US-Dollar-Index",
-      "Kreditmarktprozession"
+      "US-Erdöl-Futures",
+      "US-Wirtschaftskonditionen",
+      "BANKNIFTY",
+      "US-IR"
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T14:38:48+00:00",
-    "bias": "positiv",
-    "reason": "Microsoft profitiert von der stärksten Ansteiger-Rate unter den betrachteten Aktien, was eine positive Entwicklung zeigt. Geopolitische Risiken sind gering, und die Schlagzeilen deuten auf zukünftige Chancen hin.",
+    "time": "2026-12-21T15:35:40+00:00",
+    "bias": "neutral",
+    "reason": "Die Schlagzeilen sind eher neutral und positiv, da sie zukünftige Marktgrowth und technische Entwicklungen betreffen. Dennoch gibt es einige Risiken wie volatiles Rohöl und Erdgas, was ein negatives Indikator sein könnte.",
     "risks": [
-      "AI-Sicherheitsbedenken: Die Warnung von Microsofts CEO kann als Risiko betrachtet werden, insbesondere wenn AI-Sicherheitsprobleme zu ernsthaften Vorhaltungen führen könnten.",
-      "Mikroelektronik-Schwankungen: Obwohl es keine expliziten Risiken in der Mikroelektronik-Sektorinformationen gibt, kann die Instabilität in dieser Branche negative Auswirkungen haben.",
-      "Apple's Schwankungen: Obwohl Apple nicht direkt betroffen ist, kann die Instabilität im Apple-Sektor als Nebeneffekt eine Herausforderung darstellen."
+      "Fallender Erdgas-Kurs (−11.3%) könnte Indizes überwinden, wenn dies weiterhin ein negativer Trend ist.",
+      "Geopolitische Unruhen im Energiesektor könnten kurzfristig unvorhergesehene Volatilität verursachen.",
+      "Zunehmende Zinsraten (3.4%) könnten den Aktienmarkt insgesamt negativ beeinflussen."
     ],
     "related": [
       "INTC",
       "AMZN",
-      "ADBE",
-      "APPL",
-      "CL=F"
+      "GOOGL",
+      "CL=F",
+      "OIL"
     ],
     "topics": [
-      "Semikundenschäume",
+      "Semikonditorbranche",
       "E-Commerce",
-      "Software-Markt",
-      "Apple"
+      "Suchmaschinen",
+      "Energiesektor"
     ]
   },
   "AMZN": {
@@ -128,22 +123,24 @@
     ]
   },
   "XOM": {
-    "time": "2026-12-21T07:32:01+00:00",
+    "time": "2026-12-21T15:36:04+00:00",
     "bias": "neutral",
-    "reason": "Die Aktienbewegungen der Unternehmen sind gemischt, wobei ExxonMobil ein positiveres Ergebnis zeigte. Schlagzeilen beziehen sich auf geopolitische Entwicklungen in Iraq, die sowohl Chancen als auch Risiken mit sich bringen. Die Klimapolitik bleibt eine potenzielle Unsicherheit, ohne direkte Auswirkungen auf die Aktie.",
+    "reason": "Die Makro-Indikatoren weisen eine Mischung von positiven und negativen Trends auf. Die Ölpreise sind gestiegen, aber die Erdgaspreise sind stark gestürzt. Die VIX und die Zinssätze sind abgefallen, was das Risiko reduziert. Die Schlagzeilen deuten auf wachsende Optimismus hin, insbesondere in Bezug auf die Ölpreise. Allerdings gibt es auch Hinweise auf politische Unsicherheit und mögliche Risiken für die Ölindustrie.",
     "risks": [
-      "Geopolitische Unsicherheiten in Iraq könnten zu Unstabilität führen, was negative Auswirkungen auf Rohstoffpreise haben könnte.",
-      "Die Klimapolitik und die weiterfallenden Erdgaspreise könnten langfristige Geschäftsmodelle bedrohen und negativen Druck auf die Aktie ausüben."
+      "Politisches Risiko durch Druck auf die OPEC",
+      "Geringeres Erdgasangebot, das das Overall-Energimix beeinflusst",
+      "Mikro-Risiko für bestimmte Unternehmen in der Branche, wie beispielsweise bei Schlumberger"
     ],
     "related": [
       "CVX",
+      "SLB",
       "BP",
-      "SNP"
+      "TTEHY"
     ],
     "topics": [
-      "Kohlenwasserstoffpreise",
-      "Klimapolitik",
-      "OPEC+"
+      "Oil Prices",
+      "OPEC+ Meetings",
+      "Economic Growth"
     ]
   },
   "ANT": {
@@ -218,26 +215,25 @@
     ]
   },
   "AAPL": {
-    "time": "2026-12-21T14:38:32+00:00",
+    "time": "2026-12-21T15:35:26+00:00",
     "bias": "positiv",
-    "reason": "Die Schlagzeilen deuten auf positive Entwicklungsmöglichkeiten hin, insbesondere im Bereich der Technologie, was auch die 5-Tage-Performance von Apple (AAPL) unterstützt. Zusätzlich haben Unternehmen wie Microsoft (MSFT) und Google (GOOGL) positive Trends, die den Markt für Apple positiv beeinflussen könnten.",
+    "reason": "Der Markt ist auf AI-Technologien wie Apple ausgerichtet, und die Schlagzeilen deuten auf wachsende Nachfrage in diesem Bereich hin. Darüber hinaus sind wichtigere Technologie-Aktien wie Microsoft und Amazon im positiven Bereich, was auch für Apple vorteilhaft sein könnte.",
     "risks": [
-      "Fallende Rohstoffkurse könnten negativen Druck auf die Aktie ausüben, insbesondere wenn sie sich auf die Geschäftsentwicklung der Firma auswirken.",
-      "Die geistige Eigentumsrechtsproblematik in der KI-Technologie könnte Risiken bieten, insbesondere wenn KI-Blasen oder Rechtsströme den Markt beeinträchtigen.",
-      "Die Konkurrenz im Elektrofahrzeugsektor könnte Risiken für Apple, insbesondere wenn die Chinesen mit ihren Elektrofahrzeugen marktanteilig werden."
+      "Fallende Erdgaspreise können den Makroökonomie-Indikatoren negativ beeinflussen und den Börsenkursen wie Apple potenziell Schaden zufügen.",
+      "Die Geopolitik könnte instabile Faktoren hervorrufen, die den Markt beeinflussen können. Insbesondere die US-China-Handelsbeziehungen sind aktuell unsicher und könnten unvorhergesehene Auswirkungen ha"
     ],
     "related": [
-      "MSFT",
       "AMZN",
-      "GOOGL",
+      "MSFT",
       "TSLA",
-      "NVDA"
+      "FB",
+      "CL=F"
     ],
     "topics": [
-      "Semikundenschach",
-      "Technologie-Markt",
-      "E-ECommerce",
-      "Elektrofahrzeuge"
+      "Semiconductor Index",
+      "Technology Sector Performance",
+      "US-China Trade Relations",
+      "Global Economic Growth"
     ]
   }
 }

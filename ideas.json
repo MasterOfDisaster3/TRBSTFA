@@ -1650,5 +1650,59 @@
     "time": "2026-12-21T14:48:40+00:00",
     "comment": "Basisstrategien wie RSI-Reversion und SMACross haben gezeigt, dass sie sich in verschiedenen Marktphasen auf unterschiedliche Weise verhalten können. Um die Strategie zu verbessern, sollten wir diese Bausteine flexibil gestalten und zusätzliche Informationen integrieren, um bessere Handlungen zu ermöglichen.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-21T15:36:24+00:00",
+    "comment": "Basierend auf den Ergebnissen und den erfassten Lehren, könnte eine Verbesserung der Strategie durch die Überprüfung spezifischer Marktreaktionen und die Berücksichtigung geopolitischer und technologischer Entwicklungen bei wichtigen Unternehmen erfolgen. Es ist auch wichtig, die strategische Leitung auf den makroökonomischen Kontext abzustimmen, um Kursbewegungen besser zu erkennen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 30, 75)",
+        "why": "Anpassung der RSI-Periode zur besseren Reaktion auf schnelle Kursbewegungen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "sma_cross(5, 100)",
+        "why": "Kürzere schnelle SMA zur schnelleren Überwindung von Trendwandel.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 5, 70, 200)",
+        "why": "Verlängern des Trendtages für eine bessere Einbindung langfristiger Trends.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(5, 10, 60, 150)",
+        "why": "Kürzung der RSI-Periode für eine schnellere Reaktion auf Kursbewegungen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 100)",
+        "why": "Kürzung der schnellen SMA zur schnelleren Erkennung von Trendänderungen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 25, 60)",
+        "why": "Veränderung der RSI-Periode und des Verkaufs-Parameters zur besseren Auffangung von Kursrücken.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -25.0
+        }
+      }
+    ]
   }
 ]
