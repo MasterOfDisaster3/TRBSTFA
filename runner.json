@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.934099949467831,
+  "fx_rate_to_eur": 0.9342000228076177,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -507,6 +507,10 @@
     {
       "time": "2026-12-21T13:33:21+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T13:38:17+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -603,11 +607,12 @@
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "6decf190-a6fc-3e46-8eec-1202b42fc468",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
-      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "3b149bf7-46e2-39a4-b4f6-2ca85be943f8",
+      "ff8239ea-2123-3f73-986f-b53005f9a866",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "7c0b822d-7c62-368a-af5c-7cb6445f2d98",
       "e9bd401a-7375-3822-a2aa-ef7cb0518d09",
+      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "4fc12dd1-ee83-39ae-bf4c-953dfee33675",
       "d1e4d6c5-6a37-3242-86d9-4c6e7d5bb67d",
       "dba0f514-93fa-35e9-a39a-293e1b68b84f",
@@ -696,16 +701,16 @@
     ],
     "AMZN": [
       "d2bd2816-5b50-38aa-8559-d06c17173757",
+      "195dde37-7519-37e0-b17a-324b96711dc4",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "5f5bc05f-27b9-37c9-a067-ddf40f099ee0",
       "dd7b5373-9ace-3582-8f18-cdf4da028b3a",
       "d0c17c3d-68b5-35bc-bc9b-8b850265f971",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "d9c7922d-79af-3740-8b5d-4e589801a425",
-      "e308811a-17fa-3d04-a287-3c92fcf8cd6a",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
+      "406f5d9e-4f62-3857-8db2-a6ff8e28b955",
       "c007b001-6459-3f03-809f-7c5a39257c7a",
-      "4ec310eb-430b-396a-afb0-6ff136bf0491",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
@@ -713,6 +718,8 @@
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "e308811a-17fa-3d04-a287-3c92fcf8cd6a",
+      "4ec310eb-430b-396a-afb0-6ff136bf0491",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
@@ -814,6 +821,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "ff766e0f-5815-35c2-8710-930bc2d5603d",
       "86b1f07e-8e50-306d-9efa-29dddec4e123",
       "0f117e9d-79de-325b-9048-aaabd49d9bd7",
       "ea8eaa92-c72d-319f-8011-107baf0c2b8a",
@@ -825,7 +833,6 @@
       "8128214d-9c4e-302b-a586-f720b598708f",
       "70feb5ac-02d7-354b-8a8e-cd70c5b55ace",
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5",
-      "de83ffb3-9cee-3d2c-86de-179cdd5df3ac",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "b5c837fa-14bf-381e-abbd-ce90f7510a81",
       "6741b734-af1a-35eb-85e6-767248d59021",
@@ -833,6 +840,7 @@
       "9a8bffc9-ed94-3f5b-b95a-98e2daa18bec",
       "de7a1367-4904-3e8c-98e8-dbade28fc97d",
       "0e386626-acf3-3ae2-8c83-ee6485fe5ca2",
+      "de83ffb3-9cee-3d2c-86de-179cdd5df3ac",
       "04159ca1-696c-336d-b358-a081ea415ec7",
       "6748c728-f779-33e6-ba4f-a77901e9ed7b",
       "25d72f1d-84f0-3568-bd76-48afecc278ba",
@@ -867,13 +875,13 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "bc011b10-232a-3b68-a341-a6b9626d3306",
       "6c559ddf-5754-3ea5-8567-3befa01cbc96",
       "0702a52e-ceab-3641-a4b9-415ed068e3b5",
       "717f47b4-e46b-3b39-aac4-7642f54c65a8",
       "f391d87d-e429-3b43-ac77-57ffbbfb76db",
       "dec2189f-6a4f-3eb3-8c2a-3f0accccd901",
       "35f3de90-5296-346f-896c-a40d21734cf8",
-      "866e5108-3abc-3382-9a35-01e84aa71d04",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
       "7031073b-b0ea-3b99-9e55-20e798349f20",
       "8df86ce9-712a-3ff7-98ca-0b1e9492423e",
@@ -887,19 +895,20 @@
       "eebd7dfd-68f3-381a-b3f1-edbbd87b1dc6",
       "8851170a-7827-3d4d-8d38-bc8dee488468",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "866e5108-3abc-3382-9a35-01e84aa71d04",
       "8c137480-99f0-3887-84c5-a6882698b3f5",
       "4c2dbf53-bf92-375b-adb8-77b4e74256f5",
       "b5256d93-8801-3700-9930-a67bdb295094"
     ],
     "SPY": [
       "f19f759b-701c-3f9b-b80a-a6a0e74a86b6",
+      "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
       "96e5dee8-fa17-302f-946b-d2c7b93e5181",
       "2448ecca-32ef-3cfe-b15f-7b215ef61766",
       "cd33517c-0cf2-3a12-9e3f-8540b74444c0",
       "260317b2-de36-38b1-931e-fcc5ebac80c5",
-      "e8bead0b-bb39-3526-bada-831891af1d18",
       "c65b5095-2759-3bb9-8ba0-736d86b08031",
       "a133d944-0e12-3af8-806c-196961ea2174",
       "6cdc73eb-0f68-3263-b75a-a44bd2856706",
@@ -912,6 +921,7 @@
       "53c85f78-1821-358a-9e7f-a96aedaf6802",
       "5ad1fa57-1a8a-3a6a-b594-ec66ec4b876c",
       "57c348cf-1fc5-3232-9054-25879b5a23b3",
+      "e8bead0b-bb39-3526-bada-831891af1d18",
       "7ae5c79b-bbec-3032-921e-f929e1716040",
       "83515ddc-a10a-3cad-8571-35cb9e907aff",
       "015f2b99-62da-318a-b2cc-4f5545e650ea",
@@ -3523,6 +3533,75 @@
         {
           "title": "Microsoft Backs OpenAI and Anthropic as Nadella Warns AI Could Cost Everyone More for Cybersecurity",
           "link": "https://247wallst.com/investing/2026/12/21/microsoft-backs-openai-and-anthropic-as-nadella-warns-ai-could-cost-everyone-more-for-cybersecurity/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile bezieht sich auf BlackBerry und hat keine direkte Auswirkung auf NVIDIA. Der aktuelle Makro-Lagebild und die positive Entwicklung von NVIDIA deuten weiterhin auf eine stabilere Situation hin.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "BlackBerry Bolsters FY2027 Outlook: Is QNX Driving the Upside?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/blackberry-bolsters-fy2027-outlook-qnx-122800998.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die neuen Nachrichten beziehen sich auf lokale politische Ereignisse und den Satelliten- und Kommunikationssektor, was keine direkte kausale Verbindung zur Aktie AMZN aufweist. Die Makro-Indikatoren weisen gemischte Trends auf, was keine klare Handelsstrategie rechtfertigt. Die laufende Strategie bl",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "‘Fewer Jobs, Less Tax Revenue, Higher Cost Of Living’: Anthony Pompliano Slams NYC Delivery Bill As Mamdani Celebrates Win Over Amazon",
+          "link": "https://finance.yahoo.com/economy/policy/articles/fewer-jobs-less-tax-revenue-123005868.html?.tsrc=rss"
+        },
+        {
+          "title": "3 Stocks to Watch From the Satellite and Communication Industry",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/3-stocks-watch-satellite-communication-122700933.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf ein Ereignis für einen zukünftigen Konferenzbesuch und wirkt neutral auf die laufende Strategie von JPM ein.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Ingersoll Rand to Present at the J.P. Morgan 2027 Healthcare Conference",
+          "link": "https://finance.yahoo.com/healthcare/articles/ingersoll-rand-present-j-p-133000917.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "What Is One of the Best Beverage Stocks Besides Coca-Cola to Buy Right Now?",
+          "link": "https://www.fool.com/investing/2026/12/21/best-beverage-stocks-besides-coca-cola-to-buy-right-now/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf ein Vergleich der Leistung von internationalen ETFs im Vergleich zum US-Markt und bietet keine direkten Kursrelevanten Informationen, die die laufende Strategie beeinflussen könnten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "5 International ETFs That Beat the U.S. Market in 2026",
+          "link": "https://finance.yahoo.com/markets/world-indices/articles/5-international-etfs-beat-u-123000358.html?.tsrc=rss"
         }
       ]
     }
