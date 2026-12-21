@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9342000228076177,
+  "fx_rate_to_eur": 0.9340000015587807,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -375,6 +375,10 @@
     {
       "time": "2026-12-21T10:48:14+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T10:53:13+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -580,6 +584,7 @@
       "a3483d0e-76d7-3ac3-be08-367482fa8fab",
       "b341ee31-1008-3eb8-bc13-9f992eb93bad",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
+      "7227b122-3724-3234-9c58-f85626e9bdf1",
       "fcb907d4-a153-30c5-813b-304d2d5166a6",
       "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160",
@@ -711,8 +716,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2037,6 +2042,19 @@
         {
           "title": "US Senate Passes Proposed Chip Export Control Legislation",
           "link": "https://finance.yahoo.com/technology/ai/articles/us-senate-passes-proposed-chip-103030409.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "positiver Fundamentalsatz mit geringem Marktbezug, keine direkte Strategieeinflussfaktoren",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "After the AI efficiency drive, will 2027 be the year marketers rediscover human creativity?",
+          "link": "https://finance.yahoo.com/media-advertising/articles/ai-efficiency-drive-2027-marketers-080000281.html?.tsrc=rss"
         }
       ]
     }
