@@ -2439,5 +2439,51 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T20:45:26+00:00",
+    "comment": "Basierend auf den bisherigen Ergebnissen und der Nachbetrachtung, müssen die Strategien angepasst werden, um langfristigen Trends und relevanteren Nachrichten besser zu folgen. Wir werden kritische Marktindikatoren und relevante Ereignisse integrieren.",
+    "ideas": [
+      {
+        "strategy": "trend_rsi(2, 20, 60, 120)",
+        "why": "Langfristige Trends im Markt mit zusätzlicher Betonung auf makroökonomischen Indikatoren",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 30, 75)",
+        "why": "Reversion von RSI, um kurzfristige Kursbewegungen besser zu handhaben, ohne auf irrelevanten Nachrichten zu reagieren",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -2.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 20, 65)",
+        "why": "RSI-Regression mit zusätzlicher Betonung auf Nachrichten, die relevant für den Markt sind",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -2.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 15, 70, 150)",
+        "why": "Langfristige Trends mit kurzfristigen RSI-Indikatoren, um Reaktion auf kritische Ereignisse zu verbessern",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -3.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(4, 30, 70)",
+        "why": "Langfristige RSI-Regression mit zusätzlicher Betonung auf geographische und makroökonomische Faktoren",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -3.0
+        }
+      }
+    ]
   }
 ]

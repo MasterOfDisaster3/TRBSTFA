@@ -1,14 +1,14 @@
 {
   "_makro": {
-    "time": "2026-12-21T19:34:55+00:00",
+    "time": "2026-12-21T20:44:51+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.03,
-      "Rohöl Brent (BZ=F)": 4.18,
+      "Rohöl WTI (CL=F)": 5.39,
+      "Rohöl Brent (BZ=F)": 4.6,
       "Weizen (ZW=F)": 5.39,
-      "Gold (GC=F)": -1.48,
-      "Erdgas (NG=F)": -11.12,
-      "Volatilitätsindex VIX (^VIX)": -30.48,
-      "US-Zinsen 10 Jahre (^TNX)": 3.13,
+      "Gold (GC=F)": -1.58,
+      "Erdgas (NG=F)": -11.5,
+      "Volatilitätsindex VIX (^VIX)": -30.96,
+      "US-Zinsen 10 Jahre (^TNX)": 3.11,
       "Euro in Dollar (EURUSD=X)": -0.78
     }
   },
@@ -54,26 +54,26 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T18:55:06+00:00",
-    "bias": "neutral",
-    "reason": "Die Aktie MSFT zeigte in den letzten fünf Tagen einen positiven Trend, trotz der gemischten Schlagzeilen. Das makroökonomische Szenario zeigt einige Unsicherheiten, insbesondere in Bezug auf Erdgaspreise, was einen möglichen negativen Einfluss auf die Aktie haben könnte.",
+    "time": "2026-12-21T20:45:05+00:00",
+    "bias": "positiv",
+    "reason": "Die Aktie MSFT profitiert von starkem wachsender AI- und Technologie-Markt, und die positiven Schlagzeilen vermitteln eine optimistische Sicht. Neben den ansteigenden Rohstoffkursen hat die Aktie MSFT in den letzten fünf Tagen erhebliche Gewinne erzielt, was auf eine positive Marktreaktion schließen lässt.",
     "risks": [
-      "Niedriger Erdgaspreis: Obwohl der Erdgasmarkt in den letzten Tagen stark gesunken ist, könnte dies im Langfristigen negative Wirkungen auf MSFT haben, da es Energieintensive ist.",
-      "Technologie-Sektor-Schwankungen: Nach einer anhaltenden Steigerung der Tech-Stocks zeigt sich eine Verlagerung zu einer Abkühlung, was für MSFT mögliche Schwankungen im kortfristigen Szenario bedeuten",
-      "Geopolitische Unsicherheiten: Die Wiederkehr von Konflikten im Nahen Osten und die damit verbundenen Preisanstiege könnten langfristige Risiken für die Aktie darstellen."
+      "Risiko der globalen Wirtschaftsentwicklung: Die gestiegenen Rohstoffkurse könnten langfristig Negativwirkungen auf die Aktie haben.",
+      "Technologie-Markt-Schwankungen: Die Marktbewegungen in verwandten Unternehmen könnten zu Schwankungen in MSFT führen.",
+      "Gesetzliche Risiken: Der FT-Verstoß könnte zu finanziellen Verlusten oder zusätzlichen Kosten führen."
     ],
     "related": [
       "INTC",
       "AMZN",
       "GOOGL",
-      "FB",
-      "CL=F"
+      "CL=F",
+      "UNG"
     ],
     "topics": [
-      "Semiconductor Sector",
-      "Cloud Services Market",
-      "Economic Growth",
-      "Monetary Policy"
+      "Semiconductor Industry",
+      "E-commerce Trends",
+      "Tech Mergers and Acquisitions",
+      "Oil Prices"
     ]
   },
   "AMZN": {

@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9346000100494529,
-  "last_equity": 10001.265264902115,
+  "fx_rate_to_eur": 0.9344999551053664,
+  "last_equity": 10001.150291833877,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -815,6 +815,10 @@
     {
       "time": "2026-12-21T20:39:37+00:00",
       "equity": 10001.27
+    },
+    {
+      "time": "2026-12-21T20:44:42+00:00",
+      "equity": 10001.15
     }
   ],
   "start_capital": 10000.0,
@@ -879,6 +883,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "b53c7526-06bf-376a-a595-0c4c2bed0b92",
       "d330ce3b-05ea-3d6a-b41e-72225a39d4a8",
       "39f9dfda-6a76-3dfd-8657-be0568a7e3fa",
       "e09198fb-4029-3538-bc30-258add0d6521",
@@ -897,8 +902,8 @@
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
-      "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
@@ -974,6 +979,7 @@
     ],
     "NVDA": [
       "27cd8fc3-da6c-4d45-8ebe-99fa898bf1c8",
+      "b53c7526-06bf-376a-a595-0c4c2bed0b92",
       "3baf50a1-e4dc-3e12-b65b-5844ee52d449",
       "7aeaf587-cdd0-3463-abc1-a7eb9d7fc8c7",
       "bce00462-c5c1-3f2c-b579-312832198b80",
@@ -984,11 +990,13 @@
       "b78cf33a-edd1-3b32-8529-60bb28dded0e",
       "2aeddc9b-12d7-349e-a6cb-424d86110a45",
       "3326476d-2ab5-33ed-9961-6dd244b8f7ab",
-      "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
+      "5a957e61-4819-3a30-aec3-b4dcf7244db0",
       "2832bc47-5607-33c1-91d4-51092bc7432f",
+      "56a11e1d-067b-38a7-9eb6-476a1b94b7fb",
       "6405292b-6ff9-3b22-a851-7d1a5f058a86",
       "a31a69d0-e953-324e-8045-ad10c776f268",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
+      "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
       "55299968-4f54-393c-a600-37c722182f47",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
@@ -1300,6 +1308,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "56a11e1d-067b-38a7-9eb6-476a1b94b7fb",
       "96526e07-7dc1-365a-aeda-58f1cc7e258e",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
@@ -1614,8 +1623,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1629,13 +1638,14 @@
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "8a909031-84de-3963-94f7-e1a728120437",
       "28fc4701-3ee1-39a0-b1c8-6bb57439be24",
-      "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "2ef1a97d-95a4-3dd3-acab-112d86508328",
       "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
+      "c1033b6b-443c-4cf7-bb45-10573ca51a99",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "6cb88cc4-f565-4854-9ffc-e0b965cb2e07",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
+      "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "392c5b80-30cb-3b75-b636-f1a90bf95f8a",
@@ -1752,94 +1762,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T20:39:12+00:00",
-    "MSFT": "2026-12-21T20:39:24+00:00",
-    "NVDA": "2026-12-21T20:39:26+00:00",
-    "AMZN": "2026-12-21T20:39:26+00:00",
-    "GOOGL": "2026-12-21T20:39:28+00:00",
-    "META": "2026-12-21T20:39:29+00:00",
-    "JPM": "2026-12-21T20:39:27+00:00",
-    "XOM": "2026-12-21T20:39:29+00:00",
-    "KO": "2026-12-21T20:39:32+00:00",
-    "SPY": "2026-12-21T20:39:33+00:00",
-    "SH": "2026-12-21T20:39:34+00:00",
-    "PSQ": "2026-12-21T20:37:45+00:00",
-    "ANT": "2026-12-21T20:39:36+00:00"
+    "AAPL": "2026-12-21T20:44:21+00:00",
+    "MSFT": "2026-12-21T20:44:23+00:00",
+    "NVDA": "2026-12-21T20:44:28+00:00",
+    "AMZN": "2026-12-21T20:44:28+00:00",
+    "GOOGL": "2026-12-21T20:44:30+00:00",
+    "META": "2026-12-21T20:44:31+00:00",
+    "JPM": "2026-12-21T20:44:31+00:00",
+    "XOM": "2026-12-21T20:44:34+00:00",
+    "KO": "2026-12-21T20:44:34+00:00",
+    "SPY": "2026-12-21T20:44:36+00:00",
+    "SH": "2026-12-21T20:44:03+00:00",
+    "PSQ": "2026-12-21T20:42:50+00:00",
+    "ANT": "2026-12-21T20:44:39+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T15:34:40+00:00",
-      "symbol": "XOM",
-      "decision": "neu_pruefen",
-      "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Mizuho sees \"attractive entry point\" to buy this major oil stock",
-          "link": "https://finance.yahoo.com/energy/articles/mizuho-sees-attractive-entry-point-150129074.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:34:46+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Der Marktrückgang und die gemischten Schlagzeilen deuten auf kurzfristige Unsicherheit hin, aber kein eindeutiger Kursbewegungsantrieb. Der VIX-Abfall unterstreicht, dass der Markt gemütlicher ist, was zurzeit keine klaren Handlungsanweisungen gibt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "VGK's 9.5% Fall Was Mostly The Dollar",
-          "link": "https://www.trefis.com/stock/vgk/articles/636996/vgk-lost-94-900-per-1-million-aug-25-to-dec-11-68-300-was-the-dollar/2026-12-21?.tsrc=rss"
-        },
-        {
-          "title": "Warren Buffett Bought Mastercard 15 Years Ago and Sold It All This Year. $5,000 Invested Then Is Now Worth This",
-          "link": "https://247wallst.com/investing/2026/12/21/warren-buffett-bought-mastercard-15-years-ago-and-sold-all-of-it-this-year-5000-invested-then-is-now-worth-this/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:34:52+00:00",
-      "symbol": "ANT",
-      "decision": "kauf_pausieren",
-      "reason": "Anthropic's negative performance on Nasdaq-100 debut and potential regulatory or market shifts due to AI developments pose uncertainties. While there are positive forecasts for the AI market, recent developments with Anthropic and broader market trends indicate cautiousness.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Claude AI discovered a possible 23rd amino acid",
-          "link": "https://finance.yahoo.com/video/claude-ai-discovered-a-possible-23rd-amino-acid-152844294.html?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic Sinks 10% on Nasdaq-100 Debut as Index Buying Fades, Yann LeCun Says “Time to Declaude,” Per Unusual Whales",
-          "link": "https://www.tikr.com/blog/anthropic-sinks-10-on-nasdaq-100-debut-as-index-buying-fades-yann-lecun-says-time-to-declaude-per-unusual-whales?ref=yahoofinance&tlnk=yf-261221-h55v26wv&.tsrc=rss"
-        },
-        {
-          "title": "Trustworthy Artificial Intelligence Market Forecast to Grow from $3.33 Billion (2026) to $9.98 Billion by 2030, Profiling Microsoft, IBM, Anthropic & 17 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/ai/articles/trustworthy-artificial-intelligence-market-forecast-145300217.html?.tsrc=rss"
-        },
-        {
-          "title": "BC-Most Active Stocks",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153017986.html?.tsrc=rss"
-        },
-        {
-          "title": "If OpenAI Doesn’t Have IPO, Anthropic Will Soar",
-          "link": "https://247wallst.com/investing/2026/12/21/if-openai-doesnt-have-ipo-anthropic-will-soar/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T15:39:19+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf selten Erdöhränder und haben keine direkte Beziehung zu Apple oder den AI-Technologien, auf die der Markt sich ausrichtet. Das Lagebild und die Makroindikatoren bleiben weiterhin positiv.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "MP vs. UUUU: Which Rare Earth Stock is a Better Pick Now?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/mp-vs-uuuu-rare-earth-143000681.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T15:39:23+00:00",
       "symbol": "NVDA",
@@ -4711,6 +4649,66 @@
           "link": "https://247wallst.com/investing/2026/12/21/openai-shut-down-an-ai-after-its-agents-got-married-and-trained-a-daughter/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T20:44:23+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "AI in Healthcare Market Forecast to Grow from $53.7 Billion (2026) to $510.3 Billion by 2033, Profiling Microsoft, NVIDIA, Siemens Healthineers & 7 Other Key Players",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "AI in Healthcare Market Forecast to Grow from $53.7 Billion (2026) to $510.3 Billion by 2033, Profiling Microsoft, NVIDIA, Siemens Healthineers & 7 Other Key Players",
+          "link": "https://finance.yahoo.com/healthcare/articles/ai-healthcare-market-forecast-grow-203600458.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:44:28+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen betreffen andere Unternehmen und die Prognosen liegen in der Zukunft, daher hat dies aktuell keine direkte Auswirkung auf NVDA.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "AI in Healthcare Market Forecast to Grow from $53.7 Billion (2026) to $510.3 Billion by 2033, Profiling Microsoft, NVIDIA, Siemens Healthineers & 7 Other Key Players",
+          "link": "https://finance.yahoo.com/healthcare/articles/ai-healthcare-market-forecast-grow-203600458.html?.tsrc=rss"
+        },
+        {
+          "title": "Why Applied Materials Stock Dropped Today",
+          "link": "https://www.fool.com/investing/2026/12/21/why-applied-materials-stock-dropped-today/?.tsrc=rss"
+        },
+        {
+          "title": "Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?",
+          "link": "https://www.fool.com/investing/2026/12/21/sundar-pichai-alphabet-hit-with-usd1-billion-ftc-penalty-shareholders-worried/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:44:30+00:00",
+      "symbol": "GOOGL",
+      "decision": "kauf_pausieren",
+      "reason": "Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?",
+          "link": "https://www.fool.com/investing/2026/12/21/sundar-pichai-alphabet-hit-with-usd1-billion-ftc-penalty-shareholders-worried/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:44:39+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile bezieht sich auf Uber und seine Finanzhilfen für die Kinder von Fahrern und bringt keine direkten Einflüsse auf die Aktie ANT. Das Lagebild und die Makro-Indikatoren deuten darauf hin, dass die Aktie aktuell instabil ist, was eine aktive Strategie aufschieben lässt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Uber will match government's $1,000 Trump Account contributions for drivers' children",
+          "link": "https://finance.yahoo.com/economy/policy/article/uber-will-match-governments-1000-trump-account-contributions-for-drivers-children-202026441.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4718,19 +4716,20 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 145.68,
+      "last": 145.22,
       "anchor": 109.45,
       "zone": [
-        129.52,
-        139.77
+        129.47,
+        139.68
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T20:39:36+00:00"
+      "time": "2026-12-21T20:44:39+00:00"
     }
   },
   "news_block": {
     "ANT": "2026-12-24",
-    "NVDA": "2026-12-24"
+    "NVDA": "2026-12-24",
+    "GOOGL": "2026-12-24"
   }
 }
