@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9360000035705567,
+  "fx_rate_to_eur": 0.9358000460280298,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -215,6 +215,10 @@
     {
       "time": "2026-12-21T04:23:17+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T04:53:16+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -278,15 +282,17 @@
       "77f44396-a3c4-3617-a9b0-c54b9aedf12a",
       "c01fa474-5ff3-349f-9deb-75dd9e449333",
       "0e9ed9dd-39ca-30b6-8efe-5be02413d5a0",
-      "dcc2548a-54e2-3fc6-92b3-57cbe3756b05",
+      "62064beb-6591-3fbd-a189-d8f75a44ba7d",
       "46870289-90c4-38b0-bccd-bd7106248436",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "600b3096-c0b2-39a7-b207-ba76da727f0d",
       "8621d85f-ef53-3900-b989-d01ddbc517d8",
       "dd6b83fb-4bea-3b0c-9498-20e4100d876f",
-      "42c01f7d-6114-3c79-a182-2a6682758ae2",
+      "50c09f67-9e3e-3937-8f1e-aa14d1792210",
       "efec6922-0a03-34d6-88bb-0bbc000dca55",
       "d47727f9-4685-36cb-8865-1fd7cfb474a4",
+      "dcc2548a-54e2-3fc6-92b3-57cbe3756b05",
+      "42c01f7d-6114-3c79-a182-2a6682758ae2",
       "819754fb-881f-3ac6-b08e-4aab179ee1a3",
       "2452fbc5-2b65-43e6-9dac-43ea79cdc838",
       "870826b5-e111-3062-bb64-d32df6906ee6",
@@ -315,6 +321,7 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "bfbcf74b-d687-3f7c-939a-611ebbd7860d",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "3e3d016d-5877-305f-b52b-ec4fc5280824",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
@@ -323,7 +330,6 @@
       "372c22ae-deaf-3a7b-a407-0bdb63279c3d",
       "9f9b0f2f-5b2c-3429-96cb-7b4f97dbe0fa",
       "219c6c77-713a-3372-b450-93e6d4616c02",
-      "9a4b3d3e-af75-3b26-b7dc-3567d94aa03e",
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
@@ -332,6 +338,7 @@
       "c514df22-3e72-492c-908d-ef1a54619390",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "ceb5c042-c99e-3b66-82e0-7696a72054c4",
+      "9a4b3d3e-af75-3b26-b7dc-3567d94aa03e",
       "d64832df-c44d-31c2-a708-9efb890e1713",
       "67a374f8-0c55-3849-9e71-de5380e1f6a9",
       "17c17f75-aef1-3ced-88d6-bd9a6e5a6d5c",
@@ -1124,6 +1131,36 @@
         {
           "title": "Dow Futures Slip, S&P 500, Nasdaq Futures Climb Overnight After Winning Week On Wall Street — ANT, META, GOOGL, AMZN Stocks In Focus",
           "link": "https://stocktwits.com/news-articles/markets/equity/dow-futures-slip-s-and-p-500-nasdaq-futures-climb-overnight-after-winning-week-on-wall-street-ant-meta-googl-amzn-stocks-in-focus/cNdfvjtRadu?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderung (geopolitische Ereignisse und Zusammenhänge mit AMD) und Fallender Erdgaspreis könnten die Strategie beeinflussen. Ein Dividend King im Spiel kann eine zusätzliche Variable für einen Überblick einbringen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "A Once-in-a-Decade Opportunity: 1 Dividend King Trading at Its Lowest Price Since 2013",
+          "link": "https://www.fool.com/investing/2026/12/20/a-once-in-a-decade-opportunity-1-dividend-king-trading-at-its-lowest-price-since-2013/?.tsrc=rss"
+        },
+        {
+          "title": "Bernie Sanders Says 'Extraordinary Danger' to Humanity Demands AI Nationalization: Calls Out 'Irresponsible and Greedy Big Tech Oligarchs'",
+          "link": "https://finance.yahoo.com/technology/ai/articles/bernie-sanders-says-extraordinary-danger-033004064.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf eine potenzielle Herausforderung für eine spezifische Veröffentlichungsstrategie von Amazon und hat keine allgemein kursrelevanten Implikationen. Das Lagebild bleibt neutral, da es keine klaren Kursbewegungsmotive bietet.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon’s drone delivery bet raises a new dilemma for NYC",
+          "link": "https://www.thestreet.com/employment/amazons-drone-delivery-bet-raises-a-new-dilemma-for-nyc?.tsrc=rss"
         }
       ]
     }

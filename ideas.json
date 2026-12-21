@@ -335,5 +335,50 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T04:53:49+00:00",
+    "comment": "Basisstrategien für verschiedene Aktien und Marktlagen wurden getestet. Allerdings fehlen geschlossene Trades und detaillierte Handelsgeschichte, was die Bewertung der Strategien schwierig macht. Ohne diese Informationen ist es schwer, detaillierte Konklusionen zu ziehen. Dennoch werden kritische Punkte und neue Strategien vorgeschlagen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 5, 75)",
+        "why": "Kürzere Periode und niedrigere Kaufgrenze, um schnelle Reaktionen auf Kursbewegungen zu erzielen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 70, 200)",
+        "why": "Kürzere Periode und längere Ausstiegsperiode, um schnellere Tendenzänderungen zu erkennen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "sma_cross(5, 100)",
+        "why": "Kürzere schnelle SMA, um schneller zu handeln, bei langsame SMA, um langfristige Tendenz zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(10, 30, 60)",
+        "why": "Mittlere Periode und Anpassung der Käufereingrenze, um Abwärtstrend Reaktionen zu optimieren.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "trend_rsi(5, 20, 70, 150)",
+        "why": "Kürzere Periode und längere Ausstiegsperiode, um Kursbewegungen zu erkennen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "sma_cross(8, 200)",
+        "why": "Kürzere schnelle SMA, um schneller Handlungen auszuführen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -8.0
+        }
+      }
+    ]
   }
 ]

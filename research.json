@@ -1,37 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-21T04:23:21+00:00",
+    "time": "2026-12-21T04:53:21+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.93,
-      "Rohöl Brent (BZ=F)": 4.15,
+      "Rohöl WTI (CL=F)": 4.89,
+      "Rohöl Brent (BZ=F)": 4.19,
       "Weizen (ZW=F)": 5.91,
-      "Gold (GC=F)": -0.46,
-      "Erdgas (NG=F)": -10.71,
+      "Gold (GC=F)": -0.22,
+      "Erdgas (NG=F)": -10.79,
       "Volatilitätsindex VIX (^VIX)": -25.2,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.94
+      "Euro in Dollar (EURUSD=X)": -0.92
     }
   },
   "NVDA": {
-    "time": "2026-12-21T03:53:33+00:00",
-    "bias": "positiv",
-    "reason": "Die Aktie NVDA hat einen starken Anstieg von 10.73% in den letzten 5 Tagen. Die positiven Schlagzeilen deuten auf eine mögliche wachsende Nachfrage hin. Neben der Verbundenheit mit AMD, die ebenfalls stark anstieg, bleibt das Makroumfeld im Wesentlichen neutral zu positiv, was das Potenzial für weitere Anstiege unterstützt.",
+    "time": "2026-12-21T04:53:33+00:00",
+    "bias": "neutral",
+    "reason": "Der Aktienpreis von NVDA hat sich in den letzten 5 Tagen signifikant erhöht, während andere technische Aktien wie AMD und Intel ebenfalls positive Trends zeigen. Allerdings gibt es auch kritische Stimmen und Warnsignale, insbesondere in Bezug auf den Wert der Aktie. Die geopolitischen Spannungen und die wirtschaftlichen Herausforderungen könnten sowohl positive als auch negative Auswirkungen haben.",
     "risks": [
-      "Risiko des Marktdurchbruchs bei AMD: Obwohl AMD stark ansteigt, stellt dies ein Risiko dar, da die beiden Unternehmen miteinander verbunden sind und potenzielle Abhängigkeiten entstehen könnten.",
-      "Schwankungen durch geopolitische Ereignisse: Die politische Umgebung, insbesondere die möglichen Auswirkungen auf die AI-Exportregelungen, können instabile Schwankungen verursachen.",
-      "Fallender Erdgaspreis: Der steile Fall des Erdgaspreises könnte ein Indikator für allgemeine Wirtschaftsschwierigkeiten sein, die auch die tech-Sektoren betreffen könnten."
+      "Risiko hohes WTI-Rohölpreisniveau: Obwohl es in den letzten 5 Tagen gestiegen ist, könnte ein weiterer Anstieg die Geschäftsprozesse von NVDA beeinträchtigen.",
+      "Kritische Stimmen und Warnsignale: Viele Analysten und Nachrichten betonen den Wert von NVDA und ihre Strategien, aber es gibt auch kritische Stimmen, die die Aktie als Wertfall ansprechen.",
+      "Geopolitische Unsicherheit: Die Spannungen in der Region könnten die globalen Marktdynamiken beeinflussen, was die Aktie beeinträchtigen könnte."
     ],
     "related": [
       "AMD",
       "MSFT",
       "GOOGL",
+      "INTC",
       "CL=F"
     ],
     "topics": [
-      "chipmkt",
-      "semiconductors",
-      "tech",
-      "oilprices"
+      "半导体行业动态",
+      "科技巨头动向",
+      "全球经济复苏",
+      "地缘政治紧张"
     ]
   },
   "JPM": {

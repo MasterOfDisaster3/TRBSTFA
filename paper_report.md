@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,360.00 |
-| Marktwert Portfolio | 4,499.53 | 4,211.56 |
-| Liquidität (Cash) | 5,496.47 | 5,144.70 |
-| **Depotwert gesamt** | **9,996.00** | **9,356.26** |
+| Startkapital | 10,000.00 | 9,358.00 |
+| Marktwert Portfolio | 4,499.53 | 4,210.66 |
+| Liquidität (Cash) | 5,496.47 | 5,143.60 |
+| **Depotwert gesamt** | **9,996.00** | **9,354.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9358 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22
-- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Nachrichten beziehen sich auf allgemeine Marktmovierungen und sind kein direkter Einfluss auf GOOGL.)
-- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine allgemeine Stärkung der Wall-Street-Indizes hin, ohne spezifische negative Auswirkungen auf META zu zeigen. Zusätzlich steigt der VIX, was an Indikatoren für erhöhte Unsicherheit auf dem Markt erinnert, aber nicht spezifisch auf META hindeutet. Der Fokus liegt auf AN)
+- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strukturelle Änderung (geopolitische Ereignisse und Zusammenhänge mit AMD) und Fallender Erdgaspreis könnten die Strategie beeinflussen. Ein Dividend King im Spiel kann eine zusätzliche Variable für einen Überblick einbringen.)
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine potenzielle Herausforderung für eine spezifische Veröffentlichungsstrategie von Amazon und hat keine allgemein kursrelevanten Implikationen. Das Lagebild bleibt neutral, da es keine klaren Kursbewegungsmotive bietet.)
+- GOOGL (abwaerts): hold – Kurs 282.49
+- META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
