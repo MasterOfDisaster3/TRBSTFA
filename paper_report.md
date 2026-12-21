@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,337.00 |
-| Marktwert Portfolio | 4,499.53 | 4,201.21 |
-| Liquidität (Cash) | 5,496.47 | 5,132.05 |
-| **Depotwert gesamt** | **9,996.00** | **9,333.27** |
+| Startkapital | 10,000.00 | 9,336.00 |
+| Marktwert Portfolio | 4,499.53 | 4,200.76 |
+| Liquidität (Cash) | 5,496.47 | 5,131.50 |
+| **Depotwert gesamt** | **9,996.00** | **9,332.27** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf die Earnings-Growth von Micron im S&P, was keinen direkten Einfluss auf MSFT hat. Der Makro-Lagebildunterschied in der Volatilität des VIX und der steigenden Zinssätze bleibt neutral, da keine klaren Anzeichen für einen Kursverlauf bei MSFT vorhanden sind.)
-- NVDA (volatil): hold – Kurs 141.22; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen keine direkten, kursrelevanten Einflüsse auf NVDA auf. Das Lagebild zeigt trotz einiger Warnsignale einen neutralen Standpunkt und einen ansteigenden Aktienkurs. Die gegebenen Schlagzeilen beziehen sich auf allgemeine Marktentwicklungen und nicht spezifisch auf NVDA.)
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf einen Persönlichkeitsforscher und sprechen nicht direkt über Meta oder die technischen Aspekte des Unternehmens. Die aktuelle Lage und Makrolage deuten eher positiv und stabil auf, was die laufende Strategie nicht beeinflusst.)
+- META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
