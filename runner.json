@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9346999822722951,
-  "last_equity": 9994.372867975235,
+  "fx_rate_to_eur": 0.9348000800562355,
+  "last_equity": 9994.710842523575,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -631,6 +631,10 @@
     {
       "time": "2026-12-21T16:49:35+00:00",
       "equity": 9994.37
+    },
+    {
+      "time": "2026-12-21T16:54:33+00:00",
+      "equity": 9994.71
     }
   ],
   "start_capital": 10000.0,
@@ -761,6 +765,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "716f4318-0f76-323a-8e26-b709b70f813c",
       "489b5bd8-280b-357a-9126-586f9ec948af",
       "10b4547d-e857-32fb-af3e-eb0174f82d26",
       "f17e7368-0891-38b1-86c7-1fd8620d1f59",
@@ -1007,6 +1012,7 @@
     ],
     "GOOGL": [
       "bcba770f-147d-362a-82e8-fe08f90db90c",
+      "c33fc52e-45f7-36fd-9159-511ad3299db4",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "090aa511-a612-39f7-b880-c5e983026b2f",
       "39c05c3c-5dac-3665-9584-28e293cb0a17",
@@ -1273,8 +1279,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1379,56 +1385,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T16:49:19+00:00",
-    "MSFT": "2026-12-21T16:49:15+00:00",
-    "NVDA": "2026-12-21T16:49:22+00:00",
-    "AMZN": "2026-12-21T16:49:23+00:00",
-    "GOOGL": "2026-12-21T16:49:24+00:00",
-    "META": "2026-12-21T16:49:22+00:00",
-    "JPM": "2026-12-21T16:49:27+00:00",
-    "XOM": "2026-12-21T16:49:21+00:00",
-    "KO": "2026-12-21T16:49:27+00:00",
-    "SPY": "2026-12-21T16:49:30+00:00",
-    "SH": "2026-12-21T16:48:48+00:00",
-    "PSQ": "2026-12-21T16:49:17+00:00",
-    "ANT": "2026-12-21T16:49:32+00:00"
+    "AAPL": "2026-12-21T16:54:13+00:00",
+    "MSFT": "2026-12-21T16:54:19+00:00",
+    "NVDA": "2026-12-21T16:54:18+00:00",
+    "AMZN": "2026-12-21T16:54:22+00:00",
+    "GOOGL": "2026-12-21T16:54:22+00:00",
+    "META": "2026-12-21T16:54:26+00:00",
+    "JPM": "2026-12-21T16:54:26+00:00",
+    "XOM": "2026-12-21T16:54:26+00:00",
+    "KO": "2026-12-21T16:54:24+00:00",
+    "SPY": "2026-12-21T16:54:19+00:00",
+    "SH": "2026-12-21T16:54:27+00:00",
+    "PSQ": "2026-12-21T16:54:19+00:00",
+    "ANT": "2026-12-21T16:54:32+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Obwohl die Schlagzeilen negative Aspekte zur Aktie NVDA betreffen, sind sie im Allgemeinen nicht kursrelevant, da die Strategie derzeit keine aktive Position hält. Die positive Makrolage und die strukturellen Vorteile von NVDA blenden diese temporären Negativmeldungen aus.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia Stock's 12% Rally Exposes a Lingering Risk",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stocks-12-rally-exposes-112925700.html?.tsrc=rss"
-        },
-        {
-          "title": "Own An S&P 500 Fund? You Own Nvidia's Fall",
-          "link": "https://www.trefis.com/stock/spy/articles/637147/own-an-s-p-500-fund-you-own-nvidia-s-fall/2026-12-21?.tsrc=rss"
-        },
-        {
-          "title": "Nscale Investigates Partial Structural Collapse at West Virginia Data Centre Site for Anthropic",
-          "link": "https://investorshub.advfn.com/market-news/article/42255/nscale-investigates-partial-structural-collapse-at-west-virginia-data-centre-site-for-anthropic?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Own An S&P 500 Fund? You Own Nvidia's Fall",
-          "link": "https://www.trefis.com/stock/spy/articles/637147/own-an-s-p-500-fund-you-own-nvidia-s-fall/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "ANT",
@@ -4494,6 +4466,32 @@
           "link": "https://www.trefis.com/stock/amzn/articles/637131/can-amazon-owners-wait-nearly-two-years-for-cash/2026-12-21?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T16:54:18+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Should You Wait Until Nvidia Dips Below $120 Again or Buy Now?",
+          "link": "https://www.fool.com/investing/2026/12/21/should-you-wait-until-nvidia-dips-below-120-again-or-buy-now/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:54:22+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen weisen keine klaren Kursbewegungssignale auf. Der positive Ton in den Nachrichten und die aktuelle neutral geartete Lage sind nicht überwältigend genug, um eine strategische Aktion zu erfordern.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Why Alphabet Stock Rallied on Monday",
+          "link": "https://www.fool.com/investing/2026/12/21/why-alphabet-stock-rallied-on-monday/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4501,15 +4499,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.23,
+      "last": 142.5,
       "anchor": 109.45,
       "zone": [
-        129.17,
-        139.08
+        129.2,
+        139.14
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T16:49:32+00:00"
+      "time": "2026-12-21T16:54:32+00:00"
     }
   },
   "news_block": {

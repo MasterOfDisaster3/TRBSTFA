@@ -1,38 +1,37 @@
 {
   "_makro": {
-    "time": "2026-12-21T16:39:45+00:00",
+    "time": "2026-12-21T16:54:42+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.81,
-      "Rohöl Brent (BZ=F)": 3.81,
-      "Weizen (ZW=F)": 5.58,
+      "Rohöl WTI (CL=F)": 4.86,
+      "Rohöl Brent (BZ=F)": 3.82,
+      "Weizen (ZW=F)": 5.67,
       "Gold (GC=F)": -1.24,
-      "Erdgas (NG=F)": -12.54,
-      "Volatilitätsindex VIX (^VIX)": -28.52,
+      "Erdgas (NG=F)": -11.58,
+      "Volatilitätsindex VIX (^VIX)": -28.57,
       "US-Zinsen 10 Jahre (^TNX)": 3.13,
-      "Euro in Dollar (EURUSD=X)": -0.77
+      "Euro in Dollar (EURUSD=X)": -0.81
     }
   },
   "NVDA": {
-    "time": "2026-12-21T15:50:04+00:00",
+    "time": "2026-12-21T16:54:54+00:00",
     "bias": "positiv",
-    "reason": "Die Aktie NVIDIA (NVDA) profitiert möglicherweise von einem starkeren Trend in der Technologie-Branche, insbesondere in Bezug auf KI-Technologien. Neben positiven Schlagzeilen gibt es auch wachsende Anliegen in der Branche, die KI-Technologien fördern, wie beispielsweise die Optimismus über KI in Asien. Die niedrige Zinsrendite und die stärkere Volatilität könnten ebenfalls positiv auswirken.",
+    "reason": "Die Aktie NVDA zeigte in den letzten fünf Tagen einen starken Anstieg von 14.43%, was ein positives Signal darstellt. Die Schlagzeilen weisen auf mögliche Anschaffungen und Wachstumsmöglichkeiten hin. Der Halbleitersektor, in dem NVDA operiert, bleibt auch im Makromarkt stabil, da die Rohölpreise nur geringfügig gestiegen sind, während die Zinssätze steigen. Obwohl Erdgaspreise stark fielen, hat dies einen geringen Einfluss auf die Halbleiterbranche.",
     "risks": [
-      "Mögliche Anpassungen der Regulierung der KI",
-      "Wettbewerbsaufstieg durch AMD",
-      "Märkte bleiben instabil und können plötzlich nach unten reagieren"
+      "Mögliche Nachlassen von Anschaffungen bei NVDA-Fähigkeiten, falls das Unternehmen nicht weiter wächst.",
+      "Geopolitische Unsicherheiten könnten in den nächsten Wochen eine Wiederholung des Kurses von 2022 herbeiführen.",
+      "Starkes Wachstum der Konkurrenz könnte die Marktanteile von NVDA einschränken."
     ],
     "related": [
       "AMD",
       "MSFT",
       "GOOGL",
-      "AAPL",
-      "INTC"
+      "CL=F"
     ],
     "topics": [
-      "Semikondensator-Markt",
-      "Technologie-Branche",
-      "Wirtschaftswachstum",
-      "Geopolitische Spannungen"
+      "Semikonduktor-Branche",
+      "Technologie-Markt",
+      "Koreanische Gelee-Konflikt",
+      "Ölpreise"
     ]
   },
   "JPM": {
