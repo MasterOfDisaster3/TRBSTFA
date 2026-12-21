@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9340000015587807,
+  "fx_rate_to_eur": 0.934099949467831,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -503,6 +503,10 @@
     {
       "time": "2026-12-21T13:28:21+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T13:33:21+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -522,13 +526,14 @@
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "22075657-d014-3aff-8b88-6529de4a63ca",
       "7058c50a-7c5c-313b-8bfd-c482b6285463",
-      "4130efef-eced-3e5a-800d-ae57f98b76eb",
+      "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
+      "4130efef-eced-3e5a-800d-ae57f98b76eb",
       "2f0a06cd-fa71-3c36-a1da-7e742773e4c3",
       "4f4b3b49-ce36-3763-a2d1-e2349af460df",
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
@@ -543,6 +548,8 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "6741b734-af1a-35eb-85e6-767248d59021",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "a87976e1-24e3-3c60-8897-1c05b316ce53",
@@ -551,8 +558,6 @@
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "bd5e16cf-8f22-3a38-af56-4e19bacb2c05",
       "fad37706-6829-3b18-8eb8-59efdaded48e",
-      "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
-      "be73af04-789e-3c96-a9c2-135a1ca33bd3",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
@@ -561,6 +566,8 @@
       "9a6d3e62-581a-36e3-8a96-fa8c83c18ada",
       "f2e8257b-4f3b-3a91-b37f-848c916170ed",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
+      "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
+      "be73af04-789e-3c96-a9c2-135a1ca33bd3",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "d8b74d2a-73e2-3255-b878-5cc710eca6db",
@@ -583,6 +590,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
       "3573807a-3893-3505-860d-4543a0154f72",
       "c07c2688-8836-380e-8d5e-6cd57b80f22e",
@@ -596,11 +604,11 @@
       "6decf190-a6fc-3e46-8eec-1202b42fc468",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
-      "4fc12dd1-ee83-39ae-bf4c-953dfee33675",
       "3b149bf7-46e2-39a4-b4f6-2ca85be943f8",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "7c0b822d-7c62-368a-af5c-7cb6445f2d98",
       "e9bd401a-7375-3822-a2aa-ef7cb0518d09",
+      "4fc12dd1-ee83-39ae-bf4c-953dfee33675",
       "d1e4d6c5-6a37-3242-86d9-4c6e7d5bb67d",
       "dba0f514-93fa-35e9-a39a-293e1b68b84f",
       "e146106c-783d-3696-8d30-62157dc08caf",
@@ -695,16 +703,17 @@
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "d9c7922d-79af-3740-8b5d-4e589801a425",
       "e308811a-17fa-3d04-a287-3c92fcf8cd6a",
-      "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "c007b001-6459-3f03-809f-7c5a39257c7a",
       "4ec310eb-430b-396a-afb0-6ff136bf0491",
+      "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "bfbcf74b-d687-3f7c-939a-611ebbd7860d",
@@ -732,6 +741,7 @@
     ],
     "GOOGL": [
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
@@ -818,6 +828,7 @@
       "de83ffb3-9cee-3d2c-86de-179cdd5df3ac",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "b5c837fa-14bf-381e-abbd-ce90f7510a81",
+      "6741b734-af1a-35eb-85e6-767248d59021",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
       "9a8bffc9-ed94-3f5b-b95a-98e2daa18bec",
       "de7a1367-4904-3e8c-98e8-dbade28fc97d",
@@ -926,8 +937,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -943,14 +954,15 @@
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "ed419e06-500e-307d-968f-9292f3625f17",
       "16879dac-a53e-3666-9689-f2c641de60b9",
-      "f2d505dc-0665-3a43-9d30-b0ddf85001ff",
       "ee68afd5-8333-3907-b137-20d0db4ebb37",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "6741b734-af1a-35eb-85e6-767248d59021",
       "d2cfed23-3770-3739-a82a-1afca8ee7599",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
+      "f2d505dc-0665-3a43-9d30-b0ddf85001ff",
       "b8e34616-309e-3196-b256-a04eb3b10ebd",
       "0de4975d-3b9a-3ba1-a360-0037d1908c96",
       "df8c6157-3333-3ac7-8848-c3aa67b366d1",
@@ -3416,6 +3428,101 @@
         {
           "title": "US Stock Market Today: S&P 500 Futures Climb On Fed Hike Odds And Inflation Test",
           "link": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-today-p-130756097.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Nvidia's one-day stock swing does not directly impact Apple's strategic or financial performance.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
+          "link": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Nachrichten beziehen sich hauptsächlich auf die Unterstützung von AI-Unternehmen durch Microsoft und eine Warnung des CEO. Dies ist keine direkte Kursbewegung für MSFT und ist bereits in den Markt integriert. Das Lagebild bleibt neutral, mit gemischten positiven und negativen Aspekten und ",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
+          "link": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html?.tsrc=rss"
+        },
+        {
+          "title": "Microsoft Backs OpenAI and Anthropic as Nadella Warns AI Could Cost Everyone More for Cybersecurity",
+          "link": "https://247wallst.com/investing/2026/12/21/microsoft-backs-openai-and-anthropic-as-nadella-warns-ai-could-cost-everyone-more-for-cybersecurity/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf einen Einzelfall von extreme Kursbewegungen und deutet nicht auf strukturelle Änderungen oder negative Entwicklung hin, die die laufende Strategie betreffen würden.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
+          "link": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten beziehen sich auf Nvidia und weisen kein direktes Kursrelevanz auf Amazon. Die Makro-Marktindikatoren sind gemischt, was die Strategie stabil belassen lässt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
+          "link": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Nvidia und ist damit nicht direkt relevant für Google. Der Markt ist in neutraler Lage, und es gibt aktuelle positive Trends in den Cloud-Diensten und AI-Entwicklung.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
+          "link": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf.AI-Unternehmen und cybersecurity und haben keinen direkten Einfluss auf JPM. Die Kursentwicklung ist stabil und das Lagebild ist neutral.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Microsoft Backs OpenAI and Anthropic as Nadella Warns AI Could Cost Everyone More for Cybersecurity",
+          "link": "https://247wallst.com/investing/2026/12/21/microsoft-backs-openai-and-anthropic-as-nadella-warns-ai-could-cost-everyone-more-for-cybersecurity/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "Microsoft Backs OpenAI and Anthropic as Nadella Warns AI Could Cost Everyone More for Cybersecurity",
+          "link": "https://247wallst.com/investing/2026/12/21/microsoft-backs-openai-and-anthropic-as-nadella-warns-ai-could-cost-everyone-more-for-cybersecurity/?.tsrc=rss"
         }
       ]
     }

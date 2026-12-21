@@ -4,23 +4,23 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,340.00 |
-| Marktwert Portfolio | 4,499.53 | 4,202.56 |
-| Liquidität (Cash) | 5,496.47 | 5,133.70 |
-| **Depotwert gesamt** | **9,996.00** | **9,336.26** |
+| Startkapital | 10,000.00 | 9,341.00 |
+| Marktwert Portfolio | 4,499.53 | 4,203.01 |
+| Liquidität (Cash) | 5,496.47 | 5,134.25 |
+| **Depotwert gesamt** | **9,996.00** | **9,337.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Anthropic, einen nicht direkt mit Amazon verbundenen Unternehmen. Das Ereignis wirkt eher als Interne Entwicklung und hat keine direkte Auswirkung auf AMZN.)
-- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Anthropic, eine unabhängige AI-Firma, und hat keine direkte Auswirkung auf Google.)
+- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Nvidia's one-day stock swing does not directly impact Apple's strategic or financial performance.)
+- MSFT (aufwaerts): hold – Kurs 452.15; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten beziehen sich hauptsächlich auf die Unterstützung von AI-Unternehmen durch Microsoft und eine Warnung des CEO. Dies ist keine direkte Kursbewegung für MSFT und ist bereits in den Markt integriert. Das Lagebild bleibt neutral, mit gemischten positiven und negativen Aspekten und )
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf einen Einzelfall von extreme Kursbewegungen und deutet nicht auf strukturelle Änderungen oder negative Entwicklung hin, die die laufende Strategie betreffen würden.)
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten beziehen sich auf Nvidia und weisen kein direktes Kursrelevanz auf Amazon. Die Makro-Marktindikatoren sind gemischt, was die Strategie stabil belassen lässt.)
+- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Nvidia und ist damit nicht direkt relevant für Google. Der Markt ist in neutraler Lage, und es gibt aktuelle positive Trends in den Cloud-Diensten und AI-Entwicklung.)
 - META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23
-- XOM (seitwaerts): hold – Kurs 154.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf BP und ihre zukünftigen Operatoren, was ExxonMobil nicht direkt betrifft. Die aktuelle Marktlage ist gemischt, und die strategische Richtung von ExxonMobil ist derzeit nicht direkt betroffen.)
+- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf.AI-Unternehmen und cybersecurity und haben keinen direkten Einfluss auf JPM. Die Kursentwicklung ist stabil und das Lagebild ist neutral.)
+- XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39
 - SH (volatil): hold – Kurs 34.01
