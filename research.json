@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T16:04:41+00:00",
+    "time": "2026-12-21T16:14:47+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.95,
-      "Rohöl Brent (BZ=F)": 4.1,
+      "Rohöl WTI (CL=F)": 5.1,
+      "Rohöl Brent (BZ=F)": 4.18,
       "Weizen (ZW=F)": 6.05,
-      "Gold (GC=F)": -1.21,
-      "Erdgas (NG=F)": -12.16,
-      "Volatilitätsindex VIX (^VIX)": -30.31,
-      "US-Zinsen 10 Jahre (^TNX)": 3.31,
-      "Euro in Dollar (EURUSD=X)": -0.72
+      "Gold (GC=F)": -1.2,
+      "Erdgas (NG=F)": -12.03,
+      "Volatilitätsindex VIX (^VIX)": -30.35,
+      "US-Zinsen 10 Jahre (^TNX)": 3.4,
+      "Euro in Dollar (EURUSD=X)": -0.69
     }
   },
   "NVDA": {
@@ -170,28 +170,27 @@
     ]
   },
   "META": {
-    "time": "2026-12-21T11:53:33+00:00",
-    "bias": "negativ",
-    "reason": "Die Aktie META zeigt eine negative Entwicklung mit einem fallenden Volumen von 3.65%. Zusätzlich bedrängt die negative Presse über die finanziellen Herausforderungen der Firma und den Rückgang von Kapazitätsausgaben. Auch die zukunftsmäßig wichtigen Cloud-Dienste sind in einer negativen Diskussion, die die Zukunft von META beeinträchtigen könnte.",
+    "time": "2026-12-21T16:15:00+00:00",
+    "bias": "neutral",
+    "reason": "Die Schlagzeilen weisen weder deutliche positive noch negative Trends, sondern zeigen eher gemischte Perspektiven. Die Makro-Move sind auch nicht eindeutig, da einige Indikatoren positiv, andere negativ laufen.",
     "risks": [
-      "Negative Presse und finanzielle Herausforderungen",
-      "Rückgang von Kapazitätsausgaben",
-      "Negatives Umfeld in der Cloud-Branche",
-      "Regulierungsrisiken",
-      "Weltwirtschaftliche Unsicherheiten"
+      "Fallender Erdgas-Kurs könnte Konkurrenz für Meta im Bereich der Cloud und AI bereichern, da Cloud-Anbieter oft von niedrigeren Energiekosten profitieren.",
+      "Die Voraussage eines massiven Investitionsabbuchs könnte zu einer Unterperformance von Meta führen, da es sich auf die kurzfristige Finanzplanung des Unternehmens auswirken könnte.",
+      "Die geopolitischen Spannungen, insbesondere in Bezug auf soziale Medien und AI, könnten zu steigenden Risiken führen, da Meta in diese Bereiche tief eingeschärft ist."
     ],
     "related": [
-      "GOOGL",
+      "FB",
       "AMZN",
-      "MSFT",
+      "GOOGL",
       "INTC",
-      "FB"
+      "MSFT",
+      "AAPL"
     ],
     "topics": [
-      "Cloud-Dienste",
+      "digitale Transformation",
+      "Soziale Medien",
       "Weltwirtschaft",
-      "Technologie-Markt",
-      "Regulierungsrisiken"
+      "Technologie"
     ]
   },
   "SPY": {

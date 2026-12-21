@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9340000015587807,
-  "last_equity": 9995.86146203041,
+  "fx_rate_to_eur": 0.9336999743440337,
+  "last_equity": 9997.104380044937,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -599,6 +599,10 @@
     {
       "time": "2026-12-21T16:09:37+00:00",
       "equity": 9995.86
+    },
+    {
+      "time": "2026-12-21T16:14:39+00:00",
+      "equity": 9997.1
     }
   ],
   "start_capital": 10000.0,
@@ -616,7 +620,7 @@
       "45e63ea4-d53a-31ab-906e-b86aaf656d28",
       "7a73256f-e539-3344-a5ac-33ee2c386cea",
       "7cf8d1e7-358b-3ee1-8a54-369222d78e8e",
-      "e25a8021-7321-3cc7-8789-fa9089689d0c",
+      "e609c1e6-79de-382e-91f4-8406686ada71",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
@@ -625,6 +629,7 @@
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
+      "e25a8021-7321-3cc7-8789-fa9089689d0c",
       "49c41a70-bce4-3941-abbc-efdcbb3e742f",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "996243a5-a6ba-3d7f-b5ac-08041db41ff9",
@@ -655,15 +660,15 @@
       "9c6b257e-009a-304d-9330-67585681898a",
       "a3bd8641-a05e-3bd9-8868-0def59ddf8c6",
       "366a9411-7f5e-364e-b87b-7147863d17f9",
-      "08692748-0c8c-3374-829e-a00493637660",
-      "1bca1512-dd9f-3652-883e-342b693dfbad",
-      "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "86868486-a09b-3a42-b4ca-934289bbdc47",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "08692748-0c8c-3374-829e-a00493637660",
+      "1bca1512-dd9f-3652-883e-342b693dfbad",
+      "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
       "555e37a5-891c-3142-b7c7-3f24e17c58ad",
       "af03db32-a4fa-39d0-9543-eca9d046b8f0",
       "086a2fad-a07b-3604-af37-0efc53098ec0",
@@ -723,6 +728,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "e609c1e6-79de-382e-91f4-8406686ada71",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "bbd358b0-08d5-3027-aa98-5070d3f06c5a",
       "d2d549b9-c5c0-3882-b049-91a6ec1abd1e",
@@ -740,8 +746,8 @@
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "d34f309d-5f89-31e2-9683-e1eb66d1d33e",
-      "e1c5a8f0-c217-3d24-8a93-c3f72fef5350",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "e1c5a8f0-c217-3d24-8a93-c3f72fef5350",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "64ceab13-5e47-4cdb-a155-d8be3273e92d",
       "4ebb4a48-66ae-3c66-879b-9677521acb3e",
@@ -896,14 +902,16 @@
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "861b2759-6efc-3167-9c6d-191ea16472e8",
-      "b1686519-1047-3ff4-9e36-c4217f3f1269",
+      "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "cf9fffea-3c1d-3222-9c78-1944d07adcff",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
+      "1a758bbf-71bb-3971-a6fd-561f1ad082d9",
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
-      "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "b1686519-1047-3ff4-9e36-c4217f3f1269",
+      "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "195dde37-7519-37e0-b17a-324b96711dc4",
@@ -951,7 +959,9 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "39c05c3c-5dac-3665-9584-28e293cb0a17",
       "335b5f2b-1cf7-346e-ab99-eefe03882d61",
+      "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "7acee19c-eb7a-4b91-bcd3-0bc958b837e5",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
@@ -1021,11 +1031,12 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
+      "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "dadeb448-f945-37cf-94d6-7fd59bb04395",
       "54a940ee-86c5-325b-abaf-5943fb4736d6",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "9488a200-5648-3e85-9b21-0ce12daca5bf",
-      "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
+      "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "235376db-7315-3ec7-967f-ff0cfd4b038f",
@@ -1037,8 +1048,9 @@
       "9b0503b9-7223-38cc-8577-06952b388253",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
-      "826d5166-c443-3a87-85d4-36f805b5e391",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
+      "826d5166-c443-3a87-85d4-36f805b5e391",
       "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
       "c65761e8-a795-4b27-bf41-28d4308e5223",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
@@ -1215,12 +1227,12 @@
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
       "bf07146c-5197-4da0-b4b5-beaa0e2e259c",
       "0041c13a-f446-4514-9870-44cc74a6fade",
+      "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "53c48ab6-f4b7-3762-b02b-d30660737006",
       "adfe3ccf-aed0-3109-a0ee-40ae60fef5c8",
       "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
-      "7a066073-eb7e-3b26-b849-8946212af17e",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
@@ -1232,6 +1244,7 @@
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
       "753e1536-189f-49df-b7ff-fb910815e88c",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "7a066073-eb7e-3b26-b849-8946212af17e",
       "0e7e8726-ad5e-3156-8231-f454c9a3a711",
       "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
       "a005d354-f9f5-4d4c-a22f-6ac486bab32d",
@@ -1304,112 +1317,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T16:09:17+00:00",
-    "MSFT": "2026-12-21T16:09:18+00:00",
-    "NVDA": "2026-12-21T16:09:21+00:00",
-    "AMZN": "2026-12-21T16:09:19+00:00",
-    "GOOGL": "2026-12-21T16:09:24+00:00",
-    "META": "2026-12-21T16:09:26+00:00",
-    "JPM": "2026-12-21T16:09:26+00:00",
-    "XOM": "2026-12-21T16:09:16+00:00",
-    "KO": "2026-12-21T16:09:26+00:00",
-    "SPY": "2026-12-21T16:09:31+00:00",
-    "SH": "2026-12-21T16:08:36+00:00",
-    "PSQ": "2026-12-21T16:09:22+00:00",
-    "ANT": "2026-12-21T16:09:34+00:00"
+    "AAPL": "2026-12-21T16:14:18+00:00",
+    "MSFT": "2026-12-21T16:14:19+00:00",
+    "NVDA": "2026-12-21T16:14:22+00:00",
+    "AMZN": "2026-12-21T16:14:23+00:00",
+    "GOOGL": "2026-12-21T16:14:22+00:00",
+    "META": "2026-12-21T16:14:27+00:00",
+    "JPM": "2026-12-21T16:14:29+00:00",
+    "XOM": "2026-12-21T16:14:26+00:00",
+    "KO": "2026-12-21T16:14:32+00:00",
+    "SPY": "2026-12-21T16:14:32+00:00",
+    "SH": "2026-12-21T16:14:01+00:00",
+    "PSQ": "2026-12-21T16:14:34+00:00",
+    "ANT": "2026-12-21T16:14:36+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "Strukturelle Änderung in der Semiconductor-Industrie mit potenzieller Auswirkung auf AI-Infrastruktur-Unternehmen",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "A Former Top Wall Street Semiconductor Analyst Just Issued a Major Warning on Nvidia and Other AI Infrastructure Stocks. Is Now the Time to Sell?",
-          "link": "https://www.fool.com/investing/2026/12/21/a-former-top-wall-street-semiconductor-analyst-just-issued-a-major-warning-on-nvidia-and-other-ai-infrastructure-stocks-is-now-the-time-to-sell/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf eine andere Aktie und gibt keine direkte Einflussfaktoren für AAPL oder einen relevanten Makro-Ereignis an.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Early Netflix Investor Believes This $9 Healthcare Stock Could 10X",
-          "link": "https://247wallst.com/videos/early-netflix-investor-believes-this-9-healthcare-stock-could-10x/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Every “$50 Billion of AI CapEx” Adds About a Point to S&P Earnings, Goldman Says. Each Hyperscaler Cut Hits Index",
-          "link": "https://www.tikr.com/blog/every-50-billion-of-ai-capex-adds-about-a-point-to-sp-earnings-goldman-says-each-hyperscaler-cut-hits-index?ref=yahoofinance&tlnk=yf-261221-xhrv8jvg&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich nicht direkt auf Amazon und berichten über allgemeine Trends im AI-Bereich und eine spezifische Healthcare-Investition. Da die Strategie derzeit keine aktive Handlung ist, sind diese Nachrichten im Moment nicht kürzlich relevant.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Every “$50 Billion of AI CapEx” Adds About a Point to S&P Earnings, Goldman Says. Each Hyperscaler Cut Hits Index",
-          "link": "https://www.tikr.com/blog/every-50-billion-of-ai-capex-adds-about-a-point-to-sp-earnings-goldman-says-each-hyperscaler-cut-hits-index?ref=yahoofinance&tlnk=yf-261221-xhrv8jvg&.tsrc=rss"
-        },
-        {
-          "title": "Early Netflix Investor Believes This $9 Healthcare Stock Could 10X",
-          "link": "https://247wallst.com/videos/early-netflix-investor-believes-this-9-healthcare-stock-could-10x/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen berichten über andere Unternehmen und Themen, die für Google nicht direkt relevant sind. Der Markt und die Rohstoffpreise weisen gemischte Tendenzen auf, die aktuelle Strategie nicht beeinflussen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Early Netflix Investor Believes This $9 Healthcare Stock Could 10X",
-          "link": "https://247wallst.com/videos/early-netflix-investor-believes-this-9-healthcare-stock-could-10x/?.tsrc=rss"
-        },
-        {
-          "title": "Every “$50 Billion of AI CapEx” Adds About a Point to S&P Earnings, Goldman Says. Each Hyperscaler Cut Hits Index",
-          "link": "https://www.tikr.com/blog/every-50-billion-of-ai-capex-adds-about-a-point-to-sp-earnings-goldman-says-each-hyperscaler-cut-hits-index?ref=yahoofinance&tlnk=yf-261221-xhrv8jvg&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "neu_pruefen",
-      "reason": "Strukturelle Änderung in der Industrie (AI, Hyperscaler) und potenzielle Marktgewinne (Netflix-Investor) könnten die laufende Strategie betreffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Every “$50 Billion of AI CapEx” Adds About a Point to S&P Earnings, Goldman Says. Each Hyperscaler Cut Hits Index",
-          "link": "https://www.tikr.com/blog/every-50-billion-of-ai-capex-adds-about-a-point-to-sp-earnings-goldman-says-each-hyperscaler-cut-hits-index?ref=yahoofinance&tlnk=yf-261221-xhrv8jvg&.tsrc=rss"
-        },
-        {
-          "title": "Early Netflix Investor Believes This $9 Healthcare Stock Could 10X",
-          "link": "https://247wallst.com/videos/early-netflix-investor-believes-this-9-healthcare-stock-could-10x/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "ANT",
@@ -4407,6 +4330,96 @@
           "link": "https://www.fool.com/investing/2026/12/21/is-the-ai-trade-now-just-the-anthropic-trade/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T16:14:18+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf die Pläne von NinjaTrader und die Anfrage nach Single-Stock-Perps für Nvidia, was weder direkt Apple noch den breiteren Markt betreffen und keine Kursrelevanten Informationen enthält.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "NinjaTrader plans more single-stock perps as Nvidia leads early demand",
+          "link": "https://finance.yahoo.com/markets/options/articles/ninjatrader-plans-more-single-stock-161001065.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:14:22+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf die Pläne von NinjaTrader und beinhaltet keinen direkten Einfluss auf NVIDIA. Die aktuelle positiv ausgerichtete Lage bild und das Makrolage bleiben unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "NinjaTrader plans more single-stock perps as Nvidia leads early demand",
+          "link": "https://finance.yahoo.com/markets/options/articles/ninjatrader-plans-more-single-stock-161001065.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:14:23+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten beziehen sich auf andere Unternehmen und sind eher spekulativ, ohne direkten Einfluss auf Amazon.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Opinion: A “Massive CapEx Cut” Would Spark AI’s Biggest Rally, per Scott Galloway. So Where Does That Leave Meta?",
+          "link": "https://www.tikr.com/blog/opinion-a-massive-capex-cut-would-spark-ais-biggest-rally-per-scott-galloway-so-where-does-that-leave-meta?ref=yahoofinance&tlnk=yf-261221-m9w49w7v&.tsrc=rss"
+        },
+        {
+          "title": "MELI's Argentina Loyalty Expansion Tests Its Free Shipping Playbook",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/melis-argentina-loyalty-expansion-tests-145700985.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:14:22+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen betreffen positive Entwicklungen für Google im Cloud-Business und weisen keine Kursrelevanz für eine aktive Strategie auf. Die gemischten Makroökonomikindikatoren und die allgemeine Stabilisierung des VIX haben keinen direkten Einfluss auf die Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Google's Cheaper Gemini Helium Lifts Alphabet Stock as Cloud Backlog Hits $561 Billion",
+          "link": "https://finance.yahoo.com/technology/ai/articles/googles-cheaper-gemini-helium-lifts-160122311.html?.tsrc=rss"
+        },
+        {
+          "title": "Opinion: A “Massive CapEx Cut” Would Spark AI’s Biggest Rally, per Scott Galloway. So Where Does That Leave Meta?",
+          "link": "https://www.tikr.com/blog/opinion-a-massive-capex-cut-would-spark-ais-biggest-rally-per-scott-galloway-so-where-does-that-leave-meta?ref=yahoofinance&tlnk=yf-261221-m9w49w7v&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:14:27+00:00",
+      "symbol": "META",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderungen in der Zukunft der Cloud-Dienste und mögliche Kürzungen von Kapazitätsausgaben könnten die Strategie betreffen. Zudem steigt die Relevanz von AI in der Diskussion.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Opinion: A “Massive CapEx Cut” Would Spark AI’s Biggest Rally, per Scott Galloway. So Where Does That Leave Meta?",
+          "link": "https://www.tikr.com/blog/opinion-a-massive-capex-cut-would-spark-ais-biggest-rally-per-scott-galloway-so-where-does-that-leave-meta?ref=yahoofinance&tlnk=yf-261221-m9w49w7v&.tsrc=rss"
+        },
+        {
+          "title": "Musk: Grok 3.6T Will Train With “Double the Context Length” of Grok 1.8T. That Raises the Bar for Anthropic’s Claude",
+          "link": "https://www.tikr.com/blog/musk-grok-3-6t-will-train-with-double-the-context-length-of-grok-1-8t-that-raises-the-bar-for-anthropics-claude?ref=yahoofinance&tlnk=yf-261221-gh8h92v7&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:14:36+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf technologische Entwicklungen in der AI-Sphäre und betreffen nicht direkt die Aktie ANT. Die vorliegende strategische Position bleibt deshalb unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Musk: Grok 3.6T Will Train With “Double the Context Length” of Grok 1.8T. That Raises the Bar for Anthropic’s Claude",
+          "link": "https://www.tikr.com/blog/musk-grok-3-6t-will-train-with-double-the-context-length-of-grok-1-8t-that-raises-the-bar-for-anthropics-claude?ref=yahoofinance&tlnk=yf-261221-gh8h92v7&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4414,15 +4427,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 141.28,
+      "last": 140.13,
       "anchor": 109.45,
       "zone": [
-        129.08,
-        138.89
+        128.96,
+        138.66
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T16:09:34+00:00"
+      "time": "2026-12-21T16:14:36+00:00"
     }
   },
   "news_block": {

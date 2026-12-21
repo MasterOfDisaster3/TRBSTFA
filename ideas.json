@@ -1835,5 +1835,37 @@
         "widerlegt_wenn": null
       }
     ]
+  },
+  {
+    "time": "2026-12-21T16:15:17+00:00",
+    "comment": "Die Strategien haben sich im Test und im Paper-Trading bewährt, insbesondere bei starken Kursbewegungen. Um die Leistung weiter zu verbessern, sollten wir dynamischer reagieren und auf externen Ereignissen und Makrodaten reagieren.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(3, 20, 80)",
+        "why": "Kurzfristige RSI-Überlastung, um auf schnellen Kursverlusten reagieren zu können.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 75, 100)",
+        "why": "Kurze RSI-Periode und hohe Verkaufs-Grenze, um auf schnellen Kursanstieg reagieren zu können.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "rsi_reversion(5, 20, 90)",
+        "why": "Höhere Verkaufs-Grenze, um auf langfristige Kursabwägungen reagieren zu können.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -30.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 10, 60, 120)",
+        "why": "Kurze RSI-Periode und hohe Verkaufs-Grenze, um auf schnellen Kursanstieg reagieren zu können.",
+        "widerlegt_wenn": null
+      }
+    ]
   }
 ]
