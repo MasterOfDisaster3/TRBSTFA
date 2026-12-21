@@ -13,18 +13,18 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23
-- XOM (seitwaerts): hold – Kurs 154.31
-- KO (aufwaerts): hold – Kurs 93.38
-- SPY (volatil): hold – Kurs 727.39
-- SH (volatil): hold – Kurs 34.01
-- PSQ (volatil): hold – Kurs 26.79
+- AAPL (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine andere Aktie und gibt keine direkte Einflussfaktoren für AAPL oder einen relevanten Makro-Ereignis an.)
+- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich nicht direkt auf Amazon und berichten über allgemeine Trends im AI-Bereich und eine spezifische Healthcare-Investition. Da die Strategie derzeit keine aktive Handlung ist, sind diese Nachrichten im Moment nicht kürzlich relevant.)
+- GOOGL (abwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen berichten über andere Unternehmen und Themen, die für Google nicht direkt relevant sind. Der Markt und die Rohstoffpreise weisen gemischte Tendenzen auf, die aktuelle Strategie nicht beeinflussen.)
+- META (seitwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strukturelle Änderung in der Industrie (AI, Hyperscaler) und potenzielle Marktgewinne (Netflix-Investor) könnten die laufende Strategie betreffen.)
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (seitwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (volatil): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (volatil): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)

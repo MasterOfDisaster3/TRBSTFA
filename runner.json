@@ -367,6 +367,10 @@
     {
       "time": "2026-12-21T10:16:32+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T10:46:39+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -388,12 +392,13 @@
       "4f4b3b49-ce36-3763-a2d1-e2349af460df",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
-      "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
-      "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6",
+      "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
+      "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
+      "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6",
       "10aa1fae-0329-3474-ab6c-fb58eb183739",
       "e03606a0-adb3-332a-b075-cf38e3720338",
       "dec4816d-7665-371c-9d45-afcb0d30a1c6",
@@ -410,16 +415,17 @@
       "cd8e37dd-d1d7-35ca-ba27-a75b26ccafa3",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
+      "8a531c00-a267-3001-85b0-38f6f771cc81",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
-      "67168073-18ad-3986-a7b1-5d4ac4694df4",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "d71937bd-0bab-3e23-960c-4a690817150d",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "67168073-18ad-3986-a7b1-5d4ac4694df4",
       "31876e60-8bf4-36e1-a277-edd4aef4d774",
       "837851c0-0d47-3242-8889-f8cfb242f148",
       "756d8910-4433-3416-84f2-ea94aec34af4",
@@ -499,6 +505,7 @@
       "e308811a-17fa-3d04-a287-3c92fcf8cd6a",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
+      "8a531c00-a267-3001-85b0-38f6f771cc81",
       "bfbcf74b-d687-3f7c-939a-611ebbd7860d",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "3e3d016d-5877-305f-b52b-ec4fc5280824",
@@ -508,6 +515,7 @@
       "4ec310eb-430b-396a-afb0-6ff136bf0491",
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
+      "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "7214da93-467f-3991-9ec0-7f862f475838",
       "c514df22-3e72-492c-908d-ef1a54619390",
@@ -525,9 +533,11 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "13bf3e95-b05c-340c-a245-3337a599f24c",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
+      "8a531c00-a267-3001-85b0-38f6f771cc81",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "0801210d-76a7-3a8a-94a9-92b965cb48d0",
@@ -552,13 +562,14 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
+      "8a531c00-a267-3001-85b0-38f6f771cc81",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "90a06bfc-005a-3881-97d4-80da92dff861",
       "122ccc82-3420-3db0-bb79-4f3c4219bfa3",
       "a3483d0e-76d7-3ac3-be08-367482fa8fab",
       "b341ee31-1008-3eb8-bc13-9f992eb93bad",
-      "571279be-b82f-3b01-9d13-2b8110b5c149",
+      "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "fcb907d4-a153-30c5-813b-304d2d5166a6",
       "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160",
@@ -567,9 +578,10 @@
       "01f94420-c1b9-31e3-97a1-29f88e208373",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "89aa833f-10a2-3870-9b1f-9ce36b3bf6a8",
-      "f1d799f6-373b-3cc8-9115-5b76513d2d73",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "571279be-b82f-3b01-9d13-2b8110b5c149",
+      "f1d799f6-373b-3cc8-9115-5b76513d2d73",
       "78896f75-5a8c-39fd-9650-7cfed0a1b070",
       "32121e9d-0c88-379b-a38e-14d3823c42df",
       "10aa1fae-0329-3474-ab6c-fb58eb183739",
@@ -689,11 +701,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "00f629ff-fed5-43b5-8086-c405ed67093e",
+      "df8c6157-3333-3ac7-8848-c3aa67b366d1",
       "011d5d14-b226-335e-b775-e0dc7bdef14e",
       "c4de1b4c-2320-3d16-8953-2065dd468789",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
@@ -701,9 +715,7 @@
       "6e3392bb-557f-3803-bc77-0457646ab5a6",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "2f6567e7-ab75-32b7-b006-40849b2cfcd3",
-      "553e668a-d126-36d6-a846-8a1936fa558d",
-      "957b99c5-48a7-3b21-b2b8-708566306026",
-      "3e3d016d-5877-305f-b52b-ec4fc5280824",
+      "5a1c10c1-14a2-4184-99f2-fba5407495c8",
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
       "340a37d0-0f45-3951-9745-66732c6b7625",
@@ -711,6 +723,9 @@
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "487a09f4-1b54-387c-811a-537d69ecab1a",
+      "553e668a-d126-36d6-a846-8a1936fa558d",
+      "957b99c5-48a7-3b21-b2b8-708566306026",
+      "3e3d016d-5877-305f-b52b-ec4fc5280824",
       "7214da93-467f-3991-9ec0-7f862f475838",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
@@ -1872,6 +1887,104 @@
         {
           "title": "A Former Top Wall Street Semiconductor Analyst Just Issued a Major Warning on Nvidia and Other AI Infrastructure Stocks. Is Now the Time to Sell?",
           "link": "https://www.fool.com/investing/2026/12/21/a-former-top-wall-street-semiconductor-analyst-just-issued-a-major-warning-on-nvidia-and-other-ai-infrastructure-stocks-is-now-the-time-to-sell/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf eine andere Aktie und gibt keine direkte Einflussfaktoren für AAPL oder einen relevanten Makro-Ereignis an.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Early Netflix Investor Believes This $9 Healthcare Stock Could 10X",
+          "link": "https://247wallst.com/videos/early-netflix-investor-believes-this-9-healthcare-stock-could-10x/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Every “$50 Billion of AI CapEx” Adds About a Point to S&P Earnings, Goldman Says. Each Hyperscaler Cut Hits Index",
+          "link": "https://www.tikr.com/blog/every-50-billion-of-ai-capex-adds-about-a-point-to-sp-earnings-goldman-says-each-hyperscaler-cut-hits-index?ref=yahoofinance&tlnk=yf-261221-xhrv8jvg&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich nicht direkt auf Amazon und berichten über allgemeine Trends im AI-Bereich und eine spezifische Healthcare-Investition. Da die Strategie derzeit keine aktive Handlung ist, sind diese Nachrichten im Moment nicht kürzlich relevant.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Every “$50 Billion of AI CapEx” Adds About a Point to S&P Earnings, Goldman Says. Each Hyperscaler Cut Hits Index",
+          "link": "https://www.tikr.com/blog/every-50-billion-of-ai-capex-adds-about-a-point-to-sp-earnings-goldman-says-each-hyperscaler-cut-hits-index?ref=yahoofinance&tlnk=yf-261221-xhrv8jvg&.tsrc=rss"
+        },
+        {
+          "title": "Early Netflix Investor Believes This $9 Healthcare Stock Could 10X",
+          "link": "https://247wallst.com/videos/early-netflix-investor-believes-this-9-healthcare-stock-could-10x/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen berichten über andere Unternehmen und Themen, die für Google nicht direkt relevant sind. Der Markt und die Rohstoffpreise weisen gemischte Tendenzen auf, die aktuelle Strategie nicht beeinflussen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Early Netflix Investor Believes This $9 Healthcare Stock Could 10X",
+          "link": "https://247wallst.com/videos/early-netflix-investor-believes-this-9-healthcare-stock-could-10x/?.tsrc=rss"
+        },
+        {
+          "title": "Every “$50 Billion of AI CapEx” Adds About a Point to S&P Earnings, Goldman Says. Each Hyperscaler Cut Hits Index",
+          "link": "https://www.tikr.com/blog/every-50-billion-of-ai-capex-adds-about-a-point-to-sp-earnings-goldman-says-each-hyperscaler-cut-hits-index?ref=yahoofinance&tlnk=yf-261221-xhrv8jvg&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderung in der Industrie (AI, Hyperscaler) und potenzielle Marktgewinne (Netflix-Investor) könnten die laufende Strategie betreffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Every “$50 Billion of AI CapEx” Adds About a Point to S&P Earnings, Goldman Says. Each Hyperscaler Cut Hits Index",
+          "link": "https://www.tikr.com/blog/every-50-billion-of-ai-capex-adds-about-a-point-to-sp-earnings-goldman-says-each-hyperscaler-cut-hits-index?ref=yahoofinance&tlnk=yf-261221-xhrv8jvg&.tsrc=rss"
+        },
+        {
+          "title": "Early Netflix Investor Believes This $9 Healthcare Stock Could 10X",
+          "link": "https://247wallst.com/videos/early-netflix-investor-believes-this-9-healthcare-stock-could-10x/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen betreffen spezifische Ereignisse, die bisher keine direkten kursrelevanten Auswirkungen auf Anthropic (ANT) haben. Die Makro-Marktindikatoren weisen auf allgemeine Unsicherheit hin, aber keine klare Richtung. Die Strategie sollte beibehalten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic entering the Nasdaq-100 proves profits can wait in the AI era",
+          "link": "https://finance.yahoo.com/markets/article/anthropic-entering-the-nasdaq-100-proves-profits-can-wait-in-the-ai-era-101606846.html?.tsrc=rss"
+        },
+        {
+          "title": "Anthropic’s New Claude Rules Spark Accusations of AI Hypocrisy",
+          "link": "https://beincrypto.com/anthropic-claude-research-limits-backlash/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
+        },
+        {
+          "title": "Tiger Woods and Rory McIlroy's TMRW just made the anti-AI trade a $1.2 billion bet",
+          "link": "https://finance.yahoo.com/markets/article/tiger-woods-and-rory-mcilroys-tmrw-just-made-the-anti-ai-trade-a-12-billion-bet-102637736.html?.tsrc=rss"
         }
       ]
     }

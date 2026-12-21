@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T10:11:38+00:00",
+    "time": "2026-12-21T10:46:47+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 3.95,
-      "Rohöl Brent (BZ=F)": 3.23,
-      "Weizen (ZW=F)": 5.58,
-      "Gold (GC=F)": -0.62,
-      "Erdgas (NG=F)": -10.71,
-      "Volatilitätsindex VIX (^VIX)": -27.75,
+      "Rohöl WTI (CL=F)": 4.17,
+      "Rohöl Brent (BZ=F)": 3.6,
+      "Weizen (ZW=F)": 5.77,
+      "Gold (GC=F)": -0.81,
+      "Erdgas (NG=F)": -10.66,
+      "Volatilitätsindex VIX (^VIX)": -28.04,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.79
+      "Euro in Dollar (EURUSD=X)": -0.74
     }
   },
   "NVDA": {
@@ -60,29 +60,25 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T07:31:34+00:00",
+    "time": "2026-12-21T10:47:01+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen zeigen eine Mischung von positiven und negativen Aspekten, was einen neutrale Auswirkung auf die Aktie hat. Die makroökonomischen Indikatoren weisen eine Mischung von positiven und negativen Bewegungen auf, die sich insgesamt auf neutral auswirken.",
+    "reason": "Die neuesten Schlagzeilen und Trends sind eher neutral und konzentrieren sich auf technologische Entwicklungen und Trends in den Sozialen Medien. Es gibt keine klaren signifikanten positive oder negativen Indikatoren.",
     "risks": [
-      "Volatilität im Markt",
-      "Steigerung der Zinsraten",
-      "Erhöhung der Rohstoffpreise",
-      "Steigerung der Geopolitischen Spannungen",
-      "Wettbewerbsentwicklung in der E-Commerce-Sektor",
-      "Integrität von KI-Technologien"
+      "Geostrategische Spannungen und Volatilität im Energemarkt könnten unvorhergesehene Auswirkungen haben.",
+      "Steigende Kursbewegungen bei Verbündeten wie AMD könnten eine positive Dynamik beeinträchtigen, wenn sie zu stark werden."
     ],
     "related": [
       "INTC",
-      "AMZN",
+      "AMD",
       "GOOGL",
-      "APPL",
+      "FB",
       "CL=F"
     ],
     "topics": [
-      "Semikonduktorteilnahmen",
-      "E-Commerce",
-      "Wettbewerbsentwicklung",
-      "iOS-Integration"
+      "Semikundenschäler",
+      "Suchmaschinenmärkte",
+      "Social Media Trends",
+      "Energiemarkt"
     ]
   },
   "AMZN": {
@@ -170,6 +166,30 @@
       "Social Media Marktbekleidung",
       "Metaverse-Großkunden",
       "Rohstoffpreisentwicklung"
+    ]
+  },
+  "META": {
+    "time": "2026-12-21T10:47:17+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuelle Entwicklung zeigt eine stabilere Situation mit wenigen negativen Makroindikatoren. Die Schlagzeilen deuten eher positiv, da sie von starker AI-Kapazität und positiven Aktienbewegungen sprechen. Allerdings gibt es einige Risiken, insbesondere in der Form von Zulieferungsproblemen und Konkurrenzschwierigkeiten.",
+    "risks": [
+      "Zulieferungsprobleme: Datenlecks und Transfers von Fertigungsstätten können zu Unterbrechungen der Lieferketten führen.",
+      "Konkurrenz: Schwächungen von Konkurrenten könnten von längeren Perspektiven aus als negativ bewertet werden, da dies für Meta neue Marktanteile schaffen könnte.",
+      "Rohstoffpreisfluktuationen: Obwohl momentan stabil, bleiben künftige Fluktuationen unvorhergesehen.",
+      "Geopolitische Risiken: Zulieferer- und Großkundenprobleme könnten durch geopolitische Ereignisse verschärft werden."
+    ],
+    "related": [
+      "FB",
+      "AMZN",
+      "GOOGL",
+      "INTC",
+      "CL=F"
+    ],
+    "topics": [
+      "Zulieferer",
+      "Großkunden",
+      "Konkurrenten",
+      "Rohstoff"
     ]
   }
 }

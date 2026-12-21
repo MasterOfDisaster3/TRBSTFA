@@ -715,5 +715,56 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T10:47:37+00:00",
+    "comment": "Basierend auf den Ergebnissen und den Nachbetrachtungen, sind einige Schwächen zu identifizieren. Der Bot handelt nicht, was die Gewinnchancen limitiert. Es fehlen Kursbewegungen, um die Effektivität der Strategien prüfen zu können. Hier sind neue Strategie-Ideen, die mögliche Fehlernährungen und Verbesserungen zur Umsetzung in der Praxis beinhalten.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 15, 80)",
+        "why": "Erhöht das RSI-Intervall, um potenziell seltene, aber wichtige Marktbewegungen zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "sma_cross(15, 120)",
+        "why": "Ermöglicht die Abwägung lang- und kurzfristiger Trends.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "trend_rsi(3, 10, 70, 150)",
+        "why": "Erweitert das RSI-Trend-Intervall, um längere Markttrends zu berücksichtigen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 20, 75)",
+        "why": "Verlängert das RSI-Signal-Intervall, um eine bessere Reaktion auf Marktbewegungen zu ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 8, 50, 120)",
+        "why": "Kurzfristige Trends besser berücksichtigen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "sma_cross(20, 200)",
+        "why": "Bessere Anpassung an langfristige Trends.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -20.0
+        }
+      }
+    ]
   }
 ]
