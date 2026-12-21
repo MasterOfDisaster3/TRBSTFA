@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T11:58:17+00:00",
+    "time": "2026-12-21T12:03:26+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.48,
-      "Rohöl Brent (BZ=F)": 3.95,
-      "Weizen (ZW=F)": 5.44,
-      "Gold (GC=F)": -0.82,
-      "Erdgas (NG=F)": -10.18,
-      "Volatilitätsindex VIX (^VIX)": -28.36,
+      "Rohöl WTI (CL=F)": 4.33,
+      "Rohöl Brent (BZ=F)": 3.72,
+      "Weizen (ZW=F)": 5.48,
+      "Gold (GC=F)": -0.83,
+      "Erdgas (NG=F)": -10.64,
+      "Volatilitätsindex VIX (^VIX)": -28.4,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.7
+      "Euro in Dollar (EURUSD=X)": -0.72
     }
   },
   "NVDA": {
@@ -60,25 +60,27 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T11:43:34+00:00",
+    "time": "2026-12-21T12:03:42+00:00",
     "bias": "neutral",
-    "reason": "Der aktuelle Markt und die Gesamtlage sind momentan ausgewogen, da positive Faktoren wie die steigenden Aktienkurse von Microsoft und das positive Kursgewinnungspotenzial bei den verbundenen Unternehmen wie Intel und Google auf der einen Seite und negative Faktoren wie die fallenden Rohstoffpreise und die zunehmende Geopolitik auf der anderen Seite wirken.",
+    "reason": "Die aktuellen Makroindikatoren weisen gemischte Trends auf, was sowohl positive als auch negative Auswirkungen auf Microsoft haben könnte. Geheimdienstwarnungen und ständige Fragen zur Sicherheit könnten negative Konsequenzen haben, während Wachstumstreiber wie Cloud-Dienste und KI weiterhin positive Auswirkungen versprechen.",
     "risks": [
-      "Fallende Rohstoffpreise können den Geschäftsmodellen von Microsoft und seinen Verbündeten Schaden zufügen, insbesondere wenn es um Energiekosten handelt.",
-      "Geopolitische Unsicherheit im Russland-Ukraine-Konflikt und die damit verbundene Inflation können das Geschäftsklima negativ beeinflussen.",
-      "Steigende Zinsen können die Kreditkosten steigern und damit das Wachstum und die Gewinne von Unternehmen beeinträchtigen."
+      "Geheimdienstwarnungen und Sicherheitsfragen könnten negative Konsequenzen haben.",
+      "Konkurrenz von Unternehmen wie Nvidia und Intel könnte das Wachstum beeinträchtigen.",
+      "Die ständige Entwicklung in der KI- und Cloud-Branche erfordert ständige Innovation, um an der Spitze zu bleiben."
     ],
     "related": [
       "INTC",
       "GOOGL",
       "AMZN",
-      "META",
+      "AAPL",
+      "NVDA",
       "CL=F"
     ],
     "topics": [
-      "Russland-Ukraine-Konflikt",
-      "Inflation",
-      "Zinsen"
+      "Semiconductor Warnings",
+      "Cloud Services Competition",
+      "Technology Sector Trends",
+      "Economic Growth Indicators"
     ]
   },
   "AMZN": {
@@ -148,26 +150,28 @@
     ]
   },
   "ANT": {
-    "time": "2026-12-21T10:11:50+00:00",
+    "time": "2026-12-21T12:03:55+00:00",
     "bias": "neutral",
-    "reason": "Die aktuelle Entwicklung zeigt eine verfolgbar positive Dynamik bei Anthropic (ANT) an den ersten fünf Tagen. Allerdings zeichnet sich eine breite Unsicherheit auf dem Rohstoffmarkt ab, insbesondere bei Erdgas und Rohöl, was ein potenzielles Risiko darstellt. Schlagzeilen weisen sowohl positive als auch negative Tendenzen auf, wobei die Metaverse-Thematik in den Vergleich gestellt wird.",
+    "reason": "Die aktuelle Situation ist komplex und zeigt both positive und negative Aspekte. Positive Trends umfassen den Eingang von ANT in den Nasdaq-100 und eine starke Aktienbewertung. Negative Faktoren sind die abnehmenden Kurse von verbundenen Unternehmen und die Anzeichen für mögliche Lieferkettenschwierigkeiten. Makro-Indikatoren sind gemischt, was die Bilanz insgesamt stabil hält.",
     "risks": [
-      "Risiko der fallenden Erdgaspreise, da sie sich negativ auf die Firma auswirken könnten.",
-      "Geopolitische Unsicherheiten und potenzielle Schwellenwerte im Rohstoffmarkt",
-      "Kritik an der AI-Firma Anthropic und mögliche Regulierungsmaßnahmen"
+      "Abhängigkeit von verbundenen Unternehmen mit negativen Trends",
+      "Lieferkettenschwierigkeiten in technischen Sektoren",
+      "Unruhe in der ökonomischen Entwicklung",
+      "Variationen in Ölpreisen",
+      "Politische Risiken in Supply-Chain-Management"
     ],
     "related": [
       "ANTG",
-      "META",
-      "GOOGL",
-      "FB",
-      "CL=F"
+      "DELL",
+      "NVDA",
+      "CL=F",
+      "OIH"
     ],
     "topics": [
-      "Metaverse-Entwicklung",
-      "Social Media Marktbekleidung",
-      "Metaverse-Großkunden",
-      "Rohstoffpreisentwicklung"
+      "Semiconductor Sector",
+      "Tech Supply Chain",
+      "Economic Growth",
+      "Oil Prices"
     ]
   },
   "META": {
