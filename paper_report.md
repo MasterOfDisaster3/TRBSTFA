@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,344.00 |
-| Marktwert Portfolio | 4,503.82 | 4,208.37 |
-| Liquidität (Cash) | 5,496.47 | 5,135.90 |
-| **Depotwert gesamt** | **10,000.29** | **9,344.27** |
-| **Performance seit Start** | **+0.29 (+0.00 %)** | |
+| Startkapital | 10,000.00 | 9,345.00 |
+| Marktwert Portfolio | 4,504.80 | 4,209.73 |
+| Liquidität (Cash) | 5,496.47 | 5,136.45 |
+| **Depotwert gesamt** | **10,001.27** | **9,346.18** |
+| **Performance seit Start** | **+1.27 (+0.01 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.40 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.18
-- MSFT (aufwaerts): hold – Kurs 458.98
-- NVDA (volatil): hold – Kurs 140.40; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten deuten noch nicht auf direkte Kursbewegungen hin, sondern auf langfristige Trends. Derzeit gibt es keine klaren Indikatoren, dass die laufende Strategie beeinflusst werden müsste.)
-- AMZN (aufwaerts): hold – Kurs 268.80; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft einen Partnership-Announcement und hat keine klaren negativen oder positiven Auswirkungen auf den Kurs von Amazon.)
-- GOOGL (abwaerts): hold – Kurs 288.57
-- META (seitwaerts): hold – Kurs 721.69
-- JPM (seitwaerts): hold – Kurs 305.93
-- XOM (seitwaerts): hold – Kurs 156.13
-- KO (aufwaerts): hold – Kurs 92.91
-- SPY (volatil): hold – Kurs 730.33
-- SH (volatil): hold – Kurs 33.87
-- PSQ (volatil): hold – Kurs 26.82
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten deuten zwar auf Wettbewerbsbedingungen hin, aber diese sind nicht kursrelevant und die laufende Strategie ist noch nicht aktiviert.)
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (seitwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (seitwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (volatil): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (volatil): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.18 | 682.36 | +0.96 |
-| JPM | 3 | 304.38 | 305.93 | 917.79 | +0.51 |
-| KO | 10 | 93.43 | 92.91 | 929.10 | -0.55 |
-| PSQ | 37 | 26.80 | 26.82 | 992.34 | +0.06 |
-| SH | 29 | 34.03 | 33.87 | 982.23 | -0.46 |
+| AAPL | 2 | 337.93 | 341.25 | 682.50 | +0.98 |
+| JPM | 3 | 304.38 | 305.91 | 917.73 | +0.50 |
+| KO | 10 | 93.43 | 92.93 | 929.35 | -0.53 |
+| PSQ | 37 | 26.80 | 26.83 | 992.70 | +0.10 |
+| SH | 29 | 34.03 | 33.88 | 982.52 | -0.43 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

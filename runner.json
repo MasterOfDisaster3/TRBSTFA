@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344000256640632,
-  "last_equity": 10000.293417367935,
+  "fx_rate_to_eur": 0.9344999551053664,
+  "last_equity": 10001.266283426285,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -767,6 +767,10 @@
     {
       "time": "2026-12-21T19:39:39+00:00",
       "equity": 10000.29
+    },
+    {
+      "time": "2026-12-21T19:44:36+00:00",
+      "equity": 10001.27
     }
   ],
   "start_capital": 10000.0,
@@ -917,6 +921,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "1b48fcdd-abe8-39cf-b554-5d45847fb1e5",
       "b78cf33a-edd1-3b32-8529-60bb28dded0e",
       "2aeddc9b-12d7-349e-a6cb-424d86110a45",
       "3326476d-2ab5-33ed-9961-6dd244b8f7ab",
@@ -930,11 +935,11 @@
       "2832bc47-5607-33c1-91d4-51092bc7432f",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "a0306553-0cff-3574-afe0-62f13250c01f",
-      "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
       "55299968-4f54-393c-a600-37c722182f47",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "22e96c00-1d7a-3a10-9cfe-f65f56d3c17a",
       "32c12e33-b07e-39fb-8d11-b1185d481b8a",
+      "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
       "059eed2b-c67b-35f5-be55-7ba6ad16fb35",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "13b01166-e6ff-39ec-9cdf-83f4f91e9ee0",
@@ -1671,35 +1676,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T19:39:21+00:00",
-    "MSFT": "2026-12-21T19:39:24+00:00",
-    "NVDA": "2026-12-21T19:39:24+00:00",
-    "AMZN": "2026-12-21T19:39:25+00:00",
-    "GOOGL": "2026-12-21T19:39:29+00:00",
-    "META": "2026-12-21T19:39:30+00:00",
-    "JPM": "2026-12-21T19:39:24+00:00",
-    "XOM": "2026-12-21T19:39:31+00:00",
-    "KO": "2026-12-21T19:39:30+00:00",
-    "SPY": "2026-12-21T19:39:33+00:00",
-    "SH": "2026-12-21T19:39:16+00:00",
-    "PSQ": "2026-12-21T19:38:00+00:00",
-    "ANT": "2026-12-21T19:39:37+00:00"
+    "AAPL": "2026-12-21T19:44:21+00:00",
+    "MSFT": "2026-12-21T19:44:24+00:00",
+    "NVDA": "2026-12-21T19:44:16+00:00",
+    "AMZN": "2026-12-21T19:44:26+00:00",
+    "GOOGL": "2026-12-21T19:44:28+00:00",
+    "META": "2026-12-21T19:44:26+00:00",
+    "JPM": "2026-12-21T19:44:28+00:00",
+    "XOM": "2026-12-21T19:44:30+00:00",
+    "KO": "2026-12-21T19:44:24+00:00",
+    "SPY": "2026-12-21T19:44:32+00:00",
+    "SH": "2026-12-21T19:40:23+00:00",
+    "PSQ": "2026-12-21T19:44:03+00:00",
+    "ANT": "2026-12-21T19:44:35+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T14:37:35+00:00",
-      "symbol": "AAPL",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen: Apple ist in einem Prozess, um Teil des iPhone 16-Abwicklungsvertrages zu werden, und die Schlagzeile weist auf positive Entwicklungen in der AI-Tech-Szene hin, die die Aktie potenziell positiv beeinflussen könnte.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Dan Ives Says Market Is Mispricing These 5 AI Tech Winners For 2027 — Names MSFT, PLTR, AAPL, CRWD, AMZN",
-          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-says-market-is-mispricing-these-5-ai-tech-winners-for-2027-names-msft-pltr-aapl-crwd-amzn/cNdQ9C6Ra36?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T14:37:38+00:00",
       "symbol": "MSFT",
@@ -4742,6 +4734,19 @@
           "link": "https://www.fool.com/investing/2026/12/21/next-big-ai-theme-2027-forget-chipmakers-3-top-ai-stocks-new-year/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T19:44:16+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten deuten zwar auf Wettbewerbsbedingungen hin, aber diese sind nicht kursrelevant und die laufende Strategie ist noch nicht aktiviert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "28 of 30 Chip Stocks Are Now Beating Nvidia",
+          "link": "https://247wallst.com/investing/2026/12/21/28-of-30-chip-stocks-are-now-beating-nvidia/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4749,15 +4754,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 145.51,
+      "last": 145.63,
       "anchor": 109.45,
       "zone": [
-        129.5,
-        139.74
+        129.51,
+        139.76
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T19:39:37+00:00"
+      "time": "2026-12-21T19:44:35+00:00"
     }
   },
   "news_block": {
