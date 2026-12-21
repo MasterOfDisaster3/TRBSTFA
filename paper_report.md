@@ -14,15 +14,15 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76; 4 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- NVDA (volatil): hold – Kurs 141.44; 4 neue Meldung(en), Sprachmodell: unveraendert (keine direkten Nachrichten zu NVIDIA, nur allgemeine Markenews ohne Kursrelevanz)
-- AMZN (aufwaerts): hold – Kurs 269.62; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen auf langfristige Herausforderungen hin, jedoch gibt es keine klaren negativen Indikatoren für Amazon. Die strategische Richtung bleibt unklar, und es gibt keine dringenden Anhaltspunkte für eine aktive Handlung.)
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- META (seitwaerts): hold – Kurs 722.49; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich hauptsächlich auf Google und andere Unternehmen und weisen keine klaren, kursrelevanten Informationen für Meta hin. Der aktuelle Makro-Context zeigt eine gemischte Entwicklung, was im Lagebild bereits berücksichtigt ist. Die zukunftsweisenden AI-Anwendungen werden erwä)
+- MSFT (aufwaerts): hold – Kurs 458.76
+- NVDA (volatil): hold – Kurs 141.44; 3 neue Meldung(en), Sprachmodell: kauf_pausieren (Geopolitische Unsicherheiten und trade-relevante Maßnahmen)
+- AMZN (aufwaerts): hold – Kurs 269.62
+- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Gene Munster ist neutral bis positiv, was keinesfalls kursrelevant ist. Die Währungs- und Rohstoffentwicklungen weisen keinen starken Trends auf, der Markt ist neutral.)
+- META (seitwaerts): hold – Kurs 722.49
 - JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
-- KO (aufwaerts): hold – Kurs 92.78; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen betreffen keine Kursrelevanten Ereignisse für KO. Der Sprite-Launch ist ein Geschäftsupdate, das in der Laufenden Strategie bereits berücksichtigt sein könnte, und das Ermitteln der besten Blue-Chip Dividend Stocks ist allgemein relevant und nicht spezifisch für KO.)
-- SPY (volatil): hold – Kurs 731.48; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Text bezieht sich auf eine persönliche Finanzstrategie und bringt keine kursrelevanten Informationen für den ETF SPY.)
+- KO (aufwaerts): hold – Kurs 92.78
+- SPY (volatil): hold – Kurs 731.48; 1 neue Meldung(en), Sprachmodell: unveraendert (Die aktuellen Nachrichten beinhalten ein positives Zeugnis von Morgan Stanley’s Wilson, der die Wiederaufnahme des Bullenmarkts annimmt. Allerdings gibt es gleichzeitig negative Indikatoren wie die umgefallene Erdgaspreis- und VIX-Werte. Die aktuelle Strategie, da keine aktive Strategie besteht, ble)
 - SH (volatil): hold – Kurs 33.82
 - PSQ (volatil): hold – Kurs 26.73
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe

@@ -847,6 +847,10 @@
     {
       "time": "2026-12-21T22:34:53+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-21T23:04:46+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -1021,6 +1025,8 @@
     ],
     "NVDA": [
       "b2f51ee4-7210-488c-850b-9e08b8555b95",
+      "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
+      "78f542a3-8e58-3804-ae6b-df1a1c433a65",
       "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
       "e8f92278-09a2-3df4-9c47-7e300375a761",
       "f7fba3a2-1476-36c4-9abc-b4d82e198806",
@@ -1028,15 +1034,16 @@
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "c72e3051-d475-3cd4-a586-8cb50d1c3d94",
       "abcee58e-70f1-3a12-95dd-4cbe04bad54c",
-      "e994f777-e67e-3e1b-b341-e2f1cc62094b",
-      "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
       "8d90f000-8bea-3571-991b-7f8c8540b807",
+      "b63ce49f-12c8-373f-90dd-b161c82faba5",
       "56a4eb30-2e1c-32a3-a421-783e6bcefc7a",
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "8406af53-4e98-3113-968b-7525cd7ee5ad",
       "dff00df9-2c26-3c20-ae42-59cbbdb10a5f",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
+      "e994f777-e67e-3e1b-b341-e2f1cc62094b",
+      "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
       "9115f4ef-5892-302f-a8dc-f1126ab95296",
       "5a163987-3090-38c5-8a40-bc332343f670",
       "b53c7526-06bf-376a-a595-0c4c2bed0b92",
@@ -1378,6 +1385,7 @@
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "63b41581-5595-4e28-9860-af316581ef20",
+      "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "b2f51ee4-7210-488c-850b-9e08b8555b95",
       "e22de729-96a8-3548-a243-b920805e7269",
@@ -1652,9 +1660,9 @@
       "f52db108-4133-3af6-a925-37f7c910416b",
       "9b7a0735-12d4-3aa5-a668-d2b87fa58f98",
       "71a340a8-5612-3a8d-a3fa-c428b629886b",
+      "665f706f-b374-3510-9153-93440fbc589b",
       "e884888d-84bb-35a6-a18b-3d381f7153bd",
       "c778c546-d23e-3741-b021-f8e848cf985e",
-      "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "aa8090a7-4424-317d-b653-28d694735d36",
       "df695399-d77e-33d0-b562-b9d07155d7d1",
       "a5f168c6-54b5-3344-9f76-454cd5ec6ff1",
@@ -1669,6 +1677,7 @@
       "d9fcbbaf-fd77-3bac-860d-865a3dd17cb9",
       "1d90df91-9e93-3823-ad4d-89c80dfe57f5",
       "cd33517c-0cf2-3a12-9e3f-8540b74444c0",
+      "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "260317b2-de36-38b1-931e-fcc5ebac80c5",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "e8bead0b-bb39-3526-bada-831891af1d18",
@@ -1721,6 +1730,7 @@
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
       "51c8cc74-bf1e-4821-8f87-a26b95e56134",
+      "db57e827-f5d9-3052-8342-10c3c4e58d69",
       "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
@@ -1735,8 +1745,8 @@
       "c1033b6b-443c-4cf7-bb45-10573ca51a99",
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
-      "a4de0c5c-47d9-3932-a24e-95bd96a788b7",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "a4de0c5c-47d9-3932-a24e-95bd96a788b7",
       "2ef1a97d-95a4-3dd3-acab-112d86508328",
       "956f6deb-143b-36d8-9c47-bb37eea22233",
       "10064c38-4e68-36cb-8558-d167f3082ef5",
@@ -1881,62 +1891,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T16:14:27+00:00",
-      "symbol": "META",
-      "decision": "neu_pruefen",
-      "reason": "Strukturelle Änderungen in der Zukunft der Cloud-Dienste und mögliche Kürzungen von Kapazitätsausgaben könnten die Strategie betreffen. Zudem steigt die Relevanz von AI in der Diskussion.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Opinion: A “Massive CapEx Cut” Would Spark AI’s Biggest Rally, per Scott Galloway. So Where Does That Leave Meta?",
-          "link": "https://www.tikr.com/blog/opinion-a-massive-capex-cut-would-spark-ais-biggest-rally-per-scott-galloway-so-where-does-that-leave-meta?ref=yahoofinance&tlnk=yf-261221-m9w49w7v&.tsrc=rss"
-        },
-        {
-          "title": "Musk: Grok 3.6T Will Train With “Double the Context Length” of Grok 1.8T. That Raises the Bar for Anthropic’s Claude",
-          "link": "https://www.tikr.com/blog/musk-grok-3-6t-will-train-with-double-the-context-length-of-grok-1-8t-that-raises-the-bar-for-anthropics-claude?ref=yahoofinance&tlnk=yf-261221-gh8h92v7&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:14:36+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf technologische Entwicklungen in der AI-Sphäre und betreffen nicht direkt die Aktie ANT. Die vorliegende strategische Position bleibt deshalb unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Musk: Grok 3.6T Will Train With “Double the Context Length” of Grok 1.8T. That Raises the Bar for Anthropic’s Claude",
-          "link": "https://www.tikr.com/blog/musk-grok-3-6t-will-train-with-double-the-context-length-of-grok-1-8t-that-raises-the-bar-for-anthropics-claude?ref=yahoofinance&tlnk=yf-261221-gh8h92v7&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:19:26+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Der ETF SPY hat einen langfristigen guten Leistungsrekorde, wird aber nicht von vielen investors diskutiert. Dieses Ereignis ist eher informativ und nicht kursrelevant für die laufende Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Everyone Knows SPY. The Second ETF Ever Launched Has Returned More Than 1,100% Over the Past 27 Years, Yet Few Investors Talk About It",
-          "link": "https://247wallst.com/investing/etf/2026/12/21/everyone-knows-spy-the-second-etf-ever-launched-has-returned-more-than-1100-over-the-past-27-years-yet-few-investors-talk-about-it/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:24:19+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen beziehen sich auf Google's Parent Company Alphabet und weisen keinen direkten Einfluss auf Apple aus. Das positive Makrolagebild und die aktive Strategie bleiben unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Alphabet is Overvalued at 18.84X P/E: Buy, Sell or Hold the Stock?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/alphabet-overvalued-18-84x-p-151300132.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T16:24:19+00:00",
       "symbol": "MSFT",
@@ -4862,6 +4816,66 @@
         {
           "title": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
           "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "kauf_pausieren",
+      "reason": "Geopolitische Unsicherheiten und trade-relevante Maßnahmen",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Congress passes sweeping AI chip and tool export curbs, sending bill to Trump",
+          "link": "https://finance.yahoo.com/technology/ai/articles/congress-passes-sweeping-ai-chip-224311451.html?.tsrc=rss"
+        },
+        {
+          "title": "Congress Passes Bills to Curb China's Access to AI Chips",
+          "link": "https://finance.yahoo.com/video/congress-passes-bills-curb-chinas-222108053.html?.tsrc=rss"
+        },
+        {
+          "title": "Data Centers Are “Not Building Fast Enough” for Micron, and an 87% Margin Can’t Fix It",
+          "link": "https://www.tikr.com/blog/data-centers-are-not-building-fast-enough-for-micron-and-an-87-margin-cant-fix-it?ref=yahoofinance&tlnk=yf-261221-x3hrfgg8&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Gene Munster ist neutral bis positiv, was keinesfalls kursrelevant ist. Die Währungs- und Rohstoffentwicklungen weisen keinen starken Trends auf, der Markt ist neutral.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Gene Munster Is Now 'Cautiously Optimistic' About Google After Move to Restrict Muse and Grok",
+          "link": "https://finance.yahoo.com/technology/ai/articles/gene-munster-now-cautiously-optimistic-213004556.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Die aktuellen Nachrichten beinhalten ein positives Zeugnis von Morgan Stanley’s Wilson, der die Wiederaufnahme des Bullenmarkts annimmt. Allerdings gibt es gleichzeitig negative Indikatoren wie die umgefallene Erdgaspreis- und VIX-Werte. Die aktuelle Strategie, da keine aktive Strategie besteht, ble",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Morgan Stanley’s Wilson Is ‘Very’ Bullish On S&P 500, Thinks Bull Market ‘Has Resumed In Earnest’",
+          "link": "https://stocktwits.com/news-articles/markets/equity/morgan-stanley-s-wilson-is-very-bullish-on-s-and-p-500-thinks-bull-market-has-resumed-in-earnest/cNdQVrVRaEj?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen weisen auf einen gemischten Markt hin, mit einem spezifischen negativen Einfluss auf ANT. Allerdings gibt es positive Anregungen wie das Rallie von GM auf die Nasdaq-100-Inklusion. Die makroökonomischen Indikatoren sind gemischt, aber insgesamt weisen sie auf Unsicherheiten hin. Der",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "GM Rallies On Nasdaq-100 Inclusion For Best Day Since January As ANT Stock Slides",
+          "link": "https://stocktwits.com/news-articles/markets/equity/gm-rallies-on-nasdaq-100-inclusion-for-best-day-since-january-as-ant-stock-slides/cNdQVxRRaEk?.tsrc=rss"
         }
       ]
     }
