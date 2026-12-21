@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9346000100494529,
-  "last_equity": 9996.512659463882,
+  "fx_rate_to_eur": 0.9346999822722951,
+  "last_equity": 9994.372867975235,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -627,6 +627,10 @@
     {
       "time": "2026-12-21T16:44:36+00:00",
       "equity": 9996.51
+    },
+    {
+      "time": "2026-12-21T16:49:35+00:00",
+      "equity": 9994.37
     }
   ],
   "start_capital": 10000.0,
@@ -689,6 +693,7 @@
       "366a9411-7f5e-364e-b87b-7147863d17f9",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
+      "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "bcba770f-147d-362a-82e8-fe08f90db90c",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
@@ -927,6 +932,7 @@
     ],
     "AMZN": [
       "bab0fe40-409e-4564-aaec-5a1e4162fbcd",
+      "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "605af28d-09d1-34e9-9928-4fc093d2960d",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "2964555b-d93b-3160-b353-77d15952fdf3",
@@ -934,7 +940,6 @@
       "a9c133ae-dcf2-30c2-97fd-a0fee97c749d",
       "484d6d26-72ff-3067-b4a8-be9a22d103c9",
       "19d6614b-709c-363a-908f-a492d30f1510",
-      "a26c8237-f701-3d0e-bffb-685080180634",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "861b2759-6efc-3167-9c6d-191ea16472e8",
@@ -946,6 +951,7 @@
       "1a758bbf-71bb-3971-a6fd-561f1ad082d9",
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "a26c8237-f701-3d0e-bffb-685080180634",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "57f03668-c517-3ef1-bebe-ed9c9f5d6c72",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
@@ -1286,12 +1292,13 @@
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "adfe3ccf-aed0-3109-a0ee-40ae60fef5c8",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
+      "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "1df02c1d-2bba-3dd9-971f-88444a5b9f7e",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
-      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
@@ -1372,61 +1379,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T16:44:18+00:00",
-    "MSFT": "2026-12-21T16:44:11+00:00",
-    "NVDA": "2026-12-21T16:44:21+00:00",
-    "AMZN": "2026-12-21T16:44:22+00:00",
-    "GOOGL": "2026-12-21T16:44:25+00:00",
-    "META": "2026-12-21T16:44:26+00:00",
-    "JPM": "2026-12-21T16:44:26+00:00",
-    "XOM": "2026-12-21T16:44:22+00:00",
-    "KO": "2026-12-21T16:44:23+00:00",
-    "SPY": "2026-12-21T16:44:33+00:00",
-    "SH": "2026-12-21T16:44:16+00:00",
-    "PSQ": "2026-12-21T16:44:33+00:00",
-    "ANT": "2026-12-21T16:44:35+00:00"
+    "AAPL": "2026-12-21T16:49:19+00:00",
+    "MSFT": "2026-12-21T16:49:15+00:00",
+    "NVDA": "2026-12-21T16:49:22+00:00",
+    "AMZN": "2026-12-21T16:49:23+00:00",
+    "GOOGL": "2026-12-21T16:49:24+00:00",
+    "META": "2026-12-21T16:49:22+00:00",
+    "JPM": "2026-12-21T16:49:27+00:00",
+    "XOM": "2026-12-21T16:49:21+00:00",
+    "KO": "2026-12-21T16:49:27+00:00",
+    "SPY": "2026-12-21T16:49:30+00:00",
+    "SH": "2026-12-21T16:48:48+00:00",
+    "PSQ": "2026-12-21T16:49:17+00:00",
+    "ANT": "2026-12-21T16:49:32+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung und positive Trends im Chipsektor sowie Vorhersagen zur zukünftigen Wertsteigerung deuten auf stabile Kursentwicklung hin, ohne aktive Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Prediction: A $20,000 Investment in Nvidia Made Now Will Be Worth This Much by the End of 2028",
-          "link": "https://www.fool.com/investing/2026/12/21/prediction-a-usd20-000-investment-in-nvidia-made-now-will-be-worth-this-much-by-the-end-of-2028/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet lediglich an, dass Anthropic Aktien in den Nasdaq-100 index aufgenommen wurden. Dies ist ein normaler Teil des Handelns auf der Börse und hat keine direkte negativen oder positiven Auswirkungen auf den Kurs. Da die Strategie bereits keine aktive Handlung beinhaltet, wird sie u",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic shares slip after joining the Nasdaq-100 index",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-shares-slip-joining-nasdaq-112652727.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Microsoft CEO Satya Nadella Calls for Earlier and Lower-Cost Access to AI Cybersecurity Tools as Threats Increase",
-          "link": "https://investorshub.advfn.com/market-news/article/42259/microsoft-ceo-satya-nadella-calls-for-earlier-and-lower-cost-access-to-ai-cybersecurity-tools-as-threats-increase?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4487,6 +4455,45 @@
           "link": "https://www.fool.com/investing/2026/12/21/coca-cola-or-pepsico-here-s-what-usd10-000-invested-in-each-could-be-worth-by-december-2027/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T16:49:15+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Amazon und haben keinen direkten Einfluss auf Microsoft (MSFT). Das Lagebild deutet auf potenzielle negativer Marktindikatoren hin, aber es besteht keine dringende Notwendigkeit, eine Strategie für MSFT zu ändern.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Amazon Owners Wait Nearly Two Years For Cash?",
+          "link": "https://www.trefis.com/stock/amzn/articles/637131/can-amazon-owners-wait-nearly-two-years-for-cash/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:49:23+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet auf finanzielle Unsicherheiten hin, die jedoch nicht eindeutig negativ oder positiv für das Unternehmen sind und keine klaren Kursbewegungen voraussagen lassen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Amazon Owners Wait Nearly Two Years For Cash?",
+          "link": "https://www.trefis.com/stock/amzn/articles/637131/can-amazon-owners-wait-nearly-two-years-for-cash/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:49:32+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Amazon und weisen keine direkte negative Auswirkung auf ANT auf. Die Makrobedingungen sind ziemlich neutral und die laufende Strategie ist nicht aktiv.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Amazon Owners Wait Nearly Two Years For Cash?",
+          "link": "https://www.trefis.com/stock/amzn/articles/637131/can-amazon-owners-wait-nearly-two-years-for-cash/2026-12-21?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4494,15 +4501,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 141.03,
+      "last": 142.23,
       "anchor": 109.45,
       "zone": [
-        129.05,
-        138.84
+        129.17,
+        139.08
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T16:44:35+00:00"
+      "time": "2026-12-21T16:49:32+00:00"
     }
   },
   "news_block": {
