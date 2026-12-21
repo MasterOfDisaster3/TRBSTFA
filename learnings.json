@@ -881,5 +881,26 @@
       "Aktie: Ursache - fehlende Kursbewegungen deuten darauf hin, dass keine handelbaren Trends existierten."
     ],
     "time": "2026-12-21T13:18:18+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Ohne abgeschlossene Handelstransaktionen ist es schwierig, spezifische Lessons zu ermitteln."
+    ],
+    "missing_info": [
+      "Termine wie Quartalszahlen, Makrodaten, Sektortrends könnten nützlich gewesen sein."
+    ],
+    "missed": [
+      "Aktie: Ursache, da keine handelten Transaktionen vorhanden sind, kann keine spezifische Analyse durchgeführt werden."
+    ],
+    "time": "2026-12-21T13:43:22+00:00"
   }
 ]

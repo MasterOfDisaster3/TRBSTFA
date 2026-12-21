@@ -1379,5 +1379,53 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T13:43:51+00:00",
+    "comment": "Betrachtet die fehlenden Informationen und die Tatsache, dass keine Transaktionen durchgeführt wurden, schlage ich folgende Strategien und Parametervarianten vor.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(5, 35, 75)",
+        "why": "Folgt dem RSI-Verhalten, kann in RSI-Überkäufe und Unterkäufe handeln, um Abweichungen in den Kursen auszugleichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 200)",
+        "why": "Verfolgt die Schnittmechanismen von SMA, um Trends zu identifizieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 60, 75)",
+        "why": "Nutzt den RSI, um die Trends zu bestimmen und anhand des Differenzierungszeitraums handelt.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 8,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 30, 65)",
+        "why": "Eine Anpassung der RSI-Reversion, um eine höhere Empfindlichkeit auf den Kursverhalten zu legen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "sma_cross(20, 150)",
+        "why": "Ein weiterer Versuch, um die Schnittmechanismen von SMA zu nutzen, um Trends zu bestimmen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 65, 100)",
+        "why": "Eine Anpassung der Trends, um sie auf längere Zeiträume zu verlängern und die Handelszeiten zu optimieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]

@@ -1,78 +1,44 @@
-# Laborbericht 2026-12-21 13:18 UTC
+# Laborbericht 2026-12-21 13:43 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ANT | alle | keine | – | – | – | – | – | Zu wenig Kursdaten |
+| MSFT | aufwaerts | behalten | trend_rsi(2, 8, 50, 100) | 2.3 | -17.9 | 0.28 / -0.93 | 3/4 im Plus (+13.1, +2.2, +3.1, -0.5) | Bestehende Strategie bleibt besser |
+| MSFT | abwaerts | neu | trend_rsi(2, 10, 60, 75) | 8.5 | 27.1 | 1.24 / 1.10 | 0/1 im Plus (-1.3, –, –, –) | Neu ins Repertoire aufgenommen |
+| MSFT | seitwaerts | behalten | rsi_reversion(2, 20, 62) | 6.9 | -11.5 | 0.79 / -0.69 | 2/3 im Plus (-2.5, –, +11.3, +2.0) | Bestehende Strategie bleibt besser |
+| MSFT | volatil | behalten | sma_cross(6, 200) | 5.0 | -6.0 | 0.82 / -0.25 | 2/2 im Plus (–, –, +0.3, +3.8) | Weiterhin bester Kandidat |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Keine Gewinne verzeichnet, die Strategie muss optimiert werden.
-- Ohne geöffnete trades sind keine handelbaren Trends zu beobachten.
-- Gebühren sind bei der momentanen Leistung nicht relevant.
+- Ohne abgeschlossene Handelstransaktionen ist es schwierig, spezifische Lessons zu ermitteln.
 
 **Fehlende Informationen:**
-- Termine wie Quartalszahlen oder Makrodaten fehlen, die den Handel beeinflussen könnten.
+- Termine wie Quartalszahlen, Makrodaten, Sektortrends könnten nützlich gewesen sein.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- Aktie: Ursache - fehlende Kursbewegungen deuten darauf hin, dass keine handelbaren Trends existierten.
-
-## IPO-Analyse ANT
-
-Seit Börsengang 2026-11-19 (21 Handelstage): Kurs 155.07 USD, Ausgabepreis 83.0 USD (+86.8 %).
-Schwankung (annualisiert) 96 %, durchschnittliche Tagesspanne (ATR) 11.28 USD.
-
-| Marke | USD |
-| --- | --- |
-| Allzeithoch | 155.99 |
-| 5-Tage-Schnitt | 135.28 |
-| 10-Tage-Schnitt | 126.52 |
-| Anker (VWAP seit IPO) | 109.45 |
-| Kaufzone | 126.52–135.28 |
-| Stop-Abstand (2 x ATR) | 22.56 |
-
-**Entscheidung jetzt:** abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
-
-**Termine:**
-- 2026-12-21: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung)
-- 2027-01-05: Ende der zweiten Lock-up-Tranche (rund 303 Mio. Aktien frei handelbar)
-
-**Lerntest kurzer Strategien auf Stundenkerzen** (sehr kurze Historie, nur Hinweis):
-
-| Strategie | Training % | Test % | Trades Test | max. Rückgang Test % | Kaufen und Halten Test % |
-| --- | --- | --- | --- | --- | --- |
-| sma_cross(5, 20) | +20.7 | +20.1 | 1 | 4.5 | +20.1 |
-| sma_cross(8, 35) | +19.5 | +20.1 | 1 | 4.5 | +20.1 |
-| rsi_reversion(2, 10, 60) | +1.5 | +0.0 | 0 | 0.0 | +20.1 |
-| rsi_reversion(5, 25, 70) | +4.9 | +0.0 | 0 | 0.0 | +20.1 |
-| breakout(20, 10) | +10.0 | +20.1 | 1 | 4.5 | +20.1 |
-| breakout(35, 14) | +12.4 | +20.1 | 1 | 4.5 | +20.1 |
-
-Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker oder zwei Verlusttrades in Folge.
-
+- Aktie: Ursache, da keine handelten Transaktionen vorhanden sind, kann keine spezifische Analyse durchgeführt werden.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.7 %, Rohöl Brent (BZ=F) +4.2 %, Weizen (ZW=F) +5.8 %, Gold (GC=F) -0.8 %, Erdgas (NG=F) -11.2 %, Volatilitätsindex VIX (^VIX) -29.7 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.7 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +5.1 %, Rohöl Brent (BZ=F) +4.3 %, Weizen (ZW=F) +5.7 %, Gold (GC=F) -0.9 %, Erdgas (NG=F) -11.1 %, Volatilitätsindex VIX (^VIX) -29.3 %, US-Zinsen 10 Jahre (^TNX) +3.0 %, Euro in Dollar (EURUSD=X) -0.8 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| ANT | negativ | Die Aktie ANT zeigt einen starken Anstieg in den letzten Tagen, aber Schlagzeilen weisen auf mögliche Risiken hin. Darüber hinaus ist die Rohölpreisgesteigerung negativ für Antigenproduzenten wie ANT, insbesondere wenn dies zu Kostendruck führt. | VRTX, AMGN, GILD, CL=F, OIH, Pharmazeutische Marktpenken, Vaccinproduktion, Globaler Epidemien-Status, Crude Oil Preise |
+| MSFT | neutral | Die kürzliche Entwicklung der Aktie MSFT ist positiv, da sie 2.78% gestiegen ist. Allerdings gibt es einige Risiken, da es auch Schlagzeilen gibt, die auf mögliche Herausforderungen hinweisen. Die geopolitischen Spannungen und die Abhängigkeiten von Verbundfirmen könnten negative Auswirkungen haben, wenn es zu Schwierigkeiten kommt. | INTC, AMZN, ADBE, FNGU, semikondukteure, cloud-dienste, ai-entwicklung, chinesische-markt-zugang |
 
 ## Ideen des Sprachmodells
 
-Basisstrategien mit Anpassungen und neue Ideen zur Verbesserung der Leistung.
+Betrachtet die fehlenden Informationen und die Tatsache, dass keine Transaktionen durchgeführt wurden, schlage ich folgende Strategien und Parametervarianten vor.
 
-- rsi_reversion(5, 20, 75): Bereich über 70 mit leicht erhöhtem Kauf- und Verkaufs-Signal unter 55.
-- trend_rsi(2, 10, 60, 150): Kürzere Periode und längere Trend-Perioden, um Reaktionen auf kurzfristige Schwankungen zu verbessern.
-- sma_cross(8, 200): Kürzere schnelle SMA, um Reaktionen auf Kursbewegungen zu verbessern.
-- rsi_reversion(10, 30, 70): Mittlere RSI-Periode und hohe Verkaufs-Signal um 70, um Reaktionen auf Trendendes zu verbessern.
-- trend_rsi(2, 5, 55, 200): Kürzere RSI-Periode und hohe Verkaufs-Signal um 55, um Reaktionen auf kurzfristige Schwankungen zu verbessern.
-- sma_cross(10, 300): Längere langsame SMA, um Reaktionen auf langfristige Trends zu verbessern.
-- rsi_reversion(14, 35, 75): Langere RSI-Periode und hoher Verkaufs-Signal um 75, um Reaktionen auf langfristige Trends zu verbessern.
+- rsi_reversion(5, 35, 75): Folgt dem RSI-Verhalten, kann in RSI-Überkäufe und Unterkäufe handeln, um Abweichungen in den Kursen auszugleichen.
+- sma_cross(10, 200): Verfolgt die Schnittmechanismen von SMA, um Trends zu identifizieren.
+- trend_rsi(2, 10, 60, 75): Nutzt den RSI, um die Trends zu bestimmen und anhand des Differenzierungszeitraums handelt.
+- rsi_reversion(3, 30, 65): Eine Anpassung der RSI-Reversion, um eine höhere Empfindlichkeit auf den Kursverhalten zu legen.
+- sma_cross(20, 150): Ein weiterer Versuch, um die Schnittmechanismen von SMA zu nutzen, um Trends zu bestimmen.
+- trend_rsi(2, 15, 65, 100): Eine Anpassung der Trends, um sie auf längere Zeiträume zu verlängern und die Handelszeiten zu optimieren.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

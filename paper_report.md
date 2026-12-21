@@ -4,27 +4,27 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 4,499.53 | 4,203.46 |
-| Liquidität (Cash) | 5,496.47 | 5,134.80 |
-| **Depotwert gesamt** | **9,996.00** | **9,338.26** |
+| Startkapital | 10,000.00 | 9,343.00 |
+| Marktwert Portfolio | 4,499.53 | 4,203.91 |
+| Liquidität (Cash) | 5,496.47 | 5,135.35 |
+| **Depotwert gesamt** | **9,996.00** | **9,339.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile bezieht sich auf BlackBerry und hat keine direkte Auswirkung auf NVIDIA. Der aktuelle Makro-Lagebild und die positive Entwicklung von NVIDIA deuten weiterhin auf eine stabilere Situation hin.)
-- AMZN (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten beziehen sich auf lokale politische Ereignisse und den Satelliten- und Kommunikationssektor, was keine direkte kausale Verbindung zur Aktie AMZN aufweist. Die Makro-Indikatoren weisen gemischte Trends auf, was keine klare Handelsstrategie rechtfertigt. Die laufende Strategie bl)
-- GOOGL (abwaerts): hold – Kein Signal
-- META (seitwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf ein Ereignis für einen zukünftigen Konferenzbesuch und wirkt neutral auf die laufende Strategie von JPM ein.)
-- XOM (seitwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert ()
-- SPY (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf ein Vergleich der Leistung von internationalen ETFs im Vergleich zum US-Markt und bietet keine direkten Kursrelevanten Informationen, die die laufende Strategie beeinflussen könnten.)
-- SH (volatil): hold – Kein Signal
-- PSQ (volatil): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 337.76
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Cyberangriffe mit AI und Wettbewerbsfähigkeit verstärkt aufgrund der AI-Spekulationen.)
+- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile bezieht sich auf eine Partnerverbindung und einen Vertrag, was positiv für das Unternehmen ist. Die zweite Schlagzeile ist eher spekulativ und bezieht sich auf eine andere Aktie. Das Lagebild bleibt positiv, und es gibt keine klaren Risiken, die die laufende Strategie beeinfluss)
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf OpenAI und Microsoft und hebt keinen direkten Einfluss auf Amazon hervor. Der Markt ist neutral und makroökonomische Indikatoren weisen keine klaren Tendenzen auf. Die laufende Strategie sollte fortgesetzt werden.)
+- GOOGL (abwaerts): hold – Kurs 282.49
+- META (seitwaerts): hold – Kurs 712.46
+- JPM (seitwaerts): hold – Kurs 304.23
+- XOM (seitwaerts): hold – Kurs 154.31
+- KO (aufwaerts): hold – Kurs 93.38
+- SPY (volatil): hold – Kurs 727.39
+- SH (volatil): hold – Kurs 34.01
+- PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)

@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9342000228076177,
+  "fx_rate_to_eur": 0.9343000135323347,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -511,6 +511,10 @@
     {
       "time": "2026-12-21T13:38:17+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T13:43:19+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -554,6 +558,7 @@
     "MSFT": [
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "6741b734-af1a-35eb-85e6-767248d59021",
+      "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "a87976e1-24e3-3c60-8897-1c05b316ce53",
@@ -561,7 +566,6 @@
       "8963d9a0-a5c7-303e-a99e-0db50c8b6175",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "bd5e16cf-8f22-3a38-af56-4e19bacb2c05",
-      "fad37706-6829-3b18-8eb8-59efdaded48e",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
@@ -570,6 +574,7 @@
       "9a6d3e62-581a-36e3-8a96-fa8c83c18ada",
       "f2e8257b-4f3b-3a91-b37f-848c916170ed",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
+      "fad37706-6829-3b18-8eb8-59efdaded48e",
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
       "be73af04-789e-3c96-a9c2-135a1ca33bd3",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
@@ -596,6 +601,7 @@
     "NVDA": [
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
+      "95faf345-9ddb-3f92-9a67-2792a8852cb1",
       "3573807a-3893-3505-860d-4543a0154f72",
       "c07c2688-8836-380e-8d5e-6cd57b80f22e",
       "c6bf6201-ae20-3937-8352-d69bab15883a",
@@ -603,7 +609,7 @@
       "583c0e84-1814-36db-91b2-436cb368affb",
       "11f618d5-cb4b-35c3-acb2-f19350f23b81",
       "4541e0e9-8262-3fcb-9213-5c34be7d11d2",
-      "fb5bbf8f-0685-30ad-94ba-2236501db933",
+      "755d36d8-ddce-3c23-9b74-437eba5abbdf",
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "6decf190-a6fc-3e46-8eec-1202b42fc468",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
@@ -611,6 +617,7 @@
       "ff8239ea-2123-3f73-986f-b53005f9a866",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "7c0b822d-7c62-368a-af5c-7cb6445f2d98",
+      "fb5bbf8f-0685-30ad-94ba-2236501db933",
       "e9bd401a-7375-3822-a2aa-ef7cb0518d09",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "4fc12dd1-ee83-39ae-bf4c-953dfee33675",
@@ -710,14 +717,15 @@
       "d9c7922d-79af-3740-8b5d-4e589801a425",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
       "406f5d9e-4f62-3857-8db2-a6ff8e28b955",
-      "c007b001-6459-3f03-809f-7c5a39257c7a",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
+      "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "745fd136-4198-307a-94b1-c446168bd5ae",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
+      "c007b001-6459-3f03-809f-7c5a39257c7a",
       "e308811a-17fa-3d04-a287-3c92fcf8cd6a",
       "4ec310eb-430b-396a-afb0-6ff136bf0491",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
@@ -909,6 +917,7 @@
       "2448ecca-32ef-3cfe-b15f-7b215ef61766",
       "cd33517c-0cf2-3a12-9e3f-8540b74444c0",
       "260317b2-de36-38b1-931e-fcc5ebac80c5",
+      "e8bead0b-bb39-3526-bada-831891af1d18",
       "c65b5095-2759-3bb9-8ba0-736d86b08031",
       "a133d944-0e12-3af8-806c-196961ea2174",
       "6cdc73eb-0f68-3263-b75a-a44bd2856706",
@@ -921,7 +930,6 @@
       "53c85f78-1821-358a-9e7f-a96aedaf6802",
       "5ad1fa57-1a8a-3a6a-b594-ec66ec4b876c",
       "57c348cf-1fc5-3232-9054-25879b5a23b3",
-      "e8bead0b-bb39-3526-bada-831891af1d18",
       "7ae5c79b-bbec-3032-921e-f929e1716040",
       "83515ddc-a10a-3cad-8571-35cb9e907aff",
       "015f2b99-62da-318a-b2cc-4f5545e650ea",
@@ -963,7 +971,7 @@
       "94b06b46-7ffb-3981-9ddd-1711495e547a",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "ed419e06-500e-307d-968f-9292f3625f17",
-      "16879dac-a53e-3666-9689-f2c641de60b9",
+      "ab74ab9e-d012-3356-b972-f2d1956f9d25",
       "ee68afd5-8333-3907-b137-20d0db4ebb37",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "6741b734-af1a-35eb-85e6-767248d59021",
@@ -972,6 +980,7 @@
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
+      "16879dac-a53e-3666-9689-f2c641de60b9",
       "f2d505dc-0665-3a43-9d30-b0ddf85001ff",
       "b8e34616-309e-3196-b256-a04eb3b10ebd",
       "0de4975d-3b9a-3ba1-a360-0037d1908c96",
@@ -3602,6 +3611,62 @@
         {
           "title": "5 International ETFs That Beat the U.S. Market in 2026",
           "link": "https://finance.yahoo.com/markets/world-indices/articles/5-international-etfs-beat-u-123000358.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "Strategie neu testen: Cyberangriffe mit AI und Wettbewerbsfähigkeit verstärkt aufgrund der AI-Spekulationen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Every Big AI Lab but OpenAI Is “Now Public,” per Elad Gil. OpenAI’s Tougher Lenders Are Microsoft’s Problem",
+          "link": "https://www.tikr.com/blog/every-big-ai-lab-but-openai-is-now-public-per-elad-gil-openais-tougher-lenders-are-microsofts-problem?ref=yahoofinance&tlnk=yf-261221-rq6582hg&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile bezieht sich auf eine Partnerverbindung und einen Vertrag, was positiv für das Unternehmen ist. Die zweite Schlagzeile ist eher spekulativ und bezieht sich auf eine andere Aktie. Das Lagebild bleibt positiv, und es gibt keine klaren Risiken, die die laufende Strategie beeinfluss",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Exascale and SUNON Establish Partner-Owned Model With $8.2 Million NVIDIA B300 Cluster Contract",
+          "link": "https://finance.yahoo.com/technology/ai/articles/exascale-sunon-establish-partner-owned-133000225.html?.tsrc=rss"
+        },
+        {
+          "title": "Palantir Stock Is About $3 a Share From $500 Billion. Time to Take Profits?",
+          "link": "https://247wallst.com/investing/2026/12/21/palantir-stock-is-about-3-a-share-from-500-billion-time-to-take-profits/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf OpenAI und Microsoft und hebt keinen direkten Einfluss auf Amazon hervor. Der Markt ist neutral und makroökonomische Indikatoren weisen keine klaren Tendenzen auf. Die laufende Strategie sollte fortgesetzt werden.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Every Big AI Lab but OpenAI Is “Now Public,” per Elad Gil. OpenAI’s Tougher Lenders Are Microsoft’s Problem",
+          "link": "https://www.tikr.com/blog/every-big-ai-lab-but-openai-is-now-public-per-elad-gil-openais-tougher-lenders-are-microsofts-problem?ref=yahoofinance&tlnk=yf-261221-rq6582hg&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "Every Big AI Lab but OpenAI Is “Now Public,” per Elad Gil. OpenAI’s Tougher Lenders Are Microsoft’s Problem",
+          "link": "https://www.tikr.com/blog/every-big-ai-lab-but-openai-is-now-public-per-elad-gil-openais-tougher-lenders-are-microsofts-problem?ref=yahoofinance&tlnk=yf-261221-rq6582hg&.tsrc=rss"
         }
       ]
     }

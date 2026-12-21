@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T13:18:20+00:00",
+    "time": "2026-12-21T13:43:24+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.73,
-      "Rohöl Brent (BZ=F)": 4.16,
-      "Weizen (ZW=F)": 5.77,
-      "Gold (GC=F)": -0.77,
-      "Erdgas (NG=F)": -11.22,
-      "Volatilitätsindex VIX (^VIX)": -29.66,
-      "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.7
+      "Rohöl WTI (CL=F)": 5.06,
+      "Rohöl Brent (BZ=F)": 4.35,
+      "Weizen (ZW=F)": 5.67,
+      "Gold (GC=F)": -0.94,
+      "Erdgas (NG=F)": -11.12,
+      "Volatilitätsindex VIX (^VIX)": -29.34,
+      "US-Zinsen 10 Jahre (^TNX)": 3.05,
+      "Euro in Dollar (EURUSD=X)": -0.75
     }
   },
   "NVDA": {
@@ -59,26 +59,25 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T12:38:42+00:00",
+    "time": "2026-12-21T13:43:35+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Entwicklungstrende sind gemischt, wobei positive und negative Aspekte für Microsoft (MSFT) vorhanden sind. Die AI-Spekulationen und die positive Volatilitätsbewegung könnten kurzfristige Chancen bieten, aber auch Gefahren, wie bei den cyberangriffen, bestehen.",
+    "reason": "Die kürzliche Entwicklung der Aktie MSFT ist positiv, da sie 2.78% gestiegen ist. Allerdings gibt es einige Risiken, da es auch Schlagzeilen gibt, die auf mögliche Herausforderungen hinweisen. Die geopolitischen Spannungen und die Abhängigkeiten von Verbundfirmen könnten negative Auswirkungen haben, wenn es zu Schwierigkeiten kommt.",
     "risks": [
-      "Cyberangriffe mit AI: Microsoft ist ein wichtiger Anbieter von Cloud-Sicherheit und könnte direkte Bedrohungen durch AI-facilitierte Cyberangriffe erleiden.",
-      "Wettbewerbsfähigkeit: Die AI-Revolution könnte neue Konkurrenten generieren, die Microsoft im Wettbewerb verstärken.",
-      "Öko- und Umweltproteste: Die Ölpreisanstiege könnten in der Zukunft umweltbasierte Proteste nach sich ziehen, die Microsoft beeinflussen könnten."
+      "Geopolitische Spannungen, insbesondere zwischen China und der Westen, könnten den Marktzugang beeinträchtigen.",
+      "Die Cloud-Dienste-Abgabe, die niemand beschlossen hat, könnte negative Folgen für den Cloud-Markt haben.",
+      "Warnungen und Halts in der AI-Entwicklung könnten die Zuwächse der AI-Firmen einschränken."
     ],
     "related": [
       "INTC",
       "AMZN",
       "ADBE",
-      "FB",
-      "CL=F"
+      "FNGU"
     ],
     "topics": [
-      "semiconductor shortage",
-      "cloud computing trends",
-      "technology sector performance",
-      "advertising market"
+      "semikondukteure",
+      "cloud-dienste",
+      "ai-entwicklung",
+      "chinesische-markt-zugang"
     ]
   },
   "AMZN": {
