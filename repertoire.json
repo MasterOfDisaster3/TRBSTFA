@@ -110,38 +110,6 @@
   },
   "_history": [
     {
-      "time": "2026-12-20T18:10:53+00:00",
-      "symbol": "JPM",
-      "regime": "aufwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T18:10:53+00:00",
-      "symbol": "JPM",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T18:10:53+00:00",
-      "symbol": "JPM",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "rsi_reversion(5, 10, 70)"
-    },
-    {
-      "time": "2026-12-20T18:10:53+00:00",
-      "symbol": "JPM",
-      "regime": "volatil",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
       "time": "2026-12-20T18:10:54+00:00",
       "symbol": "XOM",
       "regime": "aufwaerts",
@@ -4108,6 +4076,38 @@
       "action": "behalten",
       "note": "Bestehende Strategie bleibt besser",
       "strategy": "rsi_reversion(3, 20, 65)"
+    },
+    {
+      "time": "2026-12-21T18:00:26+00:00",
+      "symbol": "AMZN",
+      "regime": "aufwaerts",
+      "action": "behalten",
+      "note": "Bestehende Strategie bleibt besser",
+      "strategy": "rsi_reversion(4, 25, 70)"
+    },
+    {
+      "time": "2026-12-21T18:00:26+00:00",
+      "symbol": "AMZN",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T18:00:26+00:00",
+      "symbol": "AMZN",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T18:00:26+00:00",
+      "symbol": "AMZN",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
     }
   ],
   "MSFT": {
@@ -4459,7 +4459,7 @@
       },
       "test": {
         "net_return_pct": 22.015,
-        "buy_hold_pct": 21.84,
+        "buy_hold_pct": 22.149,
         "max_drawdown_pct": 10.736,
         "trades": 24,
         "fees_paid": 276.789,
@@ -4469,12 +4469,12 @@
         "max_losses_in_row": 2
       },
       "test_buy_hold": {
-        "net_return_pct": -19.136,
-        "buy_hold_pct": 21.84,
+        "net_return_pct": -18.932,
+        "buy_hold_pct": 22.149,
         "max_drawdown_pct": 27.13,
         "trades": 19,
         "fees_paid": 163.487,
-        "sharpe": -0.546,
+        "sharpe": -0.538,
         "exposure_pct": 70.74,
         "win_rate_pct": 22.222,
         "max_losses_in_row": 6
@@ -4486,10 +4486,9 @@
         -4.78
       ],
       "widerlegt_wenn": {
-        "verluste_in_folge": 10,
-        "verlust_pct": -15.0
-      },
-      "quelle": "Sprachmodell"
+        "verluste_in_folge": 3,
+        "verlust_pct": -29.1
+      }
     }
   },
   "GOOGL": {
@@ -4700,9 +4699,10 @@
         3.63
       ],
       "widerlegt_wenn": {
-        "verluste_in_folge": 3,
-        "verlust_pct": -5.0
-      }
+        "verluste_in_folge": 10,
+        "verlust_pct": -15.0
+      },
+      "quelle": "Sprachmodell"
     }
   },
   "META": {

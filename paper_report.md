@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,345.00 |
-| Marktwert Portfolio | 4,498.36 | 4,203.71 |
-| Liquidität (Cash) | 5,496.47 | 5,136.45 |
-| **Depotwert gesamt** | **9,994.83** | **9,340.16** |
-| **Performance seit Start** | **-5.17 (-0.05 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.46 % | |
+| Startkapital | 10,000.00 | 9,343.00 |
+| Marktwert Portfolio | 4,499.41 | 4,203.80 |
+| Liquidität (Cash) | 5,496.47 | 5,135.35 |
+| **Depotwert gesamt** | **9,995.88** | **9,339.15** |
+| **Performance seit Start** | **-4.12 (-0.04 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.49 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.04
-- MSFT (aufwaerts): hold – Kurs 462.20; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich primär auf Amazon und betreffen Microsoft (MSFT) nicht direkt. Der Untergewichtige Position in MSFT wird erwähnt, was als neutral aufgefasst werden kann, da es nicht als aktueller negativer Faktor wirkt, sondern als aktuelles Marktverständnis.)
-- NVDA (volatil): hold – Kurs 141.98; 1 neue Meldung(en), Sprachmodell: kauf_pausieren ()
-- AMZN (aufwaerts): hold – Kurs 268.53; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen besprechen strategische Entscheidungen und Technologieentwicklungen von Amazon, die in der kurzen Sicht den Markt nicht eindeutig positiv oder negativ beeinflussen. Der aktuelle Lagebildsatz bleibt neutral, und die makroökonomischen Indikatoren sind gemischt. Die gegenwärtige Strate)
-- GOOGL (abwaerts): hold – Kurs 290.66; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strukturelle Änderungen und Marktreaktionen sind möglich, da Amazon sich mit externen AI-Shopping-Entitäten zusammenarbeitet und Musk über seine Pläne für Grok spricht, was potenziell Konkurrenz für GOOGL darstellt.)
-- META (seitwaerts): hold – Kurs 726.71; 3 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Nachrichten zu Meta. Allgemeine Marktbewegungen und andere Unternehmen werden besprochen, was nicht direkt Meta betrifft.)
-- JPM (seitwaerts): hold – Kurs 305.67
-- XOM (seitwaerts): hold – Kurs 155.55
-- KO (aufwaerts): hold – Kurs 92.57
-- SPY (volatil): hold – Kurs 730.72
+- AAPL (aufwaerts): hold – Kurs 340.90
+- MSFT (aufwaerts): hold – Kurs 462.04
+- NVDA (volatil): hold – Kurs 142.10; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile bezieht sich auf einen privaten Kommentar eines Millionärs bezüglich einer AI-Bemerkung von Timothée Chalamet und scheint keine direkten Kurswirkungen für NVDA zu haben.)
+- AMZN (aufwaerts): hold – Kurs 268.51; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Nachricht über die Zusammenarbeit mit Zipline für drehsame Lieferungen zeigt eine strukturelle Änderung in den Geschäftsmodellen von Amazon. Dies könnte langfristig positive Auswirkungen haben, erfordert aber eine Neuprüfung der Strategie.)
+- GOOGL (abwaerts): hold – Kurs 290.61; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf ein internes Ereignis bei Google und deutet auf einen positiven Entwicklungshorizont hin, was aber im Allgemeinen neutral im Lagebild steht und keine klaren Kursanweisungen bietet.)
+- META (seitwaerts): hold – Kurs 725.11
+- JPM (seitwaerts): hold – Kurs 306.02
+- XOM (seitwaerts): hold – Kurs 155.60
+- KO (aufwaerts): hold – Kurs 92.62
+- SPY (volatil): hold – Kurs 730.96; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten darauf hin, dass die Inflation möglicherweise stabilisiert hat, was den Zinssatzkurs potenziell beeinflusst. Allerdings ist die Marktpreisreaktion bisher mild, und da keine aktive Strategie laufft, erscheint es sinnvoll, die Lage weiter zu beobachten, ohne Handlungen vorzuneh)
 - SH (volatil): hold – Kurs 33.85
 - PSQ (volatil): hold – Kurs 26.81
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
@@ -31,11 +31,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.04 | 682.08 | +0.92 |
-| JPM | 3 | 304.38 | 305.67 | 917.01 | +0.42 |
-| KO | 10 | 93.43 | 92.57 | 925.65 | -0.92 |
-| PSQ | 37 | 26.80 | 26.81 | 991.97 | +0.02 |
-| SH | 29 | 34.03 | 33.85 | 981.65 | -0.52 |
+| AAPL | 2 | 337.93 | 340.90 | 681.80 | +0.88 |
+| JPM | 3 | 304.38 | 306.02 | 918.07 | +0.54 |
+| KO | 10 | 93.43 | 92.62 | 926.25 | -0.86 |
+| PSQ | 37 | 26.80 | 26.81 | 991.79 | +0.01 |
+| SH | 29 | 34.03 | 33.85 | 981.51 | -0.53 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

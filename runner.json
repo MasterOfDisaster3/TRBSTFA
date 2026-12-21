@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 9994.82657280922,
+  "fx_rate_to_eur": 0.9343000135323347,
+  "last_equity": 9995.87718430519,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -683,6 +683,10 @@
     {
       "time": "2026-12-21T17:54:41+00:00",
       "equity": 9994.83
+    },
+    {
+      "time": "2026-12-21T17:59:41+00:00",
+      "equity": 9995.88
     }
   ],
   "start_capital": 10000.0,
@@ -830,8 +834,9 @@
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "1563e0a0-9d4b-3f3d-aec6-f544309a7552",
       "fdf509de-fdf6-30c7-ad19-cdecd5dcd700",
-      "6a11a919-0a3f-3352-88e9-851dfd424fb1",
+      "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "760ca9aa-e512-3910-ab3c-313e0a4746c0",
+      "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
       "50c353b3-b416-324e-beea-47c38ad98f23",
       "ca9a8325-14a9-3cc5-b0f6-a63050412128",
@@ -839,9 +844,9 @@
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
-      "a734422d-929a-3f9c-8f04-5a13966896ad",
       "b30ba984-f085-3448-9184-7309a4cd8e67",
-      "f78da209-7103-3e9b-9b11-9c1bf99809a7",
+      "6a11a919-0a3f-3352-88e9-851dfd424fb1",
+      "a734422d-929a-3f9c-8f04-5a13966896ad",
       "2c9f849b-f70d-39b1-92a9-2c30b5603159",
       "716f4318-0f76-323a-8e26-b709b70f813c",
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
@@ -1016,6 +1021,7 @@
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
+      "9c749674-c704-3544-a320-ac266a61ab43",
       "e12a871f-a0e7-39cd-ac24-311d0bf71589",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "605af28d-09d1-34e9-9928-4fc093d2960d",
@@ -1097,8 +1103,8 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
-      "bcba770f-147d-362a-82e8-fe08f90db90c",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
       "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
@@ -1116,6 +1122,7 @@
       "9c6b257e-009a-304d-9330-67585681898a",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
       "a3bd8641-a05e-3bd9-8868-0def59ddf8c6",
+      "bcba770f-147d-362a-82e8-fe08f90db90c",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
@@ -1334,6 +1341,7 @@
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "489ba388-82c5-3fdd-abce-a35a3a1556cd",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
+      "80ea10f7-74de-3e87-9072-0e827f753e48",
       "a12dee24-3aad-3d93-bde6-16c2c0054a38",
       "d9fcbbaf-fd77-3bac-860d-865a3dd17cb9",
       "1d90df91-9e93-3823-ad4d-89c80dfe57f5",
@@ -1384,6 +1392,9 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "91794f1f-4648-3019-89ca-d6e28d9f7cba",
+      "392c5b80-30cb-3b75-b636-f1a90bf95f8a",
+      "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
       "e8ebe05a-e518-3889-8408-519f5e32aed2",
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "df233b79-e883-3f7b-847b-2f78f9752713",
@@ -1393,8 +1404,6 @@
       "489b5bd8-280b-357a-9126-586f9ec948af",
       "d8848175-50c7-3fde-8104-35ae962a58a3",
       "5703a417-99d5-38cd-8d91-59f760974c79",
-      "55b54d0b-e361-3006-8f8c-4c2523778753",
-      "2964555b-d93b-3160-b353-77d15952fdf3",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "be9434fc-2865-3401-bd39-dab9907d9784",
@@ -1402,6 +1411,8 @@
       "1df02c1d-2bba-3dd9-971f-88444a5b9f7e",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
+      "55b54d0b-e361-3006-8f8c-4c2523778753",
+      "2964555b-d93b-3160-b353-77d15952fdf3",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
@@ -1495,95 +1506,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T17:54:17+00:00",
-    "MSFT": "2026-12-21T17:54:14+00:00",
-    "NVDA": "2026-12-21T17:54:23+00:00",
-    "AMZN": "2026-12-21T17:54:23+00:00",
-    "GOOGL": "2026-12-21T17:54:27+00:00",
-    "META": "2026-12-21T17:54:30+00:00",
-    "JPM": "2026-12-21T17:54:32+00:00",
-    "XOM": "2026-12-21T17:54:33+00:00",
-    "KO": "2026-12-21T17:54:35+00:00",
-    "SPY": "2026-12-21T17:54:35+00:00",
-    "SH": "2026-12-21T17:54:30+00:00",
-    "PSQ": "2026-12-21T17:53:31+00:00",
-    "ANT": "2026-12-21T17:54:39+00:00"
+    "AAPL": "2026-12-21T17:59:18+00:00",
+    "MSFT": "2026-12-21T17:59:13+00:00",
+    "NVDA": "2026-12-21T17:59:22+00:00",
+    "AMZN": "2026-12-21T17:59:25+00:00",
+    "GOOGL": "2026-12-21T17:59:27+00:00",
+    "META": "2026-12-21T17:59:31+00:00",
+    "JPM": "2026-12-21T17:59:28+00:00",
+    "XOM": "2026-12-21T17:59:29+00:00",
+    "KO": "2026-12-21T17:59:31+00:00",
+    "SPY": "2026-12-21T17:59:31+00:00",
+    "SH": "2026-12-21T17:56:33+00:00",
+    "PSQ": "2026-12-21T17:59:05+00:00",
+    "ANT": "2026-12-21T17:59:39+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich auf Allgemeinmärkte und einzelne Unternehmen im AI-Sektor, welche keine direkte, kürzere oder mittlere Sicht relevanten Auswirkungen auf ANT haben. Die strategische Position bleibt unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "RBC warns AI infrastructure spending could be a bubble that pops in 2027",
-          "link": "https://finance.yahoo.com/markets/article/rbc-warns-ai-infrastructure-spending-could-be-a-bubble-that-pops-in-2027-125523250.html?.tsrc=rss"
-        },
-        {
-          "title": "Great Businesses Don’t “Stop at a Trillion,” per Todd Combs. At a $2 Trillion Market Cap, Anthropic Has to Prove It",
-          "link": "https://www.tikr.com/blog/great-businesses-dont-stop-at-a-trillion-per-todd-combs-at-a-2-trillion-market-cap-anthropic-has-to-prove-it?ref=yahoofinance&tlnk=yf-261221-p2m438v8&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten beziehen sich nicht direkt auf Microsoft (MSFT) und das Lagebild bleibt neutral. Die erwähnten Entwicklungstrends sind gemischt und es gibt keines der Kriterien, die eine aktive Strategie rechtfertigen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon’s Retail Business Could Be Hiding a Much More Valuable Stock Story",
-          "link": "https://247wallst.com/investing/2026/12/21/amazons-retail-business-could-be-hiding-a-much-more-valuable-stock-story/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "Die Schlagzeilen deuten auf potenzielle neue Wachstumsmöglichkeiten hin, insbesondere durch neue Partnereinrichtungen und Expansionen. Allerdings besteht das Risiko durch fallende Erdgaspreise und zukünftige Wachstumseinschränkungen. Die gemischten Makroindikatoren und die aktuelle neutral-positive ",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon’s Retail Business Could Be Hiding a Much More Valuable Stock Story",
-          "link": "https://247wallst.com/investing/2026/12/21/amazons-retail-business-could-be-hiding-a-much-more-valuable-stock-story/?.tsrc=rss"
-        },
-        {
-          "title": "FCL-X Fire & Safety Now Selling Its Proprietary Lithium-ion Battery Fire Extinguisher Line on Walmart Marketplace",
-          "link": "https://finance.yahoo.com/small-business/articles/fcl-x-fire-safety-now-130000567.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Amazon und deutet nur auf einen möglichen Unternehmenswert zu. Für Google hat dies kein direktes Kursrelevanz. Gegeben die aktuelle neutral-beklemmte Makroökonomie und die fehlende aktive Strategie, wird die laufende Position unverändert gehalten.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon’s Retail Business Could Be Hiding a Much More Valuable Stock Story",
-          "link": "https://247wallst.com/investing/2026/12/21/amazons-retail-business-could-be-hiding-a-much-more-valuable-stock-story/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Dividendenpolitik von Unternehmen und nicht direkt auf die Aktie KO. Der Fokus liegt auf langfristigen Trends und ist nicht aktuell kursrelevant.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "2 Dividend Stocks to Buy That Kept Paying Through Every Bear Market Since 2004",
-          "link": "https://www.fool.com/investing/2026/12/21/2-dividend-stocks-to-buy-that-kept-paying-through-every-bear-market-since-2004/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "SPY",
@@ -4602,6 +4540,79 @@
           "link": "https://www.tikr.com/blog/musk-would-be-surprised-if-it-is-not-frontier-competitive-grok-3-6t-starts-training-christmas-eve-anthropic-should-pay-attention?ref=yahoofinance&tlnk=yf-261221-gmqvv3rw&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T17:59:22+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile bezieht sich auf einen privaten Kommentar eines Millionärs bezüglich einer AI-Bemerkung von Timothée Chalamet und scheint keine direkten Kurswirkungen für NVDA zu haben.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Billionaire has blunt response to Timothée Chalamet’s AI warning",
+          "link": "https://www.thestreet.com/crypto/markets/billionaire-has-blunt-response-to-timothee-chalamets-ai-warning?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:59:25+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "Die Nachricht über die Zusammenarbeit mit Zipline für drehsame Lieferungen zeigt eine strukturelle Änderung in den Geschäftsmodellen von Amazon. Dies könnte langfristig positive Auswirkungen haben, erfordert aber eine Neuprüfung der Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon enlists Zipline for drone delivery amid slow Prime Air rollout",
+          "link": "https://finance.yahoo.com/technology/articles/amazon-enlists-zipline-drone-delivery-171832003.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:59:27+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf ein internes Ereignis bei Google und deutet auf einen positiven Entwicklungshorizont hin, was aber im Allgemeinen neutral im Lagebild steht und keine klaren Kursanweisungen bietet.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Stock Market Midday, Dec. 21: Markets Edge Higher, Google's Gemini Helium Lifts Alphabet",
+          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:59:31+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten darauf hin, dass die Inflation möglicherweise stabilisiert hat, was den Zinssatzkurs potenziell beeinflusst. Allerdings ist die Marktpreisreaktion bisher mild, und da keine aktive Strategie laufft, erscheint es sinnvoll, die Lage weiter zu beobachten, ohne Handlungen vorzuneh",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "PCE Inflation Report: Prices May Have Stopped Rising in November. The Fed Might Hike Anyway",
+          "link": "https://247wallst.com/investing/2026/12/21/pce-inflation-report-prices-may-have-stopped-rising-in-november-the-fed-might-hike-anyway/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:59:39+00:00",
+      "symbol": "ANT",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Billionaire has blunt response to Timothée Chalamet’s AI warning",
+          "link": "https://www.thestreet.com/crypto/markets/billionaire-has-blunt-response-to-timothee-chalamets-ai-warning?.tsrc=rss"
+        },
+        {
+          "title": "Why Anthropic Stock Is Down Today",
+          "link": "https://www.fool.com/investing/2026/12/21/why-anthropic-stock-is-down-today/?.tsrc=rss"
+        },
+        {
+          "title": "Stock Market Midday, Dec. 21: Markets Edge Higher, Google's Gemini Helium Lifts Alphabet",
+          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4609,15 +4620,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.01,
+      "last": 144.05,
       "anchor": 109.45,
       "zone": [
-        129.35,
-        139.44
+        129.36,
+        139.45
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T17:54:39+00:00"
+      "time": "2026-12-21T17:59:39+00:00"
     }
   },
   "news_block": {

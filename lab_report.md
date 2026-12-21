@@ -1,45 +1,51 @@
-# Laborbericht 2026-12-21 17:55 UTC
+# Laborbericht 2026-12-21 18:00 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| GOOGL | aufwaerts | behalten | rsi_reversion(14, 30, 65) | 22.4 | 29.4 | 2.17 / 0.89 | 2/2 im Plus (–, –, +5.2, +0.5) | Kein besserer Kandidat gefunden |
-| GOOGL | abwaerts | behalten | rsi_reversion(2, 10, 88) | 6.2 | -1.6 | 0.96 / -0.13 | 2/2 im Plus (+17.3, –, –, +14.5) | Bestehende Strategie bleibt besser |
-| GOOGL | seitwaerts | behalten | sma_cross(12, 200) | 5.3 | -7.8 | 0.77 / -0.45 | 4/4 im Plus (+21.1, +2.8, +1.2, +8.2) | Kein besserer Kandidat gefunden |
-| GOOGL | volatil | behalten | rsi_reversion(3, 20, 65) | 18.1 | -2.9 | 1.41 / -0.13 | 1/1 im Plus (–, –, –, +3.6) | Bestehende Strategie bleibt besser |
+| AMZN | aufwaerts | behalten | rsi_reversion(4, 25, 70) | 22.0 | -18.9 | 1.16 / -0.54 | 2/3 im Plus (–, +11.7, +1.1, -4.8) | Bestehende Strategie bleibt besser |
+| AMZN | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| AMZN | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| AMZN | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Die Nachrichtenanalyse muss feingestrickter sein, um relevante Informationen für die Aktienstrategie zu identifizieren.
-- Fehlende Kursbewegungen deuten darauf hin, dass die Analyse der Nachrichten fehlinterpretiert wurde oder nicht genügend Kursrelevanz erkannt wurde.
+- Informationen aus Nachrichten sind irrelevant, wenn sie nicht direkt auf die betrachteten Aktien einwirken.
+- Geopolitische Risiken und Wettbewerbsbedingungen sollten regulär überwacht werden, um gezielte Handlungen zu ergreifen.
+- Eine pausierende oder prüfende Handlung bei NVDA und AMZN sollte eine spezifische Begründung enthalten, um die Strategie klar zu gestalten.
+- Kurzfristige Kursbewegungen, die auf Panik oder Marktstimmung basieren, sollten nicht als Indikatoren für langfristige Trends wahrgenommen werden.
 
 **Fehlende Informationen:**
-- Termine wie Quartalszahlen oder Makrodaten, die die Kursbewegungen beeinflussen könnten.
+- Quartalszahlen für Unternehmen wie NVDA und AMZN
+- Makrodaten, insbesondere in Bezug auf Inflation und Zinssatzentwicklung
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- NVDA: Die Nachrichten beziehen sich nicht direkt auf Nvidia. Es könnte Vorteile für den Markt oder spezifische Trends geben, die nicht erfasst wurden.
-- AMZN: Die Nachrichten beziehen sich auf andere Unternehmen und weisen keinen klaren Einfluss auf Amazon, obwohl das Unternehmen in den Nachrichten erwähnt wird.
-- GOOGL: Strategische Entwicklungen und Marktreaktionen könnten Kursbewegungen verursachen, die nicht erkannt wurden.
+- AAPL: Keine direkten Nachrichten, obwohl AI-Technologien im Markt eine wichtige Rolle spielen.
+- NVDA: Schlagzeilen über privaten Kommentare haben keinen direkten Einfluss.
+- AMZN: Neues Geschäftsmodell mit Zipline sollte geprüft werden.
+- GOOGL: Strategische Entwicklungen durch Musk und Zipline könnten relevante Marktreaktionen auslösen.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.9 %, Rohöl Brent (BZ=F) +3.9 %, Weizen (ZW=F) +5.8 %, Gold (GC=F) -1.3 %, Erdgas (NG=F) -11.1 %, Volatilitätsindex VIX (^VIX) -28.9 %, US-Zinsen 10 Jahre (^TNX) +3.1 %, Euro in Dollar (EURUSD=X) -0.8 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.8 %, Rohöl Brent (BZ=F) +3.9 %, Weizen (ZW=F) +5.9 %, Gold (GC=F) -1.3 %, Erdgas (NG=F) -11.0 %, Volatilitätsindex VIX (^VIX) -29.1 %, US-Zinsen 10 Jahre (^TNX) +3.2 %, Euro in Dollar (EURUSD=X) -0.8 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| GOOGL | neutral | Derzeit gibt es weder stark positive noch negative Indikatoren, die die Aktie klar in eine bestimmte Richtung drücken. Die makroökonomischen Faktoren weisen auf ein gemischtes Bild hin, mit wachsenden Energiekosten, aber einer allgemeinen Rückreifes der Börsen. Die Themen wie Konzernkonkurrenz, Digitalisierung und Wirtschaftswachstum haben ein eher neutral bis positiv ausgesehen, obwohl sie sich über verschiedene Unternehmensgruppen verteilen. | GOOGL, AMZN, MSFT, FB, NFLX, AAPL, Konzernkonkurrenz, Digitalisierung, Wirtschaftswachstum, Energiepreise |
+| AMZN | neutral | Die Kursentwicklung ist stabil, aber es gibt weder positive noch negative Trends, die die Aktie deutlich beeinflussen. Makroökonomische Indikatoren wie die Kursentwicklung der Aktie selbst und die Schlagzeilen deuten auf Stabilität hin, während geopolitische und makroökonomische Faktoren variieren und kein klarer Trend aufweisen. | EBAY, GOOGL, CL=F, OIL, Chip-Mangel, Logistikprobleme, E-Commerce, Ölpreisfluktuationen |
 
 ## Ideen des Sprachmodells
 
-Basierend auf den bisherigen Ergebnissen und der Nachbetrachtung, sind die folgenden neuen Parametervarianten sinnvoll, um die Flexibilität der Strategie zu erhöhen und die Reaktion auf geänderte Marktbedingungen zu verbessern.
+Die strategischen Bausteine haben ihre Stärken und Schwächen. Schwache Punkte sind vor allem die Ignorierung von Markttrends und marktrelevanten Ereignissen, die nicht in den Bausteinen implizit berücksichtigt sind. Wir schlagen neue Parametervarianten vor, die diese Faktoren berücksichtigen und die Nullhypothese klar definieren.
 
-- rsi_reversion(2, 15, 60): Eine flexiblere Version von rsi_reversion, die schnellere Reaktionen auf Kursbewegungen ermöglicht.
-- trend_rsi(2, 10, 55, 80): Eine Kombination von rsi_reversion und trend_rsi, um eine bessere Reaktion auf geänderte Trends zu ermöglichen.
-- rsi_reversion(4, 30, 75): Eine längere RSI-Periode, um tiefsitzende Trends besser zu erkennen und zu handhaben.
-- trend_rsi(3, 15, 50, 100): Ein kürzerer RSI-Zeitraum, um schneller auf Trends zu reagieren, während die Verkaufsbedingungen geändert werden.
+- trend_rsi(2, 25, 65, 100): Kontrolle des Trends über einen längeren Zeitraum und eine höhere Belastungsfähigkeit
+- rsi_reversion(4, 15, 60): Kurze RSI-Periode, um schnelle Reaktionen auf kürzere Kursbewegungen zu erhaschen
+- sma_cross(8, 150): Kurze Schnell-SMA, um schneller Trends zu identifizieren
+- trend_rsi(3, 20, 70, 100): Mittlere RSI-Periode, um ein ausgeglichenes Verhältnis zwischen kurz- und langfristigen Trends zu erzielen
+- rsi_reversion(3, 20, 65): Verwendung des RSI-Indikators, um schnell auf Kursbewegungen zu reagieren
+- sma_cross(5, 200): Lange Langsame-SMA, um langfristige Trends zu berücksichtigen
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

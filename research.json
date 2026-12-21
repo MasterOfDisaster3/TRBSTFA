@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T17:54:50+00:00",
+    "time": "2026-12-21T17:59:52+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.86,
-      "Rohöl Brent (BZ=F)": 3.93,
-      "Weizen (ZW=F)": 5.82,
-      "Gold (GC=F)": -1.31,
-      "Erdgas (NG=F)": -11.14,
-      "Volatilitätsindex VIX (^VIX)": -28.93,
-      "US-Zinsen 10 Jahre (^TNX)": 3.13,
-      "Euro in Dollar (EURUSD=X)": -0.78
+      "Rohöl WTI (CL=F)": 4.82,
+      "Rohöl Brent (BZ=F)": 3.92,
+      "Weizen (ZW=F)": 5.86,
+      "Gold (GC=F)": -1.34,
+      "Erdgas (NG=F)": -11.02,
+      "Volatilitätsindex VIX (^VIX)": -29.13,
+      "US-Zinsen 10 Jahre (^TNX)": 3.23,
+      "Euro in Dollar (EURUSD=X)": -0.76
     }
   },
   "NVDA": {
@@ -81,26 +81,25 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T16:39:56+00:00",
+    "time": "2026-12-21T18:00:05+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen makroökonomischen Indikatoren sind gemischt, mit einigen Anzeichen von Stabilität und einigen, die das Wachstum beeinträchtigen könnten. Die Schlagzeilen zeigen eine Mischung von positiven und negativen Aspekten, was die Aktie AMZN in den kommenden Wochen nicht eindeutig positiv oder negativ beeinflusst.",
+    "reason": "Die Kursentwicklung ist stabil, aber es gibt weder positive noch negative Trends, die die Aktie deutlich beeinflussen. Makroökonomische Indikatoren wie die Kursentwicklung der Aktie selbst und die Schlagzeilen deuten auf Stabilität hin, während geopolitische und makroökonomische Faktoren variieren und kein klarer Trend aufweisen.",
     "risks": [
-      "Mikroökonomische Veränderungen in den Streamingservices-Sektoren könnten negativ beeinflussen.",
-      "Wirtschaftswachstum und Inflationstrends könnten das Allgemeine Wirtschaftsklima beeinflussen.",
-      "Geopolitische Unsicherheiten könnten kurzfristig Rückschläge verursachen."
+      "Die Chipmangel, der sich auch auf den Automobilsektor auswirkt, könnte negative Folgen für die KI-Nachfrage haben.",
+      "Logistikprobleme könnten die Versandkapazitäten und -leistungen beeinträchtigen, was für Amazon potenziell negative Auswirkungen hat.",
+      "Die E-Commerce-Sektoren, in denen Amazon tätig ist, unterliegen wachsendem Wettbewerbsdruck und strategischen Veränderungen."
     ],
     "related": [
-      "AMZN.Z",
-      "NFLX",
+      "EBAY",
       "GOOGL",
       "CL=F",
       "OIL"
     ],
     "topics": [
-      "Konzensummarkt",
-      "Streaming-Dienste",
-      "Wolke",
-      "Energiepreise"
+      "Chip-Mangel",
+      "Logistikprobleme",
+      "E-Commerce",
+      "Ölpreisfluktuationen"
     ]
   },
   "GOOGL": {
