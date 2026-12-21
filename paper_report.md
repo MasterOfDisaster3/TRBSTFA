@@ -4,37 +4,37 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,345.00 |
-| Marktwert Portfolio | 4,502.14 | 4,207.25 |
-| Liquidität (Cash) | 5,496.47 | 5,136.45 |
-| **Depotwert gesamt** | **9,998.61** | **9,343.70** |
-| **Performance seit Start** | **-1.39 (-0.01 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.42 % | |
+| Startkapital | 10,000.00 | 9,344.00 |
+| Marktwert Portfolio | 4,503.82 | 4,208.37 |
+| Liquidität (Cash) | 5,496.47 | 5,135.90 |
+| **Depotwert gesamt** | **10,000.29** | **9,344.27** |
+| **Performance seit Start** | **+0.29 (+0.00 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.40 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.93
-- MSFT (aufwaerts): hold – Kurs 458.81; 1 neue Meldung(en), Sprachmodell: unveraendert (Citi Trims Its Microsoft Stock Target to $650 and Stays a Buyer: Obwohl Citi die Zieleinschätzung für MSFT reduziert hat, bleibt es weiterhin ein Käufer. Dies weist auf eine positive Haltung hin und gibt keine klaren Anhaltspunkte für einen veränderten Handelskurs. Das makroökonomische Szenario blei)
-- NVDA (volatil): hold – Kurs 140.87; 4 neue Meldung(en), Sprachmodell: kauf_pausieren (Unsicherheit durch Geopolitik und mögliche Wettbewerbsbedingungen, Cathie Wood's Verkauf und House-Votung über China Chip Curbs.)
-- AMZN (aufwaerts): hold – Kurs 268.85; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Amazon tritt in eine 20-Jahrige Nuklearkraftvertragsvereinbarung mit einer Leistung von 1,872 MW ein. Dieser Schritt könnte langfristig positive Auswirkungen auf die Energieversorgung und -kosten haben und könnte als Innovationsbewusstsein gesehen werden, was die AI-Kritik ents)
-- GOOGL (abwaerts): hold – Kurs 288.95
-- META (seitwaerts): hold – Kurs 722.60; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich nicht direkt auf Meta und gibt es aktuell keine kursrelevanten Risiken oder Anpassungen im Markt. Die Strategie sollte beibehalten.)
-- JPM (seitwaerts): hold – Kurs 305.79
-- XOM (seitwaerts): hold – Kurs 156.03
-- KO (aufwaerts): hold – Kurs 92.89; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten sind nicht kursrelevant und die Makrolage zeigt keine klare Richtung.)
-- SPY (volatil): hold – Kurs 730.45
+- AAPL (aufwaerts): hold – Kurs 341.18
+- MSFT (aufwaerts): hold – Kurs 458.98
+- NVDA (volatil): hold – Kurs 140.40; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten deuten noch nicht auf direkte Kursbewegungen hin, sondern auf langfristige Trends. Derzeit gibt es keine klaren Indikatoren, dass die laufende Strategie beeinflusst werden müsste.)
+- AMZN (aufwaerts): hold – Kurs 268.80; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft einen Partnership-Announcement und hat keine klaren negativen oder positiven Auswirkungen auf den Kurs von Amazon.)
+- GOOGL (abwaerts): hold – Kurs 288.57
+- META (seitwaerts): hold – Kurs 721.69
+- JPM (seitwaerts): hold – Kurs 305.93
+- XOM (seitwaerts): hold – Kurs 156.13
+- KO (aufwaerts): hold – Kurs 92.91
+- SPY (volatil): hold – Kurs 730.33
 - SH (volatil): hold – Kurs 33.87
-- PSQ (volatil): hold – Kurs 26.81
+- PSQ (volatil): hold – Kurs 26.82
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.93 | 681.86 | +0.89 |
-| JPM | 3 | 304.38 | 305.79 | 917.37 | +0.46 |
-| KO | 10 | 93.43 | 92.89 | 928.90 | -0.57 |
-| PSQ | 37 | 26.80 | 26.81 | 991.79 | +0.01 |
+| AAPL | 2 | 337.93 | 341.18 | 682.36 | +0.96 |
+| JPM | 3 | 304.38 | 305.93 | 917.79 | +0.51 |
+| KO | 10 | 93.43 | 92.91 | 929.10 | -0.55 |
+| PSQ | 37 | 26.80 | 26.82 | 992.34 | +0.06 |
 | SH | 29 | 34.03 | 33.87 | 982.23 | -0.46 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)

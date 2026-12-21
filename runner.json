@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 9998.612333688736,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 10000.293417367935,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -763,6 +763,10 @@
     {
       "time": "2026-12-21T19:34:46+00:00",
       "equity": 9998.61
+    },
+    {
+      "time": "2026-12-21T19:39:39+00:00",
+      "equity": 10000.29
     }
   ],
   "start_capital": 10000.0,
@@ -916,6 +920,7 @@
       "b78cf33a-edd1-3b32-8529-60bb28dded0e",
       "2aeddc9b-12d7-349e-a6cb-424d86110a45",
       "3326476d-2ab5-33ed-9961-6dd244b8f7ab",
+      "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
       "5444c30d-8e87-3f2f-b75a-d0ef787a2c2f",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "8baa32df-7c64-3a0e-98fd-42f94c7fa355",
@@ -926,11 +931,11 @@
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "a0306553-0cff-3574-afe0-62f13250c01f",
       "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
-      "059eed2b-c67b-35f5-be55-7ba6ad16fb35",
       "55299968-4f54-393c-a600-37c722182f47",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "22e96c00-1d7a-3a10-9cfe-f65f56d3c17a",
       "32c12e33-b07e-39fb-8d11-b1185d481b8a",
+      "059eed2b-c67b-35f5-be55-7ba6ad16fb35",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "13b01166-e6ff-39ec-9cdf-83f4f91e9ee0",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
@@ -1132,6 +1137,7 @@
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a2e99f29-9ff8-3ea6-bdb7-01067f3de9c2",
+      "9f64b46b-677d-3191-accb-0d1728a0d13e",
       "232f0ae4-6635-336b-b9f2-d8686368cfcd",
       "a0306553-0cff-3574-afe0-62f13250c01f",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
@@ -1139,7 +1145,6 @@
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
-      "9c749674-c704-3544-a320-ac266a61ab43",
       "844e8c28-bb89-3728-a24e-f626250f13aa",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
@@ -1149,6 +1154,7 @@
       "e29734db-0e53-3272-988b-b372a8bb9df6",
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "9c749674-c704-3544-a320-ac266a61ab43",
       "e12a871f-a0e7-39cd-ac24-311d0bf71589",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
@@ -1532,8 +1538,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1549,13 +1555,14 @@
       "392c5b80-30cb-3b75-b636-f1a90bf95f8a",
       "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
       "e8ebe05a-e518-3889-8408-519f5e32aed2",
-      "f78da209-7103-3e9b-9b11-9c1bf99809a7",
-      "df233b79-e883-3f7b-847b-2f78f9752713",
       "2ef1a97d-95a4-3dd3-acab-112d86508328",
+      "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
       "6cb88cc4-f565-4854-9ffc-e0b965cb2e07",
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "ee1064ac-fc6c-3988-b750-542cc565eb1f",
+      "f78da209-7103-3e9b-9b11-9c1bf99809a7",
+      "df233b79-e883-3f7b-847b-2f78f9752713",
       "95cbe335-6295-3e33-ae44-0b27d7bb75b1",
       "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
@@ -1664,65 +1671,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T19:34:21+00:00",
-    "MSFT": "2026-12-21T19:34:22+00:00",
-    "NVDA": "2026-12-21T19:34:20+00:00",
-    "AMZN": "2026-12-21T19:34:29+00:00",
-    "GOOGL": "2026-12-21T19:34:33+00:00",
-    "META": "2026-12-21T19:34:32+00:00",
-    "JPM": "2026-12-21T19:34:35+00:00",
-    "XOM": "2026-12-21T19:34:36+00:00",
-    "KO": "2026-12-21T19:34:38+00:00",
-    "SPY": "2026-12-21T19:34:40+00:00",
-    "SH": "2026-12-21T19:34:21+00:00",
-    "PSQ": "2026-12-21T19:33:47+00:00",
-    "ANT": "2026-12-21T19:34:42+00:00"
+    "AAPL": "2026-12-21T19:39:21+00:00",
+    "MSFT": "2026-12-21T19:39:24+00:00",
+    "NVDA": "2026-12-21T19:39:24+00:00",
+    "AMZN": "2026-12-21T19:39:25+00:00",
+    "GOOGL": "2026-12-21T19:39:29+00:00",
+    "META": "2026-12-21T19:39:30+00:00",
+    "JPM": "2026-12-21T19:39:24+00:00",
+    "XOM": "2026-12-21T19:39:31+00:00",
+    "KO": "2026-12-21T19:39:30+00:00",
+    "SPY": "2026-12-21T19:39:33+00:00",
+    "SH": "2026-12-21T19:39:16+00:00",
+    "PSQ": "2026-12-21T19:38:00+00:00",
+    "ANT": "2026-12-21T19:39:37+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf ein anderes Unternehmen (Micron) und haben keinen direkten Einfluss auf Google.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Micron Made More Than Apple and Google Last Quarter, and It Wasn’t Even Close",
-          "link": "https://247wallst.com/investing/2026/12/21/micron-made-more-than-apple-and-google-last-quarter-and-it-wasnt-even-close/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen betreffen andere Aktien und spekulativen Anlagenberaten und deuten keinen direkten Einfluss auf META an. Die Makroindikatoren weisen gemischtes Verhalten auf, was die aktuelle Strategie nicht beeinflusst. Das negative Lagebild von META bleibt bestehen, was keine handelbare Informati",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Cathie Wood Sells $48.9 Million in Nvidia Stock, Bets on Biotech",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-48-9-141627784.html?.tsrc=rss"
-        },
-        {
-          "title": "2 Signals That Will Determine Whether PFF’s Income Holds Up in 2027",
-          "link": "https://247wallst.com/investing/etf/2026/12/21/2-signals-that-will-determine-whether-pffs-income-holds-up-in-2027/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:32:40+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf SpaceX und haben keine direkte Auswirkung auf Google.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Here's the Price Where I'd Buy SpaceX Stock Now That Its $104 Billion Insider Unlock Is Behind It",
-          "link": "https://www.fool.com/investing/2026/12/21/here-s-the-price-where-i-d-buy-spacex-stock-now-that-its-usd104-billion-insider-unlock-is-behind-it/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T14:37:35+00:00",
       "symbol": "AAPL",
@@ -4739,6 +4703,45 @@
           "link": "https://www.benzinga.com/markets/prediction-markets/26/12/64356336/openai-gpt-ada-anthropic?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T19:39:24+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten deuten noch nicht auf direkte Kursbewegungen hin, sondern auf langfristige Trends. Derzeit gibt es keine klaren Indikatoren, dass die laufende Strategie beeinflusst werden müsste.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The Next Big AI Theme for 2027: Forget the Chipmakers, These Are My 3 Top AI Stocks for the New Year",
+          "link": "https://www.fool.com/investing/2026/12/21/next-big-ai-theme-2027-forget-chipmakers-3-top-ai-stocks-new-year/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:39:25+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht betrifft einen Partnership-Announcement und hat keine klaren negativen oder positiven Auswirkungen auf den Kurs von Amazon.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon Ends Ban On Outside AI Agents With Partnership With Startup Instinct",
+          "link": "https://stocktwits.com/news-articles/markets/equity/amazon-ends-ban-on-outside-ai-agents-with-partnership-with-startup-instinct/cNdQS2HRaE0?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:39:37+00:00",
+      "symbol": "ANT",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The Next Big AI Theme for 2027: Forget the Chipmakers, These Are My 3 Top AI Stocks for the New Year",
+          "link": "https://www.fool.com/investing/2026/12/21/next-big-ai-theme-2027-forget-chipmakers-3-top-ai-stocks-new-year/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4746,15 +4749,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 145.69,
+      "last": 145.51,
       "anchor": 109.45,
       "zone": [
-        129.52,
-        139.78
+        129.5,
+        139.74
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T19:34:42+00:00"
+      "time": "2026-12-21T19:39:37+00:00"
     }
   },
   "news_block": {
