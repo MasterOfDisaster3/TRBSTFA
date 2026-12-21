@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T17:59:52+00:00",
+    "time": "2026-12-21T18:04:52+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.82,
-      "Rohöl Brent (BZ=F)": 3.92,
-      "Weizen (ZW=F)": 5.86,
-      "Gold (GC=F)": -1.34,
-      "Erdgas (NG=F)": -11.02,
-      "Volatilitätsindex VIX (^VIX)": -29.13,
+      "Rohöl WTI (CL=F)": 4.76,
+      "Rohöl Brent (BZ=F)": 3.9,
+      "Weizen (ZW=F)": 5.72,
+      "Gold (GC=F)": -1.32,
+      "Erdgas (NG=F)": -10.97,
+      "Volatilitätsindex VIX (^VIX)": -29.54,
       "US-Zinsen 10 Jahre (^TNX)": 3.23,
-      "Euro in Dollar (EURUSD=X)": -0.76
+      "Euro in Dollar (EURUSD=X)": -0.77
     }
   },
   "NVDA": {
@@ -103,27 +103,26 @@
     ]
   },
   "GOOGL": {
-    "time": "2026-12-21T17:55:05+00:00",
-    "bias": "neutral",
-    "reason": "Derzeit gibt es weder stark positive noch negative Indikatoren, die die Aktie klar in eine bestimmte Richtung drücken. Die makroökonomischen Faktoren weisen auf ein gemischtes Bild hin, mit wachsenden Energiekosten, aber einer allgemeinen Rückreifes der Börsen. Die Themen wie Konzernkonkurrenz, Digitalisierung und Wirtschaftswachstum haben ein eher neutral bis positiv ausgesehen, obwohl sie sich über verschiedene Unternehmensgruppen verteilen.",
+    "time": "2026-12-21T18:05:07+00:00",
+    "bias": "positiv",
+    "reason": "Die Aktie GOOGL profitiert von positiven Schlagzeilen und der steigenden Aktienkursentwicklung. Im Makro-Markt zeichnen sich Werte für Gold und Erdgas vor, was potenzielle negative Auswirkungen haben könnte, aber die verringerte Volatilität und die Stärkung des Euro in Bezug auf den Dollar sind positiv. Das Semikondensator-Sektor-Sentiment ist ebenfalls positiv.",
     "risks": [
-      "Höhere Energiekosten könnten die Gewinnm Margen des Unternehmens belasten",
-      "Die Konkurrenz in der IT-Branche kann zu steigenden Kosten und Verlusten führen",
-      "Die Unsicherheiten in der geopolitischen Situation könnten negative Wirkungen auf die Aktie haben"
+      "Falls Gold weiter zu steigen beginnt, könnte dies eine negative Auswirkung auf den Aktienmarkt haben.",
+      "Die Verringnung der Erdgaspreise könnte den Gewinnsszenarien des Semikondensator-Sektors negativ beeinflussen.",
+      "Geopolitische Unstabilität und Handelskonflikte könnten die globalen Marktfähigkeiten beeinträchtigen."
     ],
     "related": [
-      "GOOGL",
+      "GOOG",
       "AMZN",
-      "MSFT",
       "FB",
       "NFLX",
-      "AAPL"
+      "INTC"
     ],
     "topics": [
-      "Konzernkonkurrenz",
-      "Digitalisierung",
-      "Wirtschaftswachstum",
-      "Energiepreise"
+      "Semiconductor Sector",
+      "Tech Market Trends",
+      "Monetary Policy",
+      "Trade Policies"
     ]
   },
   "XOM": {

@@ -2278,5 +2278,43 @@
         "widerlegt_wenn": null
       }
     ]
+  },
+  {
+    "time": "2026-12-21T18:05:28+00:00",
+    "comment": "Basiert auf den Ergebnissen, ist es wichtig, dass die Strategien flexibel angepasst werden, um Marktveränderungen und spezifische Aktienbewegungen besser zu verfolgen. Hier sind einige neue Parametervarianten, die diese Forderungen erfüllen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(3, 15, 65)",
+        "why": "Mittlere RSI-Periode und -Wert, um Balance zwischen Überkauft und Umschwung zu finden.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 5, 80, 150)",
+        "why": "Kurze RSI-Periode und lange Trends, um schnelle Reaktionen auf kurzfristige Trends zu ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 30, 75)",
+        "why": "Langfristige RSI-Periode, um langfristige Trends besser zu erkennen und zu handeln.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -7.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 80, 100)",
+        "why": "Kurze RSI-Periode und kurze Trends, um schnelle Reaktionen auf kurze Trends zu ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -9.0
+        }
+      }
+    ]
   }
 ]

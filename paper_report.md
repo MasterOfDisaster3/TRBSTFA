@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,343.00 |
-| Marktwert Portfolio | 4,499.41 | 4,203.80 |
-| Liquidität (Cash) | 5,496.47 | 5,135.35 |
-| **Depotwert gesamt** | **9,995.88** | **9,339.15** |
-| **Performance seit Start** | **-4.12 (-0.04 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.49 % | |
+| Startkapital | 10,000.00 | 9,344.00 |
+| Marktwert Portfolio | 4,500.95 | 4,205.69 |
+| Liquidität (Cash) | 5,496.47 | 5,135.90 |
+| **Depotwert gesamt** | **9,997.42** | **9,341.59** |
+| **Performance seit Start** | **-2.58 (-0.03 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.43 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.90
-- MSFT (aufwaerts): hold – Kurs 462.04
-- NVDA (volatil): hold – Kurs 142.10; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile bezieht sich auf einen privaten Kommentar eines Millionärs bezüglich einer AI-Bemerkung von Timothée Chalamet und scheint keine direkten Kurswirkungen für NVDA zu haben.)
-- AMZN (aufwaerts): hold – Kurs 268.51; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Nachricht über die Zusammenarbeit mit Zipline für drehsame Lieferungen zeigt eine strukturelle Änderung in den Geschäftsmodellen von Amazon. Dies könnte langfristig positive Auswirkungen haben, erfordert aber eine Neuprüfung der Strategie.)
-- GOOGL (abwaerts): hold – Kurs 290.61; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf ein internes Ereignis bei Google und deutet auf einen positiven Entwicklungshorizont hin, was aber im Allgemeinen neutral im Lagebild steht und keine klaren Kursanweisungen bietet.)
-- META (seitwaerts): hold – Kurs 725.11
-- JPM (seitwaerts): hold – Kurs 306.02
-- XOM (seitwaerts): hold – Kurs 155.60
-- KO (aufwaerts): hold – Kurs 92.62
-- SPY (volatil): hold – Kurs 730.96; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten darauf hin, dass die Inflation möglicherweise stabilisiert hat, was den Zinssatzkurs potenziell beeinflusst. Allerdings ist die Marktpreisreaktion bisher mild, und da keine aktive Strategie laufft, erscheint es sinnvoll, die Lage weiter zu beobachten, ohne Handlungen vorzuneh)
-- SH (volatil): hold – Kurs 33.85
-- PSQ (volatil): hold – Kurs 26.81
+- AAPL (aufwaerts): hold – Kurs 340.80; 1 neue Meldung(en), Sprachmodell: unveraendert (Aktuelle Schlagzeilen deuten auf positive Trends für AI-Technologien hin, aber da die laufende Strategie keine aktive Strategie ist, werden die neuen Nachrichten noch nicht berücksichtigt. Die Makroindikatoren sind im positiven Bereich, was auch für Apple vorteilhaft sein könnte, aber insgesamt best)
+- MSFT (aufwaerts): hold – Kurs 461.48; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf langfristige Prognosen und Warnungen, die die laufende Strategie noch nicht beeinflusst haben. Der momentan neutrale Lagebildstatus und die volatilen Rohstoffpreise sind derzeit die dominanten Faktoren.)
+- NVDA (volatil): hold – Kurs 142.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Anthropic, ein unabhängiges Unternehmen, und gibt keinen direkten Einfluss auf Nvidia. Das Lagebild deutet zwar auf verschiedene Risiken hin, aber es gibt aktuell keine Kursrelevanten Anhaltspunkte.)
+- AMZN (aufwaerts): hold – Kurs 268.41; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf AI-Gewinner und haben keinen direkten Einfluss auf Amazon. Der aktuelle Makroökonomiestatus weist keine deutlichen Trends auf, die die Aktie beeinflussen.)
+- GOOGL (abwaerts): hold – Kurs 290.48; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- META (seitwaerts): hold – Kurs 724.73
+- JPM (seitwaerts): hold – Kurs 306.26
+- XOM (seitwaerts): hold – Kurs 155.49
+- KO (aufwaerts): hold – Kurs 92.63
+- SPY (volatil): hold – Kurs 730.55
+- SH (volatil): hold – Kurs 33.86
+- PSQ (volatil): hold – Kurs 26.82
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.90 | 681.80 | +0.88 |
-| JPM | 3 | 304.38 | 306.02 | 918.07 | +0.54 |
-| KO | 10 | 93.43 | 92.62 | 926.25 | -0.86 |
-| PSQ | 37 | 26.80 | 26.81 | 991.79 | +0.01 |
-| SH | 29 | 34.03 | 33.85 | 981.51 | -0.53 |
+| AAPL | 2 | 337.93 | 340.80 | 681.61 | +0.85 |
+| JPM | 3 | 304.38 | 306.26 | 918.77 | +0.62 |
+| KO | 10 | 93.43 | 92.63 | 926.30 | -0.85 |
+| PSQ | 37 | 26.80 | 26.82 | 992.34 | +0.06 |
+| SH | 29 | 34.03 | 33.86 | 981.94 | -0.49 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
