@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,347.00 |
-| Marktwert Portfolio | 4,496.70 | 4,203.06 |
-| Liquidität (Cash) | 5,496.47 | 5,137.55 |
-| **Depotwert gesamt** | **9,993.17** | **9,340.61** |
-| **Performance seit Start** | **-6.83 (-0.07 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
+| Startkapital | 10,000.00 | 9,348.00 |
+| Marktwert Portfolio | 4,497.36 | 4,204.14 |
+| Liquidität (Cash) | 5,496.47 | 5,138.10 |
+| **Depotwert gesamt** | **9,993.83** | **9,342.24** |
+| **Performance seit Start** | **-6.17 (-0.06 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.25 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9348 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 339.28; 1 neue Meldung(en), Sprachmodell: unveraendert (Die hinzugefügten Aktien des QQQ-Fonds weisen keine direkte Beziehung zu Apple auf. Der positive Marktunterschied für AI-Technologien, die stabilen Rohstoffpreise außer Erdgas und die aktuell positiven Makroökonomie-Indikatoren bleiben unverändert. Die geopolitischen Risiken sind im Lagebild bereits)
-- MSFT (aufwaerts): hold – Kurs 461.50
-- NVDA (volatil): hold – Kurs 141.87; 3 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Situation positiv, keine neuen kursrelevanten Ereignisse)
-- AMZN (aufwaerts): hold – Kurs 268.36
-- GOOGL (abwaerts): hold – Kurs 290.81
-- META (seitwaerts): hold – Kurs 729.28; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen, da Meta durch eine neue Partnerschaft mit Amazon in der AI-Sektorsphäre beeinflusst werden könnte, was mögliche Veränderungen im Geschäftsmodell und dem Marktanteil bedeuten könnte.)
-- JPM (seitwaerts): hold – Kurs 305.20
-- XOM (seitwaerts): hold – Kurs 155.59
+- AAPL (aufwaerts): hold – Kurs 339.17
+- MSFT (aufwaerts): hold – Kurs 461.14
+- NVDA (volatil): hold – Kurs 141.66; 1 neue Meldung(en), Sprachmodell: nachkaufen (Die Schlagzeile deutet auf mögliche Auswirkungen von AI-Entwicklungen auf NVDA hin, was zu Panikverkaufsgerüchten führen könnte, obwohl das Unternehmen selbst nicht unmittelbar getroffen ist. Der positive Makrolage und die aktuelle Stärke des Kurses deuten auf eine kurzfristige Reaktion hin, die sic)
+- AMZN (aufwaerts): hold – Kurs 268.24
+- GOOGL (abwaerts): hold – Kurs 290.27
+- META (seitwaerts): hold – Kurs 729.42
+- JPM (seitwaerts): hold – Kurs 305.23
+- XOM (seitwaerts): hold – Kurs 155.53
 - KO (aufwaerts): hold – Kurs 92.51
-- SPY (volatil): hold – Kurs 729.61
-- SH (volatil): hold – Kurs 33.90
-- PSQ (volatil): hold – Kurs 26.87
+- SPY (volatil): hold – Kurs 729.18
+- SH (volatil): hold – Kurs 33.92
+- PSQ (volatil): hold – Kurs 26.88
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 339.28 | 678.56 | +0.40 |
-| JPM | 3 | 304.38 | 305.20 | 915.60 | +0.27 |
+| AAPL | 2 | 337.93 | 339.17 | 678.33 | +0.37 |
+| JPM | 3 | 304.38 | 305.23 | 915.69 | +0.28 |
 | KO | 10 | 93.43 | 92.51 | 925.10 | -0.98 |
-| PSQ | 37 | 26.80 | 26.87 | 994.19 | +0.25 |
-| SH | 29 | 34.03 | 33.90 | 983.24 | -0.36 |
+| PSQ | 37 | 26.80 | 26.88 | 994.56 | +0.29 |
+| SH | 29 | 34.03 | 33.92 | 983.68 | -0.31 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
