@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,334.00 |
-| Marktwert Portfolio | 4,499.53 | 4,199.86 |
-| Liquidität (Cash) | 5,496.47 | 5,130.40 |
-| **Depotwert gesamt** | **9,996.00** | **9,330.27** |
+| Startkapital | 10,000.00 | 9,335.00 |
+| Marktwert Portfolio | 4,499.53 | 4,200.31 |
+| Liquidität (Cash) | 5,496.47 | 5,130.95 |
+| **Depotwert gesamt** | **9,996.00** | **9,331.27** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9334 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
+- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Vision Pro's Entwicklung befindet sich offensichtlich im Rückgang, was jedoch ohne weiteres negativer Auswirkungen auf die Gesamtleistung von Apple zu veranschlagen ist. Die laufende strategische Position bleibt für den Moment unverändert.)
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22
+- NVDA (volatil): hold – Kurs 141.22; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf zukünftige Entwicklungen und Marktentwicklungen und haben keinen direkten Einfluss auf die laufende Strategie von NVIDIA. Die aktuelle positive Entwicklung und die Verbindung zu anderen technologischen Aktien sowie das stabile Philadelphia Semiconductor Index under)
 - AMZN (aufwaerts): hold – Kurs 264.38
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23
+- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38
 - SPY (volatil): hold – Kurs 727.39

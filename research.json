@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T14:13:12+00:00",
+    "time": "2026-12-21T14:23:08+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.46,
-      "Rohöl Brent (BZ=F)": 4.55,
+      "Rohöl WTI (CL=F)": 5.5,
+      "Rohöl Brent (BZ=F)": 4.6,
       "Weizen (ZW=F)": 5.44,
-      "Gold (GC=F)": -1.28,
-      "Erdgas (NG=F)": -10.13,
-      "Volatilitätsindex VIX (^VIX)": -29.18,
-      "US-Zinsen 10 Jahre (^TNX)": 3.05,
-      "Euro in Dollar (EURUSD=X)": -0.65
+      "Gold (GC=F)": -1.32,
+      "Erdgas (NG=F)": -10.92,
+      "Volatilitätsindex VIX (^VIX)": -29.46,
+      "US-Zinsen 10 Jahre (^TNX)": 3.13,
+      "Euro in Dollar (EURUSD=X)": -0.67
     }
   },
   "NVDA": {
@@ -148,26 +148,26 @@
     ]
   },
   "ANT": {
-    "time": "2026-12-21T13:18:32+00:00",
+    "time": "2026-12-21T14:23:22+00:00",
     "bias": "negativ",
-    "reason": "Die Aktie ANT zeigt einen starken Anstieg in den letzten Tagen, aber Schlagzeilen weisen auf mögliche Risiken hin. Darüber hinaus ist die Rohölpreisgesteigerung negativ für Antigenproduzenten wie ANT, insbesondere wenn dies zu Kostendruck führt.",
+    "reason": "Die Schlagzeilen weisen auf mögliche Risiken hin, insbesondere die Warnung von RBC über einen Kondensationsballon an AI-Infrastruktur-Verbrauch. Gleichzeitig zeigten die Aktien von Verbündeten wie TSM und QCOM aufsteigende Trends, was eine positive Dynamik für den Markt allgemein andeutet, aber für ANT eine herausfordernde Situation bedeutet.",
     "risks": [
-      "Steigende Rohölpreise können zu Kostendruck führen, was die Gewinnspanne der Firma einschränken kann.",
-      "Warnungen von Analysten wie RBC, dass die AI-Infrastruktur in der Cloud ein potenzielles Blasephänomen ist, könnte zu einer Rückgangswelle in diesem Sektor führen.",
-      "Schlagzeilen weisen auf mögliche zukünftige Schwierigkeiten hin, insbesondere wenn der FDA-Bescheid, der erwähnt wird, kritisch ausfällt."
+      "Wachsender Fokus auf potenzielle Air-Pockets in AI-Infrastruktur-Verbrauch",
+      "Geringerer Marktinteresse an ANT auf Nasdaq-100-Debüt",
+      "Niedrigere Zinsrenditen könnten den Börsen allgemein negative Auswirkungen haben"
     ],
     "related": [
-      "VRTX",
-      "AMGN",
-      "GILD",
+      "ANTG",
+      "TSM",
+      "QCOM",
       "CL=F",
-      "OIH"
+      "OIL"
     ],
     "topics": [
-      "Pharmazeutische Marktpenken",
-      "Vaccinproduktion",
-      "Globaler Epidemien-Status",
-      "Crude Oil Preise"
+      "5G-Technologie",
+      "Semikonduktoren",
+      "Ölpreise",
+      "Technologie-Markt"
     ]
   },
   "META": {

@@ -1545,5 +1545,43 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T14:23:47+00:00",
+    "comment": "Basiert auf den Ergebnissen und den Nachbetrachtungen, werden neue Strategie-Ideen vorgeschlagen, die spezifischere Marktbedingungen berücksichtigen, Stop-Loss- und Gewinn-Aufnahmemechanismen einbinden sowie die Einführung von Positionen für Gewinnabzüge in Betracht ziehen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 15, 65)",
+        "why": "Mittlere RSI-Werte mit einem hohen Verkaufs-Trigger, um scharfe RSI-Hochpunkte zu identifizieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 20, 60, 150)",
+        "why": "Long-term-tendenz basierend auf RSI mit einem hohen Verkaufs-Trigger.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(5, 30, 70, 200)",
+        "why": "Long-term-tendenz basierend auf RSI mit einem niedrigen Verkaufs-Trigger.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 8,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 20, 60)",
+        "why": "Mittlere RSI-Werte mit einem niedrigen Verkaufs-Trigger, um RSI-Niedrigpunkte zu identifizieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

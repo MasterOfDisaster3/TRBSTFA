@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9333999321030809,
+  "fx_rate_to_eur": 0.9334999593821186,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -539,6 +539,10 @@
     {
       "time": "2026-12-21T14:17:49+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T14:23:01+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -553,6 +557,7 @@
       "7a73256f-e539-3344-a5ac-33ee2c386cea",
       "7cf8d1e7-358b-3ee1-8a54-369222d78e8e",
       "e25a8021-7321-3cc7-8789-fa9089689d0c",
+      "49c41a70-bce4-3941-abbc-efdcbb3e742f",
       "996243a5-a6ba-3d7f-b5ac-08041db41ff9",
       "e024708a-caff-38c5-8496-0cd6b5220b80",
       "38a13159-d223-32c0-aae2-cc0af43d864d",
@@ -636,22 +641,25 @@
       "25039981-2442-4757-9b78-bd00b7403cf1",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
+      "60e9d04d-2e44-3dee-abbb-4bfdb17c457b",
       "537bcb6a-6007-31f6-a334-bbac17057540",
       "84b922ad-e1b1-3e51-910f-25a9a9ed6410",
       "95faf345-9ddb-3f92-9a67-2792a8852cb1",
       "3573807a-3893-3505-860d-4543a0154f72",
       "23e405f4-1edc-3608-9a14-72310352de1f",
       "c07c2688-8836-380e-8d5e-6cd57b80f22e",
-      "17661088-ceea-3f49-87fc-661a3159ffdd",
-      "c6bf6201-ae20-3937-8352-d69bab15883a",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "8c4d6cfe-1180-361c-b681-ea1144d0381e",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "755d36d8-ddce-3c23-9b74-437eba5abbdf",
-      "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
+      "61f432f5-73b8-3e33-a406-bafb7de4476b",
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
+      "de7a3a3b-c92c-323d-bd92-e11fa5cad6cc",
       "3b149bf7-46e2-39a4-b4f6-2ca85be943f8",
+      "17661088-ceea-3f49-87fc-661a3159ffdd",
+      "c6bf6201-ae20-3937-8352-d69bab15883a",
+      "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "dc9dc2e5-646c-3c7e-9c75-df4ce2c87359",
       "583c0e84-1814-36db-91b2-436cb368affb",
       "ff8239ea-2123-3f73-986f-b53005f9a866",
@@ -888,6 +896,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "b51ab110-2abe-30e5-8e99-315a3e86e25e",
       "ff766e0f-5815-35c2-8710-930bc2d5603d",
       "86b1f07e-8e50-306d-9efa-29dddec4e123",
       "0f117e9d-79de-325b-9048-aaabd49d9bd7",
@@ -899,7 +908,6 @@
       "7214da93-467f-3991-9ec0-7f862f475838",
       "8128214d-9c4e-302b-a586-f720b598708f",
       "70feb5ac-02d7-354b-8a8e-cd70c5b55ace",
-      "5ac47ded-b0f9-36fc-9404-88a5af651ca5",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "b5c837fa-14bf-381e-abbd-ce90f7510a81",
       "6741b734-af1a-35eb-85e6-767248d59021",
@@ -907,6 +915,7 @@
       "9a8bffc9-ed94-3f5b-b95a-98e2daa18bec",
       "de7a1367-4904-3e8c-98e8-dbade28fc97d",
       "0e386626-acf3-3ae2-8c83-ee6485fe5ca2",
+      "5ac47ded-b0f9-36fc-9404-88a5af651ca5",
       "de83ffb3-9cee-3d2c-86de-179cdd5df3ac",
       "04159ca1-696c-336d-b358-a081ea415ec7",
       "6748c728-f779-33e6-ba4f-a77901e9ed7b",
@@ -1019,8 +1028,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1043,6 +1052,7 @@
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "34e3cd2e-bb20-3ca9-8f38-9b52135bc89e",
+      "a005d354-f9f5-4d4c-a22f-6ac486bab32d",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "bba207f7-868a-323a-9fea-a24e77116f8e",
       "94b06b46-7ffb-3981-9ddd-1711495e547a",
@@ -1108,66 +1118,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "3 Things That Will Determine What Happens to Nvidia Stock in 2027",
-          "link": "https://www.fool.com/investing/2026/12/20/3-things-that-will-determine-what-happens-to-nvidia-stock-in-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Lutnick Faces Fresh Republican Criticism Over Nvidia Chips",
-          "link": "https://finance.yahoo.com/technology/articles/lutnick-faces-fresh-republican-criticism-182408718.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Space Stocks im Allgemeinen und hat keinerlei direkte Bezug zur Aktie NVDA. Derzeitiger Makrolage bleibt neutral mit gemischten Trends.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "2 Space Stocks That Have Lost More Than Half Their Value Since May. I Think Both Are Worth Owning Through 2030.",
-          "link": "https://www.fool.com/investing/2026/12/20/2-space-stocks-that-have-lost-more-than-half-their-value-since-may-i-think-both-are-worth-owning-through-2030/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "“Close to a Trillion Dollars” of AI Debt Is Coming. Oracle and CoreWeave Will Pay Up to Get Theirs",
-          "link": "https://www.tikr.com/blog/close-to-a-trillion-dollars-of-ai-debt-is-coming-oracle-and-coreweave-will-pay-up-to-get-theirs?ref=yahoofinance&tlnk=yf-261220-c83mr8p3&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf allgemeine Marktentwicklungen und Rangierungen, die für die aktuelle Strategie von NVDA noch nicht relevant sind. Der aktuelle Lagebild-Bericht weist jedoch auf wachsende Risiken im Chip-Markt hin, die die Strategie prüfen lassen sollten, falls neue Aktivitäten vor",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Unresolved questions orbit Kazakhstan’s Data Center Valley megaproject",
-          "link": ""
-        },
-        {
-          "title": "The \"Magnificent Seven\" Ranked: Which Stocks to Buy and Which to Avoid in 2027",
-          "link": "https://www.fool.com/investing/2026/12/20/magnificent-seven-ranked-stocks-buy-and-which-avoid-in-2027/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "KO",
@@ -4037,6 +3987,66 @@
         {
           "title": "Broadcom stock wavers after report reveals deeper financial ties to OpenAI",
           "link": "https://finance.yahoo.com/markets/stocks/article/broadcom-stock-wavers-after-report-reveals-deeper-financial-ties-to-openai-140544391.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Vision Pro's Entwicklung befindet sich offensichtlich im Rückgang, was jedoch ohne weiteres negativer Auswirkungen auf die Gesamtleistung von Apple zu veranschlagen ist. Die laufende strategische Position bleibt für den Moment unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Vision Pro Is “on Its Last Legs,” per Mark Gurman. Apple Holders Shouldn’t Mourn It",
+          "link": "https://www.tikr.com/blog/vision-pro-is-on-its-last-legs-per-mark-gurman-apple-holders-shouldnt-mourn-it?ref=yahoofinance&tlnk=yf-261221-v3h52wjw&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf zukünftige Entwicklungen und Marktentwicklungen und haben keinen direkten Einfluss auf die laufende Strategie von NVIDIA. Die aktuelle positive Entwicklung und die Verbindung zu anderen technologischen Aktien sowie das stabile Philadelphia Semiconductor Index under",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Embodied AI Main Control SoC Report 2026: Robot Shipments to Exceed 50,000 Units as Full-Stack Chip Platforms Emerge, Profiling NVIDIA, Qualcomm, SemiDrive & 23 Other Key Players",
+          "link": "https://finance.yahoo.com/technology/ai/articles/embodied-ai-main-control-soc-141300771.html?.tsrc=rss"
+        },
+        {
+          "title": "Powell Industries and NVR have been highlighted as Zacks Bull and Bear of the Day",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/powell-industries-nvr-highlighted-zacks-130700371.html?.tsrc=rss"
+        },
+        {
+          "title": "Will Santa Break His Cold Streak in 2026? Why The Prospects for a Santa Claus Rally Are Better Than Ever This Year.",
+          "link": "https://www.fool.com/investing/2026/12/21/will-santa-break-his-cold-streak-in-2026-the-prospects-for-a-santa-claus-rally-are-better-than-ever-this-year/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "What Does JPMorgan Chase (JPM) July 2027 Quantum Security Deadline Mean?",
+          "link": "https://finance.yahoo.com/technology/ai/articles/does-jpmorgan-chase-jpm-july-140818334.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic to block Claude from use in AI pre-training research",
+          "link": "https://finance.yahoo.com/video/anthropic-to-block-claude-from-use-in-ai-pre-training-research-142106957.html?.tsrc=rss"
         }
       ]
     }
