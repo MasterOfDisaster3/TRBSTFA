@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 9998.89024392128,
+  "fx_rate_to_eur": 0.9346000100494529,
+  "last_equity": 9998.917358789444,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -795,6 +795,10 @@
     {
       "time": "2026-12-21T20:14:37+00:00",
       "equity": 9998.89
+    },
+    {
+      "time": "2026-12-21T20:19:41+00:00",
+      "equity": 9998.92
     }
   ],
   "start_capital": 10000.0,
@@ -814,7 +818,7 @@
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "e609c1e6-79de-382e-91f4-8406686ada71",
-      "f7cd1e51-8990-329d-8858-ba14c4805dff",
+      "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "f7c5a914-fce4-3b80-b69d-41462ac1cc56",
@@ -822,6 +826,7 @@
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
       "bcba770f-147d-362a-82e8-fe08f90db90c",
       "4eb69a93-66e0-3386-b48b-26aa60248ba1",
+      "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
@@ -867,7 +872,7 @@
       "a50602f0-4bc1-36ca-a599-098847190ff3",
       "f3f2a494-8065-35ca-873c-71a42fbd025b",
       "683c2eed-2999-3b99-81e5-139a05248b50",
-      "6700319c-07fb-3c89-a0c4-eb9897e340cd",
+      "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "e2387fa0-b7cc-3a70-aff9-c8a26de64816",
@@ -877,6 +882,7 @@
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "005ac9be-705f-3c47-ae8a-5f9e0d316619",
       "9c6b257e-009a-304d-9330-67585681898a",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
@@ -949,6 +955,7 @@
     ],
     "NVDA": [
       "27cd8fc3-da6c-4d45-8ebe-99fa898bf1c8",
+      "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "7086a3db-4854-3b68-939a-3947f9b47459",
       "6697a2a4-9444-3570-9832-3e044d039a60",
       "1b48fcdd-abe8-39cf-b554-5d45847fb1e5",
@@ -956,15 +963,17 @@
       "2aeddc9b-12d7-349e-a6cb-424d86110a45",
       "3326476d-2ab5-33ed-9961-6dd244b8f7ab",
       "dc358cb8-2e77-305e-aeb5-e2bd1129ae5c",
-      "5444c30d-8e87-3f2f-b75a-d0ef787a2c2f",
-      "3552bcbf-a399-3831-bdba-439044ec5d85",
-      "8baa32df-7c64-3a0e-98fd-42f94c7fa355",
       "2832bc47-5607-33c1-91d4-51092bc7432f",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "a0306553-0cff-3574-afe0-62f13250c01f",
+      "6405292b-6ff9-3b22-a851-7d1a5f058a86",
+      "a31a69d0-e953-324e-8045-ad10c776f268",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
       "55299968-4f54-393c-a600-37c722182f47",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
+      "5444c30d-8e87-3f2f-b75a-d0ef787a2c2f",
+      "3552bcbf-a399-3831-bdba-439044ec5d85",
+      "8baa32df-7c64-3a0e-98fd-42f94c7fa355",
       "22e96c00-1d7a-3a10-9cfe-f65f56d3c17a",
       "81d2d628-da02-30e7-81b6-f70f7e4b3929",
       "32c12e33-b07e-39fb-8d11-b1185d481b8a",
@@ -1522,6 +1531,7 @@
       "b5256d93-8801-3700-9930-a67bdb295094"
     ],
     "SPY": [
+      "9b7a0735-12d4-3aa5-a668-d2b87fa58f98",
       "71a340a8-5612-3a8d-a3fa-c428b629886b",
       "f19f759b-701c-3f9b-b80a-a6a0e74a86b6",
       "e884888d-84bb-35a6-a18b-3d381f7153bd",
@@ -1714,78 +1724,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T20:14:22+00:00",
-    "MSFT": "2026-12-21T20:14:24+00:00",
-    "NVDA": "2026-12-21T20:14:15+00:00",
-    "AMZN": "2026-12-21T20:14:25+00:00",
-    "GOOGL": "2026-12-21T20:14:27+00:00",
-    "META": "2026-12-21T20:14:27+00:00",
-    "JPM": "2026-12-21T20:14:26+00:00",
-    "XOM": "2026-12-21T20:14:30+00:00",
-    "KO": "2026-12-21T20:14:30+00:00",
-    "SPY": "2026-12-21T20:14:32+00:00",
-    "SH": "2026-12-21T20:13:42+00:00",
-    "PSQ": "2026-12-21T20:14:24+00:00",
-    "ANT": "2026-12-21T20:14:35+00:00"
+    "AAPL": "2026-12-21T20:19:23+00:00",
+    "MSFT": "2026-12-21T20:19:26+00:00",
+    "NVDA": "2026-12-21T20:19:26+00:00",
+    "AMZN": "2026-12-21T20:19:30+00:00",
+    "GOOGL": "2026-12-21T20:19:31+00:00",
+    "META": "2026-12-21T20:19:31+00:00",
+    "JPM": "2026-12-21T20:19:33+00:00",
+    "XOM": "2026-12-21T20:19:33+00:00",
+    "KO": "2026-12-21T20:19:31+00:00",
+    "SPY": "2026-12-21T20:19:36+00:00",
+    "SH": "2026-12-21T20:19:36+00:00",
+    "PSQ": "2026-12-21T20:16:49+00:00",
+    "ANT": "2026-12-21T20:19:39+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T14:47:41+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "Strukturelle Änderung durch Nuklearbündnis und Studien, die Potenzial für langfristige Auswirkungen haben. Die Markttendenz ist gemischt, was einen Überblick erfordert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Vistra Soars 6% on 20-Year Amazon Nuclear Deal and 12-Reactor Beaver Valley Study",
-          "link": "https://www.tikr.com/blog/vistra-soars-6-on-20-year-amazon-nuclear-deal-and-12-reactor-beaver-valley-study?ref=yahoofinance&tlnk=yf-261221-934gq7w8&.tsrc=rss"
-        },
-        {
-          "title": "Cars.com Climbs, Alphabet Gains on New Model | Stock Movers",
-          "link": "https://finance.yahoo.com/video/cars-com-climbs-alphabet-gains-143127960.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:47:45+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen weisen auf positive Entwicklung für Google hin, doch es besteht keinerlei Druck zur Handlung, da keine aktive Strategie vorliegt und die Makrolage neutral bis positiv zu neigen scheint.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Cars.com Climbs, Alphabet Gains on New Model | Stock Movers",
-          "link": "https://finance.yahoo.com/video/cars-com-climbs-alphabet-gains-143127960.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:52:39+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Nvidia und haben keine direkte Auswirkung auf Amazon. Die aktuelle positive Lage für Amazon bleibt unverändert, da die genannten Risiken und positive Faktoren weiterhin im Spiel sind.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Six catalysts contributing to Nvidia's latest stock rally",
-          "link": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:52:42+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Nvidia und bieten keine Kursrelevanten Informationen für GOOGL. Die Makroökonomie zeigt gemischte Indikatoren, die für GOOGL weder negativ noch positiv ausfallen. Es gibt keine Anhaltspunkte für eine Änderung der Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Six catalysts contributing to Nvidia's latest stock rally",
-          "link": "https://finance.yahoo.com/video/six-catalysts-contributing-to-nvidias-latest-stock-rally-144510412.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T14:52:44+00:00",
       "symbol": "META",
@@ -4737,6 +4691,66 @@
           "link": "https://finance.yahoo.com/video/wall-streets-word-of-the-year-compute-do-anthropics-numbers-justify-its-valuation-hype-183801617.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T20:19:23+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht betreffen Nvidia und hat keinen direkten Einfluss auf Apple. Das Lagebild bleibt weiterhin positiv, und die Makroindikatoren weisen ebenfalls nach oben.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "VOO Lost 93% Measured In Nvidia Over Ten Years",
+          "link": "https://www.trefis.com/stock/voo/articles/636988/voo-lost-93-measured-in-nvidia-in-2019-nvidia-was-its-38th-stock/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:19:26+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf Nvidia und haben keinen direkten Einfluss auf MSFT.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "VOO Lost 93% Measured In Nvidia Over Ten Years",
+          "link": "https://www.trefis.com/stock/voo/articles/636988/voo-lost-93-measured-in-nvidia-in-2019-nvidia-was-its-38th-stock/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:19:26+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf andere Unternehmen und haben keinen direkten Einfluss auf NVDA. Die makroökonomischen Indikatoren sind variierend, jedoch gibt es kein klares negatives Ereignis, das eine Änderung der Strategie erfordern würde.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "VOO Lost 93% Measured In Nvidia Over Ten Years",
+          "link": "https://www.trefis.com/stock/voo/articles/636988/voo-lost-93-measured-in-nvidia-in-2019-nvidia-was-its-38th-stock/2026-12-21?.tsrc=rss"
+        },
+        {
+          "title": "IonQ Has Soared 55% in a Month, Yet It’s Still Down 19% This Year. What Will It Take to Get IONQ Stock Back to $45?",
+          "link": "https://247wallst.com/investing/2026/12/21/ionq-has-soared-55-in-a-month-yet-its-still-down-19-this-year-what-will-it-take-to-get-ionq-stock-back-to-45/?.tsrc=rss"
+        },
+        {
+          "title": "Coherent Is Up 33% Over the Past Month, but the Optics Rally Is Slowing Down. Can COHR Still Hit $350 by 2027?",
+          "link": "https://247wallst.com/investing/2026/12/21/coherent-is-up-33-over-the-past-month-but-the-optics-rally-is-slowing-down-can-cohr-still-hit-350-by-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T20:19:36+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf einen Vergleich von VOO und SPY und weisen keine Kursrelevanten Informationen für SPY zu.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "VOO vs. SPY: One Pulled In About $200 Billion in 2026. The Other Got Just $422 Million",
+          "link": "https://247wallst.com/investing/2026/12/21/voo-vs-spy-one-pulled-in-about-200-billion-in-2026-the-other-got-just-422-million/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4744,15 +4758,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 147.74,
+      "last": 146.98,
       "anchor": 109.45,
       "zone": [
-        129.73,
-        140.19
+        129.65,
+        140.03
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T20:14:35+00:00"
+      "time": "2026-12-21T20:19:39+00:00"
     }
   },
   "news_block": {
