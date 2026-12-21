@@ -58,38 +58,6 @@
   "_history": [
     {
       "time": "2026-12-20T15:28:41+00:00",
-      "symbol": "KO",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "sma_cross(20, 160)"
-    },
-    {
-      "time": "2026-12-20T15:28:41+00:00",
-      "symbol": "KO",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T15:28:41+00:00",
-      "symbol": "KO",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "sma_cross(5, 50)"
-    },
-    {
-      "time": "2026-12-20T15:28:41+00:00",
-      "symbol": "KO",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "trend_rsi(2, 25, 70, 100)"
-    },
-    {
-      "time": "2026-12-20T15:28:41+00:00",
       "symbol": "SPY",
       "regime": "aufwaerts",
       "action": "behalten",
@@ -4055,6 +4023,38 @@
       "action": "behalten",
       "note": "Weiterhin bester Kandidat",
       "strategy": "rsi_reversion(5, 30, 50)"
+    },
+    {
+      "time": "2026-12-21T11:53:49+00:00",
+      "symbol": "META",
+      "regime": "aufwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T11:53:49+00:00",
+      "symbol": "META",
+      "regime": "abwaerts",
+      "action": "behalten",
+      "note": "Weiterhin bester Kandidat",
+      "strategy": "rsi_reversion(2, 20, 40)"
+    },
+    {
+      "time": "2026-12-21T11:53:49+00:00",
+      "symbol": "META",
+      "regime": "seitwaerts",
+      "action": "behalten",
+      "note": "Weiterhin bester Kandidat",
+      "strategy": "rsi_reversion(2, 30, 50)"
+    },
+    {
+      "time": "2026-12-21T11:53:49+00:00",
+      "symbol": "META",
+      "regime": "volatil",
+      "action": "behalten",
+      "note": "Kein besserer Kandidat gefunden",
+      "strategy": "trend_rsi(2, 30, 70, 100)"
     }
   ],
   "MSFT": {

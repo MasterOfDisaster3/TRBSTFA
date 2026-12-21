@@ -13,12 +13,12 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
+- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Mark Gurman's Bericht über die AI-Frist bei Apple ist zukunftsweisend, aber keine direkte Kursreaktion. Der Fokus liegt auf langfristigen Planungen und gibt aktuell keine Anhaltspunkte für Kursbewegungen.)
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Meta und nicht direkt auf NVDA. Der Markt zeigt eine gemischte Reaktion, wobei sich die Kursentwicklungen von NVDA und AMD auf das semikoduktorenmarkt beziehen, was im Lagebild bereits erwähnt wurde. Die Rohstoffpreis- und Makro-Indikatoren weisen auf angespannte B)
 - AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46
+- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf Apple und potenzielle Herausforderungen bei der AI-Kapitalexpansionsbilanz. Da die laufende Strategie keine aktive Handlung vorsieht und die Schlagzeile keinen direkten Einfluss auf GOOGL hat, wird die Strategie unverändert behalten.)
+- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38

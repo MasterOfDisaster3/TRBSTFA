@@ -964,5 +964,48 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T11:53:48+00:00",
+    "comment": "Die Strategien haben in den Tests und Paper-Trading-Tests keine erheblichen Gewinne erzielt. Es fehlen Handelssignale und Kursbewegungen, um eine positive PnL zu erzielen. Die aktuellen Strategien scheinen ineffektiv zu sein.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 15, 75)",
+        "why": "Kürzere Reversionperiode und höhere Verkaufsbedingung, um Schnelle Handelsbewegungen zu nutzen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 75, 150)",
+        "why": "Kürzere Reversionperiode und höhere Trendtage, um schnelle Trends zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "sma_cross(5, 120)",
+        "why": "Kürzere Kürzelzeitspanne und längere Langsamzeitspanne, um schnelle Bewegungen zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "sma_cross(2, 100)",
+        "why": "Kürzere Kürzelzeitspanne und längere Langsamzeitspanne, um schnelle Trends zu erkennen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "rsi_reversion(3, 30, 65)",
+        "why": "Mittlere Reversionperiode und hohe Verkaufsbedingung, um balancede Handelsbewegungen zu nutzen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

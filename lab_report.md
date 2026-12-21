@@ -1,42 +1,43 @@
-# Laborbericht 2026-12-21 11:48 UTC
+# Laborbericht 2026-12-21 11:53 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NVDA | aufwaerts | behalten | trend_rsi(2, 15, 60, 72) | 13.0 | -2.9 | 0.75 / 0.11 | 4/4 im Plus (+21.2, +21.8, +7.5, +9.0) | Bestehende Strategie bleibt besser |
-| NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.4 | 0.13 / -0.64 | 2/2 im Plus (–, –, +11.1, +12.5) | Weiterhin bester Kandidat |
+| META | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| META | abwaerts | behalten | rsi_reversion(2, 20, 40) | 21.9 | 24.4 | 1.12 / 0.77 | 1/1 im Plus (+21.4, –, –, –) | Weiterhin bester Kandidat |
+| META | seitwaerts | behalten | rsi_reversion(2, 30, 50) | 6.6 | 8.2 | 0.48 / 0.39 | 1/2 im Plus (+14.2, –, –, -0.6) | Weiterhin bester Kandidat |
+| META | volatil | behalten | trend_rsi(2, 30, 70, 100) | 0.3 | -0.4 | 0.66 / -0.01 | 1/1 im Plus (–, +1.4, –, –) | Kein besserer Kandidat gefunden |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot sollte Trade-Aktionen starten, um Gewinne zu erzielen.
-- Es muss eine positive PnL (Profit and Loss) erreicht werden, um den Wert des Bots zu steigern.
+- Der Bot scheint keinen Profit erzielt zu haben, was darauf hindeutet, dass die Handelssignale nicht optimal funktioniert haben. Es ist wichtig, die Strategie und das Modell zu überprüfen.
 
 **Fehlende Informationen:**
-- Es wurden keine wichtigen Makrodaten oder Quartalszahlen berücksichtigt, die das Handeln beeinflussen könnten.
+- Es fehlen Kursbewegungen, die der Bot verpasst hat, um diese Analyse durchzuführen.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- Aktie: Ursache: Keine Trade-Aktionen wurden ausgeführt, da keine zu handelnden Kursbewegungen identifiziert wurden.
-- Aktie: Ursache: Fehlen von relevanten Nachrichten oder Daten, die die Trade-Strategie beeinflusst hätten.
+- {'Aktie': 'N/A', 'Ursache': 'Keine Kursbewegungen in der Liste, um spezifische Fehlhandlungen zu identifizieren.'}
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.5 %, Rohöl Brent (BZ=F) +3.9 %, Weizen (ZW=F) +5.3 %, Gold (GC=F) -0.7 %, Erdgas (NG=F) -10.0 %, Volatilitätsindex VIX (^VIX) -28.0 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.7 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.6 %, Rohöl Brent (BZ=F) +4.0 %, Weizen (ZW=F) +5.4 %, Gold (GC=F) -0.8 %, Erdgas (NG=F) -10.1 %, Volatilitätsindex VIX (^VIX) -28.2 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.7 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| NVDA | neutral | Die aktuellen Daten zeigen eine gemischte Reaktion auf die Aktie NVDA. Während der Aktienmarkt als günstig beziehungsweise stabil betrachtet wird, gibt es gleichzeitig auch einige Risiken und negative Indikationen, insbesondere im Bereich der Semikondukteurbranche und der Technologie-Marktallianzen. | AMD, MSFT, GOOGL, OIL, CL=F, Semikondukteurbranche, Technologie-Markt, Cloud-Dienste, Erdölpreise |
+| META | negativ | Die Aktie META zeigt eine negative Entwicklung mit einem fallenden Volumen von 3.65%. Zusätzlich bedrängt die negative Presse über die finanziellen Herausforderungen der Firma und den Rückgang von Kapazitätsausgaben. Auch die zukunftsmäßig wichtigen Cloud-Dienste sind in einer negativen Diskussion, die die Zukunft von META beeinträchtigen könnte. | GOOGL, AMZN, MSFT, INTC, FB, Cloud-Dienste, Weltwirtschaft, Technologie-Markt, Regulierungsrisiken |
 
 ## Ideen des Sprachmodells
 
-Basierend auf den Ergebnissen und den Nachbetrachtungen, können wir einige Schwächen identifizieren. Der Bot hat keine geschlossenen Trades, und es gibt keine signifikanten Gewinne. Dies deutet darauf hin, dass die Handelsstrategien möglicherweise zu sehr auf technische Indikatoren konzentriert sind und wichtige makroökonomische Faktoren übersehen. Um dies zu verbessern, können wir zusätzliche Faktoren in die Strategien integrieren, wie beispielsweise Quartalszahlen und Makrodaten.
+Die Strategien haben in den Tests und Paper-Trading-Tests keine erheblichen Gewinne erzielt. Es fehlen Handelssignale und Kursbewegungen, um eine positive PnL zu erzielen. Die aktuellen Strategien scheinen ineffektiv zu sein.
 
-- rsi_reversion(5, 30, 60): RSI-Reversion kann Kursruckungen identifizieren.
-- trend_rsi(2, 15, 60, 100): Trend-Identifikation durch RSI kann langfristige Trends präziser erkennen.
+- rsi_reversion(2, 15, 75): Kürzere Reversionperiode und höhere Verkaufsbedingung, um Schnelle Handelsbewegungen zu nutzen.
+- trend_rsi(2, 10, 75, 150): Kürzere Reversionperiode und höhere Trendtage, um schnelle Trends zu erkennen.
+- sma_cross(5, 120): Kürzere Kürzelzeitspanne und längere Langsamzeitspanne, um schnelle Bewegungen zu erkennen.
+- sma_cross(2, 100): Kürzere Kürzelzeitspanne und längere Langsamzeitspanne, um schnelle Trends zu erkennen.
+- rsi_reversion(3, 30, 65): Mittlere Reversionperiode und hohe Verkaufsbedingung, um balancede Handelsbewegungen zu nutzen.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).
