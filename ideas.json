@@ -1427,5 +1427,59 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T13:48:49+00:00",
+    "comment": "Betrachtungen: Der Bot hat in den meisten Fällen keine Transaktionen getätigt, wodurch es schwierig ist, spezifische Lessons zu ziehen. Es gibt keine großen Kursbewegungen, die den Bot beeinflusst hätten, und keine relevanten Termine wie Makrodaten oder Quartalszahlen. Es ist notwendig, die Strategien zu optimieren, um Mindestgewinne und stop-loss-Mechanismen einzuführen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 20, 65)",
+        "why": "Einfachere RSI-Regression mit einem niedrigeren Kuppler für eine schnellere Reaktion auf Kursbewegungen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 8, 55, 120)",
+        "why": "Erweiterung des Trend-Periodenfensters um 20 Tage, um mögliche längere Trends besser zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(15, 200)",
+        "why": "Verringerung des schnellen SMA-Periodenfensters für schnelleres Reagieren auf kurzfristige Trends.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 60)",
+        "why": "Optimierung der RSI-Regression für hohe Volatilität mit Kuppler 60, um Reaktionen auf Kursbewegungen zu verbessern.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 15, 75, 150)",
+        "why": "Anpassung der RSI-Regression für hohe Volatilität mit Kuppler 75 und längere Trend-Pegel für dauerhaftere Trends.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(8, 100)",
+        "why": "Verkürzung des schnellen SMA-Periodenfensters, um schnellere Trends zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]

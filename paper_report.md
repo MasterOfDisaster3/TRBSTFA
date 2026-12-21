@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,343.00 |
-| Marktwert Portfolio | 4,499.53 | 4,203.91 |
-| Liquidität (Cash) | 5,496.47 | 5,135.35 |
-| **Depotwert gesamt** | **9,996.00** | **9,339.26** |
+| Startkapital | 10,000.00 | 9,342.00 |
+| Marktwert Portfolio | 4,499.53 | 4,203.46 |
+| Liquidität (Cash) | 5,496.47 | 5,134.80 |
+| **Depotwert gesamt** | **9,996.00** | **9,338.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Cyberangriffe mit AI und Wettbewerbsfähigkeit verstärkt aufgrund der AI-Spekulationen.)
-- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile bezieht sich auf eine Partnerverbindung und einen Vertrag, was positiv für das Unternehmen ist. Die zweite Schlagzeile ist eher spekulativ und bezieht sich auf eine andere Aktie. Das Lagebild bleibt positiv, und es gibt keine klaren Risiken, die die laufende Strategie beeinfluss)
-- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf OpenAI und Microsoft und hebt keinen direkten Einfluss auf Amazon hervor. Der Markt ist neutral und makroökonomische Indikatoren weisen keine klaren Tendenzen auf. Die laufende Strategie sollte fortgesetzt werden.)
-- GOOGL (abwaerts): hold – Kurs 282.49
+- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine technologische Entwicklung im Bereich KI und Software, die Apple als führender Technologieanbieter möglicherweise profitieren kann. Da die aktuelle strategische Position und die makroökonomischen Indikatoren variabel sind, erfolgt keine Änderung der Strategie.)
+- MSFT (aufwaerts): hold – Kurs 452.15
+- NVDA (volatil): hold – Kurs 141.22; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf andere Unternehmen (Netflix, Costco) und haben keinen direkten Einfluss auf NVIDIA. Die Lagebilddaten indizieren eine positive Entwicklung der Aktie im Rahmen eines stabilen makroökonomischen Kontexts.)
+- AMZN (aufwaerts): hold – Kurs 264.38
+- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31

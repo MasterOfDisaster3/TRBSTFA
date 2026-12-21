@@ -902,5 +902,26 @@
       "Aktie: Ursache, da keine handelten Transaktionen vorhanden sind, kann keine spezifische Analyse durchgeführt werden."
     ],
     "time": "2026-12-21T13:43:22+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot sollte Mindestgewinne einrichten, um ungewollte Verluste zu vermeiden.",
+      "Es wäre sinnvoll, einen stop-loss-Mechanismus einzuführen, um eventuelle Verluste zu begrenzen."
+    ],
+    "missing_info": [],
+    "missed": [
+      "Aktie: Ursache",
+      "Keine geschlossenen Trades, PnL Total 0: Der Bot hat keine Handelsmöglichkeiten identifiziert oder ausgeführt."
+    ],
+    "time": "2026-12-21T13:48:18+00:00"
   }
 ]

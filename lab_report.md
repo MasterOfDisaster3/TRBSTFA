@@ -1,44 +1,43 @@
-# Laborbericht 2026-12-21 13:43 UTC
+# Laborbericht 2026-12-21 13:48 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| MSFT | aufwaerts | behalten | trend_rsi(2, 8, 50, 100) | 2.3 | -17.9 | 0.28 / -0.93 | 3/4 im Plus (+13.1, +2.2, +3.1, -0.5) | Bestehende Strategie bleibt besser |
-| MSFT | abwaerts | neu | trend_rsi(2, 10, 60, 75) | 8.5 | 27.1 | 1.24 / 1.10 | 0/1 im Plus (-1.3, –, –, –) | Neu ins Repertoire aufgenommen |
-| MSFT | seitwaerts | behalten | rsi_reversion(2, 20, 62) | 6.9 | -11.5 | 0.79 / -0.69 | 2/3 im Plus (-2.5, –, +11.3, +2.0) | Bestehende Strategie bleibt besser |
-| MSFT | volatil | behalten | sma_cross(6, 200) | 5.0 | -6.0 | 0.82 / -0.25 | 2/2 im Plus (–, –, +0.3, +3.8) | Weiterhin bester Kandidat |
+| GOOGL | aufwaerts | behalten | rsi_reversion(14, 30, 62) | 15.2 | 29.5 | 1.71 / 0.90 | 1/1 im Plus (–, –, +7.3, –) | Bestehende Strategie bleibt besser |
+| GOOGL | abwaerts | behalten | rsi_reversion(2, 10, 88) | 6.2 | -4.3 | 0.96 / -0.46 | 2/2 im Plus (+19.8, –, –, +14.5) | Bestehende Strategie bleibt besser |
+| GOOGL | seitwaerts | behalten | sma_cross(12, 200) | 5.3 | -7.8 | 0.77 / -0.45 | 4/4 im Plus (+21.1, +2.8, +1.2, +8.2) | Kein besserer Kandidat gefunden |
+| GOOGL | volatil | behalten | rsi_reversion(3, 20, 65) | 18.1 | -2.9 | 1.41 / -0.13 | 1/1 im Plus (–, –, –, +3.6) | Bestehende Strategie bleibt besser |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Ohne abgeschlossene Handelstransaktionen ist es schwierig, spezifische Lessons zu ermitteln.
-
-**Fehlende Informationen:**
-- Termine wie Quartalszahlen, Makrodaten, Sektortrends könnten nützlich gewesen sein.
+- Der Bot sollte Mindestgewinne einrichten, um ungewollte Verluste zu vermeiden.
+- Es wäre sinnvoll, einen stop-loss-Mechanismus einzuführen, um eventuelle Verluste zu begrenzen.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- Aktie: Ursache, da keine handelten Transaktionen vorhanden sind, kann keine spezifische Analyse durchgeführt werden.
+- Aktie: Ursache
+- Keine geschlossenen Trades, PnL Total 0: Der Bot hat keine Handelsmöglichkeiten identifiziert oder ausgeführt.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +5.1 %, Rohöl Brent (BZ=F) +4.3 %, Weizen (ZW=F) +5.7 %, Gold (GC=F) -0.9 %, Erdgas (NG=F) -11.1 %, Volatilitätsindex VIX (^VIX) -29.3 %, US-Zinsen 10 Jahre (^TNX) +3.0 %, Euro in Dollar (EURUSD=X) -0.8 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +5.2 %, Rohöl Brent (BZ=F) +4.4 %, Weizen (ZW=F) +5.4 %, Gold (GC=F) -1.0 %, Erdgas (NG=F) -11.4 %, Volatilitätsindex VIX (^VIX) -29.4 %, US-Zinsen 10 Jahre (^TNX) +3.0 %, Euro in Dollar (EURUSD=X) -0.8 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| MSFT | neutral | Die kürzliche Entwicklung der Aktie MSFT ist positiv, da sie 2.78% gestiegen ist. Allerdings gibt es einige Risiken, da es auch Schlagzeilen gibt, die auf mögliche Herausforderungen hinweisen. Die geopolitischen Spannungen und die Abhängigkeiten von Verbundfirmen könnten negative Auswirkungen haben, wenn es zu Schwierigkeiten kommt. | INTC, AMZN, ADBE, FNGU, semikondukteure, cloud-dienste, ai-entwicklung, chinesische-markt-zugang |
+| GOOGL | neutral | Die Schlagzeilen deuten weder auf positive noch negative Entwicklungen hin. Die Makroökonomie zeigten gemischte Indikatoren, mit Werten wie Erdgas (NG=F) stark abnehmend, während andere Indikatoren wie Rohöl WTI (CL=F) und Weizen (ZW=F) anstiegen. Für GOOGL selbst gab es positive Schlagzeilen, aber es gibt auch Anzeichen von Schwierigkeiten im Online-Shopping-Sektor, was ein ausgeglichenes Bild ergeben. | GOOGL, AAPL, AMZN, MSFT, FB, Chipmobilitätskette, Währungsgewinne, Online-Shopping, Cloud-Rechnungsk incontri |
 
 ## Ideen des Sprachmodells
 
-Betrachtet die fehlenden Informationen und die Tatsache, dass keine Transaktionen durchgeführt wurden, schlage ich folgende Strategien und Parametervarianten vor.
+Betrachtungen: Der Bot hat in den meisten Fällen keine Transaktionen getätigt, wodurch es schwierig ist, spezifische Lessons zu ziehen. Es gibt keine großen Kursbewegungen, die den Bot beeinflusst hätten, und keine relevanten Termine wie Makrodaten oder Quartalszahlen. Es ist notwendig, die Strategien zu optimieren, um Mindestgewinne und stop-loss-Mechanismen einzuführen.
 
-- rsi_reversion(5, 35, 75): Folgt dem RSI-Verhalten, kann in RSI-Überkäufe und Unterkäufe handeln, um Abweichungen in den Kursen auszugleichen.
-- sma_cross(10, 200): Verfolgt die Schnittmechanismen von SMA, um Trends zu identifizieren.
-- trend_rsi(2, 10, 60, 75): Nutzt den RSI, um die Trends zu bestimmen und anhand des Differenzierungszeitraums handelt.
-- rsi_reversion(3, 30, 65): Eine Anpassung der RSI-Reversion, um eine höhere Empfindlichkeit auf den Kursverhalten zu legen.
-- sma_cross(20, 150): Ein weiterer Versuch, um die Schnittmechanismen von SMA zu nutzen, um Trends zu bestimmen.
-- trend_rsi(2, 15, 65, 100): Eine Anpassung der Trends, um sie auf längere Zeiträume zu verlängern und die Handelszeiten zu optimieren.
+- rsi_reversion(2, 20, 65): Einfachere RSI-Regression mit einem niedrigeren Kuppler für eine schnellere Reaktion auf Kursbewegungen.
+- trend_rsi(2, 8, 55, 120): Erweiterung des Trend-Periodenfensters um 20 Tage, um mögliche längere Trends besser zu erkennen.
+- sma_cross(15, 200): Verringerung des schnellen SMA-Periodenfensters für schnelleres Reagieren auf kurzfristige Trends.
+- rsi_reversion(14, 30, 60): Optimierung der RSI-Regression für hohe Volatilität mit Kuppler 60, um Reaktionen auf Kursbewegungen zu verbessern.
+- trend_rsi(3, 15, 75, 150): Anpassung der RSI-Regression für hohe Volatilität mit Kuppler 75 und längere Trend-Pegel für dauerhaftere Trends.
+- sma_cross(8, 100): Verkürzung des schnellen SMA-Periodenfensters, um schnellere Trends zu erkennen.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

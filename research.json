@@ -1,14 +1,14 @@
 {
   "_makro": {
-    "time": "2026-12-21T13:43:24+00:00",
+    "time": "2026-12-21T13:48:20+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.06,
-      "Rohöl Brent (BZ=F)": 4.35,
-      "Weizen (ZW=F)": 5.67,
-      "Gold (GC=F)": -0.94,
-      "Erdgas (NG=F)": -11.12,
-      "Volatilitätsindex VIX (^VIX)": -29.34,
-      "US-Zinsen 10 Jahre (^TNX)": 3.05,
+      "Rohöl WTI (CL=F)": 5.17,
+      "Rohöl Brent (BZ=F)": 4.4,
+      "Weizen (ZW=F)": 5.44,
+      "Gold (GC=F)": -0.97,
+      "Erdgas (NG=F)": -11.4,
+      "Volatilitätsindex VIX (^VIX)": -29.38,
+      "US-Zinsen 10 Jahre (^TNX)": 2.96,
       "Euro in Dollar (EURUSD=X)": -0.75
     }
   },
@@ -104,27 +104,26 @@
     ]
   },
   "GOOGL": {
-    "time": "2026-12-21T12:39:04+00:00",
+    "time": "2026-12-21T13:48:31+00:00",
     "bias": "neutral",
-    "reason": "Die aktuelle Makroökonomie zeigt gemischte Trends, bei der Google-Aktie sind positive Schlagzeilen vorhanden, aber auch einige Risiken. Die Cloud-Dienste und AI-Entwicklung sind aktuelle Themen, die positiv sind, während Risiken wie fallende Rohstoffe und die volatilitätssenkende VIX anzeigt, dass das Marktgespür im Moment eher neutral ist.",
+    "reason": "Die Schlagzeilen deuten weder auf positive noch negative Entwicklungen hin. Die Makroökonomie zeigten gemischte Indikatoren, mit Werten wie Erdgas (NG=F) stark abnehmend, während andere Indikatoren wie Rohöl WTI (CL=F) und Weizen (ZW=F) anstiegen. Für GOOGL selbst gab es positive Schlagzeilen, aber es gibt auch Anzeichen von Schwierigkeiten im Online-Shopping-Sektor, was ein ausgeglichenes Bild ergeben.",
     "risks": [
-      "Fallende Rohstoffe und Zinsen",
-      "Volatilität im Markt",
-      "Schwankungen in AI-Entwicklung"
+      "Marktunsicherheit durch wechselnde Makroökonomische Indikatoren",
+      "Gewinnprognosen in der Cloud-Branche",
+      "Wettbewerbsdruck durch AI-Technologien"
     ],
     "related": [
       "GOOGL",
+      "AAPL",
       "AMZN",
-      "FB",
-      "NFLX",
-      "INTC",
-      "MSFT"
+      "MSFT",
+      "FB"
     ],
     "topics": [
-      "Cloud-Dienste",
-      "Online-Warenverkauf",
-      "Digitale Werbung",
-      "AI-Entwicklung"
+      "Chipmobilitätskette",
+      "Währungsgewinne",
+      "Online-Shopping",
+      "Cloud-Rechnungsk incontri"
     ]
   },
   "XOM": {
