@@ -13,18 +13,18 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9350 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49
-- META (seitwaerts): hold – Kurs 712.46
-- JPM (seitwaerts): hold – Kurs 304.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen zukünftige Geschäftsmethoden und die wettbewerbsbezogene Strategie von JPMorgan und Hyperskalern. Dies hat keine direkte Kurswirkung und ist bereits in der Strategie integriert.)
-- XOM (seitwaerts): hold – Kurs 154.31
-- KO (aufwaerts): hold – Kurs 93.38
-- SPY (volatil): hold – Kurs 727.39
-- SH (volatil): hold – Kurs 34.01
-- PSQ (volatil): hold – Kurs 26.79
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Vertrag mit Zipline für die Lieferungen mit Drohnen stellt eine positive Nachricht dar, da er die innovative Logistik von Amazon stärkt. Allerdings ist die Implementierung erst ab 2027 geplant und hat keine direkte Kurswirkung. Das aktuelle Lagebild bleibt neutral, sodass keine Änderung der Stra)
+- GOOGL (abwaerts): hold – Kein Signal
+- META (seitwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (seitwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (volatil): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (volatil): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
