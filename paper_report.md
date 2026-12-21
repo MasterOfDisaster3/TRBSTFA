@@ -4,19 +4,19 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,352.00 |
-| Marktwert Portfolio | 4,499.53 | 4,207.96 |
-| Liquidität (Cash) | 5,496.47 | 5,140.30 |
-| **Depotwert gesamt** | **9,996.00** | **9,348.26** |
+| Startkapital | 10,000.00 | 9,350.00 |
+| Marktwert Portfolio | 4,499.53 | 4,207.06 |
+| Liquidität (Cash) | 5,496.47 | 5,139.20 |
+| **Depotwert gesamt** | **9,996.00** | **9,346.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9352 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9350 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
-- MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22
-- AMZN (aufwaerts): hold – Kurs 264.38
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf AI-Stocks im Allgemeinen und weist keine direkten Kursrelevanten Implikationen für MSFT aus. Der aktuelle makroökonomische Stand steht ebenfalls im Neutralitätsbereich.)
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht deutet lediglich auf die verbreitete Präsenz von AI-Stocks in Portfolio's hin und weist keine klaren kursrelevanten Informationen aus. Die laufende Strategie bleibt unverändert.)
+- AMZN (aufwaerts): hold – Kurs 264.38; 2 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung durch neue Nuclear-Projekt-Partnerschaften, die strategische Richtung und zukünftige Einnahmequellen beeinflussen könnten.)
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23

@@ -437,5 +437,29 @@
     ],
     "missed": [],
     "time": "2026-12-21T09:51:07+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot konnte keine trades abschließen, was einen PnL von 0 ergeben hat.",
+      "Es gibt keine großen Kursbewegungen, die der Bot verpasst haben könnte, da die Liste leer ist.",
+      "Es wurden keine Gebühren gezahlt, was einen möglichen Indikator für geringe Aktivität oder schlechten Handelshinweis sein könnte."
+    ],
+    "missing_info": [
+      "Keine Kursbewegungen wurden verpasst, daher fehlt wahrscheinlich nicht relevante Informationen zum Handeln."
+    ],
+    "missed": [
+      "Keine Aktien wurden verpasst, da die Liste leer ist.",
+      "Es ist unwahrscheinlich, dass der Bot wichtige Informationen verpasst hat, da die Liste leer ist."
+    ],
+    "time": "2026-12-21T10:06:32+00:00"
   }
 ]

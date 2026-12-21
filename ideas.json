@@ -639,5 +639,43 @@
     "time": "2026-12-21T09:51:38+00:00",
     "comment": "Hier sind kritische Bewertungen der vorhandenen Strategien und Ideen für Verbesserungen basierend auf den vorhandenen Ergebnissen.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-21T10:07:10+00:00",
+    "comment": "Betrachtet die Ergebnisse der bisherigen Strategien, sind die meisten mit PnL = 0 oder 0 Trades, was den Schluss zulässt, dass die Strategien noch nicht optimal abgestimmt sind oder nicht in der Lage sind, handelbare Kursbewegungen zu erkennen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(3, 15, 85)",
+        "why": "Mittlere RSI-Werte könnten bei mittlere Kursbewegungen besser funktionsfähig sein als extrem tief oder hoch.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 10, 55, 150)",
+        "why": "Kürzere RSI-Periode und kürzerer Trend-Verfolgungs-Zeitraum könnten bei schnelleren Marktbewegungen effektiver sein.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 75)",
+        "why": "Hohe RSI-Werte könnten bei stark ansteigenden Markten besser reagieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(4, 20, 70, 200)",
+        "why": "Kurze RSI-Periode und lange Trend-Verfolgungs-Zeitraum könnten bei langsamerer Marktbewegung effektiver sein.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      }
+    ]
   }
 ]

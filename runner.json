@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9351999558521291,
+  "fx_rate_to_eur": 0.9350000273078688,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -355,6 +355,10 @@
     {
       "time": "2026-12-21T09:55:59+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T10:06:28+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -396,7 +400,7 @@
       "d8b74d2a-73e2-3255-b878-5cc710eca6db",
       "cd8e37dd-d1d7-35ca-ba27-a75b26ccafa3",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
-      "31876e60-8bf4-36e1-a277-edd4aef4d774",
+      "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
@@ -407,6 +411,7 @@
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "31876e60-8bf4-36e1-a277-edd4aef4d774",
       "837851c0-0d47-3242-8889-f8cfb242f148",
       "756d8910-4433-3416-84f2-ea94aec34af4",
       "71839fc0-a8c5-36f9-8339-0772365f180c",
@@ -415,6 +420,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
       "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff",
       "ceac3f00-e018-3ccc-a1ec-282c76aba8ce",
       "91084d5f-1cb0-391d-8769-4fbcfbb5f15c",
@@ -422,16 +428,16 @@
       "c60bf58b-e8f3-3429-a7d3-094412cc5e2d",
       "6e3392bb-557f-3803-bc77-0457646ab5a6",
       "25fb6b80-0ed5-36a3-8c99-d9b1795279f2",
-      "48340a73-f182-3a9c-ab27-1612018162fc",
       "2b521288-bf97-46eb-9cb5-bf4529813d2c",
+      "48340a73-f182-3a9c-ab27-1612018162fc",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "021440cb-09e8-3564-a074-ceb767267f78",
-      "3f32acd6-d240-338e-9864-3b54d5a957f1",
       "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
+      "3f32acd6-d240-338e-9864-3b54d5a957f1",
       "62064beb-6591-3fbd-a189-d8f75a44ba7d",
       "bb7fb1bc-a5e8-38f4-9a11-b3727c592763",
       "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21",
@@ -478,6 +484,7 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "d9c7922d-79af-3740-8b5d-4e589801a425",
       "e308811a-17fa-3d04-a287-3c92fcf8cd6a",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
@@ -486,15 +493,16 @@
       "3e3d016d-5877-305f-b52b-ec4fc5280824",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
-      "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
+      "c007b001-6459-3f03-809f-7c5a39257c7a",
       "4ec310eb-430b-396a-afb0-6ff136bf0491",
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
-      "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "d18f3673-172b-3577-89fe-f36235ea1cb2",
       "7214da93-467f-3991-9ec0-7f862f475838",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
+      "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
+      "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
       "ceb5c042-c99e-3b66-82e0-7696a72054c4",
       "372c22ae-deaf-3a7b-a407-0bdb63279c3d",
       "9f9b0f2f-5b2c-3429-96cb-7b4f97dbe0fa",
@@ -1766,6 +1774,49 @@
         {
           "title": "ORCL, AMZN Stocks In Focus As Lenders Reportedly Impose Terms On OpenAI — Broadcom Agrees To Backstop Jalapeno Chip Deployment",
           "link": "https://stocktwits.com/news-articles/markets/equity/orcl-amzn-stocks-in-focus-as-lenders-reportedly-impose-terms-on-open-ai-broadcom-agrees-to-backstop-jalapeno-chip-deployment/cNdQ2gERa3k?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf AI-Stocks im Allgemeinen und weist keine direkten Kursrelevanten Implikationen für MSFT aus. Der aktuelle makroökonomische Stand steht ebenfalls im Neutralitätsbereich.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Even if you've never bought AI stocks, they're probably in your portfolio",
+          "link": "https://finance.yahoo.com/markets/article/even-if-youve-never-bought-ai-stocks-theyre-probably-in-your-portfolio-100000480.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht deutet lediglich auf die verbreitete Präsenz von AI-Stocks in Portfolio's hin und weist keine klaren kursrelevanten Informationen aus. Die laufende Strategie bleibt unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Even if you've never bought AI stocks, they're probably in your portfolio",
+          "link": "https://finance.yahoo.com/markets/article/even-if-youve-never-bought-ai-stocks-theyre-probably-in-your-portfolio-100000480.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung durch neue Nuclear-Projekt-Partnerschaften, die strategische Richtung und zukünftige Einnahmequellen beeinflussen könnten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Vistra, Amazon, and X-energy Partner to Advance Development of 1-Gigawatt Advanced Nuclear Project in PJM",
+          "link": "https://finance.yahoo.com/energy/articles/vistra-amazon-x-energy-partner-100000909.html?.tsrc=rss"
+        },
+        {
+          "title": "X-energy, Amazon, Vistra Announce 1 GW Advanced SMR Project in Pennsylvania",
+          "link": "https://finance.yahoo.com/energy/articles/x-energy-amazon-vistra-announce-100000362.html?.tsrc=rss"
         }
       ]
     }

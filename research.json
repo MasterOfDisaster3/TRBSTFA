@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T09:51:09+00:00",
+    "time": "2026-12-21T10:06:34+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.08,
-      "Rohöl Brent (BZ=F)": 3.39,
-      "Weizen (ZW=F)": 5.63,
-      "Gold (GC=F)": -0.65,
-      "Erdgas (NG=F)": -10.71,
-      "Volatilitätsindex VIX (^VIX)": -27.79,
+      "Rohöl WTI (CL=F)": 3.74,
+      "Rohöl Brent (BZ=F)": 3.1,
+      "Weizen (ZW=F)": 5.58,
+      "Gold (GC=F)": -0.57,
+      "Erdgas (NG=F)": -10.59,
+      "Volatilitätsindex VIX (^VIX)": -27.63,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.81
+      "Euro in Dollar (EURUSD=X)": -0.83
     }
   },
   "NVDA": {
@@ -86,27 +86,26 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T09:51:22+00:00",
+    "time": "2026-12-21T10:06:49+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Entwicklungslinien und die zitierten Schlagzeilen deuten weder auf eine klar positive noch auf eine negative Richtung hin. Amazon bleibt in der Ökosphäre der KI und E-Commerce, wobei es Risiken und Chancen gleichermaßen gibt. Der Makro-Context zeigt variierende Bewegungen, die sowohl positiv als auch negativ auf AMZN einwirken könnten.",
+    "reason": "Die aktuellen Makrodaten und die Aktienbewegungen sind gemischt, aber die Schlagzeilen deuten auf mögliche positive Entwicklungen hin, insbesondere im Bereich Cloud-Dienste und E-Commerce. Gleichzeitig sind jedoch Risiken zu beachten, insbesondere in den Globalen Handelsbereichen.",
     "risks": [
-      "Künstliche Intelligenz-Valuations-Excesses",
-      "Rohölpreis-Instabilität",
-      "Globaler Wettbewerbsdruck durch Microsoft und Google",
-      "Niedergang des Streaming-Markts"
+      "Fallende Erdgaspreise können das Interesse an alternativen Energiesystemen, wie die genannten nuklearen Projekte, verringern.",
+      "Stürmische Globalhandelstrends könnten auf eine schwächere Wachstumsperspektive für E-Commerce und Cloud-Dienste hinweisen.",
+      "Wachsender Konkurrenzkampf und zunehmende Regulierungsansprüche in den Cloud-Diensten könnten zu higher-cost structures führen."
     ],
     "related": [
-      "AMZN",
-      "ADBE",
-      "NFLX",
+      "AMZN.S",
       "GOOGL",
+      "NFLX",
+      "BABA",
       "CL=F"
     ],
     "topics": [
-      "Künstliche Intelligenz",
+      "Cloud-Dienste",
       "E-Commerce",
-      "Streaming",
-      "Wirtschaftswachstum"
+      "Globaler Handel",
+      "Digitalisierung"
     ]
   },
   "GOOGL": {
