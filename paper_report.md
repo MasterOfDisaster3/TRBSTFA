@@ -5,36 +5,36 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,345.00 |
-| Marktwert Portfolio | 4,496.94 | 4,202.39 |
+| Marktwert Portfolio | 4,498.36 | 4,203.71 |
 | Liquidität (Cash) | 5,496.47 | 5,136.45 |
-| **Depotwert gesamt** | **9,993.41** | **9,338.84** |
-| **Performance seit Start** | **-6.59 (-0.07 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.50 % | |
+| **Depotwert gesamt** | **9,994.83** | **9,340.16** |
+| **Performance seit Start** | **-5.17 (-0.05 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.46 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.82; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Nvidia und Vistra und haben keinen direkten Einfluss auf Apple. Der positive Marktstimmung gegenüber AI-Technologien bleibt unverändert, obwohl fallende Erdgaspreise eine potenzielle Risikoquelle darstellen.)
-- MSFT (aufwaerts): hold – Kurs 461.97
-- NVDA (volatil): hold – Kurs 142.08; 3 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich nicht direkt auf Nvidia. Es handelt sich um Ereignisse aus dem Einzelhandel und eine Aktie von IonQ, die kein direkter Einfluss auf Nvidia haben dürfte. Die geopolitischen Risiken und Wettbewerbsbedingungen bleiben bestehen, aber es besteht kein Anlass zur Änderu)
-- AMZN (aufwaerts): hold – Kurs 268.62; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten beziehen sich auf andere Unternehmen und weisen keinen klaren Einfluss auf Amazon.com, Inc. (AMZN) auf.)
-- GOOGL (abwaerts): hold – Kurs 290.68; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich auf Microsoft und zeigen keine Kursrelevanten Informationen für Google.)
-- META (seitwaerts): hold – Kurs 726.75
-- JPM (seitwaerts): hold – Kurs 305.70
-- XOM (seitwaerts): hold – Kurs 155.35
-- KO (aufwaerts): hold – Kurs 92.56
-- SPY (volatil): hold – Kurs 731.03
+- AAPL (aufwaerts): hold – Kurs 341.04
+- MSFT (aufwaerts): hold – Kurs 462.20; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich primär auf Amazon und betreffen Microsoft (MSFT) nicht direkt. Der Untergewichtige Position in MSFT wird erwähnt, was als neutral aufgefasst werden kann, da es nicht als aktueller negativer Faktor wirkt, sondern als aktuelles Marktverständnis.)
+- NVDA (volatil): hold – Kurs 141.98; 1 neue Meldung(en), Sprachmodell: kauf_pausieren ()
+- AMZN (aufwaerts): hold – Kurs 268.53; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen besprechen strategische Entscheidungen und Technologieentwicklungen von Amazon, die in der kurzen Sicht den Markt nicht eindeutig positiv oder negativ beeinflussen. Der aktuelle Lagebildsatz bleibt neutral, und die makroökonomischen Indikatoren sind gemischt. Die gegenwärtige Strate)
+- GOOGL (abwaerts): hold – Kurs 290.66; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strukturelle Änderungen und Marktreaktionen sind möglich, da Amazon sich mit externen AI-Shopping-Entitäten zusammenarbeitet und Musk über seine Pläne für Grok spricht, was potenziell Konkurrenz für GOOGL darstellt.)
+- META (seitwaerts): hold – Kurs 726.71; 3 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Nachrichten zu Meta. Allgemeine Marktbewegungen und andere Unternehmen werden besprochen, was nicht direkt Meta betrifft.)
+- JPM (seitwaerts): hold – Kurs 305.67
+- XOM (seitwaerts): hold – Kurs 155.55
+- KO (aufwaerts): hold – Kurs 92.57
+- SPY (volatil): hold – Kurs 730.72
 - SH (volatil): hold – Kurs 33.85
-- PSQ (volatil): hold – Kurs 26.78
+- PSQ (volatil): hold – Kurs 26.81
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.82 | 681.64 | +0.86 |
-| JPM | 3 | 304.38 | 305.70 | 917.10 | +0.43 |
-| KO | 10 | 93.43 | 92.56 | 925.60 | -0.93 |
-| PSQ | 37 | 26.80 | 26.78 | 990.95 | -0.08 |
+| AAPL | 2 | 337.93 | 341.04 | 682.08 | +0.92 |
+| JPM | 3 | 304.38 | 305.67 | 917.01 | +0.42 |
+| KO | 10 | 93.43 | 92.57 | 925.65 | -0.92 |
+| PSQ | 37 | 26.80 | 26.81 | 991.97 | +0.02 |
 | SH | 29 | 34.03 | 33.85 | 981.65 | -0.52 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)

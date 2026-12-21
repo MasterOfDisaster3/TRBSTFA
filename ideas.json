@@ -2189,5 +2189,43 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T17:55:24+00:00",
+    "comment": "Basierend auf den bisherigen Ergebnissen und der Nachbetrachtung, sind die folgenden neuen Parametervarianten sinnvoll, um die Flexibilität der Strategie zu erhöhen und die Reaktion auf geänderte Marktbedingungen zu verbessern.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 15, 60)",
+        "why": "Eine flexiblere Version von rsi_reversion, die schnellere Reaktionen auf Kursbewegungen ermöglicht.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -1.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 55, 80)",
+        "why": "Eine Kombination von rsi_reversion und trend_rsi, um eine bessere Reaktion auf geänderte Trends zu ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -2.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(4, 30, 75)",
+        "why": "Eine längere RSI-Periode, um tiefsitzende Trends besser zu erkennen und zu handhaben.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 15, 50, 100)",
+        "why": "Ein kürzerer RSI-Zeitraum, um schneller auf Trends zu reagieren, während die Verkaufsbedingungen geändert werden.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -3.0
+        }
+      }
+    ]
   }
 ]

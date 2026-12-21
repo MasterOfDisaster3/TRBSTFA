@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T17:34:56+00:00",
+    "time": "2026-12-21T17:54:50+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.63,
-      "Rohöl Brent (BZ=F)": 3.72,
-      "Weizen (ZW=F)": 5.44,
-      "Gold (GC=F)": -1.37,
-      "Erdgas (NG=F)": -11.35,
-      "Volatilitätsindex VIX (^VIX)": -27.14,
+      "Rohöl WTI (CL=F)": 4.86,
+      "Rohöl Brent (BZ=F)": 3.93,
+      "Weizen (ZW=F)": 5.82,
+      "Gold (GC=F)": -1.31,
+      "Erdgas (NG=F)": -11.14,
+      "Volatilitätsindex VIX (^VIX)": -28.93,
       "US-Zinsen 10 Jahre (^TNX)": 3.13,
-      "Euro in Dollar (EURUSD=X)": -0.8
+      "Euro in Dollar (EURUSD=X)": -0.78
     }
   },
   "NVDA": {
@@ -104,27 +104,27 @@
     ]
   },
   "GOOGL": {
-    "time": "2026-12-21T16:59:59+00:00",
-    "bias": "positiv",
-    "reason": "Die positiven Schlagzeilen um OpenAI und die hohen Kurssteigerungen von 5% in fünf Tagen deuten auf eine optimistische Sichtweise hin. Neben den positiven Makroindikatoren wie der Verfall des VIX, die eine niedrige Volatilität signalisiert, und der Stärkung des US-Dollars, wirkt sich auch der positive Makro-Background positiv auf die Aktie aus.",
+    "time": "2026-12-21T17:55:05+00:00",
+    "bias": "neutral",
+    "reason": "Derzeit gibt es weder stark positive noch negative Indikatoren, die die Aktie klar in eine bestimmte Richtung drücken. Die makroökonomischen Faktoren weisen auf ein gemischtes Bild hin, mit wachsenden Energiekosten, aber einer allgemeinen Rückreifes der Börsen. Die Themen wie Konzernkonkurrenz, Digitalisierung und Wirtschaftswachstum haben ein eher neutral bis positiv ausgesehen, obwohl sie sich über verschiedene Unternehmensgruppen verteilen.",
     "risks": [
-      "Geopolitische Spannungen könnten negativ auf die Aktie wirken, insbesondere wenn sie die Cloud-Dienste oder den E-Commerce-Betrieb beeinträchtigen.",
-      "Die E-Commerce-Branchen sind besonders stark mit Viren und Rechtsstreitigkeiten verbunden, die unerwartete Herausforderungen verursachen könnten.",
-      "Die Regulierungen im Bereich Social Media könnten negative Auswirkungen auf Google haben, insbesondere wenn sie auf eine Verringerung der Markttätigkeit oder zusätzliche Kosten hindeuten."
+      "Höhere Energiekosten könnten die Gewinnm Margen des Unternehmens belasten",
+      "Die Konkurrenz in der IT-Branche kann zu steigenden Kosten und Verlusten führen",
+      "Die Unsicherheiten in der geopolitischen Situation könnten negative Wirkungen auf die Aktie haben"
     ],
     "related": [
       "GOOGL",
       "AMZN",
+      "MSFT",
       "FB",
       "NFLX",
-      "META",
-      "CL=F"
+      "AAPL"
     ],
     "topics": [
-      "Cloud-Dienste",
-      "E-Commerce",
-      "Social Media",
-      "Filminhalte"
+      "Konzernkonkurrenz",
+      "Digitalisierung",
+      "Wirtschaftswachstum",
+      "Energiepreise"
     ]
   },
   "XOM": {
