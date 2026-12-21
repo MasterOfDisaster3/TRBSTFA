@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9343000135323347,
-  "last_equity": 9997.197182092666,
+  "fx_rate_to_eur": 0.9342000228076177,
+  "last_equity": 9996.848646554947,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -739,6 +739,10 @@
     {
       "time": "2026-12-21T19:04:43+00:00",
       "equity": 9997.2
+    },
+    {
+      "time": "2026-12-21T19:09:36+00:00",
+      "equity": 9996.85
     }
   ],
   "start_capital": 10000.0,
@@ -1114,6 +1118,7 @@
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
+      "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "605af28d-09d1-34e9-9928-4fc093d2960d",
@@ -1613,35 +1618,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T19:04:21+00:00",
-    "MSFT": "2026-12-21T19:04:20+00:00",
-    "NVDA": "2026-12-21T19:04:26+00:00",
-    "AMZN": "2026-12-21T19:04:28+00:00",
-    "GOOGL": "2026-12-21T19:04:32+00:00",
-    "META": "2026-12-21T19:04:32+00:00",
-    "JPM": "2026-12-21T19:04:20+00:00",
-    "XOM": "2026-12-21T19:04:25+00:00",
-    "KO": "2026-12-21T19:04:35+00:00",
-    "SPY": "2026-12-21T19:04:35+00:00",
-    "SH": "2026-12-21T19:02:59+00:00",
-    "PSQ": "2026-12-21T19:04:37+00:00",
-    "ANT": "2026-12-21T19:04:39+00:00"
+    "AAPL": "2026-12-21T19:09:22+00:00",
+    "MSFT": "2026-12-21T19:09:19+00:00",
+    "NVDA": "2026-12-21T19:09:24+00:00",
+    "AMZN": "2026-12-21T19:09:24+00:00",
+    "GOOGL": "2026-12-21T19:09:26+00:00",
+    "META": "2026-12-21T19:09:27+00:00",
+    "JPM": "2026-12-21T19:09:24+00:00",
+    "XOM": "2026-12-21T19:09:10+00:00",
+    "KO": "2026-12-21T19:09:18+00:00",
+    "SPY": "2026-12-21T19:09:31+00:00",
+    "SH": "2026-12-21T19:09:32+00:00",
+    "PSQ": "2026-12-21T19:09:32+00:00",
+    "ANT": "2026-12-21T19:09:35+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf allgemeine Anlageempfehlungen und bet trifft keine spezifischen Ereignisse, die die laufende Strategie betreffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Skip the crowded AI trade for these 5 safer year-end stock picks",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/skip-crowded-ai-trade-5-135028920.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "ANT",
@@ -4728,6 +4720,19 @@
           "link": "https://www.fool.com/investing/2026/12/21/anthropic-is-up-nearly-70-since-its-ipo-is-it-a-buy-at-usd140-for-2027/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T19:09:24+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile weist keine direkten Auswirkungen auf Amazon auf. Die technischen Indikatoren und das geopolitische Lagebild bleiben neutral, was eine Änderung der Strategie nicht rechtfertigt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Sector Update: Energy Stocks Gain Monday Afternoon",
+          "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-gain-monday-190404925.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4735,15 +4740,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 143.9,
+      "last": 144.05,
       "anchor": 109.45,
       "zone": [
-        129.34,
-        139.42
+        129.36,
+        139.45
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T19:04:39+00:00"
+      "time": "2026-12-21T19:09:35+00:00"
     }
   },
   "news_block": {
