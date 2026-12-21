@@ -46,7 +46,7 @@
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.9336999743440337,
-  "last_equity": 9990.838905725479,
+  "last_equity": 9993.636793527603,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -583,6 +583,10 @@
     {
       "time": "2026-12-21T15:49:38+00:00",
       "equity": 9990.84
+    },
+    {
+      "time": "2026-12-21T15:54:38+00:00",
+      "equity": 9993.64
     }
   ],
   "start_capital": 10000.0,
@@ -635,6 +639,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "005ac9be-705f-3c47-ae8a-5f9e0d316619",
       "9c6b257e-009a-304d-9330-67585681898a",
       "a3bd8641-a05e-3bd9-8868-0def59ddf8c6",
       "366a9411-7f5e-364e-b87b-7147863d17f9",
@@ -647,13 +652,14 @@
       "851508d1-7a31-302c-989b-e7052eb2c530",
       "a26c8237-f701-3d0e-bffb-685080180634",
       "a1a7c681-1a34-32c1-8b71-cda7293475a3",
-      "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
       "86868486-a09b-3a42-b4ca-934289bbdc47",
+      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
-      "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
+      "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
@@ -865,7 +871,6 @@
       "57f03668-c517-3ef1-bebe-ed9c9f5d6c72",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
-      "d2bd2816-5b50-38aa-8559-d06c17173757",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "861b2759-6efc-3167-9c6d-191ea16472e8",
       "91de72f8-eab9-32e3-ab2b-5f2fb16cf727",
@@ -875,6 +880,8 @@
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
+      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "d2bd2816-5b50-38aa-8559-d06c17173757",
       "195dde37-7519-37e0-b17a-324b96711dc4",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "5f5bc05f-27b9-37c9-a067-ddf40f099ee0",
@@ -928,6 +935,7 @@
       "a3bd8641-a05e-3bd9-8868-0def59ddf8c6",
       "7acee19c-eb7a-4b91-bcd3-0bc958b837e5",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
+      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "64ceab13-5e47-4cdb-a155-d8be3273e92d",
       "555e37a5-891c-3142-b7c7-3f24e17c58ad",
@@ -995,6 +1003,7 @@
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
+      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "235376db-7315-3ec7-967f-ff0cfd4b038f",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
@@ -1171,8 +1180,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1190,12 +1199,13 @@
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "467b670c-e221-3ff1-9e53-89d2233334c1",
       "acf49044-8f15-337e-b7d8-5eb61374f708",
+      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
       "753e1536-189f-49df-b7ff-fb910815e88c",
       "0e7e8726-ad5e-3156-8231-f454c9a3a711",
-      "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
       "25039981-2442-4757-9b78-bd00b7403cf1",
@@ -1263,87 +1273,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T15:49:18+00:00",
-    "MSFT": "2026-12-21T15:49:19+00:00",
-    "NVDA": "2026-12-21T15:49:17+00:00",
-    "AMZN": "2026-12-21T15:49:22+00:00",
-    "GOOGL": "2026-12-21T15:49:23+00:00",
-    "META": "2026-12-21T15:49:25+00:00",
-    "JPM": "2026-12-21T15:49:23+00:00",
-    "XOM": "2026-12-21T15:49:21+00:00",
-    "KO": "2026-12-21T15:49:25+00:00",
-    "SPY": "2026-12-21T15:49:31+00:00",
-    "SH": "2026-12-21T15:49:28+00:00",
-    "PSQ": "2026-12-21T15:49:32+00:00",
-    "ANT": "2026-12-21T15:49:34+00:00"
+    "AAPL": "2026-12-21T15:54:17+00:00",
+    "MSFT": "2026-12-21T15:54:19+00:00",
+    "NVDA": "2026-12-21T15:54:13+00:00",
+    "AMZN": "2026-12-21T15:54:22+00:00",
+    "GOOGL": "2026-12-21T15:54:25+00:00",
+    "META": "2026-12-21T15:54:25+00:00",
+    "JPM": "2026-12-21T15:54:24+00:00",
+    "XOM": "2026-12-21T15:54:26+00:00",
+    "KO": "2026-12-21T15:54:31+00:00",
+    "SPY": "2026-12-21T15:54:30+00:00",
+    "SH": "2026-12-21T15:54:27+00:00",
+    "PSQ": "2026-12-21T15:54:05+00:00",
+    "ANT": "2026-12-21T15:54:35+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Zukunftsprognose ohne aktuellen Einfluss",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Apple Stock in 10 Years: Here's the Price I Think It Reaches",
-          "link": "https://www.fool.com/investing/2026/12/21/apple-stock-in-10-years-here-s-the-price-i-think-it-reaches/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet lediglich auf eine mögliche Änderung des Kapazitätsaufbaus bei KI-Firmen hin und betont das Vorliegen von Kreditdisziplin. Dies hat keinen direkten Einfluss auf das Unternehmen Google und legt keinen Grund für eine strategische Änderung nahe.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "JPMorgan, Bernstein See AI Capex Boom Giving Way To Credit Discipline In 2027 — Meta, Google, Hyperscalers Better Placed To Reap Gain",
-          "link": "https://stocktwits.com/news-articles/markets/equity/jp-morgan-bernstein-see-ai-capex-boom-giving-way-to-credit-discipline-in-2027-meta-google-hyperscalers-better-placed-to-reap-gain/cNdQcNHRa3L?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Konsumetfonds und spezifische Aktien und weisen keine direkte Kursrelevanz für SPY auf. Die Makroindikatoren zeigen volatiles Ölpreisniveau und ein abnehmendes Erdgaspreisniveau, aber keine offensichtlichen negativen Einflüsse auf SPY.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Retail Therapy — Consumer ETFs Diverge, But KMX, TSLA, FNKO Rally, WOOF, STLA, LEN Stocks Lead The Declines",
-          "link": "https://stocktwits.com/news-articles/markets/equity/retail-therapy-consumer-etf-diverge-karmax-tesla-funko-rally-petco-stellantis-lennar-stocks-lead-the-declines/cNdQc8QRa3i?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen betreffen zukünftige Geschäftsmethoden und die wettbewerbsbezogene Strategie von JPMorgan und Hyperskalern. Dies hat keine direkte Kurswirkung und ist bereits in der Strategie integriert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "JPMorgan, Bernstein See AI Capex Boom Giving Way To Credit Discipline In 2027 — Meta, Google, Hyperscalers Better Placed To Reap Gain",
-          "link": "https://stocktwits.com/news-articles/markets/equity/jp-morgan-bernstein-see-ai-capex-boom-giving-way-to-credit-discipline-in-2027-meta-google-hyperscalers-better-placed-to-reap-gain/cNdQcNHRa3L?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Der Vertrag mit Zipline für die Lieferungen mit Drohnen stellt eine positive Nachricht dar, da er die innovative Logistik von Amazon stärkt. Allerdings ist die Implementierung erst ab 2027 geplant und hat keine direkte Kurswirkung. Das aktuelle Lagebild bleibt neutral, sodass keine Änderung der Stra",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon signs Zipline deal for drone deliveries from 2027",
-          "link": "https://www.retail-insight-network.com/news/amazon-zipline-deal-drone-deliveries-2027/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "ANT",
@@ -4350,6 +4295,75 @@
           "link": "https://finance.yahoo.com/video/futures-up-as-nvidia-and-alphabet-fuel-rally-openai-stops-training-of-experimental-model-143949397.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T15:54:19+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf allgemeine Risiken durch AI-cyberattacks und催化剂推动的AI交易策略。这些信息虽然涉及潜在风险，但并未直接针对微软（MSFT）的业务状况或市场地位产生直接影响。目前的宏观经济环境显示出一些不确定性和风险（如油价上涨、Zinssatzanstiege），但这些因素已在整体市场中被考虑。因此，没有足够的理由调整当前的无操作策略。",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Microsoft boss warns AI cyberattacks risk imposing a ‘permanent tax on the world’",
+          "link": "https://www.proactiveinvestors.com/companies/news/1103911/microsoft-boss-warns-ai-cyberattacks-risk-imposing-a-permanent-tax-on-the-world-1103911.html?.tsrc=rss"
+        },
+        {
+          "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
+          "link": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T15:54:22+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf AI, eine zukunftsweisende Technologie, die bei Nvidia eine positive Dynamik verursacht, während sie bei Amazon weniger relevant ist. Da keine direkten Veränderungen in Amazon's Lage bild erwähnt wurden, bleibt die Strategie unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
+          "link": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T15:54:25+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Nvidia und nicht direkt auf Google. Der aktuelle Lagebildausschnitt zeigt neutral-günstige Indikatoren für Google und gibt keinen direkten Anlass für eine strategische Änderung.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
+          "link": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T15:54:25+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten beziehen sich auf Nvidia und haben keine direkte Auswirkung auf META.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
+          "link": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T15:54:35+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf zukünftige Strategien für den AI-Bereich und potenzielle Anreize für Nvidia. Für ANT gibt es aktuell keine direkten Anweisungen, was die laufende Strategie nicht beeinflusst.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Ways to survive the AI trade in 2027, catalysts to Nvidia rally",
+          "link": "https://finance.yahoo.com/video/ways-to-survive-the-ai-trade-in-2027-catalysts-to-nvidia-rally-150432878.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4357,15 +4371,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 139.34,
+      "last": 140.98,
       "anchor": 109.45,
       "zone": [
-        128.89,
-        138.51
+        129.05,
+        138.83
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T15:49:34+00:00"
+      "time": "2026-12-21T15:54:35+00:00"
     }
   },
   "news_block": {

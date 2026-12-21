@@ -5,24 +5,24 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,337.00 |
-| Marktwert Portfolio | 4,494.37 | 4,196.39 |
+| Marktwert Portfolio | 4,497.17 | 4,199.00 |
 | Liquidität (Cash) | 5,496.47 | 5,132.05 |
-| **Depotwert gesamt** | **9,990.84** | **9,328.45** |
-| **Performance seit Start** | **-9.16 (-0.09 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.71 % | |
+| **Depotwert gesamt** | **9,993.64** | **9,331.06** |
+| **Performance seit Start** | **-6.36 (-0.06 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.73 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.92
-- MSFT (aufwaerts): hold – Kurs 464.31
-- NVDA (volatil): hold – Kurs 143.63; 2 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung und Geopolitik)
-- AMZN (aufwaerts): hold – Kurs 268.32
-- GOOGL (abwaerts): hold – Kurs 296.21
-- META (seitwaerts): hold – Kurs 730.80
-- JPM (seitwaerts): hold – Kurs 305.92
-- XOM (seitwaerts): hold – Kurs 155.38
-- KO (aufwaerts): hold – Kurs 92.43
-- SPY (volatil): hold – Kurs 732.55
+- AAPL (aufwaerts): hold – Kurs 341.19
+- MSFT (aufwaerts): hold – Kurs 464.55; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf allgemeine Risiken durch AI-cyberattacks und催化剂推动的AI交易策略。这些信息虽然涉及潜在风险，但并未直接针对微软（MSFT）的业务状况或市场地位产生直接影响。目前的宏观经济环境显示出一些不确定性和风险（如油价上涨、Zinssatzanstiege），但这些因素已在整体市场中被考虑。因此，没有足够的理由调整当前的无操作策略。)
+- NVDA (volatil): hold – Kurs 143.28
+- AMZN (aufwaerts): hold – Kurs 268.29; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf AI, eine zukunftsweisende Technologie, die bei Nvidia eine positive Dynamik verursacht, während sie bei Amazon weniger relevant ist. Da keine direkten Veränderungen in Amazon's Lage bild erwähnt wurden, bleibt die Strategie unverändert.)
+- GOOGL (abwaerts): hold – Kurs 295.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Nvidia und nicht direkt auf Google. Der aktuelle Lagebildausschnitt zeigt neutral-günstige Indikatoren für Google und gibt keinen direkten Anlass für eine strategische Änderung.)
+- META (seitwaerts): hold – Kurs 728.54; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten beziehen sich auf Nvidia und haben keine direkte Auswirkung auf META.)
+- JPM (seitwaerts): hold – Kurs 305.99
+- XOM (seitwaerts): hold – Kurs 155.60
+- KO (aufwaerts): hold – Kurs 92.62
+- SPY (volatil): hold – Kurs 732.58
 - SH (volatil): hold – Kurs 33.77
 - PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
@@ -31,11 +31,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.92 | 681.84 | +0.89 |
-| JPM | 3 | 304.38 | 305.92 | 917.76 | +0.51 |
-| KO | 10 | 93.43 | 92.43 | 924.25 | -1.07 |
+| AAPL | 2 | 337.93 | 341.19 | 682.38 | +0.97 |
+| JPM | 3 | 304.38 | 305.99 | 917.97 | +0.53 |
+| KO | 10 | 93.43 | 92.62 | 926.25 | -0.86 |
 | PSQ | 37 | 26.80 | 26.79 | 991.23 | -0.05 |
-| SH | 29 | 34.03 | 33.77 | 979.29 | -0.76 |
+| SH | 29 | 34.03 | 33.77 | 979.33 | -0.75 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
