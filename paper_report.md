@@ -5,37 +5,37 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,349.00 |
-| Marktwert Portfolio | 4,499.76 | 4,206.82 |
+| Marktwert Portfolio | 4,499.54 | 4,206.62 |
 | Liquidität (Cash) | 5,496.47 | 5,138.65 |
-| **Depotwert gesamt** | **9,996.23** | **9,345.47** |
-| **Performance seit Start** | **-3.77 (-0.04 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.15 % | |
+| **Depotwert gesamt** | **9,996.01** | **9,345.27** |
+| **Performance seit Start** | **-3.99 (-0.04 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.22 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9349 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 339.10
-- MSFT (aufwaerts): hold – Kurs 460.85
-- NVDA (volatil): hold – Kurs 141.21
-- AMZN (aufwaerts): hold – Kurs 267.45; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile zeigt positive Entwicklung in AWS und Cloud-Demand, was die Strategie nicht beeinflusst, da keine aktive Strategie läuft.)
-- GOOGL (abwaerts): hold – Kurs 289.74
-- META (seitwaerts): hold – Kurs 727.10; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Hims & Hers und enthält keine Kursrelevanten Informationen für Meta. Der Marktrückgang von Hims & Hers wirkt sich nicht auf Meta aus.)
-- JPM (seitwaerts): hold – Kurs 305.21
-- XOM (seitwaerts): hold – Kurs 155.46
-- KO (aufwaerts): hold – Kurs 92.57
-- SPY (volatil): hold – Kurs 728.44
-- SH (volatil): hold – Kurs 33.95
-- PSQ (volatil): hold – Kurs 26.91
+- AAPL (aufwaerts): hold – Kurs 339.41
+- MSFT (aufwaerts): hold – Kurs 461.29
+- NVDA (volatil): hold – Kurs 141.38; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich auf SpaceX und weisen kein Kursrelevantes Ereignis für NVDA auf.)
+- AMZN (aufwaerts): hold – Kurs 267.85
+- GOOGL (abwaerts): hold – Kurs 289.70
+- META (seitwaerts): hold – Kurs 727.28
+- JPM (seitwaerts): hold – Kurs 305.18
+- XOM (seitwaerts): hold – Kurs 155.41
+- KO (aufwaerts): hold – Kurs 92.65
+- SPY (volatil): hold – Kurs 728.93
+- SH (volatil): hold – Kurs 33.94
+- PSQ (volatil): hold – Kurs 26.88
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 339.10 | 678.19 | +0.35 |
-| JPM | 3 | 304.38 | 305.21 | 915.64 | +0.27 |
-| KO | 10 | 93.43 | 92.57 | 925.70 | -0.92 |
-| PSQ | 37 | 26.80 | 26.91 | 995.67 | +0.40 |
-| SH | 29 | 34.03 | 33.95 | 984.55 | -0.23 |
+| AAPL | 2 | 337.93 | 339.41 | 678.82 | +0.44 |
+| JPM | 3 | 304.38 | 305.18 | 915.54 | +0.26 |
+| KO | 10 | 93.43 | 92.65 | 926.55 | -0.83 |
+| PSQ | 37 | 26.80 | 26.88 | 994.38 | +0.27 |
+| SH | 29 | 34.03 | 33.94 | 984.26 | -0.26 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

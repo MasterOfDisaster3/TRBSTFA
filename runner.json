@@ -46,7 +46,7 @@
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.934899990894636,
-  "last_equity": 9996.226221475601,
+  "last_equity": 9996.012281808853,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -655,6 +655,10 @@
     {
       "time": "2026-12-21T17:19:37+00:00",
       "equity": 9996.23
+    },
+    {
+      "time": "2026-12-21T17:24:33+00:00",
+      "equity": 9996.01
     }
   ],
   "start_capital": 10000.0,
@@ -798,7 +802,7 @@
       "10b4547d-e857-32fb-af3e-eb0174f82d26",
       "f17e7368-0891-38b1-86c7-1fd8620d1f59",
       "e609c1e6-79de-382e-91f4-8406686ada71",
-      "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
+      "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
       "ca9a8325-14a9-3cc5-b0f6-a63050412128",
       "f586bb2b-fa21-3679-b884-682b51832b50",
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
@@ -807,6 +811,7 @@
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "a734422d-929a-3f9c-8f04-5a13966896ad",
       "445ece18-d158-3e23-bcb2-93f24e6faa6e",
+      "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
       "bbd358b0-08d5-3027-aa98-5070d3f06c5a",
       "7732697a-e13f-3ce8-bd76-f312126dae33",
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
@@ -1317,8 +1322,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1429,35 +1434,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T17:19:10+00:00",
-    "MSFT": "2026-12-21T17:19:19+00:00",
-    "NVDA": "2026-12-21T17:19:21+00:00",
-    "AMZN": "2026-12-21T17:19:22+00:00",
-    "GOOGL": "2026-12-21T17:19:25+00:00",
-    "META": "2026-12-21T17:19:25+00:00",
-    "JPM": "2026-12-21T17:19:25+00:00",
-    "XOM": "2026-12-21T17:19:17+00:00",
-    "KO": "2026-12-21T17:19:25+00:00",
-    "SPY": "2026-12-21T17:19:30+00:00",
-    "SH": "2026-12-21T17:18:40+00:00",
-    "PSQ": "2026-12-21T17:19:20+00:00",
-    "ANT": "2026-12-21T17:19:34+00:00"
+    "AAPL": "2026-12-21T17:24:19+00:00",
+    "MSFT": "2026-12-21T17:24:15+00:00",
+    "NVDA": "2026-12-21T17:24:17+00:00",
+    "AMZN": "2026-12-21T17:24:22+00:00",
+    "GOOGL": "2026-12-21T17:24:25+00:00",
+    "META": "2026-12-21T17:24:24+00:00",
+    "JPM": "2026-12-21T17:24:26+00:00",
+    "XOM": "2026-12-21T17:24:26+00:00",
+    "KO": "2026-12-21T17:24:25+00:00",
+    "SPY": "2026-12-21T17:24:26+00:00",
+    "SH": "2026-12-21T17:24:10+00:00",
+    "PSQ": "2026-12-21T17:24:27+00:00",
+    "ANT": "2026-12-21T17:24:32+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Jefferies Has a Surprising Message for Nvidia Stock Investors",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/jefferies-surprising-message-nvidia-stock-120145786.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "ANT",
@@ -4540,6 +4532,19 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-slides-ai-lab-joins-171047385.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T17:24:17+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf SpaceX und weisen kein Kursrelevantes Ereignis für NVDA auf.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "If You Bought $1,000 of SpaceX at Its $150 Opening Trade, Here's What You'd Have Now -- and What I'd Do Next",
+          "link": "https://www.fool.com/investing/2026/12/21/if-you-bought-usd1-000-of-spacex-at-its-usd150-opening-trade-here-s-what-you-d-have-now-and-what-i-d-do-next/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4547,15 +4552,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 143.11,
+      "last": 143.78,
       "anchor": 109.45,
       "zone": [
-        129.26,
-        139.26
+        129.33,
+        139.39
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T17:19:34+00:00"
+      "time": "2026-12-21T17:24:32+00:00"
     }
   },
   "news_block": {
