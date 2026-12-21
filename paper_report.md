@@ -1,4 +1,4 @@
-# Paper-Trading 2026-12-20 (Spielgeld, keine echten Orders)
+# Paper-Trading 2026-12-21 (Spielgeld, keine echten Orders)
 
 Depot eröffnet am 2026-12-20.
 
@@ -21,7 +21,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
-- KO (aufwaerts): hold – Kurs 93.38
+- KO (aufwaerts): hold – Kurs 93.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft eine historische Wiederherstellung des Aktienpreises von Coca-Cola nach einem langen Verluststreik und weist auf zukunftsgewisse Trends hin, die aber nicht direkt kursrelevant sind. Momentan ist keine aktive Strategie aktiviert.)
 - SPY (volatil): hold – Kurs 727.39
 - SH (volatil): hold – Kurs 34.01
 - PSQ (volatil): hold – Kurs 26.79
