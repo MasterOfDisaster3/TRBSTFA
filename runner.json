@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344000256640632,
-  "last_equity": 9997.059542093277,
+  "fx_rate_to_eur": 0.9343000135323347,
+  "last_equity": 9996.142332468033,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -711,6 +711,10 @@
     {
       "time": "2026-12-21T18:29:42+00:00",
       "equity": 9997.06
+    },
+    {
+      "time": "2026-12-21T18:34:35+00:00",
+      "equity": 9996.14
     }
   ],
   "start_capital": 10000.0,
@@ -1146,6 +1150,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "11777987-ba33-3b5a-8b21-81427c52c184",
       "4c4ba5f5-4bcf-39ab-8564-5fef6a7e036c",
       "d92f7275-9232-355d-951e-5a6837030ec0",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
@@ -1153,6 +1158,7 @@
       "5fa33326-c65a-3376-8255-bd2839ecd7a0",
       "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
       "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
+      "d54c4efd-689a-3807-b40b-fd4e418dfa87",
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
@@ -1438,8 +1444,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1561,39 +1567,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T18:29:20+00:00",
-    "MSFT": "2026-12-21T18:29:22+00:00",
-    "NVDA": "2026-12-21T18:29:21+00:00",
-    "AMZN": "2026-12-21T18:29:25+00:00",
-    "GOOGL": "2026-12-21T18:29:28+00:00",
-    "META": "2026-12-21T18:29:28+00:00",
-    "JPM": "2026-12-21T18:29:33+00:00",
-    "XOM": "2026-12-21T18:29:34+00:00",
-    "KO": "2026-12-21T18:29:30+00:00",
-    "SPY": "2026-12-21T18:29:36+00:00",
-    "SH": "2026-12-21T18:29:10+00:00",
-    "PSQ": "2026-12-21T18:29:33+00:00",
-    "ANT": "2026-12-21T18:29:41+00:00"
+    "AAPL": "2026-12-21T18:34:21+00:00",
+    "MSFT": "2026-12-21T18:34:22+00:00",
+    "NVDA": "2026-12-21T18:34:22+00:00",
+    "AMZN": "2026-12-21T18:34:22+00:00",
+    "GOOGL": "2026-12-21T18:34:24+00:00",
+    "META": "2026-12-21T18:34:27+00:00",
+    "JPM": "2026-12-21T18:34:26+00:00",
+    "XOM": "2026-12-21T18:34:27+00:00",
+    "KO": "2026-12-21T18:34:30+00:00",
+    "SPY": "2026-12-21T18:34:31+00:00",
+    "SH": "2026-12-21T18:32:54+00:00",
+    "PSQ": "2026-12-21T18:34:12+00:00",
+    "ANT": "2026-12-21T18:34:33+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neue Schlagzeile bezieht sich auf eine Partnerverbindung und einen Vertrag, was positiv für das Unternehmen ist. Die zweite Schlagzeile ist eher spekulativ und bezieht sich auf eine andere Aktie. Das Lagebild bleibt positiv, und es gibt keine klaren Risiken, die die laufende Strategie beeinfluss",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Exascale and SUNON Establish Partner-Owned Model With $8.2 Million NVIDIA B300 Cluster Contract",
-          "link": "https://finance.yahoo.com/technology/ai/articles/exascale-sunon-establish-partner-owned-133000225.html?.tsrc=rss"
-        },
-        {
-          "title": "Palantir Stock Is About $3 a Share From $500 Billion. Time to Take Profits?",
-          "link": "https://247wallst.com/investing/2026/12/21/palantir-stock-is-about-3-a-share-from-500-billion-time-to-take-profits/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "AMZN",
@@ -4680,6 +4669,23 @@
           "link": "https://www.trefis.com/stock/glw/articles/636938/corning-fell-99-when-fiber-was-72-of-sales-ai-fiber-is-49-now/2026-12-21?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T18:34:24+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen betreffen die Websiten von Shopify und Ingram Micro und potenzielle neue Geschäftsfelder. Diese Informationen sind nicht direkt relevant für die Aktie GOOGL und die aktuellen positiven Trends.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Shopify Website Development Launch Checks Cover the Product Facts Shopping Engines Read",
+          "link": "https://finance.yahoo.com/small-business/articles/shopify-website-development-launch-checks-183000076.html?.tsrc=rss"
+        },
+        {
+          "title": "Ingram Micro Expands Google Cloud Alliance: A New Growth Catalyst?",
+          "link": "https://finance.yahoo.com/technology/ai/articles/ingram-micro-expands-google-cloud-172400319.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4687,15 +4693,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.79,
+      "last": 145.04,
       "anchor": 109.45,
       "zone": [
-        129.43,
-        139.6
+        129.45,
+        139.65
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T18:29:41+00:00"
+      "time": "2026-12-21T18:34:33+00:00"
     }
   },
   "news_block": {

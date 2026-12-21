@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,344.00 |
-| Marktwert Portfolio | 4,500.59 | 4,205.35 |
-| Liquidität (Cash) | 5,496.47 | 5,135.90 |
-| **Depotwert gesamt** | **9,997.06** | **9,341.25** |
-| **Performance seit Start** | **-2.94 (-0.03 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.37 % | |
+| Startkapital | 10,000.00 | 9,343.00 |
+| Marktwert Portfolio | 4,499.67 | 4,204.04 |
+| Liquidität (Cash) | 5,496.47 | 5,135.35 |
+| **Depotwert gesamt** | **9,996.14** | **9,339.40** |
+| **Performance seit Start** | **-3.86 (-0.04 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.38 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.03
-- MSFT (aufwaerts): hold – Kurs 459.71
-- NVDA (volatil): hold – Kurs 141.84; 1 neue Meldung(en), Sprachmodell: unveraendert (neben den positiven Kursentwicklungen der vergangenen 5 Tage besteht aktuell kein klares Kursrelevantes Ereignis, das die Strategie beeinflussen würde.)
-- AMZN (aufwaerts): hold – Kurs 268.10; 1 neue Meldung(en), Sprachmodell: neu_pruefen (X-energy Stock Surges 17% on Amazon-Backed Nuclear Project)
-- GOOGL (abwaerts): hold – Kurs 289.86; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich auf andere Unternehmen und haben keinen direkten Einfluss auf GOOGL.)
-- META (seitwaerts): hold – Kurs 723.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf Corning, einen unabhängigen Hersteller, der keine direkte Auswirkung auf Meta hat. Das Lagebild zeigt stabilisierte Rohstoffe und Marktdynamiken, was für Meta neutral ist.)
-- JPM (seitwaerts): hold – Kurs 305.49
-- XOM (seitwaerts): hold – Kurs 155.89
-- KO (aufwaerts): hold – Kurs 92.70
-- SPY (volatil): hold – Kurs 730.09; 1 neue Meldung(en), Sprachmodell: neu_pruefen (strukturelle Änderung in der Geschäftsstrategie oder Struktur von Corning, das Unternehmen ist ein Zulieferer für viele Unternehmen im S&P 500, was die zukünftige Abhängigkeit und Marktkonkurrenz beeinflussen könnte.)
+- AAPL (aufwaerts): hold – Kurs 341.14
+- MSFT (aufwaerts): hold – Kurs 459.76
+- NVDA (volatil): hold – Kurs 141.72
+- AMZN (aufwaerts): hold – Kurs 268.00
+- GOOGL (abwaerts): hold – Kurs 289.81; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen betreffen die Websiten von Shopify und Ingram Micro und potenzielle neue Geschäftsfelder. Diese Informationen sind nicht direkt relevant für die Aktie GOOGL und die aktuellen positiven Trends.)
+- META (seitwaerts): hold – Kurs 723.96
+- JPM (seitwaerts): hold – Kurs 305.26
+- XOM (seitwaerts): hold – Kurs 155.81
+- KO (aufwaerts): hold – Kurs 92.66
+- SPY (volatil): hold – Kurs 730.19
 - SH (volatil): hold – Kurs 33.88
-- PSQ (volatil): hold – Kurs 26.83
+- PSQ (volatil): hold – Kurs 26.82
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.03 | 682.06 | +0.92 |
-| JPM | 3 | 304.38 | 305.49 | 916.48 | +0.37 |
-| KO | 10 | 93.43 | 92.70 | 927.00 | -0.78 |
-| PSQ | 37 | 26.80 | 26.83 | 992.53 | +0.08 |
-| SH | 29 | 34.03 | 33.88 | 982.52 | -0.43 |
+| AAPL | 2 | 337.93 | 341.14 | 682.29 | +0.95 |
+| JPM | 3 | 304.38 | 305.26 | 915.78 | +0.29 |
+| KO | 10 | 93.43 | 92.66 | 926.60 | -0.82 |
+| PSQ | 37 | 26.80 | 26.82 | 992.34 | +0.06 |
+| SH | 29 | 34.03 | 33.88 | 982.66 | -0.42 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
