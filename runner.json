@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9337999619961611,
-  "last_equity": 9998.555447015762,
+  "fx_rate_to_eur": 0.9338999710654494,
+  "last_equity": 9998.146845254898,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -611,6 +611,10 @@
     {
       "time": "2026-12-21T16:24:56+00:00",
       "equity": 9998.56
+    },
+    {
+      "time": "2026-12-21T16:29:48+00:00",
+      "equity": 9998.15
     }
   ],
   "start_capital": 10000.0,
@@ -626,7 +630,7 @@
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "45e63ea4-d53a-31ab-906e-b86aaf656d28",
-      "7a73256f-e539-3344-a5ac-33ee2c386cea",
+      "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "e609c1e6-79de-382e-91f4-8406686ada71",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
@@ -637,6 +641,7 @@
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
+      "7a73256f-e539-3344-a5ac-33ee2c386cea",
       "7cf8d1e7-358b-3ee1-8a54-369222d78e8e",
       "e25a8021-7321-3cc7-8789-fa9089689d0c",
       "49c41a70-bce4-3941-abbc-efdcbb3e742f",
@@ -748,16 +753,18 @@
       "9ba46430-5e9d-3b61-b2b2-6721b5dcd43b",
       "9da5a91e-3d0b-3a67-9319-b1f618e2e1eb",
       "91c170d1-b429-348f-a4a0-2724b09eadf7",
+      "9d1e1f15-bbf9-3465-91b3-55c1041e1878",
+      "f102c516-4af8-37ed-b712-5725f1693f4a",
       "7732697a-e13f-3ce8-bd76-f312126dae33",
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
       "60889807-7cf8-3988-8791-ba8ae9a4a5fc",
       "e8b65f3b-838a-3f3a-90a6-5372de8932ec",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
-      "8f868f50-2a99-3434-a9c9-6bb2b492a374",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
-      "d34f309d-5f89-31e2-9683-e1eb66d1d33e",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
+      "8f868f50-2a99-3434-a9c9-6bb2b492a374",
+      "d34f309d-5f89-31e2-9683-e1eb66d1d33e",
       "e2263d8b-6dd6-3802-9171-2dc3eee49426",
       "e1c5a8f0-c217-3d24-8a93-c3f72fef5350",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
@@ -903,14 +910,14 @@
     ],
     "AMZN": [
       "bab0fe40-409e-4564-aaec-5a1e4162fbcd",
+      "968881cf-9f43-3745-8cbc-3c9edf624ac8",
+      "2964555b-d93b-3160-b353-77d15952fdf3",
       "c6a72e64-42e7-323f-bf5d-dfb3a75d7238",
       "a9c133ae-dcf2-30c2-97fd-a0fee97c749d",
       "484d6d26-72ff-3067-b4a8-be9a22d103c9",
       "19d6614b-709c-363a-908f-a492d30f1510",
       "a26c8237-f701-3d0e-bffb-685080180634",
       "57f03668-c517-3ef1-bebe-ed9c9f5d6c72",
-      "4c9d12e9-0d78-365a-9a82-382380d77862",
-      "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "861b2759-6efc-3167-9c6d-191ea16472e8",
@@ -922,6 +929,8 @@
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "4c9d12e9-0d78-365a-9a82-382380d77862",
+      "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "b1686519-1047-3ff4-9e36-c4217f3f1269",
       "ab74ab9e-d012-3356-b972-f2d1956f9d25",
@@ -974,6 +983,7 @@
     "GOOGL": [
       "bcba770f-147d-362a-82e8-fe08f90db90c",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
+      "090aa511-a612-39f7-b880-c5e983026b2f",
       "39c05c3c-5dac-3665-9584-28e293cb0a17",
       "335b5f2b-1cf7-346e-ab99-eefe03882d61",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
@@ -1050,7 +1060,7 @@
       "dadeb448-f945-37cf-94d6-7fd59bb04395",
       "54a940ee-86c5-325b-abaf-5943fb4736d6",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
-      "9488a200-5648-3e85-9b21-0ce12daca5bf",
+      "090aa511-a612-39f7-b880-c5e983026b2f",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "70746e8f-9de4-4f29-9950-03e66d55e390",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
@@ -1064,6 +1074,7 @@
       "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b",
       "91fb0ece-7eef-36e1-b4f0-94d7da1e4417",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "9488a200-5648-3e85-9b21-0ce12daca5bf",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "826d5166-c443-3a87-85d4-36f805b5e391",
       "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
@@ -1244,6 +1255,7 @@
       "bf07146c-5197-4da0-b4b5-beaa0e2e259c",
       "0041c13a-f446-4514-9870-44cc74a6fade",
       "55b54d0b-e361-3006-8f8c-4c2523778753",
+      "2964555b-d93b-3160-b353-77d15952fdf3",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "53c48ab6-f4b7-3762-b02b-d30660737006",
@@ -1258,8 +1270,8 @@
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
-      "753e1536-189f-49df-b7ff-fb910815e88c",
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
+      "753e1536-189f-49df-b7ff-fb910815e88c",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "467b670c-e221-3ff1-9e53-89d2233334c1",
       "7a066073-eb7e-3b26-b849-8946212af17e",
@@ -1335,108 +1347,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T16:24:19+00:00",
-    "MSFT": "2026-12-21T16:24:19+00:00",
-    "NVDA": "2026-12-21T16:24:30+00:00",
-    "AMZN": "2026-12-21T16:24:32+00:00",
-    "GOOGL": "2026-12-21T16:24:36+00:00",
-    "META": "2026-12-21T16:24:40+00:00",
-    "JPM": "2026-12-21T16:24:41+00:00",
-    "XOM": "2026-12-21T16:24:40+00:00",
-    "KO": "2026-12-21T16:24:43+00:00",
-    "SPY": "2026-12-21T16:24:47+00:00",
-    "SH": "2026-12-21T16:24:30+00:00",
-    "PSQ": "2026-12-21T16:24:42+00:00",
-    "ANT": "2026-12-21T16:24:53+00:00"
+    "AAPL": "2026-12-21T16:29:19+00:00",
+    "MSFT": "2026-12-21T16:29:24+00:00",
+    "NVDA": "2026-12-21T16:29:26+00:00",
+    "AMZN": "2026-12-21T16:29:28+00:00",
+    "GOOGL": "2026-12-21T16:29:31+00:00",
+    "META": "2026-12-21T16:29:36+00:00",
+    "JPM": "2026-12-21T16:29:35+00:00",
+    "XOM": "2026-12-21T16:29:39+00:00",
+    "KO": "2026-12-21T16:29:41+00:00",
+    "SPY": "2026-12-21T16:29:39+00:00",
+    "SH": "2026-12-21T16:29:08+00:00",
+    "PSQ": "2026-12-21T16:29:36+00:00",
+    "ANT": "2026-12-21T16:29:45+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf eine neue Werbungsmethode bei Meta hin und erwartet man eine positive Auswirkung auf dieROI. Allerdings ist dies in der neutralen Makrolage und den aktuellen positiven Trends nicht kursrelevant.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Meta Will Use Muse Chats to Target Ads. Any Extra Ad ROI Is “Very, Very Valuable” for Meta",
-          "link": "https://www.tikr.com/blog/meta-will-use-muse-chats-to-target-ads-any-extra-ad-roi-is-very-very-valuable-for-meta?ref=yahoofinance&tlnk=yf-261221-gqfqjf7c&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen enthalten keine offensichtlich kursrelevanten Informationen, die die laufende Strategie beeinflussen könnten. Die Nachrichten sind eher allgemein und beziehen sich auf die zukünftige Analyse von Analysten. Der momentane Trend der Aktie NVDA ist ansteigend, und die makroökonomischen ",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Cantor Fitzgerald’s Top 3 Chip Stocks for 2027 -- and the 1 Stock on the List I’d Dump",
-          "link": "https://www.fool.com/investing/2026/12/21/cantor-fitzgerald-s-top-3-chip-stocks-for-2027-and-the-1-stock-on-the-list-i-d-dump/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf die Earnings-Growth von Micron im S&P, was keinen direkten Einfluss auf MSFT hat. Der Makro-Lagebildunterschied in der Volatilität des VIX und der steigenden Zinssätze bleibt neutral, da keine klaren Anzeichen für einen Kursverlauf bei MSFT vorhanden sind.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Micron Is “Two and a Half Full Percentage Points” of S&P Earnings Growth, Talkington Says. Index Funds Ride Memory Prices",
-          "link": "https://www.tikr.com/blog/micron-is-two-and-a-half-full-percentage-points-of-sp-earnings-growth-talkington-says-index-funds-ride-memory-prices?ref=yahoofinance&tlnk=yf-261221-3j96fgr7&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen weisen keine direkten, kursrelevanten Einflüsse auf NVDA auf. Das Lagebild zeigt trotz einiger Warnsignale einen neutralen Standpunkt und einen ansteigenden Aktienkurs. Die gegebenen Schlagzeilen beziehen sich auf allgemeine Marktentwicklungen und nicht spezifisch auf NVDA.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "5 winners and 5 losers that helped or hurt your portfolio in 2026",
-          "link": "https://financialpost.com/investing/5-winners-losers-helped-hurt-portfolio-2026/?.tsrc=rss"
-        },
-        {
-          "title": "Tech on Deck to Lift Wall Street Pre-Bell; Asia, Europe Up",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/tech-deck-lift-wall-street-110903561.html?.tsrc=rss"
-        },
-        {
-          "title": "Micron Is “Two and a Half Full Percentage Points” of S&P Earnings Growth, Talkington Says. Index Funds Ride Memory Prices",
-          "link": "https://www.tikr.com/blog/micron-is-two-and-a-half-full-percentage-points-of-sp-earnings-growth-talkington-says-index-funds-ride-memory-prices?ref=yahoofinance&tlnk=yf-261221-3j96fgr7&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf einen Persönlichkeitsforscher und sprechen nicht direkt über Meta oder die technischen Aspekte des Unternehmens. Die aktuelle Lage und Makrolage deuten eher positiv und stabil auf, was die laufende Strategie nicht beeinflusst.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Stop buying crap: Stacy London's new rules of smart shopping",
-          "link": "https://finance.yahoo.com/video/stop-buying-crap-stacy-londons-110000419.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen beziehen sich auf die nächste Woche und bieten keine klaren Anhaltspunkte für die laufende Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Five things to watch in markets in the week ahead",
-          "link": "https://finance.yahoo.com/markets/articles/five-things-watch-markets-week-110334869.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4426,6 +4352,92 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/top-midday-stories-openai-reportedly-161505904.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T16:29:19+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile berichtet über einen strategischen Schritt bei Amazon, der jedoch nicht direkt auf Apple einwirkt. Das Lagebild bleibt positiv, und es gibt keinerlei Indikatoren für negative Auswirkungen auf Apple.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon opens storefront to AI assistant Instinct in notable strategic shift",
+          "link": "https://finance.yahoo.com/technology/ai/articles/amazon-opens-storefront-ai-assistant-161827088.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:29:26+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten betreffen andere Unternehmen und die Strategie für NVDA ist derzeit nicht aktiv.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Micron Just Demolished Earnings, but the Stock Is Still Plunging. The Reason Is Obvious.",
+          "link": "https://www.fool.com/investing/2026/12/21/micron-just-demolished-earnings-but-the-stock-is-still-plunging-the-reason-is-obvious/?.tsrc=rss"
+        },
+        {
+          "title": "Capital One Buys Itself Used Cars For Christmas",
+          "link": "https://app.moby.co/home/news/news-capital-one-buys-itself-used-cars-for-christmas?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:29:28+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung (neue AI-Strategie und Geschäftsidee)",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon opens storefront to AI assistant Instinct in notable strategic shift",
+          "link": "https://finance.yahoo.com/technology/ai/articles/amazon-opens-storefront-ai-assistant-161827088.html?.tsrc=rss"
+        },
+        {
+          "title": "Amazon's $300 Billion Anthropic Stake Now Swings Its Profit",
+          "link": "https://www.trefis.com/stock/amzn/articles/637132/amazon-s-300-billion-anthropic-stake-now-swings-its-profit/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:29:31+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile bezieht sich auf Booking Holdings und hat keinen direkten Einfluss auf GOOGL. Der aktuelle Lagebildbericht ist neutral und zeigt potenzielle positive Trends für Google, die Makro-Indikatoren sind gemischt, aber stabil. Es gibt keine neuen Kursrelevanten Informationen, die die St",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Booking Holdings Stock Is Having Its Worst Year Since 2008. Buy the Dip?",
+          "link": "https://247wallst.com/investing/2026/12/21/booking-holdings-stock-is-having-its-worst-year-since-2008-buy-the-dip/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:29:36+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Booking Holdings und weisen keinen direkten Einfluss auf Meta auf. Das Lagebild zeigt gemischte Trends, aber keine klaren Anzeichen für eine negative Entwicklung von Meta. Die Makro-Move sind auch nicht eindeutig negativ, wobei der Fallende Erdgas-Kurs zu potenziel",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Booking Holdings Stock Is Having Its Worst Year Since 2008. Buy the Dip?",
+          "link": "https://247wallst.com/investing/2026/12/21/booking-holdings-stock-is-having-its-worst-year-since-2008-buy-the-dip/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T16:29:45+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "Strategie neu testen. Das Ereignis Amazon's $300 Billion Anthropic Stake Now Swings Profit könnte eine strukturelle Veränderung in der Industrie bedeuten und die Position von ANT beeinflussen. Zusätzlich sind die geopolitischen und makroökonomischen Risiken erwähnt, die für die Strategie relevant si",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Amazon's $300 Billion Anthropic Stake Now Swings Its Profit",
+          "link": "https://www.trefis.com/stock/amzn/articles/637132/amazon-s-300-billion-anthropic-stake-now-swings-its-profit/2026-12-21?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4433,15 +4445,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 139.6,
+      "last": 140.1,
       "anchor": 109.45,
       "zone": [
-        128.91,
-        138.56
+        128.96,
+        138.66
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T16:24:53+00:00"
+      "time": "2026-12-21T16:29:45+00:00"
     }
   },
   "news_block": {

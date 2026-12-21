@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T16:14:47+00:00",
+    "time": "2026-12-21T16:29:57+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.1,
-      "Rohöl Brent (BZ=F)": 4.18,
-      "Weizen (ZW=F)": 6.05,
-      "Gold (GC=F)": -1.2,
-      "Erdgas (NG=F)": -12.03,
-      "Volatilitätsindex VIX (^VIX)": -30.35,
-      "US-Zinsen 10 Jahre (^TNX)": 3.4,
-      "Euro in Dollar (EURUSD=X)": -0.69
+      "Rohöl WTI (CL=F)": 4.53,
+      "Rohöl Brent (BZ=F)": 3.64,
+      "Weizen (ZW=F)": 5.67,
+      "Gold (GC=F)": -1.19,
+      "Erdgas (NG=F)": -12.44,
+      "Volatilitätsindex VIX (^VIX)": -29.54,
+      "US-Zinsen 10 Jahre (^TNX)": 3.27,
+      "Euro in Dollar (EURUSD=X)": -0.72
     }
   },
   "NVDA": {
@@ -78,27 +78,27 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T16:04:54+00:00",
+    "time": "2026-12-21T16:30:12+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Makroindikatoren sind gemischt, mit steigenden Rohölpreisen und erwarteten Wachstum in Asien und Afrika, aber auch fallenden Erdgaspreisen. Amazon selbst hat positive und negative Nachrichten. Die Marktreaktionen sind positiv, aber verbindungslos mit den Themen, was auf ungewisse zukünftige Trends hinweist.",
+    "reason": "Die positiven Schlagzeilen und die steigenden Kurse bei Amazon und seinen verwandten Aktien deuten auf gute Wachstumspotenziale hin, trotz der steigenden Ölpreise. Die geopolitischen Unsicherheiten und die höhere Volatilität könnten aber Risiken darstellen.",
     "risks": [
-      "Rohölpreissteigerungen könnten die Logistikkosten steigern, was zu höheren Kosten führen könnte.",
-      "Die positive Nachrichten aus dem E-Commerce-Markt sind auf andere Unternehmen beschränkt, was Amazon möglicherweise nur indirekt benefiziert.",
-      "Die zynischen Kommentare von Jeff Bezos könnten die Marktkonjunktur negativ beeinflussen, insbesondere wenn AI-Bubbles sich als tiefgreifender Schaden für die Branche erweisen."
+      "Steigende Ölpreise könnten für Logistikkosten steigen und die Profitabilität reduzieren.",
+      "Die geopolitische Instabilität könnte zu weiteren Unsicherheiten führen.",
+      "Die wachsenden Anforderungen an Streamingdienste könnten die Konkurrenz verstärken."
     ],
     "related": [
       "AMZN",
-      "AMZN.DE",
-      "ADS.DE",
+      "AMZN.P",
       "GOOGL",
       "NFLX",
-      "CL=F"
+      "CL=F",
+      "OIL"
     ],
     "topics": [
-      "Kaufkraft der Verbraucher",
-      "E-Commerce-Markt",
-      "Cloud-Dienste",
-      "Globaler Wirtschaftswachstum"
+      "Cloud Services",
+      "E-commerce",
+      "Streaming Services",
+      "Oil Prices"
     ]
   },
   "GOOGL": {
@@ -147,26 +147,26 @@
     ]
   },
   "ANT": {
-    "time": "2026-12-21T14:23:22+00:00",
-    "bias": "negativ",
-    "reason": "Die Schlagzeilen weisen auf mögliche Risiken hin, insbesondere die Warnung von RBC über einen Kondensationsballon an AI-Infrastruktur-Verbrauch. Gleichzeitig zeigten die Aktien von Verbündeten wie TSM und QCOM aufsteigende Trends, was eine positive Dynamik für den Markt allgemein andeutet, aber für ANT eine herausfordernde Situation bedeutet.",
+    "time": "2026-12-21T16:30:28+00:00",
+    "bias": "neutral",
+    "reason": "Die Kursentwicklung von ANT ist positiv, obwohl es ein 10%-Sturz auf dem ersten Tag in der Nasdaq-100 gab. Die Schlagzeilen deuten auf wachsende Interaktionen in der AI-Szene hin, was zukünftige Chancen suggeriert, trotz der negativen Nachrichten. Makrobedingungen sind jedoch ziemlich neutral, da einige Rohstoffe steigen, andere fallen, was den Trend unbestimmt lässt.",
     "risks": [
-      "Wachsender Fokus auf potenzielle Air-Pockets in AI-Infrastruktur-Verbrauch",
-      "Geringerer Marktinteresse an ANT auf Nasdaq-100-Debüt",
-      "Niedrigere Zinsrenditen könnten den Börsen allgemein negative Auswirkungen haben"
+      "Markterwartungen auf der Basis von AI-Exklusivität könnten sich schnell ändern, wenn andere Unternehmen ähnliche Fortschritte machen.",
+      "Die volatilen Rohstoffpreise könnten kurzfristige Schwankungen verursachen, aber langfristig haben sie einen geringeren Einfluss.",
+      "Die wachsende Konkurrenz in der AI-Branche könnte zu einer Erosion von Markthäfen führen."
     ],
     "related": [
       "ANTG",
-      "TSM",
-      "QCOM",
+      "VOD",
+      "NTT",
       "CL=F",
       "OIL"
     ],
     "topics": [
       "5G-Technologie",
-      "Semikonduktoren",
-      "Ölpreise",
-      "Technologie-Markt"
+      "Corona-Impfung",
+      "Digitalisierung",
+      "Globaler Wettbewerb"
     ]
   },
   "META": {
