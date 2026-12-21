@@ -1,38 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-21T11:53:21+00:00",
+    "time": "2026-12-21T11:58:17+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.61,
-      "Rohöl Brent (BZ=F)": 3.96,
-      "Weizen (ZW=F)": 5.39,
-      "Gold (GC=F)": -0.81,
-      "Erdgas (NG=F)": -10.13,
-      "Volatilitätsindex VIX (^VIX)": -28.24,
+      "Rohöl WTI (CL=F)": 4.48,
+      "Rohöl Brent (BZ=F)": 3.95,
+      "Weizen (ZW=F)": 5.44,
+      "Gold (GC=F)": -0.82,
+      "Erdgas (NG=F)": -10.18,
+      "Volatilitätsindex VIX (^VIX)": -28.36,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.72
+      "Euro in Dollar (EURUSD=X)": -0.7
     }
   },
   "NVDA": {
-    "time": "2026-12-21T11:48:30+00:00",
+    "time": "2026-12-21T11:58:28+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Daten zeigen eine gemischte Reaktion auf die Aktie NVDA. Während der Aktienmarkt als günstig beziehungsweise stabil betrachtet wird, gibt es gleichzeitig auch einige Risiken und negative Indikationen, insbesondere im Bereich der Semikondukteurbranche und der Technologie-Marktallianzen.",
+    "reason": "Die aktuelle Makrolage zeigt variierende Trends, insbesondere mit dem signifikanten Fall des Erdgaspreises. Die Schlagzeilen deuten sowohl auf positive als auch negative Aspekte hin, was eine neutrale Bilanz ergibt.",
     "risks": [
-      "Die Kurssteigerung von NVDA und AMD zeigt, dass der Markt für semikoduktoren immer noch sehr angespannt ist, aber gleichzeitig existiert das Risiko einer möglichen Korrektur, wie es bereits bei andere",
-      "Das Auftreten einer KI-Blase könnte zu einem Marktbruch führen, was sowohl für NVDA als auch für seine Verbündeten wie AMD und Microsoft einen potenziellen Risikofaktor darstellen könnte.",
-      "Die instabilen Erdölpreise könnten die Wirtschaftsgesundheit beeinträchtigen und damit den technologischen Markt negativ beeinflussen, insbesondere wenn es zu weiteren Instabilitätstendenzen kommt."
+      "Fallender Erdgaspreis könnte den Gewinnstreuungen der Unternehmen negativ beeinflussen.",
+      "Geopolitische Unsicherheiten bleiben ein Risiko, da sie die globalen Marktkonstanten beeinflussen können.",
+      "Die abnehmenden Kurse von AMD und Intel deuten auf mögliche Konkurrenzressourcen hin, die Nvidia bedrohen könnten."
     ],
     "related": [
       "AMD",
       "MSFT",
-      "GOOGL",
-      "OIL",
-      "CL=F"
+      "INTC",
+      "CL=F",
+      "OIH"
     ],
     "topics": [
-      "Semikondukteurbranche",
-      "Technologie-Markt",
-      "Cloud-Dienste",
-      "Erdölpreise"
+      "AMD",
+      "Semikondensatoren",
+      "Microchips",
+      "Geopolitik"
     ]
   },
   "JPM": {
@@ -82,26 +82,26 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T10:06:49+00:00",
+    "time": "2026-12-21T11:58:40+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Makrodaten und die Aktienbewegungen sind gemischt, aber die Schlagzeilen deuten auf mögliche positive Entwicklungen hin, insbesondere im Bereich Cloud-Dienste und E-Commerce. Gleichzeitig sind jedoch Risiken zu beachten, insbesondere in den Globalen Handelsbereichen.",
+    "reason": "Die Schlagzeilen weisen auf positive Entwicklungsmöglichkeiten hin, insbesondere durch neue Partnereinrichtungen und Expansionen. Allerdings gibt es auch negative Indikatoren, wie fallende Erdgaspreise, die globale Wirtschaftszuordnungen und Klimapolitik. Die US-Wirtschaftsindikatoren sind gemischtsignaltrig.",
     "risks": [
-      "Fallende Erdgaspreise können das Interesse an alternativen Energiesystemen, wie die genannten nuklearen Projekte, verringern.",
-      "Stürmische Globalhandelstrends könnten auf eine schwächere Wachstumsperspektive für E-Commerce und Cloud-Dienste hinweisen.",
-      "Wachsender Konkurrenzkampf und zunehmende Regulierungsansprüche in den Cloud-Diensten könnten zu higher-cost structures führen."
+      "Fallende Erdgaspreise können zu reduziertem Profit an der Aktie führen.",
+      "Klimapolitik und E-Commerce-Regulierungen könnten zukünftige Wachstumsmöglichkeiten einschränken."
     ],
     "related": [
-      "AMZN.S",
+      "AMZN.ZS",
+      "ADS.DE",
+      "AMZN.O",
+      "AAPL",
       "GOOGL",
-      "NFLX",
-      "BABA",
       "CL=F"
     ],
     "topics": [
-      "Cloud-Dienste",
+      "US-Wirtschaft",
       "E-Commerce",
-      "Globaler Handel",
-      "Digitalisierung"
+      "Fachwarenhandel",
+      "Klimapolitik"
     ]
   },
   "GOOGL": {

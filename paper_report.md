@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,340.00 |
-| Marktwert Portfolio | 4,499.53 | 4,202.56 |
-| Liquidität (Cash) | 5,496.47 | 5,133.70 |
-| **Depotwert gesamt** | **9,996.00** | **9,336.26** |
+| Startkapital | 10,000.00 | 9,338.00 |
+| Marktwert Portfolio | 4,499.53 | 4,201.66 |
+| Liquidität (Cash) | 5,496.47 | 5,132.60 |
+| **Depotwert gesamt** | **9,996.00** | **9,334.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Mark Gurman's Bericht über die AI-Frist bei Apple ist zukunftsweisend, aber keine direkte Kursreaktion. Der Fokus liegt auf langfristigen Planungen und gibt aktuell keine Anhaltspunkte für Kursbewegungen.)
+- AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
-- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Meta und nicht direkt auf NVDA. Der Markt zeigt eine gemischte Reaktion, wobei sich die Kursentwicklungen von NVDA und AMD auf das semikoduktorenmarkt beziehen, was im Lagebild bereits erwähnt wurde. Die Rohstoffpreis- und Makro-Indikatoren weisen auf angespannte B)
-- AMZN (aufwaerts): hold – Kurs 264.38
-- GOOGL (abwaerts): hold – Kurs 282.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf Apple und potenzielle Herausforderungen bei der AI-Kapitalexpansionsbilanz. Da die laufende Strategie keine aktive Handlung vorsieht und die Schlagzeile keinen direkten Einfluss auf GOOGL hat, wird die Strategie unverändert behalten.)
-- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strukturelle Änderung im Raumfahrtsektor, Strategie neu testen.)
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Rücktrittsschlagzeile zeigt eine strategische Expansion durch Amazon in der Cloud-Dienste-Sektoren, was potenziell positive Auswirkungen haben könnte. Jedoch sind gleichzeitig Risiken im Bereich Globalhandel und Regulierungen erwähnt, die die Strategie neu prüfen lassen.)
+- GOOGL (abwaerts): hold – Kurs 282.49
+- META (seitwaerts): hold – Kurs 712.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile behandelte das Überbewertungsverhältnis von AppLovin, was keine direkte Auswirkung auf META hat. Das Lagebild zeigt zwar negative Trends, doch es gibt aktuell keine Kursrelevanten Neuigkeiten für META.)
 - JPM (seitwaerts): hold – Kurs 304.23
 - XOM (seitwaerts): hold – Kurs 154.31
 - KO (aufwaerts): hold – Kurs 93.38

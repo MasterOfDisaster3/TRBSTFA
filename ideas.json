@@ -1007,5 +1007,46 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T11:58:54+00:00",
+    "comment": "Die bisherigen Strategie-Parametervarianten haben gemischte Ergebnisse geliefert, bei einigen Aktien sind positive Ergebnisse zu beobachten, bei anderen nicht. Es gibt jedoch eine Menge Raum für Verbesserungen, insbesondere in der Anpassung der Strategien an die individuellen Marktverhältnisse der Aktien.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(5, 20, 70)",
+        "why": "Optimierung der RSI-Regression, um fehlerhafte Signale zu reduzieren.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "sma_cross(5, 50)",
+        "why": "Kürzere Kürzungs-Zeit窗口被意外关闭，正在显示JSON内容。继续生成JSON内容。",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 70, 125)",
+        "why": "Erhöhung der Trend-Identifikation, um schwache Trends zu erkennen und zu nutzen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "rsi_reversion(2, 10, 60)",
+        "why": "Reduzierung der RSI-Perioden, um schnelle Kursbewegungen schneller zu erkennen und zu handeln.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "sma_cross(30, 100)",
+        "why": "Erweiterung der Zeitreihen, um langfristige Trends besser zu erkennen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "rsi_reversion(14, 30, 65)",
+        "why": "Verbesserung der RSI-Regression, um fehlerhafte Signale zu reduzieren und gleichzeitig zu schnelleren Handlungen zu kommen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "trend_rsi(3, 20, 70, 125)",
+        "why": "Kombination der RSI-Regression mit der Trend-Identifikation, um robustere Handelsanweisungen zu erhalten.",
+        "widerlegt_wenn": null
+      }
+    ]
   }
 ]
