@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9355000090331436,
+  "fx_rate_to_eur": 0.9352999521903254,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -190,6 +190,10 @@
     },
     {
       "time": "2026-12-21T01:23:12+00:00",
+      "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T01:53:13+00:00",
       "equity": 9996.0
     }
   ],
@@ -469,12 +473,14 @@
       "ceb5c042-c99e-3b66-82e0-7696a72054c4",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "076ef0f2-7dc0-3787-b98a-e417c403c58b",
-      "0bed8390-fbe7-3aee-8160-6b66d2ac6160",
+      "a9839092-0e06-3e3d-a59a-955abb3ac52e",
       "694766cf-62be-3e17-aff9-d1ed1f2f673e",
       "9480eb75-7661-325c-9631-b97b34fe7853",
+      "487a09f4-1b54-387c-811a-537d69ecab1a",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
       "d3fe7e3f-4ab6-3dc8-9bf3-49d85ca8ec87",
       "22075657-d014-3aff-8b88-6529de4a63ca",
+      "0bed8390-fbe7-3aee-8160-6b66d2ac6160",
       "2670c80a-5d18-311a-8c4c-80072c7623b0",
       "72495b0c-d407-3c01-b5c9-322209f02842",
       "1bdc63c4-c9b5-3d7d-9f40-1f3bffbc224c",
@@ -855,6 +861,23 @@
         {
           "title": "Nvidia Stock Is on Track to Do Something It Has Never Done in Its 27-Year History.",
           "link": "https://www.fool.com/investing/2026/12/20/nvidia-stock-is-on-track-to-do-something-it-has-never-done-in-its-27-year-history/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf OpenAI und Anthropic, die nicht direkt mit der Aktie ANT verbunden sind. Aktuelle Makroereignisse wie die Preisanstiege von Rohstoffen und die volatilitätsreduzierte Stimmung haben mehr Einfluss auf die Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "OpenAI delayed its IPO while Anthropic went public during a selloff. Now lenders are getting squeamish. ‘There’s been a divergence between the two’",
+          "link": "https://finance.yahoo.com/technology/ai/articles/openai-delayed-ipo-while-anthropic-220601534.html?.tsrc=rss"
+        },
+        {
+          "title": "3 AI Infrastructure Stocks to Watch After Anthropic Tightens Claude Training Rules",
+          "link": "https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-watch-010830154.html?.tsrc=rss"
         }
       ]
     }
