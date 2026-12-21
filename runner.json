@@ -46,7 +46,7 @@
   "regime_stats": {},
   "closed": [],
   "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 9992.918867502212,
+  "last_equity": 9993.409706506729,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -675,6 +675,10 @@
     {
       "time": "2026-12-21T17:44:38+00:00",
       "equity": 9992.92
+    },
+    {
+      "time": "2026-12-21T17:49:39+00:00",
+      "equity": 9993.41
     }
   ],
   "start_capital": 10000.0,
@@ -689,7 +693,7 @@
       "0f133e5f-648f-381d-8acb-a0e0122a9c89",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
-      "45e63ea4-d53a-31ab-906e-b86aaf656d28",
+      "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "e609c1e6-79de-382e-91f4-8406686ada71",
       "f7cd1e51-8990-329d-8858-ba14c4805dff",
@@ -701,6 +705,7 @@
       "bcba770f-147d-362a-82e8-fe08f90db90c",
       "4eb69a93-66e0-3386-b48b-26aa60248ba1",
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
+      "45e63ea4-d53a-31ab-906e-b86aaf656d28",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "7a73256f-e539-3344-a5ac-33ee2c386cea",
@@ -732,6 +737,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
       "005ac9be-705f-3c47-ae8a-5f9e0d316619",
       "9c6b257e-009a-304d-9330-67585681898a",
       "a3bd8641-a05e-3bd9-8868-0def59ddf8c6",
@@ -747,7 +753,6 @@
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
-      "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
       "08692748-0c8c-3374-829e-a00493637660",
       "1bca1512-dd9f-3652-883e-342b693dfbad",
       "09a0b176-e981-3f9c-a2ce-0dae5c2a3d89",
@@ -811,25 +816,28 @@
     ],
     "NVDA": [
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
+      "481c0a10-3963-3b88-83ed-d7ecc825a429",
+      "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace",
       "285a0225-7b97-37d8-86c6-848ac065494b",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "1563e0a0-9d4b-3f3d-aec6-f544309a7552",
       "fdf509de-fdf6-30c7-ad19-cdecd5dcd700",
       "6a11a919-0a3f-3352-88e9-851dfd424fb1",
-      "2c9f849b-f70d-39b1-92a9-2c30b5603159",
-      "716f4318-0f76-323a-8e26-b709b70f813c",
+      "760ca9aa-e512-3910-ab3c-313e0a4746c0",
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
       "50c353b3-b416-324e-beea-47c38ad98f23",
       "ca9a8325-14a9-3cc5-b0f6-a63050412128",
       "f586bb2b-fa21-3679-b884-682b51832b50",
-      "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "a734422d-929a-3f9c-8f04-5a13966896ad",
       "b30ba984-f085-3448-9184-7309a4cd8e67",
+      "2c9f849b-f70d-39b1-92a9-2c30b5603159",
+      "716f4318-0f76-323a-8e26-b709b70f813c",
+      "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
       "489b5bd8-280b-357a-9126-586f9ec948af",
       "9d1e1f15-bbf9-3465-91b3-55c1041e1878",
       "445ece18-d158-3e23-bcb2-93f24e6faa6e",
@@ -998,7 +1006,6 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
-      "bab0fe40-409e-4564-aaec-5a1e4162fbcd",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
       "e12a871f-a0e7-39cd-ac24-311d0bf71589",
@@ -1008,7 +1015,9 @@
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "c6a72e64-42e7-323f-bf5d-dfb3a75d7238",
       "a9c133ae-dcf2-30c2-97fd-a0fee97c749d",
+      "844e8c28-bb89-3728-a24e-f626250f13aa",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
+      "e29734db-0e53-3272-988b-b372a8bb9df6",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
@@ -1016,8 +1025,9 @@
       "cf9fffea-3c1d-3222-9c78-1944d07adcff",
       "bcba770f-147d-362a-82e8-fe08f90db90c",
       "2e863df0-01b9-30ac-9056-f76db8afc1f3",
-      "1a758bbf-71bb-3971-a6fd-561f1ad082d9",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
+      "bab0fe40-409e-4564-aaec-5a1e4162fbcd",
+      "1a758bbf-71bb-3971-a6fd-561f1ad082d9",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "c35c21dc-4fe6-3089-baea-93dac1393d0e",
       "484d6d26-72ff-3067-b4a8-be9a22d103c9",
@@ -1079,6 +1089,7 @@
     ],
     "GOOGL": [
       "bcba770f-147d-362a-82e8-fe08f90db90c",
+      "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
@@ -1469,102 +1480,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T17:44:19+00:00",
-    "MSFT": "2026-12-21T17:44:21+00:00",
-    "NVDA": "2026-12-21T17:44:23+00:00",
-    "AMZN": "2026-12-21T17:44:25+00:00",
-    "GOOGL": "2026-12-21T17:44:29+00:00",
-    "META": "2026-12-21T17:44:20+00:00",
-    "JPM": "2026-12-21T17:44:27+00:00",
-    "XOM": "2026-12-21T17:44:29+00:00",
-    "KO": "2026-12-21T17:44:31+00:00",
-    "SPY": "2026-12-21T17:44:32+00:00",
-    "SH": "2026-12-21T17:44:17+00:00",
-    "PSQ": "2026-12-21T17:44:29+00:00",
-    "ANT": "2026-12-21T17:44:35+00:00"
+    "AAPL": "2026-12-21T17:49:18+00:00",
+    "MSFT": "2026-12-21T17:49:22+00:00",
+    "NVDA": "2026-12-21T17:49:24+00:00",
+    "AMZN": "2026-12-21T17:49:28+00:00",
+    "GOOGL": "2026-12-21T17:49:30+00:00",
+    "META": "2026-12-21T17:49:31+00:00",
+    "JPM": "2026-12-21T17:49:28+00:00",
+    "XOM": "2026-12-21T17:49:21+00:00",
+    "KO": "2026-12-21T17:49:34+00:00",
+    "SPY": "2026-12-21T17:49:35+00:00",
+    "SH": "2026-12-21T17:49:29+00:00",
+    "PSQ": "2026-12-21T17:49:10+00:00",
+    "ANT": "2026-12-21T17:49:38+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich hauptsächlich auf Allgemeinwissen und opiniosen über die Technologiebranche, ohne einen klaren Einfluss auf die spezifische Aktie Amazon zu deuten. Die Makroindikatoren weisen auf positive Tendenzen hin, aber die negativen Indikatoren wie die fallenden Erdgasprei",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Yorkville Ives picks five tech stocks for 2027",
-          "link": "https://www.proactiveinvestors.com/companies/news/1103898/yorkville-ives-picks-five-tech-stocks-for-2027-1103898.html?.tsrc=rss"
-        },
-        {
-          "title": "Opinion: Anthropic Won’t Get Monopoly Value: “It’s Just Not Happening,” per Gary Marcus. Amazon’s Anthropic Stake Has a Ceiling",
-          "link": "https://www.tikr.com/blog/opinion-anthropic-wont-get-monopoly-value-its-just-not-happening-per-gary-marcus-amazons-anthropic-stake-has-a-ceiling?ref=yahoofinance&tlnk=yf-261221-7f44wp28&.tsrc=rss"
-        },
-        {
-          "title": "AI Giants Are Rushing to Recruit Energy Experts to Meet Massive Power Needs",
-          "link": "https://finance.yahoo.com/energy/articles/ai-giants-rushing-recruit-energy-113013544.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen. Schlagzeilen deuten auf potenzielle Wandelbedingungen hin, wie z.B. die Eignung von Google für AI-Power-Neuigkeiten und die Herausforderungen an Anthropic, was die zukünftige AI-Bilanz und Marktposition von Google beeinflusst.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "AI Giants Are Rushing to Recruit Energy Experts to Meet Massive Power Needs",
-          "link": "https://finance.yahoo.com/energy/articles/ai-giants-rushing-recruit-energy-113013544.html?.tsrc=rss"
-        },
-        {
-          "title": "NowVertical Partners with Google Cloud to Launch Atalaya, an AI-Powered Fraud and Collusion Intelligence Solution",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nowvertical-partners-google-cloud-launch-123000047.html?.tsrc=rss"
-        },
-        {
-          "title": "Google's Gemini Push Takes an Unexpected Turn",
-          "link": "https://finance.yahoo.com/technology/ai/articles/googles-gemini-push-takes-unexpected-121355259.html?.tsrc=rss"
-        },
-        {
-          "title": "Opinion: Anthropic Won’t Get Monopoly Value: “It’s Just Not Happening,” per Gary Marcus. Amazon’s Anthropic Stake Has a Ceiling",
-          "link": "https://www.tikr.com/blog/opinion-anthropic-wont-get-monopoly-value-its-just-not-happening-per-gary-marcus-amazons-anthropic-stake-has-a-ceiling?ref=yahoofinance&tlnk=yf-261221-7f44wp28&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die neue Nachricht bezieht sich auf Gary Marcus' Meinung über Amazon's Anthropic und legt keinen negativen Druck auf META. Der Makro-Faktor zeigt ziemlich starke Volatilität, was jedoch nicht direkt auf META einwirkt, außer durch Indirekteinflüsse. Die negative Entwicklung von META basiert vor allem",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Opinion: Anthropic Won’t Get Monopoly Value: “It’s Just Not Happening,” per Gary Marcus. Amazon’s Anthropic Stake Has a Ceiling",
-          "link": "https://www.tikr.com/blog/opinion-anthropic-wont-get-monopoly-value-its-just-not-happening-per-gary-marcus-amazons-anthropic-stake-has-a-ceiling?ref=yahoofinance&tlnk=yf-261221-7f44wp28&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Nachrichten beziehen sich hauptsächlich auf Allgemeinmärkte und spezifische Unternehmen, die keine direkte Einflussnahme auf die aktuelle Strategie von ANT haben. Die Geopolitik und die Makro-Indikatoren weisen gemischte Trends auf, aber keine klare Richtung, die eine Änderung der Strategie rech",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Opinion: Anthropic Won’t Get Monopoly Value: “It’s Just Not Happening,” per Gary Marcus. Amazon’s Anthropic Stake Has a Ceiling",
-          "link": "https://www.tikr.com/blog/opinion-anthropic-wont-get-monopoly-value-its-just-not-happening-per-gary-marcus-amazons-anthropic-stake-has-a-ceiling?ref=yahoofinance&tlnk=yf-261221-7f44wp28&.tsrc=rss"
-        },
-        {
-          "title": "AI Giants Are Rushing to Recruit Energy Experts to Meet Massive Power Needs",
-          "link": "https://finance.yahoo.com/energy/articles/ai-giants-rushing-recruit-energy-113013544.html?.tsrc=rss"
-        },
-        {
-          "title": "Yorkville Ives picks five tech stocks for 2027",
-          "link": "https://www.proactiveinvestors.com/companies/news/1103898/yorkville-ives-picks-five-tech-stocks-for-2027-1103898.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "NVDA",
@@ -4584,6 +4515,70 @@
           "link": "https://www.tikr.com/blog/banning-open-weight-models-would-be-a-very-significant-mistake-per-andy-jassy-awss-cheaper-inference-plan-depends-on-them?ref=yahoofinance&tlnk=yf-261221-729cf29v&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T17:49:18+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Nvidia und Vistra und haben keinen direkten Einfluss auf Apple. Der positive Marktstimmung gegenüber AI-Technologien bleibt unverändert, obwohl fallende Erdgaspreise eine potenzielle Risikoquelle darstellen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia Rose 1%, but Amazon’s 20-Year Nuclear Power Deal Sent Vistra Stock Up 6%",
+          "link": "https://247wallst.com/investing/2026/12/21/nvidia-rose-1-but-amazons-20-year-nuclear-power-deal-sent-vistra-stock-up-6/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:49:24+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich nicht direkt auf Nvidia. Es handelt sich um Ereignisse aus dem Einzelhandel und eine Aktie von IonQ, die kein direkter Einfluss auf Nvidia haben dürfte. Die geopolitischen Risiken und Wettbewerbsbedingungen bleiben bestehen, aber es besteht kein Anlass zur Änderu",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "This Off-Price Retailer Keeps Winning Over Shoppers. Is the Stock Still a Buy?",
+          "link": "https://www.fool.com/investing/2026/12/21/this-off-price-retailer-keeps-winning-over-shoppers-is-the-stock-still-a-buy/?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia Rose 1%, but Amazon’s 20-Year Nuclear Power Deal Sent Vistra Stock Up 6%",
+          "link": "https://247wallst.com/investing/2026/12/21/nvidia-rose-1-but-amazons-20-year-nuclear-power-deal-sent-vistra-stock-up-6/?.tsrc=rss"
+        },
+        {
+          "title": "IonQ Just Sold $2 Billion of Stock. Why That Sale Could Put a Floor Under Shares on the Way to $69",
+          "link": "https://247wallst.com/investing/2026/12/21/ionq-just-sold-2-billion-of-stock-why-that-sale-could-put-a-floor-under-shares-on-the-way-to-69/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:49:28+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten beziehen sich auf andere Unternehmen und weisen keinen klaren Einfluss auf Amazon.com, Inc. (AMZN) auf.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The Open Question Under Synopsys Stock's Price",
+          "link": "https://www.trefis.com/stock/snps/articles/637153/the-open-question-under-synopsys-stock-s-price/2026-12-21?.tsrc=rss"
+        },
+        {
+          "title": "AST SpaceMobile Stock Jumps 26% After AT&T, Verizon and T-Mobile Pick It as Their Satellite Partner",
+          "link": "https://247wallst.com/investing/2026/12/21/ast-spacemobile-stock-jumps-26-after-att-verizon-and-t-mobile-pick-it-as-their-satellite-partner/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T17:49:30+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf Microsoft und zeigen keine Kursrelevanten Informationen für Google.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Will Microsoft Stock Recover? Its Bounces Say Wait",
+          "link": "https://www.trefis.com/stock/msft/articles/637165/will-microsoft-stock-recover-its-bounces-say-wait/2026-12-21?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4591,15 +4586,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.6,
+      "last": 144.79,
       "anchor": 109.45,
       "zone": [
-        129.41,
-        139.56
+        129.43,
+        139.6
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T17:44:35+00:00"
+      "time": "2026-12-21T17:49:38+00:00"
     }
   },
   "news_block": {

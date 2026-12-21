@@ -5,37 +5,37 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,345.00 |
-| Marktwert Portfolio | 4,496.45 | 4,201.93 |
+| Marktwert Portfolio | 4,496.94 | 4,202.39 |
 | Liquidität (Cash) | 5,496.47 | 5,136.45 |
-| **Depotwert gesamt** | **9,992.92** | **9,338.38** |
-| **Performance seit Start** | **-7.08 (-0.07 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.47 % | |
+| **Depotwert gesamt** | **9,993.41** | **9,338.84** |
+| **Performance seit Start** | **-6.59 (-0.07 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.50 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen sind neutral und beziehen sich auf künftige Entwicklungen. Der negative Trend des Erdgas-Kurses könnte ein negatives Indikator sein, aber es gibt keinerlei klar negatives Ereignis, das die laufende Strategie beeinflusst. Zudem gibt es aktuell keine aktive Strategie.)
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich nicht direkt auf Nvidia und sind eher lokalisiert auf Marvell, ohne klare Kursprognosen.)
-- AMZN (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf spezifische Geschäftsfelder von Amazon und bringen keine eindeutig kursrelevanten Informationen. Die geografischen und makroökonomischen Faktoren sind nicht stark beeinflusst.)
-- GOOGL (abwaerts): hold – Kein Signal
-- META (seitwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (seitwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (volatil): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (volatil): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 340.82; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Nvidia und Vistra und haben keinen direkten Einfluss auf Apple. Der positive Marktstimmung gegenüber AI-Technologien bleibt unverändert, obwohl fallende Erdgaspreise eine potenzielle Risikoquelle darstellen.)
+- MSFT (aufwaerts): hold – Kurs 461.97
+- NVDA (volatil): hold – Kurs 142.08; 3 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich nicht direkt auf Nvidia. Es handelt sich um Ereignisse aus dem Einzelhandel und eine Aktie von IonQ, die kein direkter Einfluss auf Nvidia haben dürfte. Die geopolitischen Risiken und Wettbewerbsbedingungen bleiben bestehen, aber es besteht kein Anlass zur Änderu)
+- AMZN (aufwaerts): hold – Kurs 268.62; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten beziehen sich auf andere Unternehmen und weisen keinen klaren Einfluss auf Amazon.com, Inc. (AMZN) auf.)
+- GOOGL (abwaerts): hold – Kurs 290.68; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich auf Microsoft und zeigen keine Kursrelevanten Informationen für Google.)
+- META (seitwaerts): hold – Kurs 726.75
+- JPM (seitwaerts): hold – Kurs 305.70
+- XOM (seitwaerts): hold – Kurs 155.35
+- KO (aufwaerts): hold – Kurs 92.56
+- SPY (volatil): hold – Kurs 731.03
+- SH (volatil): hold – Kurs 33.85
+- PSQ (volatil): hold – Kurs 26.78
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.75 | 681.50 | +0.83 |
-| JPM | 3 | 304.38 | 305.49 | 916.47 | +0.36 |
-| KO | 10 | 93.43 | 92.54 | 925.45 | -0.94 |
-| PSQ | 37 | 26.80 | 26.79 | 991.23 | -0.05 |
-| SH | 29 | 34.03 | 33.85 | 981.79 | -0.51 |
+| AAPL | 2 | 337.93 | 340.82 | 681.64 | +0.86 |
+| JPM | 3 | 304.38 | 305.70 | 917.10 | +0.43 |
+| KO | 10 | 93.43 | 92.56 | 925.60 | -0.93 |
+| PSQ | 37 | 26.80 | 26.78 | 990.95 | -0.08 |
+| SH | 29 | 34.03 | 33.85 | 981.65 | -0.52 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
