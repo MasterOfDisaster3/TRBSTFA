@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T09:36:09+00:00",
+    "time": "2026-12-21T09:51:09+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 3.95,
-      "Rohöl Brent (BZ=F)": 3.27,
-      "Weizen (ZW=F)": 5.67,
-      "Gold (GC=F)": -0.78,
-      "Erdgas (NG=F)": -10.92,
-      "Volatilitätsindex VIX (^VIX)": -27.92,
+      "Rohöl WTI (CL=F)": 4.08,
+      "Rohöl Brent (BZ=F)": 3.39,
+      "Weizen (ZW=F)": 5.63,
+      "Gold (GC=F)": -0.65,
+      "Erdgas (NG=F)": -10.71,
+      "Volatilitätsindex VIX (^VIX)": -27.79,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.85
+      "Euro in Dollar (EURUSD=X)": -0.81
     }
   },
   "NVDA": {
@@ -86,27 +86,27 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T04:23:33+00:00",
+    "time": "2026-12-21T09:51:22+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Schlagzeilen und Makroindikatoren sind gemischt. Während es positive Nachrichten gibt, wie z.B. die starke Leistung von Amazon in den AI-Sektor, gibt es auch Risiken wie die Zunahme der Regulierungsrisiken. Der Makromarkt hat insgesamt eine leichte positive Tendenz, aber es gibt auch einige negative Aspekte wie das Sinken der Erdgaspreise, das könnte negativ auf Amazon’s Cloud-Dienste reagieren.",
+    "reason": "Die aktuellen Entwicklungslinien und die zitierten Schlagzeilen deuten weder auf eine klar positive noch auf eine negative Richtung hin. Amazon bleibt in der Ökosphäre der KI und E-Commerce, wobei es Risiken und Chancen gleichermaßen gibt. Der Makro-Context zeigt variierende Bewegungen, die sowohl positiv als auch negativ auf AMZN einwirken könnten.",
     "risks": [
-      "Regulierungsrisiken in verschiedenen Branchen",
-      "Fallende Erdgaspreise, die Potenzial zu einer Kostendrosselung in Cloud-Diensten darstellen",
-      "Mögliche Verluste im E-Commerce-Bereich",
-      "Unbestimmtheiten auf dem Quantencomputing-Markt"
+      "Künstliche Intelligenz-Valuations-Excesses",
+      "Rohölpreis-Instabilität",
+      "Globaler Wettbewerbsdruck durch Microsoft und Google",
+      "Niedergang des Streaming-Markts"
     ],
     "related": [
       "AMZN",
-      "AMZN.DE",
       "ADBE",
       "NFLX",
+      "GOOGL",
       "CL=F"
     ],
     "topics": [
-      "Cloud-Dienste",
+      "Künstliche Intelligenz",
       "E-Commerce",
-      "Quantencomputing",
-      "Regulierungsrisiken"
+      "Streaming",
+      "Wirtschaftswachstum"
     ]
   },
   "GOOGL": {

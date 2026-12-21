@@ -1,46 +1,36 @@
-# Laborbericht 2026-12-21 09:36 UTC
+# Laborbericht 2026-12-21 09:51 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NVDA | aufwaerts | behalten | trend_rsi(2, 10, 56, 160) | 14.4 | -2.9 | 0.71 / 0.11 | 4/4 im Plus (+14.0, +27.5, +10.1, +7.3) | Bestehende Strategie bleibt besser |
-| NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.4 | 0.13 / -0.64 | 2/2 im Plus (–, –, +11.1, +12.5) | Weiterhin bester Kandidat |
+| AMZN | aufwaerts | behalten | rsi_reversion(2, 10, 75) | 8.9 | -19.4 | 0.58 / -0.55 | 1/3 im Plus (–, -4.1, -5.3, +3.9) | Kein besserer Kandidat gefunden |
+| AMZN | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| AMZN | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| AMZN | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot hat keine Trade-Abschlüsse, daher kann keine Bewertung des Gesamtgewinns gegeben werden.
-- In der Liste der großen Kursbewegungen fehlen Einträge, was die Analyse erschwert.
+- Der Bot hat keine Handelstransaktionen durchgeführt, daher ist es schwierig, konkrete Lektionen zu ziehen. Allerdings ist es ratsam, sich auf mehrere Kurse zu konzentrieren, um verschiedene Marktbewegungen abzudecken.
+- Ohne Gewinne oder Verluste kann der Fehlbetrag der Gebühren nicht beurteilt werden.
 
 **Fehlende Informationen:**
-- Es fehlen Trade-Daten, um spezifische Handelsstrategien zu evaluieren.
-
-**Verpasste oder falsch gehandelte Bewegungen:**
-- Aktie: Keine Daten verfügbar
-- Bereits festgestellt, dass keine spezifischen Kursbewegungen oder trade-Abgeschlossenen trades vorhanden sind
+- Es fehlen Kursdaten, um zu prüfen, ob der Bot wichtige Marktbewegungen verpasst hat.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.0 %, Rohöl Brent (BZ=F) +3.3 %, Weizen (ZW=F) +5.7 %, Gold (GC=F) -0.8 %, Erdgas (NG=F) -10.9 %, Volatilitätsindex VIX (^VIX) -27.9 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.8 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.1 %, Rohöl Brent (BZ=F) +3.4 %, Weizen (ZW=F) +5.6 %, Gold (GC=F) -0.7 %, Erdgas (NG=F) -10.7 %, Volatilitätsindex VIX (^VIX) -27.8 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.8 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| NVDA | neutral | Die Makroindikatoren deuten auf eine instabile Umgebung hin, wobei die Volatilität abnimmt. Die positiven Schlagzeilen bezüglich Nvidia und AMD deuten auf Chancen hin, jedoch bestehen auch Risiken, insbesondere in Bezug auf geopolitische Spannungen und technologische Herausforderungen. | AMD, MSFT, FSLY, CL=F, ES=F, Semikundenschatten, Technologie-Markt, FPGA-Entwicklung, Energiefutures |
+| AMZN | neutral | Die aktuellen Entwicklungslinien und die zitierten Schlagzeilen deuten weder auf eine klar positive noch auf eine negative Richtung hin. Amazon bleibt in der Ökosphäre der KI und E-Commerce, wobei es Risiken und Chancen gleichermaßen gibt. Der Makro-Context zeigt variierende Bewegungen, die sowohl positiv als auch negativ auf AMZN einwirken könnten. | AMZN, ADBE, NFLX, GOOGL, CL=F, Künstliche Intelligenz, E-Commerce, Streaming, Wirtschaftswachstum |
 
 ## Ideen des Sprachmodells
 
-Bewertung der bisherigen Strategien und Vorschläge für optimierte Parametervarianten.
+Hier sind kritische Bewertungen der vorhandenen Strategien und Ideen für Verbesserungen basierend auf den vorhandenen Ergebnissen.
 
-- rsi_reversion(2, 30, 80): Erhöhung der RSI-Periode kann eine bessere Kursreversion aufweisen.
-- trend_rsi(2, 8, 50, 100): Besteht die Tendenz, dann sollte das Kaufsignal aktiver ausgeführt werden.
-- sma_cross(10, 100): Schnellere SMA-Kreuzungskombination kann schneller Reaktionen ermöglichen.
-- rsi_reversion(14, 40, 60): Ermöglicht eine bessere Anpassung an langfristige Trends.
-- trend_rsi(3, 10, 50, 150): Verringert die RSI-Periode, um schnellerere Tendenzänderungen zu erkennen.
-- sma_cross(20, 100): Längere Zeitspannen ermöglichen eine bessere Abwägung zwischen Lang- und Kurzfrist.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

@@ -417,5 +417,25 @@
       "Bereits festgestellt, dass keine spezifischen Kursbewegungen oder trade-Abgeschlossenen trades vorhanden sind"
     ],
     "time": "2026-12-21T09:36:07+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine Handelstransaktionen durchgeführt, daher ist es schwierig, konkrete Lektionen zu ziehen. Allerdings ist es ratsam, sich auf mehrere Kurse zu konzentrieren, um verschiedene Marktbewegungen abzudecken.",
+      "Ohne Gewinne oder Verluste kann der Fehlbetrag der Gebühren nicht beurteilt werden."
+    ],
+    "missing_info": [
+      "Es fehlen Kursdaten, um zu prüfen, ob der Bot wichtige Marktbewegungen verpasst hat."
+    ],
+    "missed": [],
+    "time": "2026-12-21T09:51:07+00:00"
   }
 ]

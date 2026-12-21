@@ -4,19 +4,19 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,347.00 |
-| Marktwert Portfolio | 4,499.53 | 4,205.71 |
-| Liquidität (Cash) | 5,496.47 | 5,137.55 |
-| **Depotwert gesamt** | **9,996.00** | **9,343.26** |
+| Startkapital | 10,000.00 | 9,348.00 |
+| Marktwert Portfolio | 4,499.53 | 4,206.16 |
+| Liquidität (Cash) | 5,496.47 | 5,138.10 |
+| **Depotwert gesamt** | **9,996.00** | **9,344.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9348 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.76
 - MSFT (aufwaerts): hold – Kurs 452.15
 - NVDA (volatil): hold – Kurs 141.22
-- AMZN (aufwaerts): hold – Kurs 264.38
+- AMZN (aufwaerts): hold – Kurs 264.38; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strukturelle Änderungen und Risiken wie Regulierungsrisiken und mögliche Kostendrosselung in Cloud-Diensten werden beachtet. Das News-Item bezieht sich auf potenzielle Veränderungen, die Amazon beeinflussen könnten, und legt daher eine neue Prüfung nahe.)
 - GOOGL (abwaerts): hold – Kurs 282.49
 - META (seitwaerts): hold – Kurs 712.46
 - JPM (seitwaerts): hold – Kurs 304.23

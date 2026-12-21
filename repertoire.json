@@ -58,38 +58,6 @@
   "_history": [
     {
       "time": "2026-12-20T14:14:14+00:00",
-      "symbol": "XOM",
-      "regime": "aufwaerts",
-      "action": "neu",
-      "note": "Neu ins Repertoire aufgenommen",
-      "strategy": "sma_cross(6, 50)"
-    },
-    {
-      "time": "2026-12-20T14:14:14+00:00",
-      "symbol": "XOM",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T14:14:14+00:00",
-      "symbol": "XOM",
-      "regime": "seitwaerts",
-      "action": "verbessert",
-      "note": "Ersetzt trend_rsi(2, 10, 50, 200)",
-      "strategy": "rsi_reversion(5, 10, 50)"
-    },
-    {
-      "time": "2026-12-20T14:14:14+00:00",
-      "symbol": "XOM",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "rsi_reversion(2, 10, 70)"
-    },
-    {
-      "time": "2026-12-20T14:14:14+00:00",
       "symbol": "KO",
       "regime": "aufwaerts",
       "action": "verbessert",
@@ -4055,6 +4023,38 @@
       "action": "behalten",
       "note": "Weiterhin bester Kandidat",
       "strategy": "rsi_reversion(5, 30, 50)"
+    },
+    {
+      "time": "2026-12-21T09:51:39+00:00",
+      "symbol": "AMZN",
+      "regime": "aufwaerts",
+      "action": "behalten",
+      "note": "Kein besserer Kandidat gefunden",
+      "strategy": "rsi_reversion(2, 10, 75)"
+    },
+    {
+      "time": "2026-12-21T09:51:39+00:00",
+      "symbol": "AMZN",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T09:51:39+00:00",
+      "symbol": "AMZN",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T09:51:39+00:00",
+      "symbol": "AMZN",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
     }
   ],
   "MSFT": {

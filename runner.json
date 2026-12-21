@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9346999822722951,
+  "fx_rate_to_eur": 0.9348000800562355,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -347,6 +347,10 @@
     {
       "time": "2026-12-21T09:45:59+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T09:51:03+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -479,6 +483,7 @@
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0",
       "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
+      "4ec310eb-430b-396a-afb0-6ff136bf0491",
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
@@ -679,8 +684,8 @@
       "7214da93-467f-3991-9ec0-7f862f475838",
       "97fda016-a521-40ae-99b1-38e3429b37b6",
       "a9839092-0e06-3e3d-a59a-955abb3ac52e",
-      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
+      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "487a09f4-1b54-387c-811a-537d69ecab1a",
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
@@ -1744,6 +1749,19 @@
         {
           "title": "Nscale’s Data Center for Anthropic Damaged Before Pause, Report Says",
           "link": "https://finance.yahoo.com/technology/ai/articles/nscale-data-center-anthropic-damaged-070758726.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderungen und Risiken wie Regulierungsrisiken und mögliche Kostendrosselung in Cloud-Diensten werden beachtet. Das News-Item bezieht sich auf potenzielle Veränderungen, die Amazon beeinflussen könnten, und legt daher eine neue Prüfung nahe.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "ORCL, AMZN Stocks In Focus As Lenders Reportedly Impose Terms On OpenAI — Broadcom Agrees To Backstop Jalapeno Chip Deployment",
+          "link": "https://stocktwits.com/news-articles/markets/equity/orcl-amzn-stocks-in-focus-as-lenders-reportedly-impose-terms-on-open-ai-broadcom-agrees-to-backstop-jalapeno-chip-deployment/cNdQ2gERa3k?.tsrc=rss"
         }
       ]
     }
