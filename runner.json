@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9358999619106952,
+  "fx_rate_to_eur": 0.9360999621592168,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -203,6 +203,10 @@
     {
       "time": "2026-12-21T02:53:18+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T03:23:14+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -239,7 +243,7 @@
       "cd8e37dd-d1d7-35ca-ba27-a75b26ccafa3",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "31876e60-8bf4-36e1-a277-edd4aef4d774",
-      "756d8910-4433-3416-84f2-ea94aec34af4",
+      "837851c0-0d47-3242-8889-f8cfb242f148",
       "71839fc0-a8c5-36f9-8339-0772365f180c",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
       "8d273f13-beff-3cfb-949b-086083b3f057",
@@ -252,11 +256,11 @@
       "b70d58f1-521f-3e08-bd1f-8eb8e9ed542a",
       "c514df22-3e72-492c-908d-ef1a54619390",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "756d8910-4433-3416-84f2-ea94aec34af4",
       "db459965-26ad-3b39-be7f-a8ffa67c6611",
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
-      "2452fbc5-2b65-43e6-9dac-43ea79cdc838",
       "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21",
       "741fecd9-cddc-31cd-b01f-7abde34e048e",
       "1cec7b51-2118-33bd-af6b-830c7f959194",
@@ -266,7 +270,7 @@
       "0e9ed9dd-39ca-30b6-8efe-5be02413d5a0",
       "dcc2548a-54e2-3fc6-92b3-57cbe3756b05",
       "819754fb-881f-3ac6-b08e-4aab179ee1a3",
-      "870826b5-e111-3062-bb64-d32df6906ee6",
+      "46870289-90c4-38b0-bccd-bd7106248436",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "600b3096-c0b2-39a7-b207-ba76da727f0d",
       "8621d85f-ef53-3900-b989-d01ddbc517d8",
@@ -274,6 +278,8 @@
       "42c01f7d-6114-3c79-a182-2a6682758ae2",
       "efec6922-0a03-34d6-88bb-0bbc000dca55",
       "d47727f9-4685-36cb-8865-1fd7cfb474a4",
+      "2452fbc5-2b65-43e6-9dac-43ea79cdc838",
+      "870826b5-e111-3062-bb64-d32df6906ee6",
       "79dbb7f2-f422-3ccc-942c-814698bbfbbb",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "79531553-c678-302f-b733-2e9a983b781b",
@@ -308,7 +314,6 @@
       "219c6c77-713a-3372-b450-93e6d4616c02",
       "9a4b3d3e-af75-3b26-b7dc-3567d94aa03e",
       "d64832df-c44d-31c2-a708-9efb890e1713",
-      "67a374f8-0c55-3849-9e71-de5380e1f6a9",
       "71053f09-73af-3b09-8801-75d8b13e3411",
       "ceb71838-0afd-338f-b633-ece73ee730a7",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
@@ -317,6 +322,7 @@
       "c514df22-3e72-492c-908d-ef1a54619390",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "ceb5c042-c99e-3b66-82e0-7696a72054c4",
+      "67a374f8-0c55-3849-9e71-de5380e1f6a9",
       "17c17f75-aef1-3ced-88d6-bd9a6e5a6d5c",
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
@@ -350,7 +356,6 @@
       "a3483d0e-76d7-3ac3-be08-367482fa8fab",
       "b341ee31-1008-3eb8-bc13-9f992eb93bad",
       "571279be-b82f-3b01-9d13-2b8110b5c149",
-      "32121e9d-0c88-379b-a38e-14d3823c42df",
       "fcb907d4-a153-30c5-813b-304d2d5166a6",
       "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160",
@@ -363,6 +368,7 @@
       "f1d799f6-373b-3cc8-9115-5b76513d2d73",
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
+      "32121e9d-0c88-379b-a38e-14d3823c42df",
       "10aa1fae-0329-3474-ab6c-fb58eb183739",
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
@@ -986,6 +992,32 @@
         {
           "title": "Asian stocks start week on front foot to extend rebound",
           "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-start-week-front-023847975.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Microsoft and National Grid at odds over UK data centre rules",
+          "link": "https://www.telegraph.co.uk/business/2026/12/20/microsoft-national-grid-at-odds-over-uk-data-centre-rules/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf Allgemeinheiten und nicht spezifisch auf NVDA. Das aktuelle Lagebild bleibt neutral und keine klaren Trends oder riskanten Faktoren beeinflussen NVDA im Moment.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Jim Cramer names 3 crushed stocks to buy amid market sell-off",
+          "link": "https://www.thestreet.com/investing/stocks/jim-cramer-3-crushed-stocks-buy-market-sell-off?.tsrc=rss"
         }
       ]
     }

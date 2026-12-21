@@ -223,5 +223,24 @@
     "missing_info": [],
     "missed": [],
     "time": "2026-12-21T02:53:20+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine Gewinne erzielt, was darauf hindeutet, dass der Algorithmus möglicherweise ineffektiv war oder dass die Marktmovements nicht vorausgesagt wurden."
+    ],
+    "missing_info": [],
+    "missed": [
+      "{'Aktie': 'Fehlen Marktdepressionsperioden', 'Ursache': 'Der Bot hat keine Kursbewegungen verpasst, da keine geschlossenen Trades aufgeführt sind. Dies könnte darauf hindeuten, dass der Bot in Ruhephasen nicht handelt.'}"
+    ],
+    "time": "2026-12-21T03:23:17+00:00"
   }
 ]

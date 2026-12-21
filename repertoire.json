@@ -57,38 +57,6 @@
   "_history": [
     {
       "time": "2026-12-20T14:12:05+00:00",
-      "symbol": "JPM",
-      "regime": "aufwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T14:12:05+00:00",
-      "symbol": "JPM",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T14:12:05+00:00",
-      "symbol": "JPM",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "rsi_reversion(5, 10, 70)"
-    },
-    {
-      "time": "2026-12-20T14:12:05+00:00",
-      "symbol": "JPM",
-      "regime": "volatil",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T14:12:05+00:00",
       "symbol": "XOM",
       "regime": "aufwaerts",
       "action": "keine",
@@ -4054,6 +4022,38 @@
       "action": "keine",
       "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
       "strategy": null
+    },
+    {
+      "time": "2026-12-21T03:23:45+00:00",
+      "symbol": "MSFT",
+      "regime": "aufwaerts",
+      "action": "behalten",
+      "note": "Weiterhin bester Kandidat",
+      "strategy": "rsi_reversion(2, 8, 50)"
+    },
+    {
+      "time": "2026-12-21T03:23:45+00:00",
+      "symbol": "MSFT",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-21T03:23:45+00:00",
+      "symbol": "MSFT",
+      "regime": "seitwaerts",
+      "action": "behalten",
+      "note": "Bestehende Strategie bleibt besser",
+      "strategy": "trend_rsi(2, 30, 56, 250)"
+    },
+    {
+      "time": "2026-12-21T03:23:45+00:00",
+      "symbol": "MSFT",
+      "regime": "volatil",
+      "action": "behalten",
+      "note": "Kein besserer Kandidat gefunden",
+      "strategy": "sma_cross(6, 200)"
     }
   ],
   "MSFT": {

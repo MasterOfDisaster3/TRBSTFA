@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T02:53:22+00:00",
+    "time": "2026-12-21T03:23:19+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.79,
-      "Rohöl Brent (BZ=F)": 4.1,
-      "Weizen (ZW=F)": 6.0,
-      "Gold (GC=F)": -0.65,
-      "Erdgas (NG=F)": -10.87,
+      "Rohöl WTI (CL=F)": 4.49,
+      "Rohöl Brent (BZ=F)": 3.81,
+      "Weizen (ZW=F)": 5.91,
+      "Gold (GC=F)": -0.62,
+      "Erdgas (NG=F)": -10.84,
       "Volatilitätsindex VIX (^VIX)": -25.2,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.93
+      "Euro in Dollar (EURUSD=X)": -0.95
     }
   },
   "NVDA": {
@@ -57,6 +57,30 @@
       "Bundesreserverate",
       "US-Dollar-Index",
       "Kreditmarktprozession"
+    ]
+  },
+  "MSFT": {
+    "time": "2026-12-21T03:23:30+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuelle Entwicklung der Microsoft-Aktie ist auf neutral geprägt. Obwohl es positive Schlagzeilen gibt, die auf ein starker Wachstum potenziell hindeuten, gibt es auch keinen klaren Negativdruck. Die Zusammenhänge mit anderen Unternehmen und Märkten sind gemischt, und es gibt keine überwiegend positive oder negative Trends, die die Aktie massiv beeinflussen würden.",
+    "risks": [
+      "Erfolg von Rivalen in der Cloud-Branche",
+      "Regulierung und Wettbewerb in der Suchmaschinenbranche",
+      "Energiekosten und ihre Auswirkungen auf die Geschäftsprozesse",
+      "Marktkonkurrenz von Semikundenzulieferern"
+    ],
+    "related": [
+      "INTC",
+      "AMZN",
+      "GOOGL",
+      "CL=F",
+      "OIL"
+    ],
+    "topics": [
+      "Semikundenzulieferer",
+      "Online-Handel",
+      "Suchmaschinen",
+      "Energiepreise"
     ]
   }
 }

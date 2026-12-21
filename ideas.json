@@ -181,5 +181,43 @@
     "time": "2026-12-21T02:53:50+00:00",
     "comment": "Die Strategien haben in den Tests gute Ergebnisse gezeigt, aber es fehlen geschlossene Trades. Um Fehlern auf der Spur zu bleiben, werden neue Strategie-Ideen vorgeschlagen, die Kursbewegungen besser einbeziehen und potenziell Transaktionen ermöglichen.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-21T03:23:45+00:00",
+    "comment": "Die Strategie-Bot-Resultate zeigen, dass derzeit keine geschlossenen Trades vorhanden sind, was zu nullem PnL und Sharpe-Verhältnis führt. Es sind keine eindeutigen Lektionen abzuleiten, da der Bot keine Handelsgeschehnisse hatte. Basierend auf den Ergebnissen wird eine Optimierung der Parameter vorgeschlagen, um Gewinne zu erzielen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(5, 25, 80)",
+        "why": "Erweiterung der Kupferperiode, um Reversionsmechanismen besser zu nutzen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 20, 70, 200)",
+        "why": "Erhöhung der Trendtage, um längere Trends besser zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(10, 35, 70)",
+        "why": "Verkürzung der Kupferperiode, um aktuelleren Reversionsmechanismen zu folgen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 25, 75, 250)",
+        "why": "Erhöhung der Periode und der Trendtage, um längere Trends besser zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]

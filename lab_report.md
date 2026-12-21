@@ -1,32 +1,39 @@
-# Laborbericht 2026-12-21 02:53 UTC
+# Laborbericht 2026-12-21 03:23 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| JPM | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| JPM | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| JPM | seitwaerts | behalten | rsi_reversion(5, 10, 70) | 4.6 | 9.5 | 1.26 / 0.77 | 2/2 im Plus (–, +4.6, –, +0.4) | Weiterhin bester Kandidat |
-| JPM | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| MSFT | aufwaerts | behalten | rsi_reversion(2, 8, 50) | 2.7 | -17.9 | 0.26 / -0.93 | 3/4 im Plus (+13.1, +4.4, +3.2, -0.5) | Weiterhin bester Kandidat |
+| MSFT | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
+| MSFT | seitwaerts | behalten | trend_rsi(2, 30, 56, 250) | 3.1 | -11.5 | 0.66 / -0.69 | 2/3 im Plus (-2.2, –, +6.2, +1.0) | Bestehende Strategie bleibt besser |
+| MSFT | volatil | behalten | sma_cross(6, 200) | 5.0 | -6.0 | 0.82 / -0.25 | 2/2 im Plus (–, –, +0.3, +3.8) | Kein besserer Kandidat gefunden |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Ohne abgeschlossene Trades ist es schwierig, detaillierte Strategie-Lektionen zu ziehen, aber das Ergebnis von 0€ Gewinn deutet darauf hin, dass der Bot möglicherweise nicht in der Lage ist, Gewinne zu erzielen.
+- Der Bot hat keine Gewinne erzielt, was darauf hindeutet, dass der Algorithmus möglicherweise ineffektiv war oder dass die Marktmovements nicht vorausgesagt wurden.
+
+**Verpasste oder falsch gehandelte Bewegungen:**
+- {'Aktie': 'Fehlen Marktdepressionsperioden', 'Ursache': 'Der Bot hat keine Kursbewegungen verpasst, da keine geschlossenen Trades aufgeführt sind. Dies könnte darauf hindeuten, dass der Bot in Ruhephasen nicht handelt.'}
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.8 %, Rohöl Brent (BZ=F) +4.1 %, Weizen (ZW=F) +6.0 %, Gold (GC=F) -0.7 %, Erdgas (NG=F) -10.9 %, Volatilitätsindex VIX (^VIX) -25.2 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.9 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.5 %, Rohöl Brent (BZ=F) +3.8 %, Weizen (ZW=F) +5.9 %, Gold (GC=F) -0.6 %, Erdgas (NG=F) -10.8 %, Volatilitätsindex VIX (^VIX) -25.2 %, US-Zinsen 10 Jahre (^TNX) +2.0 %, Euro in Dollar (EURUSD=X) -0.9 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| JPM | neutral | Die Kursentwicklung von JPM ist stabil, jedoch gibt es einige negativ ausgerichtete Schlagzeilen und ein wachsender WTI-Preis. Die geopolitische Situation und die Wiederaufnahme von Öl-Exporten könnten zu instabilen Kursbewegungen führen, während der Zinssatzanstieg und die Debanking-Reporte ein weiteres Risiko darstellen. | JPM.C, WFC, MS, CL=F, ES=F, US-Elektionsprozess, Bundesreserverate, US-Dollar-Index, Kreditmarktprozession |
+| MSFT | neutral | Die aktuelle Entwicklung der Microsoft-Aktie ist auf neutral geprägt. Obwohl es positive Schlagzeilen gibt, die auf ein starker Wachstum potenziell hindeuten, gibt es auch keinen klaren Negativdruck. Die Zusammenhänge mit anderen Unternehmen und Märkten sind gemischt, und es gibt keine überwiegend positive oder negative Trends, die die Aktie massiv beeinflussen würden. | INTC, AMZN, GOOGL, CL=F, OIL, Semikundenzulieferer, Online-Handel, Suchmaschinen, Energiepreise |
 
 ## Ideen des Sprachmodells
 
-Die Strategien haben in den Tests gute Ergebnisse gezeigt, aber es fehlen geschlossene Trades. Um Fehlern auf der Spur zu bleiben, werden neue Strategie-Ideen vorgeschlagen, die Kursbewegungen besser einbeziehen und potenziell Transaktionen ermöglichen.
+Die Strategie-Bot-Resultate zeigen, dass derzeit keine geschlossenen Trades vorhanden sind, was zu nullem PnL und Sharpe-Verhältnis führt. Es sind keine eindeutigen Lektionen abzuleiten, da der Bot keine Handelsgeschehnisse hatte. Basierend auf den Ergebnissen wird eine Optimierung der Parameter vorgeschlagen, um Gewinne zu erzielen.
 
+- rsi_reversion(5, 25, 80): Erweiterung der Kupferperiode, um Reversionsmechanismen besser zu nutzen.
+- trend_rsi(2, 20, 70, 200): Erhöhung der Trendtage, um längere Trends besser zu erkennen.
+- rsi_reversion(10, 35, 70): Verkürzung der Kupferperiode, um aktuelleren Reversionsmechanismen zu folgen.
+- trend_rsi(2, 25, 75, 250): Erhöhung der Periode und der Trendtage, um längere Trends besser zu erkennen.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).
