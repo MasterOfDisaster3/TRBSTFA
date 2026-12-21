@@ -447,6 +447,10 @@
     {
       "time": "2026-12-21T12:18:12+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T12:23:14+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -532,6 +536,7 @@
       "dba0f514-93fa-35e9-a39a-293e1b68b84f",
       "69ec4a9d-107f-3ee1-bf94-b945434e5e30",
       "efb23efb-1883-3ff7-a0dc-d57bbc3f1e9f",
+      "7c0b822d-7c62-368a-af5c-7cb6445f2d98",
       "e146106c-783d-3696-8d30-62157dc08caf",
       "a80d6de5-c694-3de8-9cd7-db401adff721",
       "aab0f041-63be-3136-afe0-488552175d83",
@@ -608,6 +613,7 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "AMZN": [
+      "5f5bc05f-27b9-37c9-a067-ddf40f099ee0",
       "dd7b5373-9ace-3582-8f18-cdf4da028b3a",
       "d0c17c3d-68b5-35bc-bc9b-8b850265f971",
       "d9c7922d-79af-3740-8b5d-4e589801a425",
@@ -2747,6 +2753,32 @@
         {
           "title": "The Nasdaq Got a Death Cross and Stocks Took Off. Is the S&P 500 Next?",
           "link": "https://247wallst.com/investing/2026/12/21/the-nasdaq-got-a-death-cross-and-stocks-took-off-is-the-sp-500-next/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf passiven Einnahme durch Dividenden und haben keine direkte Einfluss auf die Aktie NVDA. Die negativen Marktbedingungen wie der Kursrückgang von Erdgas und die warnenden Nachrichten von Analysten sind im Lagebild bereits berücksichtigt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "How to Build $1,000 in Monthly Passive Income With Just 3 Dividend Stocks",
+          "link": "https://www.fool.com/investing/2026/12/21/how-to-build-1000-in-monthly-passive-income-with-just-3-dividend-stocks/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "XE Stock Rockets As X-Energy Partners With Vistra, Amazon On 960MW Nuclear Project",
+          "link": "https://stocktwits.com/news-articles/markets/equity/xe-stock-rockets-after-x-energy-teams-up-with-vistra-amazon-for-960-mw-smr-nuclear-project-in-pennsylvania/cNdQIKLRa3M?.tsrc=rss"
         }
       ]
     }
