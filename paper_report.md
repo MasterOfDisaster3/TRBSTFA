@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,346.00 |
-| Marktwert Portfolio | 4,501.15 | 4,206.78 |
-| Liquidität (Cash) | 5,496.47 | 5,137.00 |
-| **Depotwert gesamt** | **9,997.62** | **9,343.78** |
-| **Performance seit Start** | **-2.38 (-0.02 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.42 % | |
+| Startkapital | 10,000.00 | 9,347.00 |
+| Marktwert Portfolio | 4,501.59 | 4,207.63 |
+| Liquidität (Cash) | 5,496.47 | 5,137.55 |
+| **Depotwert gesamt** | **9,998.06** | **9,345.19** |
+| **Performance seit Start** | **-1.94 (-0.02 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.46 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9346 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 340.64
-- MSFT (aufwaerts): hold – Kurs 461.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen berichten über den ersten Tag von Anthropic im Nasdaq 100 und betreffen nicht direkt Microsoft (MSFT). Die Marktlage bleibt im Moment neutral, da keine klaren negativen oder positiven Indikatoren für MSFT vorliegen.)
-- NVDA (volatil): hold – Kurs 141.97; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten beziehen sich auf andere Unternehmen (Anthropic, AMD) und sind nicht direkt auf Nvidia ausgerichtet. Der momentane negativen Lagebedarf für eine strategische Änderung.)
-- AMZN (aufwaerts): hold – Kurs 268.38; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Spielzeugpreissteigerungen und den Anbieter Hasbro, was keinen direkten Einfluss auf Amazon hat. Die makroökonomischen Indikatoren weisen auf eine stabile, aber unentschiedene Lage hin, sodass aktuelle Strategie beibehalten wird.)
-- GOOGL (abwaerts): hold – Kurs 290.07
-- META (seitwaerts): hold – Kurs 724.57
-- JPM (seitwaerts): hold – Kurs 306.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- XOM (seitwaerts): hold – Kurs 155.51
-- KO (aufwaerts): hold – Kurs 92.62; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeile zeigt einen Allzeit-Hoch im November, was keine klaren Anhaltzeichen für eine veränderte Strategie bietet.)
-- SPY (volatil): hold – Kurs 730.31
-- SH (volatil): hold – Kurs 33.88
-- PSQ (volatil): hold – Kurs 26.83
+- AAPL (aufwaerts): hold – Kurs 341.16
+- MSFT (aufwaerts): hold – Kurs 460.90
+- NVDA (volatil): hold – Kurs 141.97; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Trane und ihren Vertriebspartner Vertiv. Es besteht keine direkte Kursrelevanz für Nvidia (NVDA) in diesem Bericht.)
+- AMZN (aufwaerts): hold – Kurs 268.72
+- GOOGL (abwaerts): hold – Kurs 290.03
+- META (seitwaerts): hold – Kurs 724.50
+- JPM (seitwaerts): hold – Kurs 306.25
+- XOM (seitwaerts): hold – Kurs 155.60
+- KO (aufwaerts): hold – Kurs 92.68
+- SPY (volatil): hold – Kurs 730.72
+- SH (volatil): hold – Kurs 33.85
+- PSQ (volatil): hold – Kurs 26.81
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 340.64 | 681.28 | +0.80 |
-| JPM | 3 | 304.38 | 306.22 | 918.66 | +0.60 |
-| KO | 10 | 93.43 | 92.62 | 926.20 | -0.86 |
-| PSQ | 37 | 26.80 | 26.83 | 992.53 | +0.08 |
-| SH | 29 | 34.03 | 33.88 | 982.49 | -0.44 |
+| AAPL | 2 | 337.93 | 341.16 | 682.32 | +0.96 |
+| JPM | 3 | 304.38 | 306.25 | 918.75 | +0.61 |
+| KO | 10 | 93.43 | 92.68 | 926.75 | -0.80 |
+| PSQ | 37 | 26.80 | 26.81 | 991.97 | +0.03 |
+| SH | 29 | 34.03 | 33.85 | 981.79 | -0.51 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

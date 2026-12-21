@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9346000100494529,
-  "last_equity": 9997.623556528091,
+  "fx_rate_to_eur": 0.9346999822722951,
+  "last_equity": 9998.058969888687,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -695,6 +695,10 @@
     {
       "time": "2026-12-21T18:09:42+00:00",
       "equity": 9997.62
+    },
+    {
+      "time": "2026-12-21T18:14:35+00:00",
+      "equity": 9998.06
     }
   ],
   "start_capital": 10000.0,
@@ -845,8 +849,8 @@
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
       "285a0225-7b97-37d8-86c6-848ac065494b",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
-      "1563e0a0-9d4b-3f3d-aec6-f544309a7552",
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
+      "646253a5-0dab-3c51-bb49-72e42d547f0a",
       "760ca9aa-e512-3910-ab3c-313e0a4746c0",
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
@@ -857,6 +861,7 @@
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "b30ba984-f085-3448-9184-7309a4cd8e67",
+      "1563e0a0-9d4b-3f3d-aec6-f544309a7552",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "fdf509de-fdf6-30c7-ad19-cdecd5dcd700",
       "f586bb2b-fa21-3679-b884-682b51832b50",
@@ -1408,8 +1413,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1530,35 +1535,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T18:09:18+00:00",
-    "MSFT": "2026-12-21T18:09:22+00:00",
-    "NVDA": "2026-12-21T18:09:15+00:00",
-    "AMZN": "2026-12-21T18:09:26+00:00",
-    "GOOGL": "2026-12-21T18:09:28+00:00",
-    "META": "2026-12-21T18:09:30+00:00",
-    "JPM": "2026-12-21T18:09:27+00:00",
-    "XOM": "2026-12-21T18:09:31+00:00",
-    "KO": "2026-12-21T18:09:30+00:00",
-    "SPY": "2026-12-21T18:09:36+00:00",
-    "SH": "2026-12-21T18:09:17+00:00",
-    "PSQ": "2026-12-21T18:09:33+00:00",
-    "ANT": "2026-12-21T18:09:39+00:00"
+    "AAPL": "2026-12-21T18:14:20+00:00",
+    "MSFT": "2026-12-21T18:14:16+00:00",
+    "NVDA": "2026-12-21T18:14:21+00:00",
+    "AMZN": "2026-12-21T18:14:23+00:00",
+    "GOOGL": "2026-12-21T18:14:15+00:00",
+    "META": "2026-12-21T18:14:26+00:00",
+    "JPM": "2026-12-21T18:14:24+00:00",
+    "XOM": "2026-12-21T18:14:27+00:00",
+    "KO": "2026-12-21T18:14:30+00:00",
+    "SPY": "2026-12-21T18:14:30+00:00",
+    "SH": "2026-12-21T18:14:26+00:00",
+    "PSQ": "2026-12-21T18:14:18+00:00",
+    "ANT": "2026-12-21T18:14:33+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf einen Einzelfall von extreme Kursbewegungen und deutet nicht auf strukturelle Änderungen oder negative Entwicklung hin, die die laufende Strategie betreffen würden.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia's $952 billion day leads the year that rewrote the record book for one-day stock swings: Chart of the Day",
-          "link": "https://finance.yahoo.com/markets/article/nvidias-952-billion-day-leads-the-year-that-rewrote-the-record-book-for-one-day-stock-swings-chart-of-the-day-133011498.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "AMZN",
@@ -4637,6 +4629,19 @@
           "link": "https://247wallst.com/investing/2026/12/21/anthropic-slides-7-on-its-first-day-in-the-nasdaq-100-snapping-a-six-day-winning-streak-as-index-driven-support-is-put-to-the-test/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T18:14:21+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Trane und ihren Vertriebspartner Vertiv. Es besteht keine direkte Kursrelevanz für Nvidia (NVDA) in diesem Bericht.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Grieve Says “95% of Sales Engineers” at Trane Skip Data Centers. An AI Pullback Would Hit It Less Than Vertiv",
+          "link": "https://www.tikr.com/blog/grieve-says-95-of-sales-engineers-at-trane-skip-data-centers-an-ai-pullback-would-hit-it-less-than-vertiv?ref=yahoofinance&tlnk=yf-261221-r64pfww9&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4644,15 +4649,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.64,
+      "last": 144.57,
       "anchor": 109.45,
       "zone": [
-        129.42,
-        139.57
+        129.41,
+        139.55
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T18:09:39+00:00"
+      "time": "2026-12-21T18:14:33+00:00"
     }
   },
   "news_block": {
