@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9355000090331436,
+  "fx_rate_to_eur": 0.9352999521903254,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -311,6 +311,10 @@
     {
       "time": "2026-12-21T09:00:58+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T09:06:10+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -376,7 +380,7 @@
       "25fb6b80-0ed5-36a3-8c99-d9b1795279f2",
       "bb7fb1bc-a5e8-38f4-9a11-b3727c592763",
       "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21",
-      "741fecd9-cddc-31cd-b01f-7abde34e048e",
+      "2b521288-bf97-46eb-9cb5-bf4529813d2c",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
@@ -386,6 +390,7 @@
       "46870289-90c4-38b0-bccd-bd7106248436",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "50c09f67-9e3e-3937-8f1e-aa14d1792210",
+      "741fecd9-cddc-31cd-b01f-7abde34e048e",
       "1cec7b51-2118-33bd-af6b-830c7f959194",
       "600b3096-c0b2-39a7-b207-ba76da727f0d",
       "efec6922-0a03-34d6-88bb-0bbc000dca55",
@@ -1539,6 +1544,19 @@
         {
           "title": "‘Big Short’ Michael Burry Is Getting Closer To Shorting Anthropic — Says 2027 Will Reveal AI Bubble Has Already Popped",
           "link": "https://stocktwits.com/news-articles/markets/equity/big-short-michael-burry-closer-to-shorting-anthropic-2027-reveal-ai-bubble-already-popped/cNdQRFqRa3X?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeile bezieht sich nur auf einen allgemeinen Marktstart und hat keinen direkten Einfluss auf NVDA.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week",
+          "link": "https://finance.yahoo.com/markets/article/stock-market-today-dow-sp-500-nasdaq-edge-higher-to-kick-off-shortened-christmas-trading-week-090000428.html?.tsrc=rss"
         }
       ]
     }
