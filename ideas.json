@@ -880,5 +880,67 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-21T11:44:11+00:00",
+    "comment": "Es zeigt sich, dass der Bot in vielen Fällen keine Gewinne erzielt hat, was auf ineffektive Handelslogik hinweist. Es fehlen große Kursbewegungen und geschlossene Trades, sodass die Leistung des Bots nicht prüfbar ist. Basierend auf den bisherigen Ergebnissen sind neue Strategie-Ideen vorgeschlagen, die eine bessere Reaktion auf marktbedingte Ereignisse erlauben.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 20, 80)",
+        "why": "Erweiterung der RSI-Periode für eine bessere Reaktion auf marktbedingte Ereignisse.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 60, 150)",
+        "why": "Erweiterung der RSI-Periode und Verkaufsperiode, um bessere Trends zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(5, 150)",
+        "why": "Kürzerer Schnell-SMA mit längeren Langsam-SMAs, um schnellere Kursänderungen zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(15, 40, 75)",
+        "why": "Verwendung längerer RSI-Periode, um starke Marktbewegungen zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 15, 75, 200)",
+        "why": "Bessere Reaktion auf langfristige Trends durch Verlängerung der RSI-Periode und Verkaufsperiode.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 200)",
+        "why": "Bessere Verbindung von kurzfristigen Kursänderungen und langfristigen Trends.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 30, 65)",
+        "why": "Kurze RSI-Periode, um schnelle Marktreaktionen zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -15.0
+        }
+      }
+    ]
   }
 ]

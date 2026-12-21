@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T11:33:28+00:00",
+    "time": "2026-12-21T11:43:20+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.32,
-      "Rohöl Brent (BZ=F)": 3.81,
-      "Weizen (ZW=F)": 5.48,
-      "Gold (GC=F)": -0.75,
-      "Erdgas (NG=F)": -10.1,
-      "Volatilitätsindex VIX (^VIX)": -27.92,
+      "Rohöl WTI (CL=F)": 4.51,
+      "Rohöl Brent (BZ=F)": 3.88,
+      "Weizen (ZW=F)": 5.39,
+      "Gold (GC=F)": -0.66,
+      "Erdgas (NG=F)": -10.48,
+      "Volatilitätsindex VIX (^VIX)": -28.0,
       "US-Zinsen 10 Jahre (^TNX)": 1.97,
-      "Euro in Dollar (EURUSD=X)": -0.67
+      "Euro in Dollar (EURUSD=X)": -0.72
     }
   },
   "NVDA": {
@@ -59,25 +59,25 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T10:47:01+00:00",
+    "time": "2026-12-21T11:43:34+00:00",
     "bias": "neutral",
-    "reason": "Die neuesten Schlagzeilen und Trends sind eher neutral und konzentrieren sich auf technologische Entwicklungen und Trends in den Sozialen Medien. Es gibt keine klaren signifikanten positive oder negativen Indikatoren.",
+    "reason": "Der aktuelle Markt und die Gesamtlage sind momentan ausgewogen, da positive Faktoren wie die steigenden Aktienkurse von Microsoft und das positive Kursgewinnungspotenzial bei den verbundenen Unternehmen wie Intel und Google auf der einen Seite und negative Faktoren wie die fallenden Rohstoffpreise und die zunehmende Geopolitik auf der anderen Seite wirken.",
     "risks": [
-      "Geostrategische Spannungen und Volatilität im Energemarkt könnten unvorhergesehene Auswirkungen haben.",
-      "Steigende Kursbewegungen bei Verbündeten wie AMD könnten eine positive Dynamik beeinträchtigen, wenn sie zu stark werden."
+      "Fallende Rohstoffpreise können den Geschäftsmodellen von Microsoft und seinen Verbündeten Schaden zufügen, insbesondere wenn es um Energiekosten handelt.",
+      "Geopolitische Unsicherheit im Russland-Ukraine-Konflikt und die damit verbundene Inflation können das Geschäftsklima negativ beeinflussen.",
+      "Steigende Zinsen können die Kreditkosten steigern und damit das Wachstum und die Gewinne von Unternehmen beeinträchtigen."
     ],
     "related": [
       "INTC",
-      "AMD",
       "GOOGL",
-      "FB",
+      "AMZN",
+      "META",
       "CL=F"
     ],
     "topics": [
-      "Semikundenschäler",
-      "Suchmaschinenmärkte",
-      "Social Media Trends",
-      "Energiemarkt"
+      "Russland-Ukraine-Konflikt",
+      "Inflation",
+      "Zinsen"
     ]
   },
   "AMZN": {
@@ -191,6 +191,29 @@
       "Großkunden",
       "Konkurrenten",
       "Rohstoff"
+    ]
+  },
+  "SPY": {
+    "time": "2026-12-21T11:43:52+00:00",
+    "bias": "neutral",
+    "reason": "Der Makro-Markt zeiget gemischte Trends, mit einigen steigenden Preisen wie Rohöl und Weizen, und einen signifikanten Fall von Erdgas. Das VIX, ein Indikator für Marktvorsorge, ist stark abgesunken, was die Gemütlichkeit des Marktes unterstützt. Die Sektorenspezifischen Themen und die Aktien des S&P 500 deuten auf eine Mischung von positiven und negativen Faktoren hin, was eine neutral-biasede Einschätzung für die kommenden Wochen rechtfertigt.",
+    "risks": [
+      "Fallender Erdgaspreis könnte negative Wirkung auf energieintensive Unternehmen und deren Aktien haben.",
+      "Steigende Rohöl- und Weizenpreise könnten zu Inflation und Preissteigerungen führen, was den Zinssatzkurs beeinflussen könnte.",
+      "Die gemischten Schlagzeilen im Sektoren und Aktien-Teil deuten auf ein unentschlossenes Marktverhalten hin, was zukünftige Unsicherheit hervorrufen könnte."
+    ],
+    "related": [
+      "GOOG",
+      "AMZN",
+      "MSFT",
+      "AAPL",
+      "TLT"
+    ],
+    "topics": [
+      "Technologie-Sektoren",
+      "Digitalisierung",
+      "Cloud-Dienste",
+      "Künstliche Intelligenz"
     ]
   }
 }

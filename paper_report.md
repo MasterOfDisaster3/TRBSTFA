@@ -4,27 +4,27 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,338.00 |
-| Marktwert Portfolio | 4,499.53 | 4,201.66 |
-| Liquidität (Cash) | 5,496.47 | 5,132.60 |
-| **Depotwert gesamt** | **9,996.00** | **9,334.26** |
+| Startkapital | 10,000.00 | 9,339.00 |
+| Marktwert Portfolio | 4,499.53 | 4,202.11 |
+| Liquidität (Cash) | 5,496.47 | 5,133.15 |
+| **Depotwert gesamt** | **9,996.00** | **9,335.26** |
 | **Performance seit Start** | **-4.00 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Entwicklung und positive Trends im Chipsektor sowie Vorhersagen zur zukünftigen Wertsteigerung deuten auf stabile Kursentwicklung hin, ohne aktive Strategie.)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (seitwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (seitwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (volatil): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (volatil): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 337.76
+- MSFT (aufwaerts): hold – Kurs 452.15; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.22; 3 neue Meldung(en), Sprachmodell: unveraendert (Obwohl die Schlagzeilen negative Aspekte zur Aktie NVDA betreffen, sind sie im Allgemeinen nicht kursrelevant, da die Strategie derzeit keine aktive Position hält. Die positive Makrolage und die strukturellen Vorteile von NVDA blenden diese temporären Negativmeldungen aus.)
+- AMZN (aufwaerts): hold – Kurs 264.38
+- GOOGL (abwaerts): hold – Kurs 282.49
+- META (seitwaerts): hold – Kurs 712.46
+- JPM (seitwaerts): hold – Kurs 304.23
+- XOM (seitwaerts): hold – Kurs 154.31
+- KO (aufwaerts): hold – Kurs 93.38
+- SPY (volatil): hold – Kurs 727.39; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- SH (volatil): hold – Kurs 34.01
+- PSQ (volatil): hold – Kurs 26.79
 - ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 126.52–135.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)

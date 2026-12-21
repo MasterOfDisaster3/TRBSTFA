@@ -15,8 +15,13 @@ var int s0_p = 0
 s0_r = ta.rsi(close, 5)
 s0_p := s0_p == 0 and s0_r < 20 ? 1 : s0_p == 1 and s0_r > 62 ? 0 : s0_p
 s0 = s0_p == 1 and close > ta.sma(close, 125)
+// volatil: rsi_reversion(2, 20, 80)
+var int s3_p = 0
+s3_r = ta.rsi(close, 2)
+s3_p := s3_p == 0 and s3_r < 20 ? 1 : s3_p == 1 and s3_r > 80 ? 0 : s3_p
+s3 = s3_p == 1
 
-want = (regime == "aufwaerts" and s0)
+want = (regime == "aufwaerts" and s0) or (regime == "volatil" and s3)
 if want and strategy.position_size == 0
     strategy.entry("Long", strategy.long)
 if not want and strategy.position_size > 0
