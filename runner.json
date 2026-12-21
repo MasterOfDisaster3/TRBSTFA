@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9343000135323347,
-  "last_equity": 10000.700613412857,
+  "fx_rate_to_eur": 0.934099949467831,
+  "last_equity": 10001.400488290787,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -779,6 +779,10 @@
     {
       "time": "2026-12-21T19:54:35+00:00",
       "equity": 10000.7
+    },
+    {
+      "time": "2026-12-21T19:59:43+00:00",
+      "equity": 10001.4
     }
   ],
   "start_capital": 10000.0,
@@ -786,6 +790,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "a09a3159-9dfa-3231-8621-9acc188cc6b8",
       "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "9c6b257e-009a-304d-9330-67585681898a",
@@ -930,6 +935,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "7086a3db-4854-3b68-939a-3947f9b47459",
       "6697a2a4-9444-3570-9832-3e044d039a60",
       "1b48fcdd-abe8-39cf-b554-5d45847fb1e5",
       "b78cf33a-edd1-3b32-8529-60bb28dded0e",
@@ -940,7 +946,6 @@
       "3552bcbf-a399-3831-bdba-439044ec5d85",
       "8baa32df-7c64-3a0e-98fd-42f94c7fa355",
       "81d2d628-da02-30e7-81b6-f70f7e4b3929",
-      "1e99e11a-db2f-3ea6-bdb2-f1b09c7dc799",
       "2832bc47-5607-33c1-91d4-51092bc7432f",
       "c40a6930-12f4-3d50-8a62-2b2f2ec34e5a",
       "a0306553-0cff-3574-afe0-62f13250c01f",
@@ -948,6 +953,7 @@
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "22e96c00-1d7a-3a10-9cfe-f65f56d3c17a",
       "32c12e33-b07e-39fb-8d11-b1185d481b8a",
+      "1e99e11a-db2f-3ea6-bdb2-f1b09c7dc799",
       "d8d1b69e-4b09-3657-a6a2-fdbb387a9013",
       "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
       "059eed2b-c67b-35f5-be55-7ba6ad16fb35",
@@ -1439,6 +1445,7 @@
     "XOM": [
       "86cb77b6-c01d-3368-a819-5e71ee3bbb72",
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
+      "6be39ca3-e4e2-3285-a85a-eb78a8337faa",
       "3851e4f3-8d39-3a84-be95-4729e1e9d242",
       "de002e52-dee3-3481-9524-cf00cec4bde2",
       "e0ddf50b-6892-348d-8451-163686e59fb6",
@@ -1463,6 +1470,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "7aafc815-4d81-3740-a733-27580f955a45",
       "e804d221-b499-3fcf-97fd-37bc6cc12a91",
       "735561fa-642d-3e5e-bebb-9a3230c0c2be",
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
@@ -1480,9 +1488,9 @@
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "a52618f2-4d9b-35d9-98ec-a90274b546f0",
       "43933f4c-dcaa-3339-bc8c-1f4587669a29",
-      "62af6c31-4d85-3fcd-9ac0-3b7d988a78fd",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "62af6c31-4d85-3fcd-9ac0-3b7d988a78fd",
       "7031073b-b0ea-3b99-9e55-20e798349f20",
       "cadaef6f-416e-30c3-b708-8783aec57f2a",
       "8df86ce9-712a-3ff7-98ca-0b1e9492423e",
@@ -1686,78 +1694,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T19:54:22+00:00",
-    "MSFT": "2026-12-21T19:54:23+00:00",
-    "NVDA": "2026-12-21T19:54:23+00:00",
-    "AMZN": "2026-12-21T19:54:24+00:00",
-    "GOOGL": "2026-12-21T19:54:26+00:00",
-    "META": "2026-12-21T19:54:27+00:00",
-    "JPM": "2026-12-21T19:54:25+00:00",
-    "XOM": "2026-12-21T19:54:21+00:00",
-    "KO": "2026-12-21T19:54:25+00:00",
-    "SPY": "2026-12-21T19:54:30+00:00",
-    "SH": "2026-12-21T19:53:52+00:00",
-    "PSQ": "2026-12-21T19:53:08+00:00",
-    "ANT": "2026-12-21T19:54:33+00:00"
+    "AAPL": "2026-12-21T19:59:22+00:00",
+    "MSFT": "2026-12-21T19:59:24+00:00",
+    "NVDA": "2026-12-21T19:59:24+00:00",
+    "AMZN": "2026-12-21T19:59:29+00:00",
+    "GOOGL": "2026-12-21T19:59:31+00:00",
+    "META": "2026-12-21T19:59:32+00:00",
+    "JPM": "2026-12-21T19:59:25+00:00",
+    "XOM": "2026-12-21T19:59:10+00:00",
+    "KO": "2026-12-21T19:59:27+00:00",
+    "SPY": "2026-12-21T19:59:39+00:00",
+    "SH": "2026-12-21T19:58:33+00:00",
+    "PSQ": "2026-12-21T19:59:33+00:00",
+    "ANT": "2026-12-21T19:59:42+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T14:37:45+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf zukünftige Projekte und positive Prognosen, die im Moment noch keinen direkten Einfluss auf die Aktienentwicklung haben. Die Makro-Marktindikatoren weisen keine klare Tendenz auf, und es gibt gemischte Nachrichten bezüglich Amazon. Da keine klare Aktionsempfehlung ",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon Eyes 960 MW Nuclear Power Project With Vistra",
-          "link": "https://finance.yahoo.com/energy/articles/amazon-eyes-960-mw-nuclear-143200545.html?.tsrc=rss"
-        },
-        {
-          "title": "Dan Ives Says Market Is Mispricing These 5 AI Tech Winners For 2027 — Names MSFT, PLTR, AAPL, CRWD, AMZN",
-          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-says-market-is-mispricing-these-5-ai-tech-winners-for-2027-names-msft-pltr-aapl-crwd-amzn/cNdQ9C6Ra36?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:37:50+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf positive Entwicklungen im Cloud-Business, was das Unternehmen positiv beeinflussen könnte. Allerdings sind die makroökonomischen Indikatoren gemischt und es gibt weiterhin Risiken wie Konkurrenz und Regulierungen. Da keine aktive Strategie laufft, bleibt die Strate",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Alphabet jumps as Google’s Gemini Helium wins praise for lower costs",
-          "link": "https://finance.yahoo.com/technology/ai/articles/alphabet-jumps-google-gemini-helium-143154785.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:37:52+00:00",
-      "symbol": "META",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "‘Big Short’ Investor Steve Eisman Says CoreWeave Could Go Bankrupt and Sketched a $100 Million Bet Against Its Debt. CRWV Still Soared 36% Last Week",
-          "link": "https://247wallst.com/investing/2026/12/21/big-short-investor-steve-eisman-says-coreweave-could-go-bankrupt-and-sketched-a-100-million-bet-against-its-debt-crwv-still-soared-36-last-week/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T14:37:57+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Markt ist neutral, VIX abgesunken, gemischte Makrotrends. Neuigkeit bezieht sich auf politischen Bereich und hat bisher keinen direkten Einfluss auf die Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Stock Market Today: Trump Demands Rate Cuts, but Fed Isn’t In the Mood",
-          "link": "https://247wallst.com/investing/2026/12/21/stock-market-today-trump-demands-rate-cuts-but-fed-isnt-in-the-mood/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T14:38:02+00:00",
       "symbol": "ANT",
@@ -4733,6 +4685,58 @@
           "link": "https://www.fool.com/investing/2026/12/21/warren-buffett-wrote-that-investors-unwilling-to-own-a-stock-for-10-years-shouldn-t-own-it-for-10-minutes-the-stock-market-s-history-says-he-was-right/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T19:59:22+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile betrifft einen Rechtsstreit und hat keinen großen Einfluss auf die strategische Richtung des Unternehmens im Hinblick auf die positive Marktdeutung von AI-Technologien und den positiven Makrozustand.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Last chance for millions of iPhone buyers to claim cash from Apple’s $250M Siri settlement",
+          "link": "https://nypost.com/2026/12/21/business/last-chance-for-millions-of-iphone-buyers-to-claim-cash-from-apples-250m-siri-settlement/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:59:24+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf eine ungewöhnliche Steuernachricht, die sich wahrscheinlich auf einen Einzelfall bezieht und nicht den fundamentalen Wert von NVDA beeinflusst. Geopolitische Risiken und Wettbewerbsbedingungen sind weiterhin dominante Faktoren.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia's $422,000 Tax Bill On A $2.4 Million Sale",
+          "link": "https://www.trefis.com/stock/nvda/articles/637004/selling-2-4-million-of-nvidia-can-you-avoid-a-422-000-tax-bill/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:59:10+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf eine allgemeine Rückgänge in der Ölbranche hin, aber kein spezifisches negatives Ereignis für XOM.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "After XLE's Best Years, 8 Of 14 Lost Money",
+          "link": "https://www.trefis.com/stock/xle/articles/636998/xle-rose-40-in-a-year-after-14-such-years-8-lost-money-over-the-next-3/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T19:59:27+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Rentenzahlungen an Retired Shareholders und hat keine direkte Auswirkung auf die Kursentwicklung oder die Unternehmensstrategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Here’s What $300,000 in Coca-Cola, Johnson & Johnson and PepsiCo Pays Retirees Each Month",
+          "link": "https://247wallst.com/investing/2026/12/21/heres-what-300000-in-coca-cola-johnson-johnson-and-pepsico-pays-retirees-each-month/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4740,15 +4744,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 145.76,
+      "last": 146.37,
       "anchor": 109.45,
       "zone": [
-        129.53,
-        139.79
+        129.59,
+        139.91
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T19:54:33+00:00"
+      "time": "2026-12-21T19:59:42+00:00"
     }
   },
   "news_block": {
