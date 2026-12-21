@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T13:48:20+00:00",
+    "time": "2026-12-21T13:58:25+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.17,
-      "Rohöl Brent (BZ=F)": 4.4,
+      "Rohöl WTI (CL=F)": 5.48,
+      "Rohöl Brent (BZ=F)": 4.59,
       "Weizen (ZW=F)": 5.44,
-      "Gold (GC=F)": -0.97,
-      "Erdgas (NG=F)": -11.4,
-      "Volatilitätsindex VIX (^VIX)": -29.38,
-      "US-Zinsen 10 Jahre (^TNX)": 2.96,
-      "Euro in Dollar (EURUSD=X)": -0.75
+      "Gold (GC=F)": -1.28,
+      "Erdgas (NG=F)": -10.43,
+      "Volatilitätsindex VIX (^VIX)": -29.54,
+      "US-Zinsen 10 Jahre (^TNX)": 3.05,
+      "Euro in Dollar (EURUSD=X)": -0.65
     }
   },
   "NVDA": {
@@ -104,26 +104,27 @@
     ]
   },
   "GOOGL": {
-    "time": "2026-12-21T13:48:31+00:00",
+    "time": "2026-12-21T13:58:39+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen deuten weder auf positive noch negative Entwicklungen hin. Die Makroökonomie zeigten gemischte Indikatoren, mit Werten wie Erdgas (NG=F) stark abnehmend, während andere Indikatoren wie Rohöl WTI (CL=F) und Weizen (ZW=F) anstiegen. Für GOOGL selbst gab es positive Schlagzeilen, aber es gibt auch Anzeichen von Schwierigkeiten im Online-Shopping-Sektor, was ein ausgeglichenes Bild ergeben.",
+    "reason": "Die Makroökonomie zeigt gemischte Indikatoren, mit einer allgemeinen Stabilisierung des VIX und steigenden Rohölpreisen, die Google möglicherweise positiv beeinflussen könnten. Die Schlagzeilen sind vor allem positiv für Google und zeigen potenzielle wachsende Verwendungen des Cloud-Business. Allerdings ist es wichtig zu beachten, dass andere Tech-Unternehmen ähnliche Entwicklungen erleben, was die Konkurrenz auf dem Markt stärken könnte.",
     "risks": [
-      "Marktunsicherheit durch wechselnde Makroökonomische Indikatoren",
-      "Gewinnprognosen in der Cloud-Branche",
-      "Wettbewerbsdruck durch AI-Technologien"
+      "Volatilität im Markt",
+      "Konkurrenz aus Cloud-Dienstleistern",
+      "Regulierungen in der Cloud-Industrie"
     ],
     "related": [
       "GOOGL",
-      "AAPL",
       "AMZN",
-      "MSFT",
-      "FB"
+      "FB",
+      "AAPL",
+      "NFLX",
+      "MSFT"
     ],
     "topics": [
-      "Chipmobilitätskette",
-      "Währungsgewinne",
-      "Online-Shopping",
-      "Cloud-Rechnungsk incontri"
+      "Wirtschaftswachstum",
+      "Cloud-Dienstleistungen",
+      "Online-Handel",
+      "Digitalisierung"
     ]
   },
   "XOM": {

@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9337999619961611,
+  "fx_rate_to_eur": 0.9334999593821186,
   "last_equity": 9996.000234994888,
   "equity_curve": [
     {
@@ -523,6 +523,10 @@
     {
       "time": "2026-12-21T13:53:23+00:00",
       "equity": 9996.0
+    },
+    {
+      "time": "2026-12-21T13:58:18+00:00",
+      "equity": 9996.0
     }
   ],
   "start_capital": 10000.0,
@@ -540,7 +544,7 @@
       "38a13159-d223-32c0-aae2-cc0af43d864d",
       "8d273f13-beff-3cfb-949b-086083b3f057",
       "d6ecd3e6-9804-3d46-a8fc-f7db6917b274",
-      "22075657-d014-3aff-8b88-6529de4a63ca",
+      "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
@@ -548,6 +552,7 @@
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "23154427-206f-3f14-b6c0-db38a9043946",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
+      "22075657-d014-3aff-8b88-6529de4a63ca",
       "7058c50a-7c5c-313b-8bfd-c482b6285463",
       "4f2662fb-cd27-3aab-add6-ee7f31499673",
       "4130efef-eced-3e5a-800d-ae57f98b76eb",
@@ -579,10 +584,11 @@
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
-      "bada5dd9-18fe-3f89-a45d-c09e67e36b27",
+      "811436f8-55b7-3bae-a923-e27398d13560",
       "9a6d3e62-581a-36e3-8a96-fa8c83c18ada",
       "f2e8257b-4f3b-3a91-b37f-848c916170ed",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
+      "bada5dd9-18fe-3f89-a45d-c09e67e36b27",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "fad37706-6829-3b18-8eb8-59efdaded48e",
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
@@ -772,6 +778,7 @@
     ],
     "GOOGL": [
       "365804d5-43d5-4d60-8e71-69cdc2b40eab",
+      "f7cd1e51-8990-329d-8858-ba14c4805dff",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
       "17661088-ceea-3f49-87fc-661a3159ffdd",
@@ -882,6 +889,7 @@
       "86cb77b6-c01d-3368-a819-5e71ee3bbb72",
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
       "56ded6ea-14bd-30ed-8e65-f27f987e7d29",
+      "e0ddf50b-6892-348d-8451-163686e59fb6",
       "76ce955f-05a1-3644-aff3-f2f7cabc176d",
       "476da84d-560a-3006-84e8-3f32a381c655",
       "8fcb05e0-039d-33e0-ac01-762ddf3fe49a",
@@ -902,13 +910,13 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "e0ddf50b-6892-348d-8451-163686e59fb6",
       "bc011b10-232a-3b68-a341-a6b9626d3306",
       "6c559ddf-5754-3ea5-8567-3befa01cbc96",
       "0702a52e-ceab-3641-a4b9-415ed068e3b5",
       "717f47b4-e46b-3b39-aac4-7642f54c65a8",
       "f391d87d-e429-3b43-ac77-57ffbbfb76db",
       "dec2189f-6a4f-3eb3-8c2a-3f0accccd901",
-      "35f3de90-5296-346f-896c-a40d21734cf8",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
       "7031073b-b0ea-3b99-9e55-20e798349f20",
       "8df86ce9-712a-3ff7-98ca-0b1e9492423e",
@@ -922,6 +930,7 @@
       "eebd7dfd-68f3-381a-b3f1-edbbd87b1dc6",
       "8851170a-7827-3d4d-8d38-bc8dee488468",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "35f3de90-5296-346f-896c-a40d21734cf8",
       "866e5108-3abc-3382-9a35-01e84aa71d04",
       "8c137480-99f0-3887-84c5-a6882698b3f5",
       "4c2dbf53-bf92-375b-adb8-77b4e74256f5",
@@ -3807,6 +3816,71 @@
         {
           "title": "Anthropic shares fall on Nasdaq-100 debut as $19 billion buying boost fades",
           "link": "https://www.proactiveinvestors.com/companies/news/1103902/anthropic-shares-fall-on-nasdaq-100-debut-as-19-billion-buying-boost-fades-1103902.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die neue Nachricht bezieht sich auf Google und hat keine direkte Auswirkung auf Apple. Das Lagebild bleibt neutral, und es gibt keine Kursrelevanten Ereignisse, die die Strategie verändern würden.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Google’s Cloud Business Could Change How Investors Value Alphabet",
+          "link": "https://247wallst.com/investing/2026/12/21/googles-cloud-business-could-change-how-investors-value-alphabet/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Oracle und weisen keine direkten Kursbewegungen oder Risiken für Microsoft aus. Die aktuellen geopolitischen Spannungen und Makroentwicklungen haben bisher keine klaren Auswirkungen. Die strategische Inaktivität bleibt für den Moment gerechtfertigt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Can Oracle Stock Hit $170?",
+          "link": "https://www.trefis.com/stock/orcl/articles/637057/can-oracle-stock-hit-170/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung in der Cloud-Branche könnte die Bewertung von Alphabet verändern, was die Strategie neu in Betracht ziehen lässt.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Google’s Cloud Business Could Change How Investors Value Alphabet",
+          "link": "https://247wallst.com/investing/2026/12/21/googles-cloud-business-could-change-how-investors-value-alphabet/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "die Schlagzeile bezieht sich auf eine interne Angelegenheit des Unternehmens und hat keinen direkten Einfluss auf die Aktienbewegungen oder den makroökonomischen Kontext.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The Part-Time Job Was Supposed to Last Until 70. Once It Ends, Dividends Have to Replace the $1,500 a Month It Paid",
+          "link": "https://247wallst.com/personal-finance/2026/12/21/the-part-time-job-was-supposed-to-last-until-70-once-it-ends-dividends-have-to-replace-the-1500-a-month-it-paid/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile betrifft die internen Vorgänge der Firma und gibt keine Kursrelevanten Informationen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The Part-Time Job Was Supposed to Last Until 70. Once It Ends, Dividends Have to Replace the $1,500 a Month It Paid",
+          "link": "https://247wallst.com/personal-finance/2026/12/21/the-part-time-job-was-supposed-to-last-until-70-once-it-ends-dividends-have-to-replace-the-1500-a-month-it-paid/?.tsrc=rss"
         }
       ]
     }
