@@ -45,8 +45,8 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9343000135323347,
-  "last_equity": 9996.142332468033,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 9997.767677698135,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -715,6 +715,10 @@
     {
       "time": "2026-12-21T18:34:35+00:00",
       "equity": 9996.14
+    },
+    {
+      "time": "2026-12-21T18:39:36+00:00",
+      "equity": 9997.77
     }
   ],
   "start_capital": 10000.0,
@@ -1071,8 +1075,8 @@
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "605af28d-09d1-34e9-9928-4fc093d2960d",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
-      "2964555b-d93b-3160-b353-77d15952fdf3",
       "844e8c28-bb89-3728-a24e-f626250f13aa",
+      "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "1339381b-adf1-382f-bf42-00b5dac99292",
       "e29734db-0e53-3272-988b-b372a8bb9df6",
@@ -1080,6 +1084,7 @@
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "a25fa3e7-c9c4-3cd6-86a3-8560ec460aba",
+      "2964555b-d93b-3160-b353-77d15952fdf3",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
       "c6a72e64-42e7-323f-bf5d-dfb3a75d7238",
@@ -1444,8 +1449,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1464,10 +1469,11 @@
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "be9434fc-2865-3401-bd39-dab9907d9784",
-      "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
       "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
+      "28fc4701-3ee1-39a0-b1c8-6bb57439be24",
+      "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "489b5bd8-280b-357a-9126-586f9ec948af",
       "d8848175-50c7-3fde-8104-35ae962a58a3",
       "1df02c1d-2bba-3dd9-971f-88444a5b9f7e",
@@ -1567,48 +1573,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-21T18:34:21+00:00",
-    "MSFT": "2026-12-21T18:34:22+00:00",
-    "NVDA": "2026-12-21T18:34:22+00:00",
-    "AMZN": "2026-12-21T18:34:22+00:00",
-    "GOOGL": "2026-12-21T18:34:24+00:00",
-    "META": "2026-12-21T18:34:27+00:00",
-    "JPM": "2026-12-21T18:34:26+00:00",
-    "XOM": "2026-12-21T18:34:27+00:00",
-    "KO": "2026-12-21T18:34:30+00:00",
-    "SPY": "2026-12-21T18:34:31+00:00",
-    "SH": "2026-12-21T18:32:54+00:00",
-    "PSQ": "2026-12-21T18:34:12+00:00",
-    "ANT": "2026-12-21T18:34:33+00:00"
+    "AAPL": "2026-12-21T18:39:19+00:00",
+    "MSFT": "2026-12-21T18:39:22+00:00",
+    "NVDA": "2026-12-21T18:39:22+00:00",
+    "AMZN": "2026-12-21T18:39:24+00:00",
+    "GOOGL": "2026-12-21T18:39:26+00:00",
+    "META": "2026-12-21T18:39:28+00:00",
+    "JPM": "2026-12-21T18:39:28+00:00",
+    "XOM": "2026-12-21T18:39:28+00:00",
+    "KO": "2026-12-21T18:39:29+00:00",
+    "SPY": "2026-12-21T18:39:30+00:00",
+    "SH": "2026-12-21T18:39:31+00:00",
+    "PSQ": "2026-12-21T18:38:22+00:00",
+    "ANT": "2026-12-21T18:39:32+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf OpenAI und Microsoft und hebt keinen direkten Einfluss auf Amazon hervor. Der Markt ist neutral und makroökonomische Indikatoren weisen keine klaren Tendenzen auf. Die laufende Strategie sollte fortgesetzt werden.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Every Big AI Lab but OpenAI Is “Now Public,” per Elad Gil. OpenAI’s Tougher Lenders Are Microsoft’s Problem",
-          "link": "https://www.tikr.com/blog/every-big-ai-lab-but-openai-is-now-public-per-elad-gil-openais-tougher-lenders-are-microsofts-problem?ref=yahoofinance&tlnk=yf-261221-rq6582hg&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-18T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Every Big AI Lab but OpenAI Is “Now Public,” per Elad Gil. OpenAI’s Tougher Lenders Are Microsoft’s Problem",
-          "link": "https://www.tikr.com/blog/every-big-ai-lab-but-openai-is-now-public-per-elad-gil-openais-tougher-lenders-are-microsofts-problem?ref=yahoofinance&tlnk=yf-261221-rq6582hg&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-18T21:00:00+00:00",
       "symbol": "AAPL",
@@ -4686,6 +4666,32 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/ingram-micro-expands-google-cloud-172400319.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T18:39:24+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Vistra und Bank of America, die keine direkte Beziehung zu Amazon haben. Die Lagebildanalyse weist keine spezifischen Risiken oder Chancen für Amazon hin, die eine Änderung der Strategie erfordern würden.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Could Vistra Actually Climb 47%? Or Is Bank of America Totally Wrong?",
+          "link": "https://www.tikr.com/blog/could-vistra-actually-climb-47-or-is-bank-of-america-totally-wrong?ref=yahoofinance&tlnk=yf-261221-27x9pvm4&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T18:39:32+00:00",
+      "symbol": "ANT",
+      "decision": "nachkaufen",
+      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Anthropic Is Plummeting Today. Is the Artificial Intelligence (AI) Stock a Buy for 2027?",
+          "link": "https://www.fool.com/investing/2026/12/21/anthropic-is-plummeting-today-is-the-artificial-intelligence-ai-stock-a-buy-for-2027/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4693,15 +4699,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 145.04,
+      "last": 144.73,
       "anchor": 109.45,
       "zone": [
-        129.45,
-        139.65
+        129.42,
+        139.58
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-21T18:34:33+00:00"
+      "time": "2026-12-21T18:39:32+00:00"
     }
   },
   "news_block": {

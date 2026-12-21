@@ -4,38 +4,38 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,343.00 |
-| Marktwert Portfolio | 4,499.67 | 4,204.04 |
-| Liquidität (Cash) | 5,496.47 | 5,135.35 |
-| **Depotwert gesamt** | **9,996.14** | **9,339.40** |
-| **Performance seit Start** | **-3.86 (-0.04 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.38 % | |
+| Startkapital | 10,000.00 | 9,344.00 |
+| Marktwert Portfolio | 4,501.30 | 4,206.01 |
+| Liquidität (Cash) | 5,496.47 | 5,135.90 |
+| **Depotwert gesamt** | **9,997.77** | **9,341.91** |
+| **Performance seit Start** | **-2.23 (-0.02 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.41 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.14
-- MSFT (aufwaerts): hold – Kurs 459.76
-- NVDA (volatil): hold – Kurs 141.72
-- AMZN (aufwaerts): hold – Kurs 268.00
-- GOOGL (abwaerts): hold – Kurs 289.81; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen betreffen die Websiten von Shopify und Ingram Micro und potenzielle neue Geschäftsfelder. Diese Informationen sind nicht direkt relevant für die Aktie GOOGL und die aktuellen positiven Trends.)
-- META (seitwaerts): hold – Kurs 723.96
-- JPM (seitwaerts): hold – Kurs 305.26
-- XOM (seitwaerts): hold – Kurs 155.81
-- KO (aufwaerts): hold – Kurs 92.66
-- SPY (volatil): hold – Kurs 730.19
+- AAPL (aufwaerts): hold – Kurs 341.61
+- MSFT (aufwaerts): hold – Kurs 459.43
+- NVDA (volatil): hold – Kurs 141.76
+- AMZN (aufwaerts): hold – Kurs 267.89; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Vistra und Bank of America, die keine direkte Beziehung zu Amazon haben. Die Lagebildanalyse weist keine spezifischen Risiken oder Chancen für Amazon hin, die eine Änderung der Strategie erfordern würden.)
+- GOOGL (abwaerts): hold – Kurs 289.81
+- META (seitwaerts): hold – Kurs 724.90
+- JPM (seitwaerts): hold – Kurs 305.70
+- XOM (seitwaerts): hold – Kurs 155.85
+- KO (aufwaerts): hold – Kurs 92.67
+- SPY (volatil): hold – Kurs 730.41
 - SH (volatil): hold – Kurs 33.88
-- PSQ (volatil): hold – Kurs 26.82
+- PSQ (volatil): hold – Kurs 26.81
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| AAPL | 2 | 337.93 | 341.14 | 682.29 | +0.95 |
-| JPM | 3 | 304.38 | 305.26 | 915.78 | +0.29 |
-| KO | 10 | 93.43 | 92.66 | 926.60 | -0.82 |
-| PSQ | 37 | 26.80 | 26.82 | 992.34 | +0.06 |
-| SH | 29 | 34.03 | 33.88 | 982.66 | -0.42 |
+| AAPL | 2 | 337.93 | 341.61 | 683.23 | +1.09 |
+| JPM | 3 | 304.38 | 305.70 | 917.11 | +0.43 |
+| KO | 10 | 93.43 | 92.67 | 926.70 | -0.81 |
+| PSQ | 37 | 26.80 | 26.81 | 991.88 | +0.02 |
+| SH | 29 | 34.03 | 33.88 | 982.38 | -0.45 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
