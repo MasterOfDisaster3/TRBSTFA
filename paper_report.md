@@ -5,34 +5,34 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 1,852.46 | 1,730.38 |
+| Marktwert Portfolio | 1,852.49 | 1,730.41 |
 | Liquidität (Cash) | 8,170.85 | 7,632.39 |
-| **Depotwert gesamt** | **10,023.31** | **9,362.78** |
-| **Performance seit Start** | **+23.31 (+0.23 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.05 % | |
+| **Depotwert gesamt** | **10,023.35** | **9,362.81** |
+| **Performance seit Start** | **+23.35 (+0.23 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.88
-- MSFT (aufwaerts): hold – Kurs 457.73
-- NVDA (volatil): hold – Kurs 135.52
-- AMZN (aufwaerts): hold – Kurs 271.94
-- GOOGL (abwaerts): hold – Kurs 289.60
-- META (aufwaerts): hold – Kurs 733.48
-- JPM (seitwaerts): hold – Kurs 306.77; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeile weist auf eine firmenspezifische Veränderung hin, da JPMorgan eine Zielkursvorhersage für den S&P 500 angepasst hat, aber gleichzeitig Top-Picks für 2027 benannt hat. Dies könnte die Grundlage für die Strategie ändern und eine weitere Prüfung des Portfolio-Bestandteils rechtfertigen.)
-- XOM (aufwaerts): hold – Kurs 158.67
-- KO (aufwaerts): hold – Kurs 93.21
-- SPY (seitwaerts): hold – Kurs 727.78
-- SH (seitwaerts): hold – Kurs 34.00
-- PSQ (seitwaerts): hold – Kurs 27.13
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (seitwaerts): hold – Kein Signal
+- PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.77 | 920.31 | +0.78 |
-| KO | 10 | 93.43 | 93.21 | 932.15 | -0.23 |
+| JPM | 3 | 304.38 | 306.83 | 920.50 | +0.81 |
+| KO | 10 | 93.43 | 93.20 | 931.99 | -0.24 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
