@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10025.567400470733,
+  "fx_rate_to_eur": 0.9340000015587807,
+  "last_equity": 10026.543169513701,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1575,6 +1575,10 @@
     {
       "time": "2026-12-22T20:10:34+00:00",
       "equity": 10025.57
+    },
+    {
+      "time": "2026-12-22T20:15:32+00:00",
+      "equity": 10026.54
     }
   ],
   "start_capital": 10000.0,
@@ -1587,18 +1591,19 @@
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "d55982a2-a47b-39c1-9c03-e31778904432",
       "95d2111f-25b9-3d8f-802c-343b31d965af",
+      "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3c888f43-50f4-39bb-8c29-08a942155032",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "f953fc92-292c-3056-a3a6-b5e7d6683452",
       "d62b43b9-2dc9-3d32-b580-7772ef307562",
       "e08f2cfa-4ec7-3013-a7b7-8bc210c33d72",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
-      "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "654a4548-42b7-32cf-8e29-d37a19f07e98",
       "20a262f9-6141-3639-9afe-228fab2ed9a7",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "09464203-ec80-355b-95fd-251417d13d0c",
       "152a78d4-48a0-368d-b95f-6aae7b9d3ad3",
+      "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -1691,6 +1696,7 @@
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
+      "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3f37387d-4525-3402-9d2e-4098e49e5f24",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "3c888f43-50f4-39bb-8c29-08a942155032",
@@ -1857,10 +1863,10 @@
       "3f1a141f-2272-3077-9443-f50dae12237c",
       "a5029380-0505-3803-a90a-521673743bac",
       "1b41a143-c7c9-3ba9-b5be-c9e315f2d2e7",
+      "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3cadaecb-d9eb-34bb-b666-3c223e0071fe",
       "8f69cece-96ef-3482-ba73-7b4bc11756d8",
       "9e1fef3b-ba77-3191-b5fe-4f224c1459f8",
-      "318e7627-924b-3937-a56b-1cd3af577716",
       "a002e3f5-54bb-30d1-a825-ee3e3ee17364",
       "65c53649-d4cf-34a5-a907-dc643f97dbb9",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
@@ -1869,6 +1875,7 @@
       "073c1cdf-127b-3430-b979-ad9c98b8f357",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "2757189d-958a-3e9a-9c4c-a7963c68a7c2",
+      "318e7627-924b-3937-a56b-1cd3af577716",
       "4a50a203-c996-3b0b-8e58-36601a2a4dd3",
       "40820016-0e03-36f7-9c86-2795bd4547c9",
       "7eba73ff-6bf6-34b9-9d9d-c221c72b4e3f",
@@ -2147,8 +2154,7 @@
       "646253a5-0dab-3c51-bb49-72e42d547f0a",
       "3a4fac08-e694-33d0-ab72-35d0994191b2",
       "481c0a10-3963-3b88-83ed-d7ecc825a429",
-      "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
-      "760ca9aa-e512-3910-ab3c-313e0a4746c0"
+      "0f32b3af-f13b-3620-8bac-0ebbd1c99575"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2160,16 +2166,17 @@
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "0d0b28e8-1dbc-3f68-9d0b-71d09ad93c68",
+      "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
-      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "91eecf00-8062-322d-9f3c-ce66b8ab8258",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "62e86607-b378-317d-88cb-30fb5e555e94",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "dceba14c-d987-3cdb-b910-6f202e2cd290",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
+      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
@@ -2331,6 +2338,7 @@
       "3f1a141f-2272-3077-9443-f50dae12237c",
       "4e04b8f9-5d51-36bc-9f64-08ff07df21b5",
       "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
+      "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "62e86607-b378-317d-88cb-30fb5e555e94",
@@ -2496,6 +2504,7 @@
     ],
     "META": [
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
+      "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "92e80596-9251-3beb-9ed1-a315b311a25c",
       "97230a4a-8fa7-3f0c-9939-5f9f880d9699",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
@@ -2508,13 +2517,13 @@
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "6240822f-8b8b-4b39-b060-1440946dae99",
-      "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
       "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
       "437b774e-f02b-378a-acb1-99d3385d582f",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
+      "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
       "66cae818-c190-4589-98f9-c23690b78ca0",
       "148782dc-dee3-3288-8169-a63d549efbb7",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
@@ -2831,8 +2840,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3060,127 +3069,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T20:10:12+00:00",
-    "MSFT": "2026-12-22T20:10:14+00:00",
-    "NVDA": "2026-12-22T20:10:16+00:00",
-    "AMZN": "2026-12-22T20:10:12+00:00",
-    "GOOGL": "2026-12-22T20:10:20+00:00",
-    "META": "2026-12-22T20:10:22+00:00",
-    "JPM": "2026-12-22T20:10:18+00:00",
-    "XOM": "2026-12-22T20:10:19+00:00",
-    "KO": "2026-12-22T20:10:25+00:00",
-    "SPY": "2026-12-22T20:10:27+00:00",
-    "SH": "2026-12-22T20:09:46+00:00",
-    "PSQ": "2026-12-22T20:09:58+00:00",
-    "ANT": "2026-12-22T20:10:31+00:00"
+    "AAPL": "2026-12-22T20:15:13+00:00",
+    "MSFT": "2026-12-22T20:15:13+00:00",
+    "NVDA": "2026-12-22T20:15:15+00:00",
+    "AMZN": "2026-12-22T20:15:16+00:00",
+    "GOOGL": "2026-12-22T20:15:18+00:00",
+    "META": "2026-12-22T20:15:18+00:00",
+    "JPM": "2026-12-22T20:15:21+00:00",
+    "XOM": "2026-12-22T20:15:23+00:00",
+    "KO": "2026-12-22T20:15:24+00:00",
+    "SPY": "2026-12-22T20:15:27+00:00",
+    "SH": "2026-12-22T20:14:00+00:00",
+    "PSQ": "2026-12-22T20:15:19+00:00",
+    "ANT": "2026-12-22T20:15:29+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:35:07+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "OpenAI’s Opportunity Is to “Take Any Market Share Away From Google,” per Nilay Patel. Alphabet Has Everything to Lose",
-          "link": "https://www.tikr.com/blog/openais-opportunity-is-to-take-any-market-share-away-from-google-per-nilay-patel-alphabet-has-everything-to-lose?ref=yahoofinance&tlnk=yf-261222-6585q6c7&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:35:09+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "neue Entwicklung in Bezug auf geopolitische Spannungen und potenzielle Nachteile durch Konkurrenten, die die Firma direkt betreffen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia CEO Jensen Huang Says 'AI Is For All Of Us.' OpenAI And Anthropic Are Tightening Access.",
-          "link": "https://www.ibtimes.com/jensen-huang-defends-open-ai-access-3811162?.tsrc=rss"
-        },
-        {
-          "title": "‘A Damaged Jensen Is Better Than the Alternative,’ Says Dan Ives. NVIDIA Just Fell 5%. Here’s What It Means for a 65-Year-Old With $200,000 in NVIDIA",
-          "link": "https://247wallst.com/investing/2026/12/22/a-damaged-jensen-is-better-than-the-alternative-says-dan-ives-nvidia-just-fell-5-heres-what-it-means-for-a-65-year-old-with-200000-in-nvidia/?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia's China Troubles Could Hand Intel A $22 Billion Opportunity. Trump Could Still Stand In Its Way.",
-          "link": "https://www.ibtimes.com/intel-china-ai-chip-opportunity-export-rules-3811179?.tsrc=rss"
-        },
-        {
-          "title": "Chinese Companies May Soon Buy Intel AI Chips Instead of Nvidia's",
-          "link": "https://beincrypto.com/nvidia-china-chip-ban-intel-ai-deals/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:35:14+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "OpenAI’s Opportunity Is to “Take Any Market Share Away From Google,” per Nilay Patel. Alphabet Has Everything to Lose",
-          "link": "https://www.tikr.com/blog/openais-opportunity-is-to-take-any-market-share-away-from-google-per-nilay-patel-alphabet-has-everything-to-lose?ref=yahoofinance&tlnk=yf-261222-6585q6c7&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:35:26+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf dynamische Entwicklungen im AI-Bereich hin, aber sie betreffen spezifisch Anthropic und Salesforce. Da die Strategie auf Tageskerzen basiert und keine aktive Position in ANT besteht, ist dies momentan kein Grund zur Eile. Die Marktrichtung und die aktuelle Instabilität du",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia CEO Jensen Huang Says 'AI Is For All Of Us.' OpenAI And Anthropic Are Tightening Access.",
-          "link": "https://www.ibtimes.com/jensen-huang-defends-open-ai-access-3811162?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic Is Working “to Replace as Many Third-Party Dependencies” as It Can, Says Its CEO. That’s Bad News for Salesforce and ServiceNow",
-          "link": "https://www.tikr.com/blog/anthropic-is-working-to-replace-as-many-third-party-dependencies-as-it-can-says-its-ceo-thats-bad-news-for-salesforce-and-servicenow?ref=yahoofinance&tlnk=yf-261222-x8967rw6&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:40:09+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia and 2 AI Chip Stocks in Focus After Intel China Orders",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-2-ai-chip-stocks-141040769.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:40:11+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile diskutiert die Preis-Verhältnisse von Alphabet im Vergleich zu anderen Tech-Unternehmen, was bisherige Strategie nicht beeinflusst. Derzeitige Indikatoren weisen ein gemischtes Bild auf, und die Makro-Lage ist nicht kursrelevant.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Is Alphabet Stock Priced Right Versus Big Tech Peers?",
-          "link": "https://www.trefis.com/stock/googl/articles/637479/is-alphabet-stock-priced-right-versus-big-tech-peers/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:40:21+00:00",
       "symbol": "ANT",
@@ -6195,6 +6099,90 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/move-over-qqq-why-nasdaq-190006139.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T20:15:14+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:15:16+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:15:17+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:15:19+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:15:20+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:15:21+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6202,15 +6190,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.56,
+      "last": 136.16,
       "anchor": 111.04,
       "zone": [
-        131.78,
-        141.81
+        131.74,
+        141.73
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T20:10:31+00:00"
+      "time": "2026-12-22T20:15:29+00:00"
     }
   },
   "news_block": {

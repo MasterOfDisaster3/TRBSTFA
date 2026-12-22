@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 1,854.71 | 1,732.49 |
-| Liquidität (Cash) | 8,170.85 | 7,632.39 |
-| **Depotwert gesamt** | **10,025.57** | **9,364.88** |
-| **Performance seit Start** | **+25.57 (+0.26 %)** | |
+| Startkapital | 10,000.00 | 9,340.00 |
+| Marktwert Portfolio | 1,855.69 | 1,733.21 |
+| Liquidität (Cash) | 8,170.85 | 7,631.58 |
+| **Depotwert gesamt** | **10,026.54** | **9,364.79** |
+| **Performance seit Start** | **+26.54 (+0.27 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | -0.05 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.35
-- MSFT (aufwaerts): hold – Kurs 456.96
-- NVDA (volatil): hold – Kurs 135.09; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf die SPY ETF und enthält keine direkten Nachrichten, die die Aktie NVDA beeinflussen.)
-- AMZN (aufwaerts): hold – Kurs 271.77
-- GOOGL (abwaerts): hold – Kurs 289.18
-- META (aufwaerts): hold – Kurs 732.08
-- JPM (seitwaerts): hold – Kurs 306.88
-- XOM (aufwaerts): hold – Kurs 158.76
-- KO (aufwaerts): hold – Kurs 93.41
-- SPY (seitwaerts): hold – Kurs 727.04
-- SH (seitwaerts): hold – Kurs 34.03
-- PSQ (seitwaerts): hold – Kurs 27.17
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (seitwaerts): hold – Kein Signal
+- PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.88 | 920.63 | +0.82 |
-| KO | 10 | 93.43 | 93.41 | 934.09 | -0.02 |
+| JPM | 3 | 304.38 | 307.18 | 921.54 | +0.92 |
+| KO | 10 | 93.43 | 93.42 | 934.15 | -0.01 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
