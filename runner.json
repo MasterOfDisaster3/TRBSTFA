@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.934899990894636,
+  "fx_rate_to_eur": 0.9348000800562355,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1203,6 +1203,10 @@
     {
       "time": "2026-12-22T12:45:19+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T12:50:25+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1283,6 +1287,7 @@
     "MSFT": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
+      "24f4495c-eb11-3e92-baa4-04a7267f33ba",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
       "44c86085-6361-3d44-8345-903306925a3f",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
@@ -1706,6 +1711,7 @@
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "2c2e6c57-89ef-3789-9f20-a11f806956f8",
       "5610f27f-44a1-3fbc-977c-e33b689e6b21",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
@@ -1715,7 +1721,6 @@
       "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
-      "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
@@ -1724,6 +1729,7 @@
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
@@ -1838,6 +1844,7 @@
     "GOOGL": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
+      "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
@@ -2053,12 +2060,13 @@
       "ff766e0f-5815-35c2-8710-930bc2d5603d",
       "86b1f07e-8e50-306d-9efa-29dddec4e123",
       "0f117e9d-79de-325b-9048-aaabd49d9bd7",
-      "ea8eaa92-c72d-319f-8011-107baf0c2b8a",
       "fb373928-9a4c-32e2-adbd-14fdc288018b",
+      "77b57c72-1416-3c59-b65f-0d5f8fe30068",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
+      "ea8eaa92-c72d-319f-8011-107baf0c2b8a",
       "58761ecb-3630-30ea-810d-7783b9d8f7c7",
       "13bf3e95-b05c-340c-a245-3337a599f24c",
       "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
@@ -2222,12 +2230,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
       "a7764030-65de-3df4-a035-45ecc9bb3409",
       "c8ea7eb9-d40f-382e-af52-f677e6b8bab6",
@@ -2416,83 +2425,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T20:34:25+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf langfristige Wachstumsmöglichkeiten hin und geben keine Kürze der aktuellen positiven Kursentwicklung oder klaren negativen Ereignisse preis, die die Strategie beeinflussen würden.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Edge AI Medical Software Market Forecast to Grow from $1.3 Billion (2026) to $6.34 Billion by 2033, Profiling NVIDIA, GE HealthCare, Siemens Healthineers & 7 Other Key Players",
-          "link": "https://finance.yahoo.com/healthcare/articles/edge-ai-medical-software-market-202900057.html?.tsrc=rss"
-        },
-        {
-          "title": "If all roads run through Nvidia, buckle up",
-          "link": "https://pitchbook.com/news/articles/nvidia-ai-ecosystem-risks-2027?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:34:31+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die neue Schlagzeile bezieht sich auf die Allgemeine Wirtschaftslage und den S&P 500, was für die SPY-Aktie nicht direkt relevant ist. Das Lagebild bleibt neutral, und es gibt keine klaren Indikatoren für einen Kauf oder Verkauf.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "A Services Economy Didn't Spare The S&P 500",
-          "link": "https://www.trefis.com/stock/spy/articles/636902/services-held-in-5-of-6-recessions-your-s-p-500-fund-fell-up-to-54/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:39:24+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile betrifft OpenAI, nicht Microsoft. Geopolitische Unsicherheiten und makroökonomische Faktoren bleiben im Neutralitätsbereich.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "OpenAI Shut Down an AI After Its Agents Got “Married” and Trained a “Daughter”",
-          "link": "https://247wallst.com/investing/2026/12/21/openai-shut-down-an-ai-after-its-agents-got-married-and-trained-a-daughter/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:44:23+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "AI in Healthcare Market Forecast to Grow from $53.7 Billion (2026) to $510.3 Billion by 2033, Profiling Microsoft, NVIDIA, Siemens Healthineers & 7 Other Key Players",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "AI in Healthcare Market Forecast to Grow from $53.7 Billion (2026) to $510.3 Billion by 2033, Profiling Microsoft, NVIDIA, Siemens Healthineers & 7 Other Key Players",
-          "link": "https://finance.yahoo.com/healthcare/articles/ai-healthcare-market-forecast-grow-203600458.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:44:28+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen betreffen andere Unternehmen und die Prognosen liegen in der Zukunft, daher hat dies aktuell keine direkte Auswirkung auf NVDA.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "AI in Healthcare Market Forecast to Grow from $53.7 Billion (2026) to $510.3 Billion by 2033, Profiling Microsoft, NVIDIA, Siemens Healthineers & 7 Other Key Players",
-          "link": "https://finance.yahoo.com/healthcare/articles/ai-healthcare-market-forecast-grow-203600458.html?.tsrc=rss"
-        },
-        {
-          "title": "Why Applied Materials Stock Dropped Today",
-          "link": "https://www.fool.com/investing/2026/12/21/why-applied-materials-stock-dropped-today/?.tsrc=rss"
-        },
-        {
-          "title": "Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?",
-          "link": "https://www.fool.com/investing/2026/12/21/sundar-pichai-alphabet-hit-with-usd1-billion-ftc-penalty-shareholders-worried/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T20:44:30+00:00",
       "symbol": "GOOGL",
@@ -5454,6 +5386,80 @@
           "link": "https://247wallst.com/investing/2026/12/22/sundar-pichai-and-mark-zuckerberg-are-spending-125-billion-broadcom-is-collecting-a-big-share-of-it/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T12:50:05+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile betont ein Positivaspekt für MSFT in Form eines Innovationseinsatzes, aber es gibt keine direkten Kursbewegungen oder Risiken, die die laufende Strategie beeinflussen. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zu",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "GitHub Runs “Over 20 Frontier Models.” Microsoft’s Developer Business Doesn’t Need OpenAI to Win",
+          "link": "https://www.tikr.com/blog/github-runs-over-20-frontier-models-microsofts-developer-business-doesnt-need-openai-to-win?ref=yahoofinance&tlnk=yf-261222-c5mxmj9j&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:50:10+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht betrifft Anthropic, eine Tochtergesellschaft von Google und Amazon, und hat keinen direkten Einfluss auf die Aktie von Amazon. Das Ereignis ist firmenspezifisch, trifft aber Amazon nicht direkt und wird erst in der nächsten Tageskerze sichtbar, falls es einen Einfluss hat.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Amazon's and Alphabet’s Anthropic Stakes Are Up 67% Since Its IPO. Here’s What That Means for Their Stocks.",
+          "link": "https://www.fool.com/investing/2026/12/22/amazon-alphabet-anthropic-stakes-up-67-since-ipo-what-means-for-stocks/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:50:13+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze).",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Amazon's and Alphabet’s Anthropic Stakes Are Up 67% Since Its IPO. Here’s What That Means for Their Stocks.",
+          "link": "https://www.fool.com/investing/2026/12/22/amazon-alphabet-anthropic-stakes-up-67-since-ipo-what-means-for-stocks/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:50:17+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": [
+        {
+          "title": "10% Card Rate Cap Would Hit Capital One Most",
+          "link": "https://www.trefis.com/stock/cof/articles/636947/a-10-card-rate-cap-would-save-1-236-on-a-10-000-balance-who-pays/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:50:22+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Anthropic, einen Tochterunternehmen von Amazon und Alphabet, und deutet auf eine positive Entwicklung hin. Da die Strategie auf Tageskerzen basiert und keine aktive Position in ANT besteht, ist dies aktuell kein Grund zur Eile, die Strategie zu verändern.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Amazon's and Alphabet’s Anthropic Stakes Are Up 67% Since Its IPO. Here’s What That Means for Their Stocks.",
+          "link": "https://www.fool.com/investing/2026/12/22/amazon-alphabet-anthropic-stakes-up-67-since-ipo-what-means-for-stocks/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5522,8 +5528,8 @@
     "GOOGL": {
       "since": "2026-12-22T10:40:10+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": ""
+      "count": 3,
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze)."
     }
   }
 }
