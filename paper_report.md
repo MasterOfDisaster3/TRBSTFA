@@ -4,19 +4,19 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,332.00 |
-| Marktwert Portfolio | 3,815.38 | 3,560.51 |
-| Liquidität (Cash) | 6,179.80 | 5,766.99 |
-| **Depotwert gesamt** | **9,995.18** | **9,327.50** |
+| Startkapital | 10,000.00 | 9,331.00 |
+| Marktwert Portfolio | 3,815.38 | 3,560.13 |
+| Liquidität (Cash) | 6,179.80 | 5,766.37 |
+| **Depotwert gesamt** | **9,995.18** | **9,326.50** |
 | **Performance seit Start** | **-4.82 (-0.05 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9332 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9331 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
 - MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- AMZN (aufwaerts): hold – Kurs 269.62; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf die Fähigkeiten von SpaceX und ihre Rolle bei der Satelliten-Verladung für Amazon. Obwohl es relevant für Amazons Starlink-Projekt ist, wird dies aktuell weder als signifikant negativ noch positiv für die Aktie eingestuft, da es sich um einenRoutineaspekt handelt, der )
+- NVDA (volatil): hold – Kurs 141.44
+- AMZN (aufwaerts): hold – Kurs 269.62
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (seitwaerts): hold – Kurs 722.49
 - JPM (seitwaerts): hold – Kurs 305.93
