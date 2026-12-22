@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10024.393160358428,
+  "last_equity": 10024.144136920928,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1539,6 +1539,10 @@
     {
       "time": "2026-12-22T19:25:29+00:00",
       "equity": 10024.39
+    },
+    {
+      "time": "2026-12-22T19:30:29+00:00",
+      "equity": 10024.14
     }
   ],
   "start_capital": 10000.0,
@@ -1829,6 +1833,7 @@
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "2757189d-958a-3e9a-9c4c-a7963c68a7c2",
       "8737d006-5e26-3ecd-a179-ce808ca12248",
+      "b1735146-49c9-3fa4-8585-e8e07a3679b2",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "16e98903-5f86-3a77-9b46-c1d2c058c790",
       "e50749c0-c1e2-362b-a535-cd4d15971d2f",
@@ -2109,8 +2114,7 @@
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
       "285a0225-7b97-37d8-86c6-848ac065494b",
       "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
-      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
-      "50c353b3-b416-324e-beea-47c38ad98f23"
+      "a35404bb-5600-31c9-9dec-81f3a15d30c4"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2788,8 +2792,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3015,37 +3019,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T19:25:11+00:00",
-    "MSFT": "2026-12-22T19:25:14+00:00",
-    "NVDA": "2026-12-22T19:25:16+00:00",
-    "AMZN": "2026-12-22T19:25:15+00:00",
-    "GOOGL": "2026-12-22T19:25:18+00:00",
-    "META": "2026-12-22T19:25:20+00:00",
-    "JPM": "2026-12-22T19:25:21+00:00",
-    "XOM": "2026-12-22T19:25:23+00:00",
-    "KO": "2026-12-22T19:25:24+00:00",
-    "SPY": "2026-12-22T19:25:25+00:00",
-    "SH": "2026-12-22T19:21:53+00:00",
-    "PSQ": "2026-12-22T19:25:06+00:00",
-    "ANT": "2026-12-22T19:25:28+00:00"
+    "AAPL": "2026-12-22T19:30:11+00:00",
+    "MSFT": "2026-12-22T19:30:13+00:00",
+    "NVDA": "2026-12-22T19:30:16+00:00",
+    "AMZN": "2026-12-22T19:30:16+00:00",
+    "GOOGL": "2026-12-22T19:30:17+00:00",
+    "META": "2026-12-22T19:30:19+00:00",
+    "JPM": "2026-12-22T19:30:18+00:00",
+    "XOM": "2026-12-22T19:30:18+00:00",
+    "KO": "2026-12-22T19:30:14+00:00",
+    "SPY": "2026-12-22T19:30:23+00:00",
+    "SH": "2026-12-22T19:29:03+00:00",
+    "PSQ": "2026-12-22T19:30:20+00:00",
+    "ANT": "2026-12-22T19:30:26+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:10:08+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Investors Heavily Search Microsoft Corporation (MSFT): Here is What You Need to Know",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-heavily-search-microsoft-corporation-130005813.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:10:09+00:00",
       "symbol": "NVDA",
@@ -6168,6 +6157,20 @@
           "link": "https://www.trefis.com/stock/googl/articles/637548/should-google-s-200-billion-ai-bill-make-you-sell/2026-12-22?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T19:30:17+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "The Case for Cash-Rich Stocks & ETFs in the AI Era",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/case-cash-rich-stocks-etfs-182100666.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6175,15 +6178,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.7,
+      "last": 137.05,
       "anchor": 111.04,
       "zone": [
-        131.79,
-        141.83
+        131.83,
+        141.9
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T19:25:28+00:00"
+      "time": "2026-12-22T19:30:26+00:00"
     }
   },
   "news_block": {
