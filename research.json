@@ -1,39 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-22T02:04:50+00:00",
+    "time": "2026-12-22T02:34:55+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 4.94,
-      "Rohöl Brent (BZ=F)": 4.14,
-      "Weizen (ZW=F)": 5.25,
-      "Gold (GC=F)": -1.58,
-      "Erdgas (NG=F)": -11.07,
+      "Rohöl WTI (CL=F)": 5.17,
+      "Rohöl Brent (BZ=F)": 4.25,
+      "Weizen (ZW=F)": 5.34,
+      "Gold (GC=F)": -1.5,
+      "Erdgas (NG=F)": -11.02,
       "Volatilitätsindex VIX (^VIX)": -30.92,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
-      "Euro in Dollar (EURUSD=X)": -0.48
+      "Euro in Dollar (EURUSD=X)": -0.46
     }
   },
   "NVDA": {
-    "time": "2026-12-21T21:35:23+00:00",
+    "time": "2026-12-22T02:35:13+00:00",
     "bias": "neutral",
-    "reason": "Derzeit gibt es einige positive Indikatoren wie die steigende Aktie von Nvidia und die optimistische Nachrichten aus der AI-Szene, aber auch negative Aspekte wie die Wachstumsmarkt-Rückgang und die geografischen Risiken, die durch geopolitische Unsicherheiten verstärkt werden.",
+    "reason": "Die aktuellen Makroindikatoren weisen eine Mischung von positiven und negativen Trends auf, die sich auf den Markt für Halbleiter und Software auswirken. Die Schlagzeilen deuten auf ein angespanntes Klima im Chip- und Software-Sektor hin, wobei auch positive Perspektiven erwähnt werden. Das Risiko einer Unterbrechung des Marktes durch geopolitische und technologische Entwicklungen ist vorhanden.",
     "risks": [
-      "Geopolitische Unsicherheiten und trade-relevante Maßnahmen",
-      "Wandel der Tech-Industrie und Rivalität mit AMD",
-      "Fallende Rohstoffpreise, insbesondere Erdgas",
-      "Erschütterungen auf den Rohölmarkten",
-      "Zusammenhang mit anderen Tech-Unternehmen"
+      "Geopolitische Spannungen und trade-relevante Maßnahmen in China und den USA könnten die Produktion und den Handel von Halbleitern beeinträchtigen.",
+      "Streitigkeiten um Klopapierpreise und andere logistische Herausforderungen könnten kurzfristig den Marktruhm beeinträchtigen.",
+      "Die Unsicherheit im KI-Sektor und die möglichen Auswirkungen von AI-Regulierungen könnten den Börsenverhalten entgegenwirken."
     ],
     "related": [
       "AMD",
       "MSFT",
       "INTC",
-      "OIH"
+      "CRWD",
+      "CL=F"
     ],
     "topics": [
-      "半导体供应链",
-      "科技行业趋势",
-      "地缘政治",
-      "通胀"
+      "Chip-Markt",
+      "Software-Industrie",
+      "Kryptowährungen",
+      "Monetary-Politik"
     ]
   },
   "JPM": {

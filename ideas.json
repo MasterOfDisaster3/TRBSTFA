@@ -2799,5 +2799,59 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-22T02:35:33+00:00",
+    "comment": "Basierend auf den bisherigen Ergebnissen und den nachgelesenen Nachbetrachtungen, wird vorgeschlagen, Strategien zu optimieren, die spezifische Unternehmensereignisse und Makroökonomische Indikatoren besser berücksichtigen.",
+    "ideas": [
+      {
+        "strategy": "trend_rsi(2, 20, 60, 100)",
+        "why": "Verbessert die Reaktionsfähigkeit auf Marktschwankungen und Unternehmensereignisse.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 20, 65)",
+        "why": "Verbessert den Handel bei fluktuierenden Kursen und nutzt Unternehmenskommunikation.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(12, 200)",
+        "why": "Nutzt langfristige Trendindikatoren, die auch Makroökonomische Indikatoren enthalten.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(5, 30, 75, 100)",
+        "why": "Verbessert die Reaktionsfähigkeit auf Marktschwankungen und Unternehmensereignisse.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -6.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 30, 70)",
+        "why": "Verbessert den Handel bei fluktuierenden Kursen und nutzt Unternehmenskommunikation.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 4,
+          "verlust_pct": -8.0
+        }
+      },
+      {
+        "strategy": "sma_cross(5, 200)",
+        "why": "Nutzt langfristige Trendindikatoren, die auch Makroökonomische Indikatoren enthalten.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -4.0
+        }
+      }
+    ]
   }
 ]

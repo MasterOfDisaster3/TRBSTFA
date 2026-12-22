@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,353.00 |
-| Marktwert Portfolio | 4,499.40 | 4,208.29 |
-| Liquidität (Cash) | 5,496.47 | 5,140.85 |
-| **Depotwert gesamt** | **9,995.87** | **9,349.14** |
+| Startkapital | 10,000.00 | 9,351.00 |
+| Marktwert Portfolio | 4,499.40 | 4,207.39 |
+| Liquidität (Cash) | 5,496.47 | 5,139.75 |
+| **Depotwert gesamt** | **9,995.87** | **9,347.14** |
 | **Performance seit Start** | **-4.13 (-0.04 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
+| Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9353 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9351 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 3 neue Meldung(en), Sprachmodell: kauf_pausieren ()
+- AAPL (aufwaerts): hold – Kurs 342.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen berichten über einen persönlichen Finanzplan von Warren Buffett und beeinflussen den Kurs von iShares ETFs. Dieses Ereignis betrifft nicht direkt Apple (AAPL) und ist daher unwichtig für die laufende Strategie.)
+- MSFT (aufwaerts): hold – Kurs 458.76; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Geopolitische Unsicherheiten und trade-relevante Maßnahmen, Wandel der Tech-Industrie und Rivalität mit AMD)
 - AMZN (aufwaerts): hold – Kurs 269.62
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeile bezieht sich auf eine positive Entwicklungsmeldung von Alphabet (GOOGL) in Bezug auf neue AI-Modelle. Dies könnte die laufende Strategie betreffen und eine Neuprüfung erforderlich machen.)
+- GOOGL (abwaerts): hold – Kurs 290.16
 - META (seitwaerts): hold – Kurs 722.49
 - JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90

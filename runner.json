@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9352999521903254,
+  "fx_rate_to_eur": 0.9350999808935956,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -875,6 +875,10 @@
     {
       "time": "2026-12-22T02:04:43+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T02:34:50+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -882,6 +886,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "939a27f5-d515-32a0-909f-b906be28bb0b",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "fcd51559-6e65-3616-aecb-72555458135c",
       "3815ec66-dac8-3684-9b2a-d56e8ecbe319",
@@ -943,6 +948,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "2cf6ec1e-a30f-3f22-9c16-9772cc72f91d",
       "86405da7-be57-327c-a21f-42fac8bfe617",
       "33c13571-2167-35df-ae0b-fa7b4b6ee4fa",
       "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
@@ -1052,6 +1058,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
       "0c7df52e-97d8-3ae0-92a7-1649d7c72a67",
       "05df068e-43e4-3396-8e95-9975d9d84d00",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
@@ -1949,49 +1956,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T16:59:21+00:00",
-      "symbol": "NVDA",
-      "decision": "kauf_pausieren",
-      "reason": "Unsicherheit wegen angekündigter Schwierigkeiten im kommenden Jahr",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia stock faces 'a lot of headwinds' heading into 2027, tech investor Dan Niles says",
-          "link": "https://finance.yahoo.com/technology/article/nvidia-stock-faces-a-lot-of-headwinds-heading-into-2027-tech-investor-dan-niles-says-165508348.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:59:20+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf Nvidia und haben keinen direkten Einfluss auf Amazon. Die aktuelle Lage bildung ist neutral und die Makroindikatoren sind gemischt, was keine klare Kursbewegung für AMZN verursachen würde.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia stock faces 'a lot of headwinds' heading into 2027, tech investor Dan Niles says",
-          "link": "https://finance.yahoo.com/technology/article/nvidia-stock-faces-a-lot-of-headwinds-heading-into-2027-tech-investor-dan-niles-says-165508348.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:59:25+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Strategie wegen potenzieller Veränderungen durch die Entwicklungen in der Cloud-Industrie und Konkurrenz aus OpenAI und Nvidia zu neu testen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "OpenAI launches Voyager partner program, giving some organizations early access to its top models",
-          "link": "https://finance.yahoo.com/technology/article/openai-launches-voyager-partner-program-giving-some-organizations-early-access-to-its-top-models-165720987.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia stock faces 'a lot of headwinds' heading into 2027, tech investor Dan Niles says",
-          "link": "https://finance.yahoo.com/technology/article/nvidia-stock-faces-a-lot-of-headwinds-heading-into-2027-tech-investor-dan-niles-says-165508348.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T16:59:33+00:00",
       "symbol": "ANT",
@@ -4936,6 +4900,45 @@
           "link": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen berichten über einen persönlichen Finanzplan von Warren Buffett und beeinflussen den Kurs von iShares ETFs. Dieses Ereignis betrifft nicht direkt Apple (AAPL) und ist daher unwichtig für die laufende Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Buffett Named Vanguard for His 90/10 Plan. 2 iShares ETFs Do It for $180 a Year on $500,000",
+          "link": "https://247wallst.com/investing/etf/2026/12/21/buffett-named-vanguard-for-his-90-10-plan-2-ishares-etfs-do-it-for-180-a-year-on-500000/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "How Investors Are Reacting To Microsoft (MSFT) AI Cyber Threat Warning",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-microsoft-msft-ai-020910685.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Strategie neu testen: Geopolitische Unsicherheiten und trade-relevante Maßnahmen, Wandel der Tech-Industrie und Rivalität mit AMD",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Broadcom To Lead The Next Big Wave Of AI Chips After Nvidia, Says Morningstar — Here Are 4 Other Stock Picks For 2027",
+          "link": "https://stocktwits.com/news-articles/markets/equity/2027-stocks-to-watch-avgo-lhx-clx-lpla-dvn-morningstar/cNdWCu6RaEo?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -4944,7 +4947,7 @@
     "ANT": {
       "losses_in_row": 0,
       "last": 148.5,
-      "anchor": 109.45,
+      "anchor": 109.46,
       "zone": [
         129.8,
         140.34

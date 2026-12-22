@@ -3947,5 +3947,25 @@
       "Aktie: Ursache: Keine abgeschlossenen Transaktionen - der Algorithmus scheint keine handelwürdigen Kursbewegungen identifiziert oder ausgenutzt zu haben."
     ],
     "time": "2026-12-22T02:04:48+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat bisher keine Trade-Chancen erfasst, was einen PNL von 0 ergeben hat.",
+      "Ohne ausgeführte Trades kann die Analyse der Handlungsentscheidungen und deren Effizienz nicht durchgeführt werden."
+    ],
+    "missing_info": [
+      "Es fehlen ausreichende historische Trades, um eine genaue Analyse durchzuführen."
+    ],
+    "missed": [],
+    "time": "2026-12-22T02:34:53+00:00"
   }
 ]
