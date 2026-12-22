@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10025.723162189483,
+  "last_equity": 10026.76323176956,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1611,6 +1611,10 @@
     {
       "time": "2026-12-22T20:55:33+00:00",
       "equity": 10025.72
+    },
+    {
+      "time": "2026-12-22T21:00:36+00:00",
+      "equity": 10026.76
     }
   ],
   "start_capital": 10000.0,
@@ -1724,7 +1728,7 @@
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
-      "7df12489-47da-3993-8ea1-f944263e4ca0",
+      "6e071ecc-30bc-3a82-990f-e45296639e6a",
       "dcd7b02b-e242-3e10-a9f3-5018d787459a",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
@@ -1735,6 +1739,7 @@
       "3c888f43-50f4-39bb-8c29-08a942155032",
       "6a2fe8f5-58bc-38da-9cd2-893db2067354",
       "6240822f-8b8b-4b39-b060-1440946dae99",
+      "7df12489-47da-3993-8ea1-f944263e4ca0",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
@@ -2191,7 +2196,6 @@
       "059eed2b-c67b-35f5-be55-7ba6ad16fb35"
     ],
     "AMZN": [
-      "6240822f-8b8b-4b39-b060-1440946dae99",
       "c35bd49c-f503-3848-ae0d-6a0e7b87bff5",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
@@ -2204,12 +2208,14 @@
       "0d0b28e8-1dbc-3f68-9d0b-71d09ad93c68",
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
+      "6e071ecc-30bc-3a82-990f-e45296639e6a",
       "dcd7b02b-e242-3e10-a9f3-5018d787459a",
       "91eecf00-8062-322d-9f3c-ce66b8ab8258",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "62e86607-b378-317d-88cb-30fb5e555e94",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "dceba14c-d987-3cdb-b910-6f202e2cd290",
+      "6240822f-8b8b-4b39-b060-1440946dae99",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
@@ -2542,6 +2548,7 @@
     ],
     "META": [
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
+      "6e071ecc-30bc-3a82-990f-e45296639e6a",
       "8868086c-4d38-35b5-a225-b750bd29cab2",
       "ee36d714-1e5c-328c-8289-17b1970c2770",
       "43be1789-4ceb-3aff-8772-45f2aba64998",
@@ -2549,7 +2556,6 @@
       "92e80596-9251-3beb-9ed1-a315b311a25c",
       "97230a4a-8fa7-3f0c-9939-5f9f880d9699",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
-      "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
@@ -2561,6 +2567,7 @@
       "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
       "437b774e-f02b-378a-acb1-99d3385d582f",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
+      "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "a2658577-edc5-3c0c-915e-573287fd2282",
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "ef024b42-211d-3fa3-824b-c1869218a113",
@@ -3121,67 +3128,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T20:55:02+00:00",
-    "MSFT": "2026-12-22T20:55:14+00:00",
-    "NVDA": "2026-12-22T20:55:17+00:00",
-    "AMZN": "2026-12-22T20:55:17+00:00",
-    "GOOGL": "2026-12-22T20:55:18+00:00",
-    "META": "2026-12-22T20:55:20+00:00",
-    "JPM": "2026-12-22T20:55:20+00:00",
-    "XOM": "2026-12-22T20:55:23+00:00",
-    "KO": "2026-12-22T20:55:25+00:00",
-    "SPY": "2026-12-22T20:55:29+00:00",
-    "SH": "2026-12-22T20:55:29+00:00",
-    "PSQ": "2026-12-22T20:55:29+00:00",
-    "ANT": "2026-12-22T20:55:33+00:00"
+    "AAPL": "2026-12-22T21:00:00+00:00",
+    "MSFT": "2026-12-22T21:00:00+00:00",
+    "NVDA": "2026-12-22T21:00:00+00:00",
+    "AMZN": "2026-12-22T20:58:00+00:00",
+    "GOOGL": "2026-12-22T21:00:00+00:00",
+    "META": "2026-12-22T21:00:00+00:00",
+    "JPM": "2026-12-22T20:58:00+00:00",
+    "XOM": "2026-12-22T20:59:00+00:00",
+    "KO": "2026-12-22T21:00:00+00:00",
+    "SPY": "2026-12-22T21:00:00+00:00",
+    "SH": "2026-12-22T20:59:00+00:00",
+    "PSQ": "2026-12-22T20:58:00+00:00",
+    "ANT": "2026-12-22T21:00:00+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T15:10:15+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf positive Entwicklungen für Google (Alphabet) und geben Anhaltspunkte für zukünftige positive Trends. Allerdings fehlen konkrete Details, und die Strategie rechnet auf Tageskerzen, die bis zum Abschluss des Tages noch nicht sichtbar sind. Gegeben den aktuell neutral",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "3 things pushing Alphabet higher, potential for a 2026 Santa Claus rally, Huang interview takeaways",
-          "link": "https://finance.yahoo.com/video/3-things-pushing-alphabet-higher-potential-for-a-2026-santa-claus-rally-huang-interview-takeaways-150513773.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:15:11+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "OpenAI hat ein technologisches Hindernis umgangen, das NVIDIAs Marktteilnahme direkt beeinträchtigen könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "OpenAI Has Bypassed “Most of Nvidia’s Software Moat,” per SemiAnalysis. That’s Great News for AMD",
-          "link": "https://www.tikr.com/blog/openai-has-bypassed-most-of-nvidias-software-moat-per-semianalysis-thats-great-news-for-amd?ref=yahoofinance&tlnk=yf-261222-6wpv5r2c&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:15:14+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile beschreibt eine zukünftige Ausgabenplanung der Hyperscalers und stellt keine directe Bedrohung für Amazon dar. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "“Six Hyperscalers Are Expected to Spend $1.3 Trillion.” Can Amazon and Meta Fund It Without Borrowing?",
-          "link": "https://www.tikr.com/blog/six-hyperscalers-are-expected-to-spend-1-3-trillion-can-amazon-and-meta-fund-it-without-borrowing?ref=yahoofinance&tlnk=yf-261222-rpx6f723&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T15:15:18+00:00",
       "symbol": "GOOGL",
@@ -6262,6 +6224,49 @@
           "link": "https://www.fool.com/investing/2026/12/22/openai-could-go-public-in-2027-3-ways-to-get-exposure-before-it-does/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T21:00:17+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Meta (META) Is Spending Big on AI. I Think the Payoff Is Worth the Wait",
+          "link": "https://finance.yahoo.com/technology/ai/articles/meta-meta-spending-big-ai-204700546.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T21:00:19+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Meta (META) Is Spending Big on AI. I Think the Payoff Is Worth the Wait",
+          "link": "https://finance.yahoo.com/technology/ai/articles/meta-meta-spending-big-ai-204700546.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T21:00:26+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht spricht über zukünftige AI-Investitionen von Meta und gibt keinen direkten Einfluss auf die laufende Tageskerze.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Meta (META) Is Spending Big on AI. I Think the Payoff Is Worth the Wait",
+          "link": "https://finance.yahoo.com/technology/ai/articles/meta-meta-spending-big-ai-204700546.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6269,15 +6274,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 139.61,
+      "last": 137.85,
       "anchor": 111.04,
       "zone": [
-        132.08,
-        142.42
+        131.91,
+        142.06
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T20:55:33+00:00"
+      "time": "2026-12-22T21:00:00+00:00"
     }
   },
   "news_block": {
