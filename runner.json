@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9336000081021881,
+  "fx_rate_to_eur": 0.9336999743440337,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -999,6 +999,10 @@
     {
       "time": "2026-12-22T08:30:19+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T08:35:18+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1070,6 +1074,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "d95037e4-424c-3008-ab13-9f9e6f6905cc",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "2cf6ec1e-a30f-3f22-9c16-9772cc72f91d",
       "86405da7-be57-327c-a21f-42fac8bfe617",
@@ -1086,9 +1091,9 @@
       "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
-      "38ffc1b8-6187-38da-a699-ac623998f077",
       "e22de729-96a8-3548-a243-b920805e7269",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
+      "38ffc1b8-6187-38da-a699-ac623998f077",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
       "e09198fb-4029-3538-bc30-258add0d6521",
@@ -1194,10 +1199,11 @@
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "7b70b617-0224-3c51-a6f6-c024dfadef52",
       "290218dc-08cc-37e1-9f62-28e4f722622b",
-      "db227381-2734-3d59-bf74-21b9202c27b7",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
       "da0bcdf5-f7a7-3824-8280-e35f33016fff",
+      "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "db227381-2734-3d59-bf74-21b9202c27b7",
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
       "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
@@ -2120,36 +2126,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:49:28+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten beziehen sich auf andere Unternehmen und weisen keinen klaren Einfluss auf Amazon.com, Inc. (AMZN) auf.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "The Open Question Under Synopsys Stock's Price",
-          "link": "https://www.trefis.com/stock/snps/articles/637153/the-open-question-under-synopsys-stock-s-price/2026-12-21?.tsrc=rss"
-        },
-        {
-          "title": "AST SpaceMobile Stock Jumps 26% After AT&T, Verizon and T-Mobile Pick It as Their Satellite Partner",
-          "link": "https://247wallst.com/investing/2026/12/21/ast-spacemobile-stock-jumps-26-after-att-verizon-and-t-mobile-pick-it-as-their-satellite-partner/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:49:30+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen beziehen sich auf Microsoft und zeigen keine Kursrelevanten Informationen für Google.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Will Microsoft Stock Recover? Its Bounces Say Wait",
-          "link": "https://www.trefis.com/stock/msft/articles/637165/will-microsoft-stock-recover-its-bounces-say-wait/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:54:14+00:00",
       "symbol": "MSFT",
@@ -5112,6 +5088,35 @@
         {
           "title": "After going big, can tech IPOs go wide?",
           "link": "https://pitchbook.com/news/articles/after-going-big-can-tech-ipos-go-wide?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T08:35:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Der Artikel ist spezifisch für Microsoft und weist einen neutral positiven Ton auf, doch es gibt keine klare Anregung zum Handeln. Da keine aktive Strategie vorliegt und keine dringenden Faktoren im Lagebild stehen, bleibt die Strategie unverändert.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Is Microsoft Stock a Buy After Its Best 4-Day Run Since August?",
+          "link": "https://www.fool.com/investing/2026/12/22/is-microsoft-stock-a-buy-after-its-best-4-day-run-since-august/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T08:35:03+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Is Microsoft Stock a Buy After Its Best 4-Day Run Since August?",
+          "link": "https://www.fool.com/investing/2026/12/22/is-microsoft-stock-a-buy-after-its-best-4-day-run-since-august/?.tsrc=rss"
         }
       ]
     }
