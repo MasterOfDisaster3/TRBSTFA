@@ -13,18 +13,18 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (seitwaerts): hold – Kein Signal
-- PSQ (seitwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 341.54
+- MSFT (aufwaerts): hold – Kurs 458.91
+- NVDA (volatil): hold – Kurs 134.93; 5 neue Meldung(en), Sprachmodell: kauf_pausieren ()
+- AMZN (aufwaerts): hold – Kurs 272.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile gibt einen positiven Trend für Amazon (AMZN) durch die Unterstützung von nuklearen Kraftwerken an. Dies ist firmenspezifisch, hat aber keinen sichtbaren Einfluss auf die laufende Strategie, da diese auf Tageskerzen wartet. Die Makroindikatoren sind variabel, aber nicht eindeutig nega)
+- GOOGL (abwaerts): hold – Kurs 289.92; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Nachrichten für Google, aber kein direkter Einfluss auf die laufende Strategie. Die Strategie rechnet auf Tageskerzen, und die nächste Kerze ist noch nicht abgeschlossen.)
+- META (aufwaerts): hold – Kurs 732.04; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Entwicklungen in Bezug auf AI-Ausgaben und KI-Strategie, jedoch steigende Rohstoffkurse und Zinssätze sind auf die nächste Kerze verweist. Neues von Morgan Stanley bezieht sich auf Anleihen und bietet keine direkte Kursrelevanz für Aktien.)
+- JPM (seitwaerts): hold – Kurs 307.50; 5 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beinhalten Pressemitteilungen über Unternehmen, die an der J.P. Morgan Healthcare Conference teilnehmen werden, und Analystenreports für JPMorgan Chase, Palantir & Caterpillar. Diese Informationen sind firmenspezifisch und haben für die laufende Strategie auf Tageskerzen keine)
+- XOM (aufwaerts): hold – Kurs 158.67
+- KO (aufwaerts): hold – Kurs 93.28; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen diskutieren generelle Wettbewerbsaspekte und geben keine direkten Kursanreize für Coca-Cola. Der Rohöl-Preisbewegungen und die weiteren Marktdevelomenten sind im Moment stabil und das Portfolio-Position nicht dringend zu ändern.)
+- SPY (seitwaerts): hold – Kurs 728.70; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen sowohl auf positive als auch negative Entwicklungen hin. Der VIX Index deutet auf eine geringere Marktvorfreude, während die steigenden Rohölpreise die Aktienpreise positiv beeinflussen könnten. Die potenzielle Zinshöhung der USA bringt Risiken. Der Trump-Statement hat keine )
+- SH (seitwaerts): hold – Kurs 33.96
+- PSQ (seitwaerts): hold – Kurs 27.09
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
