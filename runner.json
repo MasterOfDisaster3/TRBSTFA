@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9343000135323347,
-  "last_equity": 10023.563158527373,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 10023.433199420928,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1383,6 +1383,10 @@
     {
       "time": "2026-12-22T16:10:30+00:00",
       "equity": 10023.56
+    },
+    {
+      "time": "2026-12-22T16:15:25+00:00",
+      "equity": 10023.43
     }
   ],
   "start_capital": 10000.0,
@@ -1484,6 +1488,7 @@
       "6fd178e6-2024-3902-9cdc-2d809c7989fa",
       "143686e0-328d-3e0c-9132-5565f4eaf751",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
+      "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "e0f871d2-cd10-3ed3-b0e4-ba02c5c1e827",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
@@ -1631,15 +1636,17 @@
       "3ac57aa6-c5d2-3794-8255-702fb7708d21",
       "b17788f8-b99b-37d8-8b5a-6854c6be559c",
       "03ed6e6e-f2ed-3422-8f7c-c7554d7e84fa",
-      "2b7168a7-96a9-3bbc-b5ff-d07cd1e3f6cd",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
+      "0e1120d4-ca15-384b-b612-ccdb60e99590",
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "a24a0ee8-341a-3a06-a07c-9053a247d16e",
       "24afcc36-8530-380f-856a-74ea784b3ca1",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
+      "49535710-9d31-332c-aeba-216a71ce77aa",
       "15eb1ccd-4899-39e2-913d-3afbf0016e37",
       "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
+      "2b7168a7-96a9-3bbc-b5ff-d07cd1e3f6cd",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "361cd530-525b-4055-b853-65615aa75af9",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
@@ -1919,9 +1926,7 @@
       "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
       "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
       "e1400044-088b-302e-b0e7-d2be8cfee1c3",
-      "4cb2111a-3464-4e0e-83b8-23553396eeda",
-      "2431fb85-e062-4be0-b447-b3ee6d88282a",
-      "95faf345-9ddb-3f92-9a67-2792a8852cb1"
+      "4cb2111a-3464-4e0e-83b8-23553396eeda"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -2084,6 +2089,7 @@
     ],
     "GOOGL": [
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
+      "0e1120d4-ca15-384b-b612-ccdb60e99590",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "ede17f6e-0862-34d4-bf66-e700f45ceb6c",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
@@ -2542,13 +2548,15 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "b5008938-a79c-400a-a634-b978fb4401db",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
+      "ca4e1d90-e179-35e3-9be3-1c387a558fc6",
+      "49535710-9d31-332c-aeba-216a71ce77aa",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "b9190b52-7c44-3e55-9753-723f509d2da4",
@@ -2556,8 +2564,6 @@
       "b17788f8-b99b-37d8-8b5a-6854c6be559c",
       "b9e5bce2-ed4c-3a29-b559-2cd496e8d6bd",
       "cb78b542-6fd5-3447-8614-85584630a4eb",
-      "6aa715c8-e7ee-3008-b85d-fd224f7115d7",
-      "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "7219ec65-c255-380d-ba2d-f12e3c1c537a",
       "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
       "eb92b582-2998-318e-bd69-04af10e8fc87",
@@ -2567,6 +2573,8 @@
       "cd1fc358-5f38-3445-814f-8e043c21a741",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "7624449d-1850-3368-97f1-67986d07af5b",
+      "6aa715c8-e7ee-3008-b85d-fd224f7115d7",
+      "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "18fc0283-cdab-481f-8cdf-5a2cf11f9bf3",
       "801449fc-83e9-3032-924e-08e900479cf8",
       "333e2d19-c577-3c35-9592-30de617042c1",
@@ -2757,80 +2765,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T16:10:07+00:00",
-    "MSFT": "2026-12-22T16:10:08+00:00",
-    "NVDA": "2026-12-22T16:10:10+00:00",
-    "AMZN": "2026-12-22T16:10:11+00:00",
-    "GOOGL": "2026-12-22T16:10:15+00:00",
-    "META": "2026-12-22T16:10:18+00:00",
-    "JPM": "2026-12-22T16:10:17+00:00",
-    "XOM": "2026-12-22T16:10:17+00:00",
-    "KO": "2026-12-22T16:10:19+00:00",
-    "SPY": "2026-12-22T16:10:22+00:00",
-    "SH": "2026-12-22T16:09:54+00:00",
-    "PSQ": "2026-12-22T16:10:14+00:00",
-    "ANT": "2026-12-22T16:10:26+00:00"
+    "AAPL": "2026-12-22T16:15:06+00:00",
+    "MSFT": "2026-12-22T16:15:03+00:00",
+    "NVDA": "2026-12-22T16:15:09+00:00",
+    "AMZN": "2026-12-22T16:15:10+00:00",
+    "GOOGL": "2026-12-22T16:15:13+00:00",
+    "META": "2026-12-22T16:15:14+00:00",
+    "JPM": "2026-12-22T16:15:15+00:00",
+    "XOM": "2026-12-22T16:15:11+00:00",
+    "KO": "2026-12-22T16:15:19+00:00",
+    "SPY": "2026-12-22T16:15:19+00:00",
+    "SH": "2026-12-22T16:15:21+00:00",
+    "PSQ": "2026-12-22T16:15:19+00:00",
+    "ANT": "2026-12-22T16:15:24+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T11:35:02+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet darauf hin, dass die Vision Pro-Gläser möglicherweise nicht so erfolgreich sind, wie erwartet, was für die Wearables-Linie von Apple negative Auswirkungen haben könnte. Allerdings ist dies kein klar negatives Ereignis mit großer Tragweite, und es wird erst mit der nächsten Tag",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "“Nobody Really Is Buying” Vision Pro, per Mark Gurman. Apple’s Wearables Line Needs Its Next Hit From Glasses",
-          "link": "https://www.tikr.com/blog/nobody-really-is-buying-vision-pro-per-mark-gurman-apples-wearables-line-needs-its-next-hit-from-glasses?ref=yahoofinance&tlnk=yf-261222-5f47jgfv&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:35:06+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
-          "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:35:07+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf allgemeine Prognosen bezüglich des AI-Umfelds und beeinträchtigt nicht direkt die Aktie NVDA. Die strategische Position bleibt unverändert, da keine klaren Anzeichen für eine Handlung existieren.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
-          "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:35:10+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
-          "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T11:35:12+00:00",
       "symbol": "GOOGL",
@@ -5858,6 +5808,67 @@
           "link": "https://www.tikr.com/blog/jensen-huang-ai-attacks-should-be-defended-by-swarms-of-free-models-thats-bad-news-for-anthropics-cyber-business?ref=yahoofinance&tlnk=yf-261222-7rmv9rfw&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T16:15:10+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "VIRA Teams Up with Snowflake and NorthBay to Modernize Enterprise Data",
+          "link": "https://finance.yahoo.com/technology/ai/articles/vira-teams-snowflake-northbay-modernize-161000030.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:15:11+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "‘The Next Big Wave of AI Chips,’ Says Morningstar’s Dave Sekera About Broadcom. The Stock Just Fell 4% as China Chip Curbs Hit Semiconductors",
+          "link": "https://247wallst.com/investing/2026/12/22/the-next-big-wave-of-ai-chips-says-morningstars-dave-sekera-about-broadcom-the-stock-just-fell-4-as-china-chip-curbs-hit-semiconductors/?.tsrc=rss"
+        },
+        {
+          "title": "I/O Fund’s Beth Kindig Flagged a Roughly 200-Fold Jump in Anthropic’s Agent Work. Today It’s Dropping 7% as Its Nasdaq-100 Slide Continues",
+          "link": "https://247wallst.com/investing/2026/12/22/i-o-funds-beth-kindig-flagged-a-roughly-200-fold-jump-in-anthropics-agent-work-today-its-dropping-7-as-its-nasdaq-100-slide-continues/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:15:15+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "‘The Next Big Wave of AI Chips,’ Says Morningstar’s Dave Sekera About Broadcom. The Stock Just Fell 4% as China Chip Curbs Hit Semiconductors",
+          "link": "https://247wallst.com/investing/2026/12/22/the-next-big-wave-of-ai-chips-says-morningstars-dave-sekera-about-broadcom-the-stock-just-fell-4-as-china-chip-curbs-hit-semiconductors/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:15:25+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "I/O Fund’s Beth Kindig Flagged a Roughly 200-Fold Jump in Anthropic’s Agent Work. Today It’s Dropping 7% as Its Nasdaq-100 Slide Continues",
+          "link": "https://247wallst.com/investing/2026/12/22/i-o-funds-beth-kindig-flagged-a-roughly-200-fold-jump-in-anthropics-agent-work-today-its-dropping-7-as-its-nasdaq-100-slide-continues/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5865,15 +5876,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 138.92,
+      "last": 138.1,
       "anchor": 111.04,
       "zone": [
-        132.01,
-        142.28
+        131.93,
+        142.11
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T16:10:26+00:00"
+      "time": "2026-12-22T16:15:24+00:00"
     }
   },
   "news_block": {
@@ -5892,8 +5903,8 @@
     "ANT": {
       "since": "2026-12-22T07:25:09+00:00",
       "timeframe": "1d",
-      "count": 8,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze). Anthropic ist eine neue, relevante Entwicklungsmitteilung, die die Strategie beeinflussen könnte."
+      "count": 9,
+      "reason": ""
     },
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
