@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9336000081021881,
+  "fx_rate_to_eur": 0.934099949467831,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1091,6 +1091,10 @@
     {
       "time": "2026-12-22T10:25:20+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T10:30:20+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1165,6 +1169,7 @@
     "MSFT": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "af1e223c-d13d-32e2-a01c-4fc4ba2c4580",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "2cf6ec1e-a30f-3f22-9c16-9772cc72f91d",
       "86405da7-be57-327c-a21f-42fac8bfe617",
@@ -1175,13 +1180,13 @@
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "5a163987-3090-38c5-8a40-bc332343f670",
       "b53c7526-06bf-376a-a595-0c4c2bed0b92",
-      "d330ce3b-05ea-3d6a-b41e-72225a39d4a8",
       "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
       "140693fd-6c38-33d1-a58d-208b47d44496",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "e22de729-96a8-3548-a243-b920805e7269",
+      "d330ce3b-05ea-3d6a-b41e-72225a39d4a8",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "39f9dfda-6a76-3dfd-8657-be0568a7e3fa",
       "c9708846-5590-306e-86a3-90f2e7bd9924",
@@ -1811,6 +1816,7 @@
     ],
     "META": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "3e34be1d-ab09-3225-9af1-4d1bafc94c7c",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
@@ -2058,8 +2064,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2245,36 +2251,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:29:25+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "X-energy Stock Surges 17% on Amazon-Backed Nuclear Project",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "X-energy Stock Surges 17% on Amazon-Backed Nuclear Project",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/x-energy-stock-surges-17-180207088.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:29:28+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen beziehen sich auf andere Unternehmen und haben keinen direkten Einfluss auf GOOGL.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Adobe vs. Axon Enterprise: Is the Software Publisher or Taser Maker Seeing the Better Revenue Trend?",
-          "link": "https://www.fool.com/coverage/charts/2026/12/21/adobe-vs-axon-enterprise-is-the-software-publisher-or-taser-maker-seeing-the-better-revenue-trend/?.tsrc=rss"
-        },
-        {
-          "title": "How Long Can Rumble Keep Burning Cash?",
-          "link": "https://www.trefis.com/stock/rum/articles/637195/how-long-can-rumble-keep-burning-cash/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:29:28+00:00",
       "symbol": "META",
@@ -5230,6 +5206,36 @@
           "link": "https://www.fool.com/investing/2026/12/22/3-artificial-intelligence-ai-stocks-that-could-be-worth-more-than-nvidia-10-years-from-now/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T10:30:02+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze).",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "“We’re Living on Borrowed Time,” Warns Microsoft President Brad Smith. AI Hackers Hit Nearly 80 Other Agencies After Microsoft Flaw",
+          "link": "https://www.tikr.com/blog/were-living-on-borrowed-time-warns-microsoft-president-brad-smith-ai-hackers-hit-nearly-80-other-agencies-after-microsoft-flaw?ref=yahoofinance&tlnk=yf-261222-65644wqx&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T10:30:08+00:00",
+      "symbol": "META",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Market Chatter: Meta Platforms Faces India Scrutiny Over Decision to Bar Rival AI Agents From WhatsApp",
+          "link": "https://finance.yahoo.com/technology/ai/articles/market-chatter-meta-platforms-faces-101855340.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5276,6 +5282,18 @@
       "timeframe": "1d",
       "count": 1,
       "reason": "Die Nachricht deutet auf mögliche positive Entwicklungen hin, da JP Morgan seven European internet stocks auswählt. Dies könnte Chancen für die Firma bieten und die strategische Richtung der Firma verändern. Allerdings sind weitere Indikatoren gemischt und geopolitische und regulative Herausforderun"
+    },
+    "MSFT": {
+      "since": "2026-12-22T10:30:04+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze)."
+    },
+    "META": {
+      "since": "2026-12-22T10:30:08+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": ""
     }
   }
 }
