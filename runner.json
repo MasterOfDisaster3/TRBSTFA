@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9355999652019513,
+  "fx_rate_to_eur": 0.9357000471050894,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -951,6 +951,10 @@
     {
       "time": "2026-12-22T07:30:08+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T07:35:10+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1132,6 +1136,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "12e913b1-b99e-320e-977f-2f4b23e76528",
       "73468939-e29c-374d-8aca-64f6158df37b",
       "5a7ba0c7-ee16-375f-a515-52833e133155",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
@@ -1143,10 +1148,11 @@
       "7b70b617-0224-3c51-a6f6-c024dfadef52",
       "290218dc-08cc-37e1-9f62-28e4f722622b",
       "db227381-2734-3d59-bf74-21b9202c27b7",
-      "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
+      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
       "da0bcdf5-f7a7-3824-8280-e35f33016fff",
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
+      "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "1eeda7f2-1f22-3124-bced-df25013e963d",
@@ -1900,6 +1906,7 @@
       "18c05fb7-d3f7-3848-8218-aa0a3558d943",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
+      "12e913b1-b99e-320e-977f-2f4b23e76528",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
       "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
@@ -2062,32 +2069,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:34:30+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "der Artikel bezieht sich wahrscheinlich auf eine allgemeine Analyse der Anlagenaufbaue von fünf großen amerikanischen Unternehmen und tritt nicht direkt auf Google zu. Das Lagebild bleibt positiv, wobei geopolitische Risiken und makroökonomische Faktoren beachtet werden sollten.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Who Really Owns 5 of America’s Biggest Companies?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/really-owns-5-america-biggest-171606701.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:34:41+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic is taking over the AI trade. Nvidia still powers it",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-taking-over-ai-trade-172101919.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:39:21+00:00",
       "symbol": "NVDA",
@@ -5061,6 +5042,35 @@
         {
           "title": "Anthropic launches Claude Sonnet 5.6 and Opus 5.6 models",
           "link": "https://www.verdict.co.uk/anthropic-launches-sonnet-5-6-opus-5-6/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T07:34:58+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und keine klaren Kursentscheidungen. Neues ist bereits im Markt gefasst.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Dan Ives Sees A March 2027 Tech Recovery, But 3 Things Need To Go Right First — Jim Cramer Says NVDA, ORCL Are Already Turning The Tide",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-march-2027-tech-recovery-3-things-right-jim-cramer-nvda-orcl-turning-tide/cNdhIPYRa4I?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T07:35:10+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Dan Ives Sees A March 2027 Tech Recovery, But 3 Things Need To Go Right First — Jim Cramer Says NVDA, ORCL Are Already Turning The Tide",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-march-2027-tech-recovery-3-things-right-jim-cramer-nvda-orcl-turning-tide/cNdhIPYRa4I?.tsrc=rss"
         }
       ]
     }
