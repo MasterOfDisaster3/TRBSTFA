@@ -4,37 +4,37 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 3,815.38 | 3,563.95 |
-| Liquidität (Cash) | 6,179.80 | 5,772.55 |
-| **Depotwert gesamt** | **9,995.18** | **9,336.50** |
-| **Performance seit Start** | **-4.82 (-0.05 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
+| Startkapital | 10,000.00 | 9,336.00 |
+| Marktwert Portfolio | 3,840.40 | 3,585.39 |
+| Liquidität (Cash) | 6,179.80 | 5,769.46 |
+| **Depotwert gesamt** | **10,020.19** | **9,354.85** |
+| **Performance seit Start** | **+20.19 (+0.20 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.01 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Geopolitische Spannungen zwischen den USA und China könnten das Geschäft in Technologie-Aktien beeinträchtigen, und Intel's $22 billion AI chip commitments könnten NVIDIAs Marktposition bedrohen.)
-- AMZN (aufwaerts): hold – Kurs 269.62
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Positive Marktreaktion auf Gemini Helium mit erheblichem Anstieg in kurzer Zeit, firmenspezifisches Ereignis.)
-- META (seitwaerts): hold – Kurs 722.49
-- JPM (seitwaerts): hold – Kurs 305.93
-- XOM (seitwaerts): hold – Kurs 155.90
-- KO (aufwaerts): hold – Kurs 92.78
-- SPY (volatil): hold – Kurs 731.48
-- SH (volatil): hold – Kurs 33.82
-- PSQ (volatil): hold – Kurs 26.73
+- AAPL (aufwaerts): hold – Kurs 343.59
+- MSFT (aufwaerts): hold – Kurs 457.64
+- NVDA (volatil): hold – Kurs 134.95; 4 neue Meldung(en), Sprachmodell: neu_pruefen (neue Entwicklung in Bezug auf geopolitische Spannungen und potenzielle Nachteile durch Konkurrenten, die die Firma direkt betreffen.)
+- AMZN (aufwaerts): hold – Kurs 270.98
+- GOOGL (abwaerts): hold – Kurs 287.06; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- META (aufwaerts): hold – Kurs 726.50
+- JPM (seitwaerts): hold – Kurs 305.27
+- XOM (aufwaerts): hold – Kurs 157.99
+- KO (aufwaerts): hold – Kurs 93.42
+- SPY (seitwaerts): hold – Kurs 727.28
+- SH (seitwaerts): hold – Kurs 34.02
+- PSQ (seitwaerts): hold – Kurs 27.13
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 305.93 | 917.79 | +0.51 |
-| KO | 10 | 93.43 | 92.78 | 927.80 | -0.69 |
-| PSQ | 37 | 26.80 | 26.73 | 989.01 | -0.27 |
-| SH | 29 | 34.03 | 33.82 | 980.78 | -0.61 |
+| JPM | 3 | 304.38 | 305.27 | 915.81 | +0.29 |
+| KO | 10 | 93.43 | 93.42 | 934.20 | -0.01 |
+| PSQ | 37 | 26.80 | 27.13 | 1,003.81 | +1.22 |
+| SH | 29 | 34.03 | 34.02 | 986.58 | -0.02 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
