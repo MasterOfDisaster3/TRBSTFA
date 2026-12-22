@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,336.00 |
-| Marktwert Portfolio | 1,851.10 | 1,728.19 |
-| Liquidität (Cash) | 8,170.85 | 7,628.31 |
-| **Depotwert gesamt** | **10,021.95** | **9,356.50** |
-| **Performance seit Start** | **+21.95 (+0.22 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.02 % | |
+| Startkapital | 10,000.00 | 9,337.00 |
+| Marktwert Portfolio | 1,849.22 | 1,726.62 |
+| Liquidität (Cash) | 8,170.85 | 7,629.13 |
+| **Depotwert gesamt** | **10,020.07** | **9,355.74** |
+| **Performance seit Start** | **+20.07 (+0.20 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.09 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen (OpenAI hat ein technologisches Hindernis umgangen, das NVIDIAs Marktteilnahme direkt beeinträchtigen könnte.)
-- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile beschreibt eine zukünftige Ausgabenplanung der Hyperscalers und stellt keine directe Bedrohung für Amazon dar. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.)
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile besagt lediglich, dass Hyperscaler eine erhebliche Summe für ihre Ausgaben erwarten. Dies betrifft mehrere Unternehmen und tritt als zukunftsweisend auf, aber es gibt keine spezifischen Risiken oder Vorteile für Meta.)
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- **SH** (seitwaerts): executed – seitwaerts: keine Strategie für diese Marktlage
-- **PSQ** (seitwaerts): executed – seitwaerts: keine Strategie für diese Marktlage
+- AAPL (aufwaerts): hold – Kurs 343.77
+- MSFT (aufwaerts): hold – Kurs 461.45
+- NVDA (volatil): hold – Kurs 135.61; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- AMZN (aufwaerts): hold – Kurs 271.73
+- GOOGL (abwaerts): hold – Kurs 288.88
+- META (aufwaerts): hold – Kurs 729.05
+- JPM (seitwaerts): hold – Kurs 306.21; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Eröffnung des Kinexys-Blockchain-Plattformes für japanische Banken könnte eine wesentliche Veränderung in der Geschäftsstrategie oder dem Marktanteil von JPMorgan bedeuten und den Fundamentalfonds betreffen.)
+- XOM (aufwaerts): hold – Kurs 159.07
+- KO (aufwaerts): hold – Kurs 93.06
+- SPY (seitwaerts): hold – Kurs 728.05
+- SH (seitwaerts): hold – Kurs 33.98
+- PSQ (seitwaerts): hold – Kurs 27.12
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.30 | 918.90 | +0.63 |
-| KO | 10 | 93.43 | 93.22 | 932.20 | -0.22 |
+| JPM | 3 | 304.38 | 306.21 | 918.62 | +0.60 |
+| KO | 10 | 93.43 | 93.06 | 930.60 | -0.39 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

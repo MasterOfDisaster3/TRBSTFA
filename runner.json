@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9336000081021881,
-  "last_equity": 10021.953157917022,
+  "fx_rate_to_eur": 0.9336999743440337,
+  "last_equity": 10020.072695270537,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1339,6 +1339,10 @@
     {
       "time": "2026-12-22T15:15:30+00:00",
       "equity": 10021.95
+    },
+    {
+      "time": "2026-12-22T15:20:50+00:00",
+      "equity": 10020.07
     }
   ],
   "start_capital": 10000.0,
@@ -1568,8 +1572,11 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "5eeee3e3-4454-4292-9bf4-1c45e4126fcf",
       "361cd530-525b-4055-b853-65615aa75af9",
       "66cae818-c190-4589-98f9-c23690b78ca0",
+      "03ed6e6e-f2ed-3422-8f7c-c7554d7e84fa",
+      "2b7168a7-96a9-3bbc-b5ff-d07cd1e3f6cd",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "9bf99cb5-f06f-334d-9462-adedda17bd99",
       "d8254e58-2580-393f-bf4c-66b0769bca4a",
@@ -1578,14 +1585,15 @@
       "cb78b542-6fd5-3447-8614-85584630a4eb",
       "a5a1534c-8ef9-39e2-9f0e-c83782ac6f75",
       "b28a08e5-cf7b-3427-950e-d34e99a25ec4",
+      "24afcc36-8530-380f-856a-74ea784b3ca1",
+      "2139987e-95a2-4d2d-92e7-4a7ee888028c",
+      "76909429-05f9-3d63-a669-442204f3eb94",
+      "c5326831-2571-3be8-9d32-dd9817617ed1",
+      "2eb6f746-f0df-3423-b625-80bfeff52fba",
       "3b4c8d69-c5b9-3475-a909-39d83e05a714",
       "22ec9488-70cd-33a7-ba7e-91b0e0e5ecdd",
       "9c2c78d0-c2a3-3e7b-be02-55c86ad2b78b",
       "12824bd3-1c32-34b5-85df-f1a31156ee21",
-      "2139987e-95a2-4d2d-92e7-4a7ee888028c",
-      "c5326831-2571-3be8-9d32-dd9817617ed1",
-      "2eb6f746-f0df-3423-b625-80bfeff52fba",
-      "5eeee3e3-4454-4292-9bf4-1c45e4126fcf",
       "6b5cb4a3-09f7-35d2-b3f0-4ea783030937",
       "c9dd1026-acab-397a-a251-eb67014b5042",
       "c6fe450b-8609-34a6-8f5c-9462206c1db0",
@@ -1863,11 +1871,7 @@
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
       "6decf190-a6fc-3e46-8eec-1202b42fc468",
       "e43fdc8a-f808-30b4-bad2-236727fefd81",
-      "4541e0e9-8262-3fcb-9213-5c34be7d11d2",
-      "7c0b822d-7c62-368a-af5c-7cb6445f2d98",
-      "fb5bbf8f-0685-30ad-94ba-2236501db933",
-      "e9bd401a-7375-3822-a2aa-ef7cb0518d09",
-      "4fc12dd1-ee83-39ae-bf4c-953dfee33675"
+      "4541e0e9-8262-3fcb-9213-5c34be7d11d2"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -1879,14 +1883,14 @@
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "59ef3258-923b-3f5b-aa66-697896f72ffa",
-      "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "b093358f-7509-35a5-b235-6128c1067b4c",
+      "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
-      "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
+      "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
@@ -2177,7 +2181,7 @@
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
-      "b5994229-111c-387b-907f-0cdf123204af",
+      "939bec78-de9d-36b9-bfad-cb285d8886b5",
       "66cae818-c190-4589-98f9-c23690b78ca0",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -2185,6 +2189,7 @@
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "1739439c-9eea-30b4-8c81-2a6fc57e4990",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
+      "b5994229-111c-387b-907f-0cdf123204af",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "3e34be1d-ab09-3225-9af1-4d1bafc94c7c",
@@ -2264,6 +2269,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "253c8f31-4f2e-3ea6-9ed1-e2abd3faf303",
       "9787b270-75b4-36f6-b447-37a241c9fbf7",
       "a447b5c4-8bca-3f8f-861f-436627ac2156",
       "56733331-1906-3ed4-a9b6-a202a510c030",
@@ -2276,13 +2282,13 @@
       "b51ab110-2abe-30e5-8e99-315a3e86e25e",
       "a0ff945a-3494-3cba-9319-0ed3014c5460",
       "ff766e0f-5815-35c2-8710-930bc2d5603d",
-      "86b1f07e-8e50-306d-9efa-29dddec4e123",
       "fb373928-9a4c-32e2-adbd-14fdc288018b",
       "77b57c72-1416-3c59-b65f-0d5f8fe30068",
       "6393fed3-661b-36f7-957e-c8d40d6ae544",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "6741b734-af1a-35eb-85e6-767248d59021",
+      "86b1f07e-8e50-306d-9efa-29dddec4e123",
       "0f117e9d-79de-325b-9048-aaabd49d9bd7",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
       "ea8eaa92-c72d-319f-8011-107baf0c2b8a",
@@ -2458,8 +2464,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2657,65 +2663,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T15:15:06+00:00",
-    "MSFT": "2026-12-22T15:15:04+00:00",
-    "NVDA": "2026-12-22T15:15:10+00:00",
-    "AMZN": "2026-12-22T15:15:12+00:00",
-    "GOOGL": "2026-12-22T15:15:15+00:00",
-    "META": "2026-12-22T15:15:17+00:00",
-    "JPM": "2026-12-22T15:15:20+00:00",
-    "XOM": "2026-12-22T15:15:22+00:00",
-    "KO": "2026-12-22T15:15:18+00:00",
-    "SPY": "2026-12-22T15:15:25+00:00",
-    "SH": "2026-12-22T15:15:14+00:00",
-    "PSQ": "2026-12-22T15:15:28+00:00",
-    "ANT": "2026-12-22T15:15:29+00:00"
+    "AAPL": "2026-12-22T15:20:23+00:00",
+    "MSFT": "2026-12-22T15:20:24+00:00",
+    "NVDA": "2026-12-22T15:20:25+00:00",
+    "AMZN": "2026-12-22T15:20:30+00:00",
+    "GOOGL": "2026-12-22T15:20:30+00:00",
+    "META": "2026-12-22T15:20:24+00:00",
+    "JPM": "2026-12-22T15:20:36+00:00",
+    "XOM": "2026-12-22T15:20:43+00:00",
+    "KO": "2026-12-22T15:20:45+00:00",
+    "SPY": "2026-12-22T15:20:45+00:00",
+    "SH": "2026-12-22T15:20:20+00:00",
+    "PSQ": "2026-12-22T15:20:43+00:00",
+    "ANT": "2026-12-22T15:20:49+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T09:35:05+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "INTC, NVDA Stocks In Focus: Nvidia’s China Setback Reportedly Opens A $20B Door For Intel",
-          "link": "https://stocktwits.com/news-articles/markets/equity/intc-nvda-stocks-in-focus-nvidia-china-setback-opens-20-billion-door-for-intel/cNdh9X2Ra4g?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T09:35:08+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Satya Nadella Echoes Jamie Dimon: Paying AI Labs for Cyber Defense Is “Buying a Fire Extinguisher From the Arsonists”",
-          "link": "https://www.tikr.com/blog/satya-nadella-echoes-jamie-dimon-paying-ai-labs-for-cyber-defense-is-buying-a-fire-extinguisher-from-the-arsonists?ref=yahoofinance&tlnk=yf-261222-cc4fxpc2&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T09:35:18+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Satya Nadella Echoes Jamie Dimon: Paying AI Labs for Cyber Defense Is “Buying a Fire Extinguisher From the Arsonists”",
-          "link": "https://www.tikr.com/blog/satya-nadella-echoes-jamie-dimon-paying-ai-labs-for-cyber-defense-is-buying-a-fire-extinguisher-from-the-arsonists?ref=yahoofinance&tlnk=yf-261222-cc4fxpc2&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T09:45:07+00:00",
       "symbol": "NVDA",
@@ -5703,6 +5666,54 @@
           "link": "https://www.tikr.com/blog/six-hyperscalers-are-expected-to-spend-1-3-trillion-can-amazon-and-meta-fund-it-without-borrowing?ref=yahoofinance&tlnk=yf-261222-rpx6f723&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T15:20:27+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Jensen Huang’s Year-End Letter Promises Nvidia “Computing in Space.” Here’s What Else He Said",
+          "link": "https://247wallst.com/investing/2026/12/22/jensen-huangs-year-end-letter-promises-nvidia-computing-in-space-heres-what-else-he-said/?.tsrc=rss"
+        },
+        {
+          "title": "Jensen Huang is ’all in.’ But has Nvidia stock already peaked?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-nvidia-stock-already-150555213.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:20:33+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Arm Holdings Is Building Toward Its Next Big Stock Market Moment",
+          "link": "https://247wallst.com/investing/2026/12/22/arm-holdings-is-building-toward-its-next-big-stock-market-moment/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:20:42+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "Die Eröffnung des Kinexys-Blockchain-Plattformes für japanische Banken könnte eine wesentliche Veränderung in der Geschäftsstrategie oder dem Marktanteil von JPMorgan bedeuten und den Fundamentalfonds betreffen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "JPMorgan opens Kinexys blockchain platform to banks in Japan",
+          "link": "https://thepaypers.com/crypto-web3-and-cbdc/news/jpmorgan-opens-kinexys-blockchain-platform-to-banks-in-japan?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5710,15 +5721,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.55,
+      "last": 143.05,
       "anchor": 111.04,
       "zone": [
-        132.38,
-        143.0
+        132.43,
+        143.1
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T15:15:29+00:00"
+      "time": "2026-12-22T15:20:49+00:00"
     }
   },
   "news_block": {
@@ -5749,8 +5760,8 @@
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
       "timeframe": "1d",
-      "count": 5,
-      "reason": ""
+      "count": 6,
+      "reason": "Die Eröffnung des Kinexys-Blockchain-Plattformes für japanische Banken könnte eine wesentliche Veränderung in der Geschäftsstrategie oder dem Marktanteil von JPMorgan bedeuten und den Fundamentalfonds betreffen."
     },
     "MSFT": {
       "since": "2026-12-22T10:30:04+00:00",
