@@ -1215,6 +1215,10 @@
     {
       "time": "2026-12-22T13:00:24+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T13:05:17+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1222,6 +1226,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "b5994229-111c-387b-907f-0cdf123204af",
       "97988d7e-2c6f-39e4-9baa-e0da80c77997",
       "92c2bf17-7f10-33b6-adef-f1208fc8f95c",
@@ -1233,7 +1238,6 @@
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "960bfea0-559d-3d9f-a8e6-4ced8b821470",
       "8fce78f5-659b-3678-ab53-282b196cfeca",
-      "a09a3159-9dfa-3231-8621-9acc188cc6b8",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
@@ -1241,6 +1245,7 @@
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
+      "a09a3159-9dfa-3231-8621-9acc188cc6b8",
       "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "f2df3611-077e-3164-b6fd-d41d70031779",
@@ -1308,6 +1313,7 @@
       "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "1c82b4fb-8700-3d75-b78f-7d48eb2dacb8",
       "50266684-1727-3e90-bb26-77e5eec0df52",
+      "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
@@ -1419,6 +1425,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "de12cc4b-e71c-3a3e-8d9d-ac2d4a4cb2fa",
       "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
       "87787fac-70bb-3059-aaf5-e0c38898be6d",
@@ -1717,8 +1724,7 @@
       "46870289-90c4-38b0-bccd-bd7106248436",
       "50c09f67-9e3e-3937-8f1e-aa14d1792210",
       "741fecd9-cddc-31cd-b01f-7abde34e048e",
-      "1cec7b51-2118-33bd-af6b-830c7f959194",
-      "600b3096-c0b2-39a7-b207-ba76da727f0d"
+      "1cec7b51-2118-33bd-af6b-830c7f959194"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1728,10 +1734,10 @@
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
       "2e0e8ed9-5534-37df-a241-78698e703a4b",
-      "36f628c5-ae61-3e99-868c-bdde602db3cf",
       "b093358f-7509-35a5-b235-6128c1067b4c",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
+      "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
@@ -1740,6 +1746,7 @@
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "36f628c5-ae61-3e99-868c-bdde602db3cf",
       "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
@@ -1855,6 +1862,7 @@
     ],
     "GOOGL": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "2802dc2a-5058-336e-a698-16742f921283",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "8695546e-4608-30fa-b967-a4445b658e76",
@@ -1989,7 +1997,7 @@
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "b5994229-111c-387b-907f-0cdf123204af",
-      "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
+      "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "1739439c-9eea-30b4-8c81-2a6fc57e4990",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "50266684-1727-3e90-bb26-77e5eec0df52",
@@ -1997,6 +2005,7 @@
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "e22de729-96a8-3548-a243-b920805e7269",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
@@ -2441,88 +2450,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T20:54:50+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic, Inflation And Santa: 3 Things To Watch",
-          "link": "https://www.trefis.com/stock/ant/articles/636985/3-things-to-watch-this-week-anthropic-s-155-inflation-s-0-3-and-santa-s-3-year-miss/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:59:12+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Sector Update: Tech Stocks Decline Late Afternoon",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-decline-afternoon-205002280.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:59:22+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf einen allgemeinen Rückgang von Tech-aktien im Nachmittag und beeinträchtigt NVDA nicht spezifisch. Die laufende Strategie bleibt unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Sector Update: Tech Stocks Decline Late Afternoon",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-decline-afternoon-205002280.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:59:30+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic Unveils Two AI Models Amid Rising Criticism Over Claude Restrictions",
-          "link": "https://stocktwits.com/news-articles/markets/equity/anthropic-unveils-two-ai-models-amid-rising-criticism-over-claude-restrictions/cNdQlOsRaE1?.tsrc=rss"
-        },
-        {
-          "title": "Sector Update: Tech Stocks Decline Late Afternoon",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-decline-afternoon-205002280.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash. Diese Nachricht betrifft Oracle und könnte potenzielle finanzielle Missstände anzeigen, was für MSFT unmittelbar nicht relevant ist. Die Strategie sollte daher unverändert bleiben, da es sich um ein nicht direktes Ereignis handelt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash",
-          "link": "https://www.trefis.com/stock/orcl/articles/636904/oracle-s-322-billion-promise-7-years-of-cash-off-the-books/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash. Diese Nachricht betrifft Oracle und zeigt möglicherweise finanzielle Unsicherheiten im Unternehmen an. Da Amazon keine direkte Abhängigkeit von Oracle hat und die Nachricht unsicherheitserregend, aber nicht kursrelevant für Amazon ist, ändert sie d",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash",
-          "link": "https://www.trefis.com/stock/orcl/articles/636904/oracle-s-322-billion-promise-7-years-of-cash-off-the-books/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T21:00:00+00:00",
       "symbol": "GOOGL",
@@ -5481,6 +5408,90 @@
         {
           "title": "Self-improving AI to arrive by next summer, Anthropic expects",
           "link": "https://uk.finance.yahoo.com/news/self-improving-ai-arrive-next-124844814.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:05:04+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130100399.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:05:05+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130100399.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:05:06+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130100399.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:05:07+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130100399.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:05:08+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130100399.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:05:10+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130100399.html?.tsrc=rss"
         }
       ]
     }

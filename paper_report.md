@@ -16,7 +16,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9352 EUR.
 - AAPL (aufwaerts): hold – Kurs 342.01
 - MSFT (aufwaerts): hold – Kurs 458.76
 - NVDA (volatil): hold – Kurs 141.44
-- AMZN (aufwaerts): hold – Kurs 269.62; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine Zusammenarbeit von Vistra und Amazon in Bezug auf Kernkraft, was keine direkte Auswirkung auf Amazon selbst hat. Die strategische Position rechnet auf Tageskerzen und erwartet weitere Kerzen, bevor handelbare Daten verfügbar sind.)
+- AMZN (aufwaerts): hold – Kurs 269.62
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (seitwaerts): hold – Kurs 722.49
 - JPM (seitwaerts): hold – Kurs 305.93
