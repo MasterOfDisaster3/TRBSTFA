@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9344999551053664,
+  "fx_rate_to_eur": 0.934899990894636,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1199,6 +1199,10 @@
     {
       "time": "2026-12-22T12:40:18+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T12:45:19+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1399,6 +1403,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "de12cc4b-e71c-3a3e-8d9d-ac2d4a4cb2fa",
       "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
       "87787fac-70bb-3059-aaf5-e0c38898be6d",
       "fa28f014-3de6-3351-9704-b2acc1bacc32",
@@ -1697,8 +1702,7 @@
       "50c09f67-9e3e-3937-8f1e-aa14d1792210",
       "741fecd9-cddc-31cd-b01f-7abde34e048e",
       "1cec7b51-2118-33bd-af6b-830c7f959194",
-      "600b3096-c0b2-39a7-b207-ba76da727f0d",
-      "efec6922-0a03-34d6-88bb-0bbc000dca55"
+      "600b3096-c0b2-39a7-b207-ba76da727f0d"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1833,6 +1837,7 @@
     ],
     "GOOGL": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
@@ -1843,7 +1848,6 @@
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
-      "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "2e0e8ed9-5534-37df-a241-78698e703a4b",
       "140693fd-6c38-33d1-a58d-208b47d44496",
@@ -1851,6 +1855,7 @@
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "fece3ad6-da85-324a-9d2a-25f56a821180",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "63b41581-5595-4e28-9860-af316581ef20",
       "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "38ffc1b8-6187-38da-a699-ac623998f077",
@@ -1960,6 +1965,7 @@
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
+      "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "b5994229-111c-387b-907f-0cdf123204af",
       "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "1739439c-9eea-30b4-8c81-2a6fc57e4990",
@@ -2410,49 +2416,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T20:29:29+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich auf OpenAI und Anthropic und weisen keine klaren negative oder positive Auswirkungen auf Meta auf. Das Lagebild bleibt neutral, und es gibt aktuell keine Anhaltspunkte für eine Änderung der laufenden Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "OpenAI's Skydive and Meta's Muse Charm Prove AI's Business Model Is Still a Work in Progress",
-          "link": "https://www.fool.com/investing/2026/12/21/openai-s-skydive-and-meta-s-muse-charm-prove-ai-s-business-model-is-still-a-work-in-progress/?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic shares sink on Nasdaq 100 debut as ’DeClaude’ calls spread",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-shares-sink-first-day-161518755.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:29:35+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Keine Kursrelevanten Informationen zur SPY-Aktie in der Schlagzeile. Die Schlagzeile berichtet über finanzielle Erfahrungen eines Einzelnen und hat keinen direkten Einfluss auf die Marktpreise von SPY.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "JEPI's Lean Year: $20,000 Of Income Took About $270,000",
-          "link": "https://www.trefis.com/stock/jepi/articles/636992/want-20-000-a-year-from-jepi-plan-on-272-000-not-178-000/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:29:40+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Anthropic launches two AI models amid safety policy backlash",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-launches-two-ai-models-201819847.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T20:34:25+00:00",
       "symbol": "NVDA",
@@ -5446,6 +5409,49 @@
         {
           "title": "Broadcom Soars 15% in a Week as Chips Rebound. It’s Levered to Anthropic, and “Anthropic Eats the World,” per CNBC",
           "link": "https://www.tikr.com/blog/broadcom-soars-15-in-a-week-as-chips-rebound-its-levered-to-anthropic-and-anthropic-eats-the-world-per-cnbc?ref=yahoofinance&tlnk=yf-261222-w9r998vw&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:45:06+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und die Nachricht bezieht sich auf spezifische Handlungen von Michael Burry, die keine direkte Kursrelevanz für NVDA haben.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Michael Burry Dumped His Nvidia Calls in Under a Week and Is Shorting Palantir Again",
+          "link": "https://247wallst.com/investing/2026/12/22/michael-burry-dumped-his-nvidia-calls-in-under-a-week-and-is-shorting-palantir-again/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:45:10+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Sundar Pichai and Mark Zuckerberg Are Spending $125 Billion. Broadcom Is Collecting a Big Share of It",
+          "link": "https://247wallst.com/investing/2026/12/22/sundar-pichai-and-mark-zuckerberg-are-spending-125-billion-broadcom-is-collecting-a-big-share-of-it/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:45:11+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Sundar Pichai and Mark Zuckerberg Are Spending $125 Billion. Broadcom Is Collecting a Big Share of It",
+          "link": "https://247wallst.com/investing/2026/12/22/sundar-pichai-and-mark-zuckerberg-are-spending-125-billion-broadcom-is-collecting-a-big-share-of-it/?.tsrc=rss"
         }
       ]
     }
