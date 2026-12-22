@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.933300030095298,
+  "fx_rate_to_eur": 0.933000037259461,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1035,6 +1035,10 @@
     {
       "time": "2026-12-22T09:15:14+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T09:20:19+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1232,10 +1236,11 @@
       "5487f757-9a70-3900-898f-eb57f6a71e30",
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "7b70b617-0224-3c51-a6f6-c024dfadef52",
-      "290218dc-08cc-37e1-9f62-28e4f722622b",
+      "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "290218dc-08cc-37e1-9f62-28e4f722622b",
       "da0bcdf5-f7a7-3824-8280-e35f33016fff",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
@@ -1511,6 +1516,7 @@
     ],
     "AMZN": [
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
+      "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
       "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
@@ -2162,40 +2168,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:54:30+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Keine direkten Nachrichten zu Meta. Allgemeine Marktbewegungen und andere Unternehmen werden besprochen, was nicht direkt Meta betrifft.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon opens up to outside AI shopping agents — as long as they show its ads and leave out rivals",
-          "link": "https://finance.yahoo.com/technology/article/amazon-opens-up-to-outside-ai-shopping-agents--as-long-as-they-show-its-ads-and-leave-out-rivals-174800169.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia Is Driving “About a Quarter of S&P Earnings Growth,” per Goldman. Index Funds Can’t Escape Its Slump",
-          "link": "https://www.tikr.com/blog/nvidia-is-driving-about-a-quarter-of-sp-earnings-growth-per-goldman-index-funds-cant-escape-its-slump?ref=yahoofinance&tlnk=yf-261221-x4q2rvhg&.tsrc=rss"
-        },
-        {
-          "title": "Reddit Trades at a Premium Valuation: Buy, Sell or Hold the Stock?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/reddit-trades-premium-valuation-buy-163900581.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:54:39+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Musk Would Be “Surprised if It Is Not Frontier Competitive.” Grok 3.6T Starts Training Christmas Eve. Anthropic Should Pay Attention",
-          "link": "https://www.tikr.com/blog/musk-would-be-surprised-if-it-is-not-frontier-competitive-grok-3-6t-starts-training-christmas-eve-anthropic-should-pay-attention?ref=yahoofinance&tlnk=yf-261221-gmqvv3rw&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:59:22+00:00",
       "symbol": "NVDA",
@@ -5146,6 +5118,35 @@
         {
           "title": "Stock market today: Dow futures rise, S&P 500 and Nasdaq slip as chip stock rally pauses",
           "link": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:20:02+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Is This the Start of a Bear Market? History Says There's Good and Bad News for Investors.",
+          "link": "https://www.fool.com/investing/2026/12/22/start-bear-market-history-says-good-bad-news-for-investors/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:20:04+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "neue AI Funktionen in den USA haben kein kürzfristiges Kurspotenzial, da die Strategie auf Tageskerzen basiert und die Veröffentlichung noch keine deutlichen Auswirkungen hat.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Amazon and Instinct launch AI shopping recommendations in the US",
+          "link": "https://www.retail-insight-network.com/news/amazon-instinct-launch-ai-shopping-recommendations/?.tsrc=rss"
         }
       ]
     }
