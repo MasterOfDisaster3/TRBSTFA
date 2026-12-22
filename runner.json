@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10023.33322383499,
+  "last_equity": 10024.393160358428,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1535,6 +1535,10 @@
     {
       "time": "2026-12-22T19:20:26+00:00",
       "equity": 10023.33
+    },
+    {
+      "time": "2026-12-22T19:25:29+00:00",
+      "equity": 10024.39
     }
   ],
   "start_capital": 10000.0,
@@ -1546,7 +1550,6 @@
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "d55982a2-a47b-39c1-9c03-e31778904432",
       "95d2111f-25b9-3d8f-802c-343b31d965af",
-      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "3c888f43-50f4-39bb-8c29-08a942155032",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "f953fc92-292c-3056-a3a6-b5e7d6683452",
@@ -1555,10 +1558,12 @@
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
+      "654a4548-42b7-32cf-8e29-d37a19f07e98",
       "20a262f9-6141-3639-9afe-228fab2ed9a7",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "09464203-ec80-355b-95fd-251417d13d0c",
       "152a78d4-48a0-368d-b95f-6aae7b9d3ad3",
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "de322d5b-10fb-3160-9229-5b128e191f8e",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
@@ -1646,7 +1651,8 @@
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "7df12489-47da-3993-8ea1-f944263e4ca0",
-      "6fd178e6-2024-3902-9cdc-2d809c7989fa",
+      "680afd5f-b9f0-3435-afcb-dc590f8eee72",
+      "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
       "3f37387d-4525-3402-9d2e-4098e49e5f24",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "3c888f43-50f4-39bb-8c29-08a942155032",
@@ -1654,6 +1660,7 @@
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
+      "6fd178e6-2024-3902-9cdc-2d809c7989fa",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "15fec239-bea0-3796-8a40-a82f5d9d331f",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
@@ -1805,6 +1812,7 @@
     ],
     "NVDA": [
       "46713f8b-e3d2-4cc5-af1a-0563338b476a",
+      "3f1a141f-2272-3077-9443-f50dae12237c",
       "a5029380-0505-3803-a90a-521673743bac",
       "1b41a143-c7c9-3ba9-b5be-c9e315f2d2e7",
       "3cadaecb-d9eb-34bb-b666-3c223e0071fe",
@@ -1816,12 +1824,13 @@
       "7eba73ff-6bf6-34b9-9d9d-c221c72b4e3f",
       "cfc04612-2171-35cc-822a-84afa84494f3",
       "099e9140-5166-370d-9ddd-9b3821c6fcb8",
-      "16e98903-5f86-3a77-9b46-c1d2c058c790",
       "cfb41242-2473-3a62-82c7-1f186cbd6dc0",
       "cac3ae54-e7f7-355e-9422-cd650cbb0c69",
+      "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "2757189d-958a-3e9a-9c4c-a7963c68a7c2",
       "8737d006-5e26-3ecd-a179-ce808ca12248",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
+      "16e98903-5f86-3a77-9b46-c1d2c058c790",
       "e50749c0-c1e2-362b-a535-cd4d15971d2f",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "5fff6b2a-9832-3811-b1b0-92a57807bcfc",
@@ -2101,9 +2110,7 @@
       "285a0225-7b97-37d8-86c6-848ac065494b",
       "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
       "a35404bb-5600-31c9-9dec-81f3a15d30c4",
-      "50c353b3-b416-324e-beea-47c38ad98f23",
-      "ca9a8325-14a9-3cc5-b0f6-a63050412128",
-      "1563e0a0-9d4b-3f3d-aec6-f544309a7552"
+      "50c353b3-b416-324e-beea-47c38ad98f23"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2280,7 +2287,9 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "3f1a141f-2272-3077-9443-f50dae12237c",
       "4e04b8f9-5d51-36bc-9f64-08ff07df21b5",
+      "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "62e86607-b378-317d-88cb-30fb5e555e94",
@@ -2459,6 +2468,7 @@
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
+      "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
       "437b774e-f02b-378a-acb1-99d3385d582f",
@@ -3005,99 +3015,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T19:20:12+00:00",
-    "MSFT": "2026-12-22T19:20:04+00:00",
-    "NVDA": "2026-12-22T19:20:13+00:00",
-    "AMZN": "2026-12-22T19:20:14+00:00",
-    "GOOGL": "2026-12-22T19:20:16+00:00",
-    "META": "2026-12-22T19:20:17+00:00",
-    "JPM": "2026-12-22T19:20:11+00:00",
-    "XOM": "2026-12-22T19:20:18+00:00",
-    "KO": "2026-12-22T19:20:16+00:00",
-    "SPY": "2026-12-22T19:20:19+00:00",
-    "SH": "2026-12-22T19:20:06+00:00",
-    "PSQ": "2026-12-22T19:20:03+00:00",
-    "ANT": "2026-12-22T19:20:25+00:00"
+    "AAPL": "2026-12-22T19:25:11+00:00",
+    "MSFT": "2026-12-22T19:25:14+00:00",
+    "NVDA": "2026-12-22T19:25:16+00:00",
+    "AMZN": "2026-12-22T19:25:15+00:00",
+    "GOOGL": "2026-12-22T19:25:18+00:00",
+    "META": "2026-12-22T19:25:20+00:00",
+    "JPM": "2026-12-22T19:25:21+00:00",
+    "XOM": "2026-12-22T19:25:23+00:00",
+    "KO": "2026-12-22T19:25:24+00:00",
+    "SPY": "2026-12-22T19:25:25+00:00",
+    "SH": "2026-12-22T19:21:53+00:00",
+    "PSQ": "2026-12-22T19:25:06+00:00",
+    "ANT": "2026-12-22T19:25:28+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:05:06+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 5.",
-          "link": "https://www.fool.com/investing/2026/12/22/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-5/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:05:07+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf allgemeine AI-Spending-Sorgen und hat keine spezifischen Firmenrelevanten Auswirkungen auf NVDA.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Billionaire David Tepper Is Invoking 1929 to Warn About AI Spending. Should You Sell Nvidia and Micron Stock?",
-          "link": "https://www.fool.com/investing/2026/12/22/billionaire-david-tepper-is-invoking-1929-to-warn-about-ai-spending-should-you-sell-nvidia-and-micron-stock/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:05:11+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "These were South Florida’s top residential sales of 2026",
-          "link": "https://finance.yahoo.com/real-estate/articles/were-south-florida-top-residential-140000452.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:05:18+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "Anthropic, die Unternehmen, das ANT möglicherweise repräsentiert, hat Veränderungen in seiner finanziellen Struktur (Kredit-Unterstützung) und Marktposition (Produkt-Ankündigungen) erlebt. Dieses Ereignis könnte die Geschäftsgrundlage ändern und eine neuere Analyse erfordern.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic stock extends losses after Nasdaq-100 debut despite flurry of product announcements",
-          "link": "https://finance.yahoo.com/technology/article/anthropic-stock-extends-losses-after-nasdaq-100-debut-despite-flurry-of-product-announcements-140033635.html?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic Agreed to Help Pay Interest on TeraWulf's Bond. It's a Major Bullish Sign for the AI Data Center Trade.",
-          "link": "https://www.fool.com/investing/2026/12/22/anthropic-agreed-to-help-pay-interest-on-terawulf-s-bond-it-s-a-major-bullish-sign-for-the-ai-data-center-trade/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:10:05+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile weist auf ein allgemeines Interesse hin, aber es gibt keine klaren Kursentscheidungen. Die Strategie rechnet auf Tageskerzen und wartet auf die nächste Kerze zum Tagesabschluss.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Apple Inc. (AAPL) is Attracting Investor Attention: Here is What You Should Know",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/apple-inc-aapl-attracting-investor-130004926.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:10:08+00:00",
       "symbol": "MSFT",
@@ -6155,6 +6088,86 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/chip-export-bill-stands-lose-185030128.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T19:25:12+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeile bezieht sich auf eine spezifische Kursposition und zeigt keine Kursrelevanten Ereignisse für die strategische Richtung",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Apple Stock At $337.76: Own More Than You Think?",
+          "link": "https://www.trefis.com/stock/aapl/articles/637242/apple-stock-at-337-76-own-more-than-you-think/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:25:17+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "What Would CoreWeave's CEO Say About The Slide?",
+          "link": "https://www.trefis.com/stock/crwv/articles/637570/what-would-coreweave-s-ceo-say-about-the-slide/2026-12-22?.tsrc=rss"
+        },
+        {
+          "title": "Should Google's $200 Billion AI Bill Make You Sell?",
+          "link": "https://www.trefis.com/stock/googl/articles/637548/should-google-s-200-billion-ai-bill-make-you-sell/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:25:18+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Infinity Unveils Ignition, the First Universal Model Compiler, Bringing Any AI Model to Any AI Chip from Day Zero",
+          "link": "https://finance.yahoo.com/technology/ai/articles/infinity-unveils-ignition-first-universal-191200964.html?.tsrc=rss"
+        },
+        {
+          "title": "What Would CoreWeave's CEO Say About The Slide?",
+          "link": "https://www.trefis.com/stock/crwv/articles/637570/what-would-coreweave-s-ceo-say-about-the-slide/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:25:21+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Should Google's $200 Billion AI Bill Make You Sell?",
+          "link": "https://www.trefis.com/stock/googl/articles/637548/should-google-s-200-billion-ai-bill-make-you-sell/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:25:23+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Should Google's $200 Billion AI Bill Make You Sell?",
+          "link": "https://www.trefis.com/stock/googl/articles/637548/should-google-s-200-billion-ai-bill-make-you-sell/2026-12-22?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6162,15 +6175,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.6,
+      "last": 136.7,
       "anchor": 111.04,
       "zone": [
-        131.78,
-        141.81
+        131.79,
+        141.83
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T19:20:25+00:00"
+      "time": "2026-12-22T19:25:28+00:00"
     }
   },
   "news_block": {
@@ -6225,8 +6238,8 @@
     "GOOGL": {
       "since": "2026-12-22T10:40:10+00:00",
       "timeframe": "1d",
-      "count": 7,
-      "reason": "Gewinnpotenzial durch wachsendes AI- und Cloud-Bewusstsein, aber Risiken durch Regulierung und Wettbewerbsdruck."
+      "count": 8,
+      "reason": ""
     },
     "AMZN": {
       "since": "2026-12-22T14:10:12+00:00",
