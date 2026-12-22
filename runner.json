@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9342000228076177,
-  "last_equity": 10025.59820796585,
+  "fx_rate_to_eur": 0.934099949467831,
+  "last_equity": 10025.723162189483,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1607,6 +1607,10 @@
     {
       "time": "2026-12-22T20:50:30+00:00",
       "equity": 10025.6
+    },
+    {
+      "time": "2026-12-22T20:55:33+00:00",
+      "equity": 10025.72
     }
   ],
   "start_capital": 10000.0,
@@ -1896,13 +1900,13 @@
       "9703ac4e-a9c7-3d69-979f-641c7e863ec6",
       "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
       "8b28ebff-39ed-33a5-bfd9-526594e9d6f1",
-      "3f1a141f-2272-3077-9443-f50dae12237c",
       "ac076600-1a90-354a-8849-11e982feb152",
       "a002e3f5-54bb-30d1-a825-ee3e3ee17364",
       "65c53649-d4cf-34a5-a907-dc643f97dbb9",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
       "78f40580-f201-3a49-b484-cf5eedcefc0c",
       "073c1cdf-127b-3430-b979-ad9c98b8f357",
+      "3f1a141f-2272-3077-9443-f50dae12237c",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "a5029380-0505-3803-a90a-521673743bac",
       "1b41a143-c7c9-3ba9-b5be-c9e315f2d2e7",
@@ -2672,13 +2676,15 @@
       "a447b5c4-8bca-3f8f-861f-436627ac2156",
       "56733331-1906-3ed4-a9b6-a202a510c030",
       "28efcebb-7644-3949-a49a-768ffe4bc17f",
-      "cbf81a15-06bc-3480-992f-171014e0027a",
-      "76fe75bf-2e33-3b8c-8b6e-8cf825b6fb05",
       "fb373928-9a4c-32e2-adbd-14fdc288018b",
+      "7115616c-6d77-3345-b6f7-8bc690910345",
+      "7671c11c-a079-31bb-9b36-1a2cfb5938f9",
       "188b42b1-e667-33c5-a7a1-0ee63c56b33c",
       "eafd4523-33fa-33f9-84bc-4858fe234fa1",
       "77b57c72-1416-3c59-b65f-0d5f8fe30068",
       "6393fed3-661b-36f7-957e-c8d40d6ae544",
+      "cbf81a15-06bc-3480-992f-171014e0027a",
+      "76fe75bf-2e33-3b8c-8b6e-8cf825b6fb05",
       "a2fbdfe9-9dc3-3da8-9c63-aca49f1513fe",
       "d034866b-ba9d-3de8-881d-4c31533c6896",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
@@ -2883,8 +2889,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2896,7 +2902,7 @@
       "6670b852-7856-3a6c-aa86-684baf1e69af",
       "71509724-e2e0-3db4-bb35-342a42d336c4",
       "ca4e1d90-e179-35e3-9be3-1c387a558fc6",
-      "49535710-9d31-332c-aeba-216a71ce77aa",
+      "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
       "3c5d9822-a059-323d-b1b9-211ada374f2d",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "28c9871e-0ca3-3a6d-b6fa-94ce6ec1f3b0",
@@ -2904,6 +2910,7 @@
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
+      "49535710-9d31-332c-aeba-216a71ce77aa",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "b5008938-a79c-400a-a634-b978fb4401db",
       "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
@@ -3114,55 +3121,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T20:50:14+00:00",
-    "MSFT": "2026-12-22T20:50:02+00:00",
-    "NVDA": "2026-12-22T20:50:16+00:00",
-    "AMZN": "2026-12-22T20:50:18+00:00",
-    "GOOGL": "2026-12-22T20:50:19+00:00",
-    "META": "2026-12-22T20:50:20+00:00",
-    "JPM": "2026-12-22T20:50:19+00:00",
-    "XOM": "2026-12-22T20:50:21+00:00",
-    "KO": "2026-12-22T20:50:23+00:00",
-    "SPY": "2026-12-22T20:50:24+00:00",
-    "SH": "2026-12-22T20:50:17+00:00",
-    "PSQ": "2026-12-22T20:50:25+00:00",
-    "ANT": "2026-12-22T20:50:30+00:00"
+    "AAPL": "2026-12-22T20:55:02+00:00",
+    "MSFT": "2026-12-22T20:55:14+00:00",
+    "NVDA": "2026-12-22T20:55:17+00:00",
+    "AMZN": "2026-12-22T20:55:17+00:00",
+    "GOOGL": "2026-12-22T20:55:18+00:00",
+    "META": "2026-12-22T20:55:20+00:00",
+    "JPM": "2026-12-22T20:55:20+00:00",
+    "XOM": "2026-12-22T20:55:23+00:00",
+    "KO": "2026-12-22T20:55:25+00:00",
+    "SPY": "2026-12-22T20:55:29+00:00",
+    "SH": "2026-12-22T20:55:29+00:00",
+    "PSQ": "2026-12-22T20:55:29+00:00",
+    "ANT": "2026-12-22T20:55:33+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T15:05:24+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Chip stocks slide as surprising winners emerge",
-          "link": "https://finance.yahoo.com/video/chip-stocks-slide-as-surprising-winners-emerge-145708988.html?.tsrc=rss"
-        },
-        {
-          "title": "3 Overlooked Stocks Under $20 That Could Lead a Small-Cap Comeback in 2027",
-          "link": "https://www.marketbeat.com/articles/3-overlooked-stocks-under-20-that-could-lead-a-small-cap-comeback-in-2027/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:10:10+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und die Schlagzeile bezieht sich auf eine spezifische Anmerkung von Mizuho, die nicht Kursrelevant für NVDA ist.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Mizuho TMT specialist favors these 3 chip stocks over Nvidia",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/mizuho-tmt-specialist-favors-3-145300569.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T15:10:15+00:00",
       "symbol": "GOOGL",
@@ -6256,6 +6230,38 @@
           "link": "https://finance.yahoo.com/technology/article/anthropics-internal-controls-werent-enough-to-catch-rogue-ai-agents-report-says-203937560.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T20:55:22+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": [
+        {
+          "title": "Has iShares DYNF Earned Its Higher Fee?",
+          "link": "https://www.trefis.com/stock/dynf/articles/637718/ishares-dynf-or-an-s-p-500-fund-worth-the-fee/2026-12-22?.tsrc=rss"
+        },
+        {
+          "title": "Vanguard VIG or iShares DGRO? Your Mix Matters More",
+          "link": "https://www.trefis.com/stock/vig/articles/637731/vanguard-vig-or-ishares-dgro-your-mix-matters-more/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:55:33+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "OpenAI Could Go Public in 2027. 3 Ways to Get Exposure Before It Does",
+          "link": "https://www.fool.com/investing/2026/12/22/openai-could-go-public-in-2027-3-ways-to-get-exposure-before-it-does/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6263,15 +6269,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 137.9,
+      "last": 139.61,
       "anchor": 111.04,
       "zone": [
-        131.91,
-        142.07
+        132.08,
+        142.42
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T20:50:30+00:00"
+      "time": "2026-12-22T20:55:33+00:00"
     }
   },
   "news_block": {

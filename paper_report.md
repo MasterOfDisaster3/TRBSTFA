@@ -4,41 +4,41 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 1,854.75 | 1,732.70 |
-| Liquidität (Cash) | 8,170.85 | 7,633.21 |
-| **Depotwert gesamt** | **10,025.60** | **9,365.91** |
-| **Performance seit Start** | **+25.60 (+0.26 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.10 % | |
+| Startkapital | 10,000.00 | 9,341.00 |
+| Marktwert Portfolio | 1,854.87 | 1,732.63 |
+| Liquidität (Cash) | 8,170.85 | 7,632.39 |
+| **Depotwert gesamt** | **10,025.72** | **9,365.03** |
+| **Performance seit Start** | **+25.72 (+0.26 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.18 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.93
-- MSFT (aufwaerts): hold – Kurs 457.66
-- NVDA (volatil): hold – Kurs 135.00
-- AMZN (aufwaerts): hold – Kurs 272.59
-- GOOGL (abwaerts): hold – Kurs 289.16
-- META (aufwaerts): hold – Kurs 730.83
-- JPM (seitwaerts): hold – Kurs 307.42
-- XOM (aufwaerts): hold – Kurs 159.10
-- KO (aufwaerts): hold – Kurs 93.25
-- SPY (seitwaerts): hold – Kurs 728.19
-- SH (seitwaerts): hold – Kurs 33.98
-- PSQ (seitwaerts): hold – Kurs 27.13
+- AAPL (aufwaerts): hold – Kurs 341.44
+- MSFT (aufwaerts): hold – Kurs 458.48
+- NVDA (volatil): hold – Kurs 134.79
+- AMZN (aufwaerts): hold – Kurs 272.68
+- GOOGL (abwaerts): hold – Kurs 289.72
+- META (aufwaerts): hold – Kurs 733.13
+- JPM (seitwaerts): hold – Kurs 307.74
+- XOM (aufwaerts): hold – Kurs 158.84
+- KO (aufwaerts): hold – Kurs 93.17
+- SPY (seitwaerts): hold – Kurs 728.71
+- SH (seitwaerts): hold – Kurs 33.96
+- PSQ (seitwaerts): hold – Kurs 27.08
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 307.42 | 922.25 | +1.00 |
-| KO | 10 | 93.43 | 93.25 | 932.50 | -0.19 |
+| JPM | 3 | 304.38 | 307.74 | 923.22 | +1.10 |
+| KO | 10 | 93.43 | 93.17 | 931.65 | -0.28 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 307.70 | 3 | bei 283.08 USD oder tiefer |
+| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 307.97 | 3 | bei 283.33 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
 | KO | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 94.19 | 10 | bei 86.66 USD oder tiefer |
 | KO | Take-Profit-Order (Limit-Verkauf) | 10 | bei 121.39 USD oder höher |
