@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9340000015587807,
-  "last_equity": 10026.576830402373,
+  "fx_rate_to_eur": 0.934099949467831,
+  "last_equity": 10025.780352130889,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1567,6 +1567,10 @@
     {
       "time": "2026-12-22T20:01:14+00:00",
       "equity": 10026.58
+    },
+    {
+      "time": "2026-12-22T20:05:33+00:00",
+      "equity": 10025.78
     }
   ],
   "start_capital": 10000.0,
@@ -1854,13 +1858,14 @@
       "9e1fef3b-ba77-3191-b5fe-4f224c1459f8",
       "318e7627-924b-3937-a56b-1cd3af577716",
       "4a50a203-c996-3b0b-8e58-36601a2a4dd3",
-      "40820016-0e03-36f7-9c86-2795bd4547c9",
       "a002e3f5-54bb-30d1-a825-ee3e3ee17364",
       "65c53649-d4cf-34a5-a907-dc643f97dbb9",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
       "cfb41242-2473-3a62-82c7-1f186cbd6dc0",
+      "78f40580-f201-3a49-b484-cf5eedcefc0c",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "2757189d-958a-3e9a-9c4c-a7963c68a7c2",
+      "40820016-0e03-36f7-9c86-2795bd4547c9",
       "7eba73ff-6bf6-34b9-9d9d-c221c72b4e3f",
       "cfc04612-2171-35cc-822a-84afa84494f3",
       "46713f8b-e3d2-4cc5-af1a-0563338b476a",
@@ -2139,8 +2144,7 @@
       "481c0a10-3963-3b88-83ed-d7ecc825a429",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "760ca9aa-e512-3910-ab3c-313e0a4746c0",
-      "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
-      "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace"
+      "26f1b741-71d2-34cf-b37e-64cf9c7e82cf"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2822,8 +2826,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3051,36 +3055,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T20:00:21+00:00",
-    "MSFT": "2026-12-22T20:00:19+00:00",
-    "NVDA": "2026-12-22T20:00:31+00:00",
-    "AMZN": "2026-12-22T20:00:39+00:00",
-    "GOOGL": "2026-12-22T20:00:42+00:00",
-    "META": "2026-12-22T20:00:58+00:00",
-    "JPM": "2026-12-22T20:00:58+00:00",
-    "XOM": "2026-12-22T20:00:56+00:00",
-    "KO": "2026-12-22T20:01:02+00:00",
-    "SPY": "2026-12-22T20:01:07+00:00",
-    "SH": "2026-12-22T19:59:47+00:00",
-    "PSQ": "2026-12-22T20:00:26+00:00",
-    "ANT": "2026-12-22T20:01:11+00:00"
+    "AAPL": "2026-12-22T20:05:07+00:00",
+    "MSFT": "2026-12-22T20:05:05+00:00",
+    "NVDA": "2026-12-22T20:05:14+00:00",
+    "AMZN": "2026-12-22T20:05:16+00:00",
+    "GOOGL": "2026-12-22T20:05:19+00:00",
+    "META": "2026-12-22T20:05:10+00:00",
+    "JPM": "2026-12-22T20:05:17+00:00",
+    "XOM": "2026-12-22T20:05:23+00:00",
+    "KO": "2026-12-22T20:05:25+00:00",
+    "SPY": "2026-12-22T20:05:27+00:00",
+    "SH": "2026-12-22T20:05:26+00:00",
+    "PSQ": "2026-12-22T20:05:11+00:00",
+    "ANT": "2026-12-22T20:05:31+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:25:20+00:00",
-      "symbol": "KO",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": [
-        {
-          "title": "The Dogs of the Dow Buys the Dow’s 10 Highest Yielders Once a Year and Ignores Everything Else. Would That Pay a Retiree Enough on $300,000?",
-          "link": "https://247wallst.com/personal-finance/2026/12/22/the-dogs-of-the-dow-buys-the-dows-10-highest-yielders-once-a-year-and-ignores-everything-else-would-that-pay-a-retiree-enough-on-300000/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:25:25+00:00",
       "symbol": "ANT",
@@ -6185,6 +6175,20 @@
           "link": "https://www.fool.com/investing/2026/12/22/prediction-these-will-be-spacexs-and-teslas-stock-prices-by-year-end-2027-hint-only-1-is-a-buy/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T20:05:17+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "IonQ Sinks 9% After Registering 3.45 Million Shares for Resale by an Existing Holder as Chip Curbs Weigh on Tech Stocks",
+          "link": "https://247wallst.com/investing/2026/12/22/ionq-sinks-9-after-registering-3-45-million-shares-for-resale-by-an-existing-holder-as-chip-curbs-weigh-on-tech-stocks/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6192,15 +6196,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.68,
+      "last": 136.74,
       "anchor": 111.04,
       "zone": [
-        131.79,
-        141.83
+        131.8,
+        141.84
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T20:01:11+00:00"
+      "time": "2026-12-22T20:05:31+00:00"
     }
   },
   "news_block": {
