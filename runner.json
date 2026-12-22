@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9333999321030809,
+  "fx_rate_to_eur": 0.9336000081021881,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1043,6 +1043,10 @@
     {
       "time": "2026-12-22T09:25:11+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T09:30:18+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1227,6 +1231,7 @@
     ],
     "NVDA": [
       "70809560-1de2-4f6c-bfc7-92939073f91b",
+      "ec602d66-4a85-3519-bf2e-84e82419d40f",
       "dff460df-dfa2-315a-a776-35c03d2374dc",
       "a9b70500-75e2-389e-aea6-fb8e315788f1",
       "76a98d41-7912-3358-bdab-0532fe7562fc",
@@ -1237,13 +1242,15 @@
       "5536b388-4802-399c-917c-46703696cd36",
       "37ad511d-4b92-3de7-b3f8-9ec5a1989ad1",
       "f0a24d6b-ded1-307d-968a-432995994d18",
-      "5487f757-9a70-3900-898f-eb57f6a71e30",
-      "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
-      "7b70b617-0224-3c51-a6f6-c024dfadef52",
       "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
+      "538c4495-0713-3468-bf9f-56d0dd92b17d",
+      "1e600893-b90a-351e-ba46-88309aef018b",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "5487f757-9a70-3900-898f-eb57f6a71e30",
+      "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
+      "7b70b617-0224-3c51-a6f6-c024dfadef52",
       "290218dc-08cc-37e1-9f62-28e4f722622b",
       "da0bcdf5-f7a7-3824-8280-e35f33016fff",
       "db227381-2734-3d59-bf74-21b9202c27b7",
@@ -1756,12 +1763,13 @@
       "e22de729-96a8-3548-a243-b920805e7269",
       "bce00462-c5c1-3f2c-b579-312832198b80",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
-      "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
+      "09d87a35-751e-3294-8414-0c559d56bbea",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
+      "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
       "be73331e-82f3-3995-96b6-c8cc1cd0dbcd",
       "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
@@ -1859,8 +1867,8 @@
       "f612f8f1-8117-3a29-bc40-937be07ceb0a"
     ],
     "XOM": [
-      "86cb77b6-c01d-3368-a819-5e71ee3bbb72",
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
+      "6eb1d06a-563d-3531-a96d-7891b2d27fc1",
       "6be39ca3-e4e2-3285-a85a-eb78a8337faa",
       "3851e4f3-8d39-3a84-be95-4729e1e9d242",
       "de002e52-dee3-3481-9524-cf00cec4bde2",
@@ -1878,6 +1886,7 @@
       "b0c19f8c-e64d-3dd2-83ee-1b81eaa3a698",
       "a831a844-e12f-34e8-8c80-442de1b8b7f9",
       "1e07301c-077c-377f-8d57-a2db28bcca56",
+      "86cb77b6-c01d-3368-a819-5e71ee3bbb72",
       "ff590b95-5dc6-3e02-8348-c6dd33d9f1e6",
       "9c6d11bd-2ded-3c10-b68c-cffc8a785d24",
       "56ded6ea-14bd-30ed-8e65-f27f987e7d29",
@@ -2175,53 +2184,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:59:31+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten darauf hin, dass die Inflation möglicherweise stabilisiert hat, was den Zinssatzkurs potenziell beeinflusst. Allerdings ist die Marktpreisreaktion bisher mild, und da keine aktive Strategie laufft, erscheint es sinnvoll, die Lage weiter zu beobachten, ohne Handlungen vorzuneh",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "PCE Inflation Report: Prices May Have Stopped Rising in November. The Fed Might Hike Anyway",
-          "link": "https://247wallst.com/investing/2026/12/21/pce-inflation-report-prices-may-have-stopped-rising-in-november-the-fed-might-hike-anyway/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:59:39+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Billionaire has blunt response to Timothée Chalamet’s AI warning",
-          "link": "https://www.thestreet.com/crypto/markets/billionaire-has-blunt-response-to-timothee-chalamets-ai-warning?.tsrc=rss"
-        },
-        {
-          "title": "Why Anthropic Stock Is Down Today",
-          "link": "https://www.fool.com/investing/2026/12/21/why-anthropic-stock-is-down-today/?.tsrc=rss"
-        },
-        {
-          "title": "Stock Market Midday, Dec. 21: Markets Edge Higher, Google's Gemini Helium Lifts Alphabet",
-          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:04:20+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Aktuelle Schlagzeilen deuten auf positive Trends für AI-Technologien hin, aber da die laufende Strategie keine aktive Strategie ist, werden die neuen Nachrichten noch nicht berücksichtigt. Die Makroindikatoren sind im positiven Bereich, was auch für Apple vorteilhaft sein könnte, aber insgesamt best",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Top Bank Picks Palantir, Microsoft and Other 3 as AI Winners for 2027",
-          "link": "https://finance.yahoo.com/technology/ai/articles/top-bank-picks-palantir-microsoft-175429873.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:04:24+00:00",
       "symbol": "MSFT",
@@ -5157,6 +5119,51 @@
         {
           "title": "Trump Says Alabama, Louisiana and West Virginia “Want Your Business, Now.” Can Red States Keep Nvidia’s Buyers Building?",
           "link": "https://www.tikr.com/blog/trump-says-alabama-louisiana-and-west-virginia-want-your-business-now-can-red-states-keep-nvidias-buyers-building?ref=yahoofinance&tlnk=yf-261222-fwgffmp5&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:30:01+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Aktie nicht im Portfolio und Schlagzeile bezieht sich auf ein allgemeines Phänomen, nicht auf ein spezifisches Ereignis, das die Strategie betreffen würde.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "3 Signs Nvidia's Sell-Off Is Overdone, and 1 Sign It Isn't",
+          "link": "https://www.fool.com/investing/2026/12/22/signs-nvidia-sell-off-overdone-and-1-sign-it-isnt/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:30:07+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf positive Entwicklungen hin, jedoch sind diese in den vorherigen Berichten bereits enthalten. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Meta Stock and 2 AI Infrastructure Leaders Backed by Data Center Spending",
+          "link": "https://finance.yahoo.com/technology/ai/articles/meta-stock-2-ai-infrastructure-090942738.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:30:11+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "In der Nachricht handelt es sich um einen rechtlichen Aspekt für Erben, der die laufende Strategie auf dem Tagesrahmen nicht beeinflusst.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "The 1099 for the $400,000 of Exxon Stock Your Father Left You May Show No Cost Basis at All. Here’s How Heirs Prove the Step-Up Before the IRS Taxes Every Dollar",
+          "link": "https://247wallst.com/personal-finance/2026/12/22/the-1099-for-the-400000-of-exxon-stock-your-father-left-you-may-show-no-cost-basis-at-all-heres-how-heirs-prove-the-step-up-before-the-irs-taxes-every-dollar/?.tsrc=rss"
         }
       ]
     }
