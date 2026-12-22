@@ -57,8 +57,8 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9337999619961611,
-  "last_equity": 10022.339591333388,
+  "fx_rate_to_eur": 0.9336999743440337,
+  "last_equity": 10019.420277902602,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1291,6 +1291,10 @@
     {
       "time": "2026-12-22T14:40:23+00:00",
       "equity": 10022.34
+    },
+    {
+      "time": "2026-12-22T14:45:32+00:00",
+      "equity": 10019.42
     }
   ],
   "start_capital": 10000.0,
@@ -1379,6 +1383,7 @@
     ],
     "MSFT": [
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
+      "124c2693-5dea-3c10-bf8f-17f08129028a",
       "409b51f5-c3a1-3031-8dd9-1a3e276cf12a",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "7d1884bb-2452-38fe-ac42-01c029b8d41d",
@@ -1819,8 +1824,10 @@
       "489ba388-82c5-3fdd-abce-a35a3a1556cd"
     ],
     "AMZN": [
+      "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
       "df43f6ce-7d9e-34c1-b1fb-d36285f2f677",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
+      "a815f510-8b1c-3b48-9e40-5dbec20ff1dc",
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "59ef3258-923b-3f5b-aa66-697896f72ffa",
@@ -2328,6 +2335,8 @@
       "e6eeccef-0d17-3ccc-90f6-9362755181a2",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "665f706f-b374-3510-9153-93440fbc589b",
+      "1fc1a0f0-9dee-3992-8631-7bcaeb66ce73",
+      "f3a8d463-ba03-3cac-ba2a-886772e8da72",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "4a143035-891b-3f7c-a0b4-d5b4869bea38",
       "aa8090a7-4424-317d-b653-28d694735d36",
@@ -2588,67 +2597,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T14:40:05+00:00",
-    "MSFT": "2026-12-22T14:40:06+00:00",
-    "NVDA": "2026-12-22T14:40:06+00:00",
-    "AMZN": "2026-12-22T14:40:08+00:00",
-    "GOOGL": "2026-12-22T14:40:09+00:00",
-    "META": "2026-12-22T14:40:12+00:00",
-    "JPM": "2026-12-22T14:40:12+00:00",
-    "XOM": "2026-12-22T14:40:16+00:00",
-    "KO": "2026-12-22T14:40:14+00:00",
-    "SPY": "2026-12-22T14:40:17+00:00",
-    "SH": "2026-12-22T14:40:05+00:00",
-    "PSQ": "2026-12-22T14:40:15+00:00",
-    "ANT": "2026-12-22T14:40:20+00:00"
+    "AAPL": "2026-12-22T14:45:05+00:00",
+    "MSFT": "2026-12-22T14:45:07+00:00",
+    "NVDA": "2026-12-22T14:45:10+00:00",
+    "AMZN": "2026-12-22T14:45:16+00:00",
+    "GOOGL": "2026-12-22T14:45:19+00:00",
+    "META": "2026-12-22T14:45:19+00:00",
+    "JPM": "2026-12-22T14:45:20+00:00",
+    "XOM": "2026-12-22T14:45:19+00:00",
+    "KO": "2026-12-22T14:45:23+00:00",
+    "SPY": "2026-12-22T14:45:26+00:00",
+    "SH": "2026-12-22T14:45:04+00:00",
+    "PSQ": "2026-12-22T14:45:23+00:00",
+    "ANT": "2026-12-22T14:45:31+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T07:49:59+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "MU, NVDA, AMD In Spotlight As Beth Kindig Warns Next-Gen AI Memory Could Worsen DRAM Shortage",
-          "link": "https://stocktwits.com/news-articles/markets/equity/mu-nvda-amd-beth-kindig-next-gen-ai-memory-worsen-dram-shortage/cNdhIOaRa4B?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T08:04:59+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung zeigt eine gemischte Dynamik und die Schlagzeile bezieht sich auf ein Vergleichsjahr, das keine direkte Kursauswirkung auf die laufende Strategie hat.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia Stock Just Had Its Second-Best Day of 2026. Is the Worst Over?",
-          "link": "https://www.fool.com/investing/2026/12/22/nvidia-stock-just-had-its-second-best-day-of-2026-is-the-worst-over/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T08:05:07+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "Die Nachricht deutet auf mögliche positive Entwicklungen hin, da JP Morgan seven European internet stocks auswählt. Dies könnte Chancen für die Firma bieten und die strategische Richtung der Firma verändern. Allerdings sind weitere Indikatoren gemischt und geopolitische und regulative Herausforderun",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "JP Morgan picks seven European internet stocks for 2027",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/jp-morgan-picks-seven-european-075944351.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T08:05:20+00:00",
       "symbol": "ANT",
@@ -5625,6 +5589,54 @@
           "link": "https://www.tikr.com/blog/collapse-at-anthropics-45b-site-adds-to-caterpillars-2-gw-generator-problem?ref=yahoofinance&tlnk=yf-261222-qrv9v492&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T14:45:08+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet lediglich auf eine Empfehlung hin und stellt keine kursrelevanten Ereignisse dar. Die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Brokers Suggest Investing in Microsoft (MSFT): Read This Before Placing a Bet",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/brokers-suggest-investing-microsoft-msft-133002634.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:45:17+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf allgemeine Politik und Wirtschaftsdebatte und hat keine direkte Einwirkung auf Amazon oder den Markt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "'Amazon Is the Reason People Are Turning to Socialism:' Jason Calacanis Says Crony Capitalism Is Giving Mamdani His Argument",
+          "link": "https://finance.yahoo.com/economy/policy/articles/amazon-reason-people-turning-socialism-133005348.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:45:28+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": [
+        {
+          "title": "Bitcoin (BTC-USD) Today: What’s Driving the Cryptocurrency’s Price and What Investors Should Watch Next",
+          "link": "https://247wallst.com/investing/2026/12/22/bitcoin-btc-usd-today-whats-driving-the-cryptocurrencys-price-and-what-investors-should-watch-next-4/?.tsrc=rss"
+        },
+        {
+          "title": "Russell 2000 Today: What Small-Cap Investors Need to Know Before the Opening Bell",
+          "link": "https://247wallst.com/investing/2026/12/22/russell-2000-today-what-small-cap-investors-need-to-know-before-the-opening-bell-5/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5632,15 +5644,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 141.6,
+      "last": 142.47,
       "anchor": 111.04,
       "zone": [
-        132.28,
-        142.81
+        132.37,
+        142.99
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T14:40:20+00:00"
+      "time": "2026-12-22T14:45:31+00:00"
     }
   },
   "news_block": {
