@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9358000460280298,
+  "fx_rate_to_eur": 0.9358999619106952,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -959,6 +959,10 @@
     {
       "time": "2026-12-22T07:40:09+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T07:45:10+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1437,6 +1441,7 @@
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a2e99f29-9ff8-3ea6-bdb7-01067f3de9c2",
       "9f64b46b-677d-3191-accb-0d1728a0d13e",
+      "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
@@ -1444,9 +1449,9 @@
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
       "e22de729-96a8-3548-a243-b920805e7269",
-      "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "232f0ae4-6635-336b-b9f2-d8686368cfcd",
       "a0306553-0cff-3574-afe0-62f13250c01f",
       "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
@@ -1650,7 +1655,6 @@
     "META": [
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
-      "db227381-2734-3d59-bf74-21b9202c27b7",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "42c7b8e4-b597-3666-8a98-36de63abe278",
@@ -1662,12 +1666,13 @@
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
       "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
+      "55b54d0b-e361-3006-8f8c-4c2523778753",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
-      "55b54d0b-e361-3006-8f8c-4c2523778753",
+      "db227381-2734-3d59-bf74-21b9202c27b7",
       "090aa511-a612-39f7-b880-c5e983026b2f",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
@@ -1891,8 +1896,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2073,23 +2078,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:39:21+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf Vergleich von ETFs und eventuelle Vorteile von Aktien im nächsten Jahr. Dies ist nicht direkt relevant für die laufende Strategie von NVDA und gibt keine Kursanweisungen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia or VanEck Semiconductor ETF: Which One Should You Buy in 2027?",
-          "link": "https://www.fool.com/investing/2026/12/21/nvidia-or-vaneck-semiconductor-etf-which-one-should-you-buy-in-2027/?.tsrc=rss"
-        },
-        {
-          "title": "The Fed Is Raising Rates. 3 Stocks That Could Benefit in 2027.",
-          "link": "https://www.fool.com/investing/2026/12/21/the-fed-is-raising-rates-3-stocks-that-could-benefit-in-2027/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:44:21+00:00",
       "symbol": "MSFT",
@@ -5075,6 +5063,20 @@
         {
           "title": "Dan Ives Sees A March 2027 Tech Recovery, But 3 Things Need To Go Right First — Jim Cramer Says NVDA, ORCL Are Already Turning The Tide",
           "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-march-2027-tech-recovery-3-things-right-jim-cramer-nvda-orcl-turning-tide/cNdhIPYRa4I?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T07:45:01+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Zacks Industry Outlook Highlights Planet Labs, Telesat and Satellogic",
+          "link": "https://finance.yahoo.com/technology/articles/zacks-industry-outlook-highlights-planet-063200268.html?.tsrc=rss"
         }
       ]
     }
