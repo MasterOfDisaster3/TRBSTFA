@@ -4,27 +4,27 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,345.00 |
-| Marktwert Portfolio | 3,815.38 | 3,565.47 |
-| Liquidität (Cash) | 6,179.80 | 5,775.02 |
-| **Depotwert gesamt** | **9,995.18** | **9,340.49** |
+| Startkapital | 10,000.00 | 9,343.00 |
+| Marktwert Portfolio | 3,815.38 | 3,564.71 |
+| Liquidität (Cash) | 6,179.80 | 5,773.79 |
+| **Depotwert gesamt** | **9,995.18** | **9,338.50** |
 | **Performance seit Start** | **-4.82 (-0.05 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44
-- AMZN (aufwaerts): hold – Kurs 269.62
-- GOOGL (abwaerts): hold – Kurs 290.16
-- META (seitwaerts): hold – Kurs 722.49
-- JPM (seitwaerts): hold – Kurs 305.93
-- XOM (seitwaerts): hold – Kurs 155.90
-- KO (aufwaerts): hold – Kurs 92.78
-- SPY (volatil): hold – Kurs 731.48
-- SH (volatil): hold – Kurs 33.82
-- PSQ (volatil): hold – Kurs 26.73
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Klare negative Entwicklung der Aktie MSFT, gefolgt von einem Analysten, der eine hohe Quote prognostiziert. Dieses Firmenspezifische Ereignis könnte die Grundlage für die Strategie ändern.)
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (seitwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- XOM (seitwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (volatil): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- SH (volatil): hold – Kein Signal
+- PSQ (volatil): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)

@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9344999551053664,
+  "fx_rate_to_eur": 0.9343000135323347,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1175,6 +1175,10 @@
     {
       "time": "2026-12-22T12:10:15+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T12:15:24+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1199,6 +1203,7 @@
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "784d5665-882b-3a80-b4e7-fd45da010763",
+      "a4ee6113-329c-3a66-9807-4d571274f423",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "f2df3611-077e-3164-b6fd-d41d70031779",
@@ -1253,6 +1258,7 @@
     ],
     "MSFT": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "44c86085-6361-3d44-8345-903306925a3f",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
       "af1e223c-d13d-32e2-a01c-4fc4ba2c4580",
@@ -1265,11 +1271,12 @@
       "af2cfd65-c95c-3cdd-8ddc-04654660a6e1",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "50266684-1727-3e90-bb26-77e5eec0df52",
-      "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
+      "2b16012e-633a-4915-bf79-28c7b2699f14",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "140693fd-6c38-33d1-a58d-208b47d44496",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
+      "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "5a163987-3090-38c5-8a40-bc332343f670",
       "e22de729-96a8-3548-a243-b920805e7269",
@@ -1384,11 +1391,12 @@
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "4359ca57-5a78-3518-9f72-e0b9a4cf9a9a",
       "42c105da-71f5-3ce4-9784-357ee601bd6e",
-      "385f1fa2-3614-3349-9464-4dd6640f6ca5",
+      "3aafc1ff-54d4-35dd-85e8-674f1dec688a",
       "c7906ac8-a799-3611-9ee4-651a203b1bba",
       "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
+      "385f1fa2-3614-3349-9464-4dd6640f6ca5",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "87f5af15-9d00-397a-83ff-06001ca72015",
       "51e4be81-aa39-37a7-a476-f200ba26489e",
@@ -1668,8 +1676,7 @@
       "dd6b83fb-4bea-3b0c-9498-20e4100d876f",
       "c01fa474-5ff3-349f-9deb-75dd9e449333",
       "0e9ed9dd-39ca-30b6-8efe-5be02413d5a0",
-      "dcc2548a-54e2-3fc6-92b3-57cbe3756b05",
-      "42c01f7d-6114-3c79-a182-2a6682758ae2"
+      "dcc2548a-54e2-3fc6-92b3-57cbe3756b05"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1681,16 +1688,18 @@
       "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
-      "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
-      "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
+      "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
+      "2b16012e-633a-4915-bf79-28c7b2699f14",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
+      "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
@@ -1797,6 +1806,8 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "ffff0fb0-6bac-3751-b20b-ca475cb14ac0",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
@@ -1994,7 +2005,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
-      "58761ecb-3630-30ea-810d-7783b9d8f7c7",
+      "56733331-1906-3ed4-a9b6-a202a510c030",
       "28efcebb-7644-3949-a49a-768ffe4bc17f",
       "cbf81a15-06bc-3480-992f-171014e0027a",
       "76fe75bf-2e33-3b8c-8b6e-8cf825b6fb05",
@@ -2007,12 +2018,13 @@
       "86b1f07e-8e50-306d-9efa-29dddec4e123",
       "0f117e9d-79de-325b-9048-aaabd49d9bd7",
       "ea8eaa92-c72d-319f-8011-107baf0c2b8a",
-      "13bf3e95-b05c-340c-a245-3337a599f24c",
       "fb373928-9a4c-32e2-adbd-14fdc288018b",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
+      "58761ecb-3630-30ea-810d-7783b9d8f7c7",
+      "13bf3e95-b05c-340c-a245-3337a599f24c",
       "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
       "f3d572bc-7793-304f-97b2-a5aab8f7d4b6",
       "91ffbb33-e860-3f94-b9d7-c6692bbf6908",
@@ -2112,7 +2124,7 @@
       "e6eeccef-0d17-3ccc-90f6-9362755181a2",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "665f706f-b374-3510-9153-93440fbc589b",
-      "e884888d-84bb-35a6-a18b-3d381f7153bd",
+      "4a143035-891b-3f7c-a0b4-d5b4869bea38",
       "aa8090a7-4424-317d-b653-28d694735d36",
       "df695399-d77e-33d0-b562-b9d07155d7d1",
       "a5f168c6-54b5-3344-9f76-454cd5ec6ff1",
@@ -2126,6 +2138,7 @@
       "a12dee24-3aad-3d93-bde6-16c2c0054a38",
       "d9fcbbaf-fd77-3bac-860d-865a3dd17cb9",
       "1d90df91-9e93-3823-ad4d-89c80dfe57f5",
+      "e884888d-84bb-35a6-a18b-3d381f7153bd",
       "c778c546-d23e-3741-b021-f8e848cf985e",
       "cd33517c-0cf2-3a12-9e3f-8540b74444c0",
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
@@ -2173,11 +2186,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "2b16012e-633a-4915-bf79-28c7b2699f14",
       "c8ea7eb9-d40f-382e-af52-f677e6b8bab6",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
@@ -2189,7 +2203,6 @@
       "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
       "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
-      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "0a2a06d8-2cff-327f-b6f5-155a8953de0c",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
@@ -2197,6 +2210,7 @@
       "09033f6e-4c65-368e-82c0-9064f570fc96",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
+      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
       "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
@@ -2364,110 +2378,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T19:39:37+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "The Next Big AI Theme for 2027: Forget the Chipmakers, These Are My 3 Top AI Stocks for the New Year",
-          "link": "https://www.fool.com/investing/2026/12/21/next-big-ai-theme-2027-forget-chipmakers-3-top-ai-stocks-new-year/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:44:16+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten deuten zwar auf Wettbewerbsbedingungen hin, aber diese sind nicht kursrelevant und die laufende Strategie ist noch nicht aktiviert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "28 of 30 Chip Stocks Are Now Beating Nvidia",
-          "link": "https://247wallst.com/investing/2026/12/21/28-of-30-chip-stocks-are-now-beating-nvidia/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:49:25+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf AI-Datageschäftskonkurrenten und weisen kein direktes Kursrelevantes Risiko für MSFT auf. Das aktuelle makroökonomische Szenario zeigt einige Unsicherheiten, insbesondere in Bezug auf Erdgaspreise, aber der Preis für Erdgas ist gestiegen, was ein geringeres Risiko ",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Palantir vs. Snowflake: The Rare Phenomenon That Revenue Trends Reveal to Investors About These AI Data Companies",
-          "link": "https://www.fool.com/coverage/charts/2026/12/21/palantir-vs-snowflake-the-rare-phenomenon-that-revenue-trends-reveal-to-investors-about-these-ai-data-companies/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:49:28+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Allgemeinwissenswertes und hat keine direkte Einwirkung auf Nvidia oder die laufende Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Warren Buffett Wrote That Investors Unwilling to Own a Stock for 10 Years Shouldn't Own It for 10 Minutes. The Stock Market's History Says He Was Right.",
-          "link": "https://www.fool.com/investing/2026/12/21/warren-buffett-wrote-that-investors-unwilling-to-own-a-stock-for-10-years-shouldn-t-own-it-for-10-minutes-the-stock-market-s-history-says-he-was-right/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:59:22+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile betrifft einen Rechtsstreit und hat keinen großen Einfluss auf die strategische Richtung des Unternehmens im Hinblick auf die positive Marktdeutung von AI-Technologien und den positiven Makrozustand.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Last chance for millions of iPhone buyers to claim cash from Apple’s $250M Siri settlement",
-          "link": "https://nypost.com/2026/12/21/business/last-chance-for-millions-of-iphone-buyers-to-claim-cash-from-apples-250m-siri-settlement/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:59:24+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf eine ungewöhnliche Steuernachricht, die sich wahrscheinlich auf einen Einzelfall bezieht und nicht den fundamentalen Wert von NVDA beeinflusst. Geopolitische Risiken und Wettbewerbsbedingungen sind weiterhin dominante Faktoren.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia's $422,000 Tax Bill On A $2.4 Million Sale",
-          "link": "https://www.trefis.com/stock/nvda/articles/637004/selling-2-4-million-of-nvidia-can-you-avoid-a-422-000-tax-bill/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:59:10+00:00",
-      "symbol": "XOM",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf eine allgemeine Rückgänge in der Ölbranche hin, aber kein spezifisches negatives Ereignis für XOM.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "After XLE's Best Years, 8 Of 14 Lost Money",
-          "link": "https://www.trefis.com/stock/xle/articles/636998/xle-rose-40-in-a-year-after-14-such-years-8-lost-money-over-the-next-3/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:59:27+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Rentenzahlungen an Retired Shareholders und hat keine direkte Auswirkung auf die Kursentwicklung oder die Unternehmensstrategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Here’s What $300,000 in Coca-Cola, Johnson & Johnson and PepsiCo Pays Retirees Each Month",
-          "link": "https://247wallst.com/investing/2026/12/21/heres-what-300000-in-coca-cola-johnson-johnson-and-pepsico-pays-retirees-each-month/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T20:04:30+00:00",
       "symbol": "GOOGL",
@@ -5362,6 +5272,130 @@
           "link": "https://www.trefis.com/stock/coco/articles/637471/how-much-further-could-vita-coco-stock-fall/2026-12-22?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T12:15:03+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "Could Dell Stock Fall 40% Again?",
+          "link": "https://www.trefis.com/stock/dell/articles/637516/could-dell-stock-fall-40-again/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:15:04+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "Klare negative Entwicklung der Aktie MSFT, gefolgt von einem Analysten, der eine hohe Quote prognostiziert. Dieses Firmenspezifische Ereignis könnte die Grundlage für die Strategie ändern.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Microsoft Investors Lost 10% in a Month. One Analyst Predicts a 57% Surge From Here",
+          "link": "https://247wallst.com/investing/2026/12/22/microsoft-investors-lost-10-in-a-month-one-analyst-predicts-a-57-surge-from-here/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:15:08+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Is AMD a Buy for 2027? Here's What I'll Be Watching (Hint: It's Not AI Chip Sales).",
+          "link": "https://www.fool.com/investing/2026/12/22/is-amd-buy-2027-what-watching-hint-not-ai-chip-sales/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:15:09+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Microsoft Investors Lost 10% in a Month. One Analyst Predicts a 57% Surge From Here",
+          "link": "https://247wallst.com/investing/2026/12/22/microsoft-investors-lost-10-in-a-month-one-analyst-predicts-a-57-surge-from-here/?.tsrc=rss"
+        },
+        {
+          "title": "Anthropic blocks AI research on Claude, but not for itself",
+          "link": "https://finance.yahoo.com/video/anthropic-blocks-ai-research-claude-120000396.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:15:10+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Anthropic blocks AI research on Claude, but not for itself",
+          "link": "https://finance.yahoo.com/video/anthropic-blocks-ai-research-claude-120000396.html?.tsrc=rss"
+        },
+        {
+          "title": "Microsoft Investors Lost 10% in a Month. One Analyst Predicts a 57% Surge From Here",
+          "link": "https://247wallst.com/investing/2026/12/22/microsoft-investors-lost-10-in-a-month-one-analyst-predicts-a-57-surge-from-here/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:15:12+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "Everest Medicines to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "link": "https://finance.yahoo.com/healthcare/articles/everest-medicines-present-45th-annual-120600352.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:15:16+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Kevin Warsh May Kill the Fed’s Dot Plot. It Was Badly Wrong in 6 of 14 Years",
+          "link": "https://247wallst.com/investing/2026/12/22/kevin-warsh-may-kill-the-feds-dot-plot-it-was-badly-wrong-in-6-of-14-years/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:15:22+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht betrifft Anthropic und blockt AI-Forschung, was jedoch nicht für die Aktie ANT relevant ist. Das Makro-Umfeld bleibt instabil, was die Routine weiterhin bestätigt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic blocks AI research on Claude, but not for itself",
+          "link": "https://finance.yahoo.com/video/anthropic-blocks-ai-research-claude-120000396.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5406,14 +5440,14 @@
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
       "timeframe": "1d",
-      "count": 3,
+      "count": 4,
       "reason": ""
     },
     "MSFT": {
       "since": "2026-12-22T10:30:04+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze)."
+      "count": 2,
+      "reason": "Klare negative Entwicklung der Aktie MSFT, gefolgt von einem Analysten, der eine hohe Quote prognostiziert. Dieses Firmenspezifische Ereignis könnte die Grundlage für die Strategie ändern."
     },
     "META": {
       "since": "2026-12-22T10:30:08+00:00",
