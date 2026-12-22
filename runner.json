@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9344000256640632,
-  "last_equity": 10019.673204914092,
+  "fx_rate_to_eur": 0.9342000228076177,
+  "last_equity": 10020.039156452178,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1463,6 +1463,10 @@
     {
       "time": "2026-12-22T17:50:23+00:00",
       "equity": 10019.67
+    },
+    {
+      "time": "2026-12-22T17:55:25+00:00",
+      "equity": 10020.04
     }
   ],
   "start_capital": 10000.0,
@@ -1570,7 +1574,7 @@
       "15fec239-bea0-3796-8a40-a82f5d9d331f",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
-      "e8a700d3-985c-3852-8979-ca4fc7f27d19",
+      "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "7df12489-47da-3993-8ea1-f944263e4ca0",
@@ -1582,6 +1586,7 @@
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
+      "e8a700d3-985c-3852-8979-ca4fc7f27d19",
       "e0f871d2-cd10-3ed3-b0e4-ba02c5c1e827",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "ad515ed7-ec8c-3a4a-88b7-c691c8ba5a33",
@@ -1726,6 +1731,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "f9379731-9c9c-49d3-ab75-c6c4d385abc7",
       "ef47e285-66f2-34b4-b497-1c6c12e42a15",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "05f01504-1866-3e7e-89e8-5531af24e9e5",
@@ -1738,14 +1744,14 @@
       "d2b43fe6-62bd-350e-919b-9f7c623d59f4",
       "28ef2058-5ecc-3750-a358-175384a4e2ce",
       "87cc3c1e-6515-33f4-97d3-f68d92330a6d",
-      "13afdb38-ab3f-3406-93e6-b2a6a0e79378",
+      "eced063b-617f-3485-9ec8-fee28b85707a",
       "62abe28d-0153-33df-9429-b37f06a848f2",
       "c2fc9739-7b8e-33a9-a18c-8a3e4ca3ef48",
       "f8b41ea9-2c6e-3723-9c78-c0f3fdfd855a",
+      "13afdb38-ab3f-3406-93e6-b2a6a0e79378",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "c8fa18c0-3c1c-3868-8c43-be3bfbac3033",
       "b604b771-db29-3124-9fee-b2f8ff8631fc",
-      "eced063b-617f-3485-9ec8-fee28b85707a",
       "d406fed0-6138-3e38-b240-d20f6008adcc",
       "cfe91d74-c825-3c1c-8f87-99832c7852ec",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
@@ -2024,8 +2030,7 @@
       "9ba46430-5e9d-3b61-b2b2-6721b5dcd43b",
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
-      "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
-      "9da5a91e-3d0b-3a67-9319-b1f618e2e1eb"
+      "7911a8d5-fdd4-3f9d-8a34-434a2e396427"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2197,6 +2202,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
       "5a53d8d6-528c-3a96-a99f-0ffda4235560",
@@ -2359,6 +2365,7 @@
       "97230a4a-8fa7-3f0c-9939-5f9f880d9699",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
+      "a2658577-edc5-3c0c-915e-573287fd2282",
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "ef024b42-211d-3fa3-824b-c1869218a113",
       "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
@@ -2366,15 +2373,16 @@
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
-      "0db2872d-f9ea-3832-b4d3-437fec970d93",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
+      "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
       "66cae818-c190-4589-98f9-c23690b78ca0",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
+      "0db2872d-f9ea-3832-b4d3-437fec970d93",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "41386a29-4d0c-3fdd-8b16-7b2e003a86a6",
@@ -2900,79 +2908,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T17:50:08+00:00",
-    "MSFT": "2026-12-22T17:50:09+00:00",
-    "NVDA": "2026-12-22T17:50:10+00:00",
-    "AMZN": "2026-12-22T17:50:11+00:00",
-    "GOOGL": "2026-12-22T17:50:12+00:00",
-    "META": "2026-12-22T17:50:10+00:00",
-    "JPM": "2026-12-22T17:50:02+00:00",
-    "XOM": "2026-12-22T17:50:11+00:00",
-    "KO": "2026-12-22T17:49:53+00:00",
-    "SPY": "2026-12-22T17:50:18+00:00",
-    "SH": "2026-12-22T17:49:32+00:00",
-    "PSQ": "2026-12-22T17:49:53+00:00",
-    "ANT": "2026-12-22T17:50:21+00:00"
+    "AAPL": "2026-12-22T17:55:07+00:00",
+    "MSFT": "2026-12-22T17:55:09+00:00",
+    "NVDA": "2026-12-22T17:55:10+00:00",
+    "AMZN": "2026-12-22T17:55:11+00:00",
+    "GOOGL": "2026-12-22T17:55:13+00:00",
+    "META": "2026-12-22T17:55:13+00:00",
+    "JPM": "2026-12-22T17:55:12+00:00",
+    "XOM": "2026-12-22T17:55:19+00:00",
+    "KO": "2026-12-22T17:55:20+00:00",
+    "SPY": "2026-12-22T17:55:21+00:00",
+    "SH": "2026-12-22T17:55:17+00:00",
+    "PSQ": "2026-12-22T17:55:22+00:00",
+    "ANT": "2026-12-22T17:55:24+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T13:10:14+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": [
-        {
-          "title": "Best easy-access savings accounts – earn up to 4.75%",
-          "link": "https://moneyweek.com/personal-finance/savings/605506/best-easy-access-accounts?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:15:14+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bespricht dividendenorientierte ETFs und weist keine direkte Einflusswirkung auf die SPY-Aktie. Die aktuelle strategische Positionierung bleibt erhalten, da keinerlei Kursrelevantes enthalten ist.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "5 Dividend ETFs That Beat the S&P 500 in 2026",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/5-dividend-etfs-beat-p-120000455.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:20:04+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130800298.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:20:05+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130800298.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T13:20:06+00:00",
       "symbol": "NVDA",
@@ -6033,6 +5984,64 @@
           "link": "https://www.fool.com/investing/2026/12/22/4-megacaps-cathie-wood-just-sold-and-why-she-might-be-wrong/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T17:55:11+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "IREN Sinks 10% as Chip Bill Targets GPU Rentals: China Warns U.S. Is “Hurting Itself”",
+          "link": "https://www.tikr.com/blog/iren-sinks-10-as-chip-bill-targets-gpu-rentals-china-warns-u-s-is-hurting-itself?ref=yahoofinance&tlnk=yf-261222-276vg8w6&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:55:12+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Der CEO von Nvidia gibt eine positive Prognose für die Zukunft der Firma, was jedoch im Rahmen der aktuellen Strategie, die auf Tageskerzen basiert, noch nicht sichtbar ist. Die Strategie rechnet mit der nächsten Kerze zum Tagesabschluss, daher ist die neue Nachricht noch nicht kursrelevant.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia CEO Jensen Huang: 'We're going to build one of the largest recurring revenue businesses in the world'",
+          "link": "https://finance.yahoo.com/technology/article/nvidia-ceo-jensen-huang-were-going-to-build-one-of-the-largest-recurring-revenue-businesses-in-the-world-175234871.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:55:16+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "AI investors are getting way too comfortable with a spending boom that could go wrong",
+          "link": "https://finance.yahoo.com/technology/article/ai-investors-are-getting-way-too-comfortable-with-a-spending-boom-that-could-go-wrong-175227642.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:55:17+00:00",
+      "symbol": "META",
+      "decision": "neu_pruefen",
+      "reason": "Mögliche Nachwirkungen von Zinskürzungen, Wachsende Konkurrenz durch OpenAI und andere Technologie-Unternehmen, Durchsetzung von Daten-Center-Kräften könnte vorteilhaft sein, aber auch Risiken darstellen, Unbestimmtheiten in der AI-Branche können Risiken für die Aktie bieten",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Judge: Advocates Can Proceed With 'Scam Ads' Suit Against Meta",
+          "link": "https://www.mediapost.com/publications/article/420268/judge-advocates-can-proceed-with-scam-ads-suit.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6040,15 +6049,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 137.01,
+      "last": 136.27,
       "anchor": 111.04,
       "zone": [
-        131.82,
-        141.9
+        131.75,
+        141.75
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T17:50:21+00:00"
+      "time": "2026-12-22T17:55:24+00:00"
     }
   },
   "news_block": {
@@ -6091,7 +6100,7 @@
     "META": {
       "since": "2026-12-22T10:30:08+00:00",
       "timeframe": "1d",
-      "count": 6,
+      "count": 7,
       "reason": "Mögliche Nachwirkungen von Zinskürzungen, Wachsende Konkurrenz durch OpenAI und andere Technologie-Unternehmen, Durchsetzung von Daten-Center-Kräften könnte vorteilhaft sein, aber auch Risiken darstellen, Unbestimmtheiten in der AI-Branche können Risiken für die Aktie bieten"
     },
     "AAPL": {
