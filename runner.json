@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9344999551053664,
+  "fx_rate_to_eur": 0.9346999822722951,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1135,6 +1135,10 @@
     {
       "time": "2026-12-22T11:20:22+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T11:25:22+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1157,10 +1161,11 @@
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
+      "784d5665-882b-3a80-b4e7-fd45da010763",
       "f2df3611-077e-3164-b6fd-d41d70031779",
-      "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
+      "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "f7c5a914-fce4-3b80-b69d-41462ac1cc56",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
@@ -1751,6 +1756,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "ffff0fb0-6bac-3751-b20b-ca475cb14ac0",
       "de1d1fc9-6f7b-3985-8ac1-23abdeb5f213",
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
@@ -2116,11 +2122,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "c8ea7eb9-d40f-382e-af52-f677e6b8bab6",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "be4d35ac-547e-3f91-a571-c59c1e1134cf",
@@ -2304,49 +2311,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T19:04:26+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf Unternehmen (Anthropic und Mark Swan) die nicht direkt mit NVDA in Verbindung gebracht werden. Der Negativton des Lagebildes und die gegebenen Risiken bleiben unverändert, was die laufende Strategie der Aktivität in NVDA nicht beeinflusst.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic Is Up Nearly 70% Since Its IPO. Is It a Buy at $140 for 2027?",
-          "link": "https://www.fool.com/investing/2026/12/21/anthropic-is-up-nearly-70-since-its-ipo-is-it-a-buy-at-usd140-for-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Ten to Watch in 2027: Mark Swan",
-          "link": "https://www.wealthmanagement.com/artificial-intelligence/ten-to-watch-in-2027-mark-swan?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:04:28+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile berichtet über einen Verringernährungsvertrag zwischen Vistra und Amazon, der das Utility-Sektor-ETF beeinträchtigen könnte, aber Amazon selbst hat keine direkte negative Auswirkung. Die Makro-Marktindikatoren weisen kein deutliches Trendsignal auf, sodass keine Änderung der Strategi",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Vistra Jumped Nearly 7% on a 20-Year Amazon Nuclear Deal. The Stock Makes Up About 3% of the Utilities ETF XLU",
-          "link": "https://247wallst.com/investing/etf/2026/12/21/vistra-jumped-nearly-7-on-a-20-year-amazon-nuclear-deal-the-stock-makes-up-about-3-of-the-utilities-etf-xlu/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:04:39+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachricht bezieht sich auf eine positive Entwicklung nach dem IPO von Anthropic, die sich nicht direkt auf die Aktie ANT auswirkt. Das Lagebild zeigt weiterhin negativen Trend, der die laufende Strategie beeinträchtigt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic Is Up Nearly 70% Since Its IPO. Is It a Buy at $140 for 2027?",
-          "link": "https://www.fool.com/investing/2026/12/21/anthropic-is-up-nearly-70-since-its-ipo-is-it-a-buy-at-usd140-for-2027/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T19:09:24+00:00",
       "symbol": "AMZN",
@@ -5295,6 +5259,50 @@
         {
           "title": "LG Electronics broadens Google automotive software partnership",
           "link": "https://www.just-auto.com/news/lg-electronics-google-automotive-software-partnership/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:25:02+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "Trump Signals the US-China Trade Deal Expiring Jan. 10 Could Be Extended. That Lifts a Risk Off Alibaba and PDD",
+          "link": "https://www.tikr.com/blog/trump-signals-the-us-china-trade-deal-expiring-jan-10-could-be-extended-that-lifts-a-risk-off-alibaba-and-pdd?ref=yahoofinance&tlnk=yf-261222-38gf334q&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:25:08+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Unpaid VAT investigations for Spotify, Google, TikTok in Italy are routine and do not significantly impact the strategy's trading decisions on the given time frame.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Market Chatter: Spotify, Google, TikTok Under Investigation in Italy Over Unpaid VAT",
+          "link": "https://finance.yahoo.com/media-advertising/articles/market-chatter-spotify-google-tiktok-111614648.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:25:20+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf eine kontinuierliche Forschungsaktivität bei Anthropic hin, was keine klare negativen Auswirkungen auf die Aktie ANT suggeriert. Der aktuelle Markt und die Kursfluktuationen sind noch instabil, was eine Eile bei der Entscheidung nicht rechtfertigt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Market Chatter: Anthropic's AI Development Slowdown Faces Questions as Research Continues",
+          "link": "https://finance.yahoo.com/technology/ai/articles/market-chatter-anthropic-apos-ai-111827478.html?.tsrc=rss"
         }
       ]
     }
