@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9344000256640632,
-  "last_equity": 10020.503130451201,
+  "fx_rate_to_eur": 0.9344999551053664,
+  "last_equity": 10019.283159748076,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1443,6 +1443,10 @@
     {
       "time": "2026-12-22T17:25:28+00:00",
       "equity": 10020.5
+    },
+    {
+      "time": "2026-12-22T17:30:25+00:00",
+      "equity": 10019.28
     }
   ],
   "start_capital": 10000.0,
@@ -1543,13 +1547,13 @@
     "MSFT": [
       "f51b26b1-f2b0-3f20-9e3d-8869552099e9",
       "20a262f9-6141-3639-9afe-228fab2ed9a7",
+      "0dcdfc65-9770-392a-ab00-df38ab493ac1",
       "4448a5c1-fe18-3b33-a88f-05329574cbb7",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "15fec239-bea0-3796-8a40-a82f5d9d331f",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
       "e8a700d3-985c-3852-8979-ca4fc7f27d19",
-      "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "7df12489-47da-3993-8ea1-f944263e4ca0",
       "6fd178e6-2024-3902-9cdc-2d809c7989fa",
@@ -1561,6 +1565,7 @@
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "e0f871d2-cd10-3ed3-b0e4-ba02c5c1e827",
+      "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "ad515ed7-ec8c-3a4a-88b7-c691c8ba5a33",
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
@@ -1712,7 +1717,6 @@
       "7df12489-47da-3993-8ea1-f944263e4ca0",
       "a577f032-ba02-31d2-a9ec-3243b4e36896",
       "a6b2634a-f259-3798-b83a-ff717fdd8902",
-      "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
       "d406fed0-6138-3e38-b240-d20f6008adcc",
       "cfe91d74-c825-3c1c-8f87-99832c7852ec",
       "e089fb8b-2d86-3292-8f3f-031157d3e1bc",
@@ -1721,6 +1725,7 @@
       "b604b771-db29-3124-9fee-b2f8ff8631fc",
       "a59978c7-0661-394c-b915-35bce74421cb",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
+      "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
       "d62b43b9-2dc9-3d32-b580-7772ef307562",
       "9ad79d0e-7003-322f-af5f-a3d8a6519eff",
       "483683fa-1af3-3b82-ae58-17ea91ce408d",
@@ -2870,37 +2875,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T17:25:08+00:00",
-    "MSFT": "2026-12-22T17:25:09+00:00",
-    "NVDA": "2026-12-22T17:25:11+00:00",
-    "AMZN": "2026-12-22T17:25:14+00:00",
-    "GOOGL": "2026-12-22T17:25:15+00:00",
-    "META": "2026-12-22T17:25:12+00:00",
-    "JPM": "2026-12-22T17:25:09+00:00",
-    "XOM": "2026-12-22T17:25:05+00:00",
-    "KO": "2026-12-22T17:25:09+00:00",
-    "SPY": "2026-12-22T17:25:22+00:00",
-    "SH": "2026-12-22T17:25:21+00:00",
-    "PSQ": "2026-12-22T17:25:02+00:00",
-    "ANT": "2026-12-22T17:25:26+00:00"
+    "AAPL": "2026-12-22T17:30:07+00:00",
+    "MSFT": "2026-12-22T17:30:07+00:00",
+    "NVDA": "2026-12-22T17:30:12+00:00",
+    "AMZN": "2026-12-22T17:30:06+00:00",
+    "GOOGL": "2026-12-22T17:30:13+00:00",
+    "META": "2026-12-22T17:30:15+00:00",
+    "JPM": "2026-12-22T17:30:15+00:00",
+    "XOM": "2026-12-22T17:30:04+00:00",
+    "KO": "2026-12-22T17:30:19+00:00",
+    "SPY": "2026-12-22T17:30:20+00:00",
+    "SH": "2026-12-22T17:30:01+00:00",
+    "PSQ": "2026-12-22T17:30:13+00:00",
+    "ANT": "2026-12-22T17:30:22+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T13:00:10+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf eine Zusammenarbeit von Vistra und Amazon in Bezug auf Kernkraft, was keine direkte Auswirkung auf Amazon selbst hat. Die strategische Position rechnet auf Tageskerzen und erwartet weitere Kerzen, bevor handelbare Daten verfügbar sind.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Vistra Stock Rose 6.5% On Amazon's Nuclear Power Deal",
-          "link": "https://www.trefis.com/stock/vst/articles/637211/vistra-stock-jumps-6-on-amazon-s-nuclear-deal-talen-rose-52-in-3-months-after-its-own/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T13:00:12+00:00",
       "symbol": "GOOGL",
@@ -5991,6 +5981,21 @@
           "link": "https://www.fool.com/investing/2026/12/22/jpmorgan-just-revealed-its-top-stock-picks-for-2027-here-are-my-3-favorites/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T17:30:12+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Managed AI-SOC Operations Services Market Forecast to Grow from $8.52 Billion (2026) to $26.38 Billion by 2032, Profiling IBM, Microsoft, CrowdStrike & 16 Other Key Players",
+          "link": "https://finance.yahoo.com/technology/ai/articles/managed-ai-soc-operations-services-171600633.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5998,15 +6003,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.6,
+      "last": 136.16,
       "anchor": 111.04,
       "zone": [
-        131.78,
-        141.81
+        131.74,
+        141.73
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T17:25:26+00:00"
+      "time": "2026-12-22T17:30:22+00:00"
     }
   },
   "news_block": {
@@ -6043,7 +6048,7 @@
     "MSFT": {
       "since": "2026-12-22T10:30:04+00:00",
       "timeframe": "1d",
-      "count": 4,
+      "count": 5,
       "reason": ""
     },
     "META": {
