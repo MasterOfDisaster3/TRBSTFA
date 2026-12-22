@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10024.393160358428,
+  "fx_rate_to_eur": 0.9340000015587807,
+  "last_equity": 10025.233187213897,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1551,6 +1551,10 @@
     {
       "time": "2026-12-22T19:40:29+00:00",
       "equity": 10024.39
+    },
+    {
+      "time": "2026-12-22T19:45:32+00:00",
+      "equity": 10025.23
     }
   ],
   "start_capital": 10000.0,
@@ -1825,7 +1829,7 @@
     ],
     "NVDA": [
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
-      "46713f8b-e3d2-4cc5-af1a-0563338b476a",
+      "7b1033b5-ee28-3d9b-b7db-4bd9c7afa705",
       "9703ac4e-a9c7-3d69-979f-641c7e863ec6",
       "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
       "8b28ebff-39ed-33a5-bfd9-526594e9d6f1",
@@ -1840,10 +1844,12 @@
       "40820016-0e03-36f7-9c86-2795bd4547c9",
       "7eba73ff-6bf6-34b9-9d9d-c221c72b4e3f",
       "cfc04612-2171-35cc-822a-84afa84494f3",
-      "099e9140-5166-370d-9ddd-9b3821c6fcb8",
+      "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
       "cfb41242-2473-3a62-82c7-1f186cbd6dc0",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "2757189d-958a-3e9a-9c4c-a7963c68a7c2",
+      "46713f8b-e3d2-4cc5-af1a-0563338b476a",
+      "099e9140-5166-370d-9ddd-9b3821c6fcb8",
       "cac3ae54-e7f7-355e-9422-cd650cbb0c69",
       "8737d006-5e26-3ecd-a179-ce808ca12248",
       "b1735146-49c9-3fa4-8585-e8e07a3679b2",
@@ -2121,12 +2127,11 @@
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
       "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace",
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
-      "f78da209-7103-3e9b-9b11-9c1bf99809a7",
-      "28f5d789-c831-3c9e-8380-9ede78678b8d",
-      "b30ba984-f085-3448-9184-7309a4cd8e67"
+      "f78da209-7103-3e9b-9b11-9c1bf99809a7"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
+      "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
       "8457b31a-a75c-3d63-bd01-08a8b988263e",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "6845f157-4b33-3709-8c92-10983bc4a568",
@@ -3031,52 +3036,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T19:40:02+00:00",
-    "MSFT": "2026-12-22T19:40:12+00:00",
-    "NVDA": "2026-12-22T19:40:14+00:00",
-    "AMZN": "2026-12-22T19:40:14+00:00",
-    "GOOGL": "2026-12-22T19:40:15+00:00",
-    "META": "2026-12-22T19:40:13+00:00",
-    "JPM": "2026-12-22T19:40:17+00:00",
-    "XOM": "2026-12-22T19:40:18+00:00",
-    "KO": "2026-12-22T19:40:18+00:00",
-    "SPY": "2026-12-22T19:40:26+00:00",
-    "SH": "2026-12-22T19:40:05+00:00",
-    "PSQ": "2026-12-22T19:39:57+00:00",
-    "ANT": "2026-12-22T19:40:27+00:00"
+    "AAPL": "2026-12-22T19:45:12+00:00",
+    "MSFT": "2026-12-22T19:45:07+00:00",
+    "NVDA": "2026-12-22T19:45:16+00:00",
+    "AMZN": "2026-12-22T19:45:16+00:00",
+    "GOOGL": "2026-12-22T19:45:20+00:00",
+    "META": "2026-12-22T19:45:19+00:00",
+    "JPM": "2026-12-22T19:45:22+00:00",
+    "XOM": "2026-12-22T19:45:13+00:00",
+    "KO": "2026-12-22T19:45:24+00:00",
+    "SPY": "2026-12-22T19:45:27+00:00",
+    "SH": "2026-12-22T19:42:00+00:00",
+    "PSQ": "2026-12-22T19:42:15+00:00",
+    "ANT": "2026-12-22T19:45:30+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:15:13+00:00",
-      "symbol": "META",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
-          "link": "https://finance.yahoo.com/technology/ai/articles/indian-nonprofit-asks-competition-regulator-133318627.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:15:21+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neue Nachricht bezieht sich auf eine Zusammenarbeit mit Anthropic und bet trifft den Konzentrationssektor nicht direkt. Der Makro-Umfeld ist noch instabil, was jedoch keine klaren Kursbewegungen einleitet.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "ReSource Pro Joins Anthropic's Cyber Verification Program to Strengthen Insurance Data Security",
-          "link": "https://finance.yahoo.com/technology/ai/articles/pro-joins-anthropics-cyber-verification-141000631.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:20:07+00:00",
       "symbol": "NVDA",
@@ -6169,6 +6144,39 @@
           "link": "https://finance.yahoo.com/markets/article/2026-laid-bare-the-race-between-the-us-and-china-for-ai-dominance-193731617.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T19:45:18+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Why ASML Holding Stock Slumped Today",
+          "link": "https://www.fool.com/investing/2026/12/22/why-asml-holding-stock-slumped-today/?.tsrc=rss"
+        },
+        {
+          "title": "Amazon Is 1 of the Best Large-Cap Growth Stocks to Buy in December and Hold for 20 Years",
+          "link": "https://www.fool.com/investing/2026/12/22/amazon-is-1-of-the-best-large-cap-growth-stocks-to-buy-in-december-and-hold-for-20-years/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:45:19+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "neutrale Lage mit kurzfristigen Vertragsnachrichten und stabilisierender Volatilität, keine kursrelevanten Ereignisse.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Amazon Is 1 of the Best Large-Cap Growth Stocks to Buy in December and Hold for 20 Years",
+          "link": "https://www.fool.com/investing/2026/12/22/amazon-is-1-of-the-best-large-cap-growth-stocks-to-buy-in-december-and-hold-for-20-years/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6176,15 +6184,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.79,
+      "last": 137.19,
       "anchor": 111.04,
       "zone": [
-        131.8,
-        141.85
+        131.84,
+        141.93
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T19:40:27+00:00"
+      "time": "2026-12-22T19:45:30+00:00"
     }
   },
   "news_block": {
