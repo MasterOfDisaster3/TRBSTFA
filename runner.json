@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9350999808935956,
+  "fx_rate_to_eur": 0.9351999558521291,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1211,6 +1211,10 @@
     {
       "time": "2026-12-22T12:55:22+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T13:00:24+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1302,7 +1306,7 @@
       "86405da7-be57-327c-a21f-42fac8bfe617",
       "33c13571-2167-35df-ae0b-fa7b4b6ee4fa",
       "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
-      "ddc2580e-46a8-386a-b501-45bf0015b94d",
+      "1c82b4fb-8700-3d75-b78f-7d48eb2dacb8",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
@@ -1310,6 +1314,7 @@
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "140693fd-6c38-33d1-a58d-208b47d44496",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "ddc2580e-46a8-386a-b501-45bf0015b94d",
       "af2cfd65-c95c-3cdd-8ddc-04654660a6e1",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
@@ -1724,7 +1729,7 @@
       "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
       "2e0e8ed9-5534-37df-a241-78698e703a4b",
       "36f628c5-ae61-3e99-868c-bdde602db3cf",
-      "893745df-45d8-3c6f-bd1b-89b6524ac31d",
+      "b093358f-7509-35a5-b235-6128c1067b4c",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
@@ -1735,6 +1740,7 @@
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
@@ -1849,6 +1855,7 @@
     ],
     "GOOGL": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "2802dc2a-5058-336e-a698-16742f921283",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
@@ -1973,6 +1980,7 @@
     ],
     "META": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "2802dc2a-5058-336e-a698-16742f921283",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
       "3e34be1d-ab09-3225-9af1-4d1bafc94c7c",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
@@ -1989,7 +1997,6 @@
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
-      "2802dc2a-5058-336e-a698-16742f921283",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "e22de729-96a8-3548-a243-b920805e7269",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
@@ -2244,6 +2251,7 @@
     ],
     "ANT": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "9285246d-fdde-377f-9aeb-f4a19819a1f6",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
       "a7764030-65de-3df4-a035-45ecc9bb3409",
@@ -2257,11 +2265,11 @@
       "de23152a-aa1b-3778-8887-bcc493f5e5a0",
       "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
       "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
-      "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "0a2a06d8-2cff-327f-b6f5-155a8953de0c",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
+      "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
@@ -2433,62 +2441,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T20:54:32+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet auf eine potenzielle Wirkung von Zinshöhen des US-Federal Reserve Systems auf Amazons AI-Initiativen hin, was jedoch nicht als klares Kursrelevantes Ereignis gilt, da keine direkte Wirkung auf die Aktie festgestellt werden kann. Das Lagebild bleibt neutral, mit gemischten Makr",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Can Fed Hikes Stop Amazon's AI Build-Out?",
-          "link": "https://www.trefis.com/stock/amzn/articles/636900/can-fed-hikes-stop-the-ai-build-out-none-of-the-last-5-ended-that-way/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:54:36+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die neue Nachricht bezieht sich auf die US-Federal Reserve und Amazon's AI-Anstrengungen, was aktuell keine direkte Kursrelevanz für GOOGL hat. Das Lagebild bleibt weiterhin positiv, und es gibt keine deutlichen Anzeichen für eine Änderung der strategischen Richtung.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Can Fed Hikes Stop Amazon's AI Build-Out?",
-          "link": "https://www.trefis.com/stock/amzn/articles/636900/can-fed-hikes-stop-the-ai-build-out-none-of-the-last-5-ended-that-way/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:54:40+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Amazon und die Auswirkungen von Zinssatzanheften des US-Federalreserve. Dieses Ereignis hat keinen direkten Einfluss auf Meta und die laufende strategische Position des Bots.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Can Fed Hikes Stop Amazon's AI Build-Out?",
-          "link": "https://www.trefis.com/stock/amzn/articles/636900/can-fed-hikes-stop-the-ai-build-out-none-of-the-last-5-ended-that-way/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:54:44+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich auf allgemeine Marktentwicklungen und haben keine direkte Einflussnahme auf die Aktie SPY. Der Fall von SPY und die anderen ETFs weist keine klaren Kursbewegungen hin, die eine Strategieänderung rechtfertigen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Can Fed Hikes Stop Amazon's AI Build-Out?",
-          "link": "https://www.trefis.com/stock/amzn/articles/636900/can-fed-hikes-stop-the-ai-build-out-none-of-the-last-5-ended-that-way/2026-12-21?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic, Inflation And Santa: 3 Things To Watch",
-          "link": "https://www.trefis.com/stock/ant/articles/636985/3-things-to-watch-this-week-anthropic-s-155-inflation-s-0-3-and-santa-s-3-year-miss/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T20:54:50+00:00",
       "symbol": "ANT",
@@ -5473,6 +5425,64 @@
           "link": "https://247wallst.com/investing/2026/12/22/meta-is-up-18-in-a-month-and-has-55-buy-ratings-with-just-one-sell-heres-what-wall-street-expects/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T13:00:06+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "7 Big Funds Bought Akamai. It’s 28% Below Its High. Bargain or Trap?",
+          "link": "https://www.tikr.com/blog/7-big-funds-bought-akamai-its-34-below-its-high-bargain-or-trap?ref=yahoofinance&tlnk=yf-261222-v4xvj87f&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:00:10+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf eine Zusammenarbeit von Vistra und Amazon in Bezug auf Kernkraft, was keine direkte Auswirkung auf Amazon selbst hat. Die strategische Position rechnet auf Tageskerzen und erwartet weitere Kerzen, bevor handelbare Daten verfügbar sind.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Vistra Stock Rose 6.5% On Amazon's Nuclear Power Deal",
+          "link": "https://www.trefis.com/stock/vst/articles/637211/vistra-stock-jumps-6-on-amazon-s-nuclear-deal-talen-rose-52-in-3-months-after-its-own/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:00:12+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Meta Is Up 18% in a Month and Has 55 Buy Ratings With Just One Sell. Here’s What Wall Street Expects",
+          "link": "https://247wallst.com/investing/2026/12/22/meta-is-up-18-in-a-month-and-has-55-buy-ratings-with-just-one-sell-heres-what-wall-street-expects/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:00:23+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Self-improving AI to arrive by next summer, Anthropic expects",
+          "link": "https://uk.finance.yahoo.com/news/self-improving-ai-arrive-next-124844814.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5505,8 +5515,8 @@
     "ANT": {
       "since": "2026-12-22T07:25:09+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": "Konzentrationssektor-Risiko: Partialer Zusammenbruch eines großen Datenzentrums könnte die Stabilität des AI-Markts beeinträchtigen."
+      "count": 3,
+      "reason": ""
     },
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
