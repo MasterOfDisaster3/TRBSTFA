@@ -57,8 +57,8 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9336999743440337,
-  "last_equity": 10019.420277902602,
+  "fx_rate_to_eur": 0.9337999619961611,
+  "last_equity": 10024.050311395644,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1295,6 +1295,10 @@
     {
       "time": "2026-12-22T14:45:32+00:00",
       "equity": 10019.42
+    },
+    {
+      "time": "2026-12-22T14:50:21+00:00",
+      "equity": 10024.05
     }
   ],
   "start_capital": 10000.0,
@@ -1523,7 +1527,7 @@
     ],
     "NVDA": [
       "27b8acc7-b235-4f94-8b24-b44ef2b249ab",
-      "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
+      "ed91ace5-b914-3023-85ba-f7cd34b3341e",
       "15aedc13-5d07-3693-8a5f-6f8268746e31",
       "cb78b542-6fd5-3447-8614-85584630a4eb",
       "a5a1534c-8ef9-39e2-9f0e-c83782ac6f75",
@@ -1541,6 +1545,7 @@
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
       "2eb6f746-f0df-3423-b625-80bfeff52fba",
+      "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "3d5a912d-1d64-358d-9b6b-ad306b0f3935",
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "c880a8e1-9ff5-4b45-87db-720904303540",
@@ -1820,11 +1825,11 @@
       "e146106c-783d-3696-8d30-62157dc08caf",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "b9c2135f-a614-38a3-a9b0-3807f430e864",
-      "7b16c11b-a25c-3c7b-9b91-9a709846dbf4",
-      "489ba388-82c5-3fdd-abce-a35a3a1556cd"
+      "7b16c11b-a25c-3c7b-9b91-9a709846dbf4"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
+      "b5c354ae-b557-3eeb-803b-cffad48ff362",
       "df43f6ce-7d9e-34c1-b1fb-d36285f2f677",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "a815f510-8b1c-3b48-9e40-5dbec20ff1dc",
@@ -2114,7 +2119,7 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
-      "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "148782dc-dee3-3288-8169-a63d549efbb7",
       "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
       "0db2872d-f9ea-3832-b4d3-437fec970d93",
       "41386a29-4d0c-3fdd-8b16-7b2e003a86a6",
@@ -2132,6 +2137,7 @@
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
@@ -2597,64 +2603,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T14:45:05+00:00",
-    "MSFT": "2026-12-22T14:45:07+00:00",
-    "NVDA": "2026-12-22T14:45:10+00:00",
-    "AMZN": "2026-12-22T14:45:16+00:00",
-    "GOOGL": "2026-12-22T14:45:19+00:00",
-    "META": "2026-12-22T14:45:19+00:00",
-    "JPM": "2026-12-22T14:45:20+00:00",
-    "XOM": "2026-12-22T14:45:19+00:00",
-    "KO": "2026-12-22T14:45:23+00:00",
-    "SPY": "2026-12-22T14:45:26+00:00",
-    "SH": "2026-12-22T14:45:04+00:00",
-    "PSQ": "2026-12-22T14:45:23+00:00",
-    "ANT": "2026-12-22T14:45:31+00:00"
+    "AAPL": "2026-12-22T14:50:04+00:00",
+    "MSFT": "2026-12-22T14:50:06+00:00",
+    "NVDA": "2026-12-22T14:50:06+00:00",
+    "AMZN": "2026-12-22T14:50:10+00:00",
+    "GOOGL": "2026-12-22T14:50:10+00:00",
+    "META": "2026-12-22T14:50:11+00:00",
+    "JPM": "2026-12-22T14:50:04+00:00",
+    "XOM": "2026-12-22T14:50:12+00:00",
+    "KO": "2026-12-22T14:50:12+00:00",
+    "SPY": "2026-12-22T14:50:16+00:00",
+    "SH": "2026-12-22T14:49:50+00:00",
+    "PSQ": "2026-12-22T14:50:18+00:00",
+    "ANT": "2026-12-22T14:50:19+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T08:05:20+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Nasdaq futures fall as U.S. chip export curbs cloud year-end rally",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-003856886.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T08:15:18+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Should You Buy the Best-Performing Magnificent Seven Stock of 2026?",
-          "link": "https://www.fool.com/investing/2026/12/22/should-you-buy-the-best-performing-magnificent-seven-stock-of-2026/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T08:15:34+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "After going big, can tech IPOs go wide?",
-          "link": "https://pitchbook.com/news/articles/after-going-big-can-tech-ipos-go-wide?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T08:35:00+00:00",
       "symbol": "MSFT",
@@ -5637,6 +5601,49 @@
           "link": "https://247wallst.com/investing/2026/12/22/russell-2000-today-what-small-cap-investors-need-to-know-before-the-opening-bell-5/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T14:50:08+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und keine klaren Anhaltspunkte für einen schnellen Handel. Neuer Artikel bezieht sich auf eine allgemeine Analyse und nicht spezifisch auf aktuelle Kursbewegungen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Is Nvidia Stock a Buy After Its 18% Rebound From a 19-Month Low?",
+          "link": "https://www.fool.com/investing/2026/12/22/is-nvidia-stock-a-buy-after-its-18-rebound-from-a-19-month-low/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:50:11+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "What Moved X-Energy Stock Higher?",
+          "link": "https://www.trefis.com/stock/xe/articles/637681/what-moved-x-energy-stock-higher/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:50:13+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 4.",
+          "link": "https://www.fool.com/investing/2026/12/22/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-4/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5644,15 +5651,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.47,
+      "last": 140.87,
       "anchor": 111.04,
       "zone": [
-        132.37,
-        142.99
+        132.21,
+        142.67
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T14:45:31+00:00"
+      "time": "2026-12-22T14:50:19+00:00"
     }
   },
   "news_block": {
