@@ -1,38 +1,38 @@
 {
   "_makro": {
-    "time": "2026-12-22T02:34:55+00:00",
+    "time": "2026-12-22T03:35:14+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.17,
-      "Rohöl Brent (BZ=F)": 4.25,
-      "Weizen (ZW=F)": 5.34,
-      "Gold (GC=F)": -1.5,
-      "Erdgas (NG=F)": -11.02,
+      "Rohöl WTI (CL=F)": 7.06,
+      "Rohöl Brent (BZ=F)": 6.29,
+      "Weizen (ZW=F)": -0.89,
+      "Gold (GC=F)": -2.57,
+      "Erdgas (NG=F)": -8.54,
       "Volatilitätsindex VIX (^VIX)": -30.92,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
-      "Euro in Dollar (EURUSD=X)": -0.46
+      "Euro in Dollar (EURUSD=X)": -0.5
     }
   },
   "NVDA": {
-    "time": "2026-12-22T02:35:13+00:00",
+    "time": "2026-12-22T03:35:36+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Makroindikatoren weisen eine Mischung von positiven und negativen Trends auf, die sich auf den Markt für Halbleiter und Software auswirken. Die Schlagzeilen deuten auf ein angespanntes Klima im Chip- und Software-Sektor hin, wobei auch positive Perspektiven erwähnt werden. Das Risiko einer Unterbrechung des Marktes durch geopolitische und technologische Entwicklungen ist vorhanden.",
+    "reason": "Die aktuellen Makroindikatoren weisen einige Schwankungen auf, aber insgesamt kein starkes Negative Signal. Die Aktie NVDA hat sich in den letzten fünf Tagen sehr gut entwickelt, was ein positiver Tipp ist. Allerdings gibt es auch einige Herausforderungen, insbesondere im GPU-Markt und in der Tech-Industrie allgemein.",
     "risks": [
-      "Geopolitische Spannungen und trade-relevante Maßnahmen in China und den USA könnten die Produktion und den Handel von Halbleitern beeinträchtigen.",
-      "Streitigkeiten um Klopapierpreise und andere logistische Herausforderungen könnten kurzfristig den Marktruhm beeinträchtigen.",
-      "Die Unsicherheit im KI-Sektor und die möglichen Auswirkungen von AI-Regulierungen könnten den Börsenverhalten entgegenwirken."
+      "GPU-Markt-Konkurrenz: Die GPU-Auslieferungen von AMD und NVIDIA sind in Rückgang, was mögliche Konkurrenzbedrohung für NVDA bedeuten könnte.",
+      "Geopolitische Risiken: Es gibt Befürchtungen, dass die Chinas Wirtschaft von US-Chips abhängig ist, was potenzielle Marktinstabilität bedeuten könnte.",
+      "Tech-Industrie-Herausforderungen: Die Beschleunigung von KI-Beschleunigern durch Hersteller wie AMD könnte den traditionellen Grafikkartenmarkt verändern.",
+      "Interne Herausforderungen: AMD und Microsoft haben Ansteigungen, aber auch Verkäufe, die die Stabilität des Marktes beeinflussen können."
     ],
     "related": [
       "AMD",
       "MSFT",
-      "INTC",
-      "CRWD",
-      "CL=F"
+      "GOOGL",
+      "FSLY"
     ],
     "topics": [
-      "Chip-Markt",
-      "Software-Industrie",
-      "Kryptowährungen",
-      "Monetary-Politik"
+      "AMD",
+      "GPU-Markt",
+      "Tech-Industrie",
+      "Koreanische Wirtschaft"
     ]
   },
   "JPM": {

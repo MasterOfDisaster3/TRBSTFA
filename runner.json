@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9353999699150429,
+  "fx_rate_to_eur": 0.9355000090331436,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -883,6 +883,10 @@
     {
       "time": "2026-12-22T03:04:50+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T03:34:55+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -1073,13 +1077,15 @@
       "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
       "c97d0848-dd46-30ee-94fd-cd72043f45b0",
       "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
-      "78f542a3-8e58-3804-ae6b-df1a1c433a65",
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
+      "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "a022655c-4b1b-3cee-8fc9-96599e98fce3",
       "9fe8c151-f013-3e41-89c5-07c721c5a8b0",
       "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
+      "1eeda7f2-1f22-3124-bced-df25013e963d",
+      "78f542a3-8e58-3804-ae6b-df1a1c433a65",
       "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
       "8d90f000-8bea-3571-991b-7f8c8540b807",
       "b63ce49f-12c8-373f-90dd-b161c82faba5",
@@ -1787,13 +1793,14 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
+      "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
       "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
@@ -1809,8 +1816,8 @@
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "5a163987-3090-38c5-8a40-bc332343f670",
-      "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "51c8cc74-bf1e-4821-8f87-a26b95e56134",
       "c1033b6b-443c-4cf7-bb45-10573ca51a99",
       "b9ad60e1-c2e2-3149-8f5b-9344d52d22ff",
@@ -1961,40 +1968,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:04:19+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die hinzugefügten Aktien des QQQ-Fonds weisen keine direkte Beziehung zu Apple auf. Der positive Marktunterschied für AI-Technologien, die stabilen Rohstoffpreise außer Erdgas und die aktuell positiven Makroökonomie-Indikatoren bleiben unverändert. Die geopolitischen Risiken sind im Lagebild bereits",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "QQQ Just Added Kimberly-Clark, a Diaper Stock With a 5% Yield",
-          "link": "https://247wallst.com/investing/2026/12/21/qqq-just-added-kimberly-clark-a-diaper-stock-with-a-5-yield/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:04:24+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Situation positiv, keine neuen kursrelevanten Ereignisse",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Tom Gardner Says Nvidia Needs a Reset in the Boardroom",
-          "link": "https://www.fool.com/investing/2026/12/21/tom-gardner-says-nvidia-needs-a-reset-in-the-boardroom/?.tsrc=rss"
-        },
-        {
-          "title": "Nasdaq Sell-Off: You'll Regret Not Buying These 3 Stocks Trading Below 20 Times Forward Earnings Heading Into 2027",
-          "link": "https://www.fool.com/investing/2026/12/21/nasdaq-sell-off-regret-not-buying-stocks-trading-below-20-times-forward-earnings-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Peter Schiff Predicts a Housing Collapse Bigger Than 2008. Should You Buy Home Depot or Lowe's Stock?",
-          "link": "https://www.fool.com/investing/2026/12/21/peter-schiff-predicts-a-housing-collapse-bigger-than-2008-should-you-buy-home-depot-or-lowe-s-stock/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:04:26+00:00",
       "symbol": "META",
@@ -4938,6 +4911,36 @@
         {
           "title": "Will Netflix Bounce Back in 2027? Hollywood Execs Think It's a Buy.",
           "link": "https://www.fool.com/investing/2026/12/21/will-netflix-bounce-back-in-2027-hollywood-execs-think-it-s-a-buy/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderung (neuer AI-Modell-Release und geopolitische Spannungen) und Abhängigkeiten (Halbleiter- und Software-Sektor) betreffen die laufende Strategie.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Moonshot Unveils New AI Model With Focus on Speed, Affordability",
+          "link": "https://finance.yahoo.com/technology/ai/articles/moonshot-unveils-ai-model-focus-022130728.html?.tsrc=rss"
+        },
+        {
+          "title": "Congress Unanimously Passes Sweeping China Chip Crackdown, Drawing Europe’s Ire: ‘Unnecessary And Ill-Advised’",
+          "link": "https://finance.yahoo.com/technology/articles/congress-unanimously-passes-sweeping-china-020742365.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile bezieht sich auf einen positiven technologischen Fortschritt bei Moonshot, was Anthropic (ANT) nicht direkt betrifft. Die laufende Strategie bleibt deshalb unverändert, da keine aktiven Positionen existieren und die aktuelle Lage nicht klar negativ beeinflusst wird.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Moonshot Unveils New AI Model With Focus on Speed, Affordability",
+          "link": "https://finance.yahoo.com/technology/ai/articles/moonshot-unveils-ai-model-focus-022130728.html?.tsrc=rss"
         }
       ]
     }
