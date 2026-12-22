@@ -1139,6 +1139,10 @@
     {
       "time": "2026-12-22T11:25:22+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T11:30:18+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1334,6 +1338,7 @@
     "NVDA": [
       "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
       "f09e3a55-aa15-4500-9755-e0147297c9eb",
+      "a52eab8f-ad16-328a-b5a6-0d31cd63b93d",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
       "708342d9-65ca-30ed-9d45-f19442c9a216",
       "4359ca57-5a78-3518-9f72-e0b9a4cf9a9a",
@@ -1344,11 +1349,12 @@
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
       "2b6db0b6-9300-348b-9730-d21bf871c0f7",
-      "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
+      "c7906ac8-a799-3611-9ee4-651a203b1bba",
       "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "4db2d56f-26c8-3d1d-a06a-f35ab5c74666",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "34913cdd-247a-3fea-8aaa-162279dbba57",
@@ -1629,13 +1635,10 @@
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "79531553-c678-302f-b733-2e9a983b781b",
       "1c0425d0-4bf8-304b-9f8b-7e256ec81352",
-      "06becae8-23b0-3970-94b2-ff6ccee336e2",
-      "d8b74d2a-73e2-3255-b878-5cc710eca6db",
-      "d80b7387-a0d1-414d-8aa7-34feffd3a3f8"
+      "06becae8-23b0-3970-94b2-ff6ccee336e2"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
-      "c776cae4-4a5b-4eb2-8cda-4721637d0833",
       "2c2e6c57-89ef-3789-9f20-a11f806956f8",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
@@ -1650,9 +1653,11 @@
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
+      "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "38ffc1b8-6187-38da-a699-ac623998f077",
+      "c776cae4-4a5b-4eb2-8cda-4721637d0833",
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
       "e22de729-96a8-3548-a243-b920805e7269",
@@ -1757,6 +1762,7 @@
     ],
     "GOOGL": [
       "ffff0fb0-6bac-3751-b20b-ca475cb14ac0",
+      "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "de1d1fc9-6f7b-3985-8ac1-23abdeb5f213",
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
@@ -1991,6 +1997,7 @@
     ],
     "XOM": [
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
+      "a843146f-3583-345c-84ad-7e4bdde7e9f0",
       "6eb1d06a-563d-3531-a96d-7891b2d27fc1",
       "6be39ca3-e4e2-3285-a85a-eb78a8337faa",
       "3851e4f3-8d39-3a84-be95-4729e1e9d242",
@@ -2028,9 +2035,9 @@
       "bc011b10-232a-3b68-a341-a6b9626d3306",
       "6c559ddf-5754-3ea5-8567-3befa01cbc96",
       "0702a52e-ceab-3641-a4b9-415ed068e3b5",
-      "717f47b4-e46b-3b39-aac4-7642f54c65a8",
       "f31c2ef5-044c-3aea-89fe-e0963ab4c58c",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
+      "a843146f-3583-345c-84ad-7e4bdde7e9f0",
       "0930fd11-45b1-32a5-aab8-b11ad98fd536",
       "b7f1d856-00db-3bf3-837c-9023149883d4",
       "0b4f87ca-8fab-31fd-8df4-2592be8e4580",
@@ -2038,6 +2045,7 @@
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "717f47b4-e46b-3b39-aac4-7642f54c65a8",
       "a52618f2-4d9b-35d9-98ec-a90274b546f0",
       "f391d87d-e429-3b43-ac77-57ffbbfb76db",
       "43933f4c-dcaa-3339-bc8c-1f4587669a29",
@@ -2059,10 +2067,10 @@
       "f52db108-4133-3af6-a925-37f7c910416b",
       "9b7a0735-12d4-3aa5-a668-d2b87fa58f98",
       "71a340a8-5612-3a8d-a3fa-c428b629886b",
+      "e6eeccef-0d17-3ccc-90f6-9362755181a2",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "665f706f-b374-3510-9153-93440fbc589b",
       "e884888d-84bb-35a6-a18b-3d381f7153bd",
-      "c778c546-d23e-3741-b021-f8e848cf985e",
       "aa8090a7-4424-317d-b653-28d694735d36",
       "df695399-d77e-33d0-b562-b9d07155d7d1",
       "a5f168c6-54b5-3344-9f76-454cd5ec6ff1",
@@ -2076,6 +2084,7 @@
       "a12dee24-3aad-3d93-bde6-16c2c0054a38",
       "d9fcbbaf-fd77-3bac-860d-865a3dd17cb9",
       "1d90df91-9e93-3823-ad4d-89c80dfe57f5",
+      "c778c546-d23e-3741-b021-f8e848cf985e",
       "cd33517c-0cf2-3a12-9e3f-8540b74444c0",
       "48b35f9c-3325-316e-b92a-1c7c95134a4e",
       "260317b2-de36-38b1-931e-fcc5ebac80c5",
@@ -2128,6 +2137,7 @@
     ],
     "ANT": [
       "c8ea7eb9-d40f-382e-af52-f677e6b8bab6",
+      "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "be4d35ac-547e-3f91-a571-c59c1e1134cf",
@@ -2138,14 +2148,15 @@
       "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
-      "db57e827-f5d9-3052-8342-10c3c4e58d69",
+      "0a2a06d8-2cff-327f-b6f5-155a8953de0c",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
-      "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
+      "db57e827-f5d9-3052-8342-10c3c4e58d69",
+      "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
       "75f833fb-c1ec-3c45-a5a8-13fd03f59716",
@@ -2311,97 +2322,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T19:09:24+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile weist keine direkten Auswirkungen auf Amazon auf. Die technischen Indikatoren und das geopolitische Lagebild bleiben neutral, was eine Änderung der Strategie nicht rechtfertigt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Sector Update: Energy Stocks Gain Monday Afternoon",
-          "link": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-gain-monday-190404925.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:14:28+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten weisen weder klare positive noch negative Trends auf, was die aktuelle Lage von Coca-Cola neutral erscheinen lässt. Die Schlagzeile bezieht sich auf Investitionsratgeber und hat keinen direkten Einfluss auf die Aktie KO.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Have $10,000 to Invest? Here's How to Build Your Own Mini Berkshire Hathaway Portfolio Before 2027.",
-          "link": "https://www.fool.com/investing/2026/12/21/have-usd10-000-to-invest-here-s-how-to-build-your-own-mini-berkshire-hathaway-portfolio-before-2027/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:14:35+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten beziehen sich auf den Anteil von Zoom an Anthropic und haben keine direkten Auswirkungen auf die Aktie ANT. Der Fall von ANT ist auf Marktreaktionen und politische sowie technologische Herausforderungen zurückzuführen, was der laufenden Strategie nicht verändern würde.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "About a Third of Zoom Stock’s Entire Value Is Now Its Anthropic Stake",
-          "link": "https://247wallst.com/investing/2026/12/21/about-a-third-of-zoom-stocks-entire-value-is-now-its-anthropic-stake/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:24:21+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten darauf hin, dass Apple im Vergleich zum S&P 500 einen überlegenen Leistungsbeitrag geliefert hat, was jedoch bisherige positive Marktdeutungen nicht negativ beeinflusst. Die geographischen und makroökonomischen Faktoren bleiben im positiven Bereich, was die laufende Strategie",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Equal Weight Beat The S&P 500. Switch Now?",
-          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:24:22+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf eine Überperformanz von MSFT im Vergleich zum S&P 500 und bietet keine klaren Anweisungen oder Indikationen, die die laufende Strategie beeinflussen. Das makroökonomische Szenario bleibt gemischt, mit potenziellen negativen und positiven Faktoren, was eine aktive Str",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Equal Weight Beat The S&P 500. Switch Now?",
-          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:24:31+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen deuten nicht auf kürzfristig kursrelevantes Risiko hin. Die Lage ist bisher starr, und es gibt keinen klaren Anlass zur Strategieänderung.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Equal Weight Beat The S&P 500. Switch Now?",
-          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:24:33+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf den Generalleistungsindex und weist keine direkten Kursbewegungen auf. Geopolitische Faktoren und Makroindikatoren sind ebenfalls neutral, sodass keine Änderung der Strategie notwendig erscheint.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Equal Weight Beat The S&P 500. Switch Now?",
-          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T19:24:36+00:00",
       "symbol": "GOOGL",
@@ -5303,6 +5223,106 @@
         {
           "title": "Market Chatter: Anthropic's AI Development Slowdown Faces Questions as Research Continues",
           "link": "https://finance.yahoo.com/technology/ai/articles/market-chatter-anthropic-apos-ai-111827478.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:30:05+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf eine allgemeine Botschaft des CEOs und zeigt keinen Kursrelevanten Einfluss auf die Aktie. Die nächste Kerze ist noch nicht abgeschlossen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia CEO Jensen Huang Sends Stark Year-End Message as Stock Sinks 24% YTD",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-ceo-jensen-huang-sends-112344277.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:30:07+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Anthropic Fell 4.2% On Index Debut. SpaceX Lost 22%",
+          "link": "https://www.trefis.com/stock/ant/articles/637284/anthropic-erased-its-index-jump-then-closed-down-4-spacex-fell-22-in-its-first-nasdaq-100/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:30:08+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Anthropic Fell 4.2% On Index Debut. SpaceX Lost 22%",
+          "link": "https://www.trefis.com/stock/ant/articles/637284/anthropic-erased-its-index-jump-then-closed-down-4-spacex-fell-22-in-its-first-nasdaq-100/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:30:12+00:00",
+      "symbol": "XOM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt XOM (Exxon, ExxonMobil) im Titel",
+      "headlines": [
+        {
+          "title": "Barron’s Jack Hough: Dividends Gave Rise to the Stock Market. Here’s Why Retirees Should Care in a Downturn",
+          "link": "https://247wallst.com/investing/2026/12/22/barrons-jack-hough-dividends-gave-rise-to-the-stock-market-heres-why-retirees-should-care-in-a-downturn/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:30:12+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": [
+        {
+          "title": "Barron’s Jack Hough: Dividends Gave Rise to the Stock Market. Here’s Why Retirees Should Care in a Downturn",
+          "link": "https://247wallst.com/investing/2026/12/22/barrons-jack-hough-dividends-gave-rise-to-the-stock-market-heres-why-retirees-should-care-in-a-downturn/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:30:14+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": [
+        {
+          "title": "SDY Rose 4.3% As Stocks Fell. Crashes Were Different",
+          "link": "https://www.trefis.com/stock/sdy/articles/637342/sdy-rose-4-3-while-the-s-p-500-fell-11-6-in-2008-it-fell-as-far/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:30:17+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf ein einsames Falleinverlust bei Anthropic an, was für die Aktie ANT nicht relevant ist. Das Makro-Umfeld bleibt instabil, insbesondere durch Ölpreise, und die nächste Tageskerze ist noch nicht abgeschlossen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic Fell 4.2% On Index Debut. SpaceX Lost 22%",
+          "link": "https://www.trefis.com/stock/ant/articles/637284/anthropic-erased-its-index-jump-then-closed-down-4-spacex-fell-22-in-its-first-nasdaq-100/2026-12-22?.tsrc=rss"
         }
       ]
     }
