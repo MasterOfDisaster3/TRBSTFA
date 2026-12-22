@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9346999822722951,
+  "fx_rate_to_eur": 0.9346000100494529,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1147,6 +1147,10 @@
     {
       "time": "2026-12-22T11:35:23+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T11:40:20+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1344,6 +1348,8 @@
     "NVDA": [
       "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
       "f09e3a55-aa15-4500-9755-e0147297c9eb",
+      "b6c801b1-eb67-3138-ba1a-93d0566e300d",
+      "476109eb-e73f-356b-8544-5eda5b2d32a1",
       "a52eab8f-ad16-328a-b5a6-0d31cd63b93d",
       "258b2408-0132-3f56-a127-b49421c86e85",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
@@ -1354,12 +1360,12 @@
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
       "87f5af15-9d00-397a-83ff-06001ca72015",
       "51e4be81-aa39-37a7-a476-f200ba26489e",
-      "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "c7906ac8-a799-3611-9ee4-651a203b1bba",
       "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
       "2b6db0b6-9300-348b-9730-d21bf871c0f7",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
@@ -1639,9 +1645,7 @@
       "819754fb-881f-3ac6-b08e-4aab179ee1a3",
       "2452fbc5-2b65-43e6-9dac-43ea79cdc838",
       "870826b5-e111-3062-bb64-d32df6906ee6",
-      "79dbb7f2-f422-3ccc-942c-814698bbfbbb",
-      "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
-      "79531553-c678-302f-b733-2e9a983b781b"
+      "79dbb7f2-f422-3ccc-942c-814698bbfbbb"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -2141,8 +2145,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2332,31 +2336,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T19:34:20+00:00",
-      "symbol": "NVDA",
-      "decision": "kauf_pausieren",
-      "reason": "Unsicherheit durch Geopolitik und mögliche Wettbewerbsbedingungen, Cathie Wood's Verkauf und House-Votung über China Chip Curbs.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Cathie Wood Dumps Nearly $50 Million Worth of Nvidia Stock",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-dumps-nearly-50-192656158.html?.tsrc=rss"
-        },
-        {
-          "title": "Huang apologizes to Nvidia staff, says he’s \"all in\"",
-          "link": "https://finance.yahoo.com/technology/articles/huang-apologizes-nvidia-staff-says-192550149.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia Stock Edges Lower as House Votes on China Chip Curbs",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-edges-lower-house-192527779.html?.tsrc=rss"
-        },
-        {
-          "title": "AMD Stock Falls 2.4% on China Chip Curbs Despite 'Not Material' China GPU Sales",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/amd-stock-falls-2-4-192539599.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T19:34:29+00:00",
       "symbol": "AMZN",
@@ -5337,6 +5316,25 @@
         {
           "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
           "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:40:07+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt keine klaren Kursbewegungen; keine direkten Einflüsse auf NVDA; makroökonomische Indikatoren weisen gemischte Trends auf.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Michael Burry Exits Nvidia, Renews Bet Against $500 Billion Palantir",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-exits-nvidia-renews-112519037.html?.tsrc=rss"
+        },
+        {
+          "title": "Rivian takes on Nvidia GPUs with its own chips -- The early results look promising",
+          "link": "https://finance.yahoo.com/technology/ai/articles/rivian-takes-nvidia-gpus-own-112413441.html?.tsrc=rss"
         }
       ]
     }
