@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9352999521903254,
+  "fx_rate_to_eur": 0.9353999699150429,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -942,6 +942,10 @@
     },
     {
       "time": "2026-12-22T07:20:06+00:00",
+      "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T07:25:09+00:00",
       "equity": 9995.18
     }
   ],
@@ -1873,13 +1877,14 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
+      "be4d35ac-547e-3f91-a571-c59c1e1134cf",
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "de23152a-aa1b-3778-8887-bcc493f5e5a0",
       "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
@@ -2053,19 +2058,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:34:26+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile 'Who Really Owns 5 of America’s Biggest Companies?' behandelte die Anlagenvorlieben großer Investoren und ist insbesondere für die längsfristige Ausrichtung relevant, beeinflusst aber die kurzfristige Aktienbewegung von AMZN nicht deutlich.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Who Really Owns 5 of America’s Biggest Companies?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/really-owns-5-america-biggest-171606701.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:34:30+00:00",
       "symbol": "GOOGL",
@@ -5052,6 +5044,21 @@
           "link": "https://www.tikr.com/blog/chip-operating-margins-are-forecast-to-hit-60-next-year-double-the-previous-peak-podcast-says-can-nvidia-hold-them?ref=yahoofinance&tlnk=yf-261222-4wq3xcqq&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T07:25:07+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "Anthropic, die Firma hinter ANT, hat neue Modellversionen veröffentlicht. Dieses Ereignis ändert möglicherweise die Grundlage des Unternehmens und sollte genauer geprüft werden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic launches Claude Sonnet 5.6 and Opus 5.6 models",
+          "link": "https://www.verdict.co.uk/anthropic-launches-sonnet-5-6-opus-5-6/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5079,5 +5086,13 @@
   "dip_buys": {},
   "sold_on": {
     "AAPL": "2026-12-21"
+  },
+  "relab_pending": {
+    "ANT": {
+      "since": "2026-12-22T07:25:09+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "Anthropic, die Firma hinter ANT, hat neue Modellversionen veröffentlicht. Dieses Ereignis ändert möglicherweise die Grundlage des Unternehmens und sollte genauer geprüft werden."
+    }
   }
 }
