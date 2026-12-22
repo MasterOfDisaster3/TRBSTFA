@@ -1119,6 +1119,10 @@
     {
       "time": "2026-12-22T11:00:36+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T11:05:19+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1309,7 +1313,10 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
       "f09e3a55-aa15-4500-9755-e0147297c9eb",
+      "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
+      "708342d9-65ca-30ed-9d45-f19442c9a216",
       "4359ca57-5a78-3518-9f72-e0b9a4cf9a9a",
       "42c105da-71f5-3ce4-9784-357ee601bd6e",
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
@@ -1320,13 +1327,12 @@
       "2b6db0b6-9300-348b-9730-d21bf871c0f7",
       "34913cdd-247a-3fea-8aaa-162279dbba57",
       "4e29f23c-e8f4-3c5e-93ae-f8e7354284a5",
-      "bf049911-44c6-35d6-b709-c87a910d6b23",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "4db2d56f-26c8-3d1d-a06a-f35ab5c74666",
+      "bf049911-44c6-35d6-b709-c87a910d6b23",
       "538c4495-0713-3468-bf9f-56d0dd92b17d",
-      "708342d9-65ca-30ed-9d45-f19442c9a216",
       "1e600893-b90a-351e-ba46-88309aef018b",
       "ec602d66-4a85-3519-bf2e-84e82419d40f",
       "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
@@ -1606,9 +1612,7 @@
       "d8b74d2a-73e2-3255-b878-5cc710eca6db",
       "d80b7387-a0d1-414d-8aa7-34feffd3a3f8",
       "957b99c5-48a7-3b21-b2b8-708566306026",
-      "1bf633b0-01d8-34d0-bb8b-ab2c3d19cc98",
-      "8cbcd1d8-aa79-3b89-8686-4adaeb5f9fb7",
-      "670852da-22c0-3406-902b-77bf4da548fd"
+      "1bf633b0-01d8-34d0-bb8b-ab2c3d19cc98"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1936,11 +1940,12 @@
       "ea8eaa92-c72d-319f-8011-107baf0c2b8a",
       "13bf3e95-b05c-340c-a245-3337a599f24c",
       "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
-      "f3d572bc-7793-304f-97b2-a5aab8f7d4b6",
+      "fb373928-9a4c-32e2-adbd-14fdc288018b",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
+      "f3d572bc-7793-304f-97b2-a5aab8f7d4b6",
       "91ffbb33-e860-3f94-b9d7-c6692bbf6908",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "9a8bffc9-ed94-3f5b-b95a-98e2daa18bec",
@@ -2095,11 +2100,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "be4d35ac-547e-3f91-a571-c59c1e1134cf",
       "140693fd-6c38-33d1-a58d-208b47d44496",
@@ -2110,7 +2116,6 @@
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
-      "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
@@ -2119,6 +2124,7 @@
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
       "75f833fb-c1ec-3c45-a5a8-13fd03f59716",
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
@@ -2282,49 +2288,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:49:22+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "neutral_positiv_zukuenftige_entwicklung",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Sector Update: Tech Stocks Decline Monday Afternoon",
-          "link": "https://finance.yahoo.com/technology/articles/sector-tech-stocks-decline-monday-184002461.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:49:24+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf eine allgemeine Minderung von Tech-aktien und weist keine spezifischen Herausforderungen für Nvidia aus. Da bereits 5 Tages positive Entwicklungen vorliegen und keine klaren Anhaltspunkte für negativen Einfluss auf Nvidia vorhanden sind, wird die Strategie nicht geän",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Sector Update: Tech Stocks Decline Monday Afternoon",
-          "link": "https://finance.yahoo.com/technology/articles/sector-tech-stocks-decline-monday-184002461.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:49:35+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Update: Equities Rise Intraday Even as Anthropic Declines",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/equities-rise-intraday-even-anthropic-184246159.html?.tsrc=rss"
-        },
-        {
-          "title": "Sector Update: Tech Stocks Decline Monday Afternoon",
-          "link": "https://finance.yahoo.com/technology/articles/sector-tech-stocks-decline-monday-184002461.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:54:20+00:00",
       "symbol": "MSFT",
@@ -5278,6 +5241,50 @@
           "link": "https://finance.yahoo.com/technology/articles/semiconductor-chip-shares-slide-us-105100190.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T11:05:04+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Routine, nichts Kursrelevantes oder schon eingepreist.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Stock Futures Mixed After Four-Day Rally — NVDA, ORCL, INTC, VKTX In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-after-four-day-rally-nvda-orcl-intc-vktx-in-focus/cNdhfVzRa4m?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:05:11+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "BeOne Medicines to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "link": "https://finance.yahoo.com/healthcare/articles/beone-medicines-present-45th-annual-110000739.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:05:19+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Stock Futures Mixed After Four-Day Rally — NVDA, ORCL, INTC, VKTX In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-after-four-day-rally-nvda-orcl-intc-vktx-in-focus/cNdhfVzRa4m?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5322,8 +5329,8 @@
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Die Nachricht deutet auf mögliche positive Entwicklungen hin, da JP Morgan seven European internet stocks auswählt. Dies könnte Chancen für die Firma bieten und die strategische Richtung der Firma verändern. Allerdings sind weitere Indikatoren gemischt und geopolitische und regulative Herausforderun"
+      "count": 2,
+      "reason": ""
     },
     "MSFT": {
       "since": "2026-12-22T10:30:04+00:00",
