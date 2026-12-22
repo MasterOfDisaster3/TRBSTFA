@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,351.00 |
-| Marktwert Portfolio | 3,815.38 | 3,567.76 |
-| Liquidität (Cash) | 6,179.80 | 5,778.73 |
-| **Depotwert gesamt** | **9,995.18** | **9,346.49** |
+| Startkapital | 10,000.00 | 9,347.00 |
+| Marktwert Portfolio | 3,815.38 | 3,566.24 |
+| Liquidität (Cash) | 6,179.80 | 5,776.26 |
+| **Depotwert gesamt** | **9,995.18** | **9,342.49** |
 | **Performance seit Start** | **-4.82 (-0.05 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9351 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
 - MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Entwicklung zeigt eine gemischte Dynamik und die Schlagzeile bezieht sich auf ein Vergleichsjahr, das keine direkte Kursauswirkung auf die laufende Strategie hat.)
+- NVDA (volatil): hold – Kurs 141.44
 - AMZN (aufwaerts): hold – Kurs 269.62
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (seitwaerts): hold – Kurs 722.49
-- JPM (seitwaerts): hold – Kurs 305.93; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Nachricht deutet auf mögliche positive Entwicklungen hin, da JP Morgan seven European internet stocks auswählt. Dies könnte Chancen für die Firma bieten und die strategische Richtung der Firma verändern. Allerdings sind weitere Indikatoren gemischt und geopolitische und regulative Herausforderun)
+- JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78
 - SPY (volatil): hold – Kurs 731.48
