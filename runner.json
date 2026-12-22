@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9344000256640632,
+  "fx_rate_to_eur": 0.9342000228076177,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1231,6 +1231,10 @@
     {
       "time": "2026-12-22T13:20:20+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T13:25:23+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1743,11 +1747,11 @@
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "2c2e6c57-89ef-3789-9f20-a11f806956f8",
       "5610f27f-44a1-3fbc-977c-e33b689e6b21",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
-      "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
       "b093358f-7509-35a5-b235-6128c1067b4c",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -1760,6 +1764,7 @@
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "2e0e8ed9-5534-37df-a241-78698e703a4b",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
@@ -2218,7 +2223,6 @@
       "b75e375b-ecfe-3164-9bc6-38b217e5e565",
       "2bfe5e7a-971c-3ed6-a635-75b4a9684257",
       "e6eeccef-0d17-3ccc-90f6-9362755181a2",
-      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "665f706f-b374-3510-9153-93440fbc589b",
       "4a143035-891b-3f7c-a0b4-d5b4869bea38",
       "aa8090a7-4424-317d-b653-28d694735d36",
@@ -2233,6 +2237,7 @@
       "80ea10f7-74de-3e87-9072-0e827f753e48",
       "a12dee24-3aad-3d93-bde6-16c2c0054a38",
       "d9fcbbaf-fd77-3bac-860d-865a3dd17cb9",
+      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "1d90df91-9e93-3823-ad4d-89c80dfe57f5",
       "e884888d-84bb-35a6-a18b-3d381f7153bd",
       "c778c546-d23e-3741-b021-f8e848cf985e",
@@ -2479,27 +2484,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich hauptsächlich auf Google und andere Unternehmen und weisen keine klaren, kursrelevanten Informationen für Meta hin. Der aktuelle Makro-Context zeigt eine gemischte Entwicklung, was im Lagebild bereits berücksichtigt ist. Die zukunftsweisenden AI-Anwendungen werden erwä",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Opinion: “Rates Are Not the Wall. Time Is the Wall.” Amazon and Meta Need Their AI to Pay Off Sooner",
-          "link": "https://www.tikr.com/blog/opinion-rates-are-not-the-wall-time-is-the-wall-amazon-and-meta-need-their-ai-to-pay-off-sooner?ref=yahoofinance&tlnk=yf-261221-c4r6pvg9&.tsrc=rss"
-        },
-        {
-          "title": "Gene Munster Is Now 'Cautiously Optimistic' About Google After Move to Restrict Muse and Grok",
-          "link": "https://finance.yahoo.com/technology/ai/articles/gene-munster-now-cautiously-optimistic-213004556.html?.tsrc=rss"
-        },
-        {
-          "title": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
-          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T21:00:00+00:00",
       "symbol": "KO",
@@ -5451,6 +5435,20 @@
         {
           "title": "IRS issues major update for 70M Americans before Christmas: The ‘largest thing ever done in the history of the country’",
           "link": "https://finance.yahoo.com/small-business/articles/irs-issues-major-70m-americans-131500610.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:25:10+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Customer Paradigm Shares Insights on AWS' $1B AI Investment in DesignRush Feature",
+          "link": "https://finance.yahoo.com/technology/ai/articles/customer-paradigm-shares-insights-aws-131500726.html?.tsrc=rss"
         }
       ]
     }
