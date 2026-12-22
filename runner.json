@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10021.22319270706,
+  "fx_rate_to_eur": 0.9340000015587807,
+  "last_equity": 10021.123171344756,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1483,6 +1483,10 @@
     {
       "time": "2026-12-22T18:15:25+00:00",
       "equity": 10021.22
+    },
+    {
+      "time": "2026-12-22T18:20:26+00:00",
+      "equity": 10021.12
     }
   ],
   "start_capital": 10000.0,
@@ -1583,12 +1587,12 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "92e80596-9251-3beb-9ed1-a315b311a25c",
       "f51b26b1-f2b0-3f20-9e3d-8869552099e9",
       "20a262f9-6141-3639-9afe-228fab2ed9a7",
       "0dcdfc65-9770-392a-ab00-df38ab493ac1",
       "4448a5c1-fe18-3b33-a88f-05329574cbb7",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
-      "15fec239-bea0-3796-8a40-a82f5d9d331f",
       "3a098609-57f4-34f6-b901-ee6d07557fa4",
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
@@ -1603,6 +1607,7 @@
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
+      "15fec239-bea0-3796-8a40-a82f5d9d331f",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
       "143686e0-328d-3e0c-9132-5565f4eaf751",
@@ -1761,14 +1766,17 @@
       "05f01504-1866-3e7e-89e8-5531af24e9e5",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "d17e15d9-b8e1-3b86-97f4-4f3164c57ea3",
-      "d7fe0995-d91a-37be-a77d-08dc98f745c9",
-      "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "bed07236-2a35-3efb-93cf-e4c165000e72",
       "0ca5ea35-f144-3868-b5cf-6b5e3fd45f35",
+      "2c0e3b8e-57e6-3e55-9d92-b2175b375ec7",
       "171fac8f-b075-36ab-b617-832a7ac195a0",
+      "e50749c0-c1e2-362b-a535-cd4d15971d2f",
+      "5fff6b2a-9832-3811-b1b0-92a57807bcfc",
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "62abe28d-0153-33df-9429-b37f06a848f2",
       "f8b41ea9-2c6e-3723-9c78-c0f3fdfd855a",
+      "d7fe0995-d91a-37be-a77d-08dc98f745c9",
+      "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "0d7ca855-c9a7-30b6-9056-c9b44919196d",
       "6c42266a-0139-3ffc-90ef-347a98f0a56b",
       "ca6008e7-b156-3044-8e38-35d01c949604",
@@ -2047,10 +2055,7 @@
       "e609c1e6-79de-382e-91f4-8406686ada71",
       "f102c516-4af8-37ed-b712-5725f1693f4a",
       "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
-      "bbd358b0-08d5-3027-aa98-5070d3f06c5a",
-      "7732697a-e13f-3ce8-bd76-f312126dae33",
-      "3aaad1b8-78a7-4594-b759-002f2d683e50",
-      "60889807-7cf8-3988-8791-ba8ae9a4a5fc"
+      "bbd358b0-08d5-3027-aa98-5070d3f06c5a"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2061,7 +2066,6 @@
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "1e798f65-7f07-3e57-b7bb-e8622729e79a",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
-      "bef4c73e-b805-3f22-932f-a7622c2b2f7f",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
@@ -2073,6 +2077,7 @@
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
+      "bef4c73e-b805-3f22-932f-a7622c2b2f7f",
       "6ce4f250-13c5-35dd-8298-d29196be5b09",
       "b5c354ae-b557-3eeb-803b-cffad48ff362",
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -2387,6 +2392,8 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
+      "6431c90c-f958-4c5a-86be-f3f8af9303f5",
+      "92e80596-9251-3beb-9ed1-a315b311a25c",
       "97230a4a-8fa7-3f0c-9939-5f9f880d9699",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
@@ -2396,8 +2403,6 @@
       "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
       "148782dc-dee3-3288-8169-a63d549efbb7",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
-      "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
-      "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
@@ -2407,6 +2412,8 @@
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
       "66cae818-c190-4589-98f9-c23690b78ca0",
+      "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
+      "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "0db2872d-f9ea-3832-b4d3-437fec970d93",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -2715,8 +2722,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2939,67 +2946,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T18:15:08+00:00",
-    "MSFT": "2026-12-22T18:15:10+00:00",
-    "NVDA": "2026-12-22T18:15:11+00:00",
-    "AMZN": "2026-12-22T18:15:12+00:00",
-    "GOOGL": "2026-12-22T18:15:13+00:00",
-    "META": "2026-12-22T18:15:11+00:00",
-    "JPM": "2026-12-22T18:15:15+00:00",
-    "XOM": "2026-12-22T18:15:17+00:00",
-    "KO": "2026-12-22T18:14:56+00:00",
-    "SPY": "2026-12-22T18:15:20+00:00",
-    "SH": "2026-12-22T18:14:56+00:00",
-    "PSQ": "2026-12-22T18:15:06+00:00",
-    "ANT": "2026-12-22T18:15:22+00:00"
+    "AAPL": "2026-12-22T18:20:06+00:00",
+    "MSFT": "2026-12-22T18:20:04+00:00",
+    "NVDA": "2026-12-22T18:20:12+00:00",
+    "AMZN": "2026-12-22T18:20:09+00:00",
+    "GOOGL": "2026-12-22T18:20:13+00:00",
+    "META": "2026-12-22T18:20:15+00:00",
+    "JPM": "2026-12-22T18:20:15+00:00",
+    "XOM": "2026-12-22T18:20:09+00:00",
+    "KO": "2026-12-22T18:20:18+00:00",
+    "SPY": "2026-12-22T18:20:21+00:00",
+    "SH": "2026-12-22T18:18:54+00:00",
+    "PSQ": "2026-12-22T18:18:31+00:00",
+    "ANT": "2026-12-22T18:20:24+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T13:35:06+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Apple und nicht direkt auf MSFT. Die Makroindikatoren weisen gemischte Trends auf, aber keine starken negative oder positive Anzeichen für MSFT. Da keine spezifischen Ereignisse der Lage des Unternehmens beeinträchtigen oder verbessern, bleibt die Strategie unverän",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next",
-          "link": "https://www.trefis.com/stock/aapl/articles/637434/why-apple-stock-beat-nvidia-and-microsoft-and-what-comes-next/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:35:09+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "neutrale Schlagzeile, die keine direkte Kursrelevanz für NVDA hat.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next",
-          "link": "https://www.trefis.com/stock/aapl/articles/637434/why-apple-stock-beat-nvidia-and-microsoft-and-what-comes-next/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:35:13+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Neuerlebnung des Suchdistributions-Vertrags zwischen Opera und Google ist ein eher firmenspezifisches Ereignis, das jedoch im aktuellen strategischen Kontext keine sichtbaren Auswirkungen hat. Die Strategie rechnet auf Tageskerzen, und die nächste Kerze ist noch nicht abgelaufen. Der makroökonom",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Opera and Google Renew Search Distribution Agreement",
-          "link": "https://finance.yahoo.com/technology/articles/opera-google-renew-search-distribution-133000138.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T13:40:07+00:00",
       "symbol": "NVDA",
@@ -6075,6 +6037,60 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-8-5-180242365.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T18:20:12+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "A $93 Billion Hedge Fund Bought These 3 Stocks Last Quarter",
+          "link": "https://www.tikr.com/blog/a-93-billion-hedge-fund-bought-these-3-stocks-last-quarter?ref=yahoofinance&tlnk=yf-261222-8x2gwfv6&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T18:20:14+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Opinion: AI Spending Could “Decelerate a Lot” in 2028, per BofA’s Vivek Arya. Micron’s Half-Booked 2028 Has to Carry It",
+          "link": "https://www.tikr.com/blog/opinion-ai-spending-could-decelerate-a-lot-in-2028-per-bofas-vivek-arya-microns-half-booked-2028-has-to-carry-it?ref=yahoofinance&tlnk=yf-261222-7hqgprgm&.tsrc=rss"
+        },
+        {
+          "title": "3 AI Chip Stocks to Buy in December and Hold for 10 Years",
+          "link": "https://www.fool.com/investing/2026/12/22/artificial-intelligence-ai-chip-stocks-buy-december-hold-for-10-years/?.tsrc=rss"
+        },
+        {
+          "title": "Nebius Falls 7% Despite Landing a $778 Million AI Computing Deal With Israel as Chip Curbs Rattle AI Infrastructure Stocks",
+          "link": "https://247wallst.com/investing/2026/12/22/nebius-falls-7-despite-landing-a-778-million-ai-computing-deal-with-israel-as-chip-curbs-rattle-ai-infrastructure-stocks/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T18:20:17+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Could AI spending peak earlier than investors expect by 2028?",
+          "link": "https://finance.yahoo.com/video/could-ai-spending-peak-earlier-than-investors-expect-by-2028-181627965.html?.tsrc=rss"
+        },
+        {
+          "title": "A $93 Billion Hedge Fund Bought These 3 Stocks Last Quarter",
+          "link": "https://www.tikr.com/blog/a-93-billion-hedge-fund-bought-these-3-stocks-last-quarter?ref=yahoofinance&tlnk=yf-261222-8x2gwfv6&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6082,15 +6098,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 135.4,
+      "last": 135.32,
       "anchor": 111.04,
       "zone": [
-        131.66,
-        141.57
+        131.65,
+        141.56
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T18:15:22+00:00"
+      "time": "2026-12-22T18:20:24+00:00"
     }
   },
   "news_block": {
