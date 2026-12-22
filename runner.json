@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9336000081021881,
+  "fx_rate_to_eur": 0.933300030095298,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1055,6 +1055,10 @@
     {
       "time": "2026-12-22T09:40:14+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T09:45:27+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1245,19 +1249,21 @@
       "bf049911-44c6-35d6-b709-c87a910d6b23",
       "ec602d66-4a85-3519-bf2e-84e82419d40f",
       "dff460df-dfa2-315a-a776-35c03d2374dc",
+      "8e76a720-46a5-350f-872f-aaf773834922",
       "a9b70500-75e2-389e-aea6-fb8e315788f1",
       "76a98d41-7912-3358-bdab-0532fe7562fc",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
       "73468939-e29c-374d-8aca-64f6158df37b",
       "5a7ba0c7-ee16-375f-a515-52833e133155",
-      "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
+      "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
-      "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
       "538c4495-0713-3468-bf9f-56d0dd92b17d",
       "1e600893-b90a-351e-ba46-88309aef018b",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
+      "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
       "5536b388-4802-399c-917c-46703696cd36",
       "37ad511d-4b92-3de7-b3f8-9ec5a1989ad1",
       "f0a24d6b-ded1-307d-968a-432995994d18",
@@ -1540,6 +1546,7 @@
     ],
     "AMZN": [
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
+      "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
       "2e0e8ed9-5534-37df-a241-78698e703a4b",
       "893745df-45d8-3c6f-bd1b-89b6524ac31d",
@@ -1548,7 +1555,6 @@
       "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
-      "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
@@ -1558,6 +1564,7 @@
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
       "e22de729-96a8-3548-a243-b920805e7269",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
+      "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a2e99f29-9ff8-3ea6-bdb7-01067f3de9c2",
       "9f64b46b-677d-3191-accb-0d1728a0d13e",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
@@ -2199,32 +2206,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:04:41+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet auf eine positive Entwicklung im AI-Sektor hin, mit Anthropic, was jedoch nicht direkt auf ANT einwirkt. Der negative Marktstatus und die anderen Makro-Risiken bleiben unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic's AI Hiring Spree Sends Signal to Stock Investors",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropics-ai-hiring-spree-sends-175942407.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:09:22+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen berichten über den ersten Tag von Anthropic im Nasdaq 100 und betreffen nicht direkt Microsoft (MSFT). Die Marktlage bleibt im Moment neutral, da keine klaren negativen oder positiven Indikatoren für MSFT vorliegen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic Slides 7% on Its First Day in the Nasdaq 100, Snapping a Six-Day Winning Streak as Index-Driven Support Is Put to the Test",
-          "link": "https://247wallst.com/investing/2026/12/21/anthropic-slides-7-on-its-first-day-in-the-nasdaq-100-snapping-a-six-day-winning-streak-as-index-driven-support-is-put-to-the-test/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:09:15+00:00",
       "symbol": "NVDA",
@@ -5176,6 +5157,36 @@
         {
           "title": "Satya Nadella Echoes Jamie Dimon: Paying AI Labs for Cyber Defense Is “Buying a Fire Extinguisher From the Arsonists”",
           "link": "https://www.tikr.com/blog/satya-nadella-echoes-jamie-dimon-paying-ai-labs-for-cyber-defense-is-buying-a-fire-extinguisher-from-the-arsonists?ref=yahoofinance&tlnk=yf-261222-cc4fxpc2&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:45:07+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik, aber keine klaren Kursrelevanten Ereignisse. Die Schlagzeile verweist lediglich auf einige Unternehmen, ohne spezifische Ereignisse zu erwähnen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "The Zacks Analyst Blog Highlights NVIDIA, Walmart, Merck, Precipio and SOAR AI",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-nvidia-083800634.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:45:11+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "neutrale Lage mit kurzfristigen Meldungen, keine eindeutige Kursbewegung",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Better Buy for 2027: Amazon vs Costco",
+          "link": "https://www.fool.com/investing/2026/12/22/better-buy-for-2027-amazon-vs-costco/?.tsrc=rss"
         }
       ]
     }
