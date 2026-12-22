@@ -1,25 +1,25 @@
-# Paper-Trading 2026-12-21 (Spielgeld, keine echten Orders)
+# Paper-Trading 2026-12-22 (Spielgeld, keine echten Orders)
 
 Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,339.00 |
-| Marktwert Portfolio | 4,499.40 | 4,201.99 |
-| Liquidität (Cash) | 5,496.47 | 5,133.15 |
-| **Depotwert gesamt** | **9,995.87** | **9,335.14** |
+| Startkapital | 10,000.00 | 9,343.00 |
+| Marktwert Portfolio | 4,499.40 | 4,203.79 |
+| Liquidität (Cash) | 5,496.47 | 5,135.35 |
+| **Depotwert gesamt** | **9,995.87** | **9,339.14** |
 | **Performance seit Start** | **-4.13 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betrifft eine strategische Entscheidung von Apple bezüglich der Nutzung von Siri und den iCloud+ Upgrades. Obwohl dies potenziell Einfluss auf die Zukunftskursentwicklung haben kann, ist derzeit keine klare Kursrichtung abzuleiten. Da die allgemeine Lage für AAPL positiv ist und kein)
+- AAPL (aufwaerts): hold – Kurs 342.01
 - MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten beziehen sich nicht direkt auf NVDA und sind im Moment neutral bis positiv für den Markt. Geopolitische Unsicherheiten bleiben als Risiko bestehen, aber es gibt keine klaren Indikatoren für eine Änderung der Strategie.)
-- AMZN (aufwaerts): hold – Kurs 269.62; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine positive Marktstimmung hin, die jedoch keine klaren Kursrelevanz für AMZN hat. Das Lagebild bleibt neutral, und es gibt keine Anhaltspunkte für eine Änderung der Strategie.)
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine allgemeine positive Marktstimmung hin, die sich jedoch nicht direkt auf GOOGL auswirkt. Das Lagebild bleibt positiv, und es gibt keinerlei Hinweise auf spezifische Risiken, die eine Veränderung der Strategie rechtfertigen würden.)
+- NVDA (volatil): hold – Kurs 141.44; 2 neue Meldung(en), Sprachmodell: kauf_pausieren (Geopolitische Unsicherheiten und trade-relevante Maßnahmen)
+- AMZN (aufwaerts): hold – Kurs 269.62
+- GOOGL (abwaerts): hold – Kurs 290.16
 - META (seitwaerts): hold – Kurs 722.49
-- JPM (seitwaerts): hold – Kurs 305.93; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine stabil gehaltene Kapitalreserveforderung hin, was keinen direkten negativen Einfluss auf JPMorgan hat und bereits im Preis eingepreist ist. Das Makrolagebild ist gemischt, was eine aktive Strategie nicht rechtfertigt.)
+- JPM (seitwaerts): hold – Kurs 305.93; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine positive Entwicklung für JPMorgan, da die Bank unter den gegebenen Kriterien keine höhere Kapitalerhöhung unterliegen wird. Dieser Aspekt ist positiv und reduziert das Risiko. Allerdings gibt es weiterhin gespaltene geopolitische und regulative Herausforderungen, )
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78
 - SPY (volatil): hold – Kurs 731.48

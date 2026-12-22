@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9338999710654494,
+  "fx_rate_to_eur": 0.9343000135323347,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -855,6 +855,10 @@
     {
       "time": "2026-12-21T23:34:49+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T00:04:40+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -1029,7 +1033,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
-      "b2f51ee4-7210-488c-850b-9e08b8555b95",
+      "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
+      "c97d0848-dd46-30ee-94fd-cd72043f45b0",
       "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
       "78f542a3-8e58-3804-ae6b-df1a1c433a65",
       "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
@@ -1045,6 +1050,7 @@
       "dff00df9-2c26-3c20-ae42-59cbbdb10a5f",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
+      "b2f51ee4-7210-488c-850b-9e08b8555b95",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "c72e3051-d475-3cd4-a586-8cb50d1c3d94",
       "abcee58e-70f1-3a12-95dd-4cbe04bad54c",
@@ -1564,6 +1570,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "cbf81a15-06bc-3480-992f-171014e0027a",
       "76fe75bf-2e33-3b8c-8b6e-8cf825b6fb05",
       "a2fbdfe9-9dc3-3da8-9c63-aca49f1513fe",
       "d034866b-ba9d-3de8-881d-4c31533c6896",
@@ -1578,11 +1585,11 @@
       "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
       "f3d572bc-7793-304f-97b2-a5aab8f7d4b6",
       "91ffbb33-e860-3f94-b9d7-c6692bbf6908",
-      "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
+      "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "9a8bffc9-ed94-3f5b-b95a-98e2daa18bec",
       "7214da93-467f-3991-9ec0-7f862f475838",
       "8128214d-9c4e-302b-a586-f720b598708f",
@@ -1732,8 +1739,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1901,36 +1908,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T16:29:19+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile berichtet über einen strategischen Schritt bei Amazon, der jedoch nicht direkt auf Apple einwirkt. Das Lagebild bleibt positiv, und es gibt keinerlei Indikatoren für negative Auswirkungen auf Apple.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon opens storefront to AI assistant Instinct in notable strategic shift",
-          "link": "https://finance.yahoo.com/technology/ai/articles/amazon-opens-storefront-ai-assistant-161827088.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:29:26+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten betreffen andere Unternehmen und die Strategie für NVDA ist derzeit nicht aktiv.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Micron Just Demolished Earnings, but the Stock Is Still Plunging. The Reason Is Obvious.",
-          "link": "https://www.fool.com/investing/2026/12/21/micron-just-demolished-earnings-but-the-stock-is-still-plunging-the-reason-is-obvious/?.tsrc=rss"
-        },
-        {
-          "title": "Capital One Buys Itself Used Cars For Christmas",
-          "link": "https://app.moby.co/home/news/news-capital-one-buys-itself-used-cars-for-christmas?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T16:29:28+00:00",
       "symbol": "AMZN",
@@ -4878,6 +4855,36 @@
         {
           "title": "Fed holds JPMorgan, BofA capital surcharges flat through 2027",
           "link": "https://finance.yahoo.com/economy/policy/articles/fed-holds-jpmorgan-bofa-capital-233022373.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "kauf_pausieren",
+      "reason": "Geopolitische Unsicherheiten und trade-relevante Maßnahmen",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Congress Clears Sweeping AI Chip Curbs For China After Nvidia Scandal",
+          "link": "https://stocktwits.com/news-articles/markets/equity/congress-clears-sweeping-ai-chip-curbs-for-china-after-nvidia-scandal/cNdQ8C0RaEZ?.tsrc=rss"
+        },
+        {
+          "title": "Michael Burry Exits Nvidia Completely In Less Than A Week, Re-Shorts Palantir Over ‘Laughable’ Valuation",
+          "link": "https://stocktwits.com/news-articles/markets/equity/michael-burry-exits-nvidia-completely-in-less-than-a-week-re-shorts-palantir-over-laughable-valuation/cNdQ8NDRaEl?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf eine positive Entwicklung für JPMorgan, da die Bank unter den gegebenen Kriterien keine höhere Kapitalerhöhung unterliegen wird. Dieser Aspekt ist positiv und reduziert das Risiko. Allerdings gibt es weiterhin gespaltene geopolitische und regulative Herausforderungen, ",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "JPMorgan Chase & Co, Bank of America Avoid Higher Capital Surcharges Next Year Under Fed Cap",
+          "link": "https://finance.yahoo.com/economy/policy/articles/jpmorgan-chase-co-bank-america-235137314.html?.tsrc=rss"
         }
       ]
     }
