@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9346000100494529,
-  "last_equity": 10022.093462482451,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 10023.215502277373,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1415,6 +1415,10 @@
     {
       "time": "2026-12-22T16:50:31+00:00",
       "equity": 10022.09
+    },
+    {
+      "time": "2026-12-22T16:55:25+00:00",
+      "equity": 10023.22
     }
   ],
   "start_capital": 10000.0,
@@ -1673,6 +1677,7 @@
       "aac5b07e-e217-3e67-9ebf-92ea152b0b03",
       "957cda4a-7161-353e-8986-6f858f833dcf",
       "0bef465b-24f9-3ce1-ba00-06fae8314ad6",
+      "e089fb8b-2d86-3292-8f3f-031157d3e1bc",
       "a8fda3e0-bdab-3d45-94ef-deb14b2a7404",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "0e1120d4-ca15-384b-b612-ccdb60e99590",
@@ -1962,8 +1967,7 @@
       "acf49044-8f15-337e-b7d8-5eb61374f708",
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "60e9d04d-2e44-3dee-abbb-4bfdb17c457b",
-      "537bcb6a-6007-31f6-a334-bbac17057540",
-      "84b922ad-e1b1-3e51-910f-25a9a9ed6410"
+      "537bcb6a-6007-31f6-a334-bbac17057540"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -1979,13 +1983,13 @@
       "a815f510-8b1c-3b48-9e40-5dbec20ff1dc",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
-      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
+      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
@@ -2446,6 +2450,7 @@
     ],
     "XOM": [
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
+      "afcb6f71-dc9b-37e5-b277-7c7c9f7648af",
       "473ad38c-070f-349d-bc37-73bdca39db25",
       "ae27c038-9a76-35a9-b06c-e4f5c8b8765b",
       "74eba2b7-021d-3cdb-8830-281c9246a596",
@@ -2486,6 +2491,7 @@
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
       "e0ddf50b-6892-348d-8451-163686e59fb6",
       "bc011b10-232a-3b68-a341-a6b9626d3306",
+      "3aed5922-da6b-331a-9f89-cf185cd17a28",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "f31c2ef5-044c-3aea-89fe-e0963ab4c58c",
       "af54432c-92cc-32c7-a6db-f8ab4484f3d2",
@@ -2597,8 +2603,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2816,66 +2822,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T16:50:06+00:00",
-    "MSFT": "2026-12-22T16:50:02+00:00",
-    "NVDA": "2026-12-22T16:50:13+00:00",
-    "AMZN": "2026-12-22T16:50:15+00:00",
-    "GOOGL": "2026-12-22T16:50:16+00:00",
-    "META": "2026-12-22T16:50:17+00:00",
-    "JPM": "2026-12-22T16:50:19+00:00",
-    "XOM": "2026-12-22T16:50:19+00:00",
-    "KO": "2026-12-22T16:50:18+00:00",
-    "SPY": "2026-12-22T16:50:22+00:00",
-    "SH": "2026-12-22T16:49:20+00:00",
-    "PSQ": "2026-12-22T16:50:24+00:00",
-    "ANT": "2026-12-22T16:50:30+00:00"
+    "AAPL": "2026-12-22T16:55:10+00:00",
+    "MSFT": "2026-12-22T16:55:03+00:00",
+    "NVDA": "2026-12-22T16:55:02+00:00",
+    "AMZN": "2026-12-22T16:55:12+00:00",
+    "GOOGL": "2026-12-22T16:55:14+00:00",
+    "META": "2026-12-22T16:55:15+00:00",
+    "JPM": "2026-12-22T16:55:14+00:00",
+    "XOM": "2026-12-22T16:55:18+00:00",
+    "KO": "2026-12-22T16:55:20+00:00",
+    "SPY": "2026-12-22T16:55:19+00:00",
+    "SH": "2026-12-22T16:55:21+00:00",
+    "PSQ": "2026-12-22T16:54:00+00:00",
+    "ANT": "2026-12-22T16:55:23+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T12:30:05+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen weisen auf zukunftsmahnende Aspekte für die AI-Branche hin, die zum Teil negative, zum Teil positive Auswirkungen haben könnten. Da die Strategie auf Tageskerzen basiert und keine aktive Position vorhanden ist, wird die Analyse auf den nächsten Tagesabschluss verschoben.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Opinion: The AI Trade “Simultaneously Demands Higher Rates” by Driving Inflation, per Luke Gromen. Meta and Microsoft’s Build Gets Pricier",
-          "link": "https://www.tikr.com/blog/opinion-the-ai-trade-simultaneously-demands-higher-rates-by-driving-inflation-per-luke-gromen-meta-and-microsofts-build-gets-pricier?ref=yahoofinance&tlnk=yf-261222-jcfmf7p8&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:30:09+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Opinion: The AI Trade “Simultaneously Demands Higher Rates” by Driving Inflation, per Luke Gromen. Meta and Microsoft’s Build Gets Pricier",
-          "link": "https://www.tikr.com/blog/opinion-the-ai-trade-simultaneously-demands-higher-rates-by-driving-inflation-per-luke-gromen-meta-and-microsofts-build-gets-pricier?ref=yahoofinance&tlnk=yf-261222-jcfmf7p8&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:30:12+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet auf mögliche Nachwirkungen von AI auf Zinssätze hin, was jedoch nicht direkt Meta betreffen würde. Der VIX-Index zeigt eine sinkende Volatilität, was ein Indikator für eine stabilere Marktzustand ist. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächste",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Opinion: The AI Trade “Simultaneously Demands Higher Rates” by Driving Inflation, per Luke Gromen. Meta and Microsoft’s Build Gets Pricier",
-          "link": "https://www.tikr.com/blog/opinion-the-ai-trade-simultaneously-demands-higher-rates-by-driving-inflation-per-luke-gromen-meta-and-microsofts-build-gets-pricier?ref=yahoofinance&tlnk=yf-261222-jcfmf7p8&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T12:35:06+00:00",
       "symbol": "MSFT",
@@ -5912,6 +5874,48 @@
           "link": "https://finance.yahoo.com/markets/stocks/article/majority-of-investors-see-an-ai-capex-cliff-by-2028-barclays-survey-shows-164858289.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T16:55:13+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "SAP agrees to buy Pigment for €3 billion",
+          "link": "https://www.axios.com/2026/12/22/sap-pigment-erp#utm_source=yahoo_finance&utm_medium=partner&utm_campaign=subs-partner-yahoo-finance-AI?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:55:20+00:00",
+      "symbol": "XOM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt XOM (Exxon, ExxonMobil) im Titel",
+      "headlines": [
+        {
+          "title": "Goldman Sachs Sees Oil Prices Defying Wall Street",
+          "link": "https://finance.yahoo.com/energy/articles/goldman-sachs-sees-oil-prices-163303775.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:55:21+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": [
+        {
+          "title": "Wolverine Adds Former Macy’s Finance Head Felicia Williams to Its Board",
+          "link": "https://wwd.com/footwear-news/shoe-industry-news/wolverine-worldwide-felicia-williams-board-appointment-1239509757/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5919,15 +5923,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 139.43,
+      "last": 138.91,
       "anchor": 111.04,
       "zone": [
-        132.06,
-        142.38
+        132.01,
+        142.28
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T16:50:30+00:00"
+      "time": "2026-12-22T16:55:23+00:00"
     }
   },
   "news_block": {
