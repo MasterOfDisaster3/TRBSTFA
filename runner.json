@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9346000100494529,
+  "fx_rate_to_eur": 0.9346999822722951,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1159,6 +1159,10 @@
     {
       "time": "2026-12-22T11:50:16+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T11:55:20+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1355,6 +1359,8 @@
     ],
     "NVDA": [
       "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
+      "5349378a-81a6-3c9c-8350-b9d49b53fca3",
+      "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "b6c801b1-eb67-3138-ba1a-93d0566e300d",
       "476109eb-e73f-356b-8544-5eda5b2d32a1",
       "a52eab8f-ad16-328a-b5a6-0d31cd63b93d",
@@ -1365,13 +1371,13 @@
       "4359ca57-5a78-3518-9f72-e0b9a4cf9a9a",
       "42c105da-71f5-3ce4-9784-357ee601bd6e",
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
-      "87f5af15-9d00-397a-83ff-06001ca72015",
-      "51e4be81-aa39-37a7-a476-f200ba26489e",
       "c7906ac8-a799-3611-9ee4-651a203b1bba",
       "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "87f5af15-9d00-397a-83ff-06001ca72015",
+      "51e4be81-aa39-37a7-a476-f200ba26489e",
       "f09e3a55-aa15-4500-9755-e0147297c9eb",
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
@@ -1651,9 +1657,7 @@
       "dcc2548a-54e2-3fc6-92b3-57cbe3756b05",
       "42c01f7d-6114-3c79-a182-2a6682758ae2",
       "819754fb-881f-3ac6-b08e-4aab179ee1a3",
-      "2452fbc5-2b65-43e6-9dac-43ea79cdc838",
-      "870826b5-e111-3062-bb64-d32df6906ee6",
-      "79dbb7f2-f422-3ccc-942c-814698bbfbbb"
+      "2452fbc5-2b65-43e6-9dac-43ea79cdc838"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1667,6 +1671,7 @@
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
+      "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
@@ -1780,6 +1785,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "ffff0fb0-6bac-3751-b20b-ca475cb14ac0",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "de1d1fc9-6f7b-3985-8ac1-23abdeb5f213",
@@ -2153,8 +2159,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2344,57 +2350,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T19:34:29+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen: Amazon tritt in eine 20-Jahrige Nuklearkraftvertragsvereinbarung mit einer Leistung von 1,872 MW ein. Dieser Schritt könnte langfristig positive Auswirkungen auf die Energieversorgung und -kosten haben und könnte als Innovationsbewusstsein gesehen werden, was die AI-Kritik ents",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon Signs a 20-Year, 1,872 MW Nuclear Deal, Sending Vistra Stock Up 5%",
-          "link": "https://finance.yahoo.com/energy/articles/amazon-signs-20-1-872-192634558.html?.tsrc=rss"
-        },
-        {
-          "title": "Amazon Stock Rises as It Locks In 1,872 MW of Nuclear Power",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/amazon-stock-rises-locks-1-192554434.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:34:32+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich nicht direkt auf Meta und gibt es aktuell keine kursrelevanten Risiken oder Anpassungen im Markt. Die Strategie sollte beibehalten.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "RBC Names Meta a 2027 Best Idea as Meta Stock Rises 3%",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/rbc-names-meta-2027-best-192626312.html?.tsrc=rss"
-        },
-        {
-          "title": "Amazon Signs a 20-Year, 1,872 MW Nuclear Deal, Sending Vistra Stock Up 5%",
-          "link": "https://finance.yahoo.com/energy/articles/amazon-signs-20-1-872-192634558.html?.tsrc=rss"
-        },
-        {
-          "title": "Is Booking Holdings Stock's Drop A Chance To Buy?",
-          "link": "https://www.trefis.com/stock/bkng/articles/637091/is-booking-holdings-stock-s-drop-a-chance-to-buy/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:34:38+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten sind nicht kursrelevant und die Makrolage zeigt keine klare Richtung.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "PepsiCo's Snacks Earned Twice What Its Drinks Did",
-          "link": "https://www.trefis.com/stock/pep/articles/636941/pepsico-at-139-its-north-american-chips-earned-twice-what-its-drinks-did-in-2025/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T19:34:42+00:00",
       "symbol": "ANT",
@@ -5343,6 +5298,49 @@
         {
           "title": "Rivian takes on Nvidia GPUs with its own chips -- The early results look promising",
           "link": "https://finance.yahoo.com/technology/ai/articles/rivian-takes-nvidia-gpus-own-112413441.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:55:05+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und die Schlagzeile bezieht sich auf potenzielle zukünftige Erträge, was noch nicht sichtbar in den Kurs ist.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "A $500 Investment in Nvidia Could Be Worth This Much by the End of 2027",
+          "link": "https://www.fool.com/investing/2026/12/22/a-usd500-investment-in-nvidia-could-be-worth-this-much-by-the-end-of-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:55:08+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Goldman Sachs Expects Big Tech to Sell $440 Billion of Bonds in 2027. Here's What Investors Should Do Now",
+          "link": "https://www.fool.com/investing/2026/12/22/goldman-sachs-expects-big-tech-to-sell-usd440-billion-of-bonds-in-2027-here-s-what-investors-should-do-now/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:55:09+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Goldman Sachs Expects Big Tech to Sell $440 Billion of Bonds in 2027. Here's What Investors Should Do Now",
+          "link": "https://www.fool.com/investing/2026/12/22/goldman-sachs-expects-big-tech-to-sell-usd440-billion-of-bonds-in-2027-here-s-what-investors-should-do-now/?.tsrc=rss"
         }
       ]
     }
