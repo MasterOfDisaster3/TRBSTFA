@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9342000228076177,
-  "last_equity": 10021.638185993193,
+  "last_equity": 10022.313173786162,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1499,6 +1499,10 @@
     {
       "time": "2026-12-22T18:35:27+00:00",
       "equity": 10021.64
+    },
+    {
+      "time": "2026-12-22T18:40:26+00:00",
+      "equity": 10022.31
     }
   ],
   "start_capital": 10000.0,
@@ -1771,22 +1775,25 @@
       "46713f8b-e3d2-4cc5-af1a-0563338b476a",
       "f9379731-9c9c-49d3-ab75-c6c4d385abc7",
       "fbc19902-3492-4f6b-8c54-7b67f499babf",
+      "cfc04612-2171-35cc-822a-84afa84494f3",
+      "099e9140-5166-370d-9ddd-9b3821c6fcb8",
       "16e98903-5f86-3a77-9b46-c1d2c058c790",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "ef47e285-66f2-34b4-b497-1c6c12e42a15",
-      "a08740f5-3a28-36b0-90ec-7da1cdb85789",
-      "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
-      "05f01504-1866-3e7e-89e8-5531af24e9e5",
       "cac3ae54-e7f7-355e-9422-cd650cbb0c69",
       "bed07236-2a35-3efb-93cf-e4c165000e72",
       "0ca5ea35-f144-3868-b5cf-6b5e3fd45f35",
       "2c0e3b8e-57e6-3e55-9d92-b2175b375ec7",
       "171fac8f-b075-36ab-b617-832a7ac195a0",
+      "8737d006-5e26-3ecd-a179-ce808ca12248",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "e50749c0-c1e2-362b-a535-cd4d15971d2f",
-      "a7ee2596-0e40-3bad-abf4-6e81a3901782",
-      "f8b41ea9-2c6e-3723-9c78-c0f3fdfd855a",
       "5fff6b2a-9832-3811-b1b0-92a57807bcfc",
+      "a7ee2596-0e40-3bad-abf4-6e81a3901782",
+      "a08740f5-3a28-36b0-90ec-7da1cdb85789",
+      "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
+      "05f01504-1866-3e7e-89e8-5531af24e9e5",
+      "f8b41ea9-2c6e-3723-9c78-c0f3fdfd855a",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "62abe28d-0153-33df-9429-b37f06a848f2",
       "d17e15d9-b8e1-3b86-97f4-4f3164c57ea3",
@@ -2064,10 +2071,7 @@
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
       "489b5bd8-280b-357a-9126-586f9ec948af",
       "9d1e1f15-bbf9-3465-91b3-55c1041e1878",
-      "445ece18-d158-3e23-bcb2-93f24e6faa6e",
-      "10b4547d-e857-32fb-af3e-eb0174f82d26",
-      "f17e7368-0891-38b1-86c7-1fd8620d1f59",
-      "e609c1e6-79de-382e-91f4-8406686ada71"
+      "445ece18-d158-3e23-bcb2-93f24e6faa6e"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2962,36 +2966,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T18:35:11+00:00",
-    "MSFT": "2026-12-22T18:35:03+00:00",
-    "NVDA": "2026-12-22T18:35:12+00:00",
-    "AMZN": "2026-12-22T18:35:13+00:00",
-    "GOOGL": "2026-12-22T18:35:13+00:00",
-    "META": "2026-12-22T18:35:14+00:00",
-    "JPM": "2026-12-22T18:35:13+00:00",
-    "XOM": "2026-12-22T18:35:14+00:00",
-    "KO": "2026-12-22T18:35:17+00:00",
-    "SPY": "2026-12-22T18:35:19+00:00",
-    "SH": "2026-12-22T18:34:14+00:00",
-    "PSQ": "2026-12-22T18:34:27+00:00",
-    "ANT": "2026-12-22T18:35:24+00:00"
+    "AAPL": "2026-12-22T18:40:09+00:00",
+    "MSFT": "2026-12-22T18:40:10+00:00",
+    "NVDA": "2026-12-22T18:40:11+00:00",
+    "AMZN": "2026-12-22T18:40:13+00:00",
+    "GOOGL": "2026-12-22T18:40:14+00:00",
+    "META": "2026-12-22T18:40:15+00:00",
+    "JPM": "2026-12-22T18:40:13+00:00",
+    "XOM": "2026-12-22T18:40:01+00:00",
+    "KO": "2026-12-22T18:40:19+00:00",
+    "SPY": "2026-12-22T18:40:20+00:00",
+    "SH": "2026-12-22T18:40:11+00:00",
+    "PSQ": "2026-12-22T18:40:20+00:00",
+    "ANT": "2026-12-22T18:40:24+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T13:55:08+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "S&P 500 Outlook: Is the AI Exit Overdone, or Are Defensives the Trap?",
-          "link": "https://www.trefis.com/stock/spy/articles/637461/sp-500-outlook-is-the-ai-exit-overdone-or-are-defensives-the-trap/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T13:55:09+00:00",
       "symbol": "NVDA",
@@ -6104,6 +6094,28 @@
           "link": "https://247wallst.com/investing/2026/12/22/in-2026-elon-musk-made-more-than-anyone-in-the-world/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T18:40:14+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Carnival Can Grow Without Building a Single New Ship",
+          "link": "https://www.fool.com/investing/2026/12/22/carnival-can-grow-without-building-a-single-new-ship/?.tsrc=rss"
+        },
+        {
+          "title": "Congress Could Slam the Brakes on the AI Boom in 2027. Here's What That Means for These 3 Stocks.",
+          "link": "https://www.fool.com/investing/2026/12/22/congress-could-slam-the-brakes-on-the-ai-boom-in-2027-here-s-what-that-means-for-these-3-stocks/?.tsrc=rss"
+        },
+        {
+          "title": "Shopify Stock Is Back Near Its Record High. Here's What I Think of It Now.",
+          "link": "https://www.fool.com/investing/2026/12/22/shopify-stock-is-back-near-its-record-high-here-s-what-i-think-of-it-now/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6111,15 +6123,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.55,
+      "last": 137.01,
       "anchor": 111.04,
       "zone": [
-        131.78,
-        141.8
+        131.82,
+        141.9
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T18:35:24+00:00"
+      "time": "2026-12-22T18:40:24+00:00"
     }
   },
   "news_block": {
