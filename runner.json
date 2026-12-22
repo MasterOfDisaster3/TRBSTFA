@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9343000135323347,
+  "fx_rate_to_eur": 0.9342000228076177,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1191,6 +1191,10 @@
     {
       "time": "2026-12-22T12:30:24+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T12:35:23+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1282,13 +1286,14 @@
       "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "ddc2580e-46a8-386a-b501-45bf0015b94d",
       "af2cfd65-c95c-3cdd-8ddc-04654660a6e1",
-      "a0b1109e-1520-3528-9d82-92a845c4114c",
       "50266684-1727-3e90-bb26-77e5eec0df52",
+      "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "140693fd-6c38-33d1-a58d-208b47d44496",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
+      "a0b1109e-1520-3528-9d82-92a845c4114c",
       "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "5a163987-3090-38c5-8a40-bc332343f670",
@@ -1390,7 +1395,6 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
-      "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
       "87787fac-70bb-3059-aaf5-e0c38898be6d",
       "fa28f014-3de6-3351-9704-b2acc1bacc32",
       "062c7aa4-4941-3e6b-bd8d-44ce03fded67",
@@ -1401,13 +1405,19 @@
       "b6c801b1-eb67-3138-ba1a-93d0566e300d",
       "476109eb-e73f-356b-8544-5eda5b2d32a1",
       "a52eab8f-ad16-328a-b5a6-0d31cd63b93d",
-      "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
-      "708342d9-65ca-30ed-9d45-f19442c9a216",
-      "50266684-1727-3e90-bb26-77e5eec0df52",
+      "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
+      "72d6f23d-c668-39ec-80c7-aa67e74e9453",
       "3aafc1ff-54d4-35dd-85e8-674f1dec688a",
+      "3067e02a-fad2-3d8e-9a7e-ed683f60d99a",
+      "b7d42d13-6de7-3228-97f4-8cf8f8e4789b",
       "c7906ac8-a799-3611-9ee4-651a203b1bba",
       "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
+      "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
+      "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
+      "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
+      "708342d9-65ca-30ed-9d45-f19442c9a216",
+      "50266684-1727-3e90-bb26-77e5eec0df52",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "4359ca57-5a78-3518-9f72-e0b9a4cf9a9a",
       "42c105da-71f5-3ce4-9784-357ee601bd6e",
@@ -1684,12 +1694,7 @@
       "1cec7b51-2118-33bd-af6b-830c7f959194",
       "600b3096-c0b2-39a7-b207-ba76da727f0d",
       "efec6922-0a03-34d6-88bb-0bbc000dca55",
-      "89083b13-8d46-3e93-b708-e5d86a2c29a3",
-      "77f44396-a3c4-3617-a9b0-c54b9aedf12a",
-      "8621d85f-ef53-3900-b989-d01ddbc517d8",
-      "d47727f9-4685-36cb-8865-1fd7cfb474a4",
-      "dd6b83fb-4bea-3b0c-9498-20e4100d876f",
-      "c01fa474-5ff3-349f-9deb-75dd9e449333"
+      "89083b13-8d46-3e93-b708-e5d86a2c29a3"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1703,7 +1708,7 @@
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
-      "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
+      "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
@@ -1711,6 +1716,7 @@
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
@@ -2205,12 +2211,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
       "c8ea7eb9-d40f-382e-af52-f677e6b8bab6",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
@@ -2226,9 +2233,9 @@
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
-      "09033f6e-4c65-368e-82c0-9064f570fc96",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
+      "09033f6e-4c65-368e-82c0-9064f570fc96",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
       "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
@@ -2397,66 +2404,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T20:19:26+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen beziehen sich auf Nvidia und haben keinen direkten Einfluss auf MSFT.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "VOO Lost 93% Measured In Nvidia Over Ten Years",
-          "link": "https://www.trefis.com/stock/voo/articles/636988/voo-lost-93-measured-in-nvidia-in-2019-nvidia-was-its-38th-stock/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:19:26+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf andere Unternehmen und haben keinen direkten Einfluss auf NVDA. Die makroökonomischen Indikatoren sind variierend, jedoch gibt es kein klares negatives Ereignis, das eine Änderung der Strategie erfordern würde.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "VOO Lost 93% Measured In Nvidia Over Ten Years",
-          "link": "https://www.trefis.com/stock/voo/articles/636988/voo-lost-93-measured-in-nvidia-in-2019-nvidia-was-its-38th-stock/2026-12-21?.tsrc=rss"
-        },
-        {
-          "title": "IonQ Has Soared 55% in a Month, Yet It’s Still Down 19% This Year. What Will It Take to Get IONQ Stock Back to $45?",
-          "link": "https://247wallst.com/investing/2026/12/21/ionq-has-soared-55-in-a-month-yet-its-still-down-19-this-year-what-will-it-take-to-get-ionq-stock-back-to-45/?.tsrc=rss"
-        },
-        {
-          "title": "Coherent Is Up 33% Over the Past Month, but the Optics Rally Is Slowing Down. Can COHR Still Hit $350 by 2027?",
-          "link": "https://247wallst.com/investing/2026/12/21/coherent-is-up-33-over-the-past-month-but-the-optics-rally-is-slowing-down-can-cohr-still-hit-350-by-2027/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:19:36+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf einen Vergleich von VOO und SPY und weisen keine Kursrelevanten Informationen für SPY zu.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "VOO vs. SPY: One Pulled In About $200 Billion in 2026. The Other Got Just $422 Million",
-          "link": "https://247wallst.com/investing/2026/12/21/voo-vs-spy-one-pulled-in-about-200-billion-in-2026-the-other-got-just-422-million/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:24:23+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "What Could Apple (AAPL) Opening iPhone Replies to Rival Watches Mean in Japan?",
-          "link": "https://finance.yahoo.com/technology/articles/could-apple-aapl-opening-iphone-200627610.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T20:24:24+00:00",
       "symbol": "MSFT",
@@ -5426,6 +5373,71 @@
           "link": "https://www.tikr.com/blog/opinion-the-ai-trade-simultaneously-demands-higher-rates-by-driving-inflation-per-luke-gromen-meta-and-microsofts-build-gets-pricier?ref=yahoofinance&tlnk=yf-261222-jcfmf7p8&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T12:35:06+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Oracle Is Up 28% in About a Week. Can It Get Back to $170?",
+          "link": "https://247wallst.com/investing/2026/12/22/oracle-is-up-28-in-about-a-week-can-it-get-back-to-170/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:35:07+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 5 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "What the Partial Collapse of a $45 Billion Anthropic Data Center Signals for the AI Buildout",
+          "link": "https://247wallst.com/investing/2026/12/22/what-the-partial-collapse-of-a-45-billion-anthropic-data-center-signals-for-the-ai-buildout/?.tsrc=rss"
+        },
+        {
+          "title": "Coatue and Tiger Global Own $3 Billion of Broadcom. After a 6-Month Downturn, Baird Says 76% Returns Are Coming",
+          "link": "https://247wallst.com/investing/2026/12/22/coatue-and-tiger-global-own-3-billion-of-broadcom-after-a-6-month-downturn-baird-says-76-returns-are-coming/?.tsrc=rss"
+        },
+        {
+          "title": "Do new U.S. chip export controls create a buy setup or more risk?",
+          "link": "https://finance.yahoo.com/technology/articles/u-chip-export-controls-create-122109386.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:35:08+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Oracle Is Up 28% in About a Week. Can It Get Back to $170?",
+          "link": "https://247wallst.com/investing/2026/12/22/oracle-is-up-28-in-about-a-week-can-it-get-back-to-170/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:35:21+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "Konzentrationssektor-Risiko: Partialer Zusammenbruch eines großen Datenzentrums könnte die Stabilität des AI-Markts beeinträchtigen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "What the Partial Collapse of a $45 Billion Anthropic Data Center Signals for the AI Buildout",
+          "link": "https://247wallst.com/investing/2026/12/22/what-the-partial-collapse-of-a-45-billion-anthropic-data-center-signals-for-the-ai-buildout/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5458,8 +5470,8 @@
     "ANT": {
       "since": "2026-12-22T07:25:09+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Anthropic, die Firma hinter ANT, hat neue Modellversionen veröffentlicht. Dieses Ereignis ändert möglicherweise die Grundlage des Unternehmens und sollte genauer geprüft werden."
+      "count": 2,
+      "reason": "Konzentrationssektor-Risiko: Partialer Zusammenbruch eines großen Datenzentrums könnte die Stabilität des AI-Markts beeinträchtigen."
     },
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",

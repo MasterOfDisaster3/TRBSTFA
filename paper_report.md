@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,343.00 |
-| Marktwert Portfolio | 3,815.38 | 3,564.71 |
-| Liquidität (Cash) | 6,179.80 | 5,773.79 |
-| **Depotwert gesamt** | **9,995.18** | **9,338.50** |
+| Startkapital | 10,000.00 | 9,342.00 |
+| Marktwert Portfolio | 3,815.38 | 3,564.33 |
+| Liquidität (Cash) | 6,179.80 | 5,773.17 |
+| **Depotwert gesamt** | **9,995.18** | **9,337.50** |
 | **Performance seit Start** | **-4.82 (-0.05 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen auf zukunftsmahnende Aspekte für die AI-Branche hin, die zum Teil negative, zum Teil positive Auswirkungen haben könnten. Da die Strategie auf Tageskerzen basiert und keine aktive Position vorhanden ist, wird die Analyse auf den nächsten Tagesabschluss verschoben.)
+- MSFT (aufwaerts): hold – Kurs 458.76
 - NVDA (volatil): hold – Kurs 141.44
 - AMZN (aufwaerts): hold – Kurs 269.62
 - GOOGL (abwaerts): hold – Kurs 290.16
-- META (seitwaerts): hold – Kurs 722.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet auf mögliche Nachwirkungen von AI auf Zinssätze hin, was jedoch nicht direkt Meta betreffen würde. Der VIX-Index zeigt eine sinkende Volatilität, was ein Indikator für eine stabilere Marktzustand ist. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächste)
+- META (seitwaerts): hold – Kurs 722.49
 - JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78
