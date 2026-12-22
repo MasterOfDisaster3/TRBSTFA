@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9348000800562355,
-  "last_equity": 10022.32914973831,
+  "fx_rate_to_eur": 0.9346999822722951,
+  "last_equity": 10021.208208576201,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1391,6 +1391,10 @@
     {
       "time": "2026-12-22T16:20:23+00:00",
       "equity": 10022.33
+    },
+    {
+      "time": "2026-12-22T16:25:30+00:00",
+      "equity": 10021.21
     }
   ],
   "start_capital": 10000.0,
@@ -1398,6 +1402,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "d55982a2-a47b-39c1-9c03-e31778904432",
       "95d2111f-25b9-3d8f-802c-343b31d965af",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -1405,7 +1410,6 @@
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
       "b5994229-111c-387b-907f-0cdf123204af",
       "97988d7e-2c6f-39e4-9baa-e0da80c77997",
-      "92c2bf17-7f10-33b6-adef-f1208fc8f95c",
       "e08f2cfa-4ec7-3013-a7b7-8bc210c33d72",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
@@ -1416,6 +1420,7 @@
       "784d5665-882b-3a80-b4e7-fd45da010763",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
+      "92c2bf17-7f10-33b6-adef-f1208fc8f95c",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
       "939a27f5-d515-32a0-909f-b906be28bb0b",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
@@ -2093,6 +2098,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "84b76cb2-387c-3757-893e-a7b13725b99a",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "0e1120d4-ca15-384b-b612-ccdb60e99590",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
@@ -2770,59 +2776,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T16:20:06+00:00",
-    "MSFT": "2026-12-22T16:20:09+00:00",
-    "NVDA": "2026-12-22T16:20:09+00:00",
-    "AMZN": "2026-12-22T16:20:13+00:00",
-    "GOOGL": "2026-12-22T16:20:14+00:00",
-    "META": "2026-12-22T16:20:13+00:00",
-    "JPM": "2026-12-22T16:20:16+00:00",
-    "XOM": "2026-12-22T16:20:14+00:00",
-    "KO": "2026-12-22T16:20:18+00:00",
-    "SPY": "2026-12-22T16:20:17+00:00",
-    "SH": "2026-12-22T16:19:47+00:00",
-    "PSQ": "2026-12-22T16:20:20+00:00",
-    "ANT": "2026-12-22T16:20:22+00:00"
+    "AAPL": "2026-12-22T16:25:06+00:00",
+    "MSFT": "2026-12-22T16:25:09+00:00",
+    "NVDA": "2026-12-22T16:25:14+00:00",
+    "AMZN": "2026-12-22T16:25:16+00:00",
+    "GOOGL": "2026-12-22T16:25:15+00:00",
+    "META": "2026-12-22T16:25:18+00:00",
+    "JPM": "2026-12-22T16:25:17+00:00",
+    "XOM": "2026-12-22T16:25:19+00:00",
+    "KO": "2026-12-22T16:25:22+00:00",
+    "SPY": "2026-12-22T16:25:23+00:00",
+    "SH": "2026-12-22T16:25:22+00:00",
+    "PSQ": "2026-12-22T16:25:23+00:00",
+    "ANT": "2026-12-22T16:25:28+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T11:35:13+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "“Nobody Really Is Buying” Vision Pro, per Mark Gurman. Apple’s Wearables Line Needs Its Next Hit From Glasses",
-          "link": "https://www.tikr.com/blog/nobody-really-is-buying-vision-pro-per-mark-gurman-apples-wearables-line-needs-its-next-hit-from-glasses?ref=yahoofinance&tlnk=yf-261222-5f47jgfv&.tsrc=rss"
-        },
-        {
-          "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
-          "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:40:07+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung zeigt keine klaren Kursbewegungen; keine direkten Einflüsse auf NVDA; makroökonomische Indikatoren weisen gemischte Trends auf.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Michael Burry Exits Nvidia, Renews Bet Against $500 Billion Palantir",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-exits-nvidia-renews-112519037.html?.tsrc=rss"
-        },
-        {
-          "title": "Rivian takes on Nvidia GPUs with its own chips -- The early results look promising",
-          "link": "https://finance.yahoo.com/technology/ai/articles/rivian-takes-nvidia-gpus-own-112413441.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T11:55:05+00:00",
       "symbol": "NVDA",
@@ -5874,6 +5843,35 @@
           "link": "https://www.trefis.com/stock/qcom/articles/637554/why-you-should-think-about-qualcomm-stock-differently-now/2026-12-22?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T16:25:09+00:00",
+      "symbol": "AAPL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Apple’s Next Big Move Could Catch Wall Street Off Guard",
+          "link": "https://247wallst.com/investing/2026/12/22/apples-next-big-move-could-catch-wall-street-off-guard/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:25:19+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "The FTC Sues Roblox and Its CEO, Over Child Safety. What’s at Stake for RBLX Stock",
+          "link": "https://247wallst.com/investing/2026/12/22/the-ftc-sues-roblox-and-its-ceo-over-child-safety-whats-at-stake-for-rblx-stock/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5881,15 +5879,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 138.06,
+      "last": 138.32,
       "anchor": 111.04,
       "zone": [
-        131.93,
-        142.11
+        131.95,
+        142.16
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T16:20:22+00:00"
+      "time": "2026-12-22T16:25:28+00:00"
     }
   },
   "news_block": {
@@ -5938,7 +5936,7 @@
     "AAPL": {
       "since": "2026-12-22T10:40:03+00:00",
       "timeframe": "1d",
-      "count": 1,
+      "count": 2,
       "reason": ""
     },
     "GOOGL": {

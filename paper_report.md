@@ -4,26 +4,26 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,348.00 |
-| Marktwert Portfolio | 1,851.48 | 1,730.76 |
-| Liquidität (Cash) | 8,170.85 | 7,638.11 |
-| **Depotwert gesamt** | **10,022.33** | **9,368.87** |
-| **Performance seit Start** | **+22.33 (+0.22 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.15 % | |
+| Startkapital | 10,000.00 | 9,347.00 |
+| Marktwert Portfolio | 1,850.36 | 1,729.53 |
+| Liquidität (Cash) | 8,170.85 | 7,637.30 |
+| **Depotwert gesamt** | **10,021.21** | **9,366.82** |
+| **Performance seit Start** | **+21.21 (+0.21 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.21 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9348 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.27
-- MSFT (aufwaerts): hold – Kurs 457.23
-- NVDA (volatil): hold – Kurs 135.20
-- AMZN (aufwaerts): hold – Kurs 271.46
-- GOOGL (abwaerts): hold – Kurs 288.37
-- META (aufwaerts): hold – Kurs 732.30
-- JPM (seitwaerts): hold – Kurs 306.42
-- XOM (aufwaerts): hold – Kurs 159.05
-- KO (aufwaerts): hold – Kurs 93.22
-- SPY (seitwaerts): hold – Kurs 726.31
-- SH (seitwaerts): hold – Kurs 34.06
+- AAPL (aufwaerts): hold – Kurs 341.27; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- MSFT (aufwaerts): hold – Kurs 456.95
+- NVDA (volatil): hold – Kurs 135.27
+- AMZN (aufwaerts): hold – Kurs 271.17
+- GOOGL (abwaerts): hold – Kurs 287.99
+- META (aufwaerts): hold – Kurs 731.01
+- JPM (seitwaerts): hold – Kurs 306.29
+- XOM (aufwaerts): hold – Kurs 158.82
+- KO (aufwaerts): hold – Kurs 93.15
+- SPY (seitwaerts): hold – Kurs 725.93
+- SH (seitwaerts): hold – Kurs 34.08
 - PSQ (seitwaerts): hold – Kurs 27.25
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
@@ -31,8 +31,8 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9348 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.42 | 919.27 | +0.67 |
-| KO | 10 | 93.43 | 93.22 | 932.20 | -0.22 |
+| JPM | 3 | 304.38 | 306.29 | 918.86 | +0.63 |
+| KO | 10 | 93.43 | 93.15 | 931.50 | -0.30 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
