@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,351.00 |
-| Marktwert Portfolio | 4,499.40 | 4,207.39 |
-| Liquidität (Cash) | 5,496.47 | 5,139.75 |
-| **Depotwert gesamt** | **9,995.87** | **9,347.14** |
+| Startkapital | 10,000.00 | 9,354.00 |
+| Marktwert Portfolio | 4,499.40 | 4,208.74 |
+| Liquidität (Cash) | 5,496.47 | 5,141.40 |
+| **Depotwert gesamt** | **9,995.87** | **9,350.14** |
 | **Performance seit Start** | **-4.13 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9351 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9354 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen berichten über einen persönlichen Finanzplan von Warren Buffett und beeinflussen den Kurs von iShares ETFs. Dieses Ereignis betrifft nicht direkt Apple (AAPL) und ist daher unwichtig für die laufende Strategie.)
-- MSFT (aufwaerts): hold – Kurs 458.76; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Strategie neu testen: Geopolitische Unsicherheiten und trade-relevante Maßnahmen, Wandel der Tech-Industrie und Rivalität mit AMD)
+- AAPL (aufwaerts): hold – Kurs 342.01
+- MSFT (aufwaerts): hold – Kurs 458.76
+- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Netflix und enthält keine direkten Informationen, die den Halbleiter- und Software-Sektor oder die laufende Strategie von NVDA betreffen. Das Lagebild zeigt angespannte geopolitische und makroökonomische Herausforderungen, die sich jedoch nicht auf NVDA direkt auswir)
 - AMZN (aufwaerts): hold – Kurs 269.62
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (seitwaerts): hold – Kurs 722.49

@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9350999808935956,
+  "fx_rate_to_eur": 0.9353999699150429,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -879,6 +879,10 @@
     {
       "time": "2026-12-22T02:34:50+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T03:04:50+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -1070,12 +1074,13 @@
       "c97d0848-dd46-30ee-94fd-cd72043f45b0",
       "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
       "78f542a3-8e58-3804-ae6b-df1a1c433a65",
-      "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
+      "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "a022655c-4b1b-3cee-8fc9-96599e98fce3",
       "9fe8c151-f013-3e41-89c5-07c721c5a8b0",
       "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
+      "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
       "8d90f000-8bea-3571-991b-7f8c8540b807",
       "b63ce49f-12c8-373f-90dd-b161c82faba5",
       "56a4eb30-2e1c-32a3-a421-783e6bcefc7a",
@@ -1956,23 +1961,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T16:59:33+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "strukturelle Änderung (neue Partnerprogramme und Klarstellung von AI-Praktiken)",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Musk: “Training on Your Data” Just Means Fixing Grok Bot’s Mistakes. Corporate Buyers Will Want That in Writing",
-          "link": "https://www.tikr.com/blog/musk-training-on-your-data-just-means-fixing-grok-bots-mistakes-corporate-buyers-will-want-that-in-writing?ref=yahoofinance&tlnk=yf-261221-589p2v43&.tsrc=rss"
-        },
-        {
-          "title": "OpenAI launches Voyager partner program, giving some organizations early access to its top models",
-          "link": "https://finance.yahoo.com/technology/article/openai-launches-voyager-partner-program-giving-some-organizations-early-access-to-its-top-models-165720987.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:04:19+00:00",
       "symbol": "AAPL",
@@ -4937,6 +4925,19 @@
         {
           "title": "Broadcom To Lead The Next Big Wave Of AI Chips After Nvidia, Says Morningstar — Here Are 4 Other Stock Picks For 2027",
           "link": "https://stocktwits.com/news-articles/markets/equity/2027-stocks-to-watch-avgo-lhx-clx-lpla-dvn-morningstar/cNdWCu6RaEo?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Netflix und enthält keine direkten Informationen, die den Halbleiter- und Software-Sektor oder die laufende Strategie von NVDA betreffen. Das Lagebild zeigt angespannte geopolitische und makroökonomische Herausforderungen, die sich jedoch nicht auf NVDA direkt auswir",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Will Netflix Bounce Back in 2027? Hollywood Execs Think It's a Buy.",
+          "link": "https://www.fool.com/investing/2026/12/21/will-netflix-bounce-back-in-2027-hollywood-execs-think-it-s-a-buy/?.tsrc=rss"
         }
       ]
     }
