@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.933000037259461,
+  "fx_rate_to_eur": 0.9328000108529665,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1075,6 +1075,10 @@
     {
       "time": "2026-12-22T10:05:26+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T10:10:16+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1093,13 +1097,14 @@
       "8fce78f5-659b-3678-ab53-282b196cfeca",
       "a09a3159-9dfa-3231-8621-9acc188cc6b8",
       "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
+      "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
-      "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "f7c5a914-fce4-3b80-b69d-41462ac1cc56",
+      "968881cf-9f43-3745-8cbc-3c9edf624ac8",
       "e609c1e6-79de-382e-91f4-8406686ada71",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "9c6b257e-009a-304d-9330-67585681898a",
@@ -2228,19 +2233,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:19:33+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf Amazon und deutet zwar ein Potentialanliegen im Bereich AI hin, hat jedoch keine direkte Auswirkung auf GOOGL. Das Makro-Lagebild bleibt weiterhin positiv.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Jeff Bezos Calls AI a Bubble While Amazon Spends $77 Billion a Quarter. Should Shareholders Worry?",
-          "link": "https://247wallst.com/investing/2026/12/21/jeff-bezos-calls-ai-a-bubble-while-amazon-spends-77-billion-a-quarter-should-shareholders-worry/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:19:42+00:00",
       "symbol": "ANT",
@@ -5206,6 +5198,20 @@
         {
           "title": "Nscale probes collapse at West Virginia Anthropic site amid funding woes",
           "link": "https://www.worldconstructionnetwork.com/news/nscale-data-centre-anthropic/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T10:10:01+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "Appl Group Orders 5 MWh Battery From ADS-TEC Energy to Power Night Shifts With Solar Energy",
+          "link": "https://finance.yahoo.com/energy/articles/appl-group-orders-5-mwh-095600317.html?.tsrc=rss"
         }
       ]
     }
