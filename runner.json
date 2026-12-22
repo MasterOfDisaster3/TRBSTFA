@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9332000456554054,
+  "fx_rate_to_eur": 0.9336000081021881,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1087,6 +1087,10 @@
     {
       "time": "2026-12-22T10:20:14+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T10:25:20+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1275,6 +1279,7 @@
     "NVDA": [
       "70809560-1de2-4f6c-bfc7-92939073f91b",
       "f09e3a55-aa15-4500-9755-e0147297c9eb",
+      "87f5af15-9d00-397a-83ff-06001ca72015",
       "51e4be81-aa39-37a7-a476-f200ba26489e",
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
@@ -1284,13 +1289,13 @@
       "bf049911-44c6-35d6-b709-c87a910d6b23",
       "ec602d66-4a85-3519-bf2e-84e82419d40f",
       "dff460df-dfa2-315a-a776-35c03d2374dc",
-      "8e76a720-46a5-350f-872f-aaf773834922",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
       "4db2d56f-26c8-3d1d-a06a-f35ab5c74666",
       "538c4495-0713-3468-bf9f-56d0dd92b17d",
       "1e600893-b90a-351e-ba46-88309aef018b",
+      "8e76a720-46a5-350f-872f-aaf773834922",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "a9b70500-75e2-389e-aea6-fb8e315788f1",
@@ -1571,8 +1576,7 @@
       "5054db77-22dc-33c5-968c-f278524d5f2d",
       "b104fdf0-062d-34dd-bf22-0acdb333726a",
       "763a07d3-c6ef-3dc1-97ce-b65287024e06",
-      "7ae803d9-7dfa-3a20-ae8d-24bcb454431a",
-      "d35712a4-4324-34e4-8894-61c83445e02f"
+      "7ae803d9-7dfa-3a20-ae8d-24bcb454431a"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -2241,19 +2245,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:29:21+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "neben den positiven Kursentwicklungen der vergangenen 5 Tage besteht aktuell kein klares Kursrelevantes Ereignis, das die Strategie beeinflussen würde.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Prediction: This Artificial Intelligence (AI) Chipmaker Will Be the Top-Performing Semiconductor Stock in 2027 (Hint: It's Not Nvidia)",
-          "link": "https://www.fool.com/investing/2026/12/21/prediction-this-artificial-intelligence-ai-chipmaker-will-be-the-top-performing-semiconductor-stock-in-2027-hint-it-s-not-nvidia/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:29:25+00:00",
       "symbol": "AMZN",
@@ -5222,6 +5213,21 @@
         {
           "title": "Nvidia Stock Investors Just Got Bad News From Broadcom CEO Hock Tan",
           "link": "https://www.fool.com/investing/2026/12/22/nvidia-stock-bad-news-from-broadcom-ceo-hock-tan/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T10:25:04+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und kein klares Kursindikativ; neue Schlagzeile verweist auf langfristige Potentiale und keine direkte Aktion.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "3 Artificial Intelligence (AI) Stocks That Could Be Worth More Than Nvidia 10 Years From Now",
+          "link": "https://www.fool.com/investing/2026/12/22/3-artificial-intelligence-ai-stocks-that-could-be-worth-more-than-nvidia-10-years-from-now/?.tsrc=rss"
         }
       ]
     }
