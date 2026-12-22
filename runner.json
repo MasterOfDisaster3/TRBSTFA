@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9333999321030809,
+  "fx_rate_to_eur": 0.9330999788432579,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1023,6 +1023,10 @@
     {
       "time": "2026-12-22T09:00:16+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T09:05:19+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1206,6 +1210,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "70809560-1de2-4f6c-bfc7-92939073f91b",
       "dff460df-dfa2-315a-a776-35c03d2374dc",
       "a9b70500-75e2-389e-aea6-fb8e315788f1",
       "76a98d41-7912-3358-bdab-0532fe7562fc",
@@ -1733,11 +1738,11 @@
       "bce00462-c5c1-3f2c-b579-312832198b80",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
-      "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
+      "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
       "55b54d0b-e361-3006-8f8c-4c2523778753",
       "090aa511-a612-39f7-b880-c5e983026b2f",
@@ -1970,7 +1975,6 @@
     ],
     "ANT": [
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
-      "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
       "be4d35ac-547e-3f91-a571-c59c1e1134cf",
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "de23152a-aa1b-3778-8887-bcc493f5e5a0",
@@ -1989,6 +1993,7 @@
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
       "18c05fb7-d3f7-3848-8218-aa0a3558d943",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
@@ -2149,23 +2154,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:54:27+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Strukturelle Änderungen und Marktreaktionen sind möglich, da Amazon sich mit externen AI-Shopping-Entitäten zusammenarbeitet und Musk über seine Pläne für Grok spricht, was potenziell Konkurrenz für GOOGL darstellt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon opens up to outside AI shopping agents — as long as they show its ads and leave out rivals",
-          "link": "https://finance.yahoo.com/technology/article/amazon-opens-up-to-outside-ai-shopping-agents--as-long-as-they-show-its-ads-and-leave-out-rivals-174800169.html?.tsrc=rss"
-        },
-        {
-          "title": "Musk Would Be “Surprised if It Is Not Frontier Competitive.” Grok 3.6T Starts Training Christmas Eve. Anthropic Should Pay Attention",
-          "link": "https://www.tikr.com/blog/musk-would-be-surprised-if-it-is-not-frontier-competitive-grok-3-6t-starts-training-christmas-eve-anthropic-should-pay-attention?ref=yahoofinance&tlnk=yf-261221-gmqvv3rw&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:54:30+00:00",
       "symbol": "META",
@@ -5136,6 +5124,20 @@
         {
           "title": "Nvidia’s Jensen Huang Backs Open Model Cybersecurity As OpenAI Builds Its Own AI Stack — ‘Should Be Defended By Swarms Of Free Models’",
           "link": "https://stocktwits.com/news-articles/markets/equity/nvidia-jensen-huang-open-weight-models-cybersecurity-open-ai/cNdhJ3BRa4Q?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:05:04+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Stock market today: Dow futures rise, S&P 500 and Nasdaq slip as chip stock rally pauses",
+          "link": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html?.tsrc=rss"
         }
       ]
     }
