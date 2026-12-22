@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,348.00 |
-| Marktwert Portfolio | 3,815.38 | 3,566.62 |
-| Liquidität (Cash) | 6,179.80 | 5,776.88 |
-| **Depotwert gesamt** | **9,995.18** | **9,343.49** |
+| Startkapital | 10,000.00 | 9,351.00 |
+| Marktwert Portfolio | 3,815.38 | 3,567.76 |
+| Liquidität (Cash) | 6,179.80 | 5,778.73 |
+| **Depotwert gesamt** | **9,995.18** | **9,346.49** |
 | **Performance seit Start** | **-4.82 (-0.05 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9348 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9351 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betont ein Positivaspekt für MSFT in Form eines Innovationseinsatzes, aber es gibt keine direkten Kursbewegungen oder Risiken, die die laufende Strategie beeinflussen. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zu)
+- MSFT (aufwaerts): hold – Kurs 458.76
 - NVDA (volatil): hold – Kurs 141.44
-- AMZN (aufwaerts): hold – Kurs 269.62; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft Anthropic, eine Tochtergesellschaft von Google und Amazon, und hat keinen direkten Einfluss auf die Aktie von Amazon. Das Ereignis ist firmenspezifisch, trifft aber Amazon nicht direkt und wird erst in der nächsten Tageskerze sichtbar, falls es einen Einfluss hat.)
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze).)
-- META (seitwaerts): hold – Kurs 722.49
+- AMZN (aufwaerts): hold – Kurs 269.62
+- GOOGL (abwaerts): hold – Kurs 290.16
+- META (seitwaerts): hold – Kurs 722.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet auf positive Analysen hin und zeigt eine stabilisierte Aktie, aber es gibt insgesamt ausgewogene Risiken. Die Strategie rechnet auf Tageskerzen, und es ist noch nicht sichtbar, ob positive oder negative Trends im Spiel sind. Der Markt zeigst keine dringenden Anzeichen für Ände)
 - JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78

@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9348000800562355,
+  "fx_rate_to_eur": 0.9350999808935956,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1207,6 +1207,10 @@
     {
       "time": "2026-12-22T12:50:25+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T12:55:22+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1226,13 +1230,14 @@
       "960bfea0-559d-3d9f-a8e6-4ced8b821470",
       "8fce78f5-659b-3678-ab53-282b196cfeca",
       "a09a3159-9dfa-3231-8621-9acc188cc6b8",
-      "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "784d5665-882b-3a80-b4e7-fd45da010763",
+      "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
+      "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
@@ -1298,13 +1303,14 @@
       "33c13571-2167-35df-ae0b-fa7b4b6ee4fa",
       "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "ddc2580e-46a8-386a-b501-45bf0015b94d",
-      "af2cfd65-c95c-3cdd-8ddc-04654660a6e1",
       "50266684-1727-3e90-bb26-77e5eec0df52",
+      "8695546e-4608-30fa-b967-a4445b658e76",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "140693fd-6c38-33d1-a58d-208b47d44496",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "af2cfd65-c95c-3cdd-8ddc-04654660a6e1",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
@@ -1844,6 +1850,7 @@
     "GOOGL": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
+      "8695546e-4608-30fa-b967-a4445b658e76",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
@@ -1982,6 +1989,7 @@
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "2802dc2a-5058-336e-a698-16742f921283",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "e22de729-96a8-3548-a243-b920805e7269",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
@@ -2425,58 +2433,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T20:44:30+00:00",
-      "symbol": "GOOGL",
-      "decision": "kauf_pausieren",
-      "reason": "Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Sundar Pichai's Alphabet Just Got Hit With a $1 Billion FTC Penalty. Should Shareholders Be Worried?",
-          "link": "https://www.fool.com/investing/2026/12/21/sundar-pichai-alphabet-hit-with-usd1-billion-ftc-penalty-shareholders-worried/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:44:39+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neue Schlagzeile bezieht sich auf Uber und seine Finanzhilfen für die Kinder von Fahrern und bringt keine direkten Einflüsse auf die Aktie ANT. Das Lagebild und die Makro-Indikatoren deuten darauf hin, dass die Aktie aktuell instabil ist, was eine aktive Strategie aufschieben lässt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Uber will match government's $1,000 Trump Account contributions for drivers' children",
-          "link": "https://finance.yahoo.com/economy/policy/article/uber-will-match-governments-1000-trump-account-contributions-for-drivers-children-202026441.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:54:24+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "Apple CEO John Ternus Just Made an $8.5 Billion Deal With Micron. Is Apple Stock a Buy in December?",
-          "link": "https://www.fool.com/investing/2026/12/21/apple-ceo-john-ternus-made-usd8-billion-deal-micron-apple-stock-buy-december/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:54:28+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Amazon und die Auswirkungen von Zinssatzanheften auf ihre AI-Build-Out. Dies hat kein direktes Beziehungsangebot zu Microsoft (MSFT) und betrifft eher den Wettbewerbsraum. Die positive Makrolage und die aktuelle Strategie bleiben unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Can Fed Hikes Stop Amazon's AI Build-Out?",
-          "link": "https://www.trefis.com/stock/amzn/articles/636900/can-fed-hikes-stop-the-ai-build-out-none-of-the-last-5-ended-that-way/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T20:54:32+00:00",
       "symbol": "AMZN",
@@ -5458,6 +5414,63 @@
         {
           "title": "Amazon's and Alphabet’s Anthropic Stakes Are Up 67% Since Its IPO. Here’s What That Means for Their Stocks.",
           "link": "https://www.fool.com/investing/2026/12/22/amazon-alphabet-anthropic-stakes-up-67-since-ipo-what-means-for-stocks/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:55:04+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "Latest News In Cloud AI - Golden Sun Boosts AI Growth With $30M Investment",
+          "link": "https://finance.yahoo.com/technology/ai/articles/latest-news-cloud-ai-golden-123743910.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:55:05+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Latest News In Cloud AI - Golden Sun Boosts AI Growth With $30M Investment",
+          "link": "https://finance.yahoo.com/technology/ai/articles/latest-news-cloud-ai-golden-123743910.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:55:09+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Latest News In Cloud AI - Golden Sun Boosts AI Growth With $30M Investment",
+          "link": "https://finance.yahoo.com/technology/ai/articles/latest-news-cloud-ai-golden-123743910.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:55:10+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet auf positive Analysen hin und zeigt eine stabilisierte Aktie, aber es gibt insgesamt ausgewogene Risiken. Die Strategie rechnet auf Tageskerzen, und es ist noch nicht sichtbar, ob positive oder negative Trends im Spiel sind. Der Markt zeigst keine dringenden Anzeichen für Ände",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Meta Is Up 18% in a Month and Has 55 Buy Ratings With Just One Sell. Here’s What Wall Street Expects",
+          "link": "https://247wallst.com/investing/2026/12/22/meta-is-up-18-in-a-month-and-has-55-buy-ratings-with-just-one-sell-heres-what-wall-street-expects/?.tsrc=rss"
         }
       ]
     }
