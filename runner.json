@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9343000135323347,
+  "fx_rate_to_eur": 0.9342000228076177,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1179,6 +1179,10 @@
     {
       "time": "2026-12-22T12:15:24+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T12:20:16+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1681,13 +1685,13 @@
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "2c2e6c57-89ef-3789-9f20-a11f806956f8",
+      "5610f27f-44a1-3fbc-977c-e33b689e6b21",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
       "2e0e8ed9-5534-37df-a241-78698e703a4b",
       "36f628c5-ae61-3e99-868c-bdde602db3cf",
       "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
-      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
@@ -1698,6 +1702,7 @@
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
@@ -2378,19 +2383,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T20:04:30+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeile bezieht sich auf Broadcom (AVGO) und hat keine direkte Auswirkung auf GOOGL.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Broadcom (AVGO) Is Growing Faster than Ever, and I Think the Stock Has Room to Run",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-growing-faster-ever-195700430.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T20:04:40+00:00",
       "symbol": "ANT",
@@ -5394,6 +5386,20 @@
         {
           "title": "Anthropic blocks AI research on Claude, but not for itself",
           "link": "https://finance.yahoo.com/video/anthropic-blocks-ai-research-claude-120000396.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:20:06+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Company News for Dec 22, 2026",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/company-news-dec-22-2026-110500289.html?.tsrc=rss"
         }
       ]
     }
