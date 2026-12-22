@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9338999710654494,
-  "last_equity": 10020.005663410186,
+  "fx_rate_to_eur": 0.9337999619961611,
+  "last_equity": 10020.798128620147,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1355,6 +1355,10 @@
     {
       "time": "2026-12-22T15:35:31+00:00",
       "equity": 10020.01
+    },
+    {
+      "time": "2026-12-22T15:40:24+00:00",
+      "equity": 10020.8
     }
   ],
   "start_capital": 10000.0,
@@ -1370,7 +1374,6 @@
       "97988d7e-2c6f-39e4-9baa-e0da80c77997",
       "92c2bf17-7f10-33b6-adef-f1208fc8f95c",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
-      "939a27f5-d515-32a0-909f-b906be28bb0b",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
@@ -1380,6 +1383,8 @@
       "784d5665-882b-3a80-b4e7-fd45da010763",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
+      "95d2111f-25b9-3d8f-802c-343b31d965af",
+      "939a27f5-d515-32a0-909f-b906be28bb0b",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "fcd51559-6e65-3616-aecb-72555458135c",
       "3815ec66-dac8-3684-9b2a-d56e8ecbe319",
@@ -1590,6 +1595,7 @@
       "5eeee3e3-4454-4292-9bf4-1c45e4126fcf",
       "361cd530-525b-4055-b853-65615aa75af9",
       "66cae818-c190-4589-98f9-c23690b78ca0",
+      "3ac57aa6-c5d2-3794-8255-702fb7708d21",
       "b17788f8-b99b-37d8-8b5a-6854c6be559c",
       "03ed6e6e-f2ed-3422-8f7c-c7554d7e84fa",
       "2b7168a7-96a9-3bbc-b5ff-d07cd1e3f6cd",
@@ -1598,12 +1604,13 @@
       "607bdb97-7f29-3465-a095-1e26be93f574",
       "d8254e58-2580-393f-bf4c-66b0769bca4a",
       "ed91ace5-b914-3023-85ba-f7cd34b3341e",
-      "15aedc13-5d07-3693-8a5f-6f8268746e31",
+      "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "a24a0ee8-341a-3a06-a07c-9053a247d16e",
       "24afcc36-8530-380f-856a-74ea784b3ca1",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
       "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
       "76909429-05f9-3d63-a669-442204f3eb94",
+      "15aedc13-5d07-3693-8a5f-6f8268746e31",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "cb78b542-6fd5-3447-8614-85584630a4eb",
       "a5a1534c-8ef9-39e2-9f0e-c83782ac6f75",
@@ -1884,12 +1891,11 @@
       "17661088-ceea-3f49-87fc-661a3159ffdd",
       "c6bf6201-ae20-3937-8352-d69bab15883a",
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
-      "dc9dc2e5-646c-3c7e-9c75-df4ce2c87359",
-      "583c0e84-1814-36db-91b2-436cb368affb",
-      "ff8239ea-2123-3f73-986f-b53005f9a866"
+      "dc9dc2e5-646c-3c7e-9c75-df4ce2c87359"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
+      "6ce4f250-13c5-35dd-8298-d29196be5b09",
       "b5c354ae-b557-3eeb-803b-cffad48ff362",
       "df43f6ce-7d9e-34c1-b1fb-d36285f2f677",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
@@ -1900,12 +1906,12 @@
       "59ef3258-923b-3f5b-aa66-697896f72ffa",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "f6de37a1-0f88-36a0-adc1-a1ca36775767",
-      "b093358f-7509-35a5-b235-6128c1067b4c",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
+      "b093358f-7509-35a5-b235-6128c1067b4c",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
-      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
@@ -2190,6 +2196,7 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
+      "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "ef024b42-211d-3fa3-824b-c1869218a113",
       "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
       "148782dc-dee3-3288-8169-a63d549efbb7",
@@ -2201,13 +2208,13 @@
       "2802dc2a-5058-336e-a698-16742f921283",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
-      "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
       "66cae818-c190-4589-98f9-c23690b78ca0",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
+      "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "1739439c-9eea-30b4-8c81-2a6fc57e4990",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
@@ -2488,8 +2495,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2692,81 +2699,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T15:35:06+00:00",
-    "MSFT": "2026-12-22T15:35:06+00:00",
-    "NVDA": "2026-12-22T15:35:10+00:00",
-    "AMZN": "2026-12-22T15:35:10+00:00",
-    "GOOGL": "2026-12-22T15:35:14+00:00",
-    "META": "2026-12-22T15:35:14+00:00",
-    "JPM": "2026-12-22T15:35:17+00:00",
-    "XOM": "2026-12-22T15:35:17+00:00",
-    "KO": "2026-12-22T15:35:13+00:00",
-    "SPY": "2026-12-22T15:35:24+00:00",
-    "SH": "2026-12-22T15:34:43+00:00",
-    "PSQ": "2026-12-22T15:35:21+00:00",
-    "ANT": "2026-12-22T15:35:27+00:00"
+    "AAPL": "2026-12-22T15:40:06+00:00",
+    "MSFT": "2026-12-22T15:40:07+00:00",
+    "NVDA": "2026-12-22T15:40:08+00:00",
+    "AMZN": "2026-12-22T15:40:12+00:00",
+    "GOOGL": "2026-12-22T15:40:12+00:00",
+    "META": "2026-12-22T15:40:15+00:00",
+    "JPM": "2026-12-22T15:40:17+00:00",
+    "XOM": "2026-12-22T15:40:18+00:00",
+    "KO": "2026-12-22T15:40:12+00:00",
+    "SPY": "2026-12-22T15:40:19+00:00",
+    "SH": "2026-12-22T15:39:32+00:00",
+    "PSQ": "2026-12-22T15:40:11+00:00",
+    "ANT": "2026-12-22T15:40:23+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T10:30:02+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze).",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "“We’re Living on Borrowed Time,” Warns Microsoft President Brad Smith. AI Hackers Hit Nearly 80 Other Agencies After Microsoft Flaw",
-          "link": "https://www.tikr.com/blog/were-living-on-borrowed-time-warns-microsoft-president-brad-smith-ai-hackers-hit-nearly-80-other-agencies-after-microsoft-flaw?ref=yahoofinance&tlnk=yf-261222-65644wqx&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T10:30:08+00:00",
-      "symbol": "META",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Market Chatter: Meta Platforms Faces India Scrutiny Over Decision to Bar Rival AI Agents From WhatsApp",
-          "link": "https://finance.yahoo.com/technology/ai/articles/market-chatter-meta-platforms-faces-101855340.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T10:40:02+00:00",
-      "symbol": "AAPL",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Trump: “You Do Business in India, There’s No More Tariffs.” What About Apple’s iPhones?",
-          "link": "https://www.tikr.com/blog/trump-you-do-business-in-india-theres-no-more-tariffs-what-about-apples-iphones?ref=yahoofinance&tlnk=yf-261222-p4p9rqxh&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T10:40:04+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "1 \"Magnificent Seven\" Stock to Buy Confidently in 2027, and 2 to Avoid",
-          "link": "https://www.fool.com/investing/2026/12/22/1-magnificent-seven-stock-to-buy-confidently-in-2027-and-2-to-avoid/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T10:40:05+00:00",
       "symbol": "NVDA",
@@ -5752,6 +5700,68 @@
           "link": "https://www.tikr.com/blog/michael-burry-the-ai-bubble-has-popped-hes-shorting-palantir-again-and-circling-anthropic?ref=yahoofinance&tlnk=yf-261222-99vgc3hf&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T15:40:08+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile vergleicht die Zukunftspotenzial von Apple (AAPL) und Spotify und bietet keine Kursrelevanten Informationen für die laufende Strategie. Die Strategie rechnet auf Tageskerzen und hat keine aktive Position in AAPL.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "$10,000 in Apple Stock vs. $10,000 in Spotify: Which Could Be Worth More by 2030?",
+          "link": "https://247wallst.com/investing/2026/12/22/10000-in-apple-stock-vs-10000-in-spotify-which-could-be-worth-more-by-2030/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:40:13+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Chip Stocks Sink As Congress Mails Trump A 331-0 Export Bill",
+          "link": "https://app.moby.co/home/news/news-chip-stocks-sink-as-congress-mails-trump-a-331-0-export-bill?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss"
+        },
+        {
+          "title": "Mate Security's CI50 Names the 50 CISOs Leading the Defense Against AI-Driven Attacks",
+          "link": "https://finance.yahoo.com/technology/ai/articles/mate-securitys-ci50-names-50-153500047.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:40:14+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf einen Privatanleger und seine Positionen und hat keine direkte Auswirkung auf Amazon. Die strategische Routine bleibt unverändert, da die nächste Kerosene-Kerze zum Abschluss des Tages noch nicht eintritt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Stanley Druckenmiller Just Built a 7.1% Storage Bet on Seagate. Here’s What He Sees Coming vs. Amazon",
+          "link": "https://247wallst.com/investing/2026/12/22/stanley-druckenmiller-just-built-a-7-1-storage-bet-on-seagate-heres-what-he-sees-coming-vs-amazon/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:40:17+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Mate Security's CI50 Names the 50 CISOs Leading the Defense Against AI-Driven Attacks",
+          "link": "https://finance.yahoo.com/technology/ai/articles/mate-securitys-ci50-names-50-153500047.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5759,15 +5769,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 140.47,
+      "last": 139.58,
       "anchor": 111.04,
       "zone": [
-        132.17,
-        142.59
+        132.08,
+        142.41
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T15:35:27+00:00"
+      "time": "2026-12-22T15:40:23+00:00"
     }
   },
   "news_block": {
