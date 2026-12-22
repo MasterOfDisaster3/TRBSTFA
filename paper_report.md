@@ -14,11 +14,11 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76
+- MSFT (aufwaerts): hold – Kurs 458.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen auf zukunftsmahnende Aspekte für die AI-Branche hin, die zum Teil negative, zum Teil positive Auswirkungen haben könnten. Da die Strategie auf Tageskerzen basiert und keine aktive Position vorhanden ist, wird die Analyse auf den nächsten Tagesabschluss verschoben.)
 - NVDA (volatil): hold – Kurs 141.44
 - AMZN (aufwaerts): hold – Kurs 269.62
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Schlagzeile über die Finanzierung der AI-Entwicklung durch Suchmaschinen-Einnahmen, keine Kursrelevanten Risiken im Lagebild)
-- META (seitwaerts): hold – Kurs 722.49
+- GOOGL (abwaerts): hold – Kurs 290.16
+- META (seitwaerts): hold – Kurs 722.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet auf mögliche Nachwirkungen von AI auf Zinssätze hin, was jedoch nicht direkt Meta betreffen würde. Der VIX-Index zeigt eine sinkende Volatilität, was ein Indikator für eine stabilere Marktzustand ist. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächste)
 - JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78

@@ -1187,6 +1187,10 @@
     {
       "time": "2026-12-22T12:25:24+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T12:30:24+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1267,6 +1271,7 @@
     "MSFT": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
+      "dadc4424-0c06-3175-89b9-521a823f7b70",
       "44c86085-6361-3d44-8345-903306925a3f",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
       "af1e223c-d13d-32e2-a01c-4fc4ba2c4580",
@@ -1699,13 +1704,14 @@
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
-      "db227381-2734-3d59-bf74-21b9202c27b7",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "dadc4424-0c06-3175-89b9-521a823f7b70",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "db227381-2734-3d59-bf74-21b9202c27b7",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
@@ -1938,6 +1944,7 @@
     ],
     "META": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "dadc4424-0c06-3175-89b9-521a823f7b70",
       "3e34be1d-ab09-3225-9af1-4d1bafc94c7c",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "db227381-2734-3d59-bf74-21b9202c27b7",
@@ -1946,13 +1953,13 @@
       "b5994229-111c-387b-907f-0cdf123204af",
       "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
-      "e22de729-96a8-3548-a243-b920805e7269",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "e22de729-96a8-3548-a243-b920805e7269",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "bce00462-c5c1-3f2c-b579-312832198b80",
       "42c7b8e4-b597-3666-8a98-36de63abe278",
@@ -2198,8 +2205,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2390,45 +2397,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T20:09:39+00:00",
-      "symbol": "ANT",
-      "decision": "kauf_pausieren",
-      "reason": "Unsicherheit hinsichtlich der Marktreaktion auf die Einreichung in den Nasdaq 100, zusätzliche geopolitische und technologische Herausforderungen, sowie hohe Marktvolatilität.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic shares plunge 11% after stock joins Nasdaq 100 index",
-          "link": "https://nypost.com/2026/12/21/business/anthropic-shares-plunge-11-after-stock-joins-nasdaq-100-index/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:14:35+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Wall Street's word of the year: Compute. Do Anthropic's numbers justify its valuation hype?",
-          "link": "https://finance.yahoo.com/video/wall-streets-word-of-the-year-compute-do-anthropics-numbers-justify-its-valuation-hype-183801617.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:19:23+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht betreffen Nvidia und hat keinen direkten Einfluss auf Apple. Das Lagebild bleibt weiterhin positiv, und die Makroindikatoren weisen ebenfalls nach oben.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "VOO Lost 93% Measured In Nvidia Over Ten Years",
-          "link": "https://www.trefis.com/stock/voo/articles/636988/voo-lost-93-measured-in-nvidia-in-2019-nvidia-was-its-38th-stock/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T20:19:26+00:00",
       "symbol": "MSFT",
@@ -5412,6 +5380,50 @@
         {
           "title": "Alphabet's Search Still Pays For Its AI Build-Out",
           "link": "https://www.trefis.com/stock/googl/articles/636935/google-was-99-ads-in-2005-now-it-is-73-search-still-pays-the-ai-bill/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:30:05+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen weisen auf zukunftsmahnende Aspekte für die AI-Branche hin, die zum Teil negative, zum Teil positive Auswirkungen haben könnten. Da die Strategie auf Tageskerzen basiert und keine aktive Position vorhanden ist, wird die Analyse auf den nächsten Tagesabschluss verschoben.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Opinion: The AI Trade “Simultaneously Demands Higher Rates” by Driving Inflation, per Luke Gromen. Meta and Microsoft’s Build Gets Pricier",
+          "link": "https://www.tikr.com/blog/opinion-the-ai-trade-simultaneously-demands-higher-rates-by-driving-inflation-per-luke-gromen-meta-and-microsofts-build-gets-pricier?ref=yahoofinance&tlnk=yf-261222-jcfmf7p8&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:30:09+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Opinion: The AI Trade “Simultaneously Demands Higher Rates” by Driving Inflation, per Luke Gromen. Meta and Microsoft’s Build Gets Pricier",
+          "link": "https://www.tikr.com/blog/opinion-the-ai-trade-simultaneously-demands-higher-rates-by-driving-inflation-per-luke-gromen-meta-and-microsofts-build-gets-pricier?ref=yahoofinance&tlnk=yf-261222-jcfmf7p8&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:30:12+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet auf mögliche Nachwirkungen von AI auf Zinssätze hin, was jedoch nicht direkt Meta betreffen würde. Der VIX-Index zeigt eine sinkende Volatilität, was ein Indikator für eine stabilere Marktzustand ist. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächste",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Opinion: The AI Trade “Simultaneously Demands Higher Rates” by Driving Inflation, per Luke Gromen. Meta and Microsoft’s Build Gets Pricier",
+          "link": "https://www.tikr.com/blog/opinion-the-ai-trade-simultaneously-demands-higher-rates-by-driving-inflation-per-luke-gromen-meta-and-microsofts-build-gets-pricier?ref=yahoofinance&tlnk=yf-261222-jcfmf7p8&.tsrc=rss"
         }
       ]
     }
