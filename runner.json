@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9328000108529665,
+  "fx_rate_to_eur": 0.933000037259461,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1079,6 +1079,10 @@
     {
       "time": "2026-12-22T10:10:16+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T10:15:29+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1267,6 +1271,7 @@
     "NVDA": [
       "70809560-1de2-4f6c-bfc7-92939073f91b",
       "f09e3a55-aa15-4500-9755-e0147297c9eb",
+      "51e4be81-aa39-37a7-a476-f200ba26489e",
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
       "2b6db0b6-9300-348b-9730-d21bf871c0f7",
@@ -1279,11 +1284,11 @@
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
-      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "4db2d56f-26c8-3d1d-a06a-f35ab5c74666",
       "538c4495-0713-3468-bf9f-56d0dd92b17d",
       "1e600893-b90a-351e-ba46-88309aef018b",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "a9b70500-75e2-389e-aea6-fb8e315788f1",
       "76a98d41-7912-3358-bdab-0532fe7562fc",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
@@ -1563,8 +1568,7 @@
       "b104fdf0-062d-34dd-bf22-0acdb333726a",
       "763a07d3-c6ef-3dc1-97ce-b65287024e06",
       "7ae803d9-7dfa-3a20-ae8d-24bcb454431a",
-      "d35712a4-4324-34e4-8894-61c83445e02f",
-      "6c7e5061-c1ee-3cd6-afd4-b22e4cf691d6"
+      "d35712a4-4324-34e4-8894-61c83445e02f"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -2233,19 +2237,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:19:42+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich nicht direkt auf die Aktie ANT und die erwähnten Marktreaktionen sind im Allgemeinen weniger relevant für die laufende Strategie, die derzeit keine aktive Tätigkeit durchführt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Circular Financing, Oil and Warren Buffett: Here Are Investopedia’s 2026 Terms of the Year",
-          "link": "https://www.investopedia.com/circular-financing-oil-and-warren-buffett-here-are-investopedia-s-2026-terms-of-the-year-12394073?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:29:21+00:00",
       "symbol": "NVDA",
@@ -5214,6 +5205,21 @@
           "link": "https://finance.yahoo.com/energy/articles/appl-group-orders-5-mwh-095600317.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T10:15:06+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Die Nachricht über den CEO von Broadcom gibt Informationen über eventuelle Abhängigkeiten von NVIDIAs Geschäftsmodell, was die strategische Grundlage betreffen kann.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia Stock Investors Just Got Bad News From Broadcom CEO Hock Tan",
+          "link": "https://www.fool.com/investing/2026/12/22/nvidia-stock-bad-news-from-broadcom-ceo-hock-tan/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5252,8 +5258,8 @@
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": ""
+      "count": 4,
+      "reason": "Die Nachricht über den CEO von Broadcom gibt Informationen über eventuelle Abhängigkeiten von NVIDIAs Geschäftsmodell, was die strategische Grundlage betreffen kann."
     },
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
