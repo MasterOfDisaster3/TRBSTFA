@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 1,852.54 | 1,730.64 |
-| Liquidität (Cash) | 8,170.85 | 7,633.21 |
-| **Depotwert gesamt** | **10,023.39** | **9,363.85** |
-| **Performance seit Start** | **+23.39 (+0.23 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.11 % | |
+| Startkapital | 10,000.00 | 9,341.00 |
+| Marktwert Portfolio | 1,851.41 | 1,729.40 |
+| Liquidität (Cash) | 8,170.85 | 7,632.39 |
+| **Depotwert gesamt** | **10,022.26** | **9,361.80** |
+| **Performance seit Start** | **+22.26 (+0.22 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.24 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.16
-- MSFT (aufwaerts): hold – Kurs 456.73
-- NVDA (volatil): hold – Kurs 135.34
-- AMZN (aufwaerts): hold – Kurs 271.31
-- GOOGL (abwaerts): hold – Kurs 288.06
-- META (aufwaerts): hold – Kurs 732.72
-- JPM (seitwaerts): hold – Kurs 306.68
-- XOM (aufwaerts): hold – Kurs 158.76; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- KO (aufwaerts): hold – Kurs 93.25
-- SPY (seitwaerts): hold – Kurs 726.54
-- SH (seitwaerts): hold – Kurs 34.05
-- PSQ (seitwaerts): hold – Kurs 27.22
+- AAPL (aufwaerts): hold – Kurs 341.52
+- MSFT (aufwaerts): hold – Kurs 455.66
+- NVDA (volatil): hold – Kurs 134.32; 2 neue Meldung(en), Sprachmodell: neu_pruefen (NVIDIA wird durch OpenAI-Unterstützung von AMD beeinträchtigt, was die Fundamentalanalyse des Unternehmens ändern könnte.)
+- AMZN (aufwaerts): hold – Kurs 270.76
+- GOOGL (abwaerts): hold – Kurs 287.33
+- META (aufwaerts): hold – Kurs 730.97
+- JPM (seitwaerts): hold – Kurs 306.32
+- XOM (aufwaerts): hold – Kurs 158.54
+- KO (aufwaerts): hold – Kurs 93.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile vergleicht die Revenuetrends von Kimberly-Clark und Coca-Cola und bietet keine direkten Information, die die Strategie für KO beeinflussen würde. Geopolitische Risiken und die Entwicklung des Erdgas-Kurses sind relevanter für KO.)
+- SPY (seitwaerts): hold – Kurs 725.53
+- SH (seitwaerts): hold – Kurs 34.11
+- PSQ (seitwaerts): hold – Kurs 27.27
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.68 | 920.04 | +0.75 |
-| KO | 10 | 93.43 | 93.25 | 932.50 | -0.19 |
+| JPM | 3 | 304.38 | 306.32 | 918.96 | +0.64 |
+| KO | 10 | 93.43 | 93.25 | 932.45 | -0.19 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
