@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9342000228076177,
+  "fx_rate_to_eur": 0.9344999551053664,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1195,6 +1195,10 @@
     {
       "time": "2026-12-22T12:35:23+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T12:40:18+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1395,8 +1399,10 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
       "87787fac-70bb-3059-aaf5-e0c38898be6d",
       "fa28f014-3de6-3351-9704-b2acc1bacc32",
+      "a7764030-65de-3df4-a035-45ecc9bb3409",
       "062c7aa4-4941-3e6b-bd8d-44ce03fded67",
       "c2fdb654-e743-35c8-8042-e61710803386",
       "5349378a-81a6-3c9c-8350-b9d49b53fca3",
@@ -1413,7 +1419,6 @@
       "c7906ac8-a799-3611-9ee4-651a203b1bba",
       "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
-      "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
       "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
       "708342d9-65ca-30ed-9d45-f19442c9a216",
@@ -1693,8 +1698,7 @@
       "741fecd9-cddc-31cd-b01f-7abde34e048e",
       "1cec7b51-2118-33bd-af6b-830c7f959194",
       "600b3096-c0b2-39a7-b207-ba76da727f0d",
-      "efec6922-0a03-34d6-88bb-0bbc000dca55",
-      "89083b13-8d46-3e93-b708-e5d86a2c29a3"
+      "efec6922-0a03-34d6-88bb-0bbc000dca55"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1958,13 +1962,14 @@
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "b5994229-111c-387b-907f-0cdf123204af",
       "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
-      "de0f1938-074d-30ee-a8fd-cba1c19d7583",
+      "1739439c-9eea-30b4-8c81-2a6fc57e4990",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "e22de729-96a8-3548-a243-b920805e7269",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "bce00462-c5c1-3f2c-b579-312832198b80",
@@ -2218,6 +2223,7 @@
     "ANT": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
+      "a7764030-65de-3df4-a035-45ecc9bb3409",
       "c8ea7eb9-d40f-382e-af52-f677e6b8bab6",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
@@ -2404,45 +2410,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T20:24:24+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf die AI-Industrie im Allgemeinen und stellt keine direkte Gefahr für MSFT dar. Der aktuelle positive Trend und die neutral geartete Lagebilddaten sorgen für Stabilität in der Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Global AI Leaders Alliance Names the 2026 Top Global Enterprise AI Leaders at Its Annual Summit in New York",
-          "link": "https://finance.yahoo.com/technology/ai/articles/global-ai-leaders-alliance-names-201700314.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:24:31+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf private Spenden und dankt nicht direkt dem Unternehmen ANT oder seine Branchen. Der negativer als 10% gefallene Aktienkurs und die erwähnten Makro- und geopolitischen Risiken bleiben bestehen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Trump thanks Musk, Dells, Anthropic co-founder for Account contributions",
-          "link": "https://finance.yahoo.com/video/trump-thanks-musk-dells-anthropic-co-founder-for-account-contributions-202149116.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T20:29:25+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf OpenAI und Meta und deuten auf mögliche Herausforderungen in der AI-Sektor mit, aber es besteht kein direkter Zusammenhang zu Nvidia. Die laufende Strategie bleibt unverändert, da keine Kursrelevanten Informationen für Nvidia enthalten sind.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "OpenAI's Skydive and Meta's Muse Charm Prove AI's Business Model Is Still a Work in Progress",
-          "link": "https://www.fool.com/investing/2026/12/21/openai-s-skydive-and-meta-s-muse-charm-prove-ai-s-business-model-is-still-a-work-in-progress/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T20:29:29+00:00",
       "symbol": "META",
@@ -5436,6 +5403,49 @@
         {
           "title": "What the Partial Collapse of a $45 Billion Anthropic Data Center Signals for the AI Buildout",
           "link": "https://247wallst.com/investing/2026/12/22/what-the-partial-collapse-of-a-45-billion-anthropic-data-center-signals-for-the-ai-buildout/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:40:05+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Broadcom Soars 15% in a Week as Chips Rebound. It’s Levered to Anthropic, and “Anthropic Eats the World,” per CNBC",
+          "link": "https://www.tikr.com/blog/broadcom-soars-15-in-a-week-as-chips-rebound-its-levered-to-anthropic-and-anthropic-eats-the-world-per-cnbc?ref=yahoofinance&tlnk=yf-261222-w9r998vw&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:40:09+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Fund Managers’ No. 2 Tail Risk Is an “AI Hyperscaler Credit Event,” per BofA. That’s a Big Risk for Oracle",
+          "link": "https://www.tikr.com/blog/fund-managers-no-2-tail-risk-is-an-ai-hyperscaler-credit-event-per-bofa-thats-a-big-risk-for-oracle?ref=yahoofinance&tlnk=yf-261222-qj8fprg7&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:40:16+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Broadcom und nicht direkt auf ANT. Das Ereignis betrifft den Konzentrationssektor und könnte Potential in ANT erzeugen, aber es ist zu früh, eine Entscheidung zu treffen, da keine direkte Beeinträchtigung der Aktie feststeht.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Broadcom Soars 15% in a Week as Chips Rebound. It’s Levered to Anthropic, and “Anthropic Eats the World,” per CNBC",
+          "link": "https://www.tikr.com/blog/broadcom-soars-15-in-a-week-as-chips-rebound-its-levered-to-anthropic-and-anthropic-eats-the-world-per-cnbc?ref=yahoofinance&tlnk=yf-261222-w9r998vw&.tsrc=rss"
         }
       ]
     }
