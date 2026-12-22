@@ -4,17 +4,17 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,337.00 |
-| Marktwert Portfolio | 3,815.38 | 3,562.42 |
-| Liquidität (Cash) | 6,179.80 | 5,770.08 |
-| **Depotwert gesamt** | **9,995.18** | **9,332.50** |
+| Startkapital | 10,000.00 | 9,340.00 |
+| Marktwert Portfolio | 3,815.38 | 3,563.56 |
+| Liquidität (Cash) | 6,179.80 | 5,771.93 |
+| **Depotwert gesamt** | **9,995.18** | **9,335.50** |
 | **Performance seit Start** | **-4.82 (-0.05 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Artikel ist spezifisch für Microsoft und weist einen neutral positiven Ton auf, doch es gibt keine klare Anregung zum Handeln. Da keine aktive Strategie vorliegt und keine dringenden Faktoren im Lagebild stehen, bleibt die Strategie unverändert.)
+- MSFT (aufwaerts): hold – Kurs 458.76
 - NVDA (volatil): hold – Kurs 141.44
 - AMZN (aufwaerts): hold – Kurs 269.62
 - GOOGL (abwaerts): hold – Kurs 290.16
