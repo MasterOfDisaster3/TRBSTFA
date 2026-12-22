@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,347.00 |
-| Marktwert Portfolio | 4,499.40 | 4,205.59 |
-| Liquidität (Cash) | 5,496.47 | 5,137.55 |
-| **Depotwert gesamt** | **9,995.87** | **9,343.14** |
+| Startkapital | 10,000.00 | 9,349.00 |
+| Marktwert Portfolio | 4,499.40 | 4,206.49 |
+| Liquidität (Cash) | 5,496.47 | 5,138.65 |
+| **Depotwert gesamt** | **9,995.87** | **9,345.14** |
 | **Performance seit Start** | **-4.13 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9349 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 4 neue Meldung(en), Sprachmodell: kauf_pausieren (Sorgenvolle Nachrichten über die Geschäftsführung von Nvidia und eine mögliche Pause in den Investitionen, was Unsicherheit in der Aktie schafft.)
-- AMZN (aufwaerts): hold – Kurs 269.62; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- MSFT (aufwaerts): hold – Kurs 458.76; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- NVDA (volatil): hold – Kurs 141.44; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen behandeln nicht direkte Kursbewegungen oder Risiken für Nvidia. Sie betreffen andere Unternehmen und sind in den größeren Markttrügeregelungen enthalten.)
+- AMZN (aufwaerts): hold – Kurs 269.62; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bespricht eine potenzielle Zukunftsmöglichkeit für Archer Aviation und hat keine direkte Beziehung zu Amazon (AMZN).)
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (seitwaerts): hold – Kurs 722.49
 - JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78
-- SPY (volatil): hold – Kurs 731.48; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Einige wichtige Tech-Unternehmen, wie NVDA, ANT, DKNG, AMZN und UBER, sind im Fokus der AI-Rallye, was die Strategie im Kontext der aktuellen Marktlage neu prüfen sollte.)
+- SPY (volatil): hold – Kurs 731.48
 - SH (volatil): hold – Kurs 33.82
 - PSQ (volatil): hold – Kurs 26.73
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
