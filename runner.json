@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9340000015587807,
+  "fx_rate_to_eur": 0.9338999710654494,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1007,6 +1007,10 @@
     {
       "time": "2026-12-22T08:40:10+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T08:45:15+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1595,6 +1599,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "666e4dd1-16b2-3dcc-9fc3-d9950e1212cb",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "fece3ad6-da85-324a-9d2a-25f56a821180",
@@ -1946,8 +1951,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1963,7 +1968,7 @@
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
       "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
-      "18c05fb7-d3f7-3848-8218-aa0a3558d943",
+      "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
@@ -1971,6 +1976,7 @@
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "18c05fb7-d3f7-3848-8218-aa0a3558d943",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "38ffc1b8-6187-38da-a699-ac623998f077",
@@ -2130,36 +2136,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:54:14+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich primär auf Amazon und betreffen Microsoft (MSFT) nicht direkt. Der Untergewichtige Position in MSFT wird erwähnt, was als neutral aufgefasst werden kann, da es nicht als aktueller negativer Faktor wirkt, sondern als aktuelles Marktverständnis.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Underweight Position in Microsoft (MSFT) Detracted as Shares Re-Rate on Strong Cloud Outlook",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/underweight-position-microsoft-msft-detracted-174644672.html?.tsrc=rss"
-        },
-        {
-          "title": "Amazon opens up to outside AI shopping agents — as long as they show its ads and leave out rivals",
-          "link": "https://finance.yahoo.com/technology/article/amazon-opens-up-to-outside-ai-shopping-agents--as-long-as-they-show-its-ads-and-leave-out-rivals-174800169.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:54:23+00:00",
-      "symbol": "NVDA",
-      "decision": "kauf_pausieren",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia Is Driving “About a Quarter of S&P Earnings Growth,” per Goldman. Index Funds Can’t Escape Its Slump",
-          "link": "https://www.tikr.com/blog/nvidia-is-driving-about-a-quarter-of-sp-earnings-growth-per-goldman-index-funds-cant-escape-its-slump?ref=yahoofinance&tlnk=yf-261221-x4q2rvhg&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:54:23+00:00",
       "symbol": "AMZN",
@@ -5121,6 +5097,34 @@
         {
           "title": "Is Microsoft Stock a Buy After Its Best 4-Day Run Since August?",
           "link": "https://www.fool.com/investing/2026/12/22/is-microsoft-stock-a-buy-after-its-best-4-day-run-since-august/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T08:45:06+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "TokenEase Launches Unified AI API Platform With No Top-Up Fees and Pay-As-You-Go Access to Leading AI Models",
+          "link": "https://finance.yahoo.com/technology/ai/articles/tokenease-launches-unified-ai-api-083300977.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T08:45:15+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "TokenEase Launches Unified AI API Platform With No Top-Up Fees and Pay-As-You-Go Access to Leading AI Models",
+          "link": "https://finance.yahoo.com/technology/ai/articles/tokenease-launches-unified-ai-api-083300977.html?.tsrc=rss"
         }
       ]
     }
