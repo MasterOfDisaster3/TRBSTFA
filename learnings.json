@@ -4072,5 +4072,27 @@
       "{'Aktie': 'N/A', 'Ursache': 'Der Bot hat keine Trades abgeschlossen, was darauf hindeutet, dass er möglicherweise an der richtigen Zeit nicht eingegriffen hat oder zu viele Gebühren vermeiden wollte.'}"
     ],
     "time": "2026-12-22T06:34:52+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Ohne abgeschlossene Handelstransaktionen ist es schwierig, Konsequenzen zu ziehen. Der Bot sollte mindestens einen vollständigen Handel durchführen, um einen PNL (Profit and Loss) zu erzeugen.",
+      "Es ist wichtig, dass der Bot sich auf große Kursbewegungen einstellen kann, um Gewinne zu erzielen. Die Fehlen von großen Bewegungen ist ein Indikator, dass der Algo möglicherweise nicht die richtigen Trigger erfasst hat."
+    ],
+    "missing_info": [
+      "Termine wie Quartalszahlen und Makrodaten sind wichtige Faktoren, die der Bot berücksichtigen sollte, um sinnvolle Handlungen zu ergreifen."
+    ],
+    "missed": [
+      "Aktie: Ursache: Es fehlen Informationen, um vorhersagbare Handlungen zu ergreifen, insbesondere keine Kursbewegungen, auf die der Bot reagieren könnte."
+    ],
+    "time": "2026-12-22T07:04:45+00:00"
   }
 ]

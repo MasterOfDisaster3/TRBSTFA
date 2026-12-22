@@ -1,39 +1,37 @@
 {
   "_makro": {
-    "time": "2026-12-22T06:34:54+00:00",
+    "time": "2026-12-22T07:04:47+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 6.89,
-      "Rohöl Brent (BZ=F)": 6.05,
-      "Weizen (ZW=F)": -0.93,
-      "Gold (GC=F)": -3.26,
-      "Erdgas (NG=F)": -7.66,
+      "Rohöl WTI (CL=F)": 7.26,
+      "Rohöl Brent (BZ=F)": 6.41,
+      "Weizen (ZW=F)": -1.02,
+      "Gold (GC=F)": -3.45,
+      "Erdgas (NG=F)": -6.18,
       "Volatilitätsindex VIX (^VIX)": -30.92,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
-      "Euro in Dollar (EURUSD=X)": -0.54
+      "Euro in Dollar (EURUSD=X)": -0.53
     }
   },
   "NVDA": {
-    "time": "2026-12-22T04:35:10+00:00",
+    "time": "2026-12-22T07:04:57+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Makroindikatoren sind gemischt, mit einigen positiven wie der Zinssenkung und einigen negativen wie den fallenden Rohölpreisen. Die Aktie NVDA hat sich in den letzten Tagen stark erholt, was ein positiver Trend deutet. Allerdings gibt es einige schlaglichtartige Risiken, darunter die ARK-Gestionärin Cathie Wood, die Nvidia und Palantir verkaufen will, und Warnungen bezüglich des Nachwuchsaufbaus bei Microsoft. Im Semikonduktor-Sektor gibt es wachsende Bedenken bezüglich der Chipmobilitätskrise und wachsender Nachfrage nach Halbleitern für die Automobilindustrie.",
+    "reason": "aktuelle Entwicklung zeigt eine gemischte Dynamik mit wachsenden Chancen durch positive Schlagzeilen zu technologischen Anleihen, aber auch erheblichen Risiken wie geopolitische Spannungen und potenzielle Abhangigkeiten von Konkurrenten.",
     "risks": [
-      "Risiko von ARK Investment Management, die möglicherweise die Aktie von Nvidia und Palantir verkaufen will",
-      "Warnungen von Microsoft CEO Mustafa Suleyman über die Nachwuchsaufbauerichtung der Firma",
-      "Zunehmende Nachfrage nach Halbleitern für die Automobilindustrie, was möglicherweise zu kurzfristigen Preissenkungen führen kann",
-      "Zunehmende Marktuncertainty durch die Chipmobilitätskrise und die damit verbundene Unsicherheit"
+      "Geopolitische Spannungen zwischen den USA und China, was das Geschäft in Technologie-Aktien beeinträchtigen könnte.",
+      "Mehrere Verkündungen von Kursrückgängen bei AMD, was als Indikator für allgemeine Unsicherheit im Markt gelten kann.",
+      "Ökosystem-Aufbau durch andere Hersteller, was NVIDIAs Position im Markt unter Druck setzen könnte."
     ],
     "related": [
       "AMD",
       "MSFT",
-      "TSLA",
-      "AAPL",
-      "INTC"
+      "GOOGL",
+      "CL=F"
     ],
     "topics": [
-      "Chipmobilitätskrise",
-      "Semikonduktor-Markt",
-      "Automotive-Trends",
-      "Apple"
+      "半導体行业动态",
+      "科技行业并购",
+      "地缘政治紧张局势",
+      "能源价格波动"
     ]
   },
   "JPM": {

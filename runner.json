@@ -15,11 +15,6 @@
     "ANT": "2026-12-21"
   },
   "open": {
-    "AAPL": {
-      "regime": "aufwaerts",
-      "cost": 676.2077795410156,
-      "strategy": "rsi_reversion(5, 20, 70)"
-    },
     "JPM": {
       "regime": "seitwaerts",
       "cost": 913.4963779754638,
@@ -43,10 +38,27 @@
       "cost": 992.075648891449
     }
   },
-  "regime_stats": {},
-  "closed": [],
-  "fx_rate_to_eur": 0.9358999619106952,
-  "last_equity": 9995.870184335708,
+  "regime_stats": {
+    "AAPL": {
+      "aufwaerts": {
+        "pnl": 7.120229980468707,
+        "trades": 1,
+        "return_pct": 0.7120229980468707
+      }
+    }
+  },
+  "closed": [
+    {
+      "symbol": "AAPL",
+      "day": "2026-12-21",
+      "pnl": 7.12,
+      "regime": "aufwaerts",
+      "cost": 676.2077795410156,
+      "strategy": "rsi_reversion(5, 20, 70)"
+    }
+  ],
+  "fx_rate_to_eur": 0.9358000460280298,
+  "last_equity": 9995.178174325942,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -911,6 +923,10 @@
     {
       "time": "2026-12-22T06:34:47+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T07:04:40+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1092,6 +1108,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "73468939-e29c-374d-8aca-64f6158df37b",
+      "5a7ba0c7-ee16-375f-a515-52833e133155",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
       "5536b388-4802-399c-917c-46703696cd36",
       "37ad511d-4b92-3de7-b3f8-9ec5a1989ad1",
@@ -1105,9 +1123,9 @@
       "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
+      "da0bcdf5-f7a7-3824-8280-e35f33016fff",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "1eeda7f2-1f22-3124-bced-df25013e963d",
-      "da0bcdf5-f7a7-3824-8280-e35f33016fff",
       "0c7df52e-97d8-3ae0-92a7-1649d7c72a67",
       "05df068e-43e4-3396-8e95-9975d9d84d00",
       "63108d4b-5def-3f4c-bb53-8ce446985d7a",
@@ -1839,8 +1857,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2019,23 +2037,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:34:23+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Strukturelle Änderungen und geopolitische Spannungen im Lagebild, die die zukünftige Marktposition von Nvidia beeinflussen könnten. Neuigkeiten über AI-Chips und die Auswirkungen von Exportkontrollen sind kursrelevant und erfordern eine strategische Überprüfung.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia Stock Alternatives In AI Chips As Export Controls Reshape China Exposure",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-stock-alternatives-ai-chips-171103907.html?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic is taking over the AI trade. Nvidia still powers it",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-taking-over-ai-trade-172101919.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:34:26+00:00",
       "symbol": "AMZN",
@@ -5018,6 +5019,23 @@
           "link": "https://www.tikr.com/blog/opinion-2027-will-be-a-show-me-market-for-tech-microsoft-and-meta-have-to-deliver-not-talk?ref=yahoofinance&tlnk=yf-261222-58w7p6v9&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderungen im Semikonduktor-Sektor und geopolitische Risiken, die die Strategie neu testen sollten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "NVDA, MU, SNDK, APLD Slide Overnight — China Reportedly Weighs Pushback Against US Chip Bill Targeting GPU Rentals",
+          "link": "https://stocktwits.com/news-articles/markets/equity/nvda-mu-sndk-apld-china-pushback-us-chip-bill-gpu-rentals/cNdhEGzRa4d?.tsrc=rss"
+        },
+        {
+          "title": "Chip Operating Margins Are Forecast to Hit 60% Next Year, “Double the Previous Peak,” Podcast Says. Can Nvidia Hold Them?",
+          "link": "https://www.tikr.com/blog/chip-operating-margins-are-forecast-to-hit-60-next-year-double-the-previous-peak-podcast-says-can-nvidia-hold-them?ref=yahoofinance&tlnk=yf-261222-4wq3xcqq&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5041,5 +5059,9 @@
     "NVDA": "2026-12-24",
     "GOOGL": "2026-12-24"
   },
-  "daily_done": "2026-12-21"
+  "daily_done": "2026-12-21",
+  "dip_buys": {},
+  "sold_on": {
+    "AAPL": "2026-12-21"
+  }
 }
