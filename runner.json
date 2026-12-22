@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9355000090331436,
+  "fx_rate_to_eur": 0.9352999521903254,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -887,6 +887,10 @@
     {
       "time": "2026-12-22T03:34:55+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T04:04:44+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -1076,7 +1080,6 @@
       "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
       "c97d0848-dd46-30ee-94fd-cd72043f45b0",
-      "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
@@ -1085,6 +1088,7 @@
       "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "1eeda7f2-1f22-3124-bced-df25013e963d",
+      "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
       "78f542a3-8e58-3804-ae6b-df1a1c433a65",
       "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
       "8d90f000-8bea-3571-991b-7f8c8540b807",
@@ -1447,6 +1451,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "666e4dd1-16b2-3dcc-9fc3-d9950e1212cb",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "fece3ad6-da85-324a-9d2a-25f56a821180",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
@@ -1804,11 +1809,11 @@
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
       "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
+      "18c05fb7-d3f7-3848-8218-aa0a3558d943",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "b2a1630d-203d-34af-b62c-5f950f7f4486",
-      "73af3342-9db3-3aaa-8bf0-2eefca605fd4",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
       "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
@@ -1817,6 +1822,7 @@
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "5a163987-3090-38c5-8a40-bc332343f670",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "73af3342-9db3-3aaa-8bf0-2eefca605fd4",
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "51c8cc74-bf1e-4821-8f87-a26b95e56134",
       "c1033b6b-443c-4cf7-bb45-10573ca51a99",
@@ -1968,32 +1974,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:04:26+00:00",
-      "symbol": "META",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen, da Meta durch eine neue Partnerschaft mit Amazon in der AI-Sektorsphäre beeinflusst werden könnte, was mögliche Veränderungen im Geschäftsmodell und dem Marktanteil bedeuten könnte.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon strikes deal with AI agent Instinct for shopping suggestions, a shift after blocking Meta’s Muse",
-          "link": "https://finance.yahoo.com/technology/ai/articles/amazon-strikes-deal-ai-agent-140000636.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:04:36+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf den BAI ETF und weist keine direkten Implikationen für das Unternehmen ANT aus. Die aktuelle strategische Position ist neutral, da keine aktive Strategie eingelegt wurde. Das Lagebild zeigt gemischte Indikatoren, was eine klare Handlungsempfehlung nicht rechtfertigt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "BAI ETF Is Bouncing Back. Should You Add Now?",
-          "link": "https://www.trefis.com/stock/bai/articles/636711/bai-etf-is-bouncing-back-should-you-add-now/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:09:21+00:00",
       "symbol": "NVDA",
@@ -4941,6 +4921,32 @@
         {
           "title": "Moonshot Unveils New AI Model With Focus on Speed, Affordability",
           "link": "https://finance.yahoo.com/technology/ai/articles/moonshot-unveils-ai-model-focus-022130728.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf allgemeine Marktmotivation und weisen keine spezifischen Kursbewegungsgründe für GOOGL hin.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Dow, S&P 500 Futures Climb, Nasdaq Futures Slip Overnight As Markets Hope For Santa Claus Rally — SPCX, PLTR, GLD, SKHY In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-futures-climb-nasdaq-futures-slip-overnight-as-markets-hope-for-santa-claus-rally-spcx-pltr-gld-skhy-in-focus/cNdhRTCRaEH?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung (ANT joins the Nasdaq-100), Strategie neu testen",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "What Barchart Options Data Says Comes Next for Anthropic Stock as ANT Joins the Nasdaq-100",
+          "link": "https://www.barchart.com/story/news/9385640/what-barchart-options-data-says-comes-next-for-anthropic-stock-as-ant-joins-the-nasdaq-100?.tsrc=rss"
         }
       ]
     }

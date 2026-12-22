@@ -1,40 +1,74 @@
-# Laborbericht 2026-12-22 03:35 UTC
+# Laborbericht 2026-12-22 04:05 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NVDA | aufwaerts | behalten | trend_rsi(2, 15, 60, 72) | 13.0 | -3.2 | 0.75 / 0.10 | 4/4 im Plus (+21.2, +21.8, +7.5, +9.0) | Kein besserer Kandidat gefunden |
-| NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| NVDA | volatil | behalten | rsi_reversion(5, 30, 50) | 1.1 | -14.3 | 0.13 / -0.63 | 2/2 im Plus (–, –, +11.1, +12.5) | Weiterhin bester Kandidat |
+| ANT | alle | keine | – | – | – | – | – | Zu wenig Kursdaten |
 
 ## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-22: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot hat keine Trades abgeschlossen, was darauf hindeutet, dass er möglicherweise keine ausreichend profitablen Handelsmöglichkeiten erkannt hat.
-- Die Gesamtnetto-Ergebnis (PnL) ist null, was zeigt, dass die Gebühren im Verhältnis zum Gewinn potentialuell unverhältnismäßig hoch waren.
-
-**Fehlende Informationen:**
-- Keine termingerechten Informationen (z.B. Quartalszahlen, Makrodaten) zur Verfügung gestellt, die eventuell die Handelsentscheidungen beeinflusst hätten.
+- Keine Gewinne trotz Null Gebühren deuten darauf hin, dass der Bot möglicherweise keine effektiven Handlungen durchgeführt hat oder die verfügbaren Daten nicht ausreichend profitabel waren.
+- Ohne genaue informationen über Handelsergebnisse kann keine tiefere Analyse durchgeführt werden, aber eine stärkere Reaktion auf Kursbewegungen sollte das Ziel sein.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- Aktie: Der Bot hat keine großen Kursbewegungen verpasst, da es in den Daten keine Informationen darüber gibt, dass er sie gehandelt hätte.
-- Aktie: Da keine falsifizierten Handelsentscheidungen vorgelegt wurden, kann nicht geklärt werden, ob der Bot falsche Handlungen durchgeführt hat.
+- {'Aktie': 'Unbekannt', 'Ursache': 'Es fehlen Daten, um die Ursache für verpasste Kursbewegungen zu identifizieren.'}
+
+## IPO-Analyse ANT
+
+Seit Börsengang 2026-11-19 (22 Handelstage): Kurs 148.50 USD, Ausgabepreis 83.0 USD (+78.9 %).
+Schwankung (annualisiert) 96 %, durchschnittliche Tagesspanne (ATR) 11.75 USD.
+
+| Marke | USD |
+| --- | --- |
+| Allzeithoch | 155.99 |
+| 5-Tage-Schnitt | 140.34 |
+| 10-Tage-Schnitt | 129.80 |
+| Anker (VWAP seit IPO) | 111.04 |
+| Kaufzone | 129.80–140.34 |
+| Stop-Abstand (2 x ATR) | 23.51 |
+
+**Entscheidung jetzt:** abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
+
+**Termine:**
+- 2026-12-21: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung)
+- 2027-01-05: Ende der zweiten Lock-up-Tranche (rund 303 Mio. Aktien frei handelbar)
+
+**Lerntest kurzer Strategien auf Stundenkerzen** (sehr kurze Historie, nur Hinweis):
+
+| Strategie | Training % | Test % | Trades Test | max. Rückgang Test % | Kaufen und Halten Test % |
+| --- | --- | --- | --- | --- | --- |
+| sma_cross(5, 20) | +23.5 | +13.8 | 1 | 11.2 | +13.8 |
+| sma_cross(8, 35) | +22.3 | +13.8 | 1 | 11.2 | +13.8 |
+| rsi_reversion(2, 10, 60) | +1.5 | +0.0 | 0 | 0.0 | +13.8 |
+| rsi_reversion(5, 25, 70) | +4.9 | +0.0 | 0 | 0.0 | +13.8 |
+| breakout(20, 10) | +12.5 | +13.8 | 1 | 11.2 | +13.8 |
+| breakout(35, 14) | +15.0 | +13.8 | 1 | 11.2 | +13.8 |
+
+Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker oder zwei Verlusttrades in Folge.
+
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +7.1 %, Rohöl Brent (BZ=F) +6.3 %, Weizen (ZW=F) -0.9 %, Gold (GC=F) -2.6 %, Erdgas (NG=F) -8.5 %, Volatilitätsindex VIX (^VIX) -30.9 %, US-Zinsen 10 Jahre (^TNX) +3.1 %, Euro in Dollar (EURUSD=X) -0.5 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +6.9 %, Rohöl Brent (BZ=F) +6.1 %, Weizen (ZW=F) -0.9 %, Gold (GC=F) -3.0 %, Erdgas (NG=F) -8.3 %, Volatilitätsindex VIX (^VIX) -30.9 %, US-Zinsen 10 Jahre (^TNX) +3.1 %, Euro in Dollar (EURUSD=X) -0.5 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| NVDA | neutral | Die aktuellen Makroindikatoren weisen einige Schwankungen auf, aber insgesamt kein starkes Negative Signal. Die Aktie NVDA hat sich in den letzten fünf Tagen sehr gut entwickelt, was ein positiver Tipp ist. Allerdings gibt es auch einige Herausforderungen, insbesondere im GPU-Markt und in der Tech-Industrie allgemein. | AMD, MSFT, GOOGL, FSLY, AMD, GPU-Markt, Tech-Industrie, Koreanische Wirtschaft |
+| ANT | neutral | Die Aktie ANT hat im letzten Tag stark zugelegt, obwohl der Makro-Umfeld noch instabil ist, insbesondere durch Ölpreise. Die Schlagzeilen deuten sowohl auf positive als auch auf negative Entwicklungen. | ANTG, VRSK, PANW, CL=F, OIL, 5G-Technologie, VR/AR-Markt, Netzwerke und Sicherheit, Ölpreise |
 
 ## Ideen des Sprachmodells
 
-Die Strategie-Bot-Performance deutet darauf hin, dass der Algorithmus möglicherweise an Sensitivität und Kombinationsfähigkeit fehlt. Die fehlenden Trade-Chancen und das fehlende PnL-Produktivität suggerieren, dass die Strategien nicht effektiv sind, um die Marktrückwirkungen zu nutzen. Um das zu verbessern, sollte die Strategie eine bessere Adaptation an Makroökonomische Indikatoren und spezifische Unternehmensereignisse aufweisen.
+Die vorhandenen Strategien haben gemischte Ergebnisse, insbesondere bei den seltenen Trade-Chancen und der fehlenden Nutzung von Makrodaten. Wir können neue Strategien vorschlagen, die die Sensitivität und die Reaktion auf wichtige Ereignisse erhöhen.
 
+- rsi_reversion(2, 20, 70): Erhöht die Sensitivität und Reaktion auf Kursbewegungen bei wichtigen Ereignissen.
+- trend_rsi(2, 10, 80, 100): Verbessert die Reaktion auf langfristige Trends, insbesondere bei wichtigen Unternehmensereignissen.
+- sma_cross(12, 160): Bessert die Handelsentscheidungen durch das Berücksichtigen von langfristigen Trends.
+- rsi_reversion(3, 20, 75): Verbessert die Reaktion auf kurze Kursbewegungen und wichtige Ereignisse.
+- trend_rsi(4, 15, 65, 100): Verbessert die Handelsentscheidungen durch das Berücksichtigen von Kursbewegungen und wichtigen Ereignissen.
+- sma_cross(10, 200): Optimiert die Handelsentscheidungen durch das Berücksichtigen von langfristigen Trends.
+- rsi_reversion(2, 15, 65): Verbessert die Reaktion auf kurze Kursbewegungen und wichtige Ereignisse.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

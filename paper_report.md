@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,355.00 |
-| Marktwert Portfolio | 4,499.40 | 4,209.19 |
-| Liquidität (Cash) | 5,496.47 | 5,141.95 |
-| **Depotwert gesamt** | **9,995.87** | **9,351.14** |
+| Startkapital | 10,000.00 | 9,353.00 |
+| Marktwert Portfolio | 4,499.40 | 4,208.29 |
+| Liquidität (Cash) | 5,496.47 | 5,140.85 |
+| **Depotwert gesamt** | **9,995.87** | **9,349.14** |
 | **Performance seit Start** | **-4.13 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9355 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9353 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
 - MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strukturelle Änderung (neuer AI-Modell-Release und geopolitische Spannungen) und Abhängigkeiten (Halbleiter- und Software-Sektor) betreffen die laufende Strategie.)
+- NVDA (volatil): hold – Kurs 141.44
 - AMZN (aufwaerts): hold – Kurs 269.62
-- GOOGL (abwaerts): hold – Kurs 290.16
+- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich auf allgemeine Marktmotivation und weisen keine spezifischen Kursbewegungsgründe für GOOGL hin.)
 - META (seitwaerts): hold – Kurs 722.49
 - JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90

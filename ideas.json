@@ -2858,5 +2858,67 @@
     "time": "2026-12-22T03:35:58+00:00",
     "comment": "Die Strategie-Bot-Performance deutet darauf hin, dass der Algorithmus möglicherweise an Sensitivität und Kombinationsfähigkeit fehlt. Die fehlenden Trade-Chancen und das fehlende PnL-Produktivität suggerieren, dass die Strategien nicht effektiv sind, um die Marktrückwirkungen zu nutzen. Um das zu verbessern, sollte die Strategie eine bessere Adaptation an Makroökonomische Indikatoren und spezifische Unternehmensereignisse aufweisen.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-22T04:05:24+00:00",
+    "comment": "Die vorhandenen Strategien haben gemischte Ergebnisse, insbesondere bei den seltenen Trade-Chancen und der fehlenden Nutzung von Makrodaten. Wir können neue Strategien vorschlagen, die die Sensitivität und die Reaktion auf wichtige Ereignisse erhöhen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 20, 70)",
+        "why": "Erhöht die Sensitivität und Reaktion auf Kursbewegungen bei wichtigen Ereignissen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 10, 80, 100)",
+        "why": "Verbessert die Reaktion auf langfristige Trends, insbesondere bei wichtigen Unternehmensereignissen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -3.0
+        }
+      },
+      {
+        "strategy": "sma_cross(12, 160)",
+        "why": "Bessert die Handelsentscheidungen durch das Berücksichtigen von langfristigen Trends.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -2.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 20, 75)",
+        "why": "Verbessert die Reaktion auf kurze Kursbewegungen und wichtige Ereignisse.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -3.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(4, 15, 65, 100)",
+        "why": "Verbessert die Handelsentscheidungen durch das Berücksichtigen von Kursbewegungen und wichtigen Ereignissen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -3.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 200)",
+        "why": "Optimiert die Handelsentscheidungen durch das Berücksichtigen von langfristigen Trends.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -2.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 15, 65)",
+        "why": "Verbessert die Reaktion auf kurze Kursbewegungen und wichtige Ereignisse.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -3.0
+        }
+      }
+    ]
   }
 ]
