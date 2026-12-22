@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 1,854.49 | 1,732.28 |
-| Liquidität (Cash) | 8,170.85 | 7,632.39 |
-| **Depotwert gesamt** | **10,025.35** | **9,364.68** |
-| **Performance seit Start** | **+25.35 (+0.25 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.06 % | |
+| Startkapital | 10,000.00 | 9,342.00 |
+| Marktwert Portfolio | 1,854.69 | 1,732.65 |
+| Liquidität (Cash) | 8,170.85 | 7,633.21 |
+| **Depotwert gesamt** | **10,025.54** | **9,365.86** |
+| **Performance seit Start** | **+25.54 (+0.26 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.05 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.89
-- MSFT (aufwaerts): hold – Kurs 457.24
-- NVDA (volatil): hold – Kurs 135.04; 5 neue Meldung(en), Sprachmodell: neu_pruefen (NVIDIAs Kreditrating wurde durch S&P Global Ratings abgenommen, was auf mögliche internale Probleme hinweist. Zusätzlich gibt es Indikationen für strategische Herausforderungen durch Konkurrenten und geopolitische Risiken. Diese Ereignisse könnten die Marktposition und zukünftige Chancen von NVIDA e)
-- AMZN (aufwaerts): hold – Kurs 272.17
-- GOOGL (abwaerts): hold – Kurs 289.73
-- META (aufwaerts): hold – Kurs 731.85; 3 neue Meldung(en), Sprachmodell: neu_pruefen (Meta wird unter neuem Antitrust-Schmunzelsaugen durchgesucht, was potenzielle Veränderungen in der Geschäftsstruktur oder -praktiken bedeuten kann und die Firmenbasis beeinflussen könnte.)
-- JPM (seitwaerts): hold – Kurs 307.16; 2 neue Meldung(en), Sprachmodell: neu_pruefen (neue Analysten-Vorschläge und eine unerwartete Kapitalhilfe von der Federal Reserve könnten die strategische Position und das Geschäft von JPMorgan stark verändern.)
-- XOM (aufwaerts): hold – Kurs 158.89
-- KO (aufwaerts): hold – Kurs 93.30
-- SPY (seitwaerts): hold – Kurs 727.84
+- AAPL (aufwaerts): hold – Kurs 341.98
+- MSFT (aufwaerts): hold – Kurs 457.55
+- NVDA (volatil): hold – Kurs 134.84
+- AMZN (aufwaerts): hold – Kurs 272.36
+- GOOGL (abwaerts): hold – Kurs 289.76
+- META (aufwaerts): hold – Kurs 731.54
+- JPM (seitwaerts): hold – Kurs 307.30
+- XOM (aufwaerts): hold – Kurs 158.95
+- KO (aufwaerts): hold – Kurs 93.28
+- SPY (seitwaerts): hold – Kurs 727.80
 - SH (seitwaerts): hold – Kurs 33.99
-- PSQ (seitwaerts): hold – Kurs 27.15
+- PSQ (seitwaerts): hold – Kurs 27.14
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 307.16 | 921.49 | +0.91 |
-| KO | 10 | 93.43 | 93.30 | 933.00 | -0.14 |
+| JPM | 3 | 304.38 | 307.30 | 921.89 | +0.96 |
+| KO | 10 | 93.43 | 93.28 | 932.80 | -0.16 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
