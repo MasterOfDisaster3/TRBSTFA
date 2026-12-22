@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 10019.613115802764,
+  "fx_rate_to_eur": 0.9346000100494529,
+  "last_equity": 10019.75316096878,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1451,6 +1451,10 @@
     {
       "time": "2026-12-22T17:35:27+00:00",
       "equity": 10019.61
+    },
+    {
+      "time": "2026-12-22T17:40:23+00:00",
+      "equity": 10019.75
     }
   ],
   "start_capital": 10000.0,
@@ -1712,6 +1716,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "05f01504-1866-3e7e-89e8-5531af24e9e5",
+      "d17e15d9-b8e1-3b86-97f4-4f3164c57ea3",
       "d7fe0995-d91a-37be-a77d-08dc98f745c9",
       "6c42266a-0139-3ffc-90ef-347a98f0a56b",
       "ca6008e7-b156-3044-8e38-35d01c949604",
@@ -1720,15 +1726,15 @@
       "87cc3c1e-6515-33f4-97d3-f68d92330a6d",
       "eced063b-617f-3485-9ec8-fee28b85707a",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
-      "7df12489-47da-3993-8ea1-f944263e4ca0",
-      "a577f032-ba02-31d2-a9ec-3243b4e36896",
       "d406fed0-6138-3e38-b240-d20f6008adcc",
       "cfe91d74-c825-3c1c-8f87-99832c7852ec",
       "c2fc9739-7b8e-33a9-a18c-8a3e4ca3ef48",
       "c8fa18c0-3c1c-3868-8c43-be3bfbac3033",
       "b604b771-db29-3124-9fee-b2f8ff8631fc",
-      "a59978c7-0661-394c-b915-35bce74421cb",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
+      "7df12489-47da-3993-8ea1-f944263e4ca0",
+      "a577f032-ba02-31d2-a9ec-3243b4e36896",
+      "a59978c7-0661-394c-b915-35bce74421cb",
       "a6b2634a-f259-3798-b83a-ff717fdd8902",
       "e089fb8b-2d86-3292-8f3f-031157d3e1bc",
       "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
@@ -2009,9 +2015,7 @@
       "e2263d8b-6dd6-3802-9171-2dc3eee49426",
       "e1c5a8f0-c217-3d24-8a93-c3f72fef5350",
       "bfca509c-e28e-4dd5-82fd-1ef3d762cd16",
-      "64ceab13-5e47-4cdb-a155-d8be3273e92d",
-      "4ebb4a48-66ae-3c66-879b-9677521acb3e",
-      "ec495b44-f677-3644-a160-6ef1b9ede788"
+      "64ceab13-5e47-4cdb-a155-d8be3273e92d"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2660,8 +2664,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2881,36 +2885,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T17:35:05+00:00",
-    "MSFT": "2026-12-22T17:35:05+00:00",
-    "NVDA": "2026-12-22T17:35:10+00:00",
-    "AMZN": "2026-12-22T17:35:13+00:00",
-    "GOOGL": "2026-12-22T17:35:14+00:00",
-    "META": "2026-12-22T17:35:13+00:00",
-    "JPM": "2026-12-22T17:35:17+00:00",
-    "XOM": "2026-12-22T17:35:20+00:00",
-    "KO": "2026-12-22T17:35:18+00:00",
-    "SPY": "2026-12-22T17:35:22+00:00",
-    "SH": "2026-12-22T17:34:51+00:00",
-    "PSQ": "2026-12-22T17:35:22+00:00",
-    "ANT": "2026-12-22T17:35:23+00:00"
+    "AAPL": "2026-12-22T17:40:08+00:00",
+    "MSFT": "2026-12-22T17:40:03+00:00",
+    "NVDA": "2026-12-22T17:40:02+00:00",
+    "AMZN": "2026-12-22T17:40:13+00:00",
+    "GOOGL": "2026-12-22T17:40:14+00:00",
+    "META": "2026-12-22T17:40:14+00:00",
+    "JPM": "2026-12-22T17:40:16+00:00",
+    "XOM": "2026-12-22T17:40:16+00:00",
+    "KO": "2026-12-22T17:40:18+00:00",
+    "SPY": "2026-12-22T17:40:19+00:00",
+    "SH": "2026-12-22T17:40:12+00:00",
+    "PSQ": "2026-12-22T17:40:18+00:00",
+    "ANT": "2026-12-22T17:40:21+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T13:05:05+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130100399.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T13:05:06+00:00",
       "symbol": "NVDA",
@@ -6007,6 +5997,25 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/ai-royalties-growth-could-reshape-170851517.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T17:40:11+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "die neuen Schlagzeilen betreffen vorübergehend positive Nachrichten über die AI-Chips-Sales und einen Notfallplan, aber keine direkten Markt- oder Branchenbewegungen. Die Strategie rechnet auf dem Tagesrahmen; das Ergebnis der aktuellen Kerze ist noch nicht sichtbar.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia got rich selling AI chips. Jensen Huang says renting them could be huge",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-got-rich-selling-ai-173553525.html?.tsrc=rss"
+        },
+        {
+          "title": "Jensen Huang says NVIDIA has an emergency succession plan, but no heir apparent",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-says-nvidia-emergency-172729059.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6014,15 +6023,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.48,
+      "last": 136.37,
       "anchor": 111.04,
       "zone": [
-        131.77,
-        141.79
+        131.76,
+        141.77
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T17:35:23+00:00"
+      "time": "2026-12-22T17:40:21+00:00"
     }
   },
   "news_block": {
