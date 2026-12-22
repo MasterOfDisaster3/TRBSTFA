@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9342000228076177,
-  "last_equity": 10022.604509845733,
+  "last_equity": 10022.058184162139,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1371,6 +1371,10 @@
     {
       "time": "2026-12-22T15:55:27+00:00",
       "equity": 10022.6
+    },
+    {
+      "time": "2026-12-22T16:00:28+00:00",
+      "equity": 10022.06
     }
   ],
   "start_capital": 10000.0,
@@ -1470,6 +1474,7 @@
       "409b51f5-c3a1-3031-8dd9-1a3e276cf12a",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "6fd178e6-2024-3902-9cdc-2d809c7989fa",
+      "143686e0-328d-3e0c-9132-5565f4eaf751",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "e0f871d2-cd10-3ed3-b0e4-ba02c5c1e827",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
@@ -1611,20 +1616,24 @@
       "5eeee3e3-4454-4292-9bf4-1c45e4126fcf",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "361cd530-525b-4055-b853-65615aa75af9",
+      "957cda4a-7161-353e-8986-6f858f833dcf",
+      "0bef465b-24f9-3ce1-ba00-06fae8314ad6",
       "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "5ece6c66-db41-3548-9f3a-441f2e4c70db",
       "3ac57aa6-c5d2-3794-8255-702fb7708d21",
       "b17788f8-b99b-37d8-8b5a-6854c6be559c",
       "03ed6e6e-f2ed-3422-8f7c-c7554d7e84fa",
       "2b7168a7-96a9-3bbc-b5ff-d07cd1e3f6cd",
-      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "a24a0ee8-341a-3a06-a07c-9053a247d16e",
       "24afcc36-8530-380f-856a-74ea784b3ca1",
-      "2139987e-95a2-4d2d-92e7-4a7ee888028c",
+      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
+      "15eb1ccd-4899-39e2-913d-3afbf0016e37",
       "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
-      "76909429-05f9-3d63-a669-442204f3eb94",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
+      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
+      "2139987e-95a2-4d2d-92e7-4a7ee888028c",
+      "76909429-05f9-3d63-a669-442204f3eb94",
       "9bf99cb5-f06f-334d-9462-adedda17bd99",
       "607bdb97-7f29-3465-a095-1e26be93f574",
       "66cae818-c190-4589-98f9-c23690b78ca0",
@@ -1903,11 +1912,7 @@
       "2431fb85-e062-4be0-b447-b3ee6d88282a",
       "95faf345-9ddb-3f92-9a67-2792a8852cb1",
       "3573807a-3893-3505-860d-4543a0154f72",
-      "23e405f4-1edc-3608-9a14-72310352de1f",
-      "755d36d8-ddce-3c23-9b74-437eba5abbdf",
-      "61f432f5-73b8-3e33-a406-bafb7de4476b",
-      "c07c2688-8836-380e-8d5e-6cd57b80f22e",
-      "3b149bf7-46e2-39a4-b4f6-2ca85be943f8"
+      "23e405f4-1edc-3608-9a14-72310352de1f"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -1921,6 +1926,7 @@
       "a815f510-8b1c-3b48-9e40-5dbec20ff1dc",
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
+      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
@@ -2065,6 +2071,8 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
+      "ede17f6e-0862-34d4-bf66-e700f45ceb6c",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
       "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
@@ -2520,8 +2528,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2535,16 +2543,18 @@
       "cb78b542-6fd5-3447-8614-85584630a4eb",
       "6aa715c8-e7ee-3008-b85d-fd224f7115d7",
       "801449fc-83e9-3032-924e-08e900479cf8",
-      "333e2d19-c577-3c35-9592-30de617042c1",
       "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "7219ec65-c255-380d-ba2d-f12e3c1c537a",
       "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
       "eb92b582-2998-318e-bd69-04af10e8fc87",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "a3c1612b-13e1-33bf-9277-10c79f2d56ea",
+      "ebbdd4cd-5c87-4a79-858c-10e75a8c9a4c",
       "cd1fc358-5f38-3445-814f-8e043c21a741",
-      "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
+      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "7624449d-1850-3368-97f1-67986d07af5b",
+      "333e2d19-c577-3c35-9592-30de617042c1",
+      "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
       "8d849e9c-814f-354e-bc8c-2a29ea627ee4",
       "1c8a997d-825f-3606-bf10-2c8046d39fe3",
       "f778ad75-14d4-424c-bbfe-6c61731bdd23",
@@ -2731,96 +2741,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T15:55:06+00:00",
-    "MSFT": "2026-12-22T15:55:01+00:00",
-    "NVDA": "2026-12-22T15:55:10+00:00",
-    "AMZN": "2026-12-22T15:55:11+00:00",
-    "GOOGL": "2026-12-22T15:55:15+00:00",
-    "META": "2026-12-22T15:55:15+00:00",
-    "JPM": "2026-12-22T15:55:16+00:00",
-    "XOM": "2026-12-22T15:55:17+00:00",
-    "KO": "2026-12-22T15:55:15+00:00",
-    "SPY": "2026-12-22T15:55:20+00:00",
-    "SH": "2026-12-22T15:55:19+00:00",
-    "PSQ": "2026-12-22T15:54:42+00:00",
-    "ANT": "2026-12-22T15:55:24+00:00"
+    "AAPL": "2026-12-22T16:00:07+00:00",
+    "MSFT": "2026-12-22T16:00:08+00:00",
+    "NVDA": "2026-12-22T16:00:10+00:00",
+    "AMZN": "2026-12-22T16:00:12+00:00",
+    "GOOGL": "2026-12-22T16:00:14+00:00",
+    "META": "2026-12-22T16:00:14+00:00",
+    "JPM": "2026-12-22T16:00:18+00:00",
+    "XOM": "2026-12-22T16:00:17+00:00",
+    "KO": "2026-12-22T16:00:21+00:00",
+    "SPY": "2026-12-22T16:00:20+00:00",
+    "SH": "2026-12-22T16:00:01+00:00",
+    "PSQ": "2026-12-22T16:00:23+00:00",
+    "ANT": "2026-12-22T16:00:25+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T11:20:11+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "LG Electronics broadens Google automotive software partnership",
-          "link": "https://www.just-auto.com/news/lg-electronics-google-automotive-software-partnership/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:25:02+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Trump Signals the US-China Trade Deal Expiring Jan. 10 Could Be Extended. That Lifts a Risk Off Alibaba and PDD",
-          "link": "https://www.tikr.com/blog/trump-signals-the-us-china-trade-deal-expiring-jan-10-could-be-extended-that-lifts-a-risk-off-alibaba-and-pdd?ref=yahoofinance&tlnk=yf-261222-38gf334q&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:25:08+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Unpaid VAT investigations for Spotify, Google, TikTok in Italy are routine and do not significantly impact the strategy's trading decisions on the given time frame.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Market Chatter: Spotify, Google, TikTok Under Investigation in Italy Over Unpaid VAT",
-          "link": "https://finance.yahoo.com/media-advertising/articles/market-chatter-spotify-google-tiktok-111614648.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:25:20+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf eine kontinuierliche Forschungsaktivität bei Anthropic hin, was keine klare negativen Auswirkungen auf die Aktie ANT suggeriert. Der aktuelle Markt und die Kursfluktuationen sind noch instabil, was eine Eile bei der Entscheidung nicht rechtfertigt.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Market Chatter: Anthropic's AI Development Slowdown Faces Questions as Research Continues",
-          "link": "https://finance.yahoo.com/technology/ai/articles/market-chatter-anthropic-apos-ai-111827478.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:30:05+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf eine allgemeine Botschaft des CEOs und zeigt keinen Kursrelevanten Einfluss auf die Aktie. Die nächste Kerze ist noch nicht abgeschlossen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia CEO Jensen Huang Sends Stark Year-End Message as Stock Sinks 24% YTD",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-ceo-jensen-huang-sends-112344277.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T11:30:07+00:00",
       "symbol": "AMZN",
@@ -5814,6 +5750,89 @@
           "link": "https://247wallst.com/investing/2026/12/22/anthropics-17-billion-nvidia-financing-talks-make-the-stock-a-risky-chase-above-135/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T16:00:10+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Encryption Upgrades Now Run on “AI Timelines,” Not Quantum, Warns a Palo Alto Executive. That Pulls Demand Forward",
+          "link": "https://www.tikr.com/blog/encryption-upgrades-now-run-on-ai-timelines-not-quantum-warns-a-palo-alto-executive-that-pulls-demand-forward?ref=yahoofinance&tlnk=yf-261222-mfvh6x86&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:00:11+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf das Vorhandensein von Unsicherheiten und Potenzialbewegungen, die aber nicht Kursrelevant sind, da die Strategie auf der Analyse der nächsten Tageskerze basiert und keine aktive Position besteht. Geopolitische Spannungen und Marktunsicherheit werden bereits im",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia Is Falling Today. Is the Stock a Buy for 2027?",
+          "link": "https://www.fool.com/investing/2026/12/22/nvidia-is-falling-today-is-the-stock-a-buy-for-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Why Nvidia Stock Dropped on Tuesday",
+          "link": "https://www.fool.com/investing/2026/12/22/why-nvidia-stock-dropped-on-tuesday/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:00:15+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Elon Musk just answered my biggest question about getting free SpaceX stock for my kids",
+          "link": "https://finance.yahoo.com/technology/article/elon-musk-just-answered-my-biggest-question-about-getting-free-spacex-stock-for-my-kids-155814076.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:00:17+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Elon Musk just answered my biggest question about getting free SpaceX stock for my kids",
+          "link": "https://finance.yahoo.com/technology/article/elon-musk-just-answered-my-biggest-question-about-getting-free-spacex-stock-for-my-kids-155814076.html?.tsrc=rss"
+        },
+        {
+          "title": "New York Times Poised for 2027 Growth on Strong Digital Business, Letterboxd Deal, BofA Says",
+          "link": "https://finance.yahoo.com/media-advertising/articles/york-times-poised-2027-growth-155009812.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:00:28+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "AI chip curbs passed by Congress, SpaceX lands Starship booster, Nike ends deal with Durant",
+          "link": "https://finance.yahoo.com/video/ai-chip-curbs-passed-by-congress-spacex-lands-starship-booster-nike-ends-deal-with-durant-143854828.html?.tsrc=rss"
+        },
+        {
+          "title": "Elon Musk just answered my biggest question about getting free SpaceX stock for my kids",
+          "link": "https://finance.yahoo.com/technology/article/elon-musk-just-answered-my-biggest-question-about-getting-free-spacex-stock-for-my-kids-155814076.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5821,15 +5840,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 138.84,
+      "last": 138.48,
       "anchor": 111.04,
       "zone": [
-        132.0,
-        142.26
+        131.97,
+        142.19
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T15:55:24+00:00"
+      "time": "2026-12-22T16:00:25+00:00"
     }
   },
   "news_block": {
