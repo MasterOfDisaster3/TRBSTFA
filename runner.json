@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9338999710654494,
-  "last_equity": 10026.463152423858,
+  "fx_rate_to_eur": 0.9340000015587807,
+  "last_equity": 10026.576830402373,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1563,6 +1563,10 @@
     {
       "time": "2026-12-22T19:55:58+00:00",
       "equity": 10026.46
+    },
+    {
+      "time": "2026-12-22T20:01:14+00:00",
+      "equity": 10026.58
     }
   ],
   "start_capital": 10000.0,
@@ -1851,12 +1855,13 @@
       "318e7627-924b-3937-a56b-1cd3af577716",
       "4a50a203-c996-3b0b-8e58-36601a2a4dd3",
       "40820016-0e03-36f7-9c86-2795bd4547c9",
-      "7eba73ff-6bf6-34b9-9d9d-c221c72b4e3f",
       "a002e3f5-54bb-30d1-a825-ee3e3ee17364",
+      "65c53649-d4cf-34a5-a907-dc643f97dbb9",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
       "cfb41242-2473-3a62-82c7-1f186cbd6dc0",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "2757189d-958a-3e9a-9c4c-a7963c68a7c2",
+      "7eba73ff-6bf6-34b9-9d9d-c221c72b4e3f",
       "cfc04612-2171-35cc-822a-84afa84494f3",
       "46713f8b-e3d2-4cc5-af1a-0563338b476a",
       "099e9140-5166-370d-9ddd-9b3821c6fcb8",
@@ -2135,8 +2140,7 @@
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "760ca9aa-e512-3910-ab3c-313e0a4746c0",
       "26f1b741-71d2-34cf-b37e-64cf9c7e82cf",
-      "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace",
-      "a824f5ef-508a-3bc1-bf25-ff8bd85347a8"
+      "1201f29a-f5c5-33f0-b2d6-7c8081ba5ace"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -3047,37 +3051,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T19:55:35+00:00",
-    "MSFT": "2026-12-22T19:55:37+00:00",
-    "NVDA": "2026-12-22T19:55:39+00:00",
-    "AMZN": "2026-12-22T19:55:40+00:00",
-    "GOOGL": "2026-12-22T19:55:41+00:00",
-    "META": "2026-12-22T19:55:41+00:00",
-    "JPM": "2026-12-22T19:55:47+00:00",
-    "XOM": "2026-12-22T19:55:49+00:00",
-    "KO": "2026-12-22T19:55:49+00:00",
-    "SPY": "2026-12-22T19:55:51+00:00",
-    "SH": "2026-12-22T19:55:39+00:00",
-    "PSQ": "2026-12-22T19:55:51+00:00",
-    "ANT": "2026-12-22T19:55:56+00:00"
+    "AAPL": "2026-12-22T20:00:21+00:00",
+    "MSFT": "2026-12-22T20:00:19+00:00",
+    "NVDA": "2026-12-22T20:00:31+00:00",
+    "AMZN": "2026-12-22T20:00:39+00:00",
+    "GOOGL": "2026-12-22T20:00:42+00:00",
+    "META": "2026-12-22T20:00:58+00:00",
+    "JPM": "2026-12-22T20:00:58+00:00",
+    "XOM": "2026-12-22T20:00:56+00:00",
+    "KO": "2026-12-22T20:01:02+00:00",
+    "SPY": "2026-12-22T20:01:07+00:00",
+    "SH": "2026-12-22T19:59:47+00:00",
+    "PSQ": "2026-12-22T20:00:26+00:00",
+    "ANT": "2026-12-22T20:01:11+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:25:14+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Positive Marktreaktion auf Gemini Helium mit erheblichem Anstieg in kurzer Zeit, firmenspezifisches Ereignis.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Wall Street Is Piling Into Alphabet Stock: Up 10.5% in 4 Days on Gemini Helium",
-          "link": "https://247wallst.com/investing/2026/12/22/wall-street-is-piling-into-alphabet-stock-up-10-5-in-4-days-on-gemini-helium/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:25:20+00:00",
       "symbol": "KO",
@@ -6182,6 +6171,20 @@
           "link": "https://247wallst.com/investing/etf/2026/12/22/your-2026-rmd-is-due-dec-31-and-missing-it-costs-25-these-2-etfs-are-where-the-money-goes-after-it-lands/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T20:00:37+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Prediction: These Will Be SpaceX's and Tesla's Stock Prices by Year-End 2027 (Hint: Only 1 Is a Buy)",
+          "link": "https://www.fool.com/investing/2026/12/22/prediction-these-will-be-spacexs-and-teslas-stock-prices-by-year-end-2027-hint-only-1-is-a-buy/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6189,15 +6192,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.73,
+      "last": 136.68,
       "anchor": 111.04,
       "zone": [
         131.79,
-        141.84
+        141.83
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T19:55:56+00:00"
+      "time": "2026-12-22T20:01:11+00:00"
     }
   },
   "news_block": {
