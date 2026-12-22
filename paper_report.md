@@ -5,36 +5,36 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,338.00 |
-| Marktwert Portfolio | 3,844.25 | 3,589.76 |
+| Marktwert Portfolio | 3,843.96 | 3,589.49 |
 | Liquidität (Cash) | 6,179.80 | 5,770.70 |
-| **Depotwert gesamt** | **10,024.05** | **9,360.46** |
-| **Performance seit Start** | **+24.05 (+0.24 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.03 % | |
+| **Depotwert gesamt** | **10,023.76** | **9,360.19** |
+| **Performance seit Start** | **+23.76 (+0.24 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.11 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.51
-- MSFT (aufwaerts): hold – Kurs 458.78
-- NVDA (volatil): hold – Kurs 135.16; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Entwicklung zeigt gemischte Dynamik und keine klaren Anhaltspunkte für einen schnellen Handel. Neuer Artikel bezieht sich auf eine allgemeine Analyse und nicht spezifisch auf aktuelle Kursbewegungen.)
-- AMZN (aufwaerts): hold – Kurs 270.64
-- GOOGL (abwaerts): hold – Kurs 287.65
-- META (aufwaerts): hold – Kurs 726.50
-- JPM (seitwaerts): hold – Kurs 305.73
-- XOM (aufwaerts): hold – Kurs 159.00
-- KO (aufwaerts): hold – Kurs 93.43
-- SPY (seitwaerts): hold – Kurs 727.22
-- SH (seitwaerts): hold – Kurs 34.03
-- PSQ (seitwaerts): hold – Kurs 27.18
+- AAPL (aufwaerts): hold – Kurs 343.24
+- MSFT (aufwaerts): hold – Kurs 459.61
+- NVDA (volatil): hold – Kurs 135.55
+- AMZN (aufwaerts): hold – Kurs 270.47
+- GOOGL (abwaerts): hold – Kurs 288.13; 1 neue Meldung(en), Sprachmodell: unveraendert (Positive Schlagzeilen und neutraler Lagebild, keine direkten Kursbewegungen.)
+- META (aufwaerts): hold – Kurs 727.79
+- JPM (seitwaerts): hold – Kurs 305.15
+- XOM (aufwaerts): hold – Kurs 158.79
+- KO (aufwaerts): hold – Kurs 93.46
+- SPY (seitwaerts): hold – Kurs 726.59
+- SH (seitwaerts): hold – Kurs 34.05
+- PSQ (seitwaerts): hold – Kurs 27.20
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 305.73 | 917.19 | +0.44 |
-| KO | 10 | 93.43 | 93.43 | 934.35 | +0.01 |
-| PSQ | 37 | 26.80 | 27.18 | 1,005.84 | +1.42 |
-| SH | 29 | 34.03 | 34.03 | 986.87 | +0.01 |
+| JPM | 3 | 304.38 | 305.15 | 915.46 | +0.25 |
+| KO | 10 | 93.43 | 93.46 | 934.65 | +0.04 |
+| PSQ | 37 | 26.80 | 27.20 | 1,006.40 | +1.48 |
+| SH | 29 | 34.03 | 34.05 | 987.45 | +0.07 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

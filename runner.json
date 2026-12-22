@@ -58,7 +58,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9337999619961611,
-  "last_equity": 10024.050311395644,
+  "last_equity": 10023.762336084365,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1299,6 +1299,10 @@
     {
       "time": "2026-12-22T14:50:21+00:00",
       "equity": 10024.05
+    },
+    {
+      "time": "2026-12-22T14:55:22+00:00",
+      "equity": 10023.76
     }
   ],
   "start_capital": 10000.0,
@@ -1526,6 +1530,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "66cae818-c190-4589-98f9-c23690b78ca0",
       "27b8acc7-b235-4f94-8b24-b44ef2b249ab",
       "ed91ace5-b914-3023-85ba-f7cd34b3341e",
       "15aedc13-5d07-3693-8a5f-6f8268746e31",
@@ -1539,12 +1544,12 @@
       "6b5cb4a3-09f7-35d2-b3f0-4ea783030937",
       "c9dd1026-acab-397a-a251-eb67014b5042",
       "a88fc406-5b85-38d8-887a-bd6a61753388",
-      "e3c42e75-4576-321f-b31a-857ae8ff75f9",
       "c6fe450b-8609-34a6-8f5c-9462206c1db0",
       "801449fc-83e9-3032-924e-08e900479cf8",
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
       "2eb6f746-f0df-3423-b625-80bfeff52fba",
+      "e3c42e75-4576-321f-b31a-857ae8ff75f9",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "3d5a912d-1d64-358d-9b6b-ad306b0f3935",
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
@@ -1824,8 +1829,7 @@
       "dba0f514-93fa-35e9-a39a-293e1b68b84f",
       "e146106c-783d-3696-8d30-62157dc08caf",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
-      "b9c2135f-a614-38a3-a9b0-3807f430e864",
-      "7b16c11b-a25c-3c7b-9b91-9a709846dbf4"
+      "b9c2135f-a614-38a3-a9b0-3807f430e864"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -1976,6 +1980,8 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "390e9837-5393-402b-8810-84826c3f6fd3",
+      "66cae818-c190-4589-98f9-c23690b78ca0",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
       "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
@@ -1991,8 +1997,8 @@
       "6ac87515-186c-355f-9840-234a134b78f7",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
-      "2802dc2a-5058-336e-a698-16742f921283",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
+      "2802dc2a-5058-336e-a698-16742f921283",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "8695546e-4608-30fa-b967-a4445b658e76",
@@ -2125,10 +2131,10 @@
       "41386a29-4d0c-3fdd-8b16-7b2e003a86a6",
       "2802dc2a-5058-336e-a698-16742f921283",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
-      "3e34be1d-ab09-3225-9af1-4d1bafc94c7c",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "b5994229-111c-387b-907f-0cdf123204af",
+      "66cae818-c190-4589-98f9-c23690b78ca0",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
@@ -2137,6 +2143,7 @@
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "3e34be1d-ab09-3225-9af1-4d1bafc94c7c",
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
@@ -2418,12 +2425,12 @@
       "6aa715c8-e7ee-3008-b85d-fd224f7115d7",
       "801449fc-83e9-3032-924e-08e900479cf8",
       "333e2d19-c577-3c35-9592-30de617042c1",
+      "8d849e9c-814f-354e-bc8c-2a29ea627ee4",
       "90170e2e-6175-32b6-939c-392154d29d78",
       "e7825439-1472-36e4-8d26-f8f60ea3ab0d",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "9285246d-fdde-377f-9aeb-f4a19819a1f6",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
-      "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
       "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "1c8a997d-825f-3606-bf10-2c8046d39fe3",
       "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
@@ -2431,6 +2438,7 @@
       "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
       "84d08fef-fd2b-347b-9732-f8be39201b7a",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
+      "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
       "a7764030-65de-3df4-a035-45ecc9bb3409",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "c8ea7eb9-d40f-382e-af52-f677e6b8bab6",
@@ -2603,79 +2611,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T14:50:04+00:00",
-    "MSFT": "2026-12-22T14:50:06+00:00",
-    "NVDA": "2026-12-22T14:50:06+00:00",
-    "AMZN": "2026-12-22T14:50:10+00:00",
-    "GOOGL": "2026-12-22T14:50:10+00:00",
-    "META": "2026-12-22T14:50:11+00:00",
-    "JPM": "2026-12-22T14:50:04+00:00",
-    "XOM": "2026-12-22T14:50:12+00:00",
-    "KO": "2026-12-22T14:50:12+00:00",
-    "SPY": "2026-12-22T14:50:16+00:00",
-    "SH": "2026-12-22T14:49:50+00:00",
-    "PSQ": "2026-12-22T14:50:18+00:00",
-    "ANT": "2026-12-22T14:50:19+00:00"
+    "AAPL": "2026-12-22T14:55:05+00:00",
+    "MSFT": "2026-12-22T14:55:02+00:00",
+    "NVDA": "2026-12-22T14:55:07+00:00",
+    "AMZN": "2026-12-22T14:55:07+00:00",
+    "GOOGL": "2026-12-22T14:55:09+00:00",
+    "META": "2026-12-22T14:55:08+00:00",
+    "JPM": "2026-12-22T14:55:13+00:00",
+    "XOM": "2026-12-22T14:55:14+00:00",
+    "KO": "2026-12-22T14:55:13+00:00",
+    "SPY": "2026-12-22T14:55:17+00:00",
+    "SH": "2026-12-22T14:55:17+00:00",
+    "PSQ": "2026-12-22T14:55:15+00:00",
+    "ANT": "2026-12-22T14:55:19+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T08:35:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Der Artikel ist spezifisch für Microsoft und weist einen neutral positiven Ton auf, doch es gibt keine klare Anregung zum Handeln. Da keine aktive Strategie vorliegt und keine dringenden Faktoren im Lagebild stehen, bleibt die Strategie unverändert.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Is Microsoft Stock a Buy After Its Best 4-Day Run Since August?",
-          "link": "https://www.fool.com/investing/2026/12/22/is-microsoft-stock-a-buy-after-its-best-4-day-run-since-august/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T08:35:03+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Is Microsoft Stock a Buy After Its Best 4-Day Run Since August?",
-          "link": "https://www.fool.com/investing/2026/12/22/is-microsoft-stock-a-buy-after-its-best-4-day-run-since-august/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T08:45:06+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "TokenEase Launches Unified AI API Platform With No Top-Up Fees and Pay-As-You-Go Access to Leading AI Models",
-          "link": "https://finance.yahoo.com/technology/ai/articles/tokenease-launches-unified-ai-api-083300977.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T08:45:15+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "TokenEase Launches Unified AI API Platform With No Top-Up Fees and Pay-As-You-Go Access to Leading AI Models",
-          "link": "https://finance.yahoo.com/technology/ai/articles/tokenease-launches-unified-ai-api-083300977.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T08:55:03+00:00",
       "symbol": "NVDA",
@@ -5644,6 +5595,64 @@
           "link": "https://www.fool.com/investing/2026/12/22/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-4/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T14:55:08+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Could 2026 be the year for a Santa Claus Rally?",
+          "link": "https://finance.yahoo.com/video/could-2026-be-the-year-for-a-santa-claus-rally-144506824.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:55:10+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Positive Schlagzeilen und neutraler Lagebild, keine direkten Kursbewegungen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "The 3 things pushing Alphabet stock higher",
+          "link": "https://finance.yahoo.com/video/the-3-things-pushing-alphabet-stock-higher-145229067.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:55:14+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Could 2026 be the year for a Santa Claus Rally?",
+          "link": "https://finance.yahoo.com/video/could-2026-be-the-year-for-a-santa-claus-rally-144506824.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:55:21+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf zukünftige Aussichten und steht noch nicht im Detail. Der Markt rechnet auf den Abschluss der Tageskerze.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "AMD Has “the Best Shot” at Getting Back to Its High, per Josh Brown. Anthropic’s Compute Is the Reason",
+          "link": "https://www.tikr.com/blog/amd-has-the-best-shot-at-getting-back-to-its-high-per-josh-brown-anthropics-compute-is-the-reason?ref=yahoofinance&tlnk=yf-261222-q6wrm762&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5651,15 +5660,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 140.87,
+      "last": 141.82,
       "anchor": 111.04,
       "zone": [
-        132.21,
-        142.67
+        132.3,
+        142.86
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T14:50:19+00:00"
+      "time": "2026-12-22T14:55:19+00:00"
     }
   },
   "news_block": {
