@@ -1047,6 +1047,10 @@
     {
       "time": "2026-12-22T09:30:18+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T09:35:18+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1130,13 +1134,14 @@
       "5a163987-3090-38c5-8a40-bc332343f670",
       "b53c7526-06bf-376a-a595-0c4c2bed0b92",
       "d330ce3b-05ea-3d6a-b41e-72225a39d4a8",
-      "39f9dfda-6a76-3dfd-8657-be0568a7e3fa",
       "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
+      "140693fd-6c38-33d1-a58d-208b47d44496",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "e22de729-96a8-3548-a243-b920805e7269",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
+      "39f9dfda-6a76-3dfd-8657-be0568a7e3fa",
       "c9708846-5590-306e-86a3-90f2e7bd9924",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
@@ -1231,6 +1236,9 @@
     ],
     "NVDA": [
       "70809560-1de2-4f6c-bfc7-92939073f91b",
+      "34913cdd-247a-3fea-8aaa-162279dbba57",
+      "4e29f23c-e8f4-3c5e-93ae-f8e7354284a5",
+      "bf049911-44c6-35d6-b709-c87a910d6b23",
       "ec602d66-4a85-3519-bf2e-84e82419d40f",
       "dff460df-dfa2-315a-a776-35c03d2374dc",
       "a9b70500-75e2-389e-aea6-fb8e315788f1",
@@ -1239,15 +1247,16 @@
       "73468939-e29c-374d-8aca-64f6158df37b",
       "5a7ba0c7-ee16-375f-a515-52833e133155",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
-      "5536b388-4802-399c-917c-46703696cd36",
-      "37ad511d-4b92-3de7-b3f8-9ec5a1989ad1",
-      "f0a24d6b-ded1-307d-968a-432995994d18",
+      "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
       "538c4495-0713-3468-bf9f-56d0dd92b17d",
       "1e600893-b90a-351e-ba46-88309aef018b",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "5536b388-4802-399c-917c-46703696cd36",
+      "37ad511d-4b92-3de7-b3f8-9ec5a1989ad1",
+      "f0a24d6b-ded1-307d-968a-432995994d18",
       "5487f757-9a70-3900-898f-eb57f6a71e30",
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "7b70b617-0224-3c51-a6f6-c024dfadef52",
@@ -1646,6 +1655,7 @@
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "2e0e8ed9-5534-37df-a241-78698e703a4b",
+      "140693fd-6c38-33d1-a58d-208b47d44496",
       "666e4dd1-16b2-3dcc-9fc3-d9950e1212cb",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "fece3ad6-da85-324a-9d2a-25f56a821180",
@@ -1999,13 +2009,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
-      "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "be4d35ac-547e-3f91-a571-c59c1e1134cf",
+      "140693fd-6c38-33d1-a58d-208b47d44496",
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "de23152a-aa1b-3778-8887-bcc493f5e5a0",
       "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
@@ -2023,6 +2033,7 @@
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
       "18c05fb7-d3f7-3848-8218-aa0a3558d943",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
@@ -2184,66 +2195,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:04:24+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf langfristige Prognosen und Warnungen, die die laufende Strategie noch nicht beeinflusst haben. Der momentan neutrale Lagebildstatus und die volatilen Rohstoffpreise sind derzeit die dominanten Faktoren.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Top Bank Picks Palantir, Microsoft and Other 3 as AI Winners for 2027",
-          "link": "https://finance.yahoo.com/technology/ai/articles/top-bank-picks-palantir-microsoft-175429873.html?.tsrc=rss"
-        },
-        {
-          "title": "Microsoft Stock Investors Get Blunt Warning on AI Boom's Cost",
-          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-stock-investors-blunt-warning-173858931.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:04:27+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Anthropic, ein unabhängiges Unternehmen, und gibt keinen direkten Einfluss auf Nvidia. Das Lagebild deutet zwar auf verschiedene Risiken hin, aber es gibt aktuell keine Kursrelevanten Anhaltspunkte.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic's AI Hiring Spree Sends Signal to Stock Investors",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropics-ai-hiring-spree-sends-175942407.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:04:20+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf AI-Gewinner und haben keinen direkten Einfluss auf Amazon. Der aktuelle Makroökonomiestatus weist keine deutlichen Trends auf, die die Aktie beeinflussen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Top Bank Picks Palantir, Microsoft and Other 3 as AI Winners for 2027",
-          "link": "https://finance.yahoo.com/technology/ai/articles/top-bank-picks-palantir-microsoft-175429873.html?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic's AI Hiring Spree Sends Signal to Stock Investors",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropics-ai-hiring-spree-sends-175942407.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:04:32+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Alphabet Stock Jumps as Google Unleashes New Gemini AI Model",
-          "link": "https://finance.yahoo.com/technology/ai/articles/alphabet-stock-jumps-google-unleashes-174211016.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:04:41+00:00",
       "symbol": "ANT",
@@ -5166,6 +5117,63 @@
           "link": "https://247wallst.com/personal-finance/2026/12/22/the-1099-for-the-400000-of-exxon-stock-your-father-left-you-may-show-no-cost-basis-at-all-heres-how-heirs-prove-the-step-up-before-the-irs-taxes-every-dollar/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T09:35:04+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Satya Nadella Echoes Jamie Dimon: Paying AI Labs for Cyber Defense Is “Buying a Fire Extinguisher From the Arsonists”",
+          "link": "https://www.tikr.com/blog/satya-nadella-echoes-jamie-dimon-paying-ai-labs-for-cyber-defense-is-buying-a-fire-extinguisher-from-the-arsonists?ref=yahoofinance&tlnk=yf-261222-cc4fxpc2&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:35:05+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "INTC, NVDA Stocks In Focus: Nvidia’s China Setback Reportedly Opens A $20B Door For Intel",
+          "link": "https://stocktwits.com/news-articles/markets/equity/intc-nvda-stocks-in-focus-nvidia-china-setback-opens-20-billion-door-for-intel/cNdh9X2Ra4g?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:35:08+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Satya Nadella Echoes Jamie Dimon: Paying AI Labs for Cyber Defense Is “Buying a Fire Extinguisher From the Arsonists”",
+          "link": "https://www.tikr.com/blog/satya-nadella-echoes-jamie-dimon-paying-ai-labs-for-cyber-defense-is-buying-a-fire-extinguisher-from-the-arsonists?ref=yahoofinance&tlnk=yf-261222-cc4fxpc2&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:35:18+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Satya Nadella Echoes Jamie Dimon: Paying AI Labs for Cyber Defense Is “Buying a Fire Extinguisher From the Arsonists”",
+          "link": "https://www.tikr.com/blog/satya-nadella-echoes-jamie-dimon-paying-ai-labs-for-cyber-defense-is-buying-a-fire-extinguisher-from-the-arsonists?ref=yahoofinance&tlnk=yf-261222-cc4fxpc2&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5204,7 +5212,7 @@
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 1,
+      "count": 2,
       "reason": ""
     },
     "JPM": {
