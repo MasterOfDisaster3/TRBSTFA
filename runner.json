@@ -1131,6 +1131,10 @@
     {
       "time": "2026-12-22T11:15:19+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T11:20:22+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1150,6 +1154,7 @@
       "8fce78f5-659b-3678-ab53-282b196cfeca",
       "a09a3159-9dfa-3231-8621-9acc188cc6b8",
       "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
+      "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "f2df3611-077e-3164-b6fd-d41d70031779",
@@ -1206,6 +1211,7 @@
     ],
     "MSFT": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "44c86085-6361-3d44-8345-903306925a3f",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
       "af1e223c-d13d-32e2-a01c-4fc4ba2c4580",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
@@ -1334,11 +1340,12 @@
       "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
       "2b6db0b6-9300-348b-9730-d21bf871c0f7",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
-      "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
+      "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "4db2d56f-26c8-3d1d-a06a-f35ab5c74666",
+      "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "34913cdd-247a-3fea-8aaa-162279dbba57",
       "4e29f23c-e8f4-3c5e-93ae-f8e7354284a5",
       "bf049911-44c6-35d6-b709-c87a910d6b23",
@@ -1619,12 +1626,12 @@
       "1c0425d0-4bf8-304b-9f8b-7e256ec81352",
       "06becae8-23b0-3970-94b2-ff6ccee336e2",
       "d8b74d2a-73e2-3255-b878-5cc710eca6db",
-      "d80b7387-a0d1-414d-8aa7-34feffd3a3f8",
-      "957b99c5-48a7-3b21-b2b8-708566306026"
+      "d80b7387-a0d1-414d-8aa7-34feffd3a3f8"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
+      "2c2e6c57-89ef-3789-9f20-a11f806956f8",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
       "2e0e8ed9-5534-37df-a241-78698e703a4b",
@@ -1744,6 +1751,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "de1d1fc9-6f7b-3985-8ac1-23abdeb5f213",
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -2296,83 +2304,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:54:23+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "keine Kursrelevanten Nachrichten zur Nvidia vorhanden, Schlagzeilen beziehen sich auf andere Unternehmen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Forget the Magnificent Seven. These 3 Boring Stocks Could Be Magnificent Investments in 2027.",
-          "link": "https://www.fool.com/investing/2026/12/21/forget-the-magnificent-seven-these-3-boring-stocks-could-be-magnificent-investments-in-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Vistra Just Teamed Up With Amazon and X-Energy on a Nuclear Project. Is VST Stock a Buy for 2027?",
-          "link": "https://www.fool.com/investing/2026/12/21/vistra-just-teamed-up-with-amazon-and-x-energy-on-a-nuclear-project-is-vst-stock-a-buy-for-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Meet the 3 Healthcare Stocks Crushing the \"Magnificent Seven\" in 2026",
-          "link": "https://www.fool.com/investing/2026/12/21/meet-the-3-healthcare-stocks-crushing-the-magnificent-seven-in-2026/?.tsrc=rss"
-        },
-        {
-          "title": "The 1 AI Infrastructure Stock I'd Buy Before 2027",
-          "link": "https://www.fool.com/investing/2026/12/21/the-1-ai-infrastructure-stock-id-buy-before-2027/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:54:25+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Vistra Just Teamed Up With Amazon and X-Energy on a Nuclear Project. Is VST Stock a Buy for 2027?",
-          "link": "https://www.fool.com/investing/2026/12/21/vistra-just-teamed-up-with-amazon-and-x-energy-on-a-nuclear-project-is-vst-stock-a-buy-for-2027/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:54:27+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile berichtet über die Behebung einer Schwachstelle in einem Laptop-Produkt von Google. Dieses Ereignis scheint insbesondere für den hardwarebezogenen Teil des Geschäftsfeldes relevant, trifft aber nicht auf die strategischen oder makroökonomischen Faktoren zu, die die Aktie GOOGL in die",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Google fixes a major weakness in its $899 laptop bet",
-          "link": "https://www.thestreet.com/investing/google-fixes-a-major-weakness-in-its-899-laptop-bet?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:54:33+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeile betreibt kein relevantes Ereignis für die aktuelle Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "A Decade Ago, $1,000 in TJX Companies Would Have Become More Than $4,000, Even With Shares Down More Than 7% This Year",
-          "link": "https://247wallst.com/investing/2026/12/21/a-decade-ago-1000-in-tjx-companies-would-have-become-more-than-4000-even-with-shares-down-more-than-7-this-year/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:04:20+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Palantir und haben keinen direkten Einfluss auf MSFT.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Was There Any Sign Palantir Stock Would Run?",
-          "link": "https://www.trefis.com/stock/pltr/articles/636895/was-there-any-sign-palantir-stock-would-run-2/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T19:04:26+00:00",
       "symbol": "NVDA",
@@ -5294,6 +5225,78 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/intel-lands-china-ai-chip-110305968.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T11:20:03+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "MP Materials Jumps On China’s Mineral Curbs, Then Fades",
+          "link": "https://www.trefis.com/stock/mp/articles/637235/mp-materials-jumps-23-when-china-strikes-then-it-fades/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:20:04+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "CrowdStrike Jumped 6% After Doubling In A Year",
+          "link": "https://www.trefis.com/stock/crwd/articles/636858/crowdstrike-jumped-6-after-doubling-this-year-13-of-19-jumps-like-it-were-lower-3-months-l/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:20:06+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "MP Materials Jumps On China’s Mineral Curbs, Then Fades",
+          "link": "https://www.trefis.com/stock/mp/articles/637235/mp-materials-jumps-23-when-china-strikes-then-it-fades/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:20:07+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "neue Schlagzeile bezieht sich auf zukünftige Strategien und ist nicht kürzlich kursrelevant.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "This Is Amazon's Secret Weapon for 2027",
+          "link": "https://www.fool.com/investing/2026/12/22/this-is-amazon-s-secret-weapon-for-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:20:11+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "LG Electronics broadens Google automotive software partnership",
+          "link": "https://www.just-auto.com/news/lg-electronics-google-automotive-software-partnership/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5362,7 +5365,7 @@
     "GOOGL": {
       "since": "2026-12-22T10:40:10+00:00",
       "timeframe": "1d",
-      "count": 1,
+      "count": 2,
       "reason": ""
     }
   }
