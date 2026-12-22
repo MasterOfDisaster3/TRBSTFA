@@ -13,9 +13,9 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01
+- AAPL (aufwaerts): hold – Kurs 342.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet darauf hin, dass die Vision Pro-Gläser möglicherweise nicht so erfolgreich sind, wie erwartet, was für die Wearables-Linie von Apple negative Auswirkungen haben könnte. Allerdings ist dies kein klar negatives Ereignis mit großer Tragweite, und es wird erst mit der nächsten Tag)
 - MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine allgemeine Botschaft des CEOs und zeigt keinen Kursrelevanten Einfluss auf die Aktie. Die nächste Kerze ist noch nicht abgeschlossen.)
+- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf allgemeine Prognosen bezüglich des AI-Umfelds und beeinträchtigt nicht direkt die Aktie NVDA. Die strategische Position bleibt unverändert, da keine klaren Anzeichen für eine Handlung existieren.)
 - AMZN (aufwaerts): hold – Kurs 269.62
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (seitwaerts): hold – Kurs 722.49

@@ -1143,6 +1143,10 @@
     {
       "time": "2026-12-22T11:30:18+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T11:35:23+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1150,6 +1154,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "b5994229-111c-387b-907f-0cdf123204af",
       "97988d7e-2c6f-39e4-9baa-e0da80c77997",
       "92c2bf17-7f10-33b6-adef-f1208fc8f95c",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
@@ -1166,9 +1171,9 @@
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "784d5665-882b-3a80-b4e7-fd45da010763",
-      "f2df3611-077e-3164-b6fd-d41d70031779",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
+      "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "f7c5a914-fce4-3b80-b69d-41462ac1cc56",
@@ -1231,13 +1236,14 @@
       "ddc2580e-46a8-386a-b501-45bf0015b94d",
       "af2cfd65-c95c-3cdd-8ddc-04654660a6e1",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
-      "5a163987-3090-38c5-8a40-bc332343f670",
+      "50266684-1727-3e90-bb26-77e5eec0df52",
       "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "140693fd-6c38-33d1-a58d-208b47d44496",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "38ffc1b8-6187-38da-a699-ac623998f077",
+      "5a163987-3090-38c5-8a40-bc332343f670",
       "e22de729-96a8-3548-a243-b920805e7269",
       "b53c7526-06bf-376a-a595-0c4c2bed0b92",
       "d330ce3b-05ea-3d6a-b41e-72225a39d4a8",
@@ -1339,21 +1345,23 @@
       "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
       "f09e3a55-aa15-4500-9755-e0147297c9eb",
       "a52eab8f-ad16-328a-b5a6-0d31cd63b93d",
+      "258b2408-0132-3f56-a127-b49421c86e85",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
       "708342d9-65ca-30ed-9d45-f19442c9a216",
+      "50266684-1727-3e90-bb26-77e5eec0df52",
       "4359ca57-5a78-3518-9f72-e0b9a4cf9a9a",
       "42c105da-71f5-3ce4-9784-357ee601bd6e",
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
       "87f5af15-9d00-397a-83ff-06001ca72015",
       "51e4be81-aa39-37a7-a476-f200ba26489e",
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
-      "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
-      "2b6db0b6-9300-348b-9730-d21bf871c0f7",
       "c7906ac8-a799-3611-9ee4-651a203b1bba",
       "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
+      "2b6db0b6-9300-348b-9730-d21bf871c0f7",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "4db2d56f-26c8-3d1d-a06a-f35ab5c74666",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
@@ -1633,9 +1641,7 @@
       "870826b5-e111-3062-bb64-d32df6906ee6",
       "79dbb7f2-f422-3ccc-942c-814698bbfbbb",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
-      "79531553-c678-302f-b733-2e9a983b781b",
-      "1c0425d0-4bf8-304b-9f8b-7e256ec81352",
-      "06becae8-23b0-3970-94b2-ff6ccee336e2"
+      "79531553-c678-302f-b733-2e9a983b781b"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1654,6 +1660,7 @@
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
+      "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "38ffc1b8-6187-38da-a699-ac623998f077",
@@ -1764,6 +1771,7 @@
       "ffff0fb0-6bac-3751-b20b-ca475cb14ac0",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "de1d1fc9-6f7b-3985-8ac1-23abdeb5f213",
+      "50266684-1727-3e90-bb26-77e5eec0df52",
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1883,17 +1891,19 @@
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
-      "42c7b8e4-b597-3666-8a98-36de63abe278",
+      "b5994229-111c-387b-907f-0cdf123204af",
       "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "e22de729-96a8-3548-a243-b920805e7269",
       "bce00462-c5c1-3f2c-b579-312832198b80",
-      "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
+      "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
+      "42c7b8e4-b597-3666-8a98-36de63abe278",
+      "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
@@ -2322,92 +2332,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T19:24:36+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich nicht spezifisch auf GOOGL und betreffen eher den Allgemeinen Marktstatus. Der aktuelle positive Lagebild und die stabilen Makro-Marktindikatoren deuten auf eine fortlaufende positive Entwicklung hin. Die erwähnten Marktbewegungen wirken sich im Moment nicht direkt auf",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "S&P 500 Rallies Ahead of Christmas, But Could Still Face Historic Year-End Losing Streak",
-          "link": "https://firstformoney.com/sp-500-rallies-ahead-of-christmas-but-could-still-face-historic-year-end-losing-streak/?.tsrc=rss"
-        },
-        {
-          "title": "Equal Weight Beat The S&P 500. Switch Now?",
-          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:24:42+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Der neue Bericht über den outperforierten Equal Weight Index deutet zwar auf positive Trends hin, ist aber kein direkter Indikator für die SPY-Aktie und wurde bereits eingepreist.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Equal Weight Beat The S&P 500. Switch Now?",
-          "link": "https://www.trefis.com/stock/rsp/articles/637018/equal-weight-beat-the-s-p-500-switch-now/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:24:47+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten beziehen sich auf allgemeine Marktdeutungen und potenzielle Zukunftsmöglichkeiten, die bereits in der Strategie berücksichtigt sind. Es gibt kein klar negatives Ereignis, das die laufende Position beeinflussen würde.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "As AI creates a cybersecurity nightmare for companies, these stocks could make a fortune: BofA",
-          "link": "https://finance.yahoo.com/markets/stocks/article/as-ai-creates-a-cybersecurity-nightmare-for-companies-these-stocks-could-make-a-fortune-bofa-192003447.html?.tsrc=rss"
-        },
-        {
-          "title": "S&P 500 Rallies Ahead of Christmas, But Could Still Face Historic Year-End Losing Streak",
-          "link": "https://firstformoney.com/sp-500-rallies-ahead-of-christmas-but-could-still-face-historic-year-end-losing-streak/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:29:22+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten darauf hin, dass Apple bereits erfolgreich war und dass Haltler neue Überzeugungen benötigen. Dieses Ereignis erscheint nicht kursrelevant und ist bereits in der Strategie berücksichtigt. Das positive Makrolagebild und die positiven Schlagzeilen in der Technologiebranche trag",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Missed Apple's Run? What Holders Had To Believe",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/missed-apples-run-holders-had-190910920.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:29:26+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf die Motivation des CEOs und deutet auf positive Schritte zur Stabilisierung der Lage hin, jedoch gibt es insgesamt noch keinen klaren Kursentscheidungsgrund.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Jensen Huang Tries to Boost Morale at Nvidia, Says He’s ‘All In’",
-          "link": "https://finance.yahoo.com/technology/articles/jensen-huang-tries-boost-morale-184114015.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:34:22+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Citi Trims Its Microsoft Stock Target to $650 and Stays a Buyer: Obwohl Citi die Zieleinschätzung für MSFT reduziert hat, bleibt es weiterhin ein Käufer. Dies weist auf eine positive Haltung hin und gibt keine klaren Anhaltspunkte für einen veränderten Handelskurs. Das makroökonomische Szenario blei",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Citi Trims Its Microsoft Stock Target to $650 and Stays a Buyer",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/citi-trims-microsoft-stock-target-192637505.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T19:34:20+00:00",
       "symbol": "NVDA",
@@ -5323,6 +5247,96 @@
         {
           "title": "Anthropic Fell 4.2% On Index Debut. SpaceX Lost 22%",
           "link": "https://www.trefis.com/stock/ant/articles/637284/anthropic-erased-its-index-jump-then-closed-down-4-spacex-fell-22-in-its-first-nasdaq-100/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:35:02+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet darauf hin, dass die Vision Pro-Gläser möglicherweise nicht so erfolgreich sind, wie erwartet, was für die Wearables-Linie von Apple negative Auswirkungen haben könnte. Allerdings ist dies kein klar negatives Ereignis mit großer Tragweite, und es wird erst mit der nächsten Tag",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "“Nobody Really Is Buying” Vision Pro, per Mark Gurman. Apple’s Wearables Line Needs Its Next Hit From Glasses",
+          "link": "https://www.tikr.com/blog/nobody-really-is-buying-vision-pro-per-mark-gurman-apples-wearables-line-needs-its-next-hit-from-glasses?ref=yahoofinance&tlnk=yf-261222-5f47jgfv&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:35:06+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
+          "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:35:07+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf allgemeine Prognosen bezüglich des AI-Umfelds und beeinträchtigt nicht direkt die Aktie NVDA. Die strategische Position bleibt unverändert, da keine klaren Anzeichen für eine Handlung existieren.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
+          "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:35:10+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
+          "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:35:12+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
+          "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:35:13+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "“Nobody Really Is Buying” Vision Pro, per Mark Gurman. Apple’s Wearables Line Needs Its Next Hit From Glasses",
+          "link": "https://www.tikr.com/blog/nobody-really-is-buying-vision-pro-per-mark-gurman-apples-wearables-line-needs-its-next-hit-from-glasses?ref=yahoofinance&tlnk=yf-261222-5f47jgfv&.tsrc=rss"
+        },
+        {
+          "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
+          "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
         }
       ]
     }
