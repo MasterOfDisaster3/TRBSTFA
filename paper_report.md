@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 1,849.19 | 1,727.51 |
-| Liquidität (Cash) | 8,170.85 | 7,633.21 |
-| **Depotwert gesamt** | **10,020.04** | **9,360.72** |
-| **Performance seit Start** | **+20.04 (+0.20 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.19 % | |
+| Startkapital | 10,000.00 | 9,341.00 |
+| Marktwert Portfolio | 1,848.68 | 1,726.85 |
+| Liquidität (Cash) | 8,170.85 | 7,632.39 |
+| **Depotwert gesamt** | **10,019.53** | **9,359.25** |
+| **Performance seit Start** | **+19.53 (+0.20 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.17 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 341.18
-- MSFT (aufwaerts): hold – Kurs 456.66
-- NVDA (volatil): hold – Kurs 134.65; 1 neue Meldung(en), Sprachmodell: unveraendert (Der CEO von Nvidia gibt eine positive Prognose für die Zukunft der Firma, was jedoch im Rahmen der aktuellen Strategie, die auf Tageskerzen basiert, noch nicht sichtbar ist. Die Strategie rechnet mit der nächsten Kerze zum Tagesabschluss, daher ist die neue Nachricht noch nicht kursrelevant.)
-- AMZN (aufwaerts): hold – Kurs 271.18
-- GOOGL (abwaerts): hold – Kurs 287.94
-- META (aufwaerts): hold – Kurs 734.38; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Mögliche Nachwirkungen von Zinskürzungen, Wachsende Konkurrenz durch OpenAI und andere Technologie-Unternehmen, Durchsetzung von Daten-Center-Kräften könnte vorteilhaft sein, aber auch Risiken darstellen, Unbestimmtheiten in der AI-Branche können Risiken für die Aktie bieten)
-- JPM (seitwaerts): hold – Kurs 305.96
-- XOM (aufwaerts): hold – Kurs 158.55
-- KO (aufwaerts): hold – Kurs 93.13
-- SPY (seitwaerts): hold – Kurs 725.98
+- MSFT (aufwaerts): hold – Kurs 456.63
+- NVDA (volatil): hold – Kurs 134.61; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AMZN (aufwaerts): hold – Kurs 271.07; 1 neue Meldung(en), Sprachmodell: unveraendert (neu_pruefen)
+- GOOGL (abwaerts): hold – Kurs 288.00
+- META (aufwaerts): hold – Kurs 734.34
+- JPM (seitwaerts): hold – Kurs 305.76; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten beziehen sich auf vermutlich positive Ereignisse im Bereich der ETF-Distributionsplanung und bestätigen bestehende Strategien. Die Makrodaten weisen auf gemischte Indikatoren hin, was eine Eile bei handelnden Entscheidungen eher verhindern sollte. Da es sich um Routineinformati)
+- XOM (aufwaerts): hold – Kurs 158.61
+- KO (aufwaerts): hold – Kurs 93.14
+- SPY (seitwaerts): hold – Kurs 726.15
 - SH (seitwaerts): hold – Kurs 34.08
-- PSQ (seitwaerts): hold – Kurs 27.25
+- PSQ (seitwaerts): hold – Kurs 27.24
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 305.96 | 917.88 | +0.52 |
-| KO | 10 | 93.43 | 93.13 | 931.31 | -0.32 |
+| JPM | 3 | 304.38 | 305.76 | 917.28 | +0.45 |
+| KO | 10 | 93.43 | 93.14 | 931.40 | -0.31 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

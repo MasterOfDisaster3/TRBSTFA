@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9342000228076177,
-  "last_equity": 10020.039156452178,
+  "fx_rate_to_eur": 0.934099949467831,
+  "last_equity": 10019.533205524443,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1467,6 +1467,10 @@
     {
       "time": "2026-12-22T17:55:25+00:00",
       "equity": 10020.04
+    },
+    {
+      "time": "2026-12-22T18:00:28+00:00",
+      "equity": 10019.53
     }
   ],
   "start_capital": 10000.0,
@@ -1479,7 +1483,6 @@
       "95d2111f-25b9-3d8f-802c-343b31d965af",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
-      "de322d5b-10fb-3160-9229-5b128e191f8e",
       "3c888f43-50f4-39bb-8c29-08a942155032",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "f953fc92-292c-3056-a3a6-b5e7d6683452",
@@ -1492,6 +1495,7 @@
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "09464203-ec80-355b-95fd-251417d13d0c",
       "152a78d4-48a0-368d-b95f-6aae7b9d3ad3",
+      "de322d5b-10fb-3160-9229-5b128e191f8e",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
       "b5994229-111c-387b-907f-0cdf123204af",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
@@ -1574,18 +1578,19 @@
       "15fec239-bea0-3796-8a40-a82f5d9d331f",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
+      "3a098609-57f4-34f6-b901-ee6d07557fa4",
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "7df12489-47da-3993-8ea1-f944263e4ca0",
       "6fd178e6-2024-3902-9cdc-2d809c7989fa",
-      "143686e0-328d-3e0c-9132-5565f4eaf751",
       "3c888f43-50f4-39bb-8c29-08a942155032",
       "6a2fe8f5-58bc-38da-9cd2-893db2067354",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
+      "143686e0-328d-3e0c-9132-5565f4eaf751",
       "e8a700d3-985c-3852-8979-ca4fc7f27d19",
       "e0f871d2-cd10-3ed3-b0e4-ba02c5c1e827",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
@@ -1732,7 +1737,9 @@
     ],
     "NVDA": [
       "f9379731-9c9c-49d3-ab75-c6c4d385abc7",
+      "fbc19902-3492-4f6b-8c54-7b67f499babf",
       "ef47e285-66f2-34b4-b497-1c6c12e42a15",
+      "a08740f5-3a28-36b0-90ec-7da1cdb85789",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "05f01504-1866-3e7e-89e8-5531af24e9e5",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
@@ -1741,13 +1748,15 @@
       "0d7ca855-c9a7-30b6-9056-c9b44919196d",
       "6c42266a-0139-3ffc-90ef-347a98f0a56b",
       "ca6008e7-b156-3044-8e38-35d01c949604",
+      "171fac8f-b075-36ab-b617-832a7ac195a0",
+      "a7ee2596-0e40-3bad-abf4-6e81a3901782",
+      "62abe28d-0153-33df-9429-b37f06a848f2",
+      "c2fc9739-7b8e-33a9-a18c-8a3e4ca3ef48",
+      "f8b41ea9-2c6e-3723-9c78-c0f3fdfd855a",
       "d2b43fe6-62bd-350e-919b-9f7c623d59f4",
       "28ef2058-5ecc-3750-a358-175384a4e2ce",
       "87cc3c1e-6515-33f4-97d3-f68d92330a6d",
       "eced063b-617f-3485-9ec8-fee28b85707a",
-      "62abe28d-0153-33df-9429-b37f06a848f2",
-      "c2fc9739-7b8e-33a9-a18c-8a3e4ca3ef48",
-      "f8b41ea9-2c6e-3723-9c78-c0f3fdfd855a",
       "13afdb38-ab3f-3406-93e6-b2a6a0e79378",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "c8fa18c0-3c1c-3868-8c43-be3bfbac3033",
@@ -2026,15 +2035,11 @@
       "d2d549b9-c5c0-3882-b049-91a6ec1abd1e",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "3e095f88-1ae6-38a8-9d85-4313d0ac55bb",
-      "6700319c-07fb-3c89-a0c4-eb9897e340cd",
-      "9ba46430-5e9d-3b61-b2b2-6721b5dcd43b",
-      "a914898a-a82d-371f-9da7-fa0b06183cb2",
-      "472a6908-3df4-330e-8b1e-bca1d9eeec56",
-      "7911a8d5-fdd4-3f9d-8a34-434a2e396427"
+      "6700319c-07fb-3c89-a0c4-eb9897e340cd"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
-      "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
+      "6845f157-4b33-3709-8c92-10983bc4a568",
       "af14ed49-edfe-3659-8b81-46373aa4d3d4",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
@@ -2053,6 +2058,7 @@
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
+      "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "df43f6ce-7d9e-34c1-b1fb-d36285f2f677",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
@@ -2473,6 +2479,8 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "1346a3ae-4a04-3437-9c1a-c92f10b1cd09",
+      "0f4c752e-0b81-3c69-9a2c-2861ed778e70",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b73ee6c4-4888-38b5-9f0a-0a0a5b50af4b",
       "253c8f31-4f2e-3ea6-9ed1-e2abd3faf303",
@@ -2484,13 +2492,13 @@
       "76fe75bf-2e33-3b8c-8b6e-8cf825b6fb05",
       "a2fbdfe9-9dc3-3da8-9c63-aca49f1513fe",
       "d034866b-ba9d-3de8-881d-4c31533c6896",
-      "fc8839a5-00cd-3584-946f-8d3dec0ca7cf",
       "fb373928-9a4c-32e2-adbd-14fdc288018b",
       "188b42b1-e667-33c5-a7a1-0ee63c56b33c",
       "eafd4523-33fa-33f9-84bc-4858fe234fa1",
       "77b57c72-1416-3c59-b65f-0d5f8fe30068",
       "6393fed3-661b-36f7-957e-c8d40d6ae544",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
+      "fc8839a5-00cd-3584-946f-8d3dec0ca7cf",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "b51ab110-2abe-30e5-8e99-315a3e86e25e",
       "a0ff945a-3494-3cba-9319-0ed3014c5460",
@@ -2686,13 +2694,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "b5008938-a79c-400a-a634-b978fb4401db",
-      "2139987e-95a2-4d2d-92e7-4a7ee888028c",
+      "3a098609-57f4-34f6-b901-ee6d07557fa4",
       "71509724-e2e0-3db4-bb35-342a42d336c4",
       "ca4e1d90-e179-35e3-9be3-1c387a558fc6",
       "49535710-9d31-332c-aeba-216a71ce77aa",
@@ -2710,6 +2718,7 @@
       "eb92b582-2998-318e-bd69-04af10e8fc87",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
+      "2139987e-95a2-4d2d-92e7-4a7ee888028c",
       "7624449d-1850-3368-97f1-67986d07af5b",
       "b9e5bce2-ed4c-3a29-b559-2cd496e8d6bd",
       "a3c1612b-13e1-33bf-9277-10c79f2d56ea",
@@ -2908,94 +2917,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T17:55:07+00:00",
-    "MSFT": "2026-12-22T17:55:09+00:00",
-    "NVDA": "2026-12-22T17:55:10+00:00",
-    "AMZN": "2026-12-22T17:55:11+00:00",
-    "GOOGL": "2026-12-22T17:55:13+00:00",
-    "META": "2026-12-22T17:55:13+00:00",
-    "JPM": "2026-12-22T17:55:12+00:00",
-    "XOM": "2026-12-22T17:55:19+00:00",
-    "KO": "2026-12-22T17:55:20+00:00",
-    "SPY": "2026-12-22T17:55:21+00:00",
-    "SH": "2026-12-22T17:55:17+00:00",
-    "PSQ": "2026-12-22T17:55:22+00:00",
-    "ANT": "2026-12-22T17:55:24+00:00"
+    "AAPL": "2026-12-22T18:00:08+00:00",
+    "MSFT": "2026-12-22T18:00:09+00:00",
+    "NVDA": "2026-12-22T18:00:01+00:00",
+    "AMZN": "2026-12-22T18:00:13+00:00",
+    "GOOGL": "2026-12-22T18:00:14+00:00",
+    "META": "2026-12-22T18:00:15+00:00",
+    "JPM": "2026-12-22T18:00:10+00:00",
+    "XOM": "2026-12-22T18:00:16+00:00",
+    "KO": "2026-12-22T18:00:19+00:00",
+    "SPY": "2026-12-22T18:00:22+00:00",
+    "SH": "2026-12-22T18:00:16+00:00",
+    "PSQ": "2026-12-22T18:00:10+00:00",
+    "ANT": "2026-12-22T18:00:26+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T13:20:06+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile berichtet über einen Handel von Nebius in Israel, der keinen direkten Einfluss auf NVDA hat. Die strategische Routine wird auf dem aktuellen Zeitrahmen basierend auf den nächsten Tageskerzen fortgesetzt.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nebius Bags $778M AI Computing Deal In Israel – Set To Offer Access To Nvidia’s AI Accelerators",
-          "link": "https://stocktwits.com/news-articles/markets/equity/nebius-bags-778-m-ai-computing-deal-in-israel-set-to-offer-access-to-nvidia-s-ai-accelerators/cNdhiccRa4M?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:20:09+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130800298.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:20:10+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130800298.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:20:11+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "FP Markets extends trading hours on 10 leading US Share CFDs",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130800298.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:20:12+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "BillionToOne to Participate in the 45th Annual J.P. Morgan Healthcare Conference",
-          "link": "https://finance.yahoo.com/healthcare/articles/billiontoone-participate-45th-annual-j-130500398.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T13:20:17+00:00",
       "symbol": "SPY",
@@ -6042,6 +5979,84 @@
           "link": "https://www.mediapost.com/publications/article/420268/judge-advocates-can-proceed-with-scam-ads-suit.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T18:00:12+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Anthropic Makes Bold Move Amid Stock Selloff",
+          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-makes-bold-move-amid-175353500.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T18:00:13+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia and AMD Slide as Congress Tightens AI Chip Export Rules",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-amd-slide-congress-tightens-174533321.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T18:00:15+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "neu_pruefen",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Amazon inks agreements to support new nuclear development at Pennsylvania facility",
+          "link": "https://www.esgdive.com/news/amazon-vistra-x-energy-agreement-ppa-new-nuclear-development-beaver-valley-pa/886592/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T18:00:19+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Die neuen Nachrichten beziehen sich auf vermutlich positive Ereignisse im Bereich der ETF-Distributionsplanung und bestätigen bestehende Strategien. Die Makrodaten weisen auf gemischte Indikatoren hin, was eine Eile bei handelnden Entscheidungen eher verhindern sollte. Da es sich um Routineinformati",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "JPMorgan Asset Management (Canada) Inc. Exchange Traded Funds 2026 Estimated Annual Reinvested Capital Gain Distributions",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-asset-management-canada-inc-175200433.html?.tsrc=rss"
+        },
+        {
+          "title": "JPMorgan Announces Estimated Cash Distributions for the JPMorgan ETFs",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-announces-estimated-cash-distributions-175200224.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T18:00:28+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic Makes Bold Move Amid Stock Selloff",
+          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-makes-bold-move-amid-175353500.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6049,15 +6064,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.27,
+      "last": 136.39,
       "anchor": 111.04,
       "zone": [
-        131.75,
-        141.75
+        131.76,
+        141.77
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T17:55:24+00:00"
+      "time": "2026-12-22T18:00:26+00:00"
     }
   },
   "news_block": {
@@ -6076,14 +6091,14 @@
     "ANT": {
       "since": "2026-12-22T07:25:09+00:00",
       "timeframe": "1d",
-      "count": 9,
+      "count": 10,
       "reason": ""
     },
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 16,
-      "reason": "S&P hat Nvidia eine negative Kredibilitätsbewertung verliehen, was ein firmenspezifisches Ereignis ist, das die Grundlage für die Strategie ändern kann."
+      "count": 17,
+      "reason": ""
     },
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
