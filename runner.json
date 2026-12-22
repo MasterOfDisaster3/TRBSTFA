@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9340000015587807,
+  "fx_rate_to_eur": 0.9342000228076177,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1239,6 +1239,10 @@
     {
       "time": "2026-12-22T13:30:33+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T13:35:28+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1246,6 +1250,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "b5994229-111c-387b-907f-0cdf123204af",
       "97988d7e-2c6f-39e4-9baa-e0da80c77997",
@@ -1261,7 +1266,6 @@
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "784d5665-882b-3a80-b4e7-fd45da010763",
-      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
@@ -1322,6 +1326,7 @@
     ],
     "MSFT": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "24f4495c-eb11-3e92-baa4-04a7267f33ba",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
@@ -1450,6 +1455,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "f9ed5b85-9242-3bbc-b059-1c9d2ed7fe85",
@@ -1459,8 +1465,7 @@
       "7790f00c-94fb-38eb-8589-0210f5378921",
       "de12cc4b-e71c-3a3e-8d9d-ac2d4a4cb2fa",
       "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
-      "87787fac-70bb-3059-aaf5-e0c38898be6d",
-      "fa28f014-3de6-3351-9704-b2acc1bacc32",
+      "be6cfc5e-a4b5-3f38-8558-419f4b0a9645",
       "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
       "e07eb848-6670-3332-8f7e-d4d75a1653c3",
       "fe338f0d-c6eb-3e38-9f04-f2354adbcc45",
@@ -1468,6 +1473,8 @@
       "cef294bb-fc0a-37c2-bc56-9a82bc1a718b",
       "3067e02a-fad2-3d8e-9a7e-ed683f60d99a",
       "b7d42d13-6de7-3228-97f4-8cf8f8e4789b",
+      "87787fac-70bb-3059-aaf5-e0c38898be6d",
+      "fa28f014-3de6-3351-9704-b2acc1bacc32",
       "a7764030-65de-3df4-a035-45ecc9bb3409",
       "72d6f23d-c668-39ec-80c7-aa67e74e9453",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
@@ -1747,9 +1754,7 @@
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
       "97cd3cae-fb08-3972-8228-f2d5cb68729d",
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
-      "91084d5f-1cb0-391d-8769-4fbcfbb5f15c",
-      "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
-      "c60bf58b-e8f3-3429-a7d3-094412cc5e2d"
+      "91084d5f-1cb0-391d-8769-4fbcfbb5f15c"
     ],
     "AMZN": [
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
@@ -1893,6 +1898,8 @@
     ],
     "GOOGL": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "02f07a47-25ba-3dd2-9dc5-ad902b58f232",
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "0912bc3d-1fe7-30ab-8a24-7c81c790e196",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
@@ -2298,8 +2305,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2497,49 +2504,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile betrifft eine strategische Entscheidung von Apple bezüglich der Nutzung von Siri und den iCloud+ Upgrades. Obwohl dies potenziell Einfluss auf die Zukunftskursentwicklung haben kann, ist derzeit keine klare Kursrichtung abzuleiten. Da die allgemeine Lage für AAPL positiv ist und kein",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "With Services Growth Slowing, Apple Is Capping Free Siri AI Usage to Push iCloud+ Upgrades. Will It Pay Off?",
-          "link": "https://www.fool.com/investing/2026/12/21/with-services-growth-slowing-apple-is-capping-free-siri-ai-usage-to-push-icloud-upgrades-will-it-pay-off/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten beziehen sich nicht direkt auf NVDA und sind im Moment neutral bis positiv für den Markt. Geopolitische Unsicherheiten bleiben als Risiko bestehen, aber es gibt keine klaren Indikatoren für eine Änderung der Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "With Services Growth Slowing, Apple Is Capping Free Siri AI Usage to Push iCloud+ Upgrades. Will It Pay Off?",
-          "link": "https://www.fool.com/investing/2026/12/21/with-services-growth-slowing-apple-is-capping-free-siri-ai-usage-to-push-icloud-upgrades-will-it-pay-off/?.tsrc=rss"
-        },
-        {
-          "title": "Stocks Rise on Solid Fundamentals and Seasonal Hope: Stock Market Today",
-          "link": "https://www.kiplinger.com/investing/stocks/stocks-rise-on-solid-fundamentals-and-seasonal-hope-stock-market-today?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf eine positive Marktstimmung hin, die jedoch keine klaren Kursrelevanz für AMZN hat. Das Lagebild bleibt neutral, und es gibt keine Anhaltspunkte für eine Änderung der Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Stocks Rise on Solid Fundamentals and Seasonal Hope: Stock Market Today",
-          "link": "https://www.kiplinger.com/investing/stocks/stocks-rise-on-solid-fundamentals-and-seasonal-hope-stock-market-today?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T21:00:00+00:00",
       "symbol": "GOOGL",
@@ -5467,6 +5431,51 @@
         {
           "title": "What Could Prevent XRP From Ever Reaching Another All-Time High? We Asked Claude AI",
           "link": "https://247wallst.com/investing/cryptocurrency/2026/12/22/what-could-prevent-xrp-from-ever-reaching-another-all-time-high-we-asked-claude-ai/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:35:06+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Apple und nicht direkt auf MSFT. Die Makroindikatoren weisen gemischte Trends auf, aber keine starken negative oder positive Anzeichen für MSFT. Da keine spezifischen Ereignisse der Lage des Unternehmens beeinträchtigen oder verbessern, bleibt die Strategie unverän",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next",
+          "link": "https://www.trefis.com/stock/aapl/articles/637434/why-apple-stock-beat-nvidia-and-microsoft-and-what-comes-next/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:35:09+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "neutrale Schlagzeile, die keine direkte Kursrelevanz für NVDA hat.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next",
+          "link": "https://www.trefis.com/stock/aapl/articles/637434/why-apple-stock-beat-nvidia-and-microsoft-and-what-comes-next/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:35:13+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Neuerlebnung des Suchdistributions-Vertrags zwischen Opera und Google ist ein eher firmenspezifisches Ereignis, das jedoch im aktuellen strategischen Kontext keine sichtbaren Auswirkungen hat. Die Strategie rechnet auf Tageskerzen, und die nächste Kerze ist noch nicht abgelaufen. Der makroökonom",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Opera and Google Renew Search Distribution Agreement",
+          "link": "https://finance.yahoo.com/technology/articles/opera-google-renew-search-distribution-133000138.html?.tsrc=rss"
         }
       ]
     }

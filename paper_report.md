@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,340.00 |
-| Marktwert Portfolio | 3,815.38 | 3,563.56 |
-| Liquidität (Cash) | 6,179.80 | 5,771.93 |
-| **Depotwert gesamt** | **9,995.18** | **9,335.50** |
+| Startkapital | 10,000.00 | 9,342.00 |
+| Marktwert Portfolio | 3,815.38 | 3,564.33 |
+| Liquidität (Cash) | 6,179.80 | 5,773.17 |
+| **Depotwert gesamt** | **9,995.18** | **9,337.50** |
 | **Performance seit Start** | **-4.82 (-0.05 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile referenziert Apple als ein positives Beispiel im Technologie-Sektor, was die bereits positive makroökonomische und strategische Lage bestätigt. Keine dringenden Anpassungen der Strategie erforderlich, da keine neuen Risiken oder marktrelevanten Ereignisse ans Licht gebracht werden.)
-- MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Entwicklung zeigt keine direkten Kursbewegungen und die Schlagzeile betrifft nicht NVDA direkt.)
-- AMZN (aufwaerts): hold – Kurs 269.62; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Nachrichten beziehen sich auf Energiehandel und haben keine direkte Auswirkung auf Amazon. Die strategische Position bleibt unverändert, da die nächste Tageskerze noch nicht abgeschlossen ist und keine spezifischen Ereignisse Amazon betreffen.)
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Gesetzliche und regulatorische Entwicklungen in Italien könnten die Zukunft von Alphabet (GOOGL) betreffen, da sie spezifisch auf die Firma zutreffen und die Geschäftsprozesse stark beeinflussen können.)
+- AAPL (aufwaerts): hold – Kurs 342.01
+- MSFT (aufwaerts): hold – Kurs 458.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Apple und nicht direkt auf MSFT. Die Makroindikatoren weisen gemischte Trends auf, aber keine starken negative oder positive Anzeichen für MSFT. Da keine spezifischen Ereignisse der Lage des Unternehmens beeinträchtigen oder verbessern, bleibt die Strategie unverän)
+- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: unveraendert (neutrale Schlagzeile, die keine direkte Kursrelevanz für NVDA hat.)
+- AMZN (aufwaerts): hold – Kurs 269.62
+- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Neuerlebnung des Suchdistributions-Vertrags zwischen Opera und Google ist ein eher firmenspezifisches Ereignis, das jedoch im aktuellen strategischen Kontext keine sichtbaren Auswirkungen hat. Die Strategie rechnet auf Tageskerzen, und die nächste Kerze ist noch nicht abgelaufen. Der makroökonom)
 - META (seitwaerts): hold – Kurs 722.49
-- JPM (seitwaerts): hold – Kurs 305.93; 1 neue Meldung(en), Sprachmodell: unveraendert (neu positive Nachricht, aber keine dringende Kursreaktion erwartet; Strategie rechnet auf Tageskerzen.)
+- JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78
 - SPY (volatil): hold – Kurs 731.48
