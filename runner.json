@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9336999743440337,
+  "fx_rate_to_eur": 0.933300030095298,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1015,6 +1015,10 @@
     {
       "time": "2026-12-22T08:50:13+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T08:55:26+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1198,6 +1202,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "dff460df-dfa2-315a-a776-35c03d2374dc",
       "a9b70500-75e2-389e-aea6-fb8e315788f1",
       "76a98d41-7912-3358-bdab-0532fe7562fc",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
@@ -1213,8 +1218,8 @@
       "290218dc-08cc-37e1-9f62-28e4f722622b",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
-      "da0bcdf5-f7a7-3824-8280-e35f33016fff",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "da0bcdf5-f7a7-3824-8280-e35f33016fff",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
       "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
@@ -1713,6 +1718,7 @@
     "META": [
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
+      "db227381-2734-3d59-bf74-21b9202c27b7",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "42c7b8e4-b597-3666-8a98-36de63abe278",
@@ -1724,13 +1730,12 @@
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
       "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
-      "55b54d0b-e361-3006-8f8c-4c2523778753",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
-      "db227381-2734-3d59-bf74-21b9202c27b7",
+      "55b54d0b-e361-3006-8f8c-4c2523778753",
       "090aa511-a612-39f7-b880-c5e983026b2f",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
@@ -1955,8 +1960,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2140,23 +2145,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:54:23+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen besprechen strategische Entscheidungen und Technologieentwicklungen von Amazon, die in der kurzen Sicht den Markt nicht eindeutig positiv oder negativ beeinflussen. Der aktuelle Lagebildsatz bleibt neutral, und die makroökonomischen Indikatoren sind gemischt. Die gegenwärtige Strate",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon opens up to outside AI shopping agents — as long as they show its ads and leave out rivals",
-          "link": "https://finance.yahoo.com/technology/article/amazon-opens-up-to-outside-ai-shopping-agents--as-long-as-they-show-its-ads-and-leave-out-rivals-174800169.html?.tsrc=rss"
-        },
-        {
-          "title": "Musk Would Be “Surprised if It Is Not Frontier Competitive.” Grok 3.6T Starts Training Christmas Eve. Anthropic Should Pay Attention",
-          "link": "https://www.tikr.com/blog/musk-would-be-surprised-if-it-is-not-frontier-competitive-grok-3-6t-starts-training-christmas-eve-anthropic-should-pay-attention?ref=yahoofinance&tlnk=yf-261221-gmqvv3rw&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:54:27+00:00",
       "symbol": "GOOGL",
@@ -5129,6 +5117,21 @@
         {
           "title": "TokenEase Launches Unified AI API Platform With No Top-Up Fees and Pay-As-You-Go Access to Leading AI Models",
           "link": "https://finance.yahoo.com/technology/ai/articles/tokenease-launches-unified-ai-api-083300977.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T08:55:03+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf einen technologischen Aspekt und die strategische Richtung von Nvidia. Es handelt sich um eine spezifische Positionierung im Bereich der Open-Modelle, die keine direkte Kursbewegung in den nächsten Tagesverlauf beeinflussen dürfte. Die gemischte Dynamik und die geopoli",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia’s Jensen Huang Backs Open Model Cybersecurity As OpenAI Builds Its Own AI Stack — ‘Should Be Defended By Swarms Of Free Models’",
+          "link": "https://stocktwits.com/news-articles/markets/equity/nvidia-jensen-huang-open-weight-models-cybersecurity-open-ai/cNdhJ3BRa4Q?.tsrc=rss"
         }
       ]
     }
