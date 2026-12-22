@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-22T01:04:54+00:00",
+    "time": "2026-12-22T02:04:50+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.47,
-      "Rohöl Brent (BZ=F)": 4.66,
-      "Weizen (ZW=F)": 5.39,
-      "Gold (GC=F)": -1.57,
-      "Erdgas (NG=F)": -11.04,
+      "Rohöl WTI (CL=F)": 4.94,
+      "Rohöl Brent (BZ=F)": 4.14,
+      "Weizen (ZW=F)": 5.25,
+      "Gold (GC=F)": -1.58,
+      "Erdgas (NG=F)": -11.07,
       "Volatilitätsindex VIX (^VIX)": -30.92,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
-      "Euro in Dollar (EURUSD=X)": -0.42
+      "Euro in Dollar (EURUSD=X)": -0.48
     }
   },
   "NVDA": {
@@ -102,26 +102,27 @@
     ]
   },
   "GOOGL": {
-    "time": "2026-12-21T22:35:18+00:00",
-    "bias": "positiv",
-    "reason": "Die Aktie Google (GOOGL) profitiert von positiven Schlagzeilen über neue AI-Modelle und positiven Kursentwicklungen. Das makroökonomische Szenario ist neutral, da es keine deutlichen Trends in Richtung inflationärer oder deflationärer Entwicklung gibt.",
+    "time": "2026-12-22T02:05:04+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuellen Indikatoren zeichnen sich durch ein gemischtes Bild aus. Positive Aspekte sind die Stärkung der Google-Aktie und die positiven Schlagzeilen. Hingegen dehnt sich ein wachsendes AI- und Cloud-Bewusstsein aus, was gleichzeitig Chancen und Risiken mit sich bringt.",
     "risks": [
-      "Risiko hinsichtlich wachsender Konkurrenz, insbesondere von OpenAI und Anthropic, die gleichzeitig neue Modelle einsetzen.",
-      "Volatilität des Marktes, da der Kurs in den letzten fünf Tagen stark gestiegen ist.",
-      "Unsicherheiten im geopolitischen Bereich, wie beispielsweise der Krieg in der Ukraine, könnten negative Wirkungen auf die Börsenkurse haben."
+      "Zunehmende Regulierung in der Cloud- und Social-Media-Sektoren könnte zu Einschränkungen und zusätzlichen Kosten führen.",
+      "Wettbewerbsdruck von Amazon und anderen Cloud-Anbietern.",
+      "Technische Herausforderungen und Verantwortungsbereiche in der AI-Entwicklung."
     ],
     "related": [
       "GOOGL",
       "AMZN",
-      "MSFT",
       "FB",
+      "NFLX",
+      "AAPL",
       "INTC"
     ],
     "topics": [
-      "Währung",
-      "Trade Krieg",
-      "Digitaler Marketingsegmentierung",
-      "Cloud-Rechnungszahlungen"
+      "Cloud-Dienste",
+      "E-Commerce",
+      "Social Media",
+      "Streaming"
     ]
   },
   "XOM": {

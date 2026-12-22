@@ -2729,5 +2729,75 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-22T02:05:25+00:00",
+    "comment": "Basierend auf den Ergebnissen und der Analysen der Strategie-Bausteine, sind einige schwache Punkte zu identifizieren. Die Strategien scheinen insbesondere in der Handhabung von kurzen Datenperioden, fehlenden spezifischen Nachrichten und dem Fehlen von Makroökonomischen Indikatoren zu leiden. Daher werden wir einige neue Parametervarianten vorschlagen, die diese Defizite adressieren.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 20, 60)",
+        "why": "Erhöht die Reaktionsfähigkeit auf kurze Perioden und verbessert die Fähigkeit, spezifische Nachrichten zu berücksichtigen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(5, 50)",
+        "why": "Verbessert die Reaktion auf termine wie Quartalszahlen und spezifische Unternehmenskommunikation.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 8, 60, 90)",
+        "why": "Optimiert die Sensitivität für kurze Trends und verbessert die Reaktion auf relevante Nachrichten.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 10, 55)",
+        "why": "Verbessert die Reaktionsfähigkeit auf kurze Trends und optimiert die Handelssignale bei fehlenden spezifischen Nachrichten.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 85, 120)",
+        "why": "Optimiert die Sensitivität für langfristige Trends und verbessert die Handelssignale.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 200)",
+        "why": "Verbessert die Reaktion auf langfristige Trends und termine wie Quartalszahlen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 25, 60, 100)",
+        "why": "Optimiert die Sensitivität für langfristige Trends und verbessert die Handelssignale.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 30, 50)",
+        "why": "Verbessert die Reaktionsfähigkeit auf kurze Trends und optimiert die Handelssignale.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

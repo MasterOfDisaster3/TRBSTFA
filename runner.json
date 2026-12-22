@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.934899990894636,
+  "fx_rate_to_eur": 0.9352999521903254,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -871,6 +871,10 @@
     {
       "time": "2026-12-22T01:34:46+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T02:04:43+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -1048,6 +1052,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "0c7df52e-97d8-3ae0-92a7-1649d7c72a67",
+      "05df068e-43e4-3396-8e95-9975d9d84d00",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
       "db8d36b5-b732-3711-a9ca-b937586eafdd",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
@@ -1058,6 +1064,7 @@
       "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
       "78f542a3-8e58-3804-ae6b-df1a1c433a65",
       "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
+      "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "a022655c-4b1b-3cee-8fc9-96599e98fce3",
       "9fe8c151-f013-3e41-89c5-07c721c5a8b0",
       "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
@@ -1422,6 +1429,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "fece3ad6-da85-324a-9d2a-25f56a821180",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
@@ -1767,14 +1775,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
-      "51c8cc74-bf1e-4821-8f87-a26b95e56134",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
       "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
@@ -1786,11 +1793,13 @@
       "09033f6e-4c65-368e-82c0-9064f570fc96",
       "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
+      "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "5a163987-3090-38c5-8a40-bc332343f670",
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "51c8cc74-bf1e-4821-8f87-a26b95e56134",
       "c1033b6b-443c-4cf7-bb45-10573ca51a99",
       "b9ad60e1-c2e2-3149-8f5b-9344d52d22ff",
       "96526e07-7dc1-365a-aeda-58f1cc7e258e",
@@ -1940,45 +1949,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T16:49:32+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Amazon und weisen keine direkte negative Auswirkung auf ANT auf. Die Makrobedingungen sind ziemlich neutral und die laufende Strategie ist nicht aktiv.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Can Amazon Owners Wait Nearly Two Years For Cash?",
-          "link": "https://www.trefis.com/stock/amzn/articles/637131/can-amazon-owners-wait-nearly-two-years-for-cash/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:54:18+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Should You Wait Until Nvidia Dips Below $120 Again or Buy Now?",
-          "link": "https://www.fool.com/investing/2026/12/21/should-you-wait-until-nvidia-dips-below-120-again-or-buy-now/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:54:22+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen weisen keine klaren Kursbewegungssignale auf. Der positive Ton in den Nachrichten und die aktuelle neutral geartete Lage sind nicht überwältigend genug, um eine strategische Aktion zu erfordern.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Why Alphabet Stock Rallied on Monday",
-          "link": "https://www.fool.com/investing/2026/12/21/why-alphabet-stock-rallied-on-monday/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T16:59:21+00:00",
       "symbol": "NVDA",
@@ -4917,6 +4887,53 @@
         {
           "title": "Europe Urges Residents to Keep Cash as Bank Cyber Incidents Double",
           "link": "https://beincrypto.com/ecb-ai-cyberattacks-european-banks/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "kauf_pausieren",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Here's What I'm Doing to Prepare for the Next Bear Market",
+          "link": "https://www.fool.com/investing/2026/12/21/here-s-what-i-m-doing-to-prepare-for-the-next-bear-market/?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia faces uncertain future as Senate targets AI exports",
+          "link": "https://www.thestreet.com/investing/nvidia-senate-ai-chip-exports?.tsrc=rss"
+        },
+        {
+          "title": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
+          "link": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "Die Schlagzeile bezieht sich auf eine positive Entwicklungsmeldung von Alphabet (GOOGL) in Bezug auf neue AI-Modelle. Dies könnte die laufende Strategie betreffen und eine Neuprüfung erforderlich machen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
+          "link": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile befasst sich mit Alphabet und Google und weist keine direkten Kursrelevanten Implikationen für Anthropic (ANT) auf. Die bestehenden Risiken bleiben erhalten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
+          "link": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/?.tsrc=rss"
         }
       ]
     }

@@ -1,52 +1,45 @@
-# Laborbericht 2026-12-22 01:05 UTC
+# Laborbericht 2026-12-22 02:05 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AMZN | aufwaerts | behalten | rsi_reversion(4, 25, 70) | 22.0 | -20.2 | 1.16 / -0.59 | 1/3 im Plus (–, +11.7, -0.6, -0.6) | Bestehende Strategie bleibt besser |
-| AMZN | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| AMZN | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| AMZN | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| SPY | aufwaerts | behalten | trend_rsi(5, 20, 62, 125) | 4.6 | 5.3 | 1.03 / 0.42 | 4/4 im Plus (+0.5, +3.0, +6.7, +0.1) | Bestehende Strategie bleibt besser |
-| SPY | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| SPY | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| SPY | volatil | behalten | rsi_reversion(2, 20, 80) | 3.6 | -1.5 | 0.43 / -0.11 | 1/2 im Plus (–, –, +3.6, -1.5) | Bestehende Strategie bleibt besser |
+| GOOGL | aufwaerts | behalten | rsi_reversion(14, 30, 65) | 22.4 | 29.4 | 2.18 / 0.89 | 2/2 im Plus (–, –, +5.2, +0.5) | Bestehende Strategie bleibt besser |
+| GOOGL | abwaerts | behalten | rsi_reversion(2, 10, 88) | 6.2 | -4.3 | 0.96 / -0.46 | 2/2 im Plus (+16.7, –, –, +14.5) | Bestehende Strategie bleibt besser |
+| GOOGL | seitwaerts | behalten | sma_cross(12, 200) | 5.3 | -7.8 | 0.77 / -0.45 | 4/4 im Plus (+21.1, +2.8, +1.2, +8.2) | Kein besserer Kandidat gefunden |
+| GOOGL | volatil | behalten | rsi_reversion(3, 20, 65) | 18.1 | -2.9 | 1.41 / -0.13 | 1/1 im Plus (–, –, –, +3.6) | Kein besserer Kandidat gefunden |
 
 ## Nachbetrachtung (Sprachmodell)
 
-Geschlossene Trades seit 2026-12-21: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
+Geschlossene Trades seit 2026-12-22: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
 
 **Lehren:**
-- Der Bot sollte Kursbewegungen in der Nähe von Wandelpunkten oder wichtigen Ereignissen besser handeln. Aktuell scheint er nicht die richtige Sensitivität zu haben, um solche Situationen zu erkennen.
-- Die Strategie sollte eine bessere Kombination aus Makrodaten und spezifischen Unternehmensereignissen finden, um die Handlungsanweisungen zu optimieren.
-
-**Fehlende Informationen:**
-- Termine wie Quartalszahlen und spezifische Unternehmenskommunikation, die die Strategie verbessern könnten.
+- Der Bot hat keine abgeschlossenen Transaktionen (closed_trades) und ein PnL von 0, was eine negative Performance zeigt. Dies deutet darauf hin, dass der Algorithmus möglicherweise fehlerhaft oder ineffektiv ist.
+- Es wurden keine großen Kursbewegungen (big_moves) identifiziert, was bedeutet, dass der Bot möglicherweise nicht in der Lage war, auf signifikante Markteinflüsse zu reagieren.
+- Es wurden keine Gebühren (fees_paid) gezahlt, was positiv ist, da es keine Transaktionen gab.
 
 **Verpasste oder falsch gehandelte Bewegungen:**
-- NVDA: Unsicherheiten über die Geschäftsführung und mögliche Investitionsstops, die den Kurs negativ beeinflusst haben könnten.
-- AMZN: Potenzielle negative Auswirkungen auf AMZN, da es sich um ein technisches Unternehmen im AI-Sektor handelt, ohne die Strategie entsprechend zu ändern.
-- SPY: Einige wichtige Tech-Unternehmen sind in der AI-Rallye, was eine mögliche Handlungsempfehlung erfordert.
+- Aktie: Ursache: Keine abgeschlossenen Transaktionen - der Algorithmus scheint keine handelwürdigen Kursbewegungen identifiziert oder ausgenutzt zu haben.
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +5.5 %, Rohöl Brent (BZ=F) +4.7 %, Weizen (ZW=F) +5.4 %, Gold (GC=F) -1.6 %, Erdgas (NG=F) -11.0 %, Volatilitätsindex VIX (^VIX) -30.9 %, US-Zinsen 10 Jahre (^TNX) +3.1 %, Euro in Dollar (EURUSD=X) -0.4 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) +4.9 %, Rohöl Brent (BZ=F) +4.1 %, Weizen (ZW=F) +5.2 %, Gold (GC=F) -1.6 %, Erdgas (NG=F) -11.1 %, Volatilitätsindex VIX (^VIX) -30.9 %, US-Zinsen 10 Jahre (^TNX) +3.1 %, Euro in Dollar (EURUSD=X) -0.5 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| AMZN | positiv | Die Aktie Amazon (AMZN) profitiert aus einer stärkeren S&P 500 und einem verstärkten AI-Rally, das in den Schlagzeilen erwähnt wird. Neben positiven Makroindikatoren wie dem fallenden Erdgaspreis und einer geringeren Volatilität, gibt es auch relevante Unterstützung durch positive Nachrichten und schlaglichtartige E-Mails, die auf KI und E-Commerce hindeuten. | AMZN, AMZN.DE, ADBE, NFLX, INTC, CL=F, Künstliche Intelligenz, E-Commerce, Cloud-Dienste, Semiconductor-Markt |
-| SPY | neutral | Die recenten Schwankungen in Rohstoffen und dem Dollar weisen auf wettbewerbsfähige Preise hin, was für die SPY-Aktie neutral wirkt. Die geografischen und sectorbezogenen Herausforderungen und Chancen deuten nicht klar zu einem deutlichen Trend. | QQQ, DIA, IWM, TLT, IEF, US-Elektroniksektor, US-Branche, Rohstoffpreisentwicklung, US-Gebundeschatzobligationen |
+| GOOGL | neutral | Die aktuellen Indikatoren zeichnen sich durch ein gemischtes Bild aus. Positive Aspekte sind die Stärkung der Google-Aktie und die positiven Schlagzeilen. Hingegen dehnt sich ein wachsendes AI- und Cloud-Bewusstsein aus, was gleichzeitig Chancen und Risiken mit sich bringt. | GOOGL, AMZN, FB, NFLX, AAPL, INTC, Cloud-Dienste, E-Commerce, Social Media, Streaming |
 
 ## Ideen des Sprachmodells
 
-Die aktuellen Ergebnisse deuten darauf hin, dass die Strategie insgesamt anpassungsfähig und flexibel sein sollte. Es gibt jedoch noch Raum zur Verbesserung, insbesondere in der Berücksichtigung von makroökonomischen Indikatoren und spezifischen Unternehmensereignissen.
+Basierend auf den Ergebnissen und der Analysen der Strategie-Bausteine, sind einige schwache Punkte zu identifizieren. Die Strategien scheinen insbesondere in der Handhabung von kurzen Datenperioden, fehlenden spezifischen Nachrichten und dem Fehlen von Makroökonomischen Indikatoren zu leiden. Daher werden wir einige neue Parametervarianten vorschlagen, die diese Defizite adressieren.
 
-- trend_rsi(2, 10, 50, 120): Kurzfristige Trends besser erkennen
-- rsi_reversion(3, 25, 70): Bessere Reaktion auf Kursbewegungen
-- sma_cross(10, 200): Langfristige Trends stabilisieren
-- trend_rsi(2, 20, 70, 150): Langfristige Trends besser erkennen
-- rsi_reversion(2, 15, 60): Reaktion auf Kursbewegungen optimieren
-- sma_cross(5, 100): Kurzfristige Trends besser erkennen
+- rsi_reversion(2, 20, 60): Erhöht die Reaktionsfähigkeit auf kurze Perioden und verbessert die Fähigkeit, spezifische Nachrichten zu berücksichtigen.
+- sma_cross(5, 50): Verbessert die Reaktion auf termine wie Quartalszahlen und spezifische Unternehmenskommunikation.
+- trend_rsi(2, 8, 60, 90): Optimiert die Sensitivität für kurze Trends und verbessert die Reaktion auf relevante Nachrichten.
+- rsi_reversion(2, 10, 55): Verbessert die Reaktionsfähigkeit auf kurze Trends und optimiert die Handelssignale bei fehlenden spezifischen Nachrichten.
+- trend_rsi(2, 15, 85, 120): Optimiert die Sensitivität für langfristige Trends und verbessert die Handelssignale.
+- sma_cross(10, 200): Verbessert die Reaktion auf langfristige Trends und termine wie Quartalszahlen.
+- trend_rsi(2, 25, 60, 100): Optimiert die Sensitivität für langfristige Trends und verbessert die Handelssignale.
+- rsi_reversion(2, 30, 50): Verbessert die Reaktionsfähigkeit auf kurze Trends und optimiert die Handelssignale.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).
