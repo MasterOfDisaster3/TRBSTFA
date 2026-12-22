@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9337999619961611,
-  "last_equity": 10019.11319209671,
+  "last_equity": 10019.913240924834,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1363,6 +1363,10 @@
     {
       "time": "2026-12-22T15:45:30+00:00",
       "equity": 10019.11
+    },
+    {
+      "time": "2026-12-22T15:50:29+00:00",
+      "equity": 10019.91
     }
   ],
   "start_capital": 10000.0,
@@ -1451,6 +1455,8 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "15fec239-bea0-3796-8a40-a82f5d9d331f",
+      "f7828f7e-8353-38f6-88c0-509098337ff0",
       "e8a700d3-985c-3852-8979-ca4fc7f27d19",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "ad515ed7-ec8c-3a4a-88b7-c691c8ba5a33",
@@ -1597,6 +1603,7 @@
     ],
     "NVDA": [
       "5eeee3e3-4454-4292-9bf4-1c45e4126fcf",
+      "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "361cd530-525b-4055-b853-65615aa75af9",
       "5ece6c66-db41-3548-9f3a-441f2e4c70db",
       "3ac57aa6-c5d2-3794-8255-702fb7708d21",
@@ -1605,7 +1612,6 @@
       "2b7168a7-96a9-3bbc-b5ff-d07cd1e3f6cd",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "9bf99cb5-f06f-334d-9462-adedda17bd99",
-      "607bdb97-7f29-3465-a095-1e26be93f574",
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "a24a0ee8-341a-3a06-a07c-9053a247d16e",
       "24afcc36-8530-380f-856a-74ea784b3ca1",
@@ -1613,6 +1619,7 @@
       "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
       "76909429-05f9-3d63-a669-442204f3eb94",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
+      "607bdb97-7f29-3465-a095-1e26be93f574",
       "66cae818-c190-4589-98f9-c23690b78ca0",
       "d8254e58-2580-393f-bf4c-66b0769bca4a",
       "ed91ace5-b914-3023-85ba-f7cd34b3341e",
@@ -1894,11 +1901,12 @@
       "61f432f5-73b8-3e33-a406-bafb7de4476b",
       "c07c2688-8836-380e-8d5e-6cd57b80f22e",
       "3b149bf7-46e2-39a4-b4f6-2ca85be943f8",
-      "17661088-ceea-3f49-87fc-661a3159ffdd",
-      "c6bf6201-ae20-3937-8352-d69bab15883a"
+      "17661088-ceea-3f49-87fc-661a3159ffdd"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
+      "1e798f65-7f07-3e57-b7bb-e8622729e79a",
+      "f7828f7e-8353-38f6-88c0-509098337ff0",
       "6ce4f250-13c5-35dd-8298-d29196be5b09",
       "b5c354ae-b557-3eeb-803b-cffad48ff362",
       "df43f6ce-7d9e-34c1-b1fb-d36285f2f677",
@@ -2050,6 +2058,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "f7828f7e-8353-38f6-88c0-509098337ff0",
       "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "390e9837-5393-402b-8810-84826c3f6fd3",
@@ -2502,14 +2511,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "18fc0283-cdab-481f-8cdf-5a2cf11f9bf3",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
-      "f778ad75-14d4-424c-bbfe-6c61731bdd23",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
       "b17788f8-b99b-37d8-8b5a-6854c6be559c",
       "b9e5bce2-ed4c-3a29-b559-2cd496e8d6bd",
@@ -2522,10 +2530,13 @@
       "1c8a997d-825f-3606-bf10-2c8046d39fe3",
       "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
       "eb92b582-2998-318e-bd69-04af10e8fc87",
+      "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "a3c1612b-13e1-33bf-9277-10c79f2d56ea",
       "cd1fc358-5f38-3445-814f-8e043c21a741",
       "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
       "7624449d-1850-3368-97f1-67986d07af5b",
+      "b5008938-a79c-400a-a634-b978fb4401db",
+      "f778ad75-14d4-424c-bbfe-6c61731bdd23",
       "90170e2e-6175-32b6-939c-392154d29d78",
       "e7825439-1472-36e4-8d26-f8f60ea3ab0d",
       "274729dc-507d-398a-a60b-b3c259792999",
@@ -2709,98 +2720,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T15:45:08+00:00",
-    "MSFT": "2026-12-22T15:45:09+00:00",
-    "NVDA": "2026-12-22T15:45:10+00:00",
-    "AMZN": "2026-12-22T15:45:19+00:00",
-    "GOOGL": "2026-12-22T15:45:20+00:00",
-    "META": "2026-12-22T15:45:21+00:00",
-    "JPM": "2026-12-22T15:45:21+00:00",
-    "XOM": "2026-12-22T15:45:17+00:00",
-    "KO": "2026-12-22T15:45:22+00:00",
-    "SPY": "2026-12-22T15:45:25+00:00",
-    "SH": "2026-12-22T15:45:21+00:00",
-    "PSQ": "2026-12-22T15:45:21+00:00",
-    "ANT": "2026-12-22T15:45:29+00:00"
+    "AAPL": "2026-12-22T15:50:06+00:00",
+    "MSFT": "2026-12-22T15:50:06+00:00",
+    "NVDA": "2026-12-22T15:50:10+00:00",
+    "AMZN": "2026-12-22T15:50:10+00:00",
+    "GOOGL": "2026-12-22T15:50:13+00:00",
+    "META": "2026-12-22T15:50:16+00:00",
+    "JPM": "2026-12-22T15:50:16+00:00",
+    "XOM": "2026-12-22T15:50:18+00:00",
+    "KO": "2026-12-22T15:50:18+00:00",
+    "SPY": "2026-12-22T15:50:22+00:00",
+    "SH": "2026-12-22T15:50:22+00:00",
+    "PSQ": "2026-12-22T15:50:06+00:00",
+    "ANT": "2026-12-22T15:50:26+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T10:50:03+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "The 1 Warren Buffett-Approved Investment to Buy Before 2027. (It Could Turn $1,000 Now into $1 Million Down the Road.)",
-          "link": "https://www.fool.com/investing/2026/12/22/the-1-warren-buffett-approved-investment-to-buy-before-2027-it-could-turn-usd1-000-now-into-usd1-million-down-the-road/?.tsrc=rss"
-        },
-        {
-          "title": "Will the Stock Market Crash in 2027? Here's What the Data Suggests Will Happen.",
-          "link": "https://www.fool.com/investing/2026/12/22/will-the-stock-market-crash-in-2027-here-s-what-the-data-suggests-will-happen/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:00:05+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Semiconductor Chip Shares Slide as US House Clears AI Export Control Bill",
-          "link": "https://finance.yahoo.com/technology/articles/semiconductor-chip-shares-slide-us-105100190.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:05:04+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Routine, nichts Kursrelevantes oder schon eingepreist.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Stock Futures Mixed After Four-Day Rally — NVDA, ORCL, INTC, VKTX In Focus",
-          "link": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-after-four-day-rally-nvda-orcl-intc-vktx-in-focus/cNdhfVzRa4m?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:05:11+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "BeOne Medicines to Present at the 45th Annual J.P. Morgan Healthcare Conference",
-          "link": "https://finance.yahoo.com/healthcare/articles/beone-medicines-present-45th-annual-110000739.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:05:19+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Stock Futures Mixed After Four-Day Rally — NVDA, ORCL, INTC, VKTX In Focus",
-          "link": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-after-four-day-rally-nvda-orcl-intc-vktx-in-focus/cNdhfVzRa4m?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T11:15:05+00:00",
       "symbol": "NVDA",
@@ -5783,6 +5718,88 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/pre-markets-mixed-chips-passage-143200025.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T15:50:09+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Application Virtualization Market Forecast to Grow from $5.10 Billion (2026) to $13 Billion by 2033, Profiling Microsoft, Citrix, VMware & 12 Other Key Players",
+          "link": "https://finance.yahoo.com/technology/articles/application-virtualization-market-forecast-grow-154400975.html?.tsrc=rss"
+        },
+        {
+          "title": "Voice and Speech Recognition Market Forecast to Grow from $15.2 Billion (2025) to $51.5 Billion by 2034, Profiling Microsoft, Google, Amazon & 10 Other Key Players",
+          "link": "https://finance.yahoo.com/technology/ai/articles/voice-speech-recognition-market-forecast-154000704.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:50:11+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "3 things pushing Alphabet higher, potential for a 2026 Santa Claus rally, Huang interview takeaways",
+          "link": "https://finance.yahoo.com/video/3-things-pushing-alphabet-higher-potential-for-a-2026-santa-claus-rally-huang-interview-takeaways-150513773.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:50:12+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "die neuen Schlagzeilen beziehen sich auf Marktentwicklungen und individuelle Firmenbewegungen, die im aktuellen Strategie-Rahmen noch nicht sichtbar sind. Die Makroindikatoren weisen uneinsheitliche Trends auf, was keine klare Handlungsanweisung liefert.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Mitch Gould Brings His Own Brand to the Amazon Category He Helped Build",
+          "link": "https://finance.yahoo.com/healthcare/articles/mitch-gould-brings-own-brand-154000898.html?.tsrc=rss"
+        },
+        {
+          "title": "Voice and Speech Recognition Market Forecast to Grow from $15.2 Billion (2025) to $51.5 Billion by 2034, Profiling Microsoft, Google, Amazon & 10 Other Key Players",
+          "link": "https://finance.yahoo.com/technology/ai/articles/voice-speech-recognition-market-forecast-154000704.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:50:15+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "Gewinnpotenzial durch wachsendes AI- und Cloud-Bewusstsein, aber Risiken durch Regulierung und Wettbewerbsdruck.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Voice and Speech Recognition Market Forecast to Grow from $15.2 Billion (2025) to $51.5 Billion by 2034, Profiling Microsoft, Google, Amazon & 10 Other Key Players",
+          "link": "https://finance.yahoo.com/technology/ai/articles/voice-speech-recognition-market-forecast-154000704.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:50:27+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "Die Schlagzeilen deuten auf neue Entwicklungen im AI-Sektor hin, was die strategische Grundlage für ANT ändern könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic's new public limits with its models come with a twist",
+          "link": "https://finance.yahoo.com/video/anthropics-new-public-limits-with-its-models-come-with-a-twist-154916483.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5790,15 +5807,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 140.22,
+      "last": 139.68,
       "anchor": 111.04,
       "zone": [
-        132.14,
-        142.54
+        132.09,
+        142.43
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T15:45:29+00:00"
+      "time": "2026-12-22T15:50:26+00:00"
     }
   },
   "news_block": {
@@ -5817,8 +5834,8 @@
     "ANT": {
       "since": "2026-12-22T07:25:09+00:00",
       "timeframe": "1d",
-      "count": 6,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze). MICHAEL BURRY, ein bekannter Hedgefonds Manager, hat eine negative Prognose für Anthropic (ANT) gegeben und Positionen aufgeba"
+      "count": 7,
+      "reason": "Die Schlagzeilen deuten auf neue Entwicklungen im AI-Sektor hin, was die strategische Grundlage für ANT ändern könnte."
     },
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
@@ -5835,7 +5852,7 @@
     "MSFT": {
       "since": "2026-12-22T10:30:04+00:00",
       "timeframe": "1d",
-      "count": 3,
+      "count": 4,
       "reason": ""
     },
     "META": {
@@ -5853,8 +5870,8 @@
     "GOOGL": {
       "since": "2026-12-22T10:40:10+00:00",
       "timeframe": "1d",
-      "count": 6,
-      "reason": ""
+      "count": 7,
+      "reason": "Gewinnpotenzial durch wachsendes AI- und Cloud-Bewusstsein, aber Risiken durch Regulierung und Wettbewerbsdruck."
     },
     "AMZN": {
       "since": "2026-12-22T14:10:12+00:00",

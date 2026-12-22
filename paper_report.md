@@ -5,40 +5,40 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,338.00 |
-| Marktwert Portfolio | 1,848.26 | 1,725.91 |
+| Marktwert Portfolio | 1,849.06 | 1,726.65 |
 | Liquidität (Cash) | 8,170.85 | 7,629.94 |
-| **Depotwert gesamt** | **10,019.11** | **9,355.85** |
-| **Performance seit Start** | **+19.11 (+0.19 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.02 % | |
+| **Depotwert gesamt** | **10,019.91** | **9,356.59** |
+| **Performance seit Start** | **+19.91 (+0.20 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.08 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.97
-- MSFT (aufwaerts): hold – Kurs 459.88
-- NVDA (volatil): hold – Kurs 135.77; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Veröffentlichung über neue Technologien und Marktpotenzial, das die strategische Position von NVIDIA beeinflussen könnte).)
-- AMZN (aufwaerts): hold – Kurs 271.43
-- GOOGL (abwaerts): hold – Kurs 289.05
-- META (aufwaerts): hold – Kurs 731.98
-- JPM (seitwaerts): hold – Kurs 306.67
+- AAPL (aufwaerts): hold – Kurs 342.54
+- MSFT (aufwaerts): hold – Kurs 459.34; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 136.26
+- AMZN (aufwaerts): hold – Kurs 271.51; 2 neue Meldung(en), Sprachmodell: unveraendert (die neuen Schlagzeilen beziehen sich auf Marktentwicklungen und individuelle Firmenbewegungen, die im aktuellen Strategie-Rahmen noch nicht sichtbar sind. Die Makroindikatoren weisen uneinsheitliche Trends auf, was keine klare Handlungsanweisung liefert.)
+- GOOGL (abwaerts): hold – Kurs 289.60; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Gewinnpotenzial durch wachsendes AI- und Cloud-Bewusstsein, aber Risiken durch Regulierung und Wettbewerbsdruck.)
+- META (aufwaerts): hold – Kurs 733.97
+- JPM (seitwaerts): hold – Kurs 306.92
 - XOM (aufwaerts): hold – Kurs 159.18
-- KO (aufwaerts): hold – Kurs 92.82
-- SPY (seitwaerts): hold – Kurs 727.47
-- SH (seitwaerts): hold – Kurs 34.01
-- PSQ (seitwaerts): hold – Kurs 27.16
+- KO (aufwaerts): hold – Kurs 92.83
+- SPY (seitwaerts): hold – Kurs 727.92
+- SH (seitwaerts): hold – Kurs 33.99
+- PSQ (seitwaerts): hold – Kurs 27.12
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.67 | 920.01 | +0.75 |
-| KO | 10 | 93.43 | 92.82 | 928.25 | -0.64 |
+| JPM | 3 | 304.38 | 306.92 | 920.76 | +0.83 |
+| KO | 10 | 93.43 | 92.83 | 928.30 | -0.64 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 306.88 | 3 | bei 282.33 USD oder tiefer |
+| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 307.09 | 3 | bei 282.52 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
 | KO | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 94.19 | 10 | bei 86.66 USD oder tiefer |
 | KO | Take-Profit-Order (Limit-Verkauf) | 10 | bei 121.39 USD oder höher |
