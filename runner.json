@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9342000228076177,
+  "fx_rate_to_eur": 0.9340000015587807,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1631,6 +1631,10 @@
     {
       "time": "2026-12-22T23:00:37+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-22T23:30:35+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1648,6 +1652,7 @@
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "f953fc92-292c-3056-a3a6-b5e7d6683452",
       "d62b43b9-2dc9-3d32-b580-7772ef307562",
+      "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "842bdbaa-5783-3c0b-b71d-9837a933750c",
       "6576a1d4-c5ce-31bf-b1bf-7241776503b7",
       "ea0a2db4-fc93-3420-93d6-c5fe8a49c3af",
@@ -1747,6 +1752,7 @@
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
+      "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "6e071ecc-30bc-3a82-990f-e45296639e6a",
       "dcd7b02b-e242-3e10-a9f3-5018d787459a",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
@@ -1756,8 +1762,8 @@
       "3f37387d-4525-3402-9d2e-4098e49e5f24",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "3c888f43-50f4-39bb-8c29-08a942155032",
-      "6a2fe8f5-58bc-38da-9cd2-893db2067354",
       "842bdbaa-5783-3c0b-b71d-9837a933750c",
+      "6a2fe8f5-58bc-38da-9cd2-893db2067354",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "4448a5c1-fe18-3b33-a88f-05329574cbb7",
       "7df12489-47da-3993-8ea1-f944263e4ca0",
@@ -1924,14 +1930,16 @@
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "e25d648d-56d6-3398-8ab1-c9913f2a2b9e",
-      "ee6fcacd-f026-3827-b6f9-dd6ad7b8b6d5",
-      "35ff90b8-6a42-398d-8c68-9d682f861b1c",
+      "07e29a5e-de0e-3566-bee7-5e86726692a8",
       "71d3617f-31a7-33c6-9e36-c7169a64b0c1",
       "9cb86508-d979-3895-9e2e-68f43da99950",
       "963042dc-68e3-30cf-9505-44d7020627b1",
       "57ba0467-6fe3-31ea-aa9b-0ad38e88e11a",
-      "9f391031-e42d-3822-ae9b-afbf0c99dcd3",
+      "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "35e03f3c-580a-3989-a7af-c081f9fe3175",
+      "ee6fcacd-f026-3827-b6f9-dd6ad7b8b6d5",
+      "35ff90b8-6a42-398d-8c68-9d682f861b1c",
+      "9f391031-e42d-3822-ae9b-afbf0c99dcd3",
       "46e6797a-04db-3247-89bc-619c1c79f236",
       "059587e4-2adf-3c22-b242-0bc140469ace",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
@@ -2212,13 +2220,13 @@
       "6697a2a4-9444-3570-9832-3e044d039a60",
       "1b48fcdd-abe8-39cf-b554-5d45847fb1e5",
       "b78cf33a-edd1-3b32-8529-60bb28dded0e",
-      "2aeddc9b-12d7-349e-a6cb-424d86110a45",
-      "6405292b-6ff9-3b22-a851-7d1a5f058a86",
-      "a31a69d0-e953-324e-8045-ad10c776f268"
+      "2aeddc9b-12d7-349e-a6cb-424d86110a45"
     ],
     "AMZN": [
+      "741be27d-70ee-3d74-b56b-455202f6c0e4",
       "6b2ad7d2-463f-336c-b39a-3d49dd6d2501",
       "1cc78726-f145-304b-b6fd-4f857957c884",
+      "48faea7f-668d-3ff6-ab30-d3e0857813b7",
       "e6219245-ae2f-3f31-8b37-3cc999558f7d",
       "c35bd49c-f503-3848-ae0d-6a0e7b87bff5",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
@@ -2229,6 +2237,7 @@
       "c6bdf77a-f395-358d-826c-1a2ae4eaf8a1",
       "0d0b28e8-1dbc-3f68-9d0b-71d09ad93c68",
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
+      "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "e14e2d6c-d408-39e2-a9b9-5366ae422ceb",
       "6e071ecc-30bc-3a82-990f-e45296639e6a",
       "dcd7b02b-e242-3e10-a9f3-5018d787459a",
@@ -2406,6 +2415,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "45794fa8-fa30-3a1a-a189-ee3c9307a5e3",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
@@ -2955,6 +2965,7 @@
     "ANT": [
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
       "5d9d9a10-14e6-4371-a99f-07f627b6131b",
+      "51a680eb-d38d-37ed-a32d-d88b3692c161",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "772b092f-6cc9-38fd-af7c-d79a80114a30",
       "659e1bc4-734f-3596-9d77-1927e8a4bb3d",
@@ -2968,8 +2979,8 @@
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "28c9871e-0ca3-3a6d-b6fa-94ce6ec1f3b0",
       "881bc7ab-9f48-326c-a72d-e3dae56f396e",
-      "6240822f-8b8b-4b39-b060-1440946dae99",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
+      "6240822f-8b8b-4b39-b060-1440946dae99",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
       "71509724-e2e0-3db4-bb35-342a42d336c4",
       "ca4e1d90-e179-35e3-9be3-1c387a558fc6",
@@ -3201,101 +3212,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T15:40:08+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile vergleicht die Zukunftspotenzial von Apple (AAPL) und Spotify und bietet keine Kursrelevanten Informationen für die laufende Strategie. Die Strategie rechnet auf Tageskerzen und hat keine aktive Position in AAPL.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "$10,000 in Apple Stock vs. $10,000 in Spotify: Which Could Be Worth More by 2030?",
-          "link": "https://247wallst.com/investing/2026/12/22/10000-in-apple-stock-vs-10000-in-spotify-which-could-be-worth-more-by-2030/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:40:13+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Chip Stocks Sink As Congress Mails Trump A 331-0 Export Bill",
-          "link": "https://app.moby.co/home/news/news-chip-stocks-sink-as-congress-mails-trump-a-331-0-export-bill?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss"
-        },
-        {
-          "title": "Mate Security's CI50 Names the 50 CISOs Leading the Defense Against AI-Driven Attacks",
-          "link": "https://finance.yahoo.com/technology/ai/articles/mate-securitys-ci50-names-50-153500047.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:40:14+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf einen Privatanleger und seine Positionen und hat keine direkte Auswirkung auf Amazon. Die strategische Routine bleibt unverändert, da die nächste Kerosene-Kerze zum Abschluss des Tages noch nicht eintritt.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Stanley Druckenmiller Just Built a 7.1% Storage Bet on Seagate. Here’s What He Sees Coming vs. Amazon",
-          "link": "https://247wallst.com/investing/2026/12/22/stanley-druckenmiller-just-built-a-7-1-storage-bet-on-seagate-heres-what-he-sees-coming-vs-amazon/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:40:17+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Mate Security's CI50 Names the 50 CISOs Leading the Defense Against AI-Driven Attacks",
-          "link": "https://finance.yahoo.com/technology/ai/articles/mate-securitys-ci50-names-50-153500047.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:45:17+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Veröffentlichung über neue Technologien und Marktpotenzial, das die strategische Position von NVIDIA beeinflussen könnte).",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Global Custom AI ASIC and Inference Accelerator Market Outlook, 2030 | $139.3 Billion Opportunity Driven by 58.8% CAGR and Merchant Decode Chips in NVIDIA Racks",
-          "link": "https://finance.yahoo.com/technology/ai/articles/global-custom-ai-asic-inference-153100243.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:45:25+00:00",
-      "symbol": "XOM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt XOM (Exxon, ExxonMobil) im Titel",
-      "headlines": [
-        {
-          "title": "Where Does Your Gas Money Go?",
-          "link": "https://www.trefis.com/stock/xom/articles/631687/where-does-your-gas-money-go/2026-12-22?.tsrc=rss"
-        },
-        {
-          "title": "High Oil Prices Persist: Will BP's Energy Business Gain?",
-          "link": "https://finance.yahoo.com/energy/articles/high-oil-prices-persist-bps-143400395.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T15:45:27+00:00",
       "symbol": "SPY",
@@ -6356,6 +6272,100 @@
           "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T23:30:16+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "5 Most Valuable Companies in the World Right Now",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/5-most-valuable-companies-world-231630398.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T23:30:17+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "5 Most Valuable Companies in the World Right Now",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/5-most-valuable-companies-world-231630398.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T23:30:18+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Nasdaq Dragged by New US Curbs on AI Chips: Stock Market Today",
+          "link": "https://www.kiplinger.com/investing/stocks/nasdaq-dragged-by-new-us-curbs-on-ai-chips-stock-market-today?.tsrc=rss"
+        },
+        {
+          "title": "5 Most Valuable Companies in the World Right Now",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/5-most-valuable-companies-world-231630398.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T23:30:19+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft). AI Shopping Agents ‘Pose a Huge Threat’ to Amazon’s Ad Windfall deutet auf potenzielle strategische Veränderungen oder Geschäftsrisiken hin.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "AI Shopping Agents “Pose a Huge Threat” to Amazon’s Ad Windfall, per Gary Vaynerchuk. Its Instinct Deal Is the Answer",
+          "link": "https://www.tikr.com/blog/ai-shopping-agents-pose-a-huge-threat-to-amazons-ad-windfall-per-gary-vaynerchuk-its-instinct-deal-is-the-answer?ref=yahoofinance&tlnk=yf-261222-9j2h3x73&.tsrc=rss"
+        },
+        {
+          "title": "Amazon (AMZN) Ascends While Market Falls: Some Facts to Note",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/amazon-amzn-ascends-while-market-214503479.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T23:30:23+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "5 Most Valuable Companies in the World Right Now",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/5-most-valuable-companies-world-231630398.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T23:30:34+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen enthalten keine Kursrelevanten Informationen, die die laufende Strategie beeinflussen würden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Crypto Market Today, Dec. 22: Bitcoin Climbs 10%, Zcash Surges Nearly 20% as Anthropic Releases New Crypto Security Research",
+          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/crypto-market-today-dec-22-bitcoin-climbs-10-zcash-surges-nearly-20-as-anthropic-releases-new-crypto-security-research/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6390,8 +6400,8 @@
     "AMZN": {
       "since": "2026-12-22T22:30:22+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": ""
+      "count": 2,
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft). AI Shopping Agents ‘Pose a Huge Threat’ to Amazon’s Ad Windfall deutet auf potenzielle strategische Veränderungen oder Geschäftsrisiken hin."
     },
     "GOOGL": {
       "since": "2026-12-22T23:00:24+00:00",

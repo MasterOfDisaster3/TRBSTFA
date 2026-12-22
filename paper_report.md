@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 1,855.30 | 1,733.22 |
-| Liquidität (Cash) | 8,170.85 | 7,633.21 |
-| **Depotwert gesamt** | **10,026.15** | **9,366.43** |
+| Startkapital | 10,000.00 | 9,340.00 |
+| Marktwert Portfolio | 1,855.30 | 1,732.85 |
+| Liquidität (Cash) | 8,170.85 | 7,631.58 |
+| **Depotwert gesamt** | **10,026.15** | **9,364.43** |
 | **Performance seit Start** | **+26.15 (+0.26 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.18 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 341.54
 - MSFT (aufwaerts): hold – Kurs 458.91
-- NVDA (volatil): hold – Kurs 134.93; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (Niedrigkeitsrisiko in der AI-Branche aufgrund von exportkontrollen und-ratingen)
-- AMZN (aufwaerts): hold – Kurs 272.83
-- GOOGL (abwaerts): hold – Kurs 289.92; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Neue Nachrichten betreffen die Konzernwechsel-Thematik, die als Risiko genannt wurde. Dieses Ereignis könnte die Grundlage für die Strategie ändern.)
-- META (aufwaerts): hold – Kurs 732.04; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen deuten darauf hin, dass Meta heute ansteigen konnte, obwohl der Markt insgesamt abgestiegen ist. Dies deutet darauf hin, dass die Aktie in der aktuellen Situation nicht direkt von negativen Faktoren bedroht wird. Die positiven Entwicklungen im AI-Bereich und der Metaverse, sow)
+- NVDA (volatil): hold – Kurs 134.93
+- AMZN (aufwaerts): hold – Kurs 272.83; 2 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft). AI Shopping Agents ‘Pose a Huge Threat’ to Amazon’s Ad Windfall deutet auf potenzielle strategische Veränderungen oder Geschäftsrisiken hin.)
+- GOOGL (abwaerts): hold – Kurs 289.92
+- META (aufwaerts): hold – Kurs 732.04
 - JPM (seitwaerts): hold – Kurs 307.50
 - XOM (aufwaerts): hold – Kurs 158.67
 - KO (aufwaerts): hold – Kurs 93.28
