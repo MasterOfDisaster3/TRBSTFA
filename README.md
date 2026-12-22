@@ -125,6 +125,7 @@ trbstfa watch --state state --config config.toml --interval 300 --decide-minutes
 
 - Mo–Fr 08:00–22:00 (Wien): alle 5 Minuten Kurs, stehende Orders (Stop-Loss, Trailing-Stop 8 %, Kursziel) gegen Hoch und Tief seit der letzten Prüfung und neue Nachrichten. Stündlich entscheidet er neu über die Strategie.
 - Ab 22:15 Tagesabschluss mit offiziellem Schlusskurs, danach Strategie-Labor mit Backtest-Gegenprüfung und, falls ein Sprachmodell angebunden ist, dessen Strategie-Ideen.
+- Nachrichten: Der Bot fragt das Sprachmodell nur, wenn eine neue Schlagzeile die Firma im Titel nennt, und gibt Strategie, Zeitrahmen (Tageskerzen) und Bestand mit. „Neu prüfen“ wird nur vorgemerkt; das Labor rechnet die Aktie mit der nächsten Tageskerze zum Tagesabschluss neu. Sofort wirken nur Kaufsperre und Verkauf sowie ein Neustart nach einer Widerlegung. Widerlegungsschwellen ändern sich höchstens einmal je neuer Kerze, „Nachkaufen“ gilt nur für Aktien im Portfolio. Das Dashboard zeigt je Strategie die nächste Prüfung.
 - Sprachmodell optional und kostenlos lokal, z. B. Ollama (`provider = "openai_compatible"`, `base_url = "http://localhost:11434/v1"`). Ohne Modell entscheidet eine Stichwortregel über Nachrichten.
 - Liegt `state` in einem Git-Worktree des Branches `paper-state`, wird jeder Durchlauf gepusht. GitHub Actions springt nur ein, wenn der Rechner länger als 30 Minuten schweigt.
 

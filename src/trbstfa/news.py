@@ -10,7 +10,12 @@ Das Ergebnis ist nur eine Empfehlung. Umgesetzt wird sie deterministisch vom Bot
   unveraendert   -> weiter wie bisher
   kauf_pausieren -> 3 Tage keine neuen Käufe dieser Aktie
   verkaufen      -> Verkaufsorder über die Risikoprüfung
-  neu_pruefen    -> Strategie-Labor prüft diese Aktie beim nächsten Lauf neu
+  neu_pruefen    -> Aktie wird vorgemerkt; das Labor prüft sie mit der nächsten neuen Kerze ihres
+                    Zeitrahmens (bei Tagesstrategien zum Tagesabschluss), nicht sofort
+  nachkaufen     -> nur bei einer Aktie im Portfolio, sonst bloß Hinweis
+
+Vor jeder Anfrage filtert der Bot ohne Sprachmodell: Nennt keine neue Schlagzeile die Firma im Titel
+(Name oder Ticker), fragt er nicht. Mit der Frage gehen Strategie, Zeitrahmen und Bestand mit.
 """
 
 from __future__ import annotations
@@ -31,14 +36,44 @@ Antworte ausschließlich mit JSON:
 - unveraendert: Routine, nichts Kursrelevantes oder schon eingepreist.
 - kauf_pausieren: Unsicherheit (z. B. Ermittlungen, Gewinnwarnung angekündigt), keine neuen Käufe.
 - verkaufen: klar negatives Ereignis mit großer Tragweite (Betrug, Insolvenzgefahr, massive Gewinnwarnung).
-- neu_pruefen: strukturelle Änderung (Übernahme, Aufspaltung, neue Geschäftsstrategie), Strategie neu testen.
-- nachkaufen: starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.
+- neu_pruefen: firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung,
+  Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze). NICHT bei Markt- oder
+  Branchenberichten, Kurszielen, Prognosen, Ratgeber-Artikeln oder wenn die Firma nur nebenbei vorkommt.
+- nachkaufen: nur wenn die Aktie im Portfolio ist und stark aus Panik oder Marktstimmung fällt, das
+  Unternehmen selbst aber nicht nachhaltig getroffen ist.
+Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.
 Beziehe Geopolitik, Makrolage und Abhängigkeiten (Zulieferer, Abnehmer, Rohstoffe) ein, wenn sie im Lagebild stehen.
 Im Zweifel: unveraendert."""
 
 _NEG_STRONG = re.compile(r"\b(fraud|bankruptcy|chapter 11|insolvency|accounting irregularit|delist|sec charges)\b", re.I)
 _NEG = re.compile(r"\b(investigation|probe|lawsuit|recall|guidance cut|cuts? (its )?guidance|profit warning|downgrade[sd]?|halts?)\b", re.I)
 _STRUCT = re.compile(r"\b(acquire[sd]?|acquisition|merger|to buy|spin[- ]?off|split|takeover|buyout)\b", re.I)
+
+
+# Namen, unter denen eine Schlagzeile die Firma meint. Ticker zählen nur als eigenes Wort in Großbuchstaben.
+NAMES = {
+    "AAPL": ["Apple", "iPhone"], "MSFT": ["Microsoft"], "NVDA": ["Nvidia", "NVIDIA"], "AMZN": ["Amazon"],
+    "GOOGL": ["Alphabet", "Google", "Gemini"], "META": ["Meta", "Facebook", "Instagram", "WhatsApp"],
+    "JPM": ["JPMorgan", "JP Morgan", "J.P. Morgan"], "XOM": ["Exxon", "ExxonMobil"],
+    "KO": ["Coca-Cola", "Coke"], "SPY": ["S&P 500", "S&P", "Wall Street", "Fed"],
+    "SH": ["S&P 500", "S&P", "Wall Street", "Fed"], "PSQ": ["Nasdaq-100", "Nasdaq 100", "Nasdaq"],
+    "ANT": ["Anthropic", "Claude"], "RHM.DE": ["Rheinmetall"],
+}
+
+
+def mentions(symbol: str, title: str) -> bool:
+    base = symbol.split(".")[0]
+    if re.search(rf"(?<![A-Za-z]){re.escape(base)}(?![A-Za-z])", title):
+        return True
+    return any(re.search(rf"(?<![A-Za-z]){re.escape(n)}(?![A-Za-z])", title, re.I if len(n) > 4 else 0)
+               for n in NAMES.get(symbol, []))
+
+
+def relevant_items(symbol: str, items: list[dict]) -> list[dict]:
+    """Nur Schlagzeilen, die die Firma im Titel nennen. Ohne Namensliste wird nichts gefiltert."""
+    if symbol not in NAMES:
+        return list(items)
+    return [i for i in items if mentions(symbol, i["title"])]
 
 
 def fetch_news(symbol: str, timeout: float = 20.0) -> list[dict]:
@@ -74,8 +109,8 @@ def rule_review(items: list[dict]) -> dict:
 
 def model_review(brain, symbol: str, strategy: str, items: list[dict], context: str = "") -> dict:
     """Fragt das angebundene Sprachmodell. Bei Fehlern oder unklarer Antwort: Stichwortregel."""
-    user = f"Aktie: {symbol}\nLaufende Strategie: {strategy}\n{context}\nNeue Schlagzeilen:\n" + "\n".join(
-        f"- {i['time'][:16]} {i['title']}" for i in items[:10])
+    user = f"Aktie: {symbol}\nStrategie und Bestand: {strategy}\n{context}\nNeue Schlagzeilen:\n" + "\n".join(
+        f"- {i.get('time', '')[:16]} {i['title']}" for i in items[:10])
     try:
         raw = brain._complete(NEWS_PROMPT, user)
         data = json.loads(re.search(r"\{.*\}", raw, re.DOTALL).group(0))

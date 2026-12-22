@@ -92,8 +92,62 @@ class LiveTests(unittest.TestCase):
             report = run_paper_step(state, ["AAA"], fetch=lambda s: data[s], live_price=live, news_fetch=lambda s: headlines[0])
             runner = json.loads((state / "runner.json").read_text())
             self.assertEqual(runner["news_log"][-1]["decision"], "neu_pruefen")
-            self.assertEqual(runner["relab"], ["AAA"])
+            self.assertNotIn("relab", runner)  # nicht sofort rechnen, nur vormerken
+            self.assertEqual(runner["relab_pending"]["AAA"]["count"], 1)
             self.assertIn("neu_pruefen", report)
+
+
+class NewsGateTests(unittest.TestCase):
+    def test_prefilter_needs_company_in_title(self):
+        from trbstfa.news import relevant_items
+        items = [{"id": "1", "title": "AI in Healthcare Market Forecast, Profiling Microsoft, NVIDIA, Siemens", "link": ""},
+                 {"id": "2", "title": "Sector Update: Tech Stocks Decline Late Afternoon", "link": ""},
+                 {"id": "3", "title": "Uber will match government contributions", "link": ""},
+                 {"id": "4", "title": "Why I'm Bearish on Anthropic (ANT) Despite Claude's Growth", "link": ""}]
+        self.assertEqual([i["id"] for i in relevant_items("MSFT", items)], ["1"])
+        self.assertEqual([i["id"] for i in relevant_items("ANT", items)], ["4"])
+        self.assertEqual(relevant_items("META", [{"id": "5", "title": "Metaverse metadata study", "link": ""}]), [])
+        self.assertEqual(len(relevant_items("UNBEKANNT", items)), 4)  # ohne Namensliste kein Filter
+
+    def test_next_evaluation_is_next_daily_close(self):
+        from datetime import datetime, timezone
+        from trbstfa.schedule import next_evaluation
+        night = datetime(2026, 12, 22, 1, 5, tzinfo=timezone.utc)  # Di 02:05 Wien
+        self.assertEqual(next_evaluation(night).strftime("%a %H:%M %d"), "Tue 22:15 22")
+        friday_late = datetime(2026, 12, 25, 22, 0, tzinfo=timezone.utc)  # Fr 23:00 Wien
+        self.assertEqual(next_evaluation(friday_late).strftime("%a %d"), "Mon 28")
+
+    def test_filtered_headlines_do_not_ask_and_dip_hint_without_position(self):
+        from trbstfa.paper_runner import _check_news
+        asked = []
+
+        class FakeModel:
+            def _complete(self, system, user):
+                asked.append(user)
+                return '{"decision": "nachkaufen", "reason": "Panik"}'
+
+        class FakeBrain:
+            last_strategy, blocked = {"NVDA": "rsi_reversion(5, 30, 50)"}, set()
+            research = {}
+
+        class FakeBroker:
+            last_prices = {}
+            def open_positions(self):
+                return {}
+
+        runner = {"news_seen": {"NVDA": ["0"]}}
+        now = datetime(2026, 12, 22, 5, 0, tzinfo=timezone.utc)
+        feed = [{"id": "1", "title": "Stocks close higher to start the holiday week", "link": ""}]
+        _check_news("NVDA", runner, lambda s: feed, FakeModel(), FakeBrain(), FakeBroker(), None, None, now)
+        self.assertEqual(asked, [])
+        self.assertEqual(runner["news_log"][-1]["decision"], "nicht_gefragt")
+        feed = [{"id": "2", "title": "Caught Out By NVIDIA's Fall? Here's What Bears Saw", "link": ""}]
+        _check_news("NVDA", runner, lambda s: feed, FakeModel(), FakeBrain(), FakeBroker(), None, None, now)
+        self.assertEqual(len(asked), 1)
+        self.assertIn("Tageskerzen", asked[0])
+        self.assertIn("nicht im Portfolio", asked[0])
+        self.assertEqual(runner["news_log"][-1]["decision"], "unveraendert")
+        self.assertIn("kein Nachkauf", runner["news_log"][-1]["reason"])
 
 
 class StandingOrderTests(unittest.TestCase):

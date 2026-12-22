@@ -144,9 +144,30 @@ def _lagebild(brain, symbol: str) -> str:
     return "\n".join(parts)
 
 
+def _strategy_context(symbol, brain, broker) -> str:
+    """Was die Anfrage an das Sprachmodell über Strategie, Zeitrahmen und Bestand mitgibt."""
+    from .schedule import STRATEGY_TIMEFRAME, TIMEFRAME_TEXT
+    strategy = brain.last_strategy.get(symbol) or "keine aktive Strategie"
+    held = broker.open_positions().get(symbol, 0) if broker is not None else 0
+    stock = f"im Portfolio ({held:g} Stück)" if held > 0 else "nicht im Portfolio"
+    return (f"{strategy}; rechnet auf {TIMEFRAME_TEXT[STRATEGY_TIMEFRAME]}, die nächste Kerze kommt erst zum "
+            f"Tagesabschluss; Aktie {stock}")
+
+
+def _mark_relab(runner, symbol, reason, now) -> None:
+    """Neuprüfung vormerken: Das Labor rechnet erst mit der nächsten neuen Kerze, mehrere Meldungen ergeben einen Lauf."""
+    from .schedule import STRATEGY_TIMEFRAME
+    pending = runner.setdefault("relab_pending", {})
+    entry = pending.get(symbol) or {"since": now.isoformat(timespec="seconds"), "timeframe": STRATEGY_TIMEFRAME,
+                                    "count": 0}
+    entry["count"] += 1
+    entry["reason"] = reason
+    pending[symbol] = entry
+
+
 def _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, engine, now) -> str:
     """Neue Schlagzeilen prüfen und die Empfehlung deterministisch umsetzen. Gibt eine Notiz zurück."""
-    from .news import model_review, rule_review
+    from .news import NAMES, model_review, relevant_items, rule_review
     try:
         items = news_fetch(symbol)
     except Exception:
@@ -158,11 +179,25 @@ def _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, 
     seen_all[symbol] = ([i["id"] for i in items] + [x for x in seen_all.get(symbol, []) if x not in {i["id"] for i in items}])[:300]
     if first or not new:
         return ""  # beim ersten Abruf nur merken, alte Meldungen nicht nachträglich bewerten
-    strategy = brain.last_strategy.get(symbol) or "keine aktive Strategie"
-    review = (model_review(news_brain, symbol, strategy, new, _lagebild(brain, symbol))
-              if news_brain is not None else rule_review(new))
-    entry = {"time": now.isoformat(timespec="seconds"), "symbol": symbol, **review,
-             "headlines": [{"title": i["title"], "link": i["link"]} for i in new[:5]]}
+    checked = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    relevant = relevant_items(symbol, new)
+    if not relevant:  # Vorfilter: Firma kommt in keiner Schlagzeile vor, Sprachmodell wird nicht gefragt
+        names = ", ".join(NAMES.get(symbol, [symbol])[:2])
+        runner.setdefault("news_log", []).append({
+            "time": checked, "symbol": symbol, "decision": "nicht_gefragt", "by": "Vorfilter", "asked": False,
+            "reason": f"Keine der {len(new)} neuen Schlagzeilen nennt {symbol} ({names}) im Titel",
+            "headlines": [{"title": i["title"], "link": i["link"]} for i in new[:3]]})
+        del runner["news_log"][:-200]
+        return ""
+    context = _strategy_context(symbol, brain, broker)
+    review = (model_review(news_brain, symbol, context, relevant, _lagebild(brain, symbol))
+              if news_brain is not None else rule_review(relevant))
+    held = broker.open_positions().get(symbol, 0) > 0
+    if review["decision"] == "nachkaufen" and not held:
+        review = {**review, "decision": "unveraendert",
+                  "reason": f"Nur Hinweis, kein Nachkauf (nicht im Portfolio): {review['reason']}"}
+    entry = {"time": checked, "symbol": symbol, **review, "asked": review["by"] == "Sprachmodell",
+             "context": context, "headlines": [{"title": i["title"], "link": i["link"]} for i in relevant[:5]]}
     runner.setdefault("news_log", []).append(entry)
     del runner["news_log"][:-200]
     decision = review["decision"]
@@ -171,10 +206,8 @@ def _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, 
         runner.setdefault("news_block", {})[symbol] = (now.date() + timedelta(days=3)).isoformat()
         brain.blocked.add(symbol)
     elif decision == "neu_pruefen":
-        relab = runner.setdefault("relab", [])
-        if symbol not in relab:
-            relab.append(symbol)
-    elif decision == "verkaufen" and broker.open_positions().get(symbol, 0) > 0:
+        _mark_relab(runner, symbol, review["reason"], datetime.now(timezone.utc))
+    elif decision == "verkaufen" and held:
         price = broker.last_prices.get(symbol)
         if price:
             from .risk import AccountState
@@ -184,7 +217,9 @@ def _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, 
             if decision_obj.approved and decision_obj.order:
                 journal.record_fill(broker.place_order(decision_obj.order))
         brain.blocked.add(symbol)
-    return f"{len(new)} neue Meldung(en), {review['by']}: {decision} ({review['reason']})"
+    elif decision == "verkaufen":
+        brain.blocked.add(symbol)
+    return f"{len(relevant)} neue Meldung(en), {review['by']}: {decision} ({review['reason']})"
 
 
 FALSIFY_PROMPT = """Du prüfst für einen regelbasierten Aktien-Bot, ob eine Strategie wirklich widerlegt ist.
@@ -268,7 +303,7 @@ def _unusual_move(symbol, bars, runner, news_brain, brain, now, broker=None, jou
     recent = [{"title": h["title"], "time": n["time"], "link": ""} for n in runner.get("news_log", [])
               if n["symbol"] == symbol for h in n.get("headlines", [])][-5:]
     if news_brain is not None:
-        review = model_review(news_brain, symbol, brain.last_strategy.get(symbol) or "keine", [item] + recent,
+        review = model_review(news_brain, symbol, _strategy_context(symbol, brain, broker), [item] + recent,
                               _lagebild(brain, symbol))
     else:
         recent_bad = any(n["symbol"] == symbol and n.get("decision") in ("kauf_pausieren", "verkaufen")
@@ -286,10 +321,15 @@ def _unusual_move(symbol, bars, runner, news_brain, brain, now, broker=None, jou
         from datetime import timedelta
         runner.setdefault("news_block", {})[symbol] = (now.date() + timedelta(days=1)).isoformat()
         brain.blocked.add(symbol)
-    if review["decision"] == "neu_pruefen" and symbol not in runner.setdefault("relab", []):
-        runner["relab"].append(symbol)
+    held = broker is not None and broker.open_positions().get(symbol, 0) > 0
+    if review["decision"] == "nachkaufen" and not held:
+        review = {**review, "decision": "unveraendert",
+                  "reason": f"Nur Hinweis, kein Nachkauf (nicht im Portfolio): {review['reason']}"}
+        runner["news_log"][-1].update(review)
+    if review["decision"] == "neu_pruefen":
+        _mark_relab(runner, symbol, review["reason"], datetime.now(timezone.utc))
     note = f"{item['title']}, {review['by']}: {review['decision']} ({review['reason']})"
-    if review["decision"] == "nachkaufen" and move < 0 and broker is not None and prof is not None and prof.dip_buy:
+    if review["decision"] == "nachkaufen" and held and move < 0 and prof is not None and prof.dip_buy:
         note += _dip_buy(symbol, closes[-1], runner, broker, journal, prof, review["reason"])
     return note
 
@@ -384,7 +424,9 @@ def _broker_to_state(broker: PaperBroker) -> dict:
 
 
 def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
-            brain: Brain | None = None) -> str:
+            brain: Brain | None = None, clear_pending: bool = True) -> str:
+    """Strategielabor. clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie
+    eine Kerze ab dem Vormerk-Tag enthalten (Tagesabschluss). Läufe nach einer Widerlegung räumen nichts ab."""
     fees = fees or FeeModel()
     state_dir.mkdir(parents=True, exist_ok=True)
     rep_path = state_dir / "repertoire.json"
@@ -460,9 +502,12 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
              "| Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |",
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     series: dict[str, list[float]] = {}
+    last_bar: dict[str, str] = {}
     for symbol in watchlist:
         try:
-            series[symbol] = [b.close for b in fetch(symbol)]
+            bars = fetch(symbol)
+            series[symbol] = [b.close for b in bars]
+            last_bar[symbol] = bars[-1].time.date().isoformat() if bars else ""
         except Exception as exc:  # Datenquelle ausgefallen: Aktie diesmal überspringen
             lines.append(f"| {symbol} | – | Fehler | – | – | – | – | – | {exc} |")
     ranking = pooled_ranking(series, fees)
@@ -482,9 +527,23 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
             continue
         for entry in entries.values():
             label = f"{entry['family']}{tuple(entry['params'])}"
-            if label in rules:
+            bar = last_bar.get(symbol, "")
+            # Schwellen ändern sich nur mit neuen Daten, höchstens einmal je neuer Kerze
+            if label in rules and bar and bar > entry.get("widerlegt_wenn_bar", ""):
                 entry["widerlegt_wenn"], entry["quelle"] = rules[label], "Sprachmodell"
+                entry["widerlegt_wenn_bar"] = bar
     _save(rep_path, repertoire)
+    if clear_pending:
+        runner = _load(state_dir / "runner.json", {})
+        pending = runner.get("relab_pending", {})
+        done = [s for s, p in pending.items() if s in last_bar and last_bar[s] >= p["since"][:10]]
+        if done:
+            learn_lines += ["", "## Vorgemerkte Neuprüfungen erledigt", ""] + [
+                f"- {s}: {pending[s]['count']} Meldung(en) seit {pending[s]['since'][:16]}, zuletzt: {pending[s]['reason']}"
+                for s in done]
+            for s in done:
+                del pending[s]
+            _save(state_dir / "runner.json", runner)
     from .pine import to_pine
     pine_dir = state_dir / "pine"
     pine_dir.mkdir(exist_ok=True)

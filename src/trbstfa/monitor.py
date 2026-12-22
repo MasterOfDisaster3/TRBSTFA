@@ -95,7 +95,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
     relab = runner.pop("relab", [])
     if relab:
         _save(state / "runner.json", runner)
-        run_lab(state, relab, brain=brain)
+        run_lab(state, relab, brain=brain, clear_pending=False)  # nur nach Widerlegung sofort
         kind += "+labor"
     from .dashboard import build_dashboard
     build_dashboard(state, watchlist, fetch_bars)

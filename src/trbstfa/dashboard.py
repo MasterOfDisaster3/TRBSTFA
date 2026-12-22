@@ -27,14 +27,44 @@ def _settings(runner: dict) -> dict:
     from .risk_profile import profile
     level = runner.get("risk_level", 5)
     prof = profile(level)
+    from datetime import datetime, timezone
+    from .schedule import evaluation_text
+    pending = runner.get("relab_pending", {})
     return {"level": level, "position": prof.max_position_pct, "stop": prof.stop_pct * 100,
-            "reserve": prof.cash_reserve_pct, "dip": prof.dip_buy, "horizon_end": runner.get("horizon_end")}
+            "reserve": prof.cash_reserve_pct, "dip": prof.dip_buy, "horizon_end": runner.get("horizon_end"),
+            "next_eval": evaluation_text(datetime.now(timezone.utc)),
+            "pending": [{"symbol": s, "count": p.get("count", 1), "since": p.get("since", ""), "reason": p.get("reason", "")}
+                        for s, p in sorted(pending.items())]}
+
+
+def next_eval_text(runner: dict, symbol: str) -> str:
+    """Wann die Strategie dieser Aktie das nächste Mal neu bewertet wird, mit Vormerkung aus Nachrichten."""
+    from datetime import datetime, timezone
+    from .schedule import evaluation_text
+    when = evaluation_text(datetime.now(timezone.utc))
+    p = runner.get("relab_pending", {}).get(symbol)
+    if p:
+        return f"{when}, vorgemerkt wegen {p.get('count', 1)} Meldung(en): {p.get('reason', '')}"
+    return f"{when}, laufende Prüfung"
+
+
+def _rule_text(entry: dict | None) -> str:
+    rule = (entry or {}).get("widerlegt_wenn") or {}
+    if not rule:
+        return "–"
+    parts = []
+    if rule.get("verluste_in_folge"):
+        parts.append(f"{rule['verluste_in_folge']} Verluste in Folge")
+    if rule.get("verlust_pct") is not None:
+        parts.append(f"Verlust ab {rule['verlust_pct']:.1f} %")
+    return " oder ".join(parts) + (f" ({entry.get('quelle')})" if entry.get("quelle") else "")
 
 
 def _events(runner: dict) -> list[dict]:
     ev = [{"time": n.get("time", ""), "kind": "Meldung", "symbol": "–", "text": f"{n['title']}: {n['body']}"}
           for n in runner.get("notifications", [])]
-    ev += [{"time": n.get("time", ""), "kind": "Nachricht", "symbol": n.get("symbol", ""),
+    ev += [{"time": n.get("time", ""), "kind": "Nachricht, nicht gefragt" if n.get("decision") == "nicht_gefragt"
+            else "Nachricht", "symbol": n.get("symbol", ""),
             "text": f"{n.get('decision')} ({n.get('by')}): {n.get('reason')} – "
                     + "; ".join(h['title'] for h in n.get('headlines', [])[:2])} for n in runner.get("news_log", [])]
     ev += [{"time": f.get("time", ""), "kind": "Widerlegung", "symbol": f.get("symbol", ""),
@@ -84,11 +114,14 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
                          "text": ("Kauf " if f.side.value == "buy" else "Verkauf ") + f"{f.quantity:g}"}
                         for f in fills if f.symbol == sym],
             "repertoire": {r: repertoire.get(sym, {}).get(r) for r in REGIMES},
+            "rules": {r: _rule_text(repertoire.get(sym, {}).get(r)) for r in REGIMES},
+            "next_eval": next_eval_text(runner, sym),
         }
 
     for p in positions:
         buys = [f for f in fills if f.symbol == p["symbol"] and f.side.value == "buy"]
         p["why_buy"] = reason_text(buys[-1].order_reason) if buys else "–"
+        p["next_eval"] = next_eval_text(runner, p["symbol"])
         ipo = runner.get("ipo", {}).get(p["symbol"])
         if ipo:
             p["hold"] = (f"IPO-Regeln: {ipo.get('why')}. Verkauf bei Schlusskurs unter dem Anker {ipo.get('anchor')} $ "
@@ -171,7 +204,7 @@ footer{color:var(--mute);font-size:12px;margin:20px 0}a{color:#1565c0}
 <select id="sym"></select> <span class="sub" id="regnow"></span>
 <div class="legend" id="legend"></div>
 <div id="price" class="chart"></div>
-<div class="scroll"><table id="rep"></table></div></section>
+<div class="sub" id="nexteval"></div><div class="scroll"><table id="rep"></table></div></section>
 
 <section class="card"><h2>Einstellungen des Bots</h2><div class="sub" id="settings"></div></section>
 <section class="card"><h2>Portfolio</h2><div class="sub">Gehaltene Wertpapiere aus ausgeführten Kauforders</div><div class="scroll"><table id="positions"></table></div></section>
@@ -228,13 +261,14 @@ function show(sym) {
   candles.setData(x.bars); regime.setData(x.regimes); markers.setMarkers(x.markers); pc.timeScale().fitContent();
   document.getElementById('regnow').textContent = 'Aktuelle Marktlage: ' + (REG[x.current_regime] ? REG[x.current_regime][0] : '–');
   const t = document.getElementById('rep'); t.replaceChildren();
-  const h = el('tr'); for (const c of ['Marktlage','Strategie im Repertoire','Test netto %','Kaufen-und-Halten %','Seit']) h.append(el('th', c)); t.append(h);
+  const h = el('tr'); for (const c of ['Marktlage','Strategie im Repertoire','Test netto %','Kaufen-und-Halten %','Seit','Widerlegt wenn']) h.append(el('th', c)); t.append(h);
   for (const [key, [name]] of Object.entries(REG)) {
     const e = x.repertoire[key]; const tr = el('tr');
     tr.append(el('td', name), el('td', e ? e.family + '(' + e.params.join(', ') + ')' : '– (bleibt in Cash)'),
-      el('td', e ? fmt(e.test.net_return_pct) : '–'), el('td', e ? fmt(e.test_buy_hold.net_return_pct) : '–'), el('td', e ? e.since.slice(0,10) : '–'));
+      el('td', e ? fmt(e.test.net_return_pct) : '–'), el('td', e ? fmt(e.test_buy_hold.net_return_pct) : '–'), el('td', e ? e.since.slice(0,10) : '–'), el('td', e ? x.rules[key] : '–'));
     t.append(tr);
   }
+  document.getElementById('nexteval').textContent = 'Nächste Prüfung der Strategien: ' + x.next_eval;
 }
 sel.addEventListener('change', () => show(sel.value));
 if (sel.options.length) show(sel.value);
@@ -244,8 +278,8 @@ function table(id, cols, rows, empty) {
   if (!rows.length) { const tr = el('tr'); const td = el('td', empty); td.colSpan = cols.length; tr.append(td); t.append(tr); }
   for (const row of rows) { const tr = el('tr'); for (const [v, cls] of row) tr.append(el('td', v, cls)); t.append(tr); }
 }
-table('positions', ['Wertpapier','Stück','Einstandskurs $','Aktueller Kurs $','Marktwert $','Unrealisierter G/V %','Warum gekauft','Warum gehalten / wann verkauft'],
-  D.positions.map(p => [[p.symbol],[fmt(p.qty,0)],[fmt(p.avg)],[fmt(p.price)],[fmt(p.value)],[(p.pnl_pct>=0?'+':'')+fmt(p.pnl_pct), p.pnl_pct>=0?'pos':'neg'],[p.why_buy,'why'],[p.hold,'why']]), 'Portfolio leer');
+table('positions', ['Wertpapier','Stück','Einstandskurs $','Aktueller Kurs $','Marktwert $','Unrealisierter G/V %','Warum gekauft','Warum gehalten / wann verkauft','Nächste Prüfung'],
+  D.positions.map(p => [[p.symbol],[fmt(p.qty,0)],[fmt(p.avg)],[fmt(p.price)],[fmt(p.value)],[(p.pnl_pct>=0?'+':'')+fmt(p.pnl_pct), p.pnl_pct>=0?'pos':'neg'],[p.why_buy,'why'],[p.hold,'why'],[p.next_eval,'why']]), 'Portfolio leer');
 const orders = [];
 for (const p of D.positions) {
   if (p.stop) orders.push([[p.symbol],[p.trail ? 'Trailing-Stop-Order (Verkauf), ' + fmt(p.trail*100,0) + ' % unter Höchstkurs ' + fmt(p.high_water) + ' $' : 'Stop-Loss-Order (Verkauf)'],[fmt(p.qty,0)],['bei ' + fmt(p.stop) + ' $ oder tiefer'],[fmt((p.stop/p.price-1)*100) + ' %']]);
@@ -261,7 +295,9 @@ table('closed', ['Verkauft am','Wertpapier','Marktlage','Strategie','Realisierte
 table('history', ['Zeit','Aktie','Marktlage','Aktion','Strategie','Hinweis'],
   D.history.slice().reverse().map(h => [[h.time.slice(0,16).replace('T',' ')],[h.symbol],[h.regime],[h.action],[h.strategy||'–'],[h.note]]), 'Noch keine Laborläufe');
 const st = D.settings;
-document.getElementById('settings').textContent = 'Risikostufe ' + st.level + '/10 · bis ' + fmt(st.position,0) + ' % je Aktie · Stop/Trailing-Stop ' + fmt(st.stop,0) + ' % · Cash-Reserve ' + fmt(st.reserve,0) + ' % · Nachkauf bei Panik: ' + (st.dip ? 'ja' : 'nein') + ' · Anlagehorizont: ' + (st.horizon_end ? 'bis ' + st.horizon_end : 'unbefristet') + ' · Nur Spot, kein Leerverkauf. Je höher die Risikostufe, desto wahrscheinlicher sind große Verluste.';
+document.getElementById('settings').textContent = 'Risikostufe ' + st.level + '/10 · bis ' + fmt(st.position,0) + ' % je Aktie · Stop/Trailing-Stop ' + fmt(st.stop,0) + ' % · Cash-Reserve ' + fmt(st.reserve,0) + ' % · Nachkauf bei Panik: ' + (st.dip ? 'ja' : 'nein') + ' · Anlagehorizont: ' + (st.horizon_end ? 'bis ' + st.horizon_end : 'unbefristet') + ' · Nur Spot, kein Leerverkauf. Je höher die Risikostufe, desto wahrscheinlicher sind große Verluste.'
+  + ' · Strategien rechnen auf Tageskerzen, nächste Prüfung: ' + st.next_eval
+  + (st.pending.length ? ' · Zur Neuprüfung vorgemerkt: ' + st.pending.map(p => p.symbol + ' (' + p.count + ' Meldung' + (p.count > 1 ? 'en' : '') + ')').join(', ') : ' · Nichts zur Neuprüfung vorgemerkt');
 table('events', ['Zeit','Art','Aktie','Inhalt'], D.events.map(e => [[e.time.slice(0,16).replace('T',' ')],[e.kind],[e.symbol],[e.text,'why']]), 'Noch keine Ereignisse');
 table('research', ['Aktie','Einschätzung','Begründung','Stand'], D.research.map(r => [[r.symbol],[r.bias||'–', r.bias==='positiv'?'pos':r.bias==='negativ'?'neg':''],[r.reason||'–','why'],[r.time]]), 'Noch kein Lagebild (braucht das Sprachmodell)');
 table('ipo', ['Aktie','Kurs $','Anker $','Kaufzone $','Entscheidung','Begründung','Nullhypothese'], D.ipo.map(i => [[i.symbol],[fmt(i.last)],[fmt(i.anchor)],[i.zone ? fmt(i.zone[0]) + '–' + fmt(i.zone[1]) : '–'],[i.action],[i.why,'why'],[i.refuted ? 'widerlegt: ' + i.refuted : 'intakt']]), 'Noch keine IPO-Analyse');
