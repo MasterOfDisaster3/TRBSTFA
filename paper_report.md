@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,346.00 |
-| Marktwert Portfolio | 1,848.90 | 1,727.98 |
-| Liquidität (Cash) | 8,170.85 | 7,636.48 |
-| **Depotwert gesamt** | **10,019.75** | **9,364.46** |
-| **Performance seit Start** | **+19.75 (+0.20 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.27 % | |
+| Startkapital | 10,000.00 | 9,345.00 |
+| Marktwert Portfolio | 1,849.78 | 1,728.62 |
+| Liquidität (Cash) | 8,170.85 | 7,635.66 |
+| **Depotwert gesamt** | **10,020.63** | **9,364.28** |
+| **Performance seit Start** | **+20.63 (+0.21 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.20 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9346 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.18
-- MSFT (aufwaerts): hold – Kurs 456.14
-- NVDA (volatil): hold – Kurs 134.29; 2 neue Meldung(en), Sprachmodell: unveraendert (die neuen Schlagzeilen betreffen vorübergehend positive Nachrichten über die AI-Chips-Sales und einen Notfallplan, aber keine direkten Markt- oder Branchenbewegungen. Die Strategie rechnet auf dem Tagesrahmen; das Ergebnis der aktuellen Kerze ist noch nicht sichtbar.)
-- AMZN (aufwaerts): hold – Kurs 270.61
-- GOOGL (abwaerts): hold – Kurs 287.34
-- META (aufwaerts): hold – Kurs 733.71
-- JPM (seitwaerts): hold – Kurs 305.80
-- XOM (aufwaerts): hold – Kurs 158.66
-- KO (aufwaerts): hold – Kurs 93.15
-- SPY (seitwaerts): hold – Kurs 725.48
-- SH (seitwaerts): hold – Kurs 34.10
-- PSQ (seitwaerts): hold – Kurs 27.27
+- AAPL (aufwaerts): hold – Kurs 341.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine vergangene Entwicklung und die zukünftige Richtung der AI-Technologie, die noch nicht sichtbar ist. Die Strategie rechnet auf dem Tageskerzenrahmen; die nächste Kerze ist noch nicht abgelaufen.)
+- MSFT (aufwaerts): hold – Kurs 456.48
+- NVDA (volatil): hold – Kurs 134.54; 4 neue Meldung(en), Sprachmodell: neu_pruefen (NVIDIA wird direkt durch firmenspezifische Ereignisse und Veröffentlichungen betroffen, die die strategische Position und die Zukunft des Unternehmens beeinflussen könnten. Es gibt Hinweise auf wachsende Konkurrenz und Herausforderungen im Markt, die die Strategie revidieren lassen könnte.)
+- AMZN (aufwaerts): hold – Kurs 270.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf positive Konsummuster hin, was Amazon günstig auswirken könnte. Allerdings ist das Ereignis spezifisch für den US-Weihnachtsverkauf und wird erst in der kommenden Kerze sichtbar. Die strategische Reaktion auf dieses Ereignis muss warten bis zum Abschluss der Tageskerze.)
+- GOOGL (abwaerts): hold – Kurs 287.67
+- META (aufwaerts): hold – Kurs 734.37
+- JPM (seitwaerts): hold – Kurs 306.06
+- XOM (aufwaerts): hold – Kurs 158.59
+- KO (aufwaerts): hold – Kurs 93.16
+- SPY (seitwaerts): hold – Kurs 725.98
+- SH (seitwaerts): hold – Kurs 34.08
+- PSQ (seitwaerts): hold – Kurs 27.25
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 305.80 | 917.40 | +0.47 |
-| KO | 10 | 93.43 | 93.15 | 931.50 | -0.30 |
+| JPM | 3 | 304.38 | 306.06 | 918.18 | +0.55 |
+| KO | 10 | 93.43 | 93.16 | 931.60 | -0.29 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
