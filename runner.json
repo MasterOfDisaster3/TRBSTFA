@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9358999619106952,
+  "fx_rate_to_eur": 0.9360000035705567,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -963,6 +963,10 @@
     {
       "time": "2026-12-22T07:45:10+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T07:50:14+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1144,6 +1148,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "76a98d41-7912-3358-bdab-0532fe7562fc",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
       "73468939-e29c-374d-8aca-64f6158df37b",
       "5a7ba0c7-ee16-375f-a515-52833e133155",
@@ -1655,6 +1660,7 @@
     "META": [
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
+      "db227381-2734-3d59-bf74-21b9202c27b7",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "42c7b8e4-b597-3666-8a98-36de63abe278",
@@ -1666,13 +1672,12 @@
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
       "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
-      "55b54d0b-e361-3006-8f8c-4c2523778753",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
-      "db227381-2734-3d59-bf74-21b9202c27b7",
+      "55b54d0b-e361-3006-8f8c-4c2523778753",
       "090aa511-a612-39f7-b880-c5e983026b2f",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
@@ -2078,19 +2083,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:44:21+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen sind neutral und beziehen sich auf künftige Entwicklungen. Der negative Trend des Erdgas-Kurses könnte ein negatives Indikator sein, aber es gibt keinerlei klar negatives Ereignis, das die laufende Strategie beeinflusst. Zudem gibt es aktuell keine aktive Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Will Microsoft Stock Recover? Its Bounces Say Wait",
-          "link": "https://www.trefis.com/stock/msft/articles/637165/will-microsoft-stock-recover-its-bounces-say-wait/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:44:23+00:00",
       "symbol": "NVDA",
@@ -5079,6 +5071,21 @@
           "link": "https://finance.yahoo.com/technology/articles/zacks-industry-outlook-highlights-planet-063200268.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T07:49:59+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "MU, NVDA, AMD In Spotlight As Beth Kindig Warns Next-Gen AI Memory Could Worsen DRAM Shortage",
+          "link": "https://stocktwits.com/news-articles/markets/equity/mu-nvda-amd-beth-kindig-next-gen-ai-memory-worsen-dram-shortage/cNdhIOaRa4B?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5113,6 +5120,12 @@
       "timeframe": "1d",
       "count": 1,
       "reason": "Anthropic, die Firma hinter ANT, hat neue Modellversionen veröffentlicht. Dieses Ereignis ändert möglicherweise die Grundlage des Unternehmens und sollte genauer geprüft werden."
+    },
+    "NVDA": {
+      "since": "2026-12-22T07:50:00+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": ""
     }
   }
 }
