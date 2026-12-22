@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9346999822722951,
-  "last_equity": 10021.208208576201,
+  "fx_rate_to_eur": 0.934899990894636,
+  "last_equity": 10022.713198200225,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1395,6 +1395,10 @@
     {
       "time": "2026-12-22T16:25:30+00:00",
       "equity": 10021.21
+    },
+    {
+      "time": "2026-12-22T16:30:35+00:00",
+      "equity": 10022.71
     }
   ],
   "start_capital": 10000.0,
@@ -1417,9 +1421,10 @@
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
-      "784d5665-882b-3a80-b4e7-fd45da010763",
+      "09464203-ec80-355b-95fd-251417d13d0c",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
+      "784d5665-882b-3a80-b4e7-fd45da010763",
       "92c2bf17-7f10-33b6-adef-f1208fc8f95c",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
       "939a27f5-d515-32a0-909f-b906be28bb0b",
@@ -1494,10 +1499,10 @@
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "124c2693-5dea-3c10-bf8f-17f08129028a",
       "409b51f5-c3a1-3031-8dd9-1a3e276cf12a",
-      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "6fd178e6-2024-3902-9cdc-2d809c7989fa",
       "143686e0-328d-3e0c-9132-5565f4eaf751",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
+      "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "e0f871d2-cd10-3ed3-b0e4-ba02c5c1e827",
@@ -1505,6 +1510,7 @@
       "82a6cab0-4b24-3e76-acf3-4ff82b3f87c3",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
       "3db19ffe-bf2f-3642-a10f-8eb02a121131",
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "7d1884bb-2452-38fe-ac42-01c029b8d41d",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
@@ -1637,24 +1643,28 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
-      "5eeee3e3-4454-4292-9bf4-1c45e4126fcf",
+      "9ad79d0e-7003-322f-af5f-a3d8a6519eff",
+      "66020261-955e-3ba0-a40e-13098221f6ff",
+      "aac5b07e-e217-3e67-9ebf-92ea152b0b03",
       "957cda4a-7161-353e-8986-6f858f833dcf",
       "0bef465b-24f9-3ce1-ba00-06fae8314ad6",
       "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "b9190b52-7c44-3e55-9753-723f509d2da4",
       "5ece6c66-db41-3548-9f3a-441f2e4c70db",
-      "3ac57aa6-c5d2-3794-8255-702fb7708d21",
-      "b17788f8-b99b-37d8-8b5a-6854c6be559c",
-      "03ed6e6e-f2ed-3422-8f7c-c7554d7e84fa",
+      "a8fda3e0-bdab-3d45-94ef-deb14b2a7404",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "0e1120d4-ca15-384b-b612-ccdb60e99590",
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
-      "a24a0ee8-341a-3a06-a07c-9053a247d16e",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "49535710-9d31-332c-aeba-216a71ce77aa",
       "15eb1ccd-4899-39e2-913d-3afbf0016e37",
       "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
+      "5eeee3e3-4454-4292-9bf4-1c45e4126fcf",
+      "3ac57aa6-c5d2-3794-8255-702fb7708d21",
+      "b17788f8-b99b-37d8-8b5a-6854c6be559c",
+      "03ed6e6e-f2ed-3422-8f7c-c7554d7e84fa",
+      "a24a0ee8-341a-3a06-a07c-9053a247d16e",
       "24afcc36-8530-380f-856a-74ea784b3ca1",
       "2b7168a7-96a9-3bbc-b5ff-d07cd1e3f6cd",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
@@ -1932,11 +1942,7 @@
       "8c4d6cfe-1180-361c-b681-ea1144d0381e",
       "bf3f2a43-2d86-3e98-bac0-41d9b1dd5cc1",
       "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
-      "de7a3a3b-c92c-323d-bd92-e11fa5cad6cc",
-      "002dc504-2b34-34fe-ab08-fb149cfe5ee2",
-      "cc6dcb4a-5cc0-3864-a8d3-4dc239d6ee73",
-      "e1400044-088b-302e-b0e7-d2be8cfee1c3",
-      "4cb2111a-3464-4e0e-83b8-23553396eeda"
+      "de7a3a3b-c92c-323d-bd92-e11fa5cad6cc"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -1953,6 +1959,7 @@
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "f6de37a1-0f88-36a0-adc1-a1ca36775767",
+      "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
@@ -2776,84 +2783,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T16:25:06+00:00",
-    "MSFT": "2026-12-22T16:25:09+00:00",
-    "NVDA": "2026-12-22T16:25:14+00:00",
-    "AMZN": "2026-12-22T16:25:16+00:00",
-    "GOOGL": "2026-12-22T16:25:15+00:00",
-    "META": "2026-12-22T16:25:18+00:00",
-    "JPM": "2026-12-22T16:25:17+00:00",
-    "XOM": "2026-12-22T16:25:19+00:00",
-    "KO": "2026-12-22T16:25:22+00:00",
-    "SPY": "2026-12-22T16:25:23+00:00",
-    "SH": "2026-12-22T16:25:22+00:00",
-    "PSQ": "2026-12-22T16:25:23+00:00",
-    "ANT": "2026-12-22T16:25:28+00:00"
+    "AAPL": "2026-12-22T16:30:09+00:00",
+    "MSFT": "2026-12-22T16:30:09+00:00",
+    "NVDA": "2026-12-22T16:30:13+00:00",
+    "AMZN": "2026-12-22T16:30:17+00:00",
+    "GOOGL": "2026-12-22T16:30:18+00:00",
+    "META": "2026-12-22T16:30:20+00:00",
+    "JPM": "2026-12-22T16:30:19+00:00",
+    "XOM": "2026-12-22T16:30:23+00:00",
+    "KO": "2026-12-22T16:30:25+00:00",
+    "SPY": "2026-12-22T16:30:28+00:00",
+    "SH": "2026-12-22T16:30:01+00:00",
+    "PSQ": "2026-12-22T16:30:10+00:00",
+    "ANT": "2026-12-22T16:30:34+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T11:55:05+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und die Schlagzeile bezieht sich auf potenzielle zukünftige Erträge, was noch nicht sichtbar in den Kurs ist.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "A $500 Investment in Nvidia Could Be Worth This Much by the End of 2027",
-          "link": "https://www.fool.com/investing/2026/12/22/a-usd500-investment-in-nvidia-could-be-worth-this-much-by-the-end-of-2027/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:55:08+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Goldman Sachs Expects Big Tech to Sell $440 Billion of Bonds in 2027. Here's What Investors Should Do Now",
-          "link": "https://www.fool.com/investing/2026/12/22/goldman-sachs-expects-big-tech-to-sell-usd440-billion-of-bonds-in-2027-here-s-what-investors-should-do-now/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T11:55:09+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Goldman Sachs Expects Big Tech to Sell $440 Billion of Bonds in 2027. Here's What Investors Should Do Now",
-          "link": "https://www.fool.com/investing/2026/12/22/goldman-sachs-expects-big-tech-to-sell-usd440-billion-of-bonds-in-2027-here-s-what-investors-should-do-now/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:05:06+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Veränderung der Geschäftsstrategie durch CEO).",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Jensen Huang Told Congress That Nvidia May Rent Chips to Some Customers Instead of Selling Them. Here's the Risk for Shareholders.",
-          "link": "https://www.fool.com/investing/2026/12/22/jensen-huang-told-congress-that-nvidia-may-rent-chips-to-some-customers-instead-of-selling-them-here-s-the-risk-for-shareholders/?.tsrc=rss"
-        },
-        {
-          "title": "How Jensen Huang’s Apology to Employees Changes the Nvidia Story",
-          "link": "https://247wallst.com/investing/2026/12/22/how-jensen-huangs-apology-to-employees-changes-the-nvidia-story/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T12:05:12+00:00",
       "symbol": "JPM",
@@ -5872,6 +5817,67 @@
           "link": "https://247wallst.com/investing/2026/12/22/the-ftc-sues-roblox-and-its-ceo-over-child-safety-whats-at-stake-for-rblx-stock/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T16:30:10+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "Berkshire Hathaway Stock Leads Large Caps With Strong Interest Coverage",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/berkshire-hathaway-stock-leads-large-161101340.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:30:11+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Did NetApp's Business Earn Its Stock's Big Rise?",
+          "link": "https://www.trefis.com/stock/ntap/articles/637316/did-netapp-s-business-earn-its-stock-s-big-rise/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:30:15+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und keine klaren Kursdynamiken, die die laufende Strategie betreffen. Schlagzeilen sind spezifisch und haben keinen direkten Einfluss auf die laufende Strategie.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Prediction: A $5,000 Investment in Nvidia Will Be Worth This Much By the End of 2027. (But There’s 1 Caveat).",
+          "link": "https://www.fool.com/investing/2026/12/22/prediction-a-usd5-000-investment-in-nvidia-will-be-worth-this-much-by-the-end-of-2027-but-there-s-1-caveat/?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia Stock Just Did Something It’s Done Only Twice Since April 2025. Here’s What History Says Is Coming Next.",
+          "link": "https://www.fool.com/investing/2026/12/22/nvidia-stock-just-had-another-double-digit-rally-here-s-what-history-can-tell-us-about-what-happens-next/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:30:18+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Did NetApp's Business Earn Its Stock's Big Rise?",
+          "link": "https://www.trefis.com/stock/ntap/articles/637316/did-netapp-s-business-earn-its-stock-s-big-rise/2026-12-21?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5879,15 +5885,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 138.32,
+      "last": 138.5,
       "anchor": 111.04,
       "zone": [
-        131.95,
-        142.16
+        131.97,
+        142.19
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T16:25:28+00:00"
+      "time": "2026-12-22T16:30:34+00:00"
     }
   },
   "news_block": {
