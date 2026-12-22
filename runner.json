@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9340000015587807,
-  "last_equity": 10026.543169513701,
+  "fx_rate_to_eur": 0.934099949467831,
+  "last_equity": 10026.89816524124,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1579,6 +1579,10 @@
     {
       "time": "2026-12-22T20:15:32+00:00",
       "equity": 10026.54
+    },
+    {
+      "time": "2026-12-22T20:20:25+00:00",
+      "equity": 10026.9
     }
   ],
   "start_capital": 10000.0,
@@ -2158,6 +2162,7 @@
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
+      "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
       "8457b31a-a75c-3d63-bd01-08a8b988263e",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
@@ -2513,6 +2518,7 @@
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "ef024b42-211d-3fa3-824b-c1869218a113",
       "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
+      "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
@@ -2840,8 +2846,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3069,52 +3075,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T20:15:13+00:00",
-    "MSFT": "2026-12-22T20:15:13+00:00",
-    "NVDA": "2026-12-22T20:15:15+00:00",
-    "AMZN": "2026-12-22T20:15:16+00:00",
-    "GOOGL": "2026-12-22T20:15:18+00:00",
-    "META": "2026-12-22T20:15:18+00:00",
-    "JPM": "2026-12-22T20:15:21+00:00",
-    "XOM": "2026-12-22T20:15:23+00:00",
-    "KO": "2026-12-22T20:15:24+00:00",
-    "SPY": "2026-12-22T20:15:27+00:00",
-    "SH": "2026-12-22T20:14:00+00:00",
-    "PSQ": "2026-12-22T20:15:19+00:00",
-    "ANT": "2026-12-22T20:15:29+00:00"
+    "AAPL": "2026-12-22T20:20:11+00:00",
+    "MSFT": "2026-12-22T20:20:13+00:00",
+    "NVDA": "2026-12-22T20:20:14+00:00",
+    "AMZN": "2026-12-22T20:20:11+00:00",
+    "GOOGL": "2026-12-22T20:20:13+00:00",
+    "META": "2026-12-22T20:20:16+00:00",
+    "JPM": "2026-12-22T20:20:18+00:00",
+    "XOM": "2026-12-22T20:20:17+00:00",
+    "KO": "2026-12-22T20:20:16+00:00",
+    "SPY": "2026-12-22T20:20:21+00:00",
+    "SH": "2026-12-22T20:19:55+00:00",
+    "PSQ": "2026-12-22T20:20:06+00:00",
+    "ANT": "2026-12-22T20:20:23+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:40:21+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Das Ereignis bezieht sich auf Anthropic, eine andere Firma, und hat keinen direkten Einfluss auf ANT. Der Makro-Umfeldbericht zeigt instabile Rohstoffpreise, aber der VIX zeigt eine sinkende Volatilität, was insgesamt keinen klaren Trend gibt. Die Strategie rechnet auf Tageskerzen, und die nächste K",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Collapse at Anthropic’s $45B Site Adds to Caterpillar’s 2 GW Generator Problem",
-          "link": "https://www.tikr.com/blog/collapse-at-anthropics-45b-site-adds-to-caterpillars-2-gw-generator-problem?ref=yahoofinance&tlnk=yf-261222-qrv9v492&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:45:08+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet lediglich auf eine Empfehlung hin und stellt keine kursrelevanten Ereignisse dar. Die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Brokers Suggest Investing in Microsoft (MSFT): Read This Before Placing a Bet",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/brokers-suggest-investing-microsoft-msft-133002634.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:45:17+00:00",
       "symbol": "AMZN",
@@ -6183,6 +6159,34 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T20:20:16+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "What Will Decide Vistra Stock Over The Next Six Months?",
+          "link": "https://www.trefis.com/stock/vst/articles/637589/what-will-decide-vistra-stock-over-the-next-six-months/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:20:18+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "What Will Decide Vistra Stock Over The Next Six Months?",
+          "link": "https://www.trefis.com/stock/vst/articles/637589/what-will-decide-vistra-stock-over-the-next-six-months/2026-12-22?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6190,15 +6194,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.16,
+      "last": 135.67,
       "anchor": 111.04,
       "zone": [
-        131.74,
-        141.73
+        131.69,
+        141.63
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T20:15:29+00:00"
+      "time": "2026-12-22T20:20:23+00:00"
     }
   },
   "news_block": {
