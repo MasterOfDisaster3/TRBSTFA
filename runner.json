@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9342000228076177,
+  "fx_rate_to_eur": 0.9340000015587807,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1235,6 +1235,10 @@
     {
       "time": "2026-12-22T13:25:23+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T13:30:33+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1257,6 +1261,7 @@
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "784d5665-882b-3a80-b4e7-fd45da010763",
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
@@ -1324,9 +1329,9 @@
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
       "af1e223c-d13d-32e2-a01c-4fc4ba2c4580",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
-      "2cf6ec1e-a30f-3f22-9c16-9772cc72f91d",
       "1c82b4fb-8700-3d75-b78f-7d48eb2dacb8",
       "50266684-1727-3e90-bb26-77e5eec0df52",
+      "3db19ffe-bf2f-3642-a10f-8eb02a121131",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "8695546e-4608-30fa-b967-a4445b658e76",
@@ -1334,6 +1339,7 @@
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "140693fd-6c38-33d1-a58d-208b47d44496",
+      "2cf6ec1e-a30f-3f22-9c16-9772cc72f91d",
       "86405da7-be57-327c-a21f-42fac8bfe617",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "33c13571-2167-35df-ae0b-fa7b4b6ee4fa",
@@ -1445,6 +1451,7 @@
     ],
     "NVDA": [
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
+      "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "f9ed5b85-9242-3bbc-b059-1c9d2ed7fe85",
       "16f534f2-611c-3e6e-bdeb-b4baaf78eeb1",
       "fd512c42-d8b7-3b69-8f4e-c7bd7b0e626a",
@@ -1454,14 +1461,15 @@
       "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
       "87787fac-70bb-3059-aaf5-e0c38898be6d",
       "fa28f014-3de6-3351-9704-b2acc1bacc32",
-      "a7764030-65de-3df4-a035-45ecc9bb3409",
       "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
-      "72d6f23d-c668-39ec-80c7-aa67e74e9453",
       "e07eb848-6670-3332-8f7e-d4d75a1653c3",
+      "fe338f0d-c6eb-3e38-9f04-f2354adbcc45",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "cef294bb-fc0a-37c2-bc56-9a82bc1a718b",
       "3067e02a-fad2-3d8e-9a7e-ed683f60d99a",
       "b7d42d13-6de7-3228-97f4-8cf8f8e4789b",
+      "a7764030-65de-3df4-a035-45ecc9bb3409",
+      "72d6f23d-c668-39ec-80c7-aa67e74e9453",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "062c7aa4-4941-3e6b-bd8d-44ce03fded67",
       "c2fdb654-e743-35c8-8042-e61710803386",
@@ -1741,19 +1749,18 @@
       "9ade3cf6-eeae-320a-8a12-212e4970a8ae",
       "91084d5f-1cb0-391d-8769-4fbcfbb5f15c",
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
-      "c60bf58b-e8f3-3429-a7d3-094412cc5e2d",
-      "6e3392bb-557f-3803-bc77-0457646ab5a6",
-      "021440cb-09e8-3564-a074-ceb767267f78"
+      "c60bf58b-e8f3-3429-a7d3-094412cc5e2d"
     ],
     "AMZN": [
-      "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
+      "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "2c2e6c57-89ef-3789-9f20-a11f806956f8",
       "5610f27f-44a1-3fbc-977c-e33b689e6b21",
-      "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
+      "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "b093358f-7509-35a5-b235-6128c1067b4c",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
@@ -1762,6 +1769,8 @@
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
+      "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
@@ -1884,6 +1893,7 @@
     ],
     "GOOGL": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "0912bc3d-1fe7-30ab-8a24-7c81c790e196",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "6ac87515-186c-355f-9840-234a134b78f7",
@@ -2101,6 +2111,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "9787b270-75b4-36f6-b447-37a241c9fbf7",
       "a447b5c4-8bca-3f8f-861f-436627ac2156",
       "56733331-1906-3ed4-a9b6-a202a510c030",
       "28efcebb-7644-3949-a49a-768ffe4bc17f",
@@ -2223,6 +2234,7 @@
       "b75e375b-ecfe-3164-9bc6-38b217e5e565",
       "2bfe5e7a-971c-3ed6-a635-75b4a9684257",
       "e6eeccef-0d17-3ccc-90f6-9362755181a2",
+      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "665f706f-b374-3510-9153-93440fbc589b",
       "4a143035-891b-3f7c-a0b4-d5b4869bea38",
       "aa8090a7-4424-317d-b653-28d694735d36",
@@ -2237,7 +2249,6 @@
       "80ea10f7-74de-3e87-9072-0e827f753e48",
       "a12dee24-3aad-3d93-bde6-16c2c0054a38",
       "d9fcbbaf-fd77-3bac-860d-865a3dd17cb9",
-      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "1d90df91-9e93-3823-ad4d-89c80dfe57f5",
       "e884888d-84bb-35a6-a18b-3d381f7153bd",
       "c778c546-d23e-3741-b021-f8e848cf985e",
@@ -2293,6 +2304,7 @@
     ],
     "ANT": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "9285246d-fdde-377f-9aeb-f4a19819a1f6",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
@@ -2304,13 +2316,14 @@
       "be4d35ac-547e-3f91-a571-c59c1e1134cf",
       "140693fd-6c38-33d1-a58d-208b47d44496",
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
-      "de23152a-aa1b-3778-8887-bcc493f5e5a0",
-      "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
+      "69ad4386-79b2-36fa-a7ac-96401b37295a",
       "0a2a06d8-2cff-327f-b6f5-155a8953de0c",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
       "84d08fef-fd2b-347b-9732-f8be39201b7a",
+      "de23152a-aa1b-3778-8887-bcc493f5e5a0",
+      "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
       "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
@@ -2484,113 +2497,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen betreffen keine Kursrelevanten Ereignisse für KO. Der Sprite-Launch ist ein Geschäftsupdate, das in der Laufenden Strategie bereits berücksichtigt sein könnte, und das Ermitteln der besten Blue-Chip Dividend Stocks ist allgemein relevant und nicht spezifisch für KO.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "What Is Coca-Cola (KO) Planning With Its New Exclusive Sprite Launch?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-ko-planning-exclusive-220654870.html?.tsrc=rss"
-        },
-        {
-          "title": "Best Blue-Chip Dividend Stocks to Buy for 2027 and Beyond",
-          "link": "https://www.kiplinger.com/investing/best-blue-chip-dividend-stocks-to-buy?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Der Text bezieht sich auf eine persönliche Finanzstrategie und bringt keine kursrelevanten Informationen für den ETF SPY.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "He’s Gen X and Has Survived Three Market Crashes, So at 58 He Keeps His $800,000 401(k) in Cash. Playing It Safe Costs Him About $308,000 Before He Even Retires",
-          "link": "https://247wallst.com/personal-finance/2026/12/21/hes-gen-x-and-has-survived-three-market-crashes-so-at-58-he-keeps-his-800000-401k-in-cash-playing-it-safe-costs-him-about-308000-before-he-even-retires/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Anthropic's Claude und Google, die aktuelle Strategie betreffen nicht direkt. Der makroökonomische und geopolitische Kontext ist negativ, was die Strategie für Anthropic nicht beeinflusst.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Tenable Demonstrates the Power of Anthropic’s Claude Opus 5.6 to Prioritize Critical Cyber Attack Paths",
-          "link": "https://finance.yahoo.com/technology/ai/articles/tenable-demonstrates-power-anthropic-claude-221900909.html?.tsrc=rss"
-        },
-        {
-          "title": "Stock Market Today, Dec. 21: Google Parent Alphabet Rises on Praise for Gemini Helium AI Model",
-          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "kauf_pausieren",
-      "reason": "Geopolitische Unsicherheiten und trade-relevante Maßnahmen",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Congress passes sweeping AI chip and tool export curbs, sending bill to Trump",
-          "link": "https://finance.yahoo.com/technology/ai/articles/congress-passes-sweeping-ai-chip-224311451.html?.tsrc=rss"
-        },
-        {
-          "title": "Congress Passes Bills to Curb China's Access to AI Chips",
-          "link": "https://finance.yahoo.com/video/congress-passes-bills-curb-chinas-222108053.html?.tsrc=rss"
-        },
-        {
-          "title": "Data Centers Are “Not Building Fast Enough” for Micron, and an 87% Margin Can’t Fix It",
-          "link": "https://www.tikr.com/blog/data-centers-are-not-building-fast-enough-for-micron-and-an-87-margin-cant-fix-it?ref=yahoofinance&tlnk=yf-261221-x3hrfgg8&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Gene Munster ist neutral bis positiv, was keinesfalls kursrelevant ist. Die Währungs- und Rohstoffentwicklungen weisen keinen starken Trends auf, der Markt ist neutral.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Gene Munster Is Now 'Cautiously Optimistic' About Google After Move to Restrict Muse and Grok",
-          "link": "https://finance.yahoo.com/technology/ai/articles/gene-munster-now-cautiously-optimistic-213004556.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die aktuellen Nachrichten beinhalten ein positives Zeugnis von Morgan Stanley’s Wilson, der die Wiederaufnahme des Bullenmarkts annimmt. Allerdings gibt es gleichzeitig negative Indikatoren wie die umgefallene Erdgaspreis- und VIX-Werte. Die aktuelle Strategie, da keine aktive Strategie besteht, ble",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Morgan Stanley’s Wilson Is ‘Very’ Bullish On S&P 500, Thinks Bull Market ‘Has Resumed In Earnest’",
-          "link": "https://stocktwits.com/news-articles/markets/equity/morgan-stanley-s-wilson-is-very-bullish-on-s-and-p-500-thinks-bull-market-has-resumed-in-earnest/cNdQVrVRaEj?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen weisen auf einen gemischten Markt hin, mit einem spezifischen negativen Einfluss auf ANT. Allerdings gibt es positive Anregungen wie das Rallie von GM auf die Nasdaq-100-Inklusion. Die makroökonomischen Indikatoren sind gemischt, aber insgesamt weisen sie auf Unsicherheiten hin. Der",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "GM Rallies On Nasdaq-100 Inclusion For Best Day Since January As ANT Stock Slides",
-          "link": "https://stocktwits.com/news-articles/markets/equity/gm-rallies-on-nasdaq-100-inclusion-for-best-day-since-january-as-ant-stock-slides/cNdQVxRRaEk?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T21:00:00+00:00",
       "symbol": "AAPL",
@@ -5451,6 +5357,118 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/customer-paradigm-shares-insights-aws-131500726.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T13:30:05+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile referenziert Apple als ein positives Beispiel im Technologie-Sektor, was die bereits positive makroökonomische und strategische Lage bestätigt. Keine dringenden Anpassungen der Strategie erforderlich, da keine neuen Risiken oder marktrelevanten Ereignisse ans Licht gebracht werden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Why Apple Stock Beat Nvidia And Microsoft, And What Comes Next",
+          "link": "https://www.trefis.com/stock/aapl/articles/637434/why-apple-stock-beat-nvidia-and-microsoft-and-what-comes-next/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:30:10+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Palo Alto, Okta and Fortinet Stocks Are All on Pace for Their Best Years Ever",
+          "link": "https://247wallst.com/investing/2026/12/22/palo-alto-okta-and-fortinet-stocks-are-all-on-pace-for-their-best-years-ever/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:30:11+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt keine direkten Kursbewegungen und die Schlagzeile betrifft nicht NVDA direkt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia, Amazon and Anthropic Are All Hiring Their Own Energy Traders Now",
+          "link": "https://247wallst.com/investing/2026/12/22/nvidia-amazon-and-anthropic-are-all-hiring-their-own-energy-traders-now/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:30:14+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Nachrichten beziehen sich auf Energiehandel und haben keine direkte Auswirkung auf Amazon. Die strategische Position bleibt unverändert, da die nächste Tageskerze noch nicht abgeschlossen ist und keine spezifischen Ereignisse Amazon betreffen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia, Amazon and Anthropic Are All Hiring Their Own Energy Traders Now",
+          "link": "https://247wallst.com/investing/2026/12/22/nvidia-amazon-and-anthropic-are-all-hiring-their-own-energy-traders-now/?.tsrc=rss"
+        },
+        {
+          "title": "X-energy CEO Says Nuclear Can Bring Power Prices Back To ‘More Normal Levels’ After Amazon-Vistra Deal",
+          "link": "https://stocktwits.com/news-articles/markets/equity/x-energy-ceo-says-nuclear-can-bring-power-prices-back-to-more-normal-levels-after-amazon-vistra-deal/cNdhiScRa4u?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:30:17+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "Gesetzliche und regulatorische Entwicklungen in Italien könnten die Zukunft von Alphabet (GOOGL) betreffen, da sie spezifisch auf die Firma zutreffen und die Geschäftsprozesse stark beeinflussen können.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Could Alphabet (GOOGL) Face New Risks From Italy VAT And AI Export Rules?",
+          "link": "https://finance.yahoo.com/technology/ai/articles/could-alphabet-googl-face-risks-130839662.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:30:21+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "neu positive Nachricht, aber keine dringende Kursreaktion erwartet; Strategie rechnet auf Tageskerzen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "JPMorgan Chase (JPM) Stock Still Looks Reasonable Despite Its 119% Run",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-chase-jpm-stock-still-130946735.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:30:32+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Nachrichten beziehen sich auf andere Unternehmen und speziell auf XRP, was keine direkten Auswirkungen auf ANT hat. Die aktive Strategie rechnet auf Tageskerzen, und die nächste Kerze wird erst zum Tagesabschluss sichtbar.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia, Amazon and Anthropic Are All Hiring Their Own Energy Traders Now",
+          "link": "https://247wallst.com/investing/2026/12/22/nvidia-amazon-and-anthropic-are-all-hiring-their-own-energy-traders-now/?.tsrc=rss"
+        },
+        {
+          "title": "What Could Prevent XRP From Ever Reaching Another All-Time High? We Asked Claude AI",
+          "link": "https://247wallst.com/investing/cryptocurrency/2026/12/22/what-could-prevent-xrp-from-ever-reaching-another-all-time-high-we-asked-claude-ai/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5519,8 +5537,8 @@
     "GOOGL": {
       "since": "2026-12-22T10:40:10+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze)."
+      "count": 4,
+      "reason": "Gesetzliche und regulatorische Entwicklungen in Italien könnten die Zukunft von Alphabet (GOOGL) betreffen, da sie spezifisch auf die Firma zutreffen und die Geschäftsprozesse stark beeinflussen können."
     }
   }
 }
