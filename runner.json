@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10026.263124958037,
+  "fx_rate_to_eur": 0.9342000228076177,
+  "last_equity": 10026.550158039092,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1587,6 +1587,10 @@
     {
       "time": "2026-12-22T20:25:32+00:00",
       "equity": 10026.26
+    },
+    {
+      "time": "2026-12-22T20:30:37+00:00",
+      "equity": 10026.55
     }
   ],
   "start_capital": 10000.0,
@@ -1875,7 +1879,7 @@
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3cadaecb-d9eb-34bb-b666-3c223e0071fe",
       "8f69cece-96ef-3482-ba73-7b4bc11756d8",
-      "9e1fef3b-ba77-3191-b5fe-4f224c1459f8",
+      "ac076600-1a90-354a-8849-11e982feb152",
       "a002e3f5-54bb-30d1-a825-ee3e3ee17364",
       "65c53649-d4cf-34a5-a907-dc643f97dbb9",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
@@ -1884,6 +1888,7 @@
       "073c1cdf-127b-3430-b979-ad9c98b8f357",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "2757189d-958a-3e9a-9c4c-a7963c68a7c2",
+      "9e1fef3b-ba77-3191-b5fe-4f224c1459f8",
       "318e7627-924b-3937-a56b-1cd3af577716",
       "4a50a203-c996-3b0b-8e58-36601a2a4dd3",
       "40820016-0e03-36f7-9c86-2795bd4547c9",
@@ -2162,8 +2167,7 @@
       "91794f1f-4648-3019-89ca-d6e28d9f7cba",
       "646253a5-0dab-3c51-bb49-72e42d547f0a",
       "3a4fac08-e694-33d0-ab72-35d0994191b2",
-      "481c0a10-3963-3b88-83ed-d7ecc825a429",
-      "0f32b3af-f13b-3620-8bac-0ebbd1c99575"
+      "481c0a10-3963-3b88-83ed-d7ecc825a429"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2688,6 +2692,7 @@
       "f612f8f1-8117-3a29-bc40-937be07ceb0a"
     ],
     "XOM": [
+      "92c2f3c1-8cc0-395e-821c-c40ad3dacaca",
       "255eeb7e-58ff-3252-a8ea-18ad3db48053",
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
       "e60f716b-505e-3f6a-809a-d030d2491cb3",
@@ -2723,6 +2728,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "2ce2209f-9586-32be-980e-00b20ff789e9",
       "0dc963cc-0b16-3eab-a3c9-1f8fb3d0ee20",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
       "c6a764d0-3e7c-3a2e-a00f-7cb7e7759e08",
@@ -2734,7 +2740,6 @@
       "cc70ef45-ab5c-3d61-b720-d0a3b94cec47",
       "3aed5922-da6b-331a-9f89-cf185cd17a28",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
-      "f31c2ef5-044c-3aea-89fe-e0963ab4c58c",
       "c47b1a93-27fb-3f39-a14d-f51817bcadbb",
       "af54432c-92cc-32c7-a6db-f8ab4484f3d2",
       "b59cee83-bbda-3a01-b5c6-2785fbaa04ca",
@@ -2742,6 +2747,7 @@
       "a843146f-3583-345c-84ad-7e4bdde7e9f0",
       "0930fd11-45b1-32a5-aab8-b11ad98fd536",
       "b7f1d856-00db-3bf3-837c-9023149883d4",
+      "f31c2ef5-044c-3aea-89fe-e0963ab4c58c",
       "735561fa-642d-3e5e-bebb-9a3230c0c2be",
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
       "0b4f87ca-8fab-31fd-8df4-2592be8e4580",
@@ -2851,13 +2857,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "5d9d9a10-14e6-4371-a99f-07f627b6131b",
-      "b5008938-a79c-400a-a634-b978fb4401db",
+      "ba61774a-ea55-3852-b9d9-cad2f47b85c5",
       "a5029380-0505-3803-a90a-521673743bac",
       "3a098609-57f4-34f6-b901-ee6d07557fa4",
       "6670b852-7856-3a6c-aa86-684baf1e69af",
@@ -2865,7 +2871,6 @@
       "ca4e1d90-e179-35e3-9be3-1c387a558fc6",
       "49535710-9d31-332c-aeba-216a71ce77aa",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
-      "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
       "3c5d9822-a059-323d-b1b9-211ada374f2d",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "28c9871e-0ca3-3a6d-b6fa-94ce6ec1f3b0",
@@ -2873,6 +2878,8 @@
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
+      "b5008938-a79c-400a-a634-b978fb4401db",
+      "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
       "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "7219ec65-c255-380d-ba2d-f12e3c1c537a",
       "b9190b52-7c44-3e55-9753-723f509d2da4",
@@ -3080,83 +3087,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T20:25:14+00:00",
-    "MSFT": "2026-12-22T20:25:04+00:00",
-    "NVDA": "2026-12-22T20:25:16+00:00",
-    "AMZN": "2026-12-22T20:25:16+00:00",
-    "GOOGL": "2026-12-22T20:25:17+00:00",
-    "META": "2026-12-22T20:25:17+00:00",
-    "JPM": "2026-12-22T20:25:21+00:00",
-    "XOM": "2026-12-22T20:25:22+00:00",
-    "KO": "2026-12-22T20:25:06+00:00",
-    "SPY": "2026-12-22T20:25:25+00:00",
-    "SH": "2026-12-22T20:25:12+00:00",
-    "PSQ": "2026-12-22T20:24:43+00:00",
-    "ANT": "2026-12-22T20:25:30+00:00"
+    "AAPL": "2026-12-22T20:30:12+00:00",
+    "MSFT": "2026-12-22T20:30:15+00:00",
+    "NVDA": "2026-12-22T20:30:13+00:00",
+    "AMZN": "2026-12-22T20:30:18+00:00",
+    "GOOGL": "2026-12-22T20:30:19+00:00",
+    "META": "2026-12-22T20:30:21+00:00",
+    "JPM": "2026-12-22T20:30:23+00:00",
+    "XOM": "2026-12-22T20:30:24+00:00",
+    "KO": "2026-12-22T20:30:28+00:00",
+    "SPY": "2026-12-22T20:30:31+00:00",
+    "SH": "2026-12-22T20:30:20+00:00",
+    "PSQ": "2026-12-22T20:30:19+00:00",
+    "ANT": "2026-12-22T20:30:36+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:45:28+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": [
-        {
-          "title": "Bitcoin (BTC-USD) Today: What’s Driving the Cryptocurrency’s Price and What Investors Should Watch Next",
-          "link": "https://247wallst.com/investing/2026/12/22/bitcoin-btc-usd-today-whats-driving-the-cryptocurrencys-price-and-what-investors-should-watch-next-4/?.tsrc=rss"
-        },
-        {
-          "title": "Russell 2000 Today: What Small-Cap Investors Need to Know Before the Opening Bell",
-          "link": "https://247wallst.com/investing/2026/12/22/russell-2000-today-what-small-cap-investors-need-to-know-before-the-opening-bell-5/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:50:08+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und keine klaren Anhaltspunkte für einen schnellen Handel. Neuer Artikel bezieht sich auf eine allgemeine Analyse und nicht spezifisch auf aktuelle Kursbewegungen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Is Nvidia Stock a Buy After Its 18% Rebound From a 19-Month Low?",
-          "link": "https://www.fool.com/investing/2026/12/22/is-nvidia-stock-a-buy-after-its-18-rebound-from-a-19-month-low/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:50:11+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "What Moved X-Energy Stock Higher?",
-          "link": "https://www.trefis.com/stock/xe/articles/637681/what-moved-x-energy-stock-higher/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:50:13+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 4.",
-          "link": "https://www.fool.com/investing/2026/12/22/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-4/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:55:08+00:00",
       "symbol": "NVDA",
@@ -6191,6 +6137,64 @@
           "link": "https://nypost.com/2026/12/22/business/how-wall-street-legend-carl-icahn-lost-more-than-96-of-his-25b-fortune-and-the-disastrous-bets-behind-his-downfall/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T20:30:19+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "If There's a Market Crash in 2027, Here's the Warren Buffett Advice I'm Following",
+          "link": "https://www.fool.com/investing/2026/12/22/if-theres-a-market-crash-in-2027-heres-the-warren-buffett-advice-im-following/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:30:26+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile verweist auf die Approbation von Papua LNG, das bereits im Lagebild erwähnt wurde und nicht als kursrelevant eingestuft wurde. Derzeitige Marktdaten weisen keine deutlich positive oder negative Dynamik auf.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "How Investors Are Reacting To ExxonMobil Stock Papua LNG Approval",
+          "link": "https://finance.yahoo.com/energy/articles/investors-reacting-exxonmobil-stock-papua-200805106.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:30:30+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf einen potenziellen Veränderungsprozess in Coca-Cola, der den Marktwert der Aktie möglicherweise beeinflussen könnte. Allerdings ist dies ein spezifisches Ereignis, das erst mit der nächsten Tageskerze sichtbar wird, und die Strategie rechnet auf dem genannten Zeitrahme",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (10 Stück)",
+      "headlines": [
+        {
+          "title": "Coca-Cola (KO) Stock May Trade Near Fair Value After Nordic Bottling Shift",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-ko-stock-may-200826825.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:30:37+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "US tech stocks slide after AI chip export crackdown",
+          "link": "https://www.telegraph.co.uk/business/2026/12/22/us-tech-stocks-slide-after-ai-chip-export-crackdown/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6198,15 +6202,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.9,
+      "last": 137.18,
       "anchor": 111.04,
       "zone": [
-        131.81,
-        141.87
+        131.84,
+        141.93
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T20:25:30+00:00"
+      "time": "2026-12-22T20:30:36+00:00"
     }
   },
   "news_block": {

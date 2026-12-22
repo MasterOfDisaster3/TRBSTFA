@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 1,855.41 | 1,733.14 |
-| Liquidität (Cash) | 8,170.85 | 7,632.39 |
-| **Depotwert gesamt** | **10,026.26** | **9,365.53** |
-| **Performance seit Start** | **+26.26 (+0.26 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.02 % | |
+| Startkapital | 10,000.00 | 9,342.00 |
+| Marktwert Portfolio | 1,855.70 | 1,733.59 |
+| Liquidität (Cash) | 8,170.85 | 7,633.21 |
+| **Depotwert gesamt** | **10,026.55** | **9,366.80** |
+| **Performance seit Start** | **+26.55 (+0.27 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.05 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.66
-- MSFT (aufwaerts): hold – Kurs 456.91
-- NVDA (volatil): hold – Kurs 135.01
-- AMZN (aufwaerts): hold – Kurs 272.25
-- GOOGL (abwaerts): hold – Kurs 289.22
-- META (aufwaerts): hold – Kurs 731.20
-- JPM (seitwaerts): hold – Kurs 307.02
-- XOM (aufwaerts): hold – Kurs 158.79
-- KO (aufwaerts): hold – Kurs 93.43
-- SPY (seitwaerts): hold – Kurs 727.24
-- SH (seitwaerts): hold – Kurs 34.02
-- PSQ (seitwaerts): hold – Kurs 27.17
+- AAPL (aufwaerts): hold – Kurs 341.73
+- MSFT (aufwaerts): hold – Kurs 457.42
+- NVDA (volatil): hold – Kurs 135.07
+- AMZN (aufwaerts): hold – Kurs 272.28
+- GOOGL (abwaerts): hold – Kurs 289.53
+- META (aufwaerts): hold – Kurs 731.92
+- JPM (seitwaerts): hold – Kurs 307.19
+- XOM (aufwaerts): hold – Kurs 158.79; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile verweist auf die Approbation von Papua LNG, das bereits im Lagebild erwähnt wurde und nicht als kursrelevant eingestuft wurde. Derzeitige Marktdaten weisen keine deutlich positive oder negative Dynamik auf.)
+- KO (aufwaerts): hold – Kurs 93.41; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf einen potenziellen Veränderungsprozess in Coca-Cola, der den Marktwert der Aktie möglicherweise beeinflussen könnte. Allerdings ist dies ein spezifisches Ereignis, das erst mit der nächsten Tageskerze sichtbar wird, und die Strategie rechnet auf dem genannten Zeitrahme)
+- SPY (seitwaerts): hold – Kurs 727.73
+- SH (seitwaerts): hold – Kurs 34.00
+- PSQ (seitwaerts): hold – Kurs 27.14
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 307.02 | 921.06 | +0.87 |
-| KO | 10 | 93.43 | 93.43 | 934.35 | +0.01 |
+| JPM | 3 | 304.38 | 307.19 | 921.57 | +0.92 |
+| KO | 10 | 93.43 | 93.41 | 934.13 | -0.01 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
