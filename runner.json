@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9346000100494529,
+  "fx_rate_to_eur": 0.9344000256640632,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1259,6 +1259,10 @@
     {
       "time": "2026-12-22T13:55:29+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T14:00:28+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1268,6 +1272,7 @@
     "AAPL": [
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
+      "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
       "b5994229-111c-387b-907f-0cdf123204af",
       "97988d7e-2c6f-39e4-9baa-e0da80c77997",
       "92c2bf17-7f10-33b6-adef-f1208fc8f95c",
@@ -1276,7 +1281,6 @@
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "fcd51559-6e65-3616-aecb-72555458135c",
       "3815ec66-dac8-3684-9b2a-d56e8ecbe319",
-      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
@@ -1284,6 +1288,7 @@
       "784d5665-882b-3a80-b4e7-fd45da010763",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
+      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "960bfea0-559d-3d9f-a8e6-4ced8b821470",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "8fce78f5-659b-3678-ab53-282b196cfeca",
@@ -1342,23 +1347,27 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
-      "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "409b51f5-c3a1-3031-8dd9-1a3e276cf12a",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "24f4495c-eb11-3e92-baa4-04a7267f33ba",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
       "44c86085-6361-3d44-8345-903306925a3f",
-      "d95037e4-424c-3008-ab13-9f9e6f6905cc",
-      "af1e223c-d13d-32e2-a01c-4fc4ba2c4580",
       "1c82b4fb-8700-3d75-b78f-7d48eb2dacb8",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "3db19ffe-bf2f-3642-a10f-8eb02a121131",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
+      "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
+      "6f84a70c-0aec-3365-8084-8a037cba9722",
+      "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "af1e223c-d13d-32e2-a01c-4fc4ba2c4580",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "140693fd-6c38-33d1-a58d-208b47d44496",
@@ -1473,6 +1482,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "27b8acc7-b235-4f94-8b24-b44ef2b249ab",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "c880a8e1-9ff5-4b45-87db-720904303540",
       "e3c42e75-4576-321f-b31a-857ae8ff75f9",
@@ -1484,13 +1494,14 @@
       "f9ed5b85-9242-3bbc-b059-1c9d2ed7fe85",
       "16f534f2-611c-3e6e-bdeb-b4baaf78eeb1",
       "fd512c42-d8b7-3b69-8f4e-c7bd7b0e626a",
-      "cf0586f1-59ff-32c3-a719-06837607a60a",
-      "7790f00c-94fb-38eb-8589-0210f5378921",
       "be6cfc5e-a4b5-3f38-8558-419f4b0a9645",
+      "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
       "e07eb848-6670-3332-8f7e-d4d75a1653c3",
       "fe338f0d-c6eb-3e38-9f04-f2354adbcc45",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "cef294bb-fc0a-37c2-bc56-9a82bc1a718b",
+      "cf0586f1-59ff-32c3-a719-06837607a60a",
+      "7790f00c-94fb-38eb-8589-0210f5378921",
       "de12cc4b-e71c-3a3e-8d9d-ac2d4a4cb2fa",
       "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
       "979a09df-ceb4-3a58-8602-47c118e0cdb8",
@@ -1770,28 +1781,28 @@
       "92f99598-f30f-3258-8609-3816b4ffe7da",
       "21eed5b6-d87a-3239-aee3-643b021ec7ed",
       "48340a73-f182-3a9c-ab27-1612018162fc",
-      "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff",
-      "ceac3f00-e018-3ccc-a1ec-282c76aba8ce",
-      "57d1d5ae-f3f0-3e00-88ec-3bc4e4dcefa6"
+      "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff"
     ],
     "AMZN": [
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
-      "2c2e6c57-89ef-3789-9f20-a11f806956f8",
-      "5610f27f-44a1-3fbc-977c-e33b689e6b21",
       "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "b093358f-7509-35a5-b235-6128c1067b4c",
+      "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
+      "6f84a70c-0aec-3365-8084-8a037cba9722",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
+      "2c2e6c57-89ef-3789-9f20-a11f806956f8",
+      "5610f27f-44a1-3fbc-977c-e33b689e6b21",
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "50266684-1727-3e90-bb26-77e5eec0df52",
@@ -1924,7 +1935,9 @@
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "6ac87515-186c-355f-9840-234a134b78f7",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
+      "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
       "2802dc2a-5058-336e-a698-16742f921283",
+      "6f84a70c-0aec-3365-8084-8a037cba9722",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "8695546e-4608-30fa-b967-a4445b658e76",
@@ -2055,6 +2068,7 @@
       "dadc4424-0c06-3175-89b9-521a823f7b70",
       "3e34be1d-ab09-3225-9af1-4d1bafc94c7c",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
+      "6f84a70c-0aec-3365-8084-8a037cba9722",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "b5994229-111c-387b-907f-0cdf123204af",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -2344,13 +2358,15 @@
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
-      "be4d35ac-547e-3f91-a571-c59c1e1134cf",
+      "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
       "69ad4386-79b2-36fa-a7ac-96401b37295a",
       "0a2a06d8-2cff-327f-b6f5-155a8953de0c",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
-      "12e913b1-b99e-320e-977f-2f4b23e76528",
       "84d08fef-fd2b-347b-9732-f8be39201b7a",
+      "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
+      "be4d35ac-547e-3f91-a571-c59c1e1134cf",
+      "12e913b1-b99e-320e-977f-2f4b23e76528",
       "140693fd-6c38-33d1-a58d-208b47d44496",
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "de23152a-aa1b-3778-8887-bcc493f5e5a0",
@@ -2528,117 +2544,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "neu_pruefen",
-      "reason": "Einige wichtige Tech-Unternehmen, wie NVDA, ANT, DKNG, AMZN und UBER, sind im Fokus der AI-Rallye, was die Strategie im Kontext der aktuellen Marktlage neu prüfen sollte.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally — NVDA, ANT, DKNG, AMZN, UBER In Focus",
-          "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen deuten auf eine Allgemeinerneigung hin, wobei Anthropic (ANT) im Fokus des AI-Aufschwungs steht. Die Geopolitik und die Makroökonomie bleiben negativ, aber der Momentankeitsmarkt zeigt ein gewisses Maß an Optimismus. Da keine klaren Indikatoren für eine klare Richtung sind, bl",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally — NVDA, ANT, DKNG, AMZN, UBER In Focus",
-          "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV?.tsrc=rss"
-        },
-        {
-          "title": "The detail missing from data-center builder's $45B pause",
-          "link": "https://www.thestreet.com/investing/nscale-missing-detail-anthropic-monarch-ai-data-center-pause?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "‘We Should Not Have Transition of Value From One Generation to the Next,’ Says Microsoft AI CEO Mustafa Suleyman, Who Just Called for a Massive Inheritance Tax Increase. A 68-Year-Old Widow With $2 Million Owes No Federal Estate Tax Today",
-          "link": "https://247wallst.com/investing/2026/12/21/we-should-not-have-transition-of-value-from-one-generation-to-the-next-says-microsoft-ai-ceo-mustafa-suleyman-who-just-called-for-a-massive-inheritance-tax-increase-a-68-year-old-widow-with-2/?.tsrc=rss"
-        },
-        {
-          "title": "3 Cybersecurity Stocks Investors Are Watching As AI Threats Put Verification In Focus",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/3-cybersecurity-stocks-investors-watching-010932218.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen behandeln nicht direkte Kursbewegungen oder Risiken für Nvidia. Sie betreffen andere Unternehmen und sind in den größeren Markttrügeregelungen enthalten.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Could Archer Aviation Near $3 Turn $1,000 Into $100,000 by 2036?",
-          "link": "https://www.fool.com/investing/2026/12/21/could-archer-aviation-near-usd3-turn-usd1-000-into-usd100-000-by-2036/?.tsrc=rss"
-        },
-        {
-          "title": "Why Beyond Meat Stock Skyrocketed by Almost 10% Today",
-          "link": "https://www.fool.com/investing/2026/12/21/why-beyond-meat-stock-skyrocketed-by-almost-10-today/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bespricht eine potenzielle Zukunftsmöglichkeit für Archer Aviation und hat keine direkte Beziehung zu Amazon (AMZN).",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Could Archer Aviation Near $3 Turn $1,000 Into $100,000 by 2036?",
-          "link": "https://www.fool.com/investing/2026/12/21/could-archer-aviation-near-usd3-turn-usd1-000-into-usd100-000-by-2036/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf generelle Bank-Sicherheit und Zashifts, was keine direkten Einflüsse auf Anthropic (ANT) hat. Die laufende strategische Position bleibt unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Europe Urges Residents to Keep Cash as Bank Cyber Incidents Double",
-          "link": "https://beincrypto.com/ecb-ai-cyberattacks-european-banks/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "kauf_pausieren",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Here's What I'm Doing to Prepare for the Next Bear Market",
-          "link": "https://www.fool.com/investing/2026/12/21/here-s-what-i-m-doing-to-prepare-for-the-next-bear-market/?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia faces uncertain future as Senate targets AI exports",
-          "link": "https://www.thestreet.com/investing/nvidia-senate-ai-chip-exports?.tsrc=rss"
-        },
-        {
-          "title": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
-          "link": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T21:00:00+00:00",
       "symbol": "GOOGL",
@@ -5508,6 +5413,126 @@
           "link": "https://247wallst.com/investing/2026/12/22/a-congressmans-family-bought-anthropic-stock-at-the-ipo-shares-are-up-about-79-since/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T14:00:06+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Apple (AAPL) zeigt starke Wachstumspotenzial im Voraussichtszeitraum und die aktuellen Schlagzeilen beziehen sich auf langfristige Herausforderungen, die erst mit der nächsten Kerze sichtbar werden. Die Makrobedingungen sind momentan positiv.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "It’s “Going to Be Impossible” for Apple to Catch Up in AI, per Mark Gurman. Can Its Premium Survive That?",
+          "link": "https://www.tikr.com/blog/its-going-to-be-impossible-for-apple-to-catch-up-in-ai-per-mark-gurman-can-its-premium-survive-that?ref=yahoofinance&tlnk=yf-261222-87rfgjjw&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:00:09+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 4 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Nadella Warns AI Cyberattacks Could Be a “Permanent Tax on the World.” Palo Alto Is First in Line to Collect",
+          "link": "https://www.tikr.com/blog/nadella-warns-ai-cyberattacks-could-be-a-permanent-tax-on-the-world-palo-alto-is-first-in-line-to-collect?ref=yahoofinance&tlnk=yf-261222-6pp22g32&.tsrc=rss"
+        },
+        {
+          "title": "It’s “Going to Be Impossible” for Apple to Catch Up in AI, per Mark Gurman. Can Its Premium Survive That?",
+          "link": "https://www.tikr.com/blog/its-going-to-be-impossible-for-apple-to-catch-up-in-ai-per-mark-gurman-can-its-premium-survive-that?ref=yahoofinance&tlnk=yf-261222-87rfgjjw&.tsrc=rss"
+        },
+        {
+          "title": "Opinion: AI’s Build-Out Is “Very Reminiscent” of Early-2000s Fiber. Nvidia and Its Biggest Buyers Should Remember How That Ended",
+          "link": "https://www.tikr.com/blog/opinion-ais-build-out-is-very-reminiscent-of-early-2000s-fiber-nvidia-and-its-biggest-buyers-should-remember-how-that-ended?ref=yahoofinance&tlnk=yf-261222-4qrgjw44&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:00:10+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Geopolitische Spannungen zwischen den USA und China könnten das Geschäft in Technologie-Aktien beeinträchtigen, und die Verkündung des Exportbills von Trump könnte negative Auswirkungen haben. Dieses Ereignis ändert die Unternehmens- und Marktstruktur und sollte genauer untersucht werden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk",
+          "link": "https://finance.yahoo.com/markets/article/nvidia-stock-leads-chip-sector-lower-as-house-passes-export-bill-135500219.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:00:13+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Google Cloud’s Backlog Is Above $500 Billion on Over 100% Growth. So Where Does That Leave AWS and Azure?",
+          "link": "https://www.tikr.com/blog/google-clouds-backlog-is-above-500-billion-on-over-100-growth-so-where-does-that-leave-aws-and-azure?ref=yahoofinance&tlnk=yf-261222-3xmvgj87&.tsrc=rss"
+        },
+        {
+          "title": "Opinion: AI’s Build-Out Is “Very Reminiscent” of Early-2000s Fiber. Nvidia and Its Biggest Buyers Should Remember How That Ended",
+          "link": "https://www.tikr.com/blog/opinion-ais-build-out-is-very-reminiscent-of-early-2000s-fiber-nvidia-and-its-biggest-buyers-should-remember-how-that-ended?ref=yahoofinance&tlnk=yf-261222-4qrgjw44&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:00:15+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "It’s “Going to Be Impossible” for Apple to Catch Up in AI, per Mark Gurman. Can Its Premium Survive That?",
+          "link": "https://www.tikr.com/blog/its-going-to-be-impossible-for-apple-to-catch-up-in-ai-per-mark-gurman-can-its-premium-survive-that?ref=yahoofinance&tlnk=yf-261222-87rfgjjw&.tsrc=rss"
+        },
+        {
+          "title": "Opinion: AI’s Build-Out Is “Very Reminiscent” of Early-2000s Fiber. Nvidia and Its Biggest Buyers Should Remember How That Ended",
+          "link": "https://www.tikr.com/blog/opinion-ais-build-out-is-very-reminiscent-of-early-2000s-fiber-nvidia-and-its-biggest-buyers-should-remember-how-that-ended?ref=yahoofinance&tlnk=yf-261222-4qrgjw44&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:00:16+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Opinion: AI’s Build-Out Is “Very Reminiscent” of Early-2000s Fiber. Nvidia and Its Biggest Buyers Should Remember How That Ended",
+          "link": "https://www.tikr.com/blog/opinion-ais-build-out-is-very-reminiscent-of-early-2000s-fiber-nvidia-and-its-biggest-buyers-should-remember-how-that-ended?ref=yahoofinance&tlnk=yf-261222-4qrgjw44&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:00:28+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Nebius Soars 16% in a Week Despite Two Downgrades. Cantor Warns AI Stocks “Will No Longer Trade as One”",
+          "link": "https://www.tikr.com/blog/nebius-stock-rallies-despite-downgrades?ref=yahoofinance&tlnk=yf-261222-qcx2w292&.tsrc=rss"
+        },
+        {
+          "title": "It’s “Going to Be Impossible” for Apple to Catch Up in AI, per Mark Gurman. Can Its Premium Survive That?",
+          "link": "https://www.tikr.com/blog/its-going-to-be-impossible-for-apple-to-catch-up-in-ai-per-mark-gurman-can-its-premium-survive-that?ref=yahoofinance&tlnk=yf-261222-87rfgjjw&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5546,8 +5571,8 @@
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 7,
-      "reason": "Gewinnwarnung, Übernahme, Regulierung oder Verbot, das diese Firma direkt trifft"
+      "count": 8,
+      "reason": "Geopolitische Spannungen zwischen den USA und China könnten das Geschäft in Technologie-Aktien beeinträchtigen, und die Verkündung des Exportbills von Trump könnte negative Auswirkungen haben. Dieses Ereignis ändert die Unternehmens- und Marktstruktur und sollte genauer untersucht werden."
     },
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",

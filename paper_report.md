@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,346.00 |
-| Marktwert Portfolio | 3,815.38 | 3,565.85 |
-| Liquidität (Cash) | 6,179.80 | 5,775.64 |
-| **Depotwert gesamt** | **9,995.18** | **9,341.49** |
+| Startkapital | 10,000.00 | 9,344.00 |
+| Marktwert Portfolio | 3,815.38 | 3,565.09 |
+| Liquidität (Cash) | 6,179.80 | 5,774.40 |
+| **Depotwert gesamt** | **9,995.18** | **9,339.49** |
 | **Performance seit Start** | **-4.82 (-0.05 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9346 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01
+- AAPL (aufwaerts): hold – Kurs 342.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Apple (AAPL) zeigt starke Wachstumspotenzial im Voraussichtszeitraum und die aktuellen Schlagzeilen beziehen sich auf langfristige Herausforderungen, die erst mit der nächsten Kerze sichtbar werden. Die Makrobedingungen sind momentan positiv.)
 - MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44
+- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Geopolitische Spannungen zwischen den USA und China könnten das Geschäft in Technologie-Aktien beeinträchtigen, und die Verkündung des Exportbills von Trump könnte negative Auswirkungen haben. Dieses Ereignis ändert die Unternehmens- und Marktstruktur und sollte genauer untersucht werden.)
 - AMZN (aufwaerts): hold – Kurs 269.62
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Positive Schlagzeile über Google Clouds wachsenden Marktanteil, kein dringender Kurseinfluss.)
+- GOOGL (abwaerts): hold – Kurs 290.16
 - META (seitwaerts): hold – Kurs 722.49
 - JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78
-- SPY (volatil): hold – Kurs 731.48; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf den S&P 500 im Allgemeinen und gibt keine klaren Anhaltspunkte für eine spezifische Entwicklung der SPY-Aktie. Die strategische Routine wird nicht beeinflusst.)
+- SPY (volatil): hold – Kurs 731.48
 - SH (volatil): hold – Kurs 33.82
 - PSQ (volatil): hold – Kurs 26.73
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
