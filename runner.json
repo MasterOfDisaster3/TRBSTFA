@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9340000015587807,
+  "fx_rate_to_eur": 0.9342000228076177,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1107,6 +1107,10 @@
     {
       "time": "2026-12-22T10:45:19+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T10:50:15+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1298,6 +1302,8 @@
     ],
     "NVDA": [
       "f09e3a55-aa15-4500-9755-e0147297c9eb",
+      "4359ca57-5a78-3518-9f72-e0b9a4cf9a9a",
+      "42c105da-71f5-3ce4-9784-357ee601bd6e",
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
       "87f5af15-9d00-397a-83ff-06001ca72015",
       "51e4be81-aa39-37a7-a476-f200ba26489e",
@@ -1307,14 +1313,14 @@
       "34913cdd-247a-3fea-8aaa-162279dbba57",
       "4e29f23c-e8f4-3c5e-93ae-f8e7354284a5",
       "bf049911-44c6-35d6-b709-c87a910d6b23",
-      "ec602d66-4a85-3519-bf2e-84e82419d40f",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
-      "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "4db2d56f-26c8-3d1d-a06a-f35ab5c74666",
       "538c4495-0713-3468-bf9f-56d0dd92b17d",
       "1e600893-b90a-351e-ba46-88309aef018b",
+      "ec602d66-4a85-3519-bf2e-84e82419d40f",
+      "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
       "70809560-1de2-4f6c-bfc7-92939073f91b",
       "dff460df-dfa2-315a-a776-35c03d2374dc",
       "8e76a720-46a5-350f-872f-aaf773834922",
@@ -1594,9 +1600,7 @@
       "1bf633b0-01d8-34d0-bb8b-ab2c3d19cc98",
       "8cbcd1d8-aa79-3b89-8686-4adaeb5f9fb7",
       "670852da-22c0-3406-902b-77bf4da548fd",
-      "913b39fb-2602-3e03-8ae1-a100481469be",
-      "5054db77-22dc-33c5-968c-f278524d5f2d",
-      "b104fdf0-062d-34dd-bf22-0acdb333726a"
+      "913b39fb-2602-3e03-8ae1-a100481469be"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -2083,8 +2087,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2270,19 +2274,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:44:25+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf UPS und FedEx und bieten keine Kursrelevanten Informationen für Amazon. Der aktuelle Markt ist neutral, wobei technische Indikatoren positive Dynamik zeigen, aber auch Risiken wie Volatilität im Erdgasmarkt und geopolitische Unsicherheiten bestehen. Da keine ",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Steve Liesman Says Long-Term Investors Want FedEx Over UPS. UPS Pays Retirees 5.9% and Hasn’t Raised Since Early 2025",
-          "link": "https://247wallst.com/investing/2026/12/21/steve-liesman-says-long-term-investors-want-fedex-over-ups-ups-pays-retirees-5-9-and-hasnt-raised-since-early-2025/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:44:31+00:00",
       "symbol": "KO",
@@ -5258,6 +5249,24 @@
         {
           "title": "1 \"Magnificent Seven\" Stock to Buy Confidently in 2027, and 2 to Avoid",
           "link": "https://www.fool.com/investing/2026/12/22/1-magnificent-seven-stock-to-buy-confidently-in-2027-and-2-to-avoid/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T10:50:03+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "The 1 Warren Buffett-Approved Investment to Buy Before 2027. (It Could Turn $1,000 Now into $1 Million Down the Road.)",
+          "link": "https://www.fool.com/investing/2026/12/22/the-1-warren-buffett-approved-investment-to-buy-before-2027-it-could-turn-usd1-000-now-into-usd1-million-down-the-road/?.tsrc=rss"
+        },
+        {
+          "title": "Will the Stock Market Crash in 2027? Here's What the Data Suggests Will Happen.",
+          "link": "https://www.fool.com/investing/2026/12/22/will-the-stock-market-crash-in-2027-here-s-what-the-data-suggests-will-happen/?.tsrc=rss"
         }
       ]
     }
