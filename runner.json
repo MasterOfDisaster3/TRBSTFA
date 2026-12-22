@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9348000800562355,
-  "last_equity": 10023.913225666045,
+  "fx_rate_to_eur": 0.9346000100494529,
+  "last_equity": 10023.413195148467,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1403,6 +1403,10 @@
     {
       "time": "2026-12-22T16:35:25+00:00",
       "equity": 10023.91
+    },
+    {
+      "time": "2026-12-22T16:40:27+00:00",
+      "equity": 10023.41
     }
   ],
   "start_capital": 10000.0,
@@ -1494,6 +1498,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "15fec239-bea0-3796-8a40-a82f5d9d331f",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
@@ -1647,21 +1652,25 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "a6b2634a-f259-3798-b83a-ff717fdd8902",
+      "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
       "9ad79d0e-7003-322f-af5f-a3d8a6519eff",
+      "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "66020261-955e-3ba0-a40e-13098221f6ff",
       "aac5b07e-e217-3e67-9ebf-92ea152b0b03",
       "957cda4a-7161-353e-8986-6f858f833dcf",
       "0bef465b-24f9-3ce1-ba00-06fae8314ad6",
       "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "b9190b52-7c44-3e55-9753-723f509d2da4",
-      "5ece6c66-db41-3548-9f3a-441f2e4c70db",
       "a8fda3e0-bdab-3d45-94ef-deb14b2a7404",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "0e1120d4-ca15-384b-b612-ccdb60e99590",
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
+      "0806788e-aea5-3b44-9d83-0911fce38742",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "49535710-9d31-332c-aeba-216a71ce77aa",
       "15eb1ccd-4899-39e2-913d-3afbf0016e37",
+      "5ece6c66-db41-3548-9f3a-441f2e4c70db",
       "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
       "5eeee3e3-4454-4292-9bf4-1c45e4126fcf",
@@ -1942,11 +1951,7 @@
       "84b922ad-e1b1-3e51-910f-25a9a9ed6410",
       "587ee272-f817-3029-a2ba-ad8073aedcb3",
       "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
-      "4c9d12e9-0d78-365a-9a82-382380d77862",
-      "8c4d6cfe-1180-361c-b681-ea1144d0381e",
-      "bf3f2a43-2d86-3e98-bac0-41d9b1dd5cc1",
-      "897c0044-0bb2-4fad-9a6d-385ed25b7da7",
-      "de7a3a3b-c92c-323d-bd92-e11fa5cad6cc"
+      "4c9d12e9-0d78-365a-9a82-382380d77862"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -1959,7 +1964,7 @@
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "a815f510-8b1c-3b48-9e40-5dbec20ff1dc",
-      "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
+      "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "f6de37a1-0f88-36a0-adc1-a1ca36775767",
@@ -1968,6 +1973,7 @@
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
+      "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -2109,6 +2115,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
       "5a53d8d6-528c-3a96-a99f-0ffda4235560",
       "84b76cb2-387c-3757-893e-a7b13725b99a",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
@@ -2266,6 +2273,8 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
+      "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
+      "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "ef024b42-211d-3fa3-824b-c1869218a113",
       "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
@@ -2275,15 +2284,15 @@
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "0db2872d-f9ea-3832-b4d3-437fec970d93",
       "41386a29-4d0c-3fdd-8b16-7b2e003a86a6",
-      "2802dc2a-5058-336e-a698-16742f921283",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
-      "6f84a70c-0aec-3365-8084-8a037cba9722",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
       "66cae818-c190-4589-98f9-c23690b78ca0",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
+      "2802dc2a-5058-336e-a698-16742f921283",
+      "6f84a70c-0aec-3365-8084-8a037cba9722",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "1739439c-9eea-30b4-8c81-2a6fc57e4990",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
@@ -2463,6 +2472,7 @@
       "bc011b10-232a-3b68-a341-a6b9626d3306",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "f31c2ef5-044c-3aea-89fe-e0963ab4c58c",
+      "af54432c-92cc-32c7-a6db-f8ab4484f3d2",
       "b59cee83-bbda-3a01-b5c6-2785fbaa04ca",
       "85ee99ef-5b44-3082-a3b4-64edc4058cda",
       "a843146f-3583-345c-84ad-7e4bdde7e9f0",
@@ -2471,7 +2481,6 @@
       "0b4f87ca-8fab-31fd-8df4-2592be8e4580",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
-      "af54432c-92cc-32c7-a6db-f8ab4484f3d2",
       "6c559ddf-5754-3ea5-8567-3befa01cbc96",
       "2c729285-ca13-3652-b709-0b5ae4cf5e62",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
@@ -2572,13 +2581,14 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "b5008938-a79c-400a-a634-b978fb4401db",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
+      "71509724-e2e0-3db4-bb35-342a42d336c4",
       "ca4e1d90-e179-35e3-9be3-1c387a558fc6",
       "49535710-9d31-332c-aeba-216a71ce77aa",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
@@ -2587,16 +2597,16 @@
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
       "b17788f8-b99b-37d8-8b5a-6854c6be559c",
       "b9e5bce2-ed4c-3a29-b559-2cd496e8d6bd",
-      "cb78b542-6fd5-3447-8614-85584630a4eb",
       "7219ec65-c255-380d-ba2d-f12e3c1c537a",
       "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
       "eb92b582-2998-318e-bd69-04af10e8fc87",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "a3c1612b-13e1-33bf-9277-10c79f2d56ea",
       "ebbdd4cd-5c87-4a79-858c-10e75a8c9a4c",
-      "cd1fc358-5f38-3445-814f-8e043c21a741",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "7624449d-1850-3368-97f1-67986d07af5b",
+      "cb78b542-6fd5-3447-8614-85584630a4eb",
+      "cd1fc358-5f38-3445-814f-8e043c21a741",
       "6aa715c8-e7ee-3008-b85d-fd224f7115d7",
       "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "18fc0283-cdab-481f-8cdf-5a2cf11f9bf3",
@@ -2789,116 +2799,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T16:35:06+00:00",
-    "MSFT": "2026-12-22T16:35:07+00:00",
-    "NVDA": "2026-12-22T16:35:01+00:00",
-    "AMZN": "2026-12-22T16:35:11+00:00",
-    "GOOGL": "2026-12-22T16:35:12+00:00",
-    "META": "2026-12-22T16:35:12+00:00",
-    "JPM": "2026-12-22T16:35:05+00:00",
-    "XOM": "2026-12-22T16:35:07+00:00",
-    "KO": "2026-12-22T16:35:18+00:00",
-    "SPY": "2026-12-22T16:35:10+00:00",
-    "SH": "2026-12-22T16:35:19+00:00",
-    "PSQ": "2026-12-22T16:35:21+00:00",
-    "ANT": "2026-12-22T16:35:23+00:00"
+    "AAPL": "2026-12-22T16:40:06+00:00",
+    "MSFT": "2026-12-22T16:40:02+00:00",
+    "NVDA": "2026-12-22T16:40:09+00:00",
+    "AMZN": "2026-12-22T16:40:11+00:00",
+    "GOOGL": "2026-12-22T16:40:10+00:00",
+    "META": "2026-12-22T16:40:12+00:00",
+    "JPM": "2026-12-22T16:40:14+00:00",
+    "XOM": "2026-12-22T16:40:16+00:00",
+    "KO": "2026-12-22T16:40:21+00:00",
+    "SPY": "2026-12-22T16:40:20+00:00",
+    "SH": "2026-12-22T16:40:15+00:00",
+    "PSQ": "2026-12-22T16:40:18+00:00",
+    "ANT": "2026-12-22T16:40:23+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T12:15:03+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Could Dell Stock Fall 40% Again?",
-          "link": "https://www.trefis.com/stock/dell/articles/637516/could-dell-stock-fall-40-again/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:15:04+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "Klare negative Entwicklung der Aktie MSFT, gefolgt von einem Analysten, der eine hohe Quote prognostiziert. Dieses Firmenspezifische Ereignis könnte die Grundlage für die Strategie ändern.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Microsoft Investors Lost 10% in a Month. One Analyst Predicts a 57% Surge From Here",
-          "link": "https://247wallst.com/investing/2026/12/22/microsoft-investors-lost-10-in-a-month-one-analyst-predicts-a-57-surge-from-here/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:15:08+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Is AMD a Buy for 2027? Here's What I'll Be Watching (Hint: It's Not AI Chip Sales).",
-          "link": "https://www.fool.com/investing/2026/12/22/is-amd-buy-2027-what-watching-hint-not-ai-chip-sales/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:15:09+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Microsoft Investors Lost 10% in a Month. One Analyst Predicts a 57% Surge From Here",
-          "link": "https://247wallst.com/investing/2026/12/22/microsoft-investors-lost-10-in-a-month-one-analyst-predicts-a-57-surge-from-here/?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic blocks AI research on Claude, but not for itself",
-          "link": "https://finance.yahoo.com/video/anthropic-blocks-ai-research-claude-120000396.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:15:10+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Anthropic blocks AI research on Claude, but not for itself",
-          "link": "https://finance.yahoo.com/video/anthropic-blocks-ai-research-claude-120000396.html?.tsrc=rss"
-        },
-        {
-          "title": "Microsoft Investors Lost 10% in a Month. One Analyst Predicts a 57% Surge From Here",
-          "link": "https://247wallst.com/investing/2026/12/22/microsoft-investors-lost-10-in-a-month-one-analyst-predicts-a-57-surge-from-here/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:15:12+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "Everest Medicines to Present at the 45th Annual J.P. Morgan Healthcare Conference",
-          "link": "https://finance.yahoo.com/healthcare/articles/everest-medicines-present-45th-annual-120600352.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T12:15:16+00:00",
       "symbol": "SPY",
@@ -5884,6 +5800,98 @@
           "link": "https://247wallst.com/investing/2026/12/22/warren-buffett-is-gone-and-berkshire-hathaway-is-crushing-the-sp-500-these-4-dividend-stocks-are-must-own-gems-for-2027/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T16:40:10+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Big Tech's $1 Trillion Rent Leaves Nvidia Exposed",
+          "link": "https://www.trefis.com/stock/nvda/articles/636954/big-tech-signed-1-trillion-of-rent-if-ai-slows-nvidia-gets-cut-first/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:40:10+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf generelle Entwicklungen im Markt und potenzielle Konkurrenz, aber weisen keine klaren Kursbewegungssignale auf. Die strategische Position im Portfolio ist momentan nicht relevant.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "This AI Stock Will Beat Nvidia in 2027 (Hint: It's Not Alphabet or Broadcom)",
+          "link": "https://www.fool.com/investing/2026/12/22/this-ai-stock-will-beat-nvidia-in-2027-hint-it-s-not-alphabet-or-broadcom/?.tsrc=rss"
+        },
+        {
+          "title": "Big Tech's $1 Trillion Rent Leaves Nvidia Exposed",
+          "link": "https://www.trefis.com/stock/nvda/articles/636954/big-tech-signed-1-trillion-of-rent-if-ai-slows-nvidia-gets-cut-first/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:40:13+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Billionaire Daniel Loeb’s Third Point Sold All 20 Million Warner Bros. Discovery Shares and Opened a $475 Million Meta Stake",
+          "link": "https://247wallst.com/investing/2026/12/22/billionaire-daniel-loebs-third-point-sold-all-20-million-warner-bros-discovery-shares-and-opened-a-475-million-meta-stake/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:40:14+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeile bezieht sich auf zukünftige Entwicklungen und ist nicht spezifisch für GOOGL. Die strategische Position der Aktie ist aktuell neutral und die nächste Kerze ist noch nicht sichtbar.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "This AI Stock Will Beat Nvidia in 2027 (Hint: It's Not Alphabet or Broadcom)",
+          "link": "https://www.fool.com/investing/2026/12/22/this-ai-stock-will-beat-nvidia-in-2027-hint-it-s-not-alphabet-or-broadcom/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:40:16+00:00",
+      "symbol": "META",
+      "decision": "neu_pruefen",
+      "reason": "Daniel Loeb, ein einflussreicher Investor, hat seine Positionen in Warner Bros. Discovery verkauft und Meta gekauft. Dieses firmenspezifische Ereignis könnte die strategische Position von Meta beeinflussen und sollte deshalb erneut überprüft werden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Billionaire Daniel Loeb’s Third Point Sold All 20 Million Warner Bros. Discovery Shares and Opened a $475 Million Meta Stake",
+          "link": "https://247wallst.com/investing/2026/12/22/billionaire-daniel-loebs-third-point-sold-all-20-million-warner-bros-discovery-shares-and-opened-a-475-million-meta-stake/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:40:25+00:00",
+      "symbol": "ANT",
+      "decision": "kauf_pausieren",
+      "reason": "Die Nachricht über Chip-Exportbeschränkungen, die einen negativen Einfluss auf AI-Stocks haben, sowie die Aussage von Burry, dass der AI-Bubble gesprungen sei, weisen auf Unsicherheiten hin. Dies könnte zu Kursfluktuationen führen und eine Pausierung der Aktienkaufstrategie erfordern.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic Sinks 7% as Chip Export Curbs Hit AI Stocks: Burry Says “The AI Bubble Has Popped”",
+          "link": "https://www.tikr.com/blog/anthropic-sinks-7-as-chip-export-curbs-hit-ai-stocks-burry-says-the-ai-bubble-has-popped?ref=yahoofinance&tlnk=yf-261222-qj7998mv&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5891,19 +5899,19 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 138.75,
+      "last": 139.07,
       "anchor": 111.04,
       "zone": [
-        132.0,
-        142.24
+        132.03,
+        142.31
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T16:35:23+00:00"
+      "time": "2026-12-22T16:40:23+00:00"
     }
   },
   "news_block": {
-    "ANT": "2026-12-24",
+    "ANT": "2026-12-25",
     "NVDA": "2026-12-24",
     "GOOGL": "2026-12-24"
   },
@@ -5942,8 +5950,8 @@
     "META": {
       "since": "2026-12-22T10:30:08+00:00",
       "timeframe": "1d",
-      "count": 4,
-      "reason": "nachkaufen, da die Aktie im Portfolio nicht ist, aber positive Nachrichten über Meta und die AI-Branche erscheinen, was die Zukunftssicht positiv beeinflussen könnte."
+      "count": 5,
+      "reason": "Daniel Loeb, ein einflussreicher Investor, hat seine Positionen in Warner Bros. Discovery verkauft und Meta gekauft. Dieses firmenspezifische Ereignis könnte die strategische Position von Meta beeinflussen und sollte deshalb erneut überprüft werden."
     },
     "AAPL": {
       "since": "2026-12-22T10:40:03+00:00",
