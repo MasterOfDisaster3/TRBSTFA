@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9342000228076177,
+  "fx_rate_to_eur": 0.934099949467831,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1251,6 +1251,10 @@
     {
       "time": "2026-12-22T13:45:25+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T13:50:26+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1269,13 +1273,14 @@
       "fcd51559-6e65-3616-aecb-72555458135c",
       "3815ec66-dac8-3684-9b2a-d56e8ecbe319",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
-      "960bfea0-559d-3d9f-a8e6-4ced8b821470",
+      "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "784d5665-882b-3a80-b4e7-fd45da010763",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
+      "960bfea0-559d-3d9f-a8e6-4ced8b821470",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
       "8fce78f5-659b-3678-ab53-282b196cfeca",
       "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
@@ -1463,7 +1468,9 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "c880a8e1-9ff5-4b45-87db-720904303540",
+      "90ff7675-c97c-3456-8cb0-5a3b2e008baf",
       "e73acd31-ed75-3405-a06b-88cb7f192a53",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -1474,12 +1481,12 @@
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "7790f00c-94fb-38eb-8589-0210f5378921",
       "de12cc4b-e71c-3a3e-8d9d-ac2d4a4cb2fa",
-      "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
       "be6cfc5e-a4b5-3f38-8558-419f4b0a9645",
       "e07eb848-6670-3332-8f7e-d4d75a1653c3",
       "fe338f0d-c6eb-3e38-9f04-f2354adbcc45",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "cef294bb-fc0a-37c2-bc56-9a82bc1a718b",
+      "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
       "979a09df-ceb4-3a58-8602-47c118e0cdb8",
       "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
       "3067e02a-fad2-3d8e-9a7e-ed683f60d99a",
@@ -1760,9 +1767,7 @@
       "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff",
       "ceac3f00-e018-3ccc-a1ec-282c76aba8ce",
       "57d1d5ae-f3f0-3e00-88ec-3bc4e4dcefa6",
-      "2b521288-bf97-46eb-9cb5-bf4529813d2c",
-      "8aa8306c-3f69-326a-aafb-5aa351ba3ecc",
-      "37ecbcf7-f935-34a0-b75d-296354dcccc7"
+      "2b521288-bf97-46eb-9cb5-bf4529813d2c"
     ],
     "AMZN": [
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
@@ -1906,6 +1911,7 @@
     ],
     "GOOGL": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "02f07a47-25ba-3dd2-9dc5-ad902b58f232",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "0912bc3d-1fe7-30ab-8a24-7c81c790e196",
@@ -2313,8 +2319,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2330,13 +2336,14 @@
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "be4d35ac-547e-3f91-a571-c59c1e1134cf",
       "140693fd-6c38-33d1-a58d-208b47d44496",
-      "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "69ad4386-79b2-36fa-a7ac-96401b37295a",
       "0a2a06d8-2cff-327f-b6f5-155a8953de0c",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
       "84d08fef-fd2b-347b-9732-f8be39201b7a",
+      "f778ad75-14d4-424c-bbfe-6c61731bdd23",
+      "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "de23152a-aa1b-3778-8887-bcc493f5e5a0",
       "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
       "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
@@ -2512,62 +2519,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf eine stabil gehaltene Kapitalreserveforderung hin, was keinen direkten negativen Einfluss auf JPMorgan hat und bereits im Preis eingepreist ist. Das Makrolagebild ist gemischt, was eine aktive Strategie nicht rechtfertigt.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Fed holds JPMorgan, BofA capital surcharges flat through 2027",
-          "link": "https://finance.yahoo.com/economy/policy/articles/fed-holds-jpmorgan-bofa-capital-233022373.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "kauf_pausieren",
-      "reason": "Geopolitische Unsicherheiten und trade-relevante Maßnahmen",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Congress Clears Sweeping AI Chip Curbs For China After Nvidia Scandal",
-          "link": "https://stocktwits.com/news-articles/markets/equity/congress-clears-sweeping-ai-chip-curbs-for-china-after-nvidia-scandal/cNdQ8C0RaEZ?.tsrc=rss"
-        },
-        {
-          "title": "Michael Burry Exits Nvidia Completely In Less Than A Week, Re-Shorts Palantir Over ‘Laughable’ Valuation",
-          "link": "https://stocktwits.com/news-articles/markets/equity/michael-burry-exits-nvidia-completely-in-less-than-a-week-re-shorts-palantir-over-laughable-valuation/cNdQ8NDRaEl?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf eine positive Entwicklung für JPMorgan, da die Bank unter den gegebenen Kriterien keine höhere Kapitalerhöhung unterliegen wird. Dieser Aspekt ist positiv und reduziert das Risiko. Allerdings gibt es weiterhin gespaltene geopolitische und regulative Herausforderungen, ",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "JPMorgan Chase & Co, Bank of America Avoid Higher Capital Surcharges Next Year Under Fed Cap",
-          "link": "https://finance.yahoo.com/economy/policy/articles/jpmorgan-chase-co-bank-america-235137314.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf SpaceX/Tesla und Microsofts Anliegen bezüglich AI-Sicherheit. Diese Ereignisse sind nicht direkt relevant für die Aktienentwicklung von Microsoft und geben keine klaren Handlungsempfehlungen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "The SpaceX/Tesla Merger Is Off (For Now) and Microsoft Wants More AI Safety",
-          "link": "https://www.fool.com/investing/2026/12/21/the-spacex-tesla-merger-is-off-for-now-and-microsoft-wants-more-ai-safety/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T21:00:00+00:00",
       "symbol": "NVDA",
@@ -5490,6 +5441,69 @@
         {
           "title": "Brad Gerstner Still Owns 10 Million Nvidia Shares After a 23% Drop. A Raymond James Analyst Sees 150% Upside",
           "link": "https://247wallst.com/investing/2026/12/22/brad-gerstner-still-owns-10-million-nvidia-shares-after-a-23-drop-a-raymond-james-analyst-sees-150-upside/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:50:05+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "Nvidia, Alphabet, and SpaceX turned 2026 into a trillion-dollar soap opera: Chart of the Day",
+          "link": "https://finance.yahoo.com/markets/article/nvidia-alphabet-and-spacex-turned-2026-into-a-trillion-dollar-soap-opera-chart-of-the-day-134109655.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:50:07+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf allgemeine Marktentwicklungen und Unternehmen, die nicht direkt NVDA betreffen. Die Marktdynamik zeigt gemischte Chancen und Risiken, aber keine klaren Indikatoren für einen Handel.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia, Alphabet, and SpaceX turned 2026 into a trillion-dollar soap opera: Chart of the Day",
+          "link": "https://finance.yahoo.com/markets/article/nvidia-alphabet-and-spacex-turned-2026-into-a-trillion-dollar-soap-opera-chart-of-the-day-134109655.html?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia, ASML ADRs drop premarket; Gilead Sciences jumps",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-asml-adrs-drop-premarket-133727367.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:50:11+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf eine allgemeine Marktentwicklung und berichtet über Chart-Verläufe bei mehreren Tech-Konzernen. Es gibt kein spezifisches firmenspezifisches Ereignis, das die Strategie oder den Aktienwert von GOOGL beeinflussen würde.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia, Alphabet, and SpaceX turned 2026 into a trillion-dollar soap opera: Chart of the Day",
+          "link": "https://finance.yahoo.com/markets/article/nvidia-alphabet-and-spacex-turned-2026-into-a-trillion-dollar-soap-opera-chart-of-the-day-134109655.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:50:25+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeile zeigt ein kurzfristiges Niedergang der Aktie ANT nach dem Joinen der Nasdaq 100, was im Rahmen der strategischen Routine liegt und noch nicht die gesamte Tageskerze abgelaufen ist.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic stock slides further after joining the Nasdaq 100",
+          "link": "https://finance.yahoo.com/video/anthropic-stock-slides-further-after-joining-the-nasdaq-100-134641155.html?.tsrc=rss"
         }
       ]
     }
