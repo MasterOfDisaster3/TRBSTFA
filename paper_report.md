@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,340.00 |
-| Marktwert Portfolio | 1,854.38 | 1,731.99 |
-| Liquidität (Cash) | 8,170.85 | 7,631.58 |
-| **Depotwert gesamt** | **10,025.23** | **9,363.57** |
-| **Performance seit Start** | **+25.23 (+0.25 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.05 % | |
+| Startkapital | 10,000.00 | 9,339.00 |
+| Marktwert Portfolio | 1,855.24 | 1,732.61 |
+| Liquidität (Cash) | 8,170.85 | 7,630.76 |
+| **Depotwert gesamt** | **10,026.09** | **9,363.37** |
+| **Performance seit Start** | **+26.09 (+0.26 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9339 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.83
-- MSFT (aufwaerts): hold – Kurs 457.54
-- NVDA (volatil): hold – Kurs 135.52
-- AMZN (aufwaerts): hold – Kurs 272.23; 1 neue Meldung(en), Sprachmodell: unveraendert (neutrale Lage mit kurzfristigen Vertragsnachrichten und stabilisierender Volatilität, keine kursrelevanten Ereignisse.)
-- GOOGL (abwaerts): hold – Kurs 289.49
-- META (aufwaerts): hold – Kurs 733.30
-- JPM (seitwaerts): hold – Kurs 307.51
-- XOM (aufwaerts): hold – Kurs 158.82
-- KO (aufwaerts): hold – Kurs 93.18
-- SPY (seitwaerts): hold – Kurs 727.72
-- SH (seitwaerts): hold – Kurs 34.00
-- PSQ (seitwaerts): hold – Kurs 27.12
+- AAPL (aufwaerts): hold – Kurs 341.74
+- MSFT (aufwaerts): hold – Kurs 457.47
+- NVDA (volatil): hold – Kurs 135.26
+- AMZN (aufwaerts): hold – Kurs 272.09; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf ein spezifisches Geschäft von Vistra und Amazon, das keinen direkten Einfluss auf die Aktie von Amazon hat. Die strategische Position basiert auf Tageskerzen und der aktuelle Markt zuckt nur kurz, was keine Grundlage für eine veränderungsfreudige Handlung bietet.)
+- GOOGL (abwaerts): hold – Kurs 289.37
+- META (aufwaerts): hold – Kurs 732.74
+- JPM (seitwaerts): hold – Kurs 307.53
+- XOM (aufwaerts): hold – Kurs 158.84
+- KO (aufwaerts): hold – Kurs 93.26
+- SPY (seitwaerts): hold – Kurs 727.39
+- SH (seitwaerts): hold – Kurs 34.01
+- PSQ (seitwaerts): hold – Kurs 27.14
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 307.51 | 922.53 | +1.03 |
-| KO | 10 | 93.43 | 93.18 | 931.85 | -0.26 |
+| JPM | 3 | 304.38 | 307.53 | 922.59 | +1.03 |
+| KO | 10 | 93.43 | 93.26 | 932.65 | -0.17 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

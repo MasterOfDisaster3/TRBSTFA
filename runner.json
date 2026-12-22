@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9340000015587807,
-  "last_equity": 10025.233187213897,
+  "fx_rate_to_eur": 0.9338999710654494,
+  "last_equity": 10026.09317256546,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1555,6 +1555,10 @@
     {
       "time": "2026-12-22T19:45:32+00:00",
       "equity": 10025.23
+    },
+    {
+      "time": "2026-12-22T19:50:32+00:00",
+      "equity": 10026.09
     }
   ],
   "start_capital": 10000.0,
@@ -2138,6 +2142,7 @@
       "af14ed49-edfe-3659-8b81-46373aa4d3d4",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
+      "0d0b28e8-1dbc-3f68-9d0b-71d09ad93c68",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
@@ -3036,41 +3041,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T19:45:12+00:00",
-    "MSFT": "2026-12-22T19:45:07+00:00",
-    "NVDA": "2026-12-22T19:45:16+00:00",
-    "AMZN": "2026-12-22T19:45:16+00:00",
-    "GOOGL": "2026-12-22T19:45:20+00:00",
-    "META": "2026-12-22T19:45:19+00:00",
-    "JPM": "2026-12-22T19:45:22+00:00",
-    "XOM": "2026-12-22T19:45:13+00:00",
-    "KO": "2026-12-22T19:45:24+00:00",
-    "SPY": "2026-12-22T19:45:27+00:00",
-    "SH": "2026-12-22T19:42:00+00:00",
-    "PSQ": "2026-12-22T19:42:15+00:00",
-    "ANT": "2026-12-22T19:45:30+00:00"
+    "AAPL": "2026-12-22T19:50:11+00:00",
+    "MSFT": "2026-12-22T19:50:12+00:00",
+    "NVDA": "2026-12-22T19:50:14+00:00",
+    "AMZN": "2026-12-22T19:50:15+00:00",
+    "GOOGL": "2026-12-22T19:50:19+00:00",
+    "META": "2026-12-22T19:50:15+00:00",
+    "JPM": "2026-12-22T19:50:22+00:00",
+    "XOM": "2026-12-22T19:50:20+00:00",
+    "KO": "2026-12-22T19:50:26+00:00",
+    "SPY": "2026-12-22T19:50:27+00:00",
+    "SH": "2026-12-22T19:49:29+00:00",
+    "PSQ": "2026-12-22T19:50:18+00:00",
+    "ANT": "2026-12-22T19:50:30+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:20:07+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und keine klaren Kursrelevanten Ereignisse. Die Schlagzeilen betreffen technologische Trends und sind zu langfristig, um die laufende Strategie zu beeinflussen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Semiconductor Market Forecast to Grow from $1.24 Trillion (2026) to $1.96 Trillion by 2032, Profiling TSMC, NVIDIA, Samsung Electronics & 33 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/articles/semiconductor-market-forecast-grow-1-141500157.html?.tsrc=rss"
-        },
-        {
-          "title": "VLA Large Models in Automobiles and Robots Report 2026: Hybrid Architectures, World Models and Reinforcement Learning Advance L3+ Driving, Profiling Li Auto, XPeng, NVIDIA & Other Key Players",
-          "link": "https://finance.yahoo.com/technology/ai/articles/vla-large-models-automobiles-robots-140800543.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:20:15+00:00",
       "symbol": "XOM",
@@ -6177,6 +6163,21 @@
           "link": "https://www.fool.com/investing/2026/12/22/amazon-is-1-of-the-best-large-cap-growth-stocks-to-buy-in-december-and-hold-for-20-years/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T19:50:17+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf ein spezifisches Geschäft von Vistra und Amazon, das keinen direkten Einfluss auf die Aktie von Amazon hat. Die strategische Position basiert auf Tageskerzen und der aktuelle Markt zuckt nur kurz, was keine Grundlage für eine veränderungsfreudige Handlung bietet.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Own Vistra For Income? Its Amazon Deal Won't Help",
+          "link": "https://www.trefis.com/stock/vst/articles/637576/own-vistra-for-income-its-amazon-deal-won-t-help/2026-12-22?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6184,15 +6185,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 137.19,
+      "last": 136.87,
       "anchor": 111.04,
       "zone": [
-        131.84,
-        141.93
+        131.81,
+        141.87
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T19:45:30+00:00"
+      "time": "2026-12-22T19:50:30+00:00"
     }
   },
   "news_block": {
