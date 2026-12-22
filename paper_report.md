@@ -5,34 +5,34 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,345.00 |
-| Marktwert Portfolio | 1,850.63 | 1,729.41 |
+| Marktwert Portfolio | 1,849.72 | 1,728.56 |
 | Liquidität (Cash) | 8,170.85 | 7,635.66 |
-| **Depotwert gesamt** | **10,021.48** | **9,365.08** |
-| **Performance seit Start** | **+21.48 (+0.21 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.23 % | |
+| **Depotwert gesamt** | **10,020.57** | **9,364.23** |
+| **Performance seit Start** | **+20.57 (+0.21 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.24 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.70
-- MSFT (aufwaerts): hold – Kurs 456.07
-- NVDA (volatil): hold – Kurs 134.85; 2 neue Meldung(en), Sprachmodell: unveraendert (Aktuelle Schlagzeilen betreffen im Detail NVIDIA (NVDA) und zeigen eine gemischte Dynamik. Die Strategie rechnet auf dem Tagesrahmen; da erst die nächste Kerze sichtbar wird, ob die Trends konfirmiert werden, ist eine Eile nicht gerechtfertigt. Gegebenenfalls können die Trends mit der nächsten Kerze)
-- AMZN (aufwaerts): hold – Kurs 270.92
-- GOOGL (abwaerts): hold – Kurs 287.40
-- META (aufwaerts): hold – Kurs 732.51
-- JPM (seitwaerts): hold – Kurs 306.06
-- XOM (aufwaerts): hold – Kurs 158.54
-- KO (aufwaerts): hold – Kurs 93.25
-- SPY (seitwaerts): hold – Kurs 725.72
-- SH (seitwaerts): hold – Kurs 34.09
-- PSQ (seitwaerts): hold – Kurs 27.26
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Entwicklung zeigt eine gemischte Dynamik mit wachsenden Chancen durch positive Schlagzeilen zu technologischen Anleihen, aber auch erheblichen Risiken wie geopolitische Spannungen und potenzielle Abhangigkeiten von Konkurrenten. Die Schlagzeilen betreffen Nvidia, aber sie sind noch nicht si)
+- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf ein externes Einkaufsroboter-System und deutet auf eine akzeptable Integration hin, was keinesfalls Kursrelevantes negatives Potential für Amazon impliziert.)
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (seitwaerts): hold – Kein Signal
+- PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.06 | 918.18 | +0.55 |
-| KO | 10 | 93.43 | 93.25 | 932.45 | -0.19 |
+| JPM | 3 | 304.38 | 306.09 | 918.27 | +0.56 |
+| KO | 10 | 93.43 | 93.14 | 931.45 | -0.30 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

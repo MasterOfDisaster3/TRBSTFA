@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 10021.483202472686,
+  "last_equity": 10020.57313777542,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1431,6 +1431,10 @@
     {
       "time": "2026-12-22T17:10:23+00:00",
       "equity": 10021.48
+    },
+    {
+      "time": "2026-12-22T17:15:27+00:00",
+      "equity": 10020.57
     }
   ],
   "start_capital": 10000.0,
@@ -1451,11 +1455,12 @@
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
-      "57e87ad2-6f87-3d5b-a108-09270993f566",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "09464203-ec80-355b-95fd-251417d13d0c",
+      "152a78d4-48a0-368d-b95f-6aae7b9d3ad3",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
+      "57e87ad2-6f87-3d5b-a108-09270993f566",
       "97988d7e-2c6f-39e4-9baa-e0da80c77997",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "784d5665-882b-3a80-b4e7-fd45da010763",
@@ -1680,16 +1685,17 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "ca6008e7-b156-3044-8e38-35d01c949604",
       "d2b43fe6-62bd-350e-919b-9f7c623d59f4",
       "28ef2058-5ecc-3750-a358-175384a4e2ce",
       "87cc3c1e-6515-33f4-97d3-f68d92330a6d",
       "eced063b-617f-3485-9ec8-fee28b85707a",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
+      "a577f032-ba02-31d2-a9ec-3243b4e36896",
       "a6b2634a-f259-3798-b83a-ff717fdd8902",
       "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
       "d62b43b9-2dc9-3d32-b580-7772ef307562",
       "9ad79d0e-7003-322f-af5f-a3d8a6519eff",
-      "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "d406fed0-6138-3e38-b240-d20f6008adcc",
       "cfe91d74-c825-3c1c-8f87-99832c7852ec",
       "e089fb8b-2d86-3292-8f3f-031157d3e1bc",
@@ -1698,8 +1704,9 @@
       "b604b771-db29-3124-9fee-b2f8ff8631fc",
       "a59978c7-0661-394c-b915-35bce74421cb",
       "483683fa-1af3-3b82-ae58-17ea91ce408d",
-      "0806788e-aea5-3b44-9d83-0911fce38742",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
+      "ca400d65-8e3d-3162-8798-18f375e4c29a",
+      "0806788e-aea5-3b44-9d83-0911fce38742",
       "66020261-955e-3ba0-a40e-13098221f6ff",
       "aac5b07e-e217-3e67-9ebf-92ea152b0b03",
       "a8fda3e0-bdab-3d45-94ef-deb14b2a7404",
@@ -1977,13 +1984,12 @@
       "ec495b44-f677-3644-a160-6ef1b9ede788",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
       "086a2fad-a07b-3604-af37-0efc53098ec0",
-      "1beb2b14-e4ef-37a5-b73a-2ad695a40e6e",
-      "9ad8e9f3-e8c2-3bb1-b5ac-bc414229a9e2",
-      "4ae426e3-e1c5-4c11-9616-9423c7c20d1d"
+      "1beb2b14-e4ef-37a5-b73a-2ad695a40e6e"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
+      "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "1e798f65-7f07-3e57-b7bb-e8622729e79a",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
       "bef4c73e-b805-3f22-932f-a7622c2b2f7f",
@@ -1991,7 +1997,6 @@
       "b5c354ae-b557-3eeb-803b-cffad48ff362",
       "df43f6ce-7d9e-34c1-b1fb-d36285f2f677",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
-      "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
@@ -2002,6 +2007,7 @@
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
+      "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "a815f510-8b1c-3b48-9e40-5dbec20ff1dc",
       "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
@@ -2315,15 +2321,16 @@
       "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "0db2872d-f9ea-3832-b4d3-437fec970d93",
-      "41386a29-4d0c-3fdd-8b16-7b2e003a86a6",
+      "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
+      "66cae818-c190-4589-98f9-c23690b78ca0",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
+      "41386a29-4d0c-3fdd-8b16-7b2e003a86a6",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
-      "66cae818-c190-4589-98f9-c23690b78ca0",
       "2802dc2a-5058-336e-a698-16742f921283",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
@@ -2619,8 +2626,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2839,80 +2846,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T17:10:07+00:00",
-    "MSFT": "2026-12-22T17:10:07+00:00",
-    "NVDA": "2026-12-22T17:10:10+00:00",
-    "AMZN": "2026-12-22T17:10:13+00:00",
-    "GOOGL": "2026-12-22T17:10:14+00:00",
-    "META": "2026-12-22T17:10:14+00:00",
-    "JPM": "2026-12-22T17:10:12+00:00",
-    "XOM": "2026-12-22T17:10:16+00:00",
-    "KO": "2026-12-22T17:10:13+00:00",
-    "SPY": "2026-12-22T17:10:19+00:00",
-    "SH": "2026-12-22T17:10:08+00:00",
-    "PSQ": "2026-12-22T17:10:02+00:00",
-    "ANT": "2026-12-22T17:10:22+00:00"
+    "AAPL": "2026-12-22T17:15:08+00:00",
+    "MSFT": "2026-12-22T17:15:04+00:00",
+    "NVDA": "2026-12-22T17:15:11+00:00",
+    "AMZN": "2026-12-22T17:15:14+00:00",
+    "GOOGL": "2026-12-22T17:15:17+00:00",
+    "META": "2026-12-22T17:15:12+00:00",
+    "JPM": "2026-12-22T17:15:12+00:00",
+    "XOM": "2026-12-22T17:15:17+00:00",
+    "KO": "2026-12-22T17:15:21+00:00",
+    "SPY": "2026-12-22T17:15:22+00:00",
+    "SH": "2026-12-22T17:15:08+00:00",
+    "PSQ": "2026-12-22T17:15:21+00:00",
+    "ANT": "2026-12-22T17:15:25+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T12:45:06+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und die Nachricht bezieht sich auf spezifische Handlungen von Michael Burry, die keine direkte Kursrelevanz für NVDA haben.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Michael Burry Dumped His Nvidia Calls in Under a Week and Is Shorting Palantir Again",
-          "link": "https://247wallst.com/investing/2026/12/22/michael-burry-dumped-his-nvidia-calls-in-under-a-week-and-is-shorting-palantir-again/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:45:10+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Sundar Pichai and Mark Zuckerberg Are Spending $125 Billion. Broadcom Is Collecting a Big Share of It",
-          "link": "https://247wallst.com/investing/2026/12/22/sundar-pichai-and-mark-zuckerberg-are-spending-125-billion-broadcom-is-collecting-a-big-share-of-it/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:45:11+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Sundar Pichai and Mark Zuckerberg Are Spending $125 Billion. Broadcom Is Collecting a Big Share of It",
-          "link": "https://247wallst.com/investing/2026/12/22/sundar-pichai-and-mark-zuckerberg-are-spending-125-billion-broadcom-is-collecting-a-big-share-of-it/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:50:05+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile betont ein Positivaspekt für MSFT in Form eines Innovationseinsatzes, aber es gibt keine direkten Kursbewegungen oder Risiken, die die laufende Strategie beeinflussen. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zu",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "GitHub Runs “Over 20 Frontier Models.” Microsoft’s Developer Business Doesn’t Need OpenAI to Win",
-          "link": "https://www.tikr.com/blog/github-runs-over-20-frontier-models-microsofts-developer-business-doesnt-need-openai-to-win?ref=yahoofinance&tlnk=yf-261222-c5mxmj9j&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T12:50:10+00:00",
       "symbol": "AMZN",
@@ -5939,6 +5888,68 @@
           "link": "https://247wallst.com/investing/2026/12/22/michael-burry-ditched-his-nvidia-calls-in-less-than-a-week-today-its-sliding-4-as-congress-sends-china-chip-curbs-to-trump/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T17:15:10+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "MP Materials' Magnet Push: Can GM Qualification Drive Profits?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-magnet-push-gm-160000931.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:15:12+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt eine gemischte Dynamik mit wachsenden Chancen durch positive Schlagzeilen zu technologischen Anleihen, aber auch erheblichen Risiken wie geopolitische Spannungen und potenzielle Abhangigkeiten von Konkurrenten. Die Schlagzeilen betreffen Nvidia, aber sie sind noch nicht si",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia Just Gained $349 Billion in a Single Day. How Much Higher Could the Stock Realistically Go?",
+          "link": "https://www.fool.com/investing/2026/12/22/nvidia-just-gained-usd349-billion-in-a-single-day-how-much-higher-could-the-stock-realistically-go/?.tsrc=rss"
+        },
+        {
+          "title": "Jensen Huang Texted Lutnick: “$40 Billion of Sales Gone” Over Licenses. China Is Now Upside for Nvidia, Not Risk",
+          "link": "https://www.tikr.com/blog/jensen-huang-texted-lutnick-40-billion-of-sales-gone-over-licenses-china-is-now-upside-for-nvidia-not-risk?ref=yahoofinance&tlnk=yf-261222-vpgrf536&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:15:16+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf ein externes Einkaufsroboter-System und deutet auf eine akzeptable Integration hin, was keinesfalls Kursrelevantes negatives Potential für Amazon impliziert.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Amazon finds an outside shopping bot it can live with",
+          "link": "https://www.retaildive.com/news/amazon-ai-agent-instinct-shopping-bot-partnership/886546/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:15:19+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Amazon finds an outside shopping bot it can live with",
+          "link": "https://www.retaildive.com/news/amazon-ai-agent-instinct-shopping-bot-partnership/886546/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5946,15 +5957,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 137.1,
+      "last": 137.38,
       "anchor": 111.04,
       "zone": [
-        131.83,
-        141.91
+        131.86,
+        141.97
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T17:10:22+00:00"
+      "time": "2026-12-22T17:15:25+00:00"
     }
   },
   "news_block": {
