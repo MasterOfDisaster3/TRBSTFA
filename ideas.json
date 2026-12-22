@@ -2974,5 +2974,59 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-22T06:05:20+00:00",
+    "comment": "Die aktuellen Strategien zeigten in den Tests gute Ergebnisse, jedoch fehlen geschlossene Trades. Dies deutet auf mögliche Defizite im Algorithmus oder in der Handelsumgebung hin. Es gibt eine Menge Raum für Verbesserungen durch kritische Bewertung der Parameter und die Entwicklung neuer Strategien.",
+    "ideas": [
+      {
+        "strategy": "trend_rsi(2, 15, 50, 100)",
+        "why": "Kompromiss zwischen sensibleren RSI-Regeln und stärkerem Trendsignalen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 20, 60)",
+        "why": "Fokussiert sich auf eine optimale Reversionssignalspanne.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(8, 200)",
+        "why": "Einfaches Schnittesignal für langes Zeithorizont.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(5, 25, 60, 120)",
+        "why": "Erweitertes Trendsignal mit hoher Sensibilität.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 12, 70)",
+        "why": "Kompromiss zwischen Reversionssignalen und Sensibilität.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 250)",
+        "why": "Langfristiges Schnittesignal für robuste Handelschancen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -20.0
+        }
+      }
+    ]
   }
 ]

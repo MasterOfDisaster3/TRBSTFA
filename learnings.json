@@ -4031,5 +4031,26 @@
       "Aktie: Ursache: Der Bot hat vermutlich keine Kursbewegungen getroffen, da es keine abgeschlossenen Trades gab. Ursache könnte in einem fehlenden Signal oder einer unzureichenden Analyse liegen."
     ],
     "time": "2026-12-22T04:34:52+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Sprachmodell",
+    "lessons": [
+      "Der Bot hat keine geschlossenen Trades, was darauf hindeutet, dass er möglicherweise inaktiv war oder keine handelbaren Bedingungen fand. Dies deutet auf eine mögliche Problemstelle hin, wie z.B. zu geringe Sensibilität der Regeln oder Mangel an passenden Handelsmöglichkeiten."
+    ],
+    "missing_info": [
+      "Termine wie Quartalszahlen, Makrodaten, Sektortrends"
+    ],
+    "missed": [
+      "Aktie: Keine spezifischen Aktien verpasst, aber fehlende Regeln, die Kursbewegungen erkennen und handeln können, wurden nicht berücksichtigt."
+    ],
+    "time": "2026-12-22T06:04:46+00:00"
   }
 ]

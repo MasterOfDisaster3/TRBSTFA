@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9353999699150429,
+  "fx_rate_to_eur": 0.9355000090331436,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -903,6 +903,10 @@
     {
       "time": "2026-12-22T05:34:40+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T06:04:42+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -1086,6 +1090,7 @@
       "f0a24d6b-ded1-307d-968a-432995994d18",
       "5487f757-9a70-3900-898f-eb57f6a71e30",
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
+      "7b70b617-0224-3c51-a6f6-c024dfadef52",
       "290218dc-08cc-37e1-9f62-28e4f722622b",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
@@ -1096,9 +1101,9 @@
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
-      "a022655c-4b1b-3cee-8fc9-96599e98fce3",
       "1eeda7f2-1f22-3124-bced-df25013e963d",
       "da0bcdf5-f7a7-3824-8280-e35f33016fff",
+      "a022655c-4b1b-3cee-8fc9-96599e98fce3",
       "db8d36b5-b732-3711-a9ca-b937586eafdd",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
@@ -1362,6 +1367,7 @@
     ],
     "AMZN": [
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
+      "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
@@ -1370,7 +1376,6 @@
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a2e99f29-9ff8-3ea6-bdb7-01067f3de9c2",
       "9f64b46b-677d-3191-accb-0d1728a0d13e",
-      "232f0ae4-6635-336b-b9f2-d8686368cfcd",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
@@ -1381,6 +1386,7 @@
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "232f0ae4-6635-336b-b9f2-d8686368cfcd",
       "a0306553-0cff-3574-afe0-62f13250c01f",
       "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
       "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
@@ -1823,8 +1829,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2003,32 +2009,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:24:17+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen beziehen sich auf SpaceX und weisen kein Kursrelevantes Ereignis für NVDA auf.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "If You Bought $1,000 of SpaceX at Its $150 Opening Trade, Here's What You'd Have Now -- and What I'd Do Next",
-          "link": "https://www.fool.com/investing/2026/12/21/if-you-bought-usd1-000-of-spacex-at-its-usd150-opening-trade-here-s-what-you-d-have-now-and-what-i-d-do-next/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:29:21+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile betrifft den Eigentum von amerikanischen Unternehmen und wirkt neutral. Es gibt aktuell keine Kursrelevanten Informationen, die die Strategie beeinflussen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Who Really Owns 5 of America’s Biggest Companies?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/really-owns-5-america-biggest-171606701.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:29:22+00:00",
       "symbol": "NVDA",
@@ -4996,6 +4976,32 @@
         {
           "title": "US Congress approves bill to tighten AI export controls amid Nvidia turmoil",
           "link": "https://uk.finance.yahoo.com/news/us-congress-approves-bill-tighten-012900082.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf eine Debatte über Jensen Huang, den CEO von Nvidia, und beinhaltet keine direkten Kursrelevanten Informationen, die die laufende Strategie beeinflussen könnten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "‘Why Do Democrats Hate Him So Much?’ Tech Analyst Defends Jensen Huang Amid Nvidia-Hugging Face Deal Backlash",
+          "link": "https://finance.yahoo.com/technology/ai/articles/why-democrats-hate-him-much-043414906.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "XE Stock Eyes Best Month Ever — Wall Street Sees Shares Doubling As Another Amazon-Backed Nuclear Project Clears NRC Hurdle",
+          "link": "https://stocktwits.com/news-articles/markets/equity/xe-stock-eyes-best-month-ever-wall-street-sees-shares-doubling-as-another-amazon-backed-nuclear-project-clears-nrc-hurdle/cNdh5QBRa4G?.tsrc=rss"
         }
       ]
     }

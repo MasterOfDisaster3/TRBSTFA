@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-22T04:34:54+00:00",
+    "time": "2026-12-22T06:04:48+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 7.18,
-      "Rohöl Brent (BZ=F)": 6.26,
-      "Weizen (ZW=F)": -0.98,
-      "Gold (GC=F)": -3.14,
-      "Erdgas (NG=F)": -8.57,
+      "Rohöl WTI (CL=F)": 6.93,
+      "Rohöl Brent (BZ=F)": 6.12,
+      "Weizen (ZW=F)": -0.89,
+      "Gold (GC=F)": -3.19,
+      "Erdgas (NG=F)": -8.31,
       "Volatilitätsindex VIX (^VIX)": -30.92,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
-      "Euro in Dollar (EURUSD=X)": -0.49
+      "Euro in Dollar (EURUSD=X)": -0.5
     }
   },
   "NVDA": {
@@ -79,26 +79,27 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-22T01:05:09+00:00",
-    "bias": "positiv",
-    "reason": "Die Aktie Amazon (AMZN) profitiert aus einer stärkeren S&P 500 und einem verstärkten AI-Rally, das in den Schlagzeilen erwähnt wird. Neben positiven Makroindikatoren wie dem fallenden Erdgaspreis und einer geringeren Volatilität, gibt es auch relevante Unterstützung durch positive Nachrichten und schlaglichtartige E-Mails, die auf KI und E-Commerce hindeuten.",
+    "time": "2026-12-22T06:05:02+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuellen Makroindikatoren und Schlagzeilen weisen beide positiv und negativ ausgerichtete Meldungen auf. Amazon profitiert von neueren Vertragsnachrichten, was zu kurzfristigen Preissenkungen bei Amazon-Äquivalenten führen kann. Allerdings gibt es auch Risse in der Marktlage, insbesondere mit den Zinsen, die langfristig eine Herausforderung darstellen könnten.",
     "risks": [
-      "Fallender Erdgaspreis könnte auf Dauer negative Folgen haben, da es zu einem Rückgang der Energiekosten und möglicherweise des Energiegewinnungsbusiness von Amazon führen könnte.",
-      "Der stärkere US-Dollar könnte negativen Einfluss auf die internationalen Einnahmen haben, insbesondere in den Regionen, in denen Amazon starke Präsenzen hat."
+      "Kurskorrekturen aufgrund von Zinsen und volatiler Marktumgebung",
+      "Wettbewerbsdruck und steigende Kosten durch Rohstoffpreisbewegungen",
+      "Gesundheitsrisiken, da der Coronavirus immer noch eine Unsicherheit darstellt",
+      "Regulierungen in Cloud-Diensten, die Amazon beeinträchtigen können"
     ],
     "related": [
       "AMZN",
       "AMZN.DE",
-      "ADBE",
-      "NFLX",
-      "INTC",
-      "CL=F"
+      "ADS.DE",
+      "CL=F",
+      "GC=F"
     ],
     "topics": [
-      "Künstliche Intelligenz",
+      "Coronavirus",
       "E-Commerce",
-      "Cloud-Dienste",
-      "Semiconductor-Markt"
+      "Cloud Services",
+      "Retail Trade"
     ]
   },
   "GOOGL": {
