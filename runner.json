@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9340000015587807,
-  "last_equity": 10023.813173786162,
+  "fx_rate_to_eur": 0.934099949467831,
+  "last_equity": 10023.933199420928,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1519,6 +1519,10 @@
     {
       "time": "2026-12-22T19:00:28+00:00",
       "equity": 10023.81
+    },
+    {
+      "time": "2026-12-22T19:05:43+00:00",
+      "equity": 10023.93
     }
   ],
   "start_capital": 10000.0,
@@ -1789,7 +1793,8 @@
     ],
     "NVDA": [
       "46713f8b-e3d2-4cc5-af1a-0563338b476a",
-      "f9379731-9c9c-49d3-ab75-c6c4d385abc7",
+      "1b41a143-c7c9-3ba9-b5be-c9e315f2d2e7",
+      "3cadaecb-d9eb-34bb-b666-3c223e0071fe",
       "9e1fef3b-ba77-3191-b5fe-4f224c1459f8",
       "318e7627-924b-3937-a56b-1cd3af577716",
       "4a50a203-c996-3b0b-8e58-36601a2a4dd3",
@@ -1799,13 +1804,15 @@
       "099e9140-5166-370d-9ddd-9b3821c6fcb8",
       "16e98903-5f86-3a77-9b46-c1d2c058c790",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
+      "cfb41242-2473-3a62-82c7-1f186cbd6dc0",
       "cac3ae54-e7f7-355e-9422-cd650cbb0c69",
-      "bed07236-2a35-3efb-93cf-e4c165000e72",
-      "0ca5ea35-f144-3868-b5cf-6b5e3fd45f35",
       "8737d006-5e26-3ecd-a179-ce808ca12248",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "e50749c0-c1e2-362b-a535-cd4d15971d2f",
       "5fff6b2a-9832-3811-b1b0-92a57807bcfc",
+      "f9379731-9c9c-49d3-ab75-c6c4d385abc7",
+      "bed07236-2a35-3efb-93cf-e4c165000e72",
+      "0ca5ea35-f144-3868-b5cf-6b5e3fd45f35",
       "fbc19902-3492-4f6b-8c54-7b67f499babf",
       "2c0e3b8e-57e6-3e55-9d92-b2175b375ec7",
       "171fac8f-b075-36ab-b617-832a7ac195a0",
@@ -2084,10 +2091,7 @@
       "1563e0a0-9d4b-3f3d-aec6-f544309a7552",
       "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
       "fdf509de-fdf6-30c7-ad19-cdecd5dcd700",
-      "f586bb2b-fa21-3679-b884-682b51832b50",
-      "6a11a919-0a3f-3352-88e9-851dfd424fb1",
-      "a734422d-929a-3f9c-8f04-5a13966896ad",
-      "2c9f849b-f70d-39b1-92a9-2c30b5603159"
+      "f586bb2b-fa21-3679-b884-682b51832b50"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2984,37 +2988,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T19:00:10+00:00",
-    "MSFT": "2026-12-22T19:00:12+00:00",
-    "NVDA": "2026-12-22T19:00:14+00:00",
-    "AMZN": "2026-12-22T19:00:15+00:00",
-    "GOOGL": "2026-12-22T19:00:14+00:00",
-    "META": "2026-12-22T19:00:18+00:00",
-    "JPM": "2026-12-22T19:00:17+00:00",
-    "XOM": "2026-12-22T19:00:08+00:00",
-    "KO": "2026-12-22T19:00:15+00:00",
-    "SPY": "2026-12-22T19:00:23+00:00",
-    "SH": "2026-12-22T19:00:21+00:00",
-    "PSQ": "2026-12-22T18:59:39+00:00",
-    "ANT": "2026-12-22T19:00:26+00:00"
+    "AAPL": "2026-12-22T19:05:10+00:00",
+    "MSFT": "2026-12-22T19:05:08+00:00",
+    "NVDA": "2026-12-22T19:05:12+00:00",
+    "AMZN": "2026-12-22T19:05:10+00:00",
+    "GOOGL": "2026-12-22T19:05:11+00:00",
+    "META": "2026-12-22T19:05:13+00:00",
+    "JPM": "2026-12-22T19:05:14+00:00",
+    "XOM": "2026-12-22T19:05:16+00:00",
+    "KO": "2026-12-22T19:05:14+00:00",
+    "SPY": "2026-12-22T19:05:18+00:00",
+    "SH": "2026-12-22T19:02:48+00:00",
+    "PSQ": "2026-12-22T19:02:56+00:00",
+    "ANT": "2026-12-22T19:05:22+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:00:06+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Apple (AAPL) zeigt starke Wachstumspotenzial im Voraussichtszeitraum und die aktuellen Schlagzeilen beziehen sich auf langfristige Herausforderungen, die erst mit der nächsten Kerze sichtbar werden. Die Makrobedingungen sind momentan positiv.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "It’s “Going to Be Impossible” for Apple to Catch Up in AI, per Mark Gurman. Can Its Premium Survive That?",
-          "link": "https://www.tikr.com/blog/its-going-to-be-impossible-for-apple-to-catch-up-in-ai-per-mark-gurman-can-its-premium-survive-that?ref=yahoofinance&tlnk=yf-261222-87rfgjjw&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:00:09+00:00",
       "symbol": "MSFT",
@@ -6142,6 +6131,28 @@
           "link": "https://finance.yahoo.com/small-business/articles/billionaire-lucy-guo-pledges-wish-174718615.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T19:05:13+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Stifel Says AI Chip Boom Is Slowing but Not Breaking",
+          "link": "https://finance.yahoo.com/technology/ai/articles/stifel-says-ai-chip-boom-190016031.html?.tsrc=rss"
+        },
+        {
+          "title": "An Activist Investor Just Took a Big Stake in Flowers Foods. Is the Stock Finally a Buy?",
+          "link": "https://www.fool.com/investing/2026/12/22/an-activist-investor-just-took-a-big-stake-in-flowers-foods-is-the-stock-finally-a-buy/?.tsrc=rss"
+        },
+        {
+          "title": "WidePoint Soars on Contract Re-Award",
+          "link": "https://www.fool.com/investing/2026/12/22/widepoint-soars-on-contract-re-award/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6149,15 +6160,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.76,
+      "last": 136.55,
       "anchor": 111.04,
       "zone": [
-        131.8,
-        141.85
+        131.78,
+        141.8
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T19:00:26+00:00"
+      "time": "2026-12-22T19:05:22+00:00"
     }
   },
   "news_block": {

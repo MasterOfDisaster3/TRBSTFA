@@ -4,34 +4,34 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,340.00 |
-| Marktwert Portfolio | 1,852.96 | 1,730.66 |
-| Liquidität (Cash) | 8,170.85 | 7,631.58 |
-| **Depotwert gesamt** | **10,023.81** | **9,362.24** |
-| **Performance seit Start** | **+23.81 (+0.24 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.10 % | |
+| Startkapital | 10,000.00 | 9,341.00 |
+| Marktwert Portfolio | 1,853.08 | 1,730.96 |
+| Liquidität (Cash) | 8,170.85 | 7,632.39 |
+| **Depotwert gesamt** | **10,023.93** | **9,363.36** |
+| **Performance seit Start** | **+23.93 (+0.24 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.08 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.90
-- MSFT (aufwaerts): hold – Kurs 458.21
-- NVDA (volatil): hold – Kurs 135.53
-- AMZN (aufwaerts): hold – Kurs 271.91
-- GOOGL (abwaerts): hold – Kurs 289.77
-- META (aufwaerts): hold – Kurs 734.82
-- JPM (seitwaerts): hold – Kurs 306.72
-- XOM (aufwaerts): hold – Kurs 158.66
+- AAPL (aufwaerts): hold – Kurs 341.88
+- MSFT (aufwaerts): hold – Kurs 458.08
+- NVDA (volatil): hold – Kurs 135.42
+- AMZN (aufwaerts): hold – Kurs 271.94
+- GOOGL (abwaerts): hold – Kurs 289.80
+- META (aufwaerts): hold – Kurs 735.12
+- JPM (seitwaerts): hold – Kurs 306.76
+- XOM (aufwaerts): hold – Kurs 158.64
 - KO (aufwaerts): hold – Kurs 93.28
-- SPY (seitwaerts): hold – Kurs 728.14
+- SPY (seitwaerts): hold – Kurs 727.95
 - SH (seitwaerts): hold – Kurs 33.98
-- PSQ (seitwaerts): hold – Kurs 27.13
+- PSQ (seitwaerts): hold – Kurs 27.12
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.72 | 920.16 | +0.77 |
+| JPM | 3 | 304.38 | 306.76 | 920.28 | +0.78 |
 | KO | 10 | 93.43 | 93.28 | 932.80 | -0.16 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
