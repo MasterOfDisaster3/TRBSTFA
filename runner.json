@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9352999521903254,
+  "fx_rate_to_eur": 0.9353999699150429,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -891,6 +891,10 @@
     {
       "time": "2026-12-22T04:04:44+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T04:34:48+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -1070,6 +1074,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "db227381-2734-3d59-bf74-21b9202c27b7",
       "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
       "0c7df52e-97d8-3ae0-92a7-1649d7c72a67",
       "05df068e-43e4-3396-8e95-9975d9d84d00",
@@ -1079,15 +1084,16 @@
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
-      "c97d0848-dd46-30ee-94fd-cd72043f45b0",
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "a022655c-4b1b-3cee-8fc9-96599e98fce3",
       "9fe8c151-f013-3e41-89c5-07c721c5a8b0",
       "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
-      "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "1eeda7f2-1f22-3124-bced-df25013e963d",
+      "da0bcdf5-f7a7-3824-8280-e35f33016fff",
+      "c97d0848-dd46-30ee-94fd-cd72043f45b0",
+      "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
       "78f542a3-8e58-3804-ae6b-df1a1c433a65",
       "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
@@ -1352,15 +1358,17 @@
       "9f64b46b-677d-3191-accb-0d1728a0d13e",
       "232f0ae4-6635-336b-b9f2-d8686368cfcd",
       "a0306553-0cff-3574-afe0-62f13250c01f",
+      "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
+      "db227381-2734-3d59-bf74-21b9202c27b7",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
       "e22de729-96a8-3548-a243-b920805e7269",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
-      "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
-      "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
+      "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "db25752b-1416-3cda-8bbf-389e9dec2af8",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
@@ -1559,6 +1567,7 @@
     ],
     "META": [
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "db227381-2734-3d59-bf74-21b9202c27b7",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "42c7b8e4-b597-3666-8a98-36de63abe278",
@@ -1571,12 +1580,12 @@
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
       "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
       "55b54d0b-e361-3006-8f8c-4c2523778753",
-      "090aa511-a612-39f7-b880-c5e983026b2f",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
+      "090aa511-a612-39f7-b880-c5e983026b2f",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
@@ -1695,6 +1704,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "0358ba27-4000-34c8-8b0c-cd06194ec9c8",
       "0cc3c2e2-ceb5-3111-8200-e47bd259c3e6",
       "7aafc815-4d81-3740-a733-27580f955a45",
       "e804d221-b499-3fcf-97fd-37bc6cc12a91",
@@ -1712,9 +1722,9 @@
       "0b4f87ca-8fab-31fd-8df4-2592be8e4580",
       "2c729285-ca13-3652-b709-0b5ae4cf5e62",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
-      "a52618f2-4d9b-35d9-98ec-a90274b546f0",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "a52618f2-4d9b-35d9-98ec-a90274b546f0",
       "f391d87d-e429-3b43-ac77-57ffbbfb76db",
       "43933f4c-dcaa-3339-bc8c-1f4587669a29",
       "62af6c31-4d85-3fcd-9ac0-3b7d988a78fd",
@@ -1798,13 +1808,16 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
+      "de23152a-aa1b-3778-8887-bcc493f5e5a0",
+      "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
+      "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
@@ -1816,12 +1829,12 @@
       "b2a1630d-203d-34af-b62c-5f950f7f4486",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
       "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
-      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
+      "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "5a163987-3090-38c5-8a40-bc332343f670",
-      "7247f536-b131-3b81-bfee-5eb1840f976e",
       "73af3342-9db3-3aaa-8bf0-2eefca605fd4",
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "51c8cc74-bf1e-4821-8f87-a26b95e56134",
@@ -1974,83 +1987,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:09:21+00:00",
-      "symbol": "NVDA",
-      "decision": "nachkaufen",
-      "reason": "Die Schlagzeile deutet auf mögliche Auswirkungen von AI-Entwicklungen auf NVDA hin, was zu Panikverkaufsgerüchten führen könnte, obwohl das Unternehmen selbst nicht unmittelbar getroffen ist. Der positive Makrolage und die aktuelle Stärke des Kurses deuten auf eine kurzfristige Reaktion hin, die sic",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Opinion: If AI Is Revolutionary, “It Has to Be the Users” Who Benefit Most. Time to Rotate Out of Nvidia?",
-          "link": "https://www.tikr.com/blog/opinion-if-ai-is-revolutionary-it-has-to-be-the-users-who-benefit-most-time-to-rotate-out-of-nvidia?ref=yahoofinance&tlnk=yf-261221-gp8pcw7h&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:09:32+00:00",
-      "symbol": "ANT",
-      "decision": "kauf_pausieren",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "ANT Stock On Track For Worst Day Since IPO, Sheds Over $200B On Nasdaq-100 Debut",
-          "link": "https://stocktwits.com/news-articles/markets/equity/ant-stock-on-track-for-worst-day-since-ipo-sheds-over-200-b-on-nasdaq-100-debut/cNdQgCbRaEB?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:14:21+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Neue Schlagzeile bezieht sich auf die Personalebene und hat keine direkte Auswirkung auf den Aktienkurs von MSFT.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Decrypt’s Person of the Year 2026: Jensen Huang, the Man the AI Industry Can’t Afford to Lose",
-          "link": "https://decrypt.co/385280/decrypt-person-year-2026-nvidia-jensen-huang?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:14:22+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen betreffen den Vorstand und die Zukunftsperspektiven von NVDA, jedoch nicht direkt die laufende Aktienstrategie. Das positive Lagebild und die Makrolage bleiben unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Decrypt’s Person of the Year 2026: Jensen Huang, the Man the AI Industry Can’t Afford to Lose",
-          "link": "https://decrypt.co/385280/decrypt-person-year-2026-nvidia-jensen-huang?.tsrc=rss"
-        },
-        {
-          "title": "Jensen Huang Thinks Robots Will Be Nvidia's Next Big Market. Here's What $10,000 Invested in the Chipmaker Today Could Become.",
-          "link": "https://www.fool.com/investing/2026/12/21/jensen-huang-thinks-robots-will-be-nvidia-s-next-big-market-here-s-what-usd10-000-invested-in-the-chipmaker-today-could-become/?.tsrc=rss"
-        },
-        {
-          "title": "‘The Knives Are Going to Be Sharper,’ Says Dan Ives of NVIDIA’s Washington Fight. The Stock Is Up 11% in a Week. Here’s What It Means for a 65-Year-Old With $150,000 in NVDA",
-          "link": "https://247wallst.com/investing/2026/12/21/the-knives-are-going-to-be-sharper-says-dan-ives-of-nvidias-washington-fight-the-stock-is-up-11-in-a-week-heres-what-it-means-for-a-65-year-old-with-150000-in-nvda/?.tsrc=rss"
-        },
-        {
-          "title": "Why Ondas Stock Is Skyrocketing Today",
-          "link": "https://www.fool.com/investing/2026/12/21/why-ondas-stock-is-skyrocketing-today/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:14:25+00:00",
-      "symbol": "XOM",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf eine hypothetische Einnahmequelle durch Dividendendividenden und bietet keine direkten Informationen über die finanzielle Situation oder den Kurs von XOM. Das Lagebild zeigt eine Mischung von positiven und negativen Trends, aber keine klaren Anzeichen für eine Änderu",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Can Oil Majors Replace a $9,385 Yearly Income? A $250K Dividend Test",
-          "link": "https://247wallst.com/personal-finance/2026/12/21/can-250000-in-big-oil-dividends-ride-out-the-next-oil-price-crash/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:14:35+00:00",
       "symbol": "ANT",
@@ -4947,6 +4883,87 @@
         {
           "title": "What Barchart Options Data Says Comes Next for Anthropic Stock as ANT Joins the Nasdaq-100",
           "link": "https://www.barchart.com/story/news/9385640/what-barchart-options-data-says-comes-next-for-anthropic-stock-as-ant-joins-the-nasdaq-100?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Strukturelle Änderungen und Geopolitische Risiken im Lagebild, sowie relevante Nachrichten über die Aktie NVDA.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia And Palantir Face Selling From ARK – But Cathie Wood Is Doubling Down On This Beaten-Down Air-Taxi Stock",
+          "link": "https://stocktwits.com/news-articles/markets/equity/cathie-wood-ark-buys-achr-stock-sells-nvda-meta-pltr-amzn/cNdhTuaRaEw?.tsrc=rss"
+        },
+        {
+          "title": "Asian shares mostly fall after US approves chip exports controls on China",
+          "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-mostly-fall-us-041823743.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "What’s Behind Agility Robotics’ (AGLT) Eye-Popping 57% Rally in Just 3 Days?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/behind-agility-robotics-aglt-eye-040906251.html?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia And Palantir Face Selling From ARK – But Cathie Wood Is Doubling Down On This Beaten-Down Air-Taxi Stock",
+          "link": "https://stocktwits.com/news-articles/markets/equity/cathie-wood-ark-buys-achr-stock-sells-nvda-meta-pltr-amzn/cNdhTuaRaEw?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf andere Unternehmen und gibt keine direkten Indikatoren für Meta. Der gegenwärtige Marktstatus ist neutral, und die Entwicklungstrends sind ausgewogen. Der VIX-Index und die Zinssätze weisen auf stabilisierende Marktrisiken hin, während Rohstoffe und Währungen variier",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia And Palantir Face Selling From ARK – But Cathie Wood Is Doubling Down On This Beaten-Down Air-Taxi Stock",
+          "link": "https://stocktwits.com/news-articles/markets/equity/cathie-wood-ark-buys-achr-stock-sells-nvda-meta-pltr-amzn/cNdhTuaRaEw?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Dividenden und Vergleich zweier Aktien, ohne direkte Bezug zu KO. Die aktuelle Makrolage und der Fallende Erdgas-Kurs haben im Moment die größeren Auswirkungen und werden für eine Strategieänderung nicht ausreichen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Better Dividend Stock to Buy Before the End of the Year With $1,000: Coca-Cola or Realty Income?",
+          "link": "https://www.fool.com/investing/2026/12/21/better-dividend-stock-to-buy-before-the-end-of-the-year-with-1000-coca-cola-or-realty-income/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "headlines": [
+        {
+          "title": "ANT Stock Extends Slide After Nasdaq-100 Inclusion: Anthropic AI Agents Did 200X More Work In October Than March, Says Beth Kindig",
+          "link": "https://stocktwits.com/news-articles/markets/equity/ant-stock-extends-slide-after-nasdaq-100-inclusion-anthropic-ai-agents-did-200-x-more-work-in-october-than-march-says-beth-kindig/cNdhc5VRaEx?.tsrc=rss"
+        },
+        {
+          "title": "Anthropic Has a New Top-Ranked Claude, So Why Did Its Stock Fall?",
+          "link": "https://beincrypto.com/anthropic-claude-opus-stock-nasdaq-100/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
+        },
+        {
+          "title": "‘The AI Bubble Has Popped’: Michael Burry Nears Short Bet Against Anthropic, Warns Trillion-Dollar AI Valuations Are Unjustified",
+          "link": "https://finance.yahoo.com/technology/ai/articles/ai-bubble-popped-michael-burry-032536034.html?.tsrc=rss"
         }
       ]
     }

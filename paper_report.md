@@ -4,24 +4,24 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,353.00 |
-| Marktwert Portfolio | 4,499.40 | 4,208.29 |
-| Liquidität (Cash) | 5,496.47 | 5,140.85 |
-| **Depotwert gesamt** | **9,995.87** | **9,349.14** |
+| Startkapital | 10,000.00 | 9,354.00 |
+| Marktwert Portfolio | 4,499.40 | 4,208.74 |
+| Liquidität (Cash) | 5,496.47 | 5,141.40 |
+| **Depotwert gesamt** | **9,995.87** | **9,350.14** |
 | **Performance seit Start** | **-4.13 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9353 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9354 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
 - MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44
-- AMZN (aufwaerts): hold – Kurs 269.62
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich auf allgemeine Marktmotivation und weisen keine spezifischen Kursbewegungsgründe für GOOGL hin.)
-- META (seitwaerts): hold – Kurs 722.49
+- NVDA (volatil): hold – Kurs 141.44; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Strukturelle Änderungen und Geopolitische Risiken im Lagebild, sowie relevante Nachrichten über die Aktie NVDA.)
+- AMZN (aufwaerts): hold – Kurs 269.62; 2 neue Meldung(en), Sprachmodell: unveraendert ()
+- GOOGL (abwaerts): hold – Kurs 290.16
+- META (seitwaerts): hold – Kurs 722.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf andere Unternehmen und gibt keine direkten Indikatoren für Meta. Der gegenwärtige Marktstatus ist neutral, und die Entwicklungstrends sind ausgewogen. Der VIX-Index und die Zinssätze weisen auf stabilisierende Marktrisiken hin, während Rohstoffe und Währungen variier)
 - JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
-- KO (aufwaerts): hold – Kurs 92.78
+- KO (aufwaerts): hold – Kurs 92.78; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Dividenden und Vergleich zweier Aktien, ohne direkte Bezug zu KO. Die aktuelle Makrolage und der Fallende Erdgas-Kurs haben im Moment die größeren Auswirkungen und werden für eine Strategieänderung nicht ausreichen.)
 - SPY (volatil): hold – Kurs 731.48
 - SH (volatil): hold – Kurs 33.82
 - PSQ (volatil): hold – Kurs 26.73

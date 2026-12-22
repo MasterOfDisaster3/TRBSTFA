@@ -1,38 +1,39 @@
 {
   "_makro": {
-    "time": "2026-12-22T04:04:51+00:00",
+    "time": "2026-12-22T04:34:54+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 6.86,
-      "Rohöl Brent (BZ=F)": 6.11,
-      "Weizen (ZW=F)": -0.93,
-      "Gold (GC=F)": -2.95,
-      "Erdgas (NG=F)": -8.26,
+      "Rohöl WTI (CL=F)": 7.18,
+      "Rohöl Brent (BZ=F)": 6.26,
+      "Weizen (ZW=F)": -0.98,
+      "Gold (GC=F)": -3.14,
+      "Erdgas (NG=F)": -8.57,
       "Volatilitätsindex VIX (^VIX)": -30.92,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
-      "Euro in Dollar (EURUSD=X)": -0.48
+      "Euro in Dollar (EURUSD=X)": -0.49
     }
   },
   "NVDA": {
-    "time": "2026-12-22T03:35:36+00:00",
+    "time": "2026-12-22T04:35:10+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Makroindikatoren weisen einige Schwankungen auf, aber insgesamt kein starkes Negative Signal. Die Aktie NVDA hat sich in den letzten fünf Tagen sehr gut entwickelt, was ein positiver Tipp ist. Allerdings gibt es auch einige Herausforderungen, insbesondere im GPU-Markt und in der Tech-Industrie allgemein.",
+    "reason": "Die aktuellen Makroindikatoren sind gemischt, mit einigen positiven wie der Zinssenkung und einigen negativen wie den fallenden Rohölpreisen. Die Aktie NVDA hat sich in den letzten Tagen stark erholt, was ein positiver Trend deutet. Allerdings gibt es einige schlaglichtartige Risiken, darunter die ARK-Gestionärin Cathie Wood, die Nvidia und Palantir verkaufen will, und Warnungen bezüglich des Nachwuchsaufbaus bei Microsoft. Im Semikonduktor-Sektor gibt es wachsende Bedenken bezüglich der Chipmobilitätskrise und wachsender Nachfrage nach Halbleitern für die Automobilindustrie.",
     "risks": [
-      "GPU-Markt-Konkurrenz: Die GPU-Auslieferungen von AMD und NVIDIA sind in Rückgang, was mögliche Konkurrenzbedrohung für NVDA bedeuten könnte.",
-      "Geopolitische Risiken: Es gibt Befürchtungen, dass die Chinas Wirtschaft von US-Chips abhängig ist, was potenzielle Marktinstabilität bedeuten könnte.",
-      "Tech-Industrie-Herausforderungen: Die Beschleunigung von KI-Beschleunigern durch Hersteller wie AMD könnte den traditionellen Grafikkartenmarkt verändern.",
-      "Interne Herausforderungen: AMD und Microsoft haben Ansteigungen, aber auch Verkäufe, die die Stabilität des Marktes beeinflussen können."
+      "Risiko von ARK Investment Management, die möglicherweise die Aktie von Nvidia und Palantir verkaufen will",
+      "Warnungen von Microsoft CEO Mustafa Suleyman über die Nachwuchsaufbauerichtung der Firma",
+      "Zunehmende Nachfrage nach Halbleitern für die Automobilindustrie, was möglicherweise zu kurzfristigen Preissenkungen führen kann",
+      "Zunehmende Marktuncertainty durch die Chipmobilitätskrise und die damit verbundene Unsicherheit"
     ],
     "related": [
       "AMD",
       "MSFT",
-      "GOOGL",
-      "FSLY"
+      "TSLA",
+      "AAPL",
+      "INTC"
     ],
     "topics": [
-      "AMD",
-      "GPU-Markt",
-      "Tech-Industrie",
-      "Koreanische Wirtschaft"
+      "Chipmobilitätskrise",
+      "Semikonduktor-Markt",
+      "Automotive-Trends",
+      "Apple"
     ]
   },
   "JPM": {
