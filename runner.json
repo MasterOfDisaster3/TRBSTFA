@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10024.144136920928,
+  "last_equity": 10024.853228107451,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1543,6 +1543,10 @@
     {
       "time": "2026-12-22T19:30:29+00:00",
       "equity": 10024.14
+    },
+    {
+      "time": "2026-12-22T19:35:31+00:00",
+      "equity": 10024.85
     }
   ],
   "start_capital": 10000.0,
@@ -1816,6 +1820,8 @@
     ],
     "NVDA": [
       "46713f8b-e3d2-4cc5-af1a-0563338b476a",
+      "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
+      "8b28ebff-39ed-33a5-bfd9-526594e9d6f1",
       "3f1a141f-2272-3077-9443-f50dae12237c",
       "a5029380-0505-3803-a90a-521673743bac",
       "1b41a143-c7c9-3ba9-b5be-c9e315f2d2e7",
@@ -2112,12 +2118,11 @@
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "b30ba984-f085-3448-9184-7309a4cd8e67",
       "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
-      "285a0225-7b97-37d8-86c6-848ac065494b",
-      "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
-      "a35404bb-5600-31c9-9dec-81f3a15d30c4"
+      "285a0225-7b97-37d8-86c6-848ac065494b"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
+      "8457b31a-a75c-3d63-bd01-08a8b988263e",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "6845f157-4b33-3709-8c92-10983bc4a568",
       "af14ed49-edfe-3659-8b81-46373aa4d3d4",
@@ -2792,8 +2797,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2807,13 +2812,14 @@
       "49535710-9d31-332c-aeba-216a71ce77aa",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
+      "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
       "3c5d9822-a059-323d-b1b9-211ada374f2d",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "28c9871e-0ca3-3a6d-b6fa-94ce6ec1f3b0",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
-      "7219ec65-c255-380d-ba2d-f12e3c1c537a",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
+      "7219ec65-c255-380d-ba2d-f12e3c1c537a",
       "b9190b52-7c44-3e55-9753-723f509d2da4",
       "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
@@ -3019,78 +3025,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T19:30:11+00:00",
-    "MSFT": "2026-12-22T19:30:13+00:00",
-    "NVDA": "2026-12-22T19:30:16+00:00",
-    "AMZN": "2026-12-22T19:30:16+00:00",
-    "GOOGL": "2026-12-22T19:30:17+00:00",
-    "META": "2026-12-22T19:30:19+00:00",
-    "JPM": "2026-12-22T19:30:18+00:00",
-    "XOM": "2026-12-22T19:30:18+00:00",
-    "KO": "2026-12-22T19:30:14+00:00",
-    "SPY": "2026-12-22T19:30:23+00:00",
-    "SH": "2026-12-22T19:29:03+00:00",
-    "PSQ": "2026-12-22T19:30:20+00:00",
-    "ANT": "2026-12-22T19:30:26+00:00"
+    "AAPL": "2026-12-22T19:35:09+00:00",
+    "MSFT": "2026-12-22T19:35:13+00:00",
+    "NVDA": "2026-12-22T19:35:14+00:00",
+    "AMZN": "2026-12-22T19:35:17+00:00",
+    "GOOGL": "2026-12-22T19:35:18+00:00",
+    "META": "2026-12-22T19:35:18+00:00",
+    "JPM": "2026-12-22T19:35:20+00:00",
+    "XOM": "2026-12-22T19:34:49+00:00",
+    "KO": "2026-12-22T19:35:15+00:00",
+    "SPY": "2026-12-22T19:35:26+00:00",
+    "SH": "2026-12-22T19:34:40+00:00",
+    "PSQ": "2026-12-22T19:34:30+00:00",
+    "ANT": "2026-12-22T19:35:28+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:10:09+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Chip stocks tumble as Washington moves to tighten AI export controls",
-          "link": "https://www.proactiveinvestors.com/companies/news/1103979/chip-stocks-tumble-as-washington-moves-to-tighten-ai-export-controls-1103979.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:10:10+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "neue Vertragsnachrichten und mögliche Auswirkungen auf Kosteneinordnung von Amazon, das diese Firma direkt trifft",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Goldman Sees 5 Tech Giants Selling $440 Billion of Bonds in 2027. That Could Cost Amazon and Alphabet More",
-          "link": "https://www.tikr.com/blog/goldman-sees-5-tech-giants-selling-440-billion-of-bonds-in-2027-that-could-cost-amazon-and-alphabet-more?ref=yahoofinance&tlnk=yf-261222-crgvfr44&.tsrc=rss"
-        },
-        {
-          "title": "Investors Heavily Search Amazon.com, Inc. (AMZN): Here is What You Need to Know",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-heavily-search-amazon-com-130005146.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:10:13+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich auf allgemeine Marktentwicklungen und die strategische Position von Google, ohne dass ein direkter Einfluss auf die Aktie GOOGL erwartet wird. Die Vorkommnisse sind eher allgemein und haben noch keine konkreten Auswirkungen. Die strategische Position bleibt stabil",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Goldman Sees 5 Tech Giants Selling $440 Billion of Bonds in 2027. That Could Cost Amazon and Alphabet More",
-          "link": "https://www.tikr.com/blog/goldman-sees-5-tech-giants-selling-440-billion-of-bonds-in-2027-that-could-cost-amazon-and-alphabet-more?ref=yahoofinance&tlnk=yf-261222-crgvfr44&.tsrc=rss"
-        },
-        {
-          "title": "Here is What to Know Beyond Why Alphabet Inc. (GOOGL) is a Trending Stock",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-alphabet-inc-130007069.html?.tsrc=rss"
-        },
-        {
-          "title": "Here is What to Know Beyond Why Alphabet Inc. (GOOG) is a Trending Stock",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-alphabet-inc-130004517.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:10:17+00:00",
       "symbol": "META",
@@ -6171,6 +6121,49 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/case-cash-rich-stocks-etfs-182100666.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T19:35:16+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und keine klaren Anhaltspunkte für eine Handlung; Schlagzeile bezieht sich nur allgemein auf NVDA.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Is Nvidia Stock A Buy Right Now?",
+          "link": "https://www.trefis.com/stock/nvda/articles/637568/is-nvidia-stock-a-buy-right-now-2/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:35:19+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "The One Number X-Energy Stock Investors Should Watch",
+          "link": "https://www.trefis.com/stock/xe/articles/637553/the-one-number-x-energy-stock-investors-should-watch/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:35:31+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "US tech stocks slide after AI chip export crackdown",
+          "link": "https://uk.finance.yahoo.com/news/us-tech-stocks-slide-ai-192059755.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6178,15 +6171,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 137.05,
+      "last": 136.54,
       "anchor": 111.04,
       "zone": [
-        131.83,
-        141.9
+        131.78,
+        141.8
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T19:30:26+00:00"
+      "time": "2026-12-22T19:35:28+00:00"
     }
   },
   "news_block": {
