@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9340000015587807,
-  "last_equity": 10021.123171344756,
+  "last_equity": 10020.918215290068,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1487,6 +1487,10 @@
     {
       "time": "2026-12-22T18:20:26+00:00",
       "equity": 10021.12
+    },
+    {
+      "time": "2026-12-22T18:25:24+00:00",
+      "equity": 10020.92
     }
   ],
   "start_capital": 10000.0,
@@ -1765,16 +1769,17 @@
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "05f01504-1866-3e7e-89e8-5531af24e9e5",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
-      "d17e15d9-b8e1-3b86-97f4-4f3164c57ea3",
       "bed07236-2a35-3efb-93cf-e4c165000e72",
       "0ca5ea35-f144-3868-b5cf-6b5e3fd45f35",
       "2c0e3b8e-57e6-3e55-9d92-b2175b375ec7",
       "171fac8f-b075-36ab-b617-832a7ac195a0",
+      "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "e50749c0-c1e2-362b-a535-cd4d15971d2f",
       "5fff6b2a-9832-3811-b1b0-92a57807bcfc",
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "62abe28d-0153-33df-9429-b37f06a848f2",
       "f8b41ea9-2c6e-3723-9c78-c0f3fdfd855a",
+      "d17e15d9-b8e1-3b86-97f4-4f3164c57ea3",
       "d7fe0995-d91a-37be-a77d-08dc98f745c9",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "0d7ca855-c9a7-30b6-9056-c9b44919196d",
@@ -2054,8 +2059,7 @@
       "f17e7368-0891-38b1-86c7-1fd8620d1f59",
       "e609c1e6-79de-382e-91f4-8406686ada71",
       "f102c516-4af8-37ed-b712-5725f1693f4a",
-      "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
-      "bbd358b0-08d5-3027-aa98-5070d3f06c5a"
+      "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2230,6 +2234,8 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "6431c90c-f958-4c5a-86be-f3f8af9303f5",
+      "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "62e86607-b378-317d-88cb-30fb5e555e94",
       "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
@@ -2722,8 +2728,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2946,55 +2952,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T18:20:06+00:00",
-    "MSFT": "2026-12-22T18:20:04+00:00",
-    "NVDA": "2026-12-22T18:20:12+00:00",
-    "AMZN": "2026-12-22T18:20:09+00:00",
-    "GOOGL": "2026-12-22T18:20:13+00:00",
-    "META": "2026-12-22T18:20:15+00:00",
-    "JPM": "2026-12-22T18:20:15+00:00",
-    "XOM": "2026-12-22T18:20:09+00:00",
-    "KO": "2026-12-22T18:20:18+00:00",
-    "SPY": "2026-12-22T18:20:21+00:00",
-    "SH": "2026-12-22T18:18:54+00:00",
-    "PSQ": "2026-12-22T18:18:31+00:00",
-    "ANT": "2026-12-22T18:20:24+00:00"
+    "AAPL": "2026-12-22T18:25:08+00:00",
+    "MSFT": "2026-12-22T18:25:10+00:00",
+    "NVDA": "2026-12-22T18:25:11+00:00",
+    "AMZN": "2026-12-22T18:25:12+00:00",
+    "GOOGL": "2026-12-22T18:25:10+00:00",
+    "META": "2026-12-22T18:25:14+00:00",
+    "JPM": "2026-12-22T18:25:14+00:00",
+    "XOM": "2026-12-22T18:25:15+00:00",
+    "KO": "2026-12-22T18:25:02+00:00",
+    "SPY": "2026-12-22T18:25:13+00:00",
+    "SH": "2026-12-22T18:24:13+00:00",
+    "PSQ": "2026-12-22T18:25:16+00:00",
+    "ANT": "2026-12-22T18:25:22+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T13:40:07+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Gewinnwarnung, Übernahme, Regulierung oder Verbot, das diese Firma direkt trifft",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Jensen Huang's Nvidia comeback tour comes with a trust problem and a massive business shift",
-          "link": "https://finance.yahoo.com/markets/article/jensen-huangs-nvidia-comeback-tour-comes-with-a-trust-problem-and-a-massive-business-shift-133806880.html?.tsrc=rss"
-        },
-        {
-          "title": "Brad Gerstner Still Owns 10 Million Nvidia Shares After a 23% Drop. A Raymond James Analyst Sees 150% Upside",
-          "link": "https://247wallst.com/investing/2026/12/22/brad-gerstner-still-owns-10-million-nvidia-shares-after-a-23-drop-a-raymond-james-analyst-sees-150-upside/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:50:05+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Nvidia, Alphabet, and SpaceX turned 2026 into a trillion-dollar soap opera: Chart of the Day",
-          "link": "https://finance.yahoo.com/markets/article/nvidia-alphabet-and-spacex-turned-2026-into-a-trillion-dollar-soap-opera-chart-of-the-day-134109655.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T13:50:07+00:00",
       "symbol": "NVDA",
@@ -6091,6 +6064,38 @@
           "link": "https://www.tikr.com/blog/a-93-billion-hedge-fund-bought-these-3-stocks-last-quarter?ref=yahoofinance&tlnk=yf-261222-8x2gwfv6&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T18:25:13+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Could AI spending peak earlier than investors expect by 2028?",
+          "link": "https://finance.yahoo.com/video/could-ai-spending-peak-earlier-than-investors-expect-by-2028-181627965.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T18:25:15+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Could AI spending peak earlier than investors expect by 2028?",
+          "link": "https://finance.yahoo.com/video/could-ai-spending-peak-earlier-than-investors-expect-by-2028-181627965.html?.tsrc=rss"
+        },
+        {
+          "title": "In 2026, Elon Musk Made More Than Anyone In The World",
+          "link": "https://247wallst.com/investing/2026/12/22/in-2026-elon-musk-made-more-than-anyone-in-the-world/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6098,15 +6103,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 135.32,
+      "last": 135.44,
       "anchor": 111.04,
       "zone": [
-        131.65,
-        141.56
+        131.66,
+        141.58
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T18:20:24+00:00"
+      "time": "2026-12-22T18:25:22+00:00"
     }
   },
   "news_block": {
