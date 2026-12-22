@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10023.933199420928,
+  "last_equity": 10023.313112751006,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1523,6 +1523,10 @@
     {
       "time": "2026-12-22T19:05:43+00:00",
       "equity": 10023.93
+    },
+    {
+      "time": "2026-12-22T19:10:30+00:00",
+      "equity": 10023.31
     }
   ],
   "start_capital": 10000.0,
@@ -2267,6 +2271,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "4e04b8f9-5d51-36bc-9f64-08ff07df21b5",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "62e86607-b378-317d-88cb-30fb5e555e94",
@@ -2547,6 +2552,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "4e04b8f9-5d51-36bc-9f64-08ff07df21b5",
       "1346a3ae-4a04-3437-9c1a-c92f10b1cd09",
       "0f4c752e-0b81-3c69-9a2c-2861ed778e70",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
@@ -2763,11 +2769,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "5d9d9a10-14e6-4371-a99f-07f627b6131b",
       "b5008938-a79c-400a-a634-b978fb4401db",
       "3a098609-57f4-34f6-b901-ee6d07557fa4",
       "6670b852-7856-3a6c-aa86-684baf1e69af",
@@ -2784,9 +2791,9 @@
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
       "7219ec65-c255-380d-ba2d-f12e3c1c537a",
       "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
+      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
       "eb92b582-2998-318e-bd69-04af10e8fc87",
-      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "b17788f8-b99b-37d8-8b5a-6854c6be559c",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
@@ -2988,77 +2995,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T19:05:10+00:00",
-    "MSFT": "2026-12-22T19:05:08+00:00",
-    "NVDA": "2026-12-22T19:05:12+00:00",
-    "AMZN": "2026-12-22T19:05:10+00:00",
-    "GOOGL": "2026-12-22T19:05:11+00:00",
-    "META": "2026-12-22T19:05:13+00:00",
-    "JPM": "2026-12-22T19:05:14+00:00",
-    "XOM": "2026-12-22T19:05:16+00:00",
-    "KO": "2026-12-22T19:05:14+00:00",
-    "SPY": "2026-12-22T19:05:18+00:00",
-    "SH": "2026-12-22T19:02:48+00:00",
-    "PSQ": "2026-12-22T19:02:56+00:00",
-    "ANT": "2026-12-22T19:05:22+00:00"
+    "AAPL": "2026-12-22T19:10:11+00:00",
+    "MSFT": "2026-12-22T19:10:04+00:00",
+    "NVDA": "2026-12-22T19:10:13+00:00",
+    "AMZN": "2026-12-22T19:10:13+00:00",
+    "GOOGL": "2026-12-22T19:10:13+00:00",
+    "META": "2026-12-22T19:10:10+00:00",
+    "JPM": "2026-12-22T19:10:14+00:00",
+    "XOM": "2026-12-22T19:10:16+00:00",
+    "KO": "2026-12-22T19:10:19+00:00",
+    "SPY": "2026-12-22T19:10:23+00:00",
+    "SH": "2026-12-22T19:10:23+00:00",
+    "PSQ": "2026-12-22T19:10:05+00:00",
+    "ANT": "2026-12-22T19:10:29+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:00:09+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 4 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Nadella Warns AI Cyberattacks Could Be a “Permanent Tax on the World.” Palo Alto Is First in Line to Collect",
-          "link": "https://www.tikr.com/blog/nadella-warns-ai-cyberattacks-could-be-a-permanent-tax-on-the-world-palo-alto-is-first-in-line-to-collect?ref=yahoofinance&tlnk=yf-261222-6pp22g32&.tsrc=rss"
-        },
-        {
-          "title": "It’s “Going to Be Impossible” for Apple to Catch Up in AI, per Mark Gurman. Can Its Premium Survive That?",
-          "link": "https://www.tikr.com/blog/its-going-to-be-impossible-for-apple-to-catch-up-in-ai-per-mark-gurman-can-its-premium-survive-that?ref=yahoofinance&tlnk=yf-261222-87rfgjjw&.tsrc=rss"
-        },
-        {
-          "title": "Opinion: AI’s Build-Out Is “Very Reminiscent” of Early-2000s Fiber. Nvidia and Its Biggest Buyers Should Remember How That Ended",
-          "link": "https://www.tikr.com/blog/opinion-ais-build-out-is-very-reminiscent-of-early-2000s-fiber-nvidia-and-its-biggest-buyers-should-remember-how-that-ended?ref=yahoofinance&tlnk=yf-261222-4qrgjw44&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:00:10+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Geopolitische Spannungen zwischen den USA und China könnten das Geschäft in Technologie-Aktien beeinträchtigen, und die Verkündung des Exportbills von Trump könnte negative Auswirkungen haben. Dieses Ereignis ändert die Unternehmens- und Marktstruktur und sollte genauer untersucht werden.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia stock sinks, leading the chip sector lower as export bill heads to Trump's desk",
-          "link": "https://finance.yahoo.com/markets/article/nvidia-stock-leads-chip-sector-lower-as-house-passes-export-bill-135500219.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:00:13+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Google Cloud’s Backlog Is Above $500 Billion on Over 100% Growth. So Where Does That Leave AWS and Azure?",
-          "link": "https://www.tikr.com/blog/google-clouds-backlog-is-above-500-billion-on-over-100-growth-so-where-does-that-leave-aws-and-azure?ref=yahoofinance&tlnk=yf-261222-3xmvgj87&.tsrc=rss"
-        },
-        {
-          "title": "Opinion: AI’s Build-Out Is “Very Reminiscent” of Early-2000s Fiber. Nvidia and Its Biggest Buyers Should Remember How That Ended",
-          "link": "https://www.tikr.com/blog/opinion-ais-build-out-is-very-reminiscent-of-early-2000s-fiber-nvidia-and-its-biggest-buyers-should-remember-how-that-ended?ref=yahoofinance&tlnk=yf-261222-4qrgjw44&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:00:15+00:00",
       "symbol": "GOOGL",
@@ -6153,6 +6105,49 @@
           "link": "https://www.fool.com/investing/2026/12/22/widepoint-soars-on-contract-re-award/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T19:10:16+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-cuts-p-500-target-190446557.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:10:18+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "Die Schlagzeile weist auf eine firmenspezifische Veränderung hin, da JPMorgan eine Zielkursvorhersage für den S&P 500 angepasst hat, aber gleichzeitig Top-Picks für 2027 benannt hat. Dies könnte die Grundlage für die Strategie ändern und eine weitere Prüfung des Portfolio-Bestandteils rechtfertigen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-cuts-p-500-target-190446557.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:10:30+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Are Trump Accounts good for the kids but bad for the company?",
+          "link": "https://finance.yahoo.com/video/are-trump-accounts-good-for-the-kids-but-bad-for-the-company-190103923.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6160,15 +6155,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.55,
+      "last": 136.54,
       "anchor": 111.04,
       "zone": [
-        131.78,
+        131.77,
         141.8
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T19:05:22+00:00"
+      "time": "2026-12-22T19:10:29+00:00"
     }
   },
   "news_block": {
@@ -6199,8 +6194,8 @@
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
       "timeframe": "1d",
-      "count": 8,
-      "reason": "firma spezifisches Ereignis, das die Grundlage ändert (Top Stock Picks für 2027 angekündigt)"
+      "count": 9,
+      "reason": "Die Schlagzeile weist auf eine firmenspezifische Veränderung hin, da JPMorgan eine Zielkursvorhersage für den S&P 500 angepasst hat, aber gleichzeitig Top-Picks für 2027 benannt hat. Dies könnte die Grundlage für die Strategie ändern und eine weitere Prüfung des Portfolio-Bestandteils rechtfertigen."
     },
     "MSFT": {
       "since": "2026-12-22T10:30:04+00:00",
