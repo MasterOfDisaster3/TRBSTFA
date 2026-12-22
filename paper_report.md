@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,348.00 |
-| Marktwert Portfolio | 3,815.38 | 3,566.62 |
-| Liquidität (Cash) | 6,179.80 | 5,776.88 |
-| **Depotwert gesamt** | **9,995.18** | **9,343.49** |
+| Startkapital | 10,000.00 | 9,344.00 |
+| Marktwert Portfolio | 3,815.38 | 3,565.09 |
+| Liquidität (Cash) | 6,179.80 | 5,774.40 |
+| **Depotwert gesamt** | **9,995.18** | **9,339.49** |
 | **Performance seit Start** | **-4.82 (-0.05 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9348 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf allgemeine AI-Spending-Sorgen und hat keine spezifischen Firmenrelevanten Auswirkungen auf NVDA.)
-- AMZN (aufwaerts): hold – Kurs 269.62
-- GOOGL (abwaerts): hold – Kurs 290.16
-- META (seitwaerts): hold – Kurs 722.49
+- AAPL (aufwaerts): hold – Kurs 342.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile weist auf ein allgemeines Interesse hin, aber es gibt keine klaren Kursentscheidungen. Die Strategie rechnet auf Tageskerzen und wartet auf die nächste Kerze zum Tagesabschluss.)
+- MSFT (aufwaerts): hold – Kurs 458.76; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.44
+- AMZN (aufwaerts): hold – Kurs 269.62; 2 neue Meldung(en), Sprachmodell: neu_pruefen (neue Vertragsnachrichten und mögliche Auswirkungen auf Kosteneinordnung von Amazon, das diese Firma direkt trifft)
+- GOOGL (abwaerts): hold – Kurs 290.16; 3 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten beziehen sich auf allgemeine Marktentwicklungen und die strategische Position von Google, ohne dass ein direkter Einfluss auf die Aktie GOOGL erwartet wird. Die Vorkommnisse sind eher allgemein und haben noch keine konkreten Auswirkungen. Die strategische Position bleibt stabil)
+- META (seitwaerts): hold – Kurs 722.49; 1 neue Meldung(en), Sprachmodell: unveraendert (Der neue Artikel bezieht sich allgemein auf Meta und erinnert an wichtige Faktoren, die bereits berücksichtigt sind. Es gibt keine spezifischen Kursrelevanten Neuigkeiten, die die laufende Strategie ändern.)
 - JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78
