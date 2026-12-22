@@ -1219,6 +1219,10 @@
     {
       "time": "2026-12-22T13:05:17+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T13:10:20+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1309,16 +1313,17 @@
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "2cf6ec1e-a30f-3f22-9c16-9772cc72f91d",
       "86405da7-be57-327c-a21f-42fac8bfe617",
-      "33c13571-2167-35df-ae0b-fa7b4b6ee4fa",
-      "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "1c82b4fb-8700-3d75-b78f-7d48eb2dacb8",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
+      "cf0586f1-59ff-32c3-a719-06837607a60a",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "140693fd-6c38-33d1-a58d-208b47d44496",
+      "33c13571-2167-35df-ae0b-fa7b4b6ee4fa",
+      "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "ddc2580e-46a8-386a-b501-45bf0015b94d",
       "af2cfd65-c95c-3cdd-8ddc-04654660a6e1",
@@ -1426,6 +1431,9 @@
     ],
     "NVDA": [
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
+      "fd512c42-d8b7-3b69-8f4e-c7bd7b0e626a",
+      "cf0586f1-59ff-32c3-a719-06837607a60a",
+      "7790f00c-94fb-38eb-8589-0210f5378921",
       "de12cc4b-e71c-3a3e-8d9d-ac2d4a4cb2fa",
       "51b987dd-e1f9-3ed2-a7e8-be3fbc55169d",
       "87787fac-70bb-3059-aaf5-e0c38898be6d",
@@ -1435,15 +1443,16 @@
       "c2fdb654-e743-35c8-8042-e61710803386",
       "5349378a-81a6-3c9c-8350-b9d49b53fca3",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
+      "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
+      "72d6f23d-c668-39ec-80c7-aa67e74e9453",
+      "3aafc1ff-54d4-35dd-85e8-674f1dec688a",
+      "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
+      "3067e02a-fad2-3d8e-9a7e-ed683f60d99a",
+      "b7d42d13-6de7-3228-97f4-8cf8f8e4789b",
       "258b2408-0132-3f56-a127-b49421c86e85",
       "b6c801b1-eb67-3138-ba1a-93d0566e300d",
       "476109eb-e73f-356b-8544-5eda5b2d32a1",
       "a52eab8f-ad16-328a-b5a6-0d31cd63b93d",
-      "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
-      "72d6f23d-c668-39ec-80c7-aa67e74e9453",
-      "3aafc1ff-54d4-35dd-85e8-674f1dec688a",
-      "3067e02a-fad2-3d8e-9a7e-ed683f60d99a",
-      "b7d42d13-6de7-3228-97f4-8cf8f8e4789b",
       "c7906ac8-a799-3611-9ee4-651a203b1bba",
       "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
@@ -1720,11 +1729,7 @@
       "3f32acd6-d240-338e-9864-3b54d5a957f1",
       "62064beb-6591-3fbd-a189-d8f75a44ba7d",
       "bb7fb1bc-a5e8-38f4-9a11-b3727c592763",
-      "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21",
-      "46870289-90c4-38b0-bccd-bd7106248436",
-      "50c09f67-9e3e-3937-8f1e-aa14d1792210",
-      "741fecd9-cddc-31cd-b01f-7abde34e048e",
-      "1cec7b51-2118-33bd-af6b-830c7f959194"
+      "1104e700-c9ff-3a7b-aeda-6f55e4ac0f21"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1733,11 +1738,10 @@
       "5610f27f-44a1-3fbc-977c-e33b689e6b21",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
-      "2e0e8ed9-5534-37df-a241-78698e703a4b",
       "b093358f-7509-35a5-b235-6128c1067b4c",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
-      "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
+      "cf0586f1-59ff-32c3-a719-06837607a60a",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
@@ -1746,6 +1750,8 @@
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
+      "2e0e8ed9-5534-37df-a241-78698e703a4b",
+      "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "36f628c5-ae61-3e99-868c-bdde602db3cf",
       "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
@@ -1862,7 +1868,10 @@
     ],
     "GOOGL": [
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
+      "6ac87515-186c-355f-9840-234a134b78f7",
+      "cf0586f1-59ff-32c3-a719-06837607a60a",
       "2802dc2a-5058-336e-a698-16742f921283",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "8695546e-4608-30fa-b967-a4445b658e76",
@@ -1993,17 +2002,19 @@
       "3e34be1d-ab09-3225-9af1-4d1bafc94c7c",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "db227381-2734-3d59-bf74-21b9202c27b7",
-      "1d2bec5f-664b-3280-bfd0-94be20d06182",
-      "a0b1109e-1520-3528-9d82-92a845c4114c",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "b5994229-111c-387b-907f-0cdf123204af",
+      "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
+      "cf0586f1-59ff-32c3-a719-06837607a60a",
       "1739439c-9eea-30b4-8c81-2a6fc57e4990",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
+      "1d2bec5f-664b-3280-bfd0-94be20d06182",
+      "a0b1109e-1520-3528-9d82-92a845c4114c",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
@@ -2086,6 +2097,7 @@
       "0f117e9d-79de-325b-9048-aaabd49d9bd7",
       "fb373928-9a4c-32e2-adbd-14fdc288018b",
       "77b57c72-1416-3c59-b65f-0d5f8fe30068",
+      "6393fed3-661b-36f7-957e-c8d40d6ae544",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "6741b734-af1a-35eb-85e6-767248d59021",
@@ -2450,116 +2462,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Oracle und ist nicht direkt relevant für GOOGL. Der aktuelle positive Makro-Lage und die stabile Kursentwicklung weisen auf keinerlei Anlass hin, die Strategie zu ändern.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash",
-          "link": "https://www.trefis.com/stock/orcl/articles/636904/oracle-s-322-billion-promise-7-years-of-cash-off-the-books/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht betrifft Oracle und gibt keine direkten Informationen über Meta. Die Marktlage bleibt im Moment stabil.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Oracle's Off-Book Promises Equal 6.9 Years Of Cash",
-          "link": "https://www.trefis.com/stock/orcl/articles/636904/oracle-s-322-billion-promise-7-years-of-cash-off-the-books/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf ein übernatürlichen Phänomen und weisen keine kursrelevanten Informationen für die Aktie SPY hin. Der aktuelle Lagebild und Makrolage deuten keine klaren Trends oder Risiken auf, die eine strategische Änderung erfordern.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Santa Skipped The S&P 500 Three Years Running",
-          "link": "https://www.trefis.com/stock/spy/articles/636957/santa-skipped-the-s-p-500-3-years-running-stocks-rose-the-next-year-after-12-of-17-misses/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "From $1,000 to More Than $12,000 in a Decade: Apple’s Run Continues, With Shares Up More Than 20% in 2026",
-          "link": "https://247wallst.com/investing/2026/12/21/from-1000-to-more-than-12000-in-a-decade-apples-run-continues-with-shares-up-more-than-20-in-2026/?.tsrc=rss"
-        },
-        {
-          "title": "Cybersecurity firm warns iPhone users to act now to avoid hacks",
-          "link": "https://www.thestreet.com/crypto/markets/cybersecurity-firm-warns-iphone-users-to-act-now-to-avoid-hacks?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Cloudflare Soars 6% as Microsoft CEO Warns AI Cyber Costs Could Be a “Permanent Tax”",
-          "link": "https://www.tikr.com/blog/cloudflare-soars-6-as-microsoft-ceo-warns-ai-cyber-costs-could-be-a-permanent-tax?ref=yahoofinance&tlnk=yf-261221-4q2f7fh3&.tsrc=rss"
-        },
-        {
-          "title": "Scott Galloway Says Data Center Crackdown Could Favor Microsoft, Meta Over OpenAI, Anthropic",
-          "link": "https://www.benzinga.com/markets/prediction-markets/26/12/64361938/data-center-curbs-microsoft-meta?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
-        },
-        {
-          "title": "OpenAI Grew 1% in November, Bloomberg’s Singh Says: “Pressure Even on the Frontier Labs.” Micron and Nvidia Should Worry",
-          "link": "https://www.tikr.com/blog/openai-grew-1-in-november-bloombergs-singh-says-pressure-even-on-the-frontier-labs-micron-and-nvidia-should-worry?ref=yahoofinance&tlnk=yf-261221-2mrp3686&.tsrc=rss"
-        },
-        {
-          "title": "Why I’m Bearish on Anthropic (ANT) Despite Claude’s Growth",
-          "link": "https://finance.yahoo.com/technology/ai/articles/why-m-bearish-anthropic-ant-212100671.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Der aktuelle Markt ist neutral, und die neuen Nachrichten beziehen sich größtenteils auf allgemeine Marktbewegungen oder allgemeine Aussagen über die Aktie Nvidia, ohne klare Indikatoren für einen starken positiven oder negativen Einfluss. Geopolitische Unsicherheiten und Rohstoffpreisbewegungen sin",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Stocks close higher to start the holiday week",
-          "link": "https://finance.yahoo.com/video/stocks-close-higher-to-start-the-holiday-week-210943117.html?.tsrc=rss"
-        },
-        {
-          "title": "Prediction: Nvidia Stock Will Be Here 1 Year From Now",
-          "link": "https://www.fool.com/investing/2026/12/21/prediction-nvidia-stock-will-be-here-1-year-from-now/?.tsrc=rss"
-        },
-        {
-          "title": "Bill Ackman Just Called Stocks 'Stupid Cheap.' Here Are the Billionaire's 3 Biggest Bets",
-          "link": "https://www.fool.com/investing/2026/12/21/bill-ackman-just-called-stocks-stupid-cheap-here-are-the-billionaire-s-3-biggest-bets/?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia’s AI chips could soon face new requirement",
-          "link": "https://www.thestreet.com/investing/nvidia-ai-chips-could-soon-face-new-requirement?.tsrc=rss"
-        },
-        {
-          "title": "Jensen Huang Tells Nvidia ‘I Let You Down,’ But is Also “All In”",
-          "link": "https://app.moby.co/home/news/news-jensen-huang-tells-nvidia-i-let-you-down-but-is-also-all-in?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T21:00:00+00:00",
       "symbol": "AMZN",
@@ -5494,6 +5396,104 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/fp-markets-extends-trading-hours-130100399.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T13:10:06+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Nvidia Stock: Bargain or Governance Trap?",
+          "link": "https://www.trefis.com/stock/nvda/articles/637441/nvidia-stock-bargain-or-governance-trap/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:10:07+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifische Ereignisse wie eine Governance-Kritik und Mitarbeiterkommentare könnten die Strategie betreffen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Aptiv Expands NVIDIA Collaboration with Global Channel Program and Broader Commercial Linux Support for Jetson",
+          "link": "https://finance.yahoo.com/technology/ai/articles/aptiv-expands-nvidia-collaboration-global-130000082.html?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia Stock: Bargain or Governance Trap?",
+          "link": "https://www.trefis.com/stock/nvda/articles/637441/nvidia-stock-bargain-or-governance-trap/2026-12-22?.tsrc=rss"
+        },
+        {
+          "title": "‘I Let You Down,’ Jensen Huang Just Told Nvidia Employees. The Same Day, Investors Got a Warning From Washington. The First 5 Times Chip Export Rules Tightened, the Stock Was Higher a Year Later",
+          "link": "https://247wallst.com/investing/2026/12/22/i-let-you-down-jensen-huang-just-told-nvidia-employees-the-same-day-investors-got-a-warning-from-washington-the-first-5-times-chip-export-rules-tightened-the-stock-was-higher-a-year-later/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:10:10+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Nvidia Stock: Bargain or Governance Trap?",
+          "link": "https://www.trefis.com/stock/nvda/articles/637441/nvidia-stock-bargain-or-governance-trap/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:10:11+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile bezieht sich auf eine Zusammenarbeit zwischen LG Electronics und Google im Bereich der Automotive Software und bringt keine direkten Kursbewegungen für GOOGL. Die aktuelle strategische Position bleibt unverändert, da keine genügend kursrelevanten Indikatoren vorliegen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "LG ELECTRONICS EXPANDS AUTOMOTIVE SOFTWARE COLLABORATION WITH GOOGLE",
+          "link": "https://finance.yahoo.com/technology/articles/lg-electronics-expands-automotive-software-130000535.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:10:13+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "The stock market's Santa Claus rally could finally return after 3 years of coal",
+          "link": "https://finance.yahoo.com/markets/article/the-stock-markets-santa-claus-rally-could-finally-return-after-3-years-of-coal-130650670.html?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia Stock: Bargain or Governance Trap?",
+          "link": "https://www.trefis.com/stock/nvda/articles/637441/nvidia-stock-bargain-or-governance-trap/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T13:10:14+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": [
+        {
+          "title": "Best easy-access savings accounts – earn up to 4.75%",
+          "link": "https://moneyweek.com/personal-finance/savings/605506/best-easy-access-accounts?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5532,8 +5532,8 @@
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 5,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Veränderung der Geschäftsstrategie durch CEO)."
+      "count": 6,
+      "reason": "firmenspezifische Ereignisse wie eine Governance-Kritik und Mitarbeiterkommentare könnten die Strategie betreffen."
     },
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
