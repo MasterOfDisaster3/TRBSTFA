@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9357000471050894,
+  "fx_rate_to_eur": 0.9350999808935956,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -975,6 +975,10 @@
     {
       "time": "2026-12-22T08:00:15+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T08:05:20+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1156,6 +1160,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "a9b70500-75e2-389e-aea6-fb8e315788f1",
       "76a98d41-7912-3358-bdab-0532fe7562fc",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
       "73468939-e29c-374d-8aca-64f6158df37b",
@@ -1738,6 +1743,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "28efcebb-7644-3949-a49a-768ffe4bc17f",
       "cbf81a15-06bc-3480-992f-171014e0027a",
       "76fe75bf-2e33-3b8c-8b6e-8cf825b6fb05",
       "a2fbdfe9-9dc3-3da8-9c63-aca49f1513fe",
@@ -1752,11 +1758,11 @@
       "13bf3e95-b05c-340c-a245-3337a599f24c",
       "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
       "f3d572bc-7793-304f-97b2-a5aab8f7d4b6",
-      "91ffbb33-e860-3f94-b9d7-c6692bbf6908",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
+      "91ffbb33-e860-3f94-b9d7-c6692bbf6908",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
       "9a8bffc9-ed94-3f5b-b95a-98e2daa18bec",
       "7214da93-467f-3991-9ec0-7f862f475838",
@@ -1922,18 +1928,19 @@
       "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
       "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
+      "75f833fb-c1ec-3c45-a5a8-13fd03f59716",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
       "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
       "18c05fb7-d3f7-3848-8218-aa0a3558d943",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
-      "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
       "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "b2a1630d-203d-34af-b62c-5f950f7f4486",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
@@ -2091,53 +2098,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:44:23+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen beziehen sich nicht direkt auf Nvidia und sind eher lokalisiert auf Marvell, ohne klare Kursprognosen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "5 Big Funds Bought Marvell Last Quarter. It’s Down 44% Since. Time to Buy?",
-          "link": "https://www.tikr.com/blog/5-big-funds-bought-marvell-last-quarter-its-down-44-since-time-to-buy?ref=yahoofinance&tlnk=yf-261221-5hhvf9wp&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:44:25+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf spezifische Geschäftsfelder von Amazon und bringen keine eindeutig kursrelevanten Informationen. Die geografischen und makroökonomischen Faktoren sind nicht stark beeinflusst.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia Rose 1%, but Amazon’s 20-Year Nuclear Power Deal Sent Vistra Stock Up 6%",
-          "link": "https://247wallst.com/investing/2026/12/21/nvidia-rose-1-but-amazons-20-year-nuclear-power-deal-sent-vistra-stock-up-6/?.tsrc=rss"
-        },
-        {
-          "title": "Banning Open-Weight Models Would Be “a Very Significant Mistake”, per Andy Jassy. AWS’s Cheaper-Inference Plan Depends on Them",
-          "link": "https://www.tikr.com/blog/banning-open-weight-models-would-be-a-very-significant-mistake-per-andy-jassy-awss-cheaper-inference-plan-depends-on-them?ref=yahoofinance&tlnk=yf-261221-729cf29v&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:44:35+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "JPMorgan Sees $12.7 Billion in Anthropic Stock Buying",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-sees-12-7-billion-173525010.html?.tsrc=rss"
-        },
-        {
-          "title": "Banning Open-Weight Models Would Be “a Very Significant Mistake”, per Andy Jassy. AWS’s Cheaper-Inference Plan Depends on Them",
-          "link": "https://www.tikr.com/blog/banning-open-weight-models-would-be-a-very-significant-mistake-per-andy-jassy-awss-cheaper-inference-plan-depends-on-them?ref=yahoofinance&tlnk=yf-261221-729cf29v&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:49:18+00:00",
       "symbol": "AAPL",
@@ -5094,6 +5054,50 @@
           "link": "https://stocktwits.com/news-articles/markets/equity/mu-nvda-amd-beth-kindig-next-gen-ai-memory-worsen-dram-shortage/cNdhIOaRa4B?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T08:04:59+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt eine gemischte Dynamik und die Schlagzeile bezieht sich auf ein Vergleichsjahr, das keine direkte Kursauswirkung auf die laufende Strategie hat.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia Stock Just Had Its Second-Best Day of 2026. Is the Worst Over?",
+          "link": "https://www.fool.com/investing/2026/12/22/nvidia-stock-just-had-its-second-best-day-of-2026-is-the-worst-over/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T08:05:07+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "Die Nachricht deutet auf mögliche positive Entwicklungen hin, da JP Morgan seven European internet stocks auswählt. Dies könnte Chancen für die Firma bieten und die strategische Richtung der Firma verändern. Allerdings sind weitere Indikatoren gemischt und geopolitische und regulative Herausforderun",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "JP Morgan picks seven European internet stocks for 2027",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jp-morgan-picks-seven-european-075944351.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T08:05:20+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Nasdaq futures fall as U.S. chip export curbs cloud year-end rally",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-003856886.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5134,6 +5138,12 @@
       "timeframe": "1d",
       "count": 1,
       "reason": ""
+    },
+    "JPM": {
+      "since": "2026-12-22T08:05:09+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "Die Nachricht deutet auf mögliche positive Entwicklungen hin, da JP Morgan seven European internet stocks auswählt. Dies könnte Chancen für die Firma bieten und die strategische Richtung der Firma verändern. Allerdings sind weitere Indikatoren gemischt und geopolitische und regulative Herausforderun"
     }
   }
 }
