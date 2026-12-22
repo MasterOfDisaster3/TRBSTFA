@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.934899990894636,
-  "last_equity": 10022.713198200225,
+  "fx_rate_to_eur": 0.9348000800562355,
+  "last_equity": 10023.913225666045,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1399,6 +1399,10 @@
     {
       "time": "2026-12-22T16:30:35+00:00",
       "equity": 10022.71
+    },
+    {
+      "time": "2026-12-22T16:35:25+00:00",
+      "equity": 10023.91
     }
   ],
   "start_capital": 10000.0,
@@ -2105,6 +2109,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "5a53d8d6-528c-3a96-a99f-0ffda4235560",
       "84b76cb2-387c-3757-893e-a7b13725b99a",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "0e1120d4-ca15-384b-b612-ccdb60e99590",
@@ -2456,7 +2461,6 @@
       "4be6a82e-573a-3828-b391-bbe0a8f5a7ee",
       "e0ddf50b-6892-348d-8451-163686e59fb6",
       "bc011b10-232a-3b68-a341-a6b9626d3306",
-      "6c559ddf-5754-3ea5-8567-3befa01cbc96",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "f31c2ef5-044c-3aea-89fe-e0963ab4c58c",
       "b59cee83-bbda-3a01-b5c6-2785fbaa04ca",
@@ -2467,6 +2471,8 @@
       "0b4f87ca-8fab-31fd-8df4-2592be8e4580",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "af54432c-92cc-32c7-a6db-f8ab4484f3d2",
+      "6c559ddf-5754-3ea5-8567-3befa01cbc96",
       "2c729285-ca13-3652-b709-0b5ae4cf5e62",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
@@ -2783,51 +2789,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T16:30:09+00:00",
-    "MSFT": "2026-12-22T16:30:09+00:00",
-    "NVDA": "2026-12-22T16:30:13+00:00",
-    "AMZN": "2026-12-22T16:30:17+00:00",
-    "GOOGL": "2026-12-22T16:30:18+00:00",
-    "META": "2026-12-22T16:30:20+00:00",
-    "JPM": "2026-12-22T16:30:19+00:00",
-    "XOM": "2026-12-22T16:30:23+00:00",
-    "KO": "2026-12-22T16:30:25+00:00",
-    "SPY": "2026-12-22T16:30:28+00:00",
-    "SH": "2026-12-22T16:30:01+00:00",
-    "PSQ": "2026-12-22T16:30:10+00:00",
-    "ANT": "2026-12-22T16:30:34+00:00"
+    "AAPL": "2026-12-22T16:35:06+00:00",
+    "MSFT": "2026-12-22T16:35:07+00:00",
+    "NVDA": "2026-12-22T16:35:01+00:00",
+    "AMZN": "2026-12-22T16:35:11+00:00",
+    "GOOGL": "2026-12-22T16:35:12+00:00",
+    "META": "2026-12-22T16:35:12+00:00",
+    "JPM": "2026-12-22T16:35:05+00:00",
+    "XOM": "2026-12-22T16:35:07+00:00",
+    "KO": "2026-12-22T16:35:18+00:00",
+    "SPY": "2026-12-22T16:35:10+00:00",
+    "SH": "2026-12-22T16:35:19+00:00",
+    "PSQ": "2026-12-22T16:35:21+00:00",
+    "ANT": "2026-12-22T16:35:23+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T12:05:12+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "Everest Medicines to Present at the 45th Annual J.P. Morgan Healthcare Conference",
-          "link": "https://finance.yahoo.com/healthcare/articles/everest-medicines-present-45th-annual-115500287.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:05:17+00:00",
-      "symbol": "KO",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": [
-        {
-          "title": "How Much Further Could Vita Coco Stock Fall?",
-          "link": "https://www.trefis.com/stock/coco/articles/637471/how-much-further-could-vita-coco-stock-fall/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T12:15:03+00:00",
       "symbol": "AAPL",
@@ -5878,6 +5855,35 @@
           "link": "https://www.trefis.com/stock/ntap/articles/637316/did-netapp-s-business-earn-its-stock-s-big-rise/2026-12-21?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T16:35:13+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Der Artikel bezieht sich auf individuelle Entscheidungen von Ex-Mitarbeitern und zeigt keine klaren negative Markt- oder Brancheneffekte auf Google.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Former Google engineer stopped saving for retirement over AI doomsday fears — and 2 more just quit for the same reason",
+          "link": "https://finance.yahoo.com/technology/ai/articles/former-google-engineer-stopped-saving-163000224.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:35:20+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": [
+        {
+          "title": "Warren Buffett Is Gone and Berkshire Hathaway Is Crushing the S&P 500 — These 4 Dividend Stocks Are Must-Own Gems for 2027",
+          "link": "https://247wallst.com/investing/2026/12/22/warren-buffett-is-gone-and-berkshire-hathaway-is-crushing-the-sp-500-these-4-dividend-stocks-are-must-own-gems-for-2027/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5885,15 +5891,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 138.5,
+      "last": 138.75,
       "anchor": 111.04,
       "zone": [
-        131.97,
-        142.19
+        132.0,
+        142.24
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T16:30:34+00:00"
+      "time": "2026-12-22T16:35:23+00:00"
     }
   },
   "news_block": {

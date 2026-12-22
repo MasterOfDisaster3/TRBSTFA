@@ -4,26 +4,26 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,349.00 |
-| Marktwert Portfolio | 1,851.86 | 1,731.30 |
-| Liquidität (Cash) | 8,170.85 | 7,638.93 |
-| **Depotwert gesamt** | **10,022.71** | **9,370.23** |
-| **Performance seit Start** | **+22.71 (+0.23 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.13 % | |
+| Startkapital | 10,000.00 | 9,348.00 |
+| Marktwert Portfolio | 1,853.06 | 1,732.24 |
+| Liquidität (Cash) | 8,170.85 | 7,638.11 |
+| **Depotwert gesamt** | **10,023.91** | **9,370.35** |
+| **Performance seit Start** | **+23.91 (+0.24 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.15 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9349 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9348 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.29
-- MSFT (aufwaerts): hold – Kurs 457.05
-- NVDA (volatil): hold – Kurs 135.42; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Entwicklung zeigt gemischte Dynamik und keine klaren Kursdynamiken, die die laufende Strategie betreffen. Schlagzeilen sind spezifisch und haben keinen direkten Einfluss auf die laufende Strategie.)
-- AMZN (aufwaerts): hold – Kurs 271.20
-- GOOGL (abwaerts): hold – Kurs 288.44
-- META (aufwaerts): hold – Kurs 732.18
+- AAPL (aufwaerts): hold – Kurs 341.21
+- MSFT (aufwaerts): hold – Kurs 456.66
+- NVDA (volatil): hold – Kurs 135.23
+- AMZN (aufwaerts): hold – Kurs 270.99
+- GOOGL (abwaerts): hold – Kurs 288.18; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Artikel bezieht sich auf individuelle Entscheidungen von Ex-Mitarbeitern und zeigt keine klaren negative Markt- oder Brancheneffekte auf Google.)
+- META (aufwaerts): hold – Kurs 732.57
 - JPM (seitwaerts): hold – Kurs 306.67
-- XOM (aufwaerts): hold – Kurs 158.88
-- KO (aufwaerts): hold – Kurs 93.18
+- XOM (aufwaerts): hold – Kurs 159.02
+- KO (aufwaerts): hold – Kurs 93.31
 - SPY (seitwaerts): hold – Kurs 726.38
-- SH (seitwaerts): hold – Kurs 34.06
+- SH (seitwaerts): hold – Kurs 34.07
 - PSQ (seitwaerts): hold – Kurs 27.23
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
@@ -32,7 +32,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9349 EUR.
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
 | JPM | 3 | 304.38 | 306.67 | 920.01 | +0.75 |
-| KO | 10 | 93.43 | 93.18 | 931.85 | -0.26 |
+| KO | 10 | 93.43 | 93.31 | 933.05 | -0.13 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
