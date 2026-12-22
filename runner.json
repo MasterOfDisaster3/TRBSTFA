@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9344000256640632,
+  "fx_rate_to_eur": 0.9348000800562355,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1263,6 +1263,10 @@
     {
       "time": "2026-12-22T14:00:28+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T14:05:20+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1280,14 +1284,15 @@
       "939a27f5-d515-32a0-909f-b906be28bb0b",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "fcd51559-6e65-3616-aecb-72555458135c",
-      "3815ec66-dac8-3684-9b2a-d56e8ecbe319",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
+      "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "784d5665-882b-3a80-b4e7-fd45da010763",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
+      "3815ec66-dac8-3684-9b2a-d56e8ecbe319",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "960bfea0-559d-3d9f-a8e6-4ced8b821470",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
@@ -1347,6 +1352,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "409b51f5-c3a1-3031-8dd9-1a3e276cf12a",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
@@ -1354,7 +1360,6 @@
       "dadc4424-0c06-3175-89b9-521a823f7b70",
       "44c86085-6361-3d44-8345-903306925a3f",
       "1c82b4fb-8700-3d75-b78f-7d48eb2dacb8",
-      "50266684-1727-3e90-bb26-77e5eec0df52",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "3db19ffe-bf2f-3642-a10f-8eb02a121131",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -1365,6 +1370,7 @@
       "8695546e-4608-30fa-b967-a4445b658e76",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "50266684-1727-3e90-bb26-77e5eec0df52",
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
       "af1e223c-d13d-32e2-a01c-4fc4ba2c4580",
@@ -1485,6 +1491,7 @@
       "27b8acc7-b235-4f94-8b24-b44ef2b249ab",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "c880a8e1-9ff5-4b45-87db-720904303540",
+      "a88fc406-5b85-38d8-887a-bd6a61753388",
       "e3c42e75-4576-321f-b31a-857ae8ff75f9",
       "90ff7675-c97c-3456-8cb0-5a3b2e008baf",
       "e73acd31-ed75-3405-a06b-88cb7f192a53",
@@ -1492,14 +1499,17 @@
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "f9ed5b85-9242-3bbc-b059-1c9d2ed7fe85",
-      "16f534f2-611c-3e6e-bdeb-b4baaf78eeb1",
-      "fd512c42-d8b7-3b69-8f4e-c7bd7b0e626a",
+      "801449fc-83e9-3032-924e-08e900479cf8",
+      "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "be6cfc5e-a4b5-3f38-8558-419f4b0a9645",
+      "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
       "e07eb848-6670-3332-8f7e-d4d75a1653c3",
       "fe338f0d-c6eb-3e38-9f04-f2354adbcc45",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "cef294bb-fc0a-37c2-bc56-9a82bc1a718b",
+      "16f534f2-611c-3e6e-bdeb-b4baaf78eeb1",
+      "fd512c42-d8b7-3b69-8f4e-c7bd7b0e626a",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "7790f00c-94fb-38eb-8589-0210f5378921",
       "de12cc4b-e71c-3a3e-8d9d-ac2d4a4cb2fa",
@@ -1777,11 +1787,7 @@
       "d8885d5e-06ac-3cde-a15e-70be44cdf8b1",
       "df8c6157-3333-3ac7-8848-c3aa67b366d1",
       "adca3a83-bb8a-4a81-8995-c3a3dda68ea0",
-      "340a37d0-0f45-3951-9745-66732c6b7625",
-      "92f99598-f30f-3258-8609-3816b4ffe7da",
-      "21eed5b6-d87a-3239-aee3-643b021ec7ed",
-      "48340a73-f182-3a9c-ab27-1612018162fc",
-      "ad77f0ec-0e6b-39a9-8608-2a6c53f63dff"
+      "340a37d0-0f45-3951-9745-66732c6b7625"
     ],
     "AMZN": [
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
@@ -2064,10 +2070,10 @@
     ],
     "META": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
+      "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
       "2802dc2a-5058-336e-a698-16742f921283",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
       "3e34be1d-ab09-3225-9af1-4d1bafc94c7c",
-      "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
       "b5994229-111c-387b-907f-0cdf123204af",
@@ -2079,6 +2085,7 @@
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "09d87a35-751e-3294-8414-0c559d56bbea",
+      "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
@@ -2346,8 +2353,10 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "18fc0283-cdab-481f-8cdf-5a2cf11f9bf3",
       "f778ad75-14d4-424c-bbfe-6c61731bdd23",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
+      "801449fc-83e9-3032-924e-08e900479cf8",
       "90170e2e-6175-32b6-939c-392154d29d78",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "9285246d-fdde-377f-9aeb-f4a19819a1f6",
@@ -2361,10 +2370,11 @@
       "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
       "69ad4386-79b2-36fa-a7ac-96401b37295a",
       "0a2a06d8-2cff-327f-b6f5-155a8953de0c",
-      "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
-      "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
+      "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
       "84d08fef-fd2b-347b-9732-f8be39201b7a",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
+      "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
+      "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
       "be4d35ac-547e-3f91-a571-c59c1e1134cf",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
       "140693fd-6c38-33d1-a58d-208b47d44496",
@@ -2544,71 +2554,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Die Schlagzeile bezieht sich auf eine positive Entwicklungsmeldung von Alphabet (GOOGL) in Bezug auf neue AI-Modelle. Dies könnte die laufende Strategie betreffen und eine Neuprüfung erforderlich machen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
-          "link": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neue Schlagzeile befasst sich mit Alphabet und Google und weist keine direkten Kursrelevanten Implikationen für Anthropic (ANT) auf. Die bestehenden Risiken bleiben erhalten.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
-          "link": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen berichten über einen persönlichen Finanzplan von Warren Buffett und beeinflussen den Kurs von iShares ETFs. Dieses Ereignis betrifft nicht direkt Apple (AAPL) und ist daher unwichtig für die laufende Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Buffett Named Vanguard for His 90/10 Plan. 2 iShares ETFs Do It for $180 a Year on $500,000",
-          "link": "https://247wallst.com/investing/etf/2026/12/21/buffett-named-vanguard-for-his-90-10-plan-2-ishares-etfs-do-it-for-180-a-year-on-500000/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "headlines": [
-        {
-          "title": "How Investors Are Reacting To Microsoft (MSFT) AI Cyber Threat Warning",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-microsoft-msft-ai-020910685.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen: Geopolitische Unsicherheiten und trade-relevante Maßnahmen, Wandel der Tech-Industrie und Rivalität mit AMD",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Broadcom To Lead The Next Big Wave Of AI Chips After Nvidia, Says Morningstar — Here Are 4 Other Stock Picks For 2027",
-          "link": "https://stocktwits.com/news-articles/markets/equity/2027-stocks-to-watch-avgo-lhx-clx-lpla-dvn-morningstar/cNdWCu6RaEo?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T21:00:00+00:00",
       "symbol": "NVDA",
@@ -5533,6 +5478,82 @@
           "link": "https://www.tikr.com/blog/its-going-to-be-impossible-for-apple-to-catch-up-in-ai-per-mark-gurman-can-its-premium-survive-that?ref=yahoofinance&tlnk=yf-261222-87rfgjjw&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T14:05:05+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "VYMI's Real Bet: 43% In Finance",
+          "link": "https://www.trefis.com/stock/vymi/articles/637340/1-million-in-vymi-its-biggest-stock-is-18-600-finance-429-500/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:05:06+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 5.",
+          "link": "https://www.fool.com/investing/2026/12/22/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-5/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:05:07+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf allgemeine AI-Spending-Sorgen und hat keine spezifischen Firmenrelevanten Auswirkungen auf NVDA.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Billionaire David Tepper Is Invoking 1929 to Warn About AI Spending. Should You Sell Nvidia and Micron Stock?",
+          "link": "https://www.fool.com/investing/2026/12/22/billionaire-david-tepper-is-invoking-1929-to-warn-about-ai-spending-should-you-sell-nvidia-and-micron-stock/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:05:11+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "These were South Florida’s top residential sales of 2026",
+          "link": "https://finance.yahoo.com/real-estate/articles/were-south-florida-top-residential-140000452.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:05:18+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "Anthropic, die Unternehmen, das ANT möglicherweise repräsentiert, hat Veränderungen in seiner finanziellen Struktur (Kredit-Unterstützung) und Marktposition (Produkt-Ankündigungen) erlebt. Dieses Ereignis könnte die Geschäftsgrundlage ändern und eine neuere Analyse erfordern.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic stock extends losses after Nasdaq-100 debut despite flurry of product announcements",
+          "link": "https://finance.yahoo.com/technology/article/anthropic-stock-extends-losses-after-nasdaq-100-debut-despite-flurry-of-product-announcements-140033635.html?.tsrc=rss"
+        },
+        {
+          "title": "Anthropic Agreed to Help Pay Interest on TeraWulf's Bond. It's a Major Bullish Sign for the AI Data Center Trade.",
+          "link": "https://www.fool.com/investing/2026/12/22/anthropic-agreed-to-help-pay-interest-on-terawulf-s-bond-it-s-a-major-bullish-sign-for-the-ai-data-center-trade/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5565,8 +5586,8 @@
     "ANT": {
       "since": "2026-12-22T07:25:09+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": ""
+      "count": 4,
+      "reason": "Anthropic, die Unternehmen, das ANT möglicherweise repräsentiert, hat Veränderungen in seiner finanziellen Struktur (Kredit-Unterstützung) und Marktposition (Produkt-Ankündigungen) erlebt. Dieses Ereignis könnte die Geschäftsgrundlage ändern und eine neuere Analyse erfordern."
     },
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
