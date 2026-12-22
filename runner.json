@@ -57,8 +57,8 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9336999743440337,
-  "last_equity": 10022.434916803359,
+  "fx_rate_to_eur": 0.9330999788432579,
+  "last_equity": 10022.453299829482,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1311,6 +1311,10 @@
     {
       "time": "2026-12-22T15:05:24+00:00",
       "equity": 10022.43
+    },
+    {
+      "time": "2026-12-22T15:10:27+00:00",
+      "equity": 10022.45
     }
   ],
   "start_capital": 10000.0,
@@ -1540,8 +1544,10 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "361cd530-525b-4055-b853-65615aa75af9",
       "66cae818-c190-4589-98f9-c23690b78ca0",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
+      "9bf99cb5-f06f-334d-9462-adedda17bd99",
       "ed91ace5-b914-3023-85ba-f7cd34b3341e",
       "15aedc13-5d07-3693-8a5f-6f8268746e31",
       "cb78b542-6fd5-3447-8614-85584630a4eb",
@@ -1552,12 +1558,12 @@
       "9c2c78d0-c2a3-3e7b-be02-55c86ad2b78b",
       "12824bd3-1c32-34b5-85df-f1a31156ee21",
       "6b5cb4a3-09f7-35d2-b3f0-4ea783030937",
-      "c9dd1026-acab-397a-a251-eb67014b5042",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
-      "c6fe450b-8609-34a6-8f5c-9462206c1db0",
-      "801449fc-83e9-3032-924e-08e900479cf8",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
       "2eb6f746-f0df-3423-b625-80bfeff52fba",
+      "c9dd1026-acab-397a-a251-eb67014b5042",
+      "c6fe450b-8609-34a6-8f5c-9462206c1db0",
+      "801449fc-83e9-3032-924e-08e900479cf8",
       "a88fc406-5b85-38d8-887a-bd6a61753388",
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "27b8acc7-b235-4f94-8b24-b44ef2b249ab",
@@ -1837,9 +1843,7 @@
       "e9bd401a-7375-3822-a2aa-ef7cb0518d09",
       "4fc12dd1-ee83-39ae-bf4c-953dfee33675",
       "d1e4d6c5-6a37-3242-86d9-4c6e7d5bb67d",
-      "dba0f514-93fa-35e9-a39a-293e1b68b84f",
-      "e146106c-783d-3696-8d30-62157dc08caf",
-      "31d5c0dd-06cb-347c-9478-5d2b37c67050"
+      "dba0f514-93fa-35e9-a39a-293e1b68b84f"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -1991,6 +1995,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "390e9837-5393-402b-8810-84826c3f6fd3",
       "66cae818-c190-4589-98f9-c23690b78ca0",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
@@ -2447,8 +2452,8 @@
       "69ad4386-79b2-36fa-a7ac-96401b37295a",
       "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
       "84d08fef-fd2b-347b-9732-f8be39201b7a",
-      "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
       "7624449d-1850-3368-97f1-67986d07af5b",
+      "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
       "9285246d-fdde-377f-9aeb-f4a19819a1f6",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
@@ -2624,50 +2629,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T15:05:04+00:00",
-    "MSFT": "2026-12-22T15:05:07+00:00",
-    "NVDA": "2026-12-22T15:05:08+00:00",
-    "AMZN": "2026-12-22T15:05:13+00:00",
-    "GOOGL": "2026-12-22T15:05:14+00:00",
-    "META": "2026-12-22T15:05:09+00:00",
-    "JPM": "2026-12-22T15:05:16+00:00",
-    "XOM": "2026-12-22T15:05:16+00:00",
-    "KO": "2026-12-22T15:05:18+00:00",
-    "SPY": "2026-12-22T15:05:18+00:00",
-    "SH": "2026-12-22T15:05:09+00:00",
-    "PSQ": "2026-12-22T15:05:06+00:00",
-    "ANT": "2026-12-22T15:05:23+00:00"
+    "AAPL": "2026-12-22T15:10:06+00:00",
+    "MSFT": "2026-12-22T15:10:07+00:00",
+    "NVDA": "2026-12-22T15:10:07+00:00",
+    "AMZN": "2026-12-22T15:10:12+00:00",
+    "GOOGL": "2026-12-22T15:10:13+00:00",
+    "META": "2026-12-22T15:10:16+00:00",
+    "JPM": "2026-12-22T15:10:14+00:00",
+    "XOM": "2026-12-22T15:10:16+00:00",
+    "KO": "2026-12-22T15:10:19+00:00",
+    "SPY": "2026-12-22T15:10:21+00:00",
+    "SH": "2026-12-22T15:09:05+00:00",
+    "PSQ": "2026-12-22T15:10:14+00:00",
+    "ANT": "2026-12-22T15:10:25+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T09:25:04+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "DoorDash Just Gained 15% in a Month: Take Profits, or Buy More?",
-          "link": "https://www.tikr.com/blog/doordash-just-gained-15-in-a-month-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261222-g22v6hcr&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T09:25:05+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Trump Says Alabama, Louisiana and West Virginia “Want Your Business, Now.” Can Red States Keep Nvidia’s Buyers Building?",
-          "link": "https://www.tikr.com/blog/trump-says-alabama-louisiana-and-west-virginia-want-your-business-now-can-red-states-keep-nvidias-buyers-building?ref=yahoofinance&tlnk=yf-261222-fwgffmp5&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T09:30:01+00:00",
       "symbol": "NVDA",
@@ -5668,6 +5645,36 @@
           "link": "https://www.marketbeat.com/articles/3-overlooked-stocks-under-20-that-could-lead-a-small-cap-comeback-in-2027/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T15:10:10+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und die Schlagzeile bezieht sich auf eine spezifische Anmerkung von Mizuho, die nicht Kursrelevant für NVDA ist.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Mizuho TMT specialist favors these 3 chip stocks over Nvidia",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/mizuho-tmt-specialist-favors-3-145300569.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:10:15+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf positive Entwicklungen für Google (Alphabet) und geben Anhaltspunkte für zukünftige positive Trends. Allerdings fehlen konkrete Details, und die Strategie rechnet auf Tageskerzen, die bis zum Abschluss des Tages noch nicht sichtbar sind. Gegeben den aktuell neutral",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "3 things pushing Alphabet higher, potential for a 2026 Santa Claus rally, Huang interview takeaways",
+          "link": "https://finance.yahoo.com/video/3-things-pushing-alphabet-higher-potential-for-a-2026-santa-claus-rally-huang-interview-takeaways-150513773.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5675,15 +5682,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.89,
+      "last": 142.83,
       "anchor": 111.04,
       "zone": [
-        132.41,
-        143.07
+        132.4,
+        143.06
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T15:05:23+00:00"
+      "time": "2026-12-22T15:10:25+00:00"
     }
   },
   "news_block": {
