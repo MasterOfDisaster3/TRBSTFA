@@ -5,34 +5,34 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 1,849.68 | 1,727.97 |
+| Marktwert Portfolio | 1,850.51 | 1,728.75 |
 | Liquidität (Cash) | 8,170.85 | 7,633.21 |
-| **Depotwert gesamt** | **10,020.53** | **9,361.18** |
-| **Performance seit Start** | **+20.53 (+0.21 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.17 % | |
+| **Depotwert gesamt** | **10,021.36** | **9,361.96** |
+| **Performance seit Start** | **+21.36 (+0.21 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.16 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.35
-- MSFT (aufwaerts): hold – Kurs 456.81
-- NVDA (volatil): hold – Kurs 134.82
-- AMZN (aufwaerts): hold – Kurs 271.09
-- GOOGL (abwaerts): hold – Kurs 287.93
-- META (aufwaerts): hold – Kurs 735.59
-- JPM (seitwaerts): hold – Kurs 306.11
-- XOM (aufwaerts): hold – Kurs 158.54
-- KO (aufwaerts): hold – Kurs 93.14
-- SPY (seitwaerts): hold – Kurs 726.18
-- SH (seitwaerts): hold – Kurs 34.06
-- PSQ (seitwaerts): hold – Kurs 27.23
+- AAPL (aufwaerts): hold – Kurs 341.26; 1 neue Meldung(en), Sprachmodell: unveraendert (iPhone, Wearables, and Mac Sales Beat Expectations Ahead of Major Launch Cycle - positive Geschäftsergebnisse, die jedoch erst in der nächsten Kerze sichtbar werden und nicht im Portfolio der Strategie enthalten sind.)
+- MSFT (aufwaerts): hold – Kurs 457.25
+- NVDA (volatil): hold – Kurs 134.56; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Kerngeschäft-Nachricht mit positiver Auswirkung, die die strategische Grundlage von Nvidia direkt betrifft.)
+- AMZN (aufwaerts): hold – Kurs 271.03
+- GOOGL (abwaerts): hold – Kurs 288.11
+- META (aufwaerts): hold – Kurs 734.30
+- JPM (seitwaerts): hold – Kurs 306.17
+- XOM (aufwaerts): hold – Kurs 158.56
+- KO (aufwaerts): hold – Kurs 93.20
+- SPY (seitwaerts): hold – Kurs 726.17
+- SH (seitwaerts): hold – Kurs 34.08
+- PSQ (seitwaerts): hold – Kurs 27.25
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.11 | 918.33 | +0.57 |
-| KO | 10 | 93.43 | 93.14 | 931.35 | -0.31 |
+| JPM | 3 | 304.38 | 306.17 | 918.51 | +0.59 |
+| KO | 10 | 93.43 | 93.20 | 932.00 | -0.24 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
