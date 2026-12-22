@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9344999551053664,
+  "fx_rate_to_eur": 0.934099949467831,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1167,6 +1167,10 @@
     {
       "time": "2026-12-22T12:00:28+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T12:05:24+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1363,6 +1367,8 @@
     ],
     "NVDA": [
       "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
+      "062c7aa4-4941-3e6b-bd8d-44ce03fded67",
+      "c2fdb654-e743-35c8-8042-e61710803386",
       "5349378a-81a6-3c9c-8350-b9d49b53fca3",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "258b2408-0132-3f56-a127-b49421c86e85",
@@ -1659,9 +1665,7 @@
       "c01fa474-5ff3-349f-9deb-75dd9e449333",
       "0e9ed9dd-39ca-30b6-8efe-5be02413d5a0",
       "dcc2548a-54e2-3fc6-92b3-57cbe3756b05",
-      "42c01f7d-6114-3c79-a182-2a6682758ae2",
-      "819754fb-881f-3ac6-b08e-4aab179ee1a3",
-      "2452fbc5-2b65-43e6-9dac-43ea79cdc838"
+      "42c01f7d-6114-3c79-a182-2a6682758ae2"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1917,13 +1921,13 @@
       "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "e22de729-96a8-3548-a243-b920805e7269",
-      "bce00462-c5c1-3f2c-b579-312832198b80",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
+      "bce00462-c5c1-3f2c-b579-312832198b80",
       "42c7b8e4-b597-3666-8a98-36de63abe278",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
@@ -1986,6 +1990,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "58761ecb-3630-30ea-810d-7783b9d8f7c7",
       "28efcebb-7644-3949-a49a-768ffe4bc17f",
       "cbf81a15-06bc-3480-992f-171014e0027a",
       "76fe75bf-2e33-3b8c-8b6e-8cf825b6fb05",
@@ -1999,12 +2004,12 @@
       "0f117e9d-79de-325b-9048-aaabd49d9bd7",
       "ea8eaa92-c72d-319f-8011-107baf0c2b8a",
       "13bf3e95-b05c-340c-a245-3337a599f24c",
-      "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
       "fb373928-9a4c-32e2-adbd-14fdc288018b",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
+      "94e9ff73-d23c-3100-b9f7-7c63dbd46a16",
       "f3d572bc-7793-304f-97b2-a5aab8f7d4b6",
       "91ffbb33-e860-3f94-b9d7-c6692bbf6908",
       "ae4d3748-2daf-3da3-bf85-8368400cd065",
@@ -2066,9 +2071,9 @@
       "e0ddf50b-6892-348d-8451-163686e59fb6",
       "bc011b10-232a-3b68-a341-a6b9626d3306",
       "6c559ddf-5754-3ea5-8567-3befa01cbc96",
-      "0702a52e-ceab-3641-a4b9-415ed068e3b5",
       "f31c2ef5-044c-3aea-89fe-e0963ab4c58c",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
+      "85ee99ef-5b44-3082-a3b4-64edc4058cda",
       "a843146f-3583-345c-84ad-7e4bdde7e9f0",
       "0930fd11-45b1-32a5-aab8-b11ad98fd536",
       "b7f1d856-00db-3bf3-837c-9023149883d4",
@@ -2077,6 +2082,7 @@
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "0702a52e-ceab-3641-a4b9-415ed068e3b5",
       "717f47b4-e46b-3b39-aac4-7642f54c65a8",
       "a52618f2-4d9b-35d9-98ec-a90274b546f0",
       "f391d87d-e429-3b43-ac77-57ffbbfb76db",
@@ -2354,49 +2360,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T19:34:42+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic Sheds $240 Billion as Nasdaq-100 Debut Turns Sour",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-sheds-240-billion-nasdaq-192605307.html?.tsrc=rss"
-        },
-        {
-          "title": "OpenAI Unveils GPT-Ada as AI Access Battle With Anthropic Intensifies",
-          "link": "https://www.benzinga.com/markets/prediction-markets/26/12/64356336/openai-gpt-ada-anthropic?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:39:24+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten deuten noch nicht auf direkte Kursbewegungen hin, sondern auf langfristige Trends. Derzeit gibt es keine klaren Indikatoren, dass die laufende Strategie beeinflusst werden müsste.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "The Next Big AI Theme for 2027: Forget the Chipmakers, These Are My 3 Top AI Stocks for the New Year",
-          "link": "https://www.fool.com/investing/2026/12/21/next-big-ai-theme-2027-forget-chipmakers-3-top-ai-stocks-new-year/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T19:39:25+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht betrifft einen Partnership-Announcement und hat keine klaren negativen oder positiven Auswirkungen auf den Kurs von Amazon.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon Ends Ban On Outside AI Agents With Partnership With Startup Instinct",
-          "link": "https://stocktwits.com/news-articles/markets/equity/amazon-ends-ban-on-outside-ai-agents-with-partnership-with-startup-instinct/cNdQS2HRaE0?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T19:39:37+00:00",
       "symbol": "ANT",
@@ -5347,6 +5310,54 @@
           "link": "https://www.fool.com/investing/2026/12/22/goldman-sachs-expects-big-tech-to-sell-usd440-billion-of-bonds-in-2027-here-s-what-investors-should-do-now/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T12:05:06+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Veränderung der Geschäftsstrategie durch CEO).",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Jensen Huang Told Congress That Nvidia May Rent Chips to Some Customers Instead of Selling Them. Here's the Risk for Shareholders.",
+          "link": "https://www.fool.com/investing/2026/12/22/jensen-huang-told-congress-that-nvidia-may-rent-chips-to-some-customers-instead-of-selling-them-here-s-the-risk-for-shareholders/?.tsrc=rss"
+        },
+        {
+          "title": "How Jensen Huang’s Apology to Employees Changes the Nvidia Story",
+          "link": "https://247wallst.com/investing/2026/12/22/how-jensen-huangs-apology-to-employees-changes-the-nvidia-story/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:05:12+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "Everest Medicines to Present at the 45th Annual J.P. Morgan Healthcare Conference",
+          "link": "https://finance.yahoo.com/healthcare/articles/everest-medicines-present-45th-annual-115500287.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T12:05:17+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": [
+        {
+          "title": "How Much Further Could Vita Coco Stock Fall?",
+          "link": "https://www.trefis.com/stock/coco/articles/637471/how-much-further-could-vita-coco-stock-fall/2026-12-22?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5385,13 +5396,13 @@
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 4,
-      "reason": "Die Nachricht über den CEO von Broadcom gibt Informationen über eventuelle Abhängigkeiten von NVIDIAs Geschäftsmodell, was die strategische Grundlage betreffen kann."
+      "count": 5,
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Veränderung der Geschäftsstrategie durch CEO)."
     },
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
       "timeframe": "1d",
-      "count": 2,
+      "count": 3,
       "reason": ""
     },
     "MSFT": {
