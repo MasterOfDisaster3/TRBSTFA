@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9344000256640632,
-  "last_equity": 10023.215502277373,
+  "fx_rate_to_eur": 0.9342000228076177,
+  "last_equity": 10023.393160358428,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1419,6 +1419,10 @@
     {
       "time": "2026-12-22T16:55:25+00:00",
       "equity": 10023.22
+    },
+    {
+      "time": "2026-12-22T17:00:29+00:00",
+      "equity": 10023.39
     }
   ],
   "start_capital": 10000.0,
@@ -1668,6 +1672,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "a6b2634a-f259-3798-b83a-ff717fdd8902",
       "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
       "d62b43b9-2dc9-3d32-b580-7772ef307562",
@@ -1675,17 +1680,19 @@
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "66020261-955e-3ba0-a40e-13098221f6ff",
       "aac5b07e-e217-3e67-9ebf-92ea152b0b03",
-      "957cda4a-7161-353e-8986-6f858f833dcf",
-      "0bef465b-24f9-3ce1-ba00-06fae8314ad6",
       "e089fb8b-2d86-3292-8f3f-031157d3e1bc",
       "a8fda3e0-bdab-3d45-94ef-deb14b2a7404",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "0e1120d4-ca15-384b-b612-ccdb60e99590",
+      "7b1be531-0d4c-3e90-a1bf-daa6c8be4455",
       "a59978c7-0661-394c-b915-35bce74421cb",
       "483683fa-1af3-3b82-ae58-17ea91ce408d",
       "0806788e-aea5-3b44-9d83-0911fce38742",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "49535710-9d31-332c-aeba-216a71ce77aa",
+      "cfe91d74-c825-3c1c-8f87-99832c7852ec",
+      "957cda4a-7161-353e-8986-6f858f833dcf",
+      "0bef465b-24f9-3ce1-ba00-06fae8314ad6",
       "15eb1ccd-4899-39e2-913d-3afbf0016e37",
       "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "b9190b52-7c44-3e55-9753-723f509d2da4",
@@ -1702,7 +1709,6 @@
       "2b7168a7-96a9-3bbc-b5ff-d07cd1e3f6cd",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "361cd530-525b-4055-b853-65615aa75af9",
-      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
       "76909429-05f9-3d63-a669-442204f3eb94",
       "9bf99cb5-f06f-334d-9462-adedda17bd99",
@@ -1965,9 +1971,7 @@
       "dffa54ad-fa56-45df-baf4-0cbc6849b53f",
       "25039981-2442-4757-9b78-bd00b7403cf1",
       "acf49044-8f15-337e-b7d8-5eb61374f708",
-      "c652671b-b37e-3151-ba5f-4837d8d636c0",
-      "60e9d04d-2e44-3dee-abbb-4bfdb17c457b",
-      "537bcb6a-6007-31f6-a334-bbac17057540"
+      "c652671b-b37e-3151-ba5f-4837d8d636c0"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -1983,13 +1987,13 @@
       "a815f510-8b1c-3b48-9e40-5dbec20ff1dc",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
+      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
-      "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
@@ -2449,6 +2453,7 @@
       "f612f8f1-8117-3a29-bc40-937be07ceb0a"
     ],
     "XOM": [
+      "255eeb7e-58ff-3252-a8ea-18ad3db48053",
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
       "afcb6f71-dc9b-37e5-b277-7c7c9f7648af",
       "473ad38c-070f-349d-bc37-73bdca39db25",
@@ -2822,58 +2827,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T16:55:10+00:00",
-    "MSFT": "2026-12-22T16:55:03+00:00",
-    "NVDA": "2026-12-22T16:55:02+00:00",
-    "AMZN": "2026-12-22T16:55:12+00:00",
-    "GOOGL": "2026-12-22T16:55:14+00:00",
-    "META": "2026-12-22T16:55:15+00:00",
-    "JPM": "2026-12-22T16:55:14+00:00",
-    "XOM": "2026-12-22T16:55:18+00:00",
-    "KO": "2026-12-22T16:55:20+00:00",
-    "SPY": "2026-12-22T16:55:19+00:00",
-    "SH": "2026-12-22T16:55:21+00:00",
-    "PSQ": "2026-12-22T16:54:00+00:00",
-    "ANT": "2026-12-22T16:55:23+00:00"
+    "AAPL": "2026-12-22T17:00:09+00:00",
+    "MSFT": "2026-12-22T17:00:07+00:00",
+    "NVDA": "2026-12-22T17:00:11+00:00",
+    "AMZN": "2026-12-22T17:00:13+00:00",
+    "GOOGL": "2026-12-22T17:00:14+00:00",
+    "META": "2026-12-22T17:00:15+00:00",
+    "JPM": "2026-12-22T17:00:13+00:00",
+    "XOM": "2026-12-22T17:00:18+00:00",
+    "KO": "2026-12-22T17:00:18+00:00",
+    "SPY": "2026-12-22T17:00:21+00:00",
+    "SH": "2026-12-22T17:00:12+00:00",
+    "PSQ": "2026-12-22T17:00:09+00:00",
+    "ANT": "2026-12-22T17:00:27+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T12:35:06+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Oracle Is Up 28% in About a Week. Can It Get Back to $170?",
-          "link": "https://247wallst.com/investing/2026/12/22/oracle-is-up-28-in-about-a-week-can-it-get-back-to-170/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:35:07+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 5 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "What the Partial Collapse of a $45 Billion Anthropic Data Center Signals for the AI Buildout",
-          "link": "https://247wallst.com/investing/2026/12/22/what-the-partial-collapse-of-a-45-billion-anthropic-data-center-signals-for-the-ai-buildout/?.tsrc=rss"
-        },
-        {
-          "title": "Coatue and Tiger Global Own $3 Billion of Broadcom. After a 6-Month Downturn, Baird Says 76% Returns Are Coming",
-          "link": "https://247wallst.com/investing/2026/12/22/coatue-and-tiger-global-own-3-billion-of-broadcom-after-a-6-month-downturn-baird-says-76-returns-are-coming/?.tsrc=rss"
-        },
-        {
-          "title": "Do new U.S. chip export controls create a buy setup or more risk?",
-          "link": "https://finance.yahoo.com/technology/articles/u-chip-export-controls-create-122109386.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T12:35:08+00:00",
       "symbol": "AMZN",
@@ -5916,6 +5885,39 @@
           "link": "https://wwd.com/footwear-news/shoe-industry-news/wolverine-worldwide-felicia-williams-board-appointment-1239509757/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T17:00:13+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Fabrinet Drops 36% in 6 Months: Should You Buy the Stock on the Dip?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/fabrinet-drops-36-6-months-155200357.html?.tsrc=rss"
+        },
+        {
+          "title": "Chip Limits Reach Trump; Lam Gets 34% From China",
+          "link": "https://www.trefis.com/stock/lrcx/articles/637363/trump-decides-on-chip-limits-lam-gets-34-from-china/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:00:19+00:00",
+      "symbol": "XOM",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Will ExxonMobil's Papua LNG Project Boost Its Long-Term LNG Growth?",
+          "link": "https://finance.yahoo.com/energy/articles/exxonmobils-papua-lng-project-boost-154800643.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5923,15 +5925,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 138.91,
+      "last": 137.63,
       "anchor": 111.04,
       "zone": [
-        132.01,
-        142.28
+        131.88,
+        142.02
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T16:55:23+00:00"
+      "time": "2026-12-22T17:00:27+00:00"
     }
   },
   "news_block": {
@@ -5994,6 +5996,12 @@
       "timeframe": "1d",
       "count": 2,
       "reason": "Walmart plant eine Strategieänderung, die Amazon direkt beeinträchtigen könnte. Dies ist ein firmenspezifisches Ereignis, das die Grundlage ändern könnte."
+    },
+    "XOM": {
+      "since": "2026-12-22T17:00:21+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": ""
     }
   }
 }
