@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.933000037259461,
+  "fx_rate_to_eur": 0.9333999321030809,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1039,6 +1039,10 @@
     {
       "time": "2026-12-22T09:20:19+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T09:25:11+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1517,6 +1521,7 @@
     "AMZN": [
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
       "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
+      "2e0e8ed9-5534-37df-a241-78698e703a4b",
       "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
@@ -1524,7 +1529,6 @@
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
-      "a2e99f29-9ff8-3ea6-bdb7-01067f3de9c2",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
@@ -1534,6 +1538,7 @@
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
       "e22de729-96a8-3548-a243-b920805e7269",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
+      "a2e99f29-9ff8-3ea6-bdb7-01067f3de9c2",
       "9f64b46b-677d-3191-accb-0d1728a0d13e",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
@@ -1631,12 +1636,13 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
+      "2e0e8ed9-5534-37df-a241-78698e703a4b",
       "666e4dd1-16b2-3dcc-9fc3-d9950e1212cb",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "fece3ad6-da85-324a-9d2a-25f56a821180",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
-      "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "63b41581-5595-4e28-9860-af316581ef20",
       "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "38ffc1b8-6187-38da-a699-ac623998f077",
@@ -1745,17 +1751,18 @@
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "42c7b8e4-b597-3666-8a98-36de63abe278",
-      "be73331e-82f3-3995-96b6-c8cc1cd0dbcd",
       "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "e22de729-96a8-3548-a243-b920805e7269",
       "bce00462-c5c1-3f2c-b579-312832198b80",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
+      "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
+      "be73331e-82f3-3995-96b6-c8cc1cd0dbcd",
       "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
       "55b54d0b-e361-3006-8f8c-4c2523778753",
@@ -1983,8 +1990,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2168,45 +2175,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:59:22+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neue Schlagzeile bezieht sich auf einen privaten Kommentar eines Millionärs bezüglich einer AI-Bemerkung von Timothée Chalamet und scheint keine direkten Kurswirkungen für NVDA zu haben.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Billionaire has blunt response to Timothée Chalamet’s AI warning",
-          "link": "https://www.thestreet.com/crypto/markets/billionaire-has-blunt-response-to-timothee-chalamets-ai-warning?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:59:25+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "Die Nachricht über die Zusammenarbeit mit Zipline für drehsame Lieferungen zeigt eine strukturelle Änderung in den Geschäftsmodellen von Amazon. Dies könnte langfristig positive Auswirkungen haben, erfordert aber eine Neuprüfung der Strategie.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon enlists Zipline for drone delivery amid slow Prime Air rollout",
-          "link": "https://finance.yahoo.com/technology/articles/amazon-enlists-zipline-drone-delivery-171832003.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:59:27+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf ein internes Ereignis bei Google und deutet auf einen positiven Entwicklungshorizont hin, was aber im Allgemeinen neutral im Lagebild steht und keine klaren Kursanweisungen bietet.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Stock Market Midday, Dec. 21: Markets Edge Higher, Google's Gemini Helium Lifts Alphabet",
-          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-midday-dec-21-markets-edge-higher-google-s-gemini-helium-lifts-alphabet/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:59:31+00:00",
       "symbol": "SPY",
@@ -5147,6 +5115,48 @@
         {
           "title": "Amazon and Instinct launch AI shopping recommendations in the US",
           "link": "https://www.retail-insight-network.com/news/amazon-instinct-launch-ai-shopping-recommendations/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:25:03+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "DoorDash Just Gained 15% in a Month: Take Profits, or Buy More?",
+          "link": "https://www.tikr.com/blog/doordash-just-gained-15-in-a-month-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261222-g22v6hcr&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:25:04+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "DoorDash Just Gained 15% in a Month: Take Profits, or Buy More?",
+          "link": "https://www.tikr.com/blog/doordash-just-gained-15-in-a-month-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261222-g22v6hcr&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:25:05+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Trump Says Alabama, Louisiana and West Virginia “Want Your Business, Now.” Can Red States Keep Nvidia’s Buyers Building?",
+          "link": "https://www.tikr.com/blog/trump-says-alabama-louisiana-and-west-virginia-want-your-business-now-can-red-states-keep-nvidias-buyers-building?ref=yahoofinance&tlnk=yf-261222-fwgffmp5&.tsrc=rss"
         }
       ]
     }
