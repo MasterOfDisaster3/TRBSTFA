@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10026.89816524124,
+  "last_equity": 10026.263124958037,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1583,6 +1583,10 @@
     {
       "time": "2026-12-22T20:20:25+00:00",
       "equity": 10026.9
+    },
+    {
+      "time": "2026-12-22T20:25:32+00:00",
+      "equity": 10026.26
     }
   ],
   "start_capital": 10000.0,
@@ -1601,12 +1605,13 @@
       "f953fc92-292c-3056-a3a6-b5e7d6683452",
       "d62b43b9-2dc9-3d32-b580-7772ef307562",
       "e08f2cfa-4ec7-3013-a7b7-8bc210c33d72",
-      "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
+      "ea0a2db4-fc93-3420-93d6-c5fe8a49c3af",
       "654a4548-42b7-32cf-8e29-d37a19f07e98",
       "20a262f9-6141-3639-9afe-228fab2ed9a7",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "09464203-ec80-355b-95fd-251417d13d0c",
       "152a78d4-48a0-368d-b95f-6aae7b9d3ad3",
+      "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
@@ -2846,8 +2851,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3075,37 +3080,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T20:20:11+00:00",
-    "MSFT": "2026-12-22T20:20:13+00:00",
-    "NVDA": "2026-12-22T20:20:14+00:00",
-    "AMZN": "2026-12-22T20:20:11+00:00",
-    "GOOGL": "2026-12-22T20:20:13+00:00",
-    "META": "2026-12-22T20:20:16+00:00",
-    "JPM": "2026-12-22T20:20:18+00:00",
-    "XOM": "2026-12-22T20:20:17+00:00",
-    "KO": "2026-12-22T20:20:16+00:00",
-    "SPY": "2026-12-22T20:20:21+00:00",
-    "SH": "2026-12-22T20:19:55+00:00",
-    "PSQ": "2026-12-22T20:20:06+00:00",
-    "ANT": "2026-12-22T20:20:23+00:00"
+    "AAPL": "2026-12-22T20:25:14+00:00",
+    "MSFT": "2026-12-22T20:25:04+00:00",
+    "NVDA": "2026-12-22T20:25:16+00:00",
+    "AMZN": "2026-12-22T20:25:16+00:00",
+    "GOOGL": "2026-12-22T20:25:17+00:00",
+    "META": "2026-12-22T20:25:17+00:00",
+    "JPM": "2026-12-22T20:25:21+00:00",
+    "XOM": "2026-12-22T20:25:22+00:00",
+    "KO": "2026-12-22T20:25:06+00:00",
+    "SPY": "2026-12-22T20:25:25+00:00",
+    "SH": "2026-12-22T20:25:12+00:00",
+    "PSQ": "2026-12-22T20:24:43+00:00",
+    "ANT": "2026-12-22T20:25:30+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:45:17+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf allgemeine Politik und Wirtschaftsdebatte und hat keine direkte Einwirkung auf Amazon oder den Markt.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "'Amazon Is the Reason People Are Turning to Socialism:' Jason Calacanis Says Crony Capitalism Is Giving Mamdani His Argument",
-          "link": "https://finance.yahoo.com/economy/policy/articles/amazon-reason-people-turning-socialism-133005348.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:45:28+00:00",
       "symbol": "SPY",
@@ -6187,6 +6177,20 @@
           "link": "https://www.trefis.com/stock/vst/articles/637589/what-will-decide-vistra-stock-over-the-next-six-months/2026-12-22?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T20:25:15+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "How Wall Street legend Carl Icahn lost most of his $25B fortune — and the disastrous bets behind his downfall",
+          "link": "https://nypost.com/2026/12/22/business/how-wall-street-legend-carl-icahn-lost-more-than-96-of-his-25b-fortune-and-the-disastrous-bets-behind-his-downfall/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6194,15 +6198,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 135.67,
+      "last": 136.9,
       "anchor": 111.04,
       "zone": [
-        131.69,
-        141.63
+        131.81,
+        141.87
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T20:20:23+00:00"
+      "time": "2026-12-22T20:25:30+00:00"
     }
   },
   "news_block": {
