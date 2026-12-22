@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9355000090331436,
+  "fx_rate_to_eur": 0.9358999619106952,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -907,6 +907,10 @@
     {
       "time": "2026-12-22T06:04:42+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T06:34:47+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -914,6 +918,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
       "939a27f5-d515-32a0-909f-b906be28bb0b",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "fcd51559-6e65-3616-aecb-72555458135c",
@@ -923,7 +928,6 @@
       "8fce78f5-659b-3678-ab53-282b196cfeca",
       "a09a3159-9dfa-3231-8621-9acc188cc6b8",
       "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
-      "9c6b257e-009a-304d-9330-67585681898a",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
       "968881cf-9f43-3745-8cbc-3c9edf624ac8",
@@ -933,6 +937,7 @@
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "f7c5a914-fce4-3b80-b69d-41462ac1cc56",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
+      "9c6b257e-009a-304d-9330-67585681898a",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
       "bcba770f-147d-362a-82e8-fe08f90db90c",
       "a26c8237-f701-3d0e-bffb-685080180634",
@@ -976,6 +981,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "2cf6ec1e-a30f-3f22-9c16-9772cc72f91d",
       "86405da7-be57-327c-a21f-42fac8bfe617",
       "33c13571-2167-35df-ae0b-fa7b4b6ee4fa",
@@ -1086,6 +1092,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
+      "5536b388-4802-399c-917c-46703696cd36",
       "37ad511d-4b92-3de7-b3f8-9ec5a1989ad1",
       "f0a24d6b-ded1-307d-968a-432995994d18",
       "5487f757-9a70-3900-898f-eb57f6a71e30",
@@ -1094,15 +1102,16 @@
       "290218dc-08cc-37e1-9f62-28e4f722622b",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
-      "0c7df52e-97d8-3ae0-92a7-1649d7c72a67",
-      "05df068e-43e4-3396-8e95-9975d9d84d00",
-      "63108d4b-5def-3f4c-bb53-8ce446985d7a",
-      "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
+      "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "1eeda7f2-1f22-3124-bced-df25013e963d",
       "da0bcdf5-f7a7-3824-8280-e35f33016fff",
+      "0c7df52e-97d8-3ae0-92a7-1649d7c72a67",
+      "05df068e-43e4-3396-8e95-9975d9d84d00",
+      "63108d4b-5def-3f4c-bb53-8ce446985d7a",
+      "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
       "a022655c-4b1b-3cee-8fc9-96599e98fce3",
       "db8d36b5-b732-3711-a9ca-b937586eafdd",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
@@ -1588,6 +1597,7 @@
     ],
     "META": [
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
+      "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
@@ -1600,12 +1610,12 @@
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
       "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
-      "55b54d0b-e361-3006-8f8c-4c2523778753",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "086fdf92-50d6-3148-84a7-67808a7926d9",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
+      "55b54d0b-e361-3006-8f8c-4c2523778753",
       "090aa511-a612-39f7-b880-c5e983026b2f",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
@@ -2009,62 +2019,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:29:22+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "strukturelle Änderung (Übernahme, Aufspaltung, neue Geschäftsstrategie)",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "6 Big Funds Bought Semtech Last Quarter. It’s Down 33% Since. Time to Buy?",
-          "link": "https://www.tikr.com/blog/6-big-funds-bought-semtech-last-quarter-its-down-33-since-time-to-buy?ref=yahoofinance&tlnk=yf-261221-m3j62fxg&.tsrc=rss"
-        },
-        {
-          "title": "Who Really Owns 5 of America’s Biggest Companies?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/really-owns-5-america-biggest-171606701.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:29:25+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht betrifft ein internes Prozessmanagement und zeigt keine direkte Kursrelevanz für Meta Aktien. Die laufende Strategie bleibt unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Meta (META) Approved a Stock With No Votes. Who Signed Off?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/meta-meta-approved-stock-no-171603061.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:29:24+00:00",
-      "symbol": "KO",
-      "decision": "neu_pruefen",
-      "reason": "Coca-Cola hat seine Markenstrategie überarbeitet, was eine strukturelle Änderung darstellt. Die Strategie sollte neu überprüft werden, um zu sehen, ob sie das Unternehmen positiv oder negativ beeinflusst.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Coca-Cola Revamps Its Marketing Model: Can Engagement Improve?",
-          "link": "https://finance.yahoo.com/media-advertising/articles/coca-cola-revamps-marketing-model-161800920.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:34:18+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "der Artikel bezieht sich wahrscheinlich auf eine Analyse der Eigentümerstruktur und nicht direkt auf Apple oder die AI-Technologie-Industrie. Die aktuelle Marktstimmung und die positiven Indikatoren wie die Erwartungen an AI-Trends bleiben unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Who Really Owns 5 of America’s Biggest Companies?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/really-owns-5-america-biggest-171606701.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:34:23+00:00",
       "symbol": "NVDA",
@@ -5002,6 +4956,66 @@
         {
           "title": "XE Stock Eyes Best Month Ever — Wall Street Sees Shares Doubling As Another Amazon-Backed Nuclear Project Clears NRC Hurdle",
           "link": "https://stocktwits.com/news-articles/markets/equity/xe-stock-eyes-best-month-ever-wall-street-sees-shares-doubling-as-another-amazon-backed-nuclear-project-clears-nrc-hurdle/cNdh5QBRa4G?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen besagen, dass Investoren in AI-Stocks unterschiedliche Bemühungen unternommen haben, was keine direkten Kursbewegungen für AAPL impliziert. Die aktuelle positive Makrolage und die zukunftsfähigen Aussichten von Apple bleiben unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Michael Burry Vs. Steve Eisman — The ‘Big Short’ Investors Saw Trouble In AI Stocks But Had Very Different NVDA, MU And AAPL Bets In 2026",
+          "link": "https://stocktwits.com/news-articles/markets/equity/michael-burry-steve-eisman-nvidia-micron-apple-2026-stock-bets/cNdh37lRa4R?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "strukturelle Änderung (positive Marktentwicklung, aber Unsicherheit im Tech-Sektor)",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Opinion: 2027 Will Be “a Show Me Market for Tech.” Microsoft and Meta Have to Deliver, Not Talk",
+          "link": "https://www.tikr.com/blog/opinion-2027-will-be-a-show-me-market-for-tech-microsoft-and-meta-have-to-deliver-not-talk?ref=yahoofinance&tlnk=yf-261222-58w7p6v9&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die schlaglichtartigen Risiken und die positiven Trends sind im Moment noch nicht klar genug, um die Strategie zu ändern. Die Schlagzeilen diskutieren verschiedene Themen, die weder eindeutig positiv noch negativ für NVDA sind. Der momentan neutral ausgesehene Markt und die gemischten Makroindikator",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Michael Burry Vs. Steve Eisman — The ‘Big Short’ Investors Saw Trouble In AI Stocks But Had Very Different NVDA, MU And AAPL Bets In 2026",
+          "link": "https://stocktwits.com/news-articles/markets/equity/michael-burry-steve-eisman-nvidia-micron-apple-2026-stock-bets/cNdh37lRa4R?.tsrc=rss"
+        },
+        {
+          "title": "Jensen Huang Says AI Models Need to Be ‘Practically Free’ to Keep Us Safe as Cybersecurity Threats Mount",
+          "link": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-ai-models-051850990.html?.tsrc=rss"
+        },
+        {
+          "title": "Is Broadcom a Millionaire-Maker Stock?",
+          "link": "https://www.fool.com/investing/2026/12/22/is-broadcom-a-millionaire-maker-stock/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet nur auf eine zukünftige Marktansicht hin und gibt keine klaren negative oder positive Nachrichten, die die laufende Strategie beeinflussen könnten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Opinion: 2027 Will Be “a Show Me Market for Tech.” Microsoft and Meta Have to Deliver, Not Talk",
+          "link": "https://www.tikr.com/blog/opinion-2027-will-be-a-show-me-market-for-tech-microsoft-and-meta-have-to-deliver-not-talk?ref=yahoofinance&tlnk=yf-261222-58w7p6v9&.tsrc=rss"
         }
       ]
     }

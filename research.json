@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-22T06:04:48+00:00",
+    "time": "2026-12-22T06:34:54+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 6.93,
-      "Rohöl Brent (BZ=F)": 6.12,
-      "Weizen (ZW=F)": -0.89,
-      "Gold (GC=F)": -3.19,
-      "Erdgas (NG=F)": -8.31,
+      "Rohöl WTI (CL=F)": 6.89,
+      "Rohöl Brent (BZ=F)": 6.05,
+      "Weizen (ZW=F)": -0.93,
+      "Gold (GC=F)": -3.26,
+      "Erdgas (NG=F)": -7.66,
       "Volatilitätsindex VIX (^VIX)": -30.92,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
-      "Euro in Dollar (EURUSD=X)": -0.5
+      "Euro in Dollar (EURUSD=X)": -0.54
     }
   },
   "NVDA": {
@@ -56,26 +56,27 @@
     ]
   },
   "MSFT": {
-    "time": "2026-12-21T22:05:26+00:00",
+    "time": "2026-12-22T06:35:07+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Makroindikatoren weisen eine gemischte Dynamik auf, mit steigenden Rohstoffpreisen und niedrigeren Zinsen, was für Microsoft insgesamt neutrale Auswirkungen haben könnte. Die Schlagzeilen zeigen gemischte Entwicklungen, mit positiven und negativen Aspekten für den Markt. Microsoft selbst hat eine positive Trendbewegung in den letzten 5 Tagen.",
+    "reason": "Die aktuelle Makrolage zeigt eine gemischte Entwicklung, wobei einige Indikatoren positiv, wie die US-Zinsen, und einige negativ, wie der Erdgas-Preis, sind. Die Schlagzeilen weisen sowohl positive als auch negative Aspekte auf. MSFT bleibt in einem gemäßigte stabilen Bereich, obwohl es Herausforderungen in der Technologiebranche gibt.",
     "risks": [
-      "Wettbewerbsdruck durch Google und andere Tech-Konkurrenten",
-      "Risiko der Einkommenssteuerreform und deren Auswirkungen auf die Wirtschaft",
-      "Unbestimmtheit in Bezug auf AI-Sicherheitsvorgänge und ihre Folgen"
+      "Wettbewerbsdruck von Verbündeten wie INTC und GOOGL",
+      "Risiko der AI-Regulierung und -Sicherheit",
+      "Marktkorrektur im technischen Sektor"
     ],
     "related": [
       "INTC",
       "GOOGL",
       "AMZN",
+      "AAPL",
       "NVDA",
-      "AAPL"
+      "CL=F"
     ],
     "topics": [
-      "Semikundenschatten",
-      "Suchmaschinenmarkt",
-      "Cloud-Dienste",
-      "Einkommenssteuerreform"
+      "Semiconductor Index",
+      "Tech Sector Performance",
+      "Cloud Services Market Trends",
+      "5G Technology Developments"
     ]
   },
   "AMZN": {

@@ -111,38 +111,6 @@
   "_history": [
     {
       "time": "2026-12-20T18:31:29+00:00",
-      "symbol": "KO",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "sma_cross(20, 160)"
-    },
-    {
-      "time": "2026-12-20T18:31:29+00:00",
-      "symbol": "KO",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-20T18:31:29+00:00",
-      "symbol": "KO",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "sma_cross(5, 50)"
-    },
-    {
-      "time": "2026-12-20T18:31:29+00:00",
-      "symbol": "KO",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "trend_rsi(2, 25, 70, 100)"
-    },
-    {
-      "time": "2026-12-20T18:31:29+00:00",
       "symbol": "SPY",
       "regime": "aufwaerts",
       "action": "behalten",
@@ -4108,6 +4076,38 @@
       "action": "keine",
       "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
       "strategy": null
+    },
+    {
+      "time": "2026-12-22T06:35:27+00:00",
+      "symbol": "MSFT",
+      "regime": "aufwaerts",
+      "action": "behalten",
+      "note": "Bestehende Strategie bleibt besser",
+      "strategy": "trend_rsi(2, 8, 50, 100)"
+    },
+    {
+      "time": "2026-12-22T06:35:27+00:00",
+      "symbol": "MSFT",
+      "regime": "abwaerts",
+      "action": "behalten",
+      "note": "Kein besserer Kandidat gefunden",
+      "strategy": "trend_rsi(2, 10, 86, 75)"
+    },
+    {
+      "time": "2026-12-22T06:35:27+00:00",
+      "symbol": "MSFT",
+      "regime": "seitwaerts",
+      "action": "behalten",
+      "note": "Bestehende Strategie bleibt besser",
+      "strategy": "rsi_reversion(2, 10, 56)"
+    },
+    {
+      "time": "2026-12-22T06:35:27+00:00",
+      "symbol": "MSFT",
+      "regime": "volatil",
+      "action": "behalten",
+      "note": "Weiterhin bester Kandidat",
+      "strategy": "sma_cross(6, 200)"
     }
   ],
   "MSFT": {
@@ -4266,10 +4266,9 @@
         3.77
       ],
       "widerlegt_wenn": {
-        "verluste_in_folge": 10,
-        "verlust_pct": -20.0
-      },
-      "quelle": "Sprachmodell"
+        "verluste_in_folge": 3,
+        "verlust_pct": -7.4
+      }
     },
     "abwaerts": {
       "family": "trend_rsi",

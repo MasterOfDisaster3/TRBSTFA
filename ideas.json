@@ -3028,5 +3028,51 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-22T06:35:27+00:00",
+    "comment": "Die aktuellen Strategien zeigen, dass der Bot noch nicht optimal calibriert ist. Es gibt Hinweise darauf, dass die Sensibilität der Regeln und die Kursbewegungen nicht optimal ausgenutzt werden. Basierend auf den fehlenden Trades und den negativen Ergebnissen wird vorgeschlagen, neue Strategien zu testen.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(3, 15, 55)",
+        "why": "Erhöhung der RSI-Perioden ermöglicht möglicherweise eine bessere Kursbewegungserkennung und -reaktion.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 10, 70, 90)",
+        "why": "Verringern der Trend-Perioden und Anpassen des Verkaufs-Criteria soll eine bessere Reaktion auf Kursbewegungen ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -8.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 25, 60)",
+        "why": "Verringern der RSI-Perioden und Anpassen des Kauf-Criteria kann eine bessere Reaktion auf kurzfristige Kursbewegungen ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 15, 55, 85)",
+        "why": "Verringern der RSI-Perioden und Anpassen des Verkaufs-Criteria soll eine bessere Reaktion auf Kursbewegungen ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -6.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 25, 60)",
+        "why": "Erhöhung der RSI-Perioden könnte eine bessere Kursbewegungserkennung und -reaktion ermöglichen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -5.0
+        }
+      }
+    ]
   }
 ]
