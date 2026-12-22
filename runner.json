@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 10020.63321162796,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 10019.673204914092,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1459,6 +1459,10 @@
     {
       "time": "2026-12-22T17:45:34+00:00",
       "equity": 10020.63
+    },
+    {
+      "time": "2026-12-22T17:50:23+00:00",
+      "equity": 10019.67
     }
   ],
   "start_capital": 10000.0,
@@ -1722,6 +1726,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "ef47e285-66f2-34b4-b497-1c6c12e42a15",
+      "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "05f01504-1866-3e7e-89e8-5531af24e9e5",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "d17e15d9-b8e1-3b86-97f4-4f3164c57ea3",
@@ -1733,11 +1739,12 @@
       "28ef2058-5ecc-3750-a358-175384a4e2ce",
       "87cc3c1e-6515-33f4-97d3-f68d92330a6d",
       "13afdb38-ab3f-3406-93e6-b2a6a0e79378",
-      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
+      "62abe28d-0153-33df-9429-b37f06a848f2",
       "c2fc9739-7b8e-33a9-a18c-8a3e4ca3ef48",
+      "f8b41ea9-2c6e-3723-9c78-c0f3fdfd855a",
+      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "c8fa18c0-3c1c-3868-8c43-be3bfbac3033",
       "b604b771-db29-3124-9fee-b2f8ff8631fc",
-      "f8b41ea9-2c6e-3723-9c78-c0f3fdfd855a",
       "eced063b-617f-3485-9ec8-fee28b85707a",
       "d406fed0-6138-3e38-b240-d20f6008adcc",
       "cfe91d74-c825-3c1c-8f87-99832c7852ec",
@@ -2018,10 +2025,7 @@
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
-      "9da5a91e-3d0b-3a67-9319-b1f618e2e1eb",
-      "91c170d1-b429-348f-a4a0-2724b09eadf7",
-      "8f868f50-2a99-3434-a9c9-6bb2b492a374",
-      "d34f309d-5f89-31e2-9683-e1eb66d1d33e"
+      "9da5a91e-3d0b-3a67-9319-b1f618e2e1eb"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2038,12 +2042,13 @@
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
-      "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
+      "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "dceba14c-d987-3cdb-b910-6f202e2cd290",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
+      "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "df43f6ce-7d9e-34c1-b1fb-d36285f2f677",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
@@ -2366,6 +2371,7 @@
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
+      "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
       "66cae818-c190-4589-98f9-c23690b78ca0",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
@@ -2672,8 +2678,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2894,69 +2900,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T17:45:08+00:00",
-    "MSFT": "2026-12-22T17:45:12+00:00",
-    "NVDA": "2026-12-22T17:45:05+00:00",
-    "AMZN": "2026-12-22T17:45:18+00:00",
-    "GOOGL": "2026-12-22T17:45:21+00:00",
-    "META": "2026-12-22T17:45:23+00:00",
-    "JPM": "2026-12-22T17:45:18+00:00",
-    "XOM": "2026-12-22T17:45:20+00:00",
-    "KO": "2026-12-22T17:45:28+00:00",
-    "SPY": "2026-12-22T17:45:29+00:00",
-    "SH": "2026-12-22T17:45:25+00:00",
-    "PSQ": "2026-12-22T17:45:13+00:00",
-    "ANT": "2026-12-22T17:45:33+00:00"
+    "AAPL": "2026-12-22T17:50:08+00:00",
+    "MSFT": "2026-12-22T17:50:09+00:00",
+    "NVDA": "2026-12-22T17:50:10+00:00",
+    "AMZN": "2026-12-22T17:50:11+00:00",
+    "GOOGL": "2026-12-22T17:50:12+00:00",
+    "META": "2026-12-22T17:50:10+00:00",
+    "JPM": "2026-12-22T17:50:02+00:00",
+    "XOM": "2026-12-22T17:50:11+00:00",
+    "KO": "2026-12-22T17:49:53+00:00",
+    "SPY": "2026-12-22T17:50:18+00:00",
+    "SH": "2026-12-22T17:49:32+00:00",
+    "PSQ": "2026-12-22T17:49:53+00:00",
+    "ANT": "2026-12-22T17:50:21+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T13:10:10+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Nvidia Stock: Bargain or Governance Trap?",
-          "link": "https://www.trefis.com/stock/nvda/articles/637441/nvidia-stock-bargain-or-governance-trap/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:10:11+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die neue Schlagzeile bezieht sich auf eine Zusammenarbeit zwischen LG Electronics und Google im Bereich der Automotive Software und bringt keine direkten Kursbewegungen für GOOGL. Die aktuelle strategische Position bleibt unverändert, da keine genügend kursrelevanten Indikatoren vorliegen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "LG ELECTRONICS EXPANDS AUTOMOTIVE SOFTWARE COLLABORATION WITH GOOGLE",
-          "link": "https://finance.yahoo.com/technology/articles/lg-electronics-expands-automotive-software-130000535.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:10:13+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "The stock market's Santa Claus rally could finally return after 3 years of coal",
-          "link": "https://finance.yahoo.com/markets/article/the-stock-markets-santa-claus-rally-could-finally-return-after-3-years-of-coal-130650670.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia Stock: Bargain or Governance Trap?",
-          "link": "https://www.trefis.com/stock/nvda/articles/637441/nvidia-stock-bargain-or-governance-trap/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T13:10:14+00:00",
       "symbol": "JPM",
@@ -6031,6 +5990,49 @@
           "link": "https://www.tikr.com/blog/even-after-a-cut-cantor-fitzgeralds-20-target-says-terawulfs-selloff-went-too-far?ref=yahoofinance&tlnk=yf-261222-grrvv4mp&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T17:50:12+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "S&P hat Nvidia eine negative Kredibilitätsbewertung verliehen, was ein firmenspezifisches Ereignis ist, das die Grundlage für die Strategie ändern kann.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "S&P cuts Nvidia credit rating, slaps negative outlook amid governance concerns",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:50:14+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "4 Megacaps Cathie Wood Just Sold, and Why She Might Be Wrong",
+          "link": "https://www.fool.com/investing/2026/12/22/4-megacaps-cathie-wood-just-sold-and-why-she-might-be-wrong/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:50:16+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "4 Megacaps Cathie Wood Just Sold, and Why She Might Be Wrong",
+          "link": "https://www.fool.com/investing/2026/12/22/4-megacaps-cathie-wood-just-sold-and-why-she-might-be-wrong/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6038,15 +6040,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.99,
+      "last": 137.01,
       "anchor": 111.04,
       "zone": [
         131.82,
-        141.89
+        141.9
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T17:45:33+00:00"
+      "time": "2026-12-22T17:50:21+00:00"
     }
   },
   "news_block": {
@@ -6071,8 +6073,8 @@
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 15,
-      "reason": "NVIDIA wird direkt durch firmenspezifische Ereignisse und Veröffentlichungen betroffen, die die strategische Position und die Zukunft des Unternehmens beeinflussen könnten. Es gibt Hinweise auf wachsende Konkurrenz und Herausforderungen im Markt, die die Strategie revidieren lassen könnte."
+      "count": 16,
+      "reason": "S&P hat Nvidia eine negative Kredibilitätsbewertung verliehen, was ein firmenspezifisches Ereignis ist, das die Grundlage für die Strategie ändern kann."
     },
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
