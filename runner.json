@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9342000228076177,
-  "last_equity": 10024.413210407256,
+  "fx_rate_to_eur": 0.9343000135323347,
+  "last_equity": 10024.308138385772,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1511,6 +1511,10 @@
     {
       "time": "2026-12-22T18:50:27+00:00",
       "equity": 10024.41
+    },
+    {
+      "time": "2026-12-22T18:55:29+00:00",
+      "equity": 10024.31
     }
   ],
   "start_capital": 10000.0,
@@ -1782,9 +1786,10 @@
     "NVDA": [
       "46713f8b-e3d2-4cc5-af1a-0563338b476a",
       "f9379731-9c9c-49d3-ab75-c6c4d385abc7",
-      "fbc19902-3492-4f6b-8c54-7b67f499babf",
+      "9e1fef3b-ba77-3191-b5fe-4f224c1459f8",
       "318e7627-924b-3937-a56b-1cd3af577716",
       "4a50a203-c996-3b0b-8e58-36601a2a4dd3",
+      "40820016-0e03-36f7-9c86-2795bd4547c9",
       "7eba73ff-6bf6-34b9-9d9d-c221c72b4e3f",
       "cfc04612-2171-35cc-822a-84afa84494f3",
       "099e9140-5166-370d-9ddd-9b3821c6fcb8",
@@ -1793,11 +1798,12 @@
       "cac3ae54-e7f7-355e-9422-cd650cbb0c69",
       "bed07236-2a35-3efb-93cf-e4c165000e72",
       "0ca5ea35-f144-3868-b5cf-6b5e3fd45f35",
-      "2c0e3b8e-57e6-3e55-9d92-b2175b375ec7",
       "8737d006-5e26-3ecd-a179-ce808ca12248",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "e50749c0-c1e2-362b-a535-cd4d15971d2f",
       "5fff6b2a-9832-3811-b1b0-92a57807bcfc",
+      "fbc19902-3492-4f6b-8c54-7b67f499babf",
+      "2c0e3b8e-57e6-3e55-9d92-b2175b375ec7",
       "171fac8f-b075-36ab-b617-832a7ac195a0",
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "ef47e285-66f2-34b4-b497-1c6c12e42a15",
@@ -2077,9 +2083,7 @@
       "f586bb2b-fa21-3679-b884-682b51832b50",
       "6a11a919-0a3f-3352-88e9-851dfd424fb1",
       "a734422d-929a-3f9c-8f04-5a13966896ad",
-      "2c9f849b-f70d-39b1-92a9-2c30b5603159",
-      "716f4318-0f76-323a-8e26-b709b70f813c",
-      "4be6a82e-573a-3828-b391-bbe0a8f5a7ee"
+      "2c9f849b-f70d-39b1-92a9-2c30b5603159"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2428,7 +2432,6 @@
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "ef024b42-211d-3fa3-824b-c1869218a113",
       "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
-      "148782dc-dee3-3288-8169-a63d549efbb7",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
@@ -2436,9 +2439,11 @@
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
+      "437b774e-f02b-378a-acb1-99d3385d582f",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
       "66cae818-c190-4589-98f9-c23690b78ca0",
+      "148782dc-dee3-3288-8169-a63d549efbb7",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
@@ -2750,8 +2755,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2975,52 +2980,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T18:50:10+00:00",
-    "MSFT": "2026-12-22T18:50:11+00:00",
-    "NVDA": "2026-12-22T18:50:13+00:00",
-    "AMZN": "2026-12-22T18:50:14+00:00",
-    "GOOGL": "2026-12-22T18:50:14+00:00",
-    "META": "2026-12-22T18:50:15+00:00",
-    "JPM": "2026-12-22T18:50:17+00:00",
-    "XOM": "2026-12-22T18:49:56+00:00",
-    "KO": "2026-12-22T18:50:19+00:00",
-    "SPY": "2026-12-22T18:50:22+00:00",
-    "SH": "2026-12-22T18:49:48+00:00",
-    "PSQ": "2026-12-22T18:50:16+00:00",
-    "ANT": "2026-12-22T18:50:26+00:00"
+    "AAPL": "2026-12-22T18:55:10+00:00",
+    "MSFT": "2026-12-22T18:55:11+00:00",
+    "NVDA": "2026-12-22T18:55:13+00:00",
+    "AMZN": "2026-12-22T18:55:15+00:00",
+    "GOOGL": "2026-12-22T18:55:15+00:00",
+    "META": "2026-12-22T18:55:18+00:00",
+    "JPM": "2026-12-22T18:55:18+00:00",
+    "XOM": "2026-12-22T18:55:16+00:00",
+    "KO": "2026-12-22T18:55:19+00:00",
+    "SPY": "2026-12-22T18:55:24+00:00",
+    "SH": "2026-12-22T18:55:18+00:00",
+    "PSQ": "2026-12-22T18:54:49+00:00",
+    "ANT": "2026-12-22T18:55:27+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T13:55:22+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf den S&P 500 im Allgemeinen und gibt keine klaren Anhaltspunkte für eine spezifische Entwicklung der SPY-Aktie. Die strategische Routine wird nicht beeinflusst.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "S&P 500 Outlook: Is the AI Exit Overdone, or Are Defensives the Trap?",
-          "link": "https://www.trefis.com/stock/spy/articles/637461/sp-500-outlook-is-the-ai-exit-overdone-or-are-defensives-the-trap/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:55:26+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "A Congressman’s Family Bought Anthropic Stock at the IPO. Shares Are Up About 79% Since",
-          "link": "https://247wallst.com/investing/2026/12/22/a-congressmans-family-bought-anthropic-stock-at-the-ipo-shares-are-up-about-79-since/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:00:06+00:00",
       "symbol": "AAPL",
@@ -6130,6 +6105,39 @@
           "link": "https://stocktwits.com/news-articles/markets/equity/michael-burry-says-he-used-no-indicators-to-exit-nvidia-though-sometimes-i-cannot-help-but-read-the-room/cNdh85xRaIO?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T18:55:14+00:00",
+      "symbol": "NVDA",
+      "decision": "kauf_pausieren",
+      "reason": "Geopolitische Spannungen und veränderte Handelspolitiken könnten technologische Firmen negativ beeinträchtigen. Neue Schlagzeilen deuten auf mögliche Einschränkungen in der Exportierung von Chipprodukten hin, was für NVDA eine potenzielle Risikoquelle ist.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Update: Equities Fall Intraday as Nvidia, Other Chip Makers Drive Tech Sell-Off",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/equities-fall-intraday-nvidia-other-184247992.html?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia Falls 4% as Congress Passes Chip Export Curbs: Schumer Warns of “The First Step of Many”",
+          "link": "https://www.tikr.com/blog/nvidia-falls-4-as-congress-passes-chip-export-curbs-schumer-warns-of-the-first-step-of-many?ref=yahoofinance&tlnk=yf-261222-vr7c9r4v&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T18:55:21+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Billionaire Lucy Guo Pledges a Wish a Day Until Christmas. ‘We’re in a Position to Help, So Why Not?’",
+          "link": "https://finance.yahoo.com/small-business/articles/billionaire-lucy-guo-pledges-wish-174718615.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6137,20 +6145,20 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.9,
+      "last": 136.95,
       "anchor": 111.04,
       "zone": [
-        131.81,
-        141.87
+        131.82,
+        141.88
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T18:50:26+00:00"
+      "time": "2026-12-22T18:55:27+00:00"
     }
   },
   "news_block": {
     "ANT": "2026-12-25",
-    "NVDA": "2026-12-24",
+    "NVDA": "2026-12-25",
     "GOOGL": "2026-12-24"
   },
   "daily_done": "2026-12-21",
