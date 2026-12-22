@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 1,851.20 | 1,729.21 |
-| Liquidität (Cash) | 8,170.85 | 7,632.39 |
-| **Depotwert gesamt** | **10,022.05** | **9,361.60** |
-| **Performance seit Start** | **+22.05 (+0.22 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.04 % | |
+| Startkapital | 10,000.00 | 9,342.00 |
+| Marktwert Portfolio | 1,850.79 | 1,729.00 |
+| Liquidität (Cash) | 8,170.85 | 7,633.21 |
+| **Depotwert gesamt** | **10,021.64** | **9,362.21** |
+| **Performance seit Start** | **+21.64 (+0.22 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.02 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.84
-- MSFT (aufwaerts): hold – Kurs 458.16
-- NVDA (volatil): hold – Kurs 135.04; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Neue Schlagzeilen beziehen sich auf geopolitische Spannungen und negative Entwicklung für NVIDA, was die strategische Grundlage ändern könnte.)
-- AMZN (aufwaerts): hold – Kurs 271.59
-- GOOGL (abwaerts): hold – Kurs 288.83
-- META (aufwaerts): hold – Kurs 733.03
-- JPM (seitwaerts): hold – Kurs 306.45
-- XOM (aufwaerts): hold – Kurs 158.54
-- KO (aufwaerts): hold – Kurs 93.18
-- SPY (seitwaerts): hold – Kurs 727.11
+- AAPL (aufwaerts): hold – Kurs 341.57
+- MSFT (aufwaerts): hold – Kurs 458.14
+- NVDA (volatil): hold – Kurs 135.17
+- AMZN (aufwaerts): hold – Kurs 271.69
+- GOOGL (abwaerts): hold – Kurs 288.92
+- META (aufwaerts): hold – Kurs 732.66
+- JPM (seitwaerts): hold – Kurs 306.24
+- XOM (aufwaerts): hold – Kurs 158.58
+- KO (aufwaerts): hold – Kurs 93.21
+- SPY (seitwaerts): hold – Kurs 727.22
 - SH (seitwaerts): hold – Kurs 34.03
 - PSQ (seitwaerts): hold – Kurs 27.18
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
@@ -31,8 +31,8 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.45 | 919.35 | +0.68 |
-| KO | 10 | 93.43 | 93.18 | 931.85 | -0.26 |
+| JPM | 3 | 304.38 | 306.24 | 918.73 | +0.61 |
+| KO | 10 | 93.43 | 93.21 | 932.05 | -0.24 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
