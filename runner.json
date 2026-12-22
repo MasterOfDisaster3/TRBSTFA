@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9343000135323347,
+  "fx_rate_to_eur": 0.934099949467831,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1279,6 +1279,10 @@
     {
       "time": "2026-12-22T14:20:23+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T14:25:25+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1508,6 +1512,7 @@
       "c880a8e1-9ff5-4b45-87db-720904303540",
       "22ec9488-70cd-33a7-ba7e-91b0e0e5ecdd",
       "6b5cb4a3-09f7-35d2-b3f0-4ea783030937",
+      "c9dd1026-acab-397a-a251-eb67014b5042",
       "a88fc406-5b85-38d8-887a-bd6a61753388",
       "e3c42e75-4576-321f-b31a-857ae8ff75f9",
       "90ff7675-c97c-3456-8cb0-5a3b2e008baf",
@@ -1517,6 +1522,7 @@
       "c6fe450b-8609-34a6-8f5c-9462206c1db0",
       "801449fc-83e9-3032-924e-08e900479cf8",
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
+      "3d5a912d-1d64-358d-9b6b-ad306b0f3935",
       "be6cfc5e-a4b5-3f38-8558-419f4b0a9645",
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
@@ -1800,9 +1806,7 @@
       "efb23efb-1883-3ff7-a0dc-d57bbc3f1e9f",
       "aab0f041-63be-3136-afe0-488552175d83",
       "0c1f8bc7-3289-33a7-a70a-f1278346b4c9",
-      "62c3424a-9e7f-4b9a-a316-c996932f5eb4",
-      "9dd0e27a-ef3d-3ec0-b1ab-5a5b7b496268",
-      "5ba36f3a-77cf-3633-b03d-3472efb7ac27"
+      "62c3424a-9e7f-4b9a-a316-c996932f5eb4"
     ],
     "AMZN": [
       "df43f6ce-7d9e-34c1-b1fb-d36285f2f677",
@@ -1950,6 +1954,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "02f07a47-25ba-3dd2-9dc5-ad902b58f232",
@@ -2272,15 +2277,16 @@
       "6c559ddf-5754-3ea5-8567-3befa01cbc96",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "f31c2ef5-044c-3aea-89fe-e0963ab4c58c",
+      "b59cee83-bbda-3a01-b5c6-2785fbaa04ca",
       "85ee99ef-5b44-3082-a3b4-64edc4058cda",
       "a843146f-3583-345c-84ad-7e4bdde7e9f0",
       "0930fd11-45b1-32a5-aab8-b11ad98fd536",
       "b7f1d856-00db-3bf3-837c-9023149883d4",
       "0b4f87ca-8fab-31fd-8df4-2592be8e4580",
       "2c729285-ca13-3652-b709-0b5ae4cf5e62",
-      "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
       "0702a52e-ceab-3641-a4b9-415ed068e3b5",
       "717f47b4-e46b-3b39-aac4-7642f54c65a8",
@@ -2391,14 +2397,15 @@
       "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
       "a7764030-65de-3df4-a035-45ecc9bb3409",
       "c8ea7eb9-d40f-382e-af52-f677e6b8bab6",
-      "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
-      "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
+      "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
       "69ad4386-79b2-36fa-a7ac-96401b37295a",
       "0a2a06d8-2cff-327f-b6f5-155a8953de0c",
       "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
       "84d08fef-fd2b-347b-9732-f8be39201b7a",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
+      "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
+      "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
@@ -2581,66 +2588,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Caught Out By NVIDIA's Fall? Here's What Bears Saw",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/caught-nvidias-fall-heres-bears-051021009.html?.tsrc=rss"
-        },
-        {
-          "title": "China fines fintech firm Tansun over Nvidia chip purchase disclosure",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/china-fines-fintech-firm-tansun-050403584.html?.tsrc=rss"
-        },
-        {
-          "title": "US Congress approves bill to tighten AI export controls amid Nvidia turmoil",
-          "link": "https://uk.finance.yahoo.com/news/us-congress-approves-bill-tighten-012900082.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf eine Debatte über Jensen Huang, den CEO von Nvidia, und beinhaltet keine direkten Kursrelevanten Informationen, die die laufende Strategie beeinflussen könnten.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "‘Why Do Democrats Hate Him So Much?’ Tech Analyst Defends Jensen Huang Amid Nvidia-Hugging Face Deal Backlash",
-          "link": "https://finance.yahoo.com/technology/ai/articles/why-democrats-hate-him-much-043414906.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "XE Stock Eyes Best Month Ever — Wall Street Sees Shares Doubling As Another Amazon-Backed Nuclear Project Clears NRC Hurdle",
-          "link": "https://stocktwits.com/news-articles/markets/equity/xe-stock-eyes-best-month-ever-wall-street-sees-shares-doubling-as-another-amazon-backed-nuclear-project-clears-nrc-hurdle/cNdh5QBRa4G?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen besagen, dass Investoren in AI-Stocks unterschiedliche Bemühungen unternommen haben, was keine direkten Kursbewegungen für AAPL impliziert. Die aktuelle positive Makrolage und die zukunftsfähigen Aussichten von Apple bleiben unverändert.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Michael Burry Vs. Steve Eisman — The ‘Big Short’ Investors Saw Trouble In AI Stocks But Had Very Different NVDA, MU And AAPL Bets In 2026",
-          "link": "https://stocktwits.com/news-articles/markets/equity/michael-burry-steve-eisman-nvidia-micron-apple-2026-stock-bets/cNdh37lRa4R?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T21:00:00+00:00",
       "symbol": "MSFT",
@@ -5592,6 +5539,64 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-down-equity-141329887.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T14:25:09+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Geopolitische Spannungen zwischen den USA und China könnten das Geschäft in Technologie-Aktien beeinträchtigen, und Intel's $22 billion AI chip commitments könnten NVIDIAs Marktposition bedrohen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Intel secures up to $22 billion in China AI chip commitments as Nvidia falters",
+          "link": "https://www.proactiveinvestors.com/companies/news/1103980/intel-secures-up-to-22-billion-in-china-ai-chip-commitments-as-nvidia-falters-1103980.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:25:14+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "Positive Marktreaktion auf Gemini Helium mit erheblichem Anstieg in kurzer Zeit, firmenspezifisches Ereignis.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Wall Street Is Piling Into Alphabet Stock: Up 10.5% in 4 Days on Gemini Helium",
+          "link": "https://247wallst.com/investing/2026/12/22/wall-street-is-piling-into-alphabet-stock-up-10-5-in-4-days-on-gemini-helium/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:25:20+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": [
+        {
+          "title": "The Dogs of the Dow Buys the Dow’s 10 Highest Yielders Once a Year and Ignores Everything Else. Would That Pay a Retiree Enough on $300,000?",
+          "link": "https://247wallst.com/personal-finance/2026/12/22/the-dogs-of-the-dow-buys-the-dows-10-highest-yielders-once-a-year-and-ignores-everything-else-would-that-pay-a-retiree-enough-on-300000/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:25:25+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Wall Street Is Piling Into Alphabet Stock: Up 10.5% in 4 Days on Gemini Helium",
+          "link": "https://247wallst.com/investing/2026/12/22/wall-street-is-piling-into-alphabet-stock-up-10-5-in-4-days-on-gemini-helium/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5630,8 +5635,8 @@
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 8,
-      "reason": "Geopolitische Spannungen zwischen den USA und China könnten das Geschäft in Technologie-Aktien beeinträchtigen, und die Verkündung des Exportbills von Trump könnte negative Auswirkungen haben. Dieses Ereignis ändert die Unternehmens- und Marktstruktur und sollte genauer untersucht werden."
+      "count": 9,
+      "reason": "Geopolitische Spannungen zwischen den USA und China könnten das Geschäft in Technologie-Aktien beeinträchtigen, und Intel's $22 billion AI chip commitments könnten NVIDIAs Marktposition bedrohen."
     },
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
@@ -5660,8 +5665,8 @@
     "GOOGL": {
       "since": "2026-12-22T10:40:10+00:00",
       "timeframe": "1d",
-      "count": 4,
-      "reason": "Gesetzliche und regulatorische Entwicklungen in Italien könnten die Zukunft von Alphabet (GOOGL) betreffen, da sie spezifisch auf die Firma zutreffen und die Geschäftsprozesse stark beeinflussen können."
+      "count": 5,
+      "reason": "Positive Marktreaktion auf Gemini Helium mit erheblichem Anstieg in kurzer Zeit, firmenspezifisches Ereignis."
     },
     "AMZN": {
       "since": "2026-12-22T14:10:12+00:00",
