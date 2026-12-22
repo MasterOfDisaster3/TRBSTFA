@@ -2678,5 +2678,56 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-22T01:05:41+00:00",
+    "comment": "Die aktuellen Ergebnisse deuten darauf hin, dass die Strategie insgesamt anpassungsfähig und flexibel sein sollte. Es gibt jedoch noch Raum zur Verbesserung, insbesondere in der Berücksichtigung von makroökonomischen Indikatoren und spezifischen Unternehmensereignissen.",
+    "ideas": [
+      {
+        "strategy": "trend_rsi(2, 10, 50, 120)",
+        "why": "Kurzfristige Trends besser erkennen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -2.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 25, 70)",
+        "why": "Bessere Reaktion auf Kursbewegungen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 200)",
+        "why": "Langfristige Trends stabilisieren",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -3.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 20, 70, 150)",
+        "why": "Langfristige Trends besser erkennen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -2.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 15, 60)",
+        "why": "Reaktion auf Kursbewegungen optimieren",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "sma_cross(5, 100)",
+        "why": "Kurzfristige Trends besser erkennen",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -2.0
+        }
+      }
+    ]
   }
 ]

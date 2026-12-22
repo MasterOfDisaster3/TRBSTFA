@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-21T22:35:05+00:00",
+    "time": "2026-12-22T01:04:54+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": 5.53,
+      "Rohöl WTI (CL=F)": 5.47,
       "Rohöl Brent (BZ=F)": 4.66,
       "Weizen (ZW=F)": 5.39,
-      "Gold (GC=F)": -1.49,
-      "Erdgas (NG=F)": -11.55,
+      "Gold (GC=F)": -1.57,
+      "Erdgas (NG=F)": -11.04,
       "Volatilitätsindex VIX (^VIX)": -30.92,
       "US-Zinsen 10 Jahre (^TNX)": 3.11,
-      "Euro in Dollar (EURUSD=X)": -0.73
+      "Euro in Dollar (EURUSD=X)": -0.42
     }
   },
   "NVDA": {
@@ -79,27 +79,26 @@
     ]
   },
   "AMZN": {
-    "time": "2026-12-21T21:35:37+00:00",
-    "bias": "neutral",
-    "reason": "Die Makroökonomie zeigt eine Mischung von positiven und negativen Indikatoren, mit den Rohölpreisen im Anstieg und der Erdgaspreissturz. Die schlagzeilen weisen auf wachsende AI-Integration und mögliche Reaktionen der Fed hin, was beide neutral wirken. Die verbundenen Aktien zeichnen sich durch variierende Trends aus, was den Gesamtbefund neutral gestaltet.",
+    "time": "2026-12-22T01:05:09+00:00",
+    "bias": "positiv",
+    "reason": "Die Aktie Amazon (AMZN) profitiert aus einer stärkeren S&P 500 und einem verstärkten AI-Rally, das in den Schlagzeilen erwähnt wird. Neben positiven Makroindikatoren wie dem fallenden Erdgaspreis und einer geringeren Volatilität, gibt es auch relevante Unterstützung durch positive Nachrichten und schlaglichtartige E-Mails, die auf KI und E-Commerce hindeuten.",
     "risks": [
-      "Potential für zukunftsbasierter Wettbewerb aufgrund wachsender AI-Integration",
-      "Fed-Hike Risiken, die durch die Schlagzeilen angedeutet werden",
-      "Volatilität der Erdgaspreise könnte negativer Auswirkungen auf Amazon's Kostenstruktur führen"
+      "Fallender Erdgaspreis könnte auf Dauer negative Folgen haben, da es zu einem Rückgang der Energiekosten und möglicherweise des Energiegewinnungsbusiness von Amazon führen könnte.",
+      "Der stärkere US-Dollar könnte negativen Einfluss auf die internationalen Einnahmen haben, insbesondere in den Regionen, in denen Amazon starke Präsenzen hat."
     ],
     "related": [
       "AMZN",
-      "AMZN.N",
-      "GOOGL",
+      "AMZN.DE",
       "ADBE",
       "NFLX",
+      "INTC",
       "CL=F"
     ],
     "topics": [
-      "China-US Handelskonflikte",
-      "E-Commerce-Markt",
-      "Cloud-Rechnungsmarkt",
-      "Streaming-Dienste"
+      "Künstliche Intelligenz",
+      "E-Commerce",
+      "Cloud-Dienste",
+      "Semiconductor-Markt"
     ]
   },
   "GOOGL": {
@@ -193,13 +192,13 @@
     ]
   },
   "SPY": {
-    "time": "2026-12-21T21:36:51+00:00",
+    "time": "2026-12-22T01:05:23+00:00",
     "bias": "neutral",
-    "reason": "Die aktuelle Lage ist gemischt. Der SPY hat sich in den letzten fünf Tagen positiv entwickelt, während der VIX und der Erdgas-Kurs umgefallen sind. Dies könnte auf eine wachsende Wachspanik hinweisen, da der VIX ein Indikator für die Erwartungen der Anleger an Marktvoltzität ist. Einige der verbundenen ETFs wie QQQ und DIA haben ebenfalls positiv reagiert, was einen gewissen Optimismus bezeigt, während TLT und IEF in den negativen Bereichen liegen, was auf eine mögliche Zinszulassung hinweisen könnte.",
+    "reason": "Die recenten Schwankungen in Rohstoffen und dem Dollar weisen auf wettbewerbsfähige Preise hin, was für die SPY-Aktie neutral wirkt. Die geografischen und sectorbezogenen Herausforderungen und Chancen deuten nicht klar zu einem deutlichen Trend.",
     "risks": [
-      "Fallende Kurse von TLT und IEF, was auf mögliche Zinszulassungen hinweisen könnte.",
-      "Negatives Schlagzeilengutachten, das auf Schwierigkeiten in den Elektronik- und Wasserstoffsektoren hinweist.",
-      "Volatilität im Markt, da der VIX umgefallen ist."
+      "Volatilitätseinschätzung: Obwohl der VIX in den letzten 5 Tagen stark abgenommen hat, kann die Volatilität sich weiter auswirken.",
+      "US-Zinsen: Die steigenden Zinssätze könnten den Aktienmarkt generell belasten, insbesondere bei technischen ETFs.",
+      "US-Branche: Neue Sanktionen und politische Unschlüssigkeiten könnten negativer Auswirkungen auf die US-Branche und damit auf die SPY-Aktie führen."
     ],
     "related": [
       "QQQ",
@@ -209,10 +208,10 @@
       "IEF"
     ],
     "topics": [
-      "US-Elektronik-Index",
-      "US-Werkstätten-Index",
-      "US-Mini-Wertpapierspiegel-Index",
-      "Langfristige-Rendite-Notes"
+      "US-Elektroniksektor",
+      "US-Branche",
+      "Rohstoffpreisentwicklung",
+      "US-Gebundeschatzobligationen"
     ]
   },
   "AAPL": {

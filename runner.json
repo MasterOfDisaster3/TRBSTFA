@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9344999551053664,
+  "fx_rate_to_eur": 0.9346999822722951,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -863,6 +863,10 @@
     {
       "time": "2026-12-22T00:34:49+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T01:04:45+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -1038,6 +1042,9 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "db8d36b5-b732-3711-a9ca-b937586eafdd",
+      "09033f6e-4c65-368e-82c0-9064f570fc96",
+      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
       "c97d0848-dd46-30ee-94fd-cd72043f45b0",
@@ -1046,14 +1053,15 @@
       "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
       "e8f92278-09a2-3df4-9c47-7e300375a761",
       "f7fba3a2-1476-36c4-9abc-b4d82e198806",
-      "0bc23b4b-f7d0-398f-b622-b3cab1d2bc57",
+      "9fe8c151-f013-3e41-89c5-07c721c5a8b0",
       "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "8d90f000-8bea-3571-991b-7f8c8540b807",
       "b63ce49f-12c8-373f-90dd-b161c82faba5",
       "56a4eb30-2e1c-32a3-a421-783e6bcefc7a",
-      "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "dff00df9-2c26-3c20-ae42-59cbbdb10a5f",
+      "0bc23b4b-f7d0-398f-b622-b3cab1d2bc57",
+      "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
@@ -1297,6 +1305,7 @@
     ],
     "AMZN": [
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
+      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
@@ -1306,7 +1315,6 @@
       "232f0ae4-6635-336b-b9f2-d8686368cfcd",
       "a0306553-0cff-3574-afe0-62f13250c01f",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
-      "db25752b-1416-3cda-8bbf-389e9dec2af8",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
@@ -1316,6 +1324,7 @@
       "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "db25752b-1416-3cda-8bbf-389e9dec2af8",
       "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
@@ -1686,6 +1695,7 @@
       "f52db108-4133-3af6-a925-37f7c910416b",
       "9b7a0735-12d4-3aa5-a668-d2b87fa58f98",
       "71a340a8-5612-3a8d-a3fa-c428b629886b",
+      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "665f706f-b374-3510-9153-93440fbc589b",
       "e884888d-84bb-35a6-a18b-3d381f7153bd",
       "c778c546-d23e-3741-b021-f8e848cf985e",
@@ -1756,6 +1766,7 @@
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
       "51c8cc74-bf1e-4821-8f87-a26b95e56134",
+      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
       "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
@@ -1763,8 +1774,7 @@
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "b2a1630d-203d-34af-b62c-5f950f7f4486",
       "73af3342-9db3-3aaa-8bf0-2eefca605fd4",
-      "b9ad60e1-c2e2-3149-8f5b-9344d52d22ff",
-      "96526e07-7dc1-365a-aeda-58f1cc7e258e",
+      "09033f6e-4c65-368e-82c0-9064f570fc96",
       "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
@@ -1772,6 +1782,8 @@
       "c1033b6b-443c-4cf7-bb45-10573ca51a99",
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "b9ad60e1-c2e2-3149-8f5b-9344d52d22ff",
+      "96526e07-7dc1-365a-aeda-58f1cc7e258e",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "a4de0c5c-47d9-3932-a24e-95bd96a788b7",
       "2ef1a97d-95a4-3dd3-acab-112d86508328",
@@ -1918,74 +1930,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T16:34:23+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "Innovations- und Growth-Chancen im Bereich AI und Wealth Management, Zusammenhang mit semikonductortechnologischen Firmen, was die strategische Richtung des Unternehmens beeinflussen könnte.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "JPMorgan Names Top 7 Semiconductor Stocks for 2027",
-          "link": "https://finance.yahoo.com/technology/articles/jpmorgan-names-top-7-semiconductor-162414023.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:39:22+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "Die Schlagzeile berichtet über eine wichtige Arbeitsrechtliche Entscheidung, die Potenzial hat, die Geschäftsstrategie und -modelle von Amazon zu beeinflussen. Dies könnte zur Notwendigkeit einer strategischen Neuprüfung führen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "NLRB: AMAZON IS EMPLOYER OF DSP DRIVERS, MUST BARGAIN WITH TEAMSTERS UNION",
-          "link": "https://finance.yahoo.com/economy/policy/articles/nlrb-amazon-employer-dsp-drivers-162700501.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:39:32+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich auf Anthropic und zeigen wachsende Interaktionen in der AI-Szene, was zukünftige Chancen suggeriert. Obwohl Anthropic einige Schwierigkeiten hat, ist der Kursreaktion bereits eingepreist. Die Makrobedingungen sind ziemlich neutral, was einen veränderten Handelsweg",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic's Expansion Runs Into Fresh Complications",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropics-expansion-runs-fresh-complications-162807863.html?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic Stock Faces a Looming Billion-Share Test",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-faces-looming-billion-162230171.html?.tsrc=rss"
-        },
-        {
-          "title": "Burry Eyes an Anthropic Short as Anthropic Stock Sinks 9% in Nasdaq-100 Debut",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/burry-eyes-anthropic-short-anthropic-161750585.html?.tsrc=rss"
-        },
-        {
-          "title": "SpaceX Paid $60 Billion for Cursor. Its Users Keep Picking Claude Over Grok",
-          "link": "https://247wallst.com/investing/2026/12/21/spacex-paid-60-billion-for-cursor-its-users-keep-picking-claude-over-grok/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:44:21+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf andere Unternehmen und haben keine direkte Auswirkung auf NVIDIA (NVDA). Das Lagebild bleibt positiv, und die Makroindikatoren weisen auch keine negativen Trends hin.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Coca-Cola or PepsiCo? Here's What $10,000 Invested in Each Could Be Worth by December 2027.",
-          "link": "https://www.fool.com/investing/2026/12/21/coca-cola-or-pepsico-here-s-what-usd10-000-invested-in-each-could-be-worth-by-december-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Starwood Just Slashed Its Dividend By 31%. Could AGNC's 18%-Yielding Monthly Payout Be Next in 2027?",
-          "link": "https://www.fool.com/investing/2026/12/21/starwood-just-slashed-its-dividend-by-31-could-agnc-s-18-yielding-monthly-payout-be-next-in-2027/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T16:44:22+00:00",
       "symbol": "AMZN",
@@ -4887,6 +4831,74 @@
         {
           "title": "OpenAI offers some partners advanced AI models unavailable to public",
           "link": "https://finance.yahoo.com/technology/ai/articles/openai-offers-partners-advanced-ai-235902522.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "kauf_pausieren",
+      "reason": "Sorgenvolle Nachrichten über die Geschäftsführung von Nvidia und eine mögliche Pause in den Investitionen, was Unsicherheit in der Aktie schafft.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The Biggest Risk to Nvidia Stock in 2027 Isn't AI Demand. It's Jensen Huang.",
+          "link": "https://www.fool.com/investing/2026/12/21/the-biggest-risk-to-nvidia-stock-in-2027-isn-t-ai-demand-it-s-jensen-huang/?.tsrc=rss"
+        },
+        {
+          "title": "The detail missing from data-center builder's $45B pause",
+          "link": "https://www.thestreet.com/investing/nscale-missing-detail-anthropic-monarch-ai-data-center-pause?.tsrc=rss"
+        },
+        {
+          "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally — NVDA, ANT, DKNG, AMZN, UBER In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV?.tsrc=rss"
+        },
+        {
+          "title": "Prediction: A $10,000 Investment in SoFi Stock Will Be Worth This Much in 2031",
+          "link": "https://www.fool.com/investing/2026/12/21/prediction-10000-investment-sofi-stock-will-be-worth-this-much-2031/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally — NVDA, ANT, DKNG, AMZN, UBER In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "SPY",
+      "decision": "neu_pruefen",
+      "reason": "Einige wichtige Tech-Unternehmen, wie NVDA, ANT, DKNG, AMZN und UBER, sind im Fokus der AI-Rallye, was die Strategie im Kontext der aktuellen Marktlage neu prüfen sollte.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally — NVDA, ANT, DKNG, AMZN, UBER In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen deuten auf eine Allgemeinerneigung hin, wobei Anthropic (ANT) im Fokus des AI-Aufschwungs steht. Die Geopolitik und die Makroökonomie bleiben negativ, aber der Momentankeitsmarkt zeigt ein gewisses Maß an Optimismus. Da keine klaren Indikatoren für eine klare Richtung sind, bl",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally — NVDA, ANT, DKNG, AMZN, UBER In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV?.tsrc=rss"
+        },
+        {
+          "title": "The detail missing from data-center builder's $45B pause",
+          "link": "https://www.thestreet.com/investing/nscale-missing-detail-anthropic-monarch-ai-data-center-pause?.tsrc=rss"
         }
       ]
     }
