@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9346999822722951,
+  "fx_rate_to_eur": 0.9343000135323347,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1275,6 +1275,10 @@
     {
       "time": "2026-12-22T14:15:22+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T14:20:23+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1502,14 +1506,14 @@
       "27b8acc7-b235-4f94-8b24-b44ef2b249ab",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "c880a8e1-9ff5-4b45-87db-720904303540",
+      "22ec9488-70cd-33a7-ba7e-91b0e0e5ecdd",
+      "6b5cb4a3-09f7-35d2-b3f0-4ea783030937",
       "a88fc406-5b85-38d8-887a-bd6a61753388",
       "e3c42e75-4576-321f-b31a-857ae8ff75f9",
       "90ff7675-c97c-3456-8cb0-5a3b2e008baf",
       "b8a0d7c0-275d-3fe1-8925-8a5826f07daa",
       "e73acd31-ed75-3405-a06b-88cb7f192a53",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
-      "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
-      "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "c6fe450b-8609-34a6-8f5c-9462206c1db0",
       "801449fc-83e9-3032-924e-08e900479cf8",
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
@@ -1518,6 +1522,8 @@
       "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
       "e07eb848-6670-3332-8f7e-d4d75a1653c3",
       "fe338f0d-c6eb-3e38-9f04-f2354adbcc45",
+      "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
+      "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "f9ed5b85-9242-3bbc-b059-1c9d2ed7fe85",
       "cef294bb-fc0a-37c2-bc56-9a82bc1a718b",
@@ -1796,9 +1802,7 @@
       "0c1f8bc7-3289-33a7-a70a-f1278346b4c9",
       "62c3424a-9e7f-4b9a-a316-c996932f5eb4",
       "9dd0e27a-ef3d-3ec0-b1ab-5a5b7b496268",
-      "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
-      "d8885d5e-06ac-3cde-a15e-70be44cdf8b1",
-      "df8c6157-3333-3ac7-8848-c3aa67b366d1"
+      "5ba36f3a-77cf-3633-b03d-3472efb7ac27"
     ],
     "AMZN": [
       "df43f6ce-7d9e-34c1-b1fb-d36285f2f677",
@@ -2228,6 +2232,7 @@
     ],
     "XOM": [
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
+      "74eba2b7-021d-3cdb-8830-281c9246a596",
       "a843146f-3583-345c-84ad-7e4bdde7e9f0",
       "6eb1d06a-563d-3531-a96d-7891b2d27fc1",
       "6be39ca3-e4e2-3285-a85a-eb78a8337faa",
@@ -2297,6 +2302,7 @@
       "b5256d93-8801-3700-9930-a67bdb295094"
     ],
     "SPY": [
+      "223d304d-8b28-3d8d-800e-e81b7a3acbf7",
       "f52db108-4133-3af6-a925-37f7c910416b",
       "9b7a0735-12d4-3aa5-a668-d2b87fa58f98",
       "b75e375b-ecfe-3164-9bc6-38b217e5e565",
@@ -2575,53 +2581,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Nachrichten beziehen sich auf internes Management und Governance von Nvidia und potenzielle Marktuncertainty, jedoch gibt es keine klaren Kursbewegungen oder strukturellen Änderungen, die die laufende Strategie beeinflussen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Nvidia Reportedly Faces Activist Investors' Heat Over Governance — Crypto Bettors Eye Another Boardroom Shakeup",
-          "link": "https://www.benzinga.com/markets/prediction-markets/26/12/64364771/nvidia-reportedly-faces-activist-investors-heat-over-governance-crypto-bettors-eye-another-boardroom-shakeup?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
-        },
-        {
-          "title": "The Biggest Risks for Nvidia, Anthropic, and SpaceX Heading Into 2027",
-          "link": "https://www.fool.com/investing/2026/12/21/the-biggest-risks-for-nvidia-anthropic-and-spacex-heading-into-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Howard Lutnick gives Nvidia stock investors a reason to cheer",
-          "link": "https://www.thestreet.com/investing/howard-lutnick-says-huang-not-aware-smuggling-gives-nvidia-stock-investors-reason-to-cheer?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf X-Energy und keinen direkten Einfluss auf Amazon. Die strategische Richtung bleibt unverändert, da aktuell keine aktive Strategie vorliegt und das Lagebild weiterhin positiv ist.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "X-Energy (XE) Powers Higher After Landing New Major Nuclear Deal",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/x-energy-xe-powers-higher-042212239.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T21:00:00+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf allgemeine Risiken für Unternehmen wie Nvidia, Anthropic und SpaceX und stellen keine direkt relevanten Nachrichten für die Aktie ANT dar. Der aktuelle Kursbewegung von ANT ist nicht durch diese Nachrichten bestimmt, da die Strategie derzeit keine aktive Handelstak",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "The Biggest Risks for Nvidia, Anthropic, and SpaceX Heading Into 2027",
-          "link": "https://www.fool.com/investing/2026/12/21/the-biggest-risks-for-nvidia-anthropic-and-spacex-heading-into-2027/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T21:00:00+00:00",
       "symbol": "NVDA",
@@ -5583,6 +5542,54 @@
         {
           "title": "ReSource Pro Joins Anthropic's Cyber Verification Program to Strengthen Insurance Data Security",
           "link": "https://finance.yahoo.com/technology/ai/articles/pro-joins-anthropics-cyber-verification-141000631.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:20:07+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und keine klaren Kursrelevanten Ereignisse. Die Schlagzeilen betreffen technologische Trends und sind zu langfristig, um die laufende Strategie zu beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Semiconductor Market Forecast to Grow from $1.24 Trillion (2026) to $1.96 Trillion by 2032, Profiling TSMC, NVIDIA, Samsung Electronics & 33 Other Key Players",
+          "link": "https://finance.yahoo.com/technology/articles/semiconductor-market-forecast-grow-1-141500157.html?.tsrc=rss"
+        },
+        {
+          "title": "VLA Large Models in Automobiles and Robots Report 2026: Hybrid Architectures, World Models and Reinforcement Learning Advance L3+ Driving, Profiling Li Auto, XPeng, NVIDIA & Other Key Players",
+          "link": "https://finance.yahoo.com/technology/ai/articles/vla-large-models-automobiles-robots-140800543.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:20:15+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile vergleicht zwei Ölunternehmen und bietet keine spezifische Kursinformation für ExxonMobil. Die aktuelle Strategie rechnet auf Tageskerzen, und der nächste Tagesabschluss ist noch nicht eingetreten.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Exxon vs. Chevron: Which Oil Stock Offers Better Value in 2027?",
+          "link": "https://finance.yahoo.com/energy/articles/exxon-vs-chevron-oil-stock-131000894.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T14:20:20+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": [
+        {
+          "title": "Exchange-Traded Funds Down, Equity Futures Mixed Pre-Bell Tuesday as Chip Stocks Slide Amid Export Curbs",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-down-equity-141329887.html?.tsrc=rss"
         }
       ]
     }
