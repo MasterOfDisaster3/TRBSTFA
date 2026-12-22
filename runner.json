@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 10020.57313777542,
+  "last_equity": 10020.158159748076,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1435,6 +1435,10 @@
     {
       "time": "2026-12-22T17:15:27+00:00",
       "equity": 10020.57
+    },
+    {
+      "time": "2026-12-22T17:20:26+00:00",
+      "equity": 10020.16
     }
   ],
   "start_capital": 10000.0,
@@ -1541,6 +1545,7 @@
       "6fd178e6-2024-3902-9cdc-2d809c7989fa",
       "143686e0-328d-3e0c-9132-5565f4eaf751",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
+      "6a2fe8f5-58bc-38da-9cd2-893db2067354",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
@@ -1703,8 +1708,8 @@
       "c8fa18c0-3c1c-3868-8c43-be3bfbac3033",
       "b604b771-db29-3124-9fee-b2f8ff8631fc",
       "a59978c7-0661-394c-b915-35bce74421cb",
-      "483683fa-1af3-3b82-ae58-17ea91ce408d",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
+      "483683fa-1af3-3b82-ae58-17ea91ce408d",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "0806788e-aea5-3b44-9d83-0911fce38742",
       "66020261-955e-3ba0-a40e-13098221f6ff",
@@ -2503,6 +2508,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "0dc963cc-0b16-3eab-a3c9-1f8fb3d0ee20",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
       "c6a764d0-3e7c-3a2e-a00f-7cb7e7759e08",
       "0358ba27-4000-34c8-8b0c-cd06194ec9c8",
@@ -2552,12 +2558,12 @@
     "SPY": [
       "223d304d-8b28-3d8d-800e-e81b7a3acbf7",
       "f52db108-4133-3af6-a925-37f7c910416b",
-      "9b7a0735-12d4-3aa5-a668-d2b87fa58f98",
       "b75e375b-ecfe-3164-9bc6-38b217e5e565",
       "2bfe5e7a-971c-3ed6-a635-75b4a9684257",
       "e6eeccef-0d17-3ccc-90f6-9362755181a2",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "665f706f-b374-3510-9153-93440fbc589b",
+      "2ee28bf5-4eb2-3e76-9c69-3735d4b18b6d",
       "3f9b9181-d178-36b6-8a0c-c6289adc6417",
       "1fc1a0f0-9dee-3992-8631-7bcaeb66ce73",
       "cd1fc358-5f38-3445-814f-8e043c21a741",
@@ -2570,6 +2576,7 @@
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "aa0c4b86-3461-3067-8b09-028d0b8a906c",
+      "9b7a0735-12d4-3aa5-a668-d2b87fa58f98",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "878cec22-3dfa-33bb-9c7b-4ae2539ed6fa",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
@@ -2846,66 +2853,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T17:15:08+00:00",
-    "MSFT": "2026-12-22T17:15:04+00:00",
-    "NVDA": "2026-12-22T17:15:11+00:00",
-    "AMZN": "2026-12-22T17:15:14+00:00",
-    "GOOGL": "2026-12-22T17:15:17+00:00",
-    "META": "2026-12-22T17:15:12+00:00",
-    "JPM": "2026-12-22T17:15:12+00:00",
-    "XOM": "2026-12-22T17:15:17+00:00",
-    "KO": "2026-12-22T17:15:21+00:00",
-    "SPY": "2026-12-22T17:15:22+00:00",
-    "SH": "2026-12-22T17:15:08+00:00",
-    "PSQ": "2026-12-22T17:15:21+00:00",
-    "ANT": "2026-12-22T17:15:25+00:00"
+    "AAPL": "2026-12-22T17:20:07+00:00",
+    "MSFT": "2026-12-22T17:20:06+00:00",
+    "NVDA": "2026-12-22T17:20:10+00:00",
+    "AMZN": "2026-12-22T17:20:10+00:00",
+    "GOOGL": "2026-12-22T17:20:12+00:00",
+    "META": "2026-12-22T17:20:10+00:00",
+    "JPM": "2026-12-22T17:20:13+00:00",
+    "XOM": "2026-12-22T17:20:06+00:00",
+    "KO": "2026-12-22T17:20:12+00:00",
+    "SPY": "2026-12-22T17:20:19+00:00",
+    "SH": "2026-12-22T17:20:15+00:00",
+    "PSQ": "2026-12-22T17:19:46+00:00",
+    "ANT": "2026-12-22T17:20:24+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T12:50:10+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht betrifft Anthropic, eine Tochtergesellschaft von Google und Amazon, und hat keinen direkten Einfluss auf die Aktie von Amazon. Das Ereignis ist firmenspezifisch, trifft aber Amazon nicht direkt und wird erst in der nächsten Tageskerze sichtbar, falls es einen Einfluss hat.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Amazon's and Alphabet’s Anthropic Stakes Are Up 67% Since Its IPO. Here’s What That Means for Their Stocks.",
-          "link": "https://www.fool.com/investing/2026/12/22/amazon-alphabet-anthropic-stakes-up-67-since-ipo-what-means-for-stocks/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:50:13+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze).",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Amazon's and Alphabet’s Anthropic Stakes Are Up 67% Since Its IPO. Here’s What That Means for Their Stocks.",
-          "link": "https://www.fool.com/investing/2026/12/22/amazon-alphabet-anthropic-stakes-up-67-since-ipo-what-means-for-stocks/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:50:17+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": [
-        {
-          "title": "10% Card Rate Cap Would Hit Capital One Most",
-          "link": "https://www.trefis.com/stock/cof/articles/636947/a-10-card-rate-cap-would-save-1-236-on-a-10-000-balance-who-pays/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T12:50:22+00:00",
       "symbol": "ANT",
@@ -5950,6 +5913,50 @@
           "link": "https://www.retaildive.com/news/amazon-ai-agent-instinct-shopping-bot-partnership/886546/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T17:20:10+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Planning for Income at 95, Not 85, Changes What a 62-Year-Old Couple Can Safely Pull From $1.2 Million in Dividends",
+          "link": "https://247wallst.com/personal-finance/2026/12/22/planning-for-income-at-95-not-85-changes-what-a-62-year-old-couple-can-safely-pull-from-1-2-million-in-dividends/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:20:17+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile berichtet über die Prognose für den Grüngetränkemarkt und betroffene Unternehmen, die nicht direkt KO betreffen. Der Markt und die Strатегie rechnen auf Tageskerzen, und der nächste Abschluss ist erst morgen. Derzeitige Makrolage und Abhängigkeiten bleiben neutral.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (10 Stück)",
+      "headlines": [
+        {
+          "title": "Green Tea Market Forecast to Grow from $18.0 Billion (2025) to $29.8 Billion by 2034, Profiling ITO EN, Coca-Cola, Kirin & 18 Other Key Players",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/green-tea-market-forecast-grow-171300808.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:20:21+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Bitcoin und den S&P 500 und hat keinen direkten Einfluss auf die SPY-Aktie. Die aktuelle Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "How Often Has Bitcoin Outperformed the S&P 500 Over 5 Years?",
+          "link": "https://247wallst.com/investing/cryptocurrency/2026/12/22/how-often-has-bitcoin-outperformed-the-sp-500-over-5-years/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5957,15 +5964,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 137.38,
+      "last": 136.51,
       "anchor": 111.04,
       "zone": [
-        131.86,
-        141.97
+        131.77,
+        141.8
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T17:15:25+00:00"
+      "time": "2026-12-22T17:20:24+00:00"
     }
   },
   "news_block": {
