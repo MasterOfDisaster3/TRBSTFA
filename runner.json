@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9342000228076177,
-  "last_equity": 10026.550158039092,
+  "fx_rate_to_eur": 0.934099949467831,
+  "last_equity": 10025.347597614287,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1591,6 +1591,10 @@
     {
       "time": "2026-12-22T20:30:37+00:00",
       "equity": 10026.55
+    },
+    {
+      "time": "2026-12-22T20:35:34+00:00",
+      "equity": 10025.35
     }
   ],
   "start_capital": 10000.0,
@@ -1700,12 +1704,12 @@
       "20a262f9-6141-3639-9afe-228fab2ed9a7",
       "0dcdfc65-9770-392a-ab00-df38ab493ac1",
       "4448a5c1-fe18-3b33-a88f-05329574cbb7",
-      "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "3a098609-57f4-34f6-b901-ee6d07557fa4",
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "7df12489-47da-3993-8ea1-f944263e4ca0",
+      "dcd7b02b-e242-3e10-a9f3-5018d787459a",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
@@ -1715,6 +1719,7 @@
       "3c888f43-50f4-39bb-8c29-08a942155032",
       "6a2fe8f5-58bc-38da-9cd2-893db2067354",
       "6240822f-8b8b-4b39-b060-1440946dae99",
+      "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
       "6fd178e6-2024-3902-9cdc-2d809c7989fa",
@@ -1869,24 +1874,30 @@
     ],
     "NVDA": [
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
+      "05926995-7958-39e4-9b00-6a10d35358c5",
+      "99d53aa9-94e6-3b6e-b4c0-b0efa11bfc2a",
+      "8eb9ef44-7c40-3c2d-98d9-c6ee6a4dce5d",
+      "f9344b33-a81d-3457-a10a-23968f18db50",
+      "5e10e979-e415-3d1d-80b0-88f3fd861602",
+      "a8850d1f-3a4b-3ade-bca3-e51214cd6f18",
       "7b1033b5-ee28-3d9b-b7db-4bd9c7afa705",
       "9703ac4e-a9c7-3d69-979f-641c7e863ec6",
       "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
       "8b28ebff-39ed-33a5-bfd9-526594e9d6f1",
       "3f1a141f-2272-3077-9443-f50dae12237c",
+      "ac076600-1a90-354a-8849-11e982feb152",
+      "a002e3f5-54bb-30d1-a825-ee3e3ee17364",
+      "65c53649-d4cf-34a5-a907-dc643f97dbb9",
+      "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
+      "78f40580-f201-3a49-b484-cf5eedcefc0c",
+      "073c1cdf-127b-3430-b979-ad9c98b8f357",
+      "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "a5029380-0505-3803-a90a-521673743bac",
       "1b41a143-c7c9-3ba9-b5be-c9e315f2d2e7",
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3cadaecb-d9eb-34bb-b666-3c223e0071fe",
       "8f69cece-96ef-3482-ba73-7b4bc11756d8",
-      "ac076600-1a90-354a-8849-11e982feb152",
-      "a002e3f5-54bb-30d1-a825-ee3e3ee17364",
-      "65c53649-d4cf-34a5-a907-dc643f97dbb9",
-      "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
       "cfb41242-2473-3a62-82c7-1f186cbd6dc0",
-      "78f40580-f201-3a49-b484-cf5eedcefc0c",
-      "073c1cdf-127b-3430-b979-ad9c98b8f357",
-      "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "2757189d-958a-3e9a-9c4c-a7963c68a7c2",
       "9e1fef3b-ba77-3191-b5fe-4f224c1459f8",
       "318e7627-924b-3937-a56b-1cd3af577716",
@@ -2161,16 +2172,11 @@
       "1e99e11a-db2f-3ea6-bdb2-f1b09c7dc799",
       "d8d1b69e-4b09-3657-a6a2-fdbb387a9013",
       "b00c65b5-87b3-3b5d-a666-c1fc9b3ee4dd",
-      "059eed2b-c67b-35f5-be55-7ba6ad16fb35",
-      "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
-      "13b01166-e6ff-39ec-9cdf-83f4f91e9ee0",
-      "91794f1f-4648-3019-89ca-d6e28d9f7cba",
-      "646253a5-0dab-3c51-bb49-72e42d547f0a",
-      "3a4fac08-e694-33d0-ab72-35d0994191b2",
-      "481c0a10-3963-3b88-83ed-d7ecc825a429"
+      "059eed2b-c67b-35f5-be55-7ba6ad16fb35"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
+      "c35bd49c-f503-3848-ae0d-6a0e7b87bff5",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
       "8457b31a-a75c-3d63-bd01-08a8b988263e",
@@ -2182,13 +2188,14 @@
       "0d0b28e8-1dbc-3f68-9d0b-71d09ad93c68",
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
-      "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
-      "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
+      "dcd7b02b-e242-3e10-a9f3-5018d787459a",
       "91eecf00-8062-322d-9f3c-ce66b8ab8258",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "62e86607-b378-317d-88cb-30fb5e555e94",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "dceba14c-d987-3cdb-b910-6f202e2cd290",
+      "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
+      "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
@@ -2518,15 +2525,15 @@
     ],
     "META": [
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
+      "8868086c-4d38-35b5-a225-b750bd29cab2",
+      "ee36d714-1e5c-328c-8289-17b1970c2770",
+      "43be1789-4ceb-3aff-8772-45f2aba64998",
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "92e80596-9251-3beb-9ed1-a315b311a25c",
       "97230a4a-8fa7-3f0c-9939-5f9f880d9699",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "a2658577-edc5-3c0c-915e-573287fd2282",
-      "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
-      "ef024b42-211d-3fa3-824b-c1869218a113",
-      "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
@@ -2537,6 +2544,9 @@
       "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
       "437b774e-f02b-378a-acb1-99d3385d582f",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
+      "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
+      "ef024b42-211d-3fa3-824b-c1869218a113",
+      "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
       "66cae818-c190-4589-98f9-c23690b78ca0",
@@ -2636,6 +2646,8 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "dc882831-1140-3cec-9382-9a3243d9fb8c",
+      "5995b9b8-08e5-3ac0-9c50-ed51d4ee2336",
       "4e04b8f9-5d51-36bc-9f64-08ff07df21b5",
       "1346a3ae-4a04-3437-9c1a-c92f10b1cd09",
       "0f4c752e-0b81-3c69-9a2c-2861ed778e70",
@@ -2648,13 +2660,13 @@
       "28efcebb-7644-3949-a49a-768ffe4bc17f",
       "cbf81a15-06bc-3480-992f-171014e0027a",
       "76fe75bf-2e33-3b8c-8b6e-8cf825b6fb05",
-      "a2fbdfe9-9dc3-3da8-9c63-aca49f1513fe",
-      "d034866b-ba9d-3de8-881d-4c31533c6896",
       "fb373928-9a4c-32e2-adbd-14fdc288018b",
       "188b42b1-e667-33c5-a7a1-0ee63c56b33c",
       "eafd4523-33fa-33f9-84bc-4858fe234fa1",
       "77b57c72-1416-3c59-b65f-0d5f8fe30068",
       "6393fed3-661b-36f7-957e-c8d40d6ae544",
+      "a2fbdfe9-9dc3-3da8-9c63-aca49f1513fe",
+      "d034866b-ba9d-3de8-881d-4c31533c6896",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "fc8839a5-00cd-3584-946f-8d3dec0ca7cf",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
@@ -2857,8 +2869,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3087,94 +3099,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T20:30:12+00:00",
-    "MSFT": "2026-12-22T20:30:15+00:00",
-    "NVDA": "2026-12-22T20:30:13+00:00",
-    "AMZN": "2026-12-22T20:30:18+00:00",
-    "GOOGL": "2026-12-22T20:30:19+00:00",
-    "META": "2026-12-22T20:30:21+00:00",
-    "JPM": "2026-12-22T20:30:23+00:00",
-    "XOM": "2026-12-22T20:30:24+00:00",
-    "KO": "2026-12-22T20:30:28+00:00",
-    "SPY": "2026-12-22T20:30:31+00:00",
-    "SH": "2026-12-22T20:30:20+00:00",
-    "PSQ": "2026-12-22T20:30:19+00:00",
-    "ANT": "2026-12-22T20:30:36+00:00"
+    "AAPL": "2026-12-22T20:35:14+00:00",
+    "MSFT": "2026-12-22T20:35:14+00:00",
+    "NVDA": "2026-12-22T20:35:17+00:00",
+    "AMZN": "2026-12-22T20:35:19+00:00",
+    "GOOGL": "2026-12-22T20:35:20+00:00",
+    "META": "2026-12-22T20:35:21+00:00",
+    "JPM": "2026-12-22T20:35:22+00:00",
+    "XOM": "2026-12-22T20:35:27+00:00",
+    "KO": "2026-12-22T20:35:28+00:00",
+    "SPY": "2026-12-22T20:35:30+00:00",
+    "SH": "2026-12-22T20:34:55+00:00",
+    "PSQ": "2026-12-22T20:35:20+00:00",
+    "ANT": "2026-12-22T20:35:34+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:55:08+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Could 2026 be the year for a Santa Claus Rally?",
-          "link": "https://finance.yahoo.com/video/could-2026-be-the-year-for-a-santa-claus-rally-144506824.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:55:10+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Positive Schlagzeilen und neutraler Lagebild, keine direkten Kursbewegungen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "The 3 things pushing Alphabet stock higher",
-          "link": "https://finance.yahoo.com/video/the-3-things-pushing-alphabet-stock-higher-145229067.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:55:14+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Could 2026 be the year for a Santa Claus Rally?",
-          "link": "https://finance.yahoo.com/video/could-2026-be-the-year-for-a-santa-claus-rally-144506824.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:55:21+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf zukünftige Aussichten und steht noch nicht im Detail. Der Markt rechnet auf den Abschluss der Tageskerze.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "AMD Has “the Best Shot” at Getting Back to Its High, per Josh Brown. Anthropic’s Compute Is the Reason",
-          "link": "https://www.tikr.com/blog/amd-has-the-best-shot-at-getting-back-to-its-high-per-josh-brown-anthropics-compute-is-the-reason?ref=yahoofinance&tlnk=yf-261222-q6wrm762&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:00:10+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Cloudflare Stock Has Doubled in 2026 and Is $2 From $400. Time to Take Profits?",
-          "link": "https://247wallst.com/investing/2026/12/22/cloudflare-stock-has-doubled-in-2026-and-is-2-from-400-time-to-take-profits/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T15:05:08+00:00",
       "symbol": "MSFT",
@@ -6195,6 +6135,111 @@
           "link": "https://www.telegraph.co.uk/business/2026/12/22/us-tech-stocks-slide-after-ai-chip-export-crackdown/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T20:35:17+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Citi Reveals What Could Drive AI Stocks Higher in 2027",
+          "link": "https://finance.yahoo.com/technology/ai/articles/citi-reveals-could-drive-ai-201909298.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:35:19+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "NVIDIAs Kreditrating wurde durch S&P Global Ratings abgenommen, was auf mögliche internale Probleme hinweist. Zusätzlich gibt es Indikationen für strategische Herausforderungen durch Konkurrenten und geopolitische Risiken. Diese Ereignisse könnten die Marktposition und zukünftige Chancen von NVIDA e",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia's Credit Rating Downgraded by S&P Global Ratings Over Executive Oversight Deficiencies",
+          "link": "https://finance.yahoo.com/technology/articles/nvidia-apos-credit-rating-downgraded-202223885.html?.tsrc=rss"
+        },
+        {
+          "title": "Michael Burry Dumps Nvidia and Bets Against Palantir Again",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-dumps-nvidia-bets-202001434.html?.tsrc=rss"
+        },
+        {
+          "title": "Intel Eyes $22 Billion AI Chip Opportunity as Nvidia Stumbles",
+          "link": "https://finance.yahoo.com/technology/ai/articles/intel-eyes-22-billion-ai-201912629.html?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia Already Left China AI Chips Out of Its $130 Billion Forecast",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-already-left-china-ai-201712682.html?.tsrc=rss"
+        },
+        {
+          "title": "Intel Wins Up to $22 Billion in China AI Chip Pledges as Nvidia Pauses",
+          "link": "https://finance.yahoo.com/technology/ai/articles/intel-wins-22-billion-china-201709296.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:35:22+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "BofA Raises Vistra Stock Target Twice in Two Days to $215",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/bofa-raises-vistra-stock-target-201956301.html?.tsrc=rss"
+        },
+        {
+          "title": "Citi Reveals What Could Drive AI Stocks Higher in 2027",
+          "link": "https://finance.yahoo.com/technology/ai/articles/citi-reveals-could-drive-ai-201909298.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:35:24+00:00",
+      "symbol": "META",
+      "decision": "neu_pruefen",
+      "reason": "Meta wird unter neuem Antitrust-Schmunzelsaugen durchgesucht, was potenzielle Veränderungen in der Geschäftsstruktur oder -praktiken bedeuten kann und die Firmenbasis beeinflussen könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Meta Faces Fresh AI Scrutiny in Its 500 Million-User Market",
+          "link": "https://finance.yahoo.com/technology/ai/articles/meta-faces-fresh-ai-scrutiny-201917570.html?.tsrc=rss"
+        },
+        {
+          "title": "Meta Faces Fresh Antitrust Heat Over WhatsApp AI Ban",
+          "link": "https://finance.yahoo.com/technology/ai/articles/meta-faces-fresh-antitrust-heat-201914280.html?.tsrc=rss"
+        },
+        {
+          "title": "KeyBanc Trims Meta Stock Target to $880 and Keeps Overweight Rating",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/keybanc-trims-meta-stock-target-201221368.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T20:35:27+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "neue Analysten-Vorschläge und eine unerwartete Kapitalhilfe von der Federal Reserve könnten die strategische Position und das Geschäft von JPMorgan stark verändern.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "JPMorgan Unveils Top European Internet Stocks for 2027",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-unveils-top-european-internet-201935588.html?.tsrc=rss"
+        },
+        {
+          "title": "Fed Gives JPMorgan, BofA Unexpected Capital Reprieve",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/fed-gives-jpmorgan-bofa-unexpected-201859502.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6202,15 +6247,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 137.18,
+      "last": 136.99,
       "anchor": 111.04,
       "zone": [
-        131.84,
-        141.93
+        131.82,
+        141.89
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T20:30:36+00:00"
+      "time": "2026-12-22T20:35:34+00:00"
     }
   },
   "news_block": {
@@ -6235,14 +6280,14 @@
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 21,
-      "reason": ""
+      "count": 22,
+      "reason": "NVIDIAs Kreditrating wurde durch S&P Global Ratings abgenommen, was auf mögliche internale Probleme hinweist. Zusätzlich gibt es Indikationen für strategische Herausforderungen durch Konkurrenten und geopolitische Risiken. Diese Ereignisse könnten die Marktposition und zukünftige Chancen von NVIDA e"
     },
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
       "timeframe": "1d",
-      "count": 9,
-      "reason": "Die Schlagzeile weist auf eine firmenspezifische Veränderung hin, da JPMorgan eine Zielkursvorhersage für den S&P 500 angepasst hat, aber gleichzeitig Top-Picks für 2027 benannt hat. Dies könnte die Grundlage für die Strategie ändern und eine weitere Prüfung des Portfolio-Bestandteils rechtfertigen."
+      "count": 10,
+      "reason": "neue Analysten-Vorschläge und eine unerwartete Kapitalhilfe von der Federal Reserve könnten die strategische Position und das Geschäft von JPMorgan stark verändern."
     },
     "MSFT": {
       "since": "2026-12-22T10:30:04+00:00",
@@ -6253,8 +6298,8 @@
     "META": {
       "since": "2026-12-22T10:30:08+00:00",
       "timeframe": "1d",
-      "count": 7,
-      "reason": "Mögliche Nachwirkungen von Zinskürzungen, Wachsende Konkurrenz durch OpenAI und andere Technologie-Unternehmen, Durchsetzung von Daten-Center-Kräften könnte vorteilhaft sein, aber auch Risiken darstellen, Unbestimmtheiten in der AI-Branche können Risiken für die Aktie bieten"
+      "count": 8,
+      "reason": "Meta wird unter neuem Antitrust-Schmunzelsaugen durchgesucht, was potenzielle Veränderungen in der Geschäftsstruktur oder -praktiken bedeuten kann und die Firmenbasis beeinflussen könnte."
     },
     "AAPL": {
       "since": "2026-12-22T10:40:03+00:00",
