@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9344000256640632,
+  "fx_rate_to_eur": 0.9344999551053664,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1127,6 +1127,10 @@
     {
       "time": "2026-12-22T11:10:13+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T11:15:19+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1329,12 +1333,13 @@
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
       "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
       "2b6db0b6-9300-348b-9730-d21bf871c0f7",
-      "34913cdd-247a-3fea-8aaa-162279dbba57",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
+      "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "4db2d56f-26c8-3d1d-a06a-f35ab5c74666",
+      "34913cdd-247a-3fea-8aaa-162279dbba57",
       "4e29f23c-e8f4-3c5e-93ae-f8e7354284a5",
       "bf049911-44c6-35d6-b709-c87a910d6b23",
       "538c4495-0713-3468-bf9f-56d0dd92b17d",
@@ -1615,8 +1620,7 @@
       "06becae8-23b0-3970-94b2-ff6ccee336e2",
       "d8b74d2a-73e2-3255-b878-5cc710eca6db",
       "d80b7387-a0d1-414d-8aa7-34feffd3a3f8",
-      "957b99c5-48a7-3b21-b2b8-708566306026",
-      "1bf633b0-01d8-34d0-bb8b-ab2c3d19cc98"
+      "957b99c5-48a7-3b21-b2b8-708566306026"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -2292,19 +2296,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:54:20+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "Risiken durch geopolitische Unruhen im Energiesektor und fallenden Erdgas-Kurs. Neue Nachricht über Potenziale Kosten für Microsoft könnte die Strategie beeinflussen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Microsoft CEO Satya Nadella warns costs of defending against AI hackers could impose ‘permanent tax on the world’",
-          "link": "https://nypost.com/2026/12/21/business/microsoft-ceo-satya-nadella-warns-cost-of-defending-against-ai-hackers-could-impose-permanent-tax-on-the-world/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:54:23+00:00",
       "symbol": "NVDA",
@@ -5287,6 +5278,20 @@
         {
           "title": "Stock Futures Mixed After Four-Day Rally — NVDA, ORCL, INTC, VKTX In Focus",
           "link": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-after-four-day-rally-nvda-orcl-intc-vktx-in-focus/cNdhfVzRa4m?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T11:15:05+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Intel lands China AI chip commitments potentially worth over $20 billion - report",
+          "link": "https://finance.yahoo.com/technology/ai/articles/intel-lands-china-ai-chip-110305968.html?.tsrc=rss"
         }
       ]
     }
