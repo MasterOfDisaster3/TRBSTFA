@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.933300030095298,
+  "fx_rate_to_eur": 0.9332000456554054,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1059,6 +1059,10 @@
     {
       "time": "2026-12-22T09:45:27+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T09:50:30+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1254,14 +1258,15 @@
       "76a98d41-7912-3358-bdab-0532fe7562fc",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
       "73468939-e29c-374d-8aca-64f6158df37b",
-      "5a7ba0c7-ee16-375f-a515-52833e133155",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
+      "4db2d56f-26c8-3d1d-a06a-f35ab5c74666",
       "538c4495-0713-3468-bf9f-56d0dd92b17d",
       "1e600893-b90a-351e-ba46-88309aef018b",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "5a7ba0c7-ee16-375f-a515-52833e133155",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
       "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
       "5536b388-4802-399c-917c-46703696cd36",
@@ -1541,8 +1546,7 @@
       "220246d4-5237-3683-84e6-c0372404fec2",
       "f9a65d5a-3995-3953-9b94-8f1f47f57f27",
       "0a82d174-62f6-3a6f-95e6-4960c585da9b",
-      "4b3240b6-6750-370b-82fa-9cab67ca6032",
-      "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
+      "4b3240b6-6750-370b-82fa-9cab67ca6032"
     ],
     "AMZN": [
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
@@ -1773,12 +1777,12 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
-      "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "42c7b8e4-b597-3666-8a98-36de63abe278",
+      "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "ce1ae29f-5080-39f9-b02e-e6456de75e3c",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "e22de729-96a8-3548-a243-b920805e7269",
@@ -2020,8 +2024,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2206,23 +2210,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:09:15+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich auf andere Unternehmen (Anthropic, AMD) und sind nicht direkt auf Nvidia ausgerichtet. Der momentane negativen Lagebedarf für eine strategische Änderung.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Tom Gardner Thinks Anthropic Stock Can Top $250 Within 5 Years",
-          "link": "https://www.fool.com/investing/2026/12/21/tom-gardner-thinks-anthropic-stock-can-top-usd250-within-5-years/?.tsrc=rss"
-        },
-        {
-          "title": "Cathie Wood’s ARK Boosted Its AMD Stake by 14% in Two Weeks. The Chip Stock Just Fell 3% Today After an 18% Weekly Surge",
-          "link": "https://247wallst.com/investing/2026/12/21/cathie-woods-ark-boosted-its-amd-stake-by-14-in-two-weeks-the-chip-stock-just-fell-3-today-after-an-18-weekly-surge/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:09:26+00:00",
       "symbol": "AMZN",
@@ -5187,6 +5174,20 @@
         {
           "title": "Better Buy for 2027: Amazon vs Costco",
           "link": "https://www.fool.com/investing/2026/12/22/better-buy-for-2027-amazon-vs-costco/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:50:07+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Nasdaq futures dip; Congress passes new chip export curbs - what’s moving markets",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-futures-dip-congress-passes-093329078.html?.tsrc=rss"
         }
       ]
     }
