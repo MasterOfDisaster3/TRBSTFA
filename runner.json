@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9337999619961611,
-  "last_equity": 10020.3682274971,
+  "fx_rate_to_eur": 0.9338999710654494,
+  "last_equity": 10020.005663410186,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1351,6 +1351,10 @@
     {
       "time": "2026-12-22T15:30:33+00:00",
       "equity": 10020.37
+    },
+    {
+      "time": "2026-12-22T15:35:31+00:00",
+      "equity": 10020.01
     }
   ],
   "start_capital": 10000.0,
@@ -1439,6 +1443,7 @@
     ],
     "MSFT": [
       "e8a700d3-985c-3852-8979-ca4fc7f27d19",
+      "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "ad515ed7-ec8c-3a4a-88b7-c691c8ba5a33",
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "124c2693-5dea-3c10-bf8f-17f08129028a",
@@ -1585,20 +1590,23 @@
       "5eeee3e3-4454-4292-9bf4-1c45e4126fcf",
       "361cd530-525b-4055-b853-65615aa75af9",
       "66cae818-c190-4589-98f9-c23690b78ca0",
+      "b17788f8-b99b-37d8-8b5a-6854c6be559c",
       "03ed6e6e-f2ed-3422-8f7c-c7554d7e84fa",
       "2b7168a7-96a9-3bbc-b5ff-d07cd1e3f6cd",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "9bf99cb5-f06f-334d-9462-adedda17bd99",
+      "607bdb97-7f29-3465-a095-1e26be93f574",
       "d8254e58-2580-393f-bf4c-66b0769bca4a",
       "ed91ace5-b914-3023-85ba-f7cd34b3341e",
       "15aedc13-5d07-3693-8a5f-6f8268746e31",
-      "cb78b542-6fd5-3447-8614-85584630a4eb",
-      "a5a1534c-8ef9-39e2-9f0e-c83782ac6f75",
       "a24a0ee8-341a-3a06-a07c-9053a247d16e",
       "24afcc36-8530-380f-856a-74ea784b3ca1",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
       "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
       "76909429-05f9-3d63-a669-442204f3eb94",
+      "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
+      "cb78b542-6fd5-3447-8614-85584630a4eb",
+      "a5a1534c-8ef9-39e2-9f0e-c83782ac6f75",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
       "b28a08e5-cf7b-3427-950e-d34e99a25ec4",
       "2eb6f746-f0df-3423-b625-80bfeff52fba",
@@ -1878,10 +1886,7 @@
       "b1d97ee9-19b6-3b74-b1fc-a85ca0072e51",
       "dc9dc2e5-646c-3c7e-9c75-df4ce2c87359",
       "583c0e84-1814-36db-91b2-436cb368affb",
-      "ff8239ea-2123-3f73-986f-b53005f9a866",
-      "11f618d5-cb4b-35c3-acb2-f19350f23b81",
-      "d8c786dd-c233-3db8-ab44-8931f7866f14",
-      "6decf190-a6fc-3e46-8eec-1202b42fc468"
+      "ff8239ea-2123-3f73-986f-b53005f9a866"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -1893,13 +1898,14 @@
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "59ef3258-923b-3f5b-aa66-697896f72ffa",
+      "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "b093358f-7509-35a5-b235-6128c1067b4c",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
-      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
@@ -2034,9 +2040,11 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "390e9837-5393-402b-8810-84826c3f6fd3",
       "66cae818-c190-4589-98f9-c23690b78ca0",
+      "8b121b9a-643d-3a58-9174-51b04802b9b6",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
       "c06fdf50-5823-3ace-80d5-1be3d80b8f78",
       "d5959fd0-2124-3ede-8890-e217ce886d3e",
@@ -2183,7 +2191,9 @@
     ],
     "META": [
       "ef024b42-211d-3fa3-824b-c1869218a113",
+      "f2c96c35-9c07-3e6a-8f15-61ddd894aa5e",
       "148782dc-dee3-3288-8169-a63d549efbb7",
+      "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "0db2872d-f9ea-3832-b4d3-437fec970d93",
@@ -2360,6 +2370,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "c6a764d0-3e7c-3a2e-a00f-7cb7e7759e08",
       "0358ba27-4000-34c8-8b0c-cd06194ec9c8",
       "0cc3c2e2-ceb5-3111-8200-e47bd259c3e6",
       "7aafc815-4d81-3740-a733-27580f955a45",
@@ -2377,9 +2388,9 @@
       "0930fd11-45b1-32a5-aab8-b11ad98fd536",
       "b7f1d856-00db-3bf3-837c-9023149883d4",
       "0b4f87ca-8fab-31fd-8df4-2592be8e4580",
-      "2c729285-ca13-3652-b709-0b5ae4cf5e62",
       "e7bd4449-bbb4-33c8-9850-42b800975d50",
       "fddb1fc7-9bb3-376a-85a2-ba0c100a75d1",
+      "2c729285-ca13-3652-b709-0b5ae4cf5e62",
       "a0a0d860-c9c6-3407-bb18-5c253d3342d8",
       "c990a5fe-957f-394a-a887-dea7a34e8b28",
       "0702a52e-ceab-3641-a4b9-415ed068e3b5",
@@ -2485,6 +2496,7 @@
       "18fc0283-cdab-481f-8cdf-5a2cf11f9bf3",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
       "f778ad75-14d4-424c-bbfe-6c61731bdd23",
+      "b17788f8-b99b-37d8-8b5a-6854c6be559c",
       "b9e5bce2-ed4c-3a29-b559-2cd496e8d6bd",
       "cb78b542-6fd5-3447-8614-85584630a4eb",
       "6aa715c8-e7ee-3008-b85d-fd224f7115d7",
@@ -2496,11 +2508,12 @@
       "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "1c8a997d-825f-3606-bf10-2c8046d39fe3",
       "274729dc-507d-398a-a60b-b3c259792999",
-      "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
+      "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
       "a3c1612b-13e1-33bf-9277-10c79f2d56ea",
       "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
-      "84d08fef-fd2b-347b-9732-f8be39201b7a",
       "7624449d-1850-3368-97f1-67986d07af5b",
+      "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
+      "84d08fef-fd2b-347b-9732-f8be39201b7a",
       "69ad4386-79b2-36fa-a7ac-96401b37295a",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
@@ -2679,123 +2692,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T15:30:06+00:00",
-    "MSFT": "2026-12-22T15:30:07+00:00",
-    "NVDA": "2026-12-22T15:30:08+00:00",
-    "AMZN": "2026-12-22T15:30:13+00:00",
-    "GOOGL": "2026-12-22T15:30:13+00:00",
-    "META": "2026-12-22T15:30:16+00:00",
-    "JPM": "2026-12-22T15:30:15+00:00",
-    "XOM": "2026-12-22T15:30:22+00:00",
-    "KO": "2026-12-22T15:30:23+00:00",
-    "SPY": "2026-12-22T15:30:25+00:00",
-    "SH": "2026-12-22T15:30:19+00:00",
-    "PSQ": "2026-12-22T15:30:12+00:00",
-    "ANT": "2026-12-22T15:30:29+00:00"
+    "AAPL": "2026-12-22T15:35:06+00:00",
+    "MSFT": "2026-12-22T15:35:06+00:00",
+    "NVDA": "2026-12-22T15:35:10+00:00",
+    "AMZN": "2026-12-22T15:35:10+00:00",
+    "GOOGL": "2026-12-22T15:35:14+00:00",
+    "META": "2026-12-22T15:35:14+00:00",
+    "JPM": "2026-12-22T15:35:17+00:00",
+    "XOM": "2026-12-22T15:35:17+00:00",
+    "KO": "2026-12-22T15:35:13+00:00",
+    "SPY": "2026-12-22T15:35:24+00:00",
+    "SH": "2026-12-22T15:34:43+00:00",
+    "PSQ": "2026-12-22T15:35:21+00:00",
+    "ANT": "2026-12-22T15:35:27+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T10:05:11+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Big Tech's AI spending kept growing this year: Chart",
-          "link": "https://finance.yahoo.com/technology/article/big-techs-ai-spending-kept-growing-this-year-chart-100000636.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T10:05:15+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Big Tech's AI spending kept growing this year: Chart",
-          "link": "https://finance.yahoo.com/technology/article/big-techs-ai-spending-kept-growing-this-year-chart-100000636.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T10:05:16+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Big Tech's AI spending kept growing this year: Chart",
-          "link": "https://finance.yahoo.com/technology/article/big-techs-ai-spending-kept-growing-this-year-chart-100000636.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T10:05:25+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf ein anderes Unternehmen und geben keine Kursrelevanten Informationen für ANT.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nscale probes collapse at West Virginia Anthropic site amid funding woes",
-          "link": "https://www.worldconstructionnetwork.com/news/nscale-data-centre-anthropic/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T10:10:01+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Appl Group Orders 5 MWh Battery From ADS-TEC Energy to Power Night Shifts With Solar Energy",
-          "link": "https://finance.yahoo.com/energy/articles/appl-group-orders-5-mwh-095600317.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T10:15:06+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Die Nachricht über den CEO von Broadcom gibt Informationen über eventuelle Abhängigkeiten von NVIDIAs Geschäftsmodell, was die strategische Grundlage betreffen kann.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia Stock Investors Just Got Bad News From Broadcom CEO Hock Tan",
-          "link": "https://www.fool.com/investing/2026/12/22/nvidia-stock-bad-news-from-broadcom-ceo-hock-tan/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T10:25:04+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik und kein klares Kursindikativ; neue Schlagzeile verweist auf langfristige Potentiale und keine direkte Aktion.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "3 Artificial Intelligence (AI) Stocks That Could Be Worth More Than Nvidia 10 Years From Now",
-          "link": "https://www.fool.com/investing/2026/12/22/3-artificial-intelligence-ai-stocks-that-could-be-worth-more-than-nvidia-10-years-from-now/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T10:30:02+00:00",
       "symbol": "MSFT",
@@ -5729,6 +5641,117 @@
           "link": "https://app.moby.co/home/news/news-anthropic-drops-two-models-on-index-day-wall-street-shrugs?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T15:35:08+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf die künftige AI-Umverteilung von Investitionen und stellen keine direkten Kursbewegungen für MSFT dar. Die Strategie rechnet auf dem Tagesrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Morgan Stanley, Goldman See “$1.5 to $1.6 Trillion” of AI Capex Next Year, Richards Says. Can Meta, Microsoft Fund It?",
+          "link": "https://www.tikr.com/blog/morgan-stanley-goldman-see-1-5-to-1-6-trillion-of-ai-capex-next-year-richards-says-can-meta-microsoft-fund-it?ref=yahoofinance&tlnk=yf-261222-64w8q23q&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:35:11+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Geopolitische Spannungen zwischen den USA und China sind erwähnt, aber die Nachricht ist neutral und stellt keine direkte bedrohliche Entwicklung für Nvidia dar. Die Strategie rechnet auf dem genannten Zeitrahmen, und es gibt keine klaren Indikatoren, die eine Aktion erfordern.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Jim Cramer: Nvidia “Doesn’t Need China.” The House Just Voted 331-0 to Find Out",
+          "link": "https://www.tikr.com/blog/jim-cramer-nvidia-doesnt-need-china-the-house-just-voted-331-0-to-find-out?ref=yahoofinance&tlnk=yf-261222-5qrw44pf&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:35:14+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Morgan Stanley, Goldman See “$1.5 to $1.6 Trillion” of AI Capex Next Year, Richards Says. Can Meta, Microsoft Fund It?",
+          "link": "https://www.tikr.com/blog/morgan-stanley-goldman-see-1-5-to-1-6-trillion-of-ai-capex-next-year-richards-says-can-meta-microsoft-fund-it?ref=yahoofinance&tlnk=yf-261222-64w8q23q&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:35:15+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Trim Or Add To Your Meta Position Now?",
+          "link": "https://www.trefis.com/stock/meta/articles/637484/trim-or-add-to-your-meta-position-now/2026-12-22?.tsrc=rss"
+        },
+        {
+          "title": "Lyft Is the Real Loser in Wells Fargo’s Tesla Robotaxi Math",
+          "link": "https://www.tikr.com/blog/lyft-is-the-real-loser-in-wells-fargos-tesla-robotaxi-math?ref=yahoofinance&tlnk=yf-261222-7m4pwf79&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:35:16+00:00",
+      "symbol": "META",
+      "decision": "neu_pruefen",
+      "reason": "nachkaufen, da die Aktie im Portfolio nicht ist, aber positive Nachrichten über Meta und die AI-Branche erscheinen, was die Zukunftssicht positiv beeinflussen könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Trim Or Add To Your Meta Position Now?",
+          "link": "https://www.trefis.com/stock/meta/articles/637484/trim-or-add-to-your-meta-position-now/2026-12-22?.tsrc=rss"
+        },
+        {
+          "title": "Morgan Stanley, Goldman See “$1.5 to $1.6 Trillion” of AI Capex Next Year, Richards Says. Can Meta, Microsoft Fund It?",
+          "link": "https://www.tikr.com/blog/morgan-stanley-goldman-see-1-5-to-1-6-trillion-of-ai-capex-next-year-richards-says-can-meta-microsoft-fund-it?ref=yahoofinance&tlnk=yf-261222-64w8q23q&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:35:22+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile vergleicht die Börsenkurse von Costco und Coca-Cola und gibt keine direkten Informationen über die Geschäftsprognose oder den strategischen Rückschlag von KO. Da die Strategie auf Tageskerzen basiert und es keine klar kursrelevanten Anhaltspunkte gibt, sollte die Position unverändert",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (10 Stück)",
+      "headlines": [
+        {
+          "title": "Costco Or Coca-Cola Stock? 47x Vs 27x Profit",
+          "link": "https://www.trefis.com/stock/cost/articles/637232/costco-or-coca-cola-stock-47x-vs-27x-profit/2026-12-21?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:35:29+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze). MICHAEL BURRY, ein bekannter Hedgefonds Manager, hat eine negative Prognose für Anthropic (ANT) gegeben und Positionen aufgeba",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Michael Burry: “The AI Bubble Has Popped.” He’s Shorting Palantir Again and Circling Anthropic",
+          "link": "https://www.tikr.com/blog/michael-burry-the-ai-bubble-has-popped-hes-shorting-palantir-again-and-circling-anthropic?ref=yahoofinance&tlnk=yf-261222-99vgc3hf&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5736,15 +5759,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 141.65,
+      "last": 140.47,
       "anchor": 111.04,
       "zone": [
-        132.29,
-        142.82
+        132.17,
+        142.59
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T15:30:29+00:00"
+      "time": "2026-12-22T15:35:27+00:00"
     }
   },
   "news_block": {
@@ -5763,8 +5786,8 @@
     "ANT": {
       "since": "2026-12-22T07:25:09+00:00",
       "timeframe": "1d",
-      "count": 5,
-      "reason": ""
+      "count": 6,
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze). MICHAEL BURRY, ein bekannter Hedgefonds Manager, hat eine negative Prognose für Anthropic (ANT) gegeben und Positionen aufgeba"
     },
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
@@ -5787,8 +5810,8 @@
     "META": {
       "since": "2026-12-22T10:30:08+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": "Mögliche Einfluss des Regulierungsmaßnahmens auf Meta, da diese die Strategie betreffen könnten."
+      "count": 4,
+      "reason": "nachkaufen, da die Aktie im Portfolio nicht ist, aber positive Nachrichten über Meta und die AI-Branche erscheinen, was die Zukunftssicht positiv beeinflussen könnte."
     },
     "AAPL": {
       "since": "2026-12-22T10:40:03+00:00",
