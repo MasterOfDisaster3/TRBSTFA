@@ -57,8 +57,8 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9337999619961611,
-  "last_equity": 10023.762336084365,
+  "fx_rate_to_eur": 0.9336000081021881,
+  "last_equity": 10019.078170129775,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1303,6 +1303,10 @@
     {
       "time": "2026-12-22T14:55:22+00:00",
       "equity": 10023.76
+    },
+    {
+      "time": "2026-12-22T15:00:30+00:00",
+      "equity": 10019.08
     }
   ],
   "start_capital": 10000.0,
@@ -1395,9 +1399,8 @@
       "409b51f5-c3a1-3031-8dd9-1a3e276cf12a",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "7d1884bb-2452-38fe-ac42-01c029b8d41d",
-      "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
-      "24f4495c-eb11-3e92-baa4-04a7267f33ba",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
+      "e0f871d2-cd10-3ed3-b0e4-ba02c5c1e827",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
       "3db19ffe-bf2f-3642-a10f-8eb02a121131",
@@ -1408,6 +1411,8 @@
       "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
+      "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
+      "24f4495c-eb11-3e92-baa4-04a7267f33ba",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "1c82b4fb-8700-3d75-b78f-7d48eb2dacb8",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
@@ -1531,7 +1536,7 @@
     ],
     "NVDA": [
       "66cae818-c190-4589-98f9-c23690b78ca0",
-      "27b8acc7-b235-4f94-8b24-b44ef2b249ab",
+      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "ed91ace5-b914-3023-85ba-f7cd34b3341e",
       "15aedc13-5d07-3693-8a5f-6f8268746e31",
       "cb78b542-6fd5-3447-8614-85584630a4eb",
@@ -1549,6 +1554,7 @@
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
       "2eb6f746-f0df-3423-b625-80bfeff52fba",
+      "27b8acc7-b235-4f94-8b24-b44ef2b249ab",
       "e3c42e75-4576-321f-b31a-857ae8ff75f9",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "3d5a912d-1d64-358d-9b6b-ad306b0f3935",
@@ -1593,7 +1599,6 @@
       "a52eab8f-ad16-328a-b5a6-0d31cd63b93d",
       "c7906ac8-a799-3611-9ee4-651a203b1bba",
       "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
-      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
       "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
       "708342d9-65ca-30ed-9d45-f19442c9a216",
@@ -2414,8 +2419,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2611,37 +2616,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T14:55:05+00:00",
-    "MSFT": "2026-12-22T14:55:02+00:00",
-    "NVDA": "2026-12-22T14:55:07+00:00",
-    "AMZN": "2026-12-22T14:55:07+00:00",
-    "GOOGL": "2026-12-22T14:55:09+00:00",
-    "META": "2026-12-22T14:55:08+00:00",
-    "JPM": "2026-12-22T14:55:13+00:00",
-    "XOM": "2026-12-22T14:55:14+00:00",
-    "KO": "2026-12-22T14:55:13+00:00",
-    "SPY": "2026-12-22T14:55:17+00:00",
-    "SH": "2026-12-22T14:55:17+00:00",
-    "PSQ": "2026-12-22T14:55:15+00:00",
-    "ANT": "2026-12-22T14:55:19+00:00"
+    "AAPL": "2026-12-22T15:00:07+00:00",
+    "MSFT": "2026-12-22T15:00:09+00:00",
+    "NVDA": "2026-12-22T15:00:04+00:00",
+    "AMZN": "2026-12-22T15:00:12+00:00",
+    "GOOGL": "2026-12-22T15:00:14+00:00",
+    "META": "2026-12-22T15:00:17+00:00",
+    "JPM": "2026-12-22T15:00:16+00:00",
+    "XOM": "2026-12-22T15:00:19+00:00",
+    "KO": "2026-12-22T15:00:10+00:00",
+    "SPY": "2026-12-22T15:00:23+00:00",
+    "SH": "2026-12-22T14:59:00+00:00",
+    "PSQ": "2026-12-22T15:00:22+00:00",
+    "ANT": "2026-12-22T15:00:29+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T08:55:03+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf einen technologischen Aspekt und die strategische Richtung von Nvidia. Es handelt sich um eine spezifische Positionierung im Bereich der Open-Modelle, die keine direkte Kursbewegung in den nächsten Tagesverlauf beeinflussen dürfte. Die gemischte Dynamik und die geopoli",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia’s Jensen Huang Backs Open Model Cybersecurity As OpenAI Builds Its Own AI Stack — ‘Should Be Defended By Swarms Of Free Models’",
-          "link": "https://stocktwits.com/news-articles/markets/equity/nvidia-jensen-huang-open-weight-models-cybersecurity-open-ai/cNdhJ3BRa4Q?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T09:05:04+00:00",
       "symbol": "NVDA",
@@ -5653,6 +5643,20 @@
           "link": "https://www.tikr.com/blog/amd-has-the-best-shot-at-getting-back-to-its-high-per-josh-brown-anthropics-compute-is-the-reason?ref=yahoofinance&tlnk=yf-261222-q6wrm762&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T15:00:10+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "Cloudflare Stock Has Doubled in 2026 and Is $2 From $400. Time to Take Profits?",
+          "link": "https://247wallst.com/investing/2026/12/22/cloudflare-stock-has-doubled-in-2026-and-is-2-from-400-time-to-take-profits/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5660,15 +5664,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 141.82,
+      "last": 142.39,
       "anchor": 111.04,
       "zone": [
-        132.3,
-        142.86
+        132.36,
+        142.97
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T14:55:19+00:00"
+      "time": "2026-12-22T15:00:29+00:00"
     }
   },
   "news_block": {

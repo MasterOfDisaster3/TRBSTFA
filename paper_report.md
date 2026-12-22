@@ -4,37 +4,37 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,338.00 |
-| Marktwert Portfolio | 3,843.96 | 3,589.49 |
-| Liquidität (Cash) | 6,179.80 | 5,770.70 |
-| **Depotwert gesamt** | **10,023.76** | **9,360.19** |
-| **Performance seit Start** | **+23.76 (+0.24 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.11 % | |
+| Startkapital | 10,000.00 | 9,336.00 |
+| Marktwert Portfolio | 3,839.28 | 3,584.35 |
+| Liquidität (Cash) | 6,179.80 | 5,769.46 |
+| **Depotwert gesamt** | **10,019.08** | **9,353.81** |
+| **Performance seit Start** | **+19.08 (+0.19 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.01 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.24
-- MSFT (aufwaerts): hold – Kurs 459.61
-- NVDA (volatil): hold – Kurs 135.55
-- AMZN (aufwaerts): hold – Kurs 270.47
-- GOOGL (abwaerts): hold – Kurs 288.13; 1 neue Meldung(en), Sprachmodell: unveraendert (Positive Schlagzeilen und neutraler Lagebild, keine direkten Kursbewegungen.)
-- META (aufwaerts): hold – Kurs 727.79
-- JPM (seitwaerts): hold – Kurs 305.15
-- XOM (aufwaerts): hold – Kurs 158.79
-- KO (aufwaerts): hold – Kurs 93.46
-- SPY (seitwaerts): hold – Kurs 726.59
-- SH (seitwaerts): hold – Kurs 34.05
-- PSQ (seitwaerts): hold – Kurs 27.20
+- AAPL (aufwaerts): hold – Kurs 343.26
+- MSFT (aufwaerts): hold – Kurs 460.04
+- NVDA (volatil): hold – Kurs 136.32
+- AMZN (aufwaerts): hold – Kurs 270.54
+- GOOGL (abwaerts): hold – Kurs 288.06
+- META (aufwaerts): hold – Kurs 727.35
+- JPM (seitwaerts): hold – Kurs 304.82
+- XOM (aufwaerts): hold – Kurs 158.72
+- KO (aufwaerts): hold – Kurs 93.34
+- SPY (seitwaerts): hold – Kurs 727.39
+- SH (seitwaerts): hold – Kurs 34.03
+- PSQ (seitwaerts): hold – Kurs 27.15
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 305.15 | 915.46 | +0.25 |
-| KO | 10 | 93.43 | 93.46 | 934.65 | +0.04 |
-| PSQ | 37 | 26.80 | 27.20 | 1,006.40 | +1.48 |
-| SH | 29 | 34.03 | 34.05 | 987.45 | +0.07 |
+| JPM | 3 | 304.38 | 304.82 | 914.46 | +0.14 |
+| KO | 10 | 93.43 | 93.34 | 933.40 | -0.09 |
+| PSQ | 37 | 26.80 | 27.15 | 1,004.55 | +1.29 |
+| SH | 29 | 34.03 | 34.03 | 986.87 | +0.01 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
