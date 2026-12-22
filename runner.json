@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10024.853228107451,
+  "last_equity": 10024.393160358428,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1547,6 +1547,10 @@
     {
       "time": "2026-12-22T19:35:31+00:00",
       "equity": 10024.85
+    },
+    {
+      "time": "2026-12-22T19:40:29+00:00",
+      "equity": 10024.39
     }
   ],
   "start_capital": 10000.0,
@@ -1659,6 +1663,7 @@
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "7df12489-47da-3993-8ea1-f944263e4ca0",
+      "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
       "3f37387d-4525-3402-9d2e-4098e49e5f24",
@@ -1819,7 +1824,9 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "46713f8b-e3d2-4cc5-af1a-0563338b476a",
+      "9703ac4e-a9c7-3d69-979f-641c7e863ec6",
       "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
       "8b28ebff-39ed-33a5-bfd9-526594e9d6f1",
       "3f1a141f-2272-3077-9443-f50dae12237c",
@@ -1835,9 +1842,9 @@
       "cfc04612-2171-35cc-822a-84afa84494f3",
       "099e9140-5166-370d-9ddd-9b3821c6fcb8",
       "cfb41242-2473-3a62-82c7-1f186cbd6dc0",
-      "cac3ae54-e7f7-355e-9422-cd650cbb0c69",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "2757189d-958a-3e9a-9c4c-a7963c68a7c2",
+      "cac3ae54-e7f7-355e-9422-cd650cbb0c69",
       "8737d006-5e26-3ecd-a179-ce808ca12248",
       "b1735146-49c9-3fa4-8585-e8e07a3679b2",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
@@ -2116,9 +2123,7 @@
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
-      "b30ba984-f085-3448-9184-7309a4cd8e67",
-      "ce2e0fd7-47af-3ca8-bdc7-c8644d8acaf6",
-      "285a0225-7b97-37d8-86c6-848ac065494b"
+      "b30ba984-f085-3448-9184-7309a4cd8e67"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2811,14 +2816,15 @@
       "ca4e1d90-e179-35e3-9be3-1c387a558fc6",
       "49535710-9d31-332c-aeba-216a71ce77aa",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
-      "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
       "3c5d9822-a059-323d-b1b9-211ada374f2d",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "28c9871e-0ca3-3a6d-b6fa-94ce6ec1f3b0",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
+      "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
+      "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "7219ec65-c255-380d-ba2d-f12e3c1c537a",
       "b9190b52-7c44-3e55-9753-723f509d2da4",
       "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
@@ -3025,66 +3031,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T19:35:09+00:00",
-    "MSFT": "2026-12-22T19:35:13+00:00",
-    "NVDA": "2026-12-22T19:35:14+00:00",
-    "AMZN": "2026-12-22T19:35:17+00:00",
-    "GOOGL": "2026-12-22T19:35:18+00:00",
-    "META": "2026-12-22T19:35:18+00:00",
-    "JPM": "2026-12-22T19:35:20+00:00",
-    "XOM": "2026-12-22T19:34:49+00:00",
-    "KO": "2026-12-22T19:35:15+00:00",
-    "SPY": "2026-12-22T19:35:26+00:00",
-    "SH": "2026-12-22T19:34:40+00:00",
-    "PSQ": "2026-12-22T19:34:30+00:00",
-    "ANT": "2026-12-22T19:35:28+00:00"
+    "AAPL": "2026-12-22T19:40:02+00:00",
+    "MSFT": "2026-12-22T19:40:12+00:00",
+    "NVDA": "2026-12-22T19:40:14+00:00",
+    "AMZN": "2026-12-22T19:40:14+00:00",
+    "GOOGL": "2026-12-22T19:40:15+00:00",
+    "META": "2026-12-22T19:40:13+00:00",
+    "JPM": "2026-12-22T19:40:17+00:00",
+    "XOM": "2026-12-22T19:40:18+00:00",
+    "KO": "2026-12-22T19:40:18+00:00",
+    "SPY": "2026-12-22T19:40:26+00:00",
+    "SH": "2026-12-22T19:40:05+00:00",
+    "PSQ": "2026-12-22T19:39:57+00:00",
+    "ANT": "2026-12-22T19:40:27+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T14:10:17+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Der neue Artikel bezieht sich allgemein auf Meta und erinnert an wichtige Faktoren, die bereits berücksichtigt sind. Es gibt keine spezifischen Kursrelevanten Neuigkeiten, die die laufende Strategie ändern.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Meta Platforms, Inc. (META) Is a Trending Stock: Facts to Know Before Betting on It",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/meta-platforms-inc-meta-trending-130007854.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:15:09+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "SpaceX Will Pay 8.28% Interest to Rent AI Chips. Is the Balance Sheet Strong Enough?",
-          "link": "https://www.fool.com/investing/2026/12/22/spacex-will-pay-8-28-interest-to-rent-ai-chips-is-the-balance-sheet-strong-enough/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T14:15:10+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "Walmart plant eine Strategieänderung, die Amazon direkt beeinträchtigen könnte. Dies ist ein firmenspezifisches Ereignis, das die Grundlage ändern könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Walmart makes big change to take business from Amazon",
-          "link": "https://www.thestreet.com/retail/walmart-using-stores-to-fulfill-online-delivery-orders-take-business-from-amazon?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T14:15:13+00:00",
       "symbol": "META",
@@ -6164,6 +6126,49 @@
           "link": "https://uk.finance.yahoo.com/news/us-tech-stocks-slide-ai-192059755.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T19:40:14+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "2026 laid bare the race between the US and China for AI dominance",
+          "link": "https://finance.yahoo.com/markets/article/2026-laid-bare-the-race-between-the-us-and-china-for-ai-dominance-193731617.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:40:15+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia Rival Cerebras Faces a $26 Billion Question",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-rival-cerebras-faces-26-192551486.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T19:40:29+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "2026 laid bare the race between the US and China for AI dominance",
+          "link": "https://finance.yahoo.com/markets/article/2026-laid-bare-the-race-between-the-us-and-china-for-ai-dominance-193731617.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6171,15 +6176,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.54,
+      "last": 136.79,
       "anchor": 111.04,
       "zone": [
-        131.78,
-        141.8
+        131.8,
+        141.85
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T19:35:28+00:00"
+      "time": "2026-12-22T19:40:27+00:00"
     }
   },
   "news_block": {
@@ -6204,8 +6209,8 @@
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 20,
-      "reason": "Gewinnwarnung, Übernahme, Regulierung oder Verbot, das diese Firma direkt trifft"
+      "count": 21,
+      "reason": ""
     },
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
