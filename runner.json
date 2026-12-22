@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9353999699150429,
+  "fx_rate_to_eur": 0.9357000471050894,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -895,6 +895,10 @@
     {
       "time": "2026-12-22T04:34:48+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T05:04:45+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -1074,6 +1078,9 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "5487f757-9a70-3900-898f-eb57f6a71e30",
+      "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
+      "290218dc-08cc-37e1-9f62-28e4f722622b",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
       "0c7df52e-97d8-3ae0-92a7-1649d7c72a67",
@@ -1082,16 +1089,16 @@
       "db8d36b5-b732-3711-a9ca-b937586eafdd",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
-      "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
-      "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
       "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "a022655c-4b1b-3cee-8fc9-96599e98fce3",
       "9fe8c151-f013-3e41-89c5-07c721c5a8b0",
-      "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
       "1eeda7f2-1f22-3124-bced-df25013e963d",
       "da0bcdf5-f7a7-3824-8280-e35f33016fff",
+      "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
+      "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
+      "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
       "c97d0848-dd46-30ee-94fd-cd72043f45b0",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
@@ -1357,7 +1364,7 @@
       "a2e99f29-9ff8-3ea6-bdb7-01067f3de9c2",
       "9f64b46b-677d-3191-accb-0d1728a0d13e",
       "232f0ae4-6635-336b-b9f2-d8686368cfcd",
-      "a0306553-0cff-3574-afe0-62f13250c01f",
+      "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
@@ -1367,6 +1374,7 @@
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "a0306553-0cff-3574-afe0-62f13250c01f",
       "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
       "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
@@ -1808,13 +1816,14 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
+      "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "de23152a-aa1b-3778-8887-bcc493f5e5a0",
       "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
       "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
@@ -1826,12 +1835,12 @@
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "38ffc1b8-6187-38da-a699-ac623998f077",
-      "b2a1630d-203d-34af-b62c-5f950f7f4486",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
       "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "b2a1630d-203d-34af-b62c-5f950f7f4486",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "5a163987-3090-38c5-8a40-bc332343f670",
@@ -1987,45 +1996,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T17:14:35+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "Die Ernennung von Jensen Huang als Person des Jahres im Bereich Kryptowährungen könnte den AI-Bereich positiv beeinflussen und die Strategie betreffen, da Huang eine wichtige Figur in der AI-Technologie ist.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Decrypt’s Person of the Year 2026: Jensen Huang, the Man the AI Industry Can’t Afford to Lose",
-          "link": "https://decrypt.co/385280/decrypt-person-year-2026-nvidia-jensen-huang?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:19:22+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile zeigt positive Entwicklung in AWS und Cloud-Demand, was die Strategie nicht beeinflusst, da keine aktive Strategie läuft.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon (AMZN) Strengthens on AWS Backlog and Cloud Demand",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/amazon-amzn-strengthens-aws-backlog-171022273.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T17:19:25+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Hims & Hers und enthält keine Kursrelevanten Informationen für Meta. Der Marktrückgang von Hims & Hers wirkt sich nicht auf Meta aus.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Hims & Hers Near a 2-Year Low—Can New Treatments Revive the Stock?",
-          "link": "https://www.marketbeat.com/articles/hims-and-hers-near-a-2-year-low-can-new-treatments-revive-the-stock/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T17:19:34+00:00",
       "symbol": "ANT",
@@ -4964,6 +4934,53 @@
         {
           "title": "‘The AI Bubble Has Popped’: Michael Burry Nears Short Bet Against Anthropic, Warns Trillion-Dollar AI Valuations Are Unjustified",
           "link": "https://finance.yahoo.com/technology/ai/articles/ai-bubble-popped-michael-burry-032536034.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "aktuelle Nachrichten beziehen sich auf internes Management und Governance von Nvidia und potenzielle Marktuncertainty, jedoch gibt es keine klaren Kursbewegungen oder strukturellen Änderungen, die die laufende Strategie beeinflussen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Nvidia Reportedly Faces Activist Investors' Heat Over Governance — Crypto Bettors Eye Another Boardroom Shakeup",
+          "link": "https://www.benzinga.com/markets/prediction-markets/26/12/64364771/nvidia-reportedly-faces-activist-investors-heat-over-governance-crypto-bettors-eye-another-boardroom-shakeup?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
+        },
+        {
+          "title": "The Biggest Risks for Nvidia, Anthropic, and SpaceX Heading Into 2027",
+          "link": "https://www.fool.com/investing/2026/12/21/the-biggest-risks-for-nvidia-anthropic-and-spacex-heading-into-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Howard Lutnick gives Nvidia stock investors a reason to cheer",
+          "link": "https://www.thestreet.com/investing/howard-lutnick-says-huang-not-aware-smuggling-gives-nvidia-stock-investors-reason-to-cheer?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf X-Energy und keinen direkten Einfluss auf Amazon. Die strategische Richtung bleibt unverändert, da aktuell keine aktive Strategie vorliegt und das Lagebild weiterhin positiv ist.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "X-Energy (XE) Powers Higher After Landing New Major Nuclear Deal",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/x-energy-xe-powers-higher-042212239.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf allgemeine Risiken für Unternehmen wie Nvidia, Anthropic und SpaceX und stellen keine direkt relevanten Nachrichten für die Aktie ANT dar. Der aktuelle Kursbewegung von ANT ist nicht durch diese Nachrichten bestimmt, da die Strategie derzeit keine aktive Handelstak",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The Biggest Risks for Nvidia, Anthropic, and SpaceX Heading Into 2027",
+          "link": "https://www.fool.com/investing/2026/12/21/the-biggest-risks-for-nvidia-anthropic-and-spacex-heading-into-2027/?.tsrc=rss"
         }
       ]
     }
