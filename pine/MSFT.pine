@@ -10,11 +10,11 @@ vol20 = ta.stdev(math.log(close / close[1]), 20)
 volavg = ta.sma(vol20, 252)
 regime = vol20 > 1.5 * volavg ? "volatil" : close > sma200 and rising ? "aufwaerts" : close < sma200 and not rising ? "abwaerts" : "seitwaerts"
 
-// aufwaerts: trend_rsi(2, 8, 50, 100)
+// aufwaerts: rsi_reversion(5, 15, 50)
 var int s0_p = 0
-s0_r = ta.rsi(close, 2)
-s0_p := s0_p == 0 and s0_r < 8 ? 1 : s0_p == 1 and s0_r > 50 ? 0 : s0_p
-s0 = s0_p == 1 and close > ta.sma(close, 100)
+s0_r = ta.rsi(close, 5)
+s0_p := s0_p == 0 and s0_r < 15 ? 1 : s0_p == 1 and s0_r > 50 ? 0 : s0_p
+s0 = s0_p == 1
 // abwaerts: trend_rsi(2, 10, 86, 75)
 var int s1_p = 0
 s1_r = ta.rsi(close, 2)

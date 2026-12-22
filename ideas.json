@@ -3128,5 +3128,67 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-22T21:33:41+00:00",
+    "comment": "Betrachtet die Ergebnisse und kritische Punkte, erkennt man, dass die Strategien insbesondere bei geringer Aktivität und fehlenden Kursbewegungen schwach sind. Es fehlen potentiell relevante Ereignisse und fehlende Kursbewegungen, die die Strategien beeinflussen sollten.",
+    "ideas": [
+      {
+        "strategy": "trend_rsi(2, 20, 50, 100)",
+        "why": "Verbessert die Reaktion auf Kursbewegungen in volatilen Marktbedingungen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 15, 70)",
+        "why": "Verbessert die Handhabung von Trendänderungen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "sma_cross(20, 50)",
+        "why": "Verbessert die Sensibilität gegenüber Kursbewegungen in ruhigeren Marktbedingungen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 5,
+          "verlust_pct": -15.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(10, 20, 50)",
+        "why": "Verbessert die Reaktion auf Kursbewegungen in volatilen Marktbedingungen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 8,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(2, 30, 60, 100)",
+        "why": "Verbessert die Handhabung von langfristigen Trends.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "sma_cross(30, 100)",
+        "why": "Verbessert die Sensibilität gegenüber Kursbewegungen in ruhigeren Marktbedingungen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 8,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 15, 50)",
+        "why": "Verbessert die Handhabung von Trendänderungen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 6,
+          "verlust_pct": -18.0
+        }
+      }
+    ]
   }
 ]

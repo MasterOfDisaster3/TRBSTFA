@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 1,855.91 | 1,733.61 |
-| Liquidität (Cash) | 8,170.85 | 7,632.39 |
-| **Depotwert gesamt** | **10,026.76** | **9,366.00** |
-| **Performance seit Start** | **+26.76 (+0.27 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.16 % | |
+| Startkapital | 10,000.00 | 9,343.00 |
+| Marktwert Portfolio | 1,855.30 | 1,733.41 |
+| Liquidität (Cash) | 8,170.85 | 7,634.03 |
+| **Depotwert gesamt** | **10,026.15** | **9,367.44** |
+| **Performance seit Start** | **+26.15 (+0.26 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.18 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.51
-- MSFT (aufwaerts): hold – Kurs 458.84
-- NVDA (volatil): hold – Kurs 134.89
-- AMZN (aufwaerts): hold – Kurs 272.71
-- GOOGL (abwaerts): hold – Kurs 289.89
-- META (aufwaerts): hold – Kurs 732.04; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht spricht über zukünftige AI-Investitionen von Meta und gibt keinen direkten Einfluss auf die laufende Tageskerze.)
-- JPM (seitwaerts): hold – Kurs 307.67
-- XOM (aufwaerts): hold – Kurs 158.68
-- KO (aufwaerts): hold – Kurs 93.29
-- SPY (seitwaerts): hold – Kurs 728.57
-- SH (seitwaerts): hold – Kurs 33.96
-- PSQ (seitwaerts): hold – Kurs 27.09
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (seitwaerts): hold – Kein Signal
+- PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 307.67 | 923.01 | +1.08 |
-| KO | 10 | 93.43 | 93.29 | 932.90 | -0.15 |
+| JPM | 3 | 304.38 | 307.50 | 922.50 | +1.02 |
+| KO | 10 | 93.43 | 93.28 | 932.80 | -0.16 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

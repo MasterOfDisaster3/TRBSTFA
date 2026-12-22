@@ -1,18 +1,18 @@
 {
   "processed": {
-    "AAPL": "2026-12-21",
-    "MSFT": "2026-12-21",
-    "NVDA": "2026-12-21",
-    "AMZN": "2026-12-21",
-    "GOOGL": "2026-12-21",
-    "META": "2026-12-21",
-    "JPM": "2026-12-21",
-    "XOM": "2026-12-21",
-    "KO": "2026-12-21",
-    "SPY": "2026-12-21",
-    "SH": "2026-12-21",
-    "PSQ": "2026-12-21",
-    "ANT": "2026-12-21"
+    "AAPL": "2026-12-22",
+    "MSFT": "2026-12-22",
+    "NVDA": "2026-12-22",
+    "AMZN": "2026-12-22",
+    "GOOGL": "2026-12-22",
+    "META": "2026-12-22",
+    "JPM": "2026-12-22",
+    "XOM": "2026-12-22",
+    "KO": "2026-12-22",
+    "SPY": "2026-12-22",
+    "SH": "2026-12-22",
+    "PSQ": "2026-12-22",
+    "ANT": "2026-12-22"
   },
   "open": {
     "JPM": {
@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10026.76323176956,
+  "fx_rate_to_eur": 0.9343000135323347,
+  "last_equity": 10026.153170124053,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1615,6 +1615,10 @@
     {
       "time": "2026-12-22T21:00:36+00:00",
       "equity": 10026.76
+    },
+    {
+      "time": "2026-12-22T21:30:19+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -6275,14 +6279,14 @@
     "ANT": {
       "losses_in_row": 0,
       "last": 137.85,
-      "anchor": 111.04,
+      "anchor": 111.84,
       "zone": [
         131.91,
         142.06
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T21:00:00+00:00"
+      "time": "2026-12-22T14:30:00+00:00"
     }
   },
   "news_block": {
@@ -6290,67 +6294,12 @@
     "NVDA": "2026-12-25",
     "GOOGL": "2026-12-24"
   },
-  "daily_done": "2026-12-21",
+  "daily_done": "2026-12-22",
   "dip_buys": {},
   "sold_on": {
     "AAPL": "2026-12-21",
     "SH": "2026-12-22",
     "PSQ": "2026-12-22"
   },
-  "relab_pending": {
-    "ANT": {
-      "since": "2026-12-22T07:25:09+00:00",
-      "timeframe": "1d",
-      "count": 12,
-      "reason": "Risiko von Konkurrenz durch OpenAI und Unbestimmtheit im AI-Markt"
-    },
-    "NVDA": {
-      "since": "2026-12-22T07:50:00+00:00",
-      "timeframe": "1d",
-      "count": 22,
-      "reason": "NVIDIAs Kreditrating wurde durch S&P Global Ratings abgenommen, was auf mögliche internale Probleme hinweist. Zusätzlich gibt es Indikationen für strategische Herausforderungen durch Konkurrenten und geopolitische Risiken. Diese Ereignisse könnten die Marktposition und zukünftige Chancen von NVIDA e"
-    },
-    "JPM": {
-      "since": "2026-12-22T08:05:09+00:00",
-      "timeframe": "1d",
-      "count": 10,
-      "reason": "neue Analysten-Vorschläge und eine unerwartete Kapitalhilfe von der Federal Reserve könnten die strategische Position und das Geschäft von JPMorgan stark verändern."
-    },
-    "MSFT": {
-      "since": "2026-12-22T10:30:04+00:00",
-      "timeframe": "1d",
-      "count": 5,
-      "reason": ""
-    },
-    "META": {
-      "since": "2026-12-22T10:30:08+00:00",
-      "timeframe": "1d",
-      "count": 8,
-      "reason": "Meta wird unter neuem Antitrust-Schmunzelsaugen durchgesucht, was potenzielle Veränderungen in der Geschäftsstruktur oder -praktiken bedeuten kann und die Firmenbasis beeinflussen könnte."
-    },
-    "AAPL": {
-      "since": "2026-12-22T10:40:03+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": ""
-    },
-    "GOOGL": {
-      "since": "2026-12-22T10:40:10+00:00",
-      "timeframe": "1d",
-      "count": 8,
-      "reason": ""
-    },
-    "AMZN": {
-      "since": "2026-12-22T14:10:12+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": "Walmart plant eine Strategieänderung, die Amazon direkt beeinträchtigen könnte. Dies ist ein firmenspezifisches Ereignis, das die Grundlage ändern könnte."
-    },
-    "XOM": {
-      "since": "2026-12-22T17:00:21+00:00",
-      "timeframe": "1d",
-      "count": 1,
-      "reason": ""
-    }
-  }
+  "relab_pending": {}
 }

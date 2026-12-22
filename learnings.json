@@ -4094,5 +4094,120 @@
       "Aktie: Ursache: Es fehlen Informationen, um vorhersagbare Handlungen zu ergreifen, insbesondere keine Kursbewegungen, auf die der Bot reagieren könnte."
     ],
     "time": "2026-12-22T07:04:45+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [
+        {
+          "symbol": "SH",
+          "day": "2026-12-22",
+          "pnl": -1.25,
+          "regime": "volatil",
+          "strategy": "trend_rsi(2, 20, 50, 100)"
+        },
+        {
+          "symbol": "PSQ",
+          "day": "2026-12-22",
+          "pnl": 13.1,
+          "regime": "volatil",
+          "strategy": "trend_rsi(2, 20, 50, 100)"
+        }
+      ],
+      "pnl_total": 11.85,
+      "big_moves": [],
+      "news": [
+        {
+          "symbol": "KO",
+          "decision": "unveraendert",
+          "reason": "Die Nachricht bezieht sich auf einen potenziellen Veränderungsprozess in Coca-Cola, der den Marktwert der Aktie möglicherweise beeinflussen könnte. Allerdings ist dies ein spezifisches Ereignis, das erst mit der nächsten Tageskerze sichtbar wird, und die Strategie rechnet auf dem genannten Zeitrahme"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel"
+        },
+        {
+          "symbol": "MSFT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "neu_pruefen",
+          "reason": "NVIDIAs Kreditrating wurde durch S&P Global Ratings abgenommen, was auf mögliche internale Probleme hinweist. Zusätzlich gibt es Indikationen für strategische Herausforderungen durch Konkurrenten und geopolitische Risiken. Diese Ereignisse könnten die Marktposition und zukünftige Chancen von NVIDA e"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "META",
+          "decision": "neu_pruefen",
+          "reason": "Meta wird unter neuem Antitrust-Schmunzelsaugen durchgesucht, was potenzielle Veränderungen in der Geschäftsstruktur oder -praktiken bedeuten kann und die Firmenbasis beeinflussen könnte."
+        },
+        {
+          "symbol": "JPM",
+          "decision": "neu_pruefen",
+          "reason": "neue Analysten-Vorschläge und eine unerwartete Kapitalhilfe von der Federal Reserve könnten die strategische Position und das Geschäft von JPMorgan stark verändern."
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel"
+        },
+        {
+          "symbol": "META",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "neu_pruefen",
+          "reason": "Risiko von Konkurrenz durch OpenAI und Unbestimmtheit im AI-Markt"
+        },
+        {
+          "symbol": "JPM",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 2 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel"
+        },
+        {
+          "symbol": "MSFT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "META",
+          "decision": "unveraendert",
+          "reason": "Die Nachricht spricht über zukünftige AI-Investitionen von Meta und gibt keinen direkten Einfluss auf die laufende Tageskerze."
+        }
+      ],
+      "falsified": []
+    },
+    "fees_paid": 0.7,
+    "by": "Sprachmodell",
+    "lessons": [
+      "trend_rsi(2, 20, 50, 100) hat im volatilen Regime Schwierigkeiten, was darauf hinweist, dass dieser Indikator möglicherweise nicht ideal für solche Bedingungen ist.",
+      "Die Strategie hat nicht profitabel gehandelt, obwohl es eine signifikante Kursbewegung von PSQ (13.1) gab. Dies deutet darauf hin, dass der Strategie eine detailliertere Analyse der Aktienbewegungen notwendig ist."
+    ],
+    "missing_info": [
+      "Keine Nachrichten für Microsoft (MSFT), Amazon (AMZN), Google (GOOGL) und Meta (META), die potenzielle strategische und wirtschaftliche Ereignisse könnten beeinflusst haben.",
+      "Keine Nachrichten für Anthropic (ANT), die mögliche Konkurrenzrisiken und Innovationsentwicklungen berücksichtigen sollten."
+    ],
+    "missed": [
+      "NVIDA (NVDA): Die Nachrichten könnten einen Einfluss auf die Marktposition und zukünftige Chancen von NVIDA gehabt haben, obwohl der Bot sie nicht berücksichtigte.",
+      "Meta (META): Der Bot hat bei Meta keine relevanten Nachrichten erkannt, obwohl es eine Untersuchung durch die Behörden gab, die die Geschäftsstruktur beeinflussen könnte."
+    ],
+    "time": "2026-12-22T21:30:35+00:00"
   }
 ]
