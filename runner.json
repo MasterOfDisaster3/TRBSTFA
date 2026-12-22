@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9344999551053664,
-  "last_equity": 10020.158159748076,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 10020.503130451201,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1439,6 +1439,10 @@
     {
       "time": "2026-12-22T17:20:26+00:00",
       "equity": 10020.16
+    },
+    {
+      "time": "2026-12-22T17:25:28+00:00",
+      "equity": 10020.5
     }
   ],
   "start_capital": 10000.0,
@@ -1452,16 +1456,20 @@
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "de322d5b-10fb-3160-9229-5b128e191f8e",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
-      "b5994229-111c-387b-907f-0cdf123204af",
+      "3c888f43-50f4-39bb-8c29-08a942155032",
+      "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
+      "f953fc92-292c-3056-a3a6-b5e7d6683452",
       "d62b43b9-2dc9-3d32-b580-7772ef307562",
       "e08f2cfa-4ec7-3013-a7b7-8bc210c33d72",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
-      "3892e498-14ca-3d42-8234-c1c35aa6eab0",
+      "20a262f9-6141-3639-9afe-228fab2ed9a7",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "09464203-ec80-355b-95fd-251417d13d0c",
       "152a78d4-48a0-368d-b95f-6aae7b9d3ad3",
+      "b5994229-111c-387b-907f-0cdf123204af",
+      "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
@@ -1533,6 +1541,8 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "f51b26b1-f2b0-3f20-9e3d-8869552099e9",
+      "20a262f9-6141-3639-9afe-228fab2ed9a7",
       "4448a5c1-fe18-3b33-a88f-05329574cbb7",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "15fec239-bea0-3796-8a40-a82f5d9d331f",
@@ -1540,17 +1550,20 @@
       "f7828f7e-8353-38f6-88c0-509098337ff0",
       "e8a700d3-985c-3852-8979-ca4fc7f27d19",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
-      "ad515ed7-ec8c-3a4a-88b7-c691c8ba5a33",
-      "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
+      "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
+      "7df12489-47da-3993-8ea1-f944263e4ca0",
       "6fd178e6-2024-3902-9cdc-2d809c7989fa",
       "143686e0-328d-3e0c-9132-5565f4eaf751",
-      "663322ed-4abd-3d39-b9de-4d714e156b0f",
+      "3c888f43-50f4-39bb-8c29-08a942155032",
       "6a2fe8f5-58bc-38da-9cd2-893db2067354",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "e0f871d2-cd10-3ed3-b0e4-ba02c5c1e827",
+      "ad515ed7-ec8c-3a4a-88b7-c691c8ba5a33",
+      "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
+      "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "82a6cab0-4b24-3e76-acf3-4ff82b3f87c3",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
@@ -1696,11 +1709,10 @@
       "87cc3c1e-6515-33f4-97d3-f68d92330a6d",
       "eced063b-617f-3485-9ec8-fee28b85707a",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
+      "7df12489-47da-3993-8ea1-f944263e4ca0",
       "a577f032-ba02-31d2-a9ec-3243b4e36896",
       "a6b2634a-f259-3798-b83a-ff717fdd8902",
       "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
-      "d62b43b9-2dc9-3d32-b580-7772ef307562",
-      "9ad79d0e-7003-322f-af5f-a3d8a6519eff",
       "d406fed0-6138-3e38-b240-d20f6008adcc",
       "cfe91d74-c825-3c1c-8f87-99832c7852ec",
       "e089fb8b-2d86-3292-8f3f-031157d3e1bc",
@@ -1709,6 +1721,8 @@
       "b604b771-db29-3124-9fee-b2f8ff8631fc",
       "a59978c7-0661-394c-b915-35bce74421cb",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
+      "d62b43b9-2dc9-3d32-b580-7772ef307562",
+      "9ad79d0e-7003-322f-af5f-a3d8a6519eff",
       "483683fa-1af3-3b82-ae58-17ea91ce408d",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "0806788e-aea5-3b44-9d83-0911fce38742",
@@ -1988,12 +2002,12 @@
       "4ebb4a48-66ae-3c66-879b-9677521acb3e",
       "ec495b44-f677-3644-a160-6ef1b9ede788",
       "86f34864-d14a-49c9-8bef-4eff55aa3084",
-      "086a2fad-a07b-3604-af37-0efc53098ec0",
-      "1beb2b14-e4ef-37a5-b73a-2ad695a40e6e"
+      "086a2fad-a07b-3604-af37-0efc53098ec0"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
+      "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "1e798f65-7f07-3e57-b7bb-e8622729e79a",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
@@ -2001,16 +2015,17 @@
       "6ce4f250-13c5-35dd-8298-d29196be5b09",
       "b5c354ae-b557-3eeb-803b-cffad48ff362",
       "df43f6ce-7d9e-34c1-b1fb-d36285f2f677",
-      "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
+      "dceba14c-d987-3cdb-b910-6f202e2cd290",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
+      "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "a815f510-8b1c-3b48-9e40-5dbec20ff1dc",
@@ -2326,6 +2341,7 @@
       "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "0db2872d-f9ea-3832-b4d3-437fec970d93",
+      "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
@@ -2422,6 +2438,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b73ee6c4-4888-38b5-9f0a-0a0a5b50af4b",
       "253c8f31-4f2e-3ea6-9ed1-e2abd3faf303",
       "9787b270-75b4-36f6-b447-37a241c9fbf7",
@@ -2433,7 +2450,6 @@
       "a2fbdfe9-9dc3-3da8-9c63-aca49f1513fe",
       "d034866b-ba9d-3de8-881d-4c31533c6896",
       "fc8839a5-00cd-3584-946f-8d3dec0ca7cf",
-      "b51ab110-2abe-30e5-8e99-315a3e86e25e",
       "fb373928-9a4c-32e2-adbd-14fdc288018b",
       "188b42b1-e667-33c5-a7a1-0ee63c56b33c",
       "eafd4523-33fa-33f9-84bc-4858fe234fa1",
@@ -2441,6 +2457,7 @@
       "6393fed3-661b-36f7-957e-c8d40d6ae544",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
+      "b51ab110-2abe-30e5-8e99-315a3e86e25e",
       "a0ff945a-3494-3cba-9319-0ed3014c5460",
       "ff766e0f-5815-35c2-8710-930bc2d5603d",
       "6741b734-af1a-35eb-85e6-767248d59021",
@@ -2853,108 +2870,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T17:20:07+00:00",
-    "MSFT": "2026-12-22T17:20:06+00:00",
-    "NVDA": "2026-12-22T17:20:10+00:00",
-    "AMZN": "2026-12-22T17:20:10+00:00",
-    "GOOGL": "2026-12-22T17:20:12+00:00",
-    "META": "2026-12-22T17:20:10+00:00",
-    "JPM": "2026-12-22T17:20:13+00:00",
-    "XOM": "2026-12-22T17:20:06+00:00",
-    "KO": "2026-12-22T17:20:12+00:00",
-    "SPY": "2026-12-22T17:20:19+00:00",
-    "SH": "2026-12-22T17:20:15+00:00",
-    "PSQ": "2026-12-22T17:19:46+00:00",
-    "ANT": "2026-12-22T17:20:24+00:00"
+    "AAPL": "2026-12-22T17:25:08+00:00",
+    "MSFT": "2026-12-22T17:25:09+00:00",
+    "NVDA": "2026-12-22T17:25:11+00:00",
+    "AMZN": "2026-12-22T17:25:14+00:00",
+    "GOOGL": "2026-12-22T17:25:15+00:00",
+    "META": "2026-12-22T17:25:12+00:00",
+    "JPM": "2026-12-22T17:25:09+00:00",
+    "XOM": "2026-12-22T17:25:05+00:00",
+    "KO": "2026-12-22T17:25:09+00:00",
+    "SPY": "2026-12-22T17:25:22+00:00",
+    "SH": "2026-12-22T17:25:21+00:00",
+    "PSQ": "2026-12-22T17:25:02+00:00",
+    "ANT": "2026-12-22T17:25:26+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T12:50:22+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Anthropic, einen Tochterunternehmen von Amazon und Alphabet, und deutet auf eine positive Entwicklung hin. Da die Strategie auf Tageskerzen basiert und keine aktive Position in ANT besteht, ist dies aktuell kein Grund zur Eile, die Strategie zu verändern.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Amazon's and Alphabet’s Anthropic Stakes Are Up 67% Since Its IPO. Here’s What That Means for Their Stocks.",
-          "link": "https://www.fool.com/investing/2026/12/22/amazon-alphabet-anthropic-stakes-up-67-since-ipo-what-means-for-stocks/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:55:04+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Latest News In Cloud AI - Golden Sun Boosts AI Growth With $30M Investment",
-          "link": "https://finance.yahoo.com/technology/ai/articles/latest-news-cloud-ai-golden-123743910.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:55:05+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Latest News In Cloud AI - Golden Sun Boosts AI Growth With $30M Investment",
-          "link": "https://finance.yahoo.com/technology/ai/articles/latest-news-cloud-ai-golden-123743910.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:55:09+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Latest News In Cloud AI - Golden Sun Boosts AI Growth With $30M Investment",
-          "link": "https://finance.yahoo.com/technology/ai/articles/latest-news-cloud-ai-golden-123743910.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:55:10+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet auf positive Analysen hin und zeigt eine stabilisierte Aktie, aber es gibt insgesamt ausgewogene Risiken. Die Strategie rechnet auf Tageskerzen, und es ist noch nicht sichtbar, ob positive oder negative Trends im Spiel sind. Der Markt zeigst keine dringenden Anzeichen für Ände",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Meta Is Up 18% in a Month and Has 55 Buy Ratings With Just One Sell. Here’s What Wall Street Expects",
-          "link": "https://247wallst.com/investing/2026/12/22/meta-is-up-18-in-a-month-and-has-55-buy-ratings-with-just-one-sell-heres-what-wall-street-expects/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:00:06+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "7 Big Funds Bought Akamai. It’s 28% Below Its High. Bargain or Trap?",
-          "link": "https://www.tikr.com/blog/7-big-funds-bought-akamai-its-34-below-its-high-bargain-or-trap?ref=yahoofinance&tlnk=yf-261222-v4xvj87f&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T13:00:10+00:00",
       "symbol": "AMZN",
@@ -5957,6 +5888,109 @@
           "link": "https://247wallst.com/investing/cryptocurrency/2026/12/22/how-often-has-bitcoin-outperformed-the-sp-500-over-5-years/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T17:25:10+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 4 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "Applied Materials’ (AMAT) Strategic AI Enabler Status Supports Long-Term Thesis",
+          "link": "https://finance.yahoo.com/technology/ai/articles/applied-materials-amat-strategic-ai-171355914.html?.tsrc=rss"
+        },
+        {
+          "title": "KLA Corporation (KLAC) Fell Despite Reporting Strong Results",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/kla-corporation-klac-fell-despite-171130226.html?.tsrc=rss"
+        },
+        {
+          "title": "MP Materials (MP) Stock Looks Above Fair Value Following Its 78% Run",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-mp-stock-looks-170812562.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:25:11+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "positive Schlagzeilen, die den Markt berühren, aber keine direkten Kursbewegungen oder marktweite Änderungen hervorrufen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Acora One Launches Four New AI Services to Help UK SMEs Adopt Microsoft Copilot Safely",
+          "link": "https://finance.yahoo.com/small-business/articles/acora-one-launches-four-ai-171900313.html?.tsrc=rss"
+        },
+        {
+          "title": "Microsoft Corporation (MSFT) Outperformed on Accelerated Azure Cloud Business",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/microsoft-corporation-msft-outperformed-accelerated-171825575.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:25:13+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Tech Earnings Are “Projected to Be Up About 58%,” Versus 34% for the S&P 500. Nvidia Has to Carry It",
+          "link": "https://www.tikr.com/blog/tech-earnings-are-projected-to-be-up-about-58-versus-34-for-the-sp-500-nvidia-has-to-carry-it?ref=yahoofinance&tlnk=yf-261222-8996wh45&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:25:15+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "JPMorgan Just Revealed Its Top Stock Picks for 2027. Here Are My 3 Favorites",
+          "link": "https://www.fool.com/investing/2026/12/22/jpmorgan-just-revealed-its-top-stock-picks-for-2027-here-are-my-3-favorites/?.tsrc=rss"
+        },
+        {
+          "title": "Coinbase Global vs. Morningstar: Which Company Is Seeing the Better Revenue Trend?",
+          "link": "https://www.fool.com/coverage/charts/2026/12/22/coinbase-global-vs-morningstar-which-company-is-seeing-the-better-revenue-trend/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:25:18+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "JPMorgan Just Revealed Its Top Stock Picks for 2027. Here Are My 3 Favorites",
+          "link": "https://www.fool.com/investing/2026/12/22/jpmorgan-just-revealed-its-top-stock-picks-for-2027-here-are-my-3-favorites/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T17:25:19+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "firma spezifisches Ereignis, das die Grundlage ändert (Top Stock Picks für 2027 angekündigt)",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "JPMorgan Just Revealed Its Top Stock Picks for 2027. Here Are My 3 Favorites",
+          "link": "https://www.fool.com/investing/2026/12/22/jpmorgan-just-revealed-its-top-stock-picks-for-2027-here-are-my-3-favorites/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5964,15 +5998,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 136.51,
+      "last": 136.6,
       "anchor": 111.04,
       "zone": [
-        131.77,
-        141.8
+        131.78,
+        141.81
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T17:20:24+00:00"
+      "time": "2026-12-22T17:25:26+00:00"
     }
   },
   "news_block": {
@@ -6003,8 +6037,8 @@
     "JPM": {
       "since": "2026-12-22T08:05:09+00:00",
       "timeframe": "1d",
-      "count": 7,
-      "reason": ""
+      "count": 8,
+      "reason": "firma spezifisches Ereignis, das die Grundlage ändert (Top Stock Picks für 2027 angekündigt)"
     },
     "MSFT": {
       "since": "2026-12-22T10:30:04+00:00",

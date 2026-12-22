@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,345.00 |
-| Marktwert Portfolio | 1,849.30 | 1,728.18 |
-| Liquidität (Cash) | 8,170.85 | 7,635.66 |
-| **Depotwert gesamt** | **10,020.16** | **9,363.84** |
-| **Performance seit Start** | **+20.16 (+0.20 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.31 % | |
+| Startkapital | 10,000.00 | 9,344.00 |
+| Marktwert Portfolio | 1,849.65 | 1,728.31 |
+| Liquidität (Cash) | 8,170.85 | 7,634.85 |
+| **Depotwert gesamt** | **10,020.50** | **9,363.16** |
+| **Performance seit Start** | **+20.50 (+0.21 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.33 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9344 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.26
-- MSFT (aufwaerts): hold – Kurs 455.63
-- NVDA (volatil): hold – Kurs 134.45
-- AMZN (aufwaerts): hold – Kurs 270.65
-- GOOGL (abwaerts): hold – Kurs 286.88
-- META (aufwaerts): hold – Kurs 731.47
-- JPM (seitwaerts): hold – Kurs 305.83
-- XOM (aufwaerts): hold – Kurs 158.49
-- KO (aufwaerts): hold – Kurs 93.18; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile berichtet über die Prognose für den Grüngetränkemarkt und betroffene Unternehmen, die nicht direkt KO betreffen. Der Markt und die Strатегie rechnen auf Tageskerzen, und der nächste Abschluss ist erst morgen. Derzeitige Makrolage und Abhängigkeiten bleiben neutral.)
-- SPY (seitwaerts): hold – Kurs 725.10; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Bitcoin und den S&P 500 und hat keinen direkten Einfluss auf die SPY-Aktie. Die aktuelle Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.)
+- AAPL (aufwaerts): hold – Kurs 341.17
+- MSFT (aufwaerts): hold – Kurs 455.91; 2 neue Meldung(en), Sprachmodell: unveraendert (positive Schlagzeilen, die den Markt berühren, aber keine direkten Kursbewegungen oder marktweite Änderungen hervorrufen.)
+- NVDA (volatil): hold – Kurs 134.34; 1 neue Meldung(en), Sprachmodell: unveraendert ()
+- AMZN (aufwaerts): hold – Kurs 270.31
+- GOOGL (abwaerts): hold – Kurs 286.90
+- META (aufwaerts): hold – Kurs 731.22
+- JPM (seitwaerts): hold – Kurs 305.80; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firma spezifisches Ereignis, das die Grundlage ändert (Top Stock Picks für 2027 angekündigt))
+- XOM (aufwaerts): hold – Kurs 158.39
+- KO (aufwaerts): hold – Kurs 93.22
+- SPY (seitwaerts): hold – Kurs 725.01
 - SH (seitwaerts): hold – Kurs 34.13
-- PSQ (seitwaerts): hold – Kurs 27.28
+- PSQ (seitwaerts): hold – Kurs 27.29
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 305.83 | 917.50 | +0.48 |
-| KO | 10 | 93.43 | 93.18 | 931.80 | -0.26 |
+| JPM | 3 | 304.38 | 305.80 | 917.40 | +0.47 |
+| KO | 10 | 93.43 | 93.22 | 932.25 | -0.22 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
