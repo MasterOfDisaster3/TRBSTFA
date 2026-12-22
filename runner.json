@@ -1063,6 +1063,10 @@
     {
       "time": "2026-12-22T09:50:30+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T09:55:51+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1248,6 +1252,8 @@
     ],
     "NVDA": [
       "70809560-1de2-4f6c-bfc7-92939073f91b",
+      "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
+      "2b6db0b6-9300-348b-9730-d21bf871c0f7",
       "34913cdd-247a-3fea-8aaa-162279dbba57",
       "4e29f23c-e8f4-3c5e-93ae-f8e7354284a5",
       "bf049911-44c6-35d6-b709-c87a910d6b23",
@@ -1255,9 +1261,7 @@
       "dff460df-dfa2-315a-a776-35c03d2374dc",
       "8e76a720-46a5-350f-872f-aaf773834922",
       "a9b70500-75e2-389e-aea6-fb8e315788f1",
-      "76a98d41-7912-3358-bdab-0532fe7562fc",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
-      "73468939-e29c-374d-8aca-64f6158df37b",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
@@ -1266,6 +1270,8 @@
       "538c4495-0713-3468-bf9f-56d0dd92b17d",
       "1e600893-b90a-351e-ba46-88309aef018b",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
+      "76a98d41-7912-3358-bdab-0532fe7562fc",
+      "73468939-e29c-374d-8aca-64f6158df37b",
       "5a7ba0c7-ee16-375f-a515-52833e133155",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
       "02b7176f-f0b6-3f84-9aed-03b59dea5d56",
@@ -1544,21 +1550,19 @@
       "d35712a4-4324-34e4-8894-61c83445e02f",
       "6c7e5061-c1ee-3cd6-afd4-b22e4cf691d6",
       "220246d4-5237-3683-84e6-c0372404fec2",
-      "f9a65d5a-3995-3953-9b94-8f1f47f57f27",
-      "0a82d174-62f6-3a6f-95e6-4960c585da9b",
-      "4b3240b6-6750-370b-82fa-9cab67ca6032"
+      "f9a65d5a-3995-3953-9b94-8f1f47f57f27"
     ],
     "AMZN": [
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "cb1969f8-ce59-3955-8afa-71f4649b9ffe",
       "2e0e8ed9-5534-37df-a241-78698e703a4b",
+      "36f628c5-ae61-3e99-868c-bdde602db3cf",
       "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
-      "252fe277-e001-39b0-9b73-673ec0e3d303",
       "8a9848d1-0a0c-3f64-8bd4-d4f045ec4884",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
@@ -1568,6 +1572,7 @@
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
       "e22de729-96a8-3548-a243-b920805e7269",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
+      "252fe277-e001-39b0-9b73-673ec0e3d303",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
       "a2e99f29-9ff8-3ea6-bdb7-01067f3de9c2",
       "9f64b46b-677d-3191-accb-0d1728a0d13e",
@@ -2024,8 +2029,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2039,7 +2044,6 @@
       "75f833fb-c1ec-3c45-a5a8-13fd03f59716",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
-      "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
@@ -2048,6 +2052,7 @@
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
       "18c05fb7-d3f7-3848-8218-aa0a3558d943",
@@ -2210,32 +2215,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:09:26+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Spielzeugpreissteigerungen und den Anbieter Hasbro, was keinen direkten Einfluss auf Amazon hat. Die makroökonomischen Indikatoren weisen auf eine stabile, aber unentschiedene Lage hin, sodass aktuelle Strategie beibehalten wird.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Toy Prices Jumped 8.7% And Hasbro Rose 37%",
-          "link": "https://www.trefis.com/stock/has/articles/636960/toy-prices-jumped-8-7-the-most-since-1981-hasbro-is-up-37-mattel-down-30/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:09:27+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Elon Musk’s SpaceX Could Reach $500 in 2027, Says JPMorgan. Here’s the One Shift Behind the Call",
-          "link": "https://247wallst.com/investing/2026/12/21/elon-musks-spacex-could-reach-500-in-2027-says-jpmorgan-heres-the-one-shift-behind-the-call/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:09:30+00:00",
       "symbol": "KO",
@@ -5190,6 +5169,40 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-futures-dip-congress-passes-093329078.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T09:55:15+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Market Chatter: Nvidia Supplier Ibiden's AI Chip-Related Capacity Nearly Fully Booked Through 2035",
+          "link": "https://finance.yahoo.com/technology/ai/articles/market-chatter-nvidia-supplier-ibiden-094302217.html?.tsrc=rss"
+        },
+        {
+          "title": "Nvidia Stock Is Down 41%. Should You Buy the Dip, or Run for the Hills?",
+          "link": "https://www.fool.com/investing/2026/12/22/nvidia-stock-down-41-should-buy-dip-run-for-the-hills/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T09:55:21+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf die Fähigkeiten von SpaceX und ihre Rolle bei der Satelliten-Verladung für Amazon. Obwohl es relevant für Amazons Starlink-Projekt ist, wird dies aktuell weder als signifikant negativ noch positiv für die Aktie eingestuft, da es sich um einenRoutineaspekt handelt, der ",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "SpaceX Just Flew 24 Amazon Leo Satellites on a 30th-Flight Booster. Amazon’s Starlink Rival Still Can’t Do Without It",
+          "link": "https://www.tikr.com/blog/spacex-just-flew-24-amazon-leo-satellites-on-a-30th-flight-booster-amazons-starlink-rival-still-cant-do-without-it?ref=yahoofinance&tlnk=yf-261222-w46j68mj&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5228,7 +5241,7 @@
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
       "timeframe": "1d",
-      "count": 2,
+      "count": 3,
       "reason": ""
     },
     "JPM": {

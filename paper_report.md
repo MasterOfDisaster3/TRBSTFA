@@ -15,8 +15,8 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9332 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
 - MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44
-- AMZN (aufwaerts): hold – Kurs 269.62
+- NVDA (volatil): hold – Kurs 141.44; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AMZN (aufwaerts): hold – Kurs 269.62; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf die Fähigkeiten von SpaceX und ihre Rolle bei der Satelliten-Verladung für Amazon. Obwohl es relevant für Amazons Starlink-Projekt ist, wird dies aktuell weder als signifikant negativ noch positiv für die Aktie eingestuft, da es sich um einenRoutineaspekt handelt, der )
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (seitwaerts): hold – Kurs 722.49
 - JPM (seitwaerts): hold – Kurs 305.93
