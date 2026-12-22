@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9344000256640632,
-  "last_equity": 10023.433199420928,
+  "fx_rate_to_eur": 0.9348000800562355,
+  "last_equity": 10022.32914973831,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1387,6 +1387,10 @@
     {
       "time": "2026-12-22T16:15:25+00:00",
       "equity": 10023.43
+    },
+    {
+      "time": "2026-12-22T16:20:23+00:00",
+      "equity": 10022.33
     }
   ],
   "start_capital": 10000.0,
@@ -1402,7 +1406,7 @@
       "b5994229-111c-387b-907f-0cdf123204af",
       "97988d7e-2c6f-39e4-9baa-e0da80c77997",
       "92c2bf17-7f10-33b6-adef-f1208fc8f95c",
-      "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
+      "e08f2cfa-4ec7-3013-a7b7-8bc210c33d72",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
@@ -1412,6 +1416,7 @@
       "784d5665-882b-3a80-b4e7-fd45da010763",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
+      "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
       "939a27f5-d515-32a0-909f-b906be28bb0b",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "fcd51559-6e65-3616-aecb-72555458135c",
@@ -1640,12 +1645,12 @@
       "0e1120d4-ca15-384b-b612-ccdb60e99590",
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "a24a0ee8-341a-3a06-a07c-9053a247d16e",
-      "24afcc36-8530-380f-856a-74ea784b3ca1",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "49535710-9d31-332c-aeba-216a71ce77aa",
       "15eb1ccd-4899-39e2-913d-3afbf0016e37",
       "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
+      "24afcc36-8530-380f-856a-74ea784b3ca1",
       "2b7168a7-96a9-3bbc-b5ff-d07cd1e3f6cd",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "361cd530-525b-4055-b853-65615aa75af9",
@@ -2765,36 +2770,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T16:15:06+00:00",
-    "MSFT": "2026-12-22T16:15:03+00:00",
-    "NVDA": "2026-12-22T16:15:09+00:00",
-    "AMZN": "2026-12-22T16:15:10+00:00",
-    "GOOGL": "2026-12-22T16:15:13+00:00",
-    "META": "2026-12-22T16:15:14+00:00",
-    "JPM": "2026-12-22T16:15:15+00:00",
-    "XOM": "2026-12-22T16:15:11+00:00",
-    "KO": "2026-12-22T16:15:19+00:00",
-    "SPY": "2026-12-22T16:15:19+00:00",
-    "SH": "2026-12-22T16:15:21+00:00",
-    "PSQ": "2026-12-22T16:15:19+00:00",
-    "ANT": "2026-12-22T16:15:24+00:00"
+    "AAPL": "2026-12-22T16:20:06+00:00",
+    "MSFT": "2026-12-22T16:20:09+00:00",
+    "NVDA": "2026-12-22T16:20:09+00:00",
+    "AMZN": "2026-12-22T16:20:13+00:00",
+    "GOOGL": "2026-12-22T16:20:14+00:00",
+    "META": "2026-12-22T16:20:13+00:00",
+    "JPM": "2026-12-22T16:20:16+00:00",
+    "XOM": "2026-12-22T16:20:14+00:00",
+    "KO": "2026-12-22T16:20:18+00:00",
+    "SPY": "2026-12-22T16:20:17+00:00",
+    "SH": "2026-12-22T16:19:47+00:00",
+    "PSQ": "2026-12-22T16:20:20+00:00",
+    "ANT": "2026-12-22T16:20:22+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T11:35:12+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Goldman Sees AI Capex Growth “Peak and Then Decelerate” in 2027. That’s a Bigger Problem for Nvidia Than for the Economy",
-          "link": "https://www.tikr.com/blog/goldman-sees-ai-capex-growth-peak-and-then-decelerate-in-2027-thats-a-bigger-problem-for-nvidia-than-for-the-economy?ref=yahoofinance&tlnk=yf-261222-g9rm55mg&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T11:35:13+00:00",
       "symbol": "META",
@@ -5869,6 +5860,20 @@
           "link": "https://247wallst.com/investing/2026/12/22/i-o-funds-beth-kindig-flagged-a-roughly-200-fold-jump-in-anthropics-agent-work-today-its-dropping-7-as-its-nasdaq-100-slide-continues/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T16:20:09+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "Why You Should Think About Qualcomm Stock Differently Now?",
+          "link": "https://www.trefis.com/stock/qcom/articles/637554/why-you-should-think-about-qualcomm-stock-differently-now/2026-12-22?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5876,7 +5881,7 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 138.1,
+      "last": 138.06,
       "anchor": 111.04,
       "zone": [
         131.93,
@@ -5884,7 +5889,7 @@
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T16:15:24+00:00"
+      "time": "2026-12-22T16:20:22+00:00"
     }
   },
   "news_block": {
