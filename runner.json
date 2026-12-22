@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9346000100494529,
-  "last_equity": 10022.123156085967,
+  "last_equity": 10022.093462482451,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1411,6 +1411,10 @@
     {
       "time": "2026-12-22T16:45:22+00:00",
       "equity": 10022.12
+    },
+    {
+      "time": "2026-12-22T16:50:31+00:00",
+      "equity": 10022.09
     }
   ],
   "start_capital": 10000.0,
@@ -1425,17 +1429,19 @@
       "de322d5b-10fb-3160-9229-5b128e191f8e",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
       "b5994229-111c-387b-907f-0cdf123204af",
-      "97988d7e-2c6f-39e4-9baa-e0da80c77997",
+      "d62b43b9-2dc9-3d32-b580-7772ef307562",
       "e08f2cfa-4ec7-3013-a7b7-8bc210c33d72",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "e51a3341-47a0-3727-a4bf-0c0738e8212a",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
       "3892e498-14ca-3d42-8234-c1c35aa6eab0",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
-      "a2e759e5-beb1-3368-8735-28216f86bcf5",
+      "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "09464203-ec80-355b-95fd-251417d13d0c",
       "8695546e-4608-30fa-b967-a4445b658e76",
       "a4ee6113-329c-3a66-9807-4d571274f423",
+      "97988d7e-2c6f-39e4-9baa-e0da80c77997",
+      "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "784d5665-882b-3a80-b4e7-fd45da010763",
       "92c2bf17-7f10-33b6-adef-f1208fc8f95c",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
@@ -1502,6 +1508,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "4448a5c1-fe18-3b33-a88f-05329574cbb7",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "15fec239-bea0-3796-8a40-a82f5d9d331f",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
@@ -1510,11 +1517,10 @@
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "ad515ed7-ec8c-3a4a-88b7-c691c8ba5a33",
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
-      "124c2693-5dea-3c10-bf8f-17f08129028a",
-      "409b51f5-c3a1-3031-8dd9-1a3e276cf12a",
       "6fd178e6-2024-3902-9cdc-2d809c7989fa",
       "143686e0-328d-3e0c-9132-5565f4eaf751",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
+      "6240822f-8b8b-4b39-b060-1440946dae99",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "8bed0cf6-f1f3-33d3-be26-7fdb7d82264e",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
@@ -1522,6 +1528,8 @@
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "82a6cab0-4b24-3e76-acf3-4ff82b3f87c3",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
+      "124c2693-5dea-3c10-bf8f-17f08129028a",
+      "409b51f5-c3a1-3031-8dd9-1a3e276cf12a",
       "3db19ffe-bf2f-3642-a10f-8eb02a121131",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -1658,22 +1666,25 @@
     "NVDA": [
       "a6b2634a-f259-3798-b83a-ff717fdd8902",
       "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
+      "d62b43b9-2dc9-3d32-b580-7772ef307562",
       "9ad79d0e-7003-322f-af5f-a3d8a6519eff",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
       "66020261-955e-3ba0-a40e-13098221f6ff",
       "aac5b07e-e217-3e67-9ebf-92ea152b0b03",
       "957cda4a-7161-353e-8986-6f858f833dcf",
       "0bef465b-24f9-3ce1-ba00-06fae8314ad6",
-      "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
-      "b9190b52-7c44-3e55-9753-723f509d2da4",
       "a8fda3e0-bdab-3d45-94ef-deb14b2a7404",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "0e1120d4-ca15-384b-b612-ccdb60e99590",
-      "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
+      "a59978c7-0661-394c-b915-35bce74421cb",
+      "483683fa-1af3-3b82-ae58-17ea91ce408d",
       "0806788e-aea5-3b44-9d83-0911fce38742",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "49535710-9d31-332c-aeba-216a71ce77aa",
       "15eb1ccd-4899-39e2-913d-3afbf0016e37",
+      "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
+      "b9190b52-7c44-3e55-9753-723f509d2da4",
+      "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "5ece6c66-db41-3548-9f3a-441f2e4c70db",
       "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
@@ -1952,12 +1963,10 @@
       "c652671b-b37e-3151-ba5f-4837d8d636c0",
       "60e9d04d-2e44-3dee-abbb-4bfdb17c457b",
       "537bcb6a-6007-31f6-a334-bbac17057540",
-      "84b922ad-e1b1-3e51-910f-25a9a9ed6410",
-      "587ee272-f817-3029-a2ba-ad8073aedcb3",
-      "07b9c69d-084d-3f34-aa1d-cbff64ec92cf",
-      "4c9d12e9-0d78-365a-9a82-382380d77862"
+      "84b922ad-e1b1-3e51-910f-25a9a9ed6410"
     ],
     "AMZN": [
+      "6240822f-8b8b-4b39-b060-1440946dae99",
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
       "1e798f65-7f07-3e57-b7bb-e8622729e79a",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
@@ -1968,15 +1977,16 @@
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "a815f510-8b1c-3b48-9e40-5dbec20ff1dc",
+      "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
-      "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "d18ef7bc-5aff-36f3-ad27-84fbb68b35d8",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
+      "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
@@ -2119,6 +2129,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "6240822f-8b8b-4b39-b060-1440946dae99",
       "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
       "5a53d8d6-528c-3a96-a99f-0ffda4235560",
       "84b76cb2-387c-3757-893e-a7b13725b99a",
@@ -2288,6 +2299,7 @@
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "0db2872d-f9ea-3832-b4d3-437fec970d93",
       "41386a29-4d0c-3fdd-8b16-7b2e003a86a6",
+      "6240822f-8b8b-4b39-b060-1440946dae99",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
       "66cae818-c190-4589-98f9-c23690b78ca0",
@@ -2517,6 +2529,7 @@
       "e6eeccef-0d17-3ccc-90f6-9362755181a2",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "665f706f-b374-3510-9153-93440fbc589b",
+      "3f9b9181-d178-36b6-8a0c-c6289adc6417",
       "1fc1a0f0-9dee-3992-8631-7bcaeb66ce73",
       "cd1fc358-5f38-3445-814f-8e043c21a741",
       "f3a8d463-ba03-3cac-ba2a-886772e8da72",
@@ -2529,7 +2542,6 @@
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
       "aa0c4b86-3461-3067-8b09-028d0b8a906c",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
-      "3f9b9181-d178-36b6-8a0c-c6289adc6417",
       "878cec22-3dfa-33bb-9c7b-4ae2539ed6fa",
       "c5e438b6-9068-393e-889b-0e92839b7d1b",
       "80ea10f7-74de-3e87-9072-0e827f753e48",
@@ -2585,8 +2597,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2601,14 +2613,15 @@
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
       "b17788f8-b99b-37d8-8b5a-6854c6be559c",
       "b9e5bce2-ed4c-3a29-b559-2cd496e8d6bd",
+      "6240822f-8b8b-4b39-b060-1440946dae99",
       "7219ec65-c255-380d-ba2d-f12e3c1c537a",
       "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
       "eb92b582-2998-318e-bd69-04af10e8fc87",
       "58e9758f-5f87-464b-af3b-bc1605ce6335",
       "a3c1612b-13e1-33bf-9277-10c79f2d56ea",
-      "ebbdd4cd-5c87-4a79-858c-10e75a8c9a4c",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "7624449d-1850-3368-97f1-67986d07af5b",
+      "ebbdd4cd-5c87-4a79-858c-10e75a8c9a4c",
       "cb78b542-6fd5-3447-8614-85584630a4eb",
       "cd1fc358-5f38-3445-814f-8e043c21a741",
       "6aa715c8-e7ee-3008-b85d-fd224f7115d7",
@@ -2803,127 +2816,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T16:45:07+00:00",
-    "MSFT": "2026-12-22T16:45:03+00:00",
-    "NVDA": "2026-12-22T16:45:10+00:00",
-    "AMZN": "2026-12-22T16:45:10+00:00",
-    "GOOGL": "2026-12-22T16:45:10+00:00",
-    "META": "2026-12-22T16:45:10+00:00",
-    "JPM": "2026-12-22T16:45:14+00:00",
-    "XOM": "2026-12-22T16:45:16+00:00",
-    "KO": "2026-12-22T16:45:14+00:00",
-    "SPY": "2026-12-22T16:45:17+00:00",
-    "SH": "2026-12-22T16:45:13+00:00",
-    "PSQ": "2026-12-22T16:44:54+00:00",
-    "ANT": "2026-12-22T16:45:20+00:00"
+    "AAPL": "2026-12-22T16:50:06+00:00",
+    "MSFT": "2026-12-22T16:50:02+00:00",
+    "NVDA": "2026-12-22T16:50:13+00:00",
+    "AMZN": "2026-12-22T16:50:15+00:00",
+    "GOOGL": "2026-12-22T16:50:16+00:00",
+    "META": "2026-12-22T16:50:17+00:00",
+    "JPM": "2026-12-22T16:50:19+00:00",
+    "XOM": "2026-12-22T16:50:19+00:00",
+    "KO": "2026-12-22T16:50:18+00:00",
+    "SPY": "2026-12-22T16:50:22+00:00",
+    "SH": "2026-12-22T16:49:20+00:00",
+    "PSQ": "2026-12-22T16:50:24+00:00",
+    "ANT": "2026-12-22T16:50:30+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T12:15:16+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Kevin Warsh May Kill the Fed’s Dot Plot. It Was Badly Wrong in 6 of 14 Years",
-          "link": "https://247wallst.com/investing/2026/12/22/kevin-warsh-may-kill-the-feds-dot-plot-it-was-badly-wrong-in-6-of-14-years/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:15:22+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht betrifft Anthropic und blockt AI-Forschung, was jedoch nicht für die Aktie ANT relevant ist. Das Makro-Umfeld bleibt instabil, was die Routine weiterhin bestätigt.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic blocks AI research on Claude, but not for itself",
-          "link": "https://finance.yahoo.com/video/anthropic-blocks-ai-research-claude-120000396.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:20:06+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Company News for Dec 22, 2026",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/company-news-dec-22-2026-110500289.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:25:07+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "2 Financial Stocks to Buy That Beat the S&P 500 in Every Bear Market Since 1980",
-          "link": "https://www.fool.com/investing/2026/12/22/2-financial-stocks-to-buy-that-beat-the-sp-500-in-every-bear-market-since-1980/?.tsrc=rss"
-        },
-        {
-          "title": "The Stock Market Is Flashing a Warning Signal for Only the 2nd Time in 156 Years, and History Says 2 Things Are Certain Right Now",
-          "link": "https://www.fool.com/investing/2026/12/22/the-stock-market-is-flashing-a-warning-signal-for-only-the-2nd-time-in-156-years-and-history-says-2-things-are-certain-right-now/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:25:08+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Alphabet's Search Still Pays For Its AI Build-Out",
-          "link": "https://www.trefis.com/stock/googl/articles/636935/google-was-99-ads-in-2005-now-it-is-73-search-still-pays-the-ai-bill/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:25:09+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "positive Schlagzeile über die Finanzierung der AI-Entwicklung durch Suchmaschinen-Einnahmen, keine Kursrelevanten Risiken im Lagebild",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Alphabet's Search Still Pays For Its AI Build-Out",
-          "link": "https://www.trefis.com/stock/googl/articles/636935/google-was-99-ads-in-2005-now-it-is-73-search-still-pays-the-ai-bill/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T12:25:12+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Alphabet's Search Still Pays For Its AI Build-Out",
-          "link": "https://www.trefis.com/stock/googl/articles/636935/google-was-99-ads-in-2005-now-it-is-73-search-still-pays-the-ai-bill/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T12:30:05+00:00",
       "symbol": "MSFT",
@@ -5896,6 +5804,114 @@
           "link": "https://www.tikr.com/blog/anthropic-sinks-7-as-chip-export-curbs-hit-ai-stocks-burry-says-the-ai-bubble-has-popped?ref=yahoofinance&tlnk=yf-261222-qj7998mv&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T16:50:09+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": [
+        {
+          "title": "Nvidia Through VOO: About $108,000 Per $2 Million",
+          "link": "https://www.trefis.com/stock/voo/articles/637348/2-million-in-voo-holds-116-000-of-nvidia-keep-your-own-shares/2026-12-22?.tsrc=rss"
+        },
+        {
+          "title": "Qualcomm’s Next Growth Story Could Have Very Little to Do With Smartphones",
+          "link": "https://247wallst.com/investing/2026/12/22/qualcomms-next-growth-story-could-have-very-little-to-do-with-smartphones/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:50:10+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet auf positive Entwicklung in der AI-Branche hin, was für MSFT potenziell positiv sein könnte. Da die Strategie auf Tageskerzen basiert und die Analyse der nächsten Kerze erst zum Tagesabschluss sichtbar wird, ist dies kein Grund zur Eile.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Microsoft’s (MSFT) Sharp Surge Validates the Scale of AI Investments",
+          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-msft-sharp-surge-validates-164541743.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:50:14+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile gibt den Durchschnittspreis für eine bestimmte Anzahl an Nvidia-Aktien an und weist keine kursrelevanten Ereignisse oder Veränderungen auf. Die Strategie rechnet auf Tageskerzen, die nächste Kerze ist noch nicht abgeschlossen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia Through VOO: About $108,000 Per $2 Million",
+          "link": "https://www.trefis.com/stock/voo/articles/637348/2-million-in-voo-holds-116-000-of-nvidia-keep-your-own-shares/2026-12-22?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:50:18+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Majority of investors see an AI capex cliff by 2028, Barclays survey shows",
+          "link": "https://finance.yahoo.com/markets/stocks/article/majority-of-investors-see-an-ai-capex-cliff-by-2028-barclays-survey-shows-164858289.html?.tsrc=rss"
+        },
+        {
+          "title": "Qualcomm’s Next Growth Story Could Have Very Little to Do With Smartphones",
+          "link": "https://247wallst.com/investing/2026/12/22/qualcomms-next-growth-story-could-have-very-little-to-do-with-smartphones/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:50:19+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Majority of investors see an AI capex cliff by 2028, Barclays survey shows",
+          "link": "https://finance.yahoo.com/markets/stocks/article/majority-of-investors-see-an-ai-capex-cliff-by-2028-barclays-survey-shows-164858289.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:50:20+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Majority of investors see an AI capex cliff by 2028, Barclays survey shows",
+          "link": "https://finance.yahoo.com/markets/stocks/article/majority-of-investors-see-an-ai-capex-cliff-by-2028-barclays-survey-shows-164858289.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T16:50:31+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Majority of investors see an AI capex cliff by 2028, Barclays survey shows",
+          "link": "https://finance.yahoo.com/markets/stocks/article/majority-of-investors-see-an-ai-capex-cliff-by-2028-barclays-survey-shows-164858289.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5903,15 +5919,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 139.46,
+      "last": 139.43,
       "anchor": 111.04,
       "zone": [
-        132.07,
-        142.39
+        132.06,
+        142.38
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T16:45:20+00:00"
+      "time": "2026-12-22T16:50:30+00:00"
     }
   },
   "news_block": {
