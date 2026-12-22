@@ -57,8 +57,8 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9336000081021881,
-  "last_equity": 10019.078170129775,
+  "fx_rate_to_eur": 0.9336999743440337,
+  "last_equity": 10022.434916803359,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1307,6 +1307,10 @@
     {
       "time": "2026-12-22T15:00:30+00:00",
       "equity": 10019.08
+    },
+    {
+      "time": "2026-12-22T15:05:24+00:00",
+      "equity": 10022.43
     }
   ],
   "start_capital": 10000.0,
@@ -1402,6 +1406,7 @@
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "e0f871d2-cd10-3ed3-b0e4-ba02c5c1e827",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
+      "82a6cab0-4b24-3e76-acf3-4ff82b3f87c3",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
       "3db19ffe-bf2f-3642-a10f-8eb02a121131",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
@@ -1548,12 +1553,13 @@
       "12824bd3-1c32-34b5-85df-f1a31156ee21",
       "6b5cb4a3-09f7-35d2-b3f0-4ea783030937",
       "c9dd1026-acab-397a-a251-eb67014b5042",
-      "a88fc406-5b85-38d8-887a-bd6a61753388",
+      "2139987e-95a2-4d2d-92e7-4a7ee888028c",
       "c6fe450b-8609-34a6-8f5c-9462206c1db0",
       "801449fc-83e9-3032-924e-08e900479cf8",
-      "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
       "2eb6f746-f0df-3423-b625-80bfeff52fba",
+      "a88fc406-5b85-38d8-887a-bd6a61753388",
+      "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "27b8acc7-b235-4f94-8b24-b44ef2b249ab",
       "e3c42e75-4576-321f-b31a-857ae8ff75f9",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
@@ -1833,8 +1839,7 @@
       "d1e4d6c5-6a37-3242-86d9-4c6e7d5bb67d",
       "dba0f514-93fa-35e9-a39a-293e1b68b84f",
       "e146106c-783d-3696-8d30-62157dc08caf",
-      "31d5c0dd-06cb-347c-9478-5d2b37c67050",
-      "b9c2135f-a614-38a3-a9b0-3807f430e864"
+      "31d5c0dd-06cb-347c-9478-5d2b37c67050"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -1845,14 +1850,15 @@
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "59ef3258-923b-3f5b-aa66-697896f72ffa",
-      "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "b093358f-7509-35a5-b235-6128c1067b4c",
       "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
+      "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
+      "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
@@ -2419,12 +2425,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "18fc0283-cdab-481f-8cdf-5a2cf11f9bf3",
+      "2139987e-95a2-4d2d-92e7-4a7ee888028c",
       "f778ad75-14d4-424c-bbfe-6c61731bdd23",
       "cb78b542-6fd5-3447-8614-85584630a4eb",
       "6aa715c8-e7ee-3008-b85d-fd224f7115d7",
@@ -2434,8 +2441,6 @@
       "90170e2e-6175-32b6-939c-392154d29d78",
       "e7825439-1472-36e4-8d26-f8f60ea3ab0d",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
-      "9285246d-fdde-377f-9aeb-f4a19819a1f6",
-      "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "1c8a997d-825f-3606-bf10-2c8046d39fe3",
       "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
@@ -2443,6 +2448,9 @@
       "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
       "84d08fef-fd2b-347b-9732-f8be39201b7a",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
+      "7624449d-1850-3368-97f1-67986d07af5b",
+      "9285246d-fdde-377f-9aeb-f4a19819a1f6",
+      "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
       "a7764030-65de-3df4-a035-45ecc9bb3409",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
@@ -2616,79 +2624,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T15:00:07+00:00",
-    "MSFT": "2026-12-22T15:00:09+00:00",
-    "NVDA": "2026-12-22T15:00:04+00:00",
-    "AMZN": "2026-12-22T15:00:12+00:00",
-    "GOOGL": "2026-12-22T15:00:14+00:00",
-    "META": "2026-12-22T15:00:17+00:00",
-    "JPM": "2026-12-22T15:00:16+00:00",
-    "XOM": "2026-12-22T15:00:19+00:00",
-    "KO": "2026-12-22T15:00:10+00:00",
-    "SPY": "2026-12-22T15:00:23+00:00",
-    "SH": "2026-12-22T14:59:00+00:00",
-    "PSQ": "2026-12-22T15:00:22+00:00",
-    "ANT": "2026-12-22T15:00:29+00:00"
+    "AAPL": "2026-12-22T15:05:04+00:00",
+    "MSFT": "2026-12-22T15:05:07+00:00",
+    "NVDA": "2026-12-22T15:05:08+00:00",
+    "AMZN": "2026-12-22T15:05:13+00:00",
+    "GOOGL": "2026-12-22T15:05:14+00:00",
+    "META": "2026-12-22T15:05:09+00:00",
+    "JPM": "2026-12-22T15:05:16+00:00",
+    "XOM": "2026-12-22T15:05:16+00:00",
+    "KO": "2026-12-22T15:05:18+00:00",
+    "SPY": "2026-12-22T15:05:18+00:00",
+    "SH": "2026-12-22T15:05:09+00:00",
+    "PSQ": "2026-12-22T15:05:06+00:00",
+    "ANT": "2026-12-22T15:05:23+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T09:05:04+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Stock market today: Dow futures rise, S&P 500 and Nasdaq slip as chip stock rally pauses",
-          "link": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-22-dow-sp-500-nasdaq-chip-stocks-090406995.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T09:20:02+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Is This the Start of a Bear Market? History Says There's Good and Bad News for Investors.",
-          "link": "https://www.fool.com/investing/2026/12/22/start-bear-market-history-says-good-bad-news-for-investors/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T09:20:04+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "neue AI Funktionen in den USA haben kein kürzfristiges Kurspotenzial, da die Strategie auf Tageskerzen basiert und die Veröffentlichung noch keine deutlichen Auswirkungen hat.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Amazon and Instinct launch AI shopping recommendations in the US",
-          "link": "https://www.retail-insight-network.com/news/amazon-instinct-launch-ai-shopping-recommendations/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T09:25:03+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "DoorDash Just Gained 15% in a Month: Take Profits, or Buy More?",
-          "link": "https://www.tikr.com/blog/doordash-just-gained-15-in-a-month-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261222-g22v6hcr&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T09:25:04+00:00",
       "symbol": "GOOGL",
@@ -5657,6 +5608,66 @@
           "link": "https://247wallst.com/investing/2026/12/22/cloudflare-stock-has-doubled-in-2026-and-is-2-from-400-time-to-take-profits/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T15:05:08+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "IREN Posts 86% AI Cloud Margin: Can It Sustain This Level?",
+          "link": "https://finance.yahoo.com/technology/ai/articles/iren-posts-86-ai-cloud-135000483.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:05:09+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Chip stocks slide as surprising winners emerge",
+          "link": "https://finance.yahoo.com/video/chip-stocks-slide-as-surprising-winners-emerge-145708988.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:05:14+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Can MELI Turn 93M Fintech Users Into Its Next Profit Engine?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/meli-turn-93m-fintech-users-135700096.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:05:24+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Chip stocks slide as surprising winners emerge",
+          "link": "https://finance.yahoo.com/video/chip-stocks-slide-as-surprising-winners-emerge-145708988.html?.tsrc=rss"
+        },
+        {
+          "title": "3 Overlooked Stocks Under $20 That Could Lead a Small-Cap Comeback in 2027",
+          "link": "https://www.marketbeat.com/articles/3-overlooked-stocks-under-20-that-could-lead-a-small-cap-comeback-in-2027/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5664,15 +5675,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.39,
+      "last": 142.89,
       "anchor": 111.04,
       "zone": [
-        132.36,
-        142.97
+        132.41,
+        143.07
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T15:00:29+00:00"
+      "time": "2026-12-22T15:05:23+00:00"
     }
   },
   "news_block": {

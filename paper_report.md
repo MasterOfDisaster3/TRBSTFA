@@ -4,37 +4,37 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,336.00 |
-| Marktwert Portfolio | 3,839.28 | 3,584.35 |
-| Liquidität (Cash) | 6,179.80 | 5,769.46 |
-| **Depotwert gesamt** | **10,019.08** | **9,353.81** |
-| **Performance seit Start** | **+19.08 (+0.19 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.01 % | |
+| Startkapital | 10,000.00 | 9,337.00 |
+| Marktwert Portfolio | 3,842.64 | 3,587.87 |
+| Liquidität (Cash) | 6,179.80 | 5,770.08 |
+| **Depotwert gesamt** | **10,022.43** | **9,357.95** |
+| **Performance seit Start** | **+22.43 (+0.22 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.17 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.26
-- MSFT (aufwaerts): hold – Kurs 460.04
-- NVDA (volatil): hold – Kurs 136.32
-- AMZN (aufwaerts): hold – Kurs 270.54
-- GOOGL (abwaerts): hold – Kurs 288.06
-- META (aufwaerts): hold – Kurs 727.35
-- JPM (seitwaerts): hold – Kurs 304.82
-- XOM (aufwaerts): hold – Kurs 158.72
-- KO (aufwaerts): hold – Kurs 93.34
-- SPY (seitwaerts): hold – Kurs 727.39
-- SH (seitwaerts): hold – Kurs 34.03
-- PSQ (seitwaerts): hold – Kurs 27.15
+- AAPL (aufwaerts): hold – Kurs 343.14
+- MSFT (aufwaerts): hold – Kurs 459.47
+- NVDA (volatil): hold – Kurs 135.73
+- AMZN (aufwaerts): hold – Kurs 270.42
+- GOOGL (abwaerts): hold – Kurs 288.27
+- META (aufwaerts): hold – Kurs 726.84
+- JPM (seitwaerts): hold – Kurs 304.88
+- XOM (aufwaerts): hold – Kurs 158.73
+- KO (aufwaerts): hold – Kurs 93.36
+- SPY (seitwaerts): hold – Kurs 726.15
+- SH (seitwaerts): hold – Kurs 34.07
+- PSQ (seitwaerts): hold – Kurs 27.20
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 304.82 | 914.46 | +0.14 |
-| KO | 10 | 93.43 | 93.34 | 933.40 | -0.09 |
-| PSQ | 37 | 26.80 | 27.15 | 1,004.55 | +1.29 |
-| SH | 29 | 34.03 | 34.03 | 986.87 | +0.01 |
+| JPM | 3 | 304.38 | 304.88 | 914.64 | +0.16 |
+| KO | 10 | 93.43 | 93.36 | 933.55 | -0.08 |
+| PSQ | 37 | 26.80 | 27.20 | 1,006.40 | +1.48 |
+| SH | 29 | 34.03 | 34.07 | 988.05 | +0.13 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
