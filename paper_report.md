@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,337.00 |
-| Marktwert Portfolio | 1,849.22 | 1,726.62 |
-| Liquidität (Cash) | 8,170.85 | 7,629.13 |
-| **Depotwert gesamt** | **10,020.07** | **9,355.74** |
-| **Performance seit Start** | **+20.07 (+0.20 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.09 % | |
+| Startkapital | 10,000.00 | 9,338.00 |
+| Marktwert Portfolio | 1,849.10 | 1,726.69 |
+| Liquidität (Cash) | 8,170.85 | 7,629.94 |
+| **Depotwert gesamt** | **10,019.95** | **9,356.63** |
+| **Performance seit Start** | **+19.95 (+0.20 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.15 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.77
-- MSFT (aufwaerts): hold – Kurs 461.45
-- NVDA (volatil): hold – Kurs 135.61; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- AMZN (aufwaerts): hold – Kurs 271.73
-- GOOGL (abwaerts): hold – Kurs 288.88
-- META (aufwaerts): hold – Kurs 729.05
-- JPM (seitwaerts): hold – Kurs 306.21; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Eröffnung des Kinexys-Blockchain-Plattformes für japanische Banken könnte eine wesentliche Veränderung in der Geschäftsstrategie oder dem Marktanteil von JPMorgan bedeuten und den Fundamentalfonds betreffen.)
-- XOM (aufwaerts): hold – Kurs 159.07
-- KO (aufwaerts): hold – Kurs 93.06
-- SPY (seitwaerts): hold – Kurs 728.05
-- SH (seitwaerts): hold – Kurs 33.98
-- PSQ (seitwaerts): hold – Kurs 27.12
+- AAPL (aufwaerts): hold – Kurs 344.22
+- MSFT (aufwaerts): hold – Kurs 461.75; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile handelt über zukünftige Kursprognosen und hat keinen direkten Einfluss auf die laufende Strategie. Die Strategie rechnet auf Tageskerzen, die nächste Kerze wird erst zum Tagesabschluss sichtbar.)
+- NVDA (volatil): hold – Kurs 135.78
+- AMZN (aufwaerts): hold – Kurs 271.86
+- GOOGL (abwaerts): hold – Kurs 289.35
+- META (aufwaerts): hold – Kurs 729.02; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Mögliche Einfluss des Regulierungsmaßnahmens auf Meta, da diese die Strategie betreffen könnten.)
+- JPM (seitwaerts): hold – Kurs 306.38
+- XOM (aufwaerts): hold – Kurs 159.28
+- KO (aufwaerts): hold – Kurs 93.00
+- SPY (seitwaerts): hold – Kurs 728.45
+- SH (seitwaerts): hold – Kurs 33.97
+- PSQ (seitwaerts): hold – Kurs 27.10
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.21 | 918.62 | +0.60 |
-| KO | 10 | 93.43 | 93.06 | 930.60 | -0.39 |
+| JPM | 3 | 304.38 | 306.38 | 919.15 | +0.66 |
+| KO | 10 | 93.43 | 93.00 | 929.95 | -0.46 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

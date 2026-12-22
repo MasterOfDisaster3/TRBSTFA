@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9336999743440337,
-  "last_equity": 10020.072695270537,
+  "fx_rate_to_eur": 0.9337999619961611,
+  "last_equity": 10019.954576984404,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1343,6 +1343,10 @@
     {
       "time": "2026-12-22T15:20:50+00:00",
       "equity": 10020.07
+    },
+    {
+      "time": "2026-12-22T15:25:30+00:00",
+      "equity": 10019.95
     }
   ],
   "start_capital": 10000.0,
@@ -1430,6 +1434,8 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "e8a700d3-985c-3852-8979-ca4fc7f27d19",
+      "ad515ed7-ec8c-3a4a-88b7-c691c8ba5a33",
       "831a7afb-5eee-3f69-a0dd-8a61c400ddaf",
       "124c2693-5dea-3c10-bf8f-17f08129028a",
       "409b51f5-c3a1-3031-8dd9-1a3e276cf12a",
@@ -1584,11 +1590,13 @@
       "15aedc13-5d07-3693-8a5f-6f8268746e31",
       "cb78b542-6fd5-3447-8614-85584630a4eb",
       "a5a1534c-8ef9-39e2-9f0e-c83782ac6f75",
-      "b28a08e5-cf7b-3427-950e-d34e99a25ec4",
+      "a24a0ee8-341a-3a06-a07c-9053a247d16e",
       "24afcc36-8530-380f-856a-74ea784b3ca1",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
+      "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
       "76909429-05f9-3d63-a669-442204f3eb94",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
+      "b28a08e5-cf7b-3427-950e-d34e99a25ec4",
       "2eb6f746-f0df-3423-b625-80bfeff52fba",
       "3b4c8d69-c5b9-3475-a909-39d83e05a714",
       "22ec9488-70cd-33a7-ba7e-91b0e0e5ecdd",
@@ -1869,9 +1877,7 @@
       "ff8239ea-2123-3f73-986f-b53005f9a866",
       "11f618d5-cb4b-35c3-acb2-f19350f23b81",
       "d8c786dd-c233-3db8-ab44-8931f7866f14",
-      "6decf190-a6fc-3e46-8eec-1202b42fc468",
-      "e43fdc8a-f808-30b4-bad2-236727fefd81",
-      "4541e0e9-8262-3fcb-9213-5c34be7d11d2"
+      "6decf190-a6fc-3e46-8eec-1202b42fc468"
     ],
     "AMZN": [
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
@@ -1883,14 +1889,14 @@
       "ea0b2c5e-e97f-3f62-994c-6d0c684ae51e",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "59ef3258-923b-3f5b-aa66-697896f72ffa",
+      "f6de37a1-0f88-36a0-adc1-a1ca36775767",
       "b093358f-7509-35a5-b235-6128c1067b4c",
-      "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "f05e75b2-dab0-3bb2-b14b-fa72a55c8f50",
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
-      "f6de37a1-0f88-36a0-adc1-a1ca36775767",
+      "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
@@ -2028,6 +2034,7 @@
       "390e9837-5393-402b-8810-84826c3f6fd3",
       "66cae818-c190-4589-98f9-c23690b78ca0",
       "c5326831-2571-3be8-9d32-dd9817617ed1",
+      "c06fdf50-5823-3ace-80d5-1be3d80b8f78",
       "d5959fd0-2124-3ede-8890-e217ce886d3e",
       "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
@@ -2171,13 +2178,13 @@
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160"
     ],
     "META": [
+      "ef024b42-211d-3fa3-824b-c1869218a113",
       "148782dc-dee3-3288-8169-a63d549efbb7",
       "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
       "0db2872d-f9ea-3832-b4d3-437fec970d93",
       "41386a29-4d0c-3fdd-8b16-7b2e003a86a6",
       "2802dc2a-5058-336e-a698-16742f921283",
-      "dadc4424-0c06-3175-89b9-521a823f7b70",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
@@ -2189,6 +2196,7 @@
       "cf0586f1-59ff-32c3-a719-06837607a60a",
       "1739439c-9eea-30b4-8c81-2a6fc57e4990",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
+      "dadc4424-0c06-3175-89b9-521a823f7b70",
       "b5994229-111c-387b-907f-0cdf123204af",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "57e87ad2-6f87-3d5b-a108-09270993f566",
@@ -2464,14 +2472,15 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "18fc0283-cdab-481f-8cdf-5a2cf11f9bf3",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
       "f778ad75-14d4-424c-bbfe-6c61731bdd23",
+      "b9e5bce2-ed4c-3a29-b559-2cd496e8d6bd",
       "cb78b542-6fd5-3447-8614-85584630a4eb",
       "6aa715c8-e7ee-3008-b85d-fd224f7115d7",
       "801449fc-83e9-3032-924e-08e900479cf8",
@@ -2479,14 +2488,15 @@
       "8d849e9c-814f-354e-bc8c-2a29ea627ee4",
       "90170e2e-6175-32b6-939c-392154d29d78",
       "e7825439-1472-36e4-8d26-f8f60ea3ab0d",
-      "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "1c8a997d-825f-3606-bf10-2c8046d39fe3",
       "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
       "69ad4386-79b2-36fa-a7ac-96401b37295a",
+      "a3c1612b-13e1-33bf-9277-10c79f2d56ea",
       "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
       "84d08fef-fd2b-347b-9732-f8be39201b7a",
       "7624449d-1850-3368-97f1-67986d07af5b",
+      "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
       "9285246d-fdde-377f-9aeb-f4a19819a1f6",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
@@ -2663,100 +2673,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T15:20:23+00:00",
-    "MSFT": "2026-12-22T15:20:24+00:00",
-    "NVDA": "2026-12-22T15:20:25+00:00",
-    "AMZN": "2026-12-22T15:20:30+00:00",
-    "GOOGL": "2026-12-22T15:20:30+00:00",
-    "META": "2026-12-22T15:20:24+00:00",
-    "JPM": "2026-12-22T15:20:36+00:00",
-    "XOM": "2026-12-22T15:20:43+00:00",
-    "KO": "2026-12-22T15:20:45+00:00",
-    "SPY": "2026-12-22T15:20:45+00:00",
-    "SH": "2026-12-22T15:20:20+00:00",
-    "PSQ": "2026-12-22T15:20:43+00:00",
-    "ANT": "2026-12-22T15:20:49+00:00"
+    "AAPL": "2026-12-22T15:24:00+00:00",
+    "MSFT": "2026-12-22T15:25:05+00:00",
+    "NVDA": "2026-12-22T15:25:02+00:00",
+    "AMZN": "2026-12-22T15:25:12+00:00",
+    "GOOGL": "2026-12-22T15:25:14+00:00",
+    "META": "2026-12-22T15:25:03+00:00",
+    "JPM": "2026-12-22T15:25:18+00:00",
+    "XOM": "2026-12-22T15:25:21+00:00",
+    "KO": "2026-12-22T15:25:19+00:00",
+    "SPY": "2026-12-22T15:25:23+00:00",
+    "SH": "2026-12-22T15:25:18+00:00",
+    "PSQ": "2026-12-22T15:25:18+00:00",
+    "ANT": "2026-12-22T15:25:26+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T09:45:07+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung zeigt gemischte Dynamik, aber keine klaren Kursrelevanten Ereignisse. Die Schlagzeile verweist lediglich auf einige Unternehmen, ohne spezifische Ereignisse zu erwähnen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "The Zacks Analyst Blog Highlights NVIDIA, Walmart, Merck, Precipio and SOAR AI",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-nvidia-083800634.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T09:45:11+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "neutrale Lage mit kurzfristigen Meldungen, keine eindeutige Kursbewegung",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Better Buy for 2027: Amazon vs Costco",
-          "link": "https://www.fool.com/investing/2026/12/22/better-buy-for-2027-amazon-vs-costco/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T09:50:07+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Nasdaq futures dip; Congress passes new chip export curbs - what’s moving markets",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-futures-dip-congress-passes-093329078.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T09:55:15+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Market Chatter: Nvidia Supplier Ibiden's AI Chip-Related Capacity Nearly Fully Booked Through 2035",
-          "link": "https://finance.yahoo.com/technology/ai/articles/market-chatter-nvidia-supplier-ibiden-094302217.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia Stock Is Down 41%. Should You Buy the Dip, or Run for the Hills?",
-          "link": "https://www.fool.com/investing/2026/12/22/nvidia-stock-down-41-should-buy-dip-run-for-the-hills/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T09:55:21+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf die Fähigkeiten von SpaceX und ihre Rolle bei der Satelliten-Verladung für Amazon. Obwohl es relevant für Amazons Starlink-Projekt ist, wird dies aktuell weder als signifikant negativ noch positiv für die Aktie eingestuft, da es sich um einenRoutineaspekt handelt, der ",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "SpaceX Just Flew 24 Amazon Leo Satellites on a 30th-Flight Booster. Amazon’s Starlink Rival Still Can’t Do Without It",
-          "link": "https://www.tikr.com/blog/spacex-just-flew-24-amazon-leo-satellites-on-a-30th-flight-booster-amazons-starlink-rival-still-cant-do-without-it?ref=yahoofinance&tlnk=yf-261222-w46j68mj&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T10:05:03+00:00",
       "symbol": "MSFT",
@@ -5714,6 +5646,83 @@
           "link": "https://thepaypers.com/crypto-web3-and-cbdc/news/jpmorgan-opens-kinexys-blockchain-platform-to-banks-in-japan?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T15:25:08+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile handelt über zukünftige Kursprognosen und hat keinen direkten Einfluss auf die laufende Strategie. Die Strategie rechnet auf Tageskerzen, die nächste Kerze wird erst zum Tagesabschluss sichtbar.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Microsoft Stock Price Prediction: Could MSFT Reach $700 by 2028?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stock-price-prediction-could-141506875.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:25:11+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Lululemon Is Walking Away From Shoes. Here's Why Shareholders Should Cheer.",
+          "link": "https://www.fool.com/investing/2026/12/22/lululemon-is-walking-away-from-shoes-heres-why-shareholders-should-cheer/?.tsrc=rss"
+        },
+        {
+          "title": "Chip Export Package Clears Congress 331-0 and Heads to the White House",
+          "link": "https://finance.yahoo.com/news/chip-export-package-clears-congress-151800058.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:25:16+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Strength Seen in Shopify (SHOP): Can Its 4.8% Jump Turn into More Strength?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/strength-seen-shopify-shop-4-141400008.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:25:17+00:00",
+      "symbol": "META",
+      "decision": "neu_pruefen",
+      "reason": "Mögliche Einfluss des Regulierungsmaßnahmens auf Meta, da diese die Strategie betreffen könnten.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Meta Stock Has Jumped 11% in 7 Trading Days as Regulators Target Its Big AI Bet. Should You Buy Now or Wait?",
+          "link": "https://www.fool.com/investing/2026/12/22/meta-stock-has-jumped-11-in-7-trading-days-as-regulators-target-its-big-ai-bet-should-you-buy-now-or-wait/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:25:29+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf Dell und nicht auf ANT, also keine direkte Beeinflussung der Aktie.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Forget Anthropic: Dell Has More to Lose From the Nscale Data Center Partial Collapse",
+          "link": "https://www.tikr.com/blog/forget-anthropic-dell-has-more-to-lose-from-the-nscale-data-center-partial-collapse?ref=yahoofinance&tlnk=yf-261222-79fr56hw&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5721,15 +5730,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 143.05,
+      "last": 143.38,
       "anchor": 111.04,
       "zone": [
-        132.43,
-        143.1
+        132.46,
+        143.17
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T15:20:49+00:00"
+      "time": "2026-12-22T15:25:26+00:00"
     }
   },
   "news_block": {
@@ -5772,8 +5781,8 @@
     "META": {
       "since": "2026-12-22T10:30:08+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": ""
+      "count": 3,
+      "reason": "Mögliche Einfluss des Regulierungsmaßnahmens auf Meta, da diese die Strategie betreffen könnten."
     },
     "AAPL": {
       "since": "2026-12-22T10:40:03+00:00",
