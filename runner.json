@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9342000228076177,
-  "last_equity": 10022.058184162139,
+  "fx_rate_to_eur": 0.9344000256640632,
+  "last_equity": 10021.703234210967,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1375,6 +1375,10 @@
     {
       "time": "2026-12-22T16:00:28+00:00",
       "equity": 10022.06
+    },
+    {
+      "time": "2026-12-22T16:05:22+00:00",
+      "equity": 10021.7
     }
   ],
   "start_capital": 10000.0,
@@ -2338,13 +2342,14 @@
       "d034866b-ba9d-3de8-881d-4c31533c6896",
       "fc8839a5-00cd-3584-946f-8d3dec0ca7cf",
       "b51ab110-2abe-30e5-8e99-315a3e86e25e",
-      "a0ff945a-3494-3cba-9319-0ed3014c5460",
       "fb373928-9a4c-32e2-adbd-14fdc288018b",
+      "188b42b1-e667-33c5-a7a1-0ee63c56b33c",
       "eafd4523-33fa-33f9-84bc-4858fe234fa1",
       "77b57c72-1416-3c59-b65f-0d5f8fe30068",
       "6393fed3-661b-36f7-957e-c8d40d6ae544",
       "d05d3edd-f303-3d66-bb0b-bfce32bcc185",
       "94a9ce32-d148-3811-aea4-717baf9b6f9c",
+      "a0ff945a-3494-3cba-9319-0ed3014c5460",
       "ff766e0f-5815-35c2-8710-930bc2d5603d",
       "6741b734-af1a-35eb-85e6-767248d59021",
       "86b1f07e-8e50-306d-9efa-29dddec4e123",
@@ -2533,8 +2538,8 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
-      "b5008938-a79c-400a-a634-b978fb4401db",
       "18fc0283-cdab-481f-8cdf-5a2cf11f9bf3",
+      "b5008938-a79c-400a-a634-b978fb4401db",
       "2139987e-95a2-4d2d-92e7-4a7ee888028c",
       "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
@@ -2741,36 +2746,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T16:00:07+00:00",
-    "MSFT": "2026-12-22T16:00:08+00:00",
-    "NVDA": "2026-12-22T16:00:10+00:00",
-    "AMZN": "2026-12-22T16:00:12+00:00",
-    "GOOGL": "2026-12-22T16:00:14+00:00",
-    "META": "2026-12-22T16:00:14+00:00",
-    "JPM": "2026-12-22T16:00:18+00:00",
-    "XOM": "2026-12-22T16:00:17+00:00",
-    "KO": "2026-12-22T16:00:21+00:00",
-    "SPY": "2026-12-22T16:00:20+00:00",
-    "SH": "2026-12-22T16:00:01+00:00",
-    "PSQ": "2026-12-22T16:00:23+00:00",
-    "ANT": "2026-12-22T16:00:25+00:00"
+    "AAPL": "2026-12-22T16:05:07+00:00",
+    "MSFT": "2026-12-22T16:05:07+00:00",
+    "NVDA": "2026-12-22T16:05:10+00:00",
+    "AMZN": "2026-12-22T16:05:09+00:00",
+    "GOOGL": "2026-12-22T16:05:09+00:00",
+    "META": "2026-12-22T16:05:10+00:00",
+    "JPM": "2026-12-22T16:05:12+00:00",
+    "XOM": "2026-12-22T16:05:15+00:00",
+    "KO": "2026-12-22T16:05:16+00:00",
+    "SPY": "2026-12-22T16:05:17+00:00",
+    "SH": "2026-12-22T16:04:39+00:00",
+    "PSQ": "2026-12-22T16:05:19+00:00",
+    "ANT": "2026-12-22T16:05:20+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T11:30:07+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Anthropic Fell 4.2% On Index Debut. SpaceX Lost 22%",
-          "link": "https://www.trefis.com/stock/ant/articles/637284/anthropic-erased-its-index-jump-then-closed-down-4-spacex-fell-22-in-its-first-nasdaq-100/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T11:30:08+00:00",
       "symbol": "GOOGL",
@@ -5833,6 +5824,20 @@
           "link": "https://finance.yahoo.com/technology/article/elon-musk-just-answered-my-biggest-question-about-getting-free-spacex-stock-for-my-kids-155814076.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T16:05:15+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": [
+        {
+          "title": "Will the Cars.com Buyout Give COF a Competitive Edge in Auto Lending?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/cars-com-buyout-cof-competitive-145200364.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5840,15 +5845,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 138.48,
+      "last": 139.56,
       "anchor": 111.04,
       "zone": [
-        131.97,
-        142.19
+        132.08,
+        142.41
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T16:00:25+00:00"
+      "time": "2026-12-22T16:05:20+00:00"
     }
   },
   "news_block": {
