@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9342000228076177,
-  "last_equity": 10021.36319209671,
+  "fx_rate_to_eur": 0.934099949467831,
+  "last_equity": 10021.22319270706,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1479,6 +1479,10 @@
     {
       "time": "2026-12-22T18:10:25+00:00",
       "equity": 10021.36
+    },
+    {
+      "time": "2026-12-22T18:15:25+00:00",
+      "equity": 10021.22
     }
   ],
   "start_capital": 10000.0,
@@ -1749,6 +1753,7 @@
     "NVDA": [
       "f9379731-9c9c-49d3-ab75-c6c4d385abc7",
       "fbc19902-3492-4f6b-8c54-7b67f499babf",
+      "16e98903-5f86-3a77-9b46-c1d2c058c790",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "ef47e285-66f2-34b4-b497-1c6c12e42a15",
       "a08740f5-3a28-36b0-90ec-7da1cdb85789",
@@ -1758,13 +1763,13 @@
       "d17e15d9-b8e1-3b86-97f4-4f3164c57ea3",
       "d7fe0995-d91a-37be-a77d-08dc98f745c9",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
-      "0d7ca855-c9a7-30b6-9056-c9b44919196d",
       "bed07236-2a35-3efb-93cf-e4c165000e72",
       "0ca5ea35-f144-3868-b5cf-6b5e3fd45f35",
       "171fac8f-b075-36ab-b617-832a7ac195a0",
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "62abe28d-0153-33df-9429-b37f06a848f2",
       "f8b41ea9-2c6e-3723-9c78-c0f3fdfd855a",
+      "0d7ca855-c9a7-30b6-9056-c9b44919196d",
       "6c42266a-0139-3ffc-90ef-347a98f0a56b",
       "ca6008e7-b156-3044-8e38-35d01c949604",
       "c2fc9739-7b8e-33a9-a18c-8a3e4ca3ef48",
@@ -2045,11 +2050,11 @@
       "bbd358b0-08d5-3027-aa98-5070d3f06c5a",
       "7732697a-e13f-3ce8-bd76-f312126dae33",
       "3aaad1b8-78a7-4594-b759-002f2d683e50",
-      "60889807-7cf8-3988-8791-ba8ae9a4a5fc",
-      "e8b65f3b-838a-3f3a-90a6-5372de8932ec"
+      "60889807-7cf8-3988-8791-ba8ae9a4a5fc"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
+      "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "6845f157-4b33-3709-8c92-10983bc4a568",
       "af14ed49-edfe-3659-8b81-46373aa4d3d4",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
@@ -2057,7 +2062,6 @@
       "1e798f65-7f07-3e57-b7bb-e8622729e79a",
       "f7828f7e-8353-38f6-88c0-509098337ff0",
       "bef4c73e-b805-3f22-932f-a7622c2b2f7f",
-      "6ce4f250-13c5-35dd-8298-d29196be5b09",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
@@ -2069,6 +2073,7 @@
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "796e926d-814a-3e13-998b-8bfc47dabe46",
       "6e53b430-fb6b-37e8-8131-a96a07448bc9",
+      "6ce4f250-13c5-35dd-8298-d29196be5b09",
       "b5c354ae-b557-3eeb-803b-cffad48ff362",
       "273c5d26-d3e9-464c-8aa1-eba5db0897fb",
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
@@ -2393,6 +2398,7 @@
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a",
       "94d792c8-4b4c-325c-99d2-83a85c2dbdfc",
       "f91086f7-0d3a-3e8e-8c55-66bf94e5874c",
+      "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2709,8 +2715,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2933,71 +2939,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T18:10:08+00:00",
-    "MSFT": "2026-12-22T18:10:09+00:00",
-    "NVDA": "2026-12-22T18:10:13+00:00",
-    "AMZN": "2026-12-22T18:10:15+00:00",
-    "GOOGL": "2026-12-22T18:10:16+00:00",
-    "META": "2026-12-22T18:10:16+00:00",
-    "JPM": "2026-12-22T18:10:18+00:00",
-    "XOM": "2026-12-22T18:10:09+00:00",
-    "KO": "2026-12-22T18:10:14+00:00",
-    "SPY": "2026-12-22T18:10:20+00:00",
-    "SH": "2026-12-22T18:09:35+00:00",
-    "PSQ": "2026-12-22T18:10:02+00:00",
-    "ANT": "2026-12-22T18:10:23+00:00"
+    "AAPL": "2026-12-22T18:15:08+00:00",
+    "MSFT": "2026-12-22T18:15:10+00:00",
+    "NVDA": "2026-12-22T18:15:11+00:00",
+    "AMZN": "2026-12-22T18:15:12+00:00",
+    "GOOGL": "2026-12-22T18:15:13+00:00",
+    "META": "2026-12-22T18:15:11+00:00",
+    "JPM": "2026-12-22T18:15:15+00:00",
+    "XOM": "2026-12-22T18:15:17+00:00",
+    "KO": "2026-12-22T18:14:56+00:00",
+    "SPY": "2026-12-22T18:15:20+00:00",
+    "SH": "2026-12-22T18:14:56+00:00",
+    "PSQ": "2026-12-22T18:15:06+00:00",
+    "ANT": "2026-12-22T18:15:22+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T13:30:17+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Gesetzliche und regulatorische Entwicklungen in Italien könnten die Zukunft von Alphabet (GOOGL) betreffen, da sie spezifisch auf die Firma zutreffen und die Geschäftsprozesse stark beeinflussen können.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Could Alphabet (GOOGL) Face New Risks From Italy VAT And AI Export Rules?",
-          "link": "https://finance.yahoo.com/technology/ai/articles/could-alphabet-googl-face-risks-130839662.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:30:21+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "neu positive Nachricht, aber keine dringende Kursreaktion erwartet; Strategie rechnet auf Tageskerzen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "JPMorgan Chase (JPM) Stock Still Looks Reasonable Despite Its 119% Run",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-chase-jpm-stock-still-130946735.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T13:30:32+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Nachrichten beziehen sich auf andere Unternehmen und speziell auf XRP, was keine direkten Auswirkungen auf ANT hat. Die aktive Strategie rechnet auf Tageskerzen, und die nächste Kerze wird erst zum Tagesabschluss sichtbar.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia, Amazon and Anthropic Are All Hiring Their Own Energy Traders Now",
-          "link": "https://247wallst.com/investing/2026/12/22/nvidia-amazon-and-anthropic-are-all-hiring-their-own-energy-traders-now/?.tsrc=rss"
-        },
-        {
-          "title": "What Could Prevent XRP From Ever Reaching Another All-Time High? We Asked Claude AI",
-          "link": "https://247wallst.com/investing/cryptocurrency/2026/12/22/what-could-prevent-xrp-from-ever-reaching-another-all-time-high-we-asked-claude-ai/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T13:35:06+00:00",
       "symbol": "MSFT",
@@ -6075,6 +6032,49 @@
           "link": "https://www.tikr.com/blog/ai-lab-revenue-accelerated-significantly-in-december-per-gavin-baker-thats-great-news-for-nvidia?ref=yahoofinance&tlnk=yf-261222-xcpvpjcw&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T18:15:13+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht berichtet über ein internes Unternehmensevent ohne direkte kursrelevante Auswirkungen. Die Strategie rechnet auf dem genannten Zeitrahmen und wartet auf die nächste Tageskerze.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Jensen Huang ends Nvidia holiday email with 3 blunt words",
+          "link": "https://www.thestreet.com/investing/jensen-huang-ends-nvidia-holiday-email-with-3-blunt-words?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T18:15:15+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Cathie Wood Sells $8.5 Million in Tech Stocks, Buys Archer",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-8-5-180242365.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T18:15:17+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Cathie Wood Sells $8.5 Million in Tech Stocks, Buys Archer",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-8-5-180242365.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6082,15 +6082,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 135.8,
+      "last": 135.4,
       "anchor": 111.04,
       "zone": [
-        131.7,
-        141.65
+        131.66,
+        141.57
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T18:10:23+00:00"
+      "time": "2026-12-22T18:15:22+00:00"
     }
   },
   "news_block": {

@@ -4,35 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 1,850.51 | 1,728.75 |
-| Liquidität (Cash) | 8,170.85 | 7,633.21 |
-| **Depotwert gesamt** | **10,021.36** | **9,361.96** |
-| **Performance seit Start** | **+21.36 (+0.21 %)** | |
+| Startkapital | 10,000.00 | 9,341.00 |
+| Marktwert Portfolio | 1,850.37 | 1,728.43 |
+| Liquidität (Cash) | 8,170.85 | 7,632.39 |
+| **Depotwert gesamt** | **10,021.22** | **9,360.82** |
+| **Performance seit Start** | **+21.22 (+0.21 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | -0.16 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.26; 1 neue Meldung(en), Sprachmodell: unveraendert (iPhone, Wearables, and Mac Sales Beat Expectations Ahead of Major Launch Cycle - positive Geschäftsergebnisse, die jedoch erst in der nächsten Kerze sichtbar werden und nicht im Portfolio der Strategie enthalten sind.)
-- MSFT (aufwaerts): hold – Kurs 457.25
-- NVDA (volatil): hold – Kurs 134.56; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Kerngeschäft-Nachricht mit positiver Auswirkung, die die strategische Grundlage von Nvidia direkt betrifft.)
-- AMZN (aufwaerts): hold – Kurs 271.03
-- GOOGL (abwaerts): hold – Kurs 288.11
-- META (aufwaerts): hold – Kurs 734.30
-- JPM (seitwaerts): hold – Kurs 306.17
-- XOM (aufwaerts): hold – Kurs 158.56
-- KO (aufwaerts): hold – Kurs 93.20
-- SPY (seitwaerts): hold – Kurs 726.17
-- SH (seitwaerts): hold – Kurs 34.08
-- PSQ (seitwaerts): hold – Kurs 27.25
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht berichtet über ein internes Unternehmensevent ohne direkte kursrelevante Auswirkungen. Die Strategie rechnet auf dem genannten Zeitrahmen und wartet auf die nächste Tageskerze.)
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (seitwaerts): hold – Kein Signal
+- PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.17 | 918.51 | +0.59 |
-| KO | 10 | 93.43 | 93.20 | 932.00 | -0.24 |
+| JPM | 3 | 304.38 | 306.04 | 918.12 | +0.54 |
+| KO | 10 | 93.43 | 93.22 | 932.25 | -0.22 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
