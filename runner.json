@@ -77,8 +77,8 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.934099949467831,
-  "last_equity": 10022.26323176956,
+  "fx_rate_to_eur": 0.9344999551053664,
+  "last_equity": 10021.483202472686,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1427,6 +1427,10 @@
     {
       "time": "2026-12-22T17:05:27+00:00",
       "equity": 10022.26
+    },
+    {
+      "time": "2026-12-22T17:10:23+00:00",
+      "equity": 10021.48
     }
   ],
   "start_capital": 10000.0,
@@ -1677,6 +1681,8 @@
     ],
     "NVDA": [
       "d2b43fe6-62bd-350e-919b-9f7c623d59f4",
+      "28ef2058-5ecc-3750-a358-175384a4e2ce",
+      "87cc3c1e-6515-33f4-97d3-f68d92330a6d",
       "eced063b-617f-3485-9ec8-fee28b85707a",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "a6b2634a-f259-3798-b83a-ff717fdd8902",
@@ -1684,17 +1690,18 @@
       "d62b43b9-2dc9-3d32-b580-7772ef307562",
       "9ad79d0e-7003-322f-af5f-a3d8a6519eff",
       "ca400d65-8e3d-3162-8798-18f375e4c29a",
-      "66020261-955e-3ba0-a40e-13098221f6ff",
-      "aac5b07e-e217-3e67-9ebf-92ea152b0b03",
       "d406fed0-6138-3e38-b240-d20f6008adcc",
       "cfe91d74-c825-3c1c-8f87-99832c7852ec",
       "e089fb8b-2d86-3292-8f3f-031157d3e1bc",
       "c2fc9739-7b8e-33a9-a18c-8a3e4ca3ef48",
+      "c8fa18c0-3c1c-3868-8c43-be3bfbac3033",
       "b604b771-db29-3124-9fee-b2f8ff8631fc",
       "a59978c7-0661-394c-b915-35bce74421cb",
       "483683fa-1af3-3b82-ae58-17ea91ce408d",
       "0806788e-aea5-3b44-9d83-0911fce38742",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
+      "66020261-955e-3ba0-a40e-13098221f6ff",
+      "aac5b07e-e217-3e67-9ebf-92ea152b0b03",
       "a8fda3e0-bdab-3d45-94ef-deb14b2a7404",
       "6c79a187-28a6-3264-b039-a4955e340e2c",
       "0e1120d4-ca15-384b-b612-ccdb60e99590",
@@ -1972,10 +1979,7 @@
       "086a2fad-a07b-3604-af37-0efc53098ec0",
       "1beb2b14-e4ef-37a5-b73a-2ad695a40e6e",
       "9ad8e9f3-e8c2-3bb1-b5ac-bc414229a9e2",
-      "4ae426e3-e1c5-4c11-9616-9423c7c20d1d",
-      "7979e1b5-9bc4-3ef9-8d6d-65609e87c7a8",
-      "5724d055-9743-3a78-8543-a3cbd07a0f7c",
-      "0e7e8726-ad5e-3156-8231-f454c9a3a711"
+      "4ae426e3-e1c5-4c11-9616-9423c7c20d1d"
     ],
     "AMZN": [
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2315,11 +2319,11 @@
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "917cf8db-e5c8-332b-9de4-78772c0a8e7f",
       "939bec78-de9d-36b9-bfad-cb285d8886b5",
-      "66cae818-c190-4589-98f9-c23690b78ca0",
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "72af1f8d-f04a-3b81-8c38-e67d5f4f3232",
       "0e4b96a3-6858-4ba4-be73-de1b2bfba946",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
+      "66cae818-c190-4589-98f9-c23690b78ca0",
       "2802dc2a-5058-336e-a698-16742f921283",
       "6f84a70c-0aec-3365-8084-8a037cba9722",
       "a61efdd0-c4ab-336d-86d6-64392377d9ae",
@@ -2835,37 +2839,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T17:05:10+00:00",
-    "MSFT": "2026-12-22T17:05:03+00:00",
-    "NVDA": "2026-12-22T17:05:13+00:00",
-    "AMZN": "2026-12-22T17:05:13+00:00",
-    "GOOGL": "2026-12-22T17:05:16+00:00",
-    "META": "2026-12-22T17:05:15+00:00",
-    "JPM": "2026-12-22T17:05:19+00:00",
-    "XOM": "2026-12-22T17:05:17+00:00",
-    "KO": "2026-12-22T17:05:19+00:00",
-    "SPY": "2026-12-22T17:05:23+00:00",
-    "SH": "2026-12-22T17:05:17+00:00",
-    "PSQ": "2026-12-22T17:05:25+00:00",
-    "ANT": "2026-12-22T17:05:26+00:00"
+    "AAPL": "2026-12-22T17:10:07+00:00",
+    "MSFT": "2026-12-22T17:10:07+00:00",
+    "NVDA": "2026-12-22T17:10:10+00:00",
+    "AMZN": "2026-12-22T17:10:13+00:00",
+    "GOOGL": "2026-12-22T17:10:14+00:00",
+    "META": "2026-12-22T17:10:14+00:00",
+    "JPM": "2026-12-22T17:10:12+00:00",
+    "XOM": "2026-12-22T17:10:16+00:00",
+    "KO": "2026-12-22T17:10:13+00:00",
+    "SPY": "2026-12-22T17:10:19+00:00",
+    "SH": "2026-12-22T17:10:08+00:00",
+    "PSQ": "2026-12-22T17:10:02+00:00",
+    "ANT": "2026-12-22T17:10:22+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T12:40:16+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Broadcom und nicht direkt auf ANT. Das Ereignis betrifft den Konzentrationssektor und könnte Potential in ANT erzeugen, aber es ist zu früh, eine Entscheidung zu treffen, da keine direkte Beeinträchtigung der Aktie feststeht.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Broadcom Soars 15% in a Week as Chips Rebound. It’s Levered to Anthropic, and “Anthropic Eats the World,” per CNBC",
-          "link": "https://www.tikr.com/blog/broadcom-soars-15-in-a-week-as-chips-rebound-its-levered-to-anthropic-and-anthropic-eats-the-world-per-cnbc?ref=yahoofinance&tlnk=yf-261222-w9r998vw&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T12:45:06+00:00",
       "symbol": "NVDA",
@@ -5931,6 +5920,25 @@
           "link": "https://www.fool.com/investing/2026/12/22/salesforce-is-down-by-36-in-5-years-this-is-getting-ridiculous/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T17:10:11+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Aktuelle Schlagzeilen betreffen im Detail NVIDIA (NVDA) und zeigen eine gemischte Dynamik. Die Strategie rechnet auf dem Tagesrahmen; da erst die nächste Kerze sichtbar wird, ob die Trends konfirmiert werden, ist eine Eile nicht gerechtfertigt. Gegebenenfalls können die Trends mit der nächsten Kerze",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Cathie Wood’s ARK Has Been Adding AMD While Cutting NVIDIA. Today AMD Is Dropping 7% Even as Mizuho Raises Its Price Target",
+          "link": "https://247wallst.com/investing/2026/12/22/cathie-woods-ark-has-been-adding-amd-while-cutting-nvidia-today-amd-is-dropping-7-even-as-mizuho-raises-its-price-target/?.tsrc=rss"
+        },
+        {
+          "title": "Michael Burry Ditched His NVIDIA Calls in Less Than a Week. Today It’s Sliding 4% as Congress Sends China Chip Curbs to Trump",
+          "link": "https://247wallst.com/investing/2026/12/22/michael-burry-ditched-his-nvidia-calls-in-less-than-a-week-today-its-sliding-4-as-congress-sends-china-chip-curbs-to-trump/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5938,15 +5946,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 137.29,
+      "last": 137.1,
       "anchor": 111.04,
       "zone": [
-        131.85,
-        141.95
+        131.83,
+        141.91
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T17:05:26+00:00"
+      "time": "2026-12-22T17:10:22+00:00"
     }
   },
   "news_block": {

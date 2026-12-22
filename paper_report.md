@@ -4,34 +4,34 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 1,851.41 | 1,729.40 |
-| Liquidität (Cash) | 8,170.85 | 7,632.39 |
-| **Depotwert gesamt** | **10,022.26** | **9,361.80** |
-| **Performance seit Start** | **+22.26 (+0.22 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.24 % | |
+| Startkapital | 10,000.00 | 9,345.00 |
+| Marktwert Portfolio | 1,850.63 | 1,729.41 |
+| Liquidität (Cash) | 8,170.85 | 7,635.66 |
+| **Depotwert gesamt** | **10,021.48** | **9,365.08** |
+| **Performance seit Start** | **+21.48 (+0.21 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.23 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.52
-- MSFT (aufwaerts): hold – Kurs 455.66
-- NVDA (volatil): hold – Kurs 134.32; 2 neue Meldung(en), Sprachmodell: neu_pruefen (NVIDIA wird durch OpenAI-Unterstützung von AMD beeinträchtigt, was die Fundamentalanalyse des Unternehmens ändern könnte.)
-- AMZN (aufwaerts): hold – Kurs 270.76
-- GOOGL (abwaerts): hold – Kurs 287.33
-- META (aufwaerts): hold – Kurs 730.97
-- JPM (seitwaerts): hold – Kurs 306.32
+- AAPL (aufwaerts): hold – Kurs 341.70
+- MSFT (aufwaerts): hold – Kurs 456.07
+- NVDA (volatil): hold – Kurs 134.85; 2 neue Meldung(en), Sprachmodell: unveraendert (Aktuelle Schlagzeilen betreffen im Detail NVIDIA (NVDA) und zeigen eine gemischte Dynamik. Die Strategie rechnet auf dem Tagesrahmen; da erst die nächste Kerze sichtbar wird, ob die Trends konfirmiert werden, ist eine Eile nicht gerechtfertigt. Gegebenenfalls können die Trends mit der nächsten Kerze)
+- AMZN (aufwaerts): hold – Kurs 270.92
+- GOOGL (abwaerts): hold – Kurs 287.40
+- META (aufwaerts): hold – Kurs 732.51
+- JPM (seitwaerts): hold – Kurs 306.06
 - XOM (aufwaerts): hold – Kurs 158.54
-- KO (aufwaerts): hold – Kurs 93.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile vergleicht die Revenuetrends von Kimberly-Clark und Coca-Cola und bietet keine direkten Information, die die Strategie für KO beeinflussen würde. Geopolitische Risiken und die Entwicklung des Erdgas-Kurses sind relevanter für KO.)
-- SPY (seitwaerts): hold – Kurs 725.53
-- SH (seitwaerts): hold – Kurs 34.11
-- PSQ (seitwaerts): hold – Kurs 27.27
+- KO (aufwaerts): hold – Kurs 93.25
+- SPY (seitwaerts): hold – Kurs 725.72
+- SH (seitwaerts): hold – Kurs 34.09
+- PSQ (seitwaerts): hold – Kurs 27.26
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.32 | 918.96 | +0.64 |
+| JPM | 3 | 304.38 | 306.06 | 918.18 | +0.55 |
 | KO | 10 | 93.43 | 93.25 | 932.45 | -0.19 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
