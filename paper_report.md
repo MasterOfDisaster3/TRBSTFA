@@ -5,25 +5,25 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,338.00 |
-| Marktwert Portfolio | 1,849.10 | 1,726.69 |
+| Marktwert Portfolio | 1,849.52 | 1,727.08 |
 | Liquidität (Cash) | 8,170.85 | 7,629.94 |
-| **Depotwert gesamt** | **10,019.95** | **9,356.63** |
-| **Performance seit Start** | **+19.95 (+0.20 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.15 % | |
+| **Depotwert gesamt** | **10,020.37** | **9,357.02** |
+| **Performance seit Start** | **+20.37 (+0.20 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.16 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.22
-- MSFT (aufwaerts): hold – Kurs 461.75; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile handelt über zukünftige Kursprognosen und hat keinen direkten Einfluss auf die laufende Strategie. Die Strategie rechnet auf Tageskerzen, die nächste Kerze wird erst zum Tagesabschluss sichtbar.)
-- NVDA (volatil): hold – Kurs 135.78
-- AMZN (aufwaerts): hold – Kurs 271.86
-- GOOGL (abwaerts): hold – Kurs 289.35
-- META (aufwaerts): hold – Kurs 729.02; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Mögliche Einfluss des Regulierungsmaßnahmens auf Meta, da diese die Strategie betreffen könnten.)
-- JPM (seitwaerts): hold – Kurs 306.38
-- XOM (aufwaerts): hold – Kurs 159.28
-- KO (aufwaerts): hold – Kurs 93.00
-- SPY (seitwaerts): hold – Kurs 728.45
-- SH (seitwaerts): hold – Kurs 33.97
+- AAPL (aufwaerts): hold – Kurs 344.25
+- MSFT (aufwaerts): hold – Kurs 461.67
+- NVDA (volatil): hold – Kurs 136.00
+- AMZN (aufwaerts): hold – Kurs 272.14
+- GOOGL (abwaerts): hold – Kurs 290.02
+- META (aufwaerts): hold – Kurs 732.20
+- JPM (seitwaerts): hold – Kurs 306.61
+- XOM (aufwaerts): hold – Kurs 159.22
+- KO (aufwaerts): hold – Kurs 92.97
+- SPY (seitwaerts): hold – Kurs 728.51
+- SH (seitwaerts): hold – Kurs 33.96
 - PSQ (seitwaerts): hold – Kurs 27.10
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
@@ -31,8 +31,8 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 306.38 | 919.15 | +0.66 |
-| KO | 10 | 93.43 | 93.00 | 929.95 | -0.46 |
+| JPM | 3 | 304.38 | 306.61 | 919.82 | +0.73 |
+| KO | 10 | 93.43 | 92.97 | 929.70 | -0.49 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

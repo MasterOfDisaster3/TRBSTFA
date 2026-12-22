@@ -78,7 +78,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9337999619961611,
-  "last_equity": 10019.954576984404,
+  "last_equity": 10020.3682274971,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1347,6 +1347,10 @@
     {
       "time": "2026-12-22T15:25:30+00:00",
       "equity": 10019.95
+    },
+    {
+      "time": "2026-12-22T15:30:33+00:00",
+      "equity": 10020.37
     }
   ],
   "start_capital": 10000.0,
@@ -2406,6 +2410,7 @@
       "e6eeccef-0d17-3ccc-90f6-9362755181a2",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "665f706f-b374-3510-9153-93440fbc589b",
+      "3f9b9181-d178-36b6-8a0c-c6289adc6417",
       "1fc1a0f0-9dee-3992-8631-7bcaeb66ce73",
       "f3a8d463-ba03-3cac-ba2a-886772e8da72",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
@@ -2490,12 +2495,13 @@
       "e7825439-1472-36e4-8d26-f8f60ea3ab0d",
       "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "1c8a997d-825f-3606-bf10-2c8046d39fe3",
+      "274729dc-507d-398a-a60b-b3c259792999",
       "01b66acb-8bd4-3cb3-b2d0-44275a899ca3",
-      "69ad4386-79b2-36fa-a7ac-96401b37295a",
       "a3c1612b-13e1-33bf-9277-10c79f2d56ea",
       "2ac99e54-dd4b-3b43-8fe6-b354a3b5f473",
       "84d08fef-fd2b-347b-9732-f8be39201b7a",
       "7624449d-1850-3368-97f1-67986d07af5b",
+      "69ad4386-79b2-36fa-a7ac-96401b37295a",
       "6746246b-62ee-302b-bcdb-969d3d35a8bf",
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
       "9285246d-fdde-377f-9aeb-f4a19819a1f6",
@@ -2673,51 +2679,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-22T15:24:00+00:00",
-    "MSFT": "2026-12-22T15:25:05+00:00",
-    "NVDA": "2026-12-22T15:25:02+00:00",
-    "AMZN": "2026-12-22T15:25:12+00:00",
-    "GOOGL": "2026-12-22T15:25:14+00:00",
-    "META": "2026-12-22T15:25:03+00:00",
-    "JPM": "2026-12-22T15:25:18+00:00",
-    "XOM": "2026-12-22T15:25:21+00:00",
-    "KO": "2026-12-22T15:25:19+00:00",
-    "SPY": "2026-12-22T15:25:23+00:00",
-    "SH": "2026-12-22T15:25:18+00:00",
-    "PSQ": "2026-12-22T15:25:18+00:00",
-    "ANT": "2026-12-22T15:25:26+00:00"
+    "AAPL": "2026-12-22T15:30:06+00:00",
+    "MSFT": "2026-12-22T15:30:07+00:00",
+    "NVDA": "2026-12-22T15:30:08+00:00",
+    "AMZN": "2026-12-22T15:30:13+00:00",
+    "GOOGL": "2026-12-22T15:30:13+00:00",
+    "META": "2026-12-22T15:30:16+00:00",
+    "JPM": "2026-12-22T15:30:15+00:00",
+    "XOM": "2026-12-22T15:30:22+00:00",
+    "KO": "2026-12-22T15:30:23+00:00",
+    "SPY": "2026-12-22T15:30:25+00:00",
+    "SH": "2026-12-22T15:30:19+00:00",
+    "PSQ": "2026-12-22T15:30:12+00:00",
+    "ANT": "2026-12-22T15:30:29+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T10:05:03+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Big Tech's AI spending kept growing this year: Chart",
-          "link": "https://finance.yahoo.com/technology/article/big-techs-ai-spending-kept-growing-this-year-chart-100000636.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T10:05:05+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf historische Tatsachen und tritt erst kurz vor einem sichtbaren Einfluss auf die aktuelle Kerze. Die Marktsituation bleibt neutral, und das Ereignis ist nicht spezifisch genug, um die Strategie zu verändern.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Trump held millions in Nvidia just before scrutiny intensified and stock foundered",
-          "link": "https://finance.yahoo.com/markets/article/trump-held-millions-in-nvidia-just-before-scrutiny-intensified-and-stock-foundered-100000227.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T10:05:11+00:00",
       "symbol": "AMZN",
@@ -5723,6 +5700,35 @@
           "link": "https://www.tikr.com/blog/forget-anthropic-dell-has-more-to-lose-from-the-nscale-data-center-partial-collapse?ref=yahoofinance&tlnk=yf-261222-79fr56hw&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T15:30:26+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": [
+        {
+          "title": "Retirees Who Put $1,000 in Walmart 20 Years Ago Have Watched It Multiply. Here’s How Much",
+          "link": "https://247wallst.com/investing/2026/12/22/retirees-who-put-1000-in-walmart-20-years-ago-have-watched-it-multiply-heres-how-much/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T15:30:32+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic Drops Two Models On Index Day, Wall Street Shrugs",
+          "link": "https://app.moby.co/home/news/news-anthropic-drops-two-models-on-index-day-wall-street-shrugs?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5730,15 +5736,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 143.38,
+      "last": 141.65,
       "anchor": 111.04,
       "zone": [
-        132.46,
-        143.17
+        132.29,
+        142.82
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-22T15:25:26+00:00"
+      "time": "2026-12-22T15:30:29+00:00"
     }
   },
   "news_block": {
@@ -5757,8 +5763,8 @@
     "ANT": {
       "since": "2026-12-22T07:25:09+00:00",
       "timeframe": "1d",
-      "count": 4,
-      "reason": "Anthropic, die Unternehmen, das ANT möglicherweise repräsentiert, hat Veränderungen in seiner finanziellen Struktur (Kredit-Unterstützung) und Marktposition (Produkt-Ankündigungen) erlebt. Dieses Ereignis könnte die Geschäftsgrundlage ändern und eine neuere Analyse erfordern."
+      "count": 5,
+      "reason": ""
     },
     "NVDA": {
       "since": "2026-12-22T07:50:00+00:00",
