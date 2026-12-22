@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,343.00 |
-| Marktwert Portfolio | 4,499.40 | 4,203.79 |
-| Liquidität (Cash) | 5,496.47 | 5,135.35 |
-| **Depotwert gesamt** | **9,995.87** | **9,339.14** |
+| Startkapital | 10,000.00 | 9,345.00 |
+| Marktwert Portfolio | 4,499.40 | 4,204.69 |
+| Liquidität (Cash) | 5,496.47 | 5,136.45 |
+| **Depotwert gesamt** | **9,995.87** | **9,341.14** |
 | **Performance seit Start** | **-4.13 (-0.04 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.01
-- MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 141.44; 2 neue Meldung(en), Sprachmodell: kauf_pausieren (Geopolitische Unsicherheiten und trade-relevante Maßnahmen)
-- AMZN (aufwaerts): hold – Kurs 269.62
-- GOOGL (abwaerts): hold – Kurs 290.16
+- MSFT (aufwaerts): hold – Kurs 458.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf SpaceX/Tesla und Microsofts Anliegen bezüglich AI-Sicherheit. Diese Ereignisse sind nicht direkt relevant für die Aktienentwicklung von Microsoft und geben keine klaren Handlungsempfehlungen.)
+- NVDA (volatil): hold – Kurs 141.44; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Unternehmen, die nicht direkt mit Nvidia verbunden sind. Geopolitische Risiken und Rohstoffpreisbewegungen sind im Lagebild aufgeführt, aber derzeit keine neuen Kursrelevanten Ereignisse eingetreten.)
+- AMZN (aufwaerts): hold – Kurs 269.62; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf Nuklearenergie und AI-Datenzentren. Dies deutet auf potenzielle zukunftsbasierte Trends hin, die jedoch nicht direkt AMZN betreffen. Da es keine klaren Kursrelevanten Informationen gibt, bleibt die Strategie unverändert.)
+- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen Primoris Services (PRIM) und haben keine direkten Auswirkungen auf GOOGL. Das Lagebild bleibt positiv, mit starker Kursentwicklung und positive Schlagzeilen über neue AI-Modelle.)
 - META (seitwaerts): hold – Kurs 722.49
-- JPM (seitwaerts): hold – Kurs 305.93; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine positive Entwicklung für JPMorgan, da die Bank unter den gegebenen Kriterien keine höhere Kapitalerhöhung unterliegen wird. Dieser Aspekt ist positiv und reduziert das Risiko. Allerdings gibt es weiterhin gespaltene geopolitische und regulative Herausforderungen, )
+- JPM (seitwaerts): hold – Kurs 305.93
 - XOM (seitwaerts): hold – Kurs 155.90
 - KO (aufwaerts): hold – Kurs 92.78
 - SPY (volatil): hold – Kurs 731.48

@@ -45,7 +45,7 @@
   },
   "regime_stats": {},
   "closed": [],
-  "fx_rate_to_eur": 0.9343000135323347,
+  "fx_rate_to_eur": 0.9344999551053664,
   "last_equity": 9995.870184335708,
   "equity_curve": [
     {
@@ -859,6 +859,10 @@
     {
       "time": "2026-12-22T00:04:40+00:00",
       "equity": 9995.87
+    },
+    {
+      "time": "2026-12-22T00:34:49+00:00",
+      "equity": 9995.87
     }
   ],
   "start_capital": 10000.0,
@@ -927,6 +931,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "ddc2580e-46a8-386a-b501-45bf0015b94d",
       "af2cfd65-c95c-3cdd-8ddc-04654660a6e1",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
@@ -1033,6 +1038,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
       "c97d0848-dd46-30ee-94fd-cd72043f45b0",
       "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
@@ -1041,7 +1047,7 @@
       "e8f92278-09a2-3df4-9c47-7e300375a761",
       "f7fba3a2-1476-36c4-9abc-b4d82e198806",
       "0bc23b4b-f7d0-398f-b622-b3cab1d2bc57",
-      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
+      "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "8d90f000-8bea-3571-991b-7f8c8540b807",
       "b63ce49f-12c8-373f-90dd-b161c82faba5",
@@ -1049,6 +1055,7 @@
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
       "dff00df9-2c26-3c20-ae42-59cbbdb10a5f",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
+      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
       "b2f51ee4-7210-488c-850b-9e08b8555b95",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
@@ -1290,6 +1297,7 @@
     ],
     "AMZN": [
       "c776cae4-4a5b-4eb2-8cda-4721637d0833",
+      "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
@@ -1306,9 +1314,9 @@
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "a8b3e5d7-8028-3737-8d14-f71d2c37abd3",
       "0e8256f5-4649-3ed4-8af8-5de5fb91cc25",
-      "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "71c26a09-499a-3feb-a30d-d0b496eab0c0",
       "8c1a06c3-c4f1-3296-8b6e-446b82fac66d",
+      "73aaec87-c90c-36f4-b298-4bf4da2cdecf",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "1339381b-adf1-382f-bf42-00b5dac99292",
@@ -1396,6 +1404,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "fece3ad6-da85-324a-9d2a-25f56a821180",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "63b41581-5595-4e28-9860-af316581ef20",
@@ -1739,8 +1748,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -1756,13 +1765,14 @@
       "73af3342-9db3-3aaa-8bf0-2eefca605fd4",
       "b9ad60e1-c2e2-3149-8f5b-9344d52d22ff",
       "96526e07-7dc1-365a-aeda-58f1cc7e258e",
+      "b08cc954-4d42-39d7-bd20-a0fa90c7dc52",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
       "de0f1938-074d-30ee-a8fd-cba1c19d7583",
       "5a163987-3090-38c5-8a40-bc332343f670",
       "c1033b6b-443c-4cf7-bb45-10573ca51a99",
       "11003dfd-cd30-3cee-9c5d-a0161899c22c",
-      "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
+      "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
       "a4de0c5c-47d9-3932-a24e-95bd96a788b7",
       "2ef1a97d-95a4-3dd3-acab-112d86508328",
       "956f6deb-143b-36d8-9c47-bb37eea22233",
@@ -1908,83 +1918,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T16:29:28+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "strukturelle Änderung (neue AI-Strategie und Geschäftsidee)",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon opens storefront to AI assistant Instinct in notable strategic shift",
-          "link": "https://finance.yahoo.com/technology/ai/articles/amazon-opens-storefront-ai-assistant-161827088.html?.tsrc=rss"
-        },
-        {
-          "title": "Amazon's $300 Billion Anthropic Stake Now Swings Its Profit",
-          "link": "https://www.trefis.com/stock/amzn/articles/637132/amazon-s-300-billion-anthropic-stake-now-swings-its-profit/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:29:31+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die neue Schlagzeile bezieht sich auf Booking Holdings und hat keinen direkten Einfluss auf GOOGL. Der aktuelle Lagebildbericht ist neutral und zeigt potenzielle positive Trends für Google, die Makro-Indikatoren sind gemischt, aber stabil. Es gibt keine neuen Kursrelevanten Informationen, die die St",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Booking Holdings Stock Is Having Its Worst Year Since 2008. Buy the Dip?",
-          "link": "https://247wallst.com/investing/2026/12/21/booking-holdings-stock-is-having-its-worst-year-since-2008-buy-the-dip/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:29:36+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Booking Holdings und weisen keinen direkten Einfluss auf Meta auf. Das Lagebild zeigt gemischte Trends, aber keine klaren Anzeichen für eine negative Entwicklung von Meta. Die Makro-Move sind auch nicht eindeutig negativ, wobei der Fallende Erdgas-Kurs zu potenziel",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Booking Holdings Stock Is Having Its Worst Year Since 2008. Buy the Dip?",
-          "link": "https://247wallst.com/investing/2026/12/21/booking-holdings-stock-is-having-its-worst-year-since-2008-buy-the-dip/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:29:45+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "Strategie neu testen. Das Ereignis Amazon's $300 Billion Anthropic Stake Now Swings Profit könnte eine strukturelle Veränderung in der Industrie bedeuten und die Position von ANT beeinflussen. Zusätzlich sind die geopolitischen und makroökonomischen Risiken erwähnt, die für die Strategie relevant si",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Amazon's $300 Billion Anthropic Stake Now Swings Its Profit",
-          "link": "https://www.trefis.com/stock/amzn/articles/637132/amazon-s-300-billion-anthropic-stake-now-swings-its-profit/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T16:34:20+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen betreffen Anthropic und den politischen Hintergrund, reisen aber nicht direkt in das Geschäftsbereich von NVIDIA ein. Das Makrolagebild bleibt ziemlich stabil, mit einigen kleinen Schwankungen in den Rohstoffpreisen und der Volatilität, was den langfristigen Trend von NVIDIA n",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic's Expansion Runs Into Fresh Complications",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropics-expansion-runs-fresh-complications-162807863.html?.tsrc=rss"
-        },
-        {
-          "title": "President Donald Trump Is About to Enter the Third Year of His Presidency. History Has Fantastic News for Stock Market Investors",
-          "link": "https://www.fool.com/investing/2026/12/21/president-donald-trump-is-about-to-enter-the-third-year-of-his-presidency-history-has-fantastic-news-for-stock-market-investors/?.tsrc=rss"
-        },
-        {
-          "title": "Why Energy Fuels Stock Popped Then Dropped Today",
-          "link": "https://www.fool.com/investing/2026/12/21/why-energy-fuels-stock-popped-then-dropped-today/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T16:34:23+00:00",
       "symbol": "JPM",
@@ -4885,6 +4818,75 @@
         {
           "title": "JPMorgan Chase & Co, Bank of America Avoid Higher Capital Surcharges Next Year Under Fed Cap",
           "link": "https://finance.yahoo.com/economy/policy/articles/jpmorgan-chase-co-bank-america-235137314.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf SpaceX/Tesla und Microsofts Anliegen bezüglich AI-Sicherheit. Diese Ereignisse sind nicht direkt relevant für die Aktienentwicklung von Microsoft und geben keine klaren Handlungsempfehlungen.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The SpaceX/Tesla Merger Is Off (For Now) and Microsoft Wants More AI Safety",
+          "link": "https://www.fool.com/investing/2026/12/21/the-spacex-tesla-merger-is-off-for-now-and-microsoft-wants-more-ai-safety/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf Unternehmen, die nicht direkt mit Nvidia verbunden sind. Geopolitische Risiken und Rohstoffpreisbewegungen sind im Lagebild aufgeführt, aber derzeit keine neuen Kursrelevanten Ereignisse eingetreten.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "The SpaceX/Tesla Merger Is Off (For Now) and Microsoft Wants More AI Safety",
+          "link": "https://www.fool.com/investing/2026/12/21/the-spacex-tesla-merger-is-off-for-now-and-microsoft-wants-more-ai-safety/?.tsrc=rss"
+        },
+        {
+          "title": "Why Mineralys Therapeutics Zoomed More Than 8% Higher Today",
+          "link": "https://www.fool.com/investing/2026/12/21/why-mineralys-therapeutics-zoomed-more-than-8-higher-today/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen beziehen sich auf Nuklearenergie und AI-Datenzentren. Dies deutet auf potenzielle zukunftsbasierte Trends hin, die jedoch nicht direkt AMZN betreffen. Da es keine klaren Kursrelevanten Informationen gibt, bleibt die Strategie unverändert.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "3 Nuclear Energy Stocks for AI Data Center Power",
+          "link": "https://finance.yahoo.com/energy/articles/3-nuclear-energy-stocks-ai-001440348.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen betreffen Primoris Services (PRIM) und haben keine direkten Auswirkungen auf GOOGL. Das Lagebild bleibt positiv, mit starker Kursentwicklung und positive Schlagzeilen über neue AI-Modelle.",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "Primoris Services (PRIM) Stock Looks Reasonable Despite A 44% Cash Flow Gap",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/primoris-services-prim-stock-looks-001303704.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-21T21:00:00+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile verweist auf Partnerschaften von OpenAI und bietet keine direkten Kursrelevanten Informationen für Anthropic (ANT). Der aktuelle negativen Lagebild bezieht sich auf spezifische Risiken und Marktruhmes, die nicht direkt von dieser Nachricht beeinflusst werden. Die anderen Schlagz",
+      "by": "Sprachmodell",
+      "headlines": [
+        {
+          "title": "OpenAI offers some partners advanced AI models unavailable to public",
+          "link": "https://finance.yahoo.com/technology/ai/articles/openai-offers-partners-advanced-ai-235902522.html?.tsrc=rss"
         }
       ]
     }
