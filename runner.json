@@ -57,7 +57,7 @@
       "strategy": "rsi_reversion(5, 20, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9340000015587807,
+  "fx_rate_to_eur": 0.934099949467831,
   "last_equity": 9995.178174325942,
   "equity_curve": [
     {
@@ -1099,6 +1099,10 @@
     {
       "time": "2026-12-22T10:35:18+00:00",
       "equity": 9995.18
+    },
+    {
+      "time": "2026-12-22T10:40:19+00:00",
+      "equity": 9995.18
     }
   ],
   "start_capital": 10000.0,
@@ -1107,6 +1111,7 @@
   "news_seen": {
     "AAPL": [
       "97988d7e-2c6f-39e4-9baa-e0da80c77997",
+      "92c2bf17-7f10-33b6-adef-f1208fc8f95c",
       "869edfa8-f16f-3d6f-ae9d-aa9b4c20ffc9",
       "939a27f5-d515-32a0-909f-b906be28bb0b",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
@@ -1117,6 +1122,7 @@
       "8fce78f5-659b-3678-ab53-282b196cfeca",
       "a09a3159-9dfa-3231-8621-9acc188cc6b8",
       "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
+      "57e87ad2-6f87-3d5b-a108-09270993f566",
       "a2e759e5-beb1-3368-8735-28216f86bcf5",
       "f2df3611-077e-3164-b6fd-d41d70031779",
       "0f32b3af-f13b-3620-8bac-0ebbd1c99575",
@@ -1183,13 +1189,14 @@
       "af2cfd65-c95c-3cdd-8ddc-04654660a6e1",
       "a0b1109e-1520-3528-9d82-92a845c4114c",
       "5a163987-3090-38c5-8a40-bc332343f670",
-      "b53c7526-06bf-376a-a595-0c4c2bed0b92",
       "c4d7bcc5-063d-3f8d-b5d4-fbbe04280a15",
+      "57e87ad2-6f87-3d5b-a108-09270993f566",
       "140693fd-6c38-33d1-a58d-208b47d44496",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "1d2bec5f-664b-3280-bfd0-94be20d06182",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "e22de729-96a8-3548-a243-b920805e7269",
+      "b53c7526-06bf-376a-a595-0c4c2bed0b92",
       "d330ce3b-05ea-3d6a-b41e-72225a39d4a8",
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "39f9dfda-6a76-3dfd-8657-be0568a7e3fa",
@@ -1286,8 +1293,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
-      "70809560-1de2-4f6c-bfc7-92939073f91b",
       "f09e3a55-aa15-4500-9755-e0147297c9eb",
+      "385f1fa2-3614-3349-9464-4dd6640f6ca5",
       "87f5af15-9d00-397a-83ff-06001ca72015",
       "51e4be81-aa39-37a7-a476-f200ba26489e",
       "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
@@ -1297,13 +1304,15 @@
       "4e29f23c-e8f4-3c5e-93ae-f8e7354284a5",
       "bf049911-44c6-35d6-b709-c87a910d6b23",
       "ec602d66-4a85-3519-bf2e-84e82419d40f",
-      "dff460df-dfa2-315a-a776-35c03d2374dc",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "3df46ee7-9d9e-460f-9a22-fb00158a8472",
       "d87614db-3cc9-3870-a1d4-70a0d2af96b5",
+      "57e87ad2-6f87-3d5b-a108-09270993f566",
       "4db2d56f-26c8-3d1d-a06a-f35ab5c74666",
       "538c4495-0713-3468-bf9f-56d0dd92b17d",
       "1e600893-b90a-351e-ba46-88309aef018b",
+      "70809560-1de2-4f6c-bfc7-92939073f91b",
+      "dff460df-dfa2-315a-a776-35c03d2374dc",
       "8e76a720-46a5-350f-872f-aaf773834922",
       "d95037e4-424c-3008-ab13-9f9e6f6905cc",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
@@ -1583,9 +1592,7 @@
       "670852da-22c0-3406-902b-77bf4da548fd",
       "913b39fb-2602-3e03-8ae1-a100481469be",
       "5054db77-22dc-33c5-968c-f278524d5f2d",
-      "b104fdf0-062d-34dd-bf22-0acdb333726a",
-      "763a07d3-c6ef-3dc1-97ce-b65287024e06",
-      "7ae803d9-7dfa-3a20-ae8d-24bcb454431a"
+      "b104fdf0-062d-34dd-bf22-0acdb333726a"
     ],
     "AMZN": [
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
@@ -1603,6 +1610,7 @@
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
+      "57e87ad2-6f87-3d5b-a108-09270993f566",
       "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "6504224f-ef4a-3f45-aa4d-e7f636f67bd3",
@@ -1708,6 +1716,8 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "385f1fa2-3614-3349-9464-4dd6640f6ca5",
+      "57e87ad2-6f87-3d5b-a108-09270993f566",
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
@@ -1831,6 +1841,7 @@
       "e22de729-96a8-3548-a243-b920805e7269",
       "bce00462-c5c1-3f2c-b579-312832198b80",
       "9bcd19ab-7d6f-366d-af3c-90054bc9fa9e",
+      "57e87ad2-6f87-3d5b-a108-09270993f566",
       "09d87a35-751e-3294-8414-0c559d56bbea",
       "42958afa-0225-31b0-a865-45f2f3f3c6ad",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
@@ -2068,8 +2079,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -2081,9 +2092,9 @@
       "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
       "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
-      "75f833fb-c1ec-3c45-a5a8-13fd03f59716",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "db57e827-f5d9-3052-8342-10c3c4e58d69",
+      "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
       "c87c95ad-f763-3d1b-bb15-5fa321e543d9",
       "073f3ed0-98b4-32bd-8f71-d38e2fe9bcf0",
       "12e913b1-b99e-320e-977f-2f4b23e76528",
@@ -2092,7 +2103,7 @@
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
-      "63f1c9d9-f6c5-3f37-becb-7b21ed5dc01d",
+      "75f833fb-c1ec-3c45-a5a8-13fd03f59716",
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
       "9d3e286b-30b2-46e5-a7fa-209c2e528c91",
       "18c05fb7-d3f7-3848-8218-aa0a3558d943",
@@ -2255,88 +2266,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-21T18:29:28+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf Corning, einen unabhängigen Hersteller, der keine direkte Auswirkung auf Meta hat. Das Lagebild zeigt stabilisierte Rohstoffe und Marktdynamiken, was für Meta neutral ist.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Corning Once Fell 99%; Optical Now Half Of Sales",
-          "link": "https://www.trefis.com/stock/glw/articles/636938/corning-fell-99-when-fiber-was-72-of-sales-ai-fiber-is-49-now/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:29:36+00:00",
-      "symbol": "SPY",
-      "decision": "neu_pruefen",
-      "reason": "strukturelle Änderung in der Geschäftsstrategie oder Struktur von Corning, das Unternehmen ist ein Zulieferer für viele Unternehmen im S&P 500, was die zukünftige Abhängigkeit und Marktkonkurrenz beeinflussen könnte.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Corning Once Fell 99%; Optical Now Half Of Sales",
-          "link": "https://www.trefis.com/stock/glw/articles/636938/corning-fell-99-when-fiber-was-72-of-sales-ai-fiber-is-49-now/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:34:24+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen betreffen die Websiten von Shopify und Ingram Micro und potenzielle neue Geschäftsfelder. Diese Informationen sind nicht direkt relevant für die Aktie GOOGL und die aktuellen positiven Trends.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Shopify Website Development Launch Checks Cover the Product Facts Shopping Engines Read",
-          "link": "https://finance.yahoo.com/small-business/articles/shopify-website-development-launch-checks-183000076.html?.tsrc=rss"
-        },
-        {
-          "title": "Ingram Micro Expands Google Cloud Alliance: A New Growth Catalyst?",
-          "link": "https://finance.yahoo.com/technology/ai/articles/ingram-micro-expands-google-cloud-172400319.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:39:24+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Vistra und Bank of America, die keine direkte Beziehung zu Amazon haben. Die Lagebildanalyse weist keine spezifischen Risiken oder Chancen für Amazon hin, die eine Änderung der Strategie erfordern würden.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Could Vistra Actually Climb 47%? Or Is Bank of America Totally Wrong?",
-          "link": "https://www.tikr.com/blog/could-vistra-actually-climb-47-or-is-bank-of-america-totally-wrong?ref=yahoofinance&tlnk=yf-261221-27x9pvm4&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:39:32+00:00",
-      "symbol": "ANT",
-      "decision": "nachkaufen",
-      "reason": "starker Kursrückgang aus Panik oder Marktstimmung, das Unternehmen selbst ist nicht nachhaltig getroffen.",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "Anthropic Is Plummeting Today. Is the Artificial Intelligence (AI) Stock a Buy for 2027?",
-          "link": "https://www.fool.com/investing/2026/12/21/anthropic-is-plummeting-today-is-the-artificial-intelligence-ai-stock-a-buy-for-2027/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-21T18:44:21+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf die CEO von The Motley Fool und spricht über eine unbeachtete Chancenmeldung im AI Boom. Dies ist ein persönlicher Standpunkt und bezieht sich nicht direkt auf Nvidia. Gegeben die aktuelle negativen Trends und die Abhängigkeiten, bleibt die Strategie derzeit inakti",
-      "by": "Sprachmodell",
-      "headlines": [
-        {
-          "title": "The Motley Fool's CEO Sees an Overlooked Opportunity in the AI Boom",
-          "link": "https://www.fool.com/investing/2026/12/21/the-motley-fool-s-ceo-sees-an-overlooked-opportunity-in-the-ai-boom/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-21T18:44:25+00:00",
       "symbol": "AMZN",
@@ -5240,6 +5169,93 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/market-chatter-meta-platforms-faces-101855340.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-22T10:40:02+00:00",
+      "symbol": "AAPL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Trump: “You Do Business in India, There’s No More Tariffs.” What About Apple’s iPhones?",
+          "link": "https://www.tikr.com/blog/trump-you-do-business-in-india-theres-no-more-tariffs-what-about-apples-iphones?ref=yahoofinance&tlnk=yf-261222-p4p9rqxh&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T10:40:04+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": [
+        {
+          "title": "1 \"Magnificent Seven\" Stock to Buy Confidently in 2027, and 2 to Avoid",
+          "link": "https://www.fool.com/investing/2026/12/22/1-magnificent-seven-stock-to-buy-confidently-in-2027-and-2-to-avoid/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T10:40:05+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile verweist nur auf einen Vergleich von Nvidia mit Alphabet im Kontext von AI-Stocks und stellt keine konkreten Kursrelevanten Informationen dar. Die aktuelle Strategie rechnet auf Tageskerzen und erwartet den Abschluss des Tages, bevor Handlungen erfolgen. Derzeitige geopolitischen Spa",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Better Bargain AI Stock For 2027: Nvidia vs. Alphabet",
+          "link": "https://www.fool.com/investing/2026/12/22/better-bargain-ai-stock-for-2027-nvidia-vs-alphabet/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T10:40:08+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "1 \"Magnificent Seven\" Stock to Buy Confidently in 2027, and 2 to Avoid",
+          "link": "https://www.fool.com/investing/2026/12/22/1-magnificent-seven-stock-to-buy-confidently-in-2027-and-2-to-avoid/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T10:40:10+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Better Bargain AI Stock For 2027: Nvidia vs. Alphabet",
+          "link": "https://www.fool.com/investing/2026/12/22/better-bargain-ai-stock-for-2027-nvidia-vs-alphabet/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-22T10:40:11+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "1 \"Magnificent Seven\" Stock to Buy Confidently in 2027, and 2 to Avoid",
+          "link": "https://www.fool.com/investing/2026/12/22/1-magnificent-seven-stock-to-buy-confidently-in-2027-and-2-to-avoid/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -5295,6 +5311,18 @@
     },
     "META": {
       "since": "2026-12-22T10:30:08+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": ""
+    },
+    "AAPL": {
+      "since": "2026-12-22T10:40:03+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": ""
+    },
+    "GOOGL": {
+      "since": "2026-12-22T10:40:10+00:00",
       "timeframe": "1d",
       "count": 1,
       "reason": ""
