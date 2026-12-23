@@ -11,6 +11,7 @@ import json
 import os
 import shutil
 import sys
+from importlib.util import find_spec
 
 from .home import Home
 from .mcp_server import NAME
@@ -37,16 +38,23 @@ def command(program: str, home: Home, prompt_file: str, extra: list[str]) -> lis
     return ["codex", *flags, "--sandbox", "read-only", *extra]
 
 
-def launch(program: str, home: Home, extra: list[str]) -> None:
-    """Ersetzt diesen Prozess durch das gewählte Programm."""
+def prepare(program: str, home: Home, extra: list[str]) -> tuple[list[str], str]:
+    """(Befehl, Arbeitsordner). Schreibt die Beschreibung in eine Datei, die das Programm beim Start liest."""
     name, url = PROGRAMS[program]
     if shutil.which(program) is None:
         raise ProviderError(f"{name} ist nicht installiert", f"Anleitung: {url}")
+    if find_spec("mcp") is None:
+        raise ProviderError("Für die Werkzeuge fehlt das Paket mcp", 'Installieren: pip install -e ".[cli]"')
     folder = home.data / "agent"  # eigener leerer Ordner, damit keine fremden Projektdateien mitgelesen werden
     folder.mkdir(parents=True, exist_ok=True)
     prompt = folder / "system.md"
     prompt.write_text(system_prompt(), encoding="utf-8")
-    args = command(program, home, str(prompt), extra)
+    return command(program, home, str(prompt), extra), str(folder)
+
+
+def launch(program: str, home: Home, extra: list[str]) -> None:
+    """Ersetzt diesen Prozess durch das gewählte Programm."""
+    args, folder = prepare(program, home, extra)
     os.chdir(folder)
     sys.stdout.flush()
     os.execvp(args[0], args)
