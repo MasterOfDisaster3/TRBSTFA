@@ -87,8 +87,8 @@
       "strategy": "trend_rsi(4, 30, 50, 100)"
     }
   ],
-  "fx_rate_to_eur": 0.9362999433997033,
-  "last_equity": 10033.830299983978,
+  "fx_rate_to_eur": 0.9363999660652172,
+  "last_equity": 10032.075325618744,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1997,6 +1997,10 @@
     {
       "time": "2026-12-23T20:41:28+00:00",
       "equity": 10033.83
+    },
+    {
+      "time": "2026-12-23T20:56:27+00:00",
+      "equity": 10032.08
     }
   ],
   "start_capital": 10000.0,
@@ -2149,13 +2153,14 @@
       "af894dd2-87ba-3bad-b754-8002db05d6c7",
       "cf26d42b-15d3-3bb6-9fb7-751e4e45541d",
       "221c689d-72db-3c71-923d-74b59e33a1f5",
-      "c3f0d6ea-fc85-3a90-a888-84cc9ffa3382",
       "a1efd620-1388-35a9-a538-6cb6d926bb8f",
+      "eca5ac8f-3a34-318e-b5f4-7c19d156c7fd",
       "1be3a6c2-923f-36b8-8ba9-9351d54fa652",
       "23809524-a270-354e-a402-54a5fa821332",
       "4d384042-e60b-3c60-babc-8345a2b558d3",
       "df90b418-bedc-3786-9374-63a666bb9675",
       "4c1d1d7c-61f1-33d3-be9c-30f8755256bb",
+      "c3f0d6ea-fc85-3a90-a888-84cc9ffa3382",
       "bba1d831-9623-3c04-9c1f-538c8aab2a73",
       "27b7c243-90ab-3c78-8a85-117187bba9df",
       "105fb08f-5af8-3979-8748-cc17edf1bd1b",
@@ -2360,6 +2365,10 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "82f683f9-83b4-3e05-ad4b-35755fa73478",
+      "6cc69b91-777b-3e86-b324-817b407de139",
+      "a26e6765-9202-31eb-b2d6-fca270cad9fc",
+      "eca5ac8f-3a34-318e-b5f4-7c19d156c7fd",
       "e354fb7a-1a1d-3283-9e09-b615ce91b7b3",
       "dde93a65-7af5-3978-9214-d74a0ad58921",
       "9d3aecf9-6302-3d99-9f94-1d3cafb6988e",
@@ -2367,17 +2376,19 @@
       "425e8d1f-1932-3c0f-8fc1-fe25dd627e64",
       "924770c1-e8a7-3846-86ba-3ae614175a9d",
       "c3a9a459-532a-31e7-9db6-d39b73ea8b34",
+      "10cb6060-288e-3ad0-9a1e-57119cfbc2e4",
+      "34e4a4a6-1d12-3299-80da-f12ab30e9f6c",
+      "e5e36a85-9faf-3bbb-91da-ff9a79d59998",
+      "9664b95d-666f-3741-a447-2315a18baee8",
+      "501a6335-0668-351d-80dc-8a4fbe966134",
+      "ee79092f-a0a2-350a-b41b-9aac1c537595",
+      "6ff84094-748a-32a6-afd1-c818032bbcd5",
+      "e58c47f8-d52f-3ee1-a8f2-eca6fb9bef8f",
       "0c24a090-26b5-3438-98de-a6e379a30a50",
       "0e6d5721-92fc-31ba-b03f-2a9d7b31295c",
-      "34e4a4a6-1d12-3299-80da-f12ab30e9f6c",
       "2da9c943-aa6b-383f-8337-cd80ceac0d98",
       "da94db78-a030-3efd-bca2-0b748aeaf6fd",
       "d73f067f-6582-3c86-9de8-99efafa88592",
-      "9664b95d-666f-3741-a447-2315a18baee8",
-      "ee79092f-a0a2-350a-b41b-9aac1c537595",
-      "501a6335-0668-351d-80dc-8a4fbe966134",
-      "6ff84094-748a-32a6-afd1-c818032bbcd5",
-      "e58c47f8-d52f-3ee1-a8f2-eca6fb9bef8f",
       "58744bf4-8369-3c29-abc4-ab45dab4d2f9",
       "67d1090e-62e4-3bd5-b56f-bacb4165413b",
       "aa1d2faf-f2db-3c25-a7d6-8dc87e826f2c",
@@ -2653,13 +2664,7 @@
       "7df12489-47da-3993-8ea1-f944263e4ca0",
       "a577f032-ba02-31d2-a9ec-3243b4e36896",
       "a59978c7-0661-394c-b915-35bce74421cb",
-      "a6b2634a-f259-3798-b83a-ff717fdd8902",
-      "e089fb8b-2d86-3292-8f3f-031157d3e1bc",
-      "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
-      "d62b43b9-2dc9-3d32-b580-7772ef307562",
-      "9ad79d0e-7003-322f-af5f-a3d8a6519eff",
-      "483683fa-1af3-3b82-ae58-17ea91ce408d",
-      "ca400d65-8e3d-3162-8798-18f375e4c29a"
+      "a6b2634a-f259-3798-b83a-ff717fdd8902"
     ],
     "AMZN": [
       "216d6278-809e-4cce-9718-3324f9276146",
@@ -2924,6 +2929,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "eca5ac8f-3a34-318e-b5f4-7c19d156c7fd",
       "aaa37451-1769-3e3a-bc85-fd83608c546e",
       "d9e16960-b3b8-3873-acfc-9d995160cc08",
       "7a38e109-a982-463b-9141-db35e798db81",
@@ -3610,8 +3616,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3918,50 +3924,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-23T20:41:19+00:00",
-    "MSFT": "2026-12-23T20:41:20+00:00",
-    "NVDA": "2026-12-23T20:41:21+00:00",
-    "AMZN": "2026-12-23T20:41:20+00:00",
-    "GOOGL": "2026-12-23T20:41:23+00:00",
-    "META": "2026-12-23T20:41:18+00:00",
-    "JPM": "2026-12-23T20:41:21+00:00",
-    "XOM": "2026-12-23T20:41:22+00:00",
-    "KO": "2026-12-23T20:41:22+00:00",
-    "SPY": "2026-12-23T20:41:24+00:00",
-    "SH": "2026-12-23T20:41:17+00:00",
-    "PSQ": "2026-12-23T20:41:20+00:00",
-    "ANT": "2026-12-23T20:41:26+00:00"
+    "AAPL": "2026-12-23T20:56:21+00:00",
+    "MSFT": "2026-12-23T20:56:21+00:00",
+    "NVDA": "2026-12-23T20:56:21+00:00",
+    "AMZN": "2026-12-23T20:56:22+00:00",
+    "GOOGL": "2026-12-23T20:56:22+00:00",
+    "META": "2026-12-23T20:56:23+00:00",
+    "JPM": "2026-12-23T20:56:22+00:00",
+    "XOM": "2026-12-23T20:56:24+00:00",
+    "KO": "2026-12-23T20:56:22+00:00",
+    "SPY": "2026-12-23T20:56:24+00:00",
+    "SH": "2026-12-23T20:56:26+00:00",
+    "PSQ": "2026-12-23T20:56:26+00:00",
+    "ANT": "2026-12-23T20:56:26+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-23T01:00:30+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T01:00:31+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T01:00:47+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf kurzfristige Marktgeruchtschwerungen hin, die bis zum PCE-Datenabschluss noch nicht sichtbar sind. Die gestiegenen Rohölpreise und der sinkende VIX-Index deuten auf mehr Marktvorfreude. Zinsanpassungen und globale Risiken sind im Moment noch nicht sichtbar.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-23T01:00:51+00:00",
       "symbol": "ANT",
@@ -5860,6 +5838,34 @@
       "asked": false,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-23T20:56:22+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T20:56:22+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T20:56:23+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -5867,15 +5873,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 152.95,
+      "last": 152.79,
       "anchor": 111.04,
       "zone": [
-        133.42,
-        145.08
+        133.4,
+        145.05
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-23T20:41:26+00:00"
+      "time": "2026-12-23T20:56:26+00:00"
     }
   },
   "news_block": {
@@ -5942,7 +5948,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-23T20:41:28+00:00",
+    "time": "2026-12-23T20:56:27+00:00",
     "by": "GitHub"
   }
 }
