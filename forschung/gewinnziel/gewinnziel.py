@@ -182,14 +182,14 @@ def read(path):
         return list(csv.DictReader(fh))
 
 
-def depot(trades, prices, days, seed):
+def depot(trades, prices, days, seed, cost=COST):
     """Zehn Plätze, je ein Zehntel des Depots. trades: je Kauftag (Aktie, Verkaufstag, Verhältnis der Kurse)."""
     rng = np.random.default_rng(seed)
     cash, open_, value = 1.0, {}, np.empty(days)
     for d in range(days):
         for s in [s for s, p in open_.items() if p[1] <= d]:
             amount, _, ratio, _ = open_.pop(s)
-            cash += amount * ratio * (1 - COST)
+            cash += amount * ratio * (1 - cost)
         held = sum(p[0] * prices[s][d] / p[3] for s, p in open_.items())
         value[d] = cash + held
         todays = [t for t in trades.get(d, ()) if t[0] not in open_]
@@ -201,7 +201,7 @@ def depot(trades, prices, days, seed):
                 if amount <= 0:
                     break
                 cash -= amount
-                open_[s] = (amount * (1 - COST), x, ratio, prices[s][d])
+                open_[s] = (amount * (1 - cost), x, ratio, prices[s][d])
     return value
 
 
@@ -220,8 +220,8 @@ def regress(y, x):
 
 
 def _depot_job(args):
-    trades, prices, days = args
-    return np.mean([np.diff(np.log(depot(trades, prices, days, s))) for s in range(DRAWS)], axis=0)
+    trades, prices, days, cost = args
+    return np.mean([np.diff(np.log(depot(trades, prices, days, s, cost))) for s in range(DRAWS)], axis=0)
 
 
 def main(folder: Path) -> None:
@@ -256,7 +256,8 @@ def main(folder: Path) -> None:
                     st.append((net, net - m, x - e, why, crv))
         cut = {s: p[start:] for s, p in prices.items()}
         n = days - start
-        daily = dict(zip(variants, pool.map(_depot_job, [(variants[k], cut, n) for k in variants])))
+        # COST mitgeben: macOS startet Prozesse neu, dort gilt sonst wieder der Wert aus der Datei
+        daily = dict(zip(variants, pool.map(_depot_job, [(variants[k], cut, n, COST) for k in variants])))
     mk = np.log1p(market[start + 1:])
     half = bisect.bisect_left(calendar, SPLIT) - start - 1
     lines = ["# Gewinnziel 2:1: Ergebnis", "", f"{len(stocks)} Aktien, {calendar[start]} bis {calendar[-1]}. Prüfplan in README.md.", ""]
