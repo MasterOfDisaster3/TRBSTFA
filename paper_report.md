@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,367.00 |
-| Marktwert Portfolio | 927.48 | 868.77 |
-| Liquidität (Cash) | 9,105.74 | 8,529.34 |
-| **Depotwert gesamt** | **10,033.22** | **9,398.11** |
-| **Performance seit Start** | **+33.22 (+0.33 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.75 % | |
+| Startkapital | 10,000.00 | 9,363.00 |
+| Marktwert Portfolio | 928.09 | 868.98 |
+| Liquidität (Cash) | 9,105.74 | 8,525.70 |
+| **Depotwert gesamt** | **10,033.83** | **9,394.67** |
+| **Performance seit Start** | **+33.83 (+0.34 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.81 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
 
 - AAPL (aufwaerts): hold – Kein Signal
 - MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal; 4 neue Meldung(en), Regel: kauf_pausieren (Stichwortregel: negative Meldung, Käufe pausiert)
 - AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- META (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
 - JPM (seitwaerts): hold – Kein Signal
 - XOM (aufwaerts): hold – Kein Signal
 - KO (aufwaerts): hold – Kein Signal
@@ -31,7 +31,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 309.16 | 927.48 | +1.57 |
+| JPM | 3 | 304.38 | 309.36 | 928.09 | +1.64 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
