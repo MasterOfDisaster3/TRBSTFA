@@ -187,7 +187,7 @@ button.row:hover .badge{background:var(--card)}
 .engines{display:grid;gap:14px;max-width:860px;margin:0 auto}.engines>.quiet{padding:0 2px}
 .engine{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:12px 0}.engine+.engine{border-top:1px solid var(--grid)}.engine .badge{width:34px;color:var(--mute)}.engine .badge.now{background:var(--up);color:var(--card)}
 .engine .who small{white-space:normal}.engine .who b{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;white-space:normal}.engine .chip{height:23px;font-size:12.5px}.engine.off .who b,.engine.off .badge{color:var(--mute)}
-.engine-do{display:flex;flex-wrap:wrap;gap:8px}.engine-do select{height:36px;max-width:100%;padding:0 10px;border:0;border-radius:9px;background:var(--soft);color:inherit;font:inherit;font-size:14px}
+.engine-do{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.engine-do select{height:36px;max-width:100%;padding:0 10px;border:0;border-radius:9px;background:var(--soft);color:inherit;font:inherit;font-size:14px}
 .order{display:grid}.order button{display:grid;place-items:center;width:36px;height:26px;border-radius:7px;color:var(--mute)}.order button:hover:enabled{background:var(--soft)!important;color:var(--ink)}.order button:disabled{opacity:.25;cursor:default}.order .ico{width:17px;height:17px}
 
 @media (max-width:1180px){.v-chart{grid-template-columns:minmax(0,1fr)}.v-chart>.list{position:static;display:flex;gap:6px;overflow-x:auto;padding:6px;max-height:none;scrollbar-width:none}.v-chart .list .row{width:auto;margin:0;flex:none;grid-template-columns:auto auto;gap:9px;padding:5px 11px 5px 5px!important}.list .who,.list .spark,.list .end b{display:none!important}}

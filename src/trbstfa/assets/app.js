@@ -351,7 +351,7 @@ class Talk {
 }
 
 /* ---------------------------------------------------------------- Anbieter: welche KI welche Aufgabe übernimmt */
-const ROLE_ICON = {gespraech: 'chat', entscheider: 'spark', diktat: 'mic'}, ENGINE_ACTION = {installieren: ['Installieren', 'kauf'], anmelden: ['Anmelden', 'profile'], aktualisieren: ['Aktualisieren', 'history'], oeffnen: ['Öffnen', 'out']};
+const ROLE_ICON = {gespraech: 'chat', entscheider: 'spark', diktat: 'mic'}, ENGINE_ACTION = {installieren: ['Installieren', 'kauf'], anmelden: ['Anmelden', 'profile'], aktualisieren: ['Aktualisieren', 'history'], abbrechen: ['Abbrechen', 'close'], oeffnen: ['Öffnen', 'out']};
 class Engines {
   constructor(root, app) { Object.assign(this, {root, app, src: app.source.engines}); }
   get visible() { return this.app.route.area === 'chat' && !this.root.hidden && !document.hidden; }
@@ -359,8 +359,8 @@ class Engines {
     clearTimeout(this.timer); try { this.data = await this.src.load(); this.render(); } catch (e) { fill(this.root, h('p', 'fail', icon('warn'), e.message)); return; }
     const wait = this.data.anbieter.some(a => a.zustand === 'arbeitet') ? 2000 : 30000; this.timer = setTimeout(() => this.visible && this.load(), wait); // Installieren dauert, sonst reicht ein seltener Blick
   }
-  async change(action, body, tell) {
-    if (this.busy) return; this.busy = true; let r; try { r = await this.src.change(action, body); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.busy = false;
+  async change(action, body, tell, now) { // now: was sofort zu sehen ist, die Antwort des Servers gilt danach
+    if (this.busy) return; this.busy = true; if (now) { now(); this.render(); } let r; try { r = await this.src.change(action, body); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.busy = false;
     if (tell || !r.ok) this.app.toast(r); await this.load(); if (this.app.talk) this.app.talk.sig = '';
   }
   render() {
@@ -370,14 +370,14 @@ class Engines {
   }
   role(r, list) {
     const now = list.find(a => a.an && a.zustand === 'bereit'), ids = list.map(a => a.id);
-    return h('section', 'card', this.app.head(r.name, ROLE_ICON[r.id] || 'chat'), !now && h('p', 'fail', icon('warn'), 'Gerade ist hier kein Anbieter bereit.'), list.map((a, i) => this.row(r, a, i, ids, a === now)));
+    return h('section', 'card', this.app.head(r.name, ROLE_ICON[r.id] || 'chat'), !now && (list.some(a => a.an) ? h('p', 'fail', icon('warn'), 'Gerade ist hier kein Anbieter bereit.') : el('p', 'quiet', 'Ausgeschaltet')), list.map((a, i) => this.row(r, a, i, ids, a === now)));
   }
   row(r, a, i, ids, now) {
-    const key = (node, name) => { node.dataset.k = `${r.id}/${a.id}/${name}`; return node; }, move = (to, label, ico) => { const b = key(btn('', `${a.name}: ${label}`, () => { const next = [...ids]; next.splice(to, 0, next.splice(i, 1)[0]); this.change('reihenfolge', {rolle: r.id, ids: next}); }, icon(ico)), ico); b.disabled = to < 0 || to >= ids.length; return b; };
-    const sw = key(btn('switch', `${a.name} verwenden`, () => this.change('anbieter', {id: a.id, an: !a.an}), h('i')), 'an'); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', a.an);
+    const key = (node, name) => { node.dataset.k = `${r.id}/${a.id}/${name}`; return node; }, move = (to, label, ico) => { const b = key(btn('', `${a.name}: ${label}`, () => { const next = [...ids]; next.splice(to, 0, next.splice(i, 1)[0]); this.change('reihenfolge', {rolle: r.id, ids: next}, false, () => { r.reihenfolge = next; }); }, icon(ico)), ico); b.disabled = to < 0 || to >= ids.length; return b; };
+    const sw = key(btn('switch', `${a.name} verwenden`, () => this.change('anbieter', {id: a.id, an: !a.an}, false, () => { a.an = !a.an; }), h('i')), 'an'); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', a.an);
     const pick = a.modelle?.length > 1 && key(el('select'), 'modell'); if (pick) { for (const [id, name] of a.modelle) { const o = el('option', '', name); o.value = id; pick.append(o); } pick.value = a.modell; pick.setAttribute('aria-label', `Modell von ${a.name}`); pick.onchange = () => this.change('modell', {id: a.id, modell: pick.value}); }
     const meta = [a.abrechnung, a.version && `Version ${a.version}`, a.modelle?.length === 1 && a.modelle[0][1]].filter(Boolean).join(' · ');
-    return h('div', 'engine' + (a.an ? '' : ' off'), h('span', 'badge' + (now ? ' now' : ''), String(i + 1)), h('span', 'who', h('b', '', a.name, a.an && this.state(a, now)), a.text && el('small', '', a.text), meta && el('small', '', meta)), h('span', 'engine-do', pick, this.action(a, key)), sw, h('span', 'order', move(i - 1, 'nach oben', 'up'), move(i + 1, 'nach unten', 'down')));
+    return h('div', 'engine' + (a.an ? '' : ' off'), h('span', 'badge' + (now ? ' now' : ''), String(i + 1)), h('span', 'who', h('b', '', a.name, a.an && this.state(a, now)), a.text && !(a.zustand === 'aufgebraucht' && a.wieder_ab) && el('small', '', a.text), meta && el('small', '', meta)), h('span', 'engine-do', pick, this.action(a, key)), sw, h('span', 'order', move(i - 1, 'nach oben', 'up'), move(i + 1, 'nach unten', 'down')));
   }
   state(a, now) {
     if (now) return h('span', 'chip ok', icon('check'), 'aktiv'); if (a.zustand === 'bereit') return h('span', 'chip', 'bereit'); if (a.zustand === 'fehler') return h('span', 'chip low', icon('warn'), 'Fehler');
@@ -385,8 +385,8 @@ class Engines {
     return h('span', 'chip mid', icon('clock'), t ? `wieder ab ${today ? '' : clock(t, {day: '2-digit', month: '2-digit'}) + ' '}${hm(t)}` : 'aufgebraucht');
   }
   action(a, key) {
-    if (a.zustand === 'arbeitet') return h('span', 'step', el('i', 'spin'), el('span', '', 'läuft')); if (a.zugang && a.zustand === 'anmelden') return key(btn('ghost', '', () => this.app.openAccess(a.zugang), icon('key'), 'Schlüssel eintragen'), 'tun');
-    if (!a.aktion) return null; const [name, ico] = ENGINE_ACTION[a.aktion] || [a.aktion[0].toUpperCase() + a.aktion.slice(1), 'next']; return key(btn('ghost', '', () => this.change('aktion', {id: a.id, aktion: a.aktion}, true), icon(ico), name), 'tun');
+    const wait = a.zustand === 'arbeitet' && el('i', 'spin'); if (a.zugang && a.zustand === 'anmelden') return key(btn('ghost', '', () => this.app.openAccess(a.zugang), icon('key'), 'Schlüssel eintragen'), 'tun');
+    if (!a.aktion) return wait; const [name, ico] = ENGINE_ACTION[a.aktion] || [a.aktion[0].toUpperCase() + a.aktion.slice(1), 'next']; return [wait, key(btn('ghost', '', () => this.change('aktion', {id: a.id, aktion: a.aktion}, true), icon(ico), name), 'tun')];
   }
 }
 
