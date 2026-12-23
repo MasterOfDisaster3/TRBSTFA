@@ -23,6 +23,7 @@ from pathlib import Path
 
 from . import net
 from .decider import COMPANY, SEVERITY, connect
+from .news import visible
 from .tuning import default_path, value_of
 
 FEEDS = [f"https://news.google.com/rss/headlines/section/topic/{t}?hl=en-US&gl=US&ceid=US:en" for t in ("WORLD", "BUSINESS")]
@@ -79,8 +80,8 @@ def fetch_world(timeout: float = 15.0) -> list[dict]:
 def parse(xml: bytes) -> list[dict]:
     out = []
     for it in ET.fromstring(xml).iter("item"):
-        source = (it.findtext("source") or "").strip()
-        title = (it.findtext("title") or "").strip().removesuffix(f" - {source}")
+        source = visible(it.findtext("source"))
+        title = visible(it.findtext("title")).removesuffix(f" - {source}")
         try:
             when = parsedate_to_datetime(it.findtext("pubDate") or "").astimezone(timezone.utc).isoformat()
         except (TypeError, ValueError):

@@ -9,7 +9,7 @@ Der Text bleibt innerhalb eines Gesprächs unverändert. Wechselnde Fakten komme
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .. import notes, settings, view
 from ..odds import level_risk
@@ -110,6 +110,9 @@ def situation_parts(home: Home) -> dict[str, str]:
     if s.exists:
         parts["depot"] = (f"Depot: {settings.number(s.total, 2)} $ ({s.return_pct:+.2f} % seit {s.start_date}), davon "
                           f"{settings.number(s.cash, 2)} $ Liquidität. Portfolio: " + (", ".join(p.symbol for p in s.positions) or "leer") + ".")
+        if fresh := [t for t in s.trades if now - t.time < timedelta(days=1)][:4]:
+            parts["trades"] = "In den letzten 24 Stunden ausgeführt: " + "; ".join(
+                f"{t.time.astimezone(view.VIENNA):%d.%m. %H:%M} {t.side} {t.symbol} zu {settings.number(t.price, 2)} $ ({t.reason})" for t in fresh) + "."
         if s.stale:
             parts["betrieb"] = "Der letzte Stand ist älter als 20 Minuten, der Bot läuft vermutlich gerade nicht."
         if s.loss_halt:
@@ -117,7 +120,8 @@ def situation_parts(home: Home) -> dict[str, str]:
     if waiting := notes.open_notes(home.notes):
         parts["notizen"] = f"{len(waiting)} offene Notiz(en) aus dem Chart warten auf eine Antwort (notizen_lesen)."
     if known := memory.entries(home.memory):
-        parts["gemerkt"] = "\n".join(["Was ich mir gemerkt habe:"] + [f"- [{e['id']}, {e['time'][:10]}] {e['text']}" for e in known])
+        parts["gemerkt"] = "\n".join(["Was ich mir gemerkt habe:"] + [
+            f"- [{e['id']}, {e['time'][:10]}] {e['text']}" + (f" (seine Worte: „{e['wortlaut']}“)" if e.get("wortlaut") else "") for e in known])
     return parts
 
 
