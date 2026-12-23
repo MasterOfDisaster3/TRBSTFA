@@ -17,14 +17,21 @@ Die Wahrscheinlichkeiten sind nicht geeicht. Wie oft das Modell recht hat, zeigt
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 
 from .tuning import Knob, default_path, register, value_of
 
 DEFAULT_URL = "http://localhost:11434"
+# Anbieter mit derselben Schnittstelle: Adresse und Umgebungsvariable des Schlüssels. Bewusst fest im Code und keine
+# Stellschraube, damit keine Einstellung den Schlüssel an eine fremde Adresse schicken kann.
+PROVIDERS = {"openrouter": ("https://openrouter.ai/api/v1/decisions", "OPENROUTER_API_KEY")}
+# Schwelle für "echtes Ereignis" je Modell. Nur wer im Vergleich (forschung/entscheider) war, steht hier.
+MIN_EVENT = {"pplx-decider-flash": 0.5, "d3:4b": 0.85, "nimble-v3": 0.2}
 
 COMPANY = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "Nvidia", "AMZN": "Amazon", "GOOGL": "Alphabet (Google)",
            "META": "Meta Platforms", "JPM": "JPMorgan Chase", "XOM": "ExxonMobil", "KO": "Coca-Cola",
@@ -48,8 +55,8 @@ SEVERITY = ["No effect on the share price", "Minor effect, usual daily noise", "
             "Severe effect, threatens the business or changes the company"]
 
 register(
-    Knob("entscheider.modell", "Lokales Modell des Entscheiders (Name in Ollama), leer = abgeschaltet", "text", "", per_symbol=False),
-    Knob("entscheider.min_ereignis", "Ab dieser Wahrscheinlichkeit gilt eine Schlagzeile als echtes Firmenereignis", "number", 0.5, 0.05, 0.95),
+    Knob("entscheider.modell", "Modell des Entscheiders, leer = abgeschaltet. Name in Ollama oder openrouter:MODELL; mehrere mit Komma, das nächste springt bei Ausfall ein", "text", "", per_symbol=False),
+    Knob("entscheider.min_ereignis", "Ab dieser Wahrscheinlichkeit gilt eine Schlagzeile als echtes Firmenereignis, 0 = im Vergleich ermittelter Wert des Modells", "number", 0.0, 0.0, 0.95),
     Knob("entscheider.min_sicherheit", "Mindestwahrscheinlichkeit der gewählten Aktion, darunter wird nachgeforscht", "number", 0.5, 0.2, 0.95),
     Knob("entscheider.quellen", "Unabhängige Quellen, die ein Trade auf eine Nachricht braucht", "integer", 2, 2, 5),
     Knob("entscheider.termin_sperre_tage", "So viele Tage vor einem Firmentermin (z. B. Quartalszahlen) kein Nachkauf", "integer", 1, 0, 10),
@@ -121,6 +128,61 @@ class SystemOne:
         answers = self._post("/v1/systemone", {"model": self.model, "state": state, "questions": asked,
                                                "keep_alive": self.keep_alive})["answers"]
         return check(asked, answers)
+
+
+class Hosted(SystemOne):
+    """Entscheidungsmodell bei einem Anbieter. Der Schlüssel kommt nur aus der Umgebungsvariable."""
+
+    def __init__(self, provider: str, model: str, timeout: float = 30.0):
+        self.endpoint, env = PROVIDERS[provider]
+        self.model, self.timeout, self.key = model, timeout, os.environ.get(env, "")
+        if not self.key:
+            raise ValueError(f"{env} ist nicht gesetzt")
+
+    def ask(self, state: str, asked: dict) -> dict:
+        body = json.dumps({"model": self.model, "state": state, "questions": asked}).encode("utf-8")
+        for attempt in (1, 2):
+            req = urllib.request.Request(self.endpoint, data=body, headers={
+                "content-type": "application/json", "authorization": f"Bearer {self.key}"})
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    return check(asked, json.loads(resp.read())["answers"])
+            except urllib.error.HTTPError as exc:
+                wait = str(exc.headers.get("retry-after") or "2")
+                if attempt == 2 or exc.code not in (429, 503) or not wait.isdigit() or int(wait) > 10:
+                    raise  # kurz warten lohnt sich, sonst übernimmt das nächste Modell
+                time.sleep(int(wait))
+        raise AssertionError("unerreichbar")
+
+
+class Chain:
+    """Fragt die Modelle der Reihe nach, bis eines brauchbar antwortet. model ist das Modell der letzten Antwort."""
+
+    def __init__(self, models: list):
+        self.models, self.model = models, models[0].model
+
+    def ask(self, state: str, asked: dict) -> dict:
+        errors = []
+        for m in self.models:
+            try:
+                answers = m.ask(state, asked)
+                self.model = m.model
+                return answers
+            except Exception as exc:  # Ausfall, Ratenlimit, Ablehnung oder unbrauchbare Antwort
+                errors.append(f"{m.model}: {type(exc).__name__}: {exc}")
+        raise RuntimeError("; ".join(errors))
+
+
+def connect(names: str, timeout: float = 30.0):
+    """Modell aus der Einstellung entscheider.modell. None, wenn keines eingestellt oder kein Schlüssel da ist."""
+    models = []
+    for name in filter(None, (n.strip() for n in names.split(","))):
+        provider, _, hosted = name.partition(":")
+        try:
+            models.append(Hosted(provider, hosted, timeout) if provider in PROVIDERS else SystemOne(name, timeout=timeout))
+        except ValueError:
+            continue  # kein Schlüssel: Die übrigen Modelle arbeiten weiter
+    return Chain(models) if models else None
 
 
 class ChatModel(SystemOne):
@@ -220,7 +282,7 @@ def decide(model, situation: Situation, research=None, settings: dict | None = N
 
     try:
         a = ask()
-        if a["ereignis"] < s["min_ereignis"]:
+        if a["ereignis"] < (s["min_ereignis"] or MIN_EVENT.get(model.model, 0.5)):
             return done("weiter", f"Kein konkretes Ereignis zu dieser Firma ({a['ereignis']:.0%})", a["aktion"]["wahl"])
         wish = a["aktion"]["wahl"]
         unsure = a["aktion"]["p"].get(wish, 0) < s["min_sicherheit"]

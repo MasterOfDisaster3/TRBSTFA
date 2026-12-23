@@ -1,6 +1,11 @@
+import json
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from unittest import mock
 
-from trbstfa.decider import ACTIONS, Situation, check, decide, independent_sources, questions
+from trbstfa import decider
+from trbstfa.decider import ACTIONS, Chain, Situation, check, connect, decide, independent_sources, questions
 
 
 def answer(event=0.9, direction="negativ", severity=2.0, action="verkaufen", p=0.8):
@@ -81,6 +86,75 @@ class DeciderTests(unittest.TestCase):
         copy = [{"title": TWO[0]["title"], "source": s} for s in ("A", "B", "C")]
         self.assertEqual(independent_sources("NVDA", HEAD, copy), 1)
         self.assertEqual(independent_sources("NVDA", HEAD, [{"title": "Nvidia opens office", "source": "A"}]), 0)
+
+    def test_threshold_belongs_to_the_model(self):
+        for name, action in (("test", "kauf_pausieren"), ("d3:4b", "weiter")):
+            fake = Fake(answer(0.7, action="kauf_pausieren"))
+            fake.model = name
+            self.assertEqual(decide(fake, situation())["aktion"], action)
+        fake = Fake(answer(0.7, action="kauf_pausieren"))
+        self.assertEqual(decide(fake, situation(), settings={"min_ereignis": 0.8})["aktion"], "weiter")
+
+
+GOOD = {"ereignis": {"noul": 0.9}, "richtung": {"choice": "negativ", "probabilities": {"negativ": 1}}, "tragweite": {"score": 1.2},
+        "aktion": {"choice": "weiter", "probabilities": {"weiter": 0.9}}}
+
+
+class HostedTests(unittest.TestCase):
+    """Anbieter per Schlüssel, nachgestellt mit einem Server auf diesem Rechner."""
+
+    def setUp(self):
+        test = self
+        self.replies, self.seen = [], []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["content-length"])))
+                test.seen.append((body["model"], self.headers.get("authorization")))
+                code, headers, reply = test.replies.pop(0)
+                self.send_response(code)
+                for k, v in headers.items():
+                    self.send_header(k, v)
+                self.end_headers()
+                self.wfile.write(json.dumps(reply).encode())
+
+            def log_message(self, *a):
+                pass
+
+        self.server = HTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        url = f"http://127.0.0.1:{self.server.server_port}/decisions"
+        for patch in (mock.patch.dict(decider.PROVIDERS, {"openrouter": (url, "TEST_KEY")}),
+                      mock.patch.dict("os.environ", {"TEST_KEY": "geheim"})):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def test_rate_limit_waits_then_next_model_takes_over(self):
+        self.replies = [(429, {"retry-after": "0"}, {}), (200, {}, {"answers": GOOD})]
+        model = connect("openrouter:a,openrouter:b")
+        self.assertEqual((decide(model, situation())["modell"], len(self.seen)), ("a", 2))
+        self.replies = [(429, {"retry-after": "3600"}, {}), (200, {}, {"answers": GOOD})]
+        self.assertEqual(decide(model, situation())["modell"], "b")
+        self.assertEqual(self.seen[-1], ("b", "Bearer geheim"))
+
+    def test_refusal_never_counts_as_yes(self):
+        refused = {**GOOD, "ereignis": {"type": "refusal"}}
+        for reply in ({"answers": refused}, {"answers": {}}, {"error": "x"}):
+            self.replies = [(200, {}, reply)]
+            result = decide(connect("openrouter:a"), situation())
+            self.assertEqual(result["aktion"], "weiter")
+            self.assertIn("nichts unternommen", result["grund"])
+            self.assertNotIn("geheim", json.dumps(result))
+
+    def test_without_key_only_local_models_remain(self):
+        with mock.patch.dict("os.environ", {"TEST_KEY": ""}):
+            self.assertIsNone(connect("openrouter:a"))
+            chain = connect("openrouter:a, d3:4b")
+        self.assertEqual([m.model for m in chain.models], ["d3:4b"])
+        self.assertIsInstance(chain, Chain)
+        self.assertIsNone(connect(""))
 
 
 if __name__ == "__main__":

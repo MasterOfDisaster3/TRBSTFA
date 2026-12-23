@@ -27,6 +27,7 @@ from .lab import pooled_ranking, research_symbol, update_repertoire
 from .models import Bar, MarketSnapshot, Mode, Proposal, Side
 from .regime import classify
 from .risk import RiskConfig, RiskManager
+from .levels import MIN_RATIO, Planner, plan_trade
 from .strategies import MAX_SIGNAL_AGE, StrategySpec, signal_age
 
 DEFAULT_WATCHLIST = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "KO", "SPY", "SH", "PSQ", "ANT"]
@@ -36,7 +37,6 @@ DEFAULT_IPOS = {"ANT": {"name": "Anthropic, PBC (Nasdaq)", "ipo_date": "2026-11-
     {"date": "2027-01-05", "what": "Ende der zweiten Lock-up-Tranche (rund 303 Mio. Aktien frei handelbar)"}]}}
 STOP_PCT = 0.08
 TARGET_PCT = 0.30
-TRAIL_PCT = 0.08  # Trailing-Stop: Stop-Loss folgt dem Höchstkurs seit Kauf mit 8 % Abstand
 BENCHMARK = "SPY"
 
 
@@ -82,6 +82,15 @@ def _save(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str))
 
 
+WHY_TEXT = {
+    "ziel_zu_nah": "Kaufsignal, aber kein Kauf: Bis zum nächsten Widerstand ist weniger als das Doppelte des möglichen Verlusts drin",
+    "stop_zu_weit": "Kaufsignal, aber kein Kauf: Der Stop läge weiter weg, als die Risikostufe erlaubt",
+    "kein_stop": "Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich",
+    "signal_zu_alt": "Kaufsignal schon älter als eine Tageskerze: warten auf das nächste",
+    "plan_laeuft": "Im Portfolio, Verkauf am Stop oder am Ziel",
+}
+
+
 class RepertoireBrain(Brain):
     """Gehirn ohne KI: wählt aus dem Repertoire die Strategie für die aktuelle Marktlage."""
 
@@ -108,6 +117,14 @@ class RepertoireBrain(Brain):
         if signal == -1 and not (prof and prof.allow_short):
             signal = 0  # Leerverkauf auf dieser Risikostufe nicht erlaubt
         qty = self.holdings.get(snapshot.symbol, 0)
+        opened = getattr(self, "opened", {}).get(snapshot.symbol) or {}
+        if qty > 0 and opened.get("ratio"):  # mit Stop und Ziel gekauft: Diese beiden Orders entscheiden, nicht das Signal
+            why_not[snapshot.symbol] = "plan_laeuft"
+            return None
+        if qty > 0 and opened.get("regime") == regime and (bought := StrategySpec.parse(opened.get("strategy"))):
+            spec = bought  # vor der 2:1-Regel gekauft: Es gilt die Kaufstrategie, auch wenn das Labor inzwischen wechselt
+            self.last_strategy[snapshot.symbol] = spec.label()
+            self.last_signal[snapshot.symbol] = signal = spec.build()(closes)[-1]
         price = snapshot.price
         label = spec.label() if spec else None
         why_not[snapshot.symbol] = "signal"
@@ -139,8 +156,12 @@ class RepertoireBrain(Brain):
                 why_not[snapshot.symbol] = "zu_volatil"
                 return None  # Titel schwankt zu stark für die gewählte Risikostufe
         if signal == 1:
-            return Proposal(snapshot.symbol, Side.BUY, 0.8, price, price * (1 - stop),
-                            price * (1 + target), f"{regime}: {label}")
+            bars = snapshot.bars["1d"]
+            plan = plan_trade([b.high for b in bars], [b.low for b in bars], price, stop)
+            if plan is None or plan.refusal:
+                why_not[snapshot.symbol] = plan.refusal if plan else "kein_stop"
+                return None
+            return Proposal(snapshot.symbol, Side.BUY, 0.8, price, plan.stop, plan.target, f"{regime}: {label}")
         return Proposal(snapshot.symbol, Side.SELL, 0.8, price, price * (1 + stop),
                         price * (1 - min(target, 0.5)), f"{regime}: {label} (Leerverkauf)")
 
@@ -375,7 +396,7 @@ def _unusual_move(symbol, bars, runner, news_brain, brain, now, broker=None, jou
         else:
             review = {"decision": "kauf_pausieren" if move < 0 else "unveraendert",
                       "reason": "Regel: starker Kursrückgang, keine neuen Käufe bis zur Klärung" if move < 0
-                      else "Regel: starker Anstieg, Trailing-Stop sichert ab", "by": "Regel"}
+                      else "Regel: starker Anstieg, Stop und Ziel gelten weiter", "by": "Regel"}
     runner.setdefault("news_log", []).append({"time": now.isoformat(timespec="seconds"), "symbol": symbol, **review,
                                               "headlines": [{"title": item["title"], "link": ""}]})
     if review["decision"] in ("kauf_pausieren", "verkaufen"):
@@ -419,8 +440,11 @@ def _dip_buy(symbol, price, runner, broker, journal, prof, reason) -> str:
     cost = broker.fees.round_trip_cost(qty, price)
     if qty * price * prof.stop_pct < cost:  # Kosten im Verhältnis zur möglichen Bewegung zu hoch
         return "; Nachkauf lohnt sich nach Gebühren nicht"
-    fill = broker.place_order(Order(symbol, Side.BUY, qty, price * 1.01, price * (1 - prof.stop_pct),
-                                    price * (1 + prof.target_pct), f"Nachkauf bei Panik: {reason}"))
+    stop, target = price * (1 - prof.stop_pct), price * (1 + prof.target_pct)
+    if runner.get("open", {}).get(symbol, {}).get("ratio"):  # Stop und Ziel des ersten Kaufs bleiben stehen
+        pos = broker.positions[symbol]
+        stop, target = pos.stop_loss, pos.take_profit
+    fill = broker.place_order(Order(symbol, Side.BUY, qty, price * 1.01, stop, target, f"Nachkauf bei Panik: {reason}"))
     journal.record_fill(fill)
     done[symbol] = done.get(symbol, 0) + 1
     return f"; Nachkauf {qty:g} Stück zu {fill.price:,.2f}"
@@ -461,7 +485,8 @@ def _ipo_step(symbol, bars, info, broker, journal, prof, runner, stamp, decide: 
             return StepResult(symbol, "rejected", "IPO: Budget reicht nicht (Cash-Reserve bleibt)")
         broker.trail_pct, saved = p["stop_distance"] / price, broker.trail_pct
         try:
-            fill = broker.place_order(Order(symbol, Side.BUY, qty, price * 1.01, price - p["stop_distance"], None,
+            fill = broker.place_order(Order(symbol, Side.BUY, qty, price * 1.01, price - p["stop_distance"],
+                                            price + MIN_RATIO * p["stop_distance"],
                                             f"IPO-Regel: {why}"))
         finally:
             broker.trail_pct = saved
@@ -470,12 +495,9 @@ def _ipo_step(symbol, bars, info, broker, journal, prof, runner, stamp, decide: 
     return StepResult(symbol, "hold", f"IPO: {action} – {why}")
 
 
-def _broker_from_state(data: dict, fees: FeeModel, starting_cash: float, trail_pct: float = TRAIL_PCT) -> PaperBroker:
-    broker = PaperBroker(cash=data.get("cash", starting_cash), fees=fees, trail_pct=trail_pct)
+def _broker_from_state(data: dict, fees: FeeModel, starting_cash: float) -> PaperBroker:
+    broker = PaperBroker(cash=data.get("cash", starting_cash), fees=fees)  # feste Stops, Trailing-Stop nur bei Börsengängen
     broker.positions = {s: _Position(**p) for s, p in data.get("positions", {}).items()}
-    for pos in broker.positions.values():  # bestehende Positionen auf Trailing-Stop umstellen
-        if pos.trail_pct is None:
-            pos.trail_pct, pos.high_water = trail_pct, pos.avg_price
     broker.last_prices = data.get("last_prices", {})
     return broker
 
@@ -573,20 +595,26 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     series: dict[str, list[float]] = {}
     last_bar: dict[str, str] = {}
+    planners: dict[str, Planner] = {}
+    from .risk_profile import profile
+    max_stop = profile(runner.get("risk_level", 5)).stop_pct
     days: dict[str, list[str]] = {}
     for symbol in watchlist:
         try:
             bars = fetch(symbol)
             series[symbol] = [b.close for b in bars]
+            planners[symbol] = Planner(series[symbol], [b.high for b in bars], [b.low for b in bars], max_stop,
+                                       opens=[b.open for b in bars])
             days[symbol] = [b.time.date().isoformat() for b in bars]
             last_bar[symbol] = bars[-1].time.date().isoformat() if bars else ""
         except Exception as exc:  # Datenquelle ausgefallen: Aktie diesmal überspringen
             lines.append(f"| {symbol} | – | Fehler | – | – | – | – | – | {exc} |")
-    ranking = pooled_ranking(series, fees)
+    ranking = pooled_ranking(series, fees, planners=planners)
     trials: list[dict] | None = [] if recorder is not None else None
     for symbol, closes in series.items():
         report = research_symbol(symbol, closes, fees, repertoire.get(symbol, {}),
-                                 runner.get("regime_stats", {}).get(symbol, {}), ranking=ranking, extra=extra, trials=trials)
+                                 runner.get("regime_stats", {}).get(symbol, {}), ranking=ranking, extra=extra, trials=trials,
+                                 planner=planners[symbol])
         update_repertoire(repertoire, report)
         for o in report.outcomes:
             ev = o.evaluation
@@ -663,7 +691,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     from .risk_profile import profile
     prof = profile(risk_level)
     starting_cash = runner.get("start_capital", starting_cash)  # gilt nur beim Eröffnen des Depots
-    broker = _broker_from_state(_load(state_dir / "broker.json", {}), fees, starting_cash, prof.stop_pct)
+    broker = _broker_from_state(_load(state_dir / "broker.json", {}), fees, starting_cash)
     broker.allow_short = prof.allow_short
     journal = Journal(state_dir / "journal.sqlite")
 
@@ -683,6 +711,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     blocked |= {sym for sym, r in research.items() if not sym.startswith("_") and r.get("bias") == "negativ"}
     brain.blocked = blocked
     brain.profile = prof
+    brain.opened = runner["open"]
     brain.recorder = recorder
     runner.setdefault("start_date", datetime.now(timezone.utc).date().isoformat())
     if horizon_days:  # jedes Mal neu berechnen, damit eine geänderte Einstellung sofort gilt
@@ -813,6 +842,11 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
                 runner["open"][symbol] = {"regime": regime, "strategy": brain.last_strategy.get(symbol),
                                           "direction": "long" if signed > 0 else "short",
                                           "cost": value + fill.fees if signed > 0 else -(value - fill.fees)}
+                pos = broker.positions[symbol]
+                if signed > 0 and pos.stop_loss and pos.take_profit and pos.stop_loss < fill.price:
+                    runner["open"][symbol].update({
+                        "price": round(fill.price, 4), "stop": round(pos.stop_loss, 4), "target": round(pos.take_profit, 4),
+                        "ratio": round((pos.take_profit - fill.price) / (fill.price - pos.stop_loss), 2)})
             elif symbol in runner["open"] and after == 0:  # Position geschlossen
                 opened = runner["open"].pop(symbol)
                 pnl = (value - fill.fees - opened["cost"]) if signed < 0 else (-opened["cost"] - value - fill.fees)
@@ -842,6 +876,8 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
                                      brain, broker, runner, prof, repertoire, before)
                 except Exception as exc:  # Mitschreiben darf den Handel nie stören
                     log.append(f"- {symbol}: Trainingsdaten nicht gespeichert ({exc})")
+        if result.action == "hold" and result.detail.startswith("Kein Signal") and brain.last_why.get(symbol) in WHY_TEXT:
+            result = StepResult(symbol, "hold", WHY_TEXT[brain.last_why[symbol]] + result.detail.removeprefix("Kein Signal"))
         if result.action == "executed" or held_before != broker.open_positions().get(symbol, 0):
             log.append(f"- **{symbol}** ({regime}): {result.action} – {result.detail}")
         else:

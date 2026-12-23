@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .data import fetch_bars
-from .decider import COMPANY, Situation, SystemOne, decide, settings_for, _words
+from .decider import COMPANY, Situation, connect, decide, settings_for, _words
 from .tuning import default_path, value_of
 
 MAX_AGE = timedelta(hours=2)   # ältere Nachrichten nach einer Pause nicht nachträglich bewerten
@@ -93,10 +93,9 @@ def _step(state: Path, recorder, now: datetime, model, research, fetch) -> int:
     if recorder is None:
         return 0
     if model is None:
-        name = value_of(default_path(state), "entscheider.modell")
-        if not name:
+        model = connect(value_of(default_path(state), "entscheider.modell"))
+        if model is None:
             return 0
-        model = SystemOne(name, timeout=30)
     months = sorted({now.strftime("%Y-%m"), (now - MAX_AGE).strftime("%Y-%m")})
     done = {r["news_time"] for m in months for r in recorder.read(recorder.dir / f"entscheider-{m}.jsonl")}
     fresh = [r for m in months for r in recorder.read(recorder.dir / f"news-{m}.jsonl")
