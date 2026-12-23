@@ -8,6 +8,7 @@ Takt (Wiener Zeit):
 - Sonst alle 30 Minuten Nachrichten prüfen.
 - Aktien mit strukturellen Nachrichten werden beim nächsten Durchlauf im Labor neu geprüft.
 
+Gehandelt wird beim Broker aus config.toml. Sein Konto liegt in state (Paper Trading) oder in data/konten/<Broker>, siehe broker/accounts.py.
 Liegt der Zustandsordner in einem Git-Worktree des Branches paper-state, wird nach jedem Durchlauf
 committet und gepusht. GitHub Actions springt nur ein, wenn der Rechner länger als 30 Minuten schweigt.
 """
@@ -23,9 +24,12 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import twelve, universe
+from .broker import accounts
+from .config import Config
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
 from .news import fetch_news
 from .paper_runner import _load, _save, run_lab, run_paper_step
+from .paths import account_dir, broker_of
 from .risk_profile import watchlist_for
 
 VIENNA = ZoneInfo("Europe/Vienna")
@@ -98,15 +102,34 @@ def step_options(settings) -> dict:
             "starting_cash": settings.starting_cash}
 
 
+def _held(state: Path) -> list[str]:
+    """Aktien im Portfolio und solche, zu denen beim Broker noch eine Order läuft."""
+    book = _load(state / "broker.json", {})
+    return list(dict.fromkeys([*book.get("positions", {}), *(o["symbol"] for o in book.get("auftraege", []))]))
+
+
 def with_holdings(state: Path, watchlist: list[str]) -> list[str]:
     """Gehaltene Titel bleiben unter Beobachtung, auch wenn die neue Risikostufe sie nicht mehr vorsieht."""
-    held = _load(state / "broker.json", {}).get("positions", {})
-    return watchlist + [s for s in held if s not in watchlist]
+    return watchlist + [s for s in _held(state) if s not in watchlist]
+
+
+def broker_options(state: Path, cfg: Config | None) -> dict:
+    """Gebühren und Anschluss des Brokers, dem der Ordner gehört."""
+    cfg = cfg or Config()
+    return {"fees": accounts.fees_for(broker_of(state), cfg), "port": cfg.broker_port}
+
+
+def wind_down(state: Path, active: str, brain, decide: bool, settings, cfg: Config | None) -> None:
+    """Nach einem Brokerwechsel: Was im alten Konto noch liegt, läuft bis zum Verkauf weiter. Gekauft wird dort nichts."""
+    for folder in accounts.winding_down(state, active):
+        held = _held(folder)
+        run_paper_step(folder, held, live_price=_live(folder, decide), news_fetch=fetch_news, news_brain=brain, decide=decide, no_buy=held,
+                       **step_options(settings), **broker_options(folder, cfg))
 
 
 def _live(state: Path, decide: bool):
     """Aktuelle Kurse. Bei knappem Kontingent zuerst für Aktien im Portfolio, für die übrigen nur, wenn gekauft werden kann."""
-    held = _load(state / "broker.json", {}).get("positions", {})
+    held = _held(state)
 
     def price(symbol: str):
         if symbol in held:
@@ -116,15 +139,16 @@ def _live(state: Path, decide: bool):
 
 
 def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, settings=None,
-          recorder=None, think=None, auswahl: dict | None = None) -> str:
+          recorder=None, think=None, auswahl: dict | None = None, cfg: Config | None = None) -> str:
     """Ein Durchlauf; gibt die Art des Laufs zurück. `think` läuft einmal am Tag vor dem Labor (Rundgang des Denkers).
     `auswahl`: was der Denker an der Aktienliste geändert hat (universe.current), None ohne Änderungen."""
-    options = step_options(settings or settings_from_config(None))
+    options = step_options(settings or settings_from_config(None)) | broker_options(state, cfg)
     if auswahl:
         options["no_buy"] = set(auswahl["ausgeschlossen"])
     local = now.astimezone(VIENNA)
     weekday = local.weekday() < 5
     runner = _load(state / "runner.json", {})
+    decide = decide and not runner.get("relab")  # widerlegt oder neuer Broker: erst neu rechnen, dann entscheiden
     kind = "ruhe"
     if weekday and 8 <= local.hour < 22:
         run_paper_step(state, watchlist, live_price=_live(state, decide), news_fetch=fetch_news, news_brain=brain, decide=decide,
@@ -134,7 +158,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
         run_paper_step(state, watchlist, **options, recorder=recorder)
         if think is not None:
             think()
-        run_lab(state, watchlist, brain=brain, recorder=recorder)
+        run_lab(state, watchlist, fees=options["fees"], brain=brain, recorder=recorder)
         runner = _load(state / "runner.json", {})
         runner["daily_done"] = local.date().isoformat()
         _save(state / "runner.json", runner)
@@ -149,7 +173,8 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
     relab = runner.pop("relab", [])
     if relab:
         _save(state / "runner.json", runner)
-        run_lab(state, relab, brain=brain, clear_pending=False, recorder=recorder)  # nur nach Widerlegung sofort
+        # sofort nur nach einer Widerlegung oder einem Brokerwechsel
+        run_lab(state, relab, fees=options["fees"], brain=brain, clear_pending=False, recorder=recorder)
         kind += "+labor"
     _remember_selection(state, watchlist, auswahl)
     from .dashboard import build_dashboard
@@ -196,7 +221,7 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
     from .assistant.thinker import daily
     from .risk_profile import DISCLAIMER
     from .settings import horizon_text, loss_text
-    settings, shown = settings_from_config(config), None
+    settings, cfg, shown = settings_from_config(config), accounts.config(config), None
     print(f"TRBSTFA Dauerbetrieb: Takt {interval} s, Strategie-Entscheidung alle {decide_minutes} Min., "
           f"Sprachmodell: {'ja' if brain else 'nein (Stichwortregel)'}", flush=True)
     last_decision = 0.0
@@ -207,7 +232,7 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
         trading = local.weekday() < 5 and 8 <= local.hour < 22
         decide = started - last_decision >= decide_minutes * 60 - 5
         try:
-            settings = settings_from_config(config)  # im Chat geänderte Einstellungen gelten ab dem nächsten Durchlauf
+            settings, cfg = settings_from_config(config), accounts.config(config)  # Änderungen gelten ab dem nächsten Durchlauf
         except (OSError, ValueError) as exc:
             print(f"config.toml nicht lesbar, bisherige Einstellungen gelten weiter: {exc}", flush=True)
         if settings != shown:
@@ -216,16 +241,19 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
             shown = settings
         try:
             sync_down(state)
-            symbols, auswahl = selected(state, watchlist, settings.risk_level)
-            kind = cycle(state, symbols, brain, decide, now, settings, recorder, lambda: daily(config, state), auswahl)
+            accounts.follow(state, cfg)
+            account = account_dir(state, cfg.broker)
+            symbols, auswahl = selected(account, watchlist, settings.risk_level)
+            kind = cycle(account, symbols, brain, decide, now, settings, recorder, lambda: daily(config, account), auswahl, cfg)
             if kind.startswith("handel") and decide:
                 last_decision = started
+            wind_down(state, cfg.broker, brain, decide, settings, cfg)
             sync_up(state, kind)
             from .shadow import step
-            if judged := step(state, recorder):
+            if judged := step(account, recorder):
                 kind += f", Entscheider im Schatten: {judged}"
             from .world import step as world_step
-            if important := world_step(state, recorder):
+            if important := world_step(account, recorder):
                 kind += f", wichtige Weltnachrichten: {important}"
             print(f"{local:%Y-%m-%d %H:%M:%S} {kind}", flush=True)
         except Exception:

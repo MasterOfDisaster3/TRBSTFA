@@ -41,6 +41,7 @@ class Journal:
     def __init__(self, path: str | Path = ":memory:"):
         self.conn = sqlite3.connect(str(path))
         self.conn.executescript(_SCHEMA)
+        self.recorded: list[Fill] = []  # seit dem Öffnen eingetragen
 
     def record_fill(self, fill: Fill) -> None:
         with self.conn:
@@ -59,6 +60,7 @@ class Journal:
                     fill.order_reason,
                 ),
             )
+        self.recorded.append(fill)
 
     def record_dividend(self, time: datetime, symbol: str, gross: float, withholding_tax: float,
                         currency: str, fx_rate_to_eur: float) -> None:

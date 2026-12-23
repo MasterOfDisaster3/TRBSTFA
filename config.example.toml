@@ -57,5 +57,8 @@ spread_bps = 5.0               # angenommener halber Spread in Basispunkten
 slippage_bps = 5.0
 
 [broker]
-name = "paper"                 # "paper" | "ibkr" (folgt)
-starting_cash = 10000.0
+# Zum Wechseln am besten `trbstfa broker wechseln`: Das nimmt mit, was der Bot gelernt hat.
+name = "paper"                 # "paper" | "ibkr" (Interactive Brokers, nur das Papierkonto)
+# port = 4002                  # IB Gateway auf diesem Rechner, 4002 ist das Papierkonto
+# altes_konto_verkaufen = false  # true: was beim früheren Broker noch liegt, verkaufen statt bis Stop oder Ziel halten
+starting_cash = 10000.0        # mit so viel arbeitet der Bot, auch wenn auf dem Konto mehr liegt

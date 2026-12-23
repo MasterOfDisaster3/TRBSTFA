@@ -16,7 +16,9 @@ from . import settings, vault, view
 from .assistant import memory, present, thinker
 from .assistant.home import Home
 from .assistant.session import ProviderError
+from .broker import profiles
 from .odds import level_risk
+from .paths import broker_of
 from .risk_profile import profile
 
 NAMES = ("sehr vorsichtig", "vorsichtig", "vorsichtig", "eher vorsichtig", "ausgewogen", "eher mutig", "mutig", "spekulativ",
@@ -24,11 +26,6 @@ NAMES = ("sehr vorsichtig", "vorsichtig", "vorsichtig", "eher vorsichtig", "ausg
 WARN_FROM = 7
 FIELDS = {"risikostufe": "risk_level", "horizont_tage": "horizon_days", "verlustgrenze_pct": "max_loss_pct", "startkapital": "starting_cash"}
 SOON = "Gilt ab dem nächsten Durchlauf des Bots, also in höchstens fünf Minuten."
-PLATFORMS = (
-    {"id": "paper", "name": "Paper-Trading", "status": "aktiv", "hinweis": "Echte Kurse, Spielgeld. Kein Konto nötig."},
-    {"id": "ibkr", "name": "Interactive Brokers", "status": "geplant", "hinweis": "Braucht ein eigenes Konto. Handel mit echtem Geld ist noch gesperrt."},
-    {"id": "scalable", "name": "Scalable Capital", "status": "geplant", "hinweis": "Braucht ein eigenes Konto. Handel mit echtem Geld ist noch gesperrt."},
-)
 
 
 def _ok(text: str, hint: str = "") -> dict:
@@ -65,7 +62,7 @@ class Account:
                        "startkapital": s.start if s.exists else cfg.starting_cash, "startkapital_fest": s.exists, "warnung_ab": WARN_FROM},
             "denker": self._thinker(),
             "zugaenge": [self._access(a) for a in vault.ACCESS.values()],
-            "plattformen": [dict(p) for p in PLATFORMS],
+            "plattformen": profiles.platforms(broker_of(self.home.state)),
             "gedaechtnis": [{"id": e["id"], "zeit": e["time"], "text": e["text"]} for e in memory.entries(self.home.memory)][::-1],
         }
 

@@ -20,6 +20,7 @@ from pathlib import Path
 from . import net
 from .data import fetch_bars
 from .decider import COMPANY, Situation, connect, decide, settings_for, _words
+from .paths import data_dir
 from .tuning import default_path, value_of
 
 MAX_AGE = timedelta(hours=2)   # ältere Nachrichten nach einer Pause nicht nachträglich bewerten
@@ -59,7 +60,7 @@ def _json(path: Path) -> dict:
 
 def dates_for(state: Path, symbol: str, today) -> list[dict]:
     """Bekannte Firmentermine ab heute, aus ipo.json und data/termine.json."""
-    rows = _json(state / "ipo.json").get(symbol, {}).get("events", []) + _json(state.resolve().parent / "data" / "termine.json").get(symbol, [])
+    rows = _json(state / "ipo.json").get(symbol, {}).get("events", []) + _json(data_dir(state) / "termine.json").get(symbol, [])
     out = []
     for r in rows:
         try:

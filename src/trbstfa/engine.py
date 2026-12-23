@@ -6,7 +6,7 @@ import logging
 from dataclasses import dataclass
 
 from .brain import Brain, BrainError
-from .broker import PaperBroker
+from .broker import Broker
 from .journal import Journal
 from .models import Fill, MarketSnapshot, Mode
 from .risk import AccountState, RiskManager
@@ -23,7 +23,7 @@ class StepResult:
 
 
 class Engine:
-    def __init__(self, brain: Brain, risk: RiskManager, broker: PaperBroker, journal: Journal, mode: Mode):
+    def __init__(self, brain: Brain, risk: RiskManager, broker: Broker, journal: Journal, mode: Mode):
         self.brain, self.risk, self.broker, self.journal, self.mode = brain, risk, broker, journal, mode
         self.day_start_equity = broker.equity()
 
