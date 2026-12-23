@@ -1,4 +1,4 @@
-"""Konfiguration aus config.toml. API-Schlüssel kommen ausschließlich aus Umgebungsvariablen."""
+"""Konfiguration aus config.toml. API-Schlüssel stehen dort nie, sie liegen in vault.py."""
 
 from __future__ import annotations
 
@@ -31,6 +31,8 @@ class Config:
     starting_cash: float = 10_000.0
     risk_level: int = 5  # Risikoregler 1 (defensiv) bis 10 (spekulativ)
     horizon_days: int = 0  # Anlagehorizont in Tagen, 0 = unbefristet
+    horizon_start: str | None = None  # ab wann der Horizont zählt (ISO-Datum), None = Depoteröffnung
+    max_loss_pct: float = 0.0  # Verlustgrenze fürs ganze Depot in % des Startkapitals, 0 = aus
     notify_ntfy_topic_env: str = "TRBSTFA_NTFY_TOPIC"
 
 
@@ -38,7 +40,7 @@ def load_config(path: str | Path) -> Config:
     with open(path, "rb") as fh:
         raw = tomllib.load(fh)
     if any("api_key" == k or k.endswith("_secret") for k in raw.get("brain", {})):
-        raise ValueError("API-Schlüssel gehören nicht in config.toml, sondern in eine Umgebungsvariable")
+        raise ValueError("API-Schlüssel gehören nicht in config.toml, sondern in die Einstellungen der App oder in eine Umgebungsvariable")
     stage = Stage(raw.get("trading_stage", "paper"))
     if stage is Stage.LIVE:
         raise ValueError("Live-Handel ist in dieser Version noch nicht freigegeben")
@@ -54,6 +56,8 @@ def load_config(path: str | Path) -> Config:
         starting_cash=float(broker.get("starting_cash", 10_000.0)),
         risk_level=_risk_level(raw.get("risk_level", 5)),
         horizon_days=max(0, int(raw.get("horizon_days", 0))),
+        horizon_start=raw.get("horizon_start") or None,
+        max_loss_pct=min(100.0, max(0.0, float(raw.get("max_loss_pct", 0)))),
     )
 
 

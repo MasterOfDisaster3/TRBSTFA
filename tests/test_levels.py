@@ -1,11 +1,15 @@
+import json
+import math
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from trbstfa.backtest import run
 from trbstfa.fees import FeeModel
 from trbstfa.levels import Planner, plan_trade
 from trbstfa.models import Bar, MarketSnapshot, Mode, Proposal, Side
-from trbstfa.paper_runner import RepertoireBrain
+from trbstfa.paper_runner import RepertoireBrain, run_paper_step
 from trbstfa.risk import AccountState, RiskConfig, RiskManager
 from trbstfa.strategies import StrategySpec
 
@@ -95,6 +99,25 @@ class HoldTests(unittest.TestCase):
         brain, proposal = self.brain({"regime": "aufwaerts", "strategy": "sma_cross(20, 50)"})
         self.assertEqual((proposal, brain.last_strategy["A"]), (None, "sma_cross(20, 50)"))
         self.assertEqual(self.brain({})[1].side, Side.SELL)  # ohne bekannte Kaufstrategie gilt die aktuelle
+
+    def test_whole_run_buys_with_fixed_stop_and_target(self):
+        """Ein nachgezogener Stop würde den Trade vor dem Ziel beenden."""
+        start = datetime(2025, 1, 1, 14, 30, tzinfo=timezone.utc)
+        closes = [100 + 0.1 * i + 0.8 * math.sin(i / 12) for i in range(400)]
+        closes.append(closes[-1] * 0.985)
+        bars = [Bar(start + timedelta(days=i), a, max(a, c) + 2.5, min(a, c) - 2.5, c, 1000)
+                for i, (a, c) in enumerate(zip(closes[:1] + closes, closes))]
+        rule = {"family": "rsi_reversion", "params": [5, 20, 70]}
+        with tempfile.TemporaryDirectory() as folder:
+            state = Path(folder)
+            (state / "repertoire.json").write_text(json.dumps({"A": {r: rule for r in ("aufwaerts", "seitwaerts", "abwaerts", "volatil")}}))
+            run_paper_step(state, ["A"], fetch=lambda s: bars)
+            bought = json.loads((state / "broker.json").read_text())["positions"]["A"]
+            deal = json.loads((state / "runner.json").read_text())["open"]["A"]
+        self.assertIsNone(bought.get("trail_pct"))
+        self.assertAlmostEqual(bought["stop_loss"], min(b.low for b in bars[-10:]) * 0.995, places=3)
+        self.assertGreater(bought["take_profit"], bought["avg_price"])
+        self.assertGreater(deal["ratio"], 1.9)
 
 
 if __name__ == "__main__":

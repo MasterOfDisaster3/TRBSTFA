@@ -9,12 +9,12 @@ from __future__ import annotations
 
 import csv
 import json
-import os
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import vault
 from .models import Bar
 
 _UA = {"user-agent": "Mozilla/5.0 (trbstfa paper-trading bot)"}
@@ -59,9 +59,9 @@ def fetch_events(symbol: str, range_: str = "5y") -> list[dict]:
 
 
 def fetch_twelvedata(symbol: str, outputsize: int = 1250, interval: str = "1day") -> list[Bar]:
-    key = os.environ.get("TRBSTFA_TWELVEDATA_KEY")
+    key = vault.lookup("TRBSTFA_TWELVEDATA_KEY")
     if not key:
-        raise RuntimeError("TRBSTFA_TWELVEDATA_KEY fehlt")
+        raise RuntimeError("Der Schlüssel für Twelve Data fehlt")
     query = urllib.parse.urlencode(
         {"symbol": symbol, "interval": interval, "outputsize": outputsize, "apikey": key, "order": "ASC"}
     )
@@ -82,7 +82,7 @@ def fetch_bars(symbol: str, source: str = "auto") -> list[Bar]:
         try:
             return fetch_yahoo(symbol)
         except Exception:
-            if os.environ.get("TRBSTFA_TWELVEDATA_KEY") and "=" not in symbol:
+            if vault.lookup("TRBSTFA_TWELVEDATA_KEY") and "=" not in symbol:
                 return fetch_twelvedata(symbol)
             raise
     if source == "yahoo":
