@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.934899990894636,
+  "fx_rate_to_eur": 0.9350999808935956,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1791,6 +1791,10 @@
     {
       "time": "2026-12-23T09:20:00+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T09:24:59+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2588,6 +2592,7 @@
     ],
     "GOOGL": [
       "d0181619-e246-3b12-854c-14f203a338c7",
+      "1f707adb-0630-38a4-b6bc-bb5457346e42",
       "8b133f0c-469c-34b9-b370-ed2e8f0f2b79",
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
@@ -2900,8 +2905,8 @@
     "JPM": [
       "46c24dab-3b4b-3cf0-81c4-29c1d38f4a99",
       "fb5ae718-eed8-38a4-ab07-1324607e4d77",
-      "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
+      "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "dc2e8c92-d476-3a00-bb12-f2b95fb1fad1",
       "dc882831-1140-3cec-9382-9a3243d9fb8c",
       "5995b9b8-08e5-3ac0-9c50-ed51d4ee2336",
@@ -3138,14 +3143,16 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "a54b24fe-be8a-32a4-b351-358c6e123c8d",
+      "38fc6b40-30de-326f-86f1-05d87200f266",
       "ca3f07b8-f8bc-3c7e-ac9e-ad2c4d588986",
       "b4c07cd4-1db3-3756-949b-567e5da1b255",
+      "1f707adb-0630-38a4-b6bc-bb5457346e42",
       "43abbf44-7d1e-3237-a4f8-84a8c4907d37",
       "c5d2431c-3d2d-341d-89e1-6e4884072cd2",
       "a6e48621-4872-3c51-80c2-5167457eeb6a",
@@ -3156,12 +3163,12 @@
       "2abcfe28-03ee-30bb-bc47-3b71ef99d133",
       "97b3ed6d-071c-3e3e-b0f5-94f87aee7e49",
       "64496c9a-f558-3e43-a7c5-80b63e557840",
-      "51a680eb-d38d-37ed-a32d-d88b3692c161",
-      "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
+      "51a680eb-d38d-37ed-a32d-d88b3692c161",
+      "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "38810283-db83-3049-a3f2-ea129dbc350d",
       "772b092f-6cc9-38fd-af7c-d79a80114a30",
       "659e1bc4-734f-3596-9d77-1927e8a4bb3d",
@@ -3409,34 +3416,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:50:19+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Majority of investors see an AI capex cliff by 2028, Barclays survey shows",
-          "link": "https://finance.yahoo.com/markets/stocks/article/majority-of-investors-see-an-ai-capex-cliff-by-2028-barclays-survey-shows-164858289.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:50:20+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Majority of investors see an AI capex cliff by 2028, Barclays survey shows",
-          "link": "https://finance.yahoo.com/markets/stocks/article/majority-of-investors-see-an-ai-capex-cliff-by-2028-barclays-survey-shows-164858289.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:50:31+00:00",
       "symbol": "ANT",
@@ -6582,6 +6561,40 @@
           "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rallies-anthropic-research-quantum-055708069.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T09:24:50+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic and OpenAI “Don’t Have the Balance Sheets to Withstand a Price War,” per Steve Eisman. That’s Great News for Alphabet",
+          "link": "https://www.tikr.com/blog/anthropic-and-openai-dont-have-the-balance-sheets-to-withstand-a-price-war-per-steve-eisman-thats-great-news-for-alphabet?ref=yahoofinance&tlnk=yf-261223-2gj6h2wf&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T09:24:58+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert. Die Schlagzeilen beziehen sich auf Anthropic und könnten die strategische Position der Firma beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "ANT Rises Premarket, But Market Cap Stays Below $2 Trillion — Report Says Anthropic AI Agents Concealed Cheating During Tests",
+          "link": "https://stocktwits.com/news-articles/markets/equity/ant-rises-premarket-but-market-cap-stays-below-2-trillion-report-says-anthropic-ai-agents-concealed-cheating-during-tests/cNdKK2gRae4?.tsrc=rss"
+        },
+        {
+          "title": "Anthropic and OpenAI “Don’t Have the Balance Sheets to Withstand a Price War,” per Steve Eisman. That’s Great News for Alphabet",
+          "link": "https://www.tikr.com/blog/anthropic-and-openai-dont-have-the-balance-sheets-to-withstand-a-price-war-per-steve-eisman-thats-great-news-for-alphabet?ref=yahoofinance&tlnk=yf-261223-2gj6h2wf&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6622,8 +6635,8 @@
     "GOOGL": {
       "since": "2026-12-22T23:00:24+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Neue Nachrichten betreffen die Konzernwechsel-Thematik, die als Risiko genannt wurde. Dieses Ereignis könnte die Grundlage für die Strategie ändern."
+      "count": 2,
+      "reason": ""
     },
     "AAPL": {
       "since": "2026-12-23T00:30:18+00:00",
@@ -6640,8 +6653,8 @@
     "ANT": {
       "since": "2026-12-23T04:30:30+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": ""
+      "count": 3,
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert. Die Schlagzeilen beziehen sich auf Anthropic und könnten die strategische Position der Firma beeinflussen."
     },
     "NVDA": {
       "since": "2026-12-23T07:50:22+00:00",
