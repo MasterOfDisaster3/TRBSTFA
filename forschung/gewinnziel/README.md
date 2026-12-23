@@ -21,6 +21,9 @@ Gekauft wird zum Schlusskurs des Folgetags.
 - `ziel_4_8`: Stop 4 %, Ziel 8 %, kein Verkaufssignal.
 - `laufen`: nur Trailing-Stop 8 %, kein Ziel und kein Verkaufssignal. Gewinne laufen lassen.
 - `gegenprobe_16_8`: Stop 16 %, Ziel 8 %, also das umgekehrte Verhältnis 1:2.
+- `chart_alle`: Stop unter dem Tief der letzten zehn Tage, Ziel am nächsten Zwischenhoch über dem Kaufkurs, kein Verkaufssignal.
+  Gibt es keines, gilt das Doppelte des Risikos als Ziel. `chart_ab_2_zu_1`: nur Käufe, bei denen das ein Verhältnis ab 2:1 ergibt.
+  So würde die Regel als Bedingung vor dem Kauf wirken.
 - Trendkanal: Stop knapp unter dem Kanal, Ziel oberer Kanalrand; einmal alle Käufe, einmal nur mit Verhältnis ab 2:1 beim Kauf.
 
 Höchstens 250 Handelstage. Stops und Ziele gelten innerhalb des Tages. Werden am selben Tag beide berührt, zählt der Stop. Eröffnet
@@ -28,7 +31,7 @@ der Kurs unter dem Stop, gilt der Eröffnungskurs. Kosten 0,17 % je Kauf und je 
 
 **Maßstab:** Depot mit zehn gleich großen Plätzen; gibt es mehr Signale als Plätze, entscheidet das Los (20 Ziehungen, gemittelt).
 
-**Urteil über die Regel**, für jeden Einstieg gegen `heute`: Unterschied der täglichen Depotrendite, bereinigt um das Marktrisiko.
+**Urteil über die Regel**, für jeden Einstieg gegen `heute`, für `ziel_8_16` und `chart_ab_2_zu_1`: Unterschied der täglichen Depotrendite, bereinigt um das Marktrisiko.
 - Sie hilft bei t ≥ 2 und Vorsprung in beiden Hälften (bis 2015, ab 2016).
 - Sie schadet bei t ≤ -2.
 - Sonst ist kein Unterschied belegt.

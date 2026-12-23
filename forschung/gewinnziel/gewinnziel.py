@@ -82,6 +82,19 @@ def channel_entries(c):
     return ok, np.exp(mid - 2.5 * sd), np.exp(mid + 2 * sd)
 
 
+def chart_levels(h, l, c, t, e, wing=5, back=120, low_days=10):
+    """Stop und Ziel aus dem Chart, nur mit Kerzen bis Tag t: Stop unter dem Tief der letzten zehn Tage, Ziel am nächsten
+    Zwischenhoch darüber (fünf niedrigere Hochs auf jeder Seite). Ohne Widerstand gilt das Doppelte des Risikos."""
+    p, stop = c[e], l[max(t - low_days + 1, 0):t + 1].min() * 0.995
+    a = max(t - back + 1, 0)
+    if t - a < 2 * wing or p - stop < 0.01 * p:
+        return None
+    peaks = np.lib.stride_tricks.sliding_window_view(h[a:t + 1], 2 * wing + 1)
+    tops = peaks[:, wing][peaks[:, wing] == peaks.max(axis=1)]
+    tops = tops[tops > p * 1.002]
+    return stop, float(tops.min()) if tops.size else p + 2 * (p - stop)
+
+
 def stock_trades(args):
     """Alle Trades einer Aktie je Variante: (Kauftag, Verkaufstag, Verkaufskurs / Kaufkurs, Grund, Verhältnis)."""
     symbol, dates, o, h, l, c, member = args
@@ -109,6 +122,15 @@ def stock_trades(args):
                 r = exit_trade(o, h, l, c, e, c[e] * (1 - st), c[e] * (1 + tg) if tg else None, st if trail else None, s if use else None)
                 return r and (r, (tg or 0) / st)
             walk((label, ex), days, make)
+        for name, low in (("chart_alle", 0.0), ("chart_ab_2_zu_1", 2 - 1e-9)):
+            def make(e, t, low=low):
+                levels = chart_levels(h, l, c, t, e)
+                ratio = levels and (levels[1] - c[e]) / (c[e] - levels[0])
+                if not levels or ratio < low:
+                    return None
+                r = exit_trade(o, h, l, c, e, *levels, None)
+                return r and (r, ratio)
+            walk((label, name), days, make)
     ok, bottom, top = channel_entries(c)
     days = np.flatnonzero(ok)
     for name, low, high in (("kanal_alle", 0, 1e9), ("kanal_ab_2_zu_1", 2, 1e9), ("kanal_unter_2_zu_1", 0, 2)):
@@ -260,10 +282,12 @@ def main(folder: Path) -> None:
                          f"{net[~win].mean() if (~win).any() else 0:+.1%} | {net.mean():+.2%} | {ex.mean():+.2%} | {hold.mean():.0f} | "
                          f"{np.expm1(r.mean() * 252):+.1%} | {r.mean() / r.std() * 252 ** .5 if r.std() else 0:.2f} | "
                          f"{np.expm1((eq - np.maximum.accumulate(eq)).min()):.1%} | {adv * 252:+.1%} | {tv:.2f} | {h1 * 252:+.1%} / {h2 * 252:+.1%} | {text} |")
-        if (entry, "gegenprobe_16_8") in variants:
-            diff = daily[(entry, "ziel_8_16")] - daily[(entry, "gegenprobe_16_8")]
+        for title, x, y in (("Verhältnis allein", "ziel_8_16", "gegenprobe_16_8"), ("Mindestverhältnis als Filter", "chart_ab_2_zu_1", "chart_alle")):
+            if not {(entry, x), (entry, y)} <= variants.keys():
+                continue
+            diff = daily[(entry, x)] - daily[(entry, y)]
             a, t = regress(diff, mk)
-            lines.extend(["", f"Verhältnis allein (ziel_8_16 gegen gegenprobe_16_8): {a * 252:+.1%} p. a., t = {t:.2f}, Hälften "
+            lines.extend(["", f"{title} ({x} gegen {y}): {a * 252:+.1%} p. a., t = {t:.2f}, Hälften "
                           f"{regress(diff[:half], mk[:half])[0] * 252:+.1%} / {regress(diff[half:], mk[half:])[0] * 252:+.1%}"])
         reasons = {k[1]: {w: round(sum(q[3] == w for q in stats[k]) / max(len(stats[k]), 1), 2) for w in ("signal", "stop", "ziel", "ende")}
                    for k in variants if k[0] == entry}

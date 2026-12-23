@@ -45,6 +45,19 @@ class ExitTests(unittest.TestCase):
         self.assertAlmostEqual(sd[149], (y - a - b * np.arange(60)).std())
         self.assertEqual(g.channel_entries(c)[0][:150].tolist(), g.channel_entries(c[:150])[0].tolist())
 
+    def test_chart_levels_use_next_swing_high_and_no_future(self):
+        h = np.full(60, 100.0)
+        h[20], h[35] = 130.0, 115.0
+        l, c = h - 2, h - 1
+        c[50:52] = 104.0
+        stop, target = g.chart_levels(h, l, c, 50, 51)
+        self.assertAlmostEqual(stop, 98 * 0.995)
+        self.assertEqual(target, 115.0)
+        h[52:] = 105.0  # Zukunft ändert nichts
+        self.assertEqual(g.chart_levels(h, l, c, 50, 51), (stop, target))
+        h[[20, 35]] = 100.0  # kein Widerstand: doppeltes Risiko
+        self.assertAlmostEqual(g.chart_levels(h, l, c, 50, 51)[1], 104 + 2 * (104 - stop))
+
     def test_depot_costs_and_slots(self):
         v = g.depot({0: [("A", 2, 1.1)]}, {"A": A(100, 105, 110)}, 3, 0)
         self.assertAlmostEqual(v[-1], 0.9 + 0.1 * 1.1 * (1 - g.COST) ** 2)
@@ -70,7 +83,7 @@ class ExitTests(unittest.TestCase):
                     w.writerows([d.isoformat(), a, b, x, y, y, 1] for d, a, b, x, y in zip(days, o, hi, lo, c))
             g.main(folder)
             text = (folder / "gewinnziel.md").read_text()
-        self.assertLessEqual(text.count("| hilft |") + text.count("| schadet |"), 2)  # 19 Vergleiche, etwa einer trifft zufällig
+        self.assertLessEqual(text.count("| hilft |") + text.count("| schadet |"), 3)  # 28 Vergleiche, gut einer trifft zufällig
         self.assertEqual(text.count("Verhältnis allein"), 4)
 
 
