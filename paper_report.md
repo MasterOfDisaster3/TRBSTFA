@@ -4,40 +4,40 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,367.00 |
-| Marktwert Portfolio | 928.53 | 869.75 |
-| Liquidität (Cash) | 9,105.74 | 8,529.34 |
-| **Depotwert gesamt** | **10,034.27** | **9,399.10** |
-| **Performance seit Start** | **+34.27 (+0.34 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.74 % | |
+| Startkapital | 10,000.00 | 9,368.00 |
+| Marktwert Portfolio | 928.50 | 869.82 |
+| Liquidität (Cash) | 9,105.74 | 8,530.25 |
+| **Depotwert gesamt** | **10,034.24** | **9,400.07** |
+| **Performance seit Start** | **+34.24 (+0.34 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.72 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.11
-- MSFT (aufwaerts): hold – Kurs 458.86
-- NVDA (volatil): hold – Kurs 138.96; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- AMZN (aufwaerts): hold – Kurs 272.29
-- GOOGL (abwaerts): hold – Kurs 289.24; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- META (aufwaerts): hold – Kurs 730.85
-- JPM (seitwaerts): hold – Kurs 309.51
-- XOM (aufwaerts): hold – Kurs 159.43
+- AAPL (aufwaerts): hold – Kurs 342.51
+- MSFT (aufwaerts): hold – Kurs 458.71
+- NVDA (volatil): hold – Kurs 139.27
+- AMZN (aufwaerts): hold – Kurs 272.15
+- GOOGL (abwaerts): hold – Kurs 289.06
+- META (aufwaerts): hold – Kurs 731.03; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- JPM (seitwaerts): hold – Kurs 309.50
+- XOM (aufwaerts): hold – Kurs 159.15
 - KO (aufwaerts): hold – Kurs 93.49
-- SPY (seitwaerts): hold – Kurs 732.78
+- SPY (seitwaerts): hold – Kurs 732.65
 - SH (volatil): hold – Kurs 33.46
-- PSQ (abwaerts): hold – Kurs 26.51
+- PSQ (abwaerts): hold – Kurs 26.52
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 309.51 | 928.53 | +1.68 |
+| JPM | 3 | 304.38 | 309.50 | 928.50 | +1.68 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 309.59 | 3 | bei 284.82 USD oder tiefer |
+| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 309.67 | 3 | bei 284.89 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
 
 ## Transaktionen (Trades: ausgeführte Käufe und Verkäufe)
