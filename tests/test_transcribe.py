@@ -23,9 +23,13 @@ import json, os
 print("Ausgabe, die nicht stören darf")
 def transcribe(audio, **options):
     if options["initial_prompt"] is None:
-        return {"text": ""}
-    return {"text": " " + json.dumps({"laenge": len(audio), "modell": options["path_or_hf_repo"], "sprache": options["language"],
-                                      "schluessel": os.environ.get("OPENAI_API_KEY"), "netz": os.environ.get("HF_HUB_OFFLINE"), "nummer": os.getpid()})}
+        return {"segments": []}
+    if len(audio) == 32000:
+        return {"segments": [{"text": " Rauschen", "avg_logprob": -1.4}, {"text": " la la la la", "compression_ratio": 3.0}]}
+    if len(audio) == 48000:
+        return {"segments": [{"text": " Untertitel der Amara.org-Community"}]}
+    return {"segments": [{"text": " " + json.dumps({"laenge": len(audio), "modell": options["path_or_hf_repo"], "sprache": options["language"],
+                                      "schluessel": os.environ.get("OPENAI_API_KEY"), "netz": os.environ.get("HF_HUB_OFFLINE"), "nummer": os.getpid()})}]}
 """
 AUDIO = """
 def load_audio(path):
@@ -116,7 +120,8 @@ class ExistingWhisperTest(unittest.TestCase):
         self.assertEqual({k: first[k] for k in ("laenge", "modell", "sprache", "schluessel", "netz")},
                          {"laenge": 16000, "modell": str(model), "sprache": "de", "schluessel": None, "netz": "1"})
         self.assertEqual(first["nummer"], second["nummer"])
-        self.assertEqual(transcribe.transcribe(recording(str(self.root), 20)), "")
+        for level, seconds in ((20, 1), (3000, 2), (3000, 3)):  # still, unsicher, erfunden
+            self.assertEqual(transcribe.transcribe(recording(str(self.root), level, seconds)), "", (level, seconds))
         other = self.root / "a.webm"
         other.write_bytes(b"kein wav")
         with self.assertRaises(ProviderError) as caught:

@@ -123,8 +123,10 @@ def test_recording_goes_to_the_whisper_of_this_machine(server, monkeypatch):
     monkeypatch.setattr(transcribe, "engine", lambda: None)
     assert json.loads(call(server, "/api/account", **ok)[1])["transcribe"] is False
     assert call(server, "/api/transcribe", {}, **ok)[0] == 501
+    assert json.loads(call(server, "/api/sprache", **ok)[1])["hoeren"] is False
     monkeypatch.setattr(transcribe, "engine", Engine)
     assert json.loads(call(server, "/api/account", **ok)[1])["transcribe"] is True
+    assert json.loads(call(server, "/api/sprache", **ok)[1]) == {"hoeren": True, "text": "whisper-large-v3 auf diesem Rechner"}
     assert json.loads(call(server, "/api/sprache/bereit", {}, **ok)[1]) == {"ok": True, "text": "whisper-large-v3 auf diesem Rechner", "hinweis": ""}
     for kind in ("audio/wav", "audio/webm;codecs=opus"):
         assert json.loads(call(server, "/api/transcribe", {}, **ok, **{"Content-Type": kind})[1]) == {"text": "Wie steht es?"}

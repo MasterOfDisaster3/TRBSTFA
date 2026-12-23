@@ -347,6 +347,10 @@ class _Handler(BaseHTTPRequestHandler):
             return self._json({**chat.status(), "verlauf": chat.verlauf(), "befehle": chat.befehle()})
         if path == "/api/profile":
             return self._json(self.app.person.lesen())
+        if path == "/api/sprache":
+            from .assistant import transcribe
+            found = transcribe.engine()
+            return self._json({"hoeren": found is not None, "text": f"{found.name} auf diesem Rechner" if found else "Whisper fehlt auf diesem Rechner"})
         if path == "/api/ki" and self.app.engines is not None:
             return self._json(self.app.engines.lesen())
         if path in ("/api/symbol", "/api/frame", "/api/notes"):

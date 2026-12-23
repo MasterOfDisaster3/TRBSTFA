@@ -12,6 +12,7 @@ import wave
 RATE = 16000
 BLOCK = RATE * 30 // 1000  # 30 Millisekunden
 LOUD = 0.005               # leiser spricht niemand ins Mikrofon
+PHANTOMS = ("Untertitel der Amara", "Untertitelung des ZDF", "Untertitel im Auftrag", "fürs Zuschauen")  # aus Fernsehen und Videos gelernt
 SPOKEN = 5                 # so viele Blöcke müssen lauter sein, sonst war es nur ein Knacken
 
 
@@ -35,9 +36,16 @@ def silent(audio):
     return int((np.sqrt((blocks ** 2).mean(axis=1)) > LOUD).sum()) < SPOKEN
 
 
+def sure(part):
+    """Was Whisper selbst für unsicher hält oder immer nur wiederholt, hat niemand gesagt."""
+    return part.get("avg_logprob", 0) > -1 and part.get("compression_ratio", 0) < 2.4
+
+
 def text(audio, model, words):
     import mlx_whisper
-    return mlx_whisper.transcribe(audio, path_or_hf_repo=model, language="de", initial_prompt=words, condition_on_previous_text=False)["text"].strip()
+    found = mlx_whisper.transcribe(audio, path_or_hf_repo=model, language="de", initial_prompt=words, condition_on_previous_text=False)
+    said = "".join(p["text"] for p in found["segments"] if sure(p)).strip()
+    return "" if any(p in said for p in PHANTOMS) else said
 
 
 def answer(row, model):
