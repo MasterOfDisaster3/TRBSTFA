@@ -159,6 +159,9 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
             if kind.startswith("handel") and decide:
                 last_decision = started
             sync_up(state, kind)
+            from .shadow import step
+            if judged := step(state, recorder):
+                kind += f", Entscheider im Schatten: {judged}"
             print(f"{local:%Y-%m-%d %H:%M:%S} {kind}", flush=True)
         except Exception:
             traceback.print_exc()
