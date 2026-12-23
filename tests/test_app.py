@@ -179,3 +179,32 @@ def test_exported_page_contains_no_profile(state, tmp_path):  # noqa: F811
     from trbstfa.app import app_payload
     data = AppData(state, ["AAA"], lambda s: make_bars(), None, NOW)
     assert not {"profile", "profil", "zugaenge", "gedaechtnis"} & set(app_payload(data))
+
+
+class FakeEngines:
+    """Steht für assistant.anbieter.Anbieter."""
+
+    def __init__(self): self.calls = []
+    def lesen(self): return {"rollen": [{"id": "gespraech", "name": "Gespräch", "reihenfolge": ["lokal"]}], "anbieter": []}
+
+    def __getattr__(self, name):
+        def record(*args):
+            self.calls.append((name, *args))
+            return {"ok": True, "text": "Erledigt.", "hinweis": ""}
+        return record
+
+
+def test_providers_are_switched_sorted_and_installed(server):
+    ok = {"X-TRB-Token": server.token}
+    server.engines = None
+    assert json.loads(call(server, "/api/account", **ok)[1])["ki"] is False and call(server, "/api/ki", **ok)[0] == 404
+    server.engines = FakeEngines()
+    assert json.loads(call(server, "/api/account", **ok)[1])["ki"] is True
+    assert call(server, "/api/ki")[0] == 403 and call(server, "/api/ki/aktion", {"id": "x", "aktion": "installieren"})[0] == 403
+    assert json.loads(call(server, "/api/ki", **ok)[1])["rollen"][0]["id"] == "gespraech"
+    for action, body in (("anbieter", {"id": "lokal", "an": "ja"}), ("anbieter", {"id": "lokal", "an": True}), ("modell", {"id": "lokal", "modell": "m"}),
+                         ("reihenfolge", {"rolle": "gespraech", "ids": ["b", "a"]}), ("aktion", {"id": "claude-code", "aktion": "installieren"})):
+        assert json.loads(call(server, f"/api/ki/{action}", body, **ok)[1])["ok"]
+    assert server.engines.calls == [("schalten", "lokal", False), ("schalten", "lokal", True), ("modell", "lokal", "m"),
+                                    ("reihenfolge", "gespraech", ["b", "a"]), ("aktion", "claude-code", "installieren")]
+    assert call(server, "/api/ki/anbieter", {"an": True}, **ok)[0] == 400 and call(server, "/api/ki/quatsch", {"a": 1}, **ok)[0] == 404
