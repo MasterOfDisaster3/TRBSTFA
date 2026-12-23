@@ -7,6 +7,7 @@ der Mensch ihn in der CLI oder mit `trbstfa confirm` bestätigt.
 from __future__ import annotations
 
 import asyncio
+import os
 
 from .home import Home
 from .prompt import situation
@@ -17,13 +18,18 @@ INSTRUCTIONS = ("Werkzeuge des Handelssystems TRB-STFA (Paper-Trading mit Spielg
                 "wirken erst, wenn der Mensch sie im Terminal mit `trbstfa confirm` oder in der CLI bestätigt.")
 
 
+# Startet die App das Programm selbst, sieht der Anwender den Vorschlag dort. Die Lage schickt sie dann mit jeder Nachricht mit.
+IN_APP = "TRBSTFA_IN_APP"
+
+
 def call(box: Toolbox, name: str, args: dict) -> tuple[str, bool]:
     """Werkzeugaufruf ohne Oberfläche: Vorschläge werden zur Bestätigung abgelegt."""
     box.proposal = None
     text, ok = box.call(name, args)
     if box.proposal is not None:
         save_pending(box.home, box.proposal)
-        text += "\nDer Mensch bestätigt mit: trbstfa confirm"
+        if not os.environ.get(IN_APP):
+            text += "\nDer Mensch bestätigt mit: trbstfa confirm"
     return text, ok
 
 
@@ -41,7 +47,8 @@ def build(home: Home, box: Toolbox | None = None):
         text, ok = await asyncio.to_thread(call, box, params.name, params.arguments or {})
         return types.CallToolResult(content=[types.TextContent(type="text", text=text)], is_error=not ok)
 
-    return Server(NAME, title="TRB-STFA", instructions=f"{INSTRUCTIONS}\n\n{situation(home)}", on_list_tools=list_tools, on_call_tool=call_tool)
+    about = "Werkzeuge des Handelssystems TRB-STFA (Paper-Trading mit Spielgeld)." if os.environ.get(IN_APP) else f"{INSTRUCTIONS}\n\n{situation(home)}"
+    return Server(NAME, title="TRB-STFA", instructions=about, on_list_tools=list_tools, on_call_tool=call_tool)
 
 
 def serve(home: Home) -> None:

@@ -15,6 +15,7 @@ from trbstfa import notify, settings, twelve, vault
 from trbstfa.account import Account
 from trbstfa.assistant import memory, present, thinker
 from trbstfa.assistant.home import Home
+from trbstfa.assistant.anbieter import Anbieter
 from trbstfa.assistant.providers import ChatConfig, OpenAIProvider, create
 from trbstfa.assistant.session import Done, Failure, Provider, ProviderError, Session, Text, ToolCall
 from trbstfa.assistant.tools import Toolbox
@@ -109,14 +110,18 @@ class Trading(Base):
 
 class Thinker(Base):
     def test_daily_round_needs_a_model(self):
-        self.assertFalse(self.account.denker_aendern({"taeglich": True})["ok"])
-        present.save_choice(self.home, ChatConfig("anthropic"))
-        on = self.account.denker_aendern({"taeglich": True})
-        self.assertTrue(on["ok"])
-        self.assertIn("API-Guthaben", on["hinweis"])
-        self.assertTrue(thinker.config(self.home.config)[0])
-        self.assertTrue(self.account.denker_aendern({"taeglich": False})["ok"])
-        self.assertFalse(thinker.config(self.home.config)[0])
+        with mock.patch.object(present, "local_models", lambda: []):
+            self.assertFalse(self.account.denker_aendern({"taeglich": True})["ok"])
+            with answer({})[0]:
+                self.account.schluessel_setzen("anthropic", CLAUDE_KEY)
+            self.assertFalse(self.account.denker_aendern({"taeglich": True})["ok"])  # ein Schlüssel allein schaltet nichts Bezahltes ein
+            Anbieter(self.home).schalten("anthropic", True)
+            on = self.account.denker_aendern({"taeglich": True})
+            self.assertTrue(on["ok"])
+            self.assertIn("Kostet nach Verbrauch", on["hinweis"])
+            self.assertTrue(thinker.enabled(self.home))
+            self.assertTrue(self.account.denker_aendern({"taeglich": False})["ok"])
+            self.assertFalse(thinker.enabled(self.home))
 
     def test_memory(self):
         self.assertTrue(self.account.merken("Lieber wenige große Positionen.")["ok"])
@@ -292,7 +297,7 @@ class Talking(Base):
         with answer({"data": rows})[0]:
             self.account.schluessel_setzen("openai", OPENAI_KEY)
             self.assertEqual(present.openai_models(), ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-luna"])
-        provider = create(present.chosen("openai:gpt-6.2-sol"))
+        provider = create(ChatConfig("openai", "gpt-6.2-sol"))
         self.assertIsInstance(provider, OpenAIProvider)
         provider.tools = list(Toolbox(self.home).tools.values())
         provider.add_user("Stand?")

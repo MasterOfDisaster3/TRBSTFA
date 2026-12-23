@@ -12,7 +12,7 @@ from test_assistant import Script, home_in
 from test_lab import synthetic
 
 from trbstfa import cli, ideas, settings
-from trbstfa.assistant import commands, providers
+from trbstfa.assistant import anbieter, commands, present
 from trbstfa.assistant.session import Text, ToolCall
 from trbstfa.assistant.tools import load_pending
 from trbstfa.paper_runner import run_lab
@@ -56,7 +56,7 @@ class CommandTest(unittest.TestCase):
     def test_ask_as_json_saves_the_proposal_for_later(self):
         turns = Script([Text("Ich schlage Stufe 3 vor."), ToolCall("1", "einstellungen_vorschlagen", {"risikostufe": 3, "begruendung": "ruhiger"})],
                        [Text("Liegt bereit.")])
-        with mock.patch.object(providers, "create", lambda cfg: turns):
+        with mock.patch.object(present, "local_models", lambda: ["qwen"]), mock.patch.object(anbieter, "create", lambda cfg, home: turns):
             code, out, _ = self.call("ask", "--json", "Mach es ruhiger")
         answer = json.loads(out)
         self.assertEqual((code, answer["antwort"], answer["wartet_auf_bestaetigung"]), (0, "Ich schlage Stufe 3 vor.\n\nLiegt bereit.", True))
@@ -64,9 +64,10 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(settings.read(self.home.config).risk_level, 5)
 
     def test_missing_model_and_terminal_are_explained(self):
-        code, _, err = self.call("ask", "Hallo")
+        with mock.patch.object(present, "local_models", lambda: []):
+            code, _, err = self.call("ask", "Hallo")
         self.assertEqual(code, 1)
-        self.assertIn("Sprachmodell", err)
+        self.assertIn("keine KI bereit", err)
         self.assertEqual(self.call("chat")[0], 1)
         self.assertEqual(set(commands.NAMES) - {n[1:] for n in dir(commands)}, set())
 

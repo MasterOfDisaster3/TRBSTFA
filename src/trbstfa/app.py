@@ -230,11 +230,8 @@ def export_app(data: AppData, out: Path | str, frames=("1d",)) -> Path:
 # ---------------------------------------------------------------- Server
 
 def _transcriber():
-    try:
-        from .assistant.transcribe import transcribe
-        return transcribe
-    except ImportError:
-        return None
+    from .assistant import transcribe
+    return transcribe if transcribe.engine() else None
 
 
 def _chat(home: Home):
@@ -243,6 +240,14 @@ def _chat(home: Home):
     except ImportError:
         return None
     return Chat(home)
+
+
+def _engines(home: Home):
+    try:
+        from .assistant.anbieter import Anbieter
+    except ImportError:
+        return None
+    return Anbieter(home)
 
 
 class AppServer:
@@ -261,7 +266,8 @@ class AppServer:
         self.page = page().encode()
 
     def _show(self, home: Home, data: AppData, chat) -> None:
-        self.home, self.data, self.chat, self.person = home, data, chat, Account(home)
+        self.home, self.data, self.chat = home, data, chat
+        self.person, self.engines = Account(home), _engines(home)  # Profil, Einstellungen, Zugänge und KI-Anbieter je Aufgabe
 
     def follow(self) -> None:
         """Zeigt nach einem Brokerwechsel das neue Konto, egal ob in der App oder am Terminal gewechselt wurde."""
@@ -365,7 +371,7 @@ class _Handler(BaseHTTPRequestHandler):
         if path == "/api/account":
             now = account(data.state, data.now())
             now["feed"] += thinker_feed(self.app.home)
-            return self._json({**now, "chat": chat is not None, "transcribe": _transcriber() is not None})
+            return self._json({**now, "chat": chat is not None, "ki": self.app.engines is not None, "transcribe": _transcriber() is not None})
         if path == "/api/market":
             return self._json(data.market())
         if path == "/api/plans":
@@ -374,6 +380,12 @@ class _Handler(BaseHTTPRequestHandler):
             return self._json({**chat.status(), "verlauf": chat.verlauf(), "befehle": chat.befehle()})
         if path == "/api/profile":
             return self._json(self.app.person.lesen())
+        if path == "/api/sprache":
+            from .assistant import transcribe
+            found = transcribe.engine()
+            return self._json({"hoeren": found is not None, "text": f"{found.name} auf diesem Rechner" if found else "Whisper fehlt auf diesem Rechner"})
+        if path == "/api/ki" and self.app.engines is not None:
+            return self._json(self.app.engines.lesen())
         if path in ("/api/symbol", "/api/frame", "/api/notes"):
             symbol = q.get("symbol", "")
             if symbol not in data.symbols():
@@ -401,17 +413,22 @@ class _Handler(BaseHTTPRequestHandler):
         if path == "/api/transcribe":
             return self._transcribe(body)
         row = json.loads(body)
+        if path == "/api/sprache/bereit":  # beim Druck aufs Mikrofon, damit das Modell geladen ist, wenn der Satz zu Ende ist
+            from .assistant import transcribe
+            return self._json(transcribe.warm())
         if path == "/api/notes":
             if row.get("symbol") not in self.app.data.symbols():
                 raise ValueError("Unbekannte Aktie")
             return self._json(notes.add(self.app.home.notes, row["symbol"], row.get("text", ""), row.get("anchor"), row.get("context")), 201)
         if path.startswith("/api/profile/"):
             return self._person(path.removeprefix("/api/profile/"), row)
+        if path.startswith("/api/ki/") and self.app.engines is not None:
+            return self._engine(path.removeprefix("/api/ki/"), row)
         chat = self.app.chat
         if chat is None or not path.startswith("/api/chat/"):
             return self._json({"error": "Nicht gefunden"}, 404)
         if path == "/api/chat/send":
-            return self._stream(chat.send(str(row["text"]), str(row.get("sichtbar", ""))))
+            return self._stream(chat.send(str(row["text"]), str(row.get("sichtbar", "")), row.get("gesprochen") is True))
         actions = {"/api/chat/stop": lambda: chat.stop(), "/api/chat/neu": lambda: chat.neu(),
                    "/api/chat/modell": lambda: chat.waehle(str(row["id"])),
                    "/api/chat/entscheide": lambda: chat.entscheide(row["ja"] is True, row.get("risiko") is True, str(row.get("id", "")))}
@@ -435,6 +452,16 @@ class _Handler(BaseHTTPRequestHandler):
             return self._json({"error": "Nicht gefunden"}, 404)
         return self._json(actions[action]())
 
+    def _engine(self, action: str, row: dict) -> None:
+        """Welcher KI-Anbieter welche Aufgabe übernimmt. Installieren und Anmelden laufen im Hintergrund, lesen() zeigt den Stand."""
+        ki = self.app.engines
+        actions = {"anbieter": lambda: ki.schalten(str(row["id"]), row["an"] is True), "modell": lambda: ki.modell(str(row["id"]), str(row["modell"])),
+                   "reihenfolge": lambda: ki.reihenfolge(str(row["rolle"]), [str(i) for i in row["ids"]]),
+                   "aktion": lambda: ki.aktion(str(row["id"]), str(row["aktion"]))}
+        if action not in actions:
+            return self._json({"error": "Nicht gefunden"}, 404)
+        return self._json(actions[action]())
+
     def _stream(self, events) -> None:
         """Antwort der KI als JSON-Zeilen, sobald sie entsteht. Geht das Fenster zu, endet auch die Antwort (close)."""
         self._head(200, "application/x-ndjson; charset=utf-8")
@@ -453,11 +480,12 @@ class _Handler(BaseHTTPRequestHandler):
         transcribe = _transcriber()
         if transcribe is None:
             return self._json({"error": "Transkription ist nicht eingerichtet"}, 501)
-        suffix = ".mp4" if "mp4" in self.headers.get("Content-Type", "") else ".webm"
+        kind = self.headers.get("Content-Type", "")
+        suffix = next((f".{s}" for s in ("wav", "mp4") if s in kind), ".webm")
         with tempfile.NamedTemporaryFile(suffix=suffix) as fh:
             fh.write(body)
             fh.flush()
-            self._json({"text": transcribe(fh.name)})
+            self._json({"text": transcribe.transcribe(fh.name)})
 
 
 _servers: dict[Path, AppServer] = {}

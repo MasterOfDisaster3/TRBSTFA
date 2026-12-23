@@ -65,8 +65,9 @@ Im Gespräch sagst du in eigenen Worten, was du vorhast: Betrag, Ziel, Zeit, wie
 rechnet nach, was realistisch ist, und legt dir passende Einstellungen vor. Wirksam werden sie erst, wenn du zustimmst,
 ab Stufe 7 mit einer zweiten Bestätigung. Notizen aus dem Chart beantwortet er, solange die App läuft.
 
-Diktieren statt tippen geht nach `pip install -e ".[sprache]"` und einmal `python -m trbstfa.assistant.transcribe`. Das
-lädt ein Sprachmodell (rund 1,6 GB). Die Aufnahmen bleiben auf dem Rechner.
+Diktieren statt tippen: Liegt auf dem Mac schon ein mlx-whisper mit Modell, benutzt die App es ohne Einrichtung. Sonst geht
+es nach `pip install -e ".[sprache]"` und einmal `python -m trbstfa.assistant.transcribe`, das ein Sprachmodell lädt (rund
+1,6 GB). Die Aufnahmen bleiben auf dem Rechner.
 
 `trading-bot chat` zeigt dieselben Bereiche direkt im Terminal: Tab wechselt den Bereich, `/` zeigt alle Befehle.
 Alle Befehle gehen mit `trading-bot` und mit `trbstfa`.
@@ -94,19 +95,25 @@ Damit erlaubst du ihm, dein Sprachmodell einmal am Tag ohne dein Zutun zu benutz
 
 ### Sprachmodell anbinden
 
-In der App im Gespräch, im Terminal mit `/modell`.
+In der App unter KI, Anbieter. Dort schaltest du jeden Zugang an oder aus, legst die Reihenfolge fest und wählst das Modell,
+getrennt für Gespräch und schnelle Entscheidungen. Es antwortet der oberste, der eingeschaltet und bereit ist. Ist sein
+Kontingent aufgebraucht oder ist er nicht erreichbar, macht der nächste im selben Gespräch weiter. Im Terminal geht die
+Auswahl mit `/modell`.
 
-| Zugang | Gespräch | Täglicher Rundgang | Kosten |
-| --- | --- | --- | --- |
-| Lokales Modell (Ollama) | ja | ja | keine |
-| ChatGPT-Abo (`trbstfa login chatgpt`) | ja | ja | zählt auf dein Kontingent |
-| Claude über die API | ja | ja | API-Guthaben |
-| Claude-Abo | nur in Claude Code: `trbstfa agent claude` | nein | zählt auf dein Kontingent |
-| ChatGPT-Abo in Codex | `trbstfa agent codex` | nein | zählt auf dein Kontingent |
+| Zugang | Gespräch | Täglicher Rundgang | Kosten | Anfangs |
+| --- | --- | --- | --- | --- |
+| Claude Code | ja | nein | zählt auf dein Claude-Abo | an |
+| Codex | ja | ja | zählt auf dein ChatGPT-Abo | an |
+| ChatGPT ohne Codex | ja | ja | zählt auf dein ChatGPT-Abo | an |
+| Lokales Modell (Ollama) | ja | ja | keine | an |
+| Claude oder OpenAI über die API | ja | ja | nach Verbrauch | aus |
 
-- Anthropic erlaubt Programmen Dritter nicht, sich mit einem Claude-Abo anzumelden
-  ([Regeln](https://code.claude.com/docs/en/legal-and-compliance)). Deshalb startet TRB-STFA dafür das unveränderte
-  Claude Code, mit eigener Beschreibung und nur den Werkzeugen des Bots.
+- Claude Code und Codex installiert die App auf Knopfdruck und sucht einmal am Tag nach Updates. Sind sie schon da, nimmt
+  sie die vorhandenen, auch das Codex aus der ChatGPT-App.
+- Du meldest dich im Programm des Anbieters an, nicht bei TRB-STFA. Die App liest keine Anmeldedaten anderer Programme. Sie
+  startet das unveränderte Programm, mit eigener Beschreibung und nur den Werkzeugen des Bots. So verlangen es die
+  [Regeln von Anthropic](https://code.claude.com/docs/en/legal-and-compliance).
+- Wer lieber direkt im Programm des Anbieters arbeitet: `trbstfa agent claude` oder `trbstfa agent codex`.
 - Claude über die API: `ant auth login` oder ein [Schlüssel](#schlüssel) für Claude, `ant` installieren:
   https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart. Claude Opus 5.6 setzt voraus, dass Anthropic die
   Daten 30 Tage aufbewahren darf.

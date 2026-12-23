@@ -3,6 +3,7 @@
 import json
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 import pytest
 
@@ -30,9 +31,9 @@ class FakeChat:
         self.calls.append((ja, risiko_bestaetigt, id))
         return {"ok": True, "text": "Übernommen.", "hinweis": ""}
 
-    def send(self, text, sichtbar=""):
+    def send(self, text, sichtbar="", gesprochen=False):
         try:
-            self.calls.append((text, sichtbar))
+            self.calls.append((text, sichtbar, *(["gesprochen"] if gesprochen else [])))
             yield {"art": "text", "text": "Grüß dich"}
             if text == "Fehler":
                 raise RuntimeError("kaputt")
@@ -110,6 +111,30 @@ def test_chat_streams_and_is_always_released(server):
     assert json.loads(call(server, "/api/chat", **ok)[1])["befehle"][0]["id"] == "rundgang"
 
 
+def test_recording_goes_to_the_whisper_of_this_machine(server, monkeypatch):
+    from trbstfa.assistant import transcribe
+    seen = []
+
+    class Engine:
+        name = "whisper-large-v3"
+        warm = lambda self: seen.append("warm")
+        transcribe = lambda self, path: seen.append(Path(path).suffix) or "Wie steht es?"
+    ok = {"X-TRB-Token": server.token}
+    monkeypatch.setattr(transcribe, "engine", lambda: None)
+    assert json.loads(call(server, "/api/account", **ok)[1])["transcribe"] is False
+    assert call(server, "/api/transcribe", {}, **ok)[0] == 501
+    assert json.loads(call(server, "/api/sprache", **ok)[1])["hoeren"] is False
+    monkeypatch.setattr(transcribe, "engine", Engine)
+    assert json.loads(call(server, "/api/account", **ok)[1])["transcribe"] is True
+    assert json.loads(call(server, "/api/sprache", **ok)[1]) == {"hoeren": True, "text": "whisper-large-v3 auf diesem Rechner"}
+    assert json.loads(call(server, "/api/sprache/bereit", {}, **ok)[1]) == {"ok": True, "text": "whisper-large-v3 auf diesem Rechner", "hinweis": ""}
+    for kind in ("audio/wav", "audio/webm;codecs=opus"):
+        assert json.loads(call(server, "/api/transcribe", {}, **ok, **{"Content-Type": kind})[1]) == {"text": "Wie steht es?"}
+    assert [s for s in seen if s != "warm"] == [".wav", ".webm"]
+    call(server, "/api/chat/send", {"text": "Hallo", "gesprochen": True}, **ok)
+    assert ("Hallo", "", "gesprochen") in server.chat.calls
+
+
 def test_proposal_needs_a_real_yes_and_its_id(server):
     """Nur ein echtes true gilt als Ja, und die Kennung des gezeigten Vorschlags geht immer mit."""
     ok = {"X-TRB-Token": server.token, "Content-Type": "application/json"}
@@ -179,3 +204,32 @@ def test_exported_page_contains_no_profile(state, tmp_path):  # noqa: F811
     from trbstfa.app import app_payload
     data = AppData(state, ["AAA"], lambda s: make_bars(), None, NOW)
     assert not {"profile", "profil", "zugaenge", "gedaechtnis"} & set(app_payload(data))
+
+
+class FakeEngines:
+    """Steht für assistant.anbieter.Anbieter."""
+
+    def __init__(self): self.calls = []
+    def lesen(self): return {"rollen": [{"id": "gespraech", "name": "Gespräch", "reihenfolge": ["lokal"]}], "anbieter": []}
+
+    def __getattr__(self, name):
+        def record(*args):
+            self.calls.append((name, *args))
+            return {"ok": True, "text": "Erledigt.", "hinweis": ""}
+        return record
+
+
+def test_providers_are_switched_sorted_and_installed(server):
+    ok = {"X-TRB-Token": server.token}
+    server.engines = None
+    assert json.loads(call(server, "/api/account", **ok)[1])["ki"] is False and call(server, "/api/ki", **ok)[0] == 404
+    server.engines = FakeEngines()
+    assert json.loads(call(server, "/api/account", **ok)[1])["ki"] is True
+    assert call(server, "/api/ki")[0] == 403 and call(server, "/api/ki/aktion", {"id": "x", "aktion": "installieren"})[0] == 403
+    assert json.loads(call(server, "/api/ki", **ok)[1])["rollen"][0]["id"] == "gespraech"
+    for action, body in (("anbieter", {"id": "lokal", "an": "ja"}), ("anbieter", {"id": "lokal", "an": True}), ("modell", {"id": "lokal", "modell": "m"}),
+                         ("reihenfolge", {"rolle": "gespraech", "ids": ["b", "a"]}), ("aktion", {"id": "claude-code", "aktion": "installieren"})):
+        assert json.loads(call(server, f"/api/ki/{action}", body, **ok)[1])["ok"]
+    assert server.engines.calls == [("schalten", "lokal", False), ("schalten", "lokal", True), ("modell", "lokal", "m"),
+                                    ("reihenfolge", "gespraech", ["b", "a"]), ("aktion", "claude-code", "installieren")]
+    assert call(server, "/api/ki/anbieter", {"an": True}, **ok)[0] == 400 and call(server, "/api/ki/quatsch", {"a": 1}, **ok)[0] == 404

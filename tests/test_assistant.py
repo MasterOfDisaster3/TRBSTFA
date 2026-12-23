@@ -1,6 +1,7 @@
 """Gespräch, Werkzeuge, Denker und MCP-Server mit nachgebauten Sprachmodellen."""
 
 import json
+import os
 import tempfile
 import threading
 import unittest
@@ -10,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from trbstfa import notes, settings, tuning, view
-from trbstfa.assistant import launch, memory, providers, thinker, tools
+from trbstfa.assistant import launch, memory, present, providers, thinker, tools
 from trbstfa.assistant.home import Home
 from trbstfa.assistant.session import Done, Failure, ProposalReady, Provider, ProviderError, Session, Text, ToolCall, ToolFinished
 from trbstfa.assistant.tools import Toolbox, confirm, load_pending
@@ -228,9 +229,9 @@ class ThinkerTest(unittest.TestCase):
 
     def test_paid_brain_is_not_used_without_being_asked(self):
         self.home.config.write_text('[brain]\nprovider = "anthropic"\nmodel = "x"\n[thinker]\nenabled = true\n')
-        self.assertEqual(thinker.config(self.home.config)[1].provider, "")
-        report = thinker.run(self.home)
-        self.assertIn("kein Sprachmodell", report["fehler"])
+        with mock.patch.object(present, "local_models", lambda: []), mock.patch.dict(os.environ, {"ANTHROPIC_API_KEY": "sk-ant-api-0000"}):
+            self.assertEqual(thinker.who(self.home), ("", ""))
+            self.assertIn("keine KI bereit", thinker.run(self.home)["fehler"])
 
 
 class TunedProfileTest(unittest.TestCase):

@@ -13,7 +13,6 @@ from ..odds import chance_text, odds
 from ..settings import money, number
 from . import memory
 from .home import Home
-from .providers import ChatConfig, read_config
 
 STRATEGY = {"rsi_reversion": "Rücksetzer", "trend_rsi": "Rücksetzer im Trend", "sma_cross": "Trendfolge", "breakout": "Ausbruch"}
 JOBS = {
@@ -21,6 +20,10 @@ JOBS = {
                  "stell um, was sich lohnt. Sag mir am Ende kurz, was du gesehen, getan und bewusst gelassen hast."),
     "notizen": ("Notizen beantworten", "Lies meine offenen Notizen aus dem Chart, beantworte sie dort und fass mir hier kurz zusammen, was wichtig ist."),
 }
+SPOKEN = ("Der Anwender spricht mit mir und hört meine Antwort vorgelesen. Ich antworte wie im Gespräch: ein bis drei kurze Sätze, gerundete "
+          "Zahlen, keine Listen, Tabellen, Links oder Sonderzeichen. Braucht es mehr, sage ich zuerst das Wichtigste und biete den Rest an. "
+          "Die Spracherkennung kann sich verhören, bei Unklarem frage ich nach. Einen Vorschlag bestätigt er auf dem Bildschirm, nie mit einem "
+          "gesprochenen Ja.")
 LOCAL_URL = "http://127.0.0.1:11434/v1"
 _GENERAL = re.compile(r"gpt-\d+(?:\.\d+)?(?:-(?!pro|chat|audio|image|realtime|search|codex|transcribe|tts)[a-z]+)?")
 
@@ -104,16 +107,6 @@ def local_models() -> list[str]:
     return _local[1]
 
 
-def model_choices() -> list[tuple[str, str, str]]:
-    """(Kennung, Name, Hinweis) für die Auswahl. "claude" und "codex" öffnen ein eigenes Programm."""
-    return [("chatgpt", "ChatGPT-Abo", "Anmelden im Browser, kein API-Schlüssel. Zählt auf dein Kontingent"),
-            ("anthropic", "Claude über die API", "Opus 5.6, der stärkste Denker. Abgerechnet über dein API-Guthaben. Daten bleiben 30 Tage bei Anthropic"),
-            *[(f"local:{m}", f"{m} auf diesem Rechner", "Kostenlos und privat, denkt aber deutlich weniger weit") for m in local_models()[:6]],
-            *[(f"openai:{m}", f"{m} über die API", "Abgerechnet über dein Guthaben bei OpenAI") for m in openai_models()],
-            ("claude", "Claude Code öffnen", "Mit deinem Claude-Abo, im Programm von Anthropic"),
-            ("codex", "Codex öffnen", "Mit deinem ChatGPT-Abo, im Programm von OpenAI")]
-
-
 _openai: tuple[float, str, list[str]] = (0.0, "", [])
 
 
@@ -133,40 +126,3 @@ def openai_models() -> list[str]:
             found = []
         _openai = (time.monotonic(), key, found[:4])
     return _openai[2]
-
-
-def model_name(cfg: ChatConfig) -> str:
-    """So heißt das gewählte Modell in der Oberfläche. Leer, wenn noch keines gewählt ist."""
-    names = {"chatgpt": "ChatGPT", "anthropic": "Claude Opus 5.6", "openai": "OpenAI", "openai_compatible": "dem lokalen Modell"}
-    return cfg.model or names.get(cfg.provider, "")
-
-
-def billing(cfg: ChatConfig) -> str:
-    if cfg.provider == "openai_compatible" and any(h in (cfg.base_url or LOCAL_URL) for h in ("127.0.0.1", "localhost", "[::1]")):
-        return "Kostenlos auf deinem Rechner."
-    return {"chatgpt": "Zählt auf das Kontingent deines ChatGPT-Abos.", "anthropic": "Kostet API-Guthaben bei Anthropic.",
-            "openai": "Kostet API-Guthaben bei OpenAI.", "openai_compatible": "Abgerechnet beim Anbieter."}.get(cfg.provider, "")
-
-
-def chosen(choice: str) -> ChatConfig:
-    provider, _, model = choice.partition(":")
-    if provider == "local" and model:
-        return ChatConfig("openai_compatible", model, LOCAL_URL)
-    if provider == "openai" and model:
-        return ChatConfig("openai", model)
-    if provider not in ("chatgpt", "anthropic"):
-        raise ValueError(f"Unbekannte Auswahl: {choice}")
-    return ChatConfig(provider)
-
-
-def save_choice(home: Home, cfg: ChatConfig) -> None:
-    settings.set_values(home.config, [("chat", k, json.dumps(v, ensure_ascii=False)) for k, v in
-                                      (("provider", cfg.provider), ("model", cfg.model), ("base_url", cfg.base_url))])
-
-
-def chat_config(home: Home) -> ChatConfig:
-    """Wie read_config, aber eine fehlerhafte Datei gilt als „noch nichts gewählt“."""
-    try:
-        return read_config(home.config)
-    except (OSError, ValueError):
-        return ChatConfig("")

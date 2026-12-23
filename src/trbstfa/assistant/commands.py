@@ -100,13 +100,13 @@ def _progress(event) -> None:
 
 
 def _ask(args) -> int:
-    from .providers import create, read_config
+    from .anbieter import Anbieter
     from .tools import Toolbox, save_pending
     text = args.text or sys.stdin.read().strip()
     if not text:
         raise ProviderError("Es fehlt die Frage", 'Beispiel: trbstfa ask "Wie steht das Depot?"')
     home, answer, used, failure, proposal, note = _home(args), "", [], None, None, ""
-    for event in Session(create(read_config(home.config)), Toolbox(home)).send(text):
+    for event in Session(Anbieter(home).verbinden(), Toolbox(home)).send(text):
         _progress(event)
         if isinstance(event, Text):
             answer += event.text

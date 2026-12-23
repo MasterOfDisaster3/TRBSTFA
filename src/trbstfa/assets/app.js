@@ -14,7 +14,7 @@ const ICONS = {
   flag: 'M5.5 21V4M5.5 4.5H18l-2.5 4 2.5 4H5.5', wallet: 'M17 8V5H6.5a2.5 2.5 0 0 0 0 5M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5M16.5 13.5h.1', layers: 'M12 4l8.5 4.5L12 13 3.5 8.5zM3.5 13l8.5 4.5 8.5-4.5',
   drop: 'M3 6.5l6 6 4-4 8 8M21 11v5.5h-5.5', today: 'M4.5 6h15v14h-15zM4.5 10.5h15M8.5 3.5V8M15.5 3.5V8', kauf: 'M12 4v11M7 10.5l5 5 5-5M5 20h14', verkauf: 'M12 15.5V4.5M7 9l5-5 5 5M5 20h14',
   stop: 'M12 3l7.5 3v5.5c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.5V6z', goal: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z', scale: 'M12 4v16M7.5 20h9M4.5 7h15M5.5 7L3 13.5h5zM18.5 7L16 13.5h5z',
-  lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', back: 'M14.5 5.5L8 12l6.5 6.5', next: 'M9.5 5.5L16 12l-6.5 6.5', down: 'M6 9.5l6 6 6-6', news: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h3.5',
+  lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', up: 'M6 14.5l6-6 6 6', back: 'M14.5 5.5L8 12l6.5 6.5', next: 'M9.5 5.5L16 12l-6.5 6.5', down: 'M6 9.5l6 6 6-6', news: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h3.5',
   labor: 'M10 3.5V9.5L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.5V3.5M8.5 3.5h7M7.5 15.5h9', bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4', trades: 'M7.5 4v15M4 15.5L7.5 19l3.5-3.5M16.5 20V5M13 8.5L16.5 5 20 8.5',
   send: 'M20.5 3.5L10 14M20.5 3.5L14 20.5 10 14 3.5 10z', halt: 'M7.5 7.5h9v9h-9z', mic: 'M12 3.5A2.5 2.5 0 0 0 9.5 6v5.5a2.5 2.5 0 0 0 5 0V6A2.5 2.5 0 0 0 12 3.5zM6 11.5a6 6 0 0 0 12 0M12 17.5v3', plus: 'M12 5v14M5 12h14', check: 'M5 12.5l4.5 4.5L19 7.5', close: 'M6.5 6.5l11 11M17.5 6.5l-11 11',
   sliders: 'M4 7.5h9M18 7.5h2M4 16.5h2M11 16.5h9M15.5 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8.5 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', clock: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 7.5V12l3 2', sum: 'M5 12.5l4.5 4.5L19 7.5', trophy: 'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.5a3.5 3.5 0 0 0 3.8 4M16 6h3.5a3.5 3.5 0 0 1-3.8 4M12 14v4M8.5 20h7',
@@ -72,12 +72,13 @@ class Shell {
     this.start();
   }
   async start() {
-    const want = this.source.want || {}; this.route = {area: AREAS.some(([id]) => id === want.area) ? want.area : 'home', symbol: want.symbol || store.get('symbol', null), focus: want.focus};
+    try { const said = sessionStorage.getItem('trbstfa.said'); if (said) { sessionStorage.removeItem('trbstfa.said'); this.toast(JSON.parse(said)); } } catch { /* Meldung vor dem Neuladen, nicht wichtig */ }
+    const want = this.source.want || {}; this.route = {area: AREAS.some(([id]) => id === want.area) ? want.area : 'home', symbol: want.symbol || store.get('symbol', null), focus: want.focus, part: want.part};
     try { history.replaceState({trb: this.route}, '', this.source.live ? this.hash(this.route) : undefined); } catch { /* eingebettet ohne Verlauf */ }
     await this.loadAccount(); this.show(this.route); this.loadMarket();
     if (this.source.live) { setInterval(() => document.hidden || this.loadAccount(true), 20000); setInterval(() => document.hidden || this.loadMarket(), 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { this.loadAccount(true); this.loadMarket(); } }); }
   }
-  hash(r) { return '#' + new URLSearchParams(Object.entries({area: r.area, symbol: r.area === 'chart' ? r.symbol : ''}).filter(([, v]) => v)); }
+  hash(r) { return '#' + new URLSearchParams(Object.entries({area: r.area, symbol: r.area === 'chart' ? r.symbol : '', part: r.part || ''}).filter(([, v]) => v)); }
   note(text) { this.alert.hidden = !text; fill(this.alert, ...(text ? [icon('warn'), el('span', '', text)] : [])); }
   async loadAccount(quiet) {
     try { const a = await this.source.account(), sig = JSON.stringify(a); this.note(a.halt ? `Verlustgrenze erreicht. Der Bot kauft nichts mehr${a.halt.limit_pct ? ` (Grenze ${num(a.halt.limit_pct, 0)} %)` : ''}.` : ''); if (sig === this.accountSig) return; this.accountSig = sig; this.account = a; this.renderTop(); if (quiet) this.render(); }
@@ -90,7 +91,7 @@ class Shell {
   name(s) { return this.bySymbol?.[s]?.name || this.account?.names[s] || s; }
 
   go(area, more = {}) {
-    const r = {area, symbol: more.symbol || this.route.symbol, focus: more.focus, tf: more.tf, t: more.t}; if (r.area === this.route.area && r.symbol === this.route.symbol && !r.focus) { scrollTo({top: 0, behavior: 'smooth'}); return; }
+    const r = {area, symbol: more.symbol || this.route.symbol, focus: more.focus, tf: more.tf, t: more.t, part: more.part}; if (r.area === this.route.area && r.symbol === this.route.symbol && r.part === this.route.part && !r.focus) { scrollTo({top: 0, behavior: 'smooth'}); return; }
     this.depth++; try { history.pushState({trb: r}, '', this.source.live ? this.hash(r) : undefined); } catch { /* eingebettet ohne Verlauf */ } this.show(r);
   }
   back() { if (this.depth > 0) history.back(); else this.go('home'); }
@@ -118,6 +119,11 @@ class Shell {
   settings() {
     if (this.pop?.isConnected) { this.pop.remove(); return; }
     this.pop = h('div', 'pop', this.rules(), btn('ghost', '', () => this.go('profile'), icon('sliders'), 'Einstellungen')); this.top.append(this.pop);
+  }
+  /* Jede Änderung antwortet mit {ok, text, hinweis}. Die Meldung steht unten im Bild, bis die nächste kommt oder zehn Sekunden um sind. */
+  toast(r) {
+    if (!this.said) { this.said = h('div', 'said'); this.said.setAttribute('role', 'status'); this.root.append(this.said); }
+    this.said.hidden = false; this.said.className = 'said ' + (r.ok ? 'ok' : 'bad'); fill(this.said, icon(r.ok ? 'check' : 'warn'), h('span', '', el('b', '', r.text), r.hinweis && el('small', '', r.hinweis))); clearTimeout(this.saidTimer); this.saidTimer = setTimeout(() => { this.said.hidden = true; }, 10000);
   }
   head(title, ico, area, extra) { const more = area && btn('more', `${title} öffnen`, () => this.go(area), icon('next')); return h('div', 'head', h('h2', '', icon(ico), title), extra, more); }
 
@@ -257,9 +263,19 @@ class Shell {
 
   /* ------------------------------------------------ Gespräch mit der KI */
   chat(v, fresh) {
-    if (!this.source.chat) { fill(v, h('div', 'empty', icon('chat'), el('p', '', this.source.live ? 'Das Gespräch ist hier nicht verfügbar.' : 'Das Gespräch mit der KI läuft in der App auf deinem Mac. Gib dafür im Terminal ein:'), !this.source.live && el('code', 'cmd', 'trading-bot'))); return; }
-    if (!this.talk) this.talk = new Talk(v, this); if (fresh) this.talk.load();
+    const {chat, engines} = this.source;
+    if (!chat && !engines) { fill(v, h('div', 'empty', icon('chat'), el('p', '', this.source.live ? 'Das Gespräch ist hier nicht verfügbar.' : 'Das Gespräch mit der KI läuft in der App auf deinem Mac. Gib dafür im Terminal ein:'), !this.source.live && el('code', 'cmd', 'trading-bot'))); return; }
+    if (!this.desk) { this.desk = {seg: h('div', 'segs big'), talk: h('div'), engines: h('div')}; fill(v, chat && engines && this.desk.seg, this.desk.talk, this.desk.engines); v.classList.toggle('split', !!(chat && engines)); }
+    const part = engines && (!chat || this.route.part === 'anbieter') ? 'engines' : 'talk', parts = [['talk', 'Gespräch', 'chat'], ['engines', 'Anbieter', 'sliders']];
+    fill(this.desk.seg, parts.map(([id, name, ico]) => { const b = btn('', '', () => this.go('chat', {part: id === 'engines' ? 'anbieter' : undefined}), icon(ico), name); b.setAttribute('aria-pressed', id === part); return b; }));
+    for (const [id] of parts) this.desk[id].hidden = id !== part;
+    if (part === 'engines') { if (!this.engines) this.engines = new Engines(this.desk.engines, this); if (fresh) this.engines.load(); return; }
+    if (!this.talk) this.talk = new Talk(this.desk.talk, this); if (fresh) this.talk.load();
   }
+  /* Zur Auswahl der KI, von überall her */
+  pickModel() { if (this.source.engines) this.go('chat', {part: 'anbieter'}); else { this.go('chat'); this.talk?.pick(); } }
+  /* Zur Eingabe eines Schlüssels im Profil */
+  openAccess(id) { this.go('profile'); this.person?.show(id); }
   /* ------------------------------------------------ Profil und Einstellungen */
   profile(v, fresh) {
     if (!this.source.profile) { fill(v, h('section', 'card', this.head('Einstellungen', 'sliders'), this.rules()), h('div', 'empty', icon('profile'), el('p', '', 'Ändern kannst du alles in der App auf deinem Mac. Gib dafür im Terminal ein:'), el('code', 'cmd', 'trading-bot'))); return; }
@@ -282,10 +298,10 @@ class Talk {
   async load(quiet) {
     try { const s = await this.src.state(), sig = JSON.stringify(s); if (quiet && sig === this.sig) return; this.sig = sig; this.state = s; } catch (e) { this.fail(e.message); return; } if (this.busy) return;
     const s = this.state; this.renderBar(); fill(this.jobs, ...(s.verbunden ? s.befehle.map(b => btn('pill', '', () => this.say(b.id, b.name), b.id === 'notizen' && s.notizen_offen > 0 ? `${b.name} (${s.notizen_offen})` : b.name)) : [])); const seen = this.app.seen(); fill(this.ctx, ...(seen && s.verbunden ? [icon('eye'), el('span', '', seen)] : []));
-    fill(this.log, ...(s.verbunden ? s.verlauf.length ? s.verlauf.map(m => this.bubble(m)) : [h('div', 'empty', icon('chat'), el('p', '', 'Frag nach einem Trade, einer Aktie oder deinem Ziel. Änderungen am Bot schlägt die KI vor, übernommen wird erst nach deinem Ja.'))] : [this.choices()])); this.form.hidden = !s.verbunden; this.proposal(s.vorschlag); if (!quiet) this.bottom(true); if (this.picking) { this.picking = false; fill(this.log, this.choices()); this.log.scrollTop = 0; }
+    fill(this.log, ...(s.verbunden ? s.verlauf.length ? s.verlauf.map(m => this.bubble(m)) : [h('div', 'empty', icon('chat'), el('p', '', 'Frag nach einem Trade, einer Aktie oder deinem Ziel. Änderungen am Bot schlägt die KI vor, übernommen wird erst nach deinem Ja.'))] : [this.app.source.engines ? h('div', 'empty', icon('chat'), el('p', '', 'Noch ist keine KI bereit. Wähle, welche antworten soll. Es geht auch gratis auf deinem Mac.'), btn('primary', '', () => this.app.pickModel(), 'KI auswählen')) : this.choices()])); this.form.hidden = !s.verbunden; this.proposal(s.vorschlag); if (!quiet) this.bottom(true); if (this.picking) { this.picking = false; fill(this.log, this.choices()); this.log.scrollTop = 0; }
   }
   renderBar() {
-    const s = this.state; fill(this.bar, btn('model', 'Modell wechseln', () => { fill(this.log, this.choices()); this.log.scrollTop = 0; }, h('i', s.verbunden ? 'dot on' : 'dot'), h('span', '', el('b', '', s.modell || 'KI wählen'), s.abrechnung && el('small', '', s.abrechnung)), icon('down')), el('div', 'space'), s.verlauf.length > 0 && btn('round', 'Neues Gespräch', async () => { await this.src.reset(); this.load(); }, icon('plus')));
+    const s = this.state; fill(this.bar, btn('model', 'Modell wechseln', () => { if (this.app.source.engines) { this.app.pickModel(); return; } fill(this.log, this.choices()); this.log.scrollTop = 0; }, h('i', s.verbunden ? 'dot on' : 'dot'), h('span', '', el('b', '', s.modell || 'KI wählen'), s.abrechnung && el('small', '', s.abrechnung)), icon('down')), el('div', 'space'), s.verlauf.length > 0 && btn('round', 'Neues Gespräch', async () => { await this.src.reset(); this.load(); }, icon('plus')));
   }
   /* Aus dem Profil: gleich die Auswahl zeigen, auch wenn der Zustand erst geladen wird */
   pick() { this.picking = true; if (this.state) this.load(); }
@@ -334,20 +350,59 @@ class Talk {
   }
 }
 
+/* ---------------------------------------------------------------- Anbieter: welche KI welche Aufgabe übernimmt */
+const ROLE_ICON = {gespraech: 'chat', entscheider: 'spark', diktat: 'mic'}, ENGINE_ACTION = {installieren: ['Installieren', 'kauf'], anmelden: ['Anmelden', 'profile'], aktualisieren: ['Aktualisieren', 'history'], abbrechen: ['Abbrechen', 'close'], oeffnen: ['Öffnen', 'out']};
+class Engines {
+  constructor(root, app) { Object.assign(this, {root, app, src: app.source.engines}); }
+  get visible() { return this.app.route.area === 'chat' && !this.root.hidden && !document.hidden; }
+  async load() {
+    clearTimeout(this.timer); try { this.data = await this.src.load(); this.render(); } catch (e) { fill(this.root, h('p', 'fail', icon('warn'), e.message)); return; }
+    const wait = this.data.anbieter.some(a => a.zustand === 'arbeitet') ? 2000 : 30000; this.timer = setTimeout(() => this.visible && this.load(), wait); // Installieren dauert, sonst reicht ein seltener Blick
+  }
+  async change(action, body, tell, now) { // now: was sofort zu sehen ist, die Antwort des Servers gilt danach
+    if (this.busy) return; this.busy = true; if (now) { now(); this.render(); } let r; try { r = await this.src.change(action, body); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.busy = false;
+    if (tell || !r.ok) this.app.toast(r); await this.load(); if (this.app.talk) this.app.talk.sig = '';
+  }
+  render() {
+    const {rollen, anbieter} = this.data, byId = Object.fromEntries(anbieter.map(a => [a.id, a])), held = document.activeElement?.dataset.k;
+    fill(this.root, h('div', 'engines', el('p', 'quiet', 'Es arbeitet immer der oberste Anbieter, der an und bereit ist. Ist er aufgebraucht, übernimmt der nächste.'), rollen.map(r => this.role(r, [...new Set([...r.reihenfolge, ...anbieter.filter(a => a.rollen.includes(r.id)).map(a => a.id)])].map(id => byId[id]).filter(Boolean)))));
+    if (held) { const again = this.root.querySelector(`[data-k="${CSS.escape(held)}"]`); (again?.disabled ? again.parentNode.querySelector('button:enabled') : again)?.focus(); }
+  }
+  role(r, list) {
+    const now = list.find(a => a.an && a.zustand === 'bereit'), ids = list.map(a => a.id);
+    return h('section', 'card', this.app.head(r.name, ROLE_ICON[r.id] || 'chat'), !now && (list.some(a => a.an) ? h('p', 'fail', icon('warn'), 'Gerade ist hier kein Anbieter bereit.') : el('p', 'quiet', 'Ausgeschaltet')), list.map((a, i) => this.row(r, a, i, ids, a === now)));
+  }
+  row(r, a, i, ids, now) {
+    const key = (node, name) => { node.dataset.k = `${r.id}/${a.id}/${name}`; return node; }, move = (to, label, ico) => { const b = key(btn('', `${a.name}: ${label}`, () => { const next = [...ids]; next.splice(to, 0, next.splice(i, 1)[0]); this.change('reihenfolge', {rolle: r.id, ids: next}, false, () => { r.reihenfolge = next; }); }, icon(ico)), ico); b.disabled = to < 0 || to >= ids.length; return b; };
+    const sw = key(btn('switch', `${a.name} verwenden`, () => this.change('anbieter', {id: a.id, an: !a.an}, false, () => { a.an = !a.an; }), h('i')), 'an'); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', a.an);
+    const pick = a.modelle?.length > 1 && key(el('select'), 'modell'); if (pick) { for (const [id, name] of a.modelle) { const o = el('option', '', name); o.value = id; pick.append(o); } pick.value = a.modell; pick.setAttribute('aria-label', `Modell von ${a.name}`); pick.onchange = () => this.change('modell', {id: a.id, modell: pick.value}); }
+    const meta = [a.abrechnung, a.version && `Version ${a.version}`, a.modelle?.length === 1 && a.modelle[0][1]].filter(Boolean).join(' · ');
+    return h('div', 'engine' + (a.an ? '' : ' off'), h('span', 'badge' + (now ? ' now' : ''), String(i + 1)), h('span', 'who', h('b', '', a.name, a.an && this.state(a, now)), a.text && !(a.zustand === 'aufgebraucht' && a.wieder_ab) && el('small', '', a.text), meta && el('small', '', meta)), h('span', 'engine-do', pick, this.action(a, key)), sw, h('span', 'order', move(i - 1, 'nach oben', 'up'), move(i + 1, 'nach unten', 'down')));
+  }
+  state(a, now) {
+    if (now) return h('span', 'chip ok', icon('check'), 'aktiv'); if (a.zustand === 'bereit') return h('span', 'chip', 'bereit'); if (a.zustand === 'fehler') return h('span', 'chip low', icon('warn'), 'Fehler');
+    if (a.zustand !== 'aufgebraucht') return null; const t = a.wieder_ab && Date.parse(a.wieder_ab) / 1000, today = t && viennaDay(t) === viennaDay(Date.now() / 1000);
+    return h('span', 'chip mid', icon('clock'), t ? `wieder ab ${today ? '' : clock(t, {day: '2-digit', month: '2-digit'}) + ' '}${hm(t)}` : 'aufgebraucht');
+  }
+  action(a, key) {
+    const wait = a.zustand === 'arbeitet' && el('i', 'spin'); if (a.zugang && a.zustand === 'anmelden') return key(btn('ghost', '', () => this.app.openAccess(a.zugang), icon('key'), 'Schlüssel eintragen'), 'tun');
+    if (!a.aktion) return wait; const [name, ico] = ENGINE_ACTION[a.aktion] || [a.aktion[0].toUpperCase() + a.aktion.slice(1), 'next']; return [wait, key(btn('ghost', '', () => this.change('aktion', {id: a.id, aktion: a.aktion}, true), icon(ico), name), 'tun')];
+  }
+}
+
 /* ---------------------------------------------------------------- Profil: Mensch, Handel, KI, Zugänge, Plattformen */
 class Profile {
   constructor(root, app) {
-    Object.assign(this, {root, app, src: app.source.profile, open: null, level: null}); this.said = h('div', 'said'); this.said.setAttribute('role', 'status'); this.said.hidden = true;
+    Object.assign(this, {root, app, src: app.source.profile, open: null, level: null});
   }
   async load() { try { this.data = await this.src.load(); this.render(); } catch (e) { fill(this.root, h('p', 'fail', icon('warn'), e.message)); } }
-  /* Jede Änderung antwortet mit {ok, text, hinweis}. Die Meldung steht unten im Bild, bis die nächste kommt oder zehn Sekunden um sind. */
-  say(r) { this.said.hidden = false; this.said.className = 'said ' + (r.ok ? 'ok' : 'bad'); fill(this.said, icon(r.ok ? 'check' : 'warn'), h('span', '', el('b', '', r.text), r.hinweis && el('small', '', r.hinweis))); clearTimeout(this.timer); this.timer = setTimeout(() => { this.said.hidden = true; }, 10000); }
+  async show(id) { this.open = id; await this.load(); this.root.querySelector('.access-edit input')?.focus(); }
   async change(action, body) {
     let r; try { r = await this.src.change(action, body); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; }
-    if (!r.warnung) this.say(r); if (r.ok) { this.open = null; await this.load(); this.app.loadAccount(true); } return r;
+    if (!r.warnung) this.app.toast(r); if (r.ok) { this.open = null; await this.load(); this.app.loadAccount(true); } return r;
   }
   render() {
-    const d = this.data; fill(this.root, this.who(d.profil), h('div', 'cols even', h('div', '', this.trade(d.handel), this.platforms(d.plattformen)), h('div', '', this.access(d.zugaenge), this.thinker(d.denker), this.memory(d.gedaechtnis))), this.said);
+    const d = this.data; fill(this.root, this.who(d.profil), h('div', 'cols even', h('div', '', this.trade(d.handel), this.platforms(d.plattformen)), h('div', '', this.access(d.zugaenge), this.thinker(d.denker), this.memory(d.gedaechtnis))));
   }
   card(title, ico, ...kids) { return h('section', 'card', this.app.head(title, ico), ...kids); }
   field(label, value, attrs, save, unit) { // Eingabe, die mit der Eingabetaste oder dem Haken gilt
@@ -373,8 +428,19 @@ class Profile {
   }
   platforms(list) { // Status: aktiv, bereit (angebunden, nicht ausgewählt) oder geplant. Steuer, Papierkonto und Kosten können fehlen.
     const look = {aktiv: [' ok', 'check'], bereit: ['', 'link']};
-    return this.card('Handelsplattformen', 'link', list.map(p => { const [cls, ico] = look[p.status] || ['', 'clock'], more = [p.steuer, p.papierkonto && 'Papierkonto möglich', typeof p.kosten_jahr === 'number' && `etwa ${num(p.kosten_jahr, 0)} € Orderkosten im Jahr`].filter(Boolean).join(' · ');
-      return h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), h('span', 'chip' + cls, icon(ico), p.status)); }));
+    return this.card('Handelsplattformen', 'link', list.map(p => { const [cls, ico] = look[p.status] || ['', 'clock'], more = [p.steuer, p.papierkonto && 'Papierkonto möglich', typeof p.kosten_jahr === 'number' && `etwa ${num(p.kosten_jahr, 0)} € Orderkosten im Jahr`].filter(Boolean).join(' · '), can = p.status === 'bereit' && p.wechselbar;
+      return h('div', 'platform', h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), this.asking === p.id ? h('span', 'step', el('i', 'spin'), el('span', '', 'prüft')) : can ? btn('ghost', `Zu ${p.name} wechseln`, () => this.askMove(p.id, false), 'Wechseln') : h('span', 'chip' + cls, icon(ico), p.status)), can && this.moving?.id === p.id && this.confirmMove(p)); }));
+  }
+  /* Brokerwechsel: Der Server beschreibt erst die Folgen (warnung). Gewechselt wird nur mit bestaetigt, danach lädt die Seite neu, weil Konto, Verlauf und Gespräch andere sind. */
+  async askMove(id, sell, sure = false) {
+    if (this.asking) return; this.asking = id; this.render(); let r; // die Verbindung zu prüfen dauert bis zu zehn Sekunden
+    try { r = await this.src.change('broker', {id, verkaufen: sell, bestaetigt: sure}); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.asking = null;
+    if (r.ok) { this.src.restart(r); return; } this.moving = r.warnung ? {id, sell, warning: r.warnung} : null; if (!r.warnung) this.app.toast(r); this.render(); this.root.querySelector(r.warnung ? '.platform-ask [aria-pressed=true]' : '.platform .ghost')?.focus();
+  }
+  confirmMove(p) {
+    const {sell, warning} = this.moving, pill = (value, text) => { const b = btn('pill', '', () => value === sell || this.askMove(p.id, value), text); b.setAttribute('aria-pressed', value === sell); return b; };
+    return h('div', 'platform-ask pick', h('small', '', icon('portfolio'), 'Dein bisheriges Portfolio'), h('div', 'chips', pill(false, 'bis Stop oder Ziel halten'), pill(true, 'verkaufen')), h('p', 'fail', icon('warn'), warning),
+      h('div', 'acts', btn('primary', '', () => this.askMove(p.id, sell, true), `Zu ${p.name} wechseln`), btn('ghost', '', () => { this.moving = null; this.render(); }, 'Zurück')));
   }
 
   /* Zugänge: Ein Schlüssel geht nur hinein. Angezeigt werden höchstens die letzten vier Zeichen. */
@@ -394,7 +460,7 @@ class Profile {
   thinker(t) {
     const sw = btn('switch', 'Täglicher Rundgang', () => this.change('denker', {taeglich: !t.taeglich}), h('i')); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', t.taeglich);
     const last = t.letzter && h('details', 'report', h('summary', '', icon('news'), `Bericht vom ${dayText(t.letzter.zeit.slice(0, 10))}`), markdown(t.letzter.bericht));
-    return this.card('KI', 'chat', h('div', 'line-row', h('span', 'badge', icon('spark')), h('span', 'who', el('b', '', t.modell || 'Noch keine KI gewählt'), el('small', '', 'antwortet im Gespräch')), btn('ghost', '', () => { this.app.go('chat'); this.app.talk?.pick(); }, t.modell ? 'Wechseln' : 'Wählen')), h('div', 'line-row', h('span', 'badge', icon('clock')), h('span', 'who', el('b', '', 'Täglicher Rundgang'), el('small', '', t.hinweis)), sw), last);
+    return this.card('KI', 'chat', h('div', 'line-row', h('span', 'badge', icon('spark')), h('span', 'who', el('b', '', t.modell || 'Noch keine KI gewählt'), el('small', '', 'antwortet im Gespräch')), btn('ghost', '', () => this.app.pickModel(), t.modell ? 'Wechseln' : 'Wählen')), h('div', 'line-row', h('span', 'badge', icon('clock')), h('span', 'who', el('b', '', 'Täglicher Rundgang'), el('small', '', t.hinweis)), sw), last);
   }
   memory(list) {
     return this.card('Das merkt sich die KI', 'note', list.map(m => h('div', 'line-row memo', h('span', 'who', el('span', '', m.text), el('small', '', dayText(m.zeit.slice(0, 10)))), btn('round', 'Vergessen', () => this.change('vergessen', {id: m.id}), icon('trash')))), this.field('Neuer Wunsch an die KI', '', {placeholder: 'Zum Beispiel: Keine Rüstungsaktien', always: true, maxLength: 400}, text => text.trim() && this.change('merken', {text})));
@@ -410,18 +476,19 @@ function serverSource() {
     if (r.status === 403) throw new Error('Die App wurde neu gestartet. Gib im Terminal trading-bot ein.'); return r;
   };
   const call = async (path, init) => { const r = await request(path, init), body = await r.json().catch(() => ({})); if (!r.ok) throw new Error(body.error || `Fehler ${r.status}`); return body; };
-  const post = (path, body) => call(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}), source = {live: true, want: {area: q.get('area') || undefined, symbol: q.get('symbol') || undefined, focus: q.get('focus') || undefined}};
+  const restart = said => { try { sessionStorage.setItem('trbstfa.said', JSON.stringify(said)); } catch { /* dann ohne Meldung */ } location.hash = new URLSearchParams({token, area: 'profile'}); location.reload(); };
+  const post = (path, body) => call(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}), source = {live: true, want: {area: q.get('area') || undefined, symbol: q.get('symbol') || undefined, focus: q.get('focus') || undefined, part: q.get('part') || undefined}};
   return Object.assign(source, {
-    account: async () => { const a = await call('/api/account'); source.chart.transcribes = a.transcribe; if (!a.chat) source.chat = null; return a; }, market: () => call('/api/market'), plans: () => call('/api/plans'), symbols: app => app.market?.watch.filter(w => w.price !== null).map(w => w.symbol) ?? null, chart: TRBChart.serverSource(call),
-    profile: {load: () => call('/api/profile'), change: (action, body) => post(`/api/profile/${action}`, body)},
+    account: async () => { const a = await call('/api/account'); source.chart.transcribes = a.transcribe; if (!a.chat) source.chat = null; if (!a.ki) source.engines = null; return a; }, market: () => call('/api/market'), plans: () => call('/api/plans'), symbols: app => app.market?.watch.filter(w => w.price !== null).map(w => w.symbol) ?? null, chart: TRBChart.serverSource(call),
+    engines: {load: () => call('/api/ki'), change: (action, body) => post(`/api/ki/${action}`, body)}, profile: {load: () => call('/api/profile'), change: (action, body) => post(`/api/profile/${action}`, body), restart},
     chat: {state: () => call('/api/chat'), stop: () => post('/api/chat/stop', {}), reset: () => post('/api/chat/neu', {}), choose: id => post('/api/chat/modell', {id}), decide: (ja, risiko, id) => post('/api/chat/entscheide', {ja, risiko, id}),
       async *send(text, sichtbar) { const r = await request('/api/chat/send', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text, sichtbar})}); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `Fehler ${r.status}`); const reader = r.body.getReader(), dec = new TextDecoder(); let rest = '';
         for (;;) { const {done, value} = await reader.read(); rest += done ? dec.decode() : dec.decode(value, {stream: true}); const lines = rest.split('\n'); rest = lines.pop(); for (const l of lines) if (l.trim()) yield JSON.parse(l); if (done) return; } }}});
 }
 /* Seite ohne Server: alle Daten liegen in der Seite */
 function staticSource(data) {
-  const {charts} = data; return {live: false, account: async () => data.account, market: async () => { if (data.error) throw new Error(data.error); return data.market; }, plans: async () => Object.fromEntries(Object.entries(charts.symbols).map(([s, d]) => [s, d.plan])), symbols: () => charts.overview.map(r => r.symbol), chart: TRBChart.staticSource(charts), chat: null,
-    profile: data.profile ? {load: async () => data.profile, change: async () => ({ok: false, text: 'Das hier ist nur eine Vorschau.', hinweis: 'Ändern geht in der App auf deinem Mac.'})} : null};
+  const {charts} = data, preview = async () => ({ok: false, text: 'Das hier ist nur eine Vorschau.', hinweis: 'Ändern geht in der App auf deinem Mac.'}); return {live: false, account: async () => data.account, market: async () => { if (data.error) throw new Error(data.error); return data.market; }, plans: async () => Object.fromEntries(Object.entries(charts.symbols).map(([s, d]) => [s, d.plan])), symbols: () => charts.overview.map(r => r.symbol), chart: TRBChart.staticSource(charts), chat: null,
+    profile: data.profile ? {load: async () => data.profile, change: preview} : null, engines: data.ki ? {load: async () => data.ki, change: preview} : null};
 }
 return {mount: (root, source) => new Shell(root, source), serverSource, staticSource};
 })();
