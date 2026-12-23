@@ -99,6 +99,7 @@ class LocalProvider(Provider):
         local = any(h in self.base_url for h in ("127.0.0.1", "localhost", "[::1]"))
         self.label = f"{model} (lokal)" if local else model
         self.billing = "kostenlos auf deinem Rechner" if local else "API-Schlüssel"
+        self.options: dict = {}   # weitere Angaben für den Anbieter, etwa {"reasoning_effort": "low"}
 
     def add_user(self, text: str) -> None:
         self.history.append({"role": "user", "content": text})
@@ -117,7 +118,7 @@ class LocalProvider(Provider):
     def stream(self):
         payload = {"model": self.model, "stream": True, "messages": [{"role": "system", "content": self.system}, *self._window()],
                    "tools": [{"type": "function", "function": {"name": t.name, "description": t.description, "parameters": t.parameters}}
-                             for t in self.tools]}
+                             for t in self.tools], **self.options}
         key = vault.lookup(self.api_key_env)
         text, calls, finish = "", {}, None
         try:
