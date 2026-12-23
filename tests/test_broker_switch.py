@@ -17,6 +17,7 @@ from trbstfa import cli, monitor
 from trbstfa.assistant.home import find_home
 from trbstfa.broker import BrokerOffline, accounts, commands
 from trbstfa.config import Config, load_config
+from trbstfa.dashboard import default_path
 from trbstfa.models import Bar
 from trbstfa.paper_runner import _broker_problem, run_paper_step
 from trbstfa.paths import account_dir, broker_of, data_dir
@@ -76,6 +77,7 @@ class PathTests(Base):
         self.assertEqual({data_dir(self.state), data_dir(self.ibkr)}, {self.root / "data"})
         self.assertEqual(account_dir(self.ibkr, "paper"), self.state)
         self.assertEqual(account_dir(self.ibkr, "ibkr"), self.ibkr)
+        self.assertEqual({default_path(self.state), default_path(self.ibkr)}, {self.root / "data" / "dashboard.html"})
 
     def test_home_follows_the_selected_broker(self):
         with mock.patch.dict("os.environ", {"TRBSTFA_HOME": str(self.root)}):

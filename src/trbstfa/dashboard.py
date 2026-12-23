@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from . import view
+from .paths import data_dir
 
 
 def _rule_text(entry: dict | None) -> str:
@@ -39,7 +40,7 @@ def _events(runner: dict) -> list[dict]:
 
 
 def default_path(state_dir: Path) -> Path:
-    return Path(state_dir).resolve().parent / "data" / "dashboard.html"
+    return data_dir(state_dir) / "dashboard.html"
 
 
 def build_dashboard(state_dir: Path, watchlist: list[str], fetch, out: Path | None = None) -> Path:
