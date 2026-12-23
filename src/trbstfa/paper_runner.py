@@ -11,6 +11,7 @@ Zustand liegt in einem Ordner (Standard: state/):
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from itertools import groupby
@@ -751,6 +752,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
         blocked |= set(watchlist)
 
     log = [f"# Paper-Trading {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC (Spielgeld, keine echten Orders)", ""]
+    checked: set[str] = set()  # Aktien mit aktuellem Kurs in diesem Lauf
     for symbol in watchlist:
         try:
             bars: list[Bar] = fetch(symbol)
@@ -776,6 +778,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
                 continue
             price, t = new[-1].close, new[-1].time
             runner["last_check"][symbol] = t.isoformat()
+            checked.add(symbol)
             bars = [b for b in bars if b.time.date() < t.date()] + [Bar(t, price, price, price, price, 0.0)]
             # Stehende Orders gegen Hoch und Tief seit der letzten Prüfung. Nach einer Pause Tag für Tag, sonst fiele ein
             # Stop am verpassten Tag nicht auf oder eine Kurslücke über Nacht würde zum Stopkurs statt zur Eröffnung verbucht.
@@ -901,6 +904,9 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
         else:
             log.append(f"- {symbol} ({regime}): {result.action} – {result.detail}")
 
+    if checked and checked.issuperset(broker.open_positions()):  # ohne Kurs für das ganze Portfolio wäre kein Stop geprüft
+        runner["checked"] = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                             "by": "GitHub" if os.environ.get("GITHUB_ACTIONS") else "Rechner"}
     equity = broker.equity()
     runner["last_equity"] = equity
     runner.setdefault("start_capital", starting_cash)
