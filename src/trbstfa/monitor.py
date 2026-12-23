@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import universe
+from . import twelve, universe
 from .broker import accounts
 from .config import Config
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
@@ -82,11 +82,15 @@ def step_options(settings) -> dict:
             "starting_cash": settings.starting_cash}
 
 
+def _held(state: Path) -> list[str]:
+    """Aktien im Portfolio und solche, zu denen beim Broker noch eine Order läuft."""
+    book = _load(state / "broker.json", {})
+    return list(dict.fromkeys([*book.get("positions", {}), *(o["symbol"] for o in book.get("auftraege", []))]))
+
+
 def with_holdings(state: Path, watchlist: list[str]) -> list[str]:
     """Gehaltene Titel bleiben unter Beobachtung, auch wenn die neue Risikostufe sie nicht mehr vorsieht."""
-    book = _load(state / "broker.json", {})
-    held = [*book.get("positions", {}), *(o["symbol"] for o in book.get("auftraege", []))]
-    return watchlist + [s for s in dict.fromkeys(held) if s not in watchlist]
+    return watchlist + [s for s in _held(state) if s not in watchlist]
 
 
 def broker_options(state: Path, cfg: Config | None) -> dict:
@@ -98,9 +102,20 @@ def broker_options(state: Path, cfg: Config | None) -> dict:
 def wind_down(state: Path, active: str, brain, decide: bool, settings, cfg: Config | None) -> None:
     """Nach einem Brokerwechsel: Was im alten Konto noch liegt, läuft bis zum Verkauf weiter. Gekauft wird dort nichts."""
     for folder in accounts.winding_down(state, active):
-        held = with_holdings(folder, [])
-        run_paper_step(folder, held, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=decide, no_buy=held,
+        held = _held(folder)
+        run_paper_step(folder, held, live_price=_live(folder, decide), news_fetch=fetch_news, news_brain=brain, decide=decide, no_buy=held,
                        **step_options(settings), **broker_options(folder, cfg))
+
+
+def _live(state: Path, decide: bool):
+    """Aktuelle Kurse. Bei knappem Kontingent zuerst für Aktien im Portfolio, für die übrigen nur, wenn gekauft werden kann."""
+    held = _held(state)
+
+    def price(symbol: str):
+        if symbol in held:
+            return fetch_live(symbol, twelve.held_every(len(held)), urgent=True)
+        return fetch_live(symbol, twelve.RECENT if decide else twelve.IDLE)
+    return price
 
 
 def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, settings=None,
@@ -116,7 +131,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
     decide = decide and not runner.get("relab")  # widerlegt oder neuer Broker: erst neu rechnen, dann entscheiden
     kind = "ruhe"
     if weekday and 8 <= local.hour < 22:
-        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=decide,
+        run_paper_step(state, watchlist, live_price=_live(state, decide), news_fetch=fetch_news, news_brain=brain, decide=decide,
                        **options, recorder=recorder, sell_excluded=auswahl["aussteigen"] if auswahl else ())
         kind = "handel"
     elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
@@ -131,7 +146,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
             recorder.end_of_day(watchlist, fetch_bars, lambda s: fetch_intraday(s, "1m"), fetch_events)
         kind = "tagesabschluss"
     else:
-        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=False,
+        run_paper_step(state, watchlist, live_price=_live(state, False), news_fetch=fetch_news, news_brain=brain, decide=False,
                        **options, recorder=recorder)
         kind = "nachrichten"
     runner = _load(state / "runner.json", {})
