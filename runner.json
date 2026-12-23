@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9346000100494529,
+  "fx_rate_to_eur": 0.9346999822722951,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1651,6 +1651,10 @@
     {
       "time": "2026-12-23T01:30:37+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T02:00:41+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1658,6 +1662,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "06de5cff-b908-3397-a20f-06f90d264610",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
       "db8a53bf-a8a1-3dfb-bc18-e4ed22adf3f4",
       "2e0ce3a9-3227-3f9e-8ca9-5d9b0fdd9cd0",
@@ -2249,17 +2254,18 @@
       "48faea7f-668d-3ff6-ab30-d3e0857813b7",
       "e6219245-ae2f-3f31-8b37-3cc999558f7d",
       "c35bd49c-f503-3848-ae0d-6a0e7b87bff5",
-      "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
       "392713ba-1c62-327d-a91c-36138ab0bb0d",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "1bf41aec-9eee-3a96-8d99-85bc1df19d3d",
       "c6bdf77a-f395-358d-826c-1a2ae4eaf8a1",
+      "06de5cff-b908-3397-a20f-06f90d264610",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "e14e2d6c-d408-39e2-a9b9-5366ae422ceb",
       "6e071ecc-30bc-3a82-990f-e45296639e6a",
       "dcd7b02b-e242-3e10-a9f3-5018d787459a",
+      "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
       "0d0b28e8-1dbc-3f68-9d0b-71d09ad93c68",
       "8457b31a-a75c-3d63-bd01-08a8b988263e",
@@ -2992,7 +2998,8 @@
     ],
     "ANT": [
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
-      "5d9d9a10-14e6-4371-a99f-07f627b6131b",
+      "eb08aec8-edcb-3cf6-9417-74854e9895e5",
+      "4ecfcf59-b351-3a50-b02c-963668c3384c",
       "539e2e17-b1e4-32d3-8d8e-7a5d6ab4e539",
       "2abcfe28-03ee-30bb-bc47-3b71ef99d133",
       "97b3ed6d-071c-3e3e-b0f5-94f87aee7e49",
@@ -3003,11 +3010,13 @@
       "659e1bc4-734f-3596-9d77-1927e8a4bb3d",
       "ba61774a-ea55-3852-b9d9-cad2f47b85c5",
       "a5029380-0505-3803-a90a-521673743bac",
-      "3a098609-57f4-34f6-b901-ee6d07557fa4",
-      "6670b852-7856-3a6c-aa86-684baf1e69af",
       "38810283-db83-3049-a3f2-ea129dbc350d",
       "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
+      "06de5cff-b908-3397-a20f-06f90d264610",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
+      "5d9d9a10-14e6-4371-a99f-07f627b6131b",
+      "3a098609-57f4-34f6-b901-ee6d07557fa4",
+      "6670b852-7856-3a6c-aa86-684baf1e69af",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "3c5d9822-a059-323d-b1b9-211ada374f2d",
       "28c9871e-0ca3-3a6d-b6fa-94ce6ec1f3b0",
@@ -3244,56 +3253,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:00:17+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Elon Musk just answered my biggest question about getting free SpaceX stock for my kids",
-          "link": "https://finance.yahoo.com/technology/article/elon-musk-just-answered-my-biggest-question-about-getting-free-spacex-stock-for-my-kids-155814076.html?.tsrc=rss"
-        },
-        {
-          "title": "New York Times Poised for 2027 Growth on Strong Digital Business, Letterboxd Deal, BofA Says",
-          "link": "https://finance.yahoo.com/media-advertising/articles/york-times-poised-2027-growth-155009812.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:00:28+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "AI chip curbs passed by Congress, SpaceX lands Starship booster, Nike ends deal with Durant",
-          "link": "https://finance.yahoo.com/video/ai-chip-curbs-passed-by-congress-spacex-lands-starship-booster-nike-ends-deal-with-durant-143854828.html?.tsrc=rss"
-        },
-        {
-          "title": "Elon Musk just answered my biggest question about getting free SpaceX stock for my kids",
-          "link": "https://finance.yahoo.com/technology/article/elon-musk-just-answered-my-biggest-question-about-getting-free-spacex-stock-for-my-kids-155814076.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:05:15+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": [
-        {
-          "title": "Will the Cars.com Buyout Give COF a Competitive Edge in Auto Lending?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/cars-com-buyout-cof-competitive-145200364.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:10:10+00:00",
       "symbol": "MSFT",
@@ -6431,6 +6390,50 @@
         {
           "title": "Strategist picks Chevron & Pfizer for dividends as S&P risks rise",
           "link": "https://www.thestreet.com/investing/chevron-pfizer-could-offer-income-security-as-sp-500-risks-rise?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T02:00:17+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf einen Vorschlag für Geschenke und ist nicht kursrelevant. Die Strategie rechnet auf dem Tagesrahmen und der nächste Tagesabschluss ist noch nicht eingetreten.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "From SpaceX To Apple: Jim Cramer Names 5 Stocks Worth Gifting Your Kids This Christmas",
+          "link": "https://stocktwits.com/news-articles/markets/equity/jim-cramer-5-stocks-to-gift-kids-spacex-ant-aapl-lly-amzn/cNdKdoARaIK?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T02:00:23+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "From SpaceX To Apple: Jim Cramer Names 5 Stocks Worth Gifting Your Kids This Christmas",
+          "link": "https://stocktwits.com/news-articles/markets/equity/jim-cramer-5-stocks-to-gift-kids-spacex-ant-aapl-lly-amzn/cNdKdoARaIK?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T02:00:39+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile betrifft Bitcoin undAnthropic, weist jedoch keine klare negative oder positive Auswirkung auf die Aktie ANT aus. Die Rohstoffpreis- und Makroindikatoren sind gemischt und weisen auf keine deutliche Tendenz hin, die die Aktie beeinflussen würde.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Bitcoin rallies above $49,000 as Anthropic research eases quantum fears",
+          "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rallies-above-49-000-013822101.html?.tsrc=rss"
         }
       ]
     }
