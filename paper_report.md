@@ -4,40 +4,40 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,365.00 |
-| Marktwert Portfolio | 927.21 | 868.33 |
-| Liquidität (Cash) | 9,105.74 | 8,527.52 |
-| **Depotwert gesamt** | **10,032.95** | **9,395.85** |
-| **Performance seit Start** | **+32.95 (+0.33 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.62 % | |
+| Startkapital | 10,000.00 | 9,366.00 |
+| Marktwert Portfolio | 928.47 | 869.61 |
+| Liquidität (Cash) | 9,105.74 | 8,528.43 |
+| **Depotwert gesamt** | **10,034.21** | **9,398.04** |
+| **Performance seit Start** | **+34.21 (+0.34 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.70 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.13
-- MSFT (aufwaerts): hold – Kurs 458.50
-- NVDA (volatil): hold – Kurs 138.65; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- AMZN (aufwaerts): hold – Kurs 271.46
-- GOOGL (abwaerts): hold – Kurs 288.55
-- META (aufwaerts): hold – Kurs 729.40
-- JPM (seitwaerts): hold – Kurs 309.07
-- XOM (aufwaerts): hold – Kurs 159.18
-- KO (aufwaerts): hold – Kurs 93.64
-- SPY (seitwaerts): hold – Kurs 731.85
-- SH (abwaerts): hold – Kurs 33.49
-- PSQ (abwaerts): hold – Kurs 26.55
+- AAPL (aufwaerts): hold – Kurs 342.42
+- MSFT (aufwaerts): hold – Kurs 458.32; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- NVDA (volatil): hold – Kurs 138.73
+- AMZN (aufwaerts): hold – Kurs 271.97
+- GOOGL (abwaerts): hold – Kurs 288.84
+- META (aufwaerts): hold – Kurs 729.78
+- JPM (seitwaerts): hold – Kurs 309.49
+- XOM (aufwaerts): hold – Kurs 159.26
+- KO (aufwaerts): hold – Kurs 93.67; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- SPY (seitwaerts): hold – Kurs 732.51
+- SH (volatil): hold – Kurs 33.46
+- PSQ (abwaerts): hold – Kurs 26.52
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 309.07 | 927.21 | +1.54 |
+| JPM | 3 | 304.38 | 309.49 | 928.47 | +1.68 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 309.15 | 3 | bei 284.42 USD oder tiefer |
+| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 309.49 | 3 | bei 284.73 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
 
 ## Transaktionen (Trades: ausgeführte Käufe und Verkäufe)
