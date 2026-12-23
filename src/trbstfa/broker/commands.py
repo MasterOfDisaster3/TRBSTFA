@@ -36,7 +36,7 @@ def run(args) -> int:
         if args.aktion == "pruefen":
             return _check(cfg)
         if args.aktion == "wechseln":
-            return _switch(home, cfg.broker, args.broker, args.verkaufen)
+            return _switch(home, cfg, args.broker, args.verkaufen)
         return _show(cfg.broker)
     except ValueError as exc:  # auch BrokerError
         print(exc, file=sys.stderr)
@@ -62,29 +62,22 @@ def _suggest(args) -> int:
 
 
 def _check(cfg) -> int:
-    from .ibkr import IBKRBroker
-    # leeres Buch und eigene Nummer: stört den laufenden Bot nicht und fasst keine Order an
-    broker = IBKRBroker({}, accounts.fees_for("ibkr", cfg), 0.0, port=cfg.broker_port, client_id=18)
-    try:
-        print(f"Verbunden mit dem Papierkonto. Guthaben: {broker.dollars():,.2f} USD. Euro werden nicht automatisch getauscht.")
-    finally:
-        broker.close()
+    dollars = accounts.check("ibkr", cfg)
+    print(f"Verbunden mit dem Papierkonto. Guthaben: {dollars:,.2f} USD. Euro werden nicht automatisch getauscht.")
     return 0
 
 
-def _switch(home, now: str, to: str, sell: bool) -> int:
-    old, new = profiles.get(now), profiles.get(to)
-    if to == now:
+def _switch(home, cfg, to: str, sell: bool) -> int:
+    old, new = profiles.get(cfg.broker), profiles.get(to)
+    if to == cfg.broker:
         raise BrokerError(f"{new.name} ist schon ausgewählt.")
-    print(f"Wechsel von {old.name} zu {new.name}\n\n  {new.hinweis}\n"
-          f"  Bei {old.name} kauft der Bot nichts mehr. "
-          + ("Das Portfolio dort verkauft er, sobald die Börse offen ist.\n" if sell else "Was dort liegt, läuft bis zum Stop oder Ziel weiter.\n")
-          + "  Beim neuen Broker kauft er erst, wenn alle Strategien mit den neuen Gebühren neu berechnet sind.")
+    print(f"Wechsel von {old.name} zu {new.name}\n\n  {new.hinweis}\n  {accounts.notice(home.state, cfg.broker, to, sell)}")
     if not sys.stdin.isatty():  # eine KI, die das Terminal bedient, soll nicht für den Menschen bestätigen
         raise BrokerError("\nBestätigen kann nur ein Mensch am Terminal.")
+    accounts.check(to, cfg)  # ohne Verbindung stünde der Bot nach dem Wechsel still
     if input("\nWechseln? [j/N] ").strip().lower() not in ("j", "ja"):
         print("Nichts geändert.")
         return 0
     accounts.switch(Path(home.config), Path(home.state), to, sell)
-    print("Gewechselt. Gilt ab dem nächsten Durchlauf des Bots. Eine offene App bitte neu starten.")
+    print("Gewechselt. Gilt ab dem nächsten Durchlauf des Bots. Die App zeigt das neue Konto von selbst.")
     return 0

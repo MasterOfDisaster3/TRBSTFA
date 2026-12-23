@@ -62,6 +62,32 @@ def open_broker(folder: Path, fees: FeeModel, starting_cash: float, port: int = 
     raise ValueError(f"{profiles.get(broker).name} ist noch nicht angebunden")
 
 
+def check(broker: str, cfg: Config) -> float | None:
+    """Prüft die Verbindung und gibt das Dollarguthaben zurück, None beim Paper Trading. Wirft BrokerError, wenn etwas fehlt.
+    Leeres Buch und eigene Nummer: Das stört den laufenden Bot nicht und fasst keine Order an."""
+    if broker == "paper":
+        return None
+    from .ibkr import IBKRBroker
+    account = IBKRBroker({}, fees_for(broker, cfg), 0.0, port=cfg.broker_port, client_id=18, wait=10.0)
+    try:
+        return account.dollars()
+    finally:
+        account.close()
+
+
+def held(folder: Path) -> list[str]:
+    return sorted(_read(folder / "broker.json", {}).get("positions", {}))
+
+
+def notice(state: Path, now: str, to: str, sell: bool) -> str:
+    """Was ein Wechsel bedeutet, für die Rückfrage an den Menschen."""
+    old, new, stocks = profiles.get(now).name, profiles.get(to).name, ", ".join(held(account_dir(state, now)))
+    text = f"Bei {old} kauft der Bot nichts mehr. "
+    if stocks:
+        text += f"{stocks} dort " + ("verkauft er, sobald die Börse offen ist. " if sell else "hält er bis zum Stop oder Ziel. ")
+    return text + f"Bei {new} kauft er erst, wenn alle Strategien mit den neuen Gebühren neu berechnet sind."
+
+
 def winding_down(state: Path, active: str) -> list[Path]:
     """Frühere Konten, in denen noch Aktien liegen. Dort kauft der Bot nichts mehr, Stop und Ziel gelten weiter."""
     folders = (account_dir(state, b) for b in profiles.ready() if b != active)
@@ -88,7 +114,7 @@ def switch(config_path: Path, state: Path, to: str, sell: bool = False) -> dict:
     if not (new / "runner.json").exists():
         _write(new / "runner.json", empty_runner() | {"auslauf": {"verkaufen": False}})
     set_values(config_path, [("broker", "name", json.dumps(to)), ("broker", "altes_konto_verkaufen", json.dumps(sell))])
-    return {"von": now, "nach": to, "im_alten_konto": sorted(_read(old / "broker.json", {}).get("positions", {})), "neu_rechnen": symbols}
+    return {"von": now, "nach": to, "im_alten_konto": held(old), "neu_rechnen": symbols}
 
 
 def follow(state: Path, cfg: Config) -> None:

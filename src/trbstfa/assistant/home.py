@@ -53,12 +53,12 @@ def _ours(root: Path) -> bool:
         return False
 
 
-def _broker(config: Path) -> str:
+def broker_name(config: Path, otherwise: str = "paper") -> str:
     """Der ausgewählte Broker. Eine unlesbare config.toml meldet der Aufrufer, wenn er sie wirklich braucht."""
     try:
         return load_config(config).broker
     except (OSError, ValueError):
-        return "paper"
+        return otherwise
 
 
 def find_home(config: str | Path | None = None, state: str | Path | None = None) -> Home:
@@ -68,4 +68,4 @@ def find_home(config: str | Path | None = None, state: str | Path | None = None)
     roots += [Path.cwd(), Path(__file__).resolve().parents[3]]
     root = next((r for r in roots if _ours(r)), roots[0])
     path = Path(config).expanduser().resolve() if config else (root / "config.toml").resolve()
-    return Home(path, Path(state).expanduser().resolve() if state else account_dir(root / "state", _broker(path)))
+    return Home(path, Path(state).expanduser().resolve() if state else account_dir(root / "state", broker_name(path)))

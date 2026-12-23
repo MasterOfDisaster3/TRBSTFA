@@ -7,14 +7,17 @@ import math
 import stat
 import sys
 import tempfile
+import threading
 import unittest
+import urllib.request
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-from trbstfa import cli, monitor
-from trbstfa.assistant.home import find_home
+from trbstfa import app, cli, monitor
+from trbstfa.account import Account
+from trbstfa.assistant.home import Home, find_home
 from trbstfa.broker import BrokerOffline, accounts, commands
 from trbstfa.config import Config, load_config
 from trbstfa.dashboard import default_path
@@ -256,10 +259,77 @@ class CommandTests(Base):
         for options in ({}, {"tty": True, "answer": ""}):
             self.run_cli("wechseln", "ibkr", **options)
             self.assertEqual(load_config(self.config).broker, "paper")
-        self.assertEqual(self.run_cli("wechseln", "ibkr", "--verkaufen", tty=True, answer="j")[0], 0)
+        with mock.patch.object(accounts, "check"):
+            self.assertEqual(self.run_cli("wechseln", "ibkr", "--verkaufen", tty=True, answer="j")[0], 0)
         cfg = load_config(self.config)
         self.assertEqual((cfg.broker, cfg.sell_old), ("ibkr", True))
         self.assertEqual(self.run_cli("wechseln", "ibkr", tty=True, answer="j")[0], 1)
+
+    def test_no_switch_without_a_connection(self):
+        with mock.patch.object(accounts, "check", side_effect=BrokerOffline("Keine Verbindung")):
+            code, text = self.run_cli("wechseln", "ibkr", tty=True, answer="j")
+        self.assertEqual((code, load_config(self.config).broker), (1, "paper"))
+        self.assertIn("Keine Verbindung", text)
+
+
+class AppTests(Base):
+    """Der Wechsel aus der App: über den Server, mit Rückfrage."""
+
+    def setUp(self):
+        super().setUp()
+        self.hold(self.state)
+        self.chats = []
+        patch = mock.patch.object(app, "_chat", lambda home: self.chats.append(mock.Mock(home=home)) or self.chats[-1])
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.server = app.AppServer(Home(self.config, self.state), port=0).start()
+        self.addCleanup(self.server.stop)
+
+    def post(self, **body):
+        request = urllib.request.Request(f"http://127.0.0.1:{self.server.port}/api/profile/broker", json.dumps(body).encode(),
+                                         {"X-TRB-Token": self.server.token})
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=20) as answer:
+            return json.load(answer)
+
+    def test_asks_first_and_then_shows_the_new_account(self):
+        where = self.server.url()
+        with mock.patch.object(accounts, "check"):
+            for sell, text in ((False, "AAPL dort hält er bis zum Stop oder Ziel"), (True, "AAPL dort verkauft er")):
+                answer = self.post(id="ibkr", verkaufen=sell)
+                self.assertFalse(answer["ok"])
+                self.assertIn(text, answer["warnung"])
+            self.assertEqual((load_config(self.config).broker, self.server.home.state), ("paper", self.state))
+            self.assertTrue(self.post(id="ibkr", verkaufen=True, bestaetigt=True)["ok"])
+        cfg = load_config(self.config)
+        self.assertEqual((cfg.broker, cfg.sell_old), ("ibkr", True))
+        self.assertEqual({self.server.home.state, self.server.data.state, self.server.person.home.state, self.server.chat.home.state}, {self.ibkr})
+        self.assertEqual(self.server.url(), where)  # das offene Fenster bleibt gültig
+        self.chats[0].stop_all.assert_called_once()
+        self.chats[1].start.assert_called_once()
+        status = {p["id"]: (p["status"], p["wechselbar"]) for p in self.server.person.lesen()["plattformen"]}
+        self.assertEqual((status["ibkr"], status["paper"], status["scalable"]), (("aktiv", False), ("bereit", True), ("geplant", False)))
+
+    def test_only_a_clear_yes_switches(self):
+        with mock.patch.object(accounts, "check"):
+            for yes in ("true", 1, None):
+                self.assertFalse(self.post(id="ibkr", bestaetigt=yes)["ok"])
+        for wrong in ("scalable", "../state"):
+            self.assertNotIn("warnung", self.post(id=wrong, bestaetigt=True))
+        self.assertEqual(load_config(self.config).broker, "paper")
+
+    def test_refuses_without_a_connection(self):
+        with mock.patch.object(accounts, "check", side_effect=BrokerOffline("Keine Verbindung")):
+            answer = self.post(id="ibkr", bestaetigt=True)
+        self.assertEqual((answer["ok"], answer["text"]), (False, "Keine Verbindung."))
+        self.assertEqual(load_config(self.config).broker, "paper")
+
+    def test_follows_a_switch_at_the_terminal(self):
+        accounts.switch(self.config, self.state, "ibkr")
+        self.server.follow()
+        self.assertEqual(self.server.home.state, self.ibkr)
+        self.config.write_text("kaputt = [")
+        self.server.follow()  # mitten im Bearbeiten unlesbar: beim Konto bleiben
+        self.assertEqual((self.server.home.state, len(self.chats)), (self.ibkr, 2))
 
 
 @unittest.skipUnless(HAS_LIB, "ib_async ist nicht installiert")
@@ -332,6 +402,17 @@ class InteractiveBrokersTests(Base):
         self.assertIn("Abgebrochen bei MSFT", text)
         self.assertIn("AAPL", self.get(self.ibkr, "broker.json")["positions"])
         self.assertIn("AAPL", self.get(self.ibkr)["open"])
+
+    def test_app_checks_the_connection_from_its_own_thread(self):
+        """Der Server der App beantwortet jede Anfrage in einem eigenen Thread, dort gibt es keine Ereignisschleife."""
+        self.config.write_text(f'[broker]\nname = "paper"\nport = {self.sim.port}\n')
+        account, answers = Account(Home(self.config, self.state)), []
+        for confirmed in (False, True):
+            thread = threading.Thread(target=lambda: answers.append(account.broker_wechseln("ibkr", bestaetigt=confirmed)))
+            thread.start()
+            thread.join(20)
+        self.assertEqual([(a["ok"], "warnung" in a) for a in answers], [(False, True), (True, False)], answers)
+        self.assertEqual((load_config(self.config).broker, len(self.sim.orders)), ("ibkr", 0))
 
     def test_check_command_touches_no_order(self):
         self.step()

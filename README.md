@@ -203,6 +203,8 @@ trbstfa broker pruefen               # Verbindung zu Interactive Brokers testen,
 trbstfa broker wechseln ibkr         # wechseln, zurück mit `wechseln paper`
 ```
 
+In der App geht der Wechsel im Profil unter Handelsplattformen. Zu Interactive Brokers wechselt der Bot nur, wenn die Verbindung steht.
+
 Jeder Broker hat sein eigenes Konto mit Portfolio, Journal und Verlauf. Beim Wechsel nimmt der Bot mit, was er gelernt hat, und rechnet alle
 Strategien zuerst mit den Gebühren des neuen Brokers durch. Beim alten Broker kauft er nichts mehr. Was dort liegt, läuft bis zum Stop oder
 Ziel weiter, mit `--verkaufen` verkauft er es, sobald die Börse offen ist. Paper Trading bleibt im Ordner `state`, alle anderen Konten liegen

@@ -150,4 +150,5 @@ def platforms(active: str) -> list[dict]:
     """Die wählbaren und geplanten Plattformen für die Anzeige."""
     get(active)
     return [{"id": p.id, "name": p.name, "status": "aktiv" if p.id == active else p.status, "hinweis": p.hinweis,
-             "steuer": _tax_text(p), "papierkonto": bool(p.papierkonto)} for p in _ALL if p.sichtbar]
+             "steuer": _tax_text(p), "papierkonto": bool(p.papierkonto),
+             "wechselbar": p.id != active and p.status == "bereit"} for p in _ALL if p.sichtbar]

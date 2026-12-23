@@ -16,7 +16,7 @@ from . import settings, vault, view
 from .assistant import memory, present, thinker
 from .assistant.home import Home
 from .assistant.session import ProviderError
-from .broker import profiles
+from .broker import accounts, profiles
 from .odds import level_risk
 from .paths import broker_of
 from .risk_profile import profile
@@ -135,6 +135,21 @@ class Account:
                 return _no("Bitte bestätige das Risiko.") | {"warnung": present.risk_warning(p.new.risk_level)}
             settings.apply(self.home.config, p, risk_ack=True)
             return _ok("Gespeichert.", SOON)
+        return self._try(change)
+
+    def broker_wechseln(self, id: str, verkaufen: bool = False, bestaetigt: bool = False) -> dict:
+        """Ohne Bestätigung nur die Rückfrage. `verkaufen` gilt für das Portfolio beim bisherigen Broker."""
+        def change() -> dict:
+            cfg = accounts.config(self.home.config)
+            if id not in profiles.ready():
+                raise ValueError("Dieser Broker ist noch nicht angebunden")
+            if id == cfg.broker:
+                return _ok(f"{profiles.get(id).name} ist schon ausgewählt.")
+            accounts.check(id, cfg)  # ohne Verbindung stünde der Bot nach dem Wechsel still
+            if not bestaetigt:
+                return _no("Bitte bestätige den Wechsel.") | {"warnung": accounts.notice(self.home.state, cfg.broker, id, verkaufen)}
+            accounts.switch(self.home.config, self.home.state, id, verkaufen)
+            return _ok(f"Gewechselt zu {profiles.get(id).name}.", SOON)
         return self._try(change)
 
     def denker_aendern(self, werte: dict) -> dict:

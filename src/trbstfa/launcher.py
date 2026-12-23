@@ -103,6 +103,7 @@ def serve(home: Home) -> int:
         os.replace(tmp, info)
         started = time.monotonic()
         while not end.wait(1.0):
+            server.follow()
             if time.monotonic() - max(started, server.last_seen or 0.0) > IDLE:
                 break
     finally:

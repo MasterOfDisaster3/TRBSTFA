@@ -26,8 +26,9 @@ from zoneinfo import ZoneInfo
 
 from . import notes, view
 from .account import Account
-from .assistant.home import Home
+from .assistant.home import Home, broker_name
 from .chart import ASSETS, DECISION_TEXT, ChartData, _parse, assets, embed, fills_for, static_payload
+from .paths import account_dir
 from .plan import next_check
 from .regime import classify
 from .trades import MIN_RATIO, TOLERANCE, summary, trade_rows
@@ -236,9 +237,8 @@ class AppServer:
     """Server der App. `last_seen` ist der Zeitpunkt (time.monotonic) der letzten Anfrage."""
 
     def __init__(self, home: Home, data: AppData | None = None, port: int = PORT, chat=None):
-        self.home, self.data = home, data or live_data(home.state)
-        self.chat = chat if chat is not None else _chat(home)
-        self.person = Account(home)  # Profil, Einstellungen, Zugänge
+        self._broker, self._switching = broker_name(home.config), threading.Lock()
+        self._show(home, data or live_data(home.state), chat if chat is not None else _chat(home))
         self.token, self.last_seen = secrets.token_urlsafe(24), time.monotonic()
         handler = type("Handler", (_Handler,), {"app": self})
         try:
@@ -247,6 +247,27 @@ class AppServer:
             self.http = _Http(("127.0.0.1", 0), handler)
         self.port = self.http.server_address[1]
         self.page = page().encode()
+
+    def _show(self, home: Home, data: AppData, chat) -> None:
+        self.home, self.data, self.chat, self.person = home, data, chat, Account(home)
+
+    def follow(self) -> None:
+        """Zeigt nach einem Brokerwechsel das neue Konto, egal ob in der App oder am Terminal gewechselt wurde."""
+        with self._switching:
+            broker = broker_name(self.home.config, self._broker)
+            if broker == self._broker:
+                return
+            home, before, self._broker = Home(self.home.config, account_dir(self.home.state, broker)), self.chat, broker
+            self._show(home, live_data(home.state), _chat(home))
+        if before is not None:
+            before.stop_all()
+        if self.chat is not None:
+            self.chat.start()
+
+    def switch(self, broker: str, sell: bool, confirmed: bool) -> dict:
+        answer = self.person.broker_wechseln(broker, sell, confirmed)
+        self.follow()
+        return answer
 
     def url(self, area: str | None = None, symbol: str | None = None, focus: str | None = None) -> str:
         """Token hinter #: Der Teil bleibt im Browser und taucht in keiner Anfrage und keinem Protokoll auf."""
@@ -391,6 +412,7 @@ class _Handler(BaseHTTPRequestHandler):
         person = self.app.person
         actions = {"name": lambda: person.profil_aendern({"name": row["name"]}),
                    "handel": lambda: person.handel_aendern(dict(row["werte"]), risiko_bestaetigt=row.get("risiko") is True),
+                   "broker": lambda: self.app.switch(str(row["id"]), row.get("verkaufen") is True, row.get("bestaetigt") is True),
                    "denker": lambda: person.denker_aendern({"taeglich": row["taeglich"]}),
                    "merken": lambda: person.merken(str(row["text"])), "vergessen": lambda: person.vergessen(str(row["id"])),
                    "schluessel": lambda: person.schluessel_setzen(str(row["id"]), str(row["wert"])),
