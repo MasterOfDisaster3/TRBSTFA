@@ -5,17 +5,17 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,367.00 |
-| Marktwert Portfolio | 927.46 | 868.76 |
+| Marktwert Portfolio | 927.48 | 868.77 |
 | Liquidität (Cash) | 9,105.74 | 8,529.34 |
-| **Depotwert gesamt** | **10,033.20** | **9,398.10** |
-| **Performance seit Start** | **+33.20 (+0.33 %)** | |
+| **Depotwert gesamt** | **10,033.22** | **9,398.11** |
+| **Performance seit Start** | **+33.22 (+0.33 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.75 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
 
 - AAPL (aufwaerts): hold – Kein Signal
 - MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- NVDA (volatil): hold – Kein Signal
 - AMZN (aufwaerts): hold – Kein Signal
 - GOOGL (abwaerts): hold – Kein Signal
 - META (aufwaerts): hold – Kein Signal
@@ -31,7 +31,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 309.15 | 927.46 | +1.57 |
+| JPM | 3 | 304.38 | 309.16 | 927.48 | +1.57 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
