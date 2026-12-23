@@ -8,6 +8,7 @@ import pandas as pd
 import berater as br
 import merkmale as mk
 import modell as md
+import stops as st
 from laden import SECTOR_ETFS
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
@@ -144,6 +145,38 @@ class Berater(unittest.TestCase):
         r = br.Volatility(p).check()
         self.assertGreater(r["erklaert"], 0.5)  # künstliche Aktien haben feste, verschiedene Schwankungen
         self.assertTrue(r["geprueft"])
+
+
+class Stops(unittest.TestCase):
+    def test_trailing_stop(self):
+        c = np.array([[100.0, 100, 100], [110, 101, 100], [104, 102, 80], [120, 103, 80]])
+        h = c + 1
+        l = c - 1
+        o = np.array([[100.0, 100, 100], [100, 100, 100], [109, 101, 85], [104, 102, 80]])
+        r, out, days = st.trail(o, h, l, c, 0, 3, np.array([0.05, 0.05, 0.10]))
+        self.assertEqual(out.tolist(), [True, False, True])
+        self.assertEqual(days.tolist(), [2, 3, 2])
+        self.assertAlmostEqual(r[0], 111 * 0.95 / 100 - 1)  # Höchstkurs 111 vom Vortag, Verkauf am Stop
+        self.assertAlmostEqual(r[1], 0.03)
+        self.assertAlmostEqual(r[2], -0.15)  # Eröffnung unter dem Stop: Verkauf zur Eröffnung
+        r, out, _ = st.trail(o, h, l, c, 0, 3, np.full(3, np.inf))
+        self.assertFalse(out.any())
+        np.testing.assert_allclose(r, [0.2, 0.03, -0.2])
+
+    def test_auswertung_auf_kuenstlichen_kursen(self):
+        saved = st.years.__globals__["FIRST_TEST"], st.SPLIT_YEAR
+        st.years.__globals__["FIRST_TEST"], st.SPLIT_YEAR = 2011, 2012
+        try:
+            p = md.Panel(*world(80, (2007, 2013)), 2008)
+            vol, factor = st.forecasts(p)
+            a = st.regular_trades(p, vol, factor)
+            calm, wild = a[a["schwankung"] < a["schwankung"].quantile(0.3)], a[a["schwankung"] > a["schwankung"].quantile(0.7)]
+            self.assertGreater(wild["fest_aus"].mean() - calm["fest_aus"].mean(), 0.15)  # 8 % sind für unruhige Aktien eng
+            self.assertLess(abs(wild["schwankung_stop_aus"].mean() - calm["schwankung_stop_aus"].mean()), 0.15)
+            text, _ = st.evaluate(p)
+            self.assertIn("unruhigstes Drittel", text)
+        finally:
+            st.years.__globals__["FIRST_TEST"], st.SPLIT_YEAR = saved
 
 
 if __name__ == "__main__":

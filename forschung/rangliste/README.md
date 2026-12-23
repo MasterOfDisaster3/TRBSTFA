@@ -46,6 +46,22 @@ Rangliste steht? Ja heißt: höhere Überrendite je Trade als beim Rest, t-Wert 
 - Fibonacci: Modell ohne Marken, mit echten Marken und mit gleich vielen erfundenen Marken.
 - 500 zufällige Ranglisten als Maßstab dafür, was Glück leistet.
 
+## Stops und Ordergrößen nach Schwankung: Prüfplan (festgelegt am 23.12.2026, vor dem ersten Ergebnis dazu)
+
+Der Bot setzt bei jeder Aktie denselben Trailing-Stop von 8 %. `stops.py` prüft, ob die belegte Schwankungsformel das besser kann.
+
+**Frage 1, Stop-Abstand:** fester Abstand von 8 % gegen ein festes Vielfaches der erwarteten Tagesschwankung.
+- Das Vielfache wird einmal aus den Jahren vor 2012 bestimmt, sodass der mittlere Abstand dort ebenfalls 8 % beträgt. Es wird nichts gesucht.
+- Trades: jede Indexaktie, alle 20 Handelstage gekauft und 60 Handelstage gehalten, außer der Stop löst vorher aus. Dazu die Käufe der Bot-Regel
+  `trend_rsi(2, 10, 50, 200)` mit ihrem eigenen Verkaufssignal.
+- Der Stop liegt unter dem höchsten Kurs seit dem Kauf, Stand Vortag. Löst er aus, gilt der Stop-Kurs, bei tieferer Eröffnung der Eröffnungskurs. Kosten wie oben.
+- Bestanden, wenn bei den 60-Tage-Trades der Nettoertrag je Trade höher ist (t-Wert ≥ 2, beide Hälften positiv) und der Durchschnitt der schlechtesten 5 % der
+  Trades um höchstens einen Prozentpunkt schlechter ist. Die Käufe der Bot-Regel und „ganz ohne Stop“ werden nur berichtet.
+
+**Frage 2, Ordergröße:** alle Indexaktien mit gleichem Betrag gegen Beträge, die mit steigender erwarteter Schwankung sinken (Betrag geteilt durch Schwankung),
+alle 20 Handelstage angepasst. Bestanden, wenn nach Kosten das Alpha gegen die gleichen Beträge > 0 ist (t-Wert ≥ 2, beide Hälften positiv) und der größte
+Rückgang kleiner ausfällt.
+
 ## Weitere Versuche
 
 Jede weitere Variante, die nach dem ersten Ergebnis gerechnet wird, zählt als zusätzlicher Versuch und steht im Bericht.
@@ -81,6 +97,7 @@ venv/bin/python laden.py ORDNER                 # Kurse laden, nur lokal speiche
 venv/bin/python modell.py ORDNER                # Training, Test, Bericht in ORDNER/bericht.md
 venv/bin/python berater.py ORDNER pruefen       # Aussagen des Beraters prüfen, ORDNER/berater.md
 venv/bin/python berater.py ORDNER               # Rat für alle Aktien, ORDNER/berater.json
+venv/bin/python stops.py ORDNER                 # Stops und Ordergrößen prüfen, ORDNER/stops.md
 ```
 
 Kursdaten gehören Yahoo und den Börsen. Sie bleiben lokal und kommen nie ins Repo.

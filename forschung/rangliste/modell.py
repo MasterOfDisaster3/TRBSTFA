@@ -120,7 +120,7 @@ class Panel:
 
     def __init__(self, wide, adj, member, first_year: int = 2005):
         o, h, l, c, v = (wide[k] for k in ("open", "high", "low", "close", "volume"))
-        self.close, self.volume, self.days, self.adj = c, v, c.index, adj
+        self.open, self.high, self.low, self.close, self.volume, self.days, self.adj = o, h, l, c, v, c.index, adj
         self.member = member & c.notna() & c.shift(252).notna()
         spy = adj["SPY"].pct_change(fill_method=None)
         feats, market, group, extra = mk.build(o, h, l, c, v, self.member, spy, adj["^VIX"], adj[SECTOR_ETFS])
