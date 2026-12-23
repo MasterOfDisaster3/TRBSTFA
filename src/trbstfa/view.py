@@ -13,9 +13,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .explain import REGIME_TEXT, reason_text, strategy_text
+from .explain import reason_text, strategy_text
 from .models import Bar
-from .regime import REGIMES, classify
+from .regime import REGIMES
 
 VIENNA = ZoneInfo("Europe/Vienna")
 REGIME_SHORT = {"aufwaerts": "aufwärts", "abwaerts": "abwärts", "seitwaerts": "seitwärts", "volatil": "volatil",
@@ -205,83 +205,15 @@ def strategies(state: Path, symbol: str | None = None) -> list[Strategy]:
     return out
 
 
-@dataclass(frozen=True)
-class Outlook:
-    """Was der Bot bei der nächsten Strategieprüfung mit einer Aktie vorhat, nach heutigem Stand."""
-    symbol: str
-    action: str           # "kaufen", "verkaufen", "halten", "abwarten", "gesperrt"
-    why: str
-    regime: str | None
-    strategy: str | None
-    held: bool
-    price: float | None
-    day_pct: float | None
-    trigger_price: float | None = None   # Kurs, ab dem sich die Entscheidung ändert (falls berechenbar)
-
-
-def outlook(state: Path, symbol: str, bars: list[Bar]) -> Outlook:
-    runner, broker = load(state / "runner.json", {}), load(state / "broker.json", {})
-    held = symbol in broker.get("positions", {})
-    closes = [b.close for b in bars]
-    price = closes[-1] if closes else None
-    day_pct = (closes[-1] / closes[-2] - 1) * 100 if len(closes) > 1 else None
-    regime = classify(closes)[-1] if closes else None
-    ipo = runner.get("ipo", {}).get(symbol)
-    if ipo:
-        return Outlook(symbol, {"kaufen": "kaufen", "verkaufen": "verkaufen"}.get(ipo.get("action"), "halten" if held else "abwarten"),
-                       ipo.get("why", ""), "ipo", "Regeln für Börsengänge", held, price, day_pct)
-    entry = load(state / "repertoire.json", {}).get(symbol, {}).get(regime) if regime else None
-    phase = REGIME_TEXT.get(regime, "Marktlage unbekannt")
-    if entry is None:
-        why = f"{phase}. Dafür hat noch keine Strategie den Test bestanden"
-        return Outlook(symbol, "verkaufen" if held else "abwarten", why + (", deshalb Verkauf" if held else ", deshalb kein Kauf"),
-                       regime, None, held, price, day_pct)
-    from .strategies import StrategySpec
-    spec = StrategySpec(entry["family"], tuple(entry["params"]))
-    signal = spec.build()(closes)[-1]
-    buy, sell = strategy_text(entry["family"], entry["params"])
-    blocked = _blocked(state, runner, symbol)
-    if held:
-        action, why = ("halten", f"Verkauf, sobald: {sell}") if signal == 1 else ("verkaufen", f"Verkaufssignal: {sell}")
-    elif signal != 1:
-        action, why = "abwarten", f"Kauf, sobald: {buy}"
-    elif blocked:
-        action, why = "gesperrt", f"Kaufsignal, aber {blocked}"
-    else:
-        action, why = "kaufen", f"Kaufsignal: {buy}"
-    return Outlook(symbol, action, why, regime, spec.label(), held, price, day_pct, _trigger(spec, closes, signal))
-
-
-def _blocked(state: Path, runner: dict, symbol: str) -> str | None:
-    today = datetime.now(timezone.utc).date().isoformat()
-    if runner.get("loss_halt"):
-        return "die Verlustgrenze des Depots ist erreicht"
-    if runner.get("news_block", {}).get(symbol, "") >= today:
-        return f"Käufe sind wegen einer Nachricht bis {runner['news_block'][symbol]} pausiert"
-    if runner.get("sold_on", {}).get(symbol) == today:
-        return "heute wurde schon verkauft"
-    if load(state / "research.json", {}).get(symbol, {}).get("bias") == "negativ":
-        return "das Lagebild ist negativ"
-    return None
-
-
-def _trigger(spec, closes: list[float], signal: int) -> float | None:
-    """Kurs, bei dem das Signal kippt, gesucht zwischen -15 % und +15 %. Nächstgelegene Stelle, auf 0,1 % genau."""
-    price, build = closes[-1], spec.build()
-    history = closes[-420:]
-    at = lambda f: build(history[:-1] + [price * f])[-1]
-    if at(1.0) != signal:  # gekürzte Historie ergibt ein anderes Signal: lieber nichts anzeigen
-        history = closes
-    for step in range(1, 31):
-        for sign in (-1, 1):
-            far = 1 + sign * step * 0.005
-            if at(far) != signal:
-                near = 1 + sign * (step - 1) * 0.005
-                for _ in range(4):
-                    mid = (near + far) / 2
-                    near, far = (near, mid) if at(mid) != signal else (mid, far)
-                return price * far
-    return None
+def next_actions(state: Path, symbol: str, bars: list[Bar]) -> list[dict]:
+    """Was der Bot mit einer Aktie vorhat (siehe plan.next_actions). Der erste Eintrag gilt beim heutigen Kurs."""
+    from .plan import next_actions as compute
+    rows = compute(state, symbol, bars)
+    if load(state / "runner.json", {}).get("loss_halt"):
+        for row in rows:
+            if row["action"] == "kaufen":
+                row["blocked"] = "Die Verlustgrenze des Depots ist erreicht, der Bot kauft nichts"
+    return rows
 
 
 class Bars:

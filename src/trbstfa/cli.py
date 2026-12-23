@@ -1,4 +1,4 @@
-"""Kommandozeile. Bisher: Konfiguration prüfen und Steuerbericht erzeugen."""
+"""Kommandozeile. Ohne Befehl öffnet sich die Oberfläche mit dem Gespräch."""
 
 from __future__ import annotations
 
@@ -15,7 +15,9 @@ from .tax_at import build_report
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="trbstfa")
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command")
+    from .assistant import commands as talk
+    talk.add_parsers(sub)
 
     setup = sub.add_parser("setup", help="Einrichtungsassistent: Kapital, Risikostufe, Anlagehorizont")
     setup.add_argument("--out", default="config.toml")
@@ -67,6 +69,10 @@ def main(argv: list[str] | None = None) -> int:
     dash.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
 
     args = parser.parse_args(argv)
+    if args.command is None:
+        args = parser.parse_args(["chat"])
+    if args.command in talk.NAMES:
+        return talk.run(args)
     if args.command == "data-status":
         from .record import Recorder, default_dir
         print(Recorder(default_dir(Path(args.state)), Path(args.state)).status())

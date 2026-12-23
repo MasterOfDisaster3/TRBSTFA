@@ -691,11 +691,14 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
         from datetime import date
         days_left = (date.fromisoformat(runner["horizon_end"]) - datetime.now(timezone.utc).date()).days
     brain.days_left = days_left
-    engine = Engine(brain, RiskManager(RiskConfig(max_position_pct=prof.max_position_pct,
-                                                  max_daily_loss_pct=prof.max_daily_loss_pct,
-                                                  min_cash_reserve_pct=prof.cash_reserve_pct,
-                                                  allow_short=prof.allow_short), fees),
-                    broker, journal, Mode.SINGLE_STOCK)
+    from .tuning import default_path as knobs_path, tuned_profile
+
+    def risk_for(p):
+        return RiskManager(RiskConfig(max_position_pct=p.max_position_pct, max_daily_loss_pct=p.max_daily_loss_pct,
+                                      min_cash_reserve_pct=p.cash_reserve_pct, allow_short=p.allow_short), fees)
+
+    level, knobs = prof, knobs_path(state_dir)
+    engine = Engine(brain, risk_for(prof), broker, journal, Mode.SINGLE_STOCK)
     engine.day_start_equity = runner.get("last_equity", broker.equity())
     if runner.get("loss_halt") and runner["loss_halt"]["limit_pct"] != max_loss_pct:
         del runner["loss_halt"]  # Anwender hat die Verlustgrenze geändert: neu bewerten
@@ -709,6 +712,8 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
         except Exception as exc:
             log.append(f"- {symbol}: keine Kursdaten ({exc})")
             continue
+        prof = tuned_profile(level, knobs, symbol)  # Stellschrauben des Denkers für diese Aktie
+        brain.profile, broker.trail_pct, engine.risk = prof, prof.stop_pct, risk_for(prof)
         held_before = broker.open_positions().get(symbol, 0)
         fills_before = len(journal.fills()) if recorder is not None else 0
         before = {"qty": held_before, "cash": round(broker.cash, 2)}

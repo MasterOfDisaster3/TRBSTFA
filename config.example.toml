@@ -34,6 +34,14 @@ api_key_env = "TRBSTFA_BRAIN_API_KEY"
 # base_url = "http://127.0.0.1:11434/v1"   # nur für openai_compatible, z. B. Ollama
 # api_key_env = ""            # Name der Umgebungsvariable, nie der Schlüssel selbst
 
+# Der Denker auf seinem täglichen Rundgang nach Börsenschluss: sieht sich alles an, testet Ideen, stellt die kleineren
+# Modelle ein. Mit enabled = true erlaubst du ihm, dein Sprachmodell einmal am Tag ohne dein Zutun zu benutzen. Bei
+# "chatgpt" zählt das auf dein Abo, bei "anthropic" auf dein API-Guthaben. Ohne provider gilt das Modell aus [chat].
+# [thinker]
+# enabled = false
+# provider = "anthropic"
+# model = "claude-opus-5-6"
+
 [risk]
 max_position_pct = 10.0        # max. Anteil am Depot je Position in %
 max_daily_loss_pct = 2.0       # Notaus: kein neuer Trade nach diesem Tagesverlust

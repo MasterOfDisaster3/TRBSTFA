@@ -32,6 +32,14 @@ class Home:
     def ideas(self) -> Path:
         return self.data / "ideen.jsonl"
 
+    @property
+    def memory(self) -> Path:
+        return self.data / "gedaechtnis.jsonl"
+
+    @property
+    def thinker_log(self) -> Path:
+        return self.data / "denker.jsonl"
+
 
 def find_home(config: str | Path | None = None, state: str | Path | None = None) -> Home:
     """Reihenfolge: ausdrückliche Angabe, TRBSTFA_HOME, aktueller Ordner, Ordner des installierten Programms."""
