@@ -3,7 +3,7 @@
 Eigenständige Forschung, der laufende Bot verwendet nichts aus diesem Ordner.
 
 **Anlass:** Der Bot kaufte Apple zu 337,93 $ und verkaufte zwei Handelstage später zu 341,84 $. Der mögliche Verlust bis zum Stop war
-27,19 $ je Aktie, der Gewinn 3,91 $. Fabians Regel: Das Gewinnziel muss mindestens das Doppelte des möglichen Verlusts sein.
+27,19 $ je Aktie, der Gewinn 3,91 $. Die Regel: Das Gewinnziel muss mindestens das Doppelte des möglichen Verlusts sein.
 
 ## Prüfplan (festgelegt am 23.12.2026, vor dem ersten Ergebnis)
 
@@ -40,7 +40,7 @@ der Kurs unter dem Stop, gilt der Eröffnungskurs. Kosten 0,17 % je Kauf und je 
 wegen der gesparten Kosten besser aussieht. Ob das Verhältnis selbst etwas bringt, zeigt deshalb nur der Vergleich mit
 `gegenprobe_16_8`: gleich lange Haltedauer und gleich viele Trades auf Zufallskursen, nur das Verhältnis ist umgedreht.
 
-Schadet sie bei mindestens zwei der vier Einstiege, erfährt Fabian das vor dem Einbau. Beim Trendkanal wird genauso verglichen: Käufe
+Schadet sie bei mindestens zwei der vier Einstiege, erfährt der Anwender das vor dem Einbau. Beim Trendkanal wird genauso verglichen: Käufe
 ab 2:1 gegen alle Käufe.
 
 ## Ablauf

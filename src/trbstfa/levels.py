@@ -1,4 +1,4 @@
-"""Stop und Ziel aus dem Chart, und Fabians Grundregel: kein Kauf unter 2:1.
+"""Stop und Ziel aus dem Chart, und die Grundregel: kein Kauf unter 2:1.
 
 - Stop: knapp unter dem Tief der letzten zehn Tage.
 - Ziel: nächster Widerstand über dem Kurs (Zwischenhoch der letzten 120 Tage mit fünf niedrigeren Hochs auf jeder Seite).
