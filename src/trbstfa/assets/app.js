@@ -274,7 +274,7 @@ class Talk {
     this.log.replaceChildren(...(s.verbunden ? s.verlauf.length ? s.verlauf.map(m => this.bubble(m)) : [h('div', 'empty', icon('chat'), el('p', '', 'Frag nach einem Trade, einer Aktie oder deinem Ziel. Änderungen am Bot schlägt die KI vor, übernommen wird erst nach deinem Ja.'))] : [this.choices()])); this.form.hidden = !s.verbunden; this.proposal(s.vorschlag); if (!quiet) this.bottom(true);
   }
   renderBar() {
-    const s = this.state; this.bar.replaceChildren(btn('model', 'Modell wechseln', () => { this.log.replaceChildren(this.choices()); this.log.scrollTop = 0; }, h('i', s.verbunden ? 'dot on' : 'dot'), h('span', '', el('b', '', s.modell || 'KI wählen'), s.abrechnung && el('small', '', s.abrechnung)), icon('down')), el('div', 'space'), s.verlauf.length > 0 && btn('round', 'Neues Gespräch', async () => { await this.src.reset(); this.load(); }, icon('plus')));
+    const s = this.state; this.bar.replaceChildren(btn('model', 'Modell wechseln', () => { this.log.replaceChildren(this.choices()); this.log.scrollTop = 0; }, h('i', s.verbunden ? 'dot on' : 'dot'), h('span', '', el('b', '', s.modell || 'KI wählen'), s.abrechnung && el('small', '', s.abrechnung)), icon('down')), el('div', 'space'), ...(s.verlauf.length ? [btn('round', 'Neues Gespräch', async () => { await this.src.reset(); this.load(); }, icon('plus'))] : []));
   }
   choices() {
     const box = h('div', 'choices', el('h2', '', 'Welche KI soll antworten?')), out = el('p', 'quiet'); out.setAttribute('role', 'status');
