@@ -107,9 +107,9 @@ class RepertoireBrain(Brain):
         regime = regimes[-1]
         entry = self.repertoire.get(snapshot.symbol, {}).get(regime) if regime else None
         self.last_regime[snapshot.symbol] = regime
-        spec = StrategySpec(entry["family"], tuple(entry["params"])) if entry else None
+        spec = StrategySpec.of(entry) if entry else None
         self.last_strategy[snapshot.symbol] = spec.label() if spec else None
-        signals = spec.build()(closes) if spec else [0]
+        signals = spec.on(snapshot.bars["1d"]) if spec else [0]
         signal = signals[-1]
         self.last_signal[snapshot.symbol] = signal
         why_not = self.last_why
@@ -124,7 +124,7 @@ class RepertoireBrain(Brain):
         if qty > 0 and opened.get("regime") == regime and (bought := StrategySpec.parse(opened.get("strategy"))):
             spec = bought  # vor der 2:1-Regel gekauft: Es gilt die Kaufstrategie, auch wenn das Labor inzwischen wechselt
             self.last_strategy[snapshot.symbol] = spec.label()
-            self.last_signal[snapshot.symbol] = signal = spec.build()(closes)[-1]
+            self.last_signal[snapshot.symbol] = signal = spec.on(snapshot.bars["1d"])[-1]
         price = snapshot.price
         label = spec.label() if spec else None
         why_not[snapshot.symbol] = "signal"
@@ -316,7 +316,7 @@ def _check_falsification(symbol, opened, runner, repertoire, brain, starting_cas
     wenn sie auslöst. Ohne Modell gilt die Strategie bei Auslösung als widerlegt."""
     regime, strategy = opened.get("regime"), opened.get("strategy")
     entry = repertoire.get(symbol, {}).get(regime or "")
-    if not entry or not strategy or f"{entry['family']}{tuple(entry['params'])}" != strategy:
+    if not entry or not strategy or StrategySpec.of(entry).label() != strategy:
         return ""
     rule = entry.get("widerlegt_wenn") or {"verluste_in_folge": 3, "verlust_pct": -5.0}
     trades = [c for c in runner["closed"] if c["symbol"] == symbol and c.get("regime") == regime
@@ -585,7 +585,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     chat_path = state_dir.resolve().parent / "data" / "ideen.jsonl"  # im Gespräch entstandene Ideen, privat
     waiting = [i for i in chat_ideas(chat_path) if i["result"] is None]
     for idea in waiting:
-        spec = StrategySpec(idea["family"], tuple(idea["params"]))
+        spec = StrategySpec.of(idea)
         extra.append(spec)
         if validate_falsification(idea.get("widerlegt_wenn")):
             rules.setdefault(spec.label(), idea["widerlegt_wenn"])
@@ -603,8 +603,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         try:
             bars = fetch(symbol)
             series[symbol] = [b.close for b in bars]
-            planners[symbol] = Planner(series[symbol], [b.high for b in bars], [b.low for b in bars], max_stop,
-                                       opens=[b.open for b in bars])
+            planners[symbol] = Planner.of(bars, max_stop)
             days[symbol] = [b.time.date().isoformat() for b in bars]
             last_bar[symbol] = bars[-1].time.date().isoformat() if bars else ""
         except Exception as exc:  # Datenquelle ausgefallen: Aktie diesmal überspringen
@@ -619,13 +618,13 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         for o in report.outcomes:
             ev = o.evaluation
             if ev:
-                lines.append(f"| {symbol} | {o.regime} | {o.action} | {ev.spec.label()} | {ev.test.net_return_pct:.1f} | "
+                lines.append(f"| {symbol} | {o.regime} | {o.action} | {ev.spec.title()} | {ev.test.net_return_pct:.1f} | "
                              f"{ev.test_bh.net_return_pct:.1f} | {ev.test.sharpe:.2f} / {ev.test_bh.sharpe:.2f} | {_robust_cell(o.robust)} | {o.note} |")
             else:
                 lines.append(f"| {symbol} | {o.regime} | {o.action} | – | – | – | – | – | {o.note} |")
     if clear_pending and series:  # voller Lauf: Ergebnis der Ideen festhalten, damit der Agent davon berichten kann
         for idea in waiting:
-            spec = StrategySpec(idea["family"], tuple(idea["params"]))
+            spec = StrategySpec.of(idea)
             adopted = [f"{sym} {regime}" for sym in series for regime, e in repertoire.get(sym, {}).items()
                        if e["family"] == spec.family and tuple(e["params"]) == spec.params]
             finish_idea(chat_path, idea["id"], adopted, len(series))
@@ -635,7 +634,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         if symbol.startswith("_"):
             continue
         for entry in entries.values():
-            label = f"{entry['family']}{tuple(entry['params'])}"
+            label = StrategySpec.of(entry).label()
             bar = last_bar.get(symbol, "")
             # Schwellen ändern sich nur mit neuen Daten, höchstens einmal je neuer Kerze
             if label in rules and bar and bar > entry.get("widerlegt_wenn_bar", ""):

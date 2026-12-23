@@ -436,6 +436,23 @@ class Rule:
         return {"name": self.name, "einstieg": _json(self.einstieg), "ausstieg": _json(self.ausstieg)}
 
 
+def compact(rule: Rule) -> str:
+    """Kürzeste JSON-Fassung ohne Namen und ohne Standardwerte. So steht eine Regel im Repertoire und im Handelstagebuch,
+    das beides öffentlich ist: Der Name könnte etwas über den Anwender verraten."""
+    def short(node):
+        if isinstance(node, list):
+            return [short(n) for n in node]
+        if not isinstance(node, dict):
+            return node
+        usual = {"vor": 0, "mal": 1, **({p.name: p.standard for p in REGISTRY[node["groesse"]].parameter} if "groesse" in node else {})}
+        return {k: short(v) for k, v in node.items() if "groesse" not in node or k == "groesse" or v != usual[k]}
+    return json.dumps(short({k: v for k, v in rule.as_dict().items() if k != "name"}), ensure_ascii=False, separators=(", ", ": "))
+
+
+def from_compact(data: str | dict) -> Rule:
+    return validate({"name": "Eigene Regel", **(json.loads(data) if isinstance(data, str) else data)})
+
+
 def _zahl(value: float):
     return int(value) if value == int(value) else value
 
@@ -667,6 +684,22 @@ def _bedingung_text(node: Vergleich | Gruppe, innen: bool = False) -> str:
 def text(rule: Rule) -> str:
     return (f"{rule.name}: Kaufen, wenn {_bedingung_text(rule.einstieg)}; "
             f"verkaufen, wenn {_bedingung_text(rule.ausstieg)}.")
+
+
+def conditions(rule: Rule) -> tuple[str, str]:
+    return _bedingung_text(rule.einstieg), _bedingung_text(rule.ausstieg)
+
+
+def title(rule: Rule) -> str:
+    """Kurzer Name aus dem, was die Kaufbedingung benutzt: „Eigene Regel (RSI 2, Durchschnitt 200)“"""
+    def used(node):
+        if isinstance(node, Gruppe):
+            return [w for t in node.teile for w in used(t)]
+        if isinstance(node, Vergleich):
+            return used(node.links) + used(node.rechts)
+        return [_wert_text(Wert(node.groesse, node.params))] if isinstance(node, Wert) and node.groesse != "kurs" else []
+    parts = list(dict.fromkeys(used(rule.einstieg))) or ["Kurs"]
+    return f"Eigene Regel ({', '.join(parts[:3])}{' …' if len(parts) > 3 else ''})"
 
 
 def _vorlauf(node) -> int:

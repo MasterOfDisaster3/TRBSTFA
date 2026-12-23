@@ -9,7 +9,10 @@ Lies zuerst `docs/ERKENNTNISSE.md` und die Ergebnisse in `forschung/`. Vieles is
 1. **Vermutung in einem Satz**, dazu die Bedingung, ab der sie als widerlegt gilt. Beides steht fest, bevor gerechnet wird.
 2. **Passt sie in einen vorhandenen Baustein?** (`strategies.py`: `rsi_reversion`, `trend_rsi`, `sma_cross`, `breakout`) Dann reicht das Werkzeug
    `strategie_testen`, danach `strategie_vormerken`. Das Labor prüft sie am selben Abend an allen Aktien.
-3. **Neuer Baustein:** Funktion in `strategies.py`, die aus Schlusskursen Signale 1/0 macht, Eintrag in `FAMILIES`, Raster in `candidate_grid`,
+   **Sonst als eigene Regel:** Dieselben Werkzeuge nehmen unter `regel` eine freie Verknüpfung aus Kursen, Durchschnitten, RSI, Ichimoku,
+   Fibonacci und mehr. `regel_bausteine` zeigt, was es gibt und wie eine Regel aussieht (`rules.py`). Das Labor übernimmt sie nur mit
+   bestandener Gegenprobe auf älteren Jahren, danach handelt sie der Bot wie jeden Baustein.
+3. **Neuer Baustein,** nur wenn die Regeln etwas nicht ausdrücken können: Funktion in `strategies.py`, die aus Schlusskursen Signale 1/0 macht, Eintrag in `FAMILIES`, Raster in `candidate_grid`,
    Grenzen in `ideas.LIMITS`, Text in `explain.strategy_text`, Name in `assistant/present.STRATEGY`.
 4. **Rechnen wie der Bot:** Signale immer durch `levels.Planner` (Stop, Ziel, 2:1), Gebühren aus `FeeModel`, Entscheidung mit dem Schluss von
    Tag t, Kauf frühestens danach. Kein Wert aus der Zukunft.

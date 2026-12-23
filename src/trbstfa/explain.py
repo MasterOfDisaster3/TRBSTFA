@@ -20,6 +20,10 @@ def strategy_text(family: str, params, tf: str = "1d") -> tuple[str, str]:
     """(Kaufbedingung, Verkaufsbedingung) in Klartext."""
     p = list(params)
     u = _tf(tf)
+    if family == "regel":
+        from .rules import conditions, from_compact
+        buy, sell = conditions(from_compact(p[0]))
+        return f"Eigene Regel: {buy}", sell
     if family == "rsi_reversion":
         n, lo, hi = p
         return (f"Kurzer Rücksetzer: RSI über {n} {u} fällt unter {lo:g} (überverkauft)",
@@ -54,8 +58,9 @@ def reason_text(reason: str | None) -> str:
     m = _REASON.match(reason)
     if not m:
         return reason
-    params = [float(x) if "." in x else int(x) for x in m["params"].replace(" ", "").split(",") if x]
-    buy, sell = strategy_text(m["family"], params)
+    from .strategies import StrategySpec
+    spec = StrategySpec.parse(f"{m['family']}({m['params']})")
+    buy, sell = strategy_text(spec.family, spec.params) if spec else (f"{m['family']}({m['params']})", "laut Strategie")
     regime = REGIME_TEXT.get(m["regime"], m["regime"])
     if "steigt aus" in m["rest"]:
         return f"Marktlage: {regime}. Verkaufssignal: {sell}."

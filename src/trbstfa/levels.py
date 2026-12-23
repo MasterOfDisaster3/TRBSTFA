@@ -49,6 +49,19 @@ class Planner:
         self.o = opens
         self.c, self.h, self.l, self.max_stop_pct = closes, highs or closes, lows or closes, max_stop_pct
         self._trades: dict[int, tuple[int, float] | None] = {}
+        self.bars, self._signals = None, {}
+
+    @classmethod
+    def of(cls, bars: list, max_stop_pct: float | None = None) -> "Planner":
+        planner = cls([b.close for b in bars], [b.high for b in bars], [b.low for b in bars], max_stop_pct, [b.open for b in bars])
+        planner.bars = bars
+        return planner
+
+    def signal(self, spec) -> list[int]:
+        """Signale einer Strategie, je Strategie nur einmal gerechnet. Eigene Regeln brauchen die ganzen Kerzen (of)."""
+        if spec not in self._signals:
+            self._signals[spec] = spec.on(self.bars) if self.bars else spec.build()(self.c)
+        return self._signals[spec]
 
     def _trade(self, t: int) -> tuple[int, float] | None:
         """Signal am Tag t, Kauf zum Schluss von t+1. Gibt Verkaufstag und Verkaufskurs zurück."""

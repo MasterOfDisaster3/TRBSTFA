@@ -164,6 +164,9 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
   (die Backtest-Studie zeigte, dass Einzelsieger im Test kaum besser als Zufall sind). Übernommen wird nur, was dort netto
   im Plus ist und ein spürbar besseres Rendite-Risiko-Verhältnis als
   Kaufen-und-Halten hat (Gleichstand reicht nicht).
+- **Eigene Regeln der KI:** Im Gespräch kann die KI Kurse, Durchschnitte, RSI, Ichimoku, Fibonacci und mehr frei
+  verknüpfen (`rules.py`). Solche Regeln übernimmt das Labor nur, wenn sie auch auf älteren Jahren bestehen, weil bei
+  vielen Versuchen sonst irgendwann eine zufällig gut aussieht. Danach handelt der Bot sie wie jede andere.
 - **Verbessern:** Vom Gewinner werden Varianten getestet. Eine Variante ersetzt
   ihn nur, wenn sie im Training und im Test besser ist.
 - **Verwerfen:** Jede Strategie wird bei jedem Laborlauf neu geprüft und fliegt
