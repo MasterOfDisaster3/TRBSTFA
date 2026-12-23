@@ -4,40 +4,40 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,366.00 |
-| Marktwert Portfolio | 923.44 | 864.89 |
-| Liquidität (Cash) | 9,105.74 | 8,528.43 |
-| **Depotwert gesamt** | **10,029.17** | **9,393.32** |
-| **Performance seit Start** | **+29.17 (+0.29 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.30 % | |
+| Startkapital | 10,000.00 | 9,365.00 |
+| Marktwert Portfolio | 926.36 | 867.53 |
+| Liquidität (Cash) | 9,105.74 | 8,527.52 |
+| **Depotwert gesamt** | **10,032.09** | **9,395.05** |
+| **Performance seit Start** | **+32.09 (+0.32 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.57 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.24
-- MSFT (aufwaerts): hold – Kurs 457.40
-- NVDA (volatil): hold – Kurs 135.80
-- AMZN (aufwaerts): hold – Kurs 270.74
-- GOOGL (abwaerts): hold – Kurs 288.11
-- META (aufwaerts): hold – Kurs 724.54
-- JPM (seitwaerts): hold – Kurs 307.81
-- XOM (aufwaerts): hold – Kurs 159.53
-- KO (aufwaerts): hold – Kurs 93.68
-- SPY (seitwaerts): hold – Kurs 729.61
-- SH (abwaerts): hold – Kurs 33.60
-- PSQ (abwaerts): hold – Kurs 26.63
+- AAPL (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft)
+- MSFT (aufwaerts): hold – Kein Signal; 7 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft)
+- NVDA (volatil): hold – Kein Signal; 7 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft)
+- AMZN (aufwaerts): hold – Kein Signal; 5 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- GOOGL (abwaerts): hold – Kein Signal; 5 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft)
+- META (aufwaerts): hold – Kein Signal; 6 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- SH (abwaerts): hold – Kein Signal
+- PSQ (abwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 307.81 | 923.44 | +1.13 |
+| JPM | 3 | 304.38 | 308.79 | 926.36 | +1.45 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 308.74 | 3 | bei 284.04 USD oder tiefer |
+| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 309.10 | 3 | bei 284.37 USD oder tiefer |
 | JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
 
 ## Transaktionen (Trades: ausgeführte Käufe und Verkäufe)
