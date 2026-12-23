@@ -61,12 +61,17 @@ def judge(model, title: str, symbols: list[str]) -> dict:
 
 
 def fetch_world(timeout: float = 15.0) -> list[dict]:
-    items = {}
+    items, errors = {}, []
     for url in FEEDS:
-        req = urllib.request.Request(url, headers={"user-agent": "Mozilla/5.0 (trbstfa paper-trading bot)"})
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            for row in parse(resp.read()):
-                items.setdefault(row["id"], row)
+        try:
+            req = urllib.request.Request(url, headers={"user-agent": "Mozilla/5.0 (trbstfa paper-trading bot)"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                for row in parse(resp.read()):
+                    items.setdefault(row["id"], row)
+        except Exception as exc:  # eine gestörte oder gedrosselte Quelle hält die anderen nicht auf
+            errors.append(exc)
+    if errors and len(errors) == len(FEEDS):
+        raise errors[0]
     return list(items.values())
 
 
