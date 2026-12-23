@@ -4,27 +4,27 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,356.00 |
-| Marktwert Portfolio | 1,855.30 | 1,735.82 |
-| Liquidität (Cash) | 8,170.85 | 7,644.65 |
-| **Depotwert gesamt** | **10,026.15** | **9,380.47** |
+| Startkapital | 10,000.00 | 9,358.00 |
+| Marktwert Portfolio | 1,855.30 | 1,736.19 |
+| Liquidität (Cash) | 8,170.85 | 7,646.28 |
+| **Depotwert gesamt** | **10,026.15** | **9,382.47** |
 | **Performance seit Start** | **+26.15 (+0.26 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9356 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9358 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (seitwaerts): hold – Kein Signal
-- PSQ (seitwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 341.54
+- MSFT (aufwaerts): hold – Kurs 458.91
+- NVDA (volatil): hold – Kurs 134.93; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen betreffen die technologie- und speziell die AI-Sektorengewinne. Sie deuten auf stärkere Wachstumsprognosen hin und könnten den Markt positiv beeinflussen. Da es sich um zukünftige Prognosen handelt und die Strategie auf Tageskerzen basiert, die noch nicht vollständig abgeschlo)
+- AMZN (aufwaerts): hold – Kurs 272.83
+- GOOGL (abwaerts): hold – Kurs 289.92
+- META (aufwaerts): hold – Kurs 732.04
+- JPM (seitwaerts): hold – Kurs 307.50
+- XOM (aufwaerts): hold – Kurs 158.67
+- KO (aufwaerts): hold – Kurs 93.28
+- SPY (seitwaerts): hold – Kurs 728.70
+- SH (seitwaerts): hold – Kurs 33.96
+- PSQ (seitwaerts): hold – Kurs 27.09
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
