@@ -277,7 +277,7 @@ table('closed', ['Verkauft am','Wertpapier','Marktlage','Strategie','Realisierte
 table('history', ['Zeit','Aktie','Marktlage','Aktion','Strategie','Hinweis'],
   D.history.slice().reverse().map(h => [[h.time.slice(0,16).replace('T',' ')],[h.symbol],[h.regime],[h.action],[h.strategy||'–'],[h.note]]), 'Noch keine Laborläufe');
 const st = D.settings;
-document.getElementById('settings').textContent = 'Risikostufe ' + st.level + '/10 · bis ' + fmt(st.position,0) + ' % je Aktie · Stop/Trailing-Stop ' + fmt(st.stop,0) + ' % · Cash-Reserve ' + fmt(st.reserve,0) + ' % · Nachkauf bei Panik: ' + (st.dip ? 'ja' : 'nein') + ' · Anlagehorizont: ' + (st.horizon_end ? 'bis ' + st.horizon_end : 'unbefristet') + ' · Nur Spot, kein Leerverkauf. Je höher die Risikostufe, desto wahrscheinlicher sind große Verluste.'
+document.getElementById('settings').textContent = 'Risikostufe ' + st.level + '/10 · bis ' + fmt(st.position,0) + ' % je Aktie · Stop höchstens ' + fmt(st.stop,0) + ' % unter dem Kauf, Ziel mindestens das Doppelte · Cash-Reserve ' + fmt(st.reserve,0) + ' % · Nachkauf bei Panik: ' + (st.dip ? 'ja' : 'nein') + ' · Anlagehorizont: ' + (st.horizon_end ? 'bis ' + st.horizon_end : 'unbefristet') + ' · Nur Spot, kein Leerverkauf. Je höher die Risikostufe, desto wahrscheinlicher sind große Verluste.'
   + ' · Strategien rechnen auf Tageskerzen, nächste Prüfung: ' + st.next_eval
   + (st.pending.length ? ' · Zur Neuprüfung vorgemerkt: ' + st.pending.map(p => p.symbol + ' (' + p.count + ' Meldung' + (p.count > 1 ? 'en' : '') + ')').join(', ') : ' · Nichts zur Neuprüfung vorgemerkt');
 table('events', ['Zeit','Art','Aktie','Inhalt'], D.events.map(e => [[e.time.slice(0,16).replace('T',' ')],[e.kind],[e.symbol],[e.text,'why']]), 'Noch keine Ereignisse');

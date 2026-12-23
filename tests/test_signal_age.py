@@ -11,7 +11,7 @@ UP = [100 * 1.002 ** i * (1.004 if i % 2 else 1.0) for i in range(320)]
 
 def propose(closes, held=0.0):
     start = datetime(2025, 1, 1, tzinfo=timezone.utc)
-    bars = [Bar(start + timedelta(days=i), c, c, c, c, 1.0) for i, c in enumerate(closes)]
+    bars = [Bar(start + timedelta(days=i), c, c, c * 0.985, c, 1.0) for i, c in enumerate(closes)]
     entry = {"family": "rsi_reversion", "params": [5, 20, 70]}
     brain = RepertoireBrain({"AAA": {r: entry for r in ("aufwaerts", "seitwaerts", "abwaerts", "volatil")}}, {"AAA": held})
     return brain.propose(MarketSnapshot("AAA", "USD", closes[-1], {"1d": bars}, time=bars[-1].time), Mode.SINGLE_STOCK), brain

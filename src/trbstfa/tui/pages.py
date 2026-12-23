@@ -22,7 +22,7 @@ from .theme import Palette
 DECISION = {"unveraendert": "bleibt dabei", "kauf_pausieren": "kauft vorerst nicht", "neu_pruefen": "prüft die Strategie neu",
             "verkaufen": "verkauft", "nachkaufen": "kauft nach"}
 LEARNED = {"verworfen": "Strategie verworfen", "neu": "Neue Strategie", "ersetzt": "Strategie ersetzt", "verbessert": "Strategie verbessert"}
-KNOB = {"mathe.gewicht": "Positionsgröße", "mathe.stop_faktor": "Stop-Abstand", "mathe.ziel_faktor": "Kursziel",
+KNOB = {"mathe.gewicht": "Positionsgröße", "mathe.stop_faktor": "Stop-Abstand",
         "anweisung.nachrichten": "Anweisung für Nachrichten", "anweisung.widerlegung": "Anweisung für die Widerlegung",
         "anweisung.lagebild": "Anweisung fürs Lagebild", "anweisung.ideen": "Anweisung für Strategie-Ideen",
         "anweisung.nachbetrachtung": "Anweisung für die Nachbetrachtung", "anweisung.entscheider": "Anweisung fürs Entscheidungsmodell"}
@@ -180,7 +180,7 @@ def setting_lines(s: view.Snapshot, cfg: settings.Settings, home: Home, width: i
     rounds = memory.reports(home.thinker_log)
     last = f"zuletzt {ago(datetime.fromisoformat(rounds[-1]['time']))}" if rounds else "noch kein Rundgang"
     rows = [("Risiko", Text.assemble(level_bar(cfg.risk_level, p), (f"  Stufe {cfg.risk_level}: bis {prof.max_position_pct:.0f} % je Aktie, Stop "
-                                      f"{prof.stop_pct * 100:.0f} %, Ziel {prof.target_pct * 100:.0f} %", p.text))),
+                                      f"höchstens {prof.stop_pct * 100:.0f} % entfernt", p.text))),
             ("Horizont", Text(settings.horizon_text(cfg), p.text)),
             ("Verlustgrenze", Text(f"{settings.loss_text(cfg)}. Dann verkauft der Bot alles und stoppt." if cfg.max_loss_pct
                                    else "keine. Der Bot handelt auch bei großen Verlusten weiter.", p.text)),

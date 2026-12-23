@@ -250,15 +250,19 @@ class Toolbox:
         from ..fees import FeeModel
         from ..ideas import LIMITS, validate
         from ..lab import WARMUP, _gated
+        from ..levels import Planner
         from ..regime import classify
+        from ..risk_profile import profile
         spec = validate({"family": a["baustein"], "params": a["parameter"]})
         if spec is None:
             raise ValueError(f"Baustein oder Parameter ungültig. Erlaubte Bereiche: {LIMITS}")
         symbols = [a["symbol"]] if a.get("symbol") else view.snapshot(self.home.state).watchlist
+        max_stop = profile(settings.read(self.home.config).risk_level).stop_pct
         fees, rows, missing = FeeModel(), [], []
         for sym in symbols:
             try:
-                closes = [b.close for b in self.bars.get(sym)]
+                bars = self.bars.get(sym)
+                closes = [b.close for b in bars]
             except Exception:
                 missing.append(sym)
                 continue
@@ -270,7 +274,9 @@ class Toolbox:
             signal = spec.build()(closes)
             if a.get("marktlage"):
                 signal, always = _gated(signal, regimes, a["marktlage"]), _gated(always, regimes, a["marktlage"])
-            res, hold = run(closes, signal, split, len(closes), fees), run(closes, always, split, len(closes), fees)
+            planner = Planner(closes, [b.high for b in bars], [b.low for b in bars], max_stop, opens=[b.open for b in bars])
+            signal, fills = planner.positions(signal)  # dieselben Trades wie im Labor und beim Bot
+            res, hold = run(closes, signal, split, len(closes), fees, fills=fills), run(closes, always, split, len(closes), fees)
             rows.append({"aktie": sym, "netto_pct": _r(res.net_return_pct), "trades": res.trades, "trefferquote_pct": _r(res.win_rate_pct, 0),
                          "groesster_rueckgang_pct": _r(res.max_drawdown_pct), "gebuehren": _r(res.fees_paid, 0), "sharpe": _r(res.sharpe),
                          "kaufen_und_halten_pct": _r(hold.net_return_pct), "sharpe_kaufen_und_halten": _r(hold.sharpe),
@@ -376,7 +382,7 @@ class Toolbox:
                          tage={"type": "integer", "description": "Frist in Kalendertagen"},
                          verlustgrenze_pct={"type": "number", "description": "bei diesem Verlust wird aufgehört, z. B. 20"}), self._ziel),
             Tool("strategie_testen", "Strategie im Backtest prüfen", "Testet eine Strategie auf den letzten 30 % der Kursdaten, netto nach "
-                 "Gebühren, gegen Kaufen und Halten. Ändert nichts am Bot.",
+                 "Gebühren, gegen Kaufen und Halten, mit Stop und Ziel wie beim Bot. Ändert nichts am Bot.",
                  _schema(("baustein", "parameter"), baustein=family, parameter=params, symbol=SYMBOL, marktlage=regime), self._strategie_testen),
             Tool("strategie_vormerken", "Strategie fürs Labor vormerken", "Gibt dem Bot eine neue Strategie. Das Labor testet sie beim nächsten "
                  "Tagesabschluss an allen Aktien. Besteht sie, handelt der Bot sie danach selbstständig im Paper-Trading.",

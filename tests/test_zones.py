@@ -104,8 +104,9 @@ ANY_REGIME = {r: {"family": "rsi_reversion", "params": [5, 20, 70]} for r in REG
 
 
 def _series():
-    closes = [100 + 0.1 * i + 0.8 * math.sin(i / 3) for i in range(400)]
-    return closes, bars_from(closes)
+    """Knapp über einem Rücksetzer: Fällt der Kurs weiter, kommt das Kaufsignal, und bis zum Widerstand ist Platz für 2:1."""
+    closes = [100 + 0.1 * i + 0.8 * math.sin(i / 12) for i in range(400)]
+    return closes, bars_from(closes, spread=2.5)
 
 
 NOW = T0 + timedelta(days=402)
@@ -127,6 +128,12 @@ def test_buy_trigger_matches_the_live_decision(tmp_path):
 
     assert live(buy["trigger_price"] * 0.999).side is Side.BUY
     assert live(buy["trigger_price"] * 1.001) is None
+
+
+def test_refused_buy_names_the_rule(tmp_path):
+    closes = [100 + 0.1 * i + 0.8 * math.sin(i / 3) for i in range(400)] + [136.0]
+    plan = next_actions(_state(tmp_path, ANY_REGIME), "TEST", bars_from(closes), NOW)
+    assert plan[0]["now"] and plan[0]["reason"].startswith("Kaufsignal, aber kein Kauf")
 
 
 def test_missed_signal_is_not_announced_as_buy(tmp_path):
