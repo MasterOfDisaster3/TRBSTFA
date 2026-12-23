@@ -15,13 +15,14 @@ committet und gepusht. GitHub Actions springt nur ein, wenn der Rechner länger 
 from __future__ import annotations
 
 import subprocess
+import tempfile
 import time
 import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import universe
+from . import twelve, universe
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
 from .news import fetch_news
 from .paper_runner import _load, _save, run_lab, run_paper_step
@@ -55,10 +56,29 @@ def sync_down(state: Path) -> None:
         _git(state, "reset", "--quiet", "--hard", "refs/remotes/origin/paper-state")
 
 
+def without_headlines(runner: dict) -> dict:
+    """Schlagzeilen gehören den Medien und dürfen nicht in den öffentlichen Branch. Einschätzung und Begründung bleiben."""
+    return {**runner, "news_log": [{**n, "headlines": []} for n in runner.get("news_log", [])]}
+
+
+def _stage(state: Path) -> bool:
+    """Merkt alles zum Hochladen vor, runner.json ohne Schlagzeilen. Auf dem Rechner behält die Datei sie."""
+    _git(state, "add", "-A")
+    if not (state / "runner.json").exists():
+        return True
+    with tempfile.TemporaryDirectory() as tmp:
+        public = Path(tmp) / "runner.json"
+        _save(public, without_headlines(_load(state / "runner.json", {})))
+        blob = _git(state, "hash-object", "-w", str(public)).stdout.strip()
+    return bool(blob) and _git(state, "update-index", "--cacheinfo", f"100644,{blob},runner.json").returncode == 0
+
+
 def sync_up(state: Path, label: str) -> None:
     if not (state / ".git").exists():
         return
-    _git(state, "add", "-A")
+    if not _stage(state):
+        print("Zustand nicht hochgeladen: Schlagzeilen ließen sich nicht entfernen", flush=True)
+        return
     stamp = datetime.now(VIENNA).strftime("%Y-%m-%d %H:%M")
     if _git(state, "-c", "user.name=trbstfa-laptop", "-c", "user.email=trbstfa-laptop@users.noreply.github.com",
             "commit", "--quiet", "-m", f"Laptop {label} {stamp}").returncode == 0:
@@ -84,6 +104,17 @@ def with_holdings(state: Path, watchlist: list[str]) -> list[str]:
     return watchlist + [s for s in held if s not in watchlist]
 
 
+def _live(state: Path, decide: bool):
+    """Aktuelle Kurse. Bei knappem Kontingent zuerst für Aktien im Portfolio, für die übrigen nur, wenn gekauft werden kann."""
+    held = _load(state / "broker.json", {}).get("positions", {})
+
+    def price(symbol: str):
+        if symbol in held:
+            return fetch_live(symbol, twelve.held_every(len(held)), urgent=True)
+        return fetch_live(symbol, twelve.RECENT if decide else twelve.IDLE)
+    return price
+
+
 def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, settings=None,
           recorder=None, think=None, auswahl: dict | None = None) -> str:
     """Ein Durchlauf; gibt die Art des Laufs zurück. `think` läuft einmal am Tag vor dem Labor (Rundgang des Denkers).
@@ -96,7 +127,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
     runner = _load(state / "runner.json", {})
     kind = "ruhe"
     if weekday and 8 <= local.hour < 22:
-        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=decide,
+        run_paper_step(state, watchlist, live_price=_live(state, decide), news_fetch=fetch_news, news_brain=brain, decide=decide,
                        **options, recorder=recorder, sell_excluded=auswahl["aussteigen"] if auswahl else ())
         kind = "handel"
     elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
@@ -111,7 +142,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
             recorder.end_of_day(watchlist, fetch_bars, lambda s: fetch_intraday(s, "1m"), fetch_events)
         kind = "tagesabschluss"
     else:
-        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=False,
+        run_paper_step(state, watchlist, live_price=_live(state, False), news_fetch=fetch_news, news_brain=brain, decide=False,
                        **options, recorder=recorder)
         kind = "nachrichten"
     runner = _load(state / "runner.json", {})
