@@ -79,13 +79,19 @@ class Shell {
     if (this.source.live) { setInterval(() => document.hidden || this.loadAccount(true), 20000); setInterval(() => document.hidden || this.loadMarket(), 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { this.loadAccount(true); this.loadMarket(); } }); }
   }
   hash(r) { return '#' + new URLSearchParams(Object.entries({area: r.area, symbol: r.area === 'chart' ? r.symbol : '', part: r.part || ''}).filter(([, v]) => v)); }
-  note(text) { this.alert.hidden = !text; fill(this.alert, ...(text ? [icon('warn'), el('span', '', text)] : [])); }
+  /* Hinweise über jedem Bereich. Je Anlass (topic) einer, damit eine Meldung keine andere verdrängt. */
+  note(topic, text, urgent) {
+    const now = JSON.stringify([text, urgent]); this.notes ??= {}; if (this.notes[topic]?.now === now || (!text && !this.notes[topic])) return; if (text) this.notes[topic] = {now, text, urgent}; else delete this.notes[topic];
+    const list = Object.values(this.notes).sort((a, b) => !!b.urgent - !!a.urgent); this.alert.hidden = !list.length; fill(this.alert, list.map(n => h('p', n.urgent ? 'urgent' : '', icon('warn'), el('span', '', n.text))));
+  }
   async loadAccount(quiet) {
-    try { const a = await this.source.account(), sig = JSON.stringify(a); this.note(a.halt ? `Verlustgrenze erreicht. Der Bot kauft nichts mehr${a.halt.limit_pct ? ` (Grenze ${num(a.halt.limit_pct, 0)} %)` : ''}.` : ''); if (sig === this.accountSig) return; this.accountSig = sig; this.account = a; this.renderTop(); if (quiet) this.render(); }
-    catch (e) { this.note(e.message); }
+    try {
+      const a = await this.source.account(), check = this.source.live && a.pruefung, sig = JSON.stringify({...a, pruefung: !!check?.warnung}); this.note('app', ''); if (this.lost) this.lost = this.accountSig = null; // die Minuten allein sollen nicht alles neu zeichnen
+      this.note('halt', a.halt ? `Verlustgrenze erreicht. Der Bot kauft nichts mehr${a.halt.limit_pct ? ` (Grenze ${num(a.halt.limit_pct, 0)} %)` : ''}.` : ''); this.note('check', check?.warnung ? check.text : '', true); this.account = a; if (sig === this.accountSig) return; this.accountSig = sig; this.renderTop(); if (quiet) this.render();
+    } catch (e) { this.note('app', e.message, true); this.note('check', ''); if (this.account && !this.lost) { this.lost = true; this.renderTop(); } }
   }
   async loadMarket() {
-    try { this.market = await this.source.market(); this.bySymbol = Object.fromEntries(this.market.watch.map(w => [w.symbol, w])); if (!['chat', 'profile'].includes(this.route.area)) this.render(); } catch (e) { this.note(`Kurse nicht erreichbar: ${e.message}`); }
+    try { this.market = await this.source.market(); this.bySymbol = Object.fromEntries(this.market.watch.map(w => [w.symbol, w])); this.note('market', ''); if (!['chat', 'profile'].includes(this.route.area)) this.render(); } catch (e) { this.note('market', `Kurse nicht erreichbar: ${e.message}`); }
     try { this.plans = await this.source.plans(); if (['home', 'plan'].includes(this.route.area)) this.render(); } catch { /* Übersicht und Plan zeigen dann einen Hinweis */ }
   }
   name(s) { return this.bySymbol?.[s]?.name || this.account?.names[s] || s; }
@@ -108,13 +114,15 @@ class Shell {
 
   renderTop() {
     const a = this.account, m = (label, ico, area, value, cls, more) => btn('metric', '', () => this.go(area), h('small', '', icon(ico), label), h('b', cls, value, more && el('i', '', more)));
-    const live = this.source.live && !a.stale; this.status = btn('status', 'Zustand des Bots', () => this.settings(), h('i', live ? 'dot on' : 'dot'), el('span', '', live ? 'Bot läuft' : a.updated ? `Stand ${clock(a.updated, {day: '2-digit', month: '2-digit'})} ${hm(a.updated)}` : 'Kein Lauf'), icon('sliders'));
+    const late = this.source.live && a.pruefung?.warnung, live = this.source.live && !a.stale && !late, at = this.checked(); this.status = btn(late || this.lost ? 'status late' : 'status', 'Zustand des Bots', () => this.settings(), h('i', live && !this.lost ? 'dot on' : 'dot'), el('span', '', this.lost ? 'Keine Verbindung' : late ? `Steht${at ? ` seit ${at}` : ''}` : live ? 'Bot läuft' : a.updated ? `Stand ${clock(a.updated, {day: '2-digit', month: '2-digit'})} ${hm(a.updated)}` : 'Kein Lauf'), icon('sliders'));
     fill(this.top, ...(a.exists ? [m('Depotwert', 'layers', 'home', money(a.total)), m('Rendite', 'a', 'home', `${gain(a.return_pct)} %`, tone(a.pnl), `${gain(a.pnl)} $`), m('Frei', 'wallet', 'portfolio', money(a.cash))] : []), el('div', 'space'), this.talk?.voice?.pill, this.status);
   }
+  /* Wann zuletzt jemand die Kurse geprüft hat, mit Datum, wenn es nicht heute war */
+  checked() { const t = Date.parse(this.account.pruefung?.zuletzt) / 1000; return t ? `${viennaDay(t) === viennaDay(Date.now() / 1000) ? '' : clock(t, {day: '2-digit', month: '2-digit'}) + ' '}${hm(t)}` : ''; }
   rules() {
-    const a = this.account, s = a.settings, row = (ico, k, v) => h('div', 'kv', icon(ico), el('span', '', k), el('b', '', v));
+    const a = this.account, s = a.settings, row = (ico, k, v) => h('div', 'kv', icon(ico), el('span', '', k), el('b', '', v)), at = this.checked();
     return [row('sliders', 'Risikostufe', `${s.level} von 10`), row('scale', 'Gewinn zu Verlust', `mind. ${num(a.rule.min, 0)} : 1`), row('stop', 'Stop unter Kurs', `höchstens ${num(s.stop_pct, 0)} %`), row('portfolio', 'Je Aktie', `höchstens ${num(s.position_pct, 0)} %`), row('wallet', 'Reserve', `${num(s.reserve_pct, 0)} %`),
-      row('flag', 'Anlage bis', s.horizon_end ? dayText(s.horizon_end) : 'unbefristet'), row('clock', 'Nächste Prüfung', a.next_check), row('coins', 'Konto', 'Paper-Trading')];
+      row('flag', 'Anlage bis', s.horizon_end ? dayText(s.horizon_end) : 'unbefristet'), at && row('eye', 'Kurse geprüft', [at, a.pruefung.wer].filter(Boolean).join(' · ')), row('clock', 'Nächste Prüfung', a.next_check), row('coins', 'Konto', 'Paper-Trading')];
   }
   settings() {
     if (this.pop?.isConnected) { this.pop.remove(); return; }
