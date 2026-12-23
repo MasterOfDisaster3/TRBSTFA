@@ -24,6 +24,9 @@ ENTRIES = {"rsi_reversion(5, 20, 70)": ("rsi_reversion", (5, 20, 70)), "trend_rs
 EXITS = {"heute": (0.08, 0.30, True, True), "ziel_8_16": (0.08, 0.16, False, False),
          "ziel_4_8": (0.04, 0.08, False, False), "laufen": (0.08, None, True, False),
          "gegenprobe_16_8": (0.16, 0.08, False, False)}
+# Yahoo-Reihen, die heute einer anderen Firma gehören oder kaputt sind (Befund aus forschung/rangliste/modell.py); IR erst ab dem Datum
+FALSE_FIRMS = {"CPWR", "PARA", "SII", "EP", "GR", "GENZ", "CCU", "WEN", "KG", "BBT", "ET", "SUN"}
+VALID_FROM = {"IR": "2020-03-02"}
 CHANNEL = "Trendkanal-Boden"
 
 
@@ -131,7 +134,9 @@ def load(folder: Path):
     stocks = []
     for path in sorted((folder / "kurse").glob("*.csv.gz")):
         symbol = unquote(path.name[:-7])
-        rows = [r for r in read(path) if r["date"] in index]
+        if symbol in FALSE_FIRMS:
+            continue
+        rows = [r for r in read(path) if r["date"] in index and r["date"] >= VALID_FROM.get(symbol, "")]
         if len(rows) < 260 or not any(symbol in s for s in sets):
             continue
         dates = np.array([r["date"] for r in rows])
@@ -143,7 +148,10 @@ def load(folder: Path):
             continue
         h, l = np.maximum.reduce([o, h, c]), np.minimum.reduce([o, l, c])
         member = np.array([symbol in sets[max(bisect.bisect_right(stamps, d) - 1, 0)] for d in dates])
-        stocks.append((symbol, dates, o, h, l, c, member, np.array([index[d] for d in dates])))
+        pos = np.array([index[d] for d in dates])
+        if not member.any() or 1 - len(pos) / (pos[-1] - pos[0] + 1) > 0.05:  # nie im Index oder lückenhafte Kurse
+            continue
+        stocks.append((symbol, dates, o, h, l, c, member, pos))
     return calendar, stocks
 
 
