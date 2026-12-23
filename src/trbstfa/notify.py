@@ -2,16 +2,17 @@
 
 Kanäle (alles optional):
 - macOS-Mitteilung (läuft der Bot auf einem Mac, automatisch)
-- ntfy (kostenlose Push-App fürs Handy, ohne Konto): Umgebungsvariable TRBSTFA_NTFY_TOPIC mit einem
-  langen, zufälligen Themennamen setzen und in der ntfy-App abonnieren. Der Text geht über ntfy.sh.
+- ntfy (kostenlose Push-App fürs Handy, ohne Konto): unter Einstellungen (oder als Umgebungsvariable TRBSTFA_NTFY_TOPIC)
+  einen langen, zufälligen Themennamen eintragen und in der ntfy-App abonnieren. Der Text geht über ntfy.sh.
 """
 
 from __future__ import annotations
 
-import os
 import platform
 import subprocess
 import urllib.request
+
+from . import vault
 
 GAIN_STEPS = [5, 10, 15, 20, 25, 30, 40, 50, 75, 100]
 LOSS_STEPS = [-3, -5, -10, -15, -20, -30]
@@ -42,12 +43,19 @@ def send(title: str, body: str) -> list[str]:
             sent.append("Mac")
         except Exception:
             pass
-    topic = os.environ.get("TRBSTFA_NTFY_TOPIC")
-    if topic:
-        try:
-            req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=body.encode(), headers={"Title": title.encode("utf-8").decode("latin-1", "ignore")})
-            urllib.request.urlopen(req, timeout=10)
-            sent.append("ntfy")
-        except Exception:
-            pass
+    if push(title, body):
+        sent.append("ntfy")
     return sent
+
+
+def push(title: str, body: str) -> bool:
+    """Aufs Handy über ntfy, wenn ein Thema eingetragen ist."""
+    topic = vault.lookup("TRBSTFA_NTFY_TOPIC")
+    if not topic:
+        return False
+    try:
+        req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=body.encode(), headers={"Title": title.encode("utf-8").decode("latin-1", "ignore")})
+        urllib.request.urlopen(req, timeout=10).close()
+    except Exception:
+        return False
+    return True

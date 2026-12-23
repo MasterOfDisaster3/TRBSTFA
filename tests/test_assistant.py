@@ -221,10 +221,10 @@ class TunedProfileTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     tuning.set_value(path, key, value, "zu viel")
             tuning.set_value(path, "mathe.gewicht", 0.5, "x", symbol="AAPL")
-            tuning.set_value(path, "mathe.ziel_faktor", 2, "x")
+            tuning.set_value(path, "mathe.stop_faktor", 0.5, "x")
             own, other = (tuning.tuned_profile(base, path, s) for s in ("AAPL", "KO"))
             self.assertEqual((own.max_position_pct, other.max_position_pct), (base.max_position_pct / 2, base.max_position_pct))
-            self.assertEqual(other.target_pct, base.target_pct * 2)
+            self.assertEqual(other.stop_pct, base.stop_pct / 2)
 
 
 class LocalProviderTest(unittest.TestCase):

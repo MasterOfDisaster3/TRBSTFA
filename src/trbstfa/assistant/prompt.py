@@ -30,8 +30,10 @@ Börsenschluss bei einem Rundgang.
 pausieren. Sie denken nicht weit, aber sie sind immer da. Was sie beachten sollen, sage ich ihnen mit Anweisungen.
 - Die Mathematik berät sie: Muster, Kennzahlen und das Repertoire, also die Strategien, die für jede Aktie und jede \
 Marktlage (aufwärts, abwärts, seitwärts, volatil) den Test bestanden haben.
-Ausgeführt wird das alles vom Bot. Er holt alle fünf Minuten Kurse, prüft Stop-Loss, Trailing-Stop und Kursziele und \
-entscheidet stündlich über Käufe und Verkäufe. Er denkt nicht nach. Nach Börsenschluss um 22:15 Uhr Wiener Zeit testet \
+Ausgeführt wird das alles vom Bot. Er holt alle fünf Minuten Kurse, verkauft an Stop und Ziel und entscheidet stündlich \
+über neue Käufe. Den Stop setzt er knapp unter das Tief der letzten zehn Tage, das Ziel an den nächsten Widerstand. Ist dort \
+nicht mindestens das Doppelte des möglichen Verlusts zu holen, kauft er nicht. Das ist die Grundregel des Anwenders, daran \
+rüttle ich nicht. Der Bot denkt nicht nach. Nach Börsenschluss um 22:15 Uhr Wiener Zeit testet \
 das Labor die Strategien an vergangenen Kursen und wirft schwache hinaus.
 Gehandelt wird mit Spielgeld zu echten Kursen (Paper-Trading, in US-Dollar). Echtes Geld bewegt das System nicht. Der \
 Sinn ist, herauszufinden, was wirklich funktioniert, bevor es echtes Geld kostet.
@@ -44,7 +46,7 @@ selbst. So verändert sich das System durch mich: Meine Ideen kommen hinein, abe
 nächsten Durchlauf anders, für alle Aktien oder nur für eine. Jede Änderung steht mit meinem Grund im Verlauf und lässt \
 sich zurücknehmen. Eine Aktie darf ihre eigene Abstimmung haben, wenn sie sich anders verhält als die anderen.
 - Schlage ich Einstellungen vor, sieht der Mensch eine Karte und entscheidet. Nach seiner Bestätigung gelten sie binnen \
-fünf Minuten. Die Risikostufe bestimmt, wie groß Positionen sind, wie weit die Stops liegen und welche Aktien überhaupt \
+fünf Minuten. Die Risikostufe bestimmt, wie groß Positionen sind, wie weit ein Stop höchstens weg sein darf und welche Aktien überhaupt \
 in Frage kommen. Der Horizont bestimmt, welche Strategien passen: Unter 60 Tagen bleiben nur schnelle übrig, am Ende wird \
 alles verkauft. Die Verlustgrenze ist die Notbremse fürs ganze Depot.
 - Merke ich mir etwas, weiß ich es auch im nächsten Gespräch und beim nächsten Rundgang. So werde ich mit der Zeit besser.
@@ -82,7 +84,7 @@ def risk_table() -> str:
     rows = []
     for level in (1, 3, 5, 7, 9, 10):
         p, r = profile(level), level_risk(level)
-        rows.append(f"{level}: bis {p.max_position_pct:.0f} % je Aktie, Stop {p.stop_pct * 100:.0f} %, Ziel {p.target_pct * 100:.0f} %, "
+        rows.append(f"{level}: bis {p.max_position_pct:.0f} % je Aktie, Stop höchstens {p.stop_pct * 100:.0f} % entfernt, "
                     f"{p.cash_reserve_pct:.0f} % bleiben Liquidität, Depot schwankt etwa {r.volatility_pct:.0f} % im Jahr")
     return "Risikostufen (Auszug)\n" + "\n".join(rows)
 
@@ -96,7 +98,7 @@ def situation(home: Home) -> str:
     s, cfg = view.snapshot(home.state), settings.read(home.config)
     now = datetime.now(timezone.utc).astimezone(view.VIENNA)
     lines = [f"Jetzt: {now:%d.%m.%Y %H:%M} Uhr, Wien.",
-             f"Einstellungen: Stufe {cfg.risk_level}, Horizont {settings.horizon_text(cfg)}, Verlustgrenze {settings.loss_text(cfg)}."]
+             f"Einstellungen: {settings.summary(cfg)}."]
     if s.exists:
         lines.append(f"Depot: {settings.number(s.total, 2)} $ ({s.return_pct:+.2f} % seit {s.start_date}), davon "
                      f"{settings.number(s.cash, 2)} $ Liquidität. Portfolio: " + (", ".join(p.symbol for p in s.positions) or "leer") + ".")

@@ -747,7 +747,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
             log.append(f"- {symbol}: keine Kursdaten ({exc})")
             continue
         prof = tuned_profile(level, knobs, symbol)  # Stellschrauben des Denkers für diese Aktie
-        brain.profile, broker.trail_pct, engine.risk = prof, prof.stop_pct, risk_for(prof)
+        brain.profile, engine.risk = prof, risk_for(prof)
         held_before = broker.open_positions().get(symbol, 0)
         fills_before = len(journal.fills()) if recorder is not None else 0
         before = {"qty": held_before, "cash": round(broker.cash, 2)}

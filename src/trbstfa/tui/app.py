@@ -514,8 +514,7 @@ class TrbStfa(App):
         if self.session:
             return f"{self.session.provider.label}, {self.session.provider.billing}"
         cfg = self._chat_config()
-        names = {"chatgpt": "ChatGPT-Abo", "anthropic": cfg.model or "Claude", "openai_compatible": cfg.model}
-        return names.get(cfg.provider, "kein Modell gewählt: /modell")
+        return present.model_name(cfg) or "kein Modell gewählt: /modell"
 
     def _chat_config(self) -> ChatConfig:
         return present.chat_config(self.home)
