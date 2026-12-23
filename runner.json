@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9340000015587807,
+  "fx_rate_to_eur": 0.934099949467831,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1635,6 +1635,10 @@
     {
       "time": "2026-12-22T23:30:35+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T00:00:36+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1922,6 +1926,7 @@
     ],
     "NVDA": [
       "15d8f29c-23e5-4b61-a6fc-5e8c67156721",
+      "3b04e3ba-ff1f-3f46-a34e-6375a1cd85d5",
       "4b95faee-019b-30ff-a640-e83e5f9309eb",
       "6a362fce-fc27-385f-8a95-4f4907233be8",
       "58176187-20c0-37ec-a218-698706b4e5f4",
@@ -1929,14 +1934,14 @@
       "53fb2486-e2b9-3f7d-838e-b9e9668025f6",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
-      "e25d648d-56d6-3398-8ab1-c9913f2a2b9e",
-      "07e29a5e-de0e-3566-bee7-5e86726692a8",
       "71d3617f-31a7-33c6-9e36-c7169a64b0c1",
       "9cb86508-d979-3895-9e2e-68f43da99950",
       "963042dc-68e3-30cf-9505-44d7020627b1",
       "57ba0467-6fe3-31ea-aa9b-0ad38e88e11a",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "35e03f3c-580a-3989-a7af-c081f9fe3175",
+      "e25d648d-56d6-3398-8ab1-c9913f2a2b9e",
+      "07e29a5e-de0e-3566-bee7-5e86726692a8",
       "ee6fcacd-f026-3827-b6f9-dd6ad7b8b6d5",
       "35ff90b8-6a42-398d-8c68-9d682f861b1c",
       "9f391031-e42d-3822-ae9b-afbf0c99dcd3",
@@ -2219,10 +2224,10 @@
       "7086a3db-4854-3b68-939a-3947f9b47459",
       "6697a2a4-9444-3570-9832-3e044d039a60",
       "1b48fcdd-abe8-39cf-b554-5d45847fb1e5",
-      "b78cf33a-edd1-3b32-8529-60bb28dded0e",
-      "2aeddc9b-12d7-349e-a6cb-424d86110a45"
+      "b78cf33a-edd1-3b32-8529-60bb28dded0e"
     ],
     "AMZN": [
+      "5a8d137c-59e5-3319-a7a7-29522e6fadbb",
       "741be27d-70ee-3d74-b56b-455202f6c0e4",
       "6b2ad7d2-463f-336c-b39a-3d49dd6d2501",
       "1cc78726-f145-304b-b6fd-4f857957c884",
@@ -2231,16 +2236,17 @@
       "c35bd49c-f503-3848-ae0d-6a0e7b87bff5",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
-      "8457b31a-a75c-3d63-bd01-08a8b988263e",
+      "392713ba-1c62-327d-a91c-36138ab0bb0d",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "1bf41aec-9eee-3a96-8d99-85bc1df19d3d",
       "c6bdf77a-f395-358d-826c-1a2ae4eaf8a1",
       "0d0b28e8-1dbc-3f68-9d0b-71d09ad93c68",
-      "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "e14e2d6c-d408-39e2-a9b9-5366ae422ceb",
       "6e071ecc-30bc-3a82-990f-e45296639e6a",
       "dcd7b02b-e242-3e10-a9f3-5018d787459a",
+      "8457b31a-a75c-3d63-bd01-08a8b988263e",
+      "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "91eecf00-8062-322d-9f3c-ce66b8ab8258",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "62e86607-b378-317d-88cb-30fb5e555e94",
@@ -2593,6 +2599,7 @@
     ],
     "META": [
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
+      "20ae2dc6-bde4-370e-bb3a-ea13f1c3d032",
       "9b7e3733-5ea7-33a6-9f52-c62909fbf045",
       "c6bdf77a-f395-358d-826c-1a2ae4eaf8a1",
       "6e071ecc-30bc-3a82-990f-e45296639e6a",
@@ -2603,7 +2610,6 @@
       "92e80596-9251-3beb-9ed1-a315b311a25c",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
-      "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "e98d1c79-f92d-36d2-aace-de9e202fa557",
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
@@ -2612,6 +2618,7 @@
       "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
       "437b774e-f02b-378a-acb1-99d3385d582f",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
+      "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "97230a4a-8fa7-3f0c-9939-5f9f880d9699",
       "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
       "b6787274-aeec-30fa-8f76-0dd1132e74b4",
@@ -2721,8 +2728,8 @@
     ],
     "JPM": [
       "fb5ae718-eed8-38a4-ab07-1324607e4d77",
-      "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
+      "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "dc2e8c92-d476-3a00-bb12-f2b95fb1fad1",
       "dc882831-1140-3cec-9382-9a3243d9fb8c",
       "5995b9b8-08e5-3ac0-9c50-ed51d4ee2336",
@@ -2958,13 +2965,15 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
       "5d9d9a10-14e6-4371-a99f-07f627b6131b",
+      "97b3ed6d-071c-3e3e-b0f5-94f87aee7e49",
+      "64496c9a-f558-3e43-a7c5-80b63e557840",
       "51a680eb-d38d-37ed-a32d-d88b3692c161",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "772b092f-6cc9-38fd-af7c-d79a80114a30",
@@ -2977,9 +2986,9 @@
       "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
       "3c5d9822-a059-323d-b1b9-211ada374f2d",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
+      "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "28c9871e-0ca3-3a6d-b6fa-94ce6ec1f3b0",
       "881bc7ab-9f48-326c-a72d-e3dae56f396e",
-      "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "6240822f-8b8b-4b39-b060-1440946dae99",
       "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
       "71509724-e2e0-3db4-bb35-342a42d336c4",
@@ -3212,75 +3221,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T15:45:27+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": [
-        {
-          "title": "Pre-Markets Mixed on Chips Passage, Ahead of Consumer Report",
-          "link": "https://finance.yahoo.com/technology/ai/articles/pre-markets-mixed-chips-passage-143200025.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:45:30+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 3 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "BC-Most Active Stocks",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153018546.html?.tsrc=rss"
-        },
-        {
-          "title": "OpenAI’s AI Agents Wanted to Live Forever, Planned a Wedding, and Created a “Daughter.” Then the Plug Was Pulled.",
-          "link": "https://247wallst.com/investing/2026/12/22/openais-ai-agents-wanted-to-live-forever-planned-a-wedding-and-created-a-daughter-then-the-plug-was-pulled/?.tsrc=rss"
-        },
-        {
-          "title": "Pre-Markets Mixed on Chips Passage, Ahead of Consumer Report",
-          "link": "https://finance.yahoo.com/technology/ai/articles/pre-markets-mixed-chips-passage-143200025.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:50:09+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Application Virtualization Market Forecast to Grow from $5.10 Billion (2026) to $13 Billion by 2033, Profiling Microsoft, Citrix, VMware & 12 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/articles/application-virtualization-market-forecast-grow-154400975.html?.tsrc=rss"
-        },
-        {
-          "title": "Voice and Speech Recognition Market Forecast to Grow from $15.2 Billion (2025) to $51.5 Billion by 2034, Profiling Microsoft, Google, Amazon & 10 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/ai/articles/voice-speech-recognition-market-forecast-154000704.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:50:11+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "3 things pushing Alphabet higher, potential for a 2026 Santa Claus rally, Huang interview takeaways",
-          "link": "https://finance.yahoo.com/video/3-things-pushing-alphabet-higher-potential-for-a-2026-santa-claus-rally-huang-interview-takeaways-150513773.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T15:50:12+00:00",
       "symbol": "AMZN",
@@ -6364,6 +6304,72 @@
         {
           "title": "Crypto Market Today, Dec. 22: Bitcoin Climbs 10%, Zcash Surges Nearly 20% as Anthropic Releases New Crypto Security Research",
           "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/crypto-market-today-dec-22-bitcoin-climbs-10-zcash-surges-nearly-20-as-anthropic-releases-new-crypto-security-research/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T00:00:18+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Trump signals skepticism on chip export bill in WSJ interview",
+          "link": "https://finance.yahoo.com/technology/ai/articles/trump-signals-skepticism-chip-export-233142309.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T00:00:19+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "X Energy (XE) Plans 960 MW Small Modular Reactor Project At Beaver Valley",
+          "link": "https://finance.yahoo.com/energy/articles/x-energy-xe-plans-960-231453387.html?.tsrc=rss"
+        },
+        {
+          "title": "How AI supercharged Cyber Monday",
+          "link": "https://www.cnn.com/2026/12/22/business/video/cyber-monday-deals-bid-vod-hrzn?cid=external-feeds_iluminar_yahoo&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T00:00:22+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "positive Entwicklungen in AI und KI, potentielle Chancen im Metaverse, obwohl gesundheitsbedingte Risiken und Zuwächse in Rohstoffkursen aufmerksam bleiben - keine Kursrelevanten Neuigkeiten zur aktuellen Strategie",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "What Makes Meta Platforms (META) One of the World’s 10 Most Valuable Companies?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/makes-meta-platforms-meta-one-234503162.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T00:00:33+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die neuen Schlagzeilen betreffen Anthropic und verursachen möglicherweise kurzfristige Volatilität, aber sie sind eher positiv und beziehen sich auf Forschung in der Quantenkryptographie. Dies ist kein klares Kursrelevantes Ereignis, das die laufende Strategie ändern würde. Die Rohstoffpreisbewegung",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic publishes Claude’s notes on Bitcoin’s security",
+          "link": "https://www.thestreet.com/crypto/markets/anthropic-publishes-claudes-notes-on-bitcoins-security?.tsrc=rss"
+        },
+        {
+          "title": "Zcash rallies 31% as Anthropic research puts quantum-resistant crypto in focus",
+          "link": "https://finance.yahoo.com/markets/crypto/articles/zcash-rallies-31-anthropic-research-231329192.html?.tsrc=rss"
         }
       ]
     }
