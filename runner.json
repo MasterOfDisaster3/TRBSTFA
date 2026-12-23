@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9358000460280298,
+  "fx_rate_to_eur": 0.9357000471050894,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1867,6 +1867,10 @@
     {
       "time": "2026-12-23T10:59:45+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T11:04:49+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1981,11 +1985,10 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "c2987728-daa1-3f36-a9ee-6d19b075cedf",
       "67d1e731-4f53-3529-9986-013694068cfc",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "92e80596-9251-3beb-9ed1-a315b311a25c",
-      "f51b26b1-f2b0-3f20-9e3d-8869552099e9",
-      "20a262f9-6141-3639-9afe-228fab2ed9a7",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "3a098609-57f4-34f6-b901-ee6d07557fa4",
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
@@ -1999,8 +2002,11 @@
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3f37387d-4525-3402-9d2e-4098e49e5f24",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
+      "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
       "842bdbaa-5783-3c0b-b71d-9837a933750c",
+      "f51b26b1-f2b0-3f20-9e3d-8869552099e9",
+      "20a262f9-6141-3639-9afe-228fab2ed9a7",
       "0dcdfc65-9770-392a-ab00-df38ab493ac1",
       "3c888f43-50f4-39bb-8c29-08a942155032",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
@@ -2162,6 +2168,9 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "f65abc83-86f6-4c92-94c3-df40d0465ab3",
+      "62d1afca-5511-4c0d-82a1-bdd938c86e05",
+      "d0ed07a8-fff2-3142-8629-02e6e6d7d63b",
       "3fdf3962-5506-3424-a241-b862f7a5f722",
       "bcce1030-acde-39dd-be4c-3a7974be0c47",
       "ec957efb-2ad8-3c24-98f5-1c9c6cd4faa5",
@@ -2174,14 +2183,14 @@
       "f198300b-7481-35a3-9589-29b141248b41",
       "f48a4b0a-05fd-3132-9696-2a2830ab8351",
       "94a2cc68-eec0-3582-8ac8-31598d4b55b6",
-      "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
-      "e8ec69f5-555a-357e-a165-0021d9b8da44",
-      "9564837d-2340-3997-9e9e-92306ed1631f",
       "5c6128dc-35f3-3d88-9e52-abcf20843366",
       "5aa074c8-5df5-30bb-b52a-b595ea0c0377",
       "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
       "35bdc641-6bfc-3853-88e9-60878c8fa315",
+      "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
+      "e8ec69f5-555a-357e-a165-0021d9b8da44",
+      "9564837d-2340-3997-9e9e-92306ed1631f",
       "a9e642d6-43c9-33fc-899d-7a9a727d02c5",
       "38369fc9-d137-3aaa-b042-5a9d313381de",
       "6f5e6b25-3086-379d-8fb6-1af21664dfd6",
@@ -2458,12 +2467,10 @@
       "7b70b617-0224-3c51-a6f6-c024dfadef52",
       "290218dc-08cc-37e1-9f62-28e4f722622b",
       "da0bcdf5-f7a7-3824-8280-e35f33016fff",
-      "db227381-2734-3d59-bf74-21b9202c27b7",
-      "5ed16dff-0d70-349d-aaaa-f9f960bc2f71",
-      "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
-      "00af4bd9-4fae-32b3-acc9-2d15fce94010"
+      "db227381-2734-3d59-bf74-21b9202c27b7"
     ],
     "AMZN": [
+      "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "993113be-4ddd-3c39-8b85-05e6befffc15",
       "e41570d9-9987-3508-800a-86c376a2b5a3",
       "aae10ce3-332f-31c3-9b35-82873aa07d47",
@@ -2670,6 +2677,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "47cee045-7c7f-3b00-800f-854df0e817d8",
       "6d2339c4-95f0-49ea-8235-47863fb8b4d1",
       "d0181619-e246-3b12-854c-14f203a338c7",
@@ -2868,13 +2876,14 @@
       "92e80596-9251-3beb-9ed1-a315b311a25c",
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
-      "c2dbd63e-b26a-35fc-a234-8364cb49585d",
+      "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "e98d1c79-f92d-36d2-aace-de9e202fa557",
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
       "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
+      "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
       "437b774e-f02b-378a-acb1-99d3385d582f",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
@@ -2989,8 +2998,8 @@
     "JPM": [
       "46c24dab-3b4b-3cf0-81c4-29c1d38f4a99",
       "fb5ae718-eed8-38a4-ab07-1324607e4d77",
-      "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
       "6a2f9b2c-4b75-386f-abea-48e050125ae7",
+      "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
       "dc2e8c92-d476-3a00-bb12-f2b95fb1fad1",
       "dc882831-1140-3cec-9382-9a3243d9fb8c",
       "5995b9b8-08e5-3ac0-9c50-ed51d4ee2336",
@@ -3247,11 +3256,12 @@
       "9b62f705-083a-3f46-8cf2-fe3481ef2cde",
       "eb08aec8-edcb-3cf6-9417-74854e9895e5",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
-      "1fd87d63-7384-3f98-93c1-534a07fdb925",
+      "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "592c2b3b-987d-3430-87c5-4487271ea785",
+      "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "4ecfcf59-b351-3a50-b02c-963668c3384c",
       "539e2e17-b1e4-32d3-8d8e-7a5d6ab4e539",
       "2abcfe28-03ee-30bb-bc47-3b71ef99d133",
@@ -3506,102 +3516,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:35:12+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Nachrichten beziehen sich auf allgemeine Marktrichtungen und spezifische Unternehmensinformationen, die für eine unmittelbare Änderung der Strategie nicht ausreichen. Das Verhalten auf dem Markt wird auf der nächsten Tageskerze beurteilt, die erst am Tagesende sichtbar wird.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia’s Jensen Huang says he’s ‘100% back’ after disastrous Capitol Hill testimony",
-          "link": "https://nypost.com/2026/12/22/business/nvidias-jensen-huang-says-hes-100-back-after-disastrous-capitol-hill-testimony/?.tsrc=rss"
-        },
-        {
-          "title": "Intel Or NVIDIA For The AI Build-Out?",
-          "link": "https://www.trefis.com/stock/intc/articles/637475/intel-or-nvidia-for-the-ai-build-out/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:35:18+00:00",
-      "symbol": "META",
-      "decision": "neu_pruefen",
-      "reason": "Mögliche Nachwirkungen von Zinskürzungen, Wachsende Konkurrenz durch OpenAI und andere Technologie-Unternehmen, Durchsetzung von Daten-Center-Kräften könnte vorteilhaft sein, aber auch Risiken darstellen, Unbestimmtheiten in der AI-Branche können Risiken für die Aktie bieten",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Meta (META) Draws New India Antitrust Probe Over Rival AI Assistants",
-          "link": "https://finance.yahoo.com/technology/ai/articles/meta-meta-draws-india-antitrust-170923281.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:35:27+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "AI Royalties Growth Could Reshape The Case For Arm Stock",
-          "link": "https://finance.yahoo.com/technology/ai/articles/ai-royalties-growth-could-reshape-170851517.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:40:11+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "die neuen Schlagzeilen betreffen vorübergehend positive Nachrichten über die AI-Chips-Sales und einen Notfallplan, aber keine direkten Markt- oder Branchenbewegungen. Die Strategie rechnet auf dem Tagesrahmen; das Ergebnis der aktuellen Kerze ist noch nicht sichtbar.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia got rich selling AI chips. Jensen Huang says renting them could be huge",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-got-rich-selling-ai-173553525.html?.tsrc=rss"
-        },
-        {
-          "title": "Jensen Huang says NVIDIA has an emergency succession plan, but no heir apparent",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-says-nvidia-emergency-172729059.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:45:11+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf eine vergangene Entwicklung und die zukünftige Richtung der AI-Technologie, die noch nicht sichtbar ist. Die Strategie rechnet auf dem Tageskerzenrahmen; die nächste Kerze ist noch nicht abgelaufen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Apple Has Left Nvidia Behind in 2026. Is the AI King Losing Its Crown?",
-          "link": "https://247wallst.com/investing/2026/12/22/apple-has-left-nvidia-behind-in-2026-is-the-ai-king-losing-its-crown/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:45:14+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Apple Has Left Nvidia Behind in 2026. Is the AI King Losing Its Crown?",
-          "link": "https://247wallst.com/investing/2026/12/22/apple-has-left-nvidia-behind-in-2026-is-the-ai-king-losing-its-crown/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:45:15+00:00",
       "symbol": "NVDA",
@@ -6675,6 +6589,98 @@
           "link": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T11:04:36+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Microsoft’s Copilot Seat Growth Slowed to About 15% Last Quarter. It “Has Halted,” per Dan Nathan. Can AI Payback Survive?",
+          "link": "https://www.tikr.com/blog/microsofts-copilot-seat-growth-slowed-to-about-15-last-quarter-it-has-halted-per-dan-nathan-can-ai-payback-survive?ref=yahoofinance&tlnk=yf-261223-rw5v7crm&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:04:37+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "die Schlagzeilen deuten auf allgemeine Unternehmenskonzentration hin und betreffen keine spezifischen, kursrelevanten Ereignisse für NVDA.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "6 big money topics to hash over the holidays: A Yahoo Finance guide to Nvidia, markets, and more",
+          "link": "https://finance.yahoo.com/economy/article/6-big-money-topics-to-hash-over-the-holidays-a-yahoo-finance-guide-to-nvidia-markets-and-more-110000099.html?.tsrc=rss"
+        },
+        {
+          "title": "Google, Amazon, Nvidia — the companies other companies talked about the most this year",
+          "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:04:39+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Google, Amazon, Nvidia - Unternehmen wurden am meisten erwähnt, was jedoch kein kursrelevantes Ereignis ist, sondern ein allgemeiner Marktzustand.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Google, Amazon, Nvidia — the companies other companies talked about the most this year",
+          "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:04:41+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "positive Trends für Google (GOOGL) und relevante Nachrichten für die Branche, jedoch kein direkter Einfluss auf die laufende Strategie, da diese auf Tageskerzen wartet.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Google, Amazon, Nvidia — the companies other companies talked about the most this year",
+          "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:04:43+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": [
+        {
+          "title": "Google, Amazon, Nvidia — the companies other companies talked about the most this year",
+          "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:04:49+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Google, Amazon, Nvidia — the companies other companies talked about the most this year",
+          "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6727,8 +6733,8 @@
     "MSFT": {
       "since": "2026-12-23T04:30:19+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Regulierung im Bereich AI könnte die Geschäftsgrundlage von Microsoft und anderen Tech-Unternehmen stark beeinflussen."
+      "count": 2,
+      "reason": ""
     },
     "ANT": {
       "since": "2026-12-23T04:30:30+00:00",

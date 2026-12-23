@@ -4,27 +4,27 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,358.00 |
-| Marktwert Portfolio | 1,855.30 | 1,736.19 |
-| Liquidität (Cash) | 8,170.85 | 7,646.28 |
-| **Depotwert gesamt** | **10,026.15** | **9,382.47** |
+| Startkapital | 10,000.00 | 9,357.00 |
+| Marktwert Portfolio | 1,855.30 | 1,736.00 |
+| Liquidität (Cash) | 8,170.85 | 7,645.47 |
+| **Depotwert gesamt** | **10,026.15** | **9,381.47** |
 | **Performance seit Start** | **+26.15 (+0.26 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9358 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9357 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (seitwaerts): hold – Kein Signal
-- PSQ (seitwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 341.54
+- MSFT (aufwaerts): hold – Kurs 458.91; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 134.93; 2 neue Meldung(en), Sprachmodell: unveraendert (die Schlagzeilen deuten auf allgemeine Unternehmenskonzentration hin und betreffen keine spezifischen, kursrelevanten Ereignisse für NVDA.)
+- AMZN (aufwaerts): hold – Kurs 272.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Google, Amazon, Nvidia - Unternehmen wurden am meisten erwähnt, was jedoch kein kursrelevantes Ereignis ist, sondern ein allgemeiner Marktzustand.)
+- GOOGL (abwaerts): hold – Kurs 289.92; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Trends für Google (GOOGL) und relevante Nachrichten für die Branche, jedoch kein direkter Einfluss auf die laufende Strategie, da diese auf Tageskerzen wartet.)
+- META (aufwaerts): hold – Kurs 732.04
+- JPM (seitwaerts): hold – Kurs 307.50
+- XOM (aufwaerts): hold – Kurs 158.67
+- KO (aufwaerts): hold – Kurs 93.28
+- SPY (seitwaerts): hold – Kurs 728.70
+- SH (seitwaerts): hold – Kurs 33.96
+- PSQ (seitwaerts): hold – Kurs 27.09
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
