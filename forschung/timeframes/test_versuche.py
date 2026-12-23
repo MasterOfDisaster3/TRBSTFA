@@ -49,7 +49,7 @@ def ready(b, size="mittel", tol=0.5):
     b["rsi"] = v.rsi(b["c"])
     b["use"] = np.ones(len(b["c"]), bool)
     b["trend"] = b["markt"] = b["use"]
-    return b
+    return b | v.setups(b, v.resample(b, 86400), int(np.median(np.diff(b["ts"]))))
 
 
 def flat(o, h, l, c):
@@ -143,6 +143,18 @@ class Kerzen(unittest.TestCase):
         self.assertEqual(got["c"].tolist(), [2, 2])
 
 
+    def test_signale_aus_der_literatur(self):
+        n = 260 * 7
+        b = candles(np.zeros(n * 12))
+        c = b["c"].copy()
+        c[n - 10] = 101  # neues Hoch
+        c[n - 4:] = 95  # fällt innerhalb einer Stunde um 5 %
+        b = {**b, "c": c, "o": np.concatenate(([100], c[:-1])), "h": np.maximum(c, 100.5), "l": np.minimum(c, 99.5)}
+        got = v.setups(b, v.resample(b, 86400), 3600)
+        self.assertEqual(np.flatnonzero(got["hoch"]).tolist(), [n - 10])
+        self.assertEqual(np.flatnonzero(got["sturz"]).tolist(), [n - 4])
+
+
 class Rechnung(unittest.TestCase):
     def test_verhaeltnis_nach_kosten(self):
         t = v.run_stock(ready(candles(walk(9000, 1, 0.0002))), v.Variante("1h", "klein", "dreh", "ziel"))
@@ -152,7 +164,7 @@ class Rechnung(unittest.TestCase):
 
     def test_trades_kennen_keine_zukunft(self):
         b = candles(walk(6000, 7, 0.0002))
-        for buy in ("boden", "dreh", "ausbruch", "spaet"):
+        for buy in ("boden", "dreh", "ausbruch", "spaet", *v.FREE):
             w = v.Variante("1h", "mittel", buy, "laufen")
             whole = v.run_stock(ready(b), w)
             part = v.run_stock(ready({k: x[:4000] for k, x in b.items()}), w)

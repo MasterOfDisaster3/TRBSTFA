@@ -53,6 +53,7 @@ class Variante:
         return " ".join([self.tf, self.kanal, self.kauf, self.verkauf, *extra])
 
 
+FREE = ("rueckgang", "hoch", "sturz")  # Käufe ohne Bezug zum Kanal, siehe setups()
 SMALLER = {"gross": "mittel", "mittel": "klein"}
 
 
@@ -127,11 +128,34 @@ def sma(c: np.ndarray, n: int) -> np.ndarray:
     return out
 
 
+def day_before(ts: np.ndarray, day_ts: np.ndarray, values: np.ndarray, missing=np.nan) -> np.ndarray:
+    """Je Kerze der Tageswert des Vortags."""
+    i = np.searchsorted(day_ts, ts // 86400 * 86400) - 1  # letzter Tag vor dem Tag der Kerze
+    return np.where(i >= 0, values[np.maximum(i, 0)], missing)
+
+
 def daily_filter(ts: np.ndarray, day_ts: np.ndarray, day_close: np.ndarray, n: int = 200) -> np.ndarray:
     """Je Kerze: Lag der Schluss des Vortags über dem Durchschnitt der letzten n Handelstage?"""
-    above = day_close > sma(day_close, n)
-    i = np.searchsorted(day_ts, ts // 86400 * 86400) - 1  # letzter Tag vor dem Tag der Kerze
-    return np.where(i >= 0, above[np.maximum(i, 0)], False)
+    return day_before(ts, day_ts, day_close > sma(day_close, n), False)
+
+
+def setups(b: dict, day: dict, seconds: int) -> dict:
+    """Signale aus der Fachliteratur, je Kerze mit ihrem Schluss bekannt.
+
+    rueckgang: RSI(2) unter 10. hoch: erster Schluss über dem höchsten Tagesschluss der letzten 252 Handelstage.
+    sturz: Der Kurs fällt innerhalb einer Stunde um mehr als eine übliche Tagesspanne (ATR über 14 Tage)."""
+    c = b["c"]
+    top = np.full(len(day["c"]), np.nan)
+    if len(top) >= 252:
+        top[251:] = np.lib.stride_tricks.sliding_window_view(day["c"], 252).max(axis=1)
+    span = np.array(kanal.atr_series(day["h"].tolist(), day["l"].tolist(), day["c"].tolist()))
+    top, span = day_before(b["ts"], day["ts"], top), day_before(b["ts"], day["ts"], span)
+    today = b["ts"] // 86400
+    opened = np.searchsorted(today, today)  # erste Kerze des Tages
+    back = np.arange(len(c)) - max(3600 // seconds, 1)
+    before = np.where(back >= opened, c[np.maximum(back, 0)], b["o"][opened])
+    with np.errstate(invalid="ignore"):
+        return {"rueckgang": rsi(c, 2) < 10, "hoch": (c > top) & (np.concatenate(([np.inf], c[:-1])) <= top), "sturz": c < before - span}
 
 
 # ---------------------------------------------------------------- Käufe und Verkäufe
@@ -144,6 +168,12 @@ def signals(b: dict, v: Variante):
             t = np.flatnonzero(b["rsi"][:-1] < 20)
         fill = o[t + 1]
         return t + 1, fill, fill * 0.92, fill * 1.3, np.zeros(len(t))
+    if v.kauf in FREE:
+        t = np.flatnonzero(b[v.kauf][:-1])
+        fill = o[t + 1]
+        stop = fill - v.stop * b["atr"][t]
+        cost = 2 * v.kosten * fill
+        return t + 1, fill, stop, fill + v.crv * (fill - stop + cost) + cost, np.zeros(len(t))
     k = b["lines"][v.kanal, v.bruch]
     ok = (k["dir"] > 0) & (k["n_low"] >= v.unten) & (k["n_high"] >= v.oben)
     small = b["lines"].get((SMALLER.get(v.kanal), v.bruch))
@@ -272,7 +302,7 @@ def run_stock(b: dict, v: Variante, seed: int = 0) -> np.ndarray:
     if v.markt:
         ok = ok & b["markt"][e - 1]
     e, fill, stop, goal, slope = e[ok], fill[ok], stop[ok], goal[ok], slope[ok]
-    lines_now = b["lines"].get((v.kanal, v.bruch))
+    lines_now = b["lines"].get((v.kanal, v.bruch)) if v.kauf not in FREE else None
     rows, taken, free, i = [], [], 0, 0
     while True:
         i = i + int(np.searchsorted(e[i:], free))
@@ -372,7 +402,7 @@ def prepare(folder: Path, symbol: str, v: Variante, wanted: set[tuple[str, float
     b["atr"] = np.array(kanal.atr_series(b["h"].tolist(), b["l"].tolist(), b["c"].tolist()))
     b["lines"] = {(size, tol): lines(b, size, tol) for size, tol in wanted}
     b["use"] = b["ts"] >= first
-    return b
+    return b | setups(b, day, FRAMES[v.tf])
 
 
 def _job(args):
@@ -381,7 +411,7 @@ def _job(args):
     for v in variants:
         key = (v.tf, v.gruppe)
         if key not in cache:
-            same = [w for w in variants if (w.tf, w.gruppe) == key and w.kauf != "bot"]
+            same = [w for w in variants if (w.tf, w.gruppe) == key and w.kauf not in ("bot", *FREE)]
             wanted = {(size, w.bruch) for w in same for size in (w.kanal, SMALLER.get(w.kanal)) if size}
             cache[key] = prepare(folder, symbol, v, wanted, section)
         if cache[key] is not None:
@@ -476,6 +506,13 @@ def round_one() -> list[Variante]:
     return out + [Variante(tf, kauf="bot", verkauf="frueh") for tf in FRAMES]
 
 
+def round_literature() -> list[Variante]:
+    """Regeln aus veröffentlichten Studien. Den Sturz innerhalb einer Stunde gibt es auf Tageskerzen nicht."""
+    out = [Variante(tf, kauf=k, verkauf=x, stop=s, trend=1) for tf, k, x, s in product(FRAMES, FREE, ("ziel", "laufen"), (1.0, 2.0, 4.0, 8.0))
+           if (tf, k) != ("1d", "sturz")]
+    return out + [replace(v, trend=0) for v in out if v.kauf == "sturz"]
+
+
 def table(rows: list[tuple[Variante, dict]]) -> str:
     head = ("| Variante | Trades | Ø netto | t | in Risiken | Gewinner | Ø Gewinn | Ø Verlust | Risiko | Zufall | Vorsprung | t | Tage |\n" + "|" + " --- |" * 13)
     lines = [head]
@@ -523,9 +560,9 @@ def read_log(folder: Path, section: str) -> dict[Variante, dict]:
 
 
 def best(folder: Path) -> list[Variante]:
-    """Je Timeframe die Variante mit dem höchsten t-Wert in den Entwicklungsjahren, Kosten wie im Plan, ab 300 Trades."""
+    """Je Timeframe die Variante mit dem höchsten t-Wert in den Entwicklungsjahren, Kosten wie im Plan, ab 300 Trades und im Plus."""
     tried = {v: s for v, s in read_log(folder, "entwicklung").items() if v.kosten == 0.0017 and v.kauf != "bot" and v.verkauf != "frueh"
-             and v.gruppe == "alle" and s["trades"] >= MIN_TRADES}
+             and v.gruppe == "alle" and s["trades"] >= MIN_TRADES and s["netto"] > 0}
     return [max((v for v in tried if v.tf == tf), key=lambda v: tried[v]["t"]) for tf in FRAMES if any(v.tf == tf for v in tried)]
 
 
@@ -553,6 +590,8 @@ def main() -> None:
         if (folder / f"beste-{step}.md").exists():
             raise SystemExit(f"Der Abschnitt {step} wurde schon geprüft. Er wird nicht noch einmal geöffnet.")
         run(folder, "beste", best(folder), step, with_depot=True)
+    elif step == "literatur":
+        run(folder, "literatur", round_literature(), "entwicklung")
     else:  # weitere Runden: JSON-Datei mit einer Liste von Varianten
         plan = json.loads(Path(step).read_text())
         run(folder, Path(step).stem, [Variante(**p) for p in plan], "entwicklung")

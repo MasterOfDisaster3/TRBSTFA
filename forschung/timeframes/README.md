@@ -39,6 +39,10 @@ ablehnte. Auf Tageskerzen des Jahres 2025 waren da schon 56 Varianten gerechnet,
 - `ausbruch`: Ein kleiner Abwärtskanal führte zum Boden des größeren und wird nach oben gebrochen.
 - `spaet`: Nach der Berührung wird erst gekauft, wenn der Kurs die Mitte des Kanals überschreitet.
 - `bot`: Regel `rsi_reversion(5, 20, 70)` mit 8 % Trailing-Stop und Ziel 30 %, so entstand der Apple-Trade. Zum Vergleich.
+- Aus veröffentlichten Studien, ohne Kanal, Stop im Abstand von 1, 2, 4 oder 8 ATR, Kauf zur nächsten Eröffnung:
+  - `rueckgang`: RSI(2) unter 10, nur über dem Durchschnitt der letzten 200 Handelstage.
+  - `hoch`: erster Schluss über dem höchsten Tagesschluss der letzten 252 Handelstage.
+  - `sturz`: Der Kurs fällt innerhalb einer Stunde um mehr als eine übliche Tagesspanne. Nicht auf Tageskerzen.
 
 **Verkauf:** Der Stop liegt 1 ATR unter der unteren Linie.
 - `oberkante`: Ziel ist die obere Linie nach dem jeweils letzten Stand des Kanals. Gekauft wird nur, wenn das Verhältnis passt.
@@ -62,7 +66,7 @@ Orders in sehr liquiden Aktien. Das Urteil gilt für 0,17 %.
 kleineren) plus die Bot-Regel, zusammen 224 Varianten. Weitere Runden ändern nur, was die Entwicklungsjahre nahelegen, zum Beispiel den
 Abstand des Stops, die Grenze für den Bruch, das Verhältnis ab 1,5:1 oder einen Filter für den großen Trend. Jede Variante steht mit
 Ergebnis in `versuche.csv` und zählt als Versuch. Gewählt wird je Timeframe die Variante mit dem höchsten t-Wert ab 300 Trades,
-ohne `bot` und `frueh`.
+ohne `bot` und `frueh`. Liegt in einem Timeframe keine Variante im Plus, bleibt die Schlussprüfung dort ungeöffnet.
 
 **Bestanden, wenn in der Schlussprüfung alle vier Punkte erfüllt sind**
 1. Durchschnitt je Trade nach Kosten über null, t ≥ 2,5, denn vier Timeframes werden geprüft. Der t-Wert berücksichtigt, dass Trades mit
@@ -87,6 +91,7 @@ python kurse_twelve.py plan ORDNER TAGESORDNER           # Aktien ziehen, Abrufe
 python kurse_twelve.py offen ORDNER                      # fehlende Abrufe, sie laufen über die Verbindung in Claude
 python kurse_twelve.py einlesen ORDNER TAGESORDNER       # Kerzen daraus machen
 python versuche.py ORDNER runde1                         # Entwicklung, schreibt versuche.csv
+python versuche.py ORDNER literatur                      # Entwicklung, Regeln aus Studien (112 Varianten)
 python versuche.py ORDNER runde2.json                    # weitere Runden: Liste von Varianten
 python versuche.py ORDNER schluss                        # Schlussprüfung, einmal
 ```
