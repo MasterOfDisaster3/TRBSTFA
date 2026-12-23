@@ -10,7 +10,11 @@ Dateien (JSON Lines, eine Zeile je Ereignis, nur anhängen):
   llm-JJJJ-MM        jede Anfrage an das Sprachmodell mit Rohantwort und Dauer
   prompts            Systemtexte zu den Anfragen (über prompt_id verknüpft)
   outcomes-JJJJ-MM   Kursentwicklung 1, 5 und 20 Handelstage nach jeder Entscheidung (über id verknüpft)
-  bars-1d, bars-1m   Kerzen, wie der Bot sie gesehen hat (Minutenkerzen gibt es sonst nur wenige Tage)
+  trials-JJJJ-MM     jede im Labor getestete Strategie, auch die verworfenen, mit Trainings- und Testergebnis
+  bars-1d, bars-1m   Kerzen, wie der Bot sie gesehen hat (Minutenkerzen gibt es sonst nur wenige Tage);
+                     seen = Tag der Speicherung. Kurse sind nur um Splits bis zu diesem Tag bereinigt
+  events             Splits und Dividenden, um ältere Kerzen umzurechnen
+  code               Git-Commit des laufenden Programms: Ändert sich eine Formel, bleibt das erkennbar
 
 Wichtig fürs Training: decisions enthält nur, was zu diesem Zeitpunkt bekannt war. Das Ergebnis steht
 absichtlich getrennt in outcomes, damit kein Wissen aus der Zukunft in die Eingaben gerät.
@@ -22,6 +26,7 @@ import hashlib
 import json
 import math
 import os
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -37,6 +42,16 @@ HORIZONS = (1, 5, 20)
 def default_dir(state: Path) -> Path:
     env = os.environ.get("TRBSTFA_DATA_DIR")
     return Path(env).expanduser() if env else Path(state).resolve().parent / "data" / "training"
+
+
+def code_version() -> str | None:
+    """Git-Commit des geladenen Programmcodes, "+" am Ende bei nicht eingecheckten Änderungen."""
+    try:
+        git = lambda *a: subprocess.run(["git", "-C", str(Path(__file__).parent), *a], capture_output=True, text=True,
+                                        timeout=10, check=True).stdout.strip()
+        return git("rev-parse", "--short=12", "HEAD") + ("+" if git("status", "--porcelain", "-uno") else "")
+    except (OSError, subprocess.SubprocessError):
+        return None
 
 
 def _round(value, digits: int = 4):
@@ -112,6 +127,7 @@ class Recorder:
         self.dir.mkdir(parents=True, exist_ok=True)
         self._last: dict[str, tuple] = {}
         self._prompts: set[str] | None = None
+        self.code = code_version()  # beim Start gelesen: der Stand, der wirklich läuft
 
     def _file(self, name: str, monthly: bool = True, when: datetime | None = None) -> Path:
         when = when or datetime.now(timezone.utc)
@@ -137,7 +153,7 @@ class Recorder:
     def write(self, name: str, row: dict) -> None:
         try:
             now = datetime.now(timezone.utc)
-            self._append(self._file(name, when=now), [{"v": SCHEMA, "time": now.isoformat(), **row}])
+            self._append(self._file(name, when=now), [{"v": SCHEMA, "time": now.isoformat(), "code": self.code, **row}])
         except Exception as exc:
             print(f"Trainingsdaten ({name}) nicht gespeichert: {exc}", file=sys.stderr, flush=True)
 
@@ -163,6 +179,30 @@ class Recorder:
         self.write("llm", {"model": model, "prompt_id": prompt_id, "user": user, "answer": answer, "error": error,
                            "seconds": round(seconds, 2)})
 
+    def trials(self, rows: list[dict], days: dict[str, list[str]], trigger: str, fees) -> None:
+        """Versuchsprotokoll eines Laborlaufs. range: erster Trainingstag, erster Testtag, letzter Tag."""
+        try:
+            now = datetime.now(timezone.utc)
+            head = {"v": SCHEMA, "time": now.isoformat(), "code": self.code, "run": f"lab-{time.time_ns()}",
+                    "trigger": trigger, "fees": repr(fees)}
+            out = []
+            for r in rows:
+                d, (start, split, end) = days[r["symbol"]], r["range"]
+                out.append({**head, **r, "range": [d[start], d[split], d[end - 1]],
+                            "train_days": split - start, "test_days": end - split})
+            self._append(self._file("trials", when=now), out)
+        except Exception as exc:
+            print(f"Trainingsdaten (trials) nicht gespeichert: {exc}", file=sys.stderr, flush=True)
+
+    def events(self, symbol: str, events: list[dict]) -> int:
+        path = self._file("events", monthly=False)
+        key = lambda e: tuple(e.get(k) for k in ("s", "type", "day", "amount", "numerator", "denominator"))
+        known = {key(e) for e in self.read(path)}
+        seen = datetime.now(timezone.utc).date().isoformat()
+        new = [e for e in ({"s": symbol, **e, "seen": seen} for e in events) if key(e) not in known]
+        self._append(path, new)
+        return len(new)
+
     def bars(self, timeframe: str, symbol: str, bars: list[Bar]) -> int:
         """Nur Kerzen anhängen, die neuer sind als die zuletzt gespeicherte."""
         index_path = self.dir / "bars-index.json"
@@ -170,9 +210,10 @@ class Recorder:
         key = f"{timeframe}:{symbol}"
         new = [b for b in bars if b.time.isoformat() > index.get(key, "")]
         if new:
+            seen = datetime.now(timezone.utc).date().isoformat()
             self._append(self._file(f"bars-{timeframe}", monthly=False), [
                 {"s": symbol, "t": b.time.isoformat(), "o": _round(b.open), "h": _round(b.high), "l": _round(b.low),
-                 "c": _round(b.close), "v": b.volume} for b in new])
+                 "c": _round(b.close), "v": b.volume, "seen": seen} for b in new])
             index[key] = new[-1].time.isoformat()
             tmp = index_path.with_suffix(".tmp")
             tmp.write_text(json.dumps(index))
@@ -223,7 +264,7 @@ class Recorder:
         self._append(self._file("outcomes", when=now), rows)
         return len(rows)
 
-    def end_of_day(self, watchlist: list[str], fetch, fetch_minutes) -> None:
+    def end_of_day(self, watchlist: list[str], fetch, fetch_minutes, fetch_events=None) -> None:
         """Nach Börsenschluss: Kerzen sichern und Ergebnisse nachtragen."""
         from .research import MACRO
         for symbol in dict.fromkeys([*watchlist, *MACRO]):
@@ -233,6 +274,11 @@ class Recorder:
                     self.bars(timeframe, symbol, source(symbol))
                 except Exception as exc:
                     print(f"Kerzen {timeframe} {symbol} nicht gespeichert: {exc}", file=sys.stderr, flush=True)
+            if fetch_events is not None and symbol in watchlist:
+                try:
+                    self.events(symbol, fetch_events(symbol))
+                except Exception as exc:
+                    print(f"Splits/Dividenden {symbol} nicht gespeichert: {exc}", file=sys.stderr, flush=True)
         try:
             self.label_outcomes(fetch)
         except Exception as exc:

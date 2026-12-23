@@ -131,7 +131,7 @@ trbstfa watch --state state --config config.toml --interval 300 --decide-minutes
 
 ## Trainingsdaten für ein eigenes Modell
 
-Im Dauerbetrieb schreibt der Bot mit, was er bei jeder Strategieentscheidung wusste: Kurs, Marktlage, Indikatoren (RSI, Durchschnitte, MACD, Bollinger, ATR, Fibonacci-Rücksetzer, Ichimoku), Strategie, Depot, Lagebild und Nachrichten, auch wenn er nicht handelt. Dazu kommen alle Schlagzeilen, die Rohantworten des Sprachmodells, Tages- und Minutenkerzen und später das Ergebnis nach 1, 5 und 20 Handelstagen. Eingaben und Ergebnisse liegen getrennt, damit beim Training kein Wissen aus der Zukunft einfließt.
+Im Dauerbetrieb schreibt der Bot mit, was er bei jeder Strategieentscheidung wusste: Kurs, Marktlage, Indikatoren (RSI, Durchschnitte, MACD, Bollinger, ATR, Fibonacci-Rücksetzer, Ichimoku), Strategie, Depot, Lagebild und Nachrichten, auch wenn er nicht handelt. Dazu kommen alle Schlagzeilen, die Rohantworten des Sprachmodells, Tages- und Minutenkerzen, Splits und Dividenden, jede im Labor getestete Strategie (auch die verworfenen) und später das Ergebnis nach 1, 5 und 20 Handelstagen. Eingaben und Ergebnisse liegen getrennt, damit beim Training kein Wissen aus der Zukunft einfließt.
 
 Die Dateien bleiben lokal unter `data/training` (änderbar mit `TRBSTFA_DATA_DIR`) und werden nie nach GitHub geschoben. Umfang anzeigen: `trbstfa data-status`. Aufbau der Dateien: `src/trbstfa/record.py`. Die GitHub-Sicherung schreibt keine Trainingsdaten.
 

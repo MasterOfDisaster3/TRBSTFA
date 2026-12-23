@@ -42,6 +42,22 @@ def fetch_yahoo(symbol: str, range_: str = "5y", interval: str = "1d") -> list[B
     return bars
 
 
+def parse_events(result: dict) -> list[dict]:
+    """Splits und Dividenden aus einer Yahoo-Antwort, älteste zuerst."""
+    raw = result.get("events") or {}
+    day = lambda e: datetime.fromtimestamp(e["date"], tz=timezone.utc).date().isoformat()
+    events = [{"type": "dividende", "day": day(e), "amount": e["amount"]} for e in (raw.get("dividends") or {}).values()]
+    events += [{"type": "split", "day": day(e), "numerator": e["numerator"], "denominator": e["denominator"]}
+               for e in (raw.get("splits") or {}).values()]
+    return sorted(events, key=lambda e: (e["day"], e["type"]))
+
+
+def fetch_events(symbol: str, range_: str = "5y") -> list[dict]:
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}"
+           f"?range={range_}&interval=1d&events=div%2Csplits")
+    return parse_events(_get_json(url)["chart"]["result"][0])
+
+
 def fetch_twelvedata(symbol: str, outputsize: int = 1250, interval: str = "1day") -> list[Bar]:
     key = os.environ.get("TRBSTFA_TWELVEDATA_KEY")
     if not key:

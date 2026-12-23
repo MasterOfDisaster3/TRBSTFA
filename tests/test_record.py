@@ -54,6 +54,36 @@ class RecordTests(unittest.TestCase):
             rows = [r for p in Path(tmp).glob("outcomes-*") for r in rec.read(p)]
             self.assertEqual([(r["days"], r["return_pct"], r["max_down_pct"]) for r in rows], [(1, 10.0, 9.0), (5, 50.0, 9.0)])
 
+    def test_lab_logs_every_trial_and_changes_no_result(self):
+        from trbstfa.paper_runner import run_lab
+        data = {"AAA": synthetic(1300, 2), "BBB": synthetic(1300, 5)}
+        with tempfile.TemporaryDirectory() as tmp:
+            rec = Recorder(Path(tmp) / "data")
+            run_lab(Path(tmp) / "a", list(data), fetch=lambda s: data[s], recorder=rec)
+            run_lab(Path(tmp) / "b", list(data), fetch=lambda s: data[s])
+            strategies = [[(s, r, e["family"], e["params"]) for s, v in json.loads((Path(tmp) / x / "repertoire.json").read_text()).items()
+                           if s != "_history" for r, e in v.items()] for x in "ab"]
+            self.assertEqual(*strategies)
+            rows = [r for p in rec.dir.glob("trials-*") for r in rec.read(p)]
+            self.assertGreater(len(rows), 100)
+            self.assertTrue(any(not r["passes"] for r in rows))
+            self.assertEqual(len({r["run"] for r in rows}), 1)
+            self.assertLess(rows[0]["range"][0], rows[0]["range"][1])
+            self.assertIn("sharpe", rows[0]["test"])
+            for s, regime, family, params in strategies[0]:
+                self.assertTrue(any(r["chosen"] and (r["symbol"], r["regime"], r["family"], r["params"]) == (s, regime, family, params)
+                                    for r in rows))
+
+    def test_splits_and_dividends_once(self):
+        from trbstfa.data import parse_events
+        ev = parse_events({"events": {"dividends": {"1": {"amount": 0.5, "date": 1735828200}},
+                                      "splits": {"2": {"date": 1718026200, "numerator": 10, "denominator": 1}}}})
+        self.assertEqual([e["type"] for e in ev], ["split", "dividende"])
+        self.assertEqual(parse_events({}), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            rec = Recorder(Path(tmp))
+            self.assertEqual([rec.events("A", ev), rec.events("A", ev), rec.events("B", ev)], [2, 0, 2])
+
     def test_model_calls_are_logged_with_raw_answer(self):
         class Model:
             model = "m"

@@ -177,7 +177,9 @@ def pooled_ranking(series: dict[str, list[float]], fees: FeeModel, train_share: 
 def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: dict | None = None,
                     paper_stats: dict | None = None, train_share: float = 0.7,
                     ranking: dict[str, list[StrategySpec]] | None = None,
-                    extra: list[StrategySpec] | None = None) -> SymbolReport:
+                    extra: list[StrategySpec] | None = None, trials: list[dict] | None = None) -> SymbolReport:
+    """trials: Falls übergeben, kommt jede getestete Strategie hinein, auch die verworfenen. Ohne die Zahl
+    der Versuche lässt sich später nicht beurteilen, ob ein gutes Ergebnis nur ein Glückstreffer war."""
     existing = existing or {}
     paper_stats = paper_stats or {}
     report = SymbolReport(symbol)
@@ -190,13 +192,23 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
     extra = [e for e in (extra or []) if e.family in FAMILIES]
     grid = candidate_grid() + [e for e in extra if e not in candidate_grid()]
 
+    def note_trial(regime, spec, origin, ev):
+        if trials is not None:
+            trials.append({"symbol": symbol, "regime": regime, "family": spec.family, "params": list(spec.params),
+                           "origin": origin, "passes": bool(ev and ev.passes),
+                           "train": ev.train.as_dict() if ev else None, "test": ev.test.as_dict() if ev else None,
+                           "test_buy_hold": ev.test_bh.as_dict() if ev else None,
+                           "range": [WARMUP, split, len(closes)]})
+
     for regime in REGIMES:
+        first_trial = len(trials) if trials is not None else 0
         # 1. Entwickeln
         scored = []
         for spec in grid:
             if spec.family in EXCLUDED.get(regime, set()):
                 continue
             ev = _evaluate(spec, closes, regimes, regime, split, fees)
+            note_trial(regime, spec, "sprachmodell" if spec in extra else "raster", ev)
             if ev and ev.train.trades >= MIN_TRAIN_TRADES:
                 scored.append(ev)
         if ranking and ranking.get(regime):
@@ -222,6 +234,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
                 for v in mutate(best.spec):
                     ev = _evaluate(v, closes, regimes, regime, split, fees)
                     variants_tested += 1
+                    note_trial(regime, v, "variante", ev)
                     if (ev and ev.passes and ev.train.trades >= MIN_TRAIN_TRADES
                             and ev.train.sharpe > best.train.sharpe
                             and score(ev.test) > score(best.test)):
@@ -233,6 +246,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         old_ev = None
         if old:
             old_ev = _evaluate(StrategySpec(old["family"], tuple(old["params"])), closes, regimes, regime, split, fees)
+            note_trial(regime, StrategySpec(old["family"], tuple(old["params"])), "bestand", old_ev)
             paper = paper_stats.get(regime, {})
             if paper.get("return_pct", 0.0) <= MAX_PAPER_LOSS_PCT:
                 old_ev = None
@@ -261,6 +275,11 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         if outcome.evaluation:
             outcome.robust = robustness(outcome.evaluation.spec, closes, regimes, regime, split, fees)
         report.outcomes.append(outcome)
+        if trials is not None:
+            chosen = outcome.evaluation.spec if outcome.evaluation else None
+            for t in trials[first_trial:]:
+                t["chosen"] = chosen is not None and (t["family"], tuple(t["params"])) == (chosen.family, chosen.params)
+                t["outcome"] = outcome.action
     return report
 
 

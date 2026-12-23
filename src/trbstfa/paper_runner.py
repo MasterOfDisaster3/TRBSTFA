@@ -480,7 +480,7 @@ def _broker_to_state(broker: PaperBroker) -> dict:
 
 
 def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
-            brain: Brain | None = None, clear_pending: bool = True) -> str:
+            brain: Brain | None = None, clear_pending: bool = True, recorder=None) -> str:
     """Strategielabor. clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie
     eine Kerze ab dem Vormerk-Tag enthalten (Tagesabschluss). Läufe nach einer Widerlegung räumen nichts ab."""
     fees = fees or FeeModel()
@@ -559,17 +559,20 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     series: dict[str, list[float]] = {}
     last_bar: dict[str, str] = {}
+    days: dict[str, list[str]] = {}
     for symbol in watchlist:
         try:
             bars = fetch(symbol)
             series[symbol] = [b.close for b in bars]
+            days[symbol] = [b.time.date().isoformat() for b in bars]
             last_bar[symbol] = bars[-1].time.date().isoformat() if bars else ""
         except Exception as exc:  # Datenquelle ausgefallen: Aktie diesmal überspringen
             lines.append(f"| {symbol} | – | Fehler | – | – | – | – | – | {exc} |")
     ranking = pooled_ranking(series, fees)
+    trials: list[dict] | None = [] if recorder is not None else None
     for symbol, closes in series.items():
         report = research_symbol(symbol, closes, fees, repertoire.get(symbol, {}),
-                                 runner.get("regime_stats", {}).get(symbol, {}), ranking=ranking, extra=extra)
+                                 runner.get("regime_stats", {}).get(symbol, {}), ranking=ranking, extra=extra, trials=trials)
         update_repertoire(repertoire, report)
         for o in report.outcomes:
             ev = o.evaluation
@@ -578,6 +581,8 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
                              f"{ev.test_bh.net_return_pct:.1f} | {ev.test.sharpe:.2f} / {ev.test_bh.sharpe:.2f} | {_robust_cell(o.robust)} | {o.note} |")
             else:
                 lines.append(f"| {symbol} | {o.regime} | {o.action} | – | – | – | – | – | {o.note} |")
+    if recorder is not None:
+        recorder.trials(trials, days, "tagesabschluss" if clear_pending else "widerlegung", fees)
     for symbol, entries in repertoire.items():  # Nullhypothese des Sprachmodells für seine übernommenen Ideen
         if symbol.startswith("_"):
             continue

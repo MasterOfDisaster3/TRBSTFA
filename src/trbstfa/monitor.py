@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .data import fetch_bars, fetch_intraday, fetch_live
+from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
 from .news import fetch_news
 from .paper_runner import _load, _save, run_lab, run_paper_step
 
@@ -83,12 +83,12 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
         kind = "handel"
     elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
         run_paper_step(state, watchlist, risk_level=level, recorder=recorder)
-        run_lab(state, watchlist, brain=brain)
+        run_lab(state, watchlist, brain=brain, recorder=recorder)
         runner = _load(state / "runner.json", {})
         runner["daily_done"] = local.date().isoformat()
         _save(state / "runner.json", runner)
         if recorder is not None:
-            recorder.end_of_day(watchlist, fetch_bars, lambda s: fetch_intraday(s, "1m"))
+            recorder.end_of_day(watchlist, fetch_bars, lambda s: fetch_intraday(s, "1m"), fetch_events)
         kind = "tagesabschluss"
     else:
         run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=False,
@@ -98,7 +98,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
     relab = runner.pop("relab", [])
     if relab:
         _save(state / "runner.json", runner)
-        run_lab(state, relab, brain=brain, clear_pending=False)  # nur nach Widerlegung sofort
+        run_lab(state, relab, brain=brain, clear_pending=False, recorder=recorder)  # nur nach Widerlegung sofort
         kind += "+labor"
     from .dashboard import build_dashboard
     build_dashboard(state, watchlist, fetch_bars)
