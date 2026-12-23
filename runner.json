@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9355000090331436,
+  "fx_rate_to_eur": 0.9353999699150429,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1811,6 +1811,10 @@
     {
       "time": "2026-12-23T09:42:49+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T09:47:50+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2115,6 +2119,7 @@
       "06f2500c-f050-324c-80a7-73a0764c4e02",
       "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
+      "5aa074c8-5df5-30bb-b52a-b595ea0c0377",
       "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
       "386ee224-4150-3931-bc6a-607890d0e587",
       "726b05e1-6093-3171-a80d-eee59df55d44",
@@ -2400,8 +2405,7 @@
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
       "9fe8c151-f013-3e41-89c5-07c721c5a8b0",
       "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
-      "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
-      "5dee18a8-6289-3600-8afd-1f1c5cb7df31"
+      "062a92bf-9cf9-3d36-b4ae-69666bf8d141"
     ],
     "AMZN": [
       "e41570d9-9987-3508-800a-86c376a2b5a3",
@@ -3435,21 +3439,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:00:19+00:00",
-      "symbol": "XOM",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Will ExxonMobil's Papua LNG Project Boost Its Long-Term LNG Growth?",
-          "link": "https://finance.yahoo.com/energy/articles/exxonmobils-papua-lng-project-boost-154800643.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:05:15+00:00",
       "symbol": "NVDA",
@@ -6612,6 +6601,20 @@
         {
           "title": "Trump on chip-export controls; PCE data ahead - what’s moving markets",
           "link": "https://finance.yahoo.com/markets/stocks/articles/trump-chip-export-controls-pce-092823125.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T09:47:34+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "If the Stock Market Crashes in 2027, You Can Rely on This Proven Advice From the Late Warren Buffett",
+          "link": "https://www.fool.com/investing/2026/12/23/if-stock-market-crashes-2027-you-rely-proven-advice-late-warren-buffett/?.tsrc=rss"
         }
       ]
     }
