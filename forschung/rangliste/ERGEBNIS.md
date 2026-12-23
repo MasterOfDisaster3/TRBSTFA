@@ -12,6 +12,8 @@ Test vom 01.02.2012 bis 21.12.2026 auf 592 Aktien des S&P 500, 408.212 Zeilen, s
 | Fibonacci-Marken helfen | echte und erfundene Marken gleich gut (Zusammenhang je -0,0102), beide nicht besser als gar keine (t = 0,16 und 0,20) | nein |
 | Schwankung der nächsten 20 Handelstage | Fehler 15 % kleiner als bei der einfachen Fortschreibung, in 93 % der Jahre besser, t = 9,01 | ja |
 | Auffälliger Tag warnt vor Unruhe | 5.548 Fälle, danach 1,36-fache Schwankung, t = 3,06 | ja |
+| Stop-Abstand nach Schwankung statt fester 8 % | +0,04 % je Trade, t = 0,23 | nein |
+| Ordergröße nach Schwankung statt gleicher Beträge | Alpha +0,2 % pro Jahr, t = 0,55 | nein |
 
 ## Prüfplan der Rangliste
 
@@ -66,6 +68,27 @@ Der Tag warnt vor Unruhe, sagt aber nichts über die Richtung.
 um Splits und Dividenden bereinigt sind. Der VIX geht als Punktwert ein (zum Beispiel 17,0). Die Bewegung über 20 Handelstage ist `ueblicher_tag` mal Wurzel
 aus 20. Gelernt aus allen Daten bis zum 21.12.2026, geprüft mit Formeln, die das jeweilige Testjahr nicht kannten.
 
+## Stop-Abstand und Ordergröße nach Schwankung
+
+Stand `ff02309`, ein Durchlauf. Das Vielfache aus den Jahren vor 2012 beträgt 4,84 übliche Tagesschwankungen.
+
+| Prüfung | Ergebnis | Bestanden |
+| --- | --- | --- |
+| Stop-Abstand | +0,04 % je Trade, t = 0,23, Hälften -0,32 % und +0,36 %, schlechteste 5 % der Trades um 2,8 Prozentpunkte schlechter | nein |
+| Ordergröße | Alpha +0,2 % pro Jahr, t = 0,55, Hälften +0,5 % und -0,1 %, größter Rückgang -38,4 % statt -39,7 % | nein |
+
+75.816 Trades, jede Indexaktie, 60 Handelstage:
+
+| Stop | Netto je Trade | Schlechteste 5 % | Gewinner | Stop ausgelöst | Tage gehalten |
+| --- | --- | --- | --- | --- | --- |
+| fest 8 % | +0,74 % | -9,5 % | 42 % | 79 % | 30,4 |
+| 4,8-mal übliche Tagesschwankung | +0,82 % | -12,4 % | 40 % | 86 % | 27,1 |
+| ohne Stop | +2,81 % | -27,8 % | 59 % | 0 % | 60,0 |
+
+Beide Stops begrenzen große Verluste und kosten viel Ertrag, auch je gehaltenem Tag gerechnet (vor Kosten 0,036 % am Tag mit festem Stop, 0,053 % ohne). Der
+angepasste Stop half beim unruhigsten Drittel (+1,04 % statt +0,36 %) und schadete beim ruhigsten (+0,65 % statt +1,09 %). Bei der Bot-Regel mit knapp
+drei Tagen Haltedauer löst der feste Stop nur in 5 % der 44.402 Trades aus und ändert wenig (-0,16 % mit, -0,10 % ohne Stop je Trade).
+
 ## Grenzen
 
 - Für 348 von 1.040 Indexaktien seit 2005 hat Yahoo keine oder zu wenige Kurse. 15 weitere haben höchstens 260 Handelstage, 35 fielen wegen
@@ -73,4 +96,4 @@ aus 20. Gelernt aus allen Daten bis zum 21.12.2026, geprüft mit Formeln, die da
   Indexmitglieder abgedeckt, 2026 97 %. Der Durchschnitt der getesteten Aktien liegt dadurch 1,0 % pro Jahr über dem Fonds RSP.
 - Geprüft sind Tageskurse großer US-Aktien und eine Haltedauer von 20 Handelstagen. Über kürzere Zeiträume, kleine Aktien oder andere Daten sagt
   der Test nichts.
-- Versuche bisher: eine Rangliste, eine Suche nach ähnlichen Lagen. Jeder weitere zählt dazu.
+- Versuche bisher: Rangliste, ähnliche Lagen, Stop-Abstand, Ordergröße. Jeder weitere zählt dazu.
