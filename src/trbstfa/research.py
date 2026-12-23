@@ -22,6 +22,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 from . import net
+from .news import visible
 
 MACRO = {"CL=F": "Rohöl WTI", "BZ=F": "Rohöl Brent", "ZW=F": "Weizen", "GC=F": "Gold", "NG=F": "Erdgas",
          "^VIX": "Volatilitätsindex VIX", "^TNX": "US-Zinsen 10 Jahre", "EURUSD=X": "Euro in Dollar"}
@@ -44,7 +45,7 @@ def _items(url: str) -> list[ET.Element]:
 
 
 def _rss(url: str, limit: int) -> list[str]:
-    return [(it.findtext("title") or "").strip()[:200] for it in _items(url)][:limit]
+    return [visible(it.findtext("title"))[:200] for it in _items(url)][:limit]
 
 
 def headlines_for_ticker(ticker: str, limit: int = 3) -> list[str]:
@@ -73,8 +74,8 @@ def _published(item: ET.Element) -> datetime | None:
 
 def _hit(item: ET.Element) -> dict | None:
     """Ohne Zeitpunkt lässt sich das Alter nicht prüfen, so ein Eintrag fällt weg."""
-    source = (item.findtext("source") or "").strip()[:80]
-    title = (item.findtext("title") or "").strip()
+    source = visible(item.findtext("source"))[:80]
+    title = visible(item.findtext("title"))
     if source:  # Google hängt die Quelle an den Titel an
         title = title.removesuffix(f" - {source}").strip()
     when = _published(item)

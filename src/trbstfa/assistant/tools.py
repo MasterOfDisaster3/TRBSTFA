@@ -436,7 +436,9 @@ class Toolbox:
         return f"Antwort gespeichert. Sie steht jetzt im Chart bei {n.get('symbol') or 'der Notiz'}."
 
     def _merken(self, a: dict) -> object:
-        return f"Gemerkt unter {memory.remember(self.home.memory, a['text'])['id']}. Steht ab jetzt am Anfang jedes Gesprächs und jedes Rundgangs."
+        row = memory.remember(self.home.memory, a["text"], a.get("wortlaut", ""), a.get("ersetzt"))
+        return (f"Gemerkt unter {row['id']}. Steht ab jetzt am Anfang jedes Gesprächs und jedes Rundgangs. Der Entscheider liest es nicht: "
+                "Soll es auch für die Einordnung von Nachrichten gelten, gehört es zusätzlich in die Stellschraube anweisung.entscheider.")
 
     def _vergessen(self, a: dict) -> object:
         return f"Vergessen: {memory.forget(self.home.memory, a['id'])}"
@@ -527,7 +529,10 @@ class Toolbox:
             Tool("notiz_beantworten", "Notiz beantworten", "Schreibt die Antwort direkt an die Notiz im Chart.",
                  _schema(("id", "antwort"), id={"type": "string"}, antwort={"type": "string"}), self._notiz_beantworten),
             Tool("merken", "Etwas merken", "Merkt sich dauerhaft etwas Wichtiges: eine Vorliebe des Anwenders, eine Beobachtung, eine Lehre. "
-                 "Nicht für Zahlen, die sich nachschlagen lassen.", _schema(("text",), text={"type": "string", "description": "ein bis zwei Sätze"}),
+                 "Nicht für Zahlen, die sich nachschlagen lassen.",
+                 _schema(("text",), text={"type": "string", "description": "ein bis zwei Sätze"},
+                         wortlaut={"type": "string", "description": "Nur bei einem Wunsch des Anwenders: der Satz, mit dem er ihn gesagt hat, unverändert"},
+                         ersetzt={"type": "string", "description": "id des Eintrags, der damit überholt ist"}),
                  self._merken),
             Tool("vergessen", "Etwas vergessen", "Löscht einen gemerkten Eintrag, der überholt ist.",
                  _schema(("id",), id={"type": "string"}), self._vergessen),
