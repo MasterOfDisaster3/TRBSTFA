@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9350999808935956,
+  "fx_rate_to_eur": 0.9352999521903254,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1795,6 +1795,10 @@
     {
       "time": "2026-12-23T09:24:59+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T09:30:08+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2086,6 +2090,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "f198300b-7481-35a3-9589-29b141248b41",
       "f48a4b0a-05fd-3132-9696-2a2830ab8351",
       "94a2cc68-eec0-3582-8ac8-31598d4b55b6",
       "e8ec69f5-555a-357e-a165-0021d9b8da44",
@@ -2384,8 +2389,7 @@
       "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
       "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
       "c97d0848-dd46-30ee-94fd-cd72043f45b0",
-      "aed49eed-c12a-3589-b668-f5a8a66e1121",
-      "2306bfbd-f3d0-35f3-baa9-06f0e9434823"
+      "aed49eed-c12a-3589-b668-f5a8a66e1121"
     ],
     "AMZN": [
       "e41570d9-9987-3508-800a-86c376a2b5a3",
@@ -2905,8 +2909,8 @@
     "JPM": [
       "46c24dab-3b4b-3cf0-81c4-29c1d38f4a99",
       "fb5ae718-eed8-38a4-ab07-1324607e4d77",
-      "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
       "6a2f9b2c-4b75-386f-abea-48e050125ae7",
+      "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
       "dc2e8c92-d476-3a00-bb12-f2b95fb1fad1",
       "dc882831-1140-3cec-9382-9a3243d9fb8c",
       "5995b9b8-08e5-3ac0-9c50-ed51d4ee2336",
@@ -3143,8 +3147,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3416,20 +3420,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:50:31+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Majority of investors see an AI capex cliff by 2028, Barclays survey shows",
-          "link": "https://finance.yahoo.com/markets/stocks/article/majority-of-investors-see-an-ai-capex-cliff-by-2028-barclays-survey-shows-164858289.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:55:13+00:00",
       "symbol": "NVDA",
@@ -6595,6 +6585,21 @@
           "link": "https://www.tikr.com/blog/anthropic-and-openai-dont-have-the-balance-sheets-to-withstand-a-price-war-per-steve-eisman-thats-great-news-for-alphabet?ref=yahoofinance&tlnk=yf-261223-2gj6h2wf&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T09:29:51+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia’s Jensen Huang Just Pledged to Do This in the New Year. Here’s What It Could Mean for the Stock Price.",
+          "link": "https://www.fool.com/investing/2026/12/23/nvidia-s-jensen-huang-just-pledged-to-do-this-in-the-new-year-here-s-what-it-could-mean-for-the-stock-price/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6659,8 +6664,8 @@
     "NVDA": {
       "since": "2026-12-23T07:50:22+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": "Gewinnwarnung, Übernahme, Regulierung oder Verbot, das diese Firma direkt trifft"
+      "count": 4,
+      "reason": ""
     }
   }
 }
