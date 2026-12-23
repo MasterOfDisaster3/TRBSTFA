@@ -371,8 +371,10 @@ class Profile {
       pick('Verlustgrenze für das ganze Depot', 'stop', 'verlustgrenze_pct', [[5, '5 %'], [10, '10 %'], [20, '20 %'], [0, 'keine']], '%', t.verlustgrenze_pct ? 'Ist sie erreicht, kauft der Bot nichts mehr.' : ''),
       h('div', 'pick', h('small', '', icon('coins'), 'Startkapital'), t.startkapital_fest ? h('span', 'fixed', el('b', '', money(t.startkapital)), tag('Steht fest, seit das Depot eröffnet ist', 'lock')) : this.field('Startkapital', String(t.startkapital), {inputMode: 'decimal', size: 9}, v => this.change('handel', {werte: {startkapital: v}}), '$')));
   }
-  platforms(list) {
-    return this.card('Handelsplattformen', 'link', list.map(p => h('div', 'line-row' + (p.status === 'aktiv' ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis)), h('span', 'chip' + (p.status === 'aktiv' ? ' ok' : ''), icon(p.status === 'aktiv' ? 'check' : 'clock'), p.status))));
+  platforms(list) { // Status: aktiv, bereit (angebunden, nicht ausgewählt) oder geplant. Steuer, Papierkonto und Kosten können fehlen.
+    const look = {aktiv: [' ok', 'check'], bereit: ['', 'link']};
+    return this.card('Handelsplattformen', 'link', list.map(p => { const [cls, ico] = look[p.status] || ['', 'clock'], more = [p.steuer, p.papierkonto && 'Papierkonto möglich', typeof p.kosten_jahr === 'number' && `etwa ${num(p.kosten_jahr, 0)} € Orderkosten im Jahr`].filter(Boolean).join(' · ');
+      return h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), h('span', 'chip' + cls, icon(ico), p.status)); }));
   }
 
   /* Zugänge: Ein Schlüssel geht nur hinein. Angezeigt werden höchstens die letzten vier Zeichen. */
