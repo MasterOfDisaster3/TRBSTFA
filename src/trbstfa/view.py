@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import universe
 from .explain import reason_text, strategy_text
 from .models import Bar
 from .regime import REGIMES
@@ -168,7 +169,18 @@ def snapshot(state: Path) -> Snapshot:
     return Snapshot(True, start, runner.get("start_date"), broker.get("cash", start), positions, trades, closed, equity,
                     _events(runner), runner.get("risk_level", 5), runner.get("horizon_end"), runner.get("loss_halt"),
                     equity[-1][0] if equity else None, runner.get("fx_rate_to_eur", 0.92),
-                    list(dict.fromkeys([*runner.get("processed", {}), *broker.get("positions", {})])))
+                    list(dict.fromkeys([*((runner.get("auswahl") or {}).get("aktien") or runner.get("processed", {})),
+                                        *broker.get("positions", {})])))
+
+
+SELECTION_TITLES = {"aufnehmen": "Aktie aufgenommen", "ausschliessen": "Aktie ausgeschlossen", "zuruecksetzen": "Auswahl zurückgesetzt"}
+
+
+def selection_history(state: Path) -> list[dict]:
+    """Änderungen an der Aktienliste für den Verlauf, neueste zuerst. Privat: enthält die Gründe."""
+    return [{"time": datetime.fromisoformat(r["time"]), "title": SELECTION_TITLES[r["action"]], "symbol": r["symbol"],
+             "text": r.get("grund", "") + ("\nPosition wird verkauft" if r.get("aussteigen") else "")}
+            for r in reversed(universe.history(universe.default_path(state)))]
 
 
 @dataclass(frozen=True)

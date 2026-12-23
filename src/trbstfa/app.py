@@ -75,6 +75,14 @@ def feed(state: Path, runner: dict) -> list[dict]:
     return sorted(out, key=lambda e: e["t"], reverse=True)[:120]
 
 
+def thinker_feed(home: Home) -> list[dict]:
+    """Was die KI selbst geändert hat. Nur für den eigenen Rechner: Die Gründe können Wünsche des Anwenders enthalten,
+    die Seite ohne Server liegt aber im öffentlichen state-Ordner."""
+    from .assistant.present import interventions
+    return [{"t": int(e["time"].timestamp()), "kind": "ki", "symbol": e["symbol"] or None, "title": e["title"], "text": e["text"], "acted": True}
+            for e in interventions(home)[:60]]
+
+
 def account(state: Path, now: datetime) -> dict:
     """Alles, was ohne Kursabruf feststeht: Konto, Portfolio, Trades, Ereignisse, Einstellungen."""
     from .risk_profile import profile
@@ -322,7 +330,9 @@ class _Handler(BaseHTTPRequestHandler):
     def _get(self, path: str, q: dict) -> None:
         data, chat = self.app.data, self.app.chat
         if path == "/api/account":
-            return self._json({**account(data.state, data.now()), "chat": chat is not None, "transcribe": _transcriber() is not None})
+            now = account(data.state, data.now())
+            now["feed"] += thinker_feed(self.app.home)
+            return self._json({**now, "chat": chat is not None, "transcribe": _transcriber() is not None})
         if path == "/api/market":
             return self._json(data.market())
         if path == "/api/plans":

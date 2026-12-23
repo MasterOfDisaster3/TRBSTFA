@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .brain.base import Brain
@@ -412,7 +412,7 @@ def _unusual_move(symbol, bars, runner, news_brain, brain, now, broker=None, jou
         _mark_relab(runner, symbol, review["reason"], datetime.now(timezone.utc))
     note = f"{item['title']}, {review['by']}: {review['decision']} ({review['reason']})"
     if (review["decision"] == "nachkaufen" and held and move < 0 and prof is not None and prof.dip_buy
-            and not runner.get("loss_halt")):
+            and not runner.get("loss_halt") and symbol not in brain.blocked):
         note += _dip_buy(symbol, closes[-1], runner, broker, journal, prof, review["reason"])
     return note
 
@@ -674,16 +674,26 @@ def _loss_halt(broker: PaperBroker, runner: dict, max_loss_pct: float, start_cap
     return True
 
 
+EXCLUDED_REASON = "Aktie ausgeschlossen: Ausstieg"  # ohne den Grund des Denkers, state ist öffentlich
+MAX_PRICE_AGE = timedelta(minutes=30)
+
+
+def _is_fresh(price_time: datetime) -> bool:
+    return datetime.now(timezone.utc) - price_time <= MAX_PRICE_AGE
+
+
 def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
                    starting_cash: float = 10_000.0, fx_symbol: str = "EURUSD=X", intraday: bool = False,
                    live_price=None, news_fetch=None, news_brain: Brain | None = None, decide: bool = True,
                    risk_level: int = 5, notify=None, horizon_days: int = 0, recorder=None,
-                   horizon_start: str | None = None, max_loss_pct: float = 0.0) -> str:
+                   horizon_start: str | None = None, max_loss_pct: float = 0.0, no_buy=(), sell_excluded=()) -> str:
     """Tageslauf (nach Börsenschluss): Strategien entscheiden über Käufe und Verkäufe.
     Intraday-Lauf (GitHub-Sicherung alle 15 Minuten): nur Kurse und offene Orders prüfen.
     Live-Lauf (live_price gesetzt, Dauerbetrieb): aktueller Kurs gilt als vorläufiger Tagesschluss,
     Stop-Loss/Take-Profit werden geprüft und (bei decide=True) die Strategie neu bewertet;
-    neue Nachrichten werden geprüft und deterministisch umgesetzt."""
+    neue Nachrichten werden geprüft und deterministisch umgesetzt.
+    no_buy: ausgeschlossene Aktien, die weiter überwacht, aber nie gekauft werden. sell_excluded: davon die, die bei
+    frischem Kurs verkauft werden."""
     fees = fees or FeeModel()
     state_dir.mkdir(parents=True, exist_ok=True)
     repertoire = _load(state_dir / "repertoire.json", {})
@@ -709,6 +719,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     research = _load(state_dir / "research.json", {})
     brain.research = research
     blocked |= {sym for sym, r in research.items() if not sym.startswith("_") and r.get("bias") == "negativ"}
+    blocked |= set(no_buy)
     brain.blocked = blocked
     brain.profile = prof
     brain.opened = runner["open"]
@@ -823,7 +834,8 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
         if halted:
             blocked |= set(watchlist)  # dieselbe Menge wie brain.blocked: ab jetzt keine Käufe mehr
         forced = ("Verlustgrenze erreicht" if halted else
-                  "Anlagehorizont erreicht" if days_left is not None and days_left <= 0 else None)
+                  "Anlagehorizont erreicht" if days_left is not None and days_left <= 0 else
+                  EXCLUDED_REASON if symbol in sell_excluded and live_price is not None and _is_fresh(t) else None)
         held = broker.open_positions().get(symbol, 0)
         if forced and held != 0:
             from .models import Order

@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from .. import settings, vault
 from .home import Home
-from .prompt import situation, system_prompt
+from .prompt import GONE, situation_parts, system_prompt
 from .tools import Tool, Toolbox
 
 MAX_ROUNDS = 25
@@ -77,6 +77,7 @@ class Provider(ABC):
     def __init__(self) -> None:
         self.history: list = []
         self.system = ""
+        self.situation = ""  # vollständige Lage, falls der Anfang des Verlaufs nicht mehr mitgeschickt wird
         self.tools: list[Tool] = []
 
     @abstractmethod
@@ -96,8 +97,7 @@ class Session:
         provider.system = system_prompt() + (f"\n\n{extra}" if extra else "")
         provider.tools = list(toolbox.tools.values())
         self._notes: list[str] = []
-        self._first = True
-        self._settings = settings.read(toolbox.home.config)
+        self._sent: dict[str, str] = {}  # Abschnitte der Lage, die das Modell schon kennt
 
     @property
     def home(self) -> Home:
@@ -107,21 +107,20 @@ class Session:
         """Etwas, das das Modell mit der nächsten Nachricht erfahren soll, etwa ob ein Vorschlag bestätigt wurde."""
         self._notes.append(text)
 
-    def _changed(self) -> list[str]:
-        """Was der Anwender seit der letzten Nachricht selbst umgestellt hat."""
-        now = settings.read(self.home.config)
-        if now == self._settings:
-            return []
-        self._settings = now
-        return [f"Die Einstellungen haben sich geändert. Jetzt: {settings.summary(now)}."]
+    def _news(self, parts: dict[str, str]) -> list[str]:
+        """Am Anfang die ganze Lage, danach nur, was seit der letzten Nachricht anders ist: Der Bot handelt weiter,
+        der Anwender stellt um, und ein Rundgang merkt sich etwas."""
+        return [v for k, v in parts.items() if self._sent.get(k) != v] + [GONE[k] for k in self._sent if k not in parts and k in GONE]
 
     def send(self, text: str) -> Iterator[Text | ToolStarted | ToolFinished | ProposalReady | Done | Failure]:
         if vault.contains_secret(text):  # vor allem anderen: Er darf weder an das Modell noch in den Verlauf
             yield Failure("Das sieht nach einem Schlüssel aus, deshalb habe ich es nicht abgeschickt", "Trag ihn unter Einstellungen bei den Zugängen ein.")
             return
-        facts = ([situation(self.home)] if self._first else self._changed()) + self._notes
+        parts = situation_parts(self.home)
+        facts = self._news(parts) + self._notes
         prefix = "<lage>\n" + "\n".join(facts) + "\n</lage>\n\n" if facts else ""
         provider, mark = self.provider, len(self.provider.history)
+        provider.situation = "\n".join(parts.values())
         complete = False
         try:
             provider.add_user(prefix + text)
@@ -136,7 +135,7 @@ class Session:
                         yield event
                 if not calls:
                     complete = True
-                    self._first, self._notes = False, []
+                    self._sent, self._notes = parts, []
                     yield Done(note)
                     return
                 results = []
