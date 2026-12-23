@@ -53,10 +53,11 @@ class PublicStateTests(unittest.TestCase):
         self.assertTrue(out.exists())
         self.assertFalse((self.state / "dashboard.html").exists())
 
-    def runs(self, minutes=320, laptop_after=None):
-        """Vertretung mit gestellter Uhr. laptop_after: nach so vielen Läufen meldet sich der Rechner."""
+    def runs(self, minutes=320, laptop_after=None, laptop_for=1):
+        """Vertretung mit gestellter Uhr. laptop_after: nach so vielen Läufen meldet sich der Rechner, laptop_for: so oft."""
         git(self.root, "clone", "-q", str(self.root / "origin.git"), "laptop")
         clock, done = [datetime(2026, 12, 23, 14, tzinfo=timezone.utc)], []
+        laptop_runs = []
 
         class Clock(datetime):
             @classmethod
@@ -70,11 +71,12 @@ class PublicStateTests(unittest.TestCase):
 
         def sleep(seconds):
             clock[0] += timedelta(seconds=seconds)
-            if len(done) == laptop_after:
+            if len(done) == laptop_after and len(laptop_runs) < laptop_for:
+                laptop_runs.append(clock[0])
                 laptop = self.root / "laptop"
                 git(laptop, "fetch", "-q", "origin")
                 git(laptop, "checkout", "-q", "origin/paper-state")
-                (laptop / "bericht.md").write_text("Laptop")
+                (laptop / "bericht.md").write_text(f"Laptop {len(laptop_runs)}")
                 with mock.patch.dict("os.environ", {"GIT_COMMITTER_DATE": f"{int(clock[0].timestamp())} +0000"}):
                     monitor.sync_up(laptop, "handel")
         with mock.patch.object(monitor, "cycle", cycle), mock.patch.object(monitor, "datetime", Clock), \
@@ -94,10 +96,15 @@ class PublicStateTests(unittest.TestCase):
         self.assertEqual(len(done), 28)
 
     def test_stand_in_leaves_when_the_computer_is_back(self):
-        again, done = self.runs(laptop_after=2)
+        again, done = self.runs(laptop_after=2, laptop_for=99)
         self.assertFalse(again)
         self.assertEqual(len(done), 2)
         self.assertIn("Laptop", git(self.root / "origin.git", "log", "-1", "--format=%s", "paper-state"))
+
+    def test_a_single_run_of_the_computer_only_pauses_the_stand_in(self):
+        again, done = self.runs(minutes=120, laptop_after=2)
+        self.assertTrue(again)
+        self.assertEqual(len(done), 2 + 4)  # Läufe nach 0 und 15 Minuten, Rechner nach 30, weiter nach 60, 75, 90 und 105
 
 
 class CheckedTests(unittest.TestCase):
