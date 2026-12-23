@@ -290,7 +290,7 @@ def advise(folder: Path, day: str | None = None) -> dict:
                        "einer Nachricht oder einem Firmentermin suchen, ohne Erklärung vorsichtig sein.",
             "schwankungsformel": {
                 "rechnung": "ueblicher_tag = exp(konstante + Summe aus Faktor * ln(Schwankung der letzten n Tage) + vix * ln(VIX)). Schwankung der letzten "
-                            "n Tage = Wurzel aus dem Mittel der quadrierten ln-Tagesrenditen.",
+                            "n Tage = Wurzel aus dem Mittel der quadrierten ln-Tagesrenditen, Schlusskurse um Splits und Dividenden bereinigt. VIX als Punktwert.",
                 **dict(zip(("konstante", "tage_5", "tage_20", "tage_60", "tage_120", "vix"), (round(float(c), 5) for c in formula)))},
             "aktien": advice}
 

@@ -9,7 +9,7 @@ Test vom 01.02.2012 bis 21.12.2026 auf 592 Aktien des S&P 500, 408.212 Zeilen, s
 | --- | --- | --- |
 | Rangliste: Welche Aktien laufen besser als der Durchschnitt? | Alpha -5,8 % pro Jahr nach Kosten, t = -1,72 | nein |
 | Ähnliche frühere Lagen sagen das Ergebnis voraus | Zusammenhang 0,002, t = 0,35 | nein |
-| Fibonacci-Marken helfen | echte Marken nicht besser als erfundene (t = 0,16 und 0,20) | nein |
+| Fibonacci-Marken helfen | echte und erfundene Marken gleich gut (Zusammenhang je -0,0102), beide nicht besser als gar keine (t = 0,16 und 0,20) | nein |
 | Schwankung der nächsten 20 Handelstage | Fehler 15 % kleiner als bei der einfachen Fortschreibung, in 93 % der Jahre besser, t = 9,01 | ja |
 | Auffälliger Tag warnt vor Unruhe | 5.548 Fälle, danach 1,36-fache Schwankung, t = 3,06 | ja |
 
@@ -32,7 +32,7 @@ Test vom 01.02.2012 bis 21.12.2026 auf 592 Aktien des S&P 500, 408.212 Zeilen, s
 
 Zusammenhang zwischen Rang und späterer Rendite: -0,012, t = -1,30. Mit vermischten Ergebnissen: -0,001 bis 0,006. Es gibt also
 keinen Hinweis, dass das Modell in die Zukunft sieht, und keinen belegten Zusammenhang. Umdrehen lohnt sich deshalb auch nicht.
-Von 42 einzelnen Kennzahlen erreichen zwei einen t-Wert über 2, so viele sind bei 42 Versuchen durch Zufall zu erwarten.
+Von 43 einzelnen Kennzahlen erreichen zwei einen t-Wert über 2, so viele sind bei 43 Versuchen durch Zufall zu erwarten.
 
 ## Regel des Bots: trend_rsi(2, 10, 50, 200)
 
@@ -58,9 +58,18 @@ Bewegung ab dem 4-Fachen der üblichen Tagesschwankung bei mindestens 3-fachem V
 
 Der Tag warnt vor Unruhe, sagt aber nichts über die Richtung.
 
+## Schwankungsformel für den Bot
+
+    ueblicher_tag = exp(-1,63539 + 0,10848 ln(s5) + 0,10938 ln(s20) + 0,23631 ln(s60) + 0,28457 ln(s120) + 0,18367 ln(VIX))
+
+`s5` bis `s120` sind die Schwankungen der letzten 5, 20, 60 und 120 Handelstage: Wurzel aus dem Mittel der quadrierten ln-Tagesrenditen, aus Schlusskursen, die
+um Splits und Dividenden bereinigt sind. Der VIX geht als Punktwert ein (zum Beispiel 17,0). Die Bewegung über 20 Handelstage ist `ueblicher_tag` mal Wurzel
+aus 20. Gelernt aus allen Daten bis zum 21.12.2026, geprüft mit Formeln, die das jeweilige Testjahr nicht kannten.
+
 ## Grenzen
 
-- Für 348 von 1.040 früheren Indexaktien hat Yahoo keine Kurse, weitere 35 fielen wegen falscher oder lückenhafter Kurse weg. 2012 sind 64 % der
+- Für 348 von 1.040 Indexaktien seit 2005 hat Yahoo keine oder zu wenige Kurse. 15 weitere haben höchstens 260 Handelstage, 35 fielen wegen
+  falscher oder lückenhafter Kurse weg. Übrig bleiben 642, davon 592 in den Testjahren. 2012 sind 64 % der
   Indexmitglieder abgedeckt, 2026 97 %. Der Durchschnitt der getesteten Aktien liegt dadurch 1,0 % pro Jahr über dem Fonds RSP.
 - Geprüft sind Tageskurse großer US-Aktien und eine Haltedauer von 20 Handelstagen. Über kürzere Zeiträume, kleine Aktien oder andere Daten sagt
   der Test nichts.
