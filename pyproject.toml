@@ -17,6 +17,7 @@ dependencies = []
 cli = ["textual>=8.2,<9", "anthropic>=2.25,<3", "mcp>=2.4,<3", "pyjwt[crypto]>=2.10,<3"]
 
 [project.scripts]
+trading-bot = "trbstfa.cli:main"
 trbstfa = "trbstfa.cli:main"
 
 [tool.setuptools.packages.find]
