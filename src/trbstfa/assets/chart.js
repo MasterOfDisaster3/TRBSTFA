@@ -457,7 +457,7 @@ class App {
   /* ------------------------------------------------ Kopf und Listen */
   renderHead() {
     const i = this.info, p = i.position; this.price.replaceChildren(`${num(i.price)} $`);
-    this.price.append(el('small', '', `${i.regime_text.split(' (')[0]}${p ? ` · ${num(p.qty, 0)} Stück im Portfolio, ${signed(p.pnl_pct, 2)} %` : ' · nicht im Portfolio'}`));
+    this.price.append(el('small', '', `${i.regime_text.split(' (')[0]}${p ? ` · ${num(p.qty, 0)} Stück im Portfolio, ${signed(p.pnl_pct, 2)} %` : ' · nicht im Portfolio'}${this.source.stamp ? ` · Stand ${this.source.stamp}` : ''}`));
     this.tfs.replaceChildren(); for (const [tf, name] of [['1d', '1 Tag'], ['1h', '1 Std.'], ['5m', '5 Min.']]) {
       const has = this.source.live || this.frames[tf]; if (!has && this.source.only1d) continue;
       const b = el('button', '', name); b.type = 'button'; b.disabled = !has; b.title = has ? `Eine Kerze steht für ${name}` : 'Für diese Aktie in dieser Vorschau nicht enthalten'; b.setAttribute('aria-pressed', tf === this.tf); b.onclick = () => this.show(tf); this.tfs.append(b);
@@ -704,7 +704,7 @@ function serverSource() {
 }
 /* Seite ohne Server: alle Daten liegen in der Seite, Notizen bleiben im Browser */
 function staticSource(data, options = {}) {
-  return {live: false, ...options, overview: async () => ({overview: data.overview}), symbol: async s => data.symbols[s], frame: async () => { throw new Error('Dieser Zeitrahmen ist in dieser Seite nicht enthalten.'); },
+  return {live: false, stamp: data.generated, ...options, overview: async () => ({overview: data.overview}), symbol: async s => data.symbols[s], frame: async () => { throw new Error('Dieser Zeitrahmen ist in dieser Seite nicht enthalten.'); },
     notes: async s => store.get('notes', []).filter(n => n.symbol === s), addNote: async note => { const row = {...note, id: Date.now().toString(36), time: new Date().toISOString(), answers: [], status: 'offen'}; store.set('notes', [...store.get('notes', []), row]); return row; }};
 }
 return {mount: (root, source, options) => new App(root, source, options), serverSource, staticSource};
