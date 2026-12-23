@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9358000460280298,
+  "fx_rate_to_eur": 0.9362000465834021,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1683,6 +1683,10 @@
     {
       "time": "2026-12-23T05:30:30+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T06:00:32+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1974,6 +1978,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "5bde416c-55be-37c1-a161-e9389150abad",
       "06f2500c-f050-324c-80a7-73a0764c4e02",
       "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
       "f48a4b0a-05fd-3132-9696-2a2830ab8351",
@@ -1989,10 +1994,10 @@
       "726b05e1-6093-3171-a80d-eee59df55d44",
       "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
       "6d0bb6a1-759e-3f32-955a-bd46d90d84a6",
-      "c0f59c11-93b5-34d8-bcb7-68d02b90ff1d",
       "cf0644c2-5180-38c2-ade5-d30f514bb109",
       "1dd0584b-2276-30f5-99bb-8fc465f4ade9",
       "4c0ce5f3-b56a-3912-b995-e3d88c6ee767",
+      "c0f59c11-93b5-34d8-bcb7-68d02b90ff1d",
       "2a536eff-708c-3342-8bb1-2d9931417eee",
       "6514fb41-0ef1-35ad-9029-1d24995e1f70",
       "31e10e06-c409-3944-be0d-fbe527ceab2f",
@@ -2272,8 +2277,7 @@
       "b63ce49f-12c8-373f-90dd-b161c82faba5",
       "56a4eb30-2e1c-32a3-a421-783e6bcefc7a",
       "dff00df9-2c26-3c20-ae42-59cbbdb10a5f",
-      "e8f92278-09a2-3df4-9c47-7e300375a761",
-      "f7fba3a2-1476-36c4-9abc-b4d82e198806"
+      "e8f92278-09a2-3df4-9c47-7e300375a761"
     ],
     "AMZN": [
       "aae10ce3-332f-31c3-9b35-82873aa07d47",
@@ -2284,6 +2288,7 @@
       "1cc78726-f145-304b-b6fd-4f857957c884",
       "48faea7f-668d-3ff6-ab30-d3e0857813b7",
       "e6219245-ae2f-3f31-8b37-3cc999558f7d",
+      "585df3c5-135e-3a32-a0b6-18b1417730b0",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
       "392713ba-1c62-327d-a91c-36138ab0bb0d",
@@ -2786,8 +2791,8 @@
     ],
     "JPM": [
       "fb5ae718-eed8-38a4-ab07-1324607e4d77",
-      "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
       "6a2f9b2c-4b75-386f-abea-48e050125ae7",
+      "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
       "dc2e8c92-d476-3a00-bb12-f2b95fb1fad1",
       "dc882831-1140-3cec-9382-9a3243d9fb8c",
       "5995b9b8-08e5-3ac0-9c50-ed51d4ee2336",
@@ -3029,6 +3034,7 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "d000e623-48a5-4ece-adc1-3d77e303ad20",
       "43abbf44-7d1e-3237-a4f8-84a8c4907d37",
       "c5d2431c-3d2d-341d-89e1-6e4884072cd2",
       "a6e48621-4872-3c51-80c2-5167457eeb6a",
@@ -3043,12 +3049,11 @@
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "772b092f-6cc9-38fd-af7c-d79a80114a30",
       "659e1bc4-734f-3596-9d77-1927e8a4bb3d",
-      "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "38810283-db83-3049-a3f2-ea129dbc350d",
       "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
-      "d000e623-48a5-4ece-adc1-3d77e303ad20",
+      "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "ba61774a-ea55-3852-b9d9-cad2f47b85c5",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "a5029380-0505-3803-a90a-521673743bac",
@@ -3291,34 +3296,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:30:10+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Berkshire Hathaway Stock Leads Large Caps With Strong Interest Coverage",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/berkshire-hathaway-stock-leads-large-161101340.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:30:11+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Did NetApp's Business Earn Its Stock's Big Rise?",
-          "link": "https://www.trefis.com/stock/ntap/articles/637316/did-netapp-s-business-earn-its-stock-s-big-rise/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:30:15+00:00",
       "symbol": "NVDA",
@@ -6473,6 +6450,35 @@
         {
           "title": "The 4 Best Stocks to Own for the Coming Decade",
           "link": "https://www.fool.com/investing/2026/12/22/the-4-best-stocks-to-own-for-the-coming-decade/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T06:00:19+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf interne Angelegenheiten der Firma und gibt keinen klaren negativen oder positiven Signal regarding der aktuell betrachteten Zeitrahmen. Die Technologie-Sektorengeschäftslandschaft ist gemischt, und die Makroökonomie weist variierende Indikatoren auf. Da keine klaren Ku",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Dan Ives Says Jensen Huang Has The ‘Wrong View’ On Nvidia Succession — Warns Battle Will Spill Into 2027",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-jensen-huang-wrong-nvidia-succession-battle-spill-into-2027/cNdKOFeRaIH?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T06:00:23+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Agility Robotics (AGLT) Moves Digit Into Commercial Deployments Ahead Of SPAC Listing",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html?.tsrc=rss"
         }
       ]
     }
