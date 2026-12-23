@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
+from itertools import groupby
 from pathlib import Path
 
 from .brain.base import Brain
@@ -762,23 +763,29 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
         fills_before = len(journal.fills()) if recorder is not None else 0
         before = {"qty": held_before, "cash": round(broker.cash, 2)}
         news_note = ""
+        missed: set[datetime] = set()  # Zeiten von Orders, die an einem verpassten Handelstag ausgelöst wurden
         if live_price is not None:
             try:
                 minute_bars = live_price(symbol)
                 if not minute_bars:  # kommt direkt zur Börseneröffnung vor
                     raise ValueError("noch keine Minutenkerzen")
                 last_check = runner.setdefault("last_check", {}).get(symbol)
-                seg = [m for m in minute_bars if last_check is None or m.time.isoformat() > last_check] or minute_bars[-1:]
+                new = [m for m in minute_bars if last_check is not None and m.time.isoformat() > last_check] or minute_bars[-1:]
             except Exception as exc:
                 log.append(f"- {symbol}: kein aktueller Kurs ({exc})")
                 continue
-            price, t = seg[-1].close, seg[-1].time
+            price, t = new[-1].close, new[-1].time
             runner["last_check"][symbol] = t.isoformat()
             bars = [b for b in bars if b.time.date() < t.date()] + [Bar(t, price, price, price, price, 0.0)]
-            # Stehende Orders gegen Hoch und Tief seit der letzten Prüfung
-            for fill in broker.update_price(symbol, price, t, high=max(m.high for m in seg),
-                                            low=min(m.low for m in seg), open_=seg[0].open):
-                journal.record_fill(fill)
+            # Stehende Orders gegen Hoch und Tief seit der letzten Prüfung. Nach einer Pause Tag für Tag, sonst fiele ein
+            # Stop am verpassten Tag nicht auf oder eine Kurslücke über Nacht würde zum Stopkurs statt zur Eröffnung verbucht.
+            for _, day in groupby(new, key=lambda m: m.time.date()):
+                seg = list(day)
+                for fill in broker.update_price(symbol, seg[-1].close, seg[-1].time, high=max(m.high for m in seg),
+                                                low=min(m.low for m in seg), open_=seg[0].open):
+                    journal.record_fill(fill)
+                    if fill.time != t:
+                        missed.add(fill.time)
             news_note = _unusual_move(symbol, bars, runner, news_brain, brain, t, broker, journal, prof)
             if news_fetch is not None:
                 news_note += _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, engine, t)
@@ -788,7 +795,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
                 continue
             stamp = bars[-1].time if live_price is not None or not intraday else datetime.now(timezone.utc).replace(microsecond=0)
             result = _ipo_step(symbol, bars, ipo_cfg[symbol], broker, journal, prof, runner, stamp,
-                               decide=decide and not intraday and symbol not in brain.blocked,
+                               decide=decide and not missed and not intraday and symbol not in brain.blocked,
                                end_of_day=live_price is None and not intraday)
             if live_price is None and not intraday:
                 runner["processed"][symbol] = last_day
@@ -796,7 +803,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
             brain.last_strategy[symbol] = "IPO-Regeln"
         elif live_price is not None:
             stamp = bars[-1].time
-            if decide:
+            if decide and not missed:  # nach einem nachgeholten Verkauf erst abrechnen, neu entscheiden beim nächsten Mal
                 brain.holdings = broker.open_positions()
                 snapshot = MarketSnapshot(symbol, "USD", bars[-1].close, {"1d": bars}, time=stamp)
                 result = engine.step(snapshot)
@@ -845,7 +852,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
 
         after = broker.open_positions().get(symbol, 0)
         for fill in journal.fills()[-3:]:
-            if fill.symbol != symbol or fill.time != stamp:
+            if fill.symbol != symbol or (fill.time != stamp and fill.time not in missed):
                 continue
             signed = fill.quantity if fill.side is Side.BUY else -fill.quantity
             value = fill.quantity * fill.price
@@ -865,7 +872,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
                 stats["pnl"] += pnl
                 stats["trades"] += 1
                 stats["return_pct"] = stats["pnl"] / (starting_cash * 0.10) * 100
-                runner["closed"].append({"symbol": symbol, "day": last_day, "pnl": round(pnl, 2), **opened})
+                runner["closed"].append({"symbol": symbol, "day": fill.time.date().isoformat() if fill.time in missed else last_day, "pnl": round(pnl, 2), **opened})
                 runner.setdefault("dip_buys", {}).pop(symbol, None)
                 if opened.get("regime") == "ipo":
                     ipo_state = runner.setdefault("ipo", {}).setdefault(symbol, {"losses_in_row": 0})

@@ -82,8 +82,8 @@ class CacheTests(Base):
                 data.fetch_bars("KO")
         self.assertNotIn(SECRET, str(caught.exception))
 
-    def test_live_gives_last_day_and_refreshes_only_in_session(self):
-        self.assertEqual([b.time.day for b in data.fetch_live("KO")], [23, 23])
+    def test_live_refreshes_only_in_session(self):
+        self.assertEqual([b.time.day for b in data.fetch_live("KO")], [22, 23, 23])
         self.later(seconds=200)
         data.fetch_live("KO")
         self.assertEqual(len(self.requests), 1)
