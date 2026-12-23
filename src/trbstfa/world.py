@@ -23,6 +23,7 @@ from pathlib import Path
 
 from . import net
 from .decider import COMPANY, SEVERITY, connect
+from .paths import data_dir
 from .tuning import default_path, value_of
 
 FEEDS = [f"https://news.google.com/rss/headlines/section/topic/{t}?hl=en-US&gl=US&ceid=US:en" for t in ("WORLD", "BUSINESS")]
@@ -106,7 +107,7 @@ def symbols_of(state: Path) -> list[str]:
 
 
 def orders_path(state: Path) -> Path:
-    return state.resolve().parent / "data" / "denker-auftraege.jsonl"
+    return data_dir(state) / "denker-auftraege.jsonl"
 
 
 def open_orders(state: Path, since: str = "", limit: int = 10) -> list[dict]:

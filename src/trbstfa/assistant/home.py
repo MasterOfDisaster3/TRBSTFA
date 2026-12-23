@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .. import notes
+from ..config import load_config
+from ..paths import account_dir, data_dir
 
 
 @dataclass(frozen=True)
@@ -17,7 +19,7 @@ class Home:
     @property
     def data(self) -> Path:
         """Private Daten, nie im öffentlich hochgeladenen state-Ordner."""
-        return self.state.parent / "data"
+        return data_dir(self.state)
 
     @property
     def notes(self) -> Path:
@@ -51,10 +53,19 @@ def _ours(root: Path) -> bool:
         return False
 
 
+def _broker(config: Path) -> str:
+    """Der ausgewählte Broker. Eine unlesbare config.toml meldet der Aufrufer, wenn er sie wirklich braucht."""
+    try:
+        return load_config(config).broker
+    except (OSError, ValueError):
+        return "paper"
+
+
 def find_home(config: str | Path | None = None, state: str | Path | None = None) -> Home:
-    """Reihenfolge: ausdrückliche Angabe, TRBSTFA_HOME, aktueller Ordner, Ordner des installierten Programms."""
+    """Reihenfolge: ausdrückliche Angabe, TRBSTFA_HOME, aktueller Ordner, Ordner des installierten Programms.
+    Ohne ausdrückliche Angabe zeigt der Zustand auf das Konto des ausgewählten Brokers."""
     roots = [Path(os.environ["TRBSTFA_HOME"]).expanduser()] if os.environ.get("TRBSTFA_HOME") else []
     roots += [Path.cwd(), Path(__file__).resolve().parents[3]]
     root = next((r for r in roots if _ours(r)), roots[0])
-    return Home(Path(config).expanduser().resolve() if config else (root / "config.toml").resolve(),
-                Path(state).expanduser().resolve() if state else (root / "state").resolve())
+    path = Path(config).expanduser().resolve() if config else (root / "config.toml").resolve()
+    return Home(path, Path(state).expanduser().resolve() if state else account_dir(root / "state", _broker(path)))

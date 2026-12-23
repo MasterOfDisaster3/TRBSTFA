@@ -56,6 +56,7 @@ class BrokerProfile:
     sichtbar: bool = True            # in der Auswahl der Plattformen
     vorbehalt: bool = False          # ungeklärt, ob der Bot dort vollautomatisch handeln kann
     nur_usd: bool = False            # nur Aktien in US-Dollar
+    gebuehren: str = ""              # Modell in fees.py, mit dem Bot und Labor rechnen
 
     def order_cost(self, value_eur: float, us: bool) -> float | None:
         """Kosten eines Kaufs in Euro, None = unbekannt."""
@@ -88,7 +89,7 @@ _ALL = (
              orders=_set("stop ziel oco trailing"), papierkonto=True,
              hinweis="Echte Kurse, Spielgeld. Kein Konto nötig."),
     _profile("ibkr", "Interactive Brokers", status="bereit", schnittstelle="lokal", werte=_set("aktien etf anleihen optionen"),
-             orders=_set("stop ziel oco trailing"), papierkonto=True, kosten=_ibkr_cost, nur_usd=True,
+             orders=_set("stop ziel oco trailing"), papierkonto=True, kosten=_ibkr_cost, nur_usd=True, gebuehren="ibkr_tiered",
              hinweis="Nur das Papierkonto von Interactive Brokers, Handel mit echtem Geld ist gesperrt. "
                      "IB Gateway muss auf diesem Rechner laufen.",
              offen=("Die Schnittstelle setzt ein eröffnetes Konto mit Guthaben voraus.",
@@ -132,6 +133,11 @@ def get(id: str) -> BrokerProfile:
     if id not in PROFILES:
         raise ValueError(f"Unbekannter Broker: {id}. Bekannt sind: {', '.join(PROFILES)}.")
     return PROFILES[id]
+
+
+def ready() -> list[str]:
+    """Broker, die der Anwender heute auswählen kann."""
+    return [p.id for p in _ALL if p.status == "bereit"]
 
 
 def _tax_text(p: BrokerProfile) -> str:

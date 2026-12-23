@@ -67,7 +67,7 @@ class Trading(Base):
         d = self.account.lesen()
         self.assertEqual(d["handel"]["risikostufe"], 5)
         self.assertEqual([s["stufe"] for s in d["handel"]["stufen"]], list(range(1, 11)))
-        self.assertEqual([p["status"] for p in d["plattformen"]], ["aktiv", "geplant", "geplant"])
+        self.assertEqual([p["status"] for p in d["plattformen"]], ["aktiv", "bereit", "geplant"])
         self.assertIsNone(d["denker"]["letzter"])
         json.dumps(d)
 

@@ -1,0 +1,346 @@
+"""Ein Konto je Broker, der Wechsel dazwischen und der ganze Durchlauf des Bots bei Interactive Brokers gegen den Simulator."""
+
+import importlib.util
+import io
+import json
+import math
+import stat
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+from trbstfa import cli, monitor
+from trbstfa.assistant.home import find_home
+from trbstfa.broker import BrokerOffline, accounts, commands
+from trbstfa.config import Config, load_config
+from trbstfa.models import Bar
+from trbstfa.paper_runner import _broker_problem, run_paper_step
+from trbstfa.paths import account_dir, broker_of, data_dir
+
+HAS_LIB = importlib.util.find_spec("ib_async") is not None
+if HAS_LIB:
+    sys.path.insert(0, str(Path(__file__).parent))
+    from gateway_sim import GatewaySim
+
+RULE = {"family": "rsi_reversion", "params": [5, 20, 70]}
+REPERTOIRE = {"AAPL": {r: RULE for r in ("aufwaerts", "seitwaerts", "abwaerts", "volatil")}, "_history": []}
+
+
+def dip():
+    """Aufwärtstrend mit Rücksetzer an den letzten Tagen, dort kauft die Regel."""
+    closes = [100 + 0.1 * i + 0.8 * math.sin(i / 12) + 0.2 * (-1) ** i for i in range(397)]
+    closes += [closes[-1] * 0.992 ** n for n in (1, 2, 3, 4)]
+    start = datetime.now(timezone.utc).replace(hour=14, minute=30, second=0, microsecond=0) - timedelta(days=400)
+    return [Bar(start + timedelta(days=i), a, max(a, c) + 2.5, min(a, c) - 2.5, c, 1000)
+            for i, (a, c) in enumerate(zip(closes[:1] + closes, closes))]
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.state, self.config = self.root / "state", self.root / "config.toml"
+        self.state.mkdir()
+        self.config.write_text('risk_level = 4\n\n[broker]\nname = "paper"\n')
+        self.ibkr = self.root / "data" / "konten" / "ibkr"
+        self.bars = dip()
+
+    def put(self, folder, name, data):
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(json.dumps(data))
+
+    def get(self, folder, name="runner.json"):
+        return json.loads((folder / name).read_text())
+
+    def hold(self, folder):
+        price = self.bars[-1].close
+        self.put(folder, "broker.json", {"cash": 9000.0, "last_prices": {},
+                                         "positions": {"AAPL": {"quantity": 5, "avg_price": price, "stop_loss": price * 0.9, "take_profit": price * 1.3}}})
+        self.put(folder, "runner.json", {"processed": {}, "regime_stats": {}, "closed": [], "start_capital": 10_000.0,
+                                         "open": {"AAPL": {"regime": "aufwaerts", "cost": 5 * price, "direction": "long", "ratio": 3.0}}})
+
+    def live(self, factor=1.0, minutes=1):
+        price = self.bars[-1].close * factor
+        return lambda s: [Bar(datetime.now(timezone.utc) - timedelta(minutes=minutes), price, price, price, price, 1.0)]
+
+
+class PathTests(Base):
+    def test_accounts_of_real_brokers_are_never_in_the_public_folder(self):
+        self.assertEqual(account_dir(self.state, "ibkr"), self.ibkr)
+        self.assertEqual((broker_of(self.state), broker_of(self.ibkr)), ("paper", "ibkr"))
+        self.assertEqual({data_dir(self.state), data_dir(self.ibkr)}, {self.root / "data"})
+        self.assertEqual(account_dir(self.ibkr, "paper"), self.state)
+        self.assertEqual(account_dir(self.ibkr, "ibkr"), self.ibkr)
+
+    def test_home_follows_the_selected_broker(self):
+        with mock.patch.dict("os.environ", {"TRBSTFA_HOME": str(self.root)}):
+            self.assertEqual(find_home().state, self.state)
+            self.config.write_text('[broker]\nname = "ibkr"\n')
+            home = find_home()
+            self.assertEqual((home.state, home.data), (self.ibkr, self.root / "data"))
+            self.assertEqual(find_home(state=self.state).state, self.state)
+
+    def test_only_connected_brokers_can_be_configured(self):
+        for name in ("scalable", "gibtsnicht"):
+            self.config.write_text(f'[broker]\nname = "{name}"\n')
+            with self.assertRaises(ValueError):
+                load_config(self.config)
+
+
+class SwitchTests(Base):
+    def switch(self, to="ibkr", sell=False):
+        done = accounts.switch(self.config, self.state, to, sell)
+        accounts.follow(self.state, load_config(self.config))
+        return done
+
+    def test_knowledge_moves_and_money_stays(self):
+        self.hold(self.state)
+        self.put(self.state, "repertoire.json", REPERTOIRE)
+        done = self.switch()
+        self.assertEqual((done["im_alten_konto"], done["neu_rechnen"]), (["AAPL"], ["AAPL"]))
+        cfg = load_config(self.config)
+        self.assertEqual((cfg.broker, cfg.risk_level), ("ibkr", 4))
+        self.assertEqual(self.get(self.ibkr, "repertoire.json"), REPERTOIRE)
+        self.assertFalse((self.ibkr / "broker.json").exists())
+        self.assertEqual((self.get(self.ibkr)["relab"], self.get(self.ibkr).get("auslauf")), (["AAPL"], None))
+        self.assertEqual(self.get(self.state)["auslauf"], {"verkaufen": False})
+        self.assertEqual(accounts.winding_down(self.state, "ibkr"), [self.state])
+        for folder in (self.ibkr, self.ibkr.parent):
+            self.assertEqual(stat.S_IMODE(folder.stat().st_mode), 0o700)
+
+    def test_switching_back_reopens_the_old_account(self):
+        self.hold(self.state)
+        self.switch()
+        self.put(self.ibkr, "repertoire.json", REPERTOIRE)
+        self.switch("paper")
+        self.assertEqual((self.get(self.state).get("auslauf"), self.get(self.state)["relab"]), (None, ["AAPL"]))
+        self.assertEqual(self.get(self.ibkr)["auslauf"], {"verkaufen": False})
+        self.assertEqual(accounts.winding_down(self.state, "paper"), [])
+
+    def test_a_run_in_progress_cannot_undo_the_switch(self):
+        """Der Bot sichert runner.json am Ende eines Durchlaufs und überschreibt damit, was inzwischen dort stand."""
+        self.hold(self.state)
+        before = self.get(self.state)
+        self.switch(sell=True)
+        self.put(self.state, "runner.json", before)
+        accounts.follow(self.state, load_config(self.config))
+        self.assertEqual(self.get(self.state)["auslauf"], {"verkaufen": True})
+
+    def test_wrong_targets_change_nothing(self):
+        for to in ("paper", "scalable"):
+            with self.assertRaises(ValueError):
+                accounts.switch(self.config, self.state, to)
+        self.assertEqual(load_config(self.config).broker, "paper")
+
+    def test_without_a_switch_nothing_is_written(self):
+        self.hold(self.state)
+        before = (self.state / "runner.json").read_bytes()
+        accounts.follow(self.state, Config())
+        self.assertEqual((self.state / "runner.json").read_bytes(), before)
+
+
+class WindDownTests(Base):
+    def step(self, **options):
+        return run_paper_step(self.state, ["AAPL"], fetch=lambda s: self.bars, **options)
+
+    def leaving(self, sell):
+        self.hold(self.state)
+        runner = self.get(self.state)
+        self.put(self.state, "runner.json", runner | {"auslauf": {"verkaufen": sell}})
+
+    def test_no_buy_in_the_old_account(self):
+        self.put(self.state, "repertoire.json", REPERTOIRE)
+        self.step()
+        self.assertIn("AAPL", self.get(self.state, "broker.json")["positions"])  # ohne Wechsel kauft die Regel hier
+        for name in ("broker.json", "journal.sqlite"):
+            (self.state / name).unlink()
+        self.put(self.state, "runner.json", accounts.empty_runner() | {"auslauf": {"verkaufen": False}})
+        self.step()
+        self.assertEqual(self.get(self.state, "broker.json")["positions"], {})
+
+    def test_stop_still_works_in_the_old_account(self):
+        self.leaving(False)
+        self.step(live_price=self.live())
+        self.assertIn("AAPL", self.get(self.state, "broker.json")["positions"])
+        self.step(live_price=self.live(0.85))
+        self.assertEqual(self.get(self.state, "broker.json")["positions"], {})
+
+    def test_sells_only_with_a_fresh_price(self):
+        self.leaving(True)
+        self.step(live_price=self.live(minutes=90))
+        self.assertIn("AAPL", self.get(self.state, "broker.json")["positions"])
+        self.assertIn("Brokerwechsel", self.step(live_price=self.live()))
+        self.assertEqual(self.get(self.state, "broker.json")["positions"], {})
+        self.assertEqual([c["symbol"] for c in self.get(self.state)["closed"]], ["AAPL"])
+
+
+class MonitorTests(Base):
+    def test_new_broker_computes_before_it_decides(self):
+        self.put(self.ibkr, "runner.json", accounts.empty_runner() | {"relab": ["AAPL"]})
+        noon = datetime(2026, 12, 23, 15, tzinfo=timezone.utc)
+        with mock.patch.object(monitor, "run_paper_step") as step, mock.patch.object(monitor, "run_lab") as lab, \
+                mock.patch("trbstfa.dashboard.build_dashboard"):
+            self.assertEqual(monitor.cycle(self.ibkr, ["AAPL"], None, True, noon, cfg=Config(broker="ibkr", broker_port=4010)), "handel+labor")
+            self.assertEqual((step.call_args.kwargs["decide"], step.call_args.kwargs["port"]), (False, 4010))
+            self.assertEqual(lab.call_args.args[1], ["AAPL"])
+            monitor.cycle(self.ibkr, ["AAPL"], None, True, noon, cfg=Config(broker="ibkr"))
+            self.assertTrue(step.call_args.kwargs["decide"])
+
+    def test_watch_trades_the_selected_account_and_winds_down_the_old_one(self):
+        self.hold(self.state)
+        accounts.switch(self.config, self.state, "ibkr")
+        seen = []
+        with mock.patch.object(monitor, "cycle", side_effect=lambda state, *a: seen.append(state) or "handel"), \
+                mock.patch.object(monitor, "run_paper_step", side_effect=lambda state, symbols, **o: seen.append((state, symbols, o["no_buy"]))), \
+                mock.patch.object(monitor, "sync_down") as down, mock.patch.object(monitor, "sync_up") as up, \
+                mock.patch("trbstfa.shadow.step", return_value=0), mock.patch("trbstfa.world.step", return_value=0), redirect_stdout(io.StringIO()):
+            monitor.watch(self.state, ["AAPL"], config=str(self.config), once=True)
+        self.assertEqual(seen, [self.ibkr, (self.state, ["AAPL"], ["AAPL"])])
+        self.assertEqual({down.call_args.args[0], up.call_args.args[0]}, {self.state})  # hochgeladen wird nur der öffentliche Ordner
+
+    def test_open_orders_stay_watched(self):
+        self.put(self.ibkr, "broker.json", {"positions": {}, "auftraege": [{"symbol": "MSFT"}]})
+        self.assertEqual(monitor.with_holdings(self.ibkr, ["AAPL"]), ["AAPL", "MSFT"])
+
+
+class ProblemTests(Base):
+    def test_outage_is_reported_once_after_ten_minutes(self):
+        sent = []
+        notify = lambda title, text: sent.append(title) or True
+        _broker_problem(self.ibkr.parent.parent.parent / "state", "weg", notify)
+        self.assertEqual(sent, [])
+        runner = self.get(self.state)
+        runner["broker_problem"]["seit"] = (datetime.now(timezone.utc) - timedelta(minutes=11)).isoformat()
+        self.put(self.state, "runner.json", runner)
+        for _ in range(2):
+            _broker_problem(self.state, "weg", notify)
+        self.assertEqual(len(sent), 1)
+        run_paper_step(self.state, ["AAPL"], fetch=lambda s: self.bars)
+        self.assertNotIn("broker_problem", self.get(self.state))
+
+    def test_same_candle_twice_counts_costs_once(self):
+        """Zwei Durchläufe mit derselben Kerzenzeit: Der Kauf darf im zweiten nicht noch einmal als Kosten zählen."""
+        self.put(self.state, "repertoire.json", REPERTOIRE)
+        live = self.live()
+        candle = live("AAPL")
+        for _ in range(2):
+            run_paper_step(self.state, ["AAPL"], fetch=lambda s: self.bars, live_price=lambda s: candle)
+        pos = self.get(self.state, "broker.json")["positions"]["AAPL"]
+        self.assertAlmostEqual(self.get(self.state)["open"]["AAPL"]["cost"], pos["quantity"] * pos["avg_price"], delta=2.0)
+
+
+class CommandTests(Base):
+    def run_cli(self, *args, tty=False, answer="n"):
+        out = io.StringIO()
+        with mock.patch.dict("os.environ", {"TRBSTFA_HOME": str(self.root)}), redirect_stdout(out), redirect_stderr(out), \
+                mock.patch.object(commands.sys.stdin, "isatty", return_value=tty, create=True), mock.patch("builtins.input", return_value=answer):
+            code = cli.main(["broker", *args])
+        return code, out.getvalue()
+
+    def test_list_and_suggestion(self):
+        code, text = self.run_cli()
+        self.assertEqual(code, 0)
+        self.assertIn("● Paper-Trading", text)
+        code, text = self.run_cli("vorschlag", "--orders", "50")
+        self.assertEqual(code, 0)
+        self.assertLess(text.index("Interactive Brokers"), text.index("Scalable Capital"))
+
+    def test_only_a_human_switches(self):
+        for options in ({}, {"tty": True, "answer": ""}):
+            self.run_cli("wechseln", "ibkr", **options)
+            self.assertEqual(load_config(self.config).broker, "paper")
+        self.assertEqual(self.run_cli("wechseln", "ibkr", "--verkaufen", tty=True, answer="j")[0], 0)
+        cfg = load_config(self.config)
+        self.assertEqual((cfg.broker, cfg.sell_old), ("ibkr", True))
+        self.assertEqual(self.run_cli("wechseln", "ibkr", tty=True, answer="j")[0], 1)
+
+
+@unittest.skipUnless(HAS_LIB, "ib_async ist nicht installiert")
+class InteractiveBrokersTests(Base):
+    """Der unveränderte Durchlauf des Bots, Orders gehen über ib_async an den Simulator."""
+
+    def setUp(self):
+        super().setUp()
+        self.sim = GatewaySim()
+        self.sim.start()
+        self.addCleanup(self.sim.stop)
+        self.sim.set_price("AAPL", self.bars[-1].close)
+        self.put(self.ibkr, "repertoire.json", REPERTOIRE)
+
+    def step(self, factor=1.0, folder=None, **options):
+        self.sim.set_price("AAPL", round(self.bars[-1].close * factor, 2))
+        return run_paper_step(folder or self.ibkr, ["AAPL"], fetch=lambda s: self.bars, live_price=self.live(factor), port=self.sim.port,
+                              notify=lambda *a: True, **options)
+
+    def open_orders(self):
+        return sorted(o.order.orderType for o in self.sim.orders if not o.done)
+
+    def test_buy_protect_and_stop(self):
+        report = self.step()
+        self.assertIn("Interactive Brokers, Papierkonto", report)
+        self.assertIn("AAPL", self.get(self.ibkr, "broker.json")["positions"], report)
+        self.assertEqual(self.open_orders(), ["LMT", "STP"])
+        self.assertGreater(self.get(self.ibkr)["open"]["AAPL"]["ratio"], 1.9)
+        count = len(self.sim.orders)
+        self.step()
+        self.assertEqual(len(self.sim.orders), count)  # der nächste Durchlauf ändert nichts
+        self.step(0.8, decide=False)
+        self.assertEqual((self.get(self.ibkr, "broker.json")["positions"], self.open_orders()), ({}, []))
+        self.assertEqual([c["symbol"] for c in self.get(self.ibkr)["closed"]], ["AAPL"])
+        self.assertEqual(list(self.state.iterdir()), [])  # nichts davon im öffentlichen Ordner
+        for path in self.ibkr.iterdir():
+            self.assertNotIn(self.sim.account.encode(), path.read_bytes(), path.name)
+
+    def test_sell_after_leaving_this_broker(self):
+        self.step()
+        self.assertIn("AAPL", self.get(self.ibkr, "broker.json")["positions"])
+        runner = self.get(self.ibkr)
+        self.put(self.ibkr, "runner.json", runner | {"auslauf": {"verkaufen": True}})
+        self.step(1.01)
+        self.assertEqual((self.get(self.ibkr, "broker.json")["positions"], self.open_orders()), ({}, []))
+
+    def test_gateway_not_running(self):
+        port, before = self.sim.port, self.get(self.ibkr, "repertoire.json")
+        self.sim.stop()
+        text = run_paper_step(self.ibkr, ["AAPL"], fetch=lambda s: self.bars, port=port, notify=lambda *a: True)
+        self.assertIn("Kein Durchlauf", text)
+        self.assertIn("broker_problem", self.get(self.ibkr))
+        self.assertFalse((self.ibkr / "broker.json").exists())
+        self.assertEqual(self.get(self.ibkr, "repertoire.json"), before)
+
+    def test_connection_lost_in_the_middle_keeps_the_purchase(self):
+        from trbstfa.broker.ibkr import IBKRBroker
+        update, seen = IBKRBroker.update_price, []
+
+        def drops(broker, symbol, *args, **kwargs):
+            seen.append(symbol) if symbol not in seen else None
+            if symbol == "MSFT":
+                raise BrokerOffline("Verbindung verloren")
+            return update(broker, symbol, *args, **kwargs)
+
+        self.sim.set_price("AAPL", round(self.bars[-1].close, 2))
+        with mock.patch.object(IBKRBroker, "update_price", drops):
+            text = run_paper_step(self.ibkr, ["AAPL", "MSFT", "KO"], fetch=lambda s: self.bars, live_price=self.live(), port=self.sim.port)
+        self.assertEqual(seen, ["AAPL", "MSFT"])
+        self.assertIn("Abgebrochen bei MSFT", text)
+        self.assertIn("AAPL", self.get(self.ibkr, "broker.json")["positions"])
+        self.assertIn("AAPL", self.get(self.ibkr)["open"])
+
+    def test_check_command_touches_no_order(self):
+        self.step()
+        count, saved = len(self.sim.orders), (self.ibkr / "broker.json").read_bytes()
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(commands._check(Config(broker="ibkr", broker_port=self.sim.port)), 0)
+        self.assertIn("Verbunden mit dem Papierkonto", out.getvalue())
+        self.assertNotIn(self.sim.account, out.getvalue())
+        self.assertEqual((len(self.sim.orders), (self.ibkr / "broker.json").read_bytes()), (count, saved))
+
+
+if __name__ == "__main__":
+    unittest.main()

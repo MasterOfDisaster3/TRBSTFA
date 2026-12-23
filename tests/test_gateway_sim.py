@@ -43,7 +43,8 @@ class SimCase(unittest.TestCase):
 
     def bracket(self, ib, entry=101.0, target=110.0, stop=95.0):
         trades = [ib.placeOrder(self.stock, order) for order in ib.bracketOrder("BUY", 10, entry, target, stop)]
-        self.wait(ib, lambda: trades[0].orderStatus.status == "Filled" and trades[0].fills and trades[0].fills[0].commissionReport.execId)
+        self.wait(ib, lambda: trades[0].orderStatus.status == "Filled" and trades[0].fills and trades[0].fills[0].commissionReport.execId
+                  and [t.orderStatus.status for t in trades[1:]] == ["Submitted", "PreSubmitted"])
         return trades
 
 

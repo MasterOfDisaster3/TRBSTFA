@@ -14,6 +14,7 @@ from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .paths import data_dir
 from .risk_profile import watchlist_for
 
 ACTIONS = ("ausschliessen", "zuruecksetzen", "aufnehmen")  # in dieser Reihenfolge: erst Platz schaffen, dann aufnehmen
@@ -25,7 +26,7 @@ Check = Callable[[str], dict]
 
 
 def default_path(state: Path | str) -> Path:
-    return Path(state).resolve().parent / "data" / "universum.jsonl"
+    return data_dir(state) / "universum.jsonl"
 
 
 def history(path: Path | str) -> list[dict]:

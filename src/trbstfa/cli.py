@@ -33,6 +33,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command")
     from .assistant import commands as talk
     talk.add_parsers(sub)
+    from .broker import commands as broker_commands
+    broker_commands.add_parser(sub)
 
     setup = sub.add_parser("setup", help="Einrichtungsassistent: Kapital, Risikostufe, Anlagehorizont")
     setup.add_argument("--out", default="config.toml")
@@ -97,6 +99,8 @@ def main(argv: list[str] | None = None) -> int:
         args = parser.parse_args(["app"])
     if args.command in talk.NAMES:
         return talk.run(args)
+    if args.command == "broker":
+        return broker_commands.run(args)
     if args.command == "data-status":
         from .record import Recorder, default_dir
         print(Recorder(default_dir(Path(args.state)), Path(args.state)).status())
@@ -172,12 +176,16 @@ def main(argv: list[str] | None = None) -> int:
         print(text)
         return 0
     if args.command == "lab":
-        from .monitor import brain_from_config
-        print(run_lab(Path(args.state), _symbols(args), brain=brain_from_config(args.config)))
+        from .broker import accounts
+        from .monitor import brain_from_config, broker_options
+        fees = broker_options(Path(args.state), accounts.config(args.config))["fees"]
+        print(run_lab(Path(args.state), _symbols(args), fees=fees, brain=brain_from_config(args.config)))
         return 0
     if args.command == "paper-step":
-        from .monitor import settings_from_config, step_options
+        from .broker import accounts
+        from .monitor import broker_options, settings_from_config, step_options
         options = step_options(settings_from_config("config.toml")) | {"no_buy": _excluded(args.state)}
+        options |= broker_options(Path(args.state), accounts.config("config.toml"))
         if args.live:
             from .data import fetch_live
             from .monitor import brain_from_config

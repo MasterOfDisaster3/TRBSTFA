@@ -43,7 +43,7 @@ class OhnePaketTest(unittest.TestCase):
 
     def test_fehlendes_paket_nennt_den_befehl(self):
         with mock.patch.dict(sys.modules, {"ib_async": None}):
-            with self.assertRaisesRegex(BrokerError, re.escape('pip install "trbstfa[ibkr]"')):
+            with self.assertRaisesRegex(BrokerError, re.escape('pip install -e ".[ibkr]"')):
                 IBKRBroker({}, FeeModel(), 1000)
 
     def test_nur_ein_aufruf_von_placeorder_und_kein_host_parameter(self):
@@ -52,7 +52,7 @@ class OhnePaketTest(unittest.TestCase):
         self.assertNotIn("environ", SOURCE)
 
 
-@unittest.skipUnless(HAS_IB, "ib_async ist nicht installiert (pip install \"trbstfa[ibkr]\")")
+@unittest.skipUnless(HAS_IB, "ib_async ist nicht installiert (pip install -e \".[ibkr]\")")
 class Basis(unittest.TestCase):
     def setUp(self):
         self.gw = FakeGateway()

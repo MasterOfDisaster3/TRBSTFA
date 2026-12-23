@@ -35,7 +35,7 @@ OFFLINE = ("Keine Verbindung zu IB Gateway. Bitte IB Gateway starten und im Papi
            "Schnittstelle einschalten und dort den Port prüfen (Papierkonto: 4002). Stop und Ziel liegen weiter bei IBKR.")
 READ_ONLY = ("IB Gateway läuft im Nur-Lese-Modus. Bitte unter Configure, Settings, API, Settings das Häkchen bei „Read-Only API“ "
              "entfernen.")
-MISSING = 'Für Interactive Brokers fehlt ein Zusatzpaket. Installieren mit: pip install "trbstfa[ibkr]"'
+MISSING = 'Für Interactive Brokers fehlt ein Zusatzpaket. Installieren im Ordner des Bots mit: pip install -e ".[ibkr]"'
 NOT_PAPER = "Abgebrochen: Der Bot handelt nur in einem IBKR-Papierkonto mit genau einem Konto. Bitte in IB Gateway „Paper Trading“ wählen."
 
 
@@ -451,9 +451,12 @@ class IBKRBroker(Broker):
             raise BrokerError(f"{order.symbol}: Der Kurs ist schon zu hoch, das Ziel lohnt den möglichen Verlust nicht mehr.")
         return limit
 
+    def dollars(self) -> float:
+        """Echtes Dollarguthaben im Konto, ohne Kredit und ohne andere Währungen."""
+        return sum(float(v.value) for v in self.ib.accountValues(self._account) if v.tag == "CashBalance" and v.currency == "USD")
+
     def _check_money(self, quantity: int, limit: float) -> None:
-        cost = quantity * limit + self.fees.commission(quantity, limit)
-        dollars = sum(float(v.value) for v in self.ib.accountValues(self._account) if v.tag == "CashBalance" and v.currency == "USD")
+        cost, dollars = quantity * limit + self.fees.commission(quantity, limit), self.dollars()
         if cost > dollars:
             raise BrokerError(f"Nicht genug Dollar im Konto: nötig sind {cost:,.2f} USD, vorhanden {dollars:,.2f} USD. "
                               "Euro werden nicht automatisch getauscht.")
