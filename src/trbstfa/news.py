@@ -25,10 +25,9 @@ import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
-from . import data, net
+from . import net
 
 DECISIONS = ("unveraendert", "kauf_pausieren", "verkaufen", "neu_pruefen", "nachkaufen")
 
@@ -79,17 +78,7 @@ def relevant_items(symbol: str, items: list[dict]) -> list[dict]:
     return [i for i in items if mentions(symbol, i["title"])]
 
 
-def fetch_alpaca_news(symbol: str, headers: dict) -> list[dict]:
-    query = urllib.parse.urlencode({"symbols": symbol.replace("-", "."), "limit": 50, "sort": "desc",
-                                    "start": (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%d")})
-    rows = data._get_json(f"{data.ALPACA}/v1beta1/news?{query}", headers=headers).get("news") or []
-    return [{"id": f"alpaca-{n['id']}", "time": n["created_at"].replace("Z", "+00:00"), "title": n["headline"].strip()[:300],
-             "link": n["url"] if str(n.get("url") or "").startswith("https://") else ""} for n in rows if n.get("headline")]
-
-
 def fetch_news(symbol: str, timeout: float = 20.0) -> list[dict]:
-    if access := data.alpaca_access(symbol):
-        return fetch_alpaca_news(symbol, access)
     url = ("https://feeds.finance.yahoo.com/rss/2.0/headline?"
            + urllib.parse.urlencode({"s": symbol, "region": "US", "lang": "en-US"}))
     req = urllib.request.Request(url, headers={"user-agent": net.BOT})
