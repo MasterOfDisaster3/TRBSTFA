@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from .data import fetch_bars
 from .decider import COMPANY, Situation, SystemOne, decide, settings_for, _words
 from .tuning import default_path, value_of
 
@@ -69,33 +70,26 @@ def dates_for(state: Path, symbol: str, today) -> list[dict]:
     return sorted(out, key=lambda r: r["days"])
 
 
-def advice_for(state: Path, symbol: str, today) -> tuple[dict | None, dict | None]:
-    """Rat des mathematischen Systems (data/berater.json): einmal vollständig fürs Protokoll, einmal für das Modell.
-
-    Das Modell sieht nur Aussagen, die ihren vorab festgelegten Prüfplan bestanden haben ("geprueft": true, je Aussage).
-    Stände älter als vier Tage (langes Wochenende) zählen nicht."""
-    data = _json(state.resolve().parent / "data" / "berater.json")
+def advice_for(symbol: str, today, fetch) -> dict | None:
+    """Rat des mathematischen Systems. Ohne Kurse entscheidet das Modell ohne Rat."""
+    from .advisor import advise
     try:
-        advice = data["aktien"][symbol]
-        if not 0 <= (today - datetime.fromisoformat(data["stand"]).date()).days <= 4:
-            return None, None
-        proven = {k: {x: y for x, y in v.items() if x not in ("geprueft", "beispiele")}
-                  for k, v in advice.items() if isinstance(v, dict) and v.get("geprueft") is True}
-    except (KeyError, TypeError, ValueError, AttributeError):
-        return None, None
-    return advice, {"horizon_trading_days": data.get("horizont_tage"), **proven} if proven else None
+        return advise(fetch(symbol), fetch("^VIX")[-1].close, today)
+    except Exception:
+        return None
 
 
-def step(state: Path, recorder, now: datetime | None = None, model=None, research=find_reports) -> int:
+def step(state: Path, recorder, now: datetime | None = None, model=None, research=find_reports,
+         fetch=fetch_bars) -> int:
     """Bewertet neue Nachrichten. Fehler dürfen den Handel nie stören. Gibt die Zahl der Entscheidungen zurück."""
     try:
-        return _step(Path(state), recorder, now or datetime.now(timezone.utc), model, research)
+        return _step(Path(state), recorder, now or datetime.now(timezone.utc), model, research, fetch)
     except Exception as exc:
         print(f"Entscheider (Schatten) übersprungen: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
         return 0
 
 
-def _step(state: Path, recorder, now: datetime, model, research) -> int:
+def _step(state: Path, recorder, now: datetime, model, research, fetch) -> int:
     if recorder is None:
         return 0
     if model is None:
@@ -112,17 +106,16 @@ def _step(state: Path, recorder, now: datetime, model, research) -> int:
         if time.time() - started > MAX_SECONDS:
             break
         symbol = row["symbol"]
-        advice, proven = advice_for(state, symbol, now.date())
         situation = Situation(
             symbol, [i for i in row["items"] if i.get("relevant")], held=broker.get("positions", {}).get(symbol, {}).get("quantity", 0) > 0,
             strategy=row.get("context") or "", dates=dates_for(state, symbol, now.date()),
-            advice=proven,
+            advice=advice_for(symbol, now.date(), fetch),
             instruction=value_of(default_path(state), "anweisung.entscheider", symbol))
         verdict = decide(model, situation, research, settings_for(state, symbol))
         recorder.write("entscheider", {
             "id": f"{symbol}-{time.time_ns()}", "news_time": row["time"], "price": broker.get("last_prices", {}).get(symbol),
             "price_time": now.isoformat(), "held": situation.held, "heute": {k: row.get(k) for k in ("decision", "by", "reason")},
-            "items": situation.headlines, "evidence": situation.evidence, "dates": situation.dates, "berater": advice,
+            "items": situation.headlines, "evidence": situation.evidence, "dates": situation.dates, "berater": situation.advice,
             "schatten": True, **verdict})
         count += 1
     return count

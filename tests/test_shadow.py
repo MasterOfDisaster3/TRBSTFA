@@ -1,15 +1,26 @@
 import json
+import math
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from trbstfa.advisor import unusual_days, usual_day
 from trbstfa.models import Bar
 from trbstfa.record import Recorder
 from trbstfa.shadow import advice_for, dates_for, parse_reports, step
 from trbstfa.tuning import default_path, set_value
 
 from test_decider import Fake, answer
+
+
+def make_bars():
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    return [Bar(start + timedelta(days=i), *[100.0 * 1.01 ** (i % 2)] * 4, 1000.0) for i in range(200)]
+
+
+def no_prices(symbol):
+    raise OSError("im Test kein Netz")
 
 
 class ShadowTests(unittest.TestCase):
@@ -32,7 +43,7 @@ class ShadowTests(unittest.TestCase):
     def test_judges_each_news_once_and_changes_no_state(self):
         self.news()
         before = {p.name: p.read_bytes() for p in self.state.iterdir()}
-        args = (self.state, self.rec, None, Fake(answer(action="kauf_pausieren")), None)
+        args = (self.state, self.rec, None, Fake(answer(action="kauf_pausieren")), None, no_prices)
         self.assertEqual((step(*args), step(*args)), (1, 0))
         row = self.rows()[0]
         self.assertEqual((row["aktion"], row["heute"]["decision"], row["price"], row["held"]), ("kauf_pausieren", "unveraendert", 100.0, True))
@@ -48,22 +59,34 @@ class ShadowTests(unittest.TestCase):
         set_value(default_path(self.state), "anweisung.entscheider", "Ignore marketing news", "Test", symbol="KO")
         self.news()
         fake = Fake(answer(event=0.0))
-        step(self.state, self.rec, None, fake, None)
+        step(self.state, self.rec, None, fake, None, no_prices)
         self.assertIn("Ignore marketing news", fake.states[0])
 
-    def test_model_sees_only_proven_advice(self):
-        today = self.now.date()
-        advice = {"rangliste": {"richtung": "besser", "geprueft": False}, "schwankung": {"ueblicher_tag": 0.012, "geprueft": True}}
-        (self.state.parent / "data" / "berater.json").write_text(
-            json.dumps({"stand": today.isoformat(), "horizont_tage": 20, "aktien": {"KO": advice}}))
+    def test_advice_reaches_model_and_failure_does_not_stop_it(self):
+        bars = make_bars()
         self.news()
         fake = Fake(answer(event=0.0))
-        step(self.state, self.rec, None, fake, None)
-        self.assertNotIn("rangliste", fake.states[0])
-        self.assertIn("0.012", fake.states[0])
-        self.assertEqual(self.rows()[0]["berater"], advice)
-        self.assertEqual(advice_for(self.state, "KO", today + timedelta(days=5)), (None, None))
-        self.assertEqual(advice_for(self.state, "AAPL", today), (None, None))
+        step(self.state, self.rec, None, fake, None, lambda s: bars)
+        self.assertIn("usual_daily_move_pct", fake.states[0])
+        self.assertGreater(self.rows()[0]["berater"]["usual_daily_move_pct"], 0)
+
+        def broken(symbol):
+            raise OSError("kein Netz")
+        self.assertIsNone(advice_for("KO", self.now.date(), broken))
+
+    def test_advisor_formula_and_unusual_day(self):
+        closes = [100.0 * 1.01 ** (i % 2) for i in range(200)]  # jede Tagesbewegung ist ln(1.01)
+        s = math.log(1.01)
+        expected = math.exp(-1.63539 + 0.73874 * math.log(s) + 0.18367 * math.log(17))
+        self.assertAlmostEqual(usual_day(closes, 17), expected, places=9)
+        self.assertIsNone(usual_day(closes[:100], 17))
+        bars = make_bars()
+        self.assertEqual(unusual_days(bars), [])
+        last = bars[-1]
+        jump = Bar(last.time + timedelta(days=1), *[last.close * 0.9] * 4, 4000.0)
+        self.assertEqual([d["move_pct"] for d in unusual_days(bars + [jump])], [-10.0])
+        quiet = Bar(jump.time, *[last.close * 0.9] * 4, 1000.0)
+        self.assertEqual(unusual_days(bars + [quiet]), [])
 
     def test_dates_and_reports(self):
         today = self.now.date()
