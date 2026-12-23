@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9362000465834021,
+  "fx_rate_to_eur": 0.9358999619106952,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1759,6 +1759,10 @@
     {
       "time": "2026-12-23T08:35:30+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T08:48:44+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2050,9 +2054,11 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "f48a4b0a-05fd-3132-9696-2a2830ab8351",
+      "94a2cc68-eec0-3582-8ac8-31598d4b55b6",
       "e8ec69f5-555a-357e-a165-0021d9b8da44",
       "a9e642d6-43c9-33fc-899d-7a9a727d02c5",
-      "f48a4b0a-05fd-3132-9696-2a2830ab8351",
+      "6f5e6b25-3086-379d-8fb6-1af21664dfd6",
       "f0c71529-994d-30e3-acf9-744071d18fb4",
       "5bde416c-55be-37c1-a161-e9389150abad",
       "06f2500c-f050-324c-80a7-73a0764c4e02",
@@ -2060,8 +2066,6 @@
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "d3c4ad27-1789-3a21-824f-d2fa9d4dfb1c",
       "498980cf-13d5-3527-a834-c70adc172c77",
-      "3cd7f7bc-2b75-38dc-afd5-bcafe86639a9",
-      "1bcc837d-2600-3ef8-a698-d8f94a8fdc5d",
       "386ee224-4150-3931-bc6a-607890d0e587",
       "726b05e1-6093-3171-a80d-eee59df55d44",
       "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
@@ -2069,6 +2073,8 @@
       "cf0644c2-5180-38c2-ade5-d30f514bb109",
       "1dd0584b-2276-30f5-99bb-8fc465f4ade9",
       "4c0ce5f3-b56a-3912-b995-e3d88c6ee767",
+      "3cd7f7bc-2b75-38dc-afd5-bcafe86639a9",
+      "1bcc837d-2600-3ef8-a698-d8f94a8fdc5d",
       "9df705e3-3034-3c41-b91b-60f62fc01217",
       "245a823b-4efd-3af8-a2ae-3557f0b67af9",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
@@ -2347,11 +2353,10 @@
       "c97d0848-dd46-30ee-94fd-cd72043f45b0",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
       "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
-      "78f542a3-8e58-3804-ae6b-df1a1c433a65",
-      "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
-      "8d90f000-8bea-3571-991b-7f8c8540b807"
+      "78f542a3-8e58-3804-ae6b-df1a1c433a65"
     ],
     "AMZN": [
+      "e41570d9-9987-3508-800a-86c376a2b5a3",
       "aae10ce3-332f-31c3-9b35-82873aa07d47",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "5a8d137c-59e5-3319-a7a7-29522e6fadbb",
@@ -2365,11 +2370,11 @@
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
       "392713ba-1c62-327d-a91c-36138ab0bb0d",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
-      "1bf41aec-9eee-3a96-8d99-85bc1df19d3d",
       "85e682da-50e4-35d0-850b-43e1b89d0d81",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "e14e2d6c-d408-39e2-a9b9-5366ae422ceb",
+      "1bf41aec-9eee-3a96-8d99-85bc1df19d3d",
       "e6219245-ae2f-3f31-8b37-3cc999558f7d",
       "c6bdf77a-f395-358d-826c-1a2ae4eaf8a1",
       "6e071ecc-30bc-3a82-990f-e45296639e6a",
@@ -2865,6 +2870,7 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "46c24dab-3b4b-3cf0-81c4-29c1d38f4a99",
       "fb5ae718-eed8-38a4-ab07-1324607e4d77",
       "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
@@ -2877,7 +2883,6 @@
       "0f4c752e-0b81-3c69-9a2c-2861ed778e70",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "b73ee6c4-4888-38b5-9f0a-0a0a5b50af4b",
-      "253c8f31-4f2e-3ea6-9ed1-e2abd3faf303",
       "92f46d67-ea73-3b1b-a329-6bbad4e3b609",
       "2132d70c-7287-3425-b605-11d613eee3fc",
       "7fa27b9e-7a60-323d-9ad4-153f2dc6cb27",
@@ -2885,6 +2890,7 @@
       "7671c11c-a079-31bb-9b36-1a2cfb5938f9",
       "188b42b1-e667-33c5-a7a1-0ee63c56b33c",
       "eafd4523-33fa-33f9-84bc-4858fe234fa1",
+      "253c8f31-4f2e-3ea6-9ed1-e2abd3faf303",
       "9787b270-75b4-36f6-b447-37a241c9fbf7",
       "a447b5c4-8bca-3f8f-861f-436627ac2156",
       "56733331-1906-3ed4-a9b6-a202a510c030",
@@ -3109,6 +3115,7 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "ca3f07b8-f8bc-3c7e-ac9e-ad2c4d588986",
       "b4c07cd4-1db3-3756-949b-567e5da1b255",
       "43abbf44-7d1e-3237-a4f8-84a8c4907d37",
       "c5d2431c-3d2d-341d-89e1-6e4884072cd2",
@@ -3122,12 +3129,12 @@
       "64496c9a-f558-3e43-a7c5-80b63e557840",
       "51a680eb-d38d-37ed-a32d-d88b3692c161",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
-      "772b092f-6cc9-38fd-af7c-d79a80114a30",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "38810283-db83-3049-a3f2-ea129dbc350d",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
+      "772b092f-6cc9-38fd-af7c-d79a80114a30",
       "659e1bc4-734f-3596-9d77-1927e8a4bb3d",
       "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
@@ -3373,69 +3380,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:40:16+00:00",
-      "symbol": "META",
-      "decision": "neu_pruefen",
-      "reason": "Daniel Loeb, ein einflussreicher Investor, hat seine Positionen in Warner Bros. Discovery verkauft und Meta gekauft. Dieses firmenspezifische Ereignis könnte die strategische Position von Meta beeinflussen und sollte deshalb erneut überprüft werden.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Billionaire Daniel Loeb’s Third Point Sold All 20 Million Warner Bros. Discovery Shares and Opened a $475 Million Meta Stake",
-          "link": "https://247wallst.com/investing/2026/12/22/billionaire-daniel-loebs-third-point-sold-all-20-million-warner-bros-discovery-shares-and-opened-a-475-million-meta-stake/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:40:25+00:00",
-      "symbol": "ANT",
-      "decision": "kauf_pausieren",
-      "reason": "Die Nachricht über Chip-Exportbeschränkungen, die einen negativen Einfluss auf AI-Stocks haben, sowie die Aussage von Burry, dass der AI-Bubble gesprungen sei, weisen auf Unsicherheiten hin. Dies könnte zu Kursfluktuationen führen und eine Pausierung der Aktienkaufstrategie erfordern.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic Sinks 7% as Chip Export Curbs Hit AI Stocks: Burry Says “The AI Bubble Has Popped”",
-          "link": "https://www.tikr.com/blog/anthropic-sinks-7-as-chip-export-curbs-hit-ai-stocks-burry-says-the-ai-bubble-has-popped?ref=yahoofinance&tlnk=yf-261222-qj7998mv&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:50:09+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Nvidia Through VOO: About $108,000 Per $2 Million",
-          "link": "https://www.trefis.com/stock/voo/articles/637348/2-million-in-voo-holds-116-000-of-nvidia-keep-your-own-shares/2026-12-22?.tsrc=rss"
-        },
-        {
-          "title": "Qualcomm’s Next Growth Story Could Have Very Little to Do With Smartphones",
-          "link": "https://247wallst.com/investing/2026/12/22/qualcomms-next-growth-story-could-have-very-little-to-do-with-smartphones/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:50:10+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet auf positive Entwicklung in der AI-Branche hin, was für MSFT potenziell positiv sein könnte. Da die Strategie auf Tageskerzen basiert und die Analyse der nächsten Kerze erst zum Tagesabschluss sichtbar wird, ist dies kein Grund zur Eile.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Microsoft’s (MSFT) Sharp Surge Validates the Scale of AI Investments",
-          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-msft-sharp-surge-validates-164541743.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:50:14+00:00",
       "symbol": "NVDA",
@@ -6553,6 +6497,66 @@
           "link": "https://finance.yahoo.com/technology/ai/articles/phrasly-relaunches-human-auto-typer-075000039.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T08:48:24+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Gewinnwarnung, Übernahme, Regulierung oder Verbot, das diese Firma direkt trifft",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia’s Chip Smuggling Problem Takes a Troubling Turn as US Intelligence Uncovers Iran, China Links: Report",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-chip-smuggling-problem-takes-072415070.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T08:48:28+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf eine andere Firma und haben keinen direkten Einfluss auf Amazon (AMZN). Der Markt und die Rohstoffe weisen gemischte Trends auf, was den aktuellen Stand der Strategie nicht beeinflusst. Die Voraussage der VIX deutet auf erhöhte Volatilität hin, aber dies ist nicht ",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "X Energy (XE) Could Be 35% Undervalued Following Amazon And Vistra Beaver Valley Plan",
+          "link": "https://finance.yahoo.com/energy/articles/x-energy-xe-could-35-080739083.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T08:48:33+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf eine positive Pressemitteilung von JPMorgan und anderen Unternehmen. Es besteht jedoch keine klare Kursrelevanz, da die Strategie auf der laufenden Tageskerze basiert und die nächsten Kerzen erst zum Tagesabschluss sichtbar werden. Die Makrolage zeigt gemischte Trend",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": [
+        {
+          "title": "The Zacks Analyst Blog Highlights JPMorgan, Palantir, Caterpillar, Kingsway and ImmuCell",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-jpmorgan-073900321.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T08:48:42+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Jefferies reiterates Anthropic as top pick after Opus 5.6 launch. Das Ereignis ist firmenspezifisch und tritt erst jetzt auf, was die Strategie nicht beeinflusst. Es gibt keine klare Tendenz im Lagebild, die den Kurs deutlich beeinflussen würde. Die Rohstoffpreise und die Volatilität beeinflussen da",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Jefferies reiterates Anthropic as top pick after Opus 5.6 launch",
+          "link": "https://finance.yahoo.com/technology/ai/articles/jefferies-reiterates-anthropic-top-pick-082620606.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6617,8 +6621,8 @@
     "NVDA": {
       "since": "2026-12-23T07:50:22+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": "Gewinnwarnung, Übernahme oder Regulierung oder Verbot, das diese Firma direkt trifft"
+      "count": 3,
+      "reason": "Gewinnwarnung, Übernahme, Regulierung oder Verbot, das diese Firma direkt trifft"
     }
   }
 }
