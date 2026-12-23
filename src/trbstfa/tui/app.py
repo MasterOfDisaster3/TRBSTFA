@@ -25,10 +25,12 @@ from textual.widgets import Button, ContentSwitcher, Markdown, OptionList, Stati
 from textual.widgets.option_list import Option
 
 from .. import notes, settings, view
+from ..assistant import present
 from ..assistant.home import Home
-from ..assistant.providers import ChatConfig, create, read_config
+from ..assistant.providers import ChatConfig, create
 from ..assistant.session import Done, Failure, ProposalReady, ProviderError, Session, Text, ToolFinished, ToolStarted
 from ..assistant.tools import Toolbox, confirm, load_pending, save_pending
+from ..assistant.web import note_hint
 from ..zones import analyse
 from . import pages
 from .draw import change, day_name
@@ -195,7 +197,7 @@ class Card(Vertical):
             self.step = 2
             level = self.proposal.new.risk_level
             self.query_one(Paper).set(lambda w, p: [*pages.proposal_lines(self.proposal, w, p), Rich(), *pages.wrap(
-                f"Stufe {level} heißt: Große Verluste bis zum Totalverlust sind möglich und nicht selten. Setz nur ein, was du ganz verlieren kannst.", w, f"bold {p.loss}")])
+                present.risk_warning(level), w, f"bold {p.loss}")])
             event.button.label = "Verstanden, übernehmen"
             event.button.refresh(layout=True)
             return
@@ -484,10 +486,9 @@ class TrbStfa(App):
         fresh = next((n for n in notes.open_notes(self.home.notes) if n["id"] not in self._known_notes), None)
         if fresh:
             self._known_notes.add(fresh["id"])
-            about = f" zu {fresh['symbol']}" if fresh.get("symbol") else ""
-            self.submit(fresh["text"], label=f"Notiz im Chart{about}: ", extra=f"Diese Nachricht ist eine Notiz, die der Anwender gerade im Chart{about} "
-                        f"hinterlassen hat (id {fresh['id']}). Mit notizen_lesen siehst du, was dort zu sehen war. Antworte mit notiz_beantworten direkt "
-                        "an der Notiz und hier in einem Satz.")
+            if notes.claim(self.home.notes, fresh["id"]):  # sonst antwortet schon die App
+                about = f" zu {fresh['symbol']}" if fresh.get("symbol") else ""
+                self.submit(fresh["text"], label=f"Notiz im Chart{about}: ", extra=note_hint(fresh))
 
     # Fußzeile
 
@@ -517,10 +518,7 @@ class TrbStfa(App):
         return names.get(cfg.provider, "kein Modell gewählt: /modell")
 
     def _chat_config(self) -> ChatConfig:
-        try:
-            return read_config(self.home.config)
-        except (OSError, ValueError):
-            return ChatConfig("")
+        return present.chat_config(self.home)
 
     def _spin(self) -> None:
         if self.busy:
@@ -609,7 +607,7 @@ class TrbStfa(App):
                     if steps is None:
                         steps = call(self._open_steps)
                     state = "läuft" if isinstance(event, ToolStarted) else "gut" if event.ok else "schlecht"
-                    extra = pages.tool_summary(event.call.name, event.call.args)
+                    extra = present.tool_summary(event.call.name, event.call.args)
                     if state == "schlecht":
                         extra = event.result[:140]
                     call(steps.update_step, event.call.id, state, event.label + (f": {extra}" if extra else ""))
@@ -695,12 +693,7 @@ class TrbStfa(App):
         return True
 
     async def _choose_model(self) -> bool:
-        local = await self.run_worker(_local_models, thread=True).wait()
-        options = [("chatgpt", "ChatGPT-Abo", "Anmelden im Browser, kein API-Schlüssel. Zählt auf dein Kontingent"),
-                   ("anthropic", "Claude über die API", "Opus 5.6, der stärkste Denker. Abgerechnet über dein API-Guthaben. Daten bleiben 30 Tage bei Anthropic"),
-                   *[(f"local:{m}", f"{m} auf diesem Rechner", "Kostenlos und privat, denkt aber deutlich weniger weit") for m in local[:6]],
-                   ("claude", "Claude Code öffnen", "Mit deinem Claude-Abo, im Programm von Anthropic. Zurück hierher mit /exit"),
-                   ("codex", "Codex öffnen", "Mit deinem ChatGPT-Abo, im Programm von OpenAI. Zurück hierher mit /quit")]
+        options = await self.run_worker(present.model_choices, thread=True).wait()
         choice = await self.push_screen_wait(Picker("Womit soll der Denker denken?", "↑ ↓ wählen, Enter übernimmt, Esc schließt. Später ändern mit /modell", options))
         if choice in (None, "claude", "codex"):
             if choice:
@@ -708,9 +701,7 @@ class TrbStfa(App):
             return False
         if choice == "chatgpt" and not await self._chatgpt_login():
             return False
-        provider, _, model = choice.partition(":")
-        values = {"local": ("openai_compatible", model, LOCAL_URL)}.get(provider, (provider, "", ""))
-        settings.set_values(self.home.config, [("chat", k, f'"{v}"') for k, v in zip(("provider", "model", "base_url"), values)])
+        present.save_choice(self.home, present.chosen(choice))
         self.session = self._provider = None
         return await self._connect()
 
@@ -776,11 +767,8 @@ class TrbStfa(App):
             waiting = load_pending(self.home)
             await (self._say(Card(waiting)) if waiting else self.notice("Es wartet kein Vorschlag."))
             self.show("talk")
-        elif name == "notizen":
-            self.submit("Lies meine offenen Notizen aus dem Chart, beantworte sie dort und fass mir hier kurz zusammen, was wichtig ist.")
-        elif name == "rundgang":
-            self.submit("Mach jetzt einen Rundgang: Sieh dir das ganze System an, prüfe, was funktioniert und was nicht, teste Ideen und stell um, was "
-                        "sich lohnt. Sag mir am Ende kurz, was du gesehen, getan und bewusst gelassen hast.")
+        elif name in present.JOBS:
+            self.submit(present.JOBS[name][1])
         else:
             rows = [f"/{c:<11}{t}" for c, t in COMMANDS.items()] + ["", "/stand, /verlauf, /plan, /markt JPM   springt in den Bereich",
                     "Tab wechselt den Bereich, Esc bricht eine Antwort ab, Umschalt+Enter macht eine neue Zeile."]
@@ -803,20 +791,6 @@ class TrbStfa(App):
             await self.notice("Der Chart ließ sich nicht öffnen.", str(exc)[:200], True)
             return
         self.query_one("#hints", Static).update(f"Im Browser geöffnet: {address}")
-
-
-LOCAL_URL = "http://127.0.0.1:11434/v1"
-
-
-def _local_models() -> list[str]:
-    """Modelle, die Ollama auf diesem Rechner bereithält."""
-    import json
-    import urllib.request
-    try:
-        with urllib.request.urlopen(f"{LOCAL_URL}/models", timeout=2) as response:
-            return [m["id"] for m in json.loads(response.read()).get("data", [])]
-    except (OSError, ValueError, KeyError):
-        return []
 
 
 def run_app(home: Home) -> None:

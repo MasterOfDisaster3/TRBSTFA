@@ -13,12 +13,12 @@ from rich.text import Text
 from .. import settings, tuning, view
 from ..assistant import memory
 from ..assistant.home import Home
+from ..assistant.present import chances, strategy_name
 from ..models import Bar
 from ..settings import money, number
 from .draw import AXIS, candles, change, curve, day_name, layout, leader, level_bar, share_bar, signed, tone, track
 from .theme import Palette
 
-STRATEGY = {"rsi_reversion": "Rücksetzer", "trend_rsi": "Rücksetzer im Trend", "sma_cross": "Trendfolge", "breakout": "Ausbruch"}
 DECISION = {"unveraendert": "bleibt dabei", "kauf_pausieren": "kauft vorerst nicht", "neu_pruefen": "prüft die Strategie neu",
             "verkaufen": "verkauft", "nachkaufen": "kauft nach"}
 LEARNED = {"verworfen": "Strategie verworfen", "neu": "Neue Strategie", "ersetzt": "Strategie ersetzt", "verbessert": "Strategie verbessert"}
@@ -27,14 +27,6 @@ KNOB = {"mathe.gewicht": "Positionsgröße", "mathe.stop_faktor": "Stop-Abstand"
         "anweisung.lagebild": "Anweisung fürs Lagebild", "anweisung.ideen": "Anweisung für Strategie-Ideen",
         "anweisung.nachbetrachtung": "Anweisung für die Nachbetrachtung", "anweisung.entscheider": "Anweisung fürs Entscheidungsmodell"}
 FILTERS = ("alles", "Trades", "Denker", "Nachrichten")
-
-
-def strategy_name(label: str | None) -> str:
-    """trend_rsi(5, 20, 50, 80) -> Rücksetzer im Trend 5/20/50/80"""
-    if not label or "(" not in label:
-        return label or "keine Strategie"
-    family, _, rest = label.partition("(")
-    return f"{STRATEGY.get(family, family)} {'/'.join(x.strip() for x in rest.rstrip(')').split(',') if x.strip())}"
 
 
 def german(text: str) -> str:
@@ -400,33 +392,15 @@ def proposal_lines(q: settings.Proposal, width: int, p: Palette) -> list[Text]:
         same = before == after
         lines.append(Text.assemble((f"{name:<16}", p.dim), (before, p.dim if not same else p.text),
                                    *([] if same else [("  →  ", p.accent), (after, f"bold {p.text}")])))
-    if q.target and q.capital and q.new.horizon_days:
-        from ..odds import chance_text, odds
-        o = odds(q.new.risk_level, q.capital, q.target, q.new.horizon_days, q.new.max_loss_pct)
-        bar = width - 34
-        lines += [Text(), Text(f"Aus {money(q.capital)} werden {money(q.target)} in {q.new.horizon_days} Tagen?", f"bold {p.text}")]
-        rows = [("Ziel erreicht", o.target_pct, p.gain, chance_text(o.target_pct))]
-        if q.new.max_loss_pct:
-            rows.append(("Verlustgrenze erreicht", o.loss_pct, p.loss, chance_text(o.loss_pct)))
-        rows.append(("weder noch", o.between_pct, p.rule, chance_text(o.between_pct)))
-        for name, pct, color, label in rows:
-            lines.append(Text.assemble((f"{name:<23}", p.dim), share_bar(pct, max(8, bar), p, color), " ", (label, p.text)))
-        lines += wrap(f"In einem von zehn Fällen bleiben weniger als {money(o.low)}. Ohne Vorsprung durch die Strategien gerechnet, große "
-                      "Einbrüche sind in echt häufiger.", width, p.dim)
+    if found := chances(q):
+        lines += [Text(), Text(found["frage"], f"bold {p.text}")]
+        for row in found["zeilen"]:
+            color = {"gut": p.gain, "schlecht": p.loss}.get(row["ton"], p.rule)
+            lines.append(Text.assemble((f"{row['name']:<23}", p.dim), share_bar(row["prozent"], max(8, width - 34), p, color), " ", (row["text"], p.text)))
+        lines += wrap(found["fussnote"], width, p.dim)
     if q.reason:
         lines += [Text(), *wrap(q.reason, width, p.text)]
     return lines
-
-
-def tool_summary(name: str, args: object) -> str:
-    """Kurzer Zusatz zum Werkzeugnamen, etwa die Aktie."""
-    if not isinstance(args, dict):
-        return ""
-    if name == "stellschraube_setzen":
-        return f"{args.get('name', '')}{' für ' + args['symbol'] if args.get('symbol') else ''}"
-    if name in ("strategie_testen", "strategie_vormerken"):
-        return strategy_name(f"{args.get('baustein', '')}({', '.join(f'{x:g}' if isinstance(x, (int, float)) else str(x) for x in args.get('parameter', []) or [])})")
-    return str(args.get("symbol") or "")
 
 
 def dump(value: object) -> str:

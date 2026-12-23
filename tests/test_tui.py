@@ -9,6 +9,7 @@ from importlib.util import find_spec
 from test_assistant import Script, fake_bars, home_in
 
 from trbstfa import notes, settings
+from trbstfa.assistant import present
 from trbstfa.assistant.session import Text, ToolCall
 from trbstfa.models import Bar
 
@@ -158,7 +159,7 @@ class AppTest(unittest.TestCase):
             await pilot.press("escape")
             await self.until(pilot, lambda: not isinstance(app.screen, module.Picker))
             await self.until(pilot, lambda: app.query_one(module.Composer).text == "Hallo")
-        with mock.patch.object(module, "_local_models", lambda: ["qwen"]):
+        with mock.patch.object(present, "local_models", lambda: ["qwen"]):
             self.run_app(play)
 
     def test_choosing_a_local_model_is_saved_without_touching_the_rest(self):
@@ -174,7 +175,7 @@ class AppTest(unittest.TestCase):
             cfg = read_config(app.home.config)
             self.assertEqual((cfg.provider, cfg.model), ("openai_compatible", "qwen"))
             self.assertIn('[brain]\nprovider = "rule_based"', app.home.config.read_text())
-        with mock.patch.object(module, "_local_models", lambda: ["qwen"]):
+        with mock.patch.object(present, "local_models", lambda: ["qwen"]):
             self.run_app(play)
 
     def test_all_areas_and_commands_work_in_a_small_terminal(self):
