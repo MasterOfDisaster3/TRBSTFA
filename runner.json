@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9360000035705567,
+  "fx_rate_to_eur": 0.9362000465834021,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1727,6 +1727,10 @@
     {
       "time": "2026-12-23T07:40:29+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T07:45:30+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2334,6 +2338,7 @@
       "392713ba-1c62-327d-a91c-36138ab0bb0d",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "1bf41aec-9eee-3a96-8d99-85bc1df19d3d",
+      "85e682da-50e4-35d0-850b-43e1b89d0d81",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "e14e2d6c-d408-39e2-a9b9-5366ae422ceb",
@@ -3339,20 +3344,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:40:10+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Big Tech's $1 Trillion Rent Leaves Nvidia Exposed",
-          "link": "https://www.trefis.com/stock/nvda/articles/636954/big-tech-signed-1-trillion-of-rent-if-ai-slows-nvidia-gets-cut-first/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:40:10+00:00",
       "symbol": "NVDA",
@@ -6521,6 +6512,20 @@
         {
           "title": "Should New Futures Products Require Action From CME Group (CME) Investors?",
           "link": "https://finance.yahoo.com/markets/options/articles/futures-products-require-action-cme-071032177.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T07:45:21+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "McDermott completes expanded subsea campaign in Brazil",
+          "link": "https://www.offshore-technology.com/news/mcdermott-subsea-campaign-brazil/?.tsrc=rss"
         }
       ]
     }
