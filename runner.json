@@ -88,7 +88,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9365000101033748,
-  "last_equity": 10033.275307308197,
+  "last_equity": 10033.545296321869,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -1973,6 +1973,10 @@
     {
       "time": "2026-12-23T19:06:12+00:00",
       "equity": 10033.28
+    },
+    {
+      "time": "2026-12-23T19:21:12+00:00",
+      "equity": 10033.55
     }
   ],
   "start_capital": 10000.0,
@@ -2337,6 +2341,8 @@
     "NVDA": [
       "e8be40ea-520d-48ab-b3b1-40fab02d7b8e",
       "3c45282b-2f99-484e-946c-5921a9d5e947",
+      "58744bf4-8369-3c29-abc4-ab45dab4d2f9",
+      "67d1090e-62e4-3bd5-b56f-bacb4165413b",
       "aa1d2faf-f2db-3c25-a7d6-8dc87e826f2c",
       "603149fc-8429-34bf-8f6a-2c9c1ef79c3d",
       "fcc17112-7eb8-343e-85d0-504334cb558b",
@@ -2344,17 +2350,17 @@
       "54025b1c-c15f-3653-ae35-308c21140b59",
       "1b84b71e-636b-3954-8efa-93939375c0f8",
       "fcd3ac9c-e9b3-3200-8f55-2004a1b761df",
-      "1d7abc1a-03f1-36c7-b246-fa4d0faa464d",
       "fa0c0a8b-fa76-36c2-806d-038a6ec8d066",
       "bb58ba35-50f2-3f2a-b225-764c78964b6a",
       "c8709d88-8372-3889-917a-be97747916b8",
       "73829aec-175f-3b9b-aed2-85fe806161f5",
-      "eac511c0-708e-369f-a720-f952fa49a270",
-      "44573d26-5035-3093-b2da-34090beb3e2e",
       "e42bc167-b70f-3b5d-a0d1-c85bf936f41c",
       "0348489e-1016-33e2-9388-be87a611e9ec",
       "6313da9c-b95b-3206-be21-694d063fdfe2",
       "668a6c77-d184-496f-92e4-e656d05a1054",
+      "1d7abc1a-03f1-36c7-b246-fa4d0faa464d",
+      "eac511c0-708e-369f-a720-f952fa49a270",
+      "44573d26-5035-3093-b2da-34090beb3e2e",
       "a1efd620-1388-35a9-a538-6cb6d926bb8f",
       "c01a7d9e-dbcc-3dcd-8c0b-961e9cfe5c1f",
       "b7b1c8b3-f9d9-304d-ac51-ebd247f97965",
@@ -2632,9 +2638,7 @@
       "903bfb40-6c47-30b4-bb30-5f693dc7e62f",
       "5ece6c66-db41-3548-9f3a-441f2e4c70db",
       "634fa719-e1c0-37c3-baaa-3ae4f5de7762",
-      "f84a5d13-af78-32ef-bd0c-42748743cc9a",
-      "5eeee3e3-4454-4292-9bf4-1c45e4126fcf",
-      "3ac57aa6-c5d2-3794-8255-702fb7708d21"
+      "f84a5d13-af78-32ef-bd0c-42748743cc9a"
     ],
     "AMZN": [
       "216d6278-809e-4cce-9718-3324f9276146",
@@ -3578,6 +3582,7 @@
       "17800281-35cc-4f39-a5f7-0700e423958b",
       "6a20cb5d-53f7-4e92-b025-c7362cc413e3",
       "d22e38bf-568c-4dda-9304-2ec179ea764d",
+      "d4355623-1d4b-3650-a84b-4e764e7f18e5",
       "1903ffb8-0b6d-3747-abf5-f6ebd9a5c5f7",
       "bb58ba35-50f2-3f2a-b225-764c78964b6a",
       "cb232bdd-751a-3bb5-88d2-554428df706c",
@@ -3585,7 +3590,6 @@
       "a37e4a34-dd74-3c77-a3ee-f29f56ffcbb5",
       "fccee58f-0000-3d0c-9e97-4fd35bffc5c1",
       "551adb01-cd28-3562-9180-08b574b51b33",
-      "8ae8d327-6adf-37df-b5bf-f85d55e8795d",
       "6077ad3e-45a2-3b10-9bbf-1da2ae3400ba",
       "61e01df2-c491-343d-9616-642b5e405bdc",
       "08be7ee9-d868-4d8b-ac77-d804015a6a0d",
@@ -3593,7 +3597,7 @@
       "ed656ec2-6d8f-4892-91d0-529853d5d3a2",
       "6be6fb54-c215-46d5-b6b1-884d03281699",
       "1fcf304a-2b70-3d89-9a10-27fb4ef79069",
-      "d4355623-1d4b-3650-a84b-4e764e7f18e5",
+      "8ae8d327-6adf-37df-b5bf-f85d55e8795d",
       "7694631b-eb04-3d74-bc0c-a5cd4164c494",
       "85cee32c-4c94-3e3d-b47e-c122a8e9d78b",
       "0c0910e3-09e0-33ef-8ac5-01b24da18110",
@@ -3878,32 +3882,22 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-23T19:06:04+00:00",
-    "MSFT": "2026-12-23T19:06:02+00:00",
-    "NVDA": "2026-12-23T19:06:06+00:00",
-    "AMZN": "2026-12-23T19:06:06+00:00",
-    "GOOGL": "2026-12-23T19:06:06+00:00",
-    "META": "2026-12-23T19:06:04+00:00",
-    "JPM": "2026-12-23T19:06:07+00:00",
-    "XOM": "2026-12-23T19:06:02+00:00",
-    "KO": "2026-12-23T19:06:06+00:00",
-    "SPY": "2026-12-23T19:06:08+00:00",
-    "SH": "2026-12-23T19:06:06+00:00",
-    "PSQ": "2026-12-23T19:05:46+00:00",
-    "ANT": "2026-12-23T19:06:10+00:00"
+    "AAPL": "2026-12-23T19:21:05+00:00",
+    "MSFT": "2026-12-23T19:21:05+00:00",
+    "NVDA": "2026-12-23T19:21:06+00:00",
+    "AMZN": "2026-12-23T19:21:06+00:00",
+    "GOOGL": "2026-12-23T19:21:05+00:00",
+    "META": "2026-12-23T19:21:03+00:00",
+    "JPM": "2026-12-23T19:21:08+00:00",
+    "XOM": "2026-12-23T19:20:49+00:00",
+    "KO": "2026-12-23T19:21:06+00:00",
+    "SPY": "2026-12-23T19:21:07+00:00",
+    "SH": "2026-12-23T19:20:34+00:00",
+    "PSQ": "2026-12-23T19:20:41+00:00",
+    "ANT": "2026-12-23T19:21:10+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T23:00:36+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Sachinformationen über-exportierte AI-Chips haben bisher keinen klaren Einfluss auf die Tageskerzen der Aktie.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-22T23:30:16+00:00",
       "symbol": "AAPL",
@@ -5820,6 +5814,16 @@
       "asked": false,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-23T19:21:07+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -5827,15 +5831,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 151.68,
+      "last": 151.77,
       "anchor": 111.04,
       "zone": [
-        133.29,
-        144.83
+        133.3,
+        144.85
       ],
       "action": "abwarten",
       "why": "Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe",
-      "time": "2026-12-23T19:06:10+00:00"
+      "time": "2026-12-23T19:21:10+00:00"
     }
   },
   "news_block": {
@@ -5902,7 +5906,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-23T19:06:12+00:00",
+    "time": "2026-12-23T19:21:12+00:00",
     "by": "GitHub"
   }
 }
