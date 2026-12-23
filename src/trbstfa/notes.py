@@ -106,3 +106,14 @@ def answer(path: Path | str, note_id: str, text: str, by: str = "KI") -> dict:
         raise ValueError(f"Notiz {note_id} gibt es nicht")
     _append(Path(path), {"type": "answer", "id": note_id, "time": _now(), "text": _text(text), "by": by})
     return next(n for n in all_notes(path) if n["id"] == note_id)
+
+
+def claim(path: Path | str, note_id: str) -> bool:
+    """True für das erste Programm, das eine Notiz beantworten will. So antworten App und Terminal nicht doppelt."""
+    folder = Path(path).parent / "notizen-in-arbeit"
+    folder.mkdir(parents=True, exist_ok=True)
+    try:
+        os.close(os.open(folder / note_id, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+        return True
+    except FileExistsError:
+        return False

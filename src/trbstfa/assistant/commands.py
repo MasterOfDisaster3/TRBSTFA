@@ -158,6 +158,7 @@ def _tool(args) -> int:
 
 
 def _confirm(args) -> int:
+    from .present import risk_warning
     from .tools import confirm, load_pending
     home = _home(args)
     proposal = load_pending(home)
@@ -176,7 +177,7 @@ def _confirm(args) -> int:
         return 0
     risk_ack = False
     if proposal.needs_risk_ack:
-        print(f"Stufe {proposal.new.risk_level} heißt: Große Verluste bis zum Totalverlust sind möglich und nicht selten.")
+        print(risk_warning(proposal.new.risk_level))
         risk_ack = input('Zum Bestätigen "verstanden" eingeben: ').strip().lower() == "verstanden"
         if not risk_ack:
             print("Nichts geändert.")
