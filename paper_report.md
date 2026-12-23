@@ -4,14 +4,14 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,355.00 |
-| Marktwert Portfolio | 1,855.30 | 1,735.63 |
-| Liquidität (Cash) | 8,170.85 | 7,643.83 |
-| **Depotwert gesamt** | **10,026.15** | **9,379.47** |
+| Startkapital | 10,000.00 | 9,357.00 |
+| Marktwert Portfolio | 1,855.30 | 1,736.00 |
+| Liquidität (Cash) | 8,170.85 | 7,645.47 |
+| **Depotwert gesamt** | **10,026.15** | **9,381.47** |
 | **Performance seit Start** | **+26.15 (+0.26 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9355 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9357 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 341.54
 - MSFT (aufwaerts): hold – Kurs 458.91
@@ -21,7 +21,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9355 EUR.
 - META (aufwaerts): hold – Kurs 732.04
 - JPM (seitwaerts): hold – Kurs 307.50
 - XOM (aufwaerts): hold – Kurs 158.67
-- KO (aufwaerts): hold – Kurs 93.28
+- KO (aufwaerts): hold – Kurs 93.28; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Entwicklung der Aktie KO, jedoch keine drastischen Änderungen im Lagebild, die die Strategie beeinflussen.)
 - SPY (seitwaerts): hold – Kurs 728.70
 - SH (seitwaerts): hold – Kurs 33.96
 - PSQ (seitwaerts): hold – Kurs 27.09
