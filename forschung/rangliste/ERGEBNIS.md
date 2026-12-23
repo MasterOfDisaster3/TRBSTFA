@@ -1,0 +1,67 @@
+# Ergebnis vom 23.12.2026: Rangliste nicht bestanden, Schwankung bestanden
+
+Gerechnet nach dem Prüfplan in `README.md`, ein Durchlauf, keine Einstellung nachträglich geändert (Stand `b50b5af`).
+Test vom 01.02.2012 bis 21.12.2026 auf 592 Aktien des S&P 500, 408.212 Zeilen, scikit-learn 1.10.0.
+
+## Was belegt ist und was nicht
+
+| Aussage | Ergebnis an ungesehenen Jahren | Bestanden |
+| --- | --- | --- |
+| Rangliste: Welche Aktien laufen besser als der Durchschnitt? | Alpha -5,8 % pro Jahr nach Kosten, t = -1,72 | nein |
+| Ähnliche frühere Lagen sagen das Ergebnis voraus | Zusammenhang 0,002, t = 0,35 | nein |
+| Fibonacci-Marken helfen | echte Marken nicht besser als erfundene (t = 0,16 und 0,20) | nein |
+| Schwankung der nächsten 20 Handelstage | Fehler 15 % kleiner als bei der einfachen Fortschreibung, in 93 % der Jahre besser, t = 9,01 | ja |
+| Auffälliger Tag warnt vor Unruhe | 5.548 Fälle, danach 1,36-fache Schwankung, t = 3,06 | ja |
+
+## Prüfplan der Rangliste
+
+| Prüfung | Ergebnis | Bestanden |
+| --- | --- | --- |
+| 1. Alpha nach Kosten > 0 mit t ≥ 2 | -5,8 % pro Jahr, t = -1,72, Beta 1,13 | nein |
+| 2. Sharpe Ratio höher als SPY und einfache Rangliste | 0,43 gegen 0,88 und 0,63 | nein |
+| 3. Beide Hälften und mindestens 60 % der Jahre positiv | Alpha -11,0 % und -1,1 %, 5 von 15 Jahren | nein |
+| 4. Alpha auch bei doppelten Kosten > 0 | -9,1 % pro Jahr, t = -2,70 | nein |
+
+| Depot nach Kosten | Rendite pro Jahr | Schwankung | Sharpe Ratio | Größter Rückgang |
+| --- | --- | --- | --- | --- |
+| Modell, 20 Aktien | +7,5 % | 23,5 % | 0,43 | -46,2 % |
+| Durchschnitt aller Aktien | +13,4 % | 17,2 % | 0,82 | -39,3 % |
+| Einfache Rangliste nach Kursanstieg | +14,4 % | 27,2 % | 0,63 | -44,7 % |
+| SPY (S&P 500) | +14,2 % | 16,7 % | 0,88 | -33,7 % |
+| RSP (S&P 500 gleichgewichtet) | +12,3 % | 17,0 % | 0,77 | -39,0 % |
+
+Zusammenhang zwischen Rang und späterer Rendite: -0,012, t = -1,30. Mit vermischten Ergebnissen: -0,001 bis 0,006. Es gibt also
+keinen Hinweis, dass das Modell in die Zukunft sieht, und keinen belegten Zusammenhang. Umdrehen lohnt sich deshalb auch nicht.
+Von 42 einzelnen Kennzahlen erreichen zwei einen t-Wert über 2, so viele sind bei 42 Versuchen durch Zufall zu erwarten.
+
+## Regel des Bots: trend_rsi(2, 10, 50, 200)
+
+| Rang der Aktie beim Kauf | Trades | Netto je Trade | Durchschnitt der Aktien im selben Zeitraum | Überrendite |
+| --- | --- | --- | --- | --- |
+| alle | 44.271 | -0,10 % | +0,18 % | -0,29 % |
+| unteres Drittel | 14.108 | -0,10 % | +0,18 % | -0,28 % |
+| mittleres Drittel | 15.234 | -0,14 % | +0,16 % | -0,29 % |
+| oberes Drittel | 14.929 | -0,08 % | +0,21 % | -0,28 % |
+
+Die Rangliste hilft als Filter nicht. Die Regel selbst bringt vor Kosten etwa +0,24 % je Trade, die angenommenen Kosten von 0,34 % für Kauf und
+Verkauf (Order zu 500 $) verbrauchen das ganz. Getestet ist die reine Regel auf allen Aktien, ohne die Stops des Bots und ohne die Auswahl
+durch das Labor.
+
+## Nach einem auffälligen Tag
+
+Bewegung ab dem 4-Fachen der üblichen Tagesschwankung bei mindestens 3-fachem Volumen, gegen den Durchschnitt aller Aktien:
+
+| Richtung | Fälle | nach 5 Tagen | t-Wert | nach 20 Tagen | t-Wert |
+| --- | --- | --- | --- | --- | --- |
+| Sprung nach oben | 2.295 | -0,19 % | -1,08 | -0,02 % | -0,12 |
+| Sprung nach unten | 3.253 | -0,03 % | -0,40 | +0,08 % | 0,47 |
+
+Der Tag warnt vor Unruhe, sagt aber nichts über die Richtung.
+
+## Grenzen
+
+- Für 348 von 1.040 früheren Indexaktien hat Yahoo keine Kurse, weitere 35 fielen wegen falscher oder lückenhafter Kurse weg. 2012 sind 64 % der
+  Indexmitglieder abgedeckt, 2026 97 %. Der Durchschnitt der getesteten Aktien liegt dadurch 1,0 % pro Jahr über dem Fonds RSP.
+- Geprüft sind Tageskurse großer US-Aktien und eine Haltedauer von 20 Handelstagen. Über kürzere Zeiträume, kleine Aktien oder andere Daten sagt
+  der Test nichts.
+- Versuche bisher: eine Rangliste, eine Suche nach ähnlichen Lagen. Jeder weitere zählt dazu.

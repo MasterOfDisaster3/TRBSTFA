@@ -75,10 +75,12 @@ class Volatility:
         self.y = at(r2.rolling(HORIZON, min_periods=15).mean().shift(-HORIZON) ** 0.5)
         self.ok = np.isfinite(self.x).all(axis=1)
 
-    def predict(self, train, test, columns=slice(None)) -> np.ndarray:
+    def fit(self, train, columns=slice(None)) -> np.ndarray:
         t = train & self.ok & np.isfinite(self.y)
-        coef = np.linalg.lstsq(self.x[t][:, columns], self.y[t], rcond=None)[0]
-        return self.x[test][:, columns] @ coef
+        return np.linalg.lstsq(self.x[t][:, columns], self.y[t], rcond=None)[0]
+
+    def predict(self, train, test, columns=slice(None)) -> np.ndarray:
+        return self.x[test][:, columns] @ self.fit(train, columns)
 
     def check(self) -> dict:
         p, rows = self.panel, []
@@ -246,7 +248,7 @@ def advise(folder: Path, day: str | None = None) -> dict:
     score = np.mean([md.fit_predict(panel.x[known], panel.y[known], panel.x[now], s) for s in range(md.SEEDS)], axis=0)
     rank = pd.Series(score).rank(pct=True).to_numpy()
     vola = Volatility(panel)
-    vol = np.exp(vola.predict(known, now))
+    vol, formula = np.exp(vola.predict(known, now)), vola.fit(known)
     plus = excess(panel)
     past = np.nonzero(known & ((last - panel.row_week) % PER == 0) & np.isfinite(plus))[0]
     move, volume, _ = (f.iloc[-5:] for f in unusual(panel))
@@ -267,7 +269,7 @@ def advise(folder: Path, day: str | None = None) -> dict:
                 "volumen_vielfaches": round(float(volume.at[d, names[j]]), 1)}
                for d in move.index if abs(move.at[d, names[j]]) >= s["auffaellig_ab"] and volume.at[d, names[j]] >= s["volumen_ab"]]
         advice[names[j]] = {
-            "rangliste": {"rang": round(float(rank[i]), 2), "richtung": "besser" if rank[i] > 0.8 else "schlechter" if rank[i] <= 0.2 else "neutral",
+            "rangliste": {"rang": round(float(rank[i]), 2), "richtung": None if not proof["rangliste"]["geprueft"] else "besser" if rank[i] > 0.8 else "schlechter" if rank[i] <= 0.2 else "neutral",
                           "wahrscheinlichkeit": round(seen["besser_als_durchschnitt"], 4), "gegen_durchschnitt": round(seen["gegen_durchschnitt"], 4),
                           "ueblich": round(proof["rangliste"]["alle"], 4), "geprueft": proof["rangliste"]["geprueft"]},
             "aehnliche_lagen": {
@@ -286,6 +288,10 @@ def advise(folder: Path, day: str | None = None) -> dict:
             "hinweis": "Beratung, keine Entscheidung. geprueft=false heißt: Die Prüfung an ungesehenen Jahren hat keinen Nutzen gezeigt, also nicht "
                        "darauf stützen. Eigene Einstellungen sind ungeprüft. Ein auffälliger Tag ist kein Beweis für Manipulation: erst nach "
                        "einer Nachricht oder einem Firmentermin suchen, ohne Erklärung vorsichtig sein.",
+            "schwankungsformel": {
+                "rechnung": "ueblicher_tag = exp(konstante + Summe aus Faktor * ln(Schwankung der letzten n Tage) + vix * ln(VIX)). Schwankung der letzten "
+                            "n Tage = Wurzel aus dem Mittel der quadrierten ln-Tagesrenditen.",
+                **dict(zip(("konstante", "tage_5", "tage_20", "tage_60", "tage_120", "vix"), (round(float(c), 5) for c in formula)))},
             "aktien": advice}
 
 
