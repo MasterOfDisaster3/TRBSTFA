@@ -6,8 +6,10 @@ import numpy as np
 import pandas as pd
 
 import berater as br
+import berichte_laden as bl
 import merkmale as mk
 import modell as md
+import quartal as qu
 import stops as st
 from laden import SECTOR_ETFS
 
@@ -177,6 +179,98 @@ class Stops(unittest.TestCase):
             self.assertIn("unruhigstes Drittel", text)
         finally:
             st.years.__globals__["FIRST_TEST"], st.SPLIT_YEAR = saved
+
+
+def company_facts(profit: dict[tuple[int, int], float], assets=1000.0, shares=100.0, unit=1.0) -> dict:
+    """Künstliche SEC-Zahlen: profit[(Jahr, Quartal)]. 10-Q melden das laufende Jahr und den Vorjahreszeitraum, 10-K das ganze Jahr."""
+    ends = {1: "03-31", 2: "06-30", 3: "09-30", 4: "12-31"}
+    tags = {t: [] for t in ("NetIncomeLoss", "Revenues", "NetCashProvidedByUsedInOperatingActivities", "Assets", "StockholdersEquity",
+                            "WeightedAverageNumberOfDilutedSharesOutstanding")}
+    for (y, q) in sorted(profit):
+        end = f"{y}-{ends[q]}"
+        filed = (pd.Timestamp(end) + pd.Timedelta(days=35)).strftime("%Y-%m-%d")
+        meta = {"accn": f"{y}-{q}", "form": "10-K" if q == 4 else "10-Q", "filed": filed}
+        for back in (y - 1, y):
+            if all((back, i) in profit for i in range(1, q + 1)):
+                total = sum(profit[back, i] for i in range(1, q + 1)) * unit
+                span = {"start": f"{back}-01-01", "end": f"{back}-{ends[q]}", **meta}
+                for tag, factor in (("NetIncomeLoss", 1), ("Revenues", 10), ("NetCashProvidedByUsedInOperatingActivities", 0.8)):
+                    tags[tag].append({**span, "val": total * factor})
+        tags["Assets"].append({"end": end, **meta, "val": assets * unit})
+        tags["StockholdersEquity"].append({"end": end, **meta, "val": assets * unit / 2})
+        start = f"{y}-{ {1: '01', 2: '04', 3: '07', 4: '10'}[q] }-01"
+        tags["WeightedAverageNumberOfDilutedSharesOutstanding"].append({"start": start, "end": end, **meta, "val": shares})
+    return {"us-gaap": {t: {"units": {"shares" if t.startswith("Weighted") else "USD": v}} for t, v in tags.items()}}
+
+
+class Quartalszahlen(unittest.TestCase):
+    def test_zwoelf_monate_und_ueberraschung(self):
+        rng = np.random.default_rng(2)
+        profit = {(y, q): 10 + q + rng.normal() for y in range(2010, 2015) for q in range(1, 5)}
+        rows = bl.reports(company_facts(profit))
+        flat = [profit[k] for k in sorted(profit)]
+        for i, r in enumerate(rows):
+            if i >= 4:  # ab dem zweiten Jahr
+                self.assertAlmostEqual(r["gewinn"]["NetIncomeLoss"], sum(flat[i - 3:i + 1]), places=6)
+        k = bl.key_figures(rows)
+        change = [flat[i] - flat[i - 4] for i in range(len(flat)) if i >= 4]
+        self.assertAlmostEqual(k[-1]["gewinn_ueberraschung"], change[-1] / np.std(change[-9:-1], ddof=1), places=6)
+        self.assertAlmostEqual(k[-1]["eigenkapitalrendite"], sum(flat[-4:]) / 500, places=6)
+        self.assertEqual(k[-1]["gemeldet"], "2015-02-04")
+
+    def test_wechsel_der_bezeichnung_ist_kein_wachstum(self):
+        profit = {(y, q): 10.0 for y in range(2010, 2014) for q in range(1, 5)}
+        f = company_facts(profit)
+        sales = f["us-gaap"]["Revenues"]["units"]["USD"]
+        new = [x for x in sales if x["filed"] >= "2013-01-01"]
+        f["us-gaap"]["Revenues"]["units"]["USD"] = [x for x in sales if x["filed"] < "2013-01-01"]
+        f["us-gaap"]["RevenueFromContractWithCustomerExcludingAssessedTax"] = {"units": {"USD": [{**x, "val": x["val"] / 2} for x in new]}}
+        k = bl.key_figures(bl.reports(f))
+        self.assertTrue(all(r["wachstum_umsatz"] in (None, 0.0) for r in k))
+
+    def test_bericht_zaehlt_erst_nach_der_meldung_und_splits_stimmen(self):
+        wide, adj, member = world(40, (2009, 2013))
+        p = md.Panel(wide, adj, member, 2010)
+        rows = bl.key_figures(bl.reports(company_facts({(y, q): 10.0 + y - 2009 for y in range(2009, 2014) for q in range(1, 5)}, shares=1e8, unit=1e8)))
+        raw = np.full(p.close.shape, 50.0)
+        moves = pd.DataFrame(columns=["aktie", "tag", "p", "bewegung", "z", "mitglied"])
+        f = qu.features(p, {"S000": {"berichte": rows}}, {"S000": [["2012-06-01", 2.0]]}, raw, moves)
+        value, today = f["gewinn_zu_kurs"][:, 0], p.days[p.weeks]
+        by_filed = {pd.Timestamp(r["gemeldet"]): r for r in rows}
+        for w in range(len(today)):
+            past = [d for d in by_filed if d < today[w] and (today[w] - d).days <= qu.STALE]
+            if past and by_filed[max(past)]["gewinn"]:
+                shares = 1e8 * (2 if max(past) < pd.Timestamp("2012-06-01") else 1)
+                self.assertAlmostEqual(value[w], by_filed[max(past)]["gewinn"] / (shares * 50), places=9)
+            else:
+                self.assertTrue(np.isnan(value[w]))
+        self.assertTrue(np.isnan(f["gewinn_zu_kurs"][:, 1]).all())
+
+    def test_naechster_termin(self):
+        past = [pd.Timestamp(d) for d in ("2023-01-31", "2023-05-02", "2023-08-01", "2023-10-31", "2024-01-30")]
+        self.assertEqual(qu.next_date(past), pd.Timestamp("2024-04-30"))
+
+    def test_berichtstage_finden_sprung_und_aktien_mit_grossen_spruengen(self):
+        saved = md.FIRST_TEST
+        md.FIRST_TEST = 2011
+        try:
+            wide, adj, member = world(120, (2007, 2014))
+            rng, reports = np.random.default_rng(4), {}
+            for j, s in enumerate(member.columns):
+                first = pd.Timestamp("2008-01-15") + pd.Timedelta(days=int(rng.integers(0, 40)))
+                dates = [d for i in range(28) if (d := first + pd.Timedelta(days=91 * i)) <= member.index[-10]]
+                reports[s] = {"termine": [f"{d:%Y-%m-%d}" for d in dates]}
+                sd = float(np.log(wide["close"][s]).diff().std())
+                for d in dates:
+                    jump = np.exp(rng.normal(0, sd * (6 if j % 2 else 2)))
+                    at = member.index.searchsorted(d)
+                    for k in ("open", "high", "low", "close"):
+                        wide[k].iloc[at:, j] *= jump
+            p = md.Panel(wide, adj, member, 2008)
+            text, result = qu.check_dates(p, qu.reactions(p, reports))
+            self.assertEqual(result, {"termin": True, "unruhe": True, "sprunggroesse": True}, "\n".join(text))
+        finally:
+            md.FIRST_TEST = saved
 
 
 if __name__ == "__main__":

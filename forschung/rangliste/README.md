@@ -62,6 +62,29 @@ Der Bot setzt bei jeder Aktie denselben Trailing-Stop von 8 %. `stops.py` prüft
 alle 20 Handelstage angepasst. Bestanden, wenn nach Kosten das Alpha gegen die gleichen Beträge > 0 ist (t-Wert ≥ 2, beide Hälften positiv) und der größte
 Rückgang kleiner ausfällt.
 
+## Quartalszahlen: Prüfplan (festgelegt am 23.12.2026, bevor eine Firmenzahl geladen war)
+
+Kurse allein reichten nicht. Der zweite Versuch gibt dem Modell neue Information: die Zahlen aus den Quartals- und Jahresberichten.
+
+**Daten**
+- Sammeldateien der US-Börsenaufsicht SEC (`companyfacts.zip`, `submissions.zip`), Splits von Yahoo. `berichte_laden.py` bereitet sie auf.
+- Jede Zahl gilt erst ab dem Handelstag nach ihrer Einreichung und so, wie sie damals gemeldet war. Spätere Korrekturen zählen erst ab ihrem Datum.
+- Die Berichte liegen ab 2009 bis 2011 maschinenlesbar vor. Testjahre sind deshalb 2015 bis 2026, Hälften 2015 bis 2020 und 2021 bis 2026.
+
+**Frage 1, Rangliste aus Firmenzahlen:** gleiches Verfahren, gleiche feste Einstellungen und gleiche Kosten wie oben, mit zwei Änderungen: Ziel und Haltedauer sind
+60 statt 20 Handelstage (zwölf zeitversetzte Depots), und die Kennzahlen kommen aus den Berichten (Gewinn- und Umsatzüberraschung, Kursreaktion auf den letzten
+Bericht, Bewertung, Ertragskraft, Wachstum, Verschuldung, Aktienrückkäufe). Dazu nur Kursanstieg über 12 Monate, Schwankung und Branche.
+Bestanden, wenn die vier Punkte von oben erfüllt sind, mit einer höheren Hürde beim ersten.
+
+**Frage 2, Termine:** Was kann der Berater über den nächsten Bericht sagen? Berichtstage sind 8-K-Meldungen mit Punkt 2.02 (Geschäftsergebnis).
+- **Termin:** Vorjahrestermin plus 364 Tage trifft den nächsten Bericht in mindestens 80 % der Fälle auf fünf Handelstage genau.
+- **Unruhe:** Rund um den Bericht (Schluss vom Vortag bis Schluss des Folgetags) ist die Bewegung mindestens 1,5-mal so groß wie an zwei gewöhnlichen Tagen.
+- **Sprunggröße je Aktie:** Wer bei den letzten acht Berichten stärker sprang als üblich, springt auch beim nächsten stärker. Gemessen in üblichen Tagesschwankungen, als
+  Rangkorrelation je Quartal.
+
+**Höhere Hürde:** Das sind mit den vier früheren Versuchen acht geprüfte Aussagen. Bei so vielen Versuchen gilt ein t-Wert erst ab 2,7 als gesichert (Bonferroni, 5 %).
+Das gilt für alle t-Werte in diesem Abschnitt.
+
 ## Weitere Versuche
 
 Jede weitere Variante, die nach dem ersten Ergebnis gerechnet wird, zählt als zusätzlicher Versuch und steht im Bericht.
@@ -98,6 +121,8 @@ venv/bin/python modell.py ORDNER                # Training, Test, Bericht in ORD
 venv/bin/python berater.py ORDNER pruefen       # Aussagen des Beraters prüfen, ORDNER/berater.md
 venv/bin/python berater.py ORDNER               # Rat für alle Aktien, ORDNER/berater.json
 venv/bin/python stops.py ORDNER                 # Stops und Ordergrößen prüfen, ORDNER/stops.md
+venv/bin/python berichte_laden.py ORDNER        # Firmenzahlen aufbereiten (ORDNER/sec), siehe Kopf der Datei
+venv/bin/python quartal.py ORDNER               # Quartalszahlen prüfen, ORDNER/quartal.md
 ```
 
 Kursdaten gehören Yahoo und den Börsen. Sie bleiben lokal und kommen nie ins Repo.

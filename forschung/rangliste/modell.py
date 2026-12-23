@@ -146,6 +146,7 @@ class Panel:
         self.fwd = fwd
         self.y = mk.rank_row(fwd, m & np.isfinite(fwd))[self.row_week, self.row_stock]
         self.year = np.array([self.days[i].year for i in self.weeks])
+        self.use = np.ones(len(self.row_week), bool)  # Zeilen, die ein Modell verwenden darf
 
     def walk_forward(self, extra: str | None = None, seeds: int = SEEDS, shuffle: int | None = None, log=None) -> np.ndarray:
         """Wertung je Woche und Aktie, nur aus Modellen, die das Testjahr nicht kannten."""
@@ -159,8 +160,8 @@ class Panel:
         score = np.full(self.fwd.shape, np.nan)
         for year in range(FIRST_TEST, int(self.year.max()) + 1):
             first_day = int(np.searchsorted(self.days, pd.Timestamp(f"{year}-01-01")))
-            train = (self.weeks + 1 + HORIZON < first_day)[self.row_week]
-            test = (self.year == year)[self.row_week]
+            train = (self.weeks + 1 + HORIZON < first_day)[self.row_week] & self.use
+            test = (self.year == year)[self.row_week] & self.use
             if not test.any() or train.sum() < 5000:
                 continue
             pred = np.mean([fit_predict(x[train], y[train], x[test], s) for s in range(seeds)], axis=0)
@@ -174,6 +175,16 @@ class Panel:
 
 
 # ---------- Auswertung ----------
+
+def luck(score: np.ndarray, fwd: np.ndarray, draws: int = 500) -> float:
+    """Anteil der zufälligen Ranglisten, die vor Kosten schlechter sind als score."""
+    rng, good = np.random.default_rng(1), np.isfinite(score) & np.isfinite(fwd)
+    use = np.nonzero(good.sum(axis=1) >= 50)[0]
+    ex = fwd - (np.where(good, fwd, 0).sum(axis=1) / np.maximum(good.sum(axis=1), 1))[:, None]
+    top = lambda s: np.mean([ex[i][np.argsort(-np.where(good[i], s[i], -np.inf), kind="stable")[:TOP]].mean() for i in use])
+    mine = top(score)
+    return float(np.mean([top(rng.random(score.shape)) < mine for _ in range(draws)]))
+
 
 def nw_t(x: np.ndarray, lag: int) -> float:
     """t-Wert des Mittelwerts nach Newey-West (berücksichtigt, dass sich Zeiträume überlappen)."""
@@ -343,16 +354,7 @@ def evaluate(panel: Panel, total: pd.Series, log=print, draws: int = 500) -> tup
     trades = rsi_trades(panel, score, ew)
     gap, tgap = clustered_diff(trades)
     log("Gegenproben")
-    rng = np.random.default_rng(1)
-    luck = []
-    good = has & np.isfinite(panel.fwd)
-    use = np.nonzero(good.sum(axis=1) >= 50)[0]
-    ex = panel.fwd - (np.where(good, panel.fwd, 0).sum(axis=1) / np.maximum(good.sum(axis=1), 1))[:, None]
-    top_excess = lambda s: np.mean([ex[i][np.argsort(-np.where(good[i], s[i], -np.inf), kind="stable")[:TOP]].mean() for i in use])
-    model_gross = top_excess(score)
-    for _ in range(draws):
-        luck.append(top_excess(rng.random(score.shape)))
-    beaten = float((np.array(luck) < model_gross).mean())
+    beaten = luck(score, panel.fwd, draws)
     fib = {}
     for name, key in (("ohne Marken", None), ("echte Marken", "echt"), ("erfundene Marken", "erfunden")):
         s = panel.walk_forward(key, seeds=2)
