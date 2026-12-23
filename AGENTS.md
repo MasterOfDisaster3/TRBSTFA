@@ -24,6 +24,7 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 | Broker: Schnittstelle, Profile, Konten, Wechsel | `broker/`, `paths.py` (welcher Ordner öffentlich ist und welcher privat) |
 | Labor und Strategien | `lab.py`, `backtest.py`, `strategies.py`, `ideas.py`, `regime.py`, `learn.py` |
 | Denker: Gespräch, Werkzeuge, Modelle | `assistant/` (`tools.py`, `session.py`, `providers.py`, `prompt.py`, `thinker.py`) |
+| KI-Anbieter: an und aus, Reihenfolge, Wechsel, Claude Code und Codex | `assistant/anbieter.py`, `assistant/programs.py`, `assistant/program_provider.py` |
 | Entscheider: schnelle Einordnung von Nachrichten, läuft im Schatten | `decider.py`, `shadow.py`, `world.py`, `advisor.py`, `decider_report.py` |
 | Stellschrauben, die der Denker drehen darf | `tuning.py` |
 | Aktienauswahl, die der Denker ändern darf | `universe.py` |

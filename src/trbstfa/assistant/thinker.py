@@ -17,7 +17,8 @@ from pathlib import Path
 from .. import view
 from . import memory
 from .home import Home
-from .providers import ChatConfig, create, read_config
+from .anbieter import Anbieter
+from .providers import ChatConfig, create
 from .session import Failure, Provider, ProposalReady, ProviderError, Session, Text, ToolFinished
 from .tools import CHANGING, Toolbox, save_pending
 
@@ -33,15 +34,24 @@ Zum Schluss schreibe ich in höchstens zehn Sätzen, was ich gesehen, getan und 
 und ich lese es beim nächsten Rundgang."""
 
 
-def config(path: Path) -> tuple[bool, ChatConfig]:
-    """(täglicher Rundgang eingeschaltet, Sprachmodell). Ohne eigenes Modell in [thinker] gilt das aus dem Gespräch."""
-    raw = tomllib.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    section = raw.get("thinker", {})
-    if section.get("provider"):
-        cfg = ChatConfig(section["provider"], section.get("model", ""), section.get("base_url", ""), section.get("api_key_env", ""))
-    else:
-        cfg = read_config(path)
-    return section.get("enabled") is True, cfg
+def _section(home: Home) -> dict:
+    return tomllib.loads(home.config.read_text(encoding="utf-8")).get("thinker", {}) if home.config.exists() else {}
+
+
+def enabled(home: Home) -> bool:
+    return _section(home).get("enabled") is True
+
+
+def _own(home: Home) -> ChatConfig | None:
+    """Eigenes Modell für den Rundgang aus [thinker]. Ohne Angabe gelten die KI-Anbieter aus den Einstellungen."""
+    s = _section(home)
+    return ChatConfig(s["provider"], s.get("model", ""), s.get("base_url", ""), s.get("api_key_env", "")) if s.get("provider") else None
+
+
+def who(home: Home) -> tuple[str, str]:
+    """(Name, Abrechnung) des Modells für den täglichen Rundgang. Leer, wenn keines bereit ist."""
+    own = _own(home)
+    return (own.model or own.provider, "") if own else Anbieter(home).aktuell(automatic=True)
 
 
 def _task(home: Home) -> str:
@@ -51,12 +61,13 @@ def _task(home: Home) -> str:
     return TASK + world + "".join(f"\n\nMein Rundgang vom {r['time'][:10]}:\n{r['bericht'] or r.get('fehler')}" for r in earlier)
 
 
-def run(home: Home, provider: Provider | None = None, bars: view.Bars | None = None, show=lambda event: None) -> dict:
+def run(home: Home, provider: Provider | None = None, bars: view.Bars | None = None, show=lambda event: None, automatic: bool = False) -> dict:
     """Ein Rundgang. Gibt den gespeicherten Bericht zurück; Fehler des Sprachmodells stehen darin unter „fehler“."""
     text, done, error = "", [], ""
     label = billing = ""
     try:
-        provider = provider or create(config(home.config)[1])
+        own = _own(home)
+        provider = provider or (create(own, home) if own else Anbieter(home).verbinden(automatic))
         label, billing = provider.label, provider.billing
         for event in Session(provider, Toolbox(home, bars)).send(_task(home)):
             show(event)
@@ -81,9 +92,9 @@ def daily(config_path: str | Path | None, state: Path) -> None:
     """Aufruf aus dem Dauerbetrieb. Ein Fehler hier darf Handel und Labor nie aufhalten."""
     try:
         home = Home(Path(config_path or "config.toml").resolve(), Path(state).resolve())
-        if not config(home.config)[0]:
+        if not enabled(home):
             return
-        report = run(home)
+        report = run(home, automatic=True)
         print(f"Denker ({report['modell']}): {report.get('fehler') or report['bericht'][:200]}", flush=True)
     except Exception as exc:  # noqa: BLE001
         print(f"Denker ausgefallen: {exc}", flush=True)

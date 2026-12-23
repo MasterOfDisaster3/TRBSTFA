@@ -159,21 +159,21 @@ class AppTest(unittest.TestCase):
             await pilot.press("escape")
             await self.until(pilot, lambda: not isinstance(app.screen, module.Picker))
             await self.until(pilot, lambda: app.query_one(module.Composer).text == "Hallo")
-        with mock.patch.object(present, "local_models", lambda: ["qwen"]):
+        with mock.patch.object(present, "local_models", lambda: []):
             self.run_app(play)
 
     def test_choosing_a_local_model_is_saved_without_touching_the_rest(self):
         from unittest import mock
-        from trbstfa.assistant.providers import read_config
+        from trbstfa.assistant.anbieter import Anbieter
         from trbstfa.tui import app as module
 
         async def play(app, pilot):
             app.submit("/modell")
             await self.until(pilot, lambda: isinstance(app.screen, module.Picker))
-            await pilot.press("down", "down", "enter")
+            await pilot.press("down", "down", "down", "enter")
             await self.until(pilot, lambda: app.session)
-            cfg = read_config(app.home.config)
-            self.assertEqual((cfg.provider, cfg.model), ("openai_compatible", "qwen"))
+            order = Anbieter(app.home).lesen()["rollen"][0]["reihenfolge"]
+            self.assertEqual((order[0], app.session.provider.label), ("lokal", "qwen (lokal)"))
             self.assertIn('[brain]\nprovider = "rule_based"', app.home.config.read_text())
         with mock.patch.object(present, "local_models", lambda: ["qwen"]):
             self.run_app(play)
