@@ -10,8 +10,7 @@ from unittest import mock
 from test_assistant import Script, fake_bars, home_in
 
 from trbstfa import notes, settings
-from trbstfa.assistant import launch, present, web
-from trbstfa.assistant.providers import read_config
+from trbstfa.assistant import present, web
 from trbstfa.assistant.session import ProviderError, Text, ToolCall
 from trbstfa.assistant.web import Chat
 
@@ -116,16 +115,18 @@ class ChatTest(unittest.TestCase):
 
     def test_choosing_a_model(self):
         chat = Chat(self.home, fake_bars(self.home))
-        self.assertFalse(chat.status()["verbunden"])
-        self.assertEqual([r["art"] for r in chat.send("Hallo")], ["fehler"])
-        self.assertIn("local:qwen", [a["id"] for a in chat.status()["auswahl"]])
-        self.assertTrue(chat.waehle("local:qwen")["ok"])
-        self.assertEqual((read_config(self.home.config).model, chat.status()["modell"]), ("qwen", "qwen"))
-        for bad in ("local", "gibtsnicht", ""):
-            self.assertFalse(chat.waehle(bad)["ok"], bad)
-        with mock.patch.object(launch.shutil, "which", lambda name: None):
+        with mock.patch.object(present, "local_models", lambda: []):
+            self.assertFalse(chat.status()["verbunden"])
+            self.assertEqual([r["art"] for r in chat.send("Hallo")], ["fehler"])
+        with mock.patch.object(present, "local_models", lambda: ["klein", "qwen"]):
+            self.assertIn("lokal:qwen", [a["id"] for a in chat.status()["auswahl"]])
+            self.assertEqual(chat.status()["modell"], "klein")
+            self.assertTrue(chat.waehle("lokal:qwen")["ok"])
+            self.assertEqual(chat.status()["modell"], "qwen")
+            for bad in ("lokal:fremd", "gibtsnicht", "entscheider-lokal", ""):
+                self.assertFalse(chat.waehle(bad)["ok"], bad)
             self.assertIn("nicht installiert", chat.waehle("claude")["text"])
-        self.assertEqual(read_config(self.home.config).model, "qwen")
+            self.assertEqual(chat.status()["modell"], "qwen")
 
     def test_jobs_show_their_name_not_the_whole_order(self):
         chat = self.chat([Text("Fertig.")])

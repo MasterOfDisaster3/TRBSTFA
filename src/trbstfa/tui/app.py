@@ -26,8 +26,8 @@ from textual.widgets.option_list import Option
 
 from .. import notes, settings, view
 from ..assistant import present
+from ..assistant.anbieter import Anbieter
 from ..assistant.home import Home
-from ..assistant.providers import ChatConfig, create
 from ..assistant.session import Done, Failure, ProposalReady, ProviderError, Session, Text, ToolFinished, ToolStarted
 from ..assistant.tools import Toolbox, confirm, load_pending, save_pending
 from ..assistant.web import note_hint
@@ -251,6 +251,7 @@ class TrbStfa(App):
         self.toolbox = Toolbox(home, self.bars)
         self.session: Session | None = None
         self._provider = provider           # nur für Tests vorgegeben
+        self.engines, self.engine = Anbieter(home), ""
         self.area, self.busy, self.cancelled = "talk", False, False
         self.said: list[str] = []
         self.filter, self.symbol, self.zoom, self.row = 0, None, 3, 0
@@ -317,6 +318,7 @@ class TrbStfa(App):
         self.set_interval(5, self._new_notes)
         self.set_interval(0.1, self._spin)
         self._hints()
+        self._name_engine()
         self._load_plans()
 
     async def _opening(self) -> None:
@@ -481,10 +483,8 @@ class TrbStfa(App):
 
     def _new_notes(self) -> None:
         """Eine Notiz, die gerade im Chart entsteht, geht gleich an den Denker. Seine Antwort steht dann dort und hier."""
-        if self.busy or not (self.session or self._provider or self._chat_config().provider):
-            return
-        fresh = next((n for n in notes.open_notes(self.home.notes) if n["id"] not in self._known_notes), None)
-        if fresh:
+        fresh = None if self.busy else next((n for n in notes.open_notes(self.home.notes) if n["id"] not in self._known_notes), None)
+        if fresh and (self.session or self._provider or self.engine):
             self._known_notes.add(fresh["id"])
             if notes.claim(self.home.notes, fresh["id"]):  # sonst antwortet schon die App
                 about = f" zu {fresh['symbol']}" if fresh.get("symbol") else ""
@@ -513,11 +513,7 @@ class TrbStfa(App):
     def _model_name(self) -> str:
         if self.session:
             return f"{self.session.provider.label}, {self.session.provider.billing}"
-        cfg = self._chat_config()
-        return present.model_name(cfg) or "kein Modell gewählt: /modell"
-
-    def _chat_config(self) -> ChatConfig:
-        return present.chat_config(self.home)
+        return self.engine or "kein Modell gewählt: /modell"
 
     def _spin(self) -> None:
         if self.busy:
@@ -680,8 +676,10 @@ class TrbStfa(App):
 
     async def _connect(self) -> bool:
         """Verbindet das gewählte Modell. Ohne Wahl öffnet sich die Auswahl."""
+        def connect():
+            return self._provider or (self.engines.verbinden() if self.engines.bereit() else None)
         try:
-            provider = self._provider or (create(self._chat_config()) if self._chat_config().provider else None)
+            provider = await self._in_background(connect)
         except ProviderError as exc:
             await self.notice(f"{exc}.", f"{exc.hint}. Oder ein anderes Modell wählen: /modell" if exc.hint else "", True)
             return False
@@ -692,17 +690,35 @@ class TrbStfa(App):
         return True
 
     async def _choose_model(self) -> bool:
-        options = await self.run_worker(present.model_choices, thread=True).wait()
+        options = await self._in_background(self.engines.auswahl)
         choice = await self.push_screen_wait(Picker("Womit soll der Denker denken?", "↑ ↓ wählen, Enter übernimmt, Esc schließt. Später ändern mit /modell", options))
-        if choice in (None, "claude", "codex"):
-            if choice:
-                await self._outside(choice)
+        if choice is None or choice == "chatgpt" and not await self._chatgpt_login():
             return False
-        if choice == "chatgpt" and not await self._chatgpt_login():
+        answer = await self._in_background(lambda: self.engines.waehlen(choice))
+        if not answer["ok"]:
+            await self.notice(answer["text"], answer["hinweis"], True)
             return False
-        present.save_choice(self.home, present.chosen(choice))
-        self.session = self._provider = None
-        return await self._connect()
+        self._provider = None
+        self._name_engine()
+        return self.session is not None or await self._connect()
+
+    async def _in_background(self, work: Callable):
+        """Ergebnis eines Aufrufs, der auf ein anderes Programm oder das Netz wartet. Die Oberfläche läuft inzwischen weiter."""
+        def attempt() -> tuple[object, ProviderError | None]:
+            try:
+                return work(), None
+            except ProviderError as exc:
+                return None, exc
+        result, problem = await self.run_worker(attempt, thread=True).wait()
+        if problem:
+            raise problem
+        return result
+
+    @work(thread=True)
+    def _name_engine(self) -> None:
+        """Wer als Nächstes antwortet, für die Fußzeile."""
+        self.engine = self.engines.aktuell()[0]
+        self.call_from_thread(self._hints)
 
     async def _chatgpt_login(self) -> bool:
         from ..assistant.chatgpt_login import Login
