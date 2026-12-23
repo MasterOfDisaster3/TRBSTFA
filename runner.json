@@ -1787,6 +1787,10 @@
     {
       "time": "2026-12-23T09:14:57+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T09:20:00+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -3134,11 +3138,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "a54b24fe-be8a-32a4-b351-358c6e123c8d",
       "ca3f07b8-f8bc-3c7e-ac9e-ad2c4d588986",
       "b4c07cd4-1db3-3756-949b-567e5da1b255",
       "43abbf44-7d1e-3237-a4f8-84a8c4907d37",
@@ -3154,10 +3159,10 @@
       "51a680eb-d38d-37ed-a32d-d88b3692c161",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
-      "38810283-db83-3049-a3f2-ea129dbc350d",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
+      "38810283-db83-3049-a3f2-ea129dbc350d",
       "772b092f-6cc9-38fd-af7c-d79a80114a30",
       "659e1bc4-734f-3596-9d77-1927e8a4bb3d",
       "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
@@ -3404,24 +3409,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:50:18+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Majority of investors see an AI capex cliff by 2028, Barclays survey shows",
-          "link": "https://finance.yahoo.com/markets/stocks/article/majority-of-investors-see-an-ai-capex-cliff-by-2028-barclays-survey-shows-164858289.html?.tsrc=rss"
-        },
-        {
-          "title": "Qualcomm’s Next Growth Story Could Have Very Little to Do With Smartphones",
-          "link": "https://247wallst.com/investing/2026/12/22/qualcomms-next-growth-story-could-have-very-little-to-do-with-smartphones/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:50:19+00:00",
       "symbol": "GOOGL",
@@ -6578,6 +6565,21 @@
         {
           "title": "Prosus shares rise after Tencent jumps on report of Intel AI chip commitments",
           "link": "https://finance.yahoo.com/technology/ai/articles/prosus-shares-rise-tencent-jumps-090817123.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T09:19:58+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Bitcoin und Anthropic Research, was im Moment keine direkte Einflussfaktor auf die Aktie ANTs Kurs ist. Das Makro-Marktindikatoren sind gemischt und geben keine klare Tendenz. Daher bleibt die Strategie unverändert.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Bitcoin Rallies After Anthropic Research on Quantum Threat",
+          "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rallies-anthropic-research-quantum-055708069.html?.tsrc=rss"
         }
       ]
     }
