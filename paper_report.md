@@ -4,34 +4,34 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,365.00 |
-| Marktwert Portfolio | 927.81 | 868.89 |
-| Liquidität (Cash) | 9,105.74 | 8,527.52 |
-| **Depotwert gesamt** | **10,033.55** | **9,396.42** |
-| **Performance seit Start** | **+33.55 (+0.34 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.69 % | |
+| Startkapital | 10,000.00 | 9,367.00 |
+| Marktwert Portfolio | 928.53 | 869.75 |
+| Liquidität (Cash) | 9,105.74 | 8,529.34 |
+| **Depotwert gesamt** | **10,034.27** | **9,399.10** |
+| **Performance seit Start** | **+34.27 (+0.34 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.74 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.79
-- MSFT (aufwaerts): hold – Kurs 458.70
-- NVDA (volatil): hold – Kurs 138.63; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- AMZN (aufwaerts): hold – Kurs 272.00
-- GOOGL (abwaerts): hold – Kurs 288.62
-- META (aufwaerts): hold – Kurs 730.21
-- JPM (seitwaerts): hold – Kurs 309.27
+- AAPL (aufwaerts): hold – Kurs 343.11
+- MSFT (aufwaerts): hold – Kurs 458.86
+- NVDA (volatil): hold – Kurs 138.96; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- AMZN (aufwaerts): hold – Kurs 272.29
+- GOOGL (abwaerts): hold – Kurs 289.24; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- META (aufwaerts): hold – Kurs 730.85
+- JPM (seitwaerts): hold – Kurs 309.51
 - XOM (aufwaerts): hold – Kurs 159.43
-- KO (aufwaerts): hold – Kurs 93.53
-- SPY (seitwaerts): hold – Kurs 732.41
-- SH (abwaerts): hold – Kurs 33.47
-- PSQ (abwaerts): hold – Kurs 26.53
+- KO (aufwaerts): hold – Kurs 93.49
+- SPY (seitwaerts): hold – Kurs 732.78
+- SH (volatil): hold – Kurs 33.46
+- PSQ (abwaerts): hold – Kurs 26.51
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 309.27 | 927.81 | +1.61 |
+| JPM | 3 | 304.38 | 309.51 | 928.53 | +1.68 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
