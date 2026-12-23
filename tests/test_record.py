@@ -125,7 +125,8 @@ class RecordTests(unittest.TestCase):
     def test_buy_is_recorded_and_broken_recorder_does_not_stop_trading(self):
         bars = synthetic(1300, 2)
         top = max(b.high for b in bars[-130:])  # neues Hoch nach ruhigen Tagen: kein Widerstand, Stop nah genug
-        bars += [Bar(bars[-1].time + timedelta(days=i), top, top, top * 0.98, top, 1) for i in range(1, 13)]
+        quiet = [top * (1 - 0.0005 * i) for i in range(1, 13)]  # leicht fallend, damit erst der letzte Kurs das Signal auslöst
+        bars += [Bar(bars[-1].time + timedelta(days=i), c, c, c * 0.98, c, 1) for i, c in enumerate(quiet, 1)]
         data = {"AAA": bars, "EURUSD=X": synthetic(10, 4)}
         rep = {"AAA": {r: {"family": "sma_cross", "params": [2, 3], "test": {"net_return_pct": 1, "sharpe": 1}}
                        for r in ("aufwaerts", "abwaerts", "seitwaerts", "volatil")}}
