@@ -117,18 +117,24 @@ def laptop_active(state: Path) -> bool:
 
 
 def stand_in(state: Path, base: list[str], minutes: int = 320, every: int = 900, decide_minutes: int = 60) -> bool:
-    """Vertretung auf GitHub, solange der Rechner schweigt. Endet, sobald er sich meldet, bei Handelsschluss oder wenn die Zeit
-    um ist. True: Es wird noch vertreten, ein neuer Lauf soll übernehmen."""
+    """Vertretung auf GitHub, solange der Rechner schweigt. Meldet er sich, pausiert sie. Sie endet erst, wenn er eine Stunde lang
+    durchgehend arbeitet: Ein zugeklappter Laptop wacht zwischendurch für einen einzelnen Lauf auf. Sie endet auch bei
+    Handelsschluss oder wenn die Zeit um ist. True: Es wird noch vertreten, ein neuer Lauf soll übernehmen."""
     from dataclasses import replace
-    ends, last_decision = time.time() + minutes * 60, 0.0
+    ends, last_decision, back_since = time.time() + minutes * 60, 0.0, None
     while True:
         started, now = time.time(), datetime.now(timezone.utc)
         sync_down(state)
-        if not trading(now) or laptop_active(state):
+        active = laptop_active(state)
+        back_since = (back_since or started) if active else None
+        if not trading(now) or (active and started - back_since >= 3600):
             print("Vertretung beendet: " + ("Der Rechner arbeitet wieder" if trading(now) else "Handelsschluss"), flush=True)
             return False
         if started >= ends:
             return True
+        if active:
+            time.sleep(300)
+            continue
         runner = _load(state / "runner.json", {})
         settings = settings_from_config("config.toml")
         settings = replace(settings, risk_level=runner.get("risk_level", settings.risk_level))  # config.toml liegt nur auf dem Rechner

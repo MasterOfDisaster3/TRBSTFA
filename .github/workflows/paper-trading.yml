@@ -1,7 +1,7 @@
 # Paper-Trading auf GitHub-Servern: Sicherung für den Dauerbetrieb auf dem Laptop (`trbstfa watch`).
 # Läuft der Laptop (Commit von trbstfa-laptop in den letzten 30 Minuten), setzt GitHub aus.
 # GitHub lässt die meisten geplanten Starts aus. Deshalb viele Startversuche abseits der vollen Stunde, und ein Lauf, der den
-# Laptop vermisst, bleibt da und prüft alle 15 Minuten, bis der Laptop zurück ist oder die Börse schließt (`trbstfa vertretung`).
+# Laptop vermisst, bleibt da und prüft alle 15 Minuten, bis der Laptop eine Stunde durchgehend arbeitet oder die Börse schließt (`trbstfa vertretung`).
 # Spielgeld, keine Broker-Verbindung, keine echten Orders.
 name: Paper-Trading
 
@@ -61,7 +61,7 @@ jobs:
         working-directory: repo
         run: |
           if git ls-remote --exit-code --heads origin paper-state >/dev/null; then
-            git fetch --depth 1 origin paper-state:refs/remotes/origin/paper-state
+            git fetch --depth 30 origin paper-state:refs/remotes/origin/paper-state
             git worktree add --detach state origin/paper-state
           else
             git worktree add --detach state
@@ -75,7 +75,9 @@ jobs:
           if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.live }}" = "true" ]; } && [ -d state ] && \
              [ "$(git -C state log -1 --format=%cn 2>/dev/null)" = "trbstfa-laptop" ]; then
             age=$(( $(date +%s) - $(git -C state log -1 --format=%ct) ))
-            if [ "$age" -lt 1800 ]; then
+            # Im Handel zählt erst ein durchgehend arbeitender Laptop, ein zugeklappter wacht nur für einzelne Läufe auf
+            runs=$(git -C state log --since="1 hour ago" --format=%cn | grep -c trbstfa-laptop || true)
+            if [ "$age" -lt 1800 ] && { [ "$LIVE" != "1" ] || [ "$runs" -ge 6 ]; }; then
               echo "Laptop hat vor $((age / 60)) Minuten gearbeitet, GitHub setzt aus." | tee -a "$GITHUB_STEP_SUMMARY"
               echo "SKIP=1" >> "$GITHUB_ENV"
             fi
