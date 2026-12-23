@@ -89,6 +89,8 @@ class RepertoireBrain(Brain):
         self.repertoire, self.holdings = repertoire, holdings
         self.last_regime: dict[str, str | None] = {}
         self.last_strategy: dict[str, str | None] = {}
+        self.last_signal: dict[str, int] = {}
+        self.last_why: dict[str, str] = {}  # warum gehandelt oder nicht gehandelt wurde (für die Trainingsdaten)
 
     def propose(self, snapshot: MarketSnapshot, mode: Mode):  # type: ignore[override]
         closes = [b.close for b in snapshot.bars["1d"]]
@@ -98,12 +100,15 @@ class RepertoireBrain(Brain):
         spec = StrategySpec(entry["family"], tuple(entry["params"])) if entry else None
         self.last_strategy[snapshot.symbol] = spec.label() if spec else None
         signal = spec.build()(closes)[-1] if spec else 0
+        self.last_signal[snapshot.symbol] = signal
+        why_not = self.last_why
         prof = getattr(self, "profile", None)
         if signal == -1 and not (prof and prof.allow_short):
             signal = 0  # Leerverkauf auf dieser Risikostufe nicht erlaubt
         qty = self.holdings.get(snapshot.symbol, 0)
         price = snapshot.price
         label = spec.label() if spec else None
+        why_not[snapshot.symbol] = "signal"
         if qty > 0 and signal != 1:
             why = f"{regime}: {label} steigt aus" if spec else f"{regime}: keine Strategie für diese Marktlage"
             return Proposal(snapshot.symbol, Side.SELL, 1.0, price, None, None, why)
@@ -111,17 +116,22 @@ class RepertoireBrain(Brain):
             why = f"{regime}: {label} deckt ein" if spec else f"{regime}: keine Strategie für diese Marktlage, Short eindecken"
             return Proposal(snapshot.symbol, Side.BUY, 1.0, price, None, None, why)
         if qty != 0 or signal == 0 or snapshot.symbol in getattr(self, "blocked", set()):
+            why_not[snapshot.symbol] = ("position_gehalten" if qty != 0 else "gesperrt" if signal != 0
+                                        else "kein_signal" if spec else "keine_strategie")
             return None
         from .risk_profile import allowed_for_horizon
         days_left = getattr(self, "days_left", None)
         if days_left is not None and days_left <= 2:
+            why_not[snapshot.symbol] = "horizont"
             return None  # Anlagehorizont endet: keine neuen Positionen mehr
         if not allowed_for_horizon(spec.family, spec.params, days_left):
+            why_not[snapshot.symbol] = "horizont"
             return None  # Strategie hält zu lange für den verbleibenden Anlagehorizont
         stop, target = (prof.stop_pct, prof.target_pct) if prof else (STOP_PCT, TARGET_PCT)
         if prof and prof.max_volatility is not None:
             from .risk_profile import annual_volatility
             if annual_volatility(closes) > prof.max_volatility:
+                why_not[snapshot.symbol] = "zu_volatil"
                 return None  # Titel schwankt zu stark für die gewählte Risikostufe
         if signal == 1:
             return Proposal(snapshot.symbol, Side.BUY, 0.8, price, price * (1 - stop),
@@ -142,6 +152,50 @@ def _lagebild(brain, symbol: str) -> str:
     if macro:
         parts.append("Makro 5 Tage: " + ", ".join(f"{k} {v:+.1f} %" for k, v in macro.items() if v is not None))
     return "\n".join(parts)
+
+
+def _record_news(brain, symbol, items, relevant, entry) -> None:
+    recorder = getattr(brain, "recorder", None)
+    if recorder is not None:
+        ids = {i["id"] for i in relevant}
+        recorder.write("news", {"symbol": symbol, "decision": entry["decision"], "by": entry["by"], "reason": entry["reason"],
+                                "context": entry.get("context"),
+                                "items": [{**i, "relevant": i["id"] in ids} for i in items]})
+
+
+def _record_decision(recorder, symbol, bars, live, regime, result, new_fills, decided, brain, broker, runner, prof,
+                     repertoire, before) -> None:
+    """Wissensstand dieser Entscheidung für die Trainingsdaten, ohne spätere Ergebnisse."""
+    from .record import indicators
+    ipo = regime == "ipo"
+    entry = repertoire.get(symbol, {}).get(regime) or {}
+    pos = broker.positions.get(symbol)
+    research = getattr(brain, "research", {})
+    why = brain.last_why.get(symbol) if decided and not ipo else None
+    recorder.decision({
+        "symbol": symbol, "price": bars[-1].close, "price_time": bars[-1].time.isoformat(), "provisional_bar": live,
+        "prev_day": bars[-2].time.date().isoformat() if len(bars) > 1 else None,
+        "prev_close": bars[-2].close if len(bars) > 1 else None,
+        "kind": "strategie" if decided else "stehende_order",
+        "regime": regime, "strategy": brain.last_strategy.get(symbol),
+        "strategy_test": {k: (entry.get("test") or {}).get(k) for k in ("net_return_pct", "max_drawdown_pct", "sharpe", "trades")}
+        if entry else None,
+        "signal": brain.last_signal.get(symbol) if decided and not ipo else None,
+        "why": "risikopruefung" if result.action == "rejected" else why,
+        "action": result.action, "detail": result.detail,
+        "fills": [{"side": f.side.value, "qty": f.quantity, "price": f.price, "fees": f.fees, "reason": f.order_reason}
+                  for f in new_fills],
+        "before": before,
+        "position": {"qty": pos.quantity, "avg_price": pos.avg_price, "stop": pos.stop_loss, "target": pos.take_profit}
+        if pos else {"qty": 0},
+        "account": {"equity": round(broker.equity(), 2), "cash": round(broker.cash, 2), "risk_level": prof.level},
+        "indicators": indicators(bars, provisional=live),
+        "ipo": runner.get("ipo", {}).get(symbol) if ipo else None,
+        "research": {k: (research.get(symbol) or {}).get(k) for k in ("time", "bias", "reason", "risks")},
+        "macro": (research.get("_makro") or {}).get("werte"),
+        "news": [{k: n.get(k) for k in ("time", "decision", "by", "reason")} for n in runner.get("news_log", [])
+                 if n["symbol"] == symbol and n["decision"] != "nicht_gefragt"][-3:],
+    })
 
 
 def _strategy_context(symbol, brain, broker) -> str:
@@ -187,6 +241,7 @@ def _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, 
             "time": checked, "symbol": symbol, "decision": "nicht_gefragt", "by": "Vorfilter", "asked": False,
             "reason": f"Keine der {len(new)} neuen Schlagzeilen nennt {symbol} ({names}) im Titel",
             "headlines": [{"title": i["title"], "link": i["link"]} for i in new[:3]]})
+        _record_news(brain, symbol, new, [], runner["news_log"][-1])
         del runner["news_log"][:-200]
         return ""
     context = _strategy_context(symbol, brain, broker)
@@ -200,6 +255,7 @@ def _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, 
              "context": context, "headlines": [{"title": i["title"], "link": i["link"]} for i in relevant[:5]]}
     runner.setdefault("news_log", []).append(entry)
     del runner["news_log"][:-200]
+    _record_news(brain, symbol, new, relevant, entry)
     decision = review["decision"]
     if decision == "kauf_pausieren":
         from datetime import timedelta
@@ -558,7 +614,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
 def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
                    starting_cash: float = 10_000.0, fx_symbol: str = "EURUSD=X", intraday: bool = False,
                    live_price=None, news_fetch=None, news_brain: Brain | None = None, decide: bool = True,
-                   risk_level: int = 5, notify=None, horizon_days: int = 0) -> str:
+                   risk_level: int = 5, notify=None, horizon_days: int = 0, recorder=None) -> str:
     """Tageslauf (nach Börsenschluss): Strategien entscheiden über Käufe und Verkäufe.
     Intraday-Lauf (GitHub-Sicherung alle 15 Minuten): nur Kurse und offene Orders prüfen.
     Live-Lauf (live_price gesetzt, Dauerbetrieb): aktueller Kurs gilt als vorläufiger Tagesschluss,
@@ -590,6 +646,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     blocked |= {sym for sym, r in research.items() if not sym.startswith("_") and r.get("bias") == "negativ"}
     brain.blocked = blocked
     brain.profile = prof
+    brain.recorder = recorder
     runner.setdefault("start_date", datetime.now(timezone.utc).date().isoformat())
     if horizon_days and not runner.get("horizon_end"):
         from datetime import date, timedelta
@@ -616,6 +673,8 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
             log.append(f"- {symbol}: keine Kursdaten ({exc})")
             continue
         held_before = broker.open_positions().get(symbol, 0)
+        fills_before = len(journal.fills()) if recorder is not None else 0
+        before = {"qty": held_before, "cash": round(broker.cash, 2)}
         news_note = ""
         if live_price is not None:
             try:
@@ -718,6 +777,15 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
                                             "Anlagehorizont erreicht"))
             journal.record_fill(fill)
             result = StepResult(symbol, "executed", "Anlagehorizont erreicht, Position verkauft", fill)
+        if recorder is not None and not intraday:
+            new_fills = journal.fills()[fills_before:]
+            decided = decide or live_price is None
+            if decided or new_fills:
+                try:
+                    _record_decision(recorder, symbol, bars, live_price is not None, regime, result, new_fills, decided,
+                                     brain, broker, runner, prof, repertoire, before)
+                except Exception as exc:  # Mitschreiben darf den Handel nie stören
+                    log.append(f"- {symbol}: Trainingsdaten nicht gespeichert ({exc})")
         if result.action == "executed" or held_before != broker.open_positions().get(symbol, 0):
             log.append(f"- **{symbol}** ({regime}): {result.action} – {result.detail}")
         else:

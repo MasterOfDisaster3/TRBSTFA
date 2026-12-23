@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .data import fetch_bars, fetch_live
+from .data import fetch_bars, fetch_intraday, fetch_live
 from .news import fetch_news
 from .paper_runner import _load, _save, run_lab, run_paper_step
 
@@ -70,7 +70,8 @@ def sync_up(state: Path, label: str) -> None:
         _git(state, "push", "--quiet", "origin", "HEAD:paper-state")
 
 
-def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, level: int = 5) -> str:
+def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, level: int = 5,
+          recorder=None) -> str:
     """Ein Durchlauf; gibt die Art des Laufs zurück."""
     local = now.astimezone(VIENNA)
     weekday = local.weekday() < 5
@@ -78,18 +79,20 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
     kind = "ruhe"
     if weekday and 8 <= local.hour < 22:
         run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=decide,
-                       risk_level=level)
+                       risk_level=level, recorder=recorder)
         kind = "handel"
     elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
-        run_paper_step(state, watchlist, risk_level=level)
+        run_paper_step(state, watchlist, risk_level=level, recorder=recorder)
         run_lab(state, watchlist, brain=brain)
         runner = _load(state / "runner.json", {})
         runner["daily_done"] = local.date().isoformat()
         _save(state / "runner.json", runner)
+        if recorder is not None:
+            recorder.end_of_day(watchlist, fetch_bars, lambda s: fetch_intraday(s, "1m"))
         kind = "tagesabschluss"
     else:
         run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=False,
-                       risk_level=level)
+                       risk_level=level, recorder=recorder)
         kind = "nachrichten"
     runner = _load(state / "runner.json", {})
     relab = runner.pop("relab", [])
@@ -105,6 +108,14 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
 def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes: int = 60,
           config: str | None = "config.toml", once: bool = False) -> None:
     brain = brain_from_config(config)
+    from .record import Recorder, RecordingBrain, default_dir
+    recorder = None
+    try:
+        recorder = Recorder(default_dir(state), state)
+        brain = RecordingBrain(brain, recorder) if brain else None
+        print(f"Trainingsdaten: {recorder.dir}", flush=True)
+    except (OSError, ValueError) as exc:
+        print(f"Trainingsdaten werden nicht gespeichert: {exc}", flush=True)
     from .risk_profile import DISCLAIMER, watchlist_for
     level = risk_level_from_config(config)
     watchlist = watchlist_for(watchlist, level)
@@ -120,7 +131,7 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
         decide = started - last_decision >= decide_minutes * 60 - 5
         try:
             sync_down(state)
-            kind = cycle(state, watchlist, brain, decide, now, level)
+            kind = cycle(state, watchlist, brain, decide, now, level, recorder)
             if kind.startswith("handel") and decide:
                 last_decision = started
             sync_up(state, kind)

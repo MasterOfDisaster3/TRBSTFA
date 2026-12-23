@@ -59,11 +59,18 @@ def main(argv: list[str] | None = None) -> int:
     cap.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST + ["F", "NOK", "SOFI", "PLUG", "RHM.DE", "SAP.DE"]))
     cap.add_argument("--out", default="state/cap_study_report.md")
 
+    ds = sub.add_parser("data-status", help="Umfang der lokal gespeicherten Trainingsdaten zeigen")
+    ds.add_argument("--state", default="state")
+
     dash = sub.add_parser("dashboard", help="Dashboard als HTML-Datei erzeugen")
     dash.add_argument("--state", default="state")
     dash.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
 
     args = parser.parse_args(argv)
+    if args.command == "data-status":
+        from .record import Recorder, default_dir
+        print(Recorder(default_dir(Path(args.state)), Path(args.state)).status())
+        return 0
     if args.command == "dashboard":
         from .dashboard import build_dashboard
         from .data import fetch_bars

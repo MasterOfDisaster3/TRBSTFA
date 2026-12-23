@@ -129,6 +129,12 @@ trbstfa watch --state state --config config.toml --interval 300 --decide-minutes
 - Sprachmodell optional und kostenlos lokal, z. B. Ollama (`provider = "openai_compatible"`, `base_url = "http://localhost:11434/v1"`). Ohne Modell entscheidet eine Stichwortregel über Nachrichten.
 - Liegt `state` in einem Git-Worktree des Branches `paper-state`, wird jeder Durchlauf gepusht. GitHub Actions springt nur ein, wenn der Rechner länger als 30 Minuten schweigt.
 
+## Trainingsdaten für ein eigenes Modell
+
+Im Dauerbetrieb schreibt der Bot mit, was er bei jeder Strategieentscheidung wusste: Kurs, Marktlage, Indikatoren (RSI, Durchschnitte, MACD, Bollinger, ATR, Fibonacci-Rücksetzer, Ichimoku), Strategie, Depot, Lagebild und Nachrichten, auch wenn er nicht handelt. Dazu kommen alle Schlagzeilen, die Rohantworten des Sprachmodells, Tages- und Minutenkerzen und später das Ergebnis nach 1, 5 und 20 Handelstagen. Eingaben und Ergebnisse liegen getrennt, damit beim Training kein Wissen aus der Zukunft einfließt.
+
+Die Dateien bleiben lokal unter `data/training` (änderbar mit `TRBSTFA_DATA_DIR`) und werden nie nach GitHub geschoben. Umfang anzeigen: `trbstfa data-status`. Aufbau der Dateien: `src/trbstfa/record.py`. Die GitHub-Sicherung schreibt keine Trainingsdaten.
+
 ## Lizenz
 
 **PolyForm Noncommercial License 1.0.0** – siehe [LICENSE](LICENSE) und [NOTICE](NOTICE).
