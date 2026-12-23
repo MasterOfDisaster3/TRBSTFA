@@ -16,8 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .brain.base import Brain
-from .broker import PaperBroker
-from .broker.paper import _Position
+from .broker import Broker, PaperBroker
 from .data import fetch_bars
 from .engine import Engine, StepResult
 from .explain import reason_text
@@ -497,8 +496,7 @@ def _ipo_step(symbol, bars, info, broker, journal, prof, runner, stamp, decide: 
 
 def _broker_from_state(data: dict, fees: FeeModel, starting_cash: float) -> PaperBroker:
     broker = PaperBroker(cash=data.get("cash", starting_cash), fees=fees)  # feste Stops, Trailing-Stop nur bei Börsengängen
-    broker.positions = {s: _Position(**p) for s, p in data.get("positions", {}).items()}
-    broker.last_prices = data.get("last_prices", {})
+    broker.load_state(data)
     return broker
 
 
