@@ -243,11 +243,11 @@ def _engines(home: Home):
 class AppServer:
     """Server der App. `last_seen` ist der Zeitpunkt (time.monotonic) der letzten Anfrage."""
 
-    def __init__(self, home: Home, data: AppData | None = None, port: int = PORT, chat=None, engines=None):
+    def __init__(self, home: Home, data: AppData | None = None, port: int = PORT, chat=None):
         self.home, self.data = home, data or live_data(home.state)
         self.chat = chat if chat is not None else _chat(home)
         self.person = Account(home)  # Profil, Einstellungen, Zugänge
-        self.engines = engines if engines is not None else _engines(home)  # KI-Anbieter je Aufgabe
+        self.engines = _engines(home)  # KI-Anbieter je Aufgabe
         self.token, self.last_seen = secrets.token_urlsafe(24), time.monotonic()
         handler = type("Handler", (_Handler,), {"app": self})
         try:

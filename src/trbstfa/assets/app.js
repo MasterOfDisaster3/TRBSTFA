@@ -429,11 +429,12 @@ class Profile {
   platforms(list) { // Status: aktiv, bereit (angebunden, nicht ausgewählt) oder geplant. Steuer, Papierkonto und Kosten können fehlen.
     const look = {aktiv: [' ok', 'check'], bereit: ['', 'link']};
     return this.card('Handelsplattformen', 'link', list.map(p => { const [cls, ico] = look[p.status] || ['', 'clock'], more = [p.steuer, p.papierkonto && 'Papierkonto möglich', typeof p.kosten_jahr === 'number' && `etwa ${num(p.kosten_jahr, 0)} € Orderkosten im Jahr`].filter(Boolean).join(' · '), can = p.status === 'bereit' && p.wechselbar;
-      return h('div', 'platform', h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), can ? btn('ghost', `Zu ${p.name} wechseln`, () => this.askMove(p.id, false), 'Wechseln') : h('span', 'chip' + cls, icon(ico), p.status)), can && this.moving?.id === p.id && this.confirmMove(p)); }));
+      return h('div', 'platform', h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), this.asking === p.id ? h('span', 'step', el('i', 'spin'), el('span', '', 'prüft')) : can ? btn('ghost', `Zu ${p.name} wechseln`, () => this.askMove(p.id, false), 'Wechseln') : h('span', 'chip' + cls, icon(ico), p.status)), can && this.moving?.id === p.id && this.confirmMove(p)); }));
   }
   /* Brokerwechsel: Der Server beschreibt erst die Folgen (warnung). Gewechselt wird nur mit bestaetigt, danach lädt die Seite neu, weil Konto, Verlauf und Gespräch andere sind. */
   async askMove(id, sell, sure = false) {
-    if (this.asking) return; this.asking = true; let r; try { r = await this.src.change('broker', {id, verkaufen: sell, bestaetigt: sure}); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.asking = false;
+    if (this.asking) return; this.asking = id; this.render(); let r; // die Verbindung zu prüfen dauert bis zu zehn Sekunden
+    try { r = await this.src.change('broker', {id, verkaufen: sell, bestaetigt: sure}); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.asking = null;
     if (r.ok) { this.src.restart(r); return; } this.moving = r.warnung ? {id, sell, warning: r.warnung} : null; if (!r.warnung) this.app.toast(r); this.render(); this.root.querySelector(r.warnung ? '.platform-ask [aria-pressed=true]' : '.platform .ghost')?.focus();
   }
   confirmMove(p) {
