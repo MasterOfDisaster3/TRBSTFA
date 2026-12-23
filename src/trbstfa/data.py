@@ -1,8 +1,9 @@
 """Marktdaten ohne Broker-Konto.
 
-Standardquelle: öffentliche Chart-Schnittstelle von Yahoo Finance (kein Schlüssel nötig,
-inoffiziell, nur für private Tests und Paper-Trading gedacht; Kurse können verzögert sein).
-Optional: Twelve Data mit eigenem Schlüssel (TRBSTFA_TWELVEDATA_KEY, kostenloser Plan verfügbar).
+Mit Schlüssel: Twelve Data (twelve.py), kostenlos und für den eigenen automatischen Handel erlaubt. Dann fragt der Bot Yahoo nicht mehr
+nach Kursen. Rohstoffe, Volatilitätsindex und europäische Aktien fehlen dort im kostenlosen Zugang.
+Ohne Schlüssel: öffentliche Chart-Schnittstelle von Yahoo Finance. Sie ist inoffiziell, und Yahoos Nutzungsbedingungen
+erlauben automatisierte Abrufe nur mit Erlaubnis. Sie ist deshalb nur eine Übergangslösung.
 """
 
 from __future__ import annotations
@@ -15,14 +16,14 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import net, vault
+from . import net, twelve
 from .models import Bar
 
-_UA = {"user-agent": net.BROWSER}
+_UA = {"user-agent": net.BOT}
 
 
-def _get_json(url: str, timeout: float = 30.0) -> dict:
-    req = urllib.request.Request(url, headers=_UA)
+def _get_json(url: str, timeout: float = 30.0, headers: dict | None = None) -> dict:
+    req = urllib.request.Request(url, headers={**_UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read())
 
@@ -59,6 +60,8 @@ def fetch_yahoo(symbol: str, range_: str = "5y", interval: str = "1d") -> list[B
 
 def fetch_meta(symbol: str) -> dict:
     """Währung, Art und Name einer Aktie, wie Yahoo sie führt."""
+    if twelve.key():
+        return twelve.meta(symbol)
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=5d&interval=1d"
     meta = _get_json(url)["chart"]["result"][0]["meta"]
     return {"currency": meta.get("currency"), "type": meta.get("instrumentType"),
@@ -76,43 +79,15 @@ def parse_events(result: dict) -> list[dict]:
 
 
 def fetch_events(symbol: str, range_: str = "5y") -> list[dict]:
+    if twelve.key():
+        return []  # kostet dort 20 Abrufe je Aktie; die Kurse sind schon um Splits bereinigt
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}"
            f"?range={range_}&interval=1d&events=div%2Csplits")
     return parse_events(_get_json(url)["chart"]["result"][0])
 
 
-def fetch_twelvedata(symbol: str, outputsize: int = 1250, interval: str = "1day") -> list[Bar]:
-    key = vault.lookup("TRBSTFA_TWELVEDATA_KEY")
-    if not key:
-        raise RuntimeError("Der Schlüssel für Twelve Data fehlt")
-    query = urllib.parse.urlencode(
-        {"symbol": symbol, "interval": interval, "outputsize": outputsize, "apikey": key, "order": "ASC"}
-    )
-    data = _get_json(f"https://api.twelvedata.com/time_series?{query}")
-    if data.get("status") != "ok":
-        raise RuntimeError(data.get("message", "Twelve Data Fehler"))
-    return [
-        Bar(
-            datetime.fromisoformat(v["datetime"]).replace(tzinfo=timezone.utc),
-            float(v["open"]), float(v["high"]), float(v["low"]), float(v["close"]), float(v.get("volume", 0)),
-        )
-        for v in data["values"]
-    ]
-
-
-def fetch_bars(symbol: str, source: str = "auto") -> list[Bar]:
-    if source == "auto":
-        try:
-            return fetch_yahoo(symbol)
-        except Exception:
-            if vault.lookup("TRBSTFA_TWELVEDATA_KEY") and "=" not in symbol:
-                return fetch_twelvedata(symbol)
-            raise
-    if source == "yahoo":
-        return fetch_yahoo(symbol)
-    if source == "twelvedata":
-        return fetch_twelvedata(symbol)
-    raise ValueError(f"Unbekannte Datenquelle: {source}")
+def fetch_bars(symbol: str) -> list[Bar]:
+    return twelve.fetch(symbol) if twelve.key() else fetch_yahoo(symbol)
 
 
 INTRADAY_RANGE = {"1m": "5d", "5m": "60d", "15m": "60d", "60m": "730d"}
@@ -120,12 +95,17 @@ INTRADAY_RANGE = {"1m": "5d", "5m": "60d", "15m": "60d", "60m": "730d"}
 
 def fetch_intraday(symbol: str, interval: str = "15m") -> list[Bar]:
     """Intraday-Kerzen (kostenlos nur begrenzt rückwirkend, siehe INTRADAY_RANGE)."""
+    if twelve.key():
+        return twelve.fetch(symbol, interval, twelve.RECENT)
     return fetch_yahoo(symbol, INTRADAY_RANGE[interval], interval)
 
 
-def fetch_live(symbol: str) -> list[Bar]:
+def fetch_live(symbol: str, max_age: int = twelve.RECENT, urgent: bool = False) -> list[Bar]:
     """Minutenkerzen des laufenden Handelstags (US-Werte nahezu in Echtzeit, europäische Börsen meist
-    15 Min. verzögert). Der Bot wertet Hoch und Tief seit der letzten Prüfung aus."""
+    15 Min. verzögert). Der Bot wertet Hoch und Tief seit der letzten Prüfung aus.
+    max_age (Sekunden) und urgent teilen bei Twelve Data das Kontingent ein, Yahoo liefert immer frisch."""
+    if twelve.key():
+        return twelve.live(symbol, max_age, urgent)
     return fetch_yahoo(symbol, "1d", "1m")
 
 

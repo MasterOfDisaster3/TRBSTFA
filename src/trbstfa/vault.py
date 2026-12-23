@@ -59,7 +59,7 @@ ACCESS = {a.id: a for a in (
     Access("openrouter", "OPENROUTER_API_KEY", "OpenRouter", "Für Entscheidungsmodelle aus dem Netz. Wird nach Verbrauch abgerechnet.",
            "https://openrouter.ai/settings/keys", r"sk-or-", "Ein Schlüssel von OpenRouter beginnt mit sk-or-.",
            "https://openrouter.ai/api/v1/key", (("authorization", "Bearer {}"),)),
-    Access("twelvedata", "TRBSTFA_TWELVEDATA_KEY", "Twelve Data", "Zweite Quelle für Kurse, falls Yahoo ausfällt. Es gibt einen kostenlosen Zugang.",
+    Access("twelvedata", "TRBSTFA_TWELVEDATA_KEY", "Twelve Data", "Kurse für US-Aktien. Ersetzt Yahoo, der kostenlose Zugang reicht.",
            "https://twelvedata.com/account/api-keys", check="https://api.twelvedata.com/api_usage", headers=(("authorization", "apikey {}"),)),
     Access("ntfy", "TRBSTFA_NTFY_TOPIC", "ntfy", "Meldungen aufs Handy. Erfinde einen langen Themennamen und abonniere ihn in der App ntfy.",
            "https://ntfy.sh", r"[A-Za-z0-9_\-]{16,64}$", "Mindestens 16 Zeichen, nur Buchstaben, Ziffern, _ und -. Wer den Namen errät, liest mit."),

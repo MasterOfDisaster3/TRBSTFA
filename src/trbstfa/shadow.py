@@ -34,7 +34,7 @@ def find_reports(symbol: str, headlines: list[dict], timeout: float = 15.0) -> l
         words = [w for w in re.findall(r"[A-Za-z0-9]{3,}", h["title"]) if w.lower() in _words(h["title"]) - own][:5]
         url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
             {"q": f'"{name}" {" ".join(words)} when:3d', "hl": "en-US", "gl": "US", "ceid": "US:en"})
-        req = urllib.request.Request(url, headers={"user-agent": net.BROWSER})
+        req = urllib.request.Request(url, headers={"user-agent": net.BOT})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             out += parse_reports(resp.read())
     return out

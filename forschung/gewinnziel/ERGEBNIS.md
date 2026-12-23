@@ -21,7 +21,9 @@ Die Regel hilft bei zwei von vier Einstiegen und schadet bei keinem. Deshalb ist
   Der Vorteil kommt aus der Auswahl der Trades und daraus, dass weniger gehandelt und länger gehalten wird.
 - **Keine Variante schlägt einfaches Halten.** Alle Indexaktien gleich gewichtet halten: +11,8 % pro Jahr. Beste Varianten: 7 bis 8,7 %.
 - **Je Trade liegt jede Variante hinter dem Markt**, zwischen -0,15 % und -0,53 %.
-- Kauf am Boden des Trendkanals: Filter ab 2:1 nicht belegt (t = 0,25). Vorläufig, weil die Kanalerkennung noch einfach ist.
+- Kauf am Boden des Trendkanals: Filter ab 2:1 nicht belegt (t = 0,25), gerechnet mit einem einfachen Kanal.
+  Mit der neuen Kanalerkennung wird das nicht wiederholt: `forschung/timeframes` hat damit gemessen, dass der Boden auf Tageskerzen seit 2016
+  nicht öfter hält als ein beliebiger Kurs derselben Aktie (58,4 % gegen 58,7 %). Stop, Ziel und Kosten machen daraus keinen Vorteil.
 - Nur ein Trailing-Stop von 8 %, ohne Ziel: besser als `heute` bei drei Einstiegen (t = 2,26, 4,44, 8,31), beim vierten nicht belegt (1,57).
 
 Alle Zahlen sind eher zu gut, weil Kurse ausgeschiedener Indexaktien fehlen.
