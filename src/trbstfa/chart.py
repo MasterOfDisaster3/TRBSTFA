@@ -19,7 +19,7 @@ from .regime import classify
 from .schedule import VIENNA
 from .strategies import FAMILIES, StrategySpec, _rsi
 from .trades import ratio, trade_rows
-from .view import next_actions, strategies
+from .view import SELL_RULE, next_actions, strategies
 from .zones import analyse, de
 
 ASSETS = Path(__file__).parent / "assets"
@@ -263,7 +263,7 @@ class ChartData:
                          "trail_pct": pos.get("trail_pct"), "pnl_pct": round((price / pos["avg_price"] - 1) * 100, 2)} if pos else None,
             "plan": self.plan(symbol), "strategies": self.strategies(symbol),
             "strategy": {"label": f"{entry['family']}{tuple(entry['params'])}", "buy": strategy_text(entry["family"], entry["params"])[0],
-                         "sell": view.SELL_RULE} if entry else None,
+                         "sell": SELL_RULE} if entry else None,
             "rsi_why": rsi_reason(entry, regime, [b.close for b in bars], fees),
             "thoughts": thoughts_for(symbol, runner, repertoire, research, ipo.get("events", []), regime),
         }
