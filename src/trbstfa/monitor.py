@@ -15,6 +15,7 @@ committet und gepusht. GitHub Actions springt nur ein, wenn der Rechner länger 
 from __future__ import annotations
 
 import subprocess
+import tempfile
 import time
 import traceback
 from datetime import datetime, timezone
@@ -55,10 +56,29 @@ def sync_down(state: Path) -> None:
         _git(state, "reset", "--quiet", "--hard", "refs/remotes/origin/paper-state")
 
 
+def without_headlines(runner: dict) -> dict:
+    """Schlagzeilen gehören den Medien und dürfen nicht in den öffentlichen Branch. Einschätzung und Begründung bleiben."""
+    return {**runner, "news_log": [{**n, "headlines": []} for n in runner.get("news_log", [])]}
+
+
+def _stage(state: Path) -> bool:
+    """Merkt alles zum Hochladen vor, runner.json ohne Schlagzeilen. Auf dem Rechner behält die Datei sie."""
+    _git(state, "add", "-A")
+    if not (state / "runner.json").exists():
+        return True
+    with tempfile.TemporaryDirectory() as tmp:
+        public = Path(tmp) / "runner.json"
+        _save(public, without_headlines(_load(state / "runner.json", {})))
+        blob = _git(state, "hash-object", "-w", str(public)).stdout.strip()
+    return bool(blob) and _git(state, "update-index", "--cacheinfo", f"100644,{blob},runner.json").returncode == 0
+
+
 def sync_up(state: Path, label: str) -> None:
     if not (state / ".git").exists():
         return
-    _git(state, "add", "-A")
+    if not _stage(state):
+        print("Zustand nicht hochgeladen: Schlagzeilen ließen sich nicht entfernen", flush=True)
+        return
     stamp = datetime.now(VIENNA).strftime("%Y-%m-%d %H:%M")
     if _git(state, "-c", "user.name=trbstfa-laptop", "-c", "user.email=trbstfa-laptop@users.noreply.github.com",
             "commit", "--quiet", "-m", f"Laptop {label} {stamp}").returncode == 0:
