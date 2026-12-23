@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,363.00 |
-| Marktwert Portfolio | 1,855.30 | 1,737.12 |
-| Liquidität (Cash) | 8,170.85 | 7,650.37 |
-| **Depotwert gesamt** | **10,026.15** | **9,387.49** |
+| Startkapital | 10,000.00 | 9,372.00 |
+| Marktwert Portfolio | 1,855.30 | 1,738.79 |
+| Liquidität (Cash) | 8,170.85 | 7,657.72 |
+| **Depotwert gesamt** | **10,026.15** | **9,396.51** |
 | **Performance seit Start** | **+26.15 (+0.26 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.18 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen spezifische Ereignisse und keine allgemeinen Trends. Die erste Nachricht bespricht die Sicherheitsrisiken von AI-Technologien, während die zweite Nachricht sich auf Steuerfragen konzentriert. Diese Ereignisse haben keine klare Kursrelevanz und könnten erst mit der nächsten)
-- NVDA (volatil): hold – Kein Signal; 5 neue Meldung(en), Sprachmodell: neu_pruefen (NVIDIA hat sowohl positive als auch negative Nachrichten erhalten. Eine mögliche Partnerschaft mit SpaceX könnte positive Auswirkungen haben, während eine Niederschlagung der Kreditbewertung und eine Notstandstransferplanung potenzielle Risiken darstellen. Diese Neuigkeiten könnten die Fundamentalan)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten sowohl auf positive als auch negative Entwicklungen hin. Der VIX Index ist gesunken, was eine reduzierte Marktvorfreude nahelegt. Rohölpreise sind gestiegen, was die Aktienpreise positiv beeinflusst. Allerdings gibt es Risiken wie die potenzielle Steigerung von US-Zinsen, Glo)
+- AAPL (aufwaerts): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: unveraendert (positive Veröffentlichungen bezüglich der Verkaufsleistungen und AI-Marktprospekt, makroökonomisch stabilisierende Indikatoren, aber Risiken durch US-China-Handelsbeziehungen)
+- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Nachricht bezieht sich auf IBM und potenzielle steigende Tokenpreise, die keine direkte und kürzfristige Auswirkung auf MSFT haben. Die aktuelle positive Trendlinie und die stabilisierten Börsenindizes weisen auf eine fortbestehende positive Marktkonstellation hin.)
+- NVDA (volatil): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AMZN (aufwaerts): hold – Kein Signal; 6 neue Meldung(en), Sprachmodell: unveraendert (neutrale Schlagzeilen ohne klare Kursimpulse)
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten deuten auf positive Entwicklungen hin, insbesondere in Bezug auf die AI-Ausgaben und die KI-Strategie von Meta. Obwohl es gesundheitsbedingte Risiken und mögliche Zuwächse in den Rohstoffkursen gibt, sind diese im Moment noch nicht konkrete Negativereignisse. Die Rohstoffkurszu)
+- JPM (seitwaerts): hold – Kein Signal; 4 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- XOM (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- KO (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf den allgemeinen Wert von Coca-Cola in Tech-Portfolio-Anlegerstrategien und hat keinen direkten Einfluss auf die Aktie KO. Die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.)
+- SPY (seitwaerts): hold – Kein Signal
 - SH (seitwaerts): hold – Kein Signal
 - PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe

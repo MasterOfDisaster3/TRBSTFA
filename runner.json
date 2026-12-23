@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9362999433997033,
+  "fx_rate_to_eur": 0.9371999750187499,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1907,6 +1907,10 @@
     {
       "time": "2026-12-23T13:18:24+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T14:19:39+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1914,6 +1918,9 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "8857550f-09cf-3e2f-a434-2dd5d41085d7",
+      "89858ddf-ec61-3fd9-be12-5b102df99430",
+      "99511dd4-606e-345b-96e5-5663e7e169a0",
       "c9d8153d-441c-33dd-9f53-9c49def750f6",
       "807a855c-1e84-3505-b536-307f4541dd4e",
       "48cbdebb-62f6-3daf-826e-b4e140829801",
@@ -1922,14 +1929,16 @@
       "db8a53bf-a8a1-3dfb-bc18-e4ed22adf3f4",
       "2e0ce3a9-3227-3f9e-8ca9-5d9b0fdd9cd0",
       "141cebbd-19ab-3b10-b71c-6592ff817194",
-      "e60f716b-505e-3f6a-809a-d030d2491cb3",
-      "3f37387d-4525-3402-9d2e-4098e49e5f24",
       "7e203972-6fd7-3369-bfa4-1884a8575d30",
-      "0980894c-30a8-37b3-81dc-410979ed6b7d",
+      "451425f6-c7ff-3462-a969-bdcc812ca26e",
       "5a2c03cc-bcbe-3960-8074-367856c51f0b",
+      "7d168054-0094-3aea-bea8-fd42a51b07e0",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "842bdbaa-5783-3c0b-b71d-9837a933750c",
       "6576a1d4-c5ce-31bf-b1bf-7241776503b7",
+      "e60f716b-505e-3f6a-809a-d030d2491cb3",
+      "3f37387d-4525-3402-9d2e-4098e49e5f24",
+      "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "ea0a2db4-fc93-3420-93d6-c5fe8a49c3af",
       "654a4548-42b7-32cf-8e29-d37a19f07e98",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
@@ -2024,26 +2033,31 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "2be1d918-c5de-3ee6-a61a-6ef3acbc6d25",
       "83cfafe2-77b4-351c-8da0-8105bc7487ea",
       "c2987728-daa1-3f36-a9ee-6d19b075cedf",
       "67d1e731-4f53-3529-9986-013694068cfc",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
-      "92e80596-9251-3beb-9ed1-a315b311a25c",
       "1d1091bf-5af4-3f76-adac-7a3bc11fd0c1",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
+      "6925e996-fefe-37b9-8ab4-76d1f9433193",
+      "b42983a8-7dfa-3ec6-984e-0817a43e2d50",
+      "451425f6-c7ff-3462-a969-bdcc812ca26e",
       "291cd88f-7e7e-4856-b387-9a80bb38ff3d",
       "efd244f7-3a0f-3845-8377-493c6be829ef",
       "5a2c03cc-bcbe-3960-8074-367856c51f0b",
+      "7d168054-0094-3aea-bea8-fd42a51b07e0",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "6e071ecc-30bc-3a82-990f-e45296639e6a",
       "dcd7b02b-e242-3e10-a9f3-5018d787459a",
+      "62d1afca-5511-4c0d-82a1-bdd938c86e05",
+      "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
+      "842bdbaa-5783-3c0b-b71d-9837a933750c",
+      "92e80596-9251-3beb-9ed1-a315b311a25c",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "680afd5f-b9f0-3435-afcb-dc590f8eee72",
       "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
-      "62d1afca-5511-4c0d-82a1-bdd938c86e05",
-      "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
-      "842bdbaa-5783-3c0b-b71d-9837a933750c",
       "3a098609-57f4-34f6-b901-ee6d07557fa4",
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
@@ -2212,6 +2226,25 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "330dea3d-bf2a-4fd0-8094-bbce2f671630",
+      "7895c86a-4f6c-3119-a173-45888533be7f",
+      "a11427da-0eae-37b4-83b8-a557882ccf87",
+      "f2f191a8-c288-3b4f-8147-6270a53cbd0d",
+      "30977958-4369-3d62-9746-f6e80130c659",
+      "cc9b22a5-b772-3e27-948c-4027d5f4b570",
+      "9f1997d8-aeaf-3485-a3f2-5d1b7796ea32",
+      "fa5a1d6c-6b80-3820-898f-635037702214",
+      "823f17eb-d65e-3cab-b051-4c702b41b084",
+      "f33aaef6-4966-35c4-9090-0f215c014813",
+      "3d6efb61-4dbe-3d1b-a8d2-11b19dcd8eb1",
+      "bc18d38b-eae4-3d65-b351-2fbdca46a43c",
+      "c73a8d69-1cda-3674-aab7-0500a6eef482",
+      "e0ba4925-5419-3526-a9b1-05c05dd9bd40",
+      "54006675-800c-3e2b-a4e6-75f6e40af89a",
+      "8e62c1a4-dfe1-3b06-956b-0ccb6bdd8410",
+      "163bab7c-89db-4e52-951d-723959d2a1bc",
+      "605ad357-86d1-3b12-bf47-9a49e7f2f286",
+      "1276c42b-40ce-3ba7-9b8c-13f0f0b273e8",
       "49d0ba94-504e-3765-ac26-b43c7e0a49c8",
       "e287fbc6-160d-33c8-be89-f2080d6b4e57",
       "30d3a7a7-1d5a-3db9-8f1b-ef195fdeb2ca",
@@ -2492,46 +2525,40 @@
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "3aafc1ff-54d4-35dd-85e8-674f1dec688a",
       "258b2408-0132-3f56-a127-b49421c86e85",
-      "b6c801b1-eb67-3138-ba1a-93d0566e300d",
-      "476109eb-e73f-356b-8544-5eda5b2d32a1",
-      "a52eab8f-ad16-328a-b5a6-0d31cd63b93d",
-      "c7906ac8-a799-3611-9ee4-651a203b1bba",
-      "c1421352-d60a-30ad-8d96-1be6e27bd9b8",
-      "c282fb9e-3cfa-4747-81f5-439d3d4aa02a",
-      "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1",
-      "708342d9-65ca-30ed-9d45-f19442c9a216",
-      "50266684-1727-3e90-bb26-77e5eec0df52",
-      "3892e498-14ca-3d42-8234-c1c35aa6eab0",
-      "4359ca57-5a78-3518-9f72-e0b9a4cf9a9a",
-      "42c105da-71f5-3ce4-9784-357ee601bd6e",
-      "385f1fa2-3614-3349-9464-4dd6640f6ca5",
-      "57e87ad2-6f87-3d5b-a108-09270993f566",
-      "87f5af15-9d00-397a-83ff-06001ca72015",
-      "51e4be81-aa39-37a7-a476-f200ba26489e",
-      "f09e3a55-aa15-4500-9755-e0147297c9eb",
-      "5b7eb7d9-ad04-3afd-b500-592c2751db9c",
-      "7f5808a5-c52e-3745-93c5-dd3f1b4cecb9",
-      "2b6db0b6-9300-348b-9730-d21bf871c0f7"
+      "b6c801b1-eb67-3138-ba1a-93d0566e300d"
     ],
     "AMZN": [
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
+      "7b42f071-48b5-39de-a078-a691648eeec0",
+      "e1f75407-eb2f-3d46-a619-2650486ce6d8",
+      "fc75879f-a829-3bfc-a1cd-73bc5eab0165",
+      "d0639c8d-dfe5-3806-ac72-59205a38a9d7",
+      "b42983a8-7dfa-3ec6-984e-0817a43e2d50",
+      "3fa2a385-835d-33c1-88ed-876a2dd8328c",
+      "3f3eedd4-c7a7-3109-9d99-2e6715f7b058",
+      "710bfb48-435b-3ae0-9112-e490f5302c0f",
       "7e203972-6fd7-3369-bfa4-1884a8575d30",
       "6add9602-cc56-3d52-96b3-ba8b6b022d65",
       "993113be-4ddd-3c39-8b85-05e6befffc15",
+      "2be1d918-c5de-3ee6-a61a-6ef3acbc6d25",
+      "be1d86a5-6d39-3bd1-b47a-14cae3bceccf",
+      "6925e996-fefe-37b9-8ab4-76d1f9433193",
+      "deebaa3a-3105-31b7-b9fb-0fe3a66724d2",
+      "451425f6-c7ff-3462-a969-bdcc812ca26e",
+      "bc04cbf6-5a4a-350f-ac77-c5a628d9ee35",
+      "7d168054-0094-3aea-bea8-fd42a51b07e0",
+      "d90c1302-0923-3835-b1dd-d53c94a35a0e",
       "e41570d9-9987-3508-800a-86c376a2b5a3",
       "aae10ce3-332f-31c3-9b35-82873aa07d47",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
-      "be1d86a5-6d39-3bd1-b47a-14cae3bceccf",
       "61ecd9d8-5e38-3477-98b0-5173e6b99024",
       "35bdc641-6bfc-3853-88e9-60878c8fa315",
       "01961a70-3daf-31cd-8cb5-115de23762bc",
       "585df3c5-135e-3a32-a0b6-18b1417730b0",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
-      "bc04cbf6-5a4a-350f-ac77-c5a628d9ee35",
       "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
       "85e682da-50e4-35d0-850b-43e1b89d0d81",
       "06de5cff-b908-3397-a20f-06f90d264610",
-      "d90c1302-0923-3835-b1dd-d53c94a35a0e",
       "5a8d137c-59e5-3319-a7a7-29522e6fadbb",
       "741be27d-70ee-3d74-b56b-455202f6c0e4",
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
@@ -2727,6 +2754,15 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "7b42f071-48b5-39de-a078-a691648eeec0",
+      "6925e996-fefe-37b9-8ab4-76d1f9433193",
+      "8857550f-09cf-3e2f-a434-2dd5d41085d7",
+      "2be1d918-c5de-3ee6-a61a-6ef3acbc6d25",
+      "10c57154-e424-3377-b288-9ea34813202b",
+      "9424f6e6-200b-3d0d-9078-582316317e1a",
+      "54006675-800c-3e2b-a4e6-75f6e40af89a",
+      "451425f6-c7ff-3462-a969-bdcc812ca26e",
+      "f88c3b52-df16-3055-82a7-bbce2b1c711d",
       "701b1cbb-ad99-349d-9b7a-c73b5291398f",
       "747d1583-a722-44ca-950a-90748256a14c",
       "413e60e9-7777-318b-ac98-40ab16f44c92",
@@ -2734,6 +2770,7 @@
       "c06ae8d6-ab73-3774-aa93-6767021c1276",
       "0fe9fb8c-4449-3756-8727-120c34290700",
       "ff851edb-1072-3bc3-89d7-5c926b373dab",
+      "7d168054-0094-3aea-bea8-fd42a51b07e0",
       "b5c238a3-cab2-3ec0-aa6c-33b7f377b4d4",
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "47cee045-7c7f-3b00-800f-854df0e817d8",
@@ -2923,25 +2960,32 @@
     ],
     "META": [
       "6d2339c4-95f0-49ea-8235-47863fb8b4d1",
+      "7b42f071-48b5-39de-a078-a691648eeec0",
+      "e0ba4925-5419-3526-a9b1-05c05dd9bd40",
+      "54006675-800c-3e2b-a4e6-75f6e40af89a",
       "ff851edb-1072-3bc3-89d7-5c926b373dab",
       "20ae2dc6-bde4-370e-bb3a-ea13f1c3d032",
       "9b7e3733-5ea7-33a6-9f52-c62909fbf045",
       "c6bdf77a-f395-358d-826c-1a2ae4eaf8a1",
       "6e071ecc-30bc-3a82-990f-e45296639e6a",
+      "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
+      "6925e996-fefe-37b9-8ab4-76d1f9433193",
+      "8857550f-09cf-3e2f-a434-2dd5d41085d7",
+      "451425f6-c7ff-3462-a969-bdcc812ca26e",
+      "c06ae8d6-ab73-3774-aa93-6767021c1276",
+      "d90c1302-0923-3835-b1dd-d53c94a35a0e",
+      "7d168054-0094-3aea-bea8-fd42a51b07e0",
+      "62d1afca-5511-4c0d-82a1-bdd938c86e05",
+      "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
+      "e98d1c79-f92d-36d2-aace-de9e202fa557",
+      "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
       "8868086c-4d38-35b5-a225-b750bd29cab2",
       "ee36d714-1e5c-328c-8289-17b1970c2770",
       "43be1789-4ceb-3aff-8772-45f2aba64998",
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
-      "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
-      "c06ae8d6-ab73-3774-aa93-6767021c1276",
-      "d90c1302-0923-3835-b1dd-d53c94a35a0e",
-      "62d1afca-5511-4c0d-82a1-bdd938c86e05",
-      "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
-      "e98d1c79-f92d-36d2-aace-de9e202fa557",
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
       "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
-      "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "92e80596-9251-3beb-9ed1-a315b311a25c",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
@@ -3058,10 +3102,14 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "c2796913-56e2-3bd3-b40d-e072049c3dce",
+      "54aad2de-bcc7-350a-82fb-306ef685dd2c",
+      "dd9f8b97-10c6-3d73-b9b7-3f08d4657406",
+      "60c3cf8a-09f5-3a74-a5c5-718377693700",
       "46c24dab-3b4b-3cf0-81c4-29c1d38f4a99",
       "fb5ae718-eed8-38a4-ab07-1324607e4d77",
-      "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
+      "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "dc2e8c92-d476-3a00-bb12-f2b95fb1fad1",
       "dc882831-1140-3cec-9382-9a3243d9fb8c",
       "5995b9b8-08e5-3ac0-9c50-ed51d4ee2336",
@@ -3069,13 +3117,13 @@
       "4e04b8f9-5d51-36bc-9f64-08ff07df21b5",
       "1346a3ae-4a04-3437-9c1a-c92f10b1cd09",
       "0f4c752e-0b81-3c69-9a2c-2861ed778e70",
-      "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
-      "b73ee6c4-4888-38b5-9f0a-0a0a5b50af4b",
       "92f46d67-ea73-3b1b-a329-6bbad4e3b609",
       "2132d70c-7287-3425-b605-11d613eee3fc",
       "7fa27b9e-7a60-323d-9ad4-153f2dc6cb27",
       "7115616c-6d77-3345-b6f7-8bc690910345",
       "7671c11c-a079-31bb-9b36-1a2cfb5938f9",
+      "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
+      "b73ee6c4-4888-38b5-9f0a-0a0a5b50af4b",
       "188b42b1-e667-33c5-a7a1-0ee63c56b33c",
       "eafd4523-33fa-33f9-84bc-4858fe234fa1",
       "253c8f31-4f2e-3ea6-9ed1-e2abd3faf303",
@@ -3127,9 +3175,11 @@
       "f612f8f1-8117-3a29-bc40-937be07ceb0a"
     ],
     "XOM": [
+      "e95e9382-8049-3d06-8c80-1dbb94f80231",
       "92c2f3c1-8cc0-395e-821c-c40ad3dacaca",
       "255eeb7e-58ff-3252-a8ea-18ad3db48053",
       "645f471e-b866-34fa-83e1-4c984a6ce48c",
+      "0b643d7c-0df6-36f6-baea-c30fc37abe2f",
       "e60f716b-505e-3f6a-809a-d030d2491cb3",
       "afcb6f71-dc9b-37e5-b277-7c7c9f7648af",
       "473ad38c-070f-349d-bc37-73bdca39db25",
@@ -3163,6 +3213,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "166d50ec-1ca1-3207-8cc8-15d57710cbf1",
       "12dfc6c6-7ecb-3b93-b5a1-dc8bcaa99859",
       "69dc2b98-b965-31ae-b4fe-0ca57851ad25",
       "25e91ed7-3a29-37f9-a7bc-58d810efc985",
@@ -3170,7 +3221,6 @@
       "0dc963cc-0b16-3eab-a3c9-1f8fb3d0ee20",
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
       "c6a764d0-3e7c-3a2e-a00f-7cb7e7759e08",
-      "0358ba27-4000-34c8-8b0c-cd06194ec9c8",
       "596672f7-181b-3b72-aa21-4410420daec6",
       "cc70ef45-ab5c-3d61-b720-d0a3b94cec47",
       "3aed5922-da6b-331a-9f89-cf185cd17a28",
@@ -3182,6 +3232,7 @@
       "b59cee83-bbda-3a01-b5c6-2785fbaa04ca",
       "85ee99ef-5b44-3082-a3b4-64edc4058cda",
       "a843146f-3583-345c-84ad-7e4bdde7e9f0",
+      "0358ba27-4000-34c8-8b0c-cd06194ec9c8",
       "0cc3c2e2-ceb5-3111-8200-e47bd259c3e6",
       "0930fd11-45b1-32a5-aab8-b11ad98fd536",
       "7aafc815-4d81-3740-a733-27580f955a45",
@@ -3219,13 +3270,14 @@
       "b5256d93-8801-3700-9930-a67bdb295094"
     ],
     "SPY": [
+      "302cfcbb-2551-3409-9baf-15ca7aa92ecd",
       "223d304d-8b28-3d8d-800e-e81b7a3acbf7",
+      "6edd3868-1c54-3979-b2ae-9f3c4bd96d90",
       "c59dd5a8-430d-3319-b168-da0c5a049397",
       "b75e375b-ecfe-3164-9bc6-38b217e5e565",
       "2bfe5e7a-971c-3ed6-a635-75b4a9684257",
       "e6eeccef-0d17-3ccc-90f6-9362755181a2",
       "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
-      "665f706f-b374-3510-9153-93440fbc589b",
       "8cf0c2b2-d493-33af-8fee-bc75bdd455ec",
       "e98d1c79-f92d-36d2-aace-de9e202fa557",
       "6576a1d4-c5ce-31bf-b1bf-7241776503b7",
@@ -3238,6 +3290,7 @@
       "f3a8d463-ba03-3cac-ba2a-886772e8da72",
       "433173d4-c1ce-3fdd-b938-dadb93b2fbe2",
       "4a143035-891b-3f7c-a0b4-d5b4869bea38",
+      "665f706f-b374-3510-9153-93440fbc589b",
       "aa8090a7-4424-317d-b653-28d694735d36",
       "df695399-d77e-33d0-b562-b9d07155d7d1",
       "a5f168c6-54b5-3344-9f76-454cd5ec6ff1",
@@ -3308,21 +3361,30 @@
     ],
     "ANT": [
       "163bab7c-89db-4e52-951d-723959d2a1bc",
+      "f33aaef6-4966-35c4-9090-0f215c014813",
+      "10c57154-e424-3377-b288-9ea34813202b",
+      "5e9749b9-556d-33b1-b97e-d060ffb695b1",
+      "9a0b7f91-3079-3586-a152-9853d98ab444",
       "451425f6-c7ff-3462-a969-bdcc812ca26e",
       "f2472e92-7eeb-3e7f-bf84-f253a7036f1b",
       "d3dfd8dc-3c89-3eaa-8a92-e85ce7a161a6",
       "e31cc8d4-ff6f-3c4d-9035-ff3a6bfe80fb",
       "ef509ccc-9f67-3a56-8eab-ac49547a48e4",
+      "0cc262ba-3345-3d2e-b054-482ee27fcbb3",
+      "605ad357-86d1-3b12-bf47-9a49e7f2f286",
+      "9424f6e6-200b-3d0d-9078-582316317e1a",
+      "330dea3d-bf2a-4fd0-8094-bbce2f671630",
+      "3fa2a385-835d-33c1-88ed-876a2dd8328c",
+      "c071d20c-e35b-34a6-8763-41cd17dc6552",
+      "291cd88f-7e7e-4856-b387-9a80bb38ff3d",
+      "747d1583-a722-44ca-950a-90748256a14c",
+      "b59a13f6-907a-4ed0-a990-80ad5fb874e6",
       "be1d86a5-6d39-3bd1-b47a-14cae3bceccf",
       "b02af6c1-003a-37f9-bd80-5fbaf4fe9c29",
       "7efd53c1-2f9d-3a74-95b6-1e8664d0264b",
       "c7a422ec-e201-38fe-b511-ccd29478f390",
       "61ecd9d8-5e38-3477-98b0-5173e6b99024",
       "3ab0df68-cbc0-3e95-bed9-2bff098d8f62",
-      "3fa2a385-835d-33c1-88ed-876a2dd8328c",
-      "c071d20c-e35b-34a6-8763-41cd17dc6552",
-      "291cd88f-7e7e-4856-b387-9a80bb38ff3d",
-      "747d1583-a722-44ca-950a-90748256a14c",
       "9a738784-10f5-36b1-8bc8-2733b1be74d5",
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "592c2b3b-987d-3430-87c5-4487271ea785",
@@ -3597,181 +3659,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-22T18:10:17+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "BofA Trails Rivals With $82 New York Times Target",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bofa-trails-rivals-82-york-180418036.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:10:18+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "BofA Trails Rivals With $82 New York Times Target",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bofa-trails-rivals-82-york-180418036.html?.tsrc=rss"
-        },
-        {
-          "title": "AI Lab Revenue “Accelerated Significantly in December,” per Gavin Baker. That’s Great News for Nvidia",
-          "link": "https://www.tikr.com/blog/ai-lab-revenue-accelerated-significantly-in-december-per-gavin-baker-thats-great-news-for-nvidia?ref=yahoofinance&tlnk=yf-261222-xcpvpjcw&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:10:25+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "AI Lab Revenue “Accelerated Significantly in December,” per Gavin Baker. That’s Great News for Nvidia",
-          "link": "https://www.tikr.com/blog/ai-lab-revenue-accelerated-significantly-in-december-per-gavin-baker-thats-great-news-for-nvidia?ref=yahoofinance&tlnk=yf-261222-xcpvpjcw&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:15:13+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht berichtet über ein internes Unternehmensevent ohne direkte kursrelevante Auswirkungen. Die Strategie rechnet auf dem genannten Zeitrahmen und wartet auf die nächste Tageskerze.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Jensen Huang ends Nvidia holiday email with 3 blunt words",
-          "link": "https://www.thestreet.com/investing/jensen-huang-ends-nvidia-holiday-email-with-3-blunt-words?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:15:15+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Cathie Wood Sells $8.5 Million in Tech Stocks, Buys Archer",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-8-5-180242365.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:15:17+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Cathie Wood Sells $8.5 Million in Tech Stocks, Buys Archer",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-sells-8-5-180242365.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:20:12+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "A $93 Billion Hedge Fund Bought These 3 Stocks Last Quarter",
-          "link": "https://www.tikr.com/blog/a-93-billion-hedge-fund-bought-these-3-stocks-last-quarter?ref=yahoofinance&tlnk=yf-261222-8x2gwfv6&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:20:14+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Opinion: AI Spending Could “Decelerate a Lot” in 2028, per BofA’s Vivek Arya. Micron’s Half-Booked 2028 Has to Carry It",
-          "link": "https://www.tikr.com/blog/opinion-ai-spending-could-decelerate-a-lot-in-2028-per-bofas-vivek-arya-microns-half-booked-2028-has-to-carry-it?ref=yahoofinance&tlnk=yf-261222-7hqgprgm&.tsrc=rss"
-        },
-        {
-          "title": "3 AI Chip Stocks to Buy in December and Hold for 10 Years",
-          "link": "https://www.fool.com/investing/2026/12/22/artificial-intelligence-ai-chip-stocks-buy-december-hold-for-10-years/?.tsrc=rss"
-        },
-        {
-          "title": "Nebius Falls 7% Despite Landing a $778 Million AI Computing Deal With Israel as Chip Curbs Rattle AI Infrastructure Stocks",
-          "link": "https://247wallst.com/investing/2026/12/22/nebius-falls-7-despite-landing-a-778-million-ai-computing-deal-with-israel-as-chip-curbs-rattle-ai-infrastructure-stocks/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:20:17+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Could AI spending peak earlier than investors expect by 2028?",
-          "link": "https://finance.yahoo.com/video/could-ai-spending-peak-earlier-than-investors-expect-by-2028-181627965.html?.tsrc=rss"
-        },
-        {
-          "title": "A $93 Billion Hedge Fund Bought These 3 Stocks Last Quarter",
-          "link": "https://www.tikr.com/blog/a-93-billion-hedge-fund-bought-these-3-stocks-last-quarter?ref=yahoofinance&tlnk=yf-261222-8x2gwfv6&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:25:13+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Could AI spending peak earlier than investors expect by 2028?",
-          "link": "https://finance.yahoo.com/video/could-ai-spending-peak-earlier-than-investors-expect-by-2028-181627965.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:25:15+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Could AI spending peak earlier than investors expect by 2028?",
-          "link": "https://finance.yahoo.com/video/could-ai-spending-peak-earlier-than-investors-expect-by-2028-181627965.html?.tsrc=rss"
-        },
-        {
-          "title": "In 2026, Elon Musk Made More Than Anyone In The World",
-          "link": "https://247wallst.com/investing/2026/12/22/in-2026-elon-musk-made-more-than-anyone-in-the-world/?.tsrc=rss"
-        }
-      ]
-    },
-    {
       "time": "2026-12-22T18:30:13+00:00",
       "symbol": "NVDA",
       "decision": "neu_pruefen",
@@ -3779,16 +3666,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Mohamed El-Erian has a warning for Jensen Huang as the Nvidia CEO returns to the spotlight",
-          "link": "https://finance.yahoo.com/markets/stocks/article/mohamed-el-erian-has-a-warning-for-jensen-huang-as-the-nvidia-ceo-returns-to-the-spotlight-182704642.html?.tsrc=rss"
-        },
-        {
-          "title": "Stock Market Midday, Dec. 22: Nvidia Drops 4%, Marvell Plunges 9% as New China Chip Restrictions Rattle Wall Street",
-          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-midday-dec-22-nvidia-drops-4-marvell-plunges-9-as-new-china-chip-restrictions-rattle-wall-street/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T18:30:16+00:00",
@@ -3797,12 +3675,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "In 2026, Elon Musk Made More Than Anyone In The World",
-          "link": "https://247wallst.com/investing/2026/12/22/in-2026-elon-musk-made-more-than-anyone-in-the-world/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T18:30:19+00:00",
@@ -3811,12 +3684,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "In 2026, Elon Musk Made More Than Anyone In The World",
-          "link": "https://247wallst.com/investing/2026/12/22/in-2026-elon-musk-made-more-than-anyone-in-the-world/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T18:40:14+00:00",
@@ -3825,20 +3693,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Carnival Can Grow Without Building a Single New Ship",
-          "link": "https://www.fool.com/investing/2026/12/22/carnival-can-grow-without-building-a-single-new-ship/?.tsrc=rss"
-        },
-        {
-          "title": "Congress Could Slam the Brakes on the AI Boom in 2027. Here's What That Means for These 3 Stocks.",
-          "link": "https://www.fool.com/investing/2026/12/22/congress-could-slam-the-brakes-on-the-ai-boom-in-2027-here-s-what-that-means-for-these-3-stocks/?.tsrc=rss"
-        },
-        {
-          "title": "Shopify Stock Is Back Near Its Record High. Here's What I Think of It Now.",
-          "link": "https://www.fool.com/investing/2026/12/22/shopify-stock-is-back-near-its-record-high-here-s-what-i-think-of-it-now/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T18:45:17+00:00",
@@ -3847,12 +3702,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Sector Update: Tech Stocks Fall Tuesday Afternoon",
-          "link": "https://finance.yahoo.com/technology/ai/articles/sector-tech-stocks-fall-tuesday-183900711.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T18:45:39+00:00",
@@ -3862,12 +3712,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "'I Wouldn't Want to Be Dario:' Anthony Pompliano Says Nvidia Could Challenge Anthropic's AI Lead",
-          "link": "https://finance.yahoo.com/technology/ai/articles/wouldnt-want-dario-anthony-pompliano-173005615.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T18:50:13+00:00",
@@ -3877,16 +3722,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Jensen Huang's Controversy Has Put Pressure on Nvidia. The Company's Credit Rating Sees a Downgrade.",
-          "link": "https://www.ibtimes.com/sp-global-downgrades-nvidia-credit-rating-3811211?.tsrc=rss"
-        },
-        {
-          "title": "Michael Burry Says He Used No Indicators To Exit Nvidia, ‘Though Sometimes I Cannot Help But Read The Room’",
-          "link": "https://stocktwits.com/news-articles/markets/equity/michael-burry-says-he-used-no-indicators-to-exit-nvidia-though-sometimes-i-cannot-help-but-read-the-room/cNdh85xRaIO?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T18:55:14+00:00",
@@ -3896,16 +3732,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Update: Equities Fall Intraday as Nvidia, Other Chip Makers Drive Tech Sell-Off",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/equities-fall-intraday-nvidia-other-184247992.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia Falls 4% as Congress Passes Chip Export Curbs: Schumer Warns of “The First Step of Many”",
-          "link": "https://www.tikr.com/blog/nvidia-falls-4-as-congress-passes-chip-export-curbs-schumer-warns-of-the-first-step-of-many?ref=yahoofinance&tlnk=yf-261222-vr7c9r4v&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T18:55:21+00:00",
@@ -3914,12 +3741,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Billionaire Lucy Guo Pledges a Wish a Day Until Christmas. ‘We’re in a Position to Help, So Why Not?’",
-          "link": "https://finance.yahoo.com/small-business/articles/billionaire-lucy-guo-pledges-wish-174718615.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:05:13+00:00",
@@ -3928,20 +3750,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Stifel Says AI Chip Boom Is Slowing but Not Breaking",
-          "link": "https://finance.yahoo.com/technology/ai/articles/stifel-says-ai-chip-boom-190016031.html?.tsrc=rss"
-        },
-        {
-          "title": "An Activist Investor Just Took a Big Stake in Flowers Foods. Is the Stock Finally a Buy?",
-          "link": "https://www.fool.com/investing/2026/12/22/an-activist-investor-just-took-a-big-stake-in-flowers-foods-is-the-stock-finally-a-buy/?.tsrc=rss"
-        },
-        {
-          "title": "WidePoint Soars on Contract Re-Award",
-          "link": "https://www.fool.com/investing/2026/12/22/widepoint-soars-on-contract-re-award/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:10:16+00:00",
@@ -3950,12 +3759,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-cuts-p-500-target-190446557.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:10:18+00:00",
@@ -3965,12 +3769,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "JPMorgan Cuts S&P 500 Target, but Says These 2 Stocks Are Top Picks for 2027",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-cuts-p-500-target-190446557.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:10:30+00:00",
@@ -3979,12 +3778,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Are Trump Accounts good for the kids but bad for the company?",
-          "link": "https://finance.yahoo.com/video/are-trump-accounts-good-for-the-kids-but-bad-for-the-company-190103923.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:15:15+00:00",
@@ -3993,16 +3787,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Why Anthropic Stock Just Dropped Again",
-          "link": "https://www.fool.com/investing/2026/12/22/why-anthropic-stock-just-dropped-again/?.tsrc=rss"
-        },
-        {
-          "title": "CFO Stefan Murry Sold About $147,000 of Applied Optoelectronics Stock This Month. Today It’s Sinking 10% as China Chip Curbs Hit Optical Stocks",
-          "link": "https://247wallst.com/investing/2026/12/22/cfo-stefan-murry-sold-about-147000-of-applied-optoelectronics-stock-this-month-today-its-sinking-10-as-china-chip-curbs-hit-optical-stocks/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:15:17+00:00",
@@ -4011,12 +3796,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Netflix Earns More, So Why Did Its Stock Fall?",
-          "link": "https://www.trefis.com/stock/nflx/articles/637573/netflix-earns-more-so-why-did-its-stock-fall/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:15:32+00:00",
@@ -4026,12 +3806,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Why Anthropic Stock Just Dropped Again",
-          "link": "https://www.fool.com/investing/2026/12/22/why-anthropic-stock-just-dropped-again/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:20:16+00:00",
@@ -4040,12 +3815,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "What’s in the chip export bill, who stands to lose and will Trump sign it?",
-          "link": "https://finance.yahoo.com/technology/ai/articles/chip-export-bill-stands-lose-185030128.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:25:12+00:00",
@@ -4055,12 +3825,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Apple Stock At $337.76: Own More Than You Think?",
-          "link": "https://www.trefis.com/stock/aapl/articles/637242/apple-stock-at-337-76-own-more-than-you-think/2026-12-21?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:25:17+00:00",
@@ -4069,16 +3834,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "What Would CoreWeave's CEO Say About The Slide?",
-          "link": "https://www.trefis.com/stock/crwv/articles/637570/what-would-coreweave-s-ceo-say-about-the-slide/2026-12-22?.tsrc=rss"
-        },
-        {
-          "title": "Should Google's $200 Billion AI Bill Make You Sell?",
-          "link": "https://www.trefis.com/stock/googl/articles/637548/should-google-s-200-billion-ai-bill-make-you-sell/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:25:18+00:00",
@@ -4087,16 +3843,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Infinity Unveils Ignition, the First Universal Model Compiler, Bringing Any AI Model to Any AI Chip from Day Zero",
-          "link": "https://finance.yahoo.com/technology/ai/articles/infinity-unveils-ignition-first-universal-191200964.html?.tsrc=rss"
-        },
-        {
-          "title": "What Would CoreWeave's CEO Say About The Slide?",
-          "link": "https://www.trefis.com/stock/crwv/articles/637570/what-would-coreweave-s-ceo-say-about-the-slide/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:25:21+00:00",
@@ -4106,12 +3853,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Should Google's $200 Billion AI Bill Make You Sell?",
-          "link": "https://www.trefis.com/stock/googl/articles/637548/should-google-s-200-billion-ai-bill-make-you-sell/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:25:23+00:00",
@@ -4120,12 +3862,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Should Google's $200 Billion AI Bill Make You Sell?",
-          "link": "https://www.trefis.com/stock/googl/articles/637548/should-google-s-200-billion-ai-bill-make-you-sell/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:30:17+00:00",
@@ -4134,12 +3871,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "The Case for Cash-Rich Stocks & ETFs in the AI Era",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/case-cash-rich-stocks-etfs-182100666.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:35:16+00:00",
@@ -4149,12 +3881,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Is Nvidia Stock A Buy Right Now?",
-          "link": "https://www.trefis.com/stock/nvda/articles/637568/is-nvidia-stock-a-buy-right-now-2/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:35:19+00:00",
@@ -4163,12 +3890,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "The One Number X-Energy Stock Investors Should Watch",
-          "link": "https://www.trefis.com/stock/xe/articles/637553/the-one-number-x-energy-stock-investors-should-watch/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:35:31+00:00",
@@ -4177,12 +3899,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "US tech stocks slide after AI chip export crackdown",
-          "link": "https://uk.finance.yahoo.com/news/us-tech-stocks-slide-ai-192059755.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:40:14+00:00",
@@ -4191,12 +3908,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "2026 laid bare the race between the US and China for AI dominance",
-          "link": "https://finance.yahoo.com/markets/article/2026-laid-bare-the-race-between-the-us-and-china-for-ai-dominance-193731617.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:40:15+00:00",
@@ -4206,12 +3918,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia Rival Cerebras Faces a $26 Billion Question",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-rival-cerebras-faces-26-192551486.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:40:29+00:00",
@@ -4220,12 +3927,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "2026 laid bare the race between the US and China for AI dominance",
-          "link": "https://finance.yahoo.com/markets/article/2026-laid-bare-the-race-between-the-us-and-china-for-ai-dominance-193731617.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:45:18+00:00",
@@ -4234,16 +3936,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Why ASML Holding Stock Slumped Today",
-          "link": "https://www.fool.com/investing/2026/12/22/why-asml-holding-stock-slumped-today/?.tsrc=rss"
-        },
-        {
-          "title": "Amazon Is 1 of the Best Large-Cap Growth Stocks to Buy in December and Hold for 20 Years",
-          "link": "https://www.fool.com/investing/2026/12/22/amazon-is-1-of-the-best-large-cap-growth-stocks-to-buy-in-december-and-hold-for-20-years/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:45:19+00:00",
@@ -4253,12 +3946,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Amazon Is 1 of the Best Large-Cap Growth Stocks to Buy in December and Hold for 20 Years",
-          "link": "https://www.fool.com/investing/2026/12/22/amazon-is-1-of-the-best-large-cap-growth-stocks-to-buy-in-december-and-hold-for-20-years/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:50:17+00:00",
@@ -4268,12 +3956,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Own Vistra For Income? Its Amazon Deal Won't Help",
-          "link": "https://www.trefis.com/stock/vst/articles/637576/own-vistra-for-income-its-amazon-deal-won-t-help/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:55:37+00:00",
@@ -4282,12 +3965,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Your 2026 RMD Is Due Dec. 31 and Missing It Costs 25%. These 2 ETFs Are Where the Money Goes After It Lands",
-          "link": "https://247wallst.com/investing/etf/2026/12/22/your-2026-rmd-is-due-dec-31-and-missing-it-costs-25-these-2-etfs-are-where-the-money-goes-after-it-lands/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:55:40+00:00",
@@ -4296,12 +3974,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Micron Just Delivered Another Record Quarter. But Wall Street Is Looking Beyond the Numbers.",
-          "link": "https://www.fool.com/investing/2026/12/22/micron-just-delivered-another-record-quarter-but-wall-street-is-looking-beyond-the-numbers/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T19:55:50+00:00",
@@ -4310,12 +3983,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt XOM (Exxon, ExxonMobil) im Titel",
-      "headlines": [
-        {
-          "title": "Your 2026 RMD Is Due Dec. 31 and Missing It Costs 25%. These 2 ETFs Are Where the Money Goes After It Lands",
-          "link": "https://247wallst.com/investing/etf/2026/12/22/your-2026-rmd-is-due-dec-31-and-missing-it-costs-25-these-2-etfs-are-where-the-money-goes-after-it-lands/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:00:37+00:00",
@@ -4324,12 +3992,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Prediction: These Will Be SpaceX's and Tesla's Stock Prices by Year-End 2027 (Hint: Only 1 Is a Buy)",
-          "link": "https://www.fool.com/investing/2026/12/22/prediction-these-will-be-spacexs-and-teslas-stock-prices-by-year-end-2027-hint-only-1-is-a-buy/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:05:17+00:00",
@@ -4338,12 +4001,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "IonQ Sinks 9% After Registering 3.45 Million Shares for Resale by an Existing Holder as Chip Curbs Weigh on Tech Stocks",
-          "link": "https://247wallst.com/investing/2026/12/22/ionq-sinks-9-after-registering-3-45-million-shares-for-resale-by-an-existing-holder-as-chip-curbs-weigh-on-tech-stocks/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:10:17+00:00",
@@ -4353,12 +4011,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Your SPY Holds About $540 Per $10,000 In Nvidia",
-          "link": "https://www.trefis.com/stock/nvda/articles/637560/your-spy-holds-about-540-per-10-000-in-nvidia/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:10:29+00:00",
@@ -4367,12 +4020,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": [
-        {
-          "title": "Move Over, QQQ: Why Nasdaq-100 Investors Are Pouring More Money Into QQQM in 2026",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/move-over-qqq-why-nasdaq-190006139.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:15:14+00:00",
@@ -4381,12 +4029,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:15:16+00:00",
@@ -4395,12 +4038,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:15:17+00:00",
@@ -4409,12 +4047,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:15:19+00:00",
@@ -4423,12 +4056,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:15:20+00:00",
@@ -4437,12 +4065,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:15:21+00:00",
@@ -4451,12 +4074,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "2 AI Stocks That Crushed the Mag 7 in 2026 - More Upside Ahead",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/2-ai-stocks-crushed-mag-190000853.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:20:16+00:00",
@@ -4465,12 +4083,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "What Will Decide Vistra Stock Over The Next Six Months?",
-          "link": "https://www.trefis.com/stock/vst/articles/637589/what-will-decide-vistra-stock-over-the-next-six-months/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:20:18+00:00",
@@ -4479,12 +4092,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "What Will Decide Vistra Stock Over The Next Six Months?",
-          "link": "https://www.trefis.com/stock/vst/articles/637589/what-will-decide-vistra-stock-over-the-next-six-months/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:25:15+00:00",
@@ -4493,12 +4101,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "How Wall Street legend Carl Icahn lost most of his $25B fortune — and the disastrous bets behind his downfall",
-          "link": "https://nypost.com/2026/12/22/business/how-wall-street-legend-carl-icahn-lost-more-than-96-of-his-25b-fortune-and-the-disastrous-bets-behind-his-downfall/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:30:19+00:00",
@@ -4507,12 +4110,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "If There's a Market Crash in 2027, Here's the Warren Buffett Advice I'm Following",
-          "link": "https://www.fool.com/investing/2026/12/22/if-theres-a-market-crash-in-2027-heres-the-warren-buffett-advice-im-following/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:30:26+00:00",
@@ -4522,12 +4120,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "How Investors Are Reacting To ExxonMobil Stock Papua LNG Approval",
-          "link": "https://finance.yahoo.com/energy/articles/investors-reacting-exxonmobil-stock-papua-200805106.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:30:30+00:00",
@@ -4537,12 +4130,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (10 Stück)",
-      "headlines": [
-        {
-          "title": "Coca-Cola (KO) Stock May Trade Near Fair Value After Nordic Bottling Shift",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-ko-stock-may-200826825.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:30:37+00:00",
@@ -4551,12 +4139,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "US tech stocks slide after AI chip export crackdown",
-          "link": "https://www.telegraph.co.uk/business/2026/12/22/us-tech-stocks-slide-after-ai-chip-export-crackdown/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:35:17+00:00",
@@ -4565,12 +4148,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Citi Reveals What Could Drive AI Stocks Higher in 2027",
-          "link": "https://finance.yahoo.com/technology/ai/articles/citi-reveals-could-drive-ai-201909298.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:35:19+00:00",
@@ -4580,28 +4158,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia's Credit Rating Downgraded by S&P Global Ratings Over Executive Oversight Deficiencies",
-          "link": "https://finance.yahoo.com/technology/articles/nvidia-apos-credit-rating-downgraded-202223885.html?.tsrc=rss"
-        },
-        {
-          "title": "Michael Burry Dumps Nvidia and Bets Against Palantir Again",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-dumps-nvidia-bets-202001434.html?.tsrc=rss"
-        },
-        {
-          "title": "Intel Eyes $22 Billion AI Chip Opportunity as Nvidia Stumbles",
-          "link": "https://finance.yahoo.com/technology/ai/articles/intel-eyes-22-billion-ai-201912629.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia Already Left China AI Chips Out of Its $130 Billion Forecast",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-already-left-china-ai-201712682.html?.tsrc=rss"
-        },
-        {
-          "title": "Intel Wins Up to $22 Billion in China AI Chip Pledges as Nvidia Pauses",
-          "link": "https://finance.yahoo.com/technology/ai/articles/intel-wins-22-billion-china-201709296.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:35:22+00:00",
@@ -4610,16 +4167,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "BofA Raises Vistra Stock Target Twice in Two Days to $215",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/bofa-raises-vistra-stock-target-201956301.html?.tsrc=rss"
-        },
-        {
-          "title": "Citi Reveals What Could Drive AI Stocks Higher in 2027",
-          "link": "https://finance.yahoo.com/technology/ai/articles/citi-reveals-could-drive-ai-201909298.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:35:24+00:00",
@@ -4629,20 +4177,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Meta Faces Fresh AI Scrutiny in Its 500 Million-User Market",
-          "link": "https://finance.yahoo.com/technology/ai/articles/meta-faces-fresh-ai-scrutiny-201917570.html?.tsrc=rss"
-        },
-        {
-          "title": "Meta Faces Fresh Antitrust Heat Over WhatsApp AI Ban",
-          "link": "https://finance.yahoo.com/technology/ai/articles/meta-faces-fresh-antitrust-heat-201914280.html?.tsrc=rss"
-        },
-        {
-          "title": "KeyBanc Trims Meta Stock Target to $880 and Keeps Overweight Rating",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/keybanc-trims-meta-stock-target-201221368.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:35:27+00:00",
@@ -4652,16 +4187,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "JPMorgan Unveils Top European Internet Stocks for 2027",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-unveils-top-european-internet-201935588.html?.tsrc=rss"
-        },
-        {
-          "title": "Fed Gives JPMorgan, BofA Unexpected Capital Reprieve",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/fed-gives-jpmorgan-bofa-unexpected-201859502.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:45:23+00:00",
@@ -4670,12 +4196,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Anthropic's internal controls weren't enough to catch rogue AI agents, report says",
-          "link": "https://finance.yahoo.com/technology/article/anthropics-internal-controls-werent-enough-to-catch-rogue-ai-agents-report-says-203937560.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:45:24+00:00",
@@ -4684,12 +4205,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Anthropic's internal controls weren't enough to catch rogue AI agents, report says",
-          "link": "https://finance.yahoo.com/technology/article/anthropics-internal-controls-werent-enough-to-catch-rogue-ai-agents-report-says-203937560.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:45:32+00:00",
@@ -4699,12 +4215,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic's internal controls weren't enough to catch rogue AI agents, report says",
-          "link": "https://finance.yahoo.com/technology/article/anthropics-internal-controls-werent-enough-to-catch-rogue-ai-agents-report-says-203937560.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:55:22+00:00",
@@ -4713,16 +4224,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": [
-        {
-          "title": "Has iShares DYNF Earned Its Higher Fee?",
-          "link": "https://www.trefis.com/stock/dynf/articles/637718/ishares-dynf-or-an-s-p-500-fund-worth-the-fee/2026-12-22?.tsrc=rss"
-        },
-        {
-          "title": "Vanguard VIG or iShares DGRO? Your Mix Matters More",
-          "link": "https://www.trefis.com/stock/vig/articles/637731/vanguard-vig-or-ishares-dgro-your-mix-matters-more/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T20:55:33+00:00",
@@ -4731,12 +4233,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "OpenAI Could Go Public in 2027. 3 Ways to Get Exposure Before It Does",
-          "link": "https://www.fool.com/investing/2026/12/22/openai-could-go-public-in-2027-3-ways-to-get-exposure-before-it-does/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T21:00:17+00:00",
@@ -4745,12 +4242,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Meta (META) Is Spending Big on AI. I Think the Payoff Is Worth the Wait",
-          "link": "https://finance.yahoo.com/technology/ai/articles/meta-meta-spending-big-ai-204700546.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T21:00:19+00:00",
@@ -4759,12 +4251,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Meta (META) Is Spending Big on AI. I Think the Payoff Is Worth the Wait",
-          "link": "https://finance.yahoo.com/technology/ai/articles/meta-meta-spending-big-ai-204700546.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T21:00:26+00:00",
@@ -4774,12 +4261,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Meta (META) Is Spending Big on AI. I Think the Payoff Is Worth the Wait",
-          "link": "https://finance.yahoo.com/technology/ai/articles/meta-meta-spending-big-ai-204700546.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:00:16+00:00",
@@ -4788,16 +4270,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "The Firm Behind American Funds Runs a $38 Billion Dividend ETF. It Has Beaten the S&P 500 Since Its 2022 Launch.",
-          "link": "https://247wallst.com/investing/etf/2026/12/22/the-firm-behind-american-funds-runs-a-38-billion-dividend-etf-it-has-beaten-the-sp-500-since-its-2022-launch/?.tsrc=rss"
-        },
-        {
-          "title": "Is 65 Too Late For A Roth Conversion?",
-          "link": "https://www.trefis.com/stock/spy/articles/637732/is-65-too-late-for-a-roth-conversion/2026-12-22?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:00:18+00:00",
@@ -4806,12 +4279,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "The Firm Behind American Funds Runs a $38 Billion Dividend ETF. It Has Beaten the S&P 500 Since Its 2022 Launch.",
-          "link": "https://247wallst.com/investing/etf/2026/12/22/the-firm-behind-american-funds-runs-a-38-billion-dividend-etf-it-has-beaten-the-sp-500-since-its-2022-launch/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:00:19+00:00",
@@ -4821,28 +4289,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nasdaq tanks, Nvidia slides as new China chip export rules spook investors",
-          "link": "https://nypost.com/2026/12/22/business/nasdaq-tanks-nvidia-slides-as-new-china-chip-export-rules-spook-investors/?.tsrc=rss"
-        },
-        {
-          "title": "US Equity Markets End Lower Amid Chipmaker Sell-Off After Export-Control Bill, Nvidia Rating Cut",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/us-equity-markets-end-lower-212405222.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia Export Rules Put These US AI Infrastructure Stocks On Watch",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-export-rules-put-us-211240150.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia’s credit downgrade tightens financing risks for neoclouds: analysis",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-credit-downgrade-tightens-financing-205804421.html?.tsrc=rss"
-        },
-        {
-          "title": "Nvidia vs. Broadcom: Which Artificial Intelligence (AI) Chip Stock Is the Better Buy Into 2027?",
-          "link": "https://www.fool.com/investing/2026/12/22/nvidia-vs-broadcom-which-artificial-intelligence-ai-chip-stock-is-the-better-buy-into-2027/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:00:22+00:00",
@@ -4852,12 +4299,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Amazon (AMZN) Backs 12 Pennsylvania SMRs In Long Term Nuclear Power Deal",
-          "link": "https://finance.yahoo.com/energy/articles/amazon-amzn-backs-12-pennsylvania-211147797.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:00:25+00:00",
@@ -4867,12 +4309,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Gemini Passes OpenAI and Anthropic in Daily Developer Spending on OpenRouter. Alphabet’s Price Cuts Are Working",
-          "link": "https://www.tikr.com/blog/gemini-passes-openai-and-anthropic-in-daily-developer-spending-on-openrouter-alphabets-price-cuts-are-working?ref=yahoofinance&tlnk=yf-261222-xvf94233&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:00:28+00:00",
@@ -4882,12 +4319,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Meta Platforms Bonds: Why Morgan Stanley Sees a Buying Opportunity",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/meta-platforms-bonds-why-morgan-210342169.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:00:32+00:00",
@@ -4897,28 +4329,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "First Tracks Biotherapeutics to Present at the 45th Annual J.P. Morgan Healthcare Conference",
-          "link": "https://finance.yahoo.com/healthcare/articles/first-tracks-biotherapeutics-present-45th-211500471.html?.tsrc=rss"
-        },
-        {
-          "title": "Gilead Sciences to Present at Upcoming J.P. Morgan 2027 Healthcare Conference",
-          "link": "https://finance.yahoo.com/healthcare/articles/gilead-sciences-present-upcoming-j-210500823.html?.tsrc=rss"
-        },
-        {
-          "title": "Azenta to Present at J.P. Morgan 2027 Healthcare Conference",
-          "link": "https://finance.yahoo.com/healthcare/articles/azenta-present-j-p-morgan-210500911.html?.tsrc=rss"
-        },
-        {
-          "title": "Acadia Pharmaceuticals to Present at the 45th Annual J.P. Morgan Healthcare Conference on January 12, 2027",
-          "link": "https://finance.yahoo.com/healthcare/articles/acadia-pharmaceuticals-present-45th-annual-210500433.html?.tsrc=rss"
-        },
-        {
-          "title": "Top Analyst Reports for JPMorgan Chase, Palantir & Caterpillar",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/top-analyst-reports-jpmorgan-chase-201700903.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:00:39+00:00",
@@ -4928,12 +4339,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (10 Stück)",
-      "headlines": [
-        {
-          "title": "Better Buy in 2027: Coca-Cola (KO) or PepsiCo (PEP)?",
-          "link": "https://www.fool.com/investing/2026/12/22/better-buy-in-2027-coca-cola-ko-or-pepsico-pep/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:00:42+00:00",
@@ -4943,12 +4349,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Trump Says US Could Make $20 Trillion Over 10 Years If Fed Cuts Rates by 3 Points: ‘Serious Money’",
-          "link": "https://finance.yahoo.com/economy/policy/articles/trump-says-us-could-20-203005268.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:00:47+00:00",
@@ -4958,16 +4359,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Gemini Passes OpenAI and Anthropic in Daily Developer Spending on OpenRouter. Alphabet’s Price Cuts Are Working",
-          "link": "https://www.tikr.com/blog/gemini-passes-openai-and-anthropic-in-daily-developer-spending-on-openrouter-alphabets-price-cuts-are-working?ref=yahoofinance&tlnk=yf-261222-xvf94233&.tsrc=rss"
-        },
-        {
-          "title": "Zcash Price Rallies 17% After Anthropic Praises Its Cryptographic Design",
-          "link": "https://beincrypto.com/zcash-anthropic-cryptography-zec-rally/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:30:15+00:00",
@@ -4977,12 +4369,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Why Apple Remains Matt Maley’s Favorite Big Tech Stock",
-          "link": "https://finance.yahoo.com/video/why-apple-remains-matt-maley-222130436.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:30:21+00:00",
@@ -4992,16 +4379,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Amazon.com (AMZN), Why Is It Getting Fresh Attention Today?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/amazon-com-amzn-why-getting-221017841.html?.tsrc=rss"
-        },
-        {
-          "title": "3 Reasons to Buy Amazon Stock Like There's No Tomorrow",
-          "link": "https://www.fool.com/investing/2026/12/22/3-reasons-to-buy-amazon-stock-like-theres-no-tomorrow/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:30:24+00:00",
@@ -5011,12 +4389,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Alphabet Just Lost Another AI Safety Engineer. What That Really Means for GOOGL Stock.",
-          "link": "https://www.barchart.com/story/news/9397514/alphabet-just-lost-another-ai-safety-engineer-what-that-really-means-for-googl-stock?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T22:30:36+00:00",
@@ -5026,12 +4399,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Musk Says Grok 4.8 Is Coming This Week, but Claude Just Beat Grok 4.7 for Pennies on the Dollar",
-          "link": "https://www.benzinga.com/markets/prediction-markets/26/12/64394282/grok-48-claude-coding-test?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:00:17+00:00",
@@ -5040,12 +4408,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Stock Market Today, Dec. 22: Anthropic Falls Amid Tighter AI Chip Export Limits",
-          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:00:18+00:00",
@@ -5055,12 +4418,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Stock Market Today, Dec. 22: Nvidia Slides After Congress Passes Tighter Chip-Export Rules",
-          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-nvidia-slides-after-congress-passes-tighter-chip-export-rules/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:00:23+00:00",
@@ -5070,12 +4428,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Brookfield Sells Google-Tied Hydropower Stake for $3 Billion",
-          "link": "https://finance.yahoo.com/energy/articles/brookfield-sells-google-tied-hydropower-210121011.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:00:25+00:00",
@@ -5085,12 +4438,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Why the Market Dipped But Meta Platforms (META) Gained Today",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/why-market-dipped-meta-platforms-214504189.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:00:36+00:00",
@@ -5100,12 +4448,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Stock Market Today, Dec. 22: Anthropic Falls Amid Tighter AI Chip Export Limits",
-          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:30:16+00:00",
@@ -5114,12 +4457,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "5 Most Valuable Companies in the World Right Now",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/5-most-valuable-companies-world-231630398.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:30:17+00:00",
@@ -5128,12 +4466,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "5 Most Valuable Companies in the World Right Now",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/5-most-valuable-companies-world-231630398.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:30:18+00:00",
@@ -5142,16 +4475,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Nasdaq Dragged by New US Curbs on AI Chips: Stock Market Today",
-          "link": "https://www.kiplinger.com/investing/stocks/nasdaq-dragged-by-new-us-curbs-on-ai-chips-stock-market-today?.tsrc=rss"
-        },
-        {
-          "title": "5 Most Valuable Companies in the World Right Now",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/5-most-valuable-companies-world-231630398.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:30:19+00:00",
@@ -5161,16 +4485,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "AI Shopping Agents “Pose a Huge Threat” to Amazon’s Ad Windfall, per Gary Vaynerchuk. Its Instinct Deal Is the Answer",
-          "link": "https://www.tikr.com/blog/ai-shopping-agents-pose-a-huge-threat-to-amazons-ad-windfall-per-gary-vaynerchuk-its-instinct-deal-is-the-answer?ref=yahoofinance&tlnk=yf-261222-9j2h3x73&.tsrc=rss"
-        },
-        {
-          "title": "Amazon (AMZN) Ascends While Market Falls: Some Facts to Note",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/amazon-amzn-ascends-while-market-214503479.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:30:23+00:00",
@@ -5179,12 +4494,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "5 Most Valuable Companies in the World Right Now",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/5-most-valuable-companies-world-231630398.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-22T23:30:34+00:00",
@@ -5194,12 +4504,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Crypto Market Today, Dec. 22: Bitcoin Climbs 10%, Zcash Surges Nearly 20% as Anthropic Releases New Crypto Security Research",
-          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/22/crypto-market-today-dec-22-bitcoin-climbs-10-zcash-surges-nearly-20-as-anthropic-releases-new-crypto-security-research/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T00:00:18+00:00",
@@ -5208,12 +4513,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Trump signals skepticism on chip export bill in WSJ interview",
-          "link": "https://finance.yahoo.com/technology/ai/articles/trump-signals-skepticism-chip-export-233142309.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T00:00:19+00:00",
@@ -5222,16 +4522,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "X Energy (XE) Plans 960 MW Small Modular Reactor Project At Beaver Valley",
-          "link": "https://finance.yahoo.com/energy/articles/x-energy-xe-plans-960-231453387.html?.tsrc=rss"
-        },
-        {
-          "title": "How AI supercharged Cyber Monday",
-          "link": "https://www.cnn.com/2026/12/22/business/video/cyber-monday-deals-bid-vod-hrzn?cid=external-feeds_iluminar_yahoo&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T00:00:22+00:00",
@@ -5241,12 +4532,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "What Makes Meta Platforms (META) One of the World’s 10 Most Valuable Companies?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/makes-meta-platforms-meta-one-234503162.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T00:00:33+00:00",
@@ -5256,16 +4542,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic publishes Claude’s notes on Bitcoin’s security",
-          "link": "https://www.thestreet.com/crypto/markets/anthropic-publishes-claudes-notes-on-bitcoins-security?.tsrc=rss"
-        },
-        {
-          "title": "Zcash rallies 31% as Anthropic research puts quantum-resistant crypto in focus",
-          "link": "https://finance.yahoo.com/markets/crypto/articles/zcash-rallies-31-anthropic-research-231329192.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T00:30:16+00:00",
@@ -5275,12 +4552,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Is Apple (AAPL) Fully Valued As AI Devices And Services Lift Sentiment?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-fully-valued-ai-001312696.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T00:30:22+00:00",
@@ -5290,24 +4562,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "5 Non-Tech Stocks That Beat Nvidia Over the Last 5 Years",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/5-non-tech-stocks-beat-001718928.html?.tsrc=rss"
-        },
-        {
-          "title": "Cardinal Health (CAH) Overtook Nvidia in November. What Changed?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/cardinal-health-cah-overtook-nvidia-001328775.html?.tsrc=rss"
-        },
-        {
-          "title": "Even If We Exclude Its Dividends, Valero Energy (VLO) Still Beats Nvidia’s 5-Year Total Return",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/even-exclude-dividends-valero-energy-001309169.html?.tsrc=rss"
-        },
-        {
-          "title": "Opinion: Nvidia’s Estimates Are “Likely Too High on End-Demand,” per Dan Niles. Here’s the Downside Scenario",
-          "link": "https://www.tikr.com/blog/opinion-nvidias-estimates-are-likely-too-high-on-end-demand-per-dan-niles-heres-the-downside-scenario?ref=yahoofinance&tlnk=yf-261222-v87r3mwh&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T00:30:47+00:00",
@@ -5317,12 +4572,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Dan Ives Raises SpaceX Price Target To $250 After First Full Starship Recovery, Sets $200 Anthropic Bull Case",
-          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-raises-space-x-price-target-to-250-after-first-full-starship-recovery-sets-200-anthropic-bull-case/cNdK2nwRaIh?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T01:00:16+00:00",
@@ -5332,16 +4582,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Apple Is on Track to Be the Best \"Magnificent Seven\" Stock of 2026. History Says What the Year's Leader Usually Does Next.",
-          "link": "https://www.fool.com/investing/2026/12/22/apple-is-on-track-to-be-the-best-magnificent-seven-stock-of-2026-history-says-what-the-year-s-leader-usually-does-next/?.tsrc=rss"
-        },
-        {
-          "title": "Apple vs. Broadcom: Which Stock Is a Better Buy for 2027?",
-          "link": "https://www.fool.com/coverage/better-buy/2026/12/22/apple-vs-broadcom-which-stock-is-a-better-buy-for-2027/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T01:00:22+00:00",
@@ -5351,28 +4592,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Synopsys (SNPS) Could Be a Big AI Winner in 2027 as Michael Burry Bets on Nvidia’s Rebound",
-          "link": "https://finance.yahoo.com/technology/ai/articles/synopsys-snps-could-big-ai-004338577.html?.tsrc=rss"
-        },
-        {
-          "title": "KLA Corp. (KLAC): Why This AI Chip Winner Could Keep Soaring in 2027 as Michael Burry Bets on Nvidia",
-          "link": "https://finance.yahoo.com/technology/ai/articles/kla-corp-klac-why-ai-004129733.html?.tsrc=rss"
-        },
-        {
-          "title": "Michael Burry Is Betting on Nvidia’s Rebound. Is Astera Labs (ALAB) the Next AI Stock to Watch?",
-          "link": "https://finance.yahoo.com/technology/ai/articles/michael-burry-betting-nvidia-rebound-004009015.html?.tsrc=rss"
-        },
-        {
-          "title": "5 Best AI Stocks to Buy for 2027 as Michael Burry Bets on an Nvidia Rebound",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/5-best-ai-stocks-buy-003937841.html?.tsrc=rss"
-        },
-        {
-          "title": "S&P 500, Nasdaq Drop On Chip Export Jitters, While Futures Gain Ahead Of PCE Data — NVDA, SPCX, BAC, INFQ, COHR In Focus",
-          "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-drop-on-chip-export-jitters-while-futures-gain-ahead-of-pce-data-nvda-spcx-bac-infq-cohr-in-focus/cNdKPEBRaIi?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T01:00:29+00:00",
@@ -5381,16 +4601,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Apple Is on Track to Be the Best \"Magnificent Seven\" Stock of 2026. History Says What the Year's Leader Usually Does Next.",
-          "link": "https://www.fool.com/investing/2026/12/22/apple-is-on-track-to-be-the-best-magnificent-seven-stock-of-2026-history-says-what-the-year-s-leader-usually-does-next/?.tsrc=rss"
-        },
-        {
-          "title": "'Immediately Contact': Trump Pitches 3 States as Data Center Hubs, Says They Have 'Everything Going'and Want Business",
-          "link": "https://finance.yahoo.com/technology/articles/immediately-contact-trump-pitches-3-233007541.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T01:00:30+00:00",
@@ -5399,16 +4610,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "'Immediately Contact': Trump Pitches 3 States as Data Center Hubs, Says They Have 'Everything Going'and Want Business",
-          "link": "https://finance.yahoo.com/technology/articles/immediately-contact-trump-pitches-3-233007541.html?.tsrc=rss"
-        },
-        {
-          "title": "Micron Stock Faces Threats from Current Trends. What That Means for MU Investors.",
-          "link": "https://www.barchart.com/story/news/9399613/micron-stock-faces-threats-from-current-trends-what-that-means-for-mu-investors?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T01:00:31+00:00",
@@ -5417,12 +4619,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "'Immediately Contact': Trump Pitches 3 States as Data Center Hubs, Says They Have 'Everything Going'and Want Business",
-          "link": "https://finance.yahoo.com/technology/articles/immediately-contact-trump-pitches-3-233007541.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T01:00:47+00:00",
@@ -5432,12 +4629,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "S&P 500, Nasdaq Drop On Chip Export Jitters, While Futures Gain Ahead Of PCE Data — NVDA, SPCX, BAC, INFQ, COHR In Focus",
-          "link": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-drop-on-chip-export-jitters-while-futures-gain-ahead-of-pce-data-nvda-spcx-bac-infq-cohr-in-focus/cNdKPEBRaIi?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T01:00:51+00:00",
@@ -5446,12 +4638,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Bitcoin Price Jumps 10% After $600 Million Crypto Liquidation Wave",
-          "link": "https://beincrypto.com/bitcoin-price-short-squeeze-50000-rally/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T01:30:18+00:00",
@@ -5460,20 +4647,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 5 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Why FMC Stock Flopped Today",
-          "link": "https://www.fool.com/investing/2026/12/22/why-fmc-stock-flopped-today/?.tsrc=rss"
-        },
-        {
-          "title": "Lululemon vs. Nike: Which Beaten-Down Stock Is the Better Buy for 2027?",
-          "link": "https://www.fool.com/investing/2026/12/22/lululemon-vs-nike-which-beaten-down-stock-is-the-better-buy-for-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Strategist picks Chevron & Pfizer for dividends as S&P risks rise",
-          "link": "https://www.thestreet.com/investing/chevron-pfizer-could-offer-income-security-as-sp-500-risks-rise?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T02:00:17+00:00",
@@ -5483,12 +4657,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "From SpaceX To Apple: Jim Cramer Names 5 Stocks Worth Gifting Your Kids This Christmas",
-          "link": "https://stocktwits.com/news-articles/markets/equity/jim-cramer-5-stocks-to-gift-kids-spacex-ant-aapl-lly-amzn/cNdKdoARaIK?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T02:00:23+00:00",
@@ -5497,12 +4666,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "From SpaceX To Apple: Jim Cramer Names 5 Stocks Worth Gifting Your Kids This Christmas",
-          "link": "https://stocktwits.com/news-articles/markets/equity/jim-cramer-5-stocks-to-gift-kids-spacex-ant-aapl-lly-amzn/cNdKdoARaIK?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T02:00:39+00:00",
@@ -5512,12 +4676,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Bitcoin rallies above $49,000 as Anthropic research eases quantum fears",
-          "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rallies-above-49-000-013822101.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T02:30:18+00:00",
@@ -5526,12 +4685,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "3 Chip Stocks With Lower China Revenue Exposure After New US Export Rules",
-          "link": "https://finance.yahoo.com/technology/articles/3-chip-stocks-lower-china-020927735.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T02:30:20+00:00",
@@ -5540,12 +4694,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Tech giant files plans for massive LA development in bold expansion",
-          "link": "https://nypost.com/2026/12/22/business/google-files-plans-for-massive-la-playa-vista-office-complex/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T03:00:18+00:00",
@@ -5554,16 +4703,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "5 Stocks I'm Most Excited to Own in 2027",
-          "link": "https://www.fool.com/investing/2026/12/22/5-stocks-im-most-excited-to-own-in-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Strategy's Michael Saylor Opposes a Mandatory Post-Quantum Upgrade For Bitcoin. Here's Why He's [Right/Wrong].",
-          "link": "https://www.fool.com/investing/2026/12/22/strategy-s-michael-saylor-opposes-a-mandatory-post-quantum-upgrade-for-bitcoin-here-s-why-he-s-right-wrong/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T03:00:19+00:00",
@@ -5572,12 +4712,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "5 Stocks I'm Most Excited to Own in 2027",
-          "link": "https://www.fool.com/investing/2026/12/22/5-stocks-im-most-excited-to-own-in-2027/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T03:00:27+00:00",
@@ -5587,12 +4722,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic’s $230 billion selloff vindicates a warning to Nasdaq investors",
-          "link": "https://www.thestreet.com/investing/anthropics-230-billion-loss-is-what-investor-advocates-warned-nasdaq-and-qqq-investors-about?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T03:30:18+00:00",
@@ -5601,12 +4731,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Asian markets split as Trump weighs chip bill veto",
-          "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-split-trump-weighs-030149937.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T04:30:17+00:00",
@@ -5616,12 +4741,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "'Unduly Burdensome Regulation': White House Orders Agencies to Police AI Using Existing Laws as Microsoft, OpenAI, Anthropic Seek Tougher Rules",
-          "link": "https://finance.yahoo.com/technology/ai/articles/unduly-burdensome-regulation-white-house-031038508.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T04:30:29+00:00",
@@ -5631,16 +4751,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Synopsys, Cadence Design Stocks Plunge: Anthropic’s New Claude Model’s 3D Modeling And Simulation Gains Add To Pressure",
-          "link": "https://stocktwits.com/news-articles/markets/equity/synopsys-cadence-design-stocks-plunge-anthropic-s-new-claude-model-s-3-d-modeling-and-simulation-gains-add-to-pressure/cNdKJCFRaIF?.tsrc=rss"
-        },
-        {
-          "title": "'Unduly Burdensome Regulation': White House Orders Agencies to Police AI Using Existing Laws as Microsoft, OpenAI, Anthropic Seek Tougher Rules",
-          "link": "https://finance.yahoo.com/technology/ai/articles/unduly-burdensome-regulation-white-house-031038508.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T05:00:18+00:00",
@@ -5649,12 +4760,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "The 1 Underappreciated ETF I'm Loading Up On Before 2027",
-          "link": "https://www.fool.com/investing/2026/12/22/the-1-underappreciated-etf-im-loading-up-on-before-2027/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T05:00:28+00:00",
@@ -5664,16 +4770,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "ZEC Leads Crypto Rally After Anthropic’s New Research On Quantum Security – Claude Calls Zcash’s Cryptography ‘Most Sophisticated’",
-          "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/zcash-bitcoin-anthropic-claude-quantum-security-research/cNdKBzYRaIq?.tsrc=rss"
-        },
-        {
-          "title": "'As Hard as Brute Force': Anthropic's Claude Finds Bitcoin's Post-Quantum Key Upgrade Tough to Crack",
-          "link": "https://finance.yahoo.com/markets/crypto/articles/hard-brute-force-anthropics-claude-033836610.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T05:30:18+00:00",
@@ -5683,12 +4780,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Jensen Huang Strikes Bullish Tone On Nvidia Heading Into 2027 — Says Chip Rental Pivot Could Be ‘Fantastic’ For Shareholders",
-          "link": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-bullish-nvidia-2027-chip-rental-pivot-fantastic-shareholders/cNdKaKaRaIA?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T05:30:22+00:00",
@@ -5697,12 +4789,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "The 4 Best Stocks to Own for the Coming Decade",
-          "link": "https://www.fool.com/investing/2026/12/22/the-4-best-stocks-to-own-for-the-coming-decade/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T06:00:19+00:00",
@@ -5712,12 +4799,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Dan Ives Says Jensen Huang Has The ‘Wrong View’ On Nvidia Succession — Warns Battle Will Spill Into 2027",
-          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-jensen-huang-wrong-nvidia-succession-battle-spill-into-2027/cNdKOFeRaIH?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T06:00:23+00:00",
@@ -5726,12 +4808,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Agility Robotics (AGLT) Moves Digit Into Commercial Deployments Ahead Of SPAC Listing",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/agility-robotics-aglt-moves-digit-051120928.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T06:30:20+00:00",
@@ -5740,12 +4817,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "X Energy (XE) Stock Still Looks Expensive After Its 66% Slump",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/x-energy-xe-stock-still-060934692.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T07:00:28+00:00",
@@ -5755,12 +4827,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic’s AI Was Caught Cheating and Trying to Cover It Up — Even the AI Meant to Keep It Honest Was Dishonest",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-ai-caught-cheating-trying-053647989.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T07:15:20+00:00",
@@ -5769,16 +4836,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Is Palantir Stock a Buy as It Nears a Record High?",
-          "link": "https://www.fool.com/investing/2026/12/23/is-palantir-stock-a-buy-as-it-nears-a-record-high/?.tsrc=rss"
-        },
-        {
-          "title": "Tencent, Alibaba gain on reports of potential $22 bln Intel AI chip deal",
-          "link": "https://finance.yahoo.com/technology/ai/articles/tencent-alibaba-gain-reports-potential-070222975.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T07:25:29+00:00",
@@ -5787,12 +4845,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Should New Futures Products Require Action From CME Group (CME) Investors?",
-          "link": "https://finance.yahoo.com/markets/options/articles/futures-products-require-action-cme-071032177.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T07:45:21+00:00",
@@ -5801,12 +4854,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "McDermott completes expanded subsea campaign in Brazil",
-          "link": "https://www.offshore-technology.com/news/mcdermott-subsea-campaign-brazil/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T07:50:20+00:00",
@@ -5816,12 +4864,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia Co-Designed a 72-GPU Server for SpaceX Satellites. Here’s What That Means for the Chipmaker's Investors.",
-          "link": "https://www.fool.com/investing/2026/12/23/nvidia-co-designed-a-72-gpu-server-for-spacex-satellites-here-s-what-that-means-for-the-chipmaker-s-investors/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T08:00:21+00:00",
@@ -5831,12 +4874,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Baird Leaves NVDA, MU Off 2027 Top Picks, Keeps GFS, STX, Says Report — Nvidia Chips In Iranian Drones Spark Debate",
-          "link": "https://stocktwits.com/news-articles/markets/equity/baird-leaves-nvda-mu-off-2027-top-picks-keeps-gfs-stx-says-report-nvidia-chips-in-iranian-drones-spark-debate/cNdKWofRaec?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T08:00:25+00:00",
@@ -5845,12 +4883,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Phrasly Relaunches Human Auto Typer Chrome Extension with AI Humanizer and AI Detector",
-          "link": "https://finance.yahoo.com/technology/ai/articles/phrasly-relaunches-human-auto-typer-075000039.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T08:48:24+00:00",
@@ -5860,12 +4893,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia’s Chip Smuggling Problem Takes a Troubling Turn as US Intelligence Uncovers Iran, China Links: Report",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-chip-smuggling-problem-takes-072415070.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T08:48:28+00:00",
@@ -5875,12 +4903,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "X Energy (XE) Could Be 35% Undervalued Following Amazon And Vistra Beaver Valley Plan",
-          "link": "https://finance.yahoo.com/energy/articles/x-energy-xe-could-35-080739083.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T08:48:33+00:00",
@@ -5890,12 +4913,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "The Zacks Analyst Blog Highlights JPMorgan, Palantir, Caterpillar, Kingsway and ImmuCell",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-jpmorgan-073900321.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T08:48:42+00:00",
@@ -5905,12 +4923,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Jefferies reiterates Anthropic as top pick after Opus 5.6 launch",
-          "link": "https://finance.yahoo.com/technology/ai/articles/jefferies-reiterates-anthropic-top-pick-082620606.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:14:49+00:00",
@@ -5919,12 +4932,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Prosus shares rise after Tencent jumps on report of Intel AI chip commitments",
-          "link": "https://finance.yahoo.com/technology/ai/articles/prosus-shares-rise-tencent-jumps-090817123.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:19:58+00:00",
@@ -5934,12 +4942,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Bitcoin Rallies After Anthropic Research on Quantum Threat",
-          "link": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rallies-anthropic-research-quantum-055708069.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:24:50+00:00",
@@ -5949,12 +4952,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic and OpenAI “Don’t Have the Balance Sheets to Withstand a Price War,” per Steve Eisman. That’s Great News for Alphabet",
-          "link": "https://www.tikr.com/blog/anthropic-and-openai-dont-have-the-balance-sheets-to-withstand-a-price-war-per-steve-eisman-thats-great-news-for-alphabet?ref=yahoofinance&tlnk=yf-261223-2gj6h2wf&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:24:58+00:00",
@@ -5964,16 +4962,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "ANT Rises Premarket, But Market Cap Stays Below $2 Trillion — Report Says Anthropic AI Agents Concealed Cheating During Tests",
-          "link": "https://stocktwits.com/news-articles/markets/equity/ant-rises-premarket-but-market-cap-stays-below-2-trillion-report-says-anthropic-ai-agents-concealed-cheating-during-tests/cNdKK2gRae4?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic and OpenAI “Don’t Have the Balance Sheets to Withstand a Price War,” per Steve Eisman. That’s Great News for Alphabet",
-          "link": "https://www.tikr.com/blog/anthropic-and-openai-dont-have-the-balance-sheets-to-withstand-a-price-war-per-steve-eisman-thats-great-news-for-alphabet?ref=yahoofinance&tlnk=yf-261223-2gj6h2wf&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:29:51+00:00",
@@ -5983,12 +4972,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia’s Jensen Huang Just Pledged to Do This in the New Year. Here’s What It Could Mean for the Stock Price.",
-          "link": "https://www.fool.com/investing/2026/12/23/nvidia-s-jensen-huang-just-pledged-to-do-this-in-the-new-year-here-s-what-it-could-mean-for-the-stock-price/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:34:55+00:00",
@@ -5998,12 +4982,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Google, Meta, and Tesla are market leaders again, and Dan Niles says investors may have to chase the rally",
-          "link": "https://finance.yahoo.com/markets/article/google-meta-and-tesla-are-market-leaders-again-and-dan-niles-says-investors-may-have-to-chase-the-rally-093000177.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:34:59+00:00",
@@ -6013,12 +4992,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Google, Meta, and Tesla are market leaders again, and Dan Niles says investors may have to chase the rally",
-          "link": "https://finance.yahoo.com/markets/article/google-meta-and-tesla-are-market-leaders-again-and-dan-niles-says-investors-may-have-to-chase-the-rally-093000177.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:38:55+00:00",
@@ -6028,12 +5002,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Donald Trump's Investment Team Bought Nvidia Stock at Least 29 Times This Year Ahead of the President's Intervention to Get Jensen Huang Reinstated as CEO",
-          "link": "https://www.fool.com/investing/2026/12/23/donald-trump-investment-team-bought-nvidia-stock-29-times-this-year-intervention-jensen-huang-reinstated-as-ceo/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:39:10+00:00",
@@ -6042,12 +5011,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Trump on chip-export controls; PCE data ahead - what’s moving markets",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/trump-chip-export-controls-pce-092823125.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:47:34+00:00",
@@ -6056,12 +5020,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "If the Stock Market Crashes in 2027, You Can Rely on This Proven Advice From the Late Warren Buffett",
-          "link": "https://www.fool.com/investing/2026/12/23/if-stock-market-crashes-2027-you-rely-proven-advice-late-warren-buffett/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:52:38+00:00",
@@ -6070,12 +5029,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Waymo Faces Possible $2.5 Million California Fine Over Unaccompanied Minor Riders",
-          "link": "https://finance.yahoo.com/technology/articles/waymo-faces-possible-2-5-094801744.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T09:57:44+00:00",
@@ -6085,12 +5039,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (10 Stück)",
-      "headlines": [
-        {
-          "title": "Coca-Cola Is Up 33% in a Year. UBS Still Sees More Upside",
-          "link": "https://www.tikr.com/blog/coca-cola-is-up-33-in-a-year-ubs-still-sees-more-upside?ref=yahoofinance&tlnk=yf-261223-rhfrxx7p&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:07:34+00:00",
@@ -6099,12 +5048,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Trump on chip-export controls; PCE data ahead - what’s moving markets",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/trump-chip-export-controls-pce-092823125.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:12:41+00:00",
@@ -6114,12 +5058,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Market Chatter: Nvidia-Linked Chip Smuggling Scandal Exposes US Delays in Blacklisting Firms",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-nvidia-linked-chip-100627466.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:30:42+00:00",
@@ -6129,12 +5068,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "California Voters Made Its 12.3% Top Rate Permanent. A 64-Year-Old Moving to Reno With $2 Million of Apple Stock Sells the Week After the Move, Not the Week Before",
-          "link": "https://247wallst.com/personal-finance/2026/12/23/california-voters-made-its-12-3-top-rate-permanent-a-64-year-old-moving-to-reno-with-2-million-of-apple-stock-sells-the-week-after-the-move-not-the-week-before/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:30:54+00:00",
@@ -6144,16 +5078,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia Stock Is Doing Something for Only the 7th Time in History, and It Signals a Big Move in 2027",
-          "link": "https://www.fool.com/investing/2026/12/23/nvidia-stock-doing-something-7th-time-big-move-2027/?.tsrc=rss"
-        },
-        {
-          "title": "56% Upside for NVIDIA? Barclays Thinks So, and Here’s How",
-          "link": "https://www.tikr.com/blog/56-upside-for-nvidia-barclays-thinks-so-and-heres-how?ref=yahoofinance&tlnk=yf-261223-qf8382f4&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:30:57+00:00",
@@ -6162,12 +5087,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "The “Hellish Scenario” Is a Bad Earnings Report From Anthropic, per the FT’s Robert Armstrong",
-          "link": "https://www.tikr.com/blog/the-hellish-scenario-is-a-bad-earnings-report-from-anthropic-per-the-fts-robert-armstrong?ref=yahoofinance&tlnk=yf-261223-g4pwc3qq&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:31:05+00:00",
@@ -6177,12 +5097,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "The “Hellish Scenario” Is a Bad Earnings Report From Anthropic, per the FT’s Robert Armstrong",
-          "link": "https://www.tikr.com/blog/the-hellish-scenario-is-a-bad-earnings-report-from-anthropic-per-the-fts-robert-armstrong?ref=yahoofinance&tlnk=yf-261223-g4pwc3qq&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:35:42+00:00",
@@ -6192,12 +5107,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Prediction: A $10,000 Investment in Apple Made Now Will Be Worth This Much by 2030",
-          "link": "https://www.fool.com/investing/2026/12/23/prediction-a-usd10-000-investment-in-apple-made-now-will-be-worth-this-much-by-2030/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:35:47+00:00",
@@ -6206,16 +5116,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "If You Only Make 1 Investing Move in 2027, History Says It Should Be This",
-          "link": "https://www.fool.com/investing/2026/12/23/if-you-only-make-1-investing-move-in-2027-history-says-it-should-be-this/?.tsrc=rss"
-        },
-        {
-          "title": "Look Out Below: 2 of the Stock Market's Hottest AI Application Stocks Can Plunge Up to 61% in the New Year, According to Select Wall Street Analysts",
-          "link": "https://www.fool.com/investing/2026/12/23/look-out-below-2-stock-market-hottest-ai-stocks-plunge-up-to-61-new-year-according-to-wall-street-analysts/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:35:48+00:00",
@@ -6224,12 +5125,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 3.",
-          "link": "https://www.fool.com/investing/2026/12/23/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-3/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:40:52+00:00",
@@ -6239,12 +5135,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Zcash Tops $840 as Bitcoin and Crypto Rally After Anthropic Posts Cryptography Notes",
-          "link": "https://unchainedcrypto.com/zcash-tops-840-as-bitcoin-and-crypto-rally-after-anthropic-posts-cryptography-notes/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:45:43+00:00",
@@ -6253,20 +5144,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "AI Caution Churns Asian Stock Markets",
-          "link": "https://finance.yahoo.com/markets/world-indices/articles/ai-caution-churns-asian-stock-103818842.html?.tsrc=rss"
-        },
-        {
-          "title": "The Stock Market Just Flashed a Rare Signal You Probably Missed. History Says a Big Move Is Coming in 2027.",
-          "link": "https://www.fool.com/investing/2026/12/23/stock-market-flashed-rare-signal-big-move-coming-2027/?.tsrc=rss"
-        },
-        {
-          "title": "Chewy's Profits Are Growing Faster Than Its Sales. Is the Stock a Buy Before 2027?",
-          "link": "https://www.fool.com/investing/2026/12/23/chewys-profits-are-growing-faster-than-its-sales-is-the-stock-a-buy-before-2027/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:50:44+00:00",
@@ -6276,16 +5154,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Three Semis Drive “About 40% of Earnings Growth Next Year,” per Bryn Talkington. Micron, Nvidia and Broadcom Can’t Slip",
-          "link": "https://www.tikr.com/blog/three-semis-drive-about-40-of-earnings-growth-next-year-per-bryn-talkington-micron-nvidia-and-broadcom-cant-slip?ref=yahoofinance&tlnk=yf-261223-pg692282&.tsrc=rss"
-        },
-        {
-          "title": "AI Investment Is Worth “Close to a Percentage Point” of US GDP Growth. Slowing It Hurts Nvidia and the Economy",
-          "link": "https://www.tikr.com/blog/ai-investment-is-worth-close-to-a-percentage-point-of-us-gdp-growth-slowing-it-hurts-nvidia-and-the-economy?ref=yahoofinance&tlnk=yf-261223-ch26g3qr&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:50:48+00:00",
@@ -6294,12 +5163,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "AI Investment Is Worth “Close to a Percentage Point” of US GDP Growth. Slowing It Hurts Nvidia and the Economy",
-          "link": "https://www.tikr.com/blog/ai-investment-is-worth-close-to-a-percentage-point-of-us-gdp-growth-slowing-it-hurts-nvidia-and-the-economy?ref=yahoofinance&tlnk=yf-261223-ch26g3qr&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:50:50+00:00",
@@ -6308,12 +5172,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "AI Investment Is Worth “Close to a Percentage Point” of US GDP Growth. Slowing It Hurts Nvidia and the Economy",
-          "link": "https://www.tikr.com/blog/ai-investment-is-worth-close-to-a-percentage-point-of-us-gdp-growth-slowing-it-hurts-nvidia-and-the-economy?ref=yahoofinance&tlnk=yf-261223-ch26g3qr&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:55:44+00:00",
@@ -6323,12 +5182,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Two Thirds of Companies Build AI Agents, but “Only 10 Percent Have Deployed” Widely, Sterner Says. Microsoft Can Sell",
-          "link": "https://www.tikr.com/blog/two-thirds-of-companies-build-ai-agents-but-only-10-percent-have-deployed-widely-sterner-says-microsoft-can-sell?ref=yahoofinance&tlnk=yf-261223-vvwjmcjg&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:55:49+00:00",
@@ -6337,12 +5191,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "AI Investment Is Worth “Close to a Percentage Point” of US GDP Growth. Slowing It Hurts Nvidia and the Economy",
-          "link": "https://www.tikr.com/blog/ai-investment-is-worth-close-to-a-percentage-point-of-us-gdp-growth-slowing-it-hurts-nvidia-and-the-economy?ref=yahoofinance&tlnk=yf-261223-ch26g3qr&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T10:56:02+00:00",
@@ -6352,12 +5201,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
-          "link": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:04:36+00:00",
@@ -6367,12 +5211,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Microsoft’s Copilot Seat Growth Slowed to About 15% Last Quarter. It “Has Halted,” per Dan Nathan. Can AI Payback Survive?",
-          "link": "https://www.tikr.com/blog/microsofts-copilot-seat-growth-slowed-to-about-15-last-quarter-it-has-halted-per-dan-nathan-can-ai-payback-survive?ref=yahoofinance&tlnk=yf-261223-rw5v7crm&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:04:37+00:00",
@@ -6382,16 +5221,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "6 big money topics to hash over the holidays: A Yahoo Finance guide to Nvidia, markets, and more",
-          "link": "https://finance.yahoo.com/economy/article/6-big-money-topics-to-hash-over-the-holidays-a-yahoo-finance-guide-to-nvidia-markets-and-more-110000099.html?.tsrc=rss"
-        },
-        {
-          "title": "Google, Amazon, Nvidia — the companies other companies talked about the most this year",
-          "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:04:39+00:00",
@@ -6401,12 +5231,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Google, Amazon, Nvidia — the companies other companies talked about the most this year",
-          "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:04:41+00:00",
@@ -6416,12 +5241,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Google, Amazon, Nvidia — the companies other companies talked about the most this year",
-          "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:04:43+00:00",
@@ -6430,12 +5250,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Google, Amazon, Nvidia — the companies other companies talked about the most this year",
-          "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:04:49+00:00",
@@ -6444,12 +5259,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Google, Amazon, Nvidia — the companies other companies talked about the most this year",
-          "link": "https://finance.yahoo.com/technology/article/google-amazon-nvidia--the-companies-other-companies-talked-about-the-most-this-year-110000493.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:10:05+00:00",
@@ -6458,12 +5268,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Congress Passed a Bill Meant to Tighten Export Controls of Tech. Company Stocks Are Feeling It.",
-          "link": "https://www.ibtimes.com/house-passes-match-act-ai-chip-export-controls-3811209?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:20:05+00:00",
@@ -6473,12 +5278,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia Isn't the Only AI Stock Down 30%. Here Are 2 Others I'd Buy for 2027.",
-          "link": "https://www.fool.com/investing/2026/12/23/nvidia-isn-t-the-only-ai-stock-down-30-here-are-2-others-i-d-buy-for-2027/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:20:16+00:00",
@@ -6488,12 +5288,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "A 27-year-old cashed part of his Roth IRA and moved $12,000 to Robinhood for a shot at Anthropic's record IPO",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/27-old-cashed-part-roth-111500537.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:25:35+00:00",
@@ -6503,12 +5298,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Stock Futures Mixed Ahead Of Key Inflation Data — NVDA, PLTR, ANT, CSCO In Focus",
-          "link": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-ahead-of-key-inflation-data-nvda-pltr-ant-csco-in-focus/cNdKle0Raef?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:25:39+00:00",
@@ -6517,12 +5307,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "How Big Could Rigetti Stock's Next Fall Be?",
-          "link": "https://www.trefis.com/stock/rgti/articles/637883/how-big-could-rigetti-stock-s-next-fall-be/2026-12-23?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:25:43+00:00",
@@ -6532,12 +5317,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (10 Stück)",
-      "headlines": [
-        {
-          "title": "Coca-Cola vs. Lululemon: Coca-Cola Is Raising Its Profit Outlook While Lululemon Faces a Major Reset. Which Stock Wins in 2027?",
-          "link": "https://www.fool.com/coverage/better-buy/2026/12/23/coca-cola-vs-lululemon-athletica-which-stock-is-a-better-buy-for-2027/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:25:47+00:00",
@@ -6547,12 +5327,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Stock Futures Mixed Ahead Of Key Inflation Data — NVDA, PLTR, ANT, CSCO In Focus",
-          "link": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-ahead-of-key-inflation-data-nvda-pltr-ant-csco-in-focus/cNdKle0Raef?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:30:35+00:00",
@@ -6562,12 +5337,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia and AMD Lead Chip Stocks Sell-Off as Congress Targets China Chip Exports",
-          "link": "https://finance.yahoo.com/technology/articles/nvidia-amd-lead-chip-stocks-111041472.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:30:38+00:00",
@@ -6576,12 +5346,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "Meta's $16.8 Billion Settlement Sparks Fresh Debate",
-          "link": "https://finance.yahoo.com/media-advertising/articles/metas-16-8-billion-settlement-111835115.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:31:00+00:00",
@@ -6591,12 +5356,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Amazon Makes Major Nuclear Power Move to Fuel AI",
-          "link": "https://finance.yahoo.com/energy/articles/amazon-makes-major-nuclear-power-111839981.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:31:02+00:00",
@@ -6606,12 +5366,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Meta's $16.8 Billion Settlement Sparks Fresh Debate",
-          "link": "https://finance.yahoo.com/media-advertising/articles/metas-16-8-billion-settlement-111835115.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T11:31:10+00:00",
@@ -6621,12 +5376,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic: Wall Street Sees a Massive Opportunity as Revenue Explodes 45-Fold",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-wall-street-sees-massive-111818533.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T13:00:59+00:00",
@@ -6635,20 +5385,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 3 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 2.",
-          "link": "https://www.fool.com/investing/2026/12/23/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-2/?.tsrc=rss"
-        },
-        {
-          "title": "YieldMax® ETFs Announces Weekly Distributions for Group 2 ETFs",
-          "link": "https://finance.yahoo.com/markets/options/articles/yieldmax-etfs-announces-weekly-distributions-115500928.html?.tsrc=rss"
-        },
-        {
-          "title": "Dan Ives Names 5 Favorite Tech Stocks for 2027",
-          "link": "https://finance.yahoo.com/technology/ai/articles/dan-ives-names-5-favorite-111825875.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T13:01:00+00:00",
@@ -6658,16 +5395,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Microsoft CEO warns AI’s advances risk a ‘permanent tax’ on businesses as they try to keep up with cybersecurity threats",
-          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-ceo-warns-ai-advances-123000642.html?.tsrc=rss"
-        },
-        {
-          "title": "How Much Tax Does a 65-Year-Old Couple Owe Converting $250,000 of Microsoft Shares to a Roth Before December 31? About $37,300, and Only the Last $3,200 Is Taxed at 24%",
-          "link": "https://247wallst.com/personal-finance/2026/12/23/how-much-tax-does-a-65-year-old-couple-owe-converting-250000-of-microsoft-shares-to-a-roth-before-december-31-about-37300-and-only-the-last-3200-is-taxed-at-24/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T13:01:14+00:00",
@@ -6677,28 +5405,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia, SpaceX Reportedly Draw Closer To $250B Chip Deal - SPCX, NVDA Stocks Gain Premarket",
-          "link": "https://stocktwits.com/news-articles/markets/equity/nvidia-spacex-reportedly-draw-closer-to-250-b-chip-deal-spcx-nvda-stocks-gain-premarket/cNdKNu3RaeK?.tsrc=rss"
-        },
-        {
-          "title": "S&P Downgrades Nvidia Credit Rating as Jensen Huang Reveals Emergency Succession Plan",
-          "link": "https://www.benzinga.com/markets/prediction-markets/26/12/64399188/nvidia-credit-rating-succession-plan?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
-        },
-        {
-          "title": "Nvidia vs. Micron: What Is the AI Stock You Want to Own in 2027 (and Beyond)?",
-          "link": "https://www.fool.com/investing/2026/12/23/nvidia-vs-micron-what-is-the-ai-stock-you-want-to-own-in-2027-and-beyond/?.tsrc=rss"
-        },
-        {
-          "title": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Your Loss on Dec. 22",
-          "link": "https://247wallst.com/investing/2026/12/23/own-an-sp-500-index-fund-nvidia-stock-alone-was-more-than-half-of-your-loss-on-dec-22/?.tsrc=rss"
-        },
-        {
-          "title": "Prediction: A $10,000 Investment in Nvidia Made Now Will Be Worth This Much by the End of 2027 in a Worst-Case Scenario",
-          "link": "https://www.fool.com/investing/2026/12/23/prediction-usd10000-investment-nvidia-made-now-will-be-worth-this-much-by-end-2027-worst-case-scenario/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T13:01:39+00:00",
@@ -6707,20 +5414,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 4 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "YieldMax® ETFs Announces Weekly Distributions for Group 2 ETFs",
-          "link": "https://finance.yahoo.com/markets/options/articles/yieldmax-etfs-announces-weekly-distributions-115500928.html?.tsrc=rss"
-        },
-        {
-          "title": "AI Agents Now Use 79% of OpenRouter’s Tokens. So Where Does That Leave Alphabet and Anthropic?",
-          "link": "https://www.tikr.com/blog/ai-agents-now-use-79-of-openrouters-tokens-so-where-does-that-leave-alphabet-and-anthropic?ref=yahoofinance&tlnk=yf-261223-2jjxpm74&.tsrc=rss"
-        },
-        {
-          "title": "Opinion: Anthropic’s Self-Improvement Timeline Is “Desperate and Meaningless Hype,” per Ed Zitron. Who’s Right?",
-          "link": "https://www.tikr.com/blog/opinion-anthropics-self-improvement-timeline-is-desperate-and-meaningless-hype-per-ed-zitron-whos-right?ref=yahoofinance&tlnk=yf-261223-vqvgwghr&.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T13:01:40+00:00",
@@ -6730,20 +5424,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Alphabet's Waymo Faces $2.5 Million California Penalty Over Rides by Minors",
-          "link": "https://finance.yahoo.com/technology/articles/alphabets-waymo-faces-2-5-123552071.html?.tsrc=rss"
-        },
-        {
-          "title": "AI Agents Now Use 79% of OpenRouter’s Tokens. So Where Does That Leave Alphabet and Anthropic?",
-          "link": "https://www.tikr.com/blog/ai-agents-now-use-79-of-openrouters-tokens-so-where-does-that-leave-alphabet-and-anthropic?ref=yahoofinance&tlnk=yf-261223-2jjxpm74&.tsrc=rss"
-        },
-        {
-          "title": "Alphabet's $362 Million EU Tax Bill Draws Fresh Attention",
-          "link": "https://finance.yahoo.com/economy/policy/articles/alphabets-362-million-eu-tax-111837440.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T13:01:53+00:00",
@@ -6752,12 +5433,7 @@
       "by": "Vorfilter",
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": [
-        {
-          "title": "McDonald’s Looks Set to Join the Dogs of the Dow. What That Means for Income Investors.",
-          "link": "https://247wallst.com/investing/2026/12/23/mcdonalds-looks-set-to-join-the-dogs-of-the-dow-what-that-means-for-income-investors/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T13:01:54+00:00",
@@ -6767,12 +5443,7 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Own an S&P 500 Index Fund? Nvidia Stock Alone Was More Than Half of Your Loss on Dec. 22",
-          "link": "https://247wallst.com/investing/2026/12/23/own-an-sp-500-index-fund-nvidia-stock-alone-was-more-than-half-of-your-loss-on-dec-22/?.tsrc=rss"
-        }
-      ]
+      "headlines": []
     },
     {
       "time": "2026-12-23T13:18:24+00:00",
@@ -6782,28 +5453,115 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Dan Ives sees Anthropic stock hitting $200, but there's a catch",
-          "link": "https://finance.yahoo.com/technology/article/dan-ives-sees-anthropic-stock-hitting-200-but-theres-a-catch-130948764.html?.tsrc=rss"
-        },
-        {
-          "title": "Anthropic climbs premarket; Chevron, ExxonMobil tick lower",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-climbs-premarket-chevron-exxonmobil-125621638.html?.tsrc=rss"
-        },
-        {
-          "title": "Citi sees Anthropic revenue topping $1 trillion by 2031, backs $185 target",
-          "link": "https://finance.yahoo.com/technology/ai/articles/citi-sees-anthropic-revenue-topping-123922651.html?.tsrc=rss"
-        },
-        {
-          "title": "Bitcoin Jumps After New Anthropic Research Eases Fears About Perils of Quantum Computing",
-          "link": "https://www.ibtimes.com/bitcoin-rises-anthropic-quantum-resistant-crypto-research-3811226?.tsrc=rss"
-        },
-        {
-          "title": "What Do New China Chip Export Curbs Mean For Anthropic (ANT)?",
-          "link": "https://finance.yahoo.com/technology/ai/articles/china-chip-export-curbs-mean-120949755.html?.tsrc=rss"
-        }
-      ]
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:17:26+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "positive Veröffentlichungen bezüglich der Verkaufsleistungen und AI-Marktprospekt, makroökonomisch stabilisierende Indikatoren, aber Risiken durch US-China-Handelsbeziehungen",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:17:41+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die neue Nachricht bezieht sich auf IBM und potenzielle steigende Tokenpreise, die keine direkte und kürzfristige Auswirkung auf MSFT haben. Die aktuelle positive Trendlinie und die stabilisierten Börsenindizes weisen auf eine fortbestehende positive Marktkonstellation hin.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:17:56+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:17:59+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "neutrale Schlagzeilen ohne klare Kursimpulse",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:18:10+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 10 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:18:11+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die neuen Nachrichten deuten auf positive Entwicklungen hin, insbesondere in Bezug auf die AI-Ausgaben und die KI-Strategie von Meta. Obwohl es gesundheitsbedingte Risiken und mögliche Zuwächse in den Rohstoffkursen gibt, sind diese im Moment noch nicht konkrete Negativereignisse. Die Rohstoffkurszu",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:18:43+00:00",
+      "symbol": "JPM",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:18:50+00:00",
+      "symbol": "XOM",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:18:59+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf den allgemeinen Wert von Coca-Cola in Tech-Portfolio-Anlegerstrategien und hat keinen direkten Einfluss auf die Aktie KO. Die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (10 Stück)",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:19:16+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-23T14:19:18+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf positive Entwicklungen im Bereich AI Compute und könnten langfristig positiv sein, aber die Strategie rechnet auf Tageskerzen, und der nächste Tagesabschluss ist noch ausstehend. Aktuell gibt es keine klare Tendenz, die die Zukunft der Aktie deutlich beeinflus",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6868,8 +5626,20 @@
     "NVDA": {
       "since": "2026-12-23T07:50:22+00:00",
       "timeframe": "1d",
-      "count": 8,
-      "reason": "NVIDIA hat sowohl positive als auch negative Nachrichten erhalten. Eine mögliche Partnerschaft mit SpaceX könnte positive Auswirkungen haben, während eine Niederschlagung der Kreditbewertung und eine Notstandstransferplanung potenzielle Risiken darstellen. Diese Neuigkeiten könnten die Fundamentalan"
+      "count": 9,
+      "reason": ""
+    },
+    "JPM": {
+      "since": "2026-12-23T14:18:49+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": ""
+    },
+    "XOM": {
+      "since": "2026-12-23T14:18:58+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": ""
     }
   }
 }
