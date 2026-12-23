@@ -1,4 +1,4 @@
-"""Kommandozeile. Bisher: Konfiguration prüfen und Steuerbericht erzeugen."""
+"""Kommandozeile. Ohne Befehl öffnet sich die Oberfläche mit dem Gespräch."""
 
 from __future__ import annotations
 
@@ -15,7 +15,9 @@ from .tax_at import build_report
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="trbstfa")
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command")
+    from .assistant import commands as talk
+    talk.add_parsers(sub)
 
     setup = sub.add_parser("setup", help="Einrichtungsassistent: Kapital, Risikostufe, Anlagehorizont")
     setup.add_argument("--out", default="config.toml")
@@ -73,6 +75,10 @@ def main(argv: list[str] | None = None) -> int:
     chart.add_argument("--export", default=None, metavar="DATEI", help="statt des Fensters eine HTML-Datei schreiben")
 
     args = parser.parse_args(argv)
+    if args.command is None:
+        args = parser.parse_args(["chat"])
+    if args.command in talk.NAMES:
+        return talk.run(args)
     if args.command == "data-status":
         from .record import Recorder, default_dir
         print(Recorder(default_dir(Path(args.state)), Path(args.state)).status())
@@ -147,17 +153,18 @@ def main(argv: list[str] | None = None) -> int:
         print(run_lab(Path(args.state), args.symbols.split(","), brain=brain_from_config(args.config)))
         return 0
     if args.command == "paper-step":
-        from .monitor import risk_level_from_config
+        from .monitor import settings_from_config, step_options
+        options = step_options(settings_from_config("config.toml"))
         if args.live:
             from .data import fetch_live
             from .monitor import brain_from_config
             from .news import fetch_news
             print(run_paper_step(Path(args.state), args.symbols.split(","), live_price=fetch_live,
                                  news_fetch=fetch_news, news_brain=brain_from_config("config.toml"),
-                                 risk_level=risk_level_from_config("config.toml")))
+                                 **options))
         else:
             print(run_paper_step(Path(args.state), args.symbols.split(","), intraday=args.intraday,
-                                 risk_level=risk_level_from_config("config.toml")))
+                                 **options))
         return 0
     if args.command == "check-config":
         cfg = load_config(args.path)

@@ -74,6 +74,16 @@ class NewsAndIdeasTests(unittest.TestCase):
 
 
 class LiveTests(unittest.TestCase):
+    def test_empty_minute_bars_skip_only_that_symbol(self):
+        """Zur Börseneröffnung liefert die Kursquelle manchmal noch keine Minutenkerze."""
+        data = {"AAA": synthetic(1300, 2), "BBB": synthetic(1300, 3), "EURUSD=X": synthetic(10, 4)}
+        last = data["BBB"][-1]
+        live = lambda s: [] if s == "AAA" else [Bar(last.time + timedelta(hours=15), *[last.close] * 4, 1)]
+        with tempfile.TemporaryDirectory() as tmp:
+            report = run_paper_step(Path(tmp), ["AAA", "BBB"], fetch=lambda s: data[s], live_price=live)
+            self.assertIn("AAA: kein aktueller Kurs (noch keine Minutenkerzen)", report)
+            self.assertIn("BBB", json.loads((Path(tmp) / "runner.json").read_text())["last_check"])
+
     def test_live_step_with_news(self):
         data = {"AAA": synthetic(1300, 2), "EURUSD=X": synthetic(10, 4)}
         rep = {"AAA": {r: {"family": "sma_cross", "params": [2, 3], "test": {"net_return_pct": 1, "sharpe": 1},

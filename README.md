@@ -48,8 +48,87 @@ trbstfa check-config
 pip install pytest && python -m pytest -q tests
 ```
 
-Für den KI-Anbieter braucht der Bot einen **API-Schlüssel**. Ein Chat-Abo
-(z. B. Claude Pro, ChatGPT Plus) reicht nicht.
+Welcher Zugang wofür reicht (lokales Modell, ChatGPT-Abo, Claude Code, API-Schlüssel),
+steht unter [Sprachmodell anbinden](#sprachmodell-anbinden).
+
+## Mit dem Bot reden
+
+```bash
+pip install -e ".[cli]"
+trbstfa
+```
+
+Statt Regler zu schieben, sagst du in eigenen Worten, was du vorhast: Betrag, Ziel, Zeit, wie viel Verlust du
+verkraftest. Der Denker rechnet nach, was realistisch ist, und legt dir passende Einstellungen vor. Wirksam werden
+sie erst, wenn du zustimmst, ab Stufe 7 mit einer zweiten Bestätigung.
+
+| Bereich | Inhalt |
+| --- | --- |
+| Gespräch | Fragen, Aufträge, Vorschläge. Der Denker sieht, welchen Bereich du gerade offen hast |
+| Stand | Depotwert, Verlauf, Portfolio mit Stop-Loss und Kursziel |
+| Verlauf | Trades, Nachrichten und alles, was der Denker geändert hat, mit Grund |
+| Plan | Was der Bot bei welchem Kurs als Nächstes tut |
+| Markt | Kerzen mit Trades, Unterstützungen, Widerständen und RSI, von vier Wochen bis über ein Jahr. Enter öffnet den Browser |
+
+Tab wechselt den Bereich, `/` zeigt alle Befehle, `/thema` schaltet zwischen hell und dunkel um. Notizen aus dem Chart
+beantwortet der Denker, solange die Oberfläche offen ist. Antwort und Notiz stehen dann im Chart.
+
+### Vier Ebenen
+
+1. **Auftraggeber:** du, oder eine KI wie Claude Code oder Codex in deinem Auftrag.
+2. **Denker:** ein starkes Modell. Es entwickelt Strategien, stellt die Mathematik je Aktie ein (Positionsgröße, Stop,
+   Kursziel), schreibt die Anweisungen der kleineren Modelle und kontrolliert die Ergebnisse. Was es ändert, steht mit
+   Grund im Verlauf.
+3. **Entscheider:** ein schnelles, günstiges Modell fürs Tagesgeschäft (folgt).
+4. **Mathematik:** Indikatoren, Backtest, Risikoprüfung. Der Bot führt nur aus.
+
+Verlustgrenzen, Risikostufe und Konto kann keine KI ändern. Sie kann es vorschlagen, bestätigen muss ein Mensch.
+
+Mit `trbstfa think` schickst du den Denker auf einen Rundgang: Er sieht sich alles an, testet Ideen, stellt nach und
+berichtet. Soll er das täglich nach dem Tagesabschluss von selbst tun, setze in `config.toml`:
+
+```toml
+[thinker]
+enabled = true
+```
+
+Damit erlaubst du ihm, dein Sprachmodell einmal am Tag ohne dein Zutun zu benutzen.
+
+### Sprachmodell anbinden
+
+`/modell` in der Oberfläche richtet alles ein.
+
+| Zugang | Gespräch | Täglicher Rundgang | Kosten |
+| --- | --- | --- | --- |
+| Lokales Modell (Ollama) | ja | ja | keine |
+| ChatGPT-Abo (`trbstfa login chatgpt`) | ja | ja | zählt auf dein Kontingent |
+| Claude über die API | ja | ja | API-Guthaben |
+| Claude-Abo | nur in Claude Code: `trbstfa agent claude` | nein | zählt auf dein Kontingent |
+| ChatGPT-Abo in Codex | `trbstfa agent codex` | nein | zählt auf dein Kontingent |
+
+- Anthropic erlaubt Programmen Dritter nicht, sich mit einem Claude-Abo anzumelden
+  ([Regeln](https://code.claude.com/docs/en/legal-and-compliance)). Deshalb startet TRB-STFA dafür das unveränderte
+  Claude Code, mit eigener Beschreibung und nur den Werkzeugen des Bots.
+- Claude über die API: `ant auth login` oder `ANTHROPIC_API_KEY`, `ant` installieren:
+  https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart. Claude Opus 5.6 setzt voraus, dass Anthropic die
+  Daten 30 Tage aufbewahren darf.
+- Der Abschnitt `[brain]` in `config.toml` (Nachrichten und Ideen im Dauerbetrieb) braucht weiterhin ein lokales Modell
+  oder einen API-Schlüssel.
+
+### Von einer anderen KI bedienen lassen
+
+Alles geht auch ohne Oberfläche:
+
+```bash
+trbstfa tool                                  # alle Werkzeuge mit Schema als JSON
+trbstfa tool depot                            # eines aufrufen
+trbstfa tool kurse '{"symbol": "AAPL"}'
+trbstfa ask --json "Was würdest du ändern?"   # den Denker fragen
+trbstfa mcp                                   # Werkzeuge über MCP bereitstellen
+trbstfa confirm                               # wartenden Vorschlag bestätigen, nur ein Mensch am Terminal
+```
+
+Gedächtnis, Notizen, Ideen und die Berichte des Denkers liegen lokal im Ordner `data` neben `state` und werden nie nach GitHub geschoben.
 
 ## Strategie-Labor und Paper-Trading
 
