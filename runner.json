@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9358000460280298,
+  "fx_rate_to_eur": 0.9358999619106952,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1891,6 +1891,10 @@
     {
       "time": "2026-12-23T11:20:44+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T11:25:50+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2191,6 +2195,7 @@
       "f65abc83-86f6-4c92-94c3-df40d0465ab3",
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "3dbbef05-65dc-3d04-b1e4-b5dc12ec7a4c",
+      "3ab0df68-cbc0-3e95-bed9-2bff098d8f62",
       "d7bbf378-8b7d-344a-a9bd-bf591e6e4af3",
       "253ba39c-a648-37f8-92cb-65b6a94723bb",
       "d0ed07a8-fff2-3142-8629-02e6e6d7d63b",
@@ -2203,10 +2208,10 @@
       "2352680c-a575-3182-add6-af5356454c1a",
       "bf0262ea-f3c4-33b2-9e4c-9e4f72e23e48",
       "09cf33c2-870b-3597-9253-e25335ffdc08",
-      "f198300b-7481-35a3-9589-29b141248b41",
       "5c6128dc-35f3-3d88-9e52-abcf20843366",
       "5aa074c8-5df5-30bb-b52a-b595ea0c0377",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
+      "f198300b-7481-35a3-9589-29b141248b41",
       "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
       "35bdc641-6bfc-3853-88e9-60878c8fa315",
       "f48a4b0a-05fd-3132-9696-2a2830ab8351",
@@ -2486,8 +2491,7 @@
       "37ad511d-4b92-3de7-b3f8-9ec5a1989ad1",
       "f0a24d6b-ded1-307d-968a-432995994d18",
       "5487f757-9a70-3900-898f-eb57f6a71e30",
-      "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
-      "7b70b617-0224-3c51-a6f6-c024dfadef52"
+      "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb"
     ],
     "AMZN": [
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
@@ -2697,6 +2701,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "b5c238a3-cab2-3ec0-aa6c-33b7f377b4d4",
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "47cee045-7c7f-3b00-800f-854df0e817d8",
       "6d2339c4-95f0-49ea-8235-47863fb8b4d1",
@@ -3018,8 +3023,8 @@
     "JPM": [
       "46c24dab-3b4b-3cf0-81c4-29c1d38f4a99",
       "fb5ae718-eed8-38a4-ab07-1324607e4d77",
-      "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
+      "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "dc2e8c92-d476-3a00-bb12-f2b95fb1fad1",
       "dc882831-1140-3cec-9382-9a3243d9fb8c",
       "5995b9b8-08e5-3ac0-9c50-ed51d4ee2336",
@@ -3121,6 +3126,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "12dfc6c6-7ecb-3b93-b5a1-dc8bcaa99859",
       "69dc2b98-b965-31ae-b4fe-0ca57851ad25",
       "25e91ed7-3a29-37f9-a7bc-58d810efc985",
       "2ce2209f-9586-32be-980e-00b20ff789e9",
@@ -3257,8 +3263,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3275,12 +3281,13 @@
       "c5d2431c-3d2d-341d-89e1-6e4884072cd2",
       "a6e48621-4872-3c51-80c2-5167457eeb6a",
       "9b62f705-083a-3f46-8cf2-fe3481ef2cde",
-      "eb08aec8-edcb-3cf6-9417-74854e9895e5",
+      "3ab0df68-cbc0-3e95-bed9-2bff098d8f62",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "592c2b3b-987d-3430-87c5-4487271ea785",
+      "eb08aec8-edcb-3cf6-9417-74854e9895e5",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "4ecfcf59-b351-3a50-b02c-963668c3384c",
@@ -3537,63 +3544,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:45:34+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": [
-        {
-          "title": "Even After a Cut, Cantor Fitzgerald’s $20 Target Says TeraWulf’s Selloff Went Too Far",
-          "link": "https://www.tikr.com/blog/even-after-a-cut-cantor-fitzgeralds-20-target-says-terawulfs-selloff-went-too-far?ref=yahoofinance&tlnk=yf-261222-grrvv4mp&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:50:12+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "S&P hat Nvidia eine negative Kredibilitätsbewertung verliehen, was ein firmenspezifisches Ereignis ist, das die Grundlage für die Strategie ändern kann.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "S&P cuts Nvidia credit rating, slaps negative outlook amid governance concerns",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/p-cuts-nvidia-credit-rating-174553261.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:50:14+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "4 Megacaps Cathie Wood Just Sold, and Why She Might Be Wrong",
-          "link": "https://www.fool.com/investing/2026/12/22/4-megacaps-cathie-wood-just-sold-and-why-she-might-be-wrong/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:50:16+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "4 Megacaps Cathie Wood Just Sold, and Why She Might Be Wrong",
-          "link": "https://www.fool.com/investing/2026/12/22/4-megacaps-cathie-wood-just-sold-and-why-she-might-be-wrong/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:55:11+00:00",
       "symbol": "MSFT",
@@ -6688,6 +6638,65 @@
         {
           "title": "A 27-year-old cashed part of his Roth IRA and moved $12,000 to Robinhood for a shot at Anthropic's record IPO",
           "link": "https://finance.yahoo.com/markets/stocks/articles/27-old-cashed-part-roth-111500537.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:25:35+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf eine gemischte Tagesentwicklung hin und betreffen mehrere Unternehmen. Für NVDA besteht keine klare Kursrelevanz im kurzfristigen Umfeld. Die strategische Position bleibt unverändert.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Stock Futures Mixed Ahead Of Key Inflation Data — NVDA, PLTR, ANT, CSCO In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-ahead-of-key-inflation-data-nvda-pltr-ant-csco-in-focus/cNdKle0Raef?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:25:39+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "How Big Could Rigetti Stock's Next Fall Be?",
+          "link": "https://www.trefis.com/stock/rgti/articles/637883/how-big-could-rigetti-stock-s-next-fall-be/2026-12-23?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:25:43+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "nebenbuerdendes Ereignis, keine direkte Auswirkung auf Coca-Cola",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (10 Stück)",
+      "headlines": [
+        {
+          "title": "Coca-Cola vs. Lululemon: Coca-Cola Is Raising Its Profit Outlook While Lululemon Faces a Major Reset. Which Stock Wins in 2027?",
+          "link": "https://www.fool.com/coverage/better-buy/2026/12/23/coca-cola-vs-lululemon-athletica-which-stock-is-a-better-buy-for-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:25:47+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen weisen keine klaren negative oder positive Kursbewegungen auf, die die laufende Strategie beeinflussen würden. Die Rohstoffpreisbewegungen und die gemischten Makro-Marktindikatoren dehnen den Markt allgemein, aber es gibt keinerlei spezifische Informationen, die die Aktie ANT beeint",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Stock Futures Mixed Ahead Of Key Inflation Data — NVDA, PLTR, ANT, CSCO In Focus",
+          "link": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-ahead-of-key-inflation-data-nvda-pltr-ant-csco-in-focus/cNdKle0Raef?.tsrc=rss"
         }
       ]
     }
