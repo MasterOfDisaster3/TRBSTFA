@@ -296,7 +296,7 @@ class Shell {
 class Talk {
   constructor(root, app) {
     Object.assign(this, {root, app, src: app.source.chat, busy: false}); this.bar = h('div', 'talk-bar'); this.log = h('div', 'talk-log'); this.log.setAttribute('role', 'log'); this.log.setAttribute('aria-live', 'polite'); this.card = el('div'); this.jobs = h('div', 'chips');
-    this.input = el('textarea'); this.input.id = 'talk-text'; this.input.rows = 1; this.input.placeholder = 'Frag die KI oder gib ihr einen Auftrag'; this.input.setAttribute('aria-label', 'Nachricht an die KI'); this.input.oninput = () => this.grow(); this.input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); this.say(this.input.value); } };
+    this.input = el('textarea'); this.input.id = 'talk-text'; this.input.rows = 1; this.input.placeholder = 'Frage oder Auftrag an die KI'; this.input.setAttribute('aria-label', 'Nachricht an die KI'); this.input.oninput = () => this.grow(); this.input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); this.say(this.input.value); } };
     this.sendBtn = btn('go', 'Senden', () => this.busy ? this.src.stop() : this.say(this.input.value), icon('send')); this.ctx = h('div', 'ctx');
     this.form = h('div', 'talk-form', this.jobs, this.ctx, h('div', 'talk-input', this.input, app.account?.transcribe && navigator.mediaDevices && window.MediaRecorder ? this.mic() : null, this.voiceBtn = h('span'), this.sendBtn)); fill(root, h('div', 'talk', this.bar, this.log, this.card, this.form));
     setInterval(() => { if (!this.busy && !document.hidden && app.route.area === 'chat') this.load(true); }, 8000); this.offerVoice();
@@ -407,8 +407,8 @@ class Voice {
 
   /* Vorlesen, Satz für Satz, während die Antwort noch entsteht */
   read(full, end) {
-    const text = speakable(full).slice(this.done), cut = end ? text.length : Math.max(...[...text.matchAll(/[.!?:](?=\s)|\n/g)].map(m => m.index + 1), 0); if (!cut) return; this.done += cut;
-    let part = ''; for (const p of text.slice(0, cut).split(/(?<=[.!?:])\s+|\n+/)) { part = `${part} ${p}`.trim(); if (part.length > 24) { this.tell(part); part = ''; } } if (part) this.tell(part); // kurze Stücke wie „z. B.“ bleiben beim nächsten Satz
+    const text = speakable(full).slice(this.done), cut = end ? text.length : Math.max(...[...text.matchAll(/[.!?](?=\s)|\n/g)].map(m => m.index + 1), 0); if (!cut) return; this.done += cut;
+    let part = ''; for (const p of text.slice(0, cut).split(/(?<=[.!?])\s+|\n+/)) { part = `${part} ${p}`.trim(); if (part.length > 24) { this.tell(part); part = ''; } } if (part) this.tell(part); // kurze Stücke wie „z. B.“ bleiben beim nächsten Satz
   }
   /* Nur Stimmen, die auf dem Rechner liegen: Andere schicken den Text an einen Dienst im Internet. */
   static pick() { const list = speechSynthesis.getVoices().filter(v => v.localService && /^de/i.test(v.lang)), rank = v => (/premium|enhanced|erweitert|siri/i.test(v.name) ? 0 : 2) + (v.default ? 0 : 1); return list.sort((a, b) => rank(a) - rank(b))[0]; }
