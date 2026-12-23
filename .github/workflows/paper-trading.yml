@@ -9,6 +9,10 @@ on:
     - cron: "*/15 7-21 * * 1-5"     # Kursabfrage alle 15 Min.: Xetra (ab 08:00 MEZ) bis US-Schluss (22:00 MEZ)
   workflow_dispatch:   # manueller Start: Labor + Paper-Tag, optional Studie
     inputs:
+      live:
+        description: "Nur eine Kursprüfung wie im 15-Minuten-Takt (Vertretung, wenn der Rechner schläft)"
+        type: boolean
+        default: false
       studie:
         description: "Zusätzlich Backtest-Studie über ~30 Werte ausführen"
         type: boolean
@@ -62,7 +66,7 @@ jobs:
       - name: Laptop aktiv?
         working-directory: repo
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -d state ] && \
+          if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.live }}" = "true" ]; } && [ -d state ] && \
              [ "$(git -C state log -1 --format=%cn 2>/dev/null)" = "trbstfa-laptop" ]; then
             age=$(( $(date +%s) - $(git -C state log -1 --format=%ct) ))
             if [ "$age" -lt 1800 ]; then
@@ -78,7 +82,7 @@ jobs:
 
       - name: Strategie-Labor (bei manuellem Start)
         working-directory: repo
-        if: ${{ github.event_name == 'workflow_dispatch' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.live }}
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
         run: |
@@ -112,7 +116,7 @@ jobs:
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
         run: |
-          if [ "${{ github.event.schedule }}" = "*/15 7-21 * * 1-5" ]; then
+          if [ "${{ github.event.schedule }}" = "*/15 7-21 * * 1-5" ] || [ "${{ inputs.live }}" = "true" ]; then
             trbstfa paper-step --state state --live | tee -a "$GITHUB_STEP_SUMMARY"
           else
             trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
