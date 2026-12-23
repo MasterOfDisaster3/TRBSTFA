@@ -164,7 +164,7 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
   Budgets verliert.
 - **Dauerbetrieb:** `.github/workflows/paper-trading.yml` läuft Mo–Fr nach
   US-Börsenschluss auf GitHub-Servern, das Labor montags. Der Zustand (Repertoire,
-  Paper-Konto, Journal, Berichte) liegt im Branch `paper-state`.
+  Paper-Konto, Journal, Berichte) liegt im Branch `paper-state`. Er ist öffentlich und enthält weder Schlagzeilen noch Kursreihen; das Dashboard liegt deshalb in `data/`.
 - **Kursdaten:** Twelve Data, sobald ein [Schlüssel](#schlüssel) dafür da ist (in GitHub Actions das Repository-Secret
   `TRBSTFA_TWELVEDATA_KEY`). Der kostenlose Zugang mit 800 Abrufen am Tag reicht: Der Bot speichert Kurse zwischen und fragt zur
   Börsenzeit zuerst für Aktien im Portfolio. Rohstoffe, Volatilitätsindex und europäische Aktien fehlen dort. Ohne Schlüssel

@@ -113,9 +113,9 @@ def test_news_text_cannot_break_out_of_the_page(state, tmp_path):
         assert not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(", (ASSETS / name).read_text())
 
 
-def test_dashboard_survives_chart_failure(state, monkeypatch):
+def test_dashboard_survives_chart_failure(state, tmp_path, monkeypatch):
     monkeypatch.setattr("trbstfa.app.static_payload", lambda *a: 1 / 0)
-    html = build_dashboard(state, ["AAA"], lambda s: make_bars()).read_text()
+    html = build_dashboard(state, ["AAA"], lambda s: make_bars(), tmp_path / "dash.html").read_text()
     assert "Chart konnte nicht berechnet werden: ZeroDivisionError" in html
 
 

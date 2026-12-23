@@ -1,7 +1,8 @@
 """Dashboard als eine einzige HTML-Datei (ohne Server, auch am Handy lesbar).
 
 Dieselbe Oberfläche wie die App (app.py, assets/app.js), mit Tageskerzen und dem Stand des letzten Laufs. Kerzen von Stunden
-und Minuten sowie das Gespräch mit der KI gibt es nur in der App, weil diese Datei öffentlich hochgeladen wird.
+und Minuten sowie das Gespräch mit der KI gibt es nur in der App, weil diese Datei ohne Server auskommt.
+Sie enthält Kurse und Schlagzeilen Dritter und liegt deshalb in data/, nicht im öffentlichen state-Ordner.
 Charts: TradingView Lightweight Charts™ (Apache-2.0, https://www.tradingview.com/lightweight-charts/), eingebettet aus assets/.
 """
 
@@ -37,6 +38,10 @@ def _events(runner: dict) -> list[dict]:
     return sorted(ev, key=lambda e: e["time"], reverse=True)[:40]
 
 
+def default_path(state_dir: Path) -> Path:
+    return Path(state_dir).resolve().parent / "data" / "dashboard.html"
+
+
 def build_dashboard(state_dir: Path, watchlist: list[str], fetch, out: Path | None = None) -> Path:
     """Schreibt die Seite. Aktien ohne Kursdaten fehlen darin, ein Fehler im Chart steht als Text in der Seite."""
     from .app import AppData, export_app
@@ -46,4 +51,7 @@ def build_dashboard(state_dir: Path, watchlist: list[str], fetch, out: Path | No
             bars[symbol] = fetch(symbol)
         except Exception:
             continue
-    return export_app(AppData(state_dir, watchlist, bars.__getitem__), out or state_dir / "dashboard.html")
+    (state_dir / "dashboard.html").unlink(missing_ok=True)  # frühere Fassungen lagen im öffentlichen Ordner
+    out = out or default_path(state_dir)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    return export_app(AppData(state_dir, watchlist, bars.__getitem__), out)

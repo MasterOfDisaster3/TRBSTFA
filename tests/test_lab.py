@@ -132,7 +132,7 @@ class DashboardTests(unittest.TestCase):
             state = Path(tmp)
             run_lab(state, ["AAA", "SPY"], fetch=fetch)
             run_paper_step(state, ["AAA", "SPY"], fetch=fetch)
-            html = build_dashboard(state, ["AAA", "SPY"], fetch).read_text()
+            html = build_dashboard(state, ["AAA", "SPY"], fetch, state / "dash.html").read_text()
             self.assertIn("LightweightCharts", html)
             self.assertNotIn("__DATA__", html)
             self.assertNotIn("https://unpkg", html)
