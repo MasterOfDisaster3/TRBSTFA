@@ -8,6 +8,7 @@ Festgelegt vor dem ersten Lauf:
 - Boden: Ein Kurs berührt die untere Linie eines laufenden Aufwärtskanals. Er hält, wenn der Kurs die Mitte erreicht, bevor er
   gleich weit fällt, jeweils vom Schluss der Kerze aus.
 - Vergleich: zufällige Tage derselben Aktie im selben Jahr mit gleich weit entfernten Marken. Nur der Abstand dazu zählt.
+- Reihen fremder Firmen (FALSE_FIRMS in forschung/rangliste/modell.py) vorher aus dem Ordner nehmen.
 - Die Grenze wird an den Jahren bis 2015 gewählt und an den Jahren ab 2016 überprüft.
 """
 
@@ -67,11 +68,11 @@ def _stock(args):
     with gzip.open(path, "rt", newline="") as fh:
         rows = [r for r in csv.DictReader(fh)]
     if len(rows) < 500:
-        return []
+        return None
     raw = np.array([[float(r[k]) for k in ("high", "low", "close", "adj")] for r in rows])
     h, l, c = (raw[:, k] * raw[:, 3] / raw[:, 2] for k in range(3))
     if (np.abs(np.diff(np.log(c))) > 1).any():
-        return []
+        return None
     year = np.array([int(r["date"][:4]) for r in rows])
     month = year * 12 + np.array([int(r["date"][5:7]) for r in rows]) - 1
     rng, out = np.random.default_rng(seed), []
@@ -91,13 +92,14 @@ def _stock(args):
 def main(folder: Path) -> None:
     files = sorted((folder / "kurse").glob("*.csv.gz"))
     files = [f for f in files if not unquote(f.name).startswith("^")]
-    rows = []
+    rows, used = [], 0
     with ProcessPoolExecutor(WORKERS) as pool:
         for part in pool.map(_stock, [(f, i) for i, f in enumerate(files)], chunksize=4):
-            rows += part
+            rows += part or []
+            used += part is not None
     a = np.array([r[1:] for r in rows], float)
     names = np.array([r[0] for r in rows])
-    text = [f"# Bruch und Boden von Trendkanälen, {len(files)} Reihen, Tageskerzen", ""]
+    text = [f"# Bruch und Boden von Trendkanälen, {used} von {len(files)} Reihen gerechnet, Tageskerzen", ""]
     for kind, title in ((0, "Nach dem Bruch: Kurs erreicht die Mitte des Kanals zuerst (Fehlalarm)"), (1, "Am Boden: Kurs erreicht die Mitte zuerst (Boden hält)")):
         text += [f"## {title}", "", "| Kanal | Grenze in ATR | Fälle | bis 2015 | Zufall | Abstand | t | ab 2016 | Zufall | Abstand | t |", "|" + " --- |" * 11]
         for name in kanal.SIZES:
