@@ -38,7 +38,8 @@ davon nach Kosten etwas übrig?
 Rangliste steht? Ja heißt: höhere Überrendite je Trade als beim Rest, t-Wert ≥ 2 (nach Monaten gebündelt).
 
 **Gegenproben**
-- Vermischte Ergebnisse im Training: Der Zusammenhang muss auf null fallen, sonst sieht das Modell in die Zukunft.
+- Vermischte Ergebnisse im Training, fünf Läufe: Der Zusammenhang muss um null streuen und klar unter dem echten
+  liegen, sonst sieht das Modell in die Zukunft.
 - Fibonacci: Modell ohne Marken, mit echten Marken und mit gleich vielen erfundenen Marken.
 - 500 zufällige Ranglisten als Maßstab dafür, was Glück leistet.
 
