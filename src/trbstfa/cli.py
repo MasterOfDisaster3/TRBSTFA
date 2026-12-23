@@ -64,6 +64,9 @@ def main(argv: list[str] | None = None) -> int:
     ds = sub.add_parser("data-status", help="Umfang der lokal gespeicherten Trainingsdaten zeigen")
     ds.add_argument("--state", default="state")
 
+    dr = sub.add_parser("decider-report", help="Wie gut liegt der Entscheider im Schattenbetrieb?")
+    dr.add_argument("--state", default="state")
+
     dash = sub.add_parser("dashboard", help="Dashboard als HTML-Datei erzeugen")
     dash.add_argument("--state", default="state")
     dash.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
@@ -82,6 +85,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "data-status":
         from .record import Recorder, default_dir
         print(Recorder(default_dir(Path(args.state)), Path(args.state)).status())
+        return 0
+    if args.command == "decider-report":
+        from .decider_report import report
+        from .record import Recorder, default_dir
+        print(report(Recorder(default_dir(Path(args.state)), Path(args.state))))
         return 0
     if args.command == "dashboard":
         from .dashboard import build_dashboard

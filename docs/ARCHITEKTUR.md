@@ -23,3 +23,24 @@ Stand: 2026-12-20, entschieden von Fabian und Stanislaus.
 12. **Schlüssel** liegen im Schlüsselbund des Macs, sonst in einer Datei, die nur der eigene Benutzer lesen kann. Die KI kommt nicht heran.
 
 Ausführliche Recherche: https://claude.ai/artifact/4Rx6tEn6jNUFxkvyY7CPr3 (Claude Doc der Projektmitglieder)
+
+## Vier Ebenen: wer was tut
+
+| Ebene | Aufgabe | Läuft | Code | Darf nicht |
+| --- | --- | --- | --- | --- |
+| Auftraggeber | Mensch oder KI wie Claude Code und Codex sagt, was er will | bei Bedarf | Oberfläche | – |
+| Denker | starkes Sprachmodell, entwickelt Strategien, stellt Entscheider und Bot ein, kontrolliert | ab und zu | `assistant/`, `tuning.py` | Risikostufe, Verlustgrenze oder Echtgeld selbst ändern |
+| Entscheider | kleines lokales Entscheidungsmodell, wählt bei neuen Nachrichten eine von acht Antworten | bei jeder neuen Nachricht | `decider.py`, `shadow.py` | Text erfinden, ohne zweite Quelle auf eine Nachricht handeln |
+| Berater | Mathematik: übliche Schwankung, auffällige Tage | vor jeder Entscheidung | `advisor.py` | Richtung vorhersagen (im Test durchgefallen) |
+
+Darunter führt der Bot aus (`engine.py`, `risk.py`, `broker/`): Er hält sich stur an die Regeln, prüft jede Order auf Risiko und Kosten und
+schreibt alles mit.
+
+Eine Nachricht nimmt diesen Weg: neue Schlagzeile, Vorfilter nach Firmenname, Entscheider mit Terminen und Rat des Beraters, bei Bedarf
+Suche nach weiteren Meldungen, feste Schranken, Mitschrift. **Der Entscheider läuft zuerst im Schatten:** Seine Antwort wird neben die der heutigen
+Nachrichtenprüfung geschrieben, ausgeführt wird sie nicht. Nach 1, 5 und 20 Handelstagen trägt der Bot nach, was der Kurs machte.
+
+**Weltnachrichten** (`world.py`) nennen oft keine Firma und treffen trotzdem viele Aktien. Der Entscheider sortiert sie in Sekunden und sagt
+für jede Aktie des Bots: leidet, profitiert oder nicht betroffen. Wichtige Ereignisse gehen als Auftrag an den Denker. Er prüft die Folgen beim
+nächsten Rundgang weiter, auch für Aktien, die der Bot noch gar nicht beobachtet. Welches Ereignis welche Branche trifft, steht absichtlich
+nirgends im Code. Auch das läuft zuerst im Schatten.
