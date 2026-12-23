@@ -1,0 +1,492 @@
+"""Strategien auf kleinen Timeframes: Kauf am Boden des Trendkanals, Gewinnziel mindestens 2:1. Prüfplan in README.md."""
+
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import asdict, dataclass, fields, replace
+from datetime import datetime, timezone
+from itertools import product
+from pathlib import Path
+
+import numpy as np
+
+import kanal
+
+SECTIONS = {"entwicklung": ("2016-04-01", "2022-01-01"), "auswahl": ("2022-01-01", "2024-01-01"), "schluss": ("2024-01-01", "2100-01-01")}
+FRAMES = {"5m": 300, "15m": 900, "1h": 3600, "1d": 86400}
+WEEK, SLOTS, DRAWS, MIN_TRADES = 7 * 86400, 10, 20, 300
+WORKERS = 8
+
+
+@dataclass(frozen=True)
+class Variante:
+    tf: str
+    kanal: str = "mittel"  # Größe des Hauptkanals, siehe kanal.py
+    kauf: str = "boden"
+    verkauf: str = "ziel"
+    crv: float = 2.0  # verlangtes Verhältnis Gewinn zu Risiko nach Kosten
+    stop: float = 1.0  # Abstand des Stops unter der unteren Kanallinie in ATR
+    bruch: float = 0.5  # ab so vielen ATR außerhalb gilt der Kanal als gebrochen
+    unten: int = 2  # Berührungen der unteren Linie, bevor gekauft wird
+    oben: int = 1  # Berührungen der oberen Linie, bevor gekauft wird
+    klein: int = 0  # 1: nur wenn ein kleiner Abwärtskanal zum Boden führt
+    trend: int = 0  # 1: nur über dem Durchschnitt der letzten 200 Handelstage
+    markt: int = 0  # 1: nur wenn auch der Durchschnitt aller Aktien darüber liegt
+    halten: int = 240  # nach so vielen Kerzen wird spätestens verkauft
+    kosten: float = 0.0017
+    gruppe: str = "alle"  # "alle" oder "liquide" (nur Aktien mit Minutenkerzen)
+
+    def name(self) -> str:
+        standard = Variante(self.tf)
+        extra = [f"{f.name}={getattr(self, f.name)}" for f in fields(self)[4:] if getattr(self, f.name) != getattr(standard, f.name)]
+        return " ".join([self.tf, self.kanal, self.kauf, self.verkauf, *extra])
+
+
+SMALLER = {"gross": "mittel", "mittel": "klein"}
+
+
+def stamp(day: str) -> int:
+    return int(datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp())
+
+
+# ---------------------------------------------------------------- Kerzen und Kennzahlen
+
+def resample(bars: dict, seconds: int) -> dict:
+    """Fasst Kerzen zusammen. Die Börse öffnet zur halben Stunde, deshalb beginnen auch Stundenkerzen dort. Tage nach Datum in UTC."""
+    shift = 1800 if seconds == 3600 else 0
+    key = (bars["ts"] - shift) // seconds
+    first = np.flatnonzero(np.concatenate(([True], key[1:] != key[:-1])))
+    last = np.concatenate((first[1:], [len(key)])) - 1
+    return {"ts": key[first] * seconds + shift, "o": bars["o"][first], "h": np.maximum.reduceat(bars["h"], first),
+            "l": np.minimum.reduceat(bars["l"], first), "c": bars["c"][last]}
+
+
+def lines(b: dict, size: str, tolerance: float) -> dict:
+    """Kanal einer Größe je Kerze, so wie er nach ihrem Schluss bekannt war. Die Linien gelten für die nächste Kerze."""
+    h, l, c = (b[k].tolist() for k in "hlc")
+    t = kanal.Tracker(h, l, c, b["atr"].tolist(), kanal.SIZES[size], tolerance)
+    nan = float("nan")
+    rows = [(nan, nan, 0.0, 0, 0, 0, 0, 0)]
+    for i in range(1, len(c)):
+        before = t.now
+        t.step(i)
+        ch = t.now
+        # Der kleine Kanal endet nach oben: Das ist das Signal, dass die Gegenbewegung vorbei ist
+        left_up = before.start if before and before.end == i and before.why == "oben" and before.direction < 0 else 0
+        rows.append((ch.lower(i + 1), ch.upper(i + 1), ch.slope, ch.direction, ch.start, len(ch.touch_low), len(ch.touch_high), left_up) if ch
+                    else (nan, nan, 0.0, 0, 0, 0, 0, left_up))
+    out = dict(zip(("low", "high", "slope", "dir", "start", "n_low", "n_high", "left_up"), np.array(rows, float).T))
+    return {k: v if k in ("low", "high", "slope") else v.astype(int) for k, v in out.items()}
+
+
+def rsi(c: np.ndarray, n: int = 5) -> np.ndarray:
+    """RSI nach Wilder, wie im Bot."""
+    change = np.diff(c)
+    gain, loss = np.maximum(change, 0).tolist(), np.maximum(-change, 0).tolist()
+    out = np.full(len(c), np.nan)
+    if len(c) <= n:
+        return out
+    g, l = sum(gain[:n]) / n, sum(loss[:n]) / n
+    values = [100.0 if l == 0 else 100 - 100 / (1 + g / l)]
+    for a, b in zip(gain[n:], loss[n:]):
+        g, l = (g * (n - 1) + a) / n, (l * (n - 1) + b) / n
+        values.append(100.0 if l == 0 else 100 - 100 / (1 + g / l))
+    out[n:] = values
+    return out
+
+
+def sma(c: np.ndarray, n: int) -> np.ndarray:
+    s = np.concatenate(([0], np.cumsum(c)))
+    out = np.full(len(c), np.nan)
+    if len(c) >= n:
+        out[n - 1:] = (s[n:] - s[:-n]) / n
+    return out
+
+
+def daily_filter(ts: np.ndarray, day_ts: np.ndarray, day_close: np.ndarray, n: int = 200) -> np.ndarray:
+    """Je Kerze: Lag der Schluss des Vortags über dem Durchschnitt der letzten n Handelstage?"""
+    above = day_close > sma(day_close, n)
+    i = np.searchsorted(day_ts, ts // 86400 * 86400) - 1  # letzter Tag vor dem Tag der Kerze
+    return np.where(i >= 0, above[np.maximum(i, 0)], False)
+
+
+# ---------------------------------------------------------------- Käufe und Verkäufe
+
+def signals(b: dict, v: Variante):
+    """Käufe als (Kerze, Kurs, Stop, Ziel, Anstieg des Kanals). Entschieden wird mit Kerze t, gekauft in Kerze t+1."""
+    o, h, l, c = b["o"], b["h"], b["l"], b["c"]
+    if v.kauf == "bot":
+        with np.errstate(invalid="ignore"):
+            t = np.flatnonzero(b["rsi"][:-1] < 20)
+        fill = o[t + 1]
+        return t + 1, fill, fill * 0.92, fill * 1.3, np.zeros(len(t))
+    k = b["lines"][v.kanal, v.bruch]
+    ok = (k["dir"] > 0) & (k["n_low"] >= v.unten) & (k["n_high"] >= v.oben)
+    small = b["lines"].get((SMALLER.get(v.kanal), v.bruch))
+    if v.klein:
+        ok = ok & (small["dir"] < 0)
+    with np.errstate(invalid="ignore"):
+        zone = l <= k["low"] - k["slope"] + 0.15 * (k["high"] - k["low"])  # Kerze reicht in das unterste Stück des Kanals
+        middle = (k["low"] + k["high"]) / 2 - k["slope"]
+    seen = np.concatenate(([0], np.cumsum(zone)))
+    now = np.arange(len(c))
+    if v.kauf == "boden":  # Limit-Order auf der unteren Linie
+        with np.errstate(invalid="ignore"):
+            t = np.flatnonzero(ok[:-1] & (c[:-1] > k["low"][:-1]) & (l[1:] < k["low"][:-1]))
+        fill = np.minimum(o[t + 1], k["low"][t])
+    else:
+        turn = np.zeros(len(c), bool)
+        with np.errstate(invalid="ignore"):
+            if v.kauf == "dreh":  # Boden in den letzten drei Kerzen, Schluss über dem Hoch der Vorkerze
+                turn[1:] = (c[1:] > h[:-1]) & (c[1:] < middle[1:])
+                since = np.maximum(now - 2, 0)
+            elif v.kauf == "ausbruch":  # kleiner Abwärtskanal führte zum Boden und ist nach oben gebrochen
+                turn = (small["left_up"] > 0) & (c < middle)
+                since = small["left_up"]
+            else:  # spaet: erst über der Mitte des Kanals
+                turn[1:] = (c[1:] > middle[1:]) & (c[:-1] <= middle[:-1])
+                since = np.maximum(k["start"], now - 60)
+        ok = ok & turn & (seen[now + 1] - seen[np.minimum(since, now)] > 0)
+        t = np.flatnonzero(ok[:-1])
+        fill = o[t + 1]
+    stop, goal = k["low"][t] - v.stop * b["atr"][t], k["high"][t].copy()
+    cost = 2 * v.kosten * fill
+    fits = (fill > stop) & (goal - fill - cost >= v.crv * (fill - stop + cost))
+    if v.verkauf in ("ziel", "laufen", "frueh"):  # Ziel ohne Bezug zur oberen Linie
+        goal = fill + v.crv * (fill - stop + cost) + cost
+        fits = fill > stop
+    return t[fits] + 1, fill[fits], stop[fits], goal[fits], k["slope"][t][fits]
+
+
+def sell(b: dict, v: Variante, e: int, fill: float, stop: float, goal: float, slope: float):
+    """Verkauf als (Kerze, Kurs, Grund). Limit-Käufe erreichen ihr Ziel erst ab der nächsten Kerze."""
+    end = min(e + v.halten, len(b["c"]) - 1)
+    o, h, l, c = (b[k][e:end + 1] for k in "ohlc")
+    size = end - e + 1
+    bot, inside = v.kauf == "bot", v.kauf == "boden"
+    step = np.arange(size)
+    if bot:
+        stops = np.maximum.accumulate(np.concatenate(([fill], h[:-1]))) * 0.92
+    elif v.verkauf == "laufen":
+        high = np.concatenate(([fill], h[:-1]))
+        if inside and size > 1:  # das Hoch der Kaufkerze kann vor dem Kauf liegen
+            high[1] = fill
+        peak = np.maximum.accumulate(high)
+        stops = np.where(peak >= goal, np.maximum(peak - (fill - stop), stop), stop)
+    elif v.verkauf == "kanal":
+        stops = stop + slope * step
+    else:
+        stops = np.full(size, stop)
+    hit = np.flatnonzero(l <= stops)
+    first, price, why = size, c[-1], "zeit"
+    if hit.size:
+        first, why = int(hit[0]), "stop"
+        price = stops[0] if first == 0 else min(o[first], stops[first])
+    if bot or v.verkauf in ("oberkante", "ziel"):
+        goals = goal + slope * step if v.verkauf == "oberkante" else np.full(size, goal)
+        wins = np.flatnonzero(h >= goals)
+        if inside:
+            wins = wins[wins > 0]
+        if wins.size and wins[0] < first:
+            first, why = int(wins[0]), "ziel"
+            price = goals[0] if first == 0 else max(o[first], goals[first])
+    if bot or v.verkauf == "frueh":
+        off = np.flatnonzero(b["rsi"][e:end] > 70)  # Schluss von Kerze k, Verkauf zur Eröffnung von k+1
+        if off.size and off[0] + 1 <= first:
+            first, why = int(off[0]) + 1, "signal"
+            price = o[first]
+    return e + min(first, size - 1), float(price), why
+
+
+def random_buys(b: dict, v: Variante, trades: np.ndarray, rng) -> np.ndarray:
+    """Zufallskäufe zur Eröffnung im selben Quartal, Stop und Ziel gleich weit entfernt. Gibt die Nettorendite je Trade zurück."""
+    out = np.empty(len(trades))
+    quarter = b["quarter"]
+    w = replace(v, kauf="dreh") if v.kauf != "bot" else v
+    for i, (e, fill, stop, goal, slope) in enumerate(trades):
+        q = quarter[int(e)]
+        lo, hi = np.searchsorted(quarter, q), np.searchsorted(quarter, q, "right")
+        r = int(rng.integers(lo, hi))
+        price = b["o"][r]
+        _, sold, _ = sell(b, w, r, price, price * stop / fill, price * goal / fill, price * slope / fill)
+        out[i] = sold / price * (1 - v.kosten) / (1 + v.kosten) - 1
+    return out
+
+
+def run_stock(b: dict, v: Variante, seed: int = 0) -> np.ndarray:
+    """Alle Trades einer Aktie. Spalten: Kaufzeit, Verkaufszeit, netto, Risiko, netto in Risiken, Zufall netto, Grund, Kaufkurs."""
+    e, fill, stop, goal, slope = signals(b, v)
+    ok = b["use"][e - 1] if e.size else np.zeros(0, bool)
+    if v.trend:
+        ok = ok & b["trend"][e - 1]
+    if v.markt:
+        ok = ok & b["markt"][e - 1]
+    e, fill, stop, goal, slope = e[ok], fill[ok], stop[ok], goal[ok], slope[ok]
+    rows, taken, free, i = [], [], 0, 0
+    while True:
+        i = i + int(np.searchsorted(e[i:], free))
+        if i >= len(e):
+            break
+        k = int(e[i])
+        x, price, why = sell(b, v, k, fill[i], stop[i], goal[i], slope[i])
+        net = price / fill[i] * (1 - v.kosten) / (1 + v.kosten) - 1
+        risk = (fill[i] - stop[i]) / fill[i] + 2 * v.kosten
+        rows.append((b["ts"][k], b["ts"][x], net, risk, net / risk, 0.0, {"stop": 0, "ziel": 1, "signal": 2, "zeit": 3}[why], fill[i]))
+        taken.append((k, fill[i], stop[i], goal[i], slope[i]))
+        free = x + 1
+        i += 1
+    out = np.array(rows, float).reshape(-1, 8)
+    if len(out):
+        out[:, 5] = random_buys(b, v, np.array(taken), np.random.default_rng(seed))
+    return out
+
+
+# ---------------------------------------------------------------- Auswertung
+
+def clustered(x: np.ndarray, week: np.ndarray) -> tuple[float, float]:
+    """Mittelwert und t-Wert, nach Kalenderwochen gebündelt."""
+    if len(x) < 2:
+        return 0.0, 0.0
+    m = x.mean()
+    _, idx = np.unique(week, return_inverse=True)
+    s = np.bincount(idx, x - m)
+    k = len(s)
+    se = np.sqrt((s @ s) * k / max(k - 1, 1)) / len(x)
+    return float(m), float(m / se) if se > 0 else 0.0
+
+
+def summary(t: np.ndarray) -> dict:
+    """Kennzahlen aller Trades einer Variante."""
+    if not len(t):
+        return {"trades": 0}
+    week = t[:, 0] // WEEK
+    net, r = t[:, 2], t[:, 4]
+    mean, tv = clustered(net, week)
+    diff, td = clustered(net - t[:, 5], week)
+    win = net > 0
+    years = np.array([datetime.fromtimestamp(int(s), timezone.utc).year for s in t[:, 0]])
+    return {"trades": len(t), "netto": mean, "t": tv, "in_r": float(r.mean()), "treffer": float(win.mean()),
+            "gewinn_r": float(r[win].mean()) if win.any() else 0.0, "verlust_r": float(r[~win].mean()) if (~win).any() else 0.0,
+            "risiko": float(np.median(t[:, 3])), "zufall": float(t[:, 5].mean()), "vorsprung": diff, "t_zufall": td,
+            "tage": float(np.median(t[:, 1] - t[:, 0]) / 86400), "ziel": float((t[:, 6] == 1).mean()),
+            "jahre": {int(y): round(float(net[years == y].mean()) * 100, 3) for y in np.unique(years)}}
+
+
+# ---------------------------------------------------------------- Daten
+
+def load_bars(path: Path) -> dict:
+    z = np.load(path)
+    return {k: z[k].astype(np.int64 if k == "ts" else np.float64) for k in ("ts", "o", "h", "l", "c")}
+
+
+def market(folder: Path) -> tuple[np.ndarray, np.ndarray]:
+    """Durchschnitt aller Aktien als Tagesreihe, gleich gewichtet."""
+    file = folder / "markt.npz"
+    if not file.exists():
+        logs: dict[int, list] = {}
+        for p in sorted((folder / "stunde").glob("*.npz")):
+            d = resample(load_bars(p), 86400)
+            for ts, r in zip(d["ts"][1:].tolist(), np.diff(np.log(d["c"])).tolist()):
+                logs.setdefault(ts, []).append(r)
+        ts = np.array(sorted(logs))
+        np.savez(file, ts=ts, c=np.exp(np.cumsum([np.mean(logs[t]) for t in ts.tolist()])))
+    z = np.load(file)
+    return z["ts"], z["c"]
+
+
+def prepare(folder: Path, symbol: str, tf: str, wanted: set[tuple[str, float]], section: str, group: str) -> dict | None:
+    small = tf in ("5m", "15m") or group == "liquide"
+    path = folder / ("minute" if small else "stunde") / f"{symbol}.npz"
+    if not path.exists():
+        return None
+    raw = load_bars(path)
+    first, last = (stamp(d) for d in SECTIONS[section])
+    raw = {k: x[raw["ts"] < last] for k, x in raw.items()}  # spätere Kurse gelangen gar nicht erst in die Rechnung
+    b = resample(raw, FRAMES[tf])
+    if len(b["ts"]) < 300:
+        return None
+    day = resample(raw, 86400)
+    b["trend"] = daily_filter(b["ts"], day["ts"], day["c"])
+    b["markt"] = daily_filter(b["ts"], *market(folder))
+    b["rsi"] = rsi(b["c"])
+    b["atr"] = np.array(kanal.atr_series(b["h"].tolist(), b["l"].tolist(), b["c"].tolist()))
+    b["lines"] = {(size, tol): lines(b, size, tol) for size, tol in wanted}
+    b["use"] = b["ts"] >= first
+    months = b["ts"].astype("datetime64[s]").astype("datetime64[M]").astype(int)
+    b["quarter"] = months // 3
+    return b
+
+
+def _job(args):
+    folder, symbol, seed, variants, section = args
+    out, cache = {}, {}
+    for v in variants:
+        key = (v.tf, v.gruppe)
+        if key not in cache:
+            same = [w for w in variants if (w.tf, w.gruppe) == key and w.kauf != "bot"]
+            wanted = {(size, w.bruch) for w in same for size in (w.kanal, SMALLER.get(w.kanal)) if size}
+            cache[key] = prepare(folder, symbol, v.tf, wanted, section, v.gruppe)
+        if cache[key] is not None:
+            out[v] = run_stock(cache[key], v, seed)
+    return symbol, out
+
+
+def evaluate(folder: Path, variants: list[Variante], section: str) -> dict[Variante, dict[str, np.ndarray]]:
+    symbols = sorted({p.stem for sub in ("stunde", "minute") for p in (folder / sub).glob("*.npz")})
+    market(folder)
+    found: dict[Variante, dict[str, np.ndarray]] = {v: {} for v in variants}
+    with ProcessPoolExecutor(WORKERS) as pool:
+        for symbol, out in pool.map(_job, [(folder, s, i, variants, section) for i, s in enumerate(symbols)]):
+            for v, rows in out.items():
+                found[v][symbol] = rows
+    return found
+
+
+# ---------------------------------------------------------------- Depot
+
+def depot(folder: Path, trades: dict[str, np.ndarray], v: Variante, section: str) -> dict:
+    """Zehn Plätze, Tageswerte zu Schlusskursen, Vergleich mit dem Durchschnitt derselben Aktien."""
+    sub = "minute" if v.tf in ("5m", "15m") or v.gruppe == "liquide" else "stunde"
+    closes, first, last = {}, *(stamp(d) for d in SECTIONS[section])
+    for s in trades:
+        d = resample(load_bars(folder / sub / f"{s}.npz"), 86400)
+        keep = (d["ts"] >= first - 40 * 86400) & (d["ts"] < last)
+        closes[s] = (d["ts"][keep], d["c"][keep])
+    days = np.unique(np.concatenate([d for d, _ in closes.values()]))
+    price = {}
+    for s, (d, c) in closes.items():
+        i = np.searchsorted(d, days, "right") - 1
+        price[s] = np.where(i >= 0, c[np.maximum(i, 0)], np.nan)
+    grid = np.array([np.diff(np.log(p)) for p in price.values()])
+    start = int(np.searchsorted(days, first))
+    average = np.expm1(grid[:, max(start - 1, 0):]).copy()
+    average = np.nanmean(average, axis=0)
+    events = sorted((r[0], r[1], s, r[7], r[2]) for s, rows in trades.items() for r in rows)
+    curves = []
+    for draw in range(DRAWS):
+        rng = np.random.default_rng(draw)
+        order = rng.random(len(events))
+        queue = sorted(range(len(events)), key=lambda i: (events[i][0], order[i]))
+        cash, held, value, k = 1.0, [], [], 0
+        total = 1.0
+        for d in range(max(start, 0), len(days)):
+            close_of_day = days[d] + 86400
+            while True:  # Käufe und Verkäufe des Tages in zeitlicher Reihenfolge
+                nxt = events[queue[k]][0] if k < len(queue) else np.inf
+                out = min((p[0] for p in held), default=np.inf)
+                if min(nxt, out) >= close_of_day:
+                    break
+                if out < nxt:
+                    p = min(held)
+                    held.remove(p)
+                    cash += p[1]
+                    continue
+                _, sold, s, fill, net = events[queue[k]]
+                k += 1
+                size = min(total / SLOTS, cash)
+                if len(held) < SLOTS and size > 1e-9:
+                    cash -= size
+                    held.append((sold, size * (1 + net), s, size / fill))
+            total = cash + sum(p[3] * price[p[2]][d] for p in held)
+            value.append(total)
+        curves.append(np.diff(np.log([1.0, *value])))
+    r = np.expm1(np.mean(curves, axis=0))
+    average = average[-len(r):]
+    X = np.column_stack((np.ones(len(r)), average))
+    coef, *_ = np.linalg.lstsq(X, r, rcond=None)
+    u = X * (r - X @ coef)[:, None]
+    inv = np.linalg.inv(X.T @ X)
+    S = u.T @ u
+    for lag in range(1, 11):
+        g = u[lag:].T @ u[:-lag]
+        S += (1 - lag / 11) * (g + g.T)
+    se = np.sqrt((inv @ S @ inv)[0, 0])
+    curve = np.cumsum(np.log1p(r))
+
+    def numbers(x):
+        return {"rendite": float(np.expm1(np.log1p(x).mean() * 252)), "sharpe": float(x.mean() / x.std() * 252 ** 0.5) if x.std() > 0 else 0.0,
+                "rueckgang": float(np.expm1((np.cumsum(np.log1p(x)) - np.maximum.accumulate(np.concatenate(([0], np.cumsum(np.log1p(x)))))[1:]).min()))}
+    return {"depot": numbers(r), "durchschnitt": numbers(average), "alpha": float(coef[0] * 252), "t_alpha": float(coef[0] / se) if se > 0 else 0.0,
+            "beta": float(coef[1]), "tage": len(curve)}
+
+
+# ---------------------------------------------------------------- Runden
+
+def round_one() -> list[Variante]:
+    out = [Variante(tf, size, k, x) for tf, size, k, x in product(FRAMES, kanal.SIZES, ("boden", "dreh", "ausbruch", "spaet"),
+                                                                  ("oberkante", "ziel", "laufen", "kanal", "frueh"))
+           if k != "ausbruch" or size in SMALLER]
+    return out + [Variante(tf, kauf="bot", verkauf="frueh") for tf in FRAMES]
+
+
+def table(rows: list[tuple[Variante, dict]]) -> str:
+    head = ("| Variante | Trades | Ø netto | t | in Risiken | Gewinner | Ø Gewinn | Ø Verlust | Risiko | Zufall | Vorsprung | t | Tage |\n" + "|" + " --- |" * 13)
+    lines = [head]
+    for v, s in rows:
+        if s["trades"]:
+            lines.append(f"| {v.name()} | {s['trades']} | {s['netto']:+.2%} | {s['t']:.1f} | {s['in_r']:+.2f} | {s['treffer']:.0%} | {s['gewinn_r']:+.1f} | "
+                         f"{s['verlust_r']:+.1f} | {s['risiko']:.2%} | {s['zufall']:+.2%} | {s['vorsprung']:+.2%} | {s['t_zufall']:.1f} | {s['tage']:.1f} |")
+    return "\n".join(lines)
+
+
+def log(folder: Path, label: str, rows: list[tuple[Variante, dict]]) -> None:
+    """Jeder Versuch wird festgehalten, auch die schlechten."""
+    file = folder / "versuche.csv"
+    new = not file.exists()
+    with file.open("a", newline="") as fh:
+        w = csv.writer(fh)
+        if new:
+            w.writerow(["runde", "abschnitt", *(f.name for f in fields(Variante)), "trades", "netto", "t", "in_r", "treffer", "vorsprung", "t_zufall"])
+        for (runde, abschnitt), (v, s) in ((label.split("/"), r) for r in rows):
+            w.writerow([runde, abschnitt, *asdict(v).values(), *(round(s.get(k, 0), 5) for k in ("trades", "netto", "t", "in_r", "treffer", "vorsprung", "t_zufall"))])
+
+
+def read_log(folder: Path, section: str) -> dict[Variante, dict]:
+    kinds = {f.name: type(getattr(Variante("1h"), f.name)) for f in fields(Variante)}
+    out = {}
+    with (folder / "versuche.csv").open(newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r["abschnitt"] == section:
+                out[Variante(**{k: t(r[k]) for k, t in kinds.items()})] = {"trades": int(float(r["trades"])), "t": float(r["t"]), "netto": float(r["netto"])}
+    return out
+
+
+def best(folder: Path) -> list[Variante]:
+    """Je Timeframe die Variante mit dem höchsten t-Wert in den Entwicklungsjahren, Kosten wie im Plan, ab 300 Trades."""
+    tried = {v: s for v, s in read_log(folder, "entwicklung").items() if v.kosten == 0.0017 and v.kauf != "bot" and v.verkauf != "frueh"
+             and v.gruppe == "alle" and s["trades"] >= MIN_TRADES}
+    return [max((v for v in tried if v.tf == tf), key=lambda v: tried[v]["t"]) for tf in FRAMES if any(v.tf == tf for v in tried)]
+
+
+def run(folder: Path, name: str, variants: list[Variante], section: str, with_depot: bool = False) -> None:
+    found = evaluate(folder, variants, section)
+    rows = [(v, summary(np.concatenate(list(t.values())) if t else np.zeros((0, 8)))) for v, t in found.items()]
+    rows.sort(key=lambda r: (list(FRAMES).index(r[0].tf), -r[1].get("t", 0)))
+    log(folder, f"{name}/{section}", rows)
+    text = f"# {name}, Abschnitt {section}\n\n{table(rows)}\n"
+    if with_depot:
+        for v, s in rows:
+            if s["trades"]:
+                text += f"\n{v.name()}: je Jahr in % {json.dumps(s['jahre'])}\nDepot: {json.dumps(depot(folder, found[v], v, section))}\n"
+    (folder / f"{name}-{section}.md").write_text(text, encoding="utf-8")
+    print(text)
+
+
+def main() -> None:
+    folder, step = Path(sys.argv[1]).expanduser(), sys.argv[2]
+    if step == "runde1":
+        run(folder, "runde1", round_one(), "entwicklung")
+    elif step in ("auswahl", "schluss"):
+        if (folder / f"beste-{step}.md").exists():
+            raise SystemExit(f"Der Abschnitt {step} wurde schon geprüft. Er wird nicht noch einmal geöffnet.")
+        run(folder, "beste", best(folder), step, with_depot=True)
+    else:  # weitere Runden: JSON-Datei mit einer Liste von Varianten
+        plan = json.loads(Path(step).read_text())
+        run(folder, Path(step).stem, [Variante(**p) for p in plan], "entwicklung")
+
+
+if __name__ == "__main__":
+    main()
