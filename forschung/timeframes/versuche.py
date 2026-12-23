@@ -15,7 +15,13 @@ import numpy as np
 
 import kanal
 
-SECTIONS = {"entwicklung": ("2016-04-01", "2022-01-01"), "auswahl": ("2022-01-01", "2024-01-01"), "schluss": ("2024-01-01", "2100-01-01")}
+# Je Kursquelle und Timeframe: In "entwicklung" wird angepasst, "auswahl" prüft die beste Variante, "schluss" gibt es nur einmal
+LONG, SHORT = ("1h", "1d"), ("5m", "15m")
+SECTIONS = {
+    ("yahoo", LONG): {"entwicklung": ("2025-01-20", "2026-01-01"), "auswahl": ("2026-01-01", "2100-01-01")},
+    ("yahoo", SHORT): {"entwicklung": ("2026-10-28", "2026-11-28"), "auswahl": ("2026-11-28", "2100-01-01")},
+    ("alpaca", LONG + SHORT): {"entwicklung": ("2021-01-01", "2024-12-20"), "schluss": ("2016-04-01", "2021-01-01")},
+}
 FRAMES = {"5m": 300, "15m": 900, "1h": 3600, "1d": 86400}
 WEEK, SLOTS, DRAWS, MIN_TRADES = 7 * 86400, 10, 20, 300
 WORKERS = 8
@@ -46,6 +52,19 @@ class Variante:
 
 
 SMALLER = {"gross": "mittel", "mittel": "klein"}
+
+
+def section_of(folder: Path, tf: str, section: str) -> tuple[int, int]:
+    """Beginn und Ende eines Abschnitts. Die Quelle steht in quelle.txt neben den Kursen."""
+    source = (folder / "quelle.txt").read_text().strip()
+    dates = next(x for (name, frames), x in SECTIONS.items() if name == source and tf in frames)[section]
+    return stamp(dates[0]), stamp(dates[1])
+
+
+def file_of(folder: Path, v: "Variante", symbol: str) -> Path:
+    small = v.tf in SHORT or v.gruppe == "liquide"
+    sub = "tag" if v.tf == "1d" and (folder / "tag").exists() else "minute" if small else "stunde"
+    return folder / sub / f"{symbol}.npz"
 
 
 def stamp(day: str) -> int:
@@ -246,6 +265,11 @@ def run_stock(b: dict, v: Variante, seed: int = 0) -> np.ndarray:
 
 # ---------------------------------------------------------------- Auswertung
 
+def bundle_of(folder: Path, v: Variante) -> int:
+    """Nach Wochen gebündelt, bei den 60 Tagen von Yahoo nach Tagen, sonst blieben zu wenige Gruppen."""
+    return 86400 if v.tf in SHORT and (folder / "quelle.txt").read_text().strip() == "yahoo" else WEEK
+
+
 def clustered(x: np.ndarray, week: np.ndarray) -> tuple[float, float]:
     """Mittelwert und t-Wert, nach Kalenderwochen gebündelt."""
     if len(x) < 2:
@@ -258,11 +282,11 @@ def clustered(x: np.ndarray, week: np.ndarray) -> tuple[float, float]:
     return float(m), float(m / se) if se > 0 else 0.0
 
 
-def summary(t: np.ndarray) -> dict:
-    """Kennzahlen aller Trades einer Variante."""
+def summary(t: np.ndarray, bundle: int = WEEK) -> dict:
+    """Kennzahlen aller Trades einer Variante. Trades derselben Woche (bundle) zählen als zusammenhängend."""
     if not len(t):
         return {"trades": 0}
-    week = t[:, 0] // WEEK
+    week = t[:, 0] // bundle
     net, r = t[:, 2], t[:, 4]
     mean, tv = clustered(net, week)
     diff, td = clustered(net - t[:, 5], week)
@@ -287,7 +311,8 @@ def market(folder: Path) -> tuple[np.ndarray, np.ndarray]:
     file = folder / "markt.npz"
     if not file.exists():
         logs: dict[int, list] = {}
-        for p in sorted((folder / "stunde").glob("*.npz")):
+        sub = "tag" if (folder / "tag").exists() else "stunde"  # Tageskerzen reichen weiter zurück
+        for p in sorted((folder / sub).glob("*.npz")):
             d = resample(load_bars(p), 86400)
             for ts, r in zip(d["ts"][1:].tolist(), np.diff(np.log(d["c"])).tolist()):
                 logs.setdefault(ts, []).append(r)
@@ -297,18 +322,18 @@ def market(folder: Path) -> tuple[np.ndarray, np.ndarray]:
     return z["ts"], z["c"]
 
 
-def prepare(folder: Path, symbol: str, tf: str, wanted: set[tuple[str, float]], section: str, group: str) -> dict | None:
-    small = tf in ("5m", "15m") or group == "liquide"
-    path = folder / ("minute" if small else "stunde") / f"{symbol}.npz"
+def prepare(folder: Path, symbol: str, v: Variante, wanted: set[tuple[str, float]], section: str) -> dict | None:
+    path = file_of(folder, v, symbol)
     if not path.exists():
         return None
     raw = load_bars(path)
-    first, last = (stamp(d) for d in SECTIONS[section])
+    first, last = section_of(folder, v.tf, section)
     raw = {k: x[raw["ts"] < last] for k, x in raw.items()}  # spätere Kurse gelangen gar nicht erst in die Rechnung
-    b = resample(raw, FRAMES[tf])
+    b = resample(raw, FRAMES[v.tf])
     if len(b["ts"]) < 300:
         return None
-    day = resample(raw, 86400)
+    long = folder / "tag" / f"{symbol}.npz"  # für den Durchschnitt über 200 Tage, wenn die kleinen Kerzen nicht so weit zurückreichen
+    day = resample(load_bars(long) if long.exists() else raw, 86400)
     b["trend"] = daily_filter(b["ts"], day["ts"], day["c"])
     b["markt"] = daily_filter(b["ts"], *market(folder))
     b["rsi"] = rsi(b["c"])
@@ -328,7 +353,7 @@ def _job(args):
         if key not in cache:
             same = [w for w in variants if (w.tf, w.gruppe) == key and w.kauf != "bot"]
             wanted = {(size, w.bruch) for w in same for size in (w.kanal, SMALLER.get(w.kanal)) if size}
-            cache[key] = prepare(folder, symbol, v.tf, wanted, section, v.gruppe)
+            cache[key] = prepare(folder, symbol, v, wanted, section)
         if cache[key] is not None:
             out[v] = run_stock(cache[key], v, seed)
     return symbol, out
@@ -349,10 +374,9 @@ def evaluate(folder: Path, variants: list[Variante], section: str) -> dict[Varia
 
 def depot(folder: Path, trades: dict[str, np.ndarray], v: Variante, section: str) -> dict:
     """Zehn Plätze, Tageswerte zu Schlusskursen, Vergleich mit dem Durchschnitt derselben Aktien."""
-    sub = "minute" if v.tf in ("5m", "15m") or v.gruppe == "liquide" else "stunde"
-    closes, first, last = {}, *(stamp(d) for d in SECTIONS[section])
+    closes, first, last = {}, *section_of(folder, v.tf, section)
     for s in trades:
-        d = resample(load_bars(folder / sub / f"{s}.npz"), 86400)
+        d = resample(load_bars(file_of(folder, v, s)), 86400)
         keep = (d["ts"] >= first - 40 * 86400) & (d["ts"] < last)
         closes[s] = (d["ts"][keep], d["c"][keep])
     days = np.unique(np.concatenate([d for d, _ in closes.values()]))
@@ -463,7 +487,7 @@ def best(folder: Path) -> list[Variante]:
 
 def run(folder: Path, name: str, variants: list[Variante], section: str, with_depot: bool = False) -> None:
     found = evaluate(folder, variants, section)
-    rows = [(v, summary(np.concatenate(list(t.values())) if t else np.zeros((0, 8)))) for v, t in found.items()]
+    rows = [(v, summary(np.concatenate(list(t.values())) if t else np.zeros((0, 8)), bundle_of(folder, v))) for v, t in found.items()]
     rows.sort(key=lambda r: (list(FRAMES).index(r[0].tf), -r[1].get("t", 0)))
     log(folder, f"{name}/{section}", rows)
     text = f"# {name}, Abschnitt {section}\n\n{table(rows)}\n"

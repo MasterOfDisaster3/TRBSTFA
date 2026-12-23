@@ -163,10 +163,11 @@ class Rechnung(unittest.TestCase):
     def test_ganzer_ablauf(self):
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)
+            (folder / "quelle.txt").write_text("yahoo")
             for sub in ("stunde", "minute"):
                 (folder / sub).mkdir()
             for s in range(6):
-                b = candles(respected(5000, s), s, start="2021-01-04", )
+                b = candles(respected(5000, s), s, start="2023-12-04", )
                 np.savez(folder / "stunde" / f"A{s}.npz", **b)
                 np.savez(folder / "minute" / f"A{s}.npz", **b)
             tests = [v.Variante("1h", verkauf="oberkante"), v.Variante("1h", kauf="bot", verkauf="frueh"), v.Variante("1h", gruppe="liquide")]

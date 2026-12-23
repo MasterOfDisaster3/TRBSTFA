@@ -9,18 +9,23 @@ kein früher Ausstieg, Test an vielen Aktien und auf mehreren Timeframes.
 
 ## Prüfplan (festgelegt am 23.12.2026, vor dem ersten Ergebnis)
 
-**Kurse:** Alpaca, Gratistarif, alle US-Börsen, ab Januar 2016, bereinigt um Splits und Dividenden, nur Börsenzeiten.
-- Aktien: Mitglieder des S&P 500 am 04.01.2016, auch wenn sie später ausschieden oder verschwanden. So sind spätere Gewinner nicht bevorzugt.
-- Stunde und Tag: alle diese Aktien, aus 30-Minuten-Kerzen zusammengesetzt, damit die Stunde mit Börsenbeginn anfängt.
-- 5 und 15 Minuten: die 100 mit dem höchsten Dollarumsatz im ersten Quartal 2016. Gehandelt wird erst danach.
-- Liefert Alpaca nur Kurse einer einzelnen Börse, gilt dieser Plan nicht und wird vor dem ersten Ergebnis neu geschrieben.
+**Kurse und Zeitabschnitte** (geändert am 23.12.2026, noch vor dem ersten Ergebnis: Die Vorrunde läuft sofort mit Yahoo, die langen Kurse
+kommen später)
 
-**Drei Zeitabschnitte**
-| Abschnitt | Zeitraum | Zweck |
-| --- | --- | --- |
-| Entwicklung | 01.04.2016 bis 31.12.2021 | Hier wird in Runden angepasst, so oft wie nötig. |
-| Auswahl | 2022 und 2023 | Hier muss die beste Variante je Timeframe noch im Plus liegen. |
-| Schluss | ab 01.01.2024 | Wird einmal geöffnet, nur für die beste Variante je Timeframe. Danach wird nichts mehr angepasst. |
+| Stufe | Quelle | Timeframes | Entwicklung: anpassen, so oft wie nötig | Prüfung: einmal, nur die beste Variante je Timeframe |
+| --- | --- | --- | --- | --- |
+| Vorrunde | Yahoo | Stunde und Tag | 20.01.2025 bis 31.12.2025 | ab 01.01.2026 |
+| Vorrunde | Yahoo | 5 und 15 Minuten | 28.10. bis 27.11.2026 | ab 28.11.2026 |
+| Hauptrunde | Alpaca oder gleichwertig | alle | 01.01.2021 bis 19.12.2024 | 01.04.2016 bis 31.12.2020 |
+
+- Die Hauptrunde nutzt nur Jahre, die in der Vorrunde nicht vorkamen. Erst sie kann eine Strategie belegen. Die Vorrunde zeigt, was sich zu
+  verfolgen lohnt. Bei 5 und 15 Minuten umfasst sie nur rund 40 Handelstage, also eine einzige Marktlage.
+- Aktien der Vorrunde: Mitglieder des S&P 500 am 20.12.2024. Aktien der Hauptrunde: Mitglieder am 04.01.2016, auch wenn sie später
+  ausschieden. So sind spätere Gewinner nicht bevorzugt.
+- Stundenkerzen beginnen mit dem Börsenbeginn. Tageskerzen gehen für den Kanal weiter zurück, gehandelt wird nur im Abschnitt.
+- 5 und 15 Minuten in der Hauptrunde: die 100 Aktien mit dem höchsten Dollarumsatz im ersten Quartal 2016. Gehandelt wird erst danach.
+- Yahoo-Aktien, deren letzter Kurs des Tages im Mittel mehr als 0,5 % vom Tagesschluss abweicht, fallen heraus.
+- Liefert Alpaca nur Kurse einer einzelnen Börse, wird die Hauptrunde vor ihrem ersten Ergebnis neu geplant.
 
 **Trendkanal** (`kanal.py`, dieselbe Rechnung wie im Chart)
 - Er entsteht aus Wendepunkten: zwei steigende Tiefs und das Hoch dazwischen, abwärts gespiegelt. Ein Wendepunkt zählt erst, wenn sich der
@@ -59,10 +64,10 @@ Abstand des Stops, die Grenze für den Bruch, das Verhältnis ab 1,5:1 oder eine
 Ergebnis in `versuche.csv` und zählt als Versuch. Gewählt wird je Timeframe die Variante mit dem höchsten t-Wert ab 300 Trades,
 ohne `bot` und `frueh`.
 
-**Bestanden im Schlussabschnitt, wenn alle vier Punkte erfüllt sind**
-1. Durchschnitt je Trade nach Kosten über null, t ≥ 2,5 (nach Kalenderwochen gebündelt; vier Timeframes werden geprüft).
+**Bestanden, wenn in der Prüfung der Hauptrunde alle vier Punkte erfüllt sind**
+1. Durchschnitt je Trade nach Kosten über null, t ≥ 2,5 (nach Kalenderwochen gebündelt; vier Timeframes werden geprüft; in der Vorrunde bei 5 und 15 Minuten nach Tagen).
 2. Besser als Zufallskäufe derselben Aktie im selben Quartal mit gleichem Stop, Ziel und gleicher Höchstdauer, t ≥ 2.
-3. Im Plus in mindestens zwei der drei Jahre.
+3. Im Plus in mindestens drei der fünf Jahre.
 4. Ein Depot mit zehn gleich großen Plätzen schlägt den Durchschnitt derselben Aktien, bereinigt um das Marktrisiko (Alpha > 0).
 
 Fehlt Punkt 4, ist die Regel zwar besser als Zufall, aber schlechter, als die Aktien einfach zu halten.
@@ -71,11 +76,12 @@ Fehlt Punkt 4, ist die Regel zwar besser als Zufall, aber schlechter, als die Ak
 
 ```bash
 python test_versuche.py                                  # Selbsttest mit künstlichen Kursen
-python kurse_laden.py ORDNER TAGESORDNER SCHLUESSELDATEI # Kurse holen, setzt unterbrochene Läufe fort
+python kurse_yahoo.py ORDNER TAGESORDNER                 # Vorrunde: Kurse von Yahoo
+python kurse_laden.py ORDNER TAGESORDNER SCHLUESSELDATEI # Hauptrunde: Kurse von Alpaca, in einen eigenen Ordner
 python versuche.py ORDNER runde1                         # Entwicklung, schreibt versuche.csv
 python versuche.py ORDNER runde2.json                    # weitere Runden: Liste von Varianten
-python versuche.py ORDNER auswahl                        # beste Varianten auf 2022 und 2023
-python versuche.py ORDNER schluss                        # einmalige Schlussprüfung
+python versuche.py ORDNER auswahl                        # Prüfung der Vorrunde, einmal
+python versuche.py ORDNER schluss                        # Prüfung der Hauptrunde, einmal
 ```
 
-Die Kurse gehören Alpaca und den Börsen. Sie bleiben lokal und kommen nie ins Repo.
+Die Kurse gehören Yahoo, Alpaca und den Börsen. Sie bleiben lokal und kommen nie ins Repo.

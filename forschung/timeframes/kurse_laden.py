@@ -144,6 +144,8 @@ def main() -> None:
         print("Alle Börsen nicht erlaubt:", exc)
         raise SystemExit("Abbruch. Nur mit Kursen einer Börse gilt der Prüfplan nicht, erst neu planen.") from None
     print(f"AAPL Januar 2016: {len(first['ts'])} Kerzen, Quelle {feed}", flush=True)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "quelle.txt").write_text("alpaca")
     load_all(client, folder / "stunde", members(daily), "30Min", feed)
     chosen = most_traded(folder)
     (folder / "liquide.json").write_text(json.dumps(chosen))
