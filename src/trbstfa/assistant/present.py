@@ -6,10 +6,12 @@ import json
 import re
 import time
 import urllib.request
+from datetime import datetime, timezone
 
-from .. import net, settings, vault
+from .. import net, settings, tuning, vault, view
 from ..odds import chance_text, odds
-from ..settings import money
+from ..settings import money, number
+from . import memory
 from .home import Home
 from .providers import ChatConfig, read_config
 
@@ -29,6 +31,32 @@ def strategy_name(label: str | None) -> str:
         return label or "keine Strategie"
     family, _, rest = label.partition("(")
     return f"{STRATEGY.get(family, family)} {'/'.join(x.strip() for x in rest.rstrip(')').split(',') if x.strip())}"
+
+
+KNOB = {"mathe.gewicht": "Positionsgröße", "mathe.stop_faktor": "Stop-Abstand",
+        "anweisung.nachrichten": "Anweisung für Nachrichten", "anweisung.widerlegung": "Anweisung für die Widerlegung",
+        "anweisung.lagebild": "Anweisung fürs Lagebild", "anweisung.ideen": "Anweisung für Strategie-Ideen",
+        "anweisung.nachbetrachtung": "Anweisung für die Nachbetrachtung", "anweisung.entscheider": "Anweisung fürs Entscheidungsmodell"}
+
+
+def _knob_text(row: dict) -> str:
+    show = lambda v: number(v, 2) if isinstance(v, float) else f"„{v}“" if isinstance(v, str) else str(v)
+    value = row.get("value")
+    return ("zurück auf Standard" if value is None else show(value) if isinstance(value, str) else f"{show(row.get('before'))} → {show(value)}")
+
+
+def interventions(home: Home) -> list[dict]:
+    """Was der Denker selbst geändert hat, samt Grund: Stellschrauben, Aktienauswahl, Rundgänge. Privat, nie in den state-Ordner."""
+    out = [{"time": _when(r["time"]), "title": KNOB.get(r["key"], r["key"]), "symbol": r.get("symbol") or "", "text": f"{_knob_text(r)}\n{r.get('reason', '')}"}
+           for r in tuning.history(tuning.default_path(home.state))]
+    out += [{"time": _when(r["time"]), "title": "Rundgang", "symbol": "", "text": r["bericht"] or r.get("fehler", "")}
+            for r in memory.reports(home.thinker_log)]
+    return sorted(out + view.selection_history(home.state), key=lambda e: e["time"], reverse=True)
+
+
+def _when(value: str) -> datetime:
+    moment = datetime.fromisoformat(value)
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
 
 
 def tool_summary(name: str, args: object) -> str:

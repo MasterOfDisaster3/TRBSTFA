@@ -7,7 +7,7 @@ import urllib.request
 import pytest
 
 from test_chart import NOW, make_bars, state  # noqa: F401  (state ist eine Fixture)
-from trbstfa.app import AppData, AppServer, account, thin_curve
+from trbstfa.app import AppData, AppServer, account, export_app, thin_curve
 from trbstfa.assistant.home import Home
 
 
@@ -126,6 +126,17 @@ def test_account_shows_start_free_money_and_return(state):  # noqa: F811
     assert a["pnl"] == pytest.approx(200) and a["return_pct"] == pytest.approx(2.0)
     assert a["trades"][0]["side"] == "verkauf" and a["stats"]["realized"] == 5.0
     json.dumps(a, allow_nan=False)
+
+
+def test_changes_by_the_thinker_show_only_on_the_own_machine(server, state, tmp_path):  # noqa: F811
+    from trbstfa import tuning, universe
+    universe.change(universe.default_path(state), "ausschliessen", ["BBB"], "Wunsch: keine Waffen")
+    tuning.set_value(tuning.default_path(state), "mathe.gewicht", 0.8, "Schwankt mehr als gedacht", symbol="AAA")
+    rows = [f for f in json.loads(call(server, "/api/account", **{"X-TRB-Token": server.token})[1])["feed"] if f["kind"] == "ki"]
+    assert {(r["symbol"], r["title"]) for r in rows} == {("BBB", "Aktie ausgeschlossen"), ("AAA", "Positionsgröße")}
+    assert "keine Waffen" in str(rows)
+    html = export_app(server.data, tmp_path / "seite.html").read_text(encoding="utf-8")
+    assert "keine Waffen" not in html and "Schwankt mehr" not in html
 
 
 def test_curve_stays_small_but_keeps_recent_detail():

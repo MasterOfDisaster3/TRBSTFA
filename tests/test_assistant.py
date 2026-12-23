@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from trbstfa import notes, settings, tuning, view
-from trbstfa.assistant import launch, memory, providers, thinker
+from trbstfa.assistant import launch, memory, providers, thinker, tools
 from trbstfa.assistant.home import Home
 from trbstfa.assistant.session import Done, Failure, ProposalReady, Provider, ProviderError, Session, Text, ToolCall, ToolFinished
 from trbstfa.assistant.tools import Toolbox, confirm, load_pending
@@ -121,6 +121,29 @@ class SessionTest(unittest.TestCase):
         self.assertIn("Einstellungen: Stufe 5", first)
         self.assertNotIn("Einstellungen: Stufe", second)
         self.assertIn("bestätigt", second)
+
+    def test_changes_during_the_talk_reach_the_model_once(self):
+        provider = Script(*[[Text("ok")]] * 4)
+        session = Session(provider, self.box)
+        list(session.send("a"))
+        note = memory.remember(self.home.memory, "keine Waffenaktien")  # etwa durch einen Rundgang nebenher
+        list(session.send("b"))
+        list(session.send("c"))
+        memory.forget(self.home.memory, note["id"])
+        list(session.send("d"))
+        _, second, third, fourth = [text for kind, text in provider.history if kind == "user"]
+        self.assertIn("keine Waffenaktien", second)
+        self.assertNotIn("keine Waffenaktien", third)
+        self.assertIn("gelten nicht mehr", fourth)
+
+    def test_tool_errors_tell_the_model_what_is_allowed(self):
+        text, ok = self.box.call("kurse", {"symbol": "AAPL", "tag": 3})
+        self.assertFalse(ok)
+        self.assertIn("Erlaubt: symbol", text)
+        schema = self.box.tools["strategie_testen"].parameters
+        self.assertEqual(tools.check(schema, {"baustein": "Trend_RSI", "parameter": [2, 10, 70, 200]})["baustein"], "trend_rsi")
+        long = tools._shorten("A" * 9000 + "ENDE")
+        self.assertTrue(long.endswith("ENDE") and "hier fehlen 4 von 9004" in long)
 
     def test_failure_rolls_history_back(self):
         provider = Script([Text("ok")], [ToolCall("1", "depot", {})], [ProviderError("kaputt", "neu versuchen")], [Text("wieder da")])
@@ -264,6 +287,18 @@ class LocalProviderTest(unittest.TestCase):
         self.assertEqual(window[-2:], p.history[-2:])
 
 
+    def test_memory_survives_a_long_talk(self):
+        memory.remember(self.home.memory, "keine Waffenaktien")
+        provider = providers.LocalProvider("m", "http://127.0.0.1:1")
+        session = Session(provider, self.box)
+        with mock.patch.object(providers, "sse", side_effect=lambda *a: iter([{"choices": [{"delta": {"content": "x" * 9000}, "finish_reason": "stop"}]}])) as call:
+            for i in range(20):
+                self.assertIsInstance(list(session.send(f"Frage {i}"))[-1], Done)
+                sent = json.dumps(call.call_args.args[2]["messages"][1:], ensure_ascii=False)
+                self.assertEqual(sent.count("keine Waffenaktien"), 1)
+        self.assertNotIn("Frage 3", sent)  # der Anfang ist wirklich weg
+
+
 class FakeLogin:
     signed_in = True
 
@@ -321,6 +356,7 @@ class LaunchTest(unittest.TestCase):
         server = json.loads(claude[claude.index("--mcp-config") + 1])["mcpServers"]["trbstfa"]
         self.assertEqual(server["args"][-4:], ["--config", "/x/config.toml", "--state", "/x/state"])
         self.assertNotIn("--dangerously-skip-permissions", claude)
+        self.assertTrue(json.loads(claude[claude.index("--settings") + 1])["disableAllHooks"])
         codex = launch.command("codex", home, "/x/system.md", [])
         self.assertIn("features.shell_tool=false", codex)
         self.assertEqual(codex[codex.index("--sandbox") + 1], "read-only")

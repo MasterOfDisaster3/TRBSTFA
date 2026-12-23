@@ -108,12 +108,17 @@ class LocalProvider(Provider):
         self.history += [{"role": "tool", "tool_call_id": call.id, "content": text} for call, text, _ in results]
 
     def _window(self) -> list[dict]:
-        """Ältere Runden weglassen, wenn der Verlauf für ein kleines Modell zu lang wird. Beginnt immer bei einer Nutzernachricht."""
+        """Ältere Runden weglassen, wenn der Verlauf für ein kleines Modell zu lang wird. Beginnt immer bei einer Nutzernachricht.
+        Mit den alten Runden verschwände auch, was sich die KI gemerkt hat. Deshalb steht dann die ganze Lage voran."""
         starts = [i for i, m in enumerate(self.history) if m["role"] == "user"]
-        for start in starts:
-            if len(json.dumps(self.history[start:], ensure_ascii=False)) <= KEEP_CHARS:
-                return self.history[start:]
-        return self.history[starts[-1]:] if starts else self.history
+        if not starts:
+            return self.history
+        start = next((i for i in starts if len(json.dumps(self.history[i:], ensure_ascii=False)) <= KEEP_CHARS), starts[-1])
+        if start == starts[0] or not self.situation:
+            return self.history[start:]
+        first = self.history[start]
+        intro = f"<lage>\nÄltere Teile des Gesprächs fehlen hier. Stand jetzt:\n{self.situation}\n</lage>\n\n"
+        return [{**first, "content": intro + first["content"]}, *self.history[start + 1:]]
 
     def stream(self):
         payload = {"model": self.model, "stream": True, "messages": [{"role": "system", "content": self.system}, *self._window()],

@@ -25,11 +25,6 @@ from ..zones import analyse
 from . import memory
 from .home import Home
 
-try:  # meldet die Stellschrauben des Entscheidungsmodells an
-    from .. import decider as _decider  # noqa: F401
-except ImportError:
-    pass
-
 MAX_RESULT = 9000
 CHANGING = {"strategie_vormerken", "stellschraube_setzen", "einstellungen_vorschlagen", "notiz_beantworten", "merken", "vergessen",
             "auswahl_aendern"}
@@ -62,7 +57,7 @@ def check(schema: dict, args: object) -> dict:
         raise ValueError("Die Angaben müssen ein JSON-Objekt sein")
     props, out = schema["properties"], {}
     if unknown := set(args) - set(props):
-        raise ValueError(f"Unbekannte Angabe: {', '.join(sorted(unknown))}")
+        raise ValueError(f"Unbekannte Angabe: {', '.join(sorted(unknown))}. Erlaubt: {', '.join(props) or 'keine Angaben'}")
     for key, value in args.items():
         spec = props[key]
         if value is None and key not in schema["required"]:
@@ -87,12 +82,23 @@ def check(schema: dict, args: object) -> dict:
             raise ValueError(f"{key} muss true oder false sein")
         elif kind == "array" and not isinstance(value, list):
             raise ValueError(f"{key} muss eine Liste sein")
+        if "enum" in spec and isinstance(value, str):  # kleine Modelle schreiben Trend_RSI statt trend_rsi
+            value = next((e for e in spec["enum"] if e.casefold() == value.strip().casefold()), value)
         if "enum" in spec and value not in spec["enum"]:
             raise ValueError(f"{key} muss einer dieser Werte sein: {', '.join(spec['enum'])}")
         out[key] = value
     if missing := [k for k in schema["required"] if k not in out]:
         raise ValueError(f"Es fehlt: {', '.join(missing)}")
     return out
+
+
+def _shorten(text: str) -> str:
+    """Zu lange Ergebnisse behalten Anfang und Ende. Das Modell erfährt, wie viel fehlt und wie es enger fragt."""
+    if len(text) <= MAX_RESULT:
+        return text
+    head, tail = MAX_RESULT * 3 // 4, MAX_RESULT // 4
+    return (f"{text[:head]}\n… hier fehlen {len(text) - head - tail} von {len(text)} Zeichen. Enger fragen, zum Beispiel mit "
+            f"symbol oder kleinerer anzahl …\n{text[-tail:]}")
 
 
 class Toolbox:
@@ -114,7 +120,7 @@ class Toolbox:
         except Exception as exc:  # auch Netzfehler: Das Gespräch soll weitergehen
             return f"Fehler: {exc}", False
         text = result if isinstance(result, str) else json.dumps(result, ensure_ascii=False, default=str)
-        return (text if len(text) <= MAX_RESULT else text[:MAX_RESULT] + " … (gekürzt)"), True
+        return _shorten(text), True
 
     # Lesen
 

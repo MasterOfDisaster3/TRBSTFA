@@ -21,8 +21,8 @@ from trbstfa.assistant import memory
 from trbstfa.assistant.home import Home
 from trbstfa.assistant.present import JOBS, LOCAL_URL
 from trbstfa.assistant.providers import LocalProvider
-from trbstfa.assistant.session import Done, Failure, Session, Text, ToolFinished
-from trbstfa.assistant.tools import Toolbox, load_pending
+from trbstfa.assistant.session import Done, Failure, ProposalReady, Session, Text, ToolFinished
+from trbstfa.assistant.tools import Toolbox, load_pending, save_pending
 from trbstfa.assistant.web import note_task
 
 GERMAN = re.compile(r"\b(?:der|die|das|und|nicht|ist|ein|eine|ich|du|dein|mit|auf|für)\b", re.I)
@@ -42,6 +42,8 @@ class Run:
             elif isinstance(event, ToolFinished):
                 self.text = ""
                 self.calls.append((event.call.name, event.call.args if isinstance(event.call.args, dict) else {}, event.ok))
+            elif isinstance(event, ProposalReady):
+                save_pending(home, event.proposal)
             elif isinstance(event, Failure):
                 self.failure = f"{event.message} {event.hint}"
             elif isinstance(event, Done) and event.note:

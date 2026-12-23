@@ -99,23 +99,30 @@ def system_prompt() -> str:
     return SYSTEM + "\n\n" + risk_table()
 
 
-def situation(home: Home) -> str:
-    """Kurzer Stand zu Beginn eines Gesprächs. Geht als Teil der ersten Nachricht an das Modell, nicht in den Systemtext."""
+def situation_parts(home: Home) -> dict[str, str]:
+    """Der Stand in Abschnitten, damit im laufenden Gespräch nur geht, was sich geändert hat."""
     s, cfg = view.snapshot(home.state), settings.read(home.config)
     now = datetime.now(timezone.utc).astimezone(view.VIENNA)
-    lines = [f"Jetzt: {now:%d.%m.%Y %H:%M} Uhr, Wien.",
-             f"Einstellungen: {settings.summary(cfg)}."]
+    parts = {"zeit": f"Jetzt: {now:%d.%m.%Y %H:%M} Uhr, Wien.", "einstellungen": f"Einstellungen: {settings.summary(cfg)}.",
+             "depot": "Es gibt noch kein Depot."}
     if s.exists:
-        lines.append(f"Depot: {settings.number(s.total, 2)} $ ({s.return_pct:+.2f} % seit {s.start_date}), davon "
-                     f"{settings.number(s.cash, 2)} $ Liquidität. Portfolio: " + (", ".join(p.symbol for p in s.positions) or "leer") + ".")
+        parts["depot"] = (f"Depot: {settings.number(s.total, 2)} $ ({s.return_pct:+.2f} % seit {s.start_date}), davon "
+                          f"{settings.number(s.cash, 2)} $ Liquidität. Portfolio: " + (", ".join(p.symbol for p in s.positions) or "leer") + ".")
         if s.stale:
-            lines.append("Der letzte Stand ist älter als 20 Minuten, der Bot läuft vermutlich gerade nicht.")
+            parts["betrieb"] = "Der letzte Stand ist älter als 20 Minuten, der Bot läuft vermutlich gerade nicht."
         if s.loss_halt:
-            lines.append("Die Verlustgrenze ist erreicht, der Bot hat gestoppt.")
-    else:
-        lines.append("Es gibt noch kein Depot.")
+            parts["halt"] = "Die Verlustgrenze ist erreicht, der Bot hat gestoppt."
     if waiting := notes.open_notes(home.notes):
-        lines.append(f"{len(waiting)} offene Notiz(en) aus dem Chart warten auf eine Antwort (notizen_lesen).")
+        parts["notizen"] = f"{len(waiting)} offene Notiz(en) aus dem Chart warten auf eine Antwort (notizen_lesen)."
     if known := memory.entries(home.memory):
-        lines += ["Was ich mir gemerkt habe:"] + [f"- [{e['id']}, {e['time'][:10]}] {e['text']}" for e in known]
-    return "\n".join(lines)
+        parts["gemerkt"] = "\n".join(["Was ich mir gemerkt habe:"] + [f"- [{e['id']}, {e['time'][:10]}] {e['text']}" for e in known])
+    return parts
+
+
+GONE = {"betrieb": "Der Bot läuft wieder.", "halt": "Die Verlustgrenze ist nicht mehr erreicht.",
+        "notizen": "Keine offenen Notizen mehr.", "gemerkt": "Ich habe mir nichts mehr gemerkt, frühere Merksätze gelten nicht mehr."}
+
+
+def situation(home: Home) -> str:
+    """Kurzer Stand zu Beginn eines Gesprächs. Geht als Teil der ersten Nachricht an das Modell, nicht in den Systemtext."""
+    return "\n".join(situation_parts(home).values())

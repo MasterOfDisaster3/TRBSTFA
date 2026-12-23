@@ -127,11 +127,12 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
 
 
 def _remember_selection(state: Path, watchlist: list[str], auswahl: dict | None) -> None:
-    """Nur Kürzel in den öffentlichen state-Ordner: Der Sicherungslauf auf GitHub hat den privaten Ordner nicht."""
+    """Nur Kürzel in den öffentlichen state-Ordner: Der Sicherungslauf auf GitHub hat den privaten Ordner nicht.
+    Als gesperrt steht dort nur, was noch im Portfolio liegt. Die ganze Ausschlussliste verriete Vorlieben des Anwenders."""
     runner = _load(state / "runner.json", {})
     if not runner:
         return
-    entry = {"aktien": watchlist, "gesperrt": sorted(auswahl["ausgeschlossen"])} if auswahl else None
+    entry = {"aktien": watchlist, "gesperrt": sorted(set(watchlist) & set(auswahl["ausgeschlossen"]))} if auswahl else None
     if runner.get("auswahl") != entry:
         runner.pop("auswahl", None)
         if entry:

@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 from test_lab import synthetic
 
@@ -105,6 +106,33 @@ class LiveTests(unittest.TestCase):
             self.assertNotIn("relab", runner)  # nicht sofort rechnen, nur vormerken
             self.assertEqual(runner["relab_pending"]["AAA"]["count"], 1)
             self.assertIn("neu_pruefen", report)
+
+
+class YahooClosingPriceTests(unittest.TestCase):
+    """Echte Antwort vom 23.12.2026: Am 22.12. fehlte bei Yahoo den ganzen Vormittag nur der Schlusskurs."""
+
+    def answer(self, seen=1797973202, last=None):
+        quote = {"open": [93.0, 94.09], "high": [93.33, 94.09], "low": [92.14, 92.785], "close": [92.78, last], "volume": [16611100, 15216709]}
+        return {"chart": {"result": [{"timestamp": [1797863400, 1797949800], "indicators": {"quote": [quote]},
+                                      "meta": {"regularMarketPrice": 93.28, "regularMarketTime": seen, "exchangeTimezoneName": "America/New_York"}}]}}
+
+    def bars(self, now=datetime(2026, 12, 23, 11, tzinfo=timezone.utc), interval="1d", **answer):
+        from trbstfa import data
+        with mock.patch.object(data, "_get_json", return_value=self.answer(**answer)), mock.patch.object(data, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = now
+            return data.fetch_yahoo("KO", interval=interval)
+
+    def test_missing_close_is_taken_from_the_last_regular_price(self):
+        bar = self.bars()[-1]
+        self.assertEqual((bar.time.date().isoformat(), bar.open, bar.close), ("2026-12-22", 94.09, 93.28))
+        self.assertEqual(self.bars(datetime(2026, 12, 22, 21, 15, tzinfo=timezone.utc))[-1].close, 93.28)  # Tagesabschluss um 22:15
+
+    def test_running_day_other_day_and_minutes_stay_open(self):
+        running = int(datetime(2026, 12, 22, 18, 0, tzinfo=timezone.utc).timestamp())
+        self.assertEqual(len(self.bars(datetime(2026, 12, 22, 18, 5, tzinfo=timezone.utc), seen=running)), 1)
+        self.assertEqual(len(self.bars(seen=1797886801)), 1)  # letzter Kurs vom Vortag
+        self.assertEqual(len(self.bars(interval="5m")), 1)
+        self.assertEqual(self.bars(last=93.1)[-1].close, 93.1)  # Yahoo hat den Schluss: der gilt
 
 
 class NewsGateTests(unittest.TestCase):

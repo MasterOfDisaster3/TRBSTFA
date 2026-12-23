@@ -11,8 +11,9 @@ import csv
 import json
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import net, vault
 from .models import Bar
@@ -26,6 +27,18 @@ def _get_json(url: str, timeout: float = 30.0) -> dict:
         return json.loads(resp.read())
 
 
+def _closing_price(meta: dict, start: int, now: datetime) -> float | None:
+    """Nach Börsenschluss fehlt bei Yahoo manchmal stundenlang nur der Schlusskurs der letzten Kerze. Der letzte reguläre
+    Kurs steht dann schon in `meta`. Er zählt nur am selben Börsentag und nur, wenn der Handel vorbei ist."""
+    price, seen = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if not price or not seen:
+        return None
+    zone = ZoneInfo(meta.get("exchangeTimezoneName") or "America/New_York")
+    last, day = datetime.fromtimestamp(seen, zone), datetime.fromtimestamp(start, zone).date()
+    closed = now - last > timedelta(minutes=45) or (zone.key == "America/New_York" and last.hour >= 16)  # 45 Min.: auch an kurzen Handelstagen
+    return float(price) if last.date() == day and closed else None
+
+
 def fetch_yahoo(symbol: str, range_: str = "5y", interval: str = "1d") -> list[Bar]:
     url = (
         f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}"
@@ -33,9 +46,11 @@ def fetch_yahoo(symbol: str, range_: str = "5y", interval: str = "1d") -> list[B
     )
     data = _get_json(url)["chart"]["result"][0]
     quote = data["indicators"]["quote"][0]
-    bars = []
-    for i, ts in enumerate(data.get("timestamp", [])):
+    bars, stamps = [], data.get("timestamp", [])
+    for i, ts in enumerate(stamps):
         o, h, l, c, v = (quote[k][i] for k in ("open", "high", "low", "close", "volume"))
+        if c is None and interval == "1d" and i == len(stamps) - 1:
+            c = _closing_price(data.get("meta") or {}, ts, datetime.now(timezone.utc))
         if None in (o, h, l, c):
             continue  # Lücken (Feiertage, unvollständige Kerzen) überspringen
         bars.append(Bar(datetime.fromtimestamp(ts, tz=timezone.utc), o, h, l, c, v or 0.0))

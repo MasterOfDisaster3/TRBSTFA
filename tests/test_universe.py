@@ -238,11 +238,12 @@ class MonitorTests(StepBase):
 
     def test_only_symbols_reach_the_public_state(self):
         self.hold()
-        universe.change(universe.default_path(self.state), "ausschliessen", ["BBB"], SECRET, check=ok)
-        symbols, auswahl = monitor.selected(self.state, ["AAA", "BBB"], 5)
+        universe.change(universe.default_path(self.state), "ausschliessen", ["AAA", "BBB"], SECRET, check=ok)
+        symbols, auswahl = monitor.selected(self.state, ["AAA", "BBB", "CCC"], 5)
+        self.assertEqual(symbols, ["CCC", "AAA"])  # AAA liegt noch im Portfolio
         runner = self.cycle(auswahl, symbols)
-        self.assertEqual(runner["auswahl"], {"aktien": ["AAA"], "gesperrt": ["BBB"]})
-        self.assertEqual(view.snapshot(self.state).watchlist, ["AAA"])
+        self.assertEqual(runner["auswahl"], {"aktien": ["CCC", "AAA"], "gesperrt": ["AAA"]})  # BBB verriete nur Vorlieben
+        self.assertEqual(view.snapshot(self.state).watchlist, ["CCC", "AAA"])
         for file in self.state.iterdir():
             self.assertNotIn(SECRET.encode(), file.read_bytes())
         self.assertNotIn("auswahl", self.cycle(None, ["AAA"]))
