@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9358000460280298,
+  "fx_rate_to_eur": 0.9358999619106952,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1859,6 +1859,10 @@
     {
       "time": "2026-12-23T10:50:56+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T10:56:03+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1973,11 +1977,11 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "67d1e731-4f53-3529-9986-013694068cfc",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "92e80596-9251-3beb-9ed1-a315b311a25c",
       "f51b26b1-f2b0-3f20-9e3d-8869552099e9",
       "20a262f9-6141-3639-9afe-228fab2ed9a7",
-      "0dcdfc65-9770-392a-ab00-df38ab493ac1",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "3a098609-57f4-34f6-b901-ee6d07557fa4",
       "a7ee2596-0e40-3bad-abf4-6e81a3901782",
@@ -1991,8 +1995,10 @@
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3f37387d-4525-3402-9d2e-4098e49e5f24",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
-      "3c888f43-50f4-39bb-8c29-08a942155032",
+      "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
       "842bdbaa-5783-3c0b-b71d-9837a933750c",
+      "0dcdfc65-9770-392a-ab00-df38ab493ac1",
+      "3c888f43-50f4-39bb-8c29-08a942155032",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "6a2fe8f5-58bc-38da-9cd2-893db2067354",
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -2663,6 +2669,7 @@
       "47cee045-7c7f-3b00-800f-854df0e817d8",
       "6d2339c4-95f0-49ea-8235-47863fb8b4d1",
       "d0181619-e246-3b12-854c-14f203a338c7",
+      "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
       "1f707adb-0630-38a4-b6bc-bb5457346e42",
       "8b133f0c-469c-34b9-b370-ed2e8f0f2b79",
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
@@ -3217,11 +3224,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "7efd53c1-2f9d-3a74-95b6-1e8664d0264b",
       "c7a422ec-e201-38fe-b511-ccd29478f390",
       "a54b24fe-be8a-32a4-b351-358c6e123c8d",
       "38fc6b40-30de-326f-86f1-05d87200f266",
@@ -3234,13 +3242,13 @@
       "a6e48621-4872-3c51-80c2-5167457eeb6a",
       "9b62f705-083a-3f46-8cf2-fe3481ef2cde",
       "eb08aec8-edcb-3cf6-9417-74854e9895e5",
-      "4ecfcf59-b351-3a50-b02c-963668c3384c",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "592c2b3b-987d-3430-87c5-4487271ea785",
+      "4ecfcf59-b351-3a50-b02c-963668c3384c",
       "539e2e17-b1e4-32d3-8d8e-7a5d6ab4e539",
       "2abcfe28-03ee-30bb-bc47-3b71ef99d133",
       "97b3ed6d-071c-3e3e-b0f5-94f87aee7e49",
@@ -3494,50 +3502,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:25:18+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "JPMorgan Just Revealed Its Top Stock Picks for 2027. Here Are My 3 Favorites",
-          "link": "https://www.fool.com/investing/2026/12/22/jpmorgan-just-revealed-its-top-stock-picks-for-2027-here-are-my-3-favorites/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:25:19+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "firma spezifisches Ereignis, das die Grundlage ändert (Top Stock Picks für 2027 angekündigt)",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (3 Stück)",
-      "headlines": [
-        {
-          "title": "JPMorgan Just Revealed Its Top Stock Picks for 2027. Here Are My 3 Favorites",
-          "link": "https://www.fool.com/investing/2026/12/22/jpmorgan-just-revealed-its-top-stock-picks-for-2027-here-are-my-3-favorites/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:30:12+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Managed AI-SOC Operations Services Market Forecast to Grow from $8.52 Billion (2026) to $26.38 Billion by 2032, Profiling IBM, Microsoft, CrowdStrike & 16 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/ai/articles/managed-ai-soc-operations-services-171600633.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:35:12+00:00",
       "symbol": "NVDA",
@@ -6663,6 +6627,50 @@
           "link": "https://www.tikr.com/blog/ai-investment-is-worth-close-to-a-percentage-point-of-us-gdp-growth-slowing-it-hurts-nvidia-and-the-economy?ref=yahoofinance&tlnk=yf-261223-ch26g3qr&.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T10:55:44+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "positive Kursentwicklung und technologische Trends werden durch neues AI-Entwicklungsnachrichten unterstützt, aber keine dringende Aktion erforderlich.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Two Thirds of Companies Build AI Agents, but “Only 10 Percent Have Deployed” Widely, Sterner Says. Microsoft Can Sell",
+          "link": "https://www.tikr.com/blog/two-thirds-of-companies-build-ai-agents-but-only-10-percent-have-deployed-widely-sterner-says-microsoft-can-sell?ref=yahoofinance&tlnk=yf-261223-vvwjmcjg&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T10:55:49+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "AI Investment Is Worth “Close to a Percentage Point” of US GDP Growth. Slowing It Hurts Nvidia and the Economy",
+          "link": "https://www.tikr.com/blog/ai-investment-is-worth-close-to-a-percentage-point-of-us-gdp-growth-slowing-it-hurts-nvidia-and-the-economy?ref=yahoofinance&tlnk=yf-261223-ch26g3qr&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T10:56:02+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "Anthropic wird in der Nachricht erwähnt, was eine firmenspezifische Entwicklung ist, die die Grundlage für die Strategie ändern könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
+          "link": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6721,8 +6729,8 @@
     "ANT": {
       "since": "2026-12-23T04:30:30+00:00",
       "timeframe": "1d",
-      "count": 4,
-      "reason": "kerniges negativ, direkter Einfluss auf Anthropic"
+      "count": 5,
+      "reason": "Anthropic wird in der Nachricht erwähnt, was eine firmenspezifische Entwicklung ist, die die Grundlage für die Strategie ändern könnte."
     },
     "NVDA": {
       "since": "2026-12-23T07:50:22+00:00",
