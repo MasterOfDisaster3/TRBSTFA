@@ -15,7 +15,7 @@ from trbstfa import monitor, view
 from trbstfa.assistant.prompt import situation_parts
 from trbstfa.dashboard import build_dashboard
 
-TITLE = "Schlagzeile einer Zeitung"
+TITLE = "Schlagzeile \"einer\" Zeitung für alle"
 
 
 def git(folder, *args):
@@ -31,18 +31,20 @@ class PublicStateTests(unittest.TestCase):
         git(self.root, "init", "-q", "--bare", "origin.git")
         git(self.root, "clone", "-q", str(self.root / "origin.git"), "state")
         (self.state / "runner.json").write_text(json.dumps({"news_log": [
-            {"symbol": "KO", "reason": "kein Einfluss", "headlines": [{"title": TITLE, "link": "https://example.org/a"}]}], "open": {}}))
+            {"symbol": "KO", "reason": f"kein Einfluss: {TITLE}", "headlines": [{"title": TITLE, "link": "https://example.org/a"}]}], "open": {}}))
 
     def test_headlines_stay_on_the_computer(self):
         for text in ("eins", "zwei"):
-            (self.state / "bericht.md").write_text(text)
+            (self.state / "bericht.md").write_text(f"{text} {TITLE}")
+            (self.state / "learnings.json").write_text(json.dumps([{"reason": TITLE}]))
             monitor.sync_up(self.state, "handel")
         public = git(self.root / "origin.git", "log", "-p", "paper-state")
         self.assertIn("kein Einfluss", public)
         self.assertIn("zwei", public)
-        self.assertNotIn(TITLE, public)
+        self.assertNotIn("Zeitung", public)
         self.assertNotIn("example.org", public)
-        self.assertIn(TITLE, (self.state / "runner.json").read_text())
+        self.assertEqual(json.loads((self.state / "runner.json").read_text())["news_log"][0]["headlines"][0]["title"], TITLE)
+        self.assertIn(TITLE, (self.state / "bericht.md").read_text())
 
     def test_dashboard_is_private(self):
         (self.state / "dashboard.html").write_text("alt")

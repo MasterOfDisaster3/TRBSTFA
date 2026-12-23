@@ -14,6 +14,7 @@ committet und gepusht. GitHub Actions springt nur ein, wenn der Rechner länger 
 
 from __future__ import annotations
 
+import json
 import subprocess
 import tempfile
 import time
@@ -62,16 +63,35 @@ def without_headlines(runner: dict) -> dict:
     return {**runner, "news_log": [{**n, "headlines": []} for n in runner.get("news_log", [])]}
 
 
+def public_texts(state: Path) -> dict[str, str]:
+    """Dateien, die anders hochgeladen werden, als sie auf dem Rechner liegen. Das Sprachmodell zitiert Schlagzeilen manchmal in
+    seiner Begründung, und die steht auch in Berichten. Deshalb fallen bekannte Titel überall weg."""
+    runner = _load(state / "runner.json", {})
+    titles = {h.get("title", "") for n in runner.get("news_log", []) for h in n.get("headlines", [])}
+    titles = sorted((t for t in titles if len(t) >= 15), key=len, reverse=True)  # kurze Titel könnten gewöhnliche Wörter sein
+    out = {}
+    for path in sorted([*state.glob("*.json"), *state.glob("*.md")]):
+        before = path.read_text(encoding="utf-8")
+        after = json.dumps(without_headlines(runner), indent=2, ensure_ascii=False) if path.name == "runner.json" else before
+        for title in titles:
+            for written in (title, json.dumps(title, ensure_ascii=False)[1:-1], json.dumps(title)[1:-1]):
+                after = after.replace(written, "…")
+        if after != before:
+            out[path.name] = after
+    return out
+
+
 def _stage(state: Path) -> bool:
-    """Merkt alles zum Hochladen vor, runner.json ohne Schlagzeilen. Auf dem Rechner behält die Datei sie."""
+    """Merkt alles zum Hochladen vor, ohne Schlagzeilen. Auf dem Rechner bleiben die Dateien vollständig."""
     _git(state, "add", "-A")
-    if not (state / "runner.json").exists():
-        return True
     with tempfile.TemporaryDirectory() as tmp:
-        public = Path(tmp) / "runner.json"
-        _save(public, without_headlines(_load(state / "runner.json", {})))
-        blob = _git(state, "hash-object", "-w", str(public)).stdout.strip()
-    return bool(blob) and _git(state, "update-index", "--cacheinfo", f"100644,{blob},runner.json").returncode == 0
+        for name, text in public_texts(state).items():
+            public = Path(tmp) / name
+            public.write_text(text, encoding="utf-8")
+            blob = _git(state, "hash-object", "-w", str(public)).stdout.strip()
+            if not blob or _git(state, "update-index", "--cacheinfo", f"100644,{blob},{name}").returncode != 0:
+                return False
+    return True
 
 
 def sync_up(state: Path, label: str, who: str = LAPTOP) -> None:
