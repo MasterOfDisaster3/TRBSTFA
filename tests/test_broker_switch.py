@@ -8,6 +8,7 @@ import stat
 import sys
 import tempfile
 import threading
+import tomllib
 import unittest
 import urllib.request
 from contextlib import redirect_stderr, redirect_stdout
@@ -19,6 +20,7 @@ from trbstfa import app, cli, monitor
 from trbstfa.account import Account
 from trbstfa.assistant.home import Home, find_home
 from trbstfa.broker import BrokerOffline, accounts, commands
+from trbstfa.broker.ibkr import REQUIREMENT
 from trbstfa.config import Config, load_config
 from trbstfa.dashboard import default_path
 from trbstfa.models import Bar
@@ -239,6 +241,15 @@ class ProblemTests(Base):
         self.assertAlmostEqual(self.get(self.state)["open"]["AAPL"]["cost"], pos["quantity"] * pos["avg_price"], delta=2.0)
 
 
+class NoticeTests(Base):
+    def test_names_are_listed_like_in_a_sentence(self):
+        for symbols, text in ((["KO"], "KO hält"), (["KO", "JPM"], "JPM und KO hält"), (["KO", "JPM", "AAPL"], "AAPL, JPM und KO hält")):
+            self.put(self.state, "broker.json", {"positions": dict.fromkeys(symbols, {})})
+            self.assertIn(f"nichts mehr. {text} er dort bis", accounts.notice(self.state, "paper", "ibkr", False))
+        self.put(self.state, "broker.json", {"positions": {}})
+        self.assertNotIn("hält", accounts.notice(self.state, "paper", "ibkr", False))
+
+
 class CommandTests(Base):
     def run_cli(self, *args, tty=False, answer="n"):
         out = io.StringIO()
@@ -285,8 +296,8 @@ class AppTests(Base):
         self.server = app.AppServer(Home(self.config, self.state), port=0).start()
         self.addCleanup(self.server.stop)
 
-    def post(self, **body):
-        request = urllib.request.Request(f"http://127.0.0.1:{self.server.port}/api/profile/broker", json.dumps(body).encode(),
+    def post(self, action="broker", **body):
+        request = urllib.request.Request(f"http://127.0.0.1:{self.server.port}/api/profile/{action}", json.dumps(body).encode(),
                                          {"X-TRB-Token": self.server.token})
         with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=20) as answer:
             return json.load(answer)
@@ -294,7 +305,7 @@ class AppTests(Base):
     def test_asks_first_and_then_shows_the_new_account(self):
         where = self.server.url()
         with mock.patch.object(accounts, "check"):
-            for sell, text in ((False, "AAPL dort hält er bis zum Stop oder Ziel"), (True, "AAPL dort verkauft er")):
+            for sell, text in ((False, "AAPL hält er dort bis zum Stop oder Ziel"), (True, "AAPL verkauft er dort")):
                 answer = self.post(id="ibkr", verkaufen=sell)
                 self.assertFalse(answer["ok"])
                 self.assertIn(text, answer["warnung"])
@@ -322,6 +333,32 @@ class AppTests(Base):
             answer = self.post(id="ibkr", bestaetigt=True)
         self.assertEqual((answer["ok"], answer["text"]), (False, "Keine Verbindung."))
         self.assertEqual(load_config(self.config).broker, "paper")
+
+    def test_new_account_has_no_made_up_value_and_the_old_one_stays_visible(self):
+        accounts.switch(self.config, self.state, "ibkr")
+        accounts.follow(self.state, load_config(self.config))
+        shown = app.account(self.ibkr, datetime.now(timezone.utc))
+        self.assertFalse(shown["exists"])
+        [old] = shown["auslauf"]
+        self.assertEqual((old["broker"], old["verkaufen"], [p["symbol"] for p in old["positionen"]]), ("Paper-Trading", False, ["AAPL"]))
+        self.assertEqual(app.account(self.state, datetime.now(timezone.utc))["auslauf"], [])
+
+    def test_missing_package_is_installed_on_request(self):
+        with mock.patch.dict(sys.modules, {"ib_async": None}):
+            answer = self.post(id="ibkr", bestaetigt=True)
+        self.assertEqual((answer["ok"], answer["paket_fehlt"], load_config(self.config).broker), (False, True, "paper"))
+        done = mock.Mock(returncode=0)
+        with mock.patch.object(accounts.subprocess, "run", return_value=done) as run:
+            self.assertTrue(self.post("broker-paket", id="ibkr")["ok"])
+            self.assertFalse(self.post("broker-paket", id="requests")["ok"])
+        self.assertEqual([c.args[0][-1] for c in run.call_args_list], [REQUIREMENT])
+        done.returncode, done.stderr = 1, "Suche\nERROR: kein Netz"
+        with mock.patch.object(accounts.subprocess, "run", return_value=done):
+            self.assertIn("kein Netz", self.post("broker-paket", id="ibkr")["text"])
+
+    def test_package_matches_the_project_file(self):
+        project = tomllib.loads((Path(__file__).parents[1] / "pyproject.toml").read_text())
+        self.assertEqual(project["project"]["optional-dependencies"]["ibkr"], [REQUIREMENT])
 
     def test_follows_a_switch_at_the_terminal(self):
         accounts.switch(self.config, self.state, "ibkr")

@@ -18,7 +18,7 @@ from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
 from ..fees import FeeModel
 from ..models import Fill, Order, Side
 from ..risk import RiskConfig
-from .base import Broker, BrokerError, BrokerOffline, Position
+from .base import Broker, BrokerError, BrokerOffline, PackageMissing, Position
 
 HOST = "127.0.0.1"  # fest: IB Gateway läuft auf demselben Rechner
 LIVE_PORTS = frozenset({4001, 7496})
@@ -35,6 +35,7 @@ OFFLINE = ("Keine Verbindung zu IB Gateway. Bitte IB Gateway starten und im Papi
            "Schnittstelle einschalten und dort den Port prüfen (Papierkonto: 4002). Stop und Ziel liegen weiter bei IBKR.")
 READ_ONLY = ("IB Gateway läuft im Nur-Lese-Modus. Bitte unter Configure, Settings, API, Settings das Häkchen bei „Read-Only API“ "
              "entfernen.")
+REQUIREMENT = "ib_async>=3.1,<4"  # wie im Extra ibkr in pyproject.toml
 MISSING = 'Für Interactive Brokers fehlt ein Zusatzpaket. Installieren im Ordner des Bots mit: pip install -e ".[ibkr]"'
 NOT_PAPER = "Abgebrochen: Der Bot handelt nur in einem IBKR-Papierkonto mit genau einem Konto. Bitte in IB Gateway „Paper Trading“ wählen."
 
@@ -43,7 +44,7 @@ def _lib():
     try:
         import ib_async
     except ImportError:
-        raise BrokerError(MISSING) from None
+        raise PackageMissing(MISSING) from None
     return ib_async
 
 

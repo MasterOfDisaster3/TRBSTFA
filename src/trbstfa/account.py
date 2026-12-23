@@ -17,6 +17,7 @@ from .assistant import memory, present, thinker
 from .assistant.home import Home
 from .assistant.session import ProviderError
 from .broker import accounts, profiles
+from .broker.base import PackageMissing
 from .odds import level_risk
 from .paths import broker_of
 from .risk_profile import profile
@@ -145,11 +146,21 @@ class Account:
                 raise ValueError("Dieser Broker ist noch nicht angebunden")
             if id == cfg.broker:
                 return _ok(f"{profiles.get(id).name} ist schon ausgewählt.")
-            accounts.check(id, cfg)  # ohne Verbindung stünde der Bot nach dem Wechsel still
+            try:
+                accounts.check(id, cfg)  # ohne Verbindung stünde der Bot nach dem Wechsel still
+            except PackageMissing:
+                return _no("Dafür fehlt noch ein Zusatzpaket.", "Es wird einmal aus dem Internet geladen, etwa 1 MB.") | {"paket_fehlt": True}
             if not bestaetigt:
                 return _no("Bitte bestätige den Wechsel.") | {"warnung": accounts.notice(self.home.state, cfg.broker, id, verkaufen)}
             accounts.switch(self.home.config, self.home.state, id, verkaufen)
             return _ok(f"Gewechselt zu {profiles.get(id).name}.", SOON)
+        return self._try(change)
+
+    def broker_paket(self, id: str) -> dict:
+        """Installiert, was die Anbindung an diesen Broker zusätzlich braucht."""
+        def change() -> dict:
+            accounts.install(id)
+            return _ok("Zusatzpaket installiert.", "Du kannst jetzt wechseln.")
         return self._try(change)
 
     def denker_aendern(self, werte: dict) -> dict:

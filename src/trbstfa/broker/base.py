@@ -23,6 +23,10 @@ class BrokerOffline(BrokerError):
     """Keine Verbindung zum Broker. Stop und Ziel liegen weiter dort, neue Entscheidungen warten."""
 
 
+class PackageMissing(BrokerError):
+    """Das Zusatzpaket des Brokers fehlt. Die App bietet dann an, es zu installieren."""
+
+
 @dataclass
 class Position:
     quantity: float

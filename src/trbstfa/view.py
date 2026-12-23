@@ -151,7 +151,7 @@ def fills(state: Path) -> list[Trade]:
 
 def snapshot(state: Path) -> Snapshot:
     runner, broker = load(state / "runner.json", {}), load(state / "broker.json", {})
-    if not runner and not broker:
+    if not broker and "start_capital" not in runner:  # vor dem ersten Lauf, etwa gleich nach einem Brokerwechsel
         return Snapshot(False)
     from .dashboard import _events
     trades, prices, opened = fills(state), broker.get("last_prices", {}), runner.get("open", {})

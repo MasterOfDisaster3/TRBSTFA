@@ -27,8 +27,9 @@ from zoneinfo import ZoneInfo
 from . import notes, view
 from .account import Account
 from .assistant.home import Home, broker_name
+from .broker import accounts, profiles
 from .chart import ASSETS, DECISION_TEXT, ChartData, _parse, assets, embed, fills_for, static_payload
-from .paths import account_dir
+from .paths import account_dir, broker_of
 from .plan import next_check
 from .regime import classify
 from .trades import MIN_RATIO, TOLERANCE, summary, trade_rows
@@ -84,6 +85,18 @@ def thinker_feed(home: Home) -> list[dict]:
             for e in interventions(home)[:60]]
 
 
+def _position(p: view.Position) -> dict:
+    return {"symbol": p.symbol, "name": name_of(p.symbol), "qty": p.quantity, "avg": p.avg_price, "price": p.price, "value": p.value,
+            "pnl": p.pnl, "pnl_pct": p.pnl_pct, "stop": p.stop, "target": p.target, "trail_pct": p.trailing_pct}
+
+
+def winding_down(state: Path) -> list[dict]:
+    """Was nach einem Brokerwechsel noch im früheren Konto liegt."""
+    folders = accounts.winding_down(state, broker_of(state))
+    return [{"broker": profiles.get(broker_of(f)).name, "verkaufen": bool((view.load(f / "runner.json", {}).get("auslauf") or {}).get("verkaufen")),
+             "positionen": [_position(p) for p in view.snapshot(f).positions]} for f in folders]
+
+
 def account(state: Path, now: datetime) -> dict:
     """Alles, was ohne Kursabruf feststeht: Konto, Portfolio, Trades, Ereignisse, Einstellungen."""
     from .risk_profile import profile
@@ -98,10 +111,9 @@ def account(state: Path, now: datetime) -> dict:
         "invested": snap.total - snap.cash, "pnl": snap.pnl, "return_pct": snap.return_pct, "day_change": snap.day_change,
         "drawdown_pct": snap.max_drawdown_pct, "fx": snap.fx_to_eur, "halt": snap.loss_halt, "stale": snap.stale,
         "updated": int(snap.updated.timestamp()) if snap.updated else None, "curve": thin_curve(snap.equity, now),
-        "positions": [{"symbol": p.symbol, "name": name_of(p.symbol), "qty": p.quantity, "avg": p.avg_price, "price": p.price, "value": p.value,
-                       "pnl": p.pnl, "pnl_pct": p.pnl_pct, "stop": p.stop, "target": p.target, "trail_pct": p.trailing_pct,
-                       "ratio": latest.get(p.symbol, {}).get("ratio"), "since": latest.get(p.symbol, {}).get("day"), "why": p.why}
+        "positions": [{**_position(p), "ratio": latest.get(p.symbol, {}).get("ratio"), "since": latest.get(p.symbol, {}).get("day"), "why": p.why}
                       for p in sorted(snap.positions, key=lambda p: -p.value)],
+        "auslauf": winding_down(state),
         "trades": [{k: v for k, v in row.items() if k != "code"} for row in reversed(rows)], "stats": summary(rows),
         "rule": {"min": MIN_RATIO, "tolerance": TOLERANCE}, "feed": feed(state, runner),
         "settings": {"level": snap.risk_level, "position_pct": prof.max_position_pct, "stop_pct": prof.stop_pct * 100, "reserve_pct": prof.cash_reserve_pct,
@@ -413,6 +425,7 @@ class _Handler(BaseHTTPRequestHandler):
         actions = {"name": lambda: person.profil_aendern({"name": row["name"]}),
                    "handel": lambda: person.handel_aendern(dict(row["werte"]), risiko_bestaetigt=row.get("risiko") is True),
                    "broker": lambda: self.app.switch(str(row["id"]), row.get("verkaufen") is True, row.get("bestaetigt") is True),
+                   "broker-paket": lambda: person.broker_paket(str(row["id"])),
                    "denker": lambda: person.denker_aendern({"taeglich": row["taeglich"]}),
                    "merken": lambda: person.merken(str(row["text"])), "vergessen": lambda: person.vergessen(str(row["id"])),
                    "schluessel": lambda: person.schluessel_setzen(str(row["id"]), str(row["wert"])),

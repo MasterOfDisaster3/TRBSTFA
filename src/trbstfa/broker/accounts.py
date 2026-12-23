@@ -7,9 +7,12 @@ Steuer: Der gleitende Durchschnittspreis gilt in Österreich je Depot.
 
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 from ..config import Config, load_config
@@ -75,16 +78,33 @@ def check(broker: str, cfg: Config) -> float | None:
         account.close()
 
 
+def install(broker: str) -> None:
+    """Installiert das Zusatzpaket des Brokers in die Umgebung des Bots. Nur fertige Pakete, dabei läuft kein fremder Code."""
+    if broker != "ibkr":
+        raise ValueError("Dafür ist kein Zusatzpaket nötig")
+    from .ibkr import REQUIREMENT
+    try:
+        done = subprocess.run([sys.executable, "-m", "pip", "install", "--only-binary", ":all:", "--disable-pip-version-check", REQUIREMENT],
+                              capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        raise ValueError("Die Installation dauert zu lange. Bitte die Internetverbindung prüfen und noch einmal versuchen") from None
+    if done.returncode:
+        lines = (done.stderr or done.stdout).strip().splitlines()
+        raise ValueError(f"Das Zusatzpaket ließ sich nicht installieren: {lines[-1][:200] if lines else 'unbekannter Grund'}")
+    importlib.invalidate_caches()
+
+
 def held(folder: Path) -> list[str]:
     return sorted(_read(folder / "broker.json", {}).get("positions", {}))
 
 
 def notice(state: Path, now: str, to: str, sell: bool) -> str:
     """Was ein Wechsel bedeutet, für die Rückfrage an den Menschen."""
-    old, new, stocks = profiles.get(now).name, profiles.get(to).name, ", ".join(held(account_dir(state, now)))
+    old, new, stocks = profiles.get(now).name, profiles.get(to).name, held(account_dir(state, now))
     text = f"Bei {old} kauft der Bot nichts mehr. "
     if stocks:
-        text += f"{stocks} dort " + ("verkauft er, sobald die Börse offen ist. " if sell else "hält er bis zum Stop oder Ziel. ")
+        names = " und ".join(filter(None, [", ".join(stocks[:-1]), stocks[-1]]))
+        text += f"{names} " + ("verkauft er dort, sobald die Börse offen ist. " if sell else "hält er dort bis zum Stop oder Ziel. ")
     return text + f"Bei {new} kauft er erst, wenn alle Strategien mit den neuen Gebühren neu berechnet sind."
 
 
