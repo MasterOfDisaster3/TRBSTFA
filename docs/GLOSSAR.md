@@ -25,3 +25,8 @@
 | Strategie-Repertoire | Je Wertpapier und Marktlage die aktuell beste geprüfte Strategie |
 | Backtest | Prüfung einer Strategie an historischen Kursen |
 | Paper-Trading | Handel mit Spielgeld zu echten Kursen, keine echten Orders |
+| Denker | Starkes Sprachmodell, das Strategien entwickelt, den Bot einstellt und kontrolliert |
+| Rundgang | Ein Durchlauf des Denkers ohne Gespräch: ansehen, testen, einstellen, berichten |
+| Entscheider | Schnelles, günstiges Modell für das Tagesgeschäft |
+| Stellschraube | Wert oder Anweisung, die der Denker selbst ändern darf, für alle Aktien oder für eine |
+| Einstellungen | Risikostufe, Horizont, Verlustgrenze, Ziel. Ändern sich nur mit Bestätigung durch einen Menschen |

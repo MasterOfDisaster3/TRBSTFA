@@ -14,5 +14,9 @@ Stand: 2026-12-20, entschieden von Fabian und Stanislaus.
 6. **Buchführung und Steuerbericht** für Österreich sind Teil des Bots.
 7. **Betriebsmodi:** Einzelaktien, Portfolio, Fondsmodus. Reihenfolge: erst Portfolio und Einzelaktien.
 8. **Lizenz:** PolyForm Noncommercial 1.0.0.
+9. **Vier Ebenen** (23.12.2026): Auftraggeber (Mensch oder eine KI in seinem Auftrag), Denker (starkes Modell, läuft ab und
+   zu), Entscheider (günstiges Modell fürs Tagesgeschäft), Mathematik. Der Denker darf Strategien, Stellschrauben und
+   Anweisungen selbst ändern. Risikostufe, Verlustgrenze und Konto bleiben beim Menschen.
+10. **Chat statt Regler:** Bedient wird im Gespräch, zuerst im Terminal, später in einer App auf denselben Werkzeugen.
 
 Ausführliche Recherche: https://claude.ai/artifact/4Rx6tEn6jNUFxkvyY7CPr3 (Claude Doc der Projektmitglieder)

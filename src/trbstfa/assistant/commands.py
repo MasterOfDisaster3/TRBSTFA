@@ -63,9 +63,9 @@ def _chat(args) -> int:
     try:
         from ..tui.app import run_app
     except ImportError as exc:
-        if (exc.name or "").split(".")[0] != "textual":
+        if (exc.name or "").split(".")[0] not in ("textual", "rich"):
             raise
-        raise ProviderError("Für die Oberfläche fehlt das Paket textual", f"Installieren: {INSTALL}") from exc
+        raise ProviderError("Für die Oberfläche fehlen Pakete", f"Installieren: {INSTALL}") from exc
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise ProviderError("Die Oberfläche braucht ein Terminal", "Ohne Terminal: trbstfa ask, trbstfa tool oder trbstfa mcp")
     run_app(_home(args))
