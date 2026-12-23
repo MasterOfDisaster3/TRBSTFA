@@ -14,6 +14,7 @@ import urllib.request
 from datetime import datetime, timezone
 from statistics import median
 
+from trbstfa import net
 from trbstfa.world import delay, parse
 
 FEEDS = {
@@ -44,7 +45,7 @@ def main(minutes: float = 40) -> None:
             if refused[name] >= 2:
                 continue
             try:
-                req = urllib.request.Request(url, headers={"user-agent": "Mozilla/5.0 (trbstfa paper-trading bot)"})
+                req = urllib.request.Request(url, headers={"user-agent": net.BOT})
                 with urllib.request.urlopen(req, timeout=10) as resp:
                     rows = parse(resp.read())
                 refused[name] = 0

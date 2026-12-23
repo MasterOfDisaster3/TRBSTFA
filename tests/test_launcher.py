@@ -3,6 +3,7 @@
 import contextlib
 import io
 import os
+import shutil
 import stat
 import tempfile
 import time
@@ -59,7 +60,7 @@ class LauncherTest(unittest.TestCase):
         self.assertIn("trading-bot stop", out.getvalue())
 
     def test_failed_start_names_the_reason(self):
-        with mock.patch.object(launcher.sys, "executable", "/bin/false"), self.assertRaises(ProviderError) as caught:
+        with mock.patch.object(launcher.sys, "executable", shutil.which("false")), self.assertRaises(ProviderError) as caught:
             launcher.ensure(self.home)
         self.assertIn("app.log", caught.exception.hint)
 

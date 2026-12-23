@@ -43,13 +43,12 @@ Marktdaten + News ──> KI-Gehirn (Claude, OpenAI, lokal …) ──> Vorschla
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 cp config.example.toml config.toml        # config.toml wird nie eingecheckt
-export TRBSTFA_BRAIN_API_KEY="..."        # API-Schlüssel nur als Umgebungsvariable
 trbstfa check-config
 pip install pytest && python -m pytest -q tests
 ```
 
 Welcher Zugang wofür reicht (lokales Modell, ChatGPT-Abo, Claude Code, API-Schlüssel),
-steht unter [Sprachmodell anbinden](#sprachmodell-anbinden).
+steht unter [Sprachmodell anbinden](#sprachmodell-anbinden). Wohin ein Schlüssel kommt, steht unter [Schlüssel](#schlüssel).
 
 ## Die App
 
@@ -108,11 +107,24 @@ In der App im Gespräch, im Terminal mit `/modell`.
 - Anthropic erlaubt Programmen Dritter nicht, sich mit einem Claude-Abo anzumelden
   ([Regeln](https://code.claude.com/docs/en/legal-and-compliance)). Deshalb startet TRB-STFA dafür das unveränderte
   Claude Code, mit eigener Beschreibung und nur den Werkzeugen des Bots.
-- Claude über die API: `ant auth login` oder `ANTHROPIC_API_KEY`, `ant` installieren:
+- Claude über die API: `ant auth login` oder ein [Schlüssel](#schlüssel) für Claude, `ant` installieren:
   https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart. Claude Opus 5.6 setzt voraus, dass Anthropic die
   Daten 30 Tage aufbewahren darf.
 - Der Abschnitt `[brain]` in `config.toml` (Nachrichten und Ideen im Dauerbetrieb) braucht weiterhin ein lokales Modell
-  oder einen API-Schlüssel.
+  oder einen API-Schlüssel. Er nimmt den Schlüssel, dessen Namen `api_key_env` nennt, für Claude also
+  `api_key_env = "ANTHROPIC_API_KEY"`. Andere Namen gehen nur als Umgebungsvariable.
+
+### Schlüssel
+
+Schlüssel trägst du in der App unter Profil und Einstellungen ein: für Claude, OpenAI, OpenRouter, Twelve Data und ntfy.
+
+- Auf dem Mac liegen sie im Schlüsselbund. Sonst liegen sie in der Datei `~/.config/trbstfa/schluessel.json`, die nur
+  dein Benutzer lesen kann.
+- Umgebungsvariablen gehen weiterhin und haben Vorrang (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`,
+  `TRBSTFA_TWELVEDATA_KEY`, `TRBSTFA_NTFY_TOPIC`).
+- Das Programm schreibt sie nie ins Repository, in den Ordner `state` oder in die `config.toml`. Die KI kommt nicht an
+  sie heran.
+- Schreib keinen Schlüssel ins Gespräch. Sieht eine Eingabe nach einem Schlüssel aus, schickt die App sie nicht ab.
 
 ### Von einer anderen KI bedienen lassen
 
@@ -153,8 +165,10 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
 - **Dauerbetrieb:** `.github/workflows/paper-trading.yml` läuft Mo–Fr nach
   US-Börsenschluss auf GitHub-Servern, das Labor montags. Der Zustand (Repertoire,
   Paper-Konto, Journal, Berichte) liegt im Branch `paper-state`.
-- **Kursdaten:** Yahoo Finance ohne Schlüssel. Fällt die Quelle aus, nutzt der Bot
-  Twelve Data, sofern das Repository-Secret `TRBSTFA_TWELVEDATA_KEY` gesetzt ist.
+- **Kursdaten:** Mit einem kostenlosen Papierkonto bei Alpaca kommen Kurse und Nachrichten für US-Aktien von dort. Ohne diese beiden
+  Schlüssel nutzt der Bot Yahoo Finance. Yahoo erlaubt automatisierte Abrufe in seinen Nutzungsbedingungen nur mit Erlaubnis, das ist
+  deshalb nur ein Übergang. Fällt Yahoo aus, nutzt der Bot Twelve Data (Schlüssel `TRBSTFA_TWELVEDATA_KEY`). Europäische Aktien,
+  Wechselkurs, Rohstoffe und Volatilitätsindex kommen noch von Yahoo.
 
 ## Fahrplan
 
@@ -193,7 +207,7 @@ In `config.toml` legt jeder Anwender `risk_level` fest. 1 ist sehr defensiv („
 
 ## Meldungen
 
-Der Bot meldet Meilensteine (+5 %, +10 %, +15 % …) und ehrlich auch Verlustschwellen (−3 %, −5 %, −10 % …): als Mitteilung auf dem Mac und optional als Push aufs Handy über die kostenlose App ntfy (Umgebungsvariable `TRBSTFA_NTFY_TOPIC` mit einem langen, zufälligen Themennamen).
+Der Bot meldet Meilensteine (+5 %, +10 %, +15 % …) und ehrlich auch Verlustschwellen (−3 %, −5 %, −10 % …): als Mitteilung auf dem Mac und optional als Push aufs Handy über die kostenlose App ntfy (ein langer, zufälliger Themenname, eingetragen wie ein [Schlüssel](#schlüssel)).
 
 ## Dauerbetrieb auf dem eigenen Rechner
 

@@ -21,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+from . import net
 from .decider import COMPANY, SEVERITY, connect
 from .tuning import default_path, value_of
 
@@ -64,7 +65,7 @@ def fetch_world(timeout: float = 15.0) -> list[dict]:
     items, errors = {}, []
     for url in FEEDS:
         try:
-            req = urllib.request.Request(url, headers={"user-agent": "Mozilla/5.0 (trbstfa paper-trading bot)"})
+            req = urllib.request.Request(url, headers={"user-agent": net.BOT})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 for row in parse(resp.read()):
                     items.setdefault(row["id"], row)

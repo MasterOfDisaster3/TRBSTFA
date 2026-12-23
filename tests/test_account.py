@@ -274,7 +274,7 @@ class Talking(Base):
         self.account.handel_aendern({"risikostufe": 3})
         list(session.send("und jetzt?"))
         list(session.send("und jetzt?"))
-        self.assertIn("Jetzt: Stufe 3", provider.seen[1])
+        self.assertIn("Einstellungen: Stufe 3", provider.seen[1])
         self.assertEqual(provider.seen[2], "und jetzt?")
 
     def test_model_sees_what_is_set_up_but_no_key(self):

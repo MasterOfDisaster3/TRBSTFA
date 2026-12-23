@@ -21,6 +21,8 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import net
+
 SERVICE = "TRB-STFA"
 SECURITY = "/usr/bin/security"
 REMEMBER = 30.0  # Sekunden, bis eine Änderung aus einem anderen Programm bemerkt wird
@@ -57,6 +59,10 @@ ACCESS = {a.id: a for a in (
     Access("openrouter", "OPENROUTER_API_KEY", "OpenRouter", "Für Entscheidungsmodelle aus dem Netz. Wird nach Verbrauch abgerechnet.",
            "https://openrouter.ai/settings/keys", r"sk-or-", "Ein Schlüssel von OpenRouter beginnt mit sk-or-.",
            "https://openrouter.ai/api/v1/key", (("authorization", "Bearer {}"),)),
+    Access("alpaca", "APCA_API_KEY_ID", "Alpaca: Schlüssel-ID", "Kurse und Nachrichten für US-Aktien. Kostenlos mit einem reinen Papierkonto.",
+           "https://app.alpaca.markets/signup"),
+    Access("alpaca_geheim", "APCA_API_SECRET_KEY", "Alpaca: geheimer Schlüssel", "Gehört zur Schlüssel-ID. Erst mit beiden holt der Bot Kurse von dort.",
+           "https://app.alpaca.markets/signup"),
     Access("twelvedata", "TRBSTFA_TWELVEDATA_KEY", "Twelve Data", "Zweite Quelle für Kurse, falls Yahoo ausfällt. Es gibt einen kostenlosen Zugang.",
            "https://twelvedata.com/account/api-keys", check="https://api.twelvedata.com/api_usage", headers=(("authorization", "apikey {}"),)),
     Access("ntfy", "TRBSTFA_NTFY_TOPIC", "ntfy", "Meldungen aufs Handy. Erfinde einen langen Themennamen und abonniere ihn in der App ntfy.",
@@ -188,7 +194,7 @@ def clean(access: Access, value: str) -> str:
 
 def test(access: Access, value: str) -> bool | None:
     """Fragt den Anbieter, ob er den Schlüssel annimmt. Kostenlos. None: nicht erreichbar, also unbekannt."""
-    request = urllib.request.Request(access.check, headers={"user-agent": "trbstfa", **{k: v.format(value) for k, v in access.headers}})
+    request = urllib.request.Request(access.check, headers={"user-agent": net.API, **{k: v.format(value) for k, v in access.headers}})
     try:
         with urllib.request.urlopen(request, timeout=15) as response:
             body = json.loads(response.read(2_000_000))
