@@ -88,10 +88,10 @@ def read_in(folder: Path, source: Path) -> None:
                 continue
             bars = regular({k: np.concatenate([x[k] for x in parts]) for k in ("ts", "o", "h", "l", "c")}, seconds)
             order = np.argsort(bars["ts"])
-            bars, off = adjust({k: x[order] for k, x in bars.items()}, d)
+            bars, off, wrong = adjust({k: x[order] for k, x in bars.items()}, d)
             days = len(np.unique(bars["ts"] // 86400))
-            if off > 0.005 or days < 60:
-                problems[f"{s} {interval}"] = f"{days} Tage, Abweichung vom Tagesschluss {off:.2%}"
+            if off > 0.005 or wrong > 0.01 or days < 60:
+                problems[f"{s} {interval}"] = f"{days} Tage, Abweichung vom Tagesschluss {off:.2%}, falsche Tage {wrong:.1%}"
                 continue
             store(folder / sub / f"{s}.npz", bars)
             counts[interval] += 1

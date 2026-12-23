@@ -21,8 +21,8 @@ ablehnte. Auf Tageskerzen des Jahres 2025 waren da schon 56 Varianten gerechnet,
 - Aktien: 64 zufällig gezogene Mitglieder des S&P 500 vom 01.07.2020 (Startwert 2020), die ersten 32 davon auch mit 5-Minuten-Kerzen. Mehr
   gibt das Kontingent von 800 Abrufen am Tag nicht her. Aktien ohne Tageskurse bei Yahoo fehlen, das schönt das Ergebnis etwas.
 - Für den Vergleich der Timeframes laufen Stunde und Tag zusätzlich auf denselben 32 Aktien und Zeiten wie 5 und 15 Minuten.
-- Splits und Dividenden werden mit den Tageskursen bereinigt. Weicht der letzte Kurs des Tages im Mittel mehr als 0,5 % vom Tagesschluss
-  ab, fällt die Aktie heraus.
+- Splits und Dividenden werden mit den Tageskursen bereinigt, auch wenn Twelve Data einen Split vergessen hat (gefunden bei APH). Weicht der
+  letzte Kurs des Tages im Mittel mehr als 0,5 % oder an mehr als einem von hundert Tagen über 2 % vom Tagesschluss ab, fällt die Aktie heraus.
 - Stundenkerzen beginnen mit dem Börsenbeginn. Tageskerzen gehen für den Kanal weiter zurück, gehandelt wird nur im Abschnitt.
 - Besteht eine Strategie, wird sie auf den Jahren 2016 bis Juni 2020 bestätigt, sobald dafür Kurse vorliegen (`kurse_laden.py`, Alpaca).
 

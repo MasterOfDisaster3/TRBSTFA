@@ -10,6 +10,7 @@ import numpy as np
 import kanal
 import kurse_laden
 import kurse_twelve
+import tageskurse
 import versuche as v
 
 
@@ -142,6 +143,15 @@ class Kerzen(unittest.TestCase):
         self.assertEqual(got["ts"].tolist(), [v.stamp("2024-07-10") + 13 * 3600 + 1800, v.stamp("2024-07-10") + 14 * 3600 + 1800])
         self.assertEqual(got["c"].tolist(), [2, 2])
 
+
+    def test_vergessener_split_wird_ausgeglichen(self):
+        b = v.resample(candles(walk(700, 5)), 3600)
+        day = v.resample(b, 86400)
+        d = {"ts": day["ts"], "roh": day["c"], "faktor": np.full(len(day["ts"]), 0.9)}
+        half = b["ts"] < b["ts"][350]
+        got, off, wrong = tageskurse.adjust({**b, **{k: np.where(half, b[k] * 2, b[k]) for k in "ohlc"}}, d)
+        self.assertLess(max(off, wrong), 1e-9)
+        np.testing.assert_allclose(got["c"], b["c"] * 0.9)
 
     def test_signale_aus_der_literatur(self):
         n = 260 * 7

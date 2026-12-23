@@ -21,18 +21,28 @@ def daily(path: Path) -> dict:
     return {"ts": ts.astype(np.int64), "o": o, "h": np.maximum.reduce([o, h, c]), "l": np.minimum.reduce([o, l, c]), "c": c, "roh": raw[:, 3], "faktor": f}
 
 
-def adjust(bars: dict, d: dict) -> tuple[dict, float]:
-    """Dividenden herausrechnen und mit den Tagesschlusskursen vergleichen. Gibt die mittlere Abweichung zurück."""
+SPLITS = np.array([1.5, 2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 40, 50])
+SPLITS = np.concatenate(([1.0], SPLITS, 1 / SPLITS))
+
+
+def adjust(bars: dict, d: dict) -> tuple[dict, float, float]:
+    """Dividenden und vergessene Splits herausrechnen und mit den Tagesschlusskursen vergleichen.
+
+    Gibt die mittlere Abweichung und den Anteil der Tage mit mehr als 2 % Abweichung zurück."""
     day, want = bars["ts"] // 86400, d["ts"] // 86400
     i = np.searchsorted(want, day)
     known = (i < len(want)) & (want[np.minimum(i, len(want) - 1)] == day)
     bars = {k: x[known] for k, x in bars.items()}
     i, day = i[known], day[known]
     if not len(i):
-        return bars, 1.0
+        return bars, 1.0, 1.0
     last = np.flatnonzero(np.concatenate((day[1:] != day[:-1], [True])))
-    off = float(np.median(np.abs(bars["c"][last] / d["roh"][i[last]] - 1)))
-    return {**bars, **{k: bars[k] * d["faktor"][i] for k in ("o", "h", "l", "c")}}, off
+    ratio = bars["c"][last] / d["roh"][i[last]]
+    split = SPLITS[np.abs(np.log(ratio[:, None] / SPLITS)).argmin(axis=1)]
+    split[np.abs(ratio / split - 1) > 0.02] = 1.0  # nur eindeutige Fälle, alles andere bleibt sichtbar falsch
+    off = np.abs(ratio / split - 1)
+    factor = d["faktor"][i] / split[np.searchsorted(last, np.arange(len(i)))]
+    return {**bars, **{k: bars[k] * factor for k in ("o", "h", "l", "c")}}, float(np.median(off)), float((off > 0.02).mean())
 
 
 def store(path: Path, bars: dict) -> None:
