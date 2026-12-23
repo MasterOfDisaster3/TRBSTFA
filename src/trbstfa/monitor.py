@@ -19,7 +19,7 @@ import subprocess
 import tempfile
 import time
 import traceback
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -111,6 +111,14 @@ def trading(now: datetime) -> bool:
     return local.weekday() < 5 and 8 <= local.hour < 22
 
 
+def last_close(now: datetime) -> str:
+    """Der letzte Börsentag, dessen Tagesabschluss (ab 22:15 Wien) fällig ist. So holt ein Rechner, der abends schlief, ihn nach."""
+    day = now.astimezone(VIENNA) - timedelta(hours=22, minutes=15)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day.date().isoformat()
+
+
 def laptop_active(state: Path) -> bool:
     who, _, when = _git(state, "log", "-1", "--format=%cn|%ct", "refs/remotes/origin/paper-state").stdout.strip().partition("|")
     return who == LAPTOP and time.time() - int(when) < LAPTOP_SILENT
@@ -127,7 +135,12 @@ def stand_in(state: Path, base: list[str], minutes: int = 320, every: int = 900,
         sync_down(state)
         active = laptop_active(state)
         back_since = (back_since or started) if active else None
-        if not trading(now) or (active and started - back_since >= 3600):
+        local = now.astimezone(VIENNA)
+        closing = local.weekday() < 5 and local.hour >= 22 and not active  # Tagesabschluss gehört noch zur Vertretung
+        if closing and local.minute < 15 and local.hour == 22:
+            time.sleep((15 - local.minute) * 60)
+            continue
+        if not (trading(now) or closing) or (active and started - back_since >= 3600):
             print("Vertretung beendet: " + ("Der Rechner arbeitet wieder" if trading(now) else "Handelsschluss"), flush=True)
             return False
         if started >= ends:
@@ -150,6 +163,9 @@ def stand_in(state: Path, base: list[str], minutes: int = 320, every: int = 900,
             print(f"{now:%H:%M} UTC {kind}", flush=True)
         except Exception:
             traceback.print_exc()
+        if closing:
+            print("Vertretung beendet: Handelsschluss", flush=True)
+            return False
         time.sleep(max(10, every - (time.time() - started)))
 
 
@@ -190,21 +206,20 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
     options = step_options(settings or settings_from_config(None))
     if auswahl:
         options["no_buy"] = set(auswahl["ausgeschlossen"])
-    local = now.astimezone(VIENNA)
-    weekday = local.weekday() < 5
     runner = _load(state / "runner.json", {})
-    kind = "ruhe"
-    if weekday and 8 <= local.hour < 22:
+    # Die Vertretung merkt sich ihren Abschluss getrennt: Nur der Rechner schreibt Trainingsdaten und lässt den Denker laufen.
+    done = "daily_done" if recorder is not None else "daily_stand_in"
+    if trading(now):
         run_paper_step(state, watchlist, live_price=_live(state, decide), news_fetch=fetch_news, news_brain=brain, decide=decide,
                        **options, recorder=recorder, sell_excluded=auswahl["aussteigen"] if auswahl else ())
         kind = "handel"
-    elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
+    elif runner.get(done, "") < last_close(now):
         run_paper_step(state, watchlist, **options, recorder=recorder)
         if think is not None:
             think()
         run_lab(state, watchlist, brain=brain, recorder=recorder)
         runner = _load(state / "runner.json", {})
-        runner["daily_done"] = local.date().isoformat()
+        runner[done] = last_close(now)
         _save(state / "runner.json", runner)
         if recorder is not None:
             recorder.end_of_day(watchlist, fetch_bars, lambda s: fetch_intraday(s, "1m"), fetch_events)

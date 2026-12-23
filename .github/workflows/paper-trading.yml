@@ -82,6 +82,12 @@ jobs:
               echo "SKIP=1" >> "$GITHUB_ENV"
             fi
           fi
+          # Hat die Vertretung den Tag schon abgeschlossen, entfällt der Tageslauf. Er startet oft Stunden zu spät, daher der Abzug.
+          if [ "${{ github.event.schedule }}" = "37 22 * * 1-5" ] && \
+             grep -qs "\"daily_stand_in\": \"$(date -u -d '6 hours ago' +%F)\"" state/runner.json; then
+            echo "Tagesabschluss ist schon erledigt." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
 
       - name: Installieren
         if: ${{ env.SKIP != '1' }}

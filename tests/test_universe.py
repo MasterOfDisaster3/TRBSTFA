@@ -214,6 +214,8 @@ class ExitTests(StepBase):
     def test_only_the_trading_run_sells(self):
         auswahl = {"ausgeschlossen": {"AAA": {}}, "aussteigen": {"AAA"}}
         times = {"handel": datetime(2026, 12, 23, 15, tzinfo=timezone.utc), "nachrichten": datetime(2026, 12, 26, 15, tzinfo=timezone.utc)}
+        path = self.state / "runner.json"  # der Abschluss vom Freitag ist erledigt, sonst holte ihn der Samstag nach
+        path.write_text(json.dumps({**(json.loads(path.read_text()) if path.exists() else {}), "daily_stand_in": "2026-12-25"}))
         for kind, now in times.items():
             with mock.patch.object(monitor, "run_paper_step") as step, mock.patch("trbstfa.dashboard.build_dashboard"):
                 self.assertEqual(monitor.cycle(self.state, ["AAA"], None, True, now, auswahl=auswahl), kind)

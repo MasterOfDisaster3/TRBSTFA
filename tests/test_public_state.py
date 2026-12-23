@@ -93,7 +93,7 @@ class PublicStateTests(unittest.TestCase):
     def test_stand_in_ends_at_market_close(self):
         again, done = self.runs(minutes=9999)  # 15 bis 22 Uhr Wien
         self.assertFalse(again)
-        self.assertEqual(len(done), 28)
+        self.assertEqual(len(done), 28 + 1)  # und einmal der Tagesabschluss um 22:15
 
     def test_stand_in_leaves_when_the_computer_is_back(self):
         again, done = self.runs(laptop_after=2, laptop_for=99)
@@ -105,6 +105,25 @@ class PublicStateTests(unittest.TestCase):
         again, done = self.runs(minutes=120, laptop_after=2)
         self.assertTrue(again)
         self.assertEqual(len(done), 2 + 4)  # Läufe nach 0 und 15 Minuten, Rechner nach 30, weiter nach 60, 75, 90 und 105
+
+    def test_last_close(self):
+        for now, due in (((24, 0, 30), "2026-12-23"), ((23, 21, 14), "2026-12-22"), ((23, 21, 15), "2026-12-23"), ((27, 12, 0), "2026-12-25")):
+            self.assertEqual(monitor.last_close(datetime(2026, 12, *now, tzinfo=timezone.utc)), due)
+
+    def test_missed_close_is_made_up_at_night_once_and_separately(self):
+        steps, archived = [], []
+
+        class Recorder:
+            def end_of_day(self, *args):
+                archived.append(args[0])
+        night = datetime(2026, 12, 24, 1, tzinfo=timezone.utc)
+        with mock.patch.object(monitor, "run_paper_step", lambda *a, **k: steps.append("live_price" in k)), \
+                mock.patch.object(monitor, "run_lab"), mock.patch("trbstfa.dashboard.build_dashboard"):
+            kinds = [monitor.cycle(self.state, ["KO"], None, True, night, recorder=r) for r in (None, None, Recorder(), Recorder())]
+        self.assertEqual(kinds, ["tagesabschluss", "nachrichten"] * 2)
+        self.assertEqual((steps, archived), ([False, True] * 2, [["KO"]]))
+        runner = json.loads((self.state / "runner.json").read_text())
+        self.assertEqual((runner["daily_stand_in"], runner["daily_done"]), ("2026-12-23", "2026-12-23"))
 
 
 class CheckedTests(unittest.TestCase):
