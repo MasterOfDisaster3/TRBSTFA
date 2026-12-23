@@ -15,8 +15,11 @@ dependencies = []
 [project.optional-dependencies]
 # Oberfläche, Claude API, MCP-Server und ChatGPT-Anmeldung. Der Bot selbst (watch, lab, paper-step) braucht nichts davon.
 cli = ["textual>=8.2,<9", "anthropic>=2.25,<3", "mcp>=2.4,<3", "pyjwt[crypto]>=2.10,<3"]
+# Diktieren auf dem eigenen Rechner. faster-whisper 1.2 kommt mit av 19 nicht zurecht.
+sprache = ["faster-whisper>=1.2.1,<2", "av>=11,<19"]
 
 [project.scripts]
+trading-bot = "trbstfa.cli:main"
 trbstfa = "trbstfa.cli:main"
 
 [tool.setuptools.packages.find]

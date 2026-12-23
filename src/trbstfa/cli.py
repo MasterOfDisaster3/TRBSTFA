@@ -1,4 +1,4 @@
-"""Kommandozeile. Ohne Befehl öffnet sich die Oberfläche mit dem Gespräch."""
+"""Kommandozeile, aufrufbar als `trading-bot` oder `trbstfa`. Ohne Befehl öffnet sich die App."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .tax_at import build_report
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="trbstfa")
+    parser = argparse.ArgumentParser(description="Ohne Befehl öffnet sich die App.")
     sub = parser.add_subparsers(dest="command")
     from .assistant import commands as talk
     talk.add_parsers(sub)
@@ -76,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.command is None:
-        args = parser.parse_args(["chat"])
+        args = parser.parse_args(["app"])
     if args.command in talk.NAMES:
         return talk.run(args)
     if args.command == "data-status":

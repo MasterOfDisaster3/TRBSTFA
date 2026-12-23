@@ -15,7 +15,8 @@ import sys
 from .home import Home, find_home
 from .session import Done, Failure, ProposalReady, ProviderError, Session, Text, ToolFinished, ToolStarted
 
-NAMES = ("chat", "ask", "think", "tool", "confirm", "agent", "mcp", "login", "logout")
+NAMES = ("app", "stop", "chat", "ask", "think", "tool", "confirm", "agent", "mcp", "login", "logout")
+AREAS = ("home", "portfolio", "chart", "history", "plan", "chat")
 INSTALL = 'pip install -e ".[cli]"'
 
 
@@ -26,7 +27,13 @@ def add_parsers(sub) -> None:
         p.add_argument("--state", help="Zustandsordner des Bots")
         return p
 
-    add("chat", "Oberfläche mit Gespräch, Stand, Verlauf, Plan und Markt (auch ohne Befehl: trbstfa)")
+    app = add("app", "Die App öffnen: Übersicht, Portfolio, Chart, Verlauf, Plan und Gespräch (auch ohne Befehl)")
+    app.add_argument("--area", choices=AREAS, help="Bereich, der zuerst gezeigt wird")
+    app.add_argument("--symbol", type=str.upper, help="Aktie, die zuerst gezeigt wird")
+    app.add_argument("--browser", action="store_true", help="im Standardbrowser statt im eigenen Fenster")
+    app.add_argument("--serve", action="store_true", help=argparse.SUPPRESS)
+    add("stop", "Die App im Hintergrund beenden. Der Handel läuft weiter")
+    add("chat", "Dieselben Bereiche direkt im Terminal")
     ask = add("ask", "Dem Denker eine Frage stellen und die Antwort ausgeben")
     ask.add_argument("text", nargs="?", help="Frage oder Auftrag. Fehlt er, wird von der Standardeingabe gelesen")
     ask.add_argument("--json", action="store_true", help="Antwort und benutzte Werkzeuge als JSON")
@@ -57,6 +64,18 @@ def run(args: argparse.Namespace) -> int:
 
 def _home(args) -> Home:
     return find_home(args.config, args.state)
+
+
+def _app(args) -> int:
+    from .. import launcher
+    home = _home(args)
+    return launcher.serve(home) if args.serve else launcher.run(home, args.area, args.symbol, args.browser)
+
+
+def _stop(args) -> int:
+    from .. import launcher
+    print("Beendet." if launcher.stop(_home(args)) else "Die App läuft nicht.")
+    return 0
 
 
 def _chat(args) -> int:
