@@ -86,7 +86,7 @@ class Shell {
   }
   async loadAccount(quiet) {
     try {
-      const a = await this.source.account(), check = this.source.live && a.pruefung, sig = JSON.stringify({...a, pruefung: !!check?.warnung}); this.note('app', ''); if (this.lost) this.lost = this.accountSig = null; // die Minuten allein sollen nicht alles neu zeichnen
+      const a = await this.source.account(), check = this.source.live && a.pruefung, sig = JSON.stringify({...a, pruefung: check?.warnung && check.zuletzt}); this.note('app', ''); if (this.lost) this.lost = this.accountSig = null; // die Minuten allein sollen nicht alles neu zeichnen
       this.note('halt', a.halt ? `Verlustgrenze erreicht. Der Bot kauft nichts mehr${a.halt.limit_pct ? ` (Grenze ${num(a.halt.limit_pct, 0)} %)` : ''}.` : ''); this.note('check', check?.warnung ? check.text : '', true); this.account = a; if (sig === this.accountSig) return; this.accountSig = sig; this.renderTop(); if (quiet) this.render();
     } catch (e) { this.note('app', e.message, true); this.note('check', ''); if (this.account && !this.lost) { this.lost = true; this.renderTop(); } }
   }
