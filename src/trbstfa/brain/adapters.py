@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import urllib.request
 
-from .. import vault
+from .. import net, vault
 from .base import Brain, BrainError
 
 
@@ -13,7 +13,7 @@ def _post_json(url: str, headers: dict[str, str], payload: dict, timeout: float 
     request = urllib.request.Request(
         url,
         data=json.dumps(payload).encode(),
-        headers={"content-type": "application/json", **headers},
+        headers={"content-type": "application/json", "user-agent": net.API, **headers},
         method="POST",
     )
     try:

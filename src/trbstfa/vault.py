@@ -21,6 +21,8 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import net
+
 SERVICE = "TRB-STFA"
 SECURITY = "/usr/bin/security"
 REMEMBER = 30.0  # Sekunden, bis eine Änderung aus einem anderen Programm bemerkt wird
@@ -188,7 +190,7 @@ def clean(access: Access, value: str) -> str:
 
 def test(access: Access, value: str) -> bool | None:
     """Fragt den Anbieter, ob er den Schlüssel annimmt. Kostenlos. None: nicht erreichbar, also unbekannt."""
-    request = urllib.request.Request(access.check, headers={"user-agent": "trbstfa", **{k: v.format(value) for k, v in access.headers}})
+    request = urllib.request.Request(access.check, headers={"user-agent": net.API, **{k: v.format(value) for k, v in access.headers}})
     try:
         with urllib.request.urlopen(request, timeout=15) as response:
             body = json.loads(response.read(2_000_000))

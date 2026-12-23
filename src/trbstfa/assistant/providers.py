@@ -19,7 +19,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from .. import vault
+from .. import net, vault
 from .session import Done, Provider, ProviderError, Text, ToolCall
 from .tools import Tool
 
@@ -68,7 +68,7 @@ def _args(raw: str) -> object:
 def sse(url: str, headers: dict, payload: dict, timeout: float = 300.0) -> Iterator[dict]:
     """Server-Sent Events als dicts. HTTP-Fehler kommen als urllib.error.HTTPError nach oben."""
     request = urllib.request.Request(url, json.dumps(payload).encode(), {"content-type": "application/json", "accept": "text/event-stream",
-                                                                       "user-agent": "trbstfa", **headers}, method="POST")
+                                                                       "user-agent": net.API, **headers}, method="POST")
     with urllib.request.urlopen(request, timeout=timeout) as response:
         data: list[str] = []
         for raw in response:
@@ -246,7 +246,7 @@ class ChatGPTProvider(Provider):
 
     def models(self) -> list[tuple[str, str]]:
         """(Kennung, Anzeigename) der Modelle, die das Abo anbietet."""
-        request = urllib.request.Request(f"{self.API}/models", headers={"authorization": f"Bearer {self.login.token()}", "user-agent": "trbstfa"})
+        request = urllib.request.Request(f"{self.API}/models", headers={"authorization": f"Bearer {self.login.token()}", "user-agent": net.API})
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 rows = json.loads(response.read()).get("models", [])

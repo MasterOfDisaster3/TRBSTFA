@@ -27,6 +27,7 @@ from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
+from .. import net
 from .session import ProviderError
 
 ISSUER = "https://auth.openai.com"
@@ -52,7 +53,7 @@ def _b64(raw: bytes) -> str:
 
 def _form(url: str, values: dict) -> dict:
     request = urllib.request.Request(url, urllib.parse.urlencode(values).encode(),
-                                     {"content-type": "application/x-www-form-urlencoded", "accept": "application/json", "user-agent": "trbstfa"})
+                                     {"content-type": "application/x-www-form-urlencoded", "accept": "application/json", "user-agent": net.API})
     with urllib.request.urlopen(request, timeout=30) as response:
         body = response.read()
     return json.loads(body) if body.strip() else {}
@@ -61,11 +62,11 @@ def _form(url: str, values: dict) -> dict:
 def _signing_key(token: str):
     """Öffentlicher Schlüssel von OpenAI, mit dem dieses Token unterschrieben sein muss."""
     import jwt
-    with urllib.request.urlopen(urllib.request.Request(DISCOVERY, headers={"user-agent": "trbstfa"}), timeout=30) as response:
+    with urllib.request.urlopen(urllib.request.Request(DISCOVERY, headers={"user-agent": net.API}), timeout=30) as response:
         address = json.loads(response.read())["jwks_uri"]
     if not address.startswith("https://"):
         raise ValueError("unsichere Adresse für die Signaturschlüssel")
-    return jwt.PyJWKClient(address, headers={"user-agent": "trbstfa"}).get_signing_key_from_jwt(token).key
+    return jwt.PyJWKClient(address, headers={"user-agent": net.API}).get_signing_key_from_jwt(token).key
 
 
 def _verify_id_token(token: str, client_id: str, nonce: str) -> dict:
@@ -223,7 +224,7 @@ class Login:
         saved = self._read()
         try:
             if saved.get("refresh_token"):
-                with urllib.request.urlopen(urllib.request.Request(DISCOVERY, headers={"user-agent": "trbstfa"}), timeout=15) as response:
+                with urllib.request.urlopen(urllib.request.Request(DISCOVERY, headers={"user-agent": net.API}), timeout=15) as response:
                     endpoint = json.loads(response.read())["revocation_endpoint"]
                 if endpoint.startswith("https://"):
                     _form(endpoint, {"token": saved["refresh_token"], "token_type_hint": "refresh_token", "client_id": saved["client_id"]})

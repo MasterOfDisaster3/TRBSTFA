@@ -14,10 +14,10 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import vault
+from . import net, vault
 from .models import Bar
 
-_UA = {"user-agent": "Mozilla/5.0 (trbstfa paper-trading bot)"}
+_UA = {"user-agent": net.BROWSER}
 
 
 def _get_json(url: str, timeout: float = 30.0) -> dict:

@@ -7,7 +7,7 @@ import re
 import time
 import urllib.request
 
-from .. import settings, vault
+from .. import net, settings, vault
 from ..odds import chance_text, odds
 from ..settings import money
 from .home import Home
@@ -96,7 +96,7 @@ def openai_models() -> list[str]:
     if not key:
         return []
     if key != _openai[1] or time.monotonic() - _openai[0] > 600:
-        request = urllib.request.Request("https://api.openai.com/v1/models", headers={"authorization": f"Bearer {key}", "user-agent": "trbstfa"})
+        request = urllib.request.Request("https://api.openai.com/v1/models", headers={"authorization": f"Bearer {key}", "user-agent": net.API})
         try:
             with urllib.request.urlopen(request, timeout=5) as response:
                 rows = json.loads(response.read()).get("data") or []
