@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9352999521903254,
+  "fx_rate_to_eur": 0.9357000471050894,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1847,6 +1847,10 @@
     {
       "time": "2026-12-23T10:35:56+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T10:40:59+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -3203,11 +3207,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "c7a422ec-e201-38fe-b511-ccd29478f390",
       "a54b24fe-be8a-32a4-b351-358c6e123c8d",
       "38fc6b40-30de-326f-86f1-05d87200f266",
       "35bdc641-6bfc-3853-88e9-60878c8fa315",
@@ -3220,13 +3225,13 @@
       "9b62f705-083a-3f46-8cf2-fe3481ef2cde",
       "eb08aec8-edcb-3cf6-9417-74854e9895e5",
       "4ecfcf59-b351-3a50-b02c-963668c3384c",
-      "539e2e17-b1e4-32d3-8d8e-7a5d6ab4e539",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "592c2b3b-987d-3430-87c5-4487271ea785",
+      "539e2e17-b1e4-32d3-8d8e-7a5d6ab4e539",
       "2abcfe28-03ee-30bb-bc47-3b71ef99d133",
       "97b3ed6d-071c-3e3e-b0f5-94f87aee7e49",
       "64496c9a-f558-3e43-a7c5-80b63e557840",
@@ -3479,21 +3484,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:20:21+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Bitcoin und den S&P 500 und hat keinen direkten Einfluss auf die SPY-Aktie. Die aktuelle Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "How Often Has Bitcoin Outperformed the S&P 500 Over 5 Years?",
-          "link": "https://247wallst.com/investing/cryptocurrency/2026/12/22/how-often-has-bitcoin-outperformed-the-sp-500-over-5-years/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:25:10+00:00",
       "symbol": "AAPL",
@@ -6651,6 +6641,21 @@
         {
           "title": "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 3.",
           "link": "https://www.fool.com/investing/2026/12/23/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-3/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T10:40:52+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf Zcash, was keine direkte Beteiligung an Anthropic ist und daher keine Kursbewegung für ANT beeinflusst. Die makroökonomischen Indikatoren weisen gemischte Trends auf, aber keine deutliche Tendenz, die die Zukunft von ANT beeinflussen würde. Die Strategie rechnet auf ",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Zcash Tops $840 as Bitcoin and Crypto Rally After Anthropic Posts Cryptography Notes",
+          "link": "https://unchainedcrypto.com/zcash-tops-840-as-bitcoin-and-crypto-rally-after-anthropic-posts-cryptography-notes/?.tsrc=rss"
         }
       ]
     }
