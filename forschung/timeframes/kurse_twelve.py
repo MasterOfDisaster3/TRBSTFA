@@ -16,7 +16,7 @@ import io
 import json
 import sys
 import urllib.parse
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -38,7 +38,9 @@ def plan(folder: Path, source: Path) -> None:
     known = [s for s in members if (source / "kurse" / f"{urllib.parse.quote(s)}.csv.gz").exists()]
     chosen = np.random.default_rng(SEED).permutation(sorted(known))[:STOCKS].tolist()
     calls = [(s, "1h", a, b) for a, b in HOURS for s in chosen] + [(s, "5min", a, b) for a, b in MINUTES for s in chosen[:FINE]]
-    rows = [{"name": f"{s}_{i}_{a}", "symbol": s.replace("-", "."), "interval": i, "start_date": a, "end_date": b, "outputsize": 5000} for s, i, a, b in calls]
+    # Twelve Data schließt das Enddatum aus, deshalb ein Tag mehr
+    rows = [{"name": f"{s}_{i}_{a}", "symbol": s.replace("-", "."), "interval": i, "start_date": a,
+             "end_date": (date.fromisoformat(b) + timedelta(days=1)).isoformat(), "outputsize": 5000} for s, i, a, b in calls]
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "roh").mkdir(exist_ok=True)
     (folder / "quelle.txt").write_text("twelve")
