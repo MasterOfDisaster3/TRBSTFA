@@ -169,18 +169,25 @@ _BODY = {(2, 2): "█", (2, 0): "▀", (0, 2): "▄"}
 AXIS = 10  # Platz für die Preise rechts
 
 
+def layout(total: int, width: int, days: int) -> tuple[int, int, int]:
+    """(Tage je Kerze, Zeichen je Kerze, sichtbare Tage). Die Breite wird ganz ausgenutzt, deshalb sind es eher mehr Tage als verlangt."""
+    plot = max(1, width - AXIS)
+    days = max(1, min(max(5, days), total))
+    group = max(1, math.ceil(days / plot))
+    pitch = max(1, min(7, plot // math.ceil(days / group)))
+    return group, pitch, min(total, group * (plot // pitch))
+
+
 def candles(bars: list[Bar], width: int, height: int, p: Palette, days: int, lines: Sequence[tuple[float, str, str]] = (),
-            trades: Sequence[tuple[datetime, float, str]] = (), volume: int = 3) -> list[Text]:
+            trades: Sequence[tuple[datetime, float, str]] = (), volume: int = 2) -> list[Text]:
     """Kerzenchart. `days`: wie viele Tage zu sehen sind. `lines`: (Preis, Beschriftung, Farbe). `trades`: (Zeit, Preis, Kauf/Verkauf).
 
     Senkrecht wird auf eine halbe Zeile genau gezeichnet. Preise außerhalb des Ausschnitts bleiben weg, statt ihn zu stauchen."""
     plot = width - AXIS
     if plot < 10 or height < 6 or not bars:
         return [Text() for _ in range(height)]
-    days = min(max(5, days), len(bars))
-    group = max(1, math.ceil(days / plot))
-    pitch = max(1, min(7, plot // math.ceil(days / group)))
-    shown = grouped(bars[-group * (plot // pitch):], group)  # die Breite ganz ausnutzen
+    group, pitch, days = layout(len(bars), width, days)
+    shown = grouped(bars[-days:], group)
     body = max(1, min(5, pitch - 1 if pitch > 1 else 1))
     body -= 1 - body % 2
     left = plot - pitch * len(shown)
@@ -193,7 +200,7 @@ def candles(bars: list[Bar], width: int, height: int, p: Palette, days: int, lin
     half = lambda v: round((hi - v) / (hi - lo) * (rows * 2 - 1))
     canvas = Canvas(width, height)
     step = nice_step(hi - lo, max(2, rows // 4))
-    digits = 0 if step >= 1 and hi >= 100 else 2
+    digits = 0 if step == int(step) else 1 if round(step * 10) == step * 10 else 2
     tick = math.ceil(lo / step) * step
     while tick < hi:
         canvas.write(plot + 1, half(tick) // 2, number(tick, digits).rjust(AXIS - 1), p.dim)
@@ -210,7 +217,6 @@ def candles(bars: list[Bar], width: int, height: int, p: Palette, days: int, lin
             continue
         for x in range(plot):
             canvas.put(x, y, "╌", color)
-        canvas.write(1, y, f" {label} ", color)
     peak = max(b.volume for b in shown) or 1
     for i, b in enumerate(shown):
         color = p.gain if b.close >= b.open else p.loss
@@ -238,6 +244,13 @@ def candles(bars: list[Bar], width: int, height: int, p: Palette, days: int, lin
         if i is not None and (i or shown[0].time.date() <= when.date()):
             canvas.put(center(i), half(price) // 2, "×", f"bold {p.text} on {p.gain if side == 'Kauf' else p.loss}" if p.dark
                        else f"bold {p.ground} on {p.gain if side == 'Kauf' else p.loss}")
+    for price, label, color in lines:  # Beschriftung zuletzt, an der ersten Stelle, an der sie keine Kerze verdeckt
+        y, text = half(price) // 2, f" {label} "
+        if 0 <= y < rows:
+            clear = [canvas.cells[y][x][0] in "╌┊ " for x in range(plot)]
+            at = next((x for x in range(1, plot - len(text)) if all(clear[x:x + len(text)])), None)
+            if at is not None:
+                canvas.write(at, y, text, p.dim if color == p.rule else color)
     last = bars[-1].close
     y = half(last) // 2
     canvas.write(plot, y, f"◂ {number(last, 2)}".ljust(AXIS), f"bold {p.ground} on {p.accent}")

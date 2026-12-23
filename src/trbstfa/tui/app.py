@@ -24,7 +24,7 @@ from textual.widget import Widget
 from textual.widgets import Button, ContentSwitcher, Markdown, OptionList, Static, TextArea
 from textual.widgets.option_list import Option
 
-from .. import settings, view
+from .. import notes, settings, view
 from ..assistant.home import Home
 from ..assistant.providers import ChatConfig, create, read_config
 from ..assistant.session import Done, Failure, ProposalReady, ProviderError, Session, Text, ToolFinished, ToolStarted
@@ -36,7 +36,7 @@ from .theme import NIGHT, PALETTES, Palette, textual_theme
 
 AREAS = (("talk", "Gespräch"), ("stand", "Stand"), ("journal", "Verlauf"), ("plan", "Plan"), ("market", "Markt"))
 KEYS = {"talk": "↑ letzte Eingabe   / Befehle", "stand": "↑ ↓ blättern", "journal": "← → Auswahl   ↑ ↓ blättern",
-        "plan": "↑ ↓ Aktie   Enter Kurse", "market": "← → Aktie   ↑ ↓ Zoom   Enter Chart im Browser"}
+        "plan": "↑ ↓ Aktie   Enter Kurse", "market": "← → Aktie   ↑ ↓ Zoom   Enter Browser"}
 EXAMPLES = ("Ich habe 1.000 € und zwei Monate. Was ist drin, und was kann ich verlieren?",
             "Warum hat der Bot zuletzt gekauft oder verkauft, und stimmt die Idee dahinter noch?",
             "Wo verschenken wir gerade Rendite? Mach einen Vorschlag und teste ihn.")
@@ -176,6 +176,8 @@ class Steps(Static):
 class Card(Vertical):
     """Vorschlag für neue Einstellungen. Wirkt erst, wenn der Mensch hier zustimmt."""
 
+    BINDINGS = [Binding("left,right", "other"), Binding("up,escape", "back")]
+
     def __init__(self, proposal: settings.Proposal):
         super().__init__()
         self.proposal, self.step = proposal, 1
@@ -195,8 +197,15 @@ class Card(Vertical):
             self.query_one(Paper).set(lambda w, p: [*pages.proposal_lines(self.proposal, w, p), Rich(), *pages.wrap(
                 f"Stufe {level} heißt: Große Verluste bis zum Totalverlust sind möglich und nicht selten. Setz nur ein, was du ganz verlieren kannst.", w, f"bold {p.loss}")])
             event.button.label = "Verstanden, übernehmen"
+            event.button.refresh(layout=True)
             return
         self.app.decide(self, event.button.id == "yes")
+
+    def action_other(self) -> None:
+        self.query_one("#no" if self.query_one("#yes").has_focus else "#yes").focus()
+
+    def action_back(self) -> None:
+        self.app.query_one(Composer).focus()
 
     def finish(self, text: str) -> None:
         self.query_one(".buttons").remove()
@@ -247,6 +256,7 @@ class TrbStfa(App):
         self.markets: dict[str, tuple[list, dict]] = {}
         self.problems: dict[str, str] = {}
         self._tick, self._leaving = 0, 0.0
+        self._known_notes = {n["id"] for n in notes.open_notes(home.notes)}  # ältere Notizen beantwortet /notizen
         for p in PALETTES.values():
             self.register_theme(textual_theme(p))
         saved = view.load(self._prefs, {}).get("thema")
@@ -302,13 +312,16 @@ class TrbStfa(App):
         await self._opening()
         self.query_one(Composer).focus()
         self.set_interval(20, self._reload)
+        self.set_interval(5, self._new_notes)
         self.set_interval(0.1, self._spin)
         self._hints()
+        self._load_plans()
 
     async def _opening(self) -> None:
         log = self.query_one("#log")
         await log.remove_children()
-        await log.mount(Paper(lambda w, p: pages.opening(self.snapshot, pages.waiting_for_you(self.home, self.snapshot), w, p), id="opening"),
+        await log.mount(Paper(lambda w, p: pages.opening(self.snapshot, pages.waiting_for_you(self.home, self.snapshot), w, p,
+                                                             max(4, min(12, self.size.height - 28)), self.plans), id="opening"),
                         *[Example(text) for text in EXAMPLES])
 
     # Bereiche
@@ -339,6 +352,9 @@ class TrbStfa(App):
         names = [k for k, _ in AREAS]
         self.show(names[(names.index(self.area) + step) % len(names)])
 
+    def on_descendant_focus(self) -> None:
+        self._hints()
+
     @on(Composer.Key)
     def area_key(self, event: Composer.Key) -> None:
         key = event.key
@@ -350,6 +366,8 @@ class TrbStfa(App):
             box = self.query_one(Composer)
             box.load_text(self.said[-1])
             box.move_cursor(box.document.end)
+        elif self.area == "talk" and key == "down" and self.query("Card #yes"):
+            self.query("Card #yes").last().focus()
         elif self.area in ("stand", "journal") and key in ("up", "down"):
             page.scroll_relative(y=3 if key == "down" else -3, animate=False)
         elif self.area == "journal" and key in ("left", "right"):
@@ -428,6 +446,8 @@ class TrbStfa(App):
     def _got_plan(self, symbol: str, found: tuple[float, list[dict]]) -> None:
         self.plans = {**self.plans, symbol: found}
         self._repaint("#plan-list", "#plan-detail")
+        for paper in self.query("#opening").results(Paper):
+            paper.repaint()
 
     @work(thread=True, exclusive=True, group="market")
     def _load_market(self, symbol: str) -> None:
@@ -457,6 +477,18 @@ class TrbStfa(App):
             if not isinstance(paper.parent, Card):
                 paper.repaint()
 
+    def _new_notes(self) -> None:
+        """Eine Notiz, die gerade im Chart entsteht, geht gleich an den Denker. Seine Antwort steht dann dort und hier."""
+        if self.busy or not (self.session or self._provider or self._chat_config().provider):
+            return
+        fresh = next((n for n in notes.open_notes(self.home.notes) if n["id"] not in self._known_notes), None)
+        if fresh:
+            self._known_notes.add(fresh["id"])
+            about = f" zu {fresh['symbol']}" if fresh.get("symbol") else ""
+            self.submit(fresh["text"], label=f"Notiz im Chart{about}: ", extra=f"Diese Nachricht ist eine Notiz, die der Anwender gerade im Chart{about} "
+                        f"hinterlassen hat (id {fresh['id']}). Mit notizen_lesen siehst du, was dort zu sehen war. Antworte mit notiz_beantworten direkt "
+                        "an der Notiz und hier in einem Satz.")
+
     # Fußzeile
 
     def _hints(self) -> None:
@@ -467,6 +499,10 @@ class TrbStfa(App):
         elif text.startswith("/"):
             word = text[1:].split(" ")[0].lower()
             left = Rich("   ").join(Rich.assemble((f"/{c}", p.accent), f" {t}" if len(word) > 1 else "") for c, t in COMMANDS.items() if c.startswith(word))
+        elif isinstance(self.focused, Button):
+            left = Rich("← → wählen   Enter bestätigt   Esc zurück")
+        elif self.area == "talk" and self.query("Card #yes"):
+            left = Rich("Tab Bereich   ↓ Vorschlag beantworten   / Befehle")
         else:
             left = Rich(f"Tab Bereich   {KEYS[self.area]}")
         model = self._model_name()
@@ -519,22 +555,25 @@ class TrbStfa(App):
         self.submit(event.text)
 
     @work
-    async def submit(self, text: str) -> None:
-        if text.startswith("/"):
+    async def submit(self, text: str, label: str = "", extra: str = "") -> None:
+        """`label` und `extra` gehören zu Notizen: Herkunft für die Anzeige und Hinweis für den Denker."""
+        if text.startswith("/") and not label:
             await self._command(*text[1:].strip().partition(" ")[::2])
             return
         if self.busy:
             await self.notice("Ich bin noch bei der letzten Frage.", "Esc bricht sie ab.")
             return
-        self.said.append(text)
+        if not label:
+            self.said.append(text)
         if not self.session and not await self._connect():
-            self.query_one(Composer).load_text(text)
+            if not label:
+                self.query_one(Composer).load_text(text)
             return
-        seen = self._what_is_visible()
-        if seen:
+        if seen := extra or self._what_is_visible():
             self.session.note(seen)
-        await self._say(Static(Rich.assemble(("› ", "bold"), text), classes="user"))
-        self.show("talk")
+        await self._say(Static(Rich.assemble(("› ", "bold"), (label, self.palette.dim), text), classes="user"))
+        if not label:
+            self.show("talk")
         self.busy, self.cancelled = True, False
         self._answer(self.session, text)
 

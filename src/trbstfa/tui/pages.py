@@ -15,7 +15,7 @@ from ..assistant import memory
 from ..assistant.home import Home
 from ..models import Bar
 from ..settings import money, number
-from .draw import AXIS, candles, change, curve, day_name, leader, level_bar, share_bar, signed, tone, track
+from .draw import AXIS, candles, change, curve, day_name, layout, leader, level_bar, share_bar, signed, tone, track
 from .theme import Palette
 
 STRATEGY = {"rsi_reversion": "Rücksetzer", "trend_rsi": "Rücksetzer im Trend", "sma_cross": "Trendfolge", "breakout": "Ausbruch"}
@@ -90,7 +90,7 @@ def headline(s: view.Snapshot) -> str:
     return f"Dein Depot liegt {number(abs(s.pnl), 2)} $ im {'Plus' if s.pnl > 0 else 'Minus'}."
 
 
-def opening(s: view.Snapshot, waiting: list[str], width: int, p: Palette) -> list[Text]:
+def opening(s: view.Snapshot, waiting: list[str], width: int, p: Palette, height: int = 6, plans: dict | None = None) -> list[Text]:
     if not s.exists:
         return [Text("Noch gibt es kein Depot.", f"bold {p.text}"), Text(),
                 *wrap("Erzähl mir unten, was du vorhast: wie viel Geld, wie lange, welcher Verlust auszuhalten wäre. Ich stelle den Bot danach ein. "
@@ -100,7 +100,11 @@ def opening(s: view.Snapshot, waiting: list[str], width: int, p: Palette) -> lis
     lines = [Text(headline(s), f"bold {p.text}"),
              Text(f"{number(s.total, 2)} $ {since} Paper-Trading, davon {number(s.cash, 2)} $ Liquidität.", p.dim), Text()]
     if len(s.equity) > 1:
-        lines += [*curve([v for _, v in s.equity], width, 6, p, base=s.start), Text()]
+        lines += [*curve([v for _, v in s.equity], width, height, p, base=s.start), Text()]
+    soon = [x for x in plan_rows(plans or {}) if x[2]["action"] != "halten" and not x[2]["blocked"]][:3]
+    if soon:
+        held = {q.symbol for q in s.positions}
+        lines += [heading("Als Nächstes", width, p, soon[0][2]["next_check"]), *[plan_line(a, b, c, a in held, width, False, p) for a, b, c in soon], Text()]
     if waiting:
         lines += [Text.assemble(("● ", p.accent), (w, p.text)) for w in waiting] + [Text()]
     return lines
@@ -254,28 +258,32 @@ def journal(home: Home, s: view.Snapshot) -> list[Entry]:
     return sorted(out, key=lambda e: e.time, reverse=True)
 
 
-def journal_lines(entries: list[Entry], kind: str, width: int, p: Palette, limit: int = 150) -> list[Text]:
+def journal_lines(entries: list[Entry], kind: str, width: int, p: Palette, limit: int = 200) -> list[Text]:
+    """„alles“ zeigt eine Zeile je Ereignis, die einzelnen Rubriken den vollen Text."""
     tabs = Text()
     for name in FILTERS:
         tabs.append(f" {name} ", f"bold {p.ground} on {p.accent}" if name == kind else p.dim)
         tabs.append(" ")
-    lines, day = [tabs, Text()], None
-    shown = [e for e in entries if kind == FILTERS[0] or e.kind == kind][:limit]
+    lines, day, short = [tabs, Text()], None, kind == FILTERS[0]
+    shown = [e for e in entries if short or e.kind == kind][:limit]
     if not shown:
         return lines + [Text("Hier ist noch nichts passiert.", p.dim)]
     for e in shown:
         local = e.time.astimezone(view.VIENNA)
         if local.date() != day:
-            lines += [*([Text()] if day else []), heading(day_name(local), width, p)]
+            lines += [*([Text()] if day and short else []), heading(day_name(local), width, p), *([] if short else [Text()])]
             day = local.date()
         color = p.accent if e.kind == "Denker" else p.text if e.kind == "Trades" else p.dim
-        head = Text.assemble((f"{local:%H:%M}  ", p.dim), (e.title, f"bold {color}" if e.kind != "Nachrichten" else color),
-                             (f"  {e.symbol}" if e.symbol else "", f"bold {p.text}"))
-        lines.append(leader(head, change(e.value, p, unit=" $"), width, p) if e.value is not None else head)
+        head = Text.assemble((f"{local:%H:%M}  ", p.dim), (f"{e.symbol[:11]:<8}", f"bold {p.text}"), (e.title, f"bold {color}" if e.kind != "Nachrichten" else color))
         first, *rest = [x for x in e.text.split("\n") if x] or [""]
-        lines += wrap(first, width, p.text, 7)
-        for r in rest:
-            lines += wrap(r, width, p.dim, 7)
+        right = change(e.value, p, unit=" $") if e.value is not None else None
+        if short:
+            head.append(f"  {first}", p.dim if e.kind == "Nachrichten" else p.text)
+            head.truncate(width - (right.cell_len + 3 if right else 0), overflow="ellipsis")
+            lines.append(leader(head, right, width, p) if right else head)
+            continue
+        lines.append(leader(head, right, width, p) if right else head)
+        lines += [x for n, part in enumerate([first, *rest]) for x in wrap(part, width, p.dim if n else p.text, 15)] + [Text()]
     return lines
 
 
@@ -308,8 +316,11 @@ def plan_rows(plans: dict[str, tuple[float, list[dict]]]) -> list[tuple[str, flo
 def plan_line(symbol: str, price: float, row: dict, held: bool, width: int, selected: bool, p: Palette) -> Text:
     name = Text.assemble(("▸ " if selected else "  ", p.accent), (f"{symbol:<7}", f"bold {p.accent if selected else p.text}"),
                          (f"{number(price, 2):>9} ", p.text), ("● " if held else "  ", p.gain), plan_text(row, p, held))
-    waits = row["action"] == "halten" or row["blocked"] or row["now"]
-    return leader(name, Text("" if waits else f"{signed(row['distance_pct'], 1)} %", p.dim), width, p) if not waits else name
+    if row["action"] == "halten" or row["blocked"] or row["now"]:
+        name.append(f"  {row['blocked'] or row['reason']}", p.dim)
+        name.truncate(width, overflow="ellipsis")
+        return name
+    return leader(name, Text(f"{signed(row['distance_pct'], 1)} %", p.dim), width, p)
 
 
 def plan_detail(symbol: str, rows: list[dict], strategies: list[view.Strategy], held: bool, width: int, p: Palette) -> list[Text]:
@@ -339,24 +350,28 @@ ZOOMS = (20, 30, 45, 70, 110, 180, 300)
 
 def market_chart(symbol: str, bars: list[Bar], zones: dict, s: view.Snapshot, zoom: int, width: int, height: int, p: Palette) -> list[Text]:
     held = next((q for q in s.positions if q.symbol == symbol), None)
-    levels = [(x["mid"], x["name"], p.loss if x["kind"] == "widerstand" else p.gain) for x in zones.get("levels", [])[:6]] if zones.get("ok") else []
-    lines = [(price, name.replace("Unterstützung", "Unterst."), p.rule) for price, name, _ in levels]
+    levels = [(x["mid"], x["name"]) for x in zones["levels"]] if zones.get("ok") else []
+    lines = [(price, name, p.rule) for price, name in levels]
     if held:
         lines += [(v, n, c) for v, n, c in ((held.stop, "Stop", p.loss), (held.target, "Ziel", p.gain)) if v]
     trades = [(t.time, t.price, t.side) for t in s.trades if t.symbol == symbol]
     last, before = bars[-1], bars[-2] if len(bars) > 1 else bars[-1]
+    days = layout(len(bars), width, ZOOMS[zoom])[2]
     title = Text.assemble((symbol, f"bold {p.text}"), (f"  {number(last.close, 2)}  ", f"bold {p.text}"), change((last.close / before.close - 1) * 100, p),
-                          (f"   {ZOOMS[zoom]} Tage", p.dim), ("   × Trade" if trades else "", p.dim))
+                          (f"   {days} Handelstage", p.dim), ("   × Trade" if trades else "", p.dim))
     rsi_height = 4 if height >= 24 else 0
     out = [title, Text(), *candles(bars, width, height - 2 - (rsi_height + 1 if rsi_height else 0), p, ZOOMS[zoom], lines, trades)]
     if rsi_height and zones.get("ok"):
         r = zones["rsi"]
         plot = width - AXIS
-        values = [v for v in r["values"][-max(5, min(ZOOMS[zoom], len(bars))):] if v is not None]
-        rows = curve(values, plot, rsi_height, p, low=0, high=100, color=p.accent, marks=(r["low"], r["high"]))
-        labels = [f"RSI {r['period']}", f"{r['high']:g}", f"{r['low']:g}", number(r["now"], 0)]
-        out += [Text(f"RSI über {r['period']} Tage" + (", an die Strategie angepasst" if r["custom"] else ""), p.dim)]
-        out += [Text.assemble(row, " " * max(0, plot - row.cell_len), (label.rjust(AXIS), p.dim)) for row, label in zip(rows, ["", labels[1], labels[2], labels[3]])]
+        values = [v for v in r["values"][-days:] if v is not None]
+        low, high = min(20, *values), max(80, *values)
+        rows = curve(values, plot, rsi_height, p, low=low, high=high, color=p.accent, marks=(r["low"], r["high"]))
+        labels = {round((high - v) / (high - low) * (rsi_height * 4 - 1)) // 4: (f"{v:.0f}", c) for v, c in ((r["now"], p.accent), (r["low"], p.dim), (r["high"], p.dim))}
+        out.append(Text.assemble((f"RSI über {r['period']} Tage" + (", an die Strategie angepasst" if r["custom"] else ""), p.dim), (f"  {number(r['now'], 0)}", p.accent)))
+        for y, row in enumerate(rows):
+            label, color = labels.get(y, ("", p.dim))
+            out.append(Text.assemble(row, " " * max(0, plot - row.cell_len), (label.rjust(AXIS), color)))
     return out
 
 

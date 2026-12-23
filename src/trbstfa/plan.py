@@ -19,7 +19,7 @@ from .models import Bar, MarketSnapshot, Mode, Side
 from .paper_runner import DEFAULT_IPOS, RepertoireBrain
 from .risk_profile import annual_volatility, profile
 from .schedule import VIENNA, WEEKDAYS, next_evaluation
-from .strategies import _rsi, _sma
+from .strategies import MAX_SIGNAL_AGE, _rsi, _sma
 
 SPAN = 0.15   # so weit nach oben und unten wird gesucht (Anteil vom Kurs)
 STEPS = 12    # Schritte je Richtung, danach wird die Schwelle eingegrenzt
@@ -130,11 +130,11 @@ def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, bloc
         brain.days_left = (date.fromisoformat(runner["horizon_end"]) - now.date()).days
 
     def ask(x: float) -> tuple:
-        """(Handlung, Strategie, Marktlage), wenn der Kurs bei der nächsten Prüfung bei x steht."""
+        """(Handlung, Strategie, Marktlage, Grund laut Bot), wenn der Kurs bei der nächsten Prüfung bei x steht."""
         bar = Bar(now, x, x, x, x, 0.0)
         proposal = brain.propose(MarketSnapshot(symbol, "USD", x, {"1d": done + [bar]}, time=now), Mode.SINGLE_STOCK)
         side = {Side.BUY: "buy", Side.SELL: "sell"}[proposal.side] if proposal else None
-        return side, brain.last_strategy.get(symbol), brain.last_regime.get(symbol)
+        return side, brain.last_strategy.get(symbol), brain.last_regime.get(symbol), brain.last_why.get(symbol)
 
     grid = [price * (1 + SPAN * k / STEPS) for k in range(-STEPS, STEPS + 1)]
     answers = [ask(x) for x in grid]
@@ -152,7 +152,7 @@ def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, bloc
     current = ask(price)
 
     def why(answer: tuple) -> str:
-        side, label, regime = answer
+        side, label, regime, code = answer
         rule = next((e for r, e in repertoire.get(symbol, {}).items() if e and f"{e['family']}{tuple(e['params'])}" == label), None)
         place = REGIME_TEXT.get(regime, "Marktlage unbekannt")
         if not rule:
@@ -164,6 +164,8 @@ def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, bloc
             if vol > prof.max_volatility:
                 return (f"{place}: Titel schwankt zu stark für Risikostufe {prof.level} ({vol * 100:.0f} % im Jahr, erlaubt "
                         f"{prof.max_volatility * 100:.0f} %)")
+        if code == "signal_zu_alt":
+            return f"Kaufsignal steht schon länger als {MAX_SIGNAL_AGE} Kerze, der Einstieg ist verpasst. Der Bot wartet auf das nächste neue Signal: {buy}. {note}"
         return f"{sell if held else buy}. {note}".strip() + ("" if note.endswith(".") else ".")
 
     word = WORDS[current[0]]
