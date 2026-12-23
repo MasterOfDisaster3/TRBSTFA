@@ -75,8 +75,8 @@ def _no(text: str, hint: str = "") -> dict:
 
 
 def _clock(at: datetime) -> str:
-    local = at.astimezone()
-    return f"{local:%H:%M} Uhr" if local.date() == datetime.now().astimezone().date() else f"{local:%d.%m., %H:%M} Uhr"
+    local = at.astimezone(view.VIENNA)
+    return f"{local:%H:%M} Uhr" if local.date() == datetime.now(view.VIENNA).date() else f"{local:%d.%m., %H:%M} Uhr"
 
 
 class Anbieter:
