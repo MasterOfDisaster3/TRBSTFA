@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9360000035705567,
+  "fx_rate_to_eur": 0.9358000460280298,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1679,6 +1679,10 @@
     {
       "time": "2026-12-23T05:00:31+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T05:30:30+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1970,6 +1974,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "06f2500c-f050-324c-80a7-73a0764c4e02",
       "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
       "f48a4b0a-05fd-3132-9696-2a2830ab8351",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
@@ -2268,10 +2273,10 @@
       "56a4eb30-2e1c-32a3-a421-783e6bcefc7a",
       "dff00df9-2c26-3c20-ae42-59cbbdb10a5f",
       "e8f92278-09a2-3df4-9c47-7e300375a761",
-      "f7fba3a2-1476-36c4-9abc-b4d82e198806",
-      "0bc23b4b-f7d0-398f-b622-b3cab1d2bc57"
+      "f7fba3a2-1476-36c4-9abc-b4d82e198806"
     ],
     "AMZN": [
+      "aae10ce3-332f-31c3-9b35-82873aa07d47",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "5a8d137c-59e5-3319-a7a7-29522e6fadbb",
       "741be27d-70ee-3d74-b56b-455202f6c0e4",
@@ -2279,7 +2284,6 @@
       "1cc78726-f145-304b-b6fd-4f857957c884",
       "48faea7f-668d-3ff6-ab30-d3e0857813b7",
       "e6219245-ae2f-3f31-8b37-3cc999558f7d",
-      "c35bd49c-f503-3848-ae0d-6a0e7b87bff5",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
       "392713ba-1c62-327d-a91c-36138ab0bb0d",
@@ -2290,6 +2294,7 @@
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "e14e2d6c-d408-39e2-a9b9-5366ae422ceb",
       "6e071ecc-30bc-3a82-990f-e45296639e6a",
+      "c35bd49c-f503-3848-ae0d-6a0e7b87bff5",
       "dcd7b02b-e242-3e10-a9f3-5018d787459a",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
       "36023b6d-f1bd-3587-a6f2-1b9f5a5f9d2b",
@@ -2781,8 +2786,8 @@
     ],
     "JPM": [
       "fb5ae718-eed8-38a4-ab07-1324607e4d77",
-      "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
+      "6a2f9b2c-4b75-386f-abea-48e050125ae7",
       "dc2e8c92-d476-3a00-bb12-f2b95fb1fad1",
       "dc882831-1140-3cec-9382-9a3243d9fb8c",
       "5995b9b8-08e5-3ac0-9c50-ed51d4ee2336",
@@ -3024,7 +3029,6 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
-      "d000e623-48a5-4ece-adc1-3d77e303ad20",
       "43abbf44-7d1e-3237-a4f8-84a8c4907d37",
       "c5d2431c-3d2d-341d-89e1-6e4884072cd2",
       "a6e48621-4872-3c51-80c2-5167457eeb6a",
@@ -3044,6 +3048,7 @@
       "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
+      "d000e623-48a5-4ece-adc1-3d77e303ad20",
       "ba61774a-ea55-3852-b9d9-cad2f47b85c5",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "a5029380-0505-3803-a90a-521673743bac",
@@ -3286,35 +3291,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:25:09+00:00",
-      "symbol": "AAPL",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Apple’s Next Big Move Could Catch Wall Street Off Guard",
-          "link": "https://247wallst.com/investing/2026/12/22/apples-next-big-move-could-catch-wall-street-off-guard/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:25:19+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "The FTC Sues Roblox and Its CEO, Over Child Safety. What’s at Stake for RBLX Stock",
-          "link": "https://247wallst.com/investing/2026/12/22/the-ftc-sues-roblox-and-its-ceo-over-child-safety-whats-at-stake-for-rblx-stock/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:30:10+00:00",
       "symbol": "AAPL",
@@ -6468,6 +6444,35 @@
         {
           "title": "'As Hard as Brute Force': Anthropic's Claude Finds Bitcoin's Post-Quantum Key Upgrade Tough to Crack",
           "link": "https://finance.yahoo.com/markets/crypto/articles/hard-brute-force-anthropics-claude-033836610.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T05:30:18+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "neutraler Lagebild und gemischte Schlagzeilen lassen keine klare Tendenz erkennen. Die Technologie-Sektorengeschäftslandschaft und die Makroindikatoren deuten auf variierende Volatilität hin, die sowohl Chancen als auch Risiken beinhaltet.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Jensen Huang Strikes Bullish Tone On Nvidia Heading Into 2027 — Says Chip Rental Pivot Could Be ‘Fantastic’ For Shareholders",
+          "link": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-bullish-nvidia-2027-chip-rental-pivot-fantastic-shareholders/cNdKaKaRaIA?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T05:30:22+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "The 4 Best Stocks to Own for the Coming Decade",
+          "link": "https://www.fool.com/investing/2026/12/22/the-4-best-stocks-to-own-for-the-coming-decade/?.tsrc=rss"
         }
       ]
     }
