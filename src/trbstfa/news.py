@@ -27,6 +27,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
+from . import net
+
 DECISIONS = ("unveraendert", "kauf_pausieren", "verkaufen", "neu_pruefen", "nachkaufen")
 
 NEWS_PROMPT = """Du prüfst für einen Aktien-Trading-Bot, ob neue Nachrichten die laufende Strategie betreffen.
@@ -79,7 +81,7 @@ def relevant_items(symbol: str, items: list[dict]) -> list[dict]:
 def fetch_news(symbol: str, timeout: float = 20.0) -> list[dict]:
     url = ("https://feeds.finance.yahoo.com/rss/2.0/headline?"
            + urllib.parse.urlencode({"s": symbol, "region": "US", "lang": "en-US"}))
-    req = urllib.request.Request(url, headers={"user-agent": "Mozilla/5.0 (trbstfa paper-trading bot)"})
+    req = urllib.request.Request(url, headers={"user-agent": net.BROWSER})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         root = ET.fromstring(resp.read())
     items = []
