@@ -10,18 +10,10 @@ vol20 = ta.stdev(math.log(close / close[1]), 20)
 volavg = ta.sma(vol20, 252)
 regime = vol20 > 1.5 * volavg ? "volatil" : close > sma200 and rising ? "aufwaerts" : close < sma200 and not rising ? "abwaerts" : "seitwaerts"
 
-// aufwaerts: trend_rsi(2, 15, 60, 72)
-var int s0_p = 0
-s0_r = ta.rsi(close, 2)
-s0_p := s0_p == 0 and s0_r < 15 ? 1 : s0_p == 1 and s0_r > 60 ? 0 : s0_p
-s0 = s0_p == 1 and close > ta.sma(close, 72)
-// volatil: rsi_reversion(5, 30, 50)
-var int s3_p = 0
-s3_r = ta.rsi(close, 5)
-s3_p := s3_p == 0 and s3_r < 30 ? 1 : s3_p == 1 and s3_r > 50 ? 0 : s3_p
-s3 = s3_p == 1
+// aufwaerts: sma_cross(20, 50)
+s0 = ta.sma(close, 20) > ta.sma(close, 50)
 
-want = (regime == "aufwaerts" and s0) or (regime == "volatil" and s3)
+want = (regime == "aufwaerts" and s0)
 if want and strategy.position_size == 0
     strategy.entry("Long", strategy.long)
 if not want and strategy.position_size > 0

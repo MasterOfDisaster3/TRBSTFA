@@ -4209,5 +4209,118 @@
       "Meta (META): Der Bot hat bei Meta keine relevanten Nachrichten erkannt, obwohl es eine Untersuchung durch die Behörden gab, die die Geschäftsstruktur beeinflussen könnte."
     ],
     "time": "2026-12-22T21:30:35+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [
+        {
+          "symbol": "SH",
+          "day": "2026-12-22",
+          "pnl": -1.25,
+          "regime": "volatil",
+          "strategy": "trend_rsi(2, 20, 50, 100)"
+        },
+        {
+          "symbol": "PSQ",
+          "day": "2026-12-22",
+          "pnl": 13.1,
+          "regime": "volatil",
+          "strategy": "trend_rsi(2, 20, 50, 100)"
+        },
+        {
+          "symbol": "KO",
+          "day": "2026-12-23",
+          "pnl": 0.27,
+          "regime": "aufwaerts",
+          "strategy": "trend_rsi(4, 30, 50, 100)"
+        }
+      ],
+      "pnl_total": 12.12,
+      "big_moves": [],
+      "news": [
+        {
+          "symbol": "ANT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "META",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "META",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "kauf_pausieren",
+          "reason": "Stichwortregel: negative Meldung, Käufe pausiert"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 3 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "META",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "MSFT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel"
+        }
+      ],
+      "falsified": []
+    },
+    "fees_paid": 1.05,
+    "by": "Regel",
+    "lessons": [],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-23T23:40:40+00:00"
   }
 ]
