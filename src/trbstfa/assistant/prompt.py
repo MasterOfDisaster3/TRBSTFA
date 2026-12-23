@@ -96,7 +96,7 @@ def situation(home: Home) -> str:
     s, cfg = view.snapshot(home.state), settings.read(home.config)
     now = datetime.now(timezone.utc).astimezone(view.VIENNA)
     lines = [f"Jetzt: {now:%d.%m.%Y %H:%M} Uhr, Wien.",
-             f"Einstellungen: Stufe {cfg.risk_level}, Horizont {settings.horizon_text(cfg)}, Verlustgrenze {settings.loss_text(cfg)}."]
+             f"Einstellungen: {settings.summary(cfg)}."]
     if s.exists:
         lines.append(f"Depot: {settings.number(s.total, 2)} $ ({s.return_pct:+.2f} % seit {s.start_date}), davon "
                      f"{settings.number(s.cash, 2)} $ Liquidität. Portfolio: " + (", ".join(p.symbol for p in s.positions) or "leer") + ".")

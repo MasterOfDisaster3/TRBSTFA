@@ -49,10 +49,9 @@ class Chat:
     def status(self) -> dict:
         cfg = present.chat_config(self.home)
         provider = self._session.provider if self._session else None
-        names = {"chatgpt": "ChatGPT", "anthropic": "Claude Opus 5.6"}
         waiting = self._waiting()
         return {"verbunden": bool(provider or self._make or cfg.provider),
-                "modell": provider.label if provider else cfg.model or names.get(cfg.provider, ""),
+                "modell": provider.label if provider else present.model_name(cfg),
                 "abrechnung": provider.billing if provider else "",
                 "auswahl": [{"id": i, "name": n, "hinweis": h} for i, n, h in present.model_choices()],
                 "vorschlag": proposal_dict(waiting) if waiting else None,

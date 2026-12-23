@@ -10,7 +10,7 @@ from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from .. import settings
+from .. import settings, vault
 from .home import Home
 from .prompt import situation, system_prompt
 from .tools import Tool, Toolbox
@@ -97,6 +97,7 @@ class Session:
         provider.tools = list(toolbox.tools.values())
         self._notes: list[str] = []
         self._first = True
+        self._settings = settings.read(toolbox.home.config)
 
     @property
     def home(self) -> Home:
@@ -106,8 +107,19 @@ class Session:
         """Etwas, das das Modell mit der nächsten Nachricht erfahren soll, etwa ob ein Vorschlag bestätigt wurde."""
         self._notes.append(text)
 
+    def _changed(self) -> list[str]:
+        """Was der Anwender seit der letzten Nachricht selbst umgestellt hat."""
+        now = settings.read(self.home.config)
+        if now == self._settings:
+            return []
+        self._settings = now
+        return [f"Die Einstellungen haben sich geändert. Jetzt: {settings.summary(now)}."]
+
     def send(self, text: str) -> Iterator[Text | ToolStarted | ToolFinished | ProposalReady | Done | Failure]:
-        facts = ([situation(self.home)] if self._first else []) + self._notes
+        if vault.contains_secret(text):  # vor allem anderen: Er darf weder an das Modell noch in den Verlauf
+            yield Failure("Das sieht nach einem Schlüssel aus, deshalb habe ich es nicht abgeschickt", "Trag ihn unter Einstellungen bei den Zugängen ein.")
+            return
+        facts = ([situation(self.home)] if self._first else self._changed()) + self._notes
         prefix = "<lage>\n" + "\n".join(facts) + "\n</lage>\n\n" if facts else ""
         provider, mark = self.provider, len(self.provider.history)
         complete = False

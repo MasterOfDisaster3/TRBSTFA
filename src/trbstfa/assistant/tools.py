@@ -317,6 +317,18 @@ class Toolbox:
                 "was_jetzt_passiert": "Der Anwender sieht den Vorschlag und bestätigt oder verwirft ihn selbst. Vorher ändert sich nichts. "
                                       "Nach der Bestätigung gilt er ab dem nächsten Durchlauf des Bots, also nach höchstens fünf Minuten."}
 
+    def _einstellungen_ansehen(self, _: dict) -> object:
+        from ..account import Account
+        now = Account(self.home).lesen()
+        trade, thinker = now["handel"], now["denker"]
+        return {**self._settings(settings.read(self.home.config)), "startkapital": trade["startkapital"],
+                "risikostufen": {s["stufe"]: f"{s['name']}. {s['text']}" for s in trade["stufen"]},
+                "taeglicher_rundgang": thinker["taeglich"], "sprachmodell": thinker["modell"],
+                "zugaenge": {z["name"]: "eingerichtet" if z["gesetzt"] else f"fehlt. {z['wofuer']}" for z in now["zugaenge"]},
+                "handelsplattformen": {p["name"]: f"{p['status']}. {p['hinweis']}" for p in now["plattformen"]},
+                "lesart": "Risikostufe, Horizont und Verlustgrenze kann ich vorschlagen. Zugänge, Handelsplattform und den täglichen Rundgang "
+                          "stellt der Anwender selbst unter Einstellungen ein. Schlüssel gehören nie ins Gespräch."}
+
     def _notizen(self, a: dict) -> object:
         rows = notes.open_notes(self.home.notes, a.get("symbol"))
         return {"offene_notizen": rows[-15:], "anzahl": len(rows)}
@@ -380,6 +392,8 @@ class Toolbox:
                          wert={"type": "string", "description": "neuer Wert, Zahlen als Text"}, symbol=SYMBOL,
                          zuruecksetzen={"type": "boolean", "description": "true: zurück zum Standard"},
                          grund={"type": "string", "description": "warum, für den Verlauf"}), self._stellschraube),
+            Tool("einstellungen_ansehen", "Einstellungen ansehen", "Alles, was der Anwender eingestellt hat: Risikostufe und was jede Stufe heißt, "
+                 "Horizont, Verlustgrenze, Rundgang, welche Zugänge und Handelsplattformen eingerichtet sind.", _schema(), self._einstellungen_ansehen),
             Tool("einstellungen_vorschlagen", "Einstellungen vorschlagen", "Legt dem Anwender neue Einstellungen zur Bestätigung vor. "
                  "Nur nennen, was sich ändern soll. Die Verlustgrenze gilt fürs ganze Depot: Ist sie erreicht, verkauft der Bot alles und stoppt.",
                  _schema(("begruendung",), risikostufe=level,

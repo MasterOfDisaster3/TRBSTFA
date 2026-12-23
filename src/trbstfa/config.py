@@ -1,4 +1,4 @@
-"""Konfiguration aus config.toml. API-Schlüssel kommen ausschließlich aus Umgebungsvariablen."""
+"""Konfiguration aus config.toml. API-Schlüssel stehen dort nie, sie liegen in vault.py."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def load_config(path: str | Path) -> Config:
     with open(path, "rb") as fh:
         raw = tomllib.load(fh)
     if any("api_key" == k or k.endswith("_secret") for k in raw.get("brain", {})):
-        raise ValueError("API-Schlüssel gehören nicht in config.toml, sondern in eine Umgebungsvariable")
+        raise ValueError("API-Schlüssel gehören nicht in config.toml, sondern in die Einstellungen der App oder in eine Umgebungsvariable")
     stage = Stage(raw.get("trading_stage", "paper"))
     if stage is Stage.LIVE:
         raise ValueError("Live-Handel ist in dieser Version noch nicht freigegeben")

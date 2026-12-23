@@ -1,8 +1,9 @@
 """Sprachmodelle für das Gespräch.
 
 - LocalProvider: alles mit OpenAI-kompatibler Schnittstelle, vor allem Ollama auf dem eigenen Rechner. Braucht kein Zusatzpaket.
-- ClaudeProvider: Claude über das offizielle SDK mit API-Schlüssel oder `ant auth login`.
+- ClaudeProvider: Claude über das offizielle SDK mit API-Schlüssel (vault.py) oder `ant auth login`.
 - ChatGPTProvider: das ChatGPT-Abo des Anwenders über „Sign in with ChatGPT“ (chatgpt_login.py).
+- OpenAIProvider: dieselbe Schnittstelle von OpenAI mit API-Schlüssel, nach Verbrauch abgerechnet.
 
 Claude mit einem claude.ai-Abo läuft nicht hier, sondern im unveränderten Claude Code (`trbstfa agent claude`):
 Anthropic erlaubt fremden Programmen keinen Claude-Login.
@@ -11,7 +12,6 @@ Anthropic erlaubt fremden Programmen keinen Claude-Login.
 from __future__ import annotations
 
 import json
-import os
 import tomllib
 import urllib.error
 import urllib.request
@@ -19,6 +19,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
+from .. import vault
 from .session import Done, Provider, ProviderError, Text, ToolCall
 from .tools import Tool
 
@@ -28,7 +29,7 @@ KEEP_CHARS = 60_000   # so viel Verlauf bekommt ein lokales Modell höchstens
 
 @dataclass(frozen=True)
 class ChatConfig:
-    provider: str          # "chatgpt", "anthropic", "openai_compatible" oder "" (noch nicht gewählt)
+    provider: str          # "chatgpt", "anthropic", "openai", "openai_compatible" oder "" (noch nicht gewählt)
     model: str = ""
     base_url: str = ""
     api_key_env: str = ""
@@ -52,6 +53,8 @@ def create(cfg: ChatConfig) -> Provider:
         return ClaudeProvider(cfg.model or CLAUDE_MODEL, cfg.api_key_env)
     if cfg.provider == "chatgpt":
         return ChatGPTProvider(cfg.model)
+    if cfg.provider == "openai":
+        return OpenAIProvider(cfg.model, cfg.api_key_env)
     raise ProviderError("Es ist noch kein Sprachmodell ausgewählt", "In der Oberfläche /modell eingeben oder [chat] in config.toml eintragen")
 
 
@@ -115,7 +118,7 @@ class LocalProvider(Provider):
         payload = {"model": self.model, "stream": True, "messages": [{"role": "system", "content": self.system}, *self._window()],
                    "tools": [{"type": "function", "function": {"name": t.name, "description": t.description, "parameters": t.parameters}}
                              for t in self.tools]}
-        key = os.environ.get(self.api_key_env, "") if self.api_key_env else ""
+        key = vault.lookup(self.api_key_env)
         text, calls, finish = "", {}, None
         try:
             for event in sse(f"{self.base_url}/chat/completions", {"authorization": f"Bearer {key}"} if key else {}, payload):
@@ -152,7 +155,7 @@ class LocalProvider(Provider):
 
 
 class ClaudeProvider(Provider):
-    """Claude über die Messages API. Zugang: `ant auth login` oder ein API-Schlüssel in einer Umgebungsvariable."""
+    """Claude über die Messages API. Zugang: API-Schlüssel aus den Einstellungen oder `ant auth login`."""
 
     def __init__(self, model: str = CLAUDE_MODEL, api_key_env: str = "", client=None):
         super().__init__()
@@ -160,13 +163,21 @@ class ClaudeProvider(Provider):
             import anthropic
         except ImportError as exc:
             raise ProviderError("Für Claude fehlt das Paket anthropic", 'Installieren: pip install -e ".[cli]"') from exc
-        self._sdk, self.model = anthropic, model
+        self._sdk, self.model, self._env = anthropic, model, api_key_env or "ANTHROPIC_API_KEY"
         self.label, self.billing = model, "Claude API"
-        key = os.environ.get(api_key_env) if api_key_env else None
+        self._key: str | None = None
+        self.client, self._fixed = client, client is not None
+        self._connect()
+
+    def _connect(self) -> None:
+        """Vor jeder Anfrage: Ein neuer Schlüssel aus den Einstellungen gilt sofort, auch mitten im Gespräch."""
+        key = vault.lookup(self._env)
+        if self._fixed or (self.client is not None and key == self._key):
+            return
         try:
-            self.client = client or (anthropic.Anthropic(api_key=key) if key else anthropic.Anthropic())
-        except anthropic.AnthropicError as exc:
-            raise ProviderError("Kein Zugang zur Claude API gefunden", "Anmelden mit: ant auth login (oder ANTHROPIC_API_KEY setzen)") from exc
+            self.client, self._key = self._sdk.Anthropic(api_key=key) if key else self._sdk.Anthropic(), key
+        except self._sdk.AnthropicError as exc:
+            raise ProviderError("Kein Zugang zur Claude API gefunden", "Schlüssel unter Einstellungen eintragen oder anmelden mit: ant auth login") from exc
 
     def add_user(self, text: str) -> None:
         self.history.append({"role": "user", "content": text})
@@ -180,6 +191,7 @@ class ClaudeProvider(Provider):
 
     def stream(self):
         a = self._sdk
+        self._connect()
         try:
             with self.client.beta.messages.stream(
                     model=self.model, max_tokens=32_000, system=self.system, tools=[self._tool(t) for t in self.tools],
@@ -190,7 +202,7 @@ class ClaudeProvider(Provider):
                         yield Text(event.text)
                 message = stream.get_final_message()
         except a.AuthenticationError as exc:
-            raise ProviderError("Die Claude API lehnt den Zugang ab", "Neu anmelden mit: ant auth login (oder ANTHROPIC_API_KEY prüfen)") from exc
+            raise ProviderError("Die Claude API lehnt den Zugang ab", "Schlüssel unter Einstellungen prüfen oder neu anmelden mit: ant auth login") from exc
         except a.RateLimitError as exc:
             raise ProviderError("Das Limit der Claude API ist erreicht", "Kurz warten oder mit /modell wechseln") from exc
         except a.APIStatusError as exc:
@@ -211,6 +223,7 @@ class ChatGPTProvider(Provider):
     """Responses API auf Rechnung des ChatGPT-Abos. Regeln: developers.openai.com/siwc/token-sharing-open-source"""
 
     API = "https://api.openai.com/v1"
+    SERVICE = "ChatGPT"
     NAMESPACE = "trbstfa"
     ERRORS = {
         "subscription_sharing_usage_limit_exceeded": ("Dein ChatGPT-Kontingent ist gerade aufgebraucht",
@@ -250,6 +263,13 @@ class ChatGPTProvider(Provider):
             return ProviderError(*self.ERRORS["subscription_sharing_invalid_user"])
         return ProviderError(f"ChatGPT meldet einen Fehler{f' ({status})' if status else ''}: {error.get('message') or 'ohne Angabe'}")
 
+    def _token(self) -> str:
+        return self.login.token()
+
+    def _tools(self) -> list[dict]:
+        tools = [{"type": "function", "name": t.name, "description": t.description, "parameters": t.parameters, "strict": False} for t in self.tools]
+        return [{"type": "namespace", "name": self.NAMESPACE, "description": "Werkzeuge des Handelssystems TRB-STFA", "tools": tools}]
+
     def add_user(self, text: str) -> None:
         self.history.append({"type": "message", "role": "user", "content": [{"type": "input_text", "text": text}]})
 
@@ -264,12 +284,10 @@ class ChatGPTProvider(Provider):
             self.model, self.label = available[0]
         payload = {"model": self.model, "instructions": self.system, "input": self.history, "store": False, "stream": True,
                    "include": ["reasoning.encrypted_content"],
-                   "tools": [{"type": "namespace", "name": self.NAMESPACE, "description": "Werkzeuge des Handelssystems TRB-STFA",
-                              "tools": [{"type": "function", "name": t.name, "description": t.description, "parameters": t.parameters,
-                                         "strict": False} for t in self.tools]}]}
+                   "tools": self._tools()}
         output, status = [], None
         try:
-            for event in sse(f"{self.API}/responses", {"authorization": f"Bearer {self.login.token()}"}, payload):
+            for event in sse(f"{self.API}/responses", {"authorization": f"Bearer {self._token()}"}, payload):
                 kind = event.get("type")
                 if kind == "response.output_text.delta":
                     yield Text(event.get("delta", ""))
@@ -284,9 +302,9 @@ class ChatGPTProvider(Provider):
         except urllib.error.HTTPError as exc:
             raise self._translate(exc.code, _error_body(exc)) from exc
         except (OSError, ValueError) as exc:
-            raise ProviderError("Die Verbindung zu ChatGPT ist abgerissen", "Bitte noch einmal senden") from exc
+            raise ProviderError(f"Die Verbindung zu {self.SERVICE} ist abgerissen", "Bitte noch einmal senden") from exc
         if status is None:
-            raise ProviderError("Die Antwort von ChatGPT kam unvollständig an", "Bitte noch einmal senden")
+            raise ProviderError(f"Die Antwort von {self.SERVICE} kam unvollständig an", "Bitte noch einmal senden")
         # Ohne Speicherung beim Anbieter braucht der nächste Aufruf alles selbst. Abgebrochene Werkzeugaufrufe bleiben ohne
         # Ergebnis und Denkschritte ohne verschlüsselten Inhalt wären ungültig, beides kommt nicht in den Verlauf.
         self.history += [i for i in output if (i.get("type") != "function_call" or status == "response.completed")
@@ -294,3 +312,32 @@ class ChatGPTProvider(Provider):
         if status == "response.completed":
             yield from (ToolCall(i["call_id"], i["name"], _args(i.get("arguments", ""))) for i in output if i.get("type") == "function_call")
         yield Done("Die Antwort wurde abgeschnitten." if status == "response.incomplete" else "")
+
+
+class OpenAIProvider(ChatGPTProvider):
+    """Dieselbe Schnittstelle mit API-Schlüssel statt Abo."""
+
+    SERVICE = "OpenAI"
+
+    def __init__(self, model: str, api_key_env: str = ""):
+        Provider.__init__(self)
+        self.model, self._env = model, api_key_env or "OPENAI_API_KEY"
+        if not model:
+            raise ProviderError("Für OpenAI ist noch kein Modell gewählt", "Unter Einstellungen ein Modell auswählen")
+        self._token()
+        self.label, self.billing = model, "OpenAI-Guthaben"
+
+    def _token(self) -> str:
+        if key := vault.lookup(self._env):
+            return key
+        raise ProviderError("Der Schlüssel für OpenAI fehlt", "Unter Einstellungen eintragen")
+
+    def _tools(self) -> list[dict]:
+        return super()._tools()[0]["tools"]
+
+    def _translate(self, status: int | None, error: dict) -> ProviderError:
+        if error.get("code") == "insufficient_quota":
+            return ProviderError("Dein Guthaben bei OpenAI ist aufgebraucht", "Aufladen bei OpenAI oder ein anderes Modell wählen")
+        if status == 401:
+            return ProviderError("OpenAI lehnt den Schlüssel ab", "Unter Einstellungen prüfen")
+        return ProviderError(f"OpenAI meldet einen Fehler{f' ({status})' if status else ''}: {error.get('message') or 'ohne Angabe'}")
