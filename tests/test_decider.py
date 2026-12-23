@@ -87,6 +87,10 @@ class DeciderTests(unittest.TestCase):
         self.assertEqual(independent_sources("NVDA", HEAD, copy), 1)
         self.assertEqual(independent_sources("NVDA", HEAD, [{"title": "Nvidia opens office", "source": "A"}]), 0)
 
+    def test_thinker_can_see_and_set_the_decider(self):
+        from trbstfa.assistant import tools
+        self.assertIn("entscheider.modell", tools.tuning.KNOBS)
+
     def test_threshold_belongs_to_the_model(self):
         for name, action in (("test", "kauf_pausieren"), ("d3:4b", "weiter")):
             fake = Fake(answer(0.7, action="kauf_pausieren"))
