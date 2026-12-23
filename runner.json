@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9353999699150429,
+  "fx_rate_to_eur": 0.9351999558521291,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1803,6 +1803,10 @@
     {
       "time": "2026-12-23T09:35:11+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T09:39:10+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2094,6 +2098,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "bf0262ea-f3c4-33b2-9e4c-9e4f72e23e48",
+      "09cf33c2-870b-3597-9253-e25335ffdc08",
       "f198300b-7481-35a3-9589-29b141248b41",
       "f48a4b0a-05fd-3132-9696-2a2830ab8351",
       "94a2cc68-eec0-3582-8ac8-31598d4b55b6",
@@ -2105,14 +2111,14 @@
       "06f2500c-f050-324c-80a7-73a0764c4e02",
       "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
-      "d3c4ad27-1789-3a21-824f-d2fa9d4dfb1c",
       "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
       "386ee224-4150-3931-bc6a-607890d0e587",
       "726b05e1-6093-3171-a80d-eee59df55d44",
       "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
-      "6d0bb6a1-759e-3f32-955a-bd46d90d84a6",
       "cf0644c2-5180-38c2-ade5-d30f514bb109",
       "1dd0584b-2276-30f5-99bb-8fc465f4ade9",
+      "d3c4ad27-1789-3a21-824f-d2fa9d4dfb1c",
+      "6d0bb6a1-759e-3f32-955a-bd46d90d84a6",
       "4c0ce5f3-b56a-3912-b995-e3d88c6ee767",
       "498980cf-13d5-3527-a834-c70adc172c77",
       "3cd7f7bc-2b75-38dc-afd5-bcafe86639a9",
@@ -2391,9 +2397,7 @@
       "9fe8c151-f013-3e41-89c5-07c721c5a8b0",
       "3c1ea5cb-ac45-313a-b670-ab27bd82bf4d",
       "062a92bf-9cf9-3d36-b4ae-69666bf8d141",
-      "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
-      "c97d0848-dd46-30ee-94fd-cd72043f45b0",
-      "aed49eed-c12a-3589-b668-f5a8a66e1121"
+      "5dee18a8-6289-3600-8afd-1f1c5cb7df31"
     ],
     "AMZN": [
       "e41570d9-9987-3508-800a-86c376a2b5a3",
@@ -3172,11 +3176,12 @@
       "539e2e17-b1e4-32d3-8d8e-7a5d6ab4e539",
       "2abcfe28-03ee-30bb-bc47-3b71ef99d133",
       "97b3ed6d-071c-3e3e-b0f5-94f87aee7e49",
-      "64496c9a-f558-3e43-a7c5-80b63e557840",
+      "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
+      "64496c9a-f558-3e43-a7c5-80b63e557840",
       "51a680eb-d38d-37ed-a32d-d88b3692c161",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "38810283-db83-3049-a3f2-ea129dbc350d",
@@ -3426,38 +3431,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:55:21+00:00",
-      "symbol": "KO",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": [
-        {
-          "title": "Wolverine Adds Former Macy’s Finance Head Felicia Williams to Its Board",
-          "link": "https://wwd.com/footwear-news/shoe-industry-news/wolverine-worldwide-felicia-williams-board-appointment-1239509757/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:00:13+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": [
-        {
-          "title": "Fabrinet Drops 36% in 6 Months: Should You Buy the Stock on the Dip?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/fabrinet-drops-36-6-months-155200357.html?.tsrc=rss"
-        },
-        {
-          "title": "Chip Limits Reach Trump; Lam Gets 34% From China",
-          "link": "https://www.trefis.com/stock/lrcx/articles/637363/trump-decides-on-chip-limits-lam-gets-34-from-china/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:00:19+00:00",
       "symbol": "XOM",
@@ -6608,6 +6581,35 @@
           "link": "https://finance.yahoo.com/markets/article/google-meta-and-tesla-are-market-leaders-again-and-dan-niles-says-investors-may-have-to-chase-the-rally-093000177.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T09:38:55+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Donald Trump's Investment Team Bought Nvidia Stock at Least 29 Times This Year Ahead of the President's Intervention to Get Jensen Huang Reinstated as CEO",
+          "link": "https://www.fool.com/investing/2026/12/23/donald-trump-investment-team-bought-nvidia-stock-29-times-this-year-intervention-jensen-huang-reinstated-as-ceo/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T09:39:10+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": [
+        {
+          "title": "Trump on chip-export controls; PCE data ahead - what’s moving markets",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/trump-chip-export-controls-pce-092823125.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6672,7 +6674,7 @@
     "NVDA": {
       "since": "2026-12-23T07:50:22+00:00",
       "timeframe": "1d",
-      "count": 4,
+      "count": 5,
       "reason": ""
     }
   }
