@@ -3,6 +3,7 @@
 import json
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 import pytest
 
@@ -30,9 +31,9 @@ class FakeChat:
         self.calls.append((ja, risiko_bestaetigt, id))
         return {"ok": True, "text": "Übernommen.", "hinweis": ""}
 
-    def send(self, text, sichtbar=""):
+    def send(self, text, sichtbar="", gesprochen=False):
         try:
-            self.calls.append((text, sichtbar))
+            self.calls.append((text, sichtbar, *(["gesprochen"] if gesprochen else [])))
             yield {"art": "text", "text": "Grüß dich"}
             if text == "Fehler":
                 raise RuntimeError("kaputt")
@@ -108,6 +109,28 @@ def test_chat_streams_and_is_always_released(server):
     assert ("Hallo", "Aktie AAA") in server.chat.calls and server.chat.closed
     assert lines("Fehler")[-1] == {"art": "fehler", "text": "RuntimeError: kaputt", "hinweis": ""}
     assert json.loads(call(server, "/api/chat", **ok)[1])["befehle"][0]["id"] == "rundgang"
+
+
+def test_recording_goes_to_the_whisper_of_this_machine(server, monkeypatch):
+    from trbstfa.assistant import transcribe
+    seen = []
+
+    class Engine:
+        name = "whisper-large-v3"
+        warm = lambda self: seen.append("warm")
+        transcribe = lambda self, path: seen.append(Path(path).suffix) or "Wie steht es?"
+    ok = {"X-TRB-Token": server.token}
+    monkeypatch.setattr(transcribe, "engine", lambda: None)
+    assert json.loads(call(server, "/api/account", **ok)[1])["transcribe"] is False
+    assert call(server, "/api/transcribe", {}, **ok)[0] == 501
+    monkeypatch.setattr(transcribe, "engine", Engine)
+    assert json.loads(call(server, "/api/account", **ok)[1])["transcribe"] is True
+    assert json.loads(call(server, "/api/sprache/bereit", {}, **ok)[1]) == {"ok": True, "text": "whisper-large-v3 auf diesem Rechner", "hinweis": ""}
+    for kind in ("audio/wav", "audio/webm;codecs=opus"):
+        assert json.loads(call(server, "/api/transcribe", {}, **ok, **{"Content-Type": kind})[1]) == {"text": "Wie steht es?"}
+    assert [s for s in seen if s != "warm"] == [".wav", ".webm"]
+    call(server, "/api/chat/send", {"text": "Hallo", "gesprochen": True}, **ok)
+    assert ("Hallo", "", "gesprochen") in server.chat.calls
 
 
 def test_proposal_needs_a_real_yes_and_its_id(server):

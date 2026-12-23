@@ -65,8 +65,9 @@ Im Gespräch sagst du in eigenen Worten, was du vorhast: Betrag, Ziel, Zeit, wie
 rechnet nach, was realistisch ist, und legt dir passende Einstellungen vor. Wirksam werden sie erst, wenn du zustimmst,
 ab Stufe 7 mit einer zweiten Bestätigung. Notizen aus dem Chart beantwortet er, solange die App läuft.
 
-Diktieren statt tippen geht nach `pip install -e ".[sprache]"` und einmal `python -m trbstfa.assistant.transcribe`. Das
-lädt ein Sprachmodell (rund 1,6 GB). Die Aufnahmen bleiben auf dem Rechner.
+Diktieren statt tippen: Liegt auf dem Mac schon ein mlx-whisper mit Modell, benutzt die App es ohne Einrichtung. Sonst geht
+es nach `pip install -e ".[sprache]"` und einmal `python -m trbstfa.assistant.transcribe`, das ein Sprachmodell lädt (rund
+1,6 GB). Die Aufnahmen bleiben auf dem Rechner.
 
 `trading-bot chat` zeigt dieselben Bereiche direkt im Terminal: Tab wechselt den Bereich, `/` zeigt alle Befehle.
 Alle Befehle gehen mit `trading-bot` und mit `trbstfa`.

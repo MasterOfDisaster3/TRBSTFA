@@ -587,7 +587,7 @@ class TrbStfa(App):
             for event in run:
                 if self.cancelled:
                     run.close()
-                    call(self.notice, "Abgebrochen.", "Die Frage und die halbe Antwort sind aus dem Gespräch gestrichen.")
+                    call(self.notice, "Abgebrochen.")
                     break
                 if isinstance(event, Text):
                     if stream is None:

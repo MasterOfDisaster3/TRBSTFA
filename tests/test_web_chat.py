@@ -82,8 +82,29 @@ class ChatTest(unittest.TestCase):
         self.assertEqual((slow.history, chat.status()["antwortet"]), ([], False))
         run = chat.send("noch einmal")
         next(run)
+        chat.stop()
+        threading.Timer(0.1, lambda: list(run)).start()
+        self.assertEqual([r["art"] for r in chat.send("doch anders")], ["text", "text", "fertig"])  # wartet kurz statt abzulehnen
+        run = chat.send("und noch einmal")
+        next(run)
         run.close()  # Fenster geschlossen
         self.assertFalse(chat.status()["antwortet"])
+
+    def test_spoken_answers_stay_short_and_an_interruption_is_remembered(self):
+        chat = self.chat([Text("Ich sehe nach."), ToolCall("7", "depot", {})], [Text("Dein Depot "), Text("steht gut.")], [Text("Klar.")], [Text("Gern.")])
+        run = chat.send("Wie steht es?", gesprochen=True)
+        for row in run:
+            if row.get("text") == "Dein Depot ":
+                break
+        run.close()  # der Anwender redet dazwischen
+        self.assertEqual(self.script.history, [])
+        list(chat.send("Nein, nur Coca-Cola", gesprochen=True))
+        asked = self.script.history[0][1]
+        for part in ("Wie steht es?", "Dein Depot", "Schon erledigt: Depot ansehen", "auf dem Bildschirm, nie mit einem gesprochenen Ja"):
+            self.assertEqual(asked.count(part), 1, part)
+        list(chat.send("Danke"))
+        self.assertNotIn("unterbrochen", self.script.history[-2][1])
+        self.assertNotIn("vorgelesen", self.script.history[-2][1])
 
     def test_notes_are_answered_once_even_without_the_tool(self):
         old = notes.add(self.home.notes, "KO", "schon länger offen")

@@ -20,6 +20,10 @@ JOBS = {
                  "stell um, was sich lohnt. Sag mir am Ende kurz, was du gesehen, getan und bewusst gelassen hast."),
     "notizen": ("Notizen beantworten", "Lies meine offenen Notizen aus dem Chart, beantworte sie dort und fass mir hier kurz zusammen, was wichtig ist."),
 }
+SPOKEN = ("Der Anwender spricht mit mir und hört meine Antwort vorgelesen. Ich antworte wie im Gespräch: ein bis drei kurze Sätze, gerundete "
+          "Zahlen, keine Listen, Tabellen, Links oder Sonderzeichen. Braucht es mehr, sage ich zuerst das Wichtigste und biete den Rest an. "
+          "Die Spracherkennung kann sich verhören, bei Unklarem frage ich nach. Einen Vorschlag bestätigt er auf dem Bildschirm, nie mit einem "
+          "gesprochenen Ja.")
 LOCAL_URL = "http://127.0.0.1:11434/v1"
 _GENERAL = re.compile(r"gpt-\d+(?:\.\d+)?(?:-(?!pro|chat|audio|image|realtime|search|codex|transcribe|tts)[a-z]+)?")
 
