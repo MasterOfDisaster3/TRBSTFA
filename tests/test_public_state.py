@@ -5,10 +5,14 @@ import subprocess
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from importlib.util import find_spec
 from pathlib import Path
 from unittest import mock
 
+from test_assistant import home_in
+
 from trbstfa import monitor, view
+from trbstfa.assistant.prompt import situation_parts
 from trbstfa.dashboard import build_dashboard
 
 TITLE = "Schlagzeile einer Zeitung"
@@ -110,6 +114,19 @@ class CheckedTests(unittest.TestCase):
         self.assertFalse(self.check(at(25, 22), at(27, 12))["warnung"], "am Wochenende ändert sich kein Kurs")
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIsNone(view.pruefung(Path(tmp), at(23, 12)))
+
+    def test_terminal_and_ai_say_the_same(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = home_in(tmp)
+            for days, late in ((9, True), (0, False)):
+                seen = datetime.now(timezone.utc) - timedelta(days=days)
+                (home.state / "runner.json").write_text(json.dumps({"checked": {"time": seen.isoformat(), "by": "Rechner"}}))
+                s = view.snapshot(home.state)
+                self.assertEqual((s.late, s.checked), (late, seen))
+                self.assertEqual("betrieb" in situation_parts(home), late)
+                if find_spec("rich"):
+                    from trbstfa.tui.pages import waiting_for_you
+                    self.assertEqual(any("zuletzt am" in line for line in waiting_for_you(home, s)), late)
 
 
 if __name__ == "__main__":

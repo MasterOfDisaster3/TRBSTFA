@@ -106,7 +106,7 @@ class Head(Widget):
             tabs.append(" ")
         state = ("", p.dim)
         if s.exists:
-            state = ("Bot steht", p.loss) if s.stale else ("Bot läuft", p.gain)
+            state = ("Bot steht", p.loss) if s.late else ("Bot läuft", p.gain)
         status = Rich.assemble(("Spielgeld   ", p.dim), state) if width >= 80 else Rich()
         second = Rich.assemble(tabs, " " * max(1, width - tabs.cell_len - status.cell_len), status)
         return Rich("\n", no_wrap=True).join([first, Rich("═" * width, p.rule), second, Rich("─" * width, p.rule)])
