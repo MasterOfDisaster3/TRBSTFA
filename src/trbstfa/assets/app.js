@@ -102,7 +102,7 @@ class Shell {
   }
   render(fresh) {
     if (!this.account) return; const v = this.views[this.route.area];
-    if (!this.account.exists && !['chat', 'profile'].includes(this.route.area)) { fill(v, h('div', 'empty', icon('clock'), el('p', '', 'Der Bot hat noch keinen Lauf gemacht. Sobald er startet, stehen hier Depotwert, Trades und Charts.'))); return; }
+    if (!this.account.exists && !['chat', 'profile'].includes(this.route.area)) { fill(v, h('div', 'empty', icon('clock'), el('p', '', 'Der Bot hat noch keinen Lauf gemacht. Sobald er startet, stehen hier Depotwert, Trades und Charts.')), ['home', 'portfolio'].includes(this.route.area) && this.winding()); return; }
     ({home: () => this.home(v), portfolio: () => this.portfolio(v), chart: () => this.chartView(v, fresh), history: () => this.history(v), plan: () => this.plan(v), chat: () => this.chat(v, fresh), profile: () => this.profile(v, fresh)})[this.route.area]();
   }
 
@@ -181,13 +181,20 @@ class Shell {
   portfolio(v) {
     const a = this.account, held = new Set(a.positions.map(p => p.symbol)), open = a.positions.reduce((s, p) => s + p.pnl, 0), watch = (this.market?.watch || []).filter(w => !held.has(w.symbol));
     const list = h('section', 'card', h('div', 'sumline', h('div', '', el('small', '', 'Investiert'), el('b', '', money(a.invested)), el('span', tone(open), `${gain(open)} $`)), h('div', '', el('small', '', 'Frei'), el('b', '', money(a.cash)), el('span', '', `${num(a.cash / a.total * 100, 0)} %`))), this.allocation(),
-      a.positions.map(p => { const w = this.bySymbol?.[p.symbol], r = btn('row pos-row', '', () => this.go('chart', {symbol: p.symbol}), this.badge(p.symbol), h('span', 'who', el('b', '', this.name(p.symbol)), el('small', '', `${qty(p.qty)} Stück, Einstand ${money(p.avg)}`)), sparkline(w?.spark), this.track(p), h('span', 'end', el('b', '', money(p.value)), el('small', tone(p.pnl), `${gain(p.pnl)} $ · ${gain(p.pnl_pct)} %`))); return r; }),
+      a.positions.map(p => this.posRow(p)),
       !a.positions.length && el('p', 'quiet', 'Zurzeit hält der Bot keine Aktie.'));
-    fill(v, list, h('section', 'card', this.head('Beobachtet', 'eye'), watch.length ? h('div', 'watch', watch.map(w => this.watchRow(w))) : el('p', 'quiet', this.market ? 'Keine weiteren Aktien.' : 'Kurse werden geladen …')));
+    fill(v, list, this.winding(), h('section', 'card', this.head('Beobachtet', 'eye'), watch.length ? h('div', 'watch', watch.map(w => this.watchRow(w))) : el('p', 'quiet', this.market ? 'Keine weiteren Aktien.' : 'Kurse werden geladen …')));
+  }
+  posRow(p, old) {
+    const w = this.bySymbol?.[p.symbol]; return btn('row pos-row', '', () => this.go('chart', {symbol: p.symbol}), this.badge(p.symbol), h('span', 'who', el('b', '', p.name || this.name(p.symbol)), el('small', '', `${qty(p.qty)} Stück, Einstand ${money(p.avg)}`)), sparkline(w?.spark), this.track(p, old), h('span', 'end', el('b', '', money(p.value)), el('small', tone(p.pnl), `${gain(p.pnl)} $ · ${gain(p.pnl_pct)} %`)));
+  }
+  /* Nach einem Brokerwechsel: was beim früheren Broker noch liegt. Zählt nicht zum Depotwert des neuen Kontos. */
+  winding() {
+    return (this.account.auslauf || []).filter(x => x.positionen.length).map(x => h('section', 'card', this.head(`Noch bei ${x.broker}`, 'link', null, h('span', 'chip', icon(x.verkaufen ? 'verkauf' : 'stop'), x.verkaufen ? 'wird verkauft, sobald die Börse offen ist' : 'bis Stop oder Ziel')), x.positionen.map(p => this.posRow(p, true))));
   }
   /* Stop, Einstand, Kurs und Ziel auf einer Linie */
-  track(p) {
-    if (!p.stop || !p.target) return el('span', 'track'); const bought = this.account.trades.find(t => t.symbol === p.symbol && t.side === 'kauf'), r = bought && this.ratioOf(bought), at = v => clamp((v - p.stop) / (p.target - p.stop) * 100, 0, 100), t = h('span', 'track'), line = h('i', 'line'), pos = (cls, v) => { const i = el('i', cls); i.style.left = at(v) + '%'; return i; };
+  track(p, old) {
+    if (!p.stop || !p.target) return el('span', 'track'); const bought = !old && this.account.trades.find(t => t.symbol === p.symbol && t.side === 'kauf'), r = bought && this.ratioOf(bought), at = v => clamp((v - p.stop) / (p.target - p.stop) * 100, 0, 100), t = h('span', 'track'), line = h('i', 'line'), pos = (cls, v) => { const i = el('i', cls); i.style.left = at(v) + '%'; return i; };
     line.style.setProperty('--at', at(p.avg) + '%'); t.append(line, pos('entry', p.avg), pos('now ' + (p.pnl >= 0 ? 'up' : 'down'), p.price), h('small', '', h('span', '', icon('stop'), num(p.stop)), r && Object.assign(h('span', 'mid', icon('scale'), ratioText(r.value)), {title: r.wall ? `Gerechnet bis zum nächsten Widerstand bei ${money(r.wall)}` : 'Möglicher Gewinn zu möglichem Verlust'}), h('span', '', icon('goal'), num(p.target))));
     t.title = `Stop ${money(p.stop)}, Einstand ${money(p.avg)}, Kurs ${money(p.price)}, Ziel ${money(p.target)}`; return t;
   }
@@ -429,15 +436,19 @@ class Profile {
   platforms(list) { // Status: aktiv, bereit (angebunden, nicht ausgewählt) oder geplant. Steuer, Papierkonto und Kosten können fehlen.
     const look = {aktiv: [' ok', 'check'], bereit: ['', 'link']};
     return this.card('Handelsplattformen', 'link', list.map(p => { const [cls, ico] = look[p.status] || ['', 'clock'], more = [p.steuer, p.papierkonto && 'Papierkonto möglich', typeof p.kosten_jahr === 'number' && `etwa ${num(p.kosten_jahr, 0)} € Orderkosten im Jahr`].filter(Boolean).join(' · '), can = p.status === 'bereit' && p.wechselbar;
-      return h('div', 'platform', h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), this.asking === p.id ? h('span', 'step', el('i', 'spin'), el('span', '', 'prüft')) : can ? btn('ghost', `Zu ${p.name} wechseln`, () => this.askMove(p.id, false), 'Wechseln') : h('span', 'chip' + cls, icon(ico), p.status)), can && this.moving?.id === p.id && this.confirmMove(p)); }));
+      return h('div', 'platform', h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), this.asking === p.id ? h('span', 'step', el('i', 'spin'), el('span', '', 'einen Moment')) : can ? btn('ghost', `Zu ${p.name} wechseln`, () => this.askMove(p.id, false), 'Wechseln') : h('span', 'chip' + cls, icon(ico), p.status)), can && this.moving?.id === p.id && this.confirmMove(p)); }));
   }
   /* Brokerwechsel: Der Server beschreibt erst die Folgen (warnung). Gewechselt wird nur mit bestaetigt, danach lädt die Seite neu, weil Konto, Verlauf und Gespräch andere sind. */
   async askMove(id, sell, sure = false) {
     if (this.asking) return; this.asking = id; this.render(); let r; // die Verbindung zu prüfen dauert bis zu zehn Sekunden
     try { r = await this.src.change('broker', {id, verkaufen: sell, bestaetigt: sure}); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.asking = null;
-    if (r.ok) { this.src.restart(r); return; } this.moving = r.warnung ? {id, sell, warning: r.warnung} : null; if (!r.warnung) this.app.toast(r); this.render(); this.root.querySelector(r.warnung ? '.platform-ask [aria-pressed=true]' : '.platform .ghost')?.focus();
+    if (r.ok) { this.src.restart(r); return; } this.moving = r.warnung ? {id, sell, warning: r.warnung} : r.paket_fehlt ? {id, missing: `${r.text} ${r.hinweis}`.trim()} : null; if (!this.moving) this.app.toast(r); this.render(); this.root.querySelector(r.paket_fehlt ? '.platform-ask .primary' : r.warnung ? '.platform-ask [aria-pressed=true]' : '.platform .ghost')?.focus();
+  }
+  async addPackage(id) { // die Anfrage kommt erst zurück, wenn das Paket da ist
+    this.asking = id; this.moving = null; this.render(); let r; try { r = await this.src.change('broker-paket', {id}); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.asking = null; this.app.toast(r); if (r.ok) await this.askMove(id, false); else this.render();
   }
   confirmMove(p) {
+    if (this.moving.missing) return h('div', 'platform-ask pick', el('p', '', this.moving.missing), h('div', 'acts', btn('primary', '', () => this.addPackage(p.id), 'Installieren'), btn('ghost', '', () => { this.moving = null; this.render(); }, 'Zurück')));
     const {sell, warning} = this.moving, pill = (value, text) => { const b = btn('pill', '', () => value === sell || this.askMove(p.id, value), text); b.setAttribute('aria-pressed', value === sell); return b; };
     return h('div', 'platform-ask pick', h('small', '', icon('portfolio'), 'Dein bisheriges Portfolio'), h('div', 'chips', pill(false, 'bis Stop oder Ziel halten'), pill(true, 'verkaufen')), h('p', 'fail', icon('warn'), warning),
       h('div', 'acts', btn('primary', '', () => this.askMove(p.id, sell, true), `Zu ${p.name} wechseln`), btn('ghost', '', () => { this.moving = null; this.render(); }, 'Zurück')));
