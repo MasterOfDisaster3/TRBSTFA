@@ -38,9 +38,10 @@ def _sharpe(daily: list[float], periods_per_year: int = 252) -> float:
 
 def run(closes: list[float], positions: list[int], start: int, end: int,
         fees: FeeModel, capital: float = 10_000.0, periods_per_year: int = 252,
-        fractional: bool = False) -> Result:
+        fractional: bool = False, fills: dict[int, float] | None = None) -> Result:
     """fractional=True: Bruchstücke erlaubt (z. B. IBKR bei US-Aktien), sonst nur ganze Stücke."""
-    """Simuliert Kerzen [start, end). positions[t] ist das Signal am Schluss von t."""
+    """Simuliert Kerzen [start, end). positions[t] ist das Signal am Schluss von t.
+    fills: Verkaufskurse von Stop- und Ziel-Orders je Kerze, sonst gilt der Schlusskurs."""
     cash, shares, equity_peak, max_dd = capital, 0.0, capital, 0.0
     trades, fees_paid, invested_days = 0, 0.0, 0
     daily, prev_equity = [], capital
@@ -53,16 +54,17 @@ def run(closes: list[float], positions: list[int], start: int, end: int,
         side = (shares > 0) - (shares < 0)
         if side != 0 and target != side:  # bestehende Position schließen (Verkauf bzw. Eindeckung)
             qty = abs(shares)
-            cost = fees.commission(qty, price)
+            out = fills.get(t, price) if fills else price
+            cost = fees.commission(qty, out)
             if side > 0:
-                proceeds = qty * price * (1 - impact) - cost
+                proceeds = qty * out * (1 - impact) - cost
                 cash += proceeds
                 won = proceeds > entry_value
             else:
-                outlay = qty * price * (1 + impact) + cost
+                outlay = qty * out * (1 + impact) + cost
                 cash -= outlay
                 won = outlay < entry_value
-            fees_paid += cost + qty * price * impact
+            fees_paid += cost + qty * out * impact
             closed, wins = closed + 1, wins + won
             streak = 0 if won else streak + 1
             worst_streak = max(worst_streak, streak)

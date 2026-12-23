@@ -201,7 +201,8 @@ Der Bot meldet Meilensteine (+5 %, +10 %, +15 % …) und ehrlich auch Verlustsch
 trbstfa watch --state state --config config.toml --interval 300 --decide-minutes 60
 ```
 
-- Mo–Fr 08:00–22:00 (Wien): alle 5 Minuten Kurs, stehende Orders (Stop-Loss, Trailing-Stop 8 %, Kursziel) gegen Hoch und Tief seit der letzten Prüfung und neue Nachrichten. Stündlich entscheidet er neu über die Strategie.
+- Mo–Fr 08:00–22:00 (Wien): alle 5 Minuten Kurs, stehende Orders (Stop-Loss und Kursziel) gegen Hoch und Tief seit der letzten Prüfung und neue Nachrichten. Stündlich entscheidet er neu über die Strategie.
+- Jeder Kauf braucht ein Ziel von mindestens dem Doppelten des möglichen Verlusts. Der Stop liegt knapp unter dem Tief der letzten zehn Tage, das Ziel am nächsten Widerstand. Reicht der Platz nicht, kauft der Bot nicht und schreibt den Grund in den Bericht. Verkauft wird am Stop oder am Ziel (`levels.py`). Das Strategielabor prüft die Strategien mit genau diesen Trades.
 - Ab 22:15 Tagesabschluss mit offiziellem Schlusskurs, danach Strategie-Labor mit Backtest-Gegenprüfung und, falls ein Sprachmodell angebunden ist, dessen Strategie-Ideen.
 - Nachrichten: Der Bot fragt das Sprachmodell nur, wenn eine neue Schlagzeile die Firma im Titel nennt, und gibt Strategie, Zeitrahmen (Tageskerzen) und Bestand mit. „Neu prüfen“ wird nur vorgemerkt; das Labor rechnet die Aktie mit der nächsten Tageskerze zum Tagesabschluss neu. Sofort wirken nur Kaufsperre und Verkauf sowie ein Neustart nach einer Widerlegung. Widerlegungsschwellen ändern sich höchstens einmal je neuer Kerze, „Nachkaufen“ gilt nur für Aktien im Portfolio. Das Dashboard zeigt je Strategie die nächste Prüfung.
 - Sprachmodell optional und kostenlos lokal, z. B. Ollama (`provider = "openai_compatible"`, `base_url = "http://localhost:11434/v1"`). Ohne Modell entscheidet eine Stichwortregel über Nachrichten.

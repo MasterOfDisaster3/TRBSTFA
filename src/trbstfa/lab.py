@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 
 from .backtest import Result, run
 from .fees import FeeModel
+from .levels import Planner
 from .regime import REGIMES, classify
 from .strategies import FAMILIES, StrategySpec, candidate_grid
 
@@ -74,31 +75,32 @@ def _gated(signal: list[int], regimes: list[str | None], regime: str) -> list[in
     return [s if r == regime else 0 for s, r in zip(signal, regimes)]
 
 
-def _evaluate(spec: StrategySpec, closes, regimes, regime, split, fees) -> Evaluation | None:
+def _evaluate(spec: StrategySpec, closes, regimes, regime, split, fees, planner: Planner | None = None) -> Evaluation | None:
     try:
         raw = spec.build()(closes)
     except (ValueError, ZeroDivisionError):
         return None
-    pos = _gated(raw, regimes, regime)
+    pos, fills = (planner or Planner(closes)).positions(_gated(raw, regimes, regime))
     bh = _gated([1] * len(closes), regimes, regime)
     return Evaluation(
         spec,
-        run(closes, pos, WARMUP, split, fees),
-        run(closes, pos, split, len(closes), fees),
+        run(closes, pos, WARMUP, split, fees, fills=fills),
+        run(closes, pos, split, len(closes), fees, fills=fills),
         run(closes, bh, split, len(closes), fees),
     )
 
 
-def robustness(spec: StrategySpec, closes, regimes, regime, split, fees, windows: int = 4) -> list[float | None]:
+def robustness(spec: StrategySpec, closes, regimes, regime, split, fees, windows: int = 4,
+               planner: Planner | None = None) -> list[float | None]:
     """Gegenprobe in der Vergangenheit: Netto-Ergebnis in mehreren früheren Zeitfenstern.
 
     "Hätte die Strategie auch früher funktioniert?" None = in diesem Fenster kein Trade."""
-    raw = _gated(spec.build()(closes), regimes, regime)
+    raw, fills = (planner or Planner(closes)).positions(_gated(spec.build()(closes), regimes, regime))
     size = (split - WARMUP) // windows
     out: list[float | None] = []
     for w in range(windows):
         a, b = WARMUP + w * size, WARMUP + (w + 1) * size
-        r = run(closes, raw, a, b, fees)
+        r = run(closes, raw, a, b, fees, fills=fills)
         out.append(None if r.trades == 0 else round(r.net_return_pct, 2))
     return out
 
@@ -145,7 +147,8 @@ EXCLUDED = {
 }
 
 
-def pooled_ranking(series: dict[str, list[float]], fees: FeeModel, train_share: float = 0.7) -> dict[str, list[StrategySpec]]:
+def pooled_ranking(series: dict[str, list[float]], fees: FeeModel, train_share: float = 0.7,
+                   planners: dict[str, Planner] | None = None) -> dict[str, list[StrategySpec]]:
     """Ordnet Kandidaten je Marktlage nach ihrem Median-Sharpe im Training über ALLE Aktien.
 
     Die Studie zeigte: Der beste Kandidat einer einzelnen Aktie ist im Test kaum besser als Zufall
@@ -154,17 +157,19 @@ def pooled_ranking(series: dict[str, list[float]], fees: FeeModel, train_share: 
     from statistics import median
 
     scores: dict[tuple[str, StrategySpec], list[float]] = {}
-    for closes in series.values():
+    for symbol, closes in series.items():
         if len(closes) < WARMUP + 300:
             continue
         regimes = classify(closes)
         split = WARMUP + int((len(closes) - WARMUP) * train_share)
+        planner = (planners or {}).get(symbol) or Planner(closes)
         for spec in candidate_grid():
             raw = spec.build()(closes)
             for regime in REGIMES:
                 if spec.family in EXCLUDED.get(regime, set()):
                     continue
-                train = run(closes, _gated(raw, regimes, regime), WARMUP, split, fees)
+                pos, fills = planner.positions(_gated(raw, regimes, regime))
+                train = run(closes, pos, WARMUP, split, fees, fills=fills)
                 if train.trades >= MIN_TRAIN_TRADES:
                     scores.setdefault((regime, spec), []).append(train.sharpe)
     ranking: dict[str, list[StrategySpec]] = {}
@@ -177,9 +182,11 @@ def pooled_ranking(series: dict[str, list[float]], fees: FeeModel, train_share: 
 def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: dict | None = None,
                     paper_stats: dict | None = None, train_share: float = 0.7,
                     ranking: dict[str, list[StrategySpec]] | None = None,
-                    extra: list[StrategySpec] | None = None, trials: list[dict] | None = None) -> SymbolReport:
+                    extra: list[StrategySpec] | None = None, trials: list[dict] | None = None,
+                    planner: Planner | None = None) -> SymbolReport:
     """trials: Falls übergeben, kommt jede getestete Strategie hinein, auch die verworfenen. Ohne die Zahl
     der Versuche lässt sich später nicht beurteilen, ob ein gutes Ergebnis nur ein Glückstreffer war."""
+    planner = planner or Planner(closes)  # ein Planer für alle Strategien: jeder Trade wird nur einmal gerechnet
     existing = existing or {}
     paper_stats = paper_stats or {}
     report = SymbolReport(symbol)
@@ -207,7 +214,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         for spec in grid:
             if spec.family in EXCLUDED.get(regime, set()):
                 continue
-            ev = _evaluate(spec, closes, regimes, regime, split, fees)
+            ev = _evaluate(spec, closes, regimes, regime, split, fees, planner=planner)
             note_trial(regime, spec, "sprachmodell" if spec in extra else "raster", ev)
             if ev and ev.train.trades >= MIN_TRAIN_TRADES:
                 scored.append(ev)
@@ -222,7 +229,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         shortlist = scored[:TOP_K] + [e for e in scored[TOP_K:] if e.spec in extra]
         passing = [e for e in shortlist if e.passes]
         best = next((e for e in passing
-                     if robust_ok(robustness(e.spec, closes, regimes, regime, split, fees))), None) \
+                     if robust_ok(robustness(e.spec, closes, regimes, regime, split, fees, planner=planner))), None) \
             or (passing[0] if passing else None)
 
         # 3. Verbessern
@@ -232,7 +239,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
             while improved:
                 improved = False
                 for v in mutate(best.spec):
-                    ev = _evaluate(v, closes, regimes, regime, split, fees)
+                    ev = _evaluate(v, closes, regimes, regime, split, fees, planner=planner)
                     variants_tested += 1
                     note_trial(regime, v, "variante", ev)
                     if (ev and ev.passes and ev.train.trades >= MIN_TRAIN_TRADES
@@ -245,7 +252,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         old = existing.get(regime)
         old_ev = None
         if old:
-            old_ev = _evaluate(StrategySpec(old["family"], tuple(old["params"])), closes, regimes, regime, split, fees)
+            old_ev = _evaluate(StrategySpec(old["family"], tuple(old["params"])), closes, regimes, regime, split, fees, planner=planner)
             note_trial(regime, StrategySpec(old["family"], tuple(old["params"])), "bestand", old_ev)
             paper = paper_stats.get(regime, {})
             if paper.get("return_pct", 0.0) <= MAX_PAPER_LOSS_PCT:
@@ -273,7 +280,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
             outcome = RegimeOutcome(regime, None, "keine", "Kein Kandidat besteht den Test, Bot bleibt in Cash")
         outcome.candidates_tested, outcome.variants_tested = len(grid), variants_tested
         if outcome.evaluation:
-            outcome.robust = robustness(outcome.evaluation.spec, closes, regimes, regime, split, fees)
+            outcome.robust = robustness(outcome.evaluation.spec, closes, regimes, regime, split, fees, planner=planner)
         report.outcomes.append(outcome)
         if trials is not None:
             chosen = outcome.evaluation.spec if outcome.evaluation else None

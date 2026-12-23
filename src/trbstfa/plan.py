@@ -4,6 +4,9 @@ next_actions(state, symbol, bars) fragt dieselbe Entscheidungslogik, die im Betr
 mit angenommenen Kursen ab und sucht die Schwelle, ab der sich die Entscheidung ändert. Es wird nichts geraten
 und nichts ausgeführt. Dazu kommen die stehenden Orders (Stop-Loss, Trailing-Stop, Take-Profit).
 
+Ein Kaufsignal, das an der Grundregel 2:1 scheitert (levels.py), steht als gesperrter Kauf mit dem berechneten
+Verhältnis in der Liste. So ist sichtbar, warum der Bot trotz Signal nicht kauft.
+
 Die Schwelle gilt für die nächste Prüfung. Indikatoren wandern mit jeder Tageskerze, die Schwelle wandert mit.
 """
 
@@ -15,15 +18,16 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .explain import REGIME_TEXT, strategy_text
+from .levels import LOW_DAYS, MIN_RATIO, plan_trade
 from .models import Bar, MarketSnapshot, Mode, Side
 from .paper_runner import DEFAULT_IPOS, RepertoireBrain
 from .risk_profile import annual_volatility, profile
 from .schedule import VIENNA, WEEKDAYS, next_evaluation
-from .strategies import MAX_SIGNAL_AGE, _rsi, _sma
+from .strategies import MAX_SIGNAL_AGE, StrategySpec, _rsi, _sma
 
 SPAN = 0.15   # so weit nach oben und unten wird gesucht (Anteil vom Kurs)
 STEPS = 12    # Schritte je Richtung, danach wird die Schwelle eingegrenzt
-WORDS = {"buy": "kaufen", "sell": "verkaufen", None: "halten"}
+WORDS = {"buy": "kaufen", "sell": "verkaufen", None: "halten", "refused": "kaufen"}  # refused: Signal ja, Grundregel 2:1 nein
 _SESSIONS = {".DE": ("Europe/Berlin", 17, 30), ".VI": ("Europe/Vienna", 17, 30), "": ("America/New_York", 16, 0)}
 
 
@@ -63,9 +67,23 @@ def blocked_reason(runner: dict, research: dict, symbol: str, today: str) -> str
     return None
 
 
+def money(v: float) -> str:
+    return f"{v:,.2f}".replace(",", "\0").replace(".", ",").replace("\0", ".")
+
+
+def refusal_text(code: str, trade: tuple | None) -> str:
+    if trade is None:
+        return f"Noch kein Kauf: Der Kurs steht am Tief der letzten {LOW_DAYS} Tage, ein Stop darunter läge zu nah. Der Bot wartet auf eine Erholung"
+    stop, target, ratio = trade
+    where = f"Stop {money(stop)}, Ziel {money(target)}"
+    if code == "stop_zu_weit":
+        return f"Kein Kauf: Der Stop läge weiter weg, als die Risikostufe erlaubt ({where})"
+    return f"Kein Kauf: nur {ratio:.1f}".replace(".", ",") + f" zu 1 statt mindestens {MIN_RATIO:.0f} zu 1 ({where})"
+
+
 def indicator_now(family: str, params, closes: list[float]) -> str:
     p = list(params)
-    fmt = lambda v: f"{v:,.2f}".replace(",", "\0").replace(".", ",").replace("\0", ".")
+    fmt = money
     if family in ("rsi_reversion", "trend_rsi"):
         value = _rsi(closes, p[0])[-1]
         text = f"RSI {p[0]} steht bei {fmt(value)[:-1]}" if value is not None else ""
@@ -89,7 +107,8 @@ def next_actions(state: Path | str, symbol: str, bars: list[Bar], now: datetime 
       until_price    anderes Ende des Kursbereichs, None = bis zum Rand der Suche (±15 %) oder darüber hinaus
       distance_pct   Abstand vom aktuellen Kurs in Prozent
       strategy, regime, reason, next_check
-      blocked        Text, falls ein Kauf gerade gesperrt ist, sonst None
+      blocked        Text, falls ein Kauf gerade gesperrt ist oder an der Grundregel 2:1 scheitert, sonst None
+      stop, target, ratio  Stop, Ziel und Verhältnis eines Kaufs an der Schwelle, sonst None
     Genau ein Eintrag ist "halten" oder die Handlung, die schon beim aktuellen Kurs gelten würde (now=True).
     Käufe gelten vorbehaltlich der Risikoprüfung (Positionsgröße, Cash-Reserve, Tagesverlust)."""
     state, now = Path(state), now or datetime.now(timezone.utc)
@@ -106,7 +125,7 @@ def next_actions(state: Path | str, symbol: str, bars: list[Bar], now: datetime 
         out.append({**base, "action": action, "source": source, "trigger_price": round(trigger, 4) if trigger else None,
                     "direction": direction, "until_price": None, "strategy": None, "regime": None,
                     "distance_pct": round((trigger / price - 1) * 100, 2) if trigger else 0.0,
-                    "now": False, "reason": reason, **extra})
+                    "now": False, "stop": None, "target": None, "ratio": None, "reason": reason, **extra})
 
     ipo_cfg = _load(state / "ipo.json", DEFAULT_IPOS).get(symbol)
     if ipo_cfg:
@@ -125,16 +144,22 @@ def next_actions(state: Path | str, symbol: str, bars: list[Bar], now: datetime 
 def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, blocked, now) -> None:
     prof = profile(runner.get("risk_level", 5))
     brain = RepertoireBrain(repertoire, {symbol: held} if held else {})
-    brain.profile = prof
+    brain.profile, brain.opened = prof, runner.get("open", {})
+    highs, lows = [b.high for b in done], [b.low for b in done]
     if runner.get("horizon_end"):
         brain.days_left = (date.fromisoformat(runner["horizon_end"]) - now.date()).days
 
     def ask(x: float) -> tuple:
-        """(Handlung, Strategie, Marktlage, Grund laut Bot), wenn der Kurs bei der nächsten Prüfung bei x steht."""
+        """(Handlung, Strategie, Marktlage, Grund laut Bot, (Stop, Ziel, Verhältnis)), wenn der Kurs bei der nächsten Prüfung bei x steht."""
         bar = Bar(now, x, x, x, x, 0.0)
         proposal = brain.propose(MarketSnapshot(symbol, "USD", x, {"1d": done + [bar]}, time=now), Mode.SINGLE_STOCK)
         side = {Side.BUY: "buy", Side.SELL: "sell"}[proposal.side] if proposal else None
-        return side, brain.last_strategy.get(symbol), brain.last_regime.get(symbol), brain.last_why.get(symbol)
+        code, trade = brain.last_why.get(symbol), None
+        if side == "buy" or code in ("ziel_zu_nah", "stop_zu_weit", "kein_stop"):
+            if level := plan_trade(highs + [x], lows + [x], x, prof.stop_pct):
+                trade = (round(level.stop, 4), round(level.target, 4), round(level.ratio, 2))
+            side = side or "refused"
+        return side, brain.last_strategy.get(symbol), brain.last_regime.get(symbol), code, trade
 
     grid = [price * (1 + SPAN * k / STEPS) for k in range(-STEPS, STEPS + 1)]
     answers = [ask(x) for x in grid]
@@ -152,8 +177,11 @@ def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, bloc
     current = ask(price)
 
     def why(answer: tuple) -> str:
-        side, label, regime, code = answer
-        rule = next((e for r, e in repertoire.get(symbol, {}).items() if e and f"{e['family']}{tuple(e['params'])}" == label), None)
+        side, label, regime, code, _ = answer
+        if code == "plan_laeuft":
+            return "Mit festem Stop und Ziel gekauft: Verkauft wird an einer dieser beiden Orders, nicht vorher."
+        spec = StrategySpec.parse(label)
+        rule = {"family": spec.family, "params": spec.params} if spec else None
         place = REGIME_TEXT.get(regime, "Marktlage unbekannt")
         if not rule:
             return f"{place}: keine geprüfte Strategie für diese Marktlage" + (", daher Verkauf" if side == "sell" else ", der Bot bleibt in Cash")
@@ -168,15 +196,20 @@ def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, bloc
             return f"Kaufsignal steht schon länger als {MAX_SIGNAL_AGE} Kerze, der Einstieg ist verpasst. Der Bot wartet auf das nächste neue Signal: {buy}. {note}"
         return f"{sell if held else buy}. {note}".strip() + ("" if note.endswith(".") else ".")
 
-    word = WORDS[current[0]]
-    entry(word, "strategie", None, None, why(current), strategy=current[1], regime=current[2], now=True,
-          blocked=blocked if word == "kaufen" else None)
+    def levels(trade: tuple | None) -> dict:
+        return dict(zip(("stop", "target", "ratio"), trade)) if trade else {}
+
+    if current[0] == "refused":  # beim heutigen Kurs passiert nichts, der Grund ist die Grundregel und nicht das Signal
+        entry("halten", "strategie", None, None, f"Kaufsignal da. {refusal_text(current[3], current[4])}. {why(current)}",
+              strategy=current[1], regime=current[2], now=True, **levels(current[4]))
+    else:
+        word = WORDS[current[0]]
+        entry(word, "strategie", None, None, why(current), strategy=current[1], regime=current[2], now=True,
+              blocked=blocked if word == "kaufen" else None, **levels(current[4]))
     merged: list[list] = []  # grenzen gleiche Handlungen aneinander, zählt die Schwelle, die der Kurs zuerst erreicht
     for lo, hi, answer in parts:
         if merged and merged[-1][2][0] == answer[0] and not merged[-1][0] <= price <= merged[-1][1] and not lo <= price <= hi:
             merged[-1][1] = hi
-            if hi < price:
-                merged[-1][2] = answer
         else:
             merged.append([lo, hi, answer])
     for lo, hi, answer in merged:
@@ -184,9 +217,11 @@ def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, bloc
             continue
         below = hi < price
         at_edge = lo <= grid[0] if below else hi >= grid[-1]
+        answer = ask(hi if below else lo)  # Grund und Verhältnis genau an der Schwelle
         entry(WORDS[answer[0]], "strategie", hi if below else lo, "unter" if below else "ueber", why(answer),
               strategy=answer[1], regime=answer[2], until_price=None if at_edge else round(lo if below else hi, 4),
-              blocked=blocked if answer[0] == "buy" else None)
+              blocked=None if answer[0] == "sell" else blocked or (refusal_text(answer[3], answer[4]) if answer[0] == "refused" else None),
+              **levels(answer[4]))
 
 
 def _ipo_actions(entry, ipo: dict, held, price, cfg: dict, blocked, now) -> None:

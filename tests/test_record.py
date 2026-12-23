@@ -123,7 +123,10 @@ class RecordTests(unittest.TestCase):
             self.assertEqual(news[0]["items"][0]["title"], "AAA agrees to acquire BBB")
 
     def test_buy_is_recorded_and_broken_recorder_does_not_stop_trading(self):
-        data = {"AAA": synthetic(1300, 2), "EURUSD=X": synthetic(10, 4)}
+        bars = synthetic(1300, 2)
+        top = max(b.high for b in bars[-130:])  # neues Hoch nach ruhigen Tagen: kein Widerstand, Stop nah genug
+        bars += [Bar(bars[-1].time + timedelta(days=i), top, top, top * 0.98, top, 1) for i in range(1, 13)]
+        data = {"AAA": bars, "EURUSD=X": synthetic(10, 4)}
         rep = {"AAA": {r: {"family": "sma_cross", "params": [2, 3], "test": {"net_return_pct": 1, "sharpe": 1}}
                        for r in ("aufwaerts", "abwaerts", "seitwaerts", "volatil")}}
 
@@ -137,7 +140,7 @@ class RecordTests(unittest.TestCase):
                 state.mkdir()
                 (state / "repertoire.json").write_text(json.dumps(rep))
                 now = data["AAA"][-1].time + timedelta(hours=15)
-                px = max(b.close for b in data["AAA"][-5:]) * 1.05
+                px = top * 1.03
                 report = run_paper_step(state, ["AAA"], fetch=lambda s: data[s], recorder=rec, risk_level=9,
                                         live_price=lambda s: [Bar(now, px, px, px, px, 1)])
                 self.assertIn("Bisher 1 Transaktionen", report)
