@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.934099949467831,
+  "fx_rate_to_eur": 0.9342000228076177,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1639,6 +1639,10 @@
     {
       "time": "2026-12-23T00:00:36+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T00:30:49+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1646,11 +1650,11 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "2e0ce3a9-3227-3f9e-8ca9-5d9b0fdd9cd0",
       "141cebbd-19ab-3b10-b71c-6592ff817194",
       "e60f716b-505e-3f6a-809a-d030d2491cb3",
       "3f37387d-4525-3402-9d2e-4098e49e5f24",
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
-      "d55982a2-a47b-39c1-9c03-e31778904432",
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3c888f43-50f4-39bb-8c29-08a942155032",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
@@ -1663,6 +1667,7 @@
       "654a4548-42b7-32cf-8e29-d37a19f07e98",
       "20a262f9-6141-3639-9afe-228fab2ed9a7",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
+      "d55982a2-a47b-39c1-9c03-e31778904432",
       "09464203-ec80-355b-95fd-251417d13d0c",
       "152a78d4-48a0-368d-b95f-6aae7b9d3ad3",
       "e08f2cfa-4ec7-3013-a7b7-8bc210c33d72",
@@ -1925,20 +1930,26 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
-      "15d8f29c-23e5-4b61-a6fc-5e8c67156721",
+      "6514fb41-0ef1-35ad-9029-1d24995e1f70",
+      "31e10e06-c409-3944-be0d-fbe527ceab2f",
+      "7cb8e8ce-9ff3-3e2c-9709-328cdc410951",
+      "0fabdc4d-9b31-3885-908c-511cf4f3e699",
       "3b04e3ba-ff1f-3f46-a34e-6375a1cd85d5",
       "4b95faee-019b-30ff-a640-e83e5f9309eb",
       "6a362fce-fc27-385f-8a95-4f4907233be8",
       "58176187-20c0-37ec-a218-698706b4e5f4",
-      "b0a507f2-065b-3955-888b-f00e8a70b527",
-      "53fb2486-e2b9-3f7d-838e-b9e9668025f6",
-      "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
-      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
+      "31205f23-1cb2-3a62-9df2-8baeb7d0a7a1",
+      "7d1aaa32-106f-3857-a9df-da9d56f62651",
       "71d3617f-31a7-33c6-9e36-c7169a64b0c1",
       "9cb86508-d979-3895-9e2e-68f43da99950",
       "963042dc-68e3-30cf-9505-44d7020627b1",
       "57ba0467-6fe3-31ea-aa9b-0ad38e88e11a",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
+      "15d8f29c-23e5-4b61-a6fc-5e8c67156721",
+      "b0a507f2-065b-3955-888b-f00e8a70b527",
+      "53fb2486-e2b9-3f7d-838e-b9e9668025f6",
+      "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
+      "8801bb3c-bdad-38a1-bf4f-7da23f6ad2a6",
       "35e03f3c-580a-3989-a7af-c081f9fe3175",
       "e25d648d-56d6-3398-8ab1-c9913f2a2b9e",
       "07e29a5e-de0e-3566-bee7-5e86726692a8",
@@ -2218,13 +2229,7 @@
       "56a11e1d-067b-38a7-9eb6-476a1b94b7fb",
       "27cd8fc3-da6c-4d45-8ebe-99fa898bf1c8",
       "3baf50a1-e4dc-3e12-b65b-5844ee52d449",
-      "7aeaf587-cdd0-3463-abc1-a7eb9d7fc8c7",
-      "bce00462-c5c1-3f2c-b579-312832198b80",
-      "94d176e2-0c29-30df-9b9f-77cf2afc1d11",
-      "7086a3db-4854-3b68-939a-3947f9b47459",
-      "6697a2a4-9444-3570-9832-3e044d039a60",
-      "1b48fcdd-abe8-39cf-b554-5d45847fb1e5",
-      "b78cf33a-edd1-3b32-8529-60bb28dded0e"
+      "7aeaf587-cdd0-3463-abc1-a7eb9d7fc8c7"
     ],
     "AMZN": [
       "5a8d137c-59e5-3319-a7a7-29522e6fadbb",
@@ -2728,8 +2733,8 @@
     ],
     "JPM": [
       "fb5ae718-eed8-38a4-ab07-1324607e4d77",
-      "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
       "6a2f9b2c-4b75-386f-abea-48e050125ae7",
+      "291bf219-71e3-3ddc-bb0c-fce670f9ce9f",
       "dc2e8c92-d476-3a00-bb12-f2b95fb1fad1",
       "dc882831-1140-3cec-9382-9a3243d9fb8c",
       "5995b9b8-08e5-3ac0-9c50-ed51d4ee2336",
@@ -2965,13 +2970,14 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
       "5d9d9a10-14e6-4371-a99f-07f627b6131b",
+      "539e2e17-b1e4-32d3-8d8e-7a5d6ab4e539",
       "97b3ed6d-071c-3e3e-b0f5-94f87aee7e49",
       "64496c9a-f558-3e43-a7c5-80b63e557840",
       "51a680eb-d38d-37ed-a32d-d88b3692c161",
@@ -2984,9 +2990,9 @@
       "6670b852-7856-3a6c-aa86-684baf1e69af",
       "38810283-db83-3049-a3f2-ea129dbc350d",
       "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
-      "3c5d9822-a059-323d-b1b9-211ada374f2d",
       "c0b88e7f-780e-34bb-8659-82d27dfa4626",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
+      "3c5d9822-a059-323d-b1b9-211ada374f2d",
       "28c9871e-0ca3-3a6d-b6fa-94ce6ec1f3b0",
       "881bc7ab-9f48-326c-a72d-e3dae56f396e",
       "6240822f-8b8b-4b39-b060-1440946dae99",
@@ -3221,55 +3227,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T15:50:12+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "die neuen Schlagzeilen beziehen sich auf Marktentwicklungen und individuelle Firmenbewegungen, die im aktuellen Strategie-Rahmen noch nicht sichtbar sind. Die Makroindikatoren weisen uneinsheitliche Trends auf, was keine klare Handlungsanweisung liefert.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Mitch Gould Brings His Own Brand to the Amazon Category He Helped Build",
-          "link": "https://finance.yahoo.com/healthcare/articles/mitch-gould-brings-own-brand-154000898.html?.tsrc=rss"
-        },
-        {
-          "title": "Voice and Speech Recognition Market Forecast to Grow from $15.2 Billion (2025) to $51.5 Billion by 2034, Profiling Microsoft, Google, Amazon & 10 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/ai/articles/voice-speech-recognition-market-forecast-154000704.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:50:15+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Gewinnpotenzial durch wachsendes AI- und Cloud-Bewusstsein, aber Risiken durch Regulierung und Wettbewerbsdruck.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Voice and Speech Recognition Market Forecast to Grow from $15.2 Billion (2025) to $51.5 Billion by 2034, Profiling Microsoft, Google, Amazon & 10 Other Key Players",
-          "link": "https://finance.yahoo.com/technology/ai/articles/voice-speech-recognition-market-forecast-154000704.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T15:50:27+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "Die Schlagzeilen deuten auf neue Entwicklungen im AI-Sektor hin, was die strategische Grundlage für ANT ändern könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic's new public limits with its models come with a twist",
-          "link": "https://finance.yahoo.com/video/anthropics-new-public-limits-with-its-models-come-with-a-twist-154916483.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T15:55:09+00:00",
       "symbol": "MSFT",
@@ -6372,6 +6329,63 @@
           "link": "https://finance.yahoo.com/markets/crypto/articles/zcash-rallies-31-anthropic-research-231329192.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T00:30:16+00:00",
+      "symbol": "AAPL",
+      "decision": "neu_pruefen",
+      "reason": "Apple hat positive Veröffentlichungen bezüglich der Verkaufsleistungen ihrer Produkte und gibt indirekt eine optimistische Nachricht über den AI-Markt. Dieses Ereignis könnte die Grundlage der Strategie ändern und es lohnt sich, die aktuelle Situation neu zu prüfen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Is Apple (AAPL) Fully Valued As AI Devices And Services Lift Sentiment?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-fully-valued-ai-001312696.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T00:30:22+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Gemischtes Lagebild und Technologie-Sektorenberichte weisen weder auf klare positive noch negative Auswirkungen hin. Die technischen Indikatoren und makroökonomischen Faktoren deuten auch nicht auf eine Notwendigkeit zur Taktikänderung. Es besteht keine klare Anomalie, die die laufende Strategie bee",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "5 Non-Tech Stocks That Beat Nvidia Over the Last 5 Years",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/5-non-tech-stocks-beat-001718928.html?.tsrc=rss"
+        },
+        {
+          "title": "Cardinal Health (CAH) Overtook Nvidia in November. What Changed?",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/cardinal-health-cah-overtook-nvidia-001328775.html?.tsrc=rss"
+        },
+        {
+          "title": "Even If We Exclude Its Dividends, Valero Energy (VLO) Still Beats Nvidia’s 5-Year Total Return",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/even-exclude-dividends-valero-energy-001309169.html?.tsrc=rss"
+        },
+        {
+          "title": "Opinion: Nvidia’s Estimates Are “Likely Too High on End-Demand,” per Dan Niles. Here’s the Downside Scenario",
+          "link": "https://www.tikr.com/blog/opinion-nvidias-estimates-are-likely-too-high-on-end-demand-per-dan-niles-heres-the-downside-scenario?ref=yahoofinance&tlnk=yf-261222-v87r3mwh&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T00:30:47+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf SpaceX und Anthropic, was keinen direkten Einfluss auf die laufende Strategie hat. Der Rohstoffindex weist gemischte Bewegungen auf, was keinen klaren Trend in Richtung Anthropic zeigt. Die Makro-Marktindikatoren sind im Moment gemischt und weisen weder eine klare ",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Dan Ives Raises SpaceX Price Target To $250 After First Full Starship Recovery, Sets $200 Anthropic Bull Case",
+          "link": "https://stocktwits.com/news-articles/markets/equity/dan-ives-raises-space-x-price-target-to-250-after-first-full-starship-recovery-sets-200-anthropic-bull-case/cNdK2nwRaIh?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6414,6 +6428,12 @@
       "timeframe": "1d",
       "count": 1,
       "reason": "Neue Nachrichten betreffen die Konzernwechsel-Thematik, die als Risiko genannt wurde. Dieses Ereignis könnte die Grundlage für die Strategie ändern."
+    },
+    "AAPL": {
+      "since": "2026-12-23T00:30:18+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "Apple hat positive Veröffentlichungen bezüglich der Verkaufsleistungen ihrer Produkte und gibt indirekt eine optimistische Nachricht über den AI-Markt. Dieses Ereignis könnte die Grundlage der Strategie ändern und es lohnt sich, die aktuelle Situation neu zu prüfen."
     }
   }
 }

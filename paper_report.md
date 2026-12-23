@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,341.00 |
-| Marktwert Portfolio | 1,855.30 | 1,733.04 |
-| Liquidität (Cash) | 8,170.85 | 7,632.39 |
-| **Depotwert gesamt** | **10,026.15** | **9,365.43** |
+| Startkapital | 10,000.00 | 9,342.00 |
+| Marktwert Portfolio | 1,855.30 | 1,733.22 |
+| Liquidität (Cash) | 8,170.85 | 7,633.21 |
+| **Depotwert gesamt** | **10,026.15** | **9,366.43** |
 | **Performance seit Start** | **+26.15 (+0.26 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.18 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.54
+- AAPL (aufwaerts): hold – Kurs 341.54; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Apple hat positive Veröffentlichungen bezüglich der Verkaufsleistungen ihrer Produkte und gibt indirekt eine optimistische Nachricht über den AI-Markt. Dieses Ereignis könnte die Grundlage der Strategie ändern und es lohnt sich, die aktuelle Situation neu zu prüfen.)
 - MSFT (aufwaerts): hold – Kurs 458.91
-- NVDA (volatil): hold – Kurs 134.93
+- NVDA (volatil): hold – Kurs 134.93; 4 neue Meldung(en), Sprachmodell: unveraendert (Gemischtes Lagebild und Technologie-Sektorenberichte weisen weder auf klare positive noch negative Auswirkungen hin. Die technischen Indikatoren und makroökonomischen Faktoren deuten auch nicht auf eine Notwendigkeit zur Taktikänderung. Es besteht keine klare Anomalie, die die laufende Strategie bee)
 - AMZN (aufwaerts): hold – Kurs 272.83
 - GOOGL (abwaerts): hold – Kurs 289.92
-- META (aufwaerts): hold – Kurs 732.04; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Entwicklungen in AI und KI, potentielle Chancen im Metaverse, obwohl gesundheitsbedingte Risiken und Zuwächse in Rohstoffkursen aufmerksam bleiben - keine Kursrelevanten Neuigkeiten zur aktuellen Strategie)
+- META (aufwaerts): hold – Kurs 732.04
 - JPM (seitwaerts): hold – Kurs 307.50
 - XOM (aufwaerts): hold – Kurs 158.67
 - KO (aufwaerts): hold – Kurs 93.28
