@@ -9,6 +9,7 @@ body:has(.trb-app){margin:0;background:#f3f4f6}
 .trb-app .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .trb-app small{font-size:13px;color:var(--mute)}
 .trb-app small .ico{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+.asset-head small svg.ico{margin-left:9px}.toggle{white-space:nowrap}.shut{color:var(--mute)}.shut .ico{width:14px;height:14px;vertical-align:-2px;margin-right:5px}.trb-app small .tagico .ico{margin-right:5px}
 .trb-app b{font-weight:600;font-variant-numeric:tabular-nums}
 .trb-app :focus-visible{outline-color:var(--brand)}
 
@@ -121,7 +122,7 @@ button.row:hover .badge{background:var(--card)}
 
 /* Chart */
 .v-chart{grid-template-columns:270px minmax(0,1fr);align-items:start}
-.v-chart>.quiet{grid-column:1/-1}
+.v-chart>.quiet,.v-chart>.empty{grid-column:1/-1}
 .v-chart>.list{background:var(--card);border-radius:16px;padding:8px 16px;position:sticky;top:66px;max-height:calc(100vh - 84px);overflow-y:auto;scrollbar-width:thin}
 .v-chart .list .row{grid-template-columns:42px minmax(0,1fr) 46px auto;gap:9px}.list .row[aria-current]{background:var(--soft)!important}.list .row[aria-current] .badge{background:var(--ink);color:var(--card)}.list .who b{font-size:14px}.list .end b{font-size:14px}
 .stage{display:grid;gap:12px}
@@ -192,12 +193,13 @@ button.row:hover .badge{background:var(--card)}
   .trb-app>.top{padding:8px 14px;gap:16px}.metric small{font-size:12px}.metric b{font-size:14.5px}.metric i{display:none}
   .trb-app[data-area=home] .metric{display:none}.status{padding:0 10px!important}.trb-app:not([data-area=home]) .status span{display:none}.pop{right:12px}
   .trb-app>main{padding:4px 12px 20px}.view{gap:10px}.card{padding:12px 14px}.hero{padding:14px 14px 10px}
-  .hero-tools{flex-direction:column-reverse;align-items:flex-end}.hero-tools .toggle{height:32px}.hero-chart{height:210px}
+  .hero-tools{flex-direction:column-reverse;align-items:flex-end}.hero-tools .toggle{height:32px;padding:0 2px!important}.hero-top{gap:8px}.hero-value{font-size:32px}.hero-chart{height:210px}
   .facts{grid-template-columns:1fr 1fr;gap:8px}.fact{padding:11px 13px!important}.fact b{font-size:17px}.fact:first-child:nth-last-child(odd){grid-column:1/-1}
   .row.asset{grid-template-columns:42px minmax(0,1fr) 54px auto;gap:10px}.row.watch-row{grid-template-columns:42px minmax(0,1fr) 54px auto;gap:10px}
   .item .row.trade .mid{display:none}.detail{padding:2px 8px 12px 8px}.segs.big button{padding:0 11px!important}
   .asset-head{padding:8px 12px 8px 4px;gap:8px}.asset-head h1{font-size:17px}.asset-head .own{display:none}
-  .access-edit{padding-left:0}.said{left:50%;width:max-content;bottom:calc(76px + env(safe-area-inset-bottom))}.levels button{height:70px}
+  .wide{display:none}.access-edit{padding-left:0}.said{left:50%;width:max-content;bottom:calc(76px + env(safe-area-inset-bottom))}.levels button{height:70px}
   .talk{height:calc(100dvh - 142px - env(safe-area-inset-bottom))}
 }
+@media (max-width:430px){.nav button{font-size:10px}}
 @media (prefers-reduced-motion:reduce){.trb-app *{transition:none!important}.spin{animation-duration:2.4s}}
