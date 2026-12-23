@@ -4,34 +4,34 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,371.00 |
-| Marktwert Portfolio | 923.85 | 865.74 |
-| Liquidität (Cash) | 9,105.74 | 8,532.98 |
-| **Depotwert gesamt** | **10,029.59** | **9,398.72** |
-| **Performance seit Start** | **+29.59 (+0.30 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.42 % | |
+| Startkapital | 10,000.00 | 9,370.00 |
+| Marktwert Portfolio | 921.92 | 863.84 |
+| Liquidität (Cash) | 9,105.74 | 8,532.07 |
+| **Depotwert gesamt** | **10,027.66** | **9,395.92** |
+| **Performance seit Start** | **+27.66 (+0.28 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9370 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.19
-- MSFT (aufwaerts): hold – Kurs 457.26; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- NVDA (volatil): hold – Kurs 136.24; 3 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- AMZN (aufwaerts): hold – Kurs 272.14
-- GOOGL (abwaerts): hold – Kurs 289.14; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- META (aufwaerts): hold – Kurs 731.53
-- JPM (seitwaerts): hold – Kurs 307.95
-- XOM (aufwaerts): hold – Kurs 158.71
-- KO (aufwaerts): hold – Kurs 93.58
-- SPY (seitwaerts): hold – Kurs 730.48; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- SH (abwaerts): hold – Kurs 33.55
-- PSQ (abwaerts): hold – Kurs 26.59
+- AAPL (aufwaerts): hold – Kurs 341.29
+- MSFT (aufwaerts): hold – Kurs 454.93; 7 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- NVDA (volatil): hold – Kurs 135.58; 3 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- AMZN (aufwaerts): hold – Kurs 270.89; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- GOOGL (abwaerts): hold – Kurs 287.64; 4 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- META (aufwaerts): hold – Kurs 727.00; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- JPM (seitwaerts): hold – Kurs 307.31
+- XOM (aufwaerts): hold – Kurs 158.88
+- KO (aufwaerts): hold – Kurs 93.76
+- SPY (seitwaerts): hold – Kurs 728.99; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- SH (abwaerts): hold – Kurs 33.62
+- PSQ (abwaerts): hold – Kurs 26.67
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 307.95 | 923.85 | +1.17 |
+| JPM | 3 | 304.38 | 307.31 | 921.92 | +0.96 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
