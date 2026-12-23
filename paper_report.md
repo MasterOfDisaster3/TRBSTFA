@@ -13,18 +13,18 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.54
-- MSFT (aufwaerts): hold – Kurs 458.91
-- NVDA (volatil): hold – Kurs 134.93; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Gewinnwarnung oder Übernahme, Regulierung oder Verbot, das diese Firma direkt trifft)
-- AMZN (aufwaerts): hold – Kurs 272.83
-- GOOGL (abwaerts): hold – Kurs 289.92
-- META (aufwaerts): hold – Kurs 732.04
-- JPM (seitwaerts): hold – Kurs 307.50
-- XOM (aufwaerts): hold – Kurs 158.67
-- KO (aufwaerts): hold – Kurs 93.28
-- SPY (seitwaerts): hold – Kurs 728.70
-- SH (seitwaerts): hold – Kurs 33.96
-- PSQ (seitwaerts): hold – Kurs 27.09
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Entwicklungen im AI-Area und Metaverse, trotz Gesundheitsrisiken und Zuwächsen in Rohstoffkursen, keine direkte Auswirkung der Schlagzeile auf die laufende Strategie)
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (seitwaerts): hold – Kein Signal
+- PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)

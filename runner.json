@@ -1899,6 +1899,10 @@
     {
       "time": "2026-12-23T11:30:45+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T11:31:11+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2510,11 +2514,13 @@
       "585df3c5-135e-3a32-a0b6-18b1417730b0",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
-      "392713ba-1c62-327d-a91c-36138ab0bb0d",
+      "6add9602-cc56-3d52-96b3-ba8b6b022d65",
       "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
       "85e682da-50e4-35d0-850b-43e1b89d0d81",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
+      "d90c1302-0923-3835-b1dd-d53c94a35a0e",
+      "392713ba-1c62-327d-a91c-36138ab0bb0d",
       "e14e2d6c-d408-39e2-a9b9-5366ae422ceb",
       "6b2ad7d2-463f-336c-b39a-3d49dd6d2501",
       "1cc78726-f145-304b-b6fd-4f857957c884",
@@ -2894,6 +2900,7 @@
     ],
     "META": [
       "6d2339c4-95f0-49ea-8235-47863fb8b4d1",
+      "ff851edb-1072-3bc3-89d7-5c926b373dab",
       "20ae2dc6-bde4-370e-bb3a-ea13f1c3d032",
       "9b7e3733-5ea7-33a6-9f52-c62909fbf045",
       "c6bdf77a-f395-358d-826c-1a2ae4eaf8a1",
@@ -2902,17 +2909,19 @@
       "ee36d714-1e5c-328c-8289-17b1970c2770",
       "43be1789-4ceb-3aff-8772-45f2aba64998",
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
-      "6431c90c-f958-4c5a-86be-f3f8af9303f5",
-      "92e80596-9251-3beb-9ed1-a315b311a25c",
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
       "e3e3fe0c-aab5-3983-b741-3c59eb383607",
+      "c06ae8d6-ab73-3774-aa93-6767021c1276",
+      "d90c1302-0923-3835-b1dd-d53c94a35a0e",
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "e98d1c79-f92d-36d2-aace-de9e202fa557",
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
       "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
-      "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
+      "6431c90c-f958-4c5a-86be-f3f8af9303f5",
+      "92e80596-9251-3beb-9ed1-a315b311a25c",
+      "b927a552-d72b-3654-b925-2f3e0a04edd4",
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "df8a139c-c02e-46ef-aa8c-08e34d0fd482",
       "437b774e-f02b-378a-acb1-99d3385d582f",
@@ -3285,13 +3294,14 @@
       "43abbf44-7d1e-3237-a4f8-84a8c4907d37",
       "c5d2431c-3d2d-341d-89e1-6e4884072cd2",
       "a6e48621-4872-3c51-80c2-5167457eeb6a",
-      "9b62f705-083a-3f46-8cf2-fe3481ef2cde",
       "3ab0df68-cbc0-3e95-bed9-2bff098d8f62",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
+      "9a738784-10f5-36b1-8bc8-2733b1be74d5",
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "592c2b3b-987d-3430-87c5-4487271ea785",
+      "9b62f705-083a-3f46-8cf2-fe3481ef2cde",
       "eb08aec8-edcb-3cf6-9417-74854e9895e5",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
@@ -3549,49 +3559,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:55:16+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "AI investors are getting way too comfortable with a spending boom that could go wrong",
-          "link": "https://finance.yahoo.com/technology/article/ai-investors-are-getting-way-too-comfortable-with-a-spending-boom-that-could-go-wrong-175227642.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:55:17+00:00",
-      "symbol": "META",
-      "decision": "neu_pruefen",
-      "reason": "Mögliche Nachwirkungen von Zinskürzungen, Wachsende Konkurrenz durch OpenAI und andere Technologie-Unternehmen, Durchsetzung von Daten-Center-Kräften könnte vorteilhaft sein, aber auch Risiken darstellen, Unbestimmtheiten in der AI-Branche können Risiken für die Aktie bieten",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Judge: Advocates Can Proceed With 'Scam Ads' Suit Against Meta",
-          "link": "https://www.mediapost.com/publications/article/420268/judge-advocates-can-proceed-with-scam-ads-suit.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T18:00:12+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Anthropic Makes Bold Move Amid Stock Selloff",
-          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-makes-bold-move-amid-175353500.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T18:00:13+00:00",
       "symbol": "NVDA",
@@ -6704,6 +6671,51 @@
           "link": "https://finance.yahoo.com/media-advertising/articles/metas-16-8-billion-settlement-111835115.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T11:31:00+00:00",
+      "symbol": "AMZN",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Amazon Makes Major Nuclear Power Move to Fuel AI",
+          "link": "https://finance.yahoo.com/energy/articles/amazon-makes-major-nuclear-power-111839981.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:31:02+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "positive Entwicklungen im AI-Area und Metaverse, trotz Gesundheitsrisiken und Zuwächsen in Rohstoffkursen, keine direkte Auswirkung der Schlagzeile auf die laufende Strategie",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Meta's $16.8 Billion Settlement Sparks Fresh Debate",
+          "link": "https://finance.yahoo.com/media-advertising/articles/metas-16-8-billion-settlement-111835115.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:31:10+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet auf positive Entwicklungen hin, ist jedoch zu kurzfristig und spezifisch, um die Strategie augenblicklich zu beeinflussen. Die nächste Kerze wird erst zum Tagesabschluss sichtbar.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic: Wall Street Sees a Massive Opportunity as Revenue Explodes 45-Fold",
+          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-wall-street-sees-massive-111818533.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6738,8 +6750,8 @@
     "AMZN": {
       "since": "2026-12-22T22:30:22+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft). AI Shopping Agents ‘Pose a Huge Threat’ to Amazon’s Ad Windfall deutet auf potenzielle strategische Veränderungen oder Geschäftsrisiken hin."
+      "count": 3,
+      "reason": ""
     },
     "GOOGL": {
       "since": "2026-12-22T23:00:24+00:00",
