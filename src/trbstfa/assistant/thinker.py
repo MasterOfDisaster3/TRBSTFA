@@ -1,0 +1,87 @@
+"""Der Rundgang: Der Denker läuft ohne Gespräch, sieht sich das ganze System an und stellt es besser ein.
+
+Zwei Wege, beide nur auf Wunsch des Anwenders:
+- `trbstfa think` startet einen Rundgang sofort.
+- `[thinker] enabled = true` in config.toml startet ihn einmal am Tag nach Börsenschluss, direkt vor dem Labor. So
+  werden seine Ideen noch am selben Abend getestet.
+
+Dürfen darf er dabei dasselbe wie im Gespräch. Risikostufe, Horizont und Verlustgrenze kann er nur vorschlagen; der
+Vorschlag wartet auf `trbstfa confirm`. Was er getan hat, steht in data/denker.jsonl und in der CLI unter „Verlauf“.
+"""
+
+from __future__ import annotations
+
+import tomllib
+from pathlib import Path
+
+from .. import view
+from . import memory
+from .home import Home
+from .providers import ChatConfig, create, read_config
+from .session import Failure, Provider, ProposalReady, ProviderError, Session, Text, ToolFinished
+from .tools import CHANGING, Toolbox, save_pending
+
+TASK = """\
+Zeit für meinen Rundgang. Gerade sitzt niemand davor, Rückfragen beantwortet mir also keiner.
+Ich nehme mir das System vor wie am Ende eines Börsentags: Was ist passiert, was hat funktioniert, was nicht, und woran \
+lag es? Wo verschenkt der Bot Rendite, wo geht er ein Risiko ein, das sich nicht lohnt? Was weiß ich heute, das ich beim \
+letzten Mal nicht wusste, und haben meine letzten Änderungen bewirkt, was ich erwartet habe?
+Danach handle ich, wenn es etwas zu tun gibt: Strategien testen und vormerken, die kleineren Modelle besser anweisen, \
+Stellschrauben drehen, offene Notizen beantworten, mir etwas merken. Lieber eine Änderung, deren Wirkung ich später \
+ablesen kann, als fünf auf einmal. Gibt es keinen guten Grund, lasse ich alles, wie es ist.
+Zum Schluss schreibe ich in höchstens zehn Sätzen, was ich gesehen, getan und bewusst gelassen habe. Das liest der Mensch, \
+und ich lese es beim nächsten Rundgang."""
+
+
+def config(path: Path) -> tuple[bool, ChatConfig]:
+    """(täglicher Rundgang eingeschaltet, Sprachmodell). Ohne eigenes Modell in [thinker] gilt das aus dem Gespräch."""
+    raw = tomllib.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    section = raw.get("thinker", {})
+    if section.get("provider"):
+        cfg = ChatConfig(section["provider"], section.get("model", ""), section.get("base_url", ""), section.get("api_key_env", ""))
+    else:
+        cfg = read_config(path)
+    return section.get("enabled") is True, cfg
+
+
+def _task(home: Home) -> str:
+    earlier = memory.reports(home.thinker_log)[-3:]
+    return TASK + "".join(f"\n\nMein Rundgang vom {r['time'][:10]}:\n{r['bericht'] or r.get('fehler')}" for r in earlier)
+
+
+def run(home: Home, provider: Provider | None = None, bars: view.Bars | None = None, show=lambda event: None) -> dict:
+    """Ein Rundgang. Gibt den gespeicherten Bericht zurück; Fehler des Sprachmodells stehen darin unter „fehler“."""
+    text, done, error = "", [], ""
+    label = billing = ""
+    try:
+        provider = provider or create(config(home.config)[1])
+        label, billing = provider.label, provider.billing
+        for event in Session(provider, Toolbox(home, bars)).send(_task(home)):
+            show(event)
+            if isinstance(event, Text):
+                text += event.text
+            elif isinstance(event, ToolFinished):
+                text = ""  # nur was nach dem letzten Werkzeug kommt, ist der Bericht
+                if event.ok and event.call.name in CHANGING:
+                    done.append({"werkzeug": event.call.name, "was": event.label, "angaben": event.call.args})
+            elif isinstance(event, ProposalReady):
+                save_pending(home, event.proposal)
+            elif isinstance(event, Failure):
+                error = f"{event.message}. {event.hint}".strip()
+        label = provider.label  # steht bei ChatGPT erst nach der ersten Antwort fest
+    except ProviderError as exc:
+        error = f"{exc}. {exc.hint}".strip()
+    return memory.append(home.thinker_log, {"modell": label, "abrechnung": billing, "bericht": text.strip(), "getan": done,
+                                            **({"fehler": error} if error else {})})
+
+
+def daily(config_path: str | Path | None, state: Path) -> None:
+    """Aufruf aus dem Dauerbetrieb. Ein Fehler hier darf Handel und Labor nie aufhalten."""
+    try:
+        home = Home(Path(config_path or "config.toml").resolve(), Path(state).resolve())
+        if not config(home.config)[0]:
+            return
+        report = run(home)
+        print(f"Denker ({report['modell']}): {report.get('fehler') or report['bericht'][:200]}", flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f"Denker ausgefallen: {exc}", flush=True)

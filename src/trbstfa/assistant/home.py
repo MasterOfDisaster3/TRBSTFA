@@ -32,11 +32,29 @@ class Home:
     def ideas(self) -> Path:
         return self.data / "ideen.jsonl"
 
+    @property
+    def memory(self) -> Path:
+        return self.data / "gedaechtnis.jsonl"
+
+    @property
+    def thinker_log(self) -> Path:
+        return self.data / "denker.jsonl"
+
+
+def _ours(root: Path) -> bool:
+    """config.toml heißen auch fremde Dateien, etwa die von Codex."""
+    if (root / "state" / "runner.json").exists():
+        return True
+    try:
+        return "risk_level" in (root / "config.toml").read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return False
+
 
 def find_home(config: str | Path | None = None, state: str | Path | None = None) -> Home:
     """Reihenfolge: ausdrückliche Angabe, TRBSTFA_HOME, aktueller Ordner, Ordner des installierten Programms."""
     roots = [Path(os.environ["TRBSTFA_HOME"]).expanduser()] if os.environ.get("TRBSTFA_HOME") else []
     roots += [Path.cwd(), Path(__file__).resolve().parents[3]]
-    root = next((r for r in roots if (r / "config.toml").exists() or (r / "state" / "runner.json").exists()), roots[0])
+    root = next((r for r in roots if _ours(r)), roots[0])
     return Home(Path(config).expanduser().resolve() if config else (root / "config.toml").resolve(),
                 Path(state).expanduser().resolve() if state else (root / "state").resolve())

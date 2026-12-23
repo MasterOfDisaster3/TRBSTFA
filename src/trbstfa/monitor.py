@@ -83,8 +83,8 @@ def with_holdings(state: Path, watchlist: list[str]) -> list[str]:
 
 
 def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, settings=None,
-          recorder=None) -> str:
-    """Ein Durchlauf; gibt die Art des Laufs zurück."""
+          recorder=None, think=None) -> str:
+    """Ein Durchlauf; gibt die Art des Laufs zurück. `think` läuft einmal am Tag vor dem Labor (Rundgang des Denkers)."""
     options = step_options(settings or settings_from_config(None))
     local = now.astimezone(VIENNA)
     weekday = local.weekday() < 5
@@ -96,6 +96,8 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
         kind = "handel"
     elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
         run_paper_step(state, watchlist, **options, recorder=recorder)
+        if think is not None:
+            think()
         run_lab(state, watchlist, brain=brain, recorder=recorder)
         runner = _load(state / "runner.json", {})
         runner["daily_done"] = local.date().isoformat()
@@ -132,6 +134,7 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
     if brain:  # außen, damit die Trainingsdaten die vollständige Anfrage samt Anweisung enthalten
         from .tuning import BriefedBrain, default_path
         brain = BriefedBrain(brain, default_path(state))
+    from .assistant.thinker import daily
     from .risk_profile import DISCLAIMER, watchlist_for
     from .settings import horizon_text, loss_text
     settings, shown = settings_from_config(config), None
@@ -155,7 +158,7 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
         try:
             sync_down(state)
             symbols = with_holdings(state, watchlist_for(watchlist, settings.risk_level))
-            kind = cycle(state, symbols, brain, decide, now, settings, recorder)
+            kind = cycle(state, symbols, brain, decide, now, settings, recorder, lambda: daily(config, state))
             if kind.startswith("handel") and decide:
                 last_decision = started
             sync_up(state, kind)

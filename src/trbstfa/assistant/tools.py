@@ -1,6 +1,7 @@
 """Werkzeuge des Agenten.
 
-Lesen darf er alles, was der Anwender auch sieht. Ändern kann er viererlei, und bei jedem ist klar, was es auslöst:
+Lesen darf er alles, was der Anwender auch sieht. Ändern kann er fünferlei, und bei jedem ist klar, was es auslöst:
+- sich etwas merken oder es vergessen,
 - eine Notiz beantworten,
 - eine Strategie fürs Labor vormerken (ins Repertoire kommt sie nur, wenn sie den Test besteht),
 - Stellschrauben und Anweisungen der kleineren Modelle ändern (nur im erlaubten Bereich, jede Änderung mit Grund),
@@ -19,9 +20,17 @@ from datetime import date, datetime, timezone
 
 from .. import notes, settings, tuning, view
 from ..odds import chance_text, level_risk, odds, required_yearly_pct
+from ..zones import analyse
+from . import memory
 from .home import Home
 
+try:  # meldet die Stellschrauben des Entscheidungsmodells an
+    from .. import decider as _decider  # noqa: F401
+except ImportError:
+    pass
+
 MAX_RESULT = 9000
+CHANGING = {"strategie_vormerken", "stellschraube_setzen", "einstellungen_vorschlagen", "notiz_beantworten", "merken", "vergessen"}
 _SYMBOL = re.compile(r"^[A-Z0-9][A-Z0-9.\-=^]{0,14}$")
 
 
@@ -153,19 +162,21 @@ class Toolbox:
                                                "der Bot bleibt in Liquidität."}
 
     def _naechste(self, a: dict) -> object:
-        from ..schedule import evaluation_text
         symbols = [a["symbol"]] if a.get("symbol") else view.snapshot(self.home.state).watchlist
-        rows, missing = [], []
+        rows, missing = {}, []
         for sym in symbols:
             try:
-                o = view.outlook(self.home.state, sym, self.bars.get(sym))
+                bars = self.bars.get(sym)
+                found = view.next_actions(self.home.state, sym, bars)
             except Exception:
                 missing.append(sym)
                 continue
-            rows.append({k: _r(v) for k, v in asdict(o).items() if v is not None})
-        return {"nach_heutigem_stand": rows, "ohne_kursdaten": missing,
-                "naechster_tagesabschluss": evaluation_text(datetime.now(timezone.utc)),
-                "hinweis": "trigger_price ist der Kurs, bei dem das Signal kippt. Im Handel prüft der Bot stündlich."}
+            keys = ("action", "trigger_price", "direction", "distance_pct", "strategy", "regime", "reason", "blocked", "source", "now")
+            rows[sym] = {"kurs": _r(bars[-1].close), "naechste_pruefung": found[0]["next_check"],
+                         "handlungen": [{k: _r(x[k]) for k in keys if x.get(k) not in (None, False)} for x in (found if a.get("symbol") else found[:2])]}
+        return {"aktien": rows, "ohne_kursdaten": missing,
+                "lesart": "now=true gilt beim heutigen Kurs. Sonst löst die Handlung aus, wenn der Kurs unter oder über trigger_price liegt. "
+                          "Käufe stehen unter dem Vorbehalt der Risikoprüfung."}
 
     def _kurse(self, a: dict) -> object:
         from ..record import indicators
@@ -180,12 +191,18 @@ class Toolbox:
                "veraenderung_pct": _r((part[-1].close / part[0].close - 1) * 100),
                "schlusskurse": [[b.time.date().isoformat(), _r(b.close)] for b in part[::-1][::step][::-1]],
                "kennzahlen": indicators(bars)}
-        try:
-            from ..zones import analyse  # Widerstände, Fibonacci, Trendkanal: dieselben Werte wie im Chart
-            out["zonen"] = analyse(bars)
-        except ImportError:
-            pass
+        out["zonen"] = self._zonen(analyse(bars))  # dieselben Werte wie im Chart
         return out
+
+    @staticmethod
+    def _zonen(z: dict) -> dict:
+        if not z["ok"]:
+            return {"hinweis": z["why"]}
+        wave = z["fibonacci"]["waves"].get(z["fibonacci"]["chosen"]) or {}
+        return {"struktur": z["structure"],
+                "widerstaende_und_unterstuetzungen": [{"name": x["name"], "von": x["low"], "bis": x["high"], "warum": x["why"]} for x in z["levels"]],
+                "fibonacci": {"warum": z["fibonacci"].get("why"), "marken": {f"{l['f']:g}": _r(l["price"]) for l in wave.get("levels", [])}},
+                "trendkanal": z["channel"]["why"], "gefahrenzonen": [{"name": x["name"], "warum": x["why"]} for x in z["danger"]]}
 
     def _nachrichten(self, a: dict) -> object:
         log = view.load(self.home.state / "runner.json", {}).get("news_log", [])
@@ -205,6 +222,7 @@ class Toolbox:
         history = view.load(self.home.state / "repertoire.json", {}).get("_history", [])
         return {"nachbetrachtungen": [{k: e.get(k) for k in ("time", "by", "lessons", "missing_info", "missed")} for e in reversed(entries)],
                 "letzte_aenderungen_am_repertoire": [h for h in reversed(history) if h.get("action") not in ("keine", "behalten")][:15],
+                "meine_rundgaenge": [{"tag": r["time"][:10], "bericht": r["bericht"] or r.get("fehler")} for r in memory.reports(self.home.thinker_log)[-3:]],
                 "ideen_aus_gespraechen": [{"strategie": f"{i['family']}{tuple(i['params'])}", "warum": i["why"],
                                            "ergebnis": i["result"] or "wartet auf den nächsten Laborlauf"}
                                           for i in chat_ideas(self.home.ideas)[-10:]]}
@@ -307,6 +325,12 @@ class Toolbox:
         n = notes.answer(self.home.notes, a["id"], a["antwort"])
         return f"Antwort gespeichert. Sie steht jetzt im Chart bei {n.get('symbol') or 'der Notiz'}."
 
+    def _merken(self, a: dict) -> object:
+        return f"Gemerkt unter {memory.remember(self.home.memory, a['text'])['id']}. Steht ab jetzt am Anfang jedes Gesprächs und jedes Rundgangs."
+
+    def _vergessen(self, a: dict) -> object:
+        return f"Vergessen: {memory.forget(self.home.memory, a['id'])}"
+
     def _build(self) -> list[Tool]:
         level = {"type": "integer", "description": "1 (sehr vorsichtig) bis 10 (sehr spekulativ)"}
         family = {"type": "string", "enum": ["rsi_reversion", "trend_rsi", "sma_cross", "breakout"],
@@ -368,6 +392,11 @@ class Toolbox:
                  "und dem, was dort zu sehen war.", _schema(symbol=SYMBOL), self._notizen),
             Tool("notiz_beantworten", "Notiz beantworten", "Schreibt die Antwort direkt an die Notiz im Chart.",
                  _schema(("id", "antwort"), id={"type": "string"}, antwort={"type": "string"}), self._notiz_beantworten),
+            Tool("merken", "Etwas merken", "Merkt sich dauerhaft etwas Wichtiges: eine Vorliebe des Anwenders, eine Beobachtung, eine Lehre. "
+                 "Nicht für Zahlen, die sich nachschlagen lassen.", _schema(("text",), text={"type": "string", "description": "ein bis zwei Sätze"}),
+                 self._merken),
+            Tool("vergessen", "Etwas vergessen", "Löscht einen gemerkten Eintrag, der überholt ist.",
+                 _schema(("id",), id={"type": "string"}), self._vergessen),
         ]
 
 

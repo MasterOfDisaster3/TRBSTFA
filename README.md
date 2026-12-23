@@ -45,11 +45,89 @@ pip install -e .
 cp config.example.toml config.toml        # config.toml wird nie eingecheckt
 export TRBSTFA_BRAIN_API_KEY="..."        # API-Schlüssel nur als Umgebungsvariable
 trbstfa check-config
-python -m unittest discover -s tests
+pip install pytest && python -m pytest -q tests
 ```
 
-Für den KI-Anbieter braucht der Bot einen **API-Schlüssel**. Ein Chat-Abo
-(z. B. Claude Pro, ChatGPT Plus) reicht nicht.
+Welcher Zugang wofür reicht (lokales Modell, ChatGPT-Abo, Claude Code, API-Schlüssel),
+steht unter [Sprachmodell anbinden](#sprachmodell-anbinden).
+
+## Die App
+
+```bash
+pip install -e ".[cli]"
+trading-bot
+```
+
+`trading-bot` öffnet ein Fenster mit Übersicht, Portfolio, Chart, Verlauf, Plan und dem Gespräch mit dem Denker. Das
+Terminal kann danach zu, die App läuft im Hintergrund weiter. `trading-bot stop` beendet sie, der Handel läuft in seinem
+eigenen Dienst weiter. Sie ist nur auf diesem Rechner erreichbar.
+
+Im Gespräch sagst du in eigenen Worten, was du vorhast: Betrag, Ziel, Zeit, wie viel Verlust du verkraftest. Der Denker
+rechnet nach, was realistisch ist, und legt dir passende Einstellungen vor. Wirksam werden sie erst, wenn du zustimmst,
+ab Stufe 7 mit einer zweiten Bestätigung. Notizen aus dem Chart beantwortet er, solange die App läuft.
+
+Diktieren statt tippen geht nach `pip install -e ".[sprache]"` und einmal `python -m trbstfa.assistant.transcribe`. Das
+lädt ein Sprachmodell (rund 1,6 GB). Die Aufnahmen bleiben auf dem Rechner.
+
+`trading-bot chat` zeigt dieselben Bereiche direkt im Terminal: Tab wechselt den Bereich, `/` zeigt alle Befehle.
+Alle Befehle gehen mit `trading-bot` und mit `trbstfa`.
+
+### Vier Ebenen
+
+1. **Auftraggeber:** du, oder eine KI wie Claude Code oder Codex in deinem Auftrag.
+2. **Denker:** ein starkes Modell. Es entwickelt Strategien, stellt die Mathematik je Aktie ein (Positionsgröße, Stop,
+   Kursziel), schreibt die Anweisungen der kleineren Modelle und kontrolliert die Ergebnisse. Was es ändert, steht mit
+   Grund im Verlauf.
+3. **Entscheider:** ein schnelles, günstiges Modell fürs Tagesgeschäft (folgt).
+4. **Mathematik:** Indikatoren, Backtest, Risikoprüfung. Der Bot führt nur aus.
+
+Verlustgrenzen, Risikostufe und Konto kann keine KI ändern. Sie kann es vorschlagen, bestätigen muss ein Mensch.
+
+Mit `trbstfa think` schickst du den Denker auf einen Rundgang: Er sieht sich alles an, testet Ideen, stellt nach und
+berichtet. Soll er das täglich nach dem Tagesabschluss von selbst tun, setze in `config.toml`:
+
+```toml
+[thinker]
+enabled = true
+```
+
+Damit erlaubst du ihm, dein Sprachmodell einmal am Tag ohne dein Zutun zu benutzen.
+
+### Sprachmodell anbinden
+
+In der App im Gespräch, im Terminal mit `/modell`.
+
+| Zugang | Gespräch | Täglicher Rundgang | Kosten |
+| --- | --- | --- | --- |
+| Lokales Modell (Ollama) | ja | ja | keine |
+| ChatGPT-Abo (`trbstfa login chatgpt`) | ja | ja | zählt auf dein Kontingent |
+| Claude über die API | ja | ja | API-Guthaben |
+| Claude-Abo | nur in Claude Code: `trbstfa agent claude` | nein | zählt auf dein Kontingent |
+| ChatGPT-Abo in Codex | `trbstfa agent codex` | nein | zählt auf dein Kontingent |
+
+- Anthropic erlaubt Programmen Dritter nicht, sich mit einem Claude-Abo anzumelden
+  ([Regeln](https://code.claude.com/docs/en/legal-and-compliance)). Deshalb startet TRB-STFA dafür das unveränderte
+  Claude Code, mit eigener Beschreibung und nur den Werkzeugen des Bots.
+- Claude über die API: `ant auth login` oder `ANTHROPIC_API_KEY`, `ant` installieren:
+  https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart. Claude Opus 5.6 setzt voraus, dass Anthropic die
+  Daten 30 Tage aufbewahren darf.
+- Der Abschnitt `[brain]` in `config.toml` (Nachrichten und Ideen im Dauerbetrieb) braucht weiterhin ein lokales Modell
+  oder einen API-Schlüssel.
+
+### Von einer anderen KI bedienen lassen
+
+Alles geht auch ohne Oberfläche:
+
+```bash
+trbstfa tool                                  # alle Werkzeuge mit Schema als JSON
+trbstfa tool depot                            # eines aufrufen
+trbstfa tool kurse '{"symbol": "AAPL"}'
+trbstfa ask --json "Was würdest du ändern?"   # den Denker fragen
+trbstfa mcp                                   # Werkzeuge über MCP bereitstellen
+trbstfa confirm                               # wartenden Vorschlag bestätigen, nur ein Mensch am Terminal
+```
+
+Gedächtnis, Notizen, Ideen und die Berichte des Denkers liegen lokal im Ordner `data` neben `state` und werden nie nach GitHub geschoben.
 
 ## Strategie-Labor und Paper-Trading
 
@@ -128,6 +206,19 @@ trbstfa watch --state state --config config.toml --interval 300 --decide-minutes
 - Nachrichten: Der Bot fragt das Sprachmodell nur, wenn eine neue Schlagzeile die Firma im Titel nennt, und gibt Strategie, Zeitrahmen (Tageskerzen) und Bestand mit. „Neu prüfen“ wird nur vorgemerkt; das Labor rechnet die Aktie mit der nächsten Tageskerze zum Tagesabschluss neu. Sofort wirken nur Kaufsperre und Verkauf sowie ein Neustart nach einer Widerlegung. Widerlegungsschwellen ändern sich höchstens einmal je neuer Kerze, „Nachkaufen“ gilt nur für Aktien im Portfolio. Das Dashboard zeigt je Strategie die nächste Prüfung.
 - Sprachmodell optional und kostenlos lokal, z. B. Ollama (`provider = "openai_compatible"`, `base_url = "http://localhost:11434/v1"`). Ohne Modell entscheidet eine Stichwortregel über Nachrichten.
 - Liegt `state` in einem Git-Worktree des Branches `paper-state`, wird jeder Durchlauf gepusht. GitHub Actions springt nur ein, wenn der Rechner länger als 30 Minuten schweigt.
+
+## Chart mit Trades, Zonen und KI-Modus
+
+```bash
+trbstfa chart --state state --symbol AAPL             # öffnet den Chart im Browser, läuft bis Strg+C
+trbstfa chart --state state --export chart.html       # Datei ohne Server, z. B. fürs Handy
+```
+
+- **Trades:** Jeder Kauf und Verkauf steht als X auf dem genauen Ausführungskurs. Beim Heranzoomen kommen Hoch, Tief, Eröffnung und Schluss der Kerze dazu, darunter zeigt ein Balken, wo in der Tagesspanne ausgeführt wurde. Zeitrahmen: 1 Tag, 1 Stunde, 5 Minuten.
+- **Automatisch eingezeichnet** (`zones.py`, feste Rechenregeln, keine KI): Widerstände und Unterstützungen, Fibonacci an der passenden Welle samt Retracement-Zone, Volumenprofil, Swings und Wellen, Trendkanal, Gefahrenzonen (Kurslücken, wenig Volumen unter dem Kurs, Abprallgefahr) und RSI. Weicht die RSI-Einstellung der Strategie vom üblichen RSI 14 ab, liegt der Standard gestrichelt daneben und der Grund steht dabei. Elliott-Wellen sind nur als Deutung markiert, weil sie sich nicht eindeutig berechnen lassen.
+- **KI-Modus:** Striche führen von der Stelle im Chart zu aufklappbaren Feldern neben dem Bild: warum gekauft oder verkauft wurde, was als Nächstes geplant ist (`plan.py`), Nachrichten, Labor und Lagebild. Je näher man heranzoomt, desto mehr Felder.
+- **Notizen:** Im KI-Modus in den Chart klicken und eine Frage hinterlassen. Sie landet mit Kerze, Zonen, RSI und Trades dieser Stelle in `data/notizen.jsonl` neben dem `state`-Ordner, nie auf GitHub. Antworten erscheinen im selben Feld.
+- Der Server läuft nur auf dem eigenen Rechner (127.0.0.1) und verlangt ein zufälliges Token. Das Dashboard enthält denselben Chart, dort nur mit Tageskerzen und ohne Verbindung zur KI.
 
 ## Trainingsdaten für ein eigenes Modell
 
