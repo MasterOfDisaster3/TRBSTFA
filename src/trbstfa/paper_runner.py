@@ -721,6 +721,8 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
         if live_price is not None:
             try:
                 minute_bars = live_price(symbol)
+                if not minute_bars:  # kommt direkt zur Börseneröffnung vor
+                    raise ValueError("noch keine Minutenkerzen")
                 last_check = runner.setdefault("last_check", {}).get(symbol)
                 seg = [m for m in minute_bars if last_check is None or m.time.isoformat() > last_check] or minute_bars[-1:]
             except Exception as exc:
