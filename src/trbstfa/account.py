@@ -70,11 +70,10 @@ class Account:
         }
 
     def _thinker(self) -> dict:
-        daily, chat = thinker.config(self.home.config)
-        name, billing = present.model_name(chat), present.billing(chat)
+        name, billing = thinker.who(self.home)
         last = next(iter(memory.reports(self.home.thinker_log)[::-1]), None)
-        return {"taeglich": daily, "modell": name,
-                "hinweis": f"Läuft einmal am Tag nach Börsenschluss mit {name}. {billing}" if name else "Wähle zuerst ein Sprachmodell.",
+        return {"taeglich": thinker.enabled(self.home), "modell": name,
+                "hinweis": f"Läuft einmal am Tag nach Börsenschluss mit {name}. {billing}".strip() if name else "Schalte zuerst eine KI ein.",
                 "letzter": {"zeit": last["time"], "bericht": last["bericht"] or last.get("fehler", "")} if last else None}
 
     def _access(self, a: vault.Access) -> dict:
@@ -145,11 +144,11 @@ class Account:
             on = werte.get("taeglich")
             if not isinstance(on, bool):
                 raise ValueError("Es fehlt: taeglich")
-            _, chat = thinker.config(self.home.config)
-            if on and not present.model_name(chat):
-                raise ValueError("Wähle zuerst ein Sprachmodell")
+            name, billing = thinker.who(self.home)
+            if on and not name:
+                raise ValueError("Schalte zuerst eine KI ein. Das Claude-Abo zählt hier nicht, automatische Läufe gehen nicht darüber")
             settings.set_values(self.home.config, [("thinker", "enabled", "true" if on else "false")])
-            return _ok("Der tägliche Rundgang ist an." if on else "Der tägliche Rundgang ist aus.", present.billing(chat) if on else "")
+            return _ok("Der tägliche Rundgang ist an." if on else "Der tägliche Rundgang ist aus.", f"Mit {name}. {billing}".strip() if on else "")
         return self._try(change)
 
     def merken(self, text: str) -> dict:

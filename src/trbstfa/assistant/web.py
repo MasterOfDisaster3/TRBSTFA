@@ -8,20 +8,18 @@ from __future__ import annotations
 
 import hashlib
 import json
-import shlex
-import subprocess
-import sys
 import threading
 from collections.abc import Iterator
 
 from .. import notes, view
 from . import present
+from .anbieter import Anbieter
 from .home import Home
-from .providers import create
 from .session import Done, Failure, ProposalReady, Provider, ProviderError, Session, Text, ToolFinished, ToolStarted
 from .tools import Toolbox, confirm, load_pending, save_pending
 
 NOTES_EVERY = 5.0  # Sekunden
+UPKEEP_EVERY = 3600.0
 
 
 def proposal_dict(p) -> dict:
@@ -34,7 +32,7 @@ def proposal_dict(p) -> dict:
 class Chat:
     def __init__(self, home: Home, bars: view.Bars | None = None, provider=None):
         """`provider` ist nur für Tests: eine Funktion, die ein Sprachmodell liefert."""
-        self.home, self.bars = home, bars or view.Bars(home.state)
+        self.home, self.bars, self.anbieter = home, bars or view.Bars(home.state), Anbieter(home)
         self._make = provider
         self._session: Session | None = None
         self._log: list[dict] = []
@@ -47,13 +45,11 @@ class Chat:
     # Zustand
 
     def status(self) -> dict:
-        cfg = present.chat_config(self.home)
         provider = self._session.provider if self._session else None
+        name, billing = (provider.label, provider.billing) if provider else self.anbieter.aktuell()
         waiting = self._waiting()
-        return {"verbunden": bool(provider or self._make or cfg.provider),
-                "modell": provider.label if provider else present.model_name(cfg),
-                "abrechnung": provider.billing if provider else "",
-                "auswahl": [{"id": i, "name": n, "hinweis": h} for i, n, h in present.model_choices()],
+        return {"verbunden": bool(provider or self._make or name), "modell": name, "abrechnung": billing,
+                "auswahl": [{"id": i, "name": n, "hinweis": h} for i, n, h in self.anbieter.auswahl()],
                 "vorschlag": proposal_dict(waiting) if waiting else None,
                 "antwortet": self._answering.locked(),
                 "notizen_offen": len(notes.open_notes(self.home.notes))}
@@ -113,6 +109,8 @@ class Chat:
     def _event(self, event, reply: dict) -> dict | None:
         with self._state:
             if isinstance(event, Text):
+                if not event.text:  # nur ein Lebenszeichen, damit sich die Antwort abbrechen lässt
+                    return None
                 reply["text"] += event.text
                 return {"art": "text", "text": event.text}
             if isinstance(event, (ToolStarted, ToolFinished)):
@@ -151,7 +149,7 @@ class Chat:
         return Session(self._provider(), Toolbox(self.home, self.bars))
 
     def _provider(self) -> Provider:
-        return self._make() if self._make else create(present.chat_config(self.home))
+        return self._make() if self._make else self.anbieter.verbinden()
 
     # Entscheidungen des Menschen
 
@@ -176,41 +174,17 @@ class Chat:
         return {"ok": True, "text": "Übernommen." if ja else "Verworfen.", "hinweis": "Gilt ab dem nächsten Durchlauf des Bots." if ja else ""}
 
     def waehle(self, id: str) -> dict:
-        """Wählt das Sprachmodell. Bei ChatGPT wartet der Aufruf, bis die Anmeldung im Browser fertig ist (höchstens fünf Minuten)."""
-        try:
-            if id in ("claude", "codex"):
-                return self._open_program(id)
-            cfg = present.chosen(id)
-            if cfg.provider == "chatgpt":
-                from .chatgpt_login import Login
-                login = Login()
-                if not login.signed_in:
-                    login.sign_in(show=lambda url: None)
-            provider = create(cfg)
-            present.save_choice(self.home, cfg)
-        except ProviderError as exc:
-            return {"ok": False, "text": f"{exc}.", "hinweis": f"{exc.hint}." if exc.hint else ""}
-        except (OSError, ValueError) as exc:
-            return {"ok": False, "text": str(exc), "hinweis": ""}
+        """Wer ab jetzt zuerst antwortet. Ein laufendes Gespräch geht mit ihm weiter. Bei ChatGPT wartet der Aufruf, bis die
+        Anmeldung im Browser fertig ist (höchstens fünf Minuten)."""
+        if id == "chatgpt":
+            from .chatgpt_login import Login
+            try:
+                if not Login().signed_in:
+                    Login().sign_in(show=lambda url: None)
+            except (ProviderError, OSError) as exc:
+                return {"ok": False, "text": f"{exc}.", "hinweis": getattr(exc, "hint", "")}
         self.stop()
-        with self._state:
-            self._session = None
-            if self._log:
-                self._log.append({"von": "hinweis", "text": f"Ab hier antwortet {provider.label}. Das Gespräch davor kennt es nicht."})
-        return {"ok": True, "text": f"Verbunden mit {provider.label}.", "hinweis": ""}
-
-    def _open_program(self, program: str) -> dict:
-        """Claude Code oder Codex in einem eigenen Terminalfenster, mit der Anmeldung, die der Anwender dort schon hat."""
-        from .launch import PROGRAMS, prepare
-        prepare(program, self.home, [])  # meldet, falls etwas fehlt
-        line = shlex.join([sys.executable, "-m", "trbstfa", "agent", program, "--config", str(self.home.config), "--state", str(self.home.state)])
-        if sys.platform != "darwin":
-            return {"ok": False, "text": "Das Terminalfenster öffnet sich nur auf dem Mac von selbst.", "hinweis": f"Im Terminal eingeben: {line}"}
-        script = self.home.data / "agent" / f"{program}.command"
-        script.write_text(f"#!/bin/sh\nexec {line}\n", encoding="utf-8")
-        script.chmod(0o700)
-        subprocess.run(["open", "-a", "Terminal", str(script)], check=True, timeout=20)
-        return {"ok": True, "text": f"{PROGRAMS[program][0]} ist in einem Terminalfenster offen.", "hinweis": ""}
+        return self.anbieter.waehlen(id)
 
     # Notizen aus dem Chart
 
@@ -220,14 +194,26 @@ class Chat:
 
         def loop() -> None:
             while not self._end.wait(NOTES_EVERY):
-                if not (self._make or present.chat_config(self.home).provider):
+                fresh = [n for n in notes.open_notes(self.home.notes) if n["id"] not in known]
+                if not fresh or not (self._make or self.anbieter.bereit()):
                     continue
-                for note in notes.open_notes(self.home.notes):
-                    if note["id"] not in known and not self._end.is_set():
+                for note in fresh:
+                    if not self._end.is_set():
                         known.add(note["id"])
                         self._answer_note(note)
+
+        def upkeep() -> None:
+            while True:
+                try:
+                    self.anbieter.pflegen()
+                except (OSError, ValueError) as exc:
+                    print(f"KI-Programme nicht aktualisiert: {exc}", flush=True)
+                if self._end.wait(UPKEEP_EVERY):
+                    return
         self._thread = threading.Thread(target=loop, daemon=True, name="trbstfa-notizen")
         self._thread.start()
+        if not self._make:
+            threading.Thread(target=upkeep, daemon=True, name="trbstfa-pflege").start()
         return self
 
     def stop_all(self) -> None:
