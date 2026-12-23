@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from trbstfa.advisor import unusual_days, usual_day
+from trbstfa.decider_report import report
 from trbstfa.models import Bar
 from trbstfa.record import Recorder
 from trbstfa.shadow import advice_for, dates_for, parse_reports, step
@@ -47,6 +48,8 @@ class ShadowTests(unittest.TestCase):
         self.assertEqual((step(*args), step(*args)), (1, 0))
         row = self.rows()[0]
         self.assertEqual((row["aktion"], row["heute"]["decision"], row["price"], row["held"]), ("kauf_pausieren", "unveraendert", 100.0, True))
+        self.rec.write("outcomes", {"id": row["id"], "days": 5, "return_pct": 2.0, "spy_return_pct": 1.0})
+        self.assertIn("| Entscheider: negativ | noch keine Fälle | 0 von 1 richtig (-1.00 %), noch zu wenig |", report(self.rec))
         self.assertEqual(before, {p.name: p.read_bytes() for p in self.state.iterdir()})
 
     def test_off_without_model_and_skips_irrelevant_or_old(self):

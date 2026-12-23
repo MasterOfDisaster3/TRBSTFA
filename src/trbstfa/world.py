@@ -92,14 +92,15 @@ def delay(published: str, now: datetime) -> int | None:
         return None
 
 
+def _json(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def symbols_of(state: Path) -> list[str]:
-    names = set()
-    for file, key in (("repertoire.json", None), ("broker.json", "positions")):
-        try:
-            data = json.loads((state / file).read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        names |= set(data.get(key, {}) if key else data)
+    names = set(_json(state / "repertoire.json")) | set(_json(state / "broker.json").get("positions", {}))
     return sorted(s for s in names if not s.startswith("_"))
 
 
@@ -141,6 +142,7 @@ def _step(state: Path, recorder, now, model, fetch) -> int:
     known = [r for m in months for r in recorder.read(recorder.dir / f"welt-{m}.jsonl")]
     seen, titles = {r["item"]["id"] for r in known}, {r["item"]["title"].lower() for r in known}
     symbols, started, important = symbols_of(state), time.time(), 0
+    prices = _json(state / "broker.json").get("last_prices", {})
     for item in sorted(fetch(), key=lambda i: i["time"], reverse=True):
         age = delay(item["time"], begin)
         if item["id"] in seen or item["title"].lower() in titles or age is None or age > MAX_AGE.total_seconds():
@@ -154,6 +156,9 @@ def _step(state: Path, recorder, now, model, fetch) -> int:
         recorder.write("welt", row)
         if result["wichtig"]:
             important += 1
+            for n, (s, e) in enumerate(result["betroffen"].items()):
+                recorder.write("weltwirkung", {"id": f"welt-{s}-{time.time_ns()}-{n}", "symbol": s, "news_time": item["time"], "price": prices.get(s),
+                                               "price_time": done.isoformat(), "news_id": item["id"], **e})
             path = orders_path(state)
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("a", encoding="utf-8") as fh:

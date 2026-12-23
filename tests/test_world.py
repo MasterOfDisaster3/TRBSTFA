@@ -6,6 +6,7 @@ from pathlib import Path
 
 from trbstfa.assistant.home import Home
 from trbstfa.assistant.thinker import _task
+from trbstfa.decider_report import report
 from trbstfa.record import Recorder
 from trbstfa.world import briefing, open_orders, parse, step
 
@@ -49,6 +50,18 @@ class WorldTests(unittest.TestCase):
         home = Home(self.state.parent / "config.toml", self.state)
         self.assertIn("Peace deal signed [Reuters]; Einschätzung: RHM.DE leidet", _task(home))
         self.assertEqual(open_orders(self.state, since=(self.now + timedelta(minutes=1)).isoformat()), [])
+
+    def test_report_counts_each_stock_and_day_once_and_warns(self):
+        (self.state / "broker.json").write_text(json.dumps({"last_prices": {"RHM.DE": 100.0}}))
+        self.assertIn("noch nichts", report(self.rec))
+        items = [self.item(), self.item("Troops withdraw", 9, "2")]
+        step(self.state, self.rec, self.now, Model(), lambda: items)
+        for r in self.rec.read(self.rec._file("weltwirkung")):
+            self.assertEqual((r["symbol"], r["price"], r["wirkung"]), ("RHM.DE", 100.0, "leidet"))
+            self.rec.write("outcomes", {"id": r["id"], "days": 1, "return_pct": -3.0, "spy_return_pct": 1.0})
+        text = report(self.rec)
+        self.assertIn("| Weltnachrichten: Wirkung je Aktie | 1 von 1 richtig (+4.00 %), noch zu wenig | noch keine Fälle |", text)
+        self.assertIn("Welt: Meldung nach 8.0 Minuten gesehen", text)
 
     def test_unimportant_old_or_failing_never_reach_thinker(self):
         for model, item in ((Model(event=0.2), self.item()), (Model(severity=0.5), self.item("b", id_="2")), (Model(), self.item("c", 300, "3"))):

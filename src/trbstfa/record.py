@@ -7,6 +7,8 @@ Schlagzeilen und Kursdaten gehören Dritten, und das Repo ist öffentlich.
 Dateien (JSON Lines, eine Zeile je Ereignis, nur anhängen):
   decisions-JJJJ-MM  Wissensstand je Strategieentscheidung, auch wenn nicht gehandelt wurde
   entscheider-JJJJ-MM  Antworten des Entscheidungsmodells je Nachricht, neben der heutigen Nachrichtenprüfung (Schattenbetrieb)
+  welt-JJJJ-MM       Weltnachrichten mit Tragweite und betroffenen Aktien (Schattenbetrieb)
+  weltwirkung-JJJJ-MM  je wichtiger Weltnachricht und betroffener Aktie eine Zeile, damit das Ergebnis nachgetragen wird
   news-JJJJ-MM       alle neuen Schlagzeilen samt Vorfilter und Bewertung
   llm-JJJJ-MM        jede Anfrage an das Sprachmodell mit Rohantwort und Dauer
   prompts            Systemtexte zu den Anfragen (über prompt_id verknüpft)
@@ -225,7 +227,7 @@ class Recorder:
         """Trägt nach, was 1, 5 und 20 Handelstage nach jeder Entscheidung geschah."""
         now = now or datetime.now(timezone.utc)
         months = sorted({(now - timedelta(days=d)).strftime("%Y-%m") for d in range(0, 63)})
-        decisions = [r for name in ("decisions", "entscheider") for m in months
+        decisions = [r for name in ("decisions", "entscheider", "weltwirkung") for m in months
                      for r in self.read(self.dir / f"{name}-{m}.jsonl") if r.get("price")]
         done = {(r["id"], r["days"]) for m in months for r in self.read(self.dir / f"outcomes-{m}.jsonl")}
         cache: dict[str, dict] = {}
