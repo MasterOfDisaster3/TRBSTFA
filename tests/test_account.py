@@ -11,7 +11,7 @@ import urllib.error
 from pathlib import Path
 from unittest import mock
 
-from trbstfa import data, notify, settings, vault
+from trbstfa import notify, settings, twelve, vault
 from trbstfa.account import Account
 from trbstfa.assistant import memory, present, thinker
 from trbstfa.assistant.home import Home
@@ -195,8 +195,7 @@ class Keys(Base):
             self.assertTrue(notify.push("Titel", "Text"))
             self.assertTrue(self.account.schluessel_pruefen("ntfy")["ok"])
         self.assertEqual(net.requests[0].full_url, "https://ntfy.sh/mein-langes-thema-4711")
-        with self.assertRaises(RuntimeError):
-            data.fetch_twelvedata("AAPL")
+        self.assertEqual(twelve.key(), "")
 
 
 class Keychain(Base):

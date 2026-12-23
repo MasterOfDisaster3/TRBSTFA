@@ -1,14 +1,16 @@
+import io
 import json
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 from trbstfa.assistant.home import Home
 from trbstfa.assistant.thinker import _task
 from trbstfa.decider_report import report
 from trbstfa.record import Recorder
-from trbstfa.world import briefing, open_orders, parse, step
+from trbstfa.world import briefing, fetch_world, open_orders, parse, step
 
 
 class Model:
@@ -73,6 +75,13 @@ class WorldTests(unittest.TestCase):
         self.assertEqual(step(self.state, self.rec, self.now, Model(), offline), 0)
         self.assertEqual(step(self.state, self.rec, self.now), 0)  # kein Modell eingestellt
         self.assertEqual((open_orders(self.state), briefing([])), ([], ""))
+
+    def test_one_blocked_source_does_not_stop_the_others(self):
+        xml = b"<rss><channel><item><title>A</title><guid>g</guid><pubDate>Wed, 23 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>"
+        with mock.patch("trbstfa.world.urllib.request.urlopen", side_effect=[OSError("429"), io.BytesIO(xml)]):
+            self.assertEqual([r["title"] for r in fetch_world()], ["A"])
+        with mock.patch("trbstfa.world.urllib.request.urlopen", side_effect=OSError("429")), self.assertRaises(OSError):
+            fetch_world()
 
     def test_parse(self):
         xml = (b"<rss><channel><item><title>A b - Reuters</title><guid>g</guid><pubDate>Wed, 23 Dec 2026 10:00:00 GMT</pubDate>"

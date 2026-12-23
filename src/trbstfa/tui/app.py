@@ -796,7 +796,7 @@ class TrbStfa(App):
             chart = import_module("trbstfa.chart")
             address = await self.run_worker(lambda: chart.open_chart(self.home.state, symbol, watchlist=self.symbols), thread=True).wait()
         except ImportError:
-            page = self.home.state / "dashboard.html"
+            page = import_module("trbstfa.dashboard").default_path(self.home.state)
             if not page.exists():
                 await self.notice("Der Chart ist noch nicht da.", "Erzeugen mit: trbstfa dashboard")
                 return

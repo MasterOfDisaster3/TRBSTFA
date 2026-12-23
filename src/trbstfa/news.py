@@ -81,7 +81,7 @@ def relevant_items(symbol: str, items: list[dict]) -> list[dict]:
 def fetch_news(symbol: str, timeout: float = 20.0) -> list[dict]:
     url = ("https://feeds.finance.yahoo.com/rss/2.0/headline?"
            + urllib.parse.urlencode({"s": symbol, "region": "US", "lang": "en-US"}))
-    req = urllib.request.Request(url, headers={"user-agent": net.BROWSER})
+    req = urllib.request.Request(url, headers={"user-agent": net.BOT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         root = ET.fromstring(resp.read())
     items = []

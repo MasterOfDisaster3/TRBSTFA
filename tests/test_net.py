@@ -9,7 +9,7 @@ from trbstfa import net
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = re.compile(r"trb.?stfa", re.I)
-ALLOWED = {"BROWSER", "API"}
+ALLOWED = {"BOT", "API"}
 
 
 def _is_agent(node) -> bool:
@@ -37,7 +37,9 @@ def foreign(source: str) -> list[int]:
 
 class AgentTest(unittest.TestCase):
     def test_constants_are_neutral(self):
-        self.assertEqual((net.BROWSER, net.API), ("Mozilla/5.0", "python"))
+        self.assertEqual(net.API, "python")
+        self.assertIn("bot", net.BOT, "gibt sich nicht als Browser aus")
+        self.assertIsNone(NAME.search(net.BOT))
 
     def test_every_user_agent_comes_from_net(self):
         files = [p for folder in ("src", "forschung", "scripts") for p in (ROOT / folder).rglob("*.py")]
