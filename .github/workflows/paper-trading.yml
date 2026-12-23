@@ -141,11 +141,11 @@ jobs:
         working-directory: repo
         run: |
           python - <<'PY'  # Schlagzeilen gehören den Medien, der Branch ist öffentlich
-          import json, pathlib
-          from trbstfa.monitor import without_headlines
-          path = pathlib.Path("state/runner.json")
-          if path.exists():
-              path.write_text(json.dumps(without_headlines(json.loads(path.read_text(encoding="utf-8"))), ensure_ascii=False, indent=1), encoding="utf-8")
+          import pathlib
+          from trbstfa.monitor import public_texts
+          state = pathlib.Path("state")
+          for name, text in public_texts(state).items():
+              (state / name).write_text(text, encoding="utf-8")
           PY
           cd state
           git config user.name "trbstfa-bot"
