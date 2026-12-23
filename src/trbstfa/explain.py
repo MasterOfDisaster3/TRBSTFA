@@ -49,7 +49,7 @@ def reason_text(reason: str | None) -> str:
         return {"Stop-Loss": "Stop-Loss-Order ausgelöst (Verlustbegrenzung)",
                 "Trailing-Stop": "Trailing-Stop-Order ausgelöst (Kurs fiel um den festgelegten Abstand unter sein Hoch seit dem Kauf)",
                 "Take-Profit": "Take-Profit-Order ausgelöst (Kursziel erreicht, Gewinn gesichert)"}[reason]
-    if reason.startswith(("Nachkauf", "Nachricht:", "Anlagehorizont", "IPO-Regel")):
+    if reason.startswith(("Nachkauf", "Nachricht:", "Anlagehorizont", "Verlustgrenze", "IPO-Regel")):
         return reason
     m = _REASON.match(reason)
     if not m:

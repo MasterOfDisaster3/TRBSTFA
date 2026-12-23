@@ -28,13 +28,6 @@ from .paper_runner import _load, _save, run_lab, run_paper_step
 VIENNA = ZoneInfo("Europe/Vienna")
 
 
-def risk_level_from_config(path: str | Path | None) -> int:
-    if not path or not Path(path).exists():
-        return 5
-    from .config import load_config
-    return load_config(path).risk_level
-
-
 def brain_from_config(path: str | Path | None):
     """Sprachmodell aus config.toml (z. B. lokal über Ollama). Ohne Datei oder bei rule_based: None."""
     if not path or not Path(path).exists():
@@ -70,19 +63,39 @@ def sync_up(state: Path, label: str) -> None:
         _git(state, "push", "--quiet", "origin", "HEAD:paper-state")
 
 
-def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, level: int = 5,
+def settings_from_config(path: str | Path | None):
+    """Risikostufe, Anlagehorizont, Verlustgrenze und Startkapital des Anwenders."""
+    from .settings import Settings, read
+    return read(path) if path else Settings()
+
+
+def step_options(settings) -> dict:
+    """Die Einstellungen als Argumente für `run_paper_step`."""
+    return {"risk_level": settings.risk_level, "horizon_days": settings.horizon_days,
+            "horizon_start": settings.horizon_start, "max_loss_pct": settings.max_loss_pct,
+            "starting_cash": settings.starting_cash}
+
+
+def with_holdings(state: Path, watchlist: list[str]) -> list[str]:
+    """Gehaltene Titel bleiben unter Beobachtung, auch wenn die neue Risikostufe sie nicht mehr vorsieht."""
+    held = _load(state / "broker.json", {}).get("positions", {})
+    return watchlist + [s for s in held if s not in watchlist]
+
+
+def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, settings=None,
           recorder=None) -> str:
     """Ein Durchlauf; gibt die Art des Laufs zurück."""
+    options = step_options(settings or settings_from_config(None))
     local = now.astimezone(VIENNA)
     weekday = local.weekday() < 5
     runner = _load(state / "runner.json", {})
     kind = "ruhe"
     if weekday and 8 <= local.hour < 22:
         run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=decide,
-                       risk_level=level, recorder=recorder)
+                       **options, recorder=recorder)
         kind = "handel"
     elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
-        run_paper_step(state, watchlist, risk_level=level, recorder=recorder)
+        run_paper_step(state, watchlist, **options, recorder=recorder)
         run_lab(state, watchlist, brain=brain, recorder=recorder)
         runner = _load(state / "runner.json", {})
         runner["daily_done"] = local.date().isoformat()
@@ -92,7 +105,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
         kind = "tagesabschluss"
     else:
         run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=False,
-                       risk_level=level, recorder=recorder)
+                       **options, recorder=recorder)
         kind = "nachrichten"
     runner = _load(state / "runner.json", {})
     relab = runner.pop("relab", [])
@@ -117,9 +130,8 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
     except (OSError, ValueError) as exc:
         print(f"Trainingsdaten werden nicht gespeichert: {exc}", flush=True)
     from .risk_profile import DISCLAIMER, watchlist_for
-    level = risk_level_from_config(config)
-    watchlist = watchlist_for(watchlist, level)
-    print(f"Risikostufe {level}/10. {DISCLAIMER}", flush=True)
+    from .settings import horizon_text, loss_text
+    settings, shown = settings_from_config(config), None
     print(f"TRBSTFA Dauerbetrieb: Takt {interval} s, Strategie-Entscheidung alle {decide_minutes} Min., "
           f"Sprachmodell: {'ja' if brain else 'nein (Stichwortregel)'}", flush=True)
     last_decision = 0.0
@@ -130,8 +142,17 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
         trading = local.weekday() < 5 and 8 <= local.hour < 22
         decide = started - last_decision >= decide_minutes * 60 - 5
         try:
+            settings = settings_from_config(config)  # im Chat geänderte Einstellungen gelten ab dem nächsten Durchlauf
+        except (OSError, ValueError) as exc:
+            print(f"config.toml nicht lesbar, bisherige Einstellungen gelten weiter: {exc}", flush=True)
+        if settings != shown:
+            print(f"Risikostufe {settings.risk_level}/10, Anlagehorizont {horizon_text(settings)}, "
+                  f"Verlustgrenze {loss_text(settings)}. {DISCLAIMER}", flush=True)
+            shown = settings
+        try:
             sync_down(state)
-            kind = cycle(state, watchlist, brain, decide, now, level, recorder)
+            symbols = with_holdings(state, watchlist_for(watchlist, settings.risk_level))
+            kind = cycle(state, symbols, brain, decide, now, settings, recorder)
             if kind.startswith("handel") and decide:
                 last_decision = started
             sync_up(state, kind)

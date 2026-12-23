@@ -385,7 +385,8 @@ def _unusual_move(symbol, bars, runner, news_brain, brain, now, broker=None, jou
     if review["decision"] == "neu_pruefen":
         _mark_relab(runner, symbol, review["reason"], datetime.now(timezone.utc))
     note = f"{item['title']}, {review['by']}: {review['decision']} ({review['reason']})"
-    if review["decision"] == "nachkaufen" and held and move < 0 and prof is not None and prof.dip_buy:
+    if (review["decision"] == "nachkaufen" and held and move < 0 and prof is not None and prof.dip_buy
+            and not runner.get("loss_halt")):
         note += _dip_buy(symbol, closes[-1], runner, broker, journal, prof, review["reason"])
     return note
 
@@ -616,10 +617,21 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     return text
 
 
+def _loss_halt(broker: PaperBroker, runner: dict, max_loss_pct: float, start_capital: float) -> bool:
+    """Verlustgrenze fürs ganze Depot. Einmal erreicht, bleibt der Handel gestoppt, bis der Anwender sie ändert."""
+    if runner.get("loss_halt"):
+        return True
+    if not max_loss_pct or broker.equity() > start_capital * (1 - max_loss_pct / 100):
+        return False
+    runner["loss_halt"] = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "limit_pct": max_loss_pct}
+    return True
+
+
 def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
                    starting_cash: float = 10_000.0, fx_symbol: str = "EURUSD=X", intraday: bool = False,
                    live_price=None, news_fetch=None, news_brain: Brain | None = None, decide: bool = True,
-                   risk_level: int = 5, notify=None, horizon_days: int = 0, recorder=None) -> str:
+                   risk_level: int = 5, notify=None, horizon_days: int = 0, recorder=None,
+                   horizon_start: str | None = None, max_loss_pct: float = 0.0) -> str:
     """Tageslauf (nach Börsenschluss): Strategien entscheiden über Käufe und Verkäufe.
     Intraday-Lauf (GitHub-Sicherung alle 15 Minuten): nur Kurse und offene Orders prüfen.
     Live-Lauf (live_price gesetzt, Dauerbetrieb): aktueller Kurs gilt als vorläufiger Tagesschluss,
@@ -631,6 +643,7 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     runner = _load(state_dir / "runner.json", {"processed": {}, "open": {}, "regime_stats": {}, "closed": []})
     from .risk_profile import profile
     prof = profile(risk_level)
+    starting_cash = runner.get("start_capital", starting_cash)  # gilt nur beim Eröffnen des Depots
     broker = _broker_from_state(_load(state_dir / "broker.json", {}), fees, starting_cash, prof.stop_pct)
     broker.allow_short = prof.allow_short
     journal = Journal(state_dir / "journal.sqlite")
@@ -653,10 +666,11 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     brain.profile = prof
     brain.recorder = recorder
     runner.setdefault("start_date", datetime.now(timezone.utc).date().isoformat())
-    if horizon_days and not runner.get("horizon_end"):
+    if horizon_days:  # jedes Mal neu berechnen, damit eine geänderte Einstellung sofort gilt
         from datetime import date, timedelta
-        runner["horizon_end"] = (date.fromisoformat(runner["start_date"]) + timedelta(days=horizon_days)).isoformat()
-    if not horizon_days:
+        begin = date.fromisoformat(horizon_start or runner["start_date"])
+        runner["horizon_end"] = (begin + timedelta(days=horizon_days)).isoformat()
+    else:
         runner.pop("horizon_end", None)
     days_left = None
     if runner.get("horizon_end"):
@@ -669,6 +683,10 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
                                                   allow_short=prof.allow_short), fees),
                     broker, journal, Mode.SINGLE_STOCK)
     engine.day_start_equity = runner.get("last_equity", broker.equity())
+    if runner.get("loss_halt") and runner["loss_halt"]["limit_pct"] != max_loss_pct:
+        del runner["loss_halt"]  # Anwender hat die Verlustgrenze geändert: neu bewerten
+    if runner.get("loss_halt"):
+        blocked |= set(watchlist)
 
     log = [f"# Paper-Trading {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC (Spielgeld, keine echten Orders)", ""]
     for symbol in watchlist:
@@ -745,6 +763,20 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
             runner["processed"][symbol] = last_day
             regime = brain.last_regime.get(symbol)
 
+        # Zwangsverkauf vor der Buchführung unten, damit das Ergebnis der Position mitgezählt wird
+        halted = _loss_halt(broker, runner, max_loss_pct, starting_cash)
+        if halted:
+            blocked |= set(watchlist)  # dieselbe Menge wie brain.blocked: ab jetzt keine Käufe mehr
+        forced = ("Verlustgrenze erreicht" if halted else
+                  "Anlagehorizont erreicht" if days_left is not None and days_left <= 0 else None)
+        held = broker.open_positions().get(symbol, 0)
+        if forced and held != 0:
+            from .models import Order
+            fill = broker.place_order(Order(symbol, Side.SELL if held > 0 else Side.BUY, abs(held), None, None, None, forced))
+            journal.record_fill(fill)
+            result = StepResult(symbol, "executed", f"{forced}, Position verkauft", fill)
+            stamp = fill.time
+
         after = broker.open_positions().get(symbol, 0)
         for fill in journal.fills()[-3:]:
             if fill.symbol != symbol or fill.time != stamp:
@@ -767,21 +799,14 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
                 if opened.get("regime") == "ipo":
                     ipo_state = runner.setdefault("ipo", {}).setdefault(symbol, {"losses_in_row": 0})
                     ipo_state["losses_in_row"] = 0 if pnl >= 0 else ipo_state.get("losses_in_row", 0) + 1
-                note = _check_falsification(symbol, opened, runner, repertoire, news_brain, starting_cash,
-                                            state_dir, fill.time)
+                note = "" if forced else _check_falsification(symbol, opened, runner, repertoire, news_brain, starting_cash,
+                                                              state_dir, fill.time)  # Zwangsverkauf sagt nichts über die Strategie
                 if note:
                     log.append(f"- **{symbol}**: {note}")
                 runner.setdefault("sold_on", {})[symbol] = fill.time.date().isoformat()
             elif symbol in runner["open"] and signed > 0 and runner["open"][symbol].get("direction") == "long":
                 runner["open"][symbol]["cost"] += value + fill.fees  # Nachkauf
 
-        if days_left is not None and days_left <= 0 and broker.open_positions().get(symbol, 0) != 0:
-            from .models import Order
-            q = broker.open_positions()[symbol]
-            fill = broker.place_order(Order(symbol, Side.SELL if q > 0 else Side.BUY, abs(q), None, None, None,
-                                            "Anlagehorizont erreicht"))
-            journal.record_fill(fill)
-            result = StepResult(symbol, "executed", "Anlagehorizont erreicht, Position verkauft", fill)
         if recorder is not None and not intraday:
             new_fills = journal.fills()[fills_before:]
             decided = decide or live_price is None

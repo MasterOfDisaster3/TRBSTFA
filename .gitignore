@@ -1,5 +1,6 @@
 # Zugangsdaten und lokale Einstellungen – niemals einchecken
 config.toml
+config.toml.*
 .env
 *.key
 secrets/
