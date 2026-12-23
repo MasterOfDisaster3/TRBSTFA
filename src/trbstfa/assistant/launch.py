@@ -21,6 +21,10 @@ from .session import ProviderError
 PROGRAMS = {"claude": ("Claude Code", "https://code.claude.com/docs/en/setup"), "codex": ("Codex", "https://learn.chatgpt.com/docs/codex")}
 
 
+# Persönliche Anweisungen und Notizen des Anwenders für andere Projekte gehören nicht in das Gespräch über den Bot.
+PRIVATE_OFF = {"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
+
+
 def server_command(home: Home) -> list[str]:
     return [sys.executable, "-m", "trbstfa", "mcp", "--config", str(home.config), "--state", str(home.state)]
 
@@ -30,6 +34,7 @@ def command(program: str, home: Home, prompt_file: str, extra: list[str]) -> lis
     if program == "claude":
         config = {"mcpServers": {NAME: {"type": "stdio", "command": run, "args": args}}}
         return ["claude", "--system-prompt-file", prompt_file, "--tools", "", "--strict-mcp-config", "--mcp-config", json.dumps(config),
+                "--settings", json.dumps({"disableAllHooks": True}),
                 "--allowedTools", f"mcp__{NAME}", *extra]
     server = f"mcp_servers.{NAME}"
     options = {f"{server}.command": run, f"{server}.args": args, f"{server}.default_tools_approval_mode": "approve",
@@ -56,5 +61,6 @@ def launch(program: str, home: Home, extra: list[str]) -> None:
     """Ersetzt diesen Prozess durch das gewählte Programm."""
     args, folder = prepare(program, home, extra)
     os.chdir(folder)
+    os.environ.update(PRIVATE_OFF)
     sys.stdout.flush()
     os.execvp(args[0], args)

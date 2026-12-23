@@ -174,7 +174,7 @@ class WatchTests(unittest.TestCase):
             write(config, Settings(3))
             seen = []
 
-            def fake_cycle(state, symbols, brain, decide, now, current, recorder, think):
+            def fake_cycle(state, symbols, brain, decide, now, current, recorder, think, auswahl):
                 seen.append(current)
                 if len(seen) == 1:
                     write(config, Settings(6, 30, "2026-12-23", 10.0))
