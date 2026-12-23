@@ -134,3 +134,37 @@ def test_curve_stays_small_but_keeps_recent_detail():
     curve = thin_curve(points, NOW)
     assert len(curve) < 3000 and curve[-1] == [int(NOW.timestamp()), 10_000.0]
     assert curve == sorted(curve) and curve[-2][0] - curve[-3][0] == 300
+
+
+def test_profile_page_changes_settings_and_never_returns_a_key(server, tmp_path, monkeypatch):
+    monkeypatch.setenv("TRBSTFA_KEYSTORE", str(tmp_path / "schluessel.json"))
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setattr("trbstfa.vault.test", lambda access, value: True)
+    ok = {"X-TRB-Token": server.token, "Content-Type": "application/json"}
+    post = lambda action, body: json.loads(call(server, f"/api/profile/{action}", body, **ok)[1])
+    read = lambda: json.loads(call(server, "/api/profile", **ok)[1])
+
+    assert call(server, "/api/profile")[0] == 403 and call(server, "/api/profile/name", {"name": "x"})[0] == 403
+    assert post("name", {"name": "Test"})["ok"] and read()["profil"]["name"] == "Test"
+
+    assert post("handel", {"werte": {"horizont_tage": 90}})["ok"] and read()["handel"]["horizont_tage"] == 90
+    first = post("handel", {"werte": {"risikostufe": 8}, "risiko": "ja"})  # nur ein echtes true gilt als Bestätigung
+    assert not first["ok"] and first["warnung"] and read()["handel"]["risikostufe"] != 8
+    assert post("handel", {"werte": {"risikostufe": 8}, "risiko": True})["ok"] and read()["handel"]["risikostufe"] == 8
+
+    key = "sk-ant-api03-" + "geheim" * 6 + "WXYZ"
+    answer = call(server, "/api/profile/schluessel", {"id": "anthropic", "wert": key}, **ok)[1]
+    entry = next(z for z in read()["zugaenge"] if z["id"] == "anthropic")
+    assert json.loads(answer)["ok"] and entry["gesetzt"] and entry["ende"] == "WXYZ"
+    assert "geheim" not in answer + json.dumps(read())
+    assert post("schluessel-loeschen", {"id": "anthropic"})["ok"]
+    assert not next(z for z in read()["zugaenge"] if z["id"] == "anthropic")["gesetzt"]
+
+    assert call(server, "/api/profile/handel", {}, **ok)[0] == 400 and call(server, "/api/profile/quatsch", {"a": 1}, **ok)[0] == 404
+
+
+def test_exported_page_contains_no_profile(state, tmp_path):  # noqa: F811
+    """Das tägliche Dashboard ist öffentlich: weder Name noch Zugänge noch Gedächtnis dürfen darin stehen."""
+    from trbstfa.app import app_payload
+    data = AppData(state, ["AAA"], lambda s: make_bars(), None, NOW)
+    assert not {"profile", "profil", "zugaenge", "gedaechtnis"} & set(app_payload(data))
