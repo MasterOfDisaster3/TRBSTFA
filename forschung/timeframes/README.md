@@ -18,8 +18,8 @@ ablehnte. Auf Tageskerzen des Jahres 2025 waren da schon 56 Varianten gerechnet,
 | 5 und 15 Minuten | 11.07.2022 bis 30.06.2023 | 13.01.2025 bis 31.12.2025 |
 
 - Quelle: Twelve Data, Gratistarif. Stundenkerzen gibt es dort ab 2019, sauber beschriftet erst ab Juli 2020.
-- Aktien: 64 zufällig gezogene Mitglieder des S&P 500 vom 01.07.2020 (Startwert 2020), die ersten 32 davon auch mit 5-Minuten-Kerzen. Mehr
-  gibt das Kontingent von 800 Abrufen am Tag nicht her. Aktien ohne Tageskurse bei Yahoo fehlen, das schönt das Ergebnis etwas.
+- Aktien: zuerst 64 zufällig gezogene Mitglieder des S&P 500 vom 01.07.2020 (Startwert 2020), die ersten 32 davon auch mit 5-Minuten-Kerzen.
+  An den Feiertagen folgen die übrigen in derselben zufälligen Reihenfolge, denn der Hinweis aus Runde 2 braucht mehrere hundert Aktien. Aktien ohne Tageskurse bei Yahoo fehlen, das schönt das Ergebnis etwas.
 - Für den Vergleich der Timeframes laufen Stunde und Tag zusätzlich auf denselben 32 Aktien und Zeiten wie 5 und 15 Minuten.
 - Splits und Dividenden werden mit den Tageskursen bereinigt, auch wenn Twelve Data einen Split vergessen hat (gefunden bei APH). Weicht der
   letzte Kurs des Tages im Mittel mehr als 0,5 % oder an mehr als einem von hundert Tagen über 2 % vom Tagesschluss ab, fällt die Aktie heraus.
@@ -94,7 +94,7 @@ nach dem Kauf nicht mehr nachgezogen wurden. Auf 300 Zufallsreihen liegt danach 
 ```bash
 python test_versuche.py                                  # Selbsttest mit künstlichen Kursen
 python kurse_twelve.py plan ORDNER TAGESORDNER           # Aktien ziehen, Abrufe festlegen
-python kurse_twelve.py offen ORDNER                      # fehlende Abrufe, sie laufen über die Verbindung in Claude
+python kurse_twelve.py laden ORDNER 700                  # fehlende Abrufe holen, mit dem Schlüssel des Bots
 python kurse_twelve.py einlesen ORDNER TAGESORDNER       # Kerzen daraus machen
 python versuche.py ORDNER runde1                         # Entwicklung, schreibt versuche.csv
 python versuche.py ORDNER literatur                      # Entwicklung, Regeln aus Studien (112 Varianten)

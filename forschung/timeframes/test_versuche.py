@@ -1,9 +1,12 @@
 """Selbsttest mit künstlichen Kursen. Aufruf: python test_versuche.py"""
 
 import json
+import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -143,6 +146,25 @@ class Kerzen(unittest.TestCase):
         self.assertEqual(got["ts"].tolist(), [v.stamp("2024-07-10") + 13 * 3600 + 1800, v.stamp("2024-07-10") + 14 * 3600 + 1800])
         self.assertEqual(got["c"].tolist(), [2, 2])
 
+
+    def test_laden_bucht_beim_bot_und_ruht_zur_boersenzeit(self):
+        ny = kurse_twelve.NEW_YORK
+        self.assertFalse(kurse_twelve.quiet(datetime(2026, 12, 23, 10, 0, tzinfo=ny)))
+        self.assertTrue(kurse_twelve.quiet(datetime(2026, 12, 23, 17, 30, tzinfo=ny)))
+        self.assertTrue(kurse_twelve.quiet(datetime(2026, 12, 26, 12, 0, tzinfo=ny)))
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+        from trbstfa import twelve
+        asked, row = [], {"name": "BRK-B_1h_2020-07-01", "symbol": "BRK.B", "interval": "1h", "start_date": "2020-07-01", "end_date": "2020-07-02", "outputsize": 5000}
+        bar = {"datetime": "2020-07-01 09:30:00", "open": "1", "high": "2", "low": "1", "close": "2"}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(twelve, "key", lambda: "x"), mock.patch.object(kurse_twelve, "quiet", lambda now: True), \
+                mock.patch.object(twelve, "_spend", lambda urgent: asked.append(urgent)), mock.patch.object(twelve, "_ask", lambda path, **p: {"values": [bar]}):
+            folder = Path(d)
+            (folder / "roh").mkdir()
+            (folder / "abrufe.json").write_text(json.dumps({"abrufe": [row]}))
+            kurse_twelve.fetch(folder, 5)
+            kurse_twelve.fetch(folder, 5)
+            got = kurse_twelve.parse((folder / "roh" / f"{row['name']}.json").read_text())
+        self.assertEqual((asked, got["c"].tolist()), ([False], [2.0]))
 
     def test_vergessener_split_wird_ausgeglichen(self):
         b = v.resample(candles(walk(700, 5)), 3600)
