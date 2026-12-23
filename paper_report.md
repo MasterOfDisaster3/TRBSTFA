@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,360.00 |
-| Marktwert Portfolio | 1,855.30 | 1,736.56 |
-| Liquidität (Cash) | 8,170.85 | 7,647.92 |
-| **Depotwert gesamt** | **10,026.15** | **9,384.48** |
+| Startkapital | 10,000.00 | 9,363.00 |
+| Marktwert Portfolio | 1,855.30 | 1,737.12 |
+| Liquidität (Cash) | 8,170.85 | 7,650.37 |
+| **Depotwert gesamt** | **10,026.15** | **9,387.49** |
 | **Performance seit Start** | **+26.15 (+0.26 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.18 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
 
 - AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Entwicklungen im AI-Area und Metaverse, trotz Gesundheitsrisiken und Zuwächsen in Rohstoffkursen, keine direkte Auswirkung der Schlagzeile auf die laufende Strategie)
+- MSFT (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen spezifische Ereignisse und keine allgemeinen Trends. Die erste Nachricht bespricht die Sicherheitsrisiken von AI-Technologien, während die zweite Nachricht sich auf Steuerfragen konzentriert. Diese Ereignisse haben keine klare Kursrelevanz und könnten erst mit der nächsten)
+- NVDA (volatil): hold – Kein Signal; 5 neue Meldung(en), Sprachmodell: neu_pruefen (NVIDIA hat sowohl positive als auch negative Nachrichten erhalten. Eine mögliche Partnerschaft mit SpaceX könnte positive Auswirkungen haben, während eine Niederschlagung der Kreditbewertung und eine Notstandstransferplanung potenzielle Risiken darstellen. Diese Neuigkeiten könnten die Fundamentalan)
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- META (aufwaerts): hold – Kein Signal
 - JPM (seitwaerts): hold – Kein Signal
 - XOM (aufwaerts): hold – Kein Signal
 - KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten sowohl auf positive als auch negative Entwicklungen hin. Der VIX Index ist gesunken, was eine reduzierte Marktvorfreude nahelegt. Rohölpreise sind gestiegen, was die Aktienpreise positiv beeinflusst. Allerdings gibt es Risiken wie die potenzielle Steigerung von US-Zinsen, Glo)
 - SH (seitwaerts): hold – Kein Signal
 - PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
