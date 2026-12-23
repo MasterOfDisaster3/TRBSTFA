@@ -14,6 +14,9 @@ davon nach Kosten etwas übrig?
   So kommen keine Aktien hinein, die erst später durch starke Kursgewinne in den Index gelangten.
 - Schwäche: Yahoo fehlen viele Aktien, die es nicht mehr gibt. Der Lader zählt sie je Jahr. Wie stark das
   schönt, zeigt der Vergleich mit dem Fonds RSP (S&P 500 gleichgewichtet).
+- Falsche Firmen (ergänzt am 23.12.2026 nach der Datenprüfung, vor dem ersten Training): Yahoo vergibt alte Kürzel neu. Wo die Kurse zu
+  einer anderen Firma gehören oder kaputt sind, zählt die Aktie nicht mit (`FALSE_FIRMS` in `modell.py`). Ebenso fällt eine
+  Indexzeit weg, wenn für mehr als 5 % ihrer Tage Kurse fehlen, denn dann begann dort meist eine andere Firma.
 
 **Modell**
 - Ziel: Rang der Rendite von Tag t+1 bis t+21 unter allen Aktien desselben Tages.
@@ -43,7 +46,31 @@ Rangliste steht? Ja heißt: höhere Überrendite je Trade als beim Rest, t-Wert 
 - Fibonacci: Modell ohne Marken, mit echten Marken und mit gleich vielen erfundenen Marken.
 - 500 zufällige Ranglisten als Maßstab dafür, was Glück leistet.
 
+## Weitere Versuche
+
 Jede weitere Variante, die nach dem ersten Ergebnis gerechnet wird, zählt als zusätzlicher Versuch und steht im Bericht.
+
+## Berater: Prüfplan für die übrigen Aussagen (festgelegt am 23.12.2026, ebenfalls vor echten Ergebnissen)
+
+Das mathematische System soll das Entscheidungsmodell beraten und nichts selbst entscheiden. `berater.py` rechnet einmal am
+Tag für jede Aktie vier Aussagen aus und legt sie in `berater.json` ab. Dort schlägt das Entscheidungsmodell sie ohne Wartezeit
+nach. Jede Aussage trägt das Feld `geprueft`. Es ist nur dann `true`, wenn sie diese Prüfung an ungesehenen Jahren besteht:
+
+1. **Rangliste:** besteht den Prüfplan oben.
+2. **Schwankung der nächsten 20 Handelstage** (für Stops und Ordergrößen): genauer als die Fortschreibung der letzten 20 Tage, in
+   mindestens 80 % der Jahre und mit t-Wert ≥ 2.
+3. **Ähnliche frühere Lagen:** Das mittlere Ergebnis der 200 ähnlichsten Fälle hängt mit dem späteren Ergebnis zusammen, t-Wert ≥ 2, beide
+   Hälften positiv.
+4. **Auffälliger Tag** (Bewegung ab dem 4-Fachen der üblichen Tagesschwankung bei mindestens 3-fachem Volumen): Die Schwankung ist in
+   den Tagen danach mindestens 1,25-mal so hoch wie sonst, t-Wert ≥ 2. Ob der Kurs danach eher steigt oder fällt, wird nur berichtet.
+
+Manipulation lässt sich aus Tageskursen nicht beweisen. Der Berater meldet nur Auffälligkeiten, die Erklärung (Nachricht,
+Quartalszahlen) muss das Entscheidungsmodell suchen.
+
+**Einstellungen je Aktie:** In `ORDNER/einstellungen.json` kann ein Sprachmodell festlegen, wonach „ähnlich“ beurteilt wird (Gewichte für
+Trend, Rücksetzer, Schwankung, Volumen, Wellen, Branche, Markt), wie viele Fälle zählen, ob nur die eigene Vergangenheit der Aktie
+zählt und ab wann ein Tag auffällt. Werte außerhalb der Grenzen werden abgelehnt. Ähnliche Lagen mit eigenen Einstellungen gelten als
+nicht belegt, bis sie selbst geprüft sind.
 
 ## Ablauf
 
@@ -52,6 +79,8 @@ python3 -m venv venv && venv/bin/pip install -r requirements.txt
 venv/bin/python -m unittest test_rangliste      # Selbsttests mit künstlichen Kursen
 venv/bin/python laden.py ORDNER                 # Kurse laden, nur lokal speichern
 venv/bin/python modell.py ORDNER                # Training, Test, Bericht in ORDNER/bericht.md
+venv/bin/python berater.py ORDNER pruefen       # Aussagen des Beraters prüfen, ORDNER/berater.md
+venv/bin/python berater.py ORDNER               # Rat für alle Aktien, ORDNER/berater.json
 ```
 
 Kursdaten gehören Yahoo und den Börsen. Sie bleiben lokal und kommen nie ins Repo.

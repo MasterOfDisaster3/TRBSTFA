@@ -22,6 +22,8 @@ FIRST_TEST, SPLIT_YEAR = 2012, 2019
 COST = 0.0017                         # je Kauf und je Verkauf
 PARAMETER = {"trees": 300, "leaves": 31, "rate": 0.03, "min_rows": 500, "features": 0.5, "l2": 10.0}
 SEEDS = 5
+# Yahoo liefert unter diesen Kürzeln für die Indexzeit eine andere Firma oder kaputte Kurse. Wert: ab wann die Kurse stimmen.
+FALSE_FIRMS = {**dict.fromkeys(("CPWR", "PARA", "SII", "EP", "GR", "GENZ", "CCU", "WEN", "KG", "BBT", "ET", "SUN")), "IR": "2020-03-02"}
 
 
 # ---------- Daten ----------
@@ -58,6 +60,23 @@ def member_table(members, days, symbols) -> tuple[pd.DataFrame, pd.Series]:
         table[np.ix_(rows, idx)] = True
         total[rows] = len(members[k][1])
     return pd.DataFrame(table, days, symbols), pd.Series(total, days)
+
+
+def trusted(member: pd.DataFrame, close: pd.DataFrame) -> pd.DataFrame:
+    """Streicht Indexzeiten ab 2005, deren Kurse nicht zur Firma gehören oder zu große Lücken haben."""
+    out = member.copy()
+    for s, start in FALSE_FIRMS.items():
+        if s in out:
+            out.loc[out.index < pd.Timestamp(start or "2100-01-01"), s] = False
+    m, has = out.to_numpy(copy=True), close.notna().to_numpy()
+    since = int(np.searchsorted(out.index, pd.Timestamp("2005-01-01")))
+    for j in range(m.shape[1]):
+        edge = np.flatnonzero(np.diff(np.concatenate([[False], m[:, j], [False]]).astype(int)))
+        for a, b in zip(edge[::2], edge[1::2]):
+            a = max(a, since)
+            if a < b and has[a:b, j].mean() < 0.95:
+                m[a:b, j] = False
+    return pd.DataFrame(m, out.index, out.columns)
 
 
 def clean(wide) -> int:
@@ -101,13 +120,13 @@ class Panel:
 
     def __init__(self, wide, adj, member, first_year: int = 2005):
         o, h, l, c, v = (wide[k] for k in ("open", "high", "low", "close", "volume"))
-        self.close, self.days, self.adj = c, c.index, adj
+        self.close, self.volume, self.days, self.adj = c, v, c.index, adj
         self.member = member & c.notna() & c.shift(252).notna()
         spy = adj["SPY"].pct_change(fill_method=None)
         feats, market, group, extra = mk.build(o, h, l, c, v, self.member, spy, adj["^VIX"], adj[SECTOR_ETFS])
         self.raw = feats
         start = int(np.searchsorted(self.days, pd.Timestamp(f"{first_year}-01-01")))
-        self.weeks = np.arange(max(start, 260), len(self.days), STEP)
+        self.weeks = np.arange(len(self.days) - 1, max(start, 260) - 1, -STEP)[::-1]  # der letzte Tag ist immer dabei
         m = self.member.to_numpy()[self.weeks]
         self.row_week, self.row_stock = np.nonzero(m)
         pick = lambda f: mk.rank_row(f.to_numpy()[self.weeks], m)[self.row_week, self.row_stock]
@@ -286,7 +305,7 @@ def num(x: float, digits: int = 2) -> str:
     return f"{x:.{digits}f}".replace(".", ",")
 
 
-def evaluate(panel: Panel, total: pd.Series, log=print, draws: int = 500) -> tuple[str, dict]:
+def evaluate(panel: Panel, total: pd.Series, log=print, draws: int = 500) -> tuple[str, dict, np.ndarray]:
     t0 = time.time()
     log("Hauptmodell")
     score = panel.walk_forward(log=log)
@@ -381,18 +400,31 @@ def evaluate(panel: Panel, total: pd.Series, log=print, draws: int = 500) -> tup
         md.append(f"| {k} | {len(g)} | {pct(g['netto'].mean(), 2)} | {pct(g['markt'].mean(), 2)} | "
                   f"{pct((g['netto'] - g['markt']).mean(), 2)} | {num((g['netto'] > 0).mean() * 100, 0)} % |")
     md += ["", f"Oberes Drittel gegen den Rest: {pct(gap, 2)} je Trade, t = {num(tgap)}. Filter {'hilft' if gap > 0 and tgap >= 2 else 'nicht belegt'}.", ""]
-    return "\n".join(md), result
+    return "\n".join(md), result, score
+
+
+def say(s: str) -> None:
+    print(f"{time.strftime('%H:%M:%S')} {s}", flush=True)
+
+
+def load_panel(folder: Path, day: str | None = None, log=say) -> tuple[Panel, pd.Series]:
+    """day: tut so, als wäre es dieser Tag. Spätere Kurse werden weggeworfen."""
+    log("Kurse lesen")
+    wide, adj = read_prices(folder)
+    if day:
+        wide, adj = {k: v.loc[:day] for k, v in wide.items()}, adj.loc[:day]
+    log(f"{wide['close'].shape[1]} Aktien, {len(adj)} Tage bis {adj.index[-1]:%d.%m.%Y}, {clean(wide)} Datenfehler entfernt")
+    member, total = member_table(json.loads((folder / "mitglieder.json").read_text()), wide["close"].index, list(wide["close"].columns))
+    good = trusted(member, wide["close"])
+    log(f"{int((member.any() & ~good.any()).sum())} Aktien wegen falscher oder lückenhafter Kurse gestrichen, {int(good.any().sum())} übrig")
+    log("Kennzahlen berechnen")
+    return Panel(wide, adj, good), total
 
 
 def main(folder: Path) -> None:
-    log = lambda s: print(f"{time.strftime('%H:%M:%S')} {s}", flush=True)
-    log("Kurse lesen")
-    wide, adj = read_prices(folder)
-    log(f"{wide['close'].shape[1]} Aktien, {len(adj)} Tage, {clean(wide)} Datenfehler entfernt")
-    member, total = member_table(json.loads((folder / "mitglieder.json").read_text()), wide["close"].index, list(wide["close"].columns))
-    log("Kennzahlen berechnen")
-    panel = Panel(wide, adj, member)
-    text, result = evaluate(panel, total, log)
+    panel, total = load_panel(folder)
+    text, result, score = evaluate(panel, total, say)
+    np.savez_compressed(folder / "wertung.npz", score=score, tage=panel.days[panel.weeks].to_numpy(), aktien=np.array(panel.close.columns, str))
     (folder / "bericht.md").write_text(text)
     (folder / "ergebnis.json").write_text(json.dumps(result, indent=1, default=float))
     print(text)

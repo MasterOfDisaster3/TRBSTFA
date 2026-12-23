@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import berater as br
 import merkmale as mk
 import modell as md
 from laden import SECTOR_ETFS
@@ -66,6 +67,16 @@ class Auswertung(unittest.TestCase):
         self.assertEqual(t.to_numpy().tolist(), [[True, False], [False, True], [False, True]])
         self.assertEqual(n.tolist(), [2, 1, 1])
 
+    def test_falsche_firmen_und_luecken_fallen_weg(self):
+        days = pd.bdate_range("2019-01-01", "2021-12-31")
+        member = pd.DataFrame(True, days, ["A", "IR", "CPWR", "NEU"])
+        close = pd.DataFrame(1.0, days, member.columns)
+        close.loc[:"2019-12-31", "NEU"] = np.nan  # Kurse beginnen erst nach der Aufnahme in den Index
+        good = md.trusted(member, close)
+        self.assertTrue(good["A"].all())
+        self.assertFalse(good[["CPWR", "NEU"]].any().any())
+        self.assertEqual(good.index[good["IR"]][0], pd.Timestamp("2020-03-02"))
+
     def test_depot_rechnet_kosten_und_spaetere_ausfuehrung(self):
         wide, adj, member = world(60, (2008, 2010))
         p = md.Panel(wide, adj, member, 2009)
@@ -94,6 +105,45 @@ class Auswertung(unittest.TestCase):
         finally:
             md.FIRST_TEST = saved[0]
             md.PARAMETER.update(saved[1])
+
+
+class Berater(unittest.TestCase):
+    def test_einstellungen_haben_grenzen(self):
+        self.assertEqual(br.settings(None), br.DEFAULT)
+        self.assertEqual(br.settings({"gewichte": {"trend": 2}})["gewichte"]["trend"], 2)
+        self.assertEqual(br.DEFAULT["gewichte"]["trend"], 1)
+        for bad in ({"gewichte": {"trend": 9}}, {"gewichte": {"mond": 1}}, {"faelle": 5}, {"hebel": 3}, {"gewichte": dict.fromkeys(br.GROUPS, 0)}):
+            with self.assertRaises(ValueError):
+                br.settings(bad)
+
+    def test_aehnlichste_zuerst(self):
+        past = np.array([[0.0, 0], [1, 1], [0.1, 0], [3, 3]], np.float32)
+        idx, dist = br.nearest(past, np.array([[0.02, 0], [3, 2.9]], np.float32), 2)
+        self.assertEqual(idx.tolist(), [[0, 2], [3, 1]])
+        self.assertAlmostEqual(float(dist[1, 0]), 0.1, places=3)
+
+    def test_auffaelliger_tag_und_unruhe_danach(self):
+        wide, adj, member = world(60, (2008, 2013))
+        rng = np.random.default_rng(5)
+        for j in range(60):  # je Aktie drei Sprünge mit viel Volumen, danach doppelte Schwankung
+            for d in rng.integers(1100, 1500, 3):
+                f = np.ones(len(member))
+                s = float(np.log(wide["close"].iloc[:, j]).diff().std())
+                f[d:] *= np.exp(8 * s * (1 if d % 2 else -1))
+                f[d + 1:d + 9] *= np.exp(np.cumsum(rng.normal(0, 3 * s, 8)))
+                for k in ("open", "high", "low", "close"):
+                    wide[k].iloc[:, j] *= f
+                wide["volume"].iloc[d, j] = 1e8
+        r = br.check_unusual(md.Panel(wide, adj, member, 2009))
+        self.assertGreater(r["faelle"], 120)
+        self.assertTrue(r["geprueft"])
+        self.assertLess(abs(r["sprung_nach_oben"]["tage_20"]["gegen_durchschnitt"]), 0.05)
+
+    def test_schwankung_wird_genauer(self):
+        p = md.Panel(*world(80, (2008, 2013)), 2009)
+        r = br.Volatility(p).check()
+        self.assertGreater(r["erklaert"], 0.5)  # künstliche Aktien haben feste, verschiedene Schwankungen
+        self.assertTrue(r["geprueft"])
 
 
 if __name__ == "__main__":
