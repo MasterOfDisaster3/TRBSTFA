@@ -68,6 +68,12 @@ Abstand des Stops, die Grenze für den Bruch, das Verhältnis ab 1,5:1 oder eine
 Ergebnis in `versuche.csv` und zählt als Versuch. Gewählt wird je Timeframe die Variante mit dem höchsten t-Wert ab 300 Trades,
 ohne `bot` und `frueh`. Liegt in einem Timeframe keine Variante im Plus, bleibt die Schlussprüfung dort ungeöffnet.
 
+Runde 2 (`runde2`, 900 Varianten) ändert an 18 Kanalstrategien je Timeframe immer nur eine Eigenschaft. Runde 3 (432 Varianten) kombiniert
+Stop und Bruchgrenze mit dem kleinen Abwärtskanal zum Boden, der einzigen Änderung, die in Runde 2 auf Stundenkerzen durchgehend half.
+
+Weil der Mac am 23.12. nicht erreichbar war, liefen die Runden zuerst auf einer zweiten Ziehung: 64 der 410 Aktien, die im Juli 2020 und heute
+im S&P 500 sind, nur mit Kursen bis Ende 2023. Die Aktien aus dem Plan dienen danach als Wiederholung in denselben Jahren.
+
 **Bestanden, wenn in der Schlussprüfung alle vier Punkte erfüllt sind**
 1. Durchschnitt je Trade nach Kosten über null, t ≥ 2,5, denn vier Timeframes werden geprüft. Der t-Wert berücksichtigt, dass Trades mit
    überlappender Haltedauer dieselbe Marktbewegung teilen (Newey-West über das Doppelte der längeren Haltedauern). Reicht der Zeitraum nicht
@@ -92,7 +98,8 @@ python kurse_twelve.py offen ORDNER                      # fehlende Abrufe, sie 
 python kurse_twelve.py einlesen ORDNER TAGESORDNER       # Kerzen daraus machen
 python versuche.py ORDNER runde1                         # Entwicklung, schreibt versuche.csv
 python versuche.py ORDNER literatur                      # Entwicklung, Regeln aus Studien (112 Varianten)
-python versuche.py ORDNER runde2.json                    # weitere Runden: Liste von Varianten
+python versuche.py ORDNER runde2                         # Entwicklung, je eine Änderung
+python versuche.py ORDNER runde3.json                    # weitere Runden: Liste von Varianten
 python versuche.py ORDNER schluss                        # Schlussprüfung, einmal
 ```
 

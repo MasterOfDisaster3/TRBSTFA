@@ -20,6 +20,34 @@ wird mit zufälligen Tagen derselben Aktie im selben Jahr mit gleich weit entfer
 - **Grenzen:** Gemessen wird ab dem Schluss der Kerze, nicht ab einer Limit-Order auf der Linie. Kosten sind nicht enthalten. Viele
   verschwundene Aktien fehlen bei Yahoo. Über Stunden- und Minutenkerzen sagt der Test nichts.
 
-## Stunden- und 5-Minuten-Kerzen
+## Stunden- und Minutenkerzen: Entwicklungsjahre, Zwischenstand (23.12.2026)
 
-Noch nicht gerechnet, die Kurse fehlen noch.
+**Bisher ist keine Strategie belegt.** Gerechnet sind 1.668 Varianten in vier Runden, keine kommt auch nur in die Nähe von t = 2,5, weder beim
+Gewinn nach Kosten noch beim Vorsprung vor Zufallskäufen. Die Schlussprüfung wurde nicht geöffnet.
+
+Aktien: 62 zufällig gezogene S&P-500-Mitglieder von Juli 2020, die heute noch im Index sind (Startwert 2020, Kurse von Twelve Data bis Ende
+2023). Ausgeschiedene Firmen fehlen, das schönt den Gewinn, aber nicht den Vergleich mit Zufallskäufen. 5- und 15-Minuten-Kerzen liegen erst
+für 8 Aktien und ein Jahr vor. Dividenden sind nicht enthalten. Die im Plan gezogenen 64 Aktien folgen, wenn der Mac wieder erreichbar ist.
+
+| Timeframe | Varianten ab 100 Trades | davon im Plus | höchster t-Wert Gewinn | höchster t-Wert gegen Zufall |
+| --- | --- | --- | --- | --- |
+| 5 Minuten | 150 | 0 | -0,5 | 1,8 |
+| 15 Minuten | 106 | 1 | 0,6 | 1,7 |
+| Stunde | 280 | 56 | 1,1 | 1,4 |
+| Tag | 119 | 68 | 0,8 | 1,3 |
+
+Ohne Bot-Regel und ohne `frueh`, Kosten 0,17 % je Order.
+
+- **Kosten entscheiden auf kleinen Kerzen.** Auf 5 Minuten verliert fast jede Variante um 0,32 % je Trade, die Kosten allein sind 0,34 %. Vor
+  Kosten bleibt also nichts übrig, was man sparen könnte: Mit 0,05 % je Order sind es immer noch -0,08 %.
+- **Ein Ziel von 2:1 macht aus einem Kauf ohne Vorteil keinen Gewinn.** Es braucht mehr als ein Drittel Gewinner. Auf 5 Minuten erreichen die
+  Kanalkäufe in Runde 1 10 bis 25 %, auf Stundenkerzen meist 22 bis 34 %, genau wie Zufallskäufe mit denselben Marken.
+- **Kauf am Boden** ist auf Stundenkerzen nicht besser als ein späterer Kauf (-0,30 % gegen -0,02 % je Trade, beides nicht belegt).
+- **Weiter Stop:** Auf Stunden- und Tageskerzen steigt der Gewinn je Trade mit dem Abstand, der von Zufallskäufen aber ebenso. Das ist der
+  steigende Markt bei längerer Haltedauer, kein Vorteil der Regel.
+- **Einziger Hinweis:** Führt auf Stundenkerzen ein kleiner Abwärtskanal zum Boden des mittleren Aufwärtskanals, verbessern sich alle sechs
+  Paare in Runde 2, im Mittel von -0,37 % auf -0,01 % je Trade. In Runde 3 liegen 48 solche Varianten im Mittel 0,09 Punkte vor dem Zufall, die beste
+  bei +1,02 % je Trade mit nur 67 Trades und t = 1,0. Das kann Zufall sein. Um 0,4 Punkte zu belegen, braucht es ungefähr 1.200 Trades,
+  also mehrere hundert Aktien.
+- **Regeln aus Studien:** Der Rücksetzer (RSI 2 über dem 200-Tage-Durchschnitt) ist auf Stundenkerzen mit +0,1 bis +0,6 % je Trade im Plus, der
+  Vorsprung vor Zufallskäufen beträgt höchstens 0,2 Punkte (t = 0,7). Jahreshoch und Sturz in einer Stunde bringen keinen Vorsprung.

@@ -513,6 +513,31 @@ def round_literature() -> list[Variante]:
     return out + [replace(v, trend=0) for v in out if v.kauf == "sturz"]
 
 
+CHANGES = [{"stop": 0.5}, {"stop": 2.0}, {"stop": 4.0}, {"bruch": 1.0}, {"crv": 1.5}, {"crv": 3.0}, {"trend": 1}, {"trend": 1, "markt": 1}, {"klein": 1},
+           {"halten": 960}, {"unten": 3}, {"kosten": 0.0005}]
+
+
+def round_two() -> list[Variante]:
+    """Je eine Eigenschaft der Kanalstrategien ändern, damit man sieht, was sie bringt. kosten: große Orders in sehr liquiden Aktien."""
+    base = [Variante(tf, size, k, x) for tf, size, k, x in product(FRAMES, ("klein", "mittel"), ("boden", "dreh", "spaet"), ("ziel", "laufen", "oberkante"))]
+    return base + [replace(v, **c) for c in CHANGES for v in base if "klein" not in c or v.kanal in SMALLER]
+
+
+def effects(rows: list[tuple[Variante, dict]]) -> str:
+    """Was ändert sich gegenüber derselben Variante ohne die Änderung? Mittel über alle Paare mit genügend Trades."""
+    by, lines = dict(rows), ["| Timeframe | Änderung | Paare | Ø netto vorher | nachher | Vorsprung vor Zufall vorher | nachher | besser |", "|" + " --- |" * 8]
+    for tf in FRAMES:
+        for c in CHANGES:
+            pairs = [(by[v], by[w]) for v in by if v.tf == tf for w in [replace(v, **c)] if w != v and w in by
+                     and all(getattr(v, k) == getattr(Variante(tf), k) for k in ("stop", "bruch", "crv", "trend", "markt", "klein", "halten", "unten", "kosten"))
+                     and min(by[v]["trades"], by[w]["trades"]) >= 100]
+            if pairs:
+                m = [np.mean([p[i][k] for p in pairs]) for k in ("netto", "vorsprung") for i in (0, 1)]
+                lines.append(f"| {tf} | {' '.join(f'{k}={x}' for k, x in c.items())} | {len(pairs)} | " + " | ".join(f"{x:+.2%}" for x in m)
+                             + f" | {np.mean([b['netto'] > a['netto'] for a, b in pairs]):.0%} |")
+    return "\n".join(lines)
+
+
 def table(rows: list[tuple[Variante, dict]]) -> str:
     head = ("| Variante | Trades | Ø netto | t | in Risiken | Gewinner | Ø Gewinn | Ø Verlust | Risiko | Zufall | Vorsprung | t | Tage |\n" + "|" + " --- |" * 13)
     lines = [head]
@@ -574,6 +599,8 @@ def run(folder: Path, name: str, variants: list[Variante], section: str, with_de
     text = f"# {name}, Abschnitt {section}\n\n{table(rows)}\n"
     if len(rows) > 30:
         text += f"\n## Mittel je Eigenschaft\n\n{overview(rows)}\n"
+    if name == "runde2":
+        text += f"\n## Wirkung jeder Änderung\n\n{effects(rows)}\n"
     if with_depot:
         for v, s in rows:
             if s["trades"]:
@@ -590,8 +617,8 @@ def main() -> None:
         if (folder / f"beste-{step}.md").exists():
             raise SystemExit(f"Der Abschnitt {step} wurde schon geprüft. Er wird nicht noch einmal geöffnet.")
         run(folder, "beste", best(folder), step, with_depot=True)
-    elif step == "literatur":
-        run(folder, "literatur", round_literature(), "entwicklung")
+    elif step in ("literatur", "runde2"):
+        run(folder, step, round_literature() if step == "literatur" else round_two(), "entwicklung")
     else:  # weitere Runden: JSON-Datei mit einer Liste von Varianten
         plan = json.loads(Path(step).read_text())
         run(folder, Path(step).stem, [Variante(**p) for p in plan], "entwicklung")
