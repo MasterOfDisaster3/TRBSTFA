@@ -8,7 +8,7 @@ Dividenden bereinigt, die SchÃ¤tzung liegt dadurch an Dividendentagen minimal hÃ
 from __future__ import annotations
 
 import math
-from statistics import median
+from statistics import median, stdev
 
 from .models import Bar
 
@@ -36,11 +36,11 @@ def unusual_days(bars: list[Bar], last: int = 5) -> list[dict]:
     out = []
     for i in range(max(LOOKBACK + 1, len(bars) - last), len(bars)):
         before = bars[i - LOOKBACK - 1:i]
-        usual = _swing([math.log(b.close / a.close) for a, b in zip(before, before[1:])])
+        usual = stdev(b.close / a.close - 1 for a, b in zip(before, before[1:]))
         volume = median(b.volume for b in before[1:])
-        move = math.log(bars[i].close / bars[i - 1].close)
+        move = bars[i].close / bars[i - 1].close - 1
         if usual > 0 and volume > 0 and abs(move) >= MOVE * usual and bars[i].volume >= VOLUME * volume:
-            out.append({"day": bars[i].time.date().isoformat(), "move_pct": round((math.exp(move) - 1) * 100, 1),
+            out.append({"day": bars[i].time.date().isoformat(), "move_pct": round(move * 100, 1),
                         "times_usual_move": round(abs(move) / usual, 1), "times_usual_volume": round(bars[i].volume / volume, 1)})
     return out
 
