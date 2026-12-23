@@ -13,7 +13,7 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9347 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf einen Vorschlag für Geschenke und ist nicht kursrelevant. Die Strategie rechnet auf dem Tagesrahmen und der nächste Tagesabschluss ist noch nicht eingetreten.)
+- AAPL (aufwaerts): hold – Kurs 341.54
 - MSFT (aufwaerts): hold – Kurs 458.91
 - NVDA (volatil): hold – Kurs 134.93
 - AMZN (aufwaerts): hold – Kurs 272.83
