@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9357000471050894,
+  "fx_rate_to_eur": 0.9355999652019513,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1851,6 +1851,10 @@
     {
       "time": "2026-12-23T10:40:59+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T10:45:52+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2144,6 +2148,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "3fdf3962-5506-3424-a241-b862f7a5f722",
+      "bcce1030-acde-39dd-be4c-3a7974be0c47",
       "ec957efb-2ad8-3c24-98f5-1c9c6cd4faa5",
       "592c2b3b-987d-3430-87c5-4487271ea785",
       "dfbfe10b-5762-323e-acb5-14c7e014add4",
@@ -2157,13 +2163,14 @@
       "9564837d-2340-3997-9e9e-92306ed1631f",
       "a9e642d6-43c9-33fc-899d-7a9a727d02c5",
       "38369fc9-d137-3aaa-b042-5a9d313381de",
-      "6f5e6b25-3086-379d-8fb6-1af21664dfd6",
-      "f0c71529-994d-30e3-acf9-744071d18fb4",
+      "5c6128dc-35f3-3d88-9e52-abcf20843366",
       "5aa074c8-5df5-30bb-b52a-b595ea0c0377",
       "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
-      "386ee224-4150-3931-bc6a-607890d0e587",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
       "35bdc641-6bfc-3853-88e9-60878c8fa315",
+      "6f5e6b25-3086-379d-8fb6-1af21664dfd6",
+      "f0c71529-994d-30e3-acf9-744071d18fb4",
+      "386ee224-4150-3931-bc6a-607890d0e587",
       "5bde416c-55be-37c1-a161-e9389150abad",
       "06f2500c-f050-324c-80a7-73a0764c4e02",
       "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
@@ -2440,10 +2447,7 @@
       "f5c23c6b-6ba3-36c9-8893-255b79e9d774",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
-      "1eeda7f2-1f22-3124-bced-df25013e963d",
-      "0c7df52e-97d8-3ae0-92a7-1649d7c72a67",
-      "05df068e-43e4-3396-8e95-9975d9d84d00",
-      "63108d4b-5def-3f4c-bb53-8ce446985d7a"
+      "1eeda7f2-1f22-3124-bced-df25013e963d"
     ],
     "AMZN": [
       "993113be-4ddd-3c39-8b85-05e6befffc15",
@@ -3484,28 +3488,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:25:10+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 4 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Applied Materials’ (AMAT) Strategic AI Enabler Status Supports Long-Term Thesis",
-          "link": "https://finance.yahoo.com/technology/ai/articles/applied-materials-amat-strategic-ai-171355914.html?.tsrc=rss"
-        },
-        {
-          "title": "KLA Corporation (KLAC) Fell Despite Reporting Strong Results",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/kla-corporation-klac-fell-despite-171130226.html?.tsrc=rss"
-        },
-        {
-          "title": "MP Materials (MP) Stock Looks Above Fair Value Following Its 78% Run",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-mp-stock-looks-170812562.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:25:11+00:00",
       "symbol": "MSFT",
@@ -6656,6 +6638,28 @@
         {
           "title": "Zcash Tops $840 as Bitcoin and Crypto Rally After Anthropic Posts Cryptography Notes",
           "link": "https://unchainedcrypto.com/zcash-tops-840-as-bitcoin-and-crypto-rally-after-anthropic-posts-cryptography-notes/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T10:45:43+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "AI Caution Churns Asian Stock Markets",
+          "link": "https://finance.yahoo.com/markets/world-indices/articles/ai-caution-churns-asian-stock-103818842.html?.tsrc=rss"
+        },
+        {
+          "title": "The Stock Market Just Flashed a Rare Signal You Probably Missed. History Says a Big Move Is Coming in 2027.",
+          "link": "https://www.fool.com/investing/2026/12/23/stock-market-flashed-rare-signal-big-move-coming-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Chewy's Profits Are Growing Faster Than Its Sales. Is the Stock a Buy Before 2027?",
+          "link": "https://www.fool.com/investing/2026/12/23/chewys-profits-are-growing-faster-than-its-sales-is-the-stock-a-buy-before-2027/?.tsrc=rss"
         }
       ]
     }
