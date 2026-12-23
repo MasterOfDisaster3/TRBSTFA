@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9351999558521291,
+  "fx_rate_to_eur": 0.9352999521903254,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1839,6 +1839,10 @@
     {
       "time": "2026-12-23T10:17:47+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T10:31:06+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1846,6 +1850,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "48cbdebb-62f6-3daf-826e-b4e140829801",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
       "db8a53bf-a8a1-3dfb-bc18-e4ed22adf3f4",
@@ -1857,13 +1862,13 @@
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3c888f43-50f4-39bb-8c29-08a942155032",
       "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
-      "f953fc92-292c-3056-a3a6-b5e7d6683452",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "842bdbaa-5783-3c0b-b71d-9837a933750c",
       "6576a1d4-c5ce-31bf-b1bf-7241776503b7",
       "ea0a2db4-fc93-3420-93d6-c5fe8a49c3af",
       "654a4548-42b7-32cf-8e29-d37a19f07e98",
       "20a262f9-6141-3639-9afe-228fab2ed9a7",
+      "f953fc92-292c-3056-a3a6-b5e7d6683452",
       "d62b43b9-2dc9-3d32-b580-7772ef307562",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
       "d55982a2-a47b-39c1-9c03-e31778904432",
@@ -2130,6 +2135,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "dfbfe10b-5762-323e-acb5-14c7e014add4",
       "2352680c-a575-3182-add6-af5356454c1a",
       "bf0262ea-f3c4-33b2-9e4c-9e4f72e23e48",
       "09cf33c2-870b-3597-9253-e25335ffdc08",
@@ -2137,19 +2143,22 @@
       "f48a4b0a-05fd-3132-9696-2a2830ab8351",
       "94a2cc68-eec0-3582-8ac8-31598d4b55b6",
       "e8ec69f5-555a-357e-a165-0021d9b8da44",
+      "9564837d-2340-3997-9e9e-92306ed1631f",
       "a9e642d6-43c9-33fc-899d-7a9a727d02c5",
+      "38369fc9-d137-3aaa-b042-5a9d313381de",
       "6f5e6b25-3086-379d-8fb6-1af21664dfd6",
       "f0c71529-994d-30e3-acf9-744071d18fb4",
       "5bde416c-55be-37c1-a161-e9389150abad",
       "06f2500c-f050-324c-80a7-73a0764c4e02",
-      "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
-      "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "5aa074c8-5df5-30bb-b52a-b595ea0c0377",
       "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
       "386ee224-4150-3931-bc6a-607890d0e587",
+      "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
+      "35bdc641-6bfc-3853-88e9-60878c8fa315",
+      "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
+      "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "726b05e1-6093-3171-a80d-eee59df55d44",
       "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
-      "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
       "cf0644c2-5180-38c2-ade5-d30f514bb109",
       "1dd0584b-2276-30f5-99bb-8fc465f4ade9",
       "d3c4ad27-1789-3a21-824f-d2fa9d4dfb1c",
@@ -2425,11 +2434,7 @@
       "05df068e-43e4-3396-8e95-9975d9d84d00",
       "63108d4b-5def-3f4c-bb53-8ce446985d7a",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
-      "a022655c-4b1b-3cee-8fc9-96599e98fce3",
-      "db8d36b5-b732-3711-a9ca-b937586eafdd",
-      "09033f6e-4c65-368e-82c0-9064f570fc96",
-      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
-      "9fe8c151-f013-3e41-89c5-07c721c5a8b0"
+      "a022655c-4b1b-3cee-8fc9-96599e98fce3"
     ],
     "AMZN": [
       "e41570d9-9987-3508-800a-86c376a2b5a3",
@@ -2440,16 +2445,17 @@
       "6b2ad7d2-463f-336c-b39a-3d49dd6d2501",
       "1cc78726-f145-304b-b6fd-4f857957c884",
       "48faea7f-668d-3ff6-ab30-d3e0857813b7",
+      "35bdc641-6bfc-3853-88e9-60878c8fa315",
       "01961a70-3daf-31cd-8cb5-115de23762bc",
       "585df3c5-135e-3a32-a0b6-18b1417730b0",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
       "392713ba-1c62-327d-a91c-36138ab0bb0d",
-      "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "85e682da-50e4-35d0-850b-43e1b89d0d81",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "e14e2d6c-d408-39e2-a9b9-5366ae422ceb",
+      "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "1bf41aec-9eee-3a96-8d99-85bc1df19d3d",
       "e6219245-ae2f-3f31-8b37-3cc999558f7d",
       "c6bdf77a-f395-358d-826c-1a2ae4eaf8a1",
@@ -3191,13 +3197,14 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "a54b24fe-be8a-32a4-b351-358c6e123c8d",
       "38fc6b40-30de-326f-86f1-05d87200f266",
+      "35bdc641-6bfc-3853-88e9-60878c8fa315",
       "ca3f07b8-f8bc-3c7e-ac9e-ad2c4d588986",
       "b4c07cd4-1db3-3756-949b-567e5da1b255",
       "1f707adb-0630-38a4-b6bc-bb5457346e42",
@@ -3208,13 +3215,14 @@
       "eb08aec8-edcb-3cf6-9417-74854e9895e5",
       "4ecfcf59-b351-3a50-b02c-963668c3384c",
       "539e2e17-b1e4-32d3-8d8e-7a5d6ab4e539",
-      "2abcfe28-03ee-30bb-bc47-3b71ef99d133",
-      "97b3ed6d-071c-3e3e-b0f5-94f87aee7e49",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
+      "592c2b3b-987d-3430-87c5-4487271ea785",
+      "2abcfe28-03ee-30bb-bc47-3b71ef99d133",
+      "97b3ed6d-071c-3e3e-b0f5-94f87aee7e49",
       "64496c9a-f558-3e43-a7c5-80b63e557840",
       "51a680eb-d38d-37ed-a32d-d88b3692c161",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
@@ -3465,73 +3473,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:10:11+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Aktuelle Schlagzeilen betreffen im Detail NVIDIA (NVDA) und zeigen eine gemischte Dynamik. Die Strategie rechnet auf dem Tagesrahmen; da erst die nächste Kerze sichtbar wird, ob die Trends konfirmiert werden, ist eine Eile nicht gerechtfertigt. Gegebenenfalls können die Trends mit der nächsten Kerze",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Cathie Wood’s ARK Has Been Adding AMD While Cutting NVIDIA. Today AMD Is Dropping 7% Even as Mizuho Raises Its Price Target",
-          "link": "https://247wallst.com/investing/2026/12/22/cathie-woods-ark-has-been-adding-amd-while-cutting-nvidia-today-amd-is-dropping-7-even-as-mizuho-raises-its-price-target/?.tsrc=rss"
-        },
-        {
-          "title": "Michael Burry Ditched His NVIDIA Calls in Less Than a Week. Today It’s Sliding 4% as Congress Sends China Chip Curbs to Trump",
-          "link": "https://247wallst.com/investing/2026/12/22/michael-burry-ditched-his-nvidia-calls-in-less-than-a-week-today-its-sliding-4-as-congress-sends-china-chip-curbs-to-trump/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:15:10+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "MP Materials' Magnet Push: Can GM Qualification Drive Profits?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-magnet-push-gm-160000931.html?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:15:12+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Entwicklung zeigt eine gemischte Dynamik mit wachsenden Chancen durch positive Schlagzeilen zu technologischen Anleihen, aber auch erheblichen Risiken wie geopolitische Spannungen und potenzielle Abhangigkeiten von Konkurrenten. Die Schlagzeilen betreffen Nvidia, aber sie sind noch nicht si",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia Just Gained $349 Billion in a Single Day. How Much Higher Could the Stock Realistically Go?",
-          "link": "https://www.fool.com/investing/2026/12/22/nvidia-just-gained-usd349-billion-in-a-single-day-how-much-higher-could-the-stock-realistically-go/?.tsrc=rss"
-        },
-        {
-          "title": "Jensen Huang Texted Lutnick: “$40 Billion of Sales Gone” Over Licenses. China Is Now Upside for Nvidia, Not Risk",
-          "link": "https://www.tikr.com/blog/jensen-huang-texted-lutnick-40-billion-of-sales-gone-over-licenses-china-is-now-upside-for-nvidia-not-risk?ref=yahoofinance&tlnk=yf-261222-vpgrf536&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:15:16+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf ein externes Einkaufsroboter-System und deutet auf eine akzeptable Integration hin, was keinesfalls Kursrelevantes negatives Potential für Amazon impliziert.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Amazon finds an outside shopping bot it can live with",
-          "link": "https://www.retaildive.com/news/amazon-ai-agent-instinct-shopping-bot-partnership/886546/?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:15:19+00:00",
       "symbol": "META",
@@ -6639,6 +6580,69 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-nvidia-linked-chip-100627466.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T10:30:42+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf einen privaten Wirtschaftsfall in Kalifornien und haben keine direkte Auswirkung auf Apple oder den AI-Markt. Die makroökonomischen Indikatoren weisen weiterhin eine positive Tendenz auf, obwohl es kurzfristige Risiken gibt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "California Voters Made Its 12.3% Top Rate Permanent. A 64-Year-Old Moving to Reno With $2 Million of Apple Stock Sells the Week After the Move, Not the Week Before",
+          "link": "https://247wallst.com/personal-finance/2026/12/23/california-voters-made-its-12-3-top-rate-permanent-a-64-year-old-moving-to-reno-with-2-million-of-apple-stock-sells-the-week-after-the-move-not-the-week-before/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T10:30:54+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Gemischtes Lagebild und positive Nachrichten über NVIDIA, die die laufende Strategie betreffen könnten.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia Stock Is Doing Something for Only the 7th Time in History, and It Signals a Big Move in 2027",
+          "link": "https://www.fool.com/investing/2026/12/23/nvidia-stock-doing-something-7th-time-big-move-2027/?.tsrc=rss"
+        },
+        {
+          "title": "56% Upside for NVIDIA? Barclays Thinks So, and Here’s How",
+          "link": "https://www.tikr.com/blog/56-upside-for-nvidia-barclays-thinks-so-and-heres-how?ref=yahoofinance&tlnk=yf-261223-qf8382f4&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T10:30:57+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "The “Hellish Scenario” Is a Bad Earnings Report From Anthropic, per the FT’s Robert Armstrong",
+          "link": "https://www.tikr.com/blog/the-hellish-scenario-is-a-bad-earnings-report-from-anthropic-per-the-fts-robert-armstrong?ref=yahoofinance&tlnk=yf-261223-g4pwc3qq&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T10:31:05+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "kerniges negativ, direkter Einfluss auf Anthropic",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "The “Hellish Scenario” Is a Bad Earnings Report From Anthropic, per the FT’s Robert Armstrong",
+          "link": "https://www.tikr.com/blog/the-hellish-scenario-is-a-bad-earnings-report-from-anthropic-per-the-fts-robert-armstrong?ref=yahoofinance&tlnk=yf-261223-g4pwc3qq&.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6697,14 +6701,14 @@
     "ANT": {
       "since": "2026-12-23T04:30:30+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert. Die Schlagzeilen beziehen sich auf Anthropic und könnten die strategische Position der Firma beeinflussen."
+      "count": 4,
+      "reason": "kerniges negativ, direkter Einfluss auf Anthropic"
     },
     "NVDA": {
       "since": "2026-12-23T07:50:22+00:00",
       "timeframe": "1d",
-      "count": 5,
-      "reason": ""
+      "count": 6,
+      "reason": "Gemischtes Lagebild und positive Nachrichten über NVIDIA, die die laufende Strategie betreffen könnten."
     }
   }
 }

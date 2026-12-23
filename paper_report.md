@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,352.00 |
-| Marktwert Portfolio | 1,855.30 | 1,735.08 |
-| Liquidität (Cash) | 8,170.85 | 7,641.38 |
-| **Depotwert gesamt** | **10,026.15** | **9,376.46** |
+| Startkapital | 10,000.00 | 9,353.00 |
+| Marktwert Portfolio | 1,855.30 | 1,735.26 |
+| Liquidität (Cash) | 8,170.85 | 7,642.20 |
+| **Depotwert gesamt** | **10,026.15** | **9,377.46** |
 | **Performance seit Start** | **+26.15 (+0.26 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9352 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9353 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.54
+- AAPL (aufwaerts): hold – Kurs 341.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf einen privaten Wirtschaftsfall in Kalifornien und haben keine direkte Auswirkung auf Apple oder den AI-Markt. Die makroökonomischen Indikatoren weisen weiterhin eine positive Tendenz auf, obwohl es kurzfristige Risiken gibt.)
 - MSFT (aufwaerts): hold – Kurs 458.91
-- NVDA (volatil): hold – Kurs 134.93
+- NVDA (volatil): hold – Kurs 134.93; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Gemischtes Lagebild und positive Nachrichten über NVIDIA, die die laufende Strategie betreffen könnten.)
 - AMZN (aufwaerts): hold – Kurs 272.83
 - GOOGL (abwaerts): hold – Kurs 289.92
 - META (aufwaerts): hold – Kurs 732.04
