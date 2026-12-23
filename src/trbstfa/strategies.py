@@ -110,6 +110,20 @@ def short_rsi(period: int, short_above: float, cover_below: float, trend: int) -
     return signal
 
 
+MAX_SIGNAL_AGE = 1  # Kerzen seit dem Einstiegssignal, bis zu denen noch gekauft wird
+
+
+def signal_age(signal: list[int], regimes: list[str | None]) -> int:
+    """Wie viele Kerzen steht das heutige Signal schon ununterbrochen in der heutigen Marktlage? 0 = neu mit dieser Kerze.
+
+    Der Backtest kauft eine Kerze nach dem Signal und lässt eine Strategie nur in ihrer Marktlage handeln. Ein Einstieg
+    mitten in einem alten Signal (Neustart, neue Strategie aus dem Labor, nach Stop-Loss oder Kaufpause) ist also ungetestet."""
+    age = 0
+    while age + 1 < len(signal) and signal[-age - 2] == signal[-1] and regimes[-age - 2] == regimes[-1]:
+        age += 1
+    return age
+
+
 SHORT_FAMILIES = {"short_sma_cross", "short_rsi"}
 
 
