@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,342.00 |
-| Marktwert Portfolio | 1,855.30 | 1,733.22 |
-| Liquidität (Cash) | 8,170.85 | 7,633.21 |
-| **Depotwert gesamt** | **10,026.15** | **9,366.43** |
+| Startkapital | 10,000.00 | 9,345.00 |
+| Marktwert Portfolio | 1,855.30 | 1,733.78 |
+| Liquidität (Cash) | 8,170.85 | 7,635.66 |
+| **Depotwert gesamt** | **10,026.15** | **9,369.44** |
 | **Performance seit Start** | **+26.15 (+0.26 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.18 % | |
+| Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.54; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Apple hat positive Veröffentlichungen bezüglich der Verkaufsleistungen ihrer Produkte und gibt indirekt eine optimistische Nachricht über den AI-Markt. Dieses Ereignis könnte die Grundlage der Strategie ändern und es lohnt sich, die aktuelle Situation neu zu prüfen.)
+- AAPL (aufwaerts): hold – Kurs 341.54; 2 neue Meldung(en), Sprachmodell: unveraendert (positive Veröffentlichungen bezüglich der Verkaufsleistungen und eine optimistische Nachricht über den AI-Markt, jedoch möglicherweise kurzfristiges Overheating des Marktes. Die Schlagzeilen betreffen keine firmenspezifischen Ereignisse, die die Grundlage der Strategie ändern würden.)
 - MSFT (aufwaerts): hold – Kurs 458.91
-- NVDA (volatil): hold – Kurs 134.93; 4 neue Meldung(en), Sprachmodell: unveraendert (Gemischtes Lagebild und Technologie-Sektorenberichte weisen weder auf klare positive noch negative Auswirkungen hin. Die technischen Indikatoren und makroökonomischen Faktoren deuten auch nicht auf eine Notwendigkeit zur Taktikänderung. Es besteht keine klare Anomalie, die die laufende Strategie bee)
+- NVDA (volatil): hold – Kurs 134.93; 5 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen auf positive Aspekte hin, da sie Michael Burry's positive Meinung über Nvidia betreffen. Allerdings sind sie firmenspezifisch und es wird erst mit der nächsten Tageskerze sichtbar, ob diese positive Dynamik sich auswirkt. Die makroökonomischen Indikatoren deuten auf variieren)
 - AMZN (aufwaerts): hold – Kurs 272.83
 - GOOGL (abwaerts): hold – Kurs 289.92
 - META (aufwaerts): hold – Kurs 732.04
 - JPM (seitwaerts): hold – Kurs 307.50
 - XOM (aufwaerts): hold – Kurs 158.67
-- KO (aufwaerts): hold – Kurs 93.28
-- SPY (seitwaerts): hold – Kurs 728.70
+- KO: keine Kursdaten (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>)
+- SPY (seitwaerts): hold – Kurs 728.70; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf kurzfristige Marktgeruchtschwerungen hin, die bis zum PCE-Datenabschluss noch nicht sichtbar sind. Die gestiegenen Rohölpreise und der sinkende VIX-Index deuten auf mehr Marktvorfreude. Zinsanpassungen und globale Risiken sind im Moment noch nicht sichtbar.)
 - SH (seitwaerts): hold – Kurs 33.96
 - PSQ (seitwaerts): hold – Kurs 27.09
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
