@@ -15,15 +15,17 @@ import numpy as np
 
 import kanal
 
-# Je Kursquelle und Timeframe: In "entwicklung" wird angepasst, "auswahl" prüft die beste Variante, "schluss" gibt es nur einmal
+# Je Kursquelle und Timeframe: In "entwicklung" wird angepasst, "schluss" prüft die beste Variante und wird nur einmal geöffnet
 LONG, SHORT = ("1h", "1d"), ("5m", "15m")
 SECTIONS = {
-    ("yahoo", LONG): {"entwicklung": ("2025-01-20", "2026-01-01"), "auswahl": ("2026-01-01", "2100-01-01")},
-    ("yahoo", SHORT): {"entwicklung": ("2026-10-28", "2026-11-28"), "auswahl": ("2026-11-28", "2100-01-01")},
-    ("alpaca", LONG + SHORT): {"entwicklung": ("2021-01-01", "2024-12-20"), "schluss": ("2016-04-01", "2021-01-01")},
+    ("twelve", LONG): {"entwicklung": ("2020-09-01", "2024-01-01"), "schluss": ("2024-01-01", "2100-01-01")},
+    ("twelve", SHORT): {"entwicklung": ("2022-07-11", "2023-07-01"), "schluss": ("2025-01-13", "2026-01-01")},
+    ("alpaca", LONG + SHORT): {"bestaetigung": ("2016-04-01", "2020-07-01")},
 }
 FRAMES = {"5m": 300, "15m": 900, "1h": 3600, "1d": 86400}
-WEEK, SLOTS, DRAWS, MIN_TRADES = 7 * 86400, 10, 20, 300
+PER_DAY = {"5m": 78, "15m": 26, "1h": 7, "1d": 1}
+CONTROLS = 10  # Zufallskäufe je Trade
+SLOTS, DRAWS, MIN_TRADES = 10, 20, 300
 WORKERS = 8
 
 
@@ -155,7 +157,7 @@ def signals(b: dict, v: Variante):
     if v.kauf == "boden":  # Limit-Order auf der unteren Linie
         with np.errstate(invalid="ignore"):
             t = np.flatnonzero(ok[:-1] & (c[:-1] > k["low"][:-1]) & (l[1:] < k["low"][:-1]))
-        fill = np.minimum(o[t + 1], k["low"][t])
+        fill, plan = np.minimum(o[t + 1], k["low"][t]), k["low"][t]
     else:
         turn = np.zeros(len(c), bool)
         with np.errstate(invalid="ignore"):
@@ -170,23 +172,45 @@ def signals(b: dict, v: Variante):
                 since = np.maximum(k["start"], now - 60)
         ok = ok & turn & (seen[now + 1] - seen[np.minimum(since, now)] > 0)
         t = np.flatnonzero(ok[:-1])
-        fill = o[t + 1]
+        fill = plan = o[t + 1]
     stop, goal = k["low"][t] - v.stop * b["atr"][t], k["high"][t].copy()
-    cost = 2 * v.kosten * fill
-    fits = (fill > stop) & (goal - fill - cost >= v.crv * (fill - stop + cost))
+    # Entschieden wird mit dem Limit (boden) oder dem Eröffnungskurs. Eröffnet der Kurs unter dem Stop, wird die Limit-Order trotzdem
+    # ausgeführt und sofort wieder verkauft. Ein Kauf zur Eröffnung unterbleibt dann.
+    cost = 2 * v.kosten * plan
+    fits = (plan > stop) & (goal - plan - cost >= v.crv * (plan - stop + cost))
     if v.verkauf in ("ziel", "laufen", "frueh"):  # Ziel ohne Bezug zur oberen Linie
-        goal = fill + v.crv * (fill - stop + cost) + cost
-        fits = fill > stop
+        goal = plan + v.crv * (plan - stop + cost) + cost
+        fits = plan > stop
     return t[fits] + 1, fill[fits], stop[fits], goal[fits], k["slope"][t][fits]
 
 
-def sell(b: dict, v: Variante, e: int, fill: float, stop: float, goal: float, slope: float):
-    """Verkauf als (Kerze, Kurs, Grund). Limit-Käufe erreichen ihr Ziel erst ab der nächsten Kerze."""
+def follow(k: dict, atr: np.ndarray, v: Variante, e: int, size: int, stop: float, goal: float):
+    """Stop und Ziel je Kerze ab dem Kauf, nach dem jeweils letzten Stand des Kanals. Dazu die Kerze, zu deren Eröffnung nach einem Bruch
+    verkauft wird. Der Stop steigt nur, nach dem Ende des Kanals bleiben beide Marken stehen."""
+    seen = slice(e - 1, e - 1 + size)  # Stand nach dem Schluss der Vorkerze
+    gone = np.flatnonzero((k["start"][seen] != k["start"][e - 1]) | (k["dir"][seen] <= 0))
+    alive = int(gone[0]) if gone.size else size
+    low, high = k["low"][seen][:alive] - v.stop * atr[seen][:alive], k["high"][seen][:alive]
+    stops = np.maximum.accumulate(np.concatenate(([stop], low[1:], np.full(size - alive, -np.inf))))[:size]
+    goals = np.concatenate(([goal], high[1:], np.full(size - alive, high[-1] if alive > 1 else goal)))[:size]
+    return stops, goals, alive if gone.size else None
+
+
+def sell(b: dict, v: Variante, e: int, fill: float, stop: float, goal: float, slope: float, lines_now: dict | None = None):
+    """Verkauf als (Kerze, Kurs, Grund). Limit-Käufe erreichen ihr Ziel erst ab der nächsten Kerze.
+
+    Mit lines_now folgen Stop und Ziel dem Kanal. Zufallskäufe haben keinen Kanal, dort steigen sie mit dem Anstieg beim Kauf."""
     end = min(e + v.halten, len(b["c"]) - 1)
     o, h, l, c = (b[k][e:end + 1] for k in "ohlc")
     size = end - e + 1
     bot, inside = v.kauf == "bot", v.kauf == "boden"
-    step = np.arange(size)
+    broken = None
+    if lines_now is not None and v.verkauf in ("kanal", "oberkante"):
+        rising, goals, broken = follow(lines_now, b["atr"], v, e, size, stop, goal)
+    else:
+        rising, goals = stop + slope * np.arange(size), goal + slope * np.arange(size)
+    if v.verkauf != "oberkante":
+        goals = np.full(size, goal)
     if bot:
         stops = np.maximum.accumulate(np.concatenate(([fill], h[:-1]))) * 0.92
     elif v.verkauf == "laufen":
@@ -196,22 +220,23 @@ def sell(b: dict, v: Variante, e: int, fill: float, stop: float, goal: float, sl
         peak = np.maximum.accumulate(high)
         stops = np.where(peak >= goal, np.maximum(peak - (fill - stop), stop), stop)
     elif v.verkauf == "kanal":
-        stops = stop + slope * step
+        stops = rising
     else:
         stops = np.full(size, stop)
     hit = np.flatnonzero(l <= stops)
     first, price, why = size, c[-1], "zeit"
     if hit.size:
         first, why = int(hit[0]), "stop"
-        price = stops[0] if first == 0 else min(o[first], stops[first])
+        price = min(fill, stops[0]) if first == 0 else min(o[first], stops[first])
     if bot or v.verkauf in ("oberkante", "ziel"):
-        goals = goal + slope * step if v.verkauf == "oberkante" else np.full(size, goal)
         wins = np.flatnonzero(h >= goals)
         if inside:
             wins = wins[wins > 0]
         if wins.size and wins[0] < first:
             first, why = int(wins[0]), "ziel"
             price = goals[0] if first == 0 else max(o[first], goals[first])
+    if v.verkauf == "kanal" and broken is not None and broken <= first and broken < size:  # Bruch mit dem Schluss davor
+        first, why, price = broken, "bruch", o[broken]
     if bot or v.verkauf == "frueh":
         off = np.flatnonzero(b["rsi"][e:end] > 70)  # Schluss von Kerze k, Verkauf zur Eröffnung von k+1
         if off.size and off[0] + 1 <= first:
@@ -221,17 +246,20 @@ def sell(b: dict, v: Variante, e: int, fill: float, stop: float, goal: float, sl
 
 
 def random_buys(b: dict, v: Variante, trades: np.ndarray, rng) -> np.ndarray:
-    """Zufallskäufe zur Eröffnung im selben Quartal, Stop und Ziel gleich weit entfernt. Gibt die Nettorendite je Trade zurück."""
+    """Zufallskäufe zur Eröffnung einer Kerze in den 63 Handelstagen ab dem Kauf, Stop und Ziel gleich weit entfernt.
+
+    Frühere Kerzen scheiden aus: Dass danach ein Kanal entstand, wüsste man dort noch nicht. Gibt je Trade die mittlere Nettorendite zurück."""
     out = np.empty(len(trades))
-    quarter = b["quarter"]
     w = replace(v, kauf="dreh") if v.kauf != "bot" else v
+    ahead = 63 * PER_DAY[v.tf]
     for i, (e, fill, stop, goal, slope) in enumerate(trades):
-        q = quarter[int(e)]
-        lo, hi = np.searchsorted(quarter, q), np.searchsorted(quarter, q, "right")
-        r = int(rng.integers(lo, hi))
-        price = b["o"][r]
-        _, sold, _ = sell(b, w, r, price, price * stop / fill, price * goal / fill, price * slope / fill)
-        out[i] = sold / price * (1 - v.kosten) / (1 + v.kosten) - 1
+        e = int(e)
+        stop = min(stop, fill * (1 - 1e-9))
+        got = []
+        for r in rng.integers(e, min(e + ahead, len(b["c"])), CONTROLS).tolist():
+            price = b["o"][r]
+            got.append(sell(b, w, r, price, price * stop / fill, price * goal / fill, price * slope / fill)[1] / price)
+        out[i] = np.mean(got) * (1 - v.kosten) / (1 + v.kosten) - 1
     return out
 
 
@@ -244,16 +272,17 @@ def run_stock(b: dict, v: Variante, seed: int = 0) -> np.ndarray:
     if v.markt:
         ok = ok & b["markt"][e - 1]
     e, fill, stop, goal, slope = e[ok], fill[ok], stop[ok], goal[ok], slope[ok]
+    lines_now = b["lines"].get((v.kanal, v.bruch))
     rows, taken, free, i = [], [], 0, 0
     while True:
         i = i + int(np.searchsorted(e[i:], free))
         if i >= len(e):
             break
         k = int(e[i])
-        x, price, why = sell(b, v, k, fill[i], stop[i], goal[i], slope[i])
+        x, price, why = sell(b, v, k, fill[i], stop[i], goal[i], slope[i], lines_now)
         net = price / fill[i] * (1 - v.kosten) / (1 + v.kosten) - 1
-        risk = (fill[i] - stop[i]) / fill[i] + 2 * v.kosten
-        rows.append((b["ts"][k], b["ts"][x], net, risk, net / risk, 0.0, {"stop": 0, "ziel": 1, "signal": 2, "zeit": 3}[why], fill[i]))
+        risk = max(fill[i] - stop[i], 0) / fill[i] + 2 * v.kosten
+        rows.append((b["ts"][k], b["ts"][x], net, risk, net / risk, 0.0, {"stop": 0, "ziel": 1, "signal": 2, "zeit": 3, "bruch": 4}[why], fill[i]))
         taken.append((k, fill[i], stop[i], goal[i], slope[i]))
         free = x + 1
         i += 1
@@ -265,31 +294,34 @@ def run_stock(b: dict, v: Variante, seed: int = 0) -> np.ndarray:
 
 # ---------------------------------------------------------------- Auswertung
 
-def bundle_of(folder: Path, v: Variante) -> int:
-    """Nach Wochen gebündelt, bei den 60 Tagen von Yahoo nach Tagen, sonst blieben zu wenige Gruppen."""
-    return 86400 if v.tf in SHORT and (folder / "quelle.txt").read_text().strip() == "yahoo" else WEEK
+def tested(x: np.ndarray, begin: np.ndarray, end: np.ndarray) -> tuple[float, float]:
+    """Mittelwert je Trade und t-Wert (Newey-West). Trades mit überlappender Haltedauer teilen sich dieselbe Marktbewegung.
 
-
-def clustered(x: np.ndarray, week: np.ndarray) -> tuple[float, float]:
-    """Mittelwert und t-Wert, nach Kalenderwochen gebündelt."""
-    if len(x) < 2:
-        return 0.0, 0.0
+    Deshalb reicht die Bündelung über das Doppelte der längeren Haltedauern. Bleiben weniger als acht solcher Zeiträume, ist der
+    t-Wert nicht berechenbar und zählt als 0."""
+    if len(x) < 30:
+        return float(x.mean()) if len(x) else 0.0, 0.0
     m = x.mean()
-    _, idx = np.unique(week, return_inverse=True)
-    s = np.bincount(idx, x - m)
-    k = len(s)
-    se = np.sqrt((s @ s) * k / max(k - 1, 1)) / len(x)
+    days, idx = np.unique(begin // 86400, return_inverse=True)
+    span = np.arange(days[0], days[-1] + 1)
+    span = span[(span + 3) % 7 < 5]  # Montag bis Freitag
+    s = np.bincount(np.searchsorted(span, days)[idx], x - m, len(span))
+    hold = np.quantile((end - begin) / 86400, 0.75) * 5 / 7
+    lag = int(np.ceil(2 * hold)) + 1
+    if len(span) < 8 * lag:
+        return float(m), 0.0
+    var = s @ s + 2 * sum((1 - k / (lag + 1)) * (s[k:] @ s[:-k]) for k in range(1, lag + 1))
+    se = np.sqrt(max(var, s @ s) * len(span) / (len(span) - lag)) / len(x)
     return float(m), float(m / se) if se > 0 else 0.0
 
 
-def summary(t: np.ndarray, bundle: int = WEEK) -> dict:
-    """Kennzahlen aller Trades einer Variante. Trades derselben Woche (bundle) zählen als zusammenhängend."""
+def summary(t: np.ndarray) -> dict:
+    """Kennzahlen aller Trades einer Variante."""
     if not len(t):
         return {"trades": 0}
-    week = t[:, 0] // bundle
     net, r = t[:, 2], t[:, 4]
-    mean, tv = clustered(net, week)
-    diff, td = clustered(net - t[:, 5], week)
+    mean, tv = tested(net, t[:, 0], t[:, 1])
+    diff, td = tested(net - t[:, 5], t[:, 0], t[:, 1])
     win = net > 0
     years = np.array([datetime.fromtimestamp(int(s), timezone.utc).year for s in t[:, 0]])
     return {"trades": len(t), "netto": mean, "t": tv, "in_r": float(r.mean()), "treffer": float(win.mean()),
@@ -340,8 +372,6 @@ def prepare(folder: Path, symbol: str, v: Variante, wanted: set[tuple[str, float
     b["atr"] = np.array(kanal.atr_series(b["h"].tolist(), b["l"].tolist(), b["c"].tolist()))
     b["lines"] = {(size, tol): lines(b, size, tol) for size, tol in wanted}
     b["use"] = b["ts"] >= first
-    months = b["ts"].astype("datetime64[s]").astype("datetime64[M]").astype(int)
-    b["quarter"] = months // 3
     return b
 
 
@@ -383,7 +413,7 @@ def depot(folder: Path, trades: dict[str, np.ndarray], v: Variante, section: str
     price = {}
     for s, (d, c) in closes.items():
         i = np.searchsorted(d, days, "right") - 1
-        price[s] = np.where(i >= 0, c[np.maximum(i, 0)], np.nan)
+        price[s] = np.where((i >= 0) & (days <= d[-1]), c[np.maximum(i, 0)], np.nan)  # nach dem letzten Kurs fällt die Aktie heraus
     grid = np.array([np.diff(np.log(p)) for p in price.values()])
     start = int(np.searchsorted(days, first))
     average = np.expm1(grid[:, max(start - 1, 0):]).copy()
@@ -501,7 +531,7 @@ def best(folder: Path) -> list[Variante]:
 
 def run(folder: Path, name: str, variants: list[Variante], section: str, with_depot: bool = False) -> None:
     found = evaluate(folder, variants, section)
-    rows = [(v, summary(np.concatenate(list(t.values())) if t else np.zeros((0, 8)), bundle_of(folder, v))) for v, t in found.items()]
+    rows = [(v, summary(np.concatenate(list(t.values())) if t else np.zeros((0, 8)))) for v, t in found.items()]
     rows.sort(key=lambda r: (list(FRAMES).index(r[0].tf), -r[1].get("t", 0)))
     log(folder, f"{name}/{section}", rows)
     text = f"# {name}, Abschnitt {section}\n\n{table(rows)}\n"
@@ -519,7 +549,7 @@ def main() -> None:
     folder, step = Path(sys.argv[1]).expanduser(), sys.argv[2]
     if step == "runde1":
         run(folder, "runde1", round_one(), "entwicklung")
-    elif step in ("auswahl", "schluss"):
+    elif step == "schluss":
         if (folder / f"beste-{step}.md").exists():
             raise SystemExit(f"Der Abschnitt {step} wurde schon geprüft. Er wird nicht noch einmal geöffnet.")
         run(folder, "beste", best(folder), step, with_depot=True)

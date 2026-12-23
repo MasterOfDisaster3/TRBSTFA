@@ -1,5 +1,6 @@
 """Selbsttest mit künstlichen Kursen. Aufruf: python test_versuche.py"""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,33 +9,36 @@ import numpy as np
 
 import kanal
 import kurse_laden
+import kurse_twelve
 import versuche as v
 
 
-def candles(steps, seed=0, noise=0.0008, start="2019-01-07", seconds=3600, per_day=7):
-    """Kerzen aus logarithmierten Schlusskursen, Montag bis Freitag, 14:30 bis 20:30 UTC."""
-    rng = np.random.default_rng(seed)
-    c = 100 * np.exp(steps)
-    o = np.concatenate(([c[0]], c[:-1]))
-    h = np.maximum(o, c) * (1 + np.abs(rng.normal(0, noise, len(c))))
-    l = np.minimum(o, c) * (1 - np.abs(rng.normal(0, noise, len(c))))
-    day = np.arange(len(c)) // per_day
-    ts = v.stamp(start) + (day // 5 * 7 + day % 5) * 86400 + 14 * 3600 + 1800 + np.arange(len(c)) % per_day * seconds
-    return {"ts": ts, "o": o, "h": h, "l": l, "c": c}
+def candles(path, start="2019-01-07", seconds=3600, per_day=7, fine=12):
+    """Kerzen aus einem feinen Kursweg (Logarithmus, `fine` Schritte je Kerze), Montag bis Freitag, ab 14:30 UTC.
+
+    Hoch und Tief stammen aus dem Weg selbst. Frei erfundene Dochte würden Limit-Käufen einen Vorteil schenken."""
+    p = 100 * np.exp(np.concatenate(([path[0]], path)))
+    n = len(path) // fine
+    parts = p[np.arange(n)[:, None] * fine + np.arange(fine + 1)]  # der letzte Punkt einer Kerze ist die Eröffnung der nächsten
+    day = np.arange(n) // per_day
+    ts = v.stamp(start) + (day // 5 * 7 + day % 5) * 86400 + 14 * 3600 + 1800 + np.arange(n) % per_day * seconds
+    return {"ts": ts, "o": parts[:, 0], "h": parts.max(axis=1), "l": parts.min(axis=1), "c": parts[:, -1]}
 
 
-def walk(n=9000, seed=0, drift=0.0):
-    return np.cumsum(np.random.default_rng(seed).normal(drift, 0.004, n))
+def walk(n=9000, seed=0, drift=0.0, fine=12):
+    """Zufallsweg ohne Vorteil: Der erwartete Kurs steigt je Kerze um `drift`."""
+    step = 0.004 / fine ** 0.5
+    return np.cumsum(np.random.default_rng(seed).normal(drift / fine - step ** 2 / 2, step, n * fine))
 
 
-def respected(n=9000, seed=0):
+def respected(n=9000, seed=0, fine=12):
     """Kurse, die in steigenden Kanälen zwischen zwei Linien pendeln: Hier muss der Kauf am Boden verdienen."""
     rng = np.random.default_rng(seed)
-    x, place, up = np.empty(n), 0.5, 1
-    for i in range(n):
-        place += up * 0.035 + rng.normal(0, 0.02)
+    shake, x, place, up = rng.normal(0, 0.02 / fine ** 0.5, n * fine), np.empty(n * fine), 0.5, 1
+    for i in range(n * fine):
+        place += up * 0.035 / fine + shake[i]
         up = 1 if place < 0.02 else -1 if place > 0.98 else up
-        x[i] = 0.0003 * i + 0.08 * place
+        x[i] = 0.0003 * i / fine + 0.08 * place
     return x
 
 
@@ -45,7 +49,6 @@ def ready(b, size="mittel", tol=0.5):
     b["rsi"] = v.rsi(b["c"])
     b["use"] = np.ones(len(b["c"]), bool)
     b["trend"] = b["markt"] = b["use"]
-    b["quarter"] = b["ts"].astype("datetime64[s]").astype("datetime64[M]").astype(int) // 3
     return b
 
 
@@ -133,6 +136,13 @@ class Kerzen(unittest.TestCase):
         self.assertEqual(kurse_laden.market_hours(ts).tolist(), [False, True, True, False, False, True, False])
 
 
+    def test_einlesen_von_twelve_data(self):
+        text = json.dumps({"result": "datetime;open;high;low;close;volume\n2024-07-10 10:30:00;2;3;1;2;5\n2024-07-10 09:30:00;1;2;1;2;5\n2024-01-10 09:00:00;1;2;1;2;5\n"})
+        got = kurse_twelve.regular(kurse_twelve.parse(text), 3600)
+        self.assertEqual(got["ts"].tolist(), [v.stamp("2024-07-10") + 13 * 3600 + 1800, v.stamp("2024-07-10") + 14 * 3600 + 1800])
+        self.assertEqual(got["c"].tolist(), [2, 2])
+
+
 class Rechnung(unittest.TestCase):
     def test_verhaeltnis_nach_kosten(self):
         t = v.run_stock(ready(candles(walk(9000, 1, 0.0002))), v.Variante("1h", "klein", "dreh", "ziel"))
@@ -160,14 +170,40 @@ class Rechnung(unittest.TestCase):
         self.assertGreater(good["t_zufall"], 5)
         self.assertLess(abs(bad["t_zufall"]), 2.5)
 
+    def test_t_wert_bei_ueberlappenden_trades(self):
+        """Käufe ohne Bezug zu den Kursen, aber mit gemeinsamer Marktbewegung: Die t-Werte müssen um 1 streuen, nicht um 3 oder 6."""
+        got = []
+        for seed in range(120):
+            rng = np.random.default_rng(seed)
+            market, rows = rng.normal(0, 0.01, 800), []
+            for _ in range(40):
+                own = np.concatenate(([0], np.cumsum(market + rng.normal(0, 0.015, 800))))
+                rows += [(own[d + 20] - own[d], d) for d in np.sort(rng.integers(0, 780, 12))]
+            x, day = np.array(rows).T
+            begin = (day // 5 * 7 + day % 5) * 86400
+            got.append(v.tested(x, begin, begin + 28 * 86400)[1])
+        self.assertLess(np.std(got), 1.35)
+        self.assertGreater(np.std(got), 0.8)
+
+    def test_limitkauf_unter_dem_stop_kostet_nur_gebuehren(self):
+        b = flat([8.5, 10], [10, 11], [8, 9.5], [9.5, 10])
+        self.assertEqual(v.sell(b, v.Variante("1h", kauf="boden"), 0, 8.5, 9, 12, 0), (0, 8.5, "stop"))
+
+    def test_verkauf_beim_bruch_des_kanals(self):
+        b = flat([10] * 5, [10.2] * 5, [9.8] * 5, [10] * 5)
+        b["atr"] = np.full(5, 0.5)
+        k = {"low": np.array([9.5, 9.5, 9.5, np.nan, np.nan]), "high": np.array([12, 12, 12, np.nan, np.nan]),
+             "start": np.array([3, 3, 3, 0, 0]), "dir": np.array([1, 1, 1, 0, 0])}
+        self.assertEqual(v.sell(b, v.Variante("1h", kauf="dreh", verkauf="kanal"), 1, 10, 9, 12, 0.1, k)[::2], (4, "bruch"))
+
     def test_ganzer_ablauf(self):
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)
-            (folder / "quelle.txt").write_text("yahoo")
+            (folder / "quelle.txt").write_text("twelve")
             for sub in ("stunde", "minute"):
                 (folder / sub).mkdir()
             for s in range(6):
-                b = candles(respected(5000, s), s, start="2023-12-04", )
+                b = candles(respected(5000, s), start="2022-10-03")
                 np.savez(folder / "stunde" / f"A{s}.npz", **b)
                 np.savez(folder / "minute" / f"A{s}.npz", **b)
             tests = [v.Variante("1h", verkauf="oberkante"), v.Variante("1h", kauf="bot", verkauf="frueh"), v.Variante("1h", gruppe="liquide")]
@@ -175,8 +211,8 @@ class Rechnung(unittest.TestCase):
             v.run(folder, "runde1", tests, "entwicklung")
             self.assertEqual(len(v.read_log(folder, "entwicklung")), 3)
             self.assertEqual(v.best(folder), [tests[0]])
-            v.run(folder, "beste", v.best(folder), "auswahl", with_depot=True)
-            self.assertIn("Depot", (folder / "beste-auswahl.md").read_text())
+            v.run(folder, "beste", v.best(folder), "schluss", with_depot=True)
+            self.assertIn("Depot", (folder / "beste-schluss.md").read_text())
 
 
 if __name__ == "__main__":

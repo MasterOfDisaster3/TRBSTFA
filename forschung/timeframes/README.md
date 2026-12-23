@@ -9,23 +9,22 @@ kein früher Ausstieg, Test an vielen Aktien und auf mehreren Timeframes.
 
 ## Prüfplan (festgelegt am 23.12.2026, vor dem ersten Ergebnis)
 
-**Kurse und Zeitabschnitte** (geändert am 23.12.2026, noch vor dem ersten Ergebnis: Die Vorrunde läuft sofort mit Yahoo, die langen Kurse
-kommen später)
+**Kurse und Zeitabschnitte** (neu gefasst am 23.12.2026 vor dem ersten Ergebnis auf Stunden- und Minutenkerzen, weil Yahoo den Abruf
+ablehnte. Auf Tageskerzen des Jahres 2025 waren da schon 56 Varianten gerechnet, keine davon mit belegtem Gewinn.)
 
-| Stufe | Quelle | Timeframes | Entwicklung: anpassen, so oft wie nötig | Prüfung: einmal, nur die beste Variante je Timeframe |
-| --- | --- | --- | --- | --- |
-| Vorrunde | Yahoo | Stunde und Tag | 20.01.2025 bis 31.12.2025 | ab 01.01.2026 |
-| Vorrunde | Yahoo | 5 und 15 Minuten | 28.10. bis 27.11.2026 | ab 28.11.2026 |
-| Hauptrunde | Alpaca oder gleichwertig | alle | 01.01.2021 bis 19.12.2024 | 01.04.2016 bis 31.12.2020 |
+| Timeframes | Entwicklung: anpassen, so oft wie nötig | Schlussprüfung: einmal, nur die beste Variante je Timeframe |
+| --- | --- | --- |
+| Stunde und Tag | 01.09.2020 bis 31.12.2023 | ab 01.01.2024 |
+| 5 und 15 Minuten | 11.07.2022 bis 30.06.2023 | 13.01.2025 bis 31.12.2025 |
 
-- Die Hauptrunde nutzt nur Jahre, die in der Vorrunde nicht vorkamen. Erst sie kann eine Strategie belegen. Die Vorrunde zeigt, was sich zu
-  verfolgen lohnt. Bei 5 und 15 Minuten umfasst sie nur rund 40 Handelstage, also eine einzige Marktlage.
-- Aktien der Vorrunde: Mitglieder des S&P 500 am 20.12.2024. Aktien der Hauptrunde: Mitglieder am 04.01.2016, auch wenn sie später
-  ausschieden. So sind spätere Gewinner nicht bevorzugt.
+- Quelle: Twelve Data, Gratistarif. Stundenkerzen gibt es dort ab 2019, sauber beschriftet erst ab Juli 2020.
+- Aktien: 64 zufällig gezogene Mitglieder des S&P 500 vom 01.07.2020 (Startwert 2020), die ersten 32 davon auch mit 5-Minuten-Kerzen. Mehr
+  gibt das Kontingent von 800 Abrufen am Tag nicht her. Aktien ohne Tageskurse bei Yahoo fehlen, das schönt das Ergebnis etwas.
+- Für den Vergleich der Timeframes laufen Stunde und Tag zusätzlich auf denselben 32 Aktien und Zeiten wie 5 und 15 Minuten.
+- Splits und Dividenden werden mit den Tageskursen bereinigt. Weicht der letzte Kurs des Tages im Mittel mehr als 0,5 % vom Tagesschluss
+  ab, fällt die Aktie heraus.
 - Stundenkerzen beginnen mit dem Börsenbeginn. Tageskerzen gehen für den Kanal weiter zurück, gehandelt wird nur im Abschnitt.
-- 5 und 15 Minuten in der Hauptrunde: die 100 Aktien mit dem höchsten Dollarumsatz im ersten Quartal 2016. Gehandelt wird erst danach.
-- Yahoo-Aktien, deren letzter Kurs des Tages im Mittel mehr als 0,5 % vom Tagesschluss abweicht, fallen heraus.
-- Liefert Alpaca nur Kurse einer einzelnen Börse, wird die Hauptrunde vor ihrem ersten Ergebnis neu geplant.
+- Besteht eine Strategie, wird sie auf den Jahren 2016 bis Juni 2020 bestätigt, sobald dafür Kurse vorliegen (`kurse_laden.py`, Alpaca).
 
 **Trendkanal** (`kanal.py`, dieselbe Rechnung wie im Chart)
 - Er entsteht aus Wendepunkten: zwei steigende Tiefs und das Hoch dazwischen, abwärts gespiegelt. Ein Wendepunkt zählt erst, wenn sich der
@@ -42,15 +41,16 @@ kommen später)
 - `bot`: Regel `rsi_reversion(5, 20, 70)` mit 8 % Trailing-Stop und Ziel 30 %, so entstand der Apple-Trade. Zum Vergleich.
 
 **Verkauf:** Der Stop liegt 1 ATR unter der unteren Linie.
-- `oberkante`: Ziel ist die obere Linie, sie wandert mit. Gekauft wird nur, wenn das Verhältnis passt.
+- `oberkante`: Ziel ist die obere Linie nach dem jeweils letzten Stand des Kanals. Gekauft wird nur, wenn das Verhältnis passt.
 - `ziel`: Ziel ist genau das verlangte Vielfache des Risikos.
 - `laufen`: kein Ziel. Sobald das verlangte Vielfache erreicht ist, folgt der Stop im Abstand von einem Risiko.
-- `kanal`: kein Ziel. Der Stop steigt mit der unteren Linie, verkauft wird also beim Bruch des Kanals. Gekauft wird nur, wenn das Verhältnis
-  bis zur oberen Linie passt.
+- `kanal`: kein Ziel. Der Stop steigt mit der unteren Linie, und nach dem Ende des Kanals wird zur nächsten Eröffnung verkauft. Gekauft wird
+  nur, wenn das Verhältnis bis zur oberen Linie passt.
 - `frueh`: Verkauf, sobald der RSI(5) über 70 steigt, wie beim Apple-Trade.
 - Spätestens nach 240 Kerzen wird verkauft.
 
-**Gewinnziel 2:1 heißt nach Kosten:** (Ziel − Kauf − Kosten) geteilt durch (Kauf − Stop + Kosten).
+**Gewinnziel 2:1 heißt nach Kosten:** (Ziel − Kauf − Kosten) geteilt durch (Kauf − Stop + Kosten). Bei der Limit-Order zählt das
+Limit, nicht der spätere Kaufkurs.
 
 **Ausführung:** Berührt eine Kerze Stop und Ziel, zählt der Stop. Eröffnet der Kurs unter dem Stop, gilt der Eröffnungskurs. Bei
 Limit-Käufen zählt ein Ziel erst ab der nächsten Kerze, ein Stop sofort. Je Aktie läuft höchstens ein Trade.
@@ -64,24 +64,31 @@ Abstand des Stops, die Grenze für den Bruch, das Verhältnis ab 1,5:1 oder eine
 Ergebnis in `versuche.csv` und zählt als Versuch. Gewählt wird je Timeframe die Variante mit dem höchsten t-Wert ab 300 Trades,
 ohne `bot` und `frueh`.
 
-**Bestanden, wenn in der Prüfung der Hauptrunde alle vier Punkte erfüllt sind**
-1. Durchschnitt je Trade nach Kosten über null, t ≥ 2,5 (nach Kalenderwochen gebündelt; vier Timeframes werden geprüft; in der Vorrunde bei 5 und 15 Minuten nach Tagen).
-2. Besser als Zufallskäufe derselben Aktie im selben Quartal mit gleichem Stop, Ziel und gleicher Höchstdauer, t ≥ 2.
-3. Im Plus in mindestens drei der fünf Jahre.
+**Bestanden, wenn in der Schlussprüfung alle vier Punkte erfüllt sind**
+1. Durchschnitt je Trade nach Kosten über null, t ≥ 2,5, denn vier Timeframes werden geprüft. Der t-Wert berücksichtigt, dass Trades mit
+   überlappender Haltedauer dieselbe Marktbewegung teilen (Newey-West über das Doppelte der längeren Haltedauern). Reicht der Zeitraum nicht
+   für acht solche Abstände, zählt er als 0.
+2. Besser als Zufallskäufe derselben Aktie in den 63 Handelstagen ab dem Kauf mit gleichem Stop, Ziel und gleicher Höchstdauer (zehn je
+   Trade), t ≥ 2. Frühere Tage scheiden aus: Dass danach ein Kanal entstand, wüsste man dort noch nicht.
+3. Im Plus in jedem Jahr bis auf höchstens eines, bei 5 und 15 Minuten in beiden Halbjahren.
 4. Ein Depot mit zehn gleich großen Plätzen schlägt den Durchschnitt derselben Aktien, bereinigt um das Marktrisiko (Alpha > 0).
 
 Fehlt Punkt 4, ist die Regel zwar besser als Zufall, aber schlechter, als die Aktien einfach zu halten.
+
+**Unabhängige Prüfung des Codes** (23.12.2026, vor dem ersten Ergebnis auf kleinen Timeframes): kein Zugriff auf spätere Kurse gefunden.
+Behoben wurden ein verzerrter Zufallsvergleich, zu hohe t-Werte bei langen Haltedauern, die Verhältnisprüfung bei Limit-Orders und Linien, die
+nach dem Kauf nicht mehr nachgezogen wurden. Auf 300 Zufallsreihen liegt danach jede Regel bei den Kosten und beim Zufall.
 
 ## Ablauf
 
 ```bash
 python test_versuche.py                                  # Selbsttest mit künstlichen Kursen
-python kurse_yahoo.py ORDNER TAGESORDNER                 # Vorrunde: Kurse von Yahoo
-python kurse_laden.py ORDNER TAGESORDNER SCHLUESSELDATEI # Hauptrunde: Kurse von Alpaca, in einen eigenen Ordner
+python kurse_twelve.py plan ORDNER TAGESORDNER           # Aktien ziehen, Abrufe festlegen
+python kurse_twelve.py offen ORDNER                      # fehlende Abrufe, sie laufen über die Verbindung in Claude
+python kurse_twelve.py einlesen ORDNER TAGESORDNER       # Kerzen daraus machen
 python versuche.py ORDNER runde1                         # Entwicklung, schreibt versuche.csv
 python versuche.py ORDNER runde2.json                    # weitere Runden: Liste von Varianten
-python versuche.py ORDNER auswahl                        # Prüfung der Vorrunde, einmal
-python versuche.py ORDNER schluss                        # Prüfung der Hauptrunde, einmal
+python versuche.py ORDNER schluss                        # Schlussprüfung, einmal
 ```
 
-Die Kurse gehören Yahoo, Alpaca und den Börsen. Sie bleiben lokal und kommen nie ins Repo.
+Die Kurse gehören Twelve Data, Yahoo und den Börsen. Sie bleiben lokal und kommen nie ins Repo.
