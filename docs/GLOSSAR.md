@@ -25,3 +25,11 @@
 | Strategie-Repertoire | Je Wertpapier und Marktlage die aktuell beste geprüfte Strategie |
 | Backtest | Prüfung einer Strategie an historischen Kursen |
 | Paper-Trading | Handel mit Spielgeld zu echten Kursen, keine echten Orders |
+| Swing (Hoch/Tief) | Wendepunkt im Kurs. HH/HL = höheres Hoch/Tief, LH/LL = tieferes Hoch/Tief |
+| Welle | Strecke zwischen zwei größeren Wendepunkten |
+| Widerstand / Unterstützung | Kursbereich über / unter dem aktuellen Kurs, an dem der Kurs mehrfach gedreht hat |
+| Retracement-Zone | Bereich, in dem 50 bis 61,8 % einer Welle zurückgenommen sind (Fibonacci) |
+| Volumenprofil | Wie viel Volumen auf welchem Kursniveau gehandelt wurde |
+| Trendkanal | Zwei parallele Linien, zwischen denen der Kurs läuft |
+| Gefahrenzone | Bereich mit erhöhtem Risiko, z. B. offene Kurslücke, wenig Volumen unter dem Kurs oder Abprallgefahr am Widerstand |
+| Divergenz | Kurs und RSI laufen auseinander, möglicher Hinweis auf eine Wende |
