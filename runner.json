@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9350000273078688,
+  "fx_rate_to_eur": 0.9350999808935956,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1663,6 +1663,10 @@
     {
       "time": "2026-12-23T03:00:31+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T03:30:27+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1953,6 +1957,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "f48a4b0a-05fd-3132-9696-2a2830ab8351",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "d3c4ad27-1789-3a21-824f-d2fa9d4dfb1c",
       "498980cf-13d5-3527-a834-c70adc172c77",
@@ -1963,16 +1968,16 @@
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
       "c59dd5a8-430d-3319-b168-da0c5a049397",
       "6514fb41-0ef1-35ad-9029-1d24995e1f70",
-      "31e10e06-c409-3944-be0d-fbe527ceab2f",
       "726b05e1-6093-3171-a80d-eee59df55d44",
       "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
       "6d0bb6a1-759e-3f32-955a-bd46d90d84a6",
       "c0f59c11-93b5-34d8-bcb7-68d02b90ff1d",
-      "31205f23-1cb2-3a62-9df2-8baeb7d0a7a1",
       "cf0644c2-5180-38c2-ade5-d30f514bb109",
       "1dd0584b-2276-30f5-99bb-8fc465f4ade9",
       "4c0ce5f3-b56a-3912-b995-e3d88c6ee767",
       "2a536eff-708c-3342-8bb1-2d9931417eee",
+      "31e10e06-c409-3944-be0d-fbe527ceab2f",
+      "31205f23-1cb2-3a62-9df2-8baeb7d0a7a1",
       "7cb8e8ce-9ff3-3e2c-9709-328cdc410951",
       "7d1aaa32-106f-3857-a9df-da9d56f62651",
       "0fabdc4d-9b31-3885-908c-511cf4f3e699",
@@ -2251,8 +2256,7 @@
       "e8f92278-09a2-3df4-9c47-7e300375a761",
       "f7fba3a2-1476-36c4-9abc-b4d82e198806",
       "0bc23b4b-f7d0-398f-b622-b3cab1d2bc57",
-      "0aec08df-f1b9-3f47-963f-e103cbaa7954",
-      "1c7c77d3-57f1-3e39-af10-9ee311b19c93"
+      "0aec08df-f1b9-3f47-963f-e103cbaa7954"
     ],
     "AMZN": [
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
@@ -3002,8 +3006,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3265,20 +3269,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:15:10+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "VIRA Teams Up with Snowflake and NorthBay to Modernize Enterprise Data",
-          "link": "https://finance.yahoo.com/technology/ai/articles/vira-teams-snowflake-northbay-modernize-161000030.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:15:11+00:00",
       "symbol": "NVDA",
@@ -6441,6 +6431,20 @@
         {
           "title": "Anthropic’s $230 billion selloff vindicates a warning to Nasdaq investors",
           "link": "https://www.thestreet.com/investing/anthropics-230-billion-loss-is-what-investor-advocates-warned-nasdaq-and-qqq-investors-about?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T03:30:18+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Asian markets split as Trump weighs chip bill veto",
+          "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-split-trump-weighs-030149937.html?.tsrc=rss"
         }
       ]
     }
