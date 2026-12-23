@@ -72,6 +72,7 @@ class Shell {
     this.start();
   }
   async start() {
+    try { const said = sessionStorage.getItem('trbstfa.said'); if (said) { sessionStorage.removeItem('trbstfa.said'); this.toast(JSON.parse(said)); } } catch { /* Meldung vor dem Neuladen, nicht wichtig */ }
     const want = this.source.want || {}; this.route = {area: AREAS.some(([id]) => id === want.area) ? want.area : 'home', symbol: want.symbol || store.get('symbol', null), focus: want.focus, part: want.part};
     try { history.replaceState({trb: this.route}, '', this.source.live ? this.hash(this.route) : undefined); } catch { /* eingebettet ohne Verlauf */ }
     await this.loadAccount(); this.show(this.route); this.loadMarket();
@@ -427,8 +428,18 @@ class Profile {
   }
   platforms(list) { // Status: aktiv, bereit (angebunden, nicht ausgewählt) oder geplant. Steuer, Papierkonto und Kosten können fehlen.
     const look = {aktiv: [' ok', 'check'], bereit: ['', 'link']};
-    return this.card('Handelsplattformen', 'link', list.map(p => { const [cls, ico] = look[p.status] || ['', 'clock'], more = [p.steuer, p.papierkonto && 'Papierkonto möglich', typeof p.kosten_jahr === 'number' && `etwa ${num(p.kosten_jahr, 0)} € Orderkosten im Jahr`].filter(Boolean).join(' · ');
-      return h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), h('span', 'chip' + cls, icon(ico), p.status)); }));
+    return this.card('Handelsplattformen', 'link', list.map(p => { const [cls, ico] = look[p.status] || ['', 'clock'], more = [p.steuer, p.papierkonto && 'Papierkonto möglich', typeof p.kosten_jahr === 'number' && `etwa ${num(p.kosten_jahr, 0)} € Orderkosten im Jahr`].filter(Boolean).join(' · '), can = p.status === 'bereit' && p.wechselbar;
+      return h('div', 'platform', h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), can ? btn('ghost', `Zu ${p.name} wechseln`, () => this.askMove(p.id, false), 'Wechseln') : h('span', 'chip' + cls, icon(ico), p.status)), can && this.moving?.id === p.id && this.confirmMove(p)); }));
+  }
+  /* Brokerwechsel: Der Server beschreibt erst die Folgen (warnung). Gewechselt wird nur mit bestaetigt, danach lädt die Seite neu, weil Konto, Verlauf und Gespräch andere sind. */
+  async askMove(id, sell, sure = false) {
+    if (this.asking) return; this.asking = true; let r; try { r = await this.src.change('broker', {id, verkaufen: sell, bestaetigt: sure}); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.asking = false;
+    if (r.ok) { this.src.restart(r); return; } this.moving = r.warnung ? {id, sell, warning: r.warnung} : null; if (!r.warnung) this.app.toast(r); this.render(); this.root.querySelector(r.warnung ? '.platform-ask [aria-pressed=true]' : '.platform .ghost')?.focus();
+  }
+  confirmMove(p) {
+    const {sell, warning} = this.moving, pill = (value, text) => { const b = btn('pill', '', () => value === sell || this.askMove(p.id, value), text); b.setAttribute('aria-pressed', value === sell); return b; };
+    return h('div', 'platform-ask pick', h('small', '', icon('portfolio'), 'Dein bisheriges Portfolio'), h('div', 'chips', pill(false, 'bis Stop oder Ziel halten'), pill(true, 'verkaufen')), h('p', 'fail', icon('warn'), warning),
+      h('div', 'acts', btn('primary', '', () => this.askMove(p.id, sell, true), `Zu ${p.name} wechseln`), btn('ghost', '', () => { this.moving = null; this.render(); }, 'Zurück')));
   }
 
   /* Zugänge: Ein Schlüssel geht nur hinein. Angezeigt werden höchstens die letzten vier Zeichen. */
@@ -464,10 +475,11 @@ function serverSource() {
     if (r.status === 403) throw new Error('Die App wurde neu gestartet. Gib im Terminal trading-bot ein.'); return r;
   };
   const call = async (path, init) => { const r = await request(path, init), body = await r.json().catch(() => ({})); if (!r.ok) throw new Error(body.error || `Fehler ${r.status}`); return body; };
+  const restart = said => { try { sessionStorage.setItem('trbstfa.said', JSON.stringify(said)); } catch { /* dann ohne Meldung */ } location.hash = new URLSearchParams({token, area: 'profile'}); location.reload(); };
   const post = (path, body) => call(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}), source = {live: true, want: {area: q.get('area') || undefined, symbol: q.get('symbol') || undefined, focus: q.get('focus') || undefined, part: q.get('part') || undefined}};
   return Object.assign(source, {
     account: async () => { const a = await call('/api/account'); source.chart.transcribes = a.transcribe; if (!a.chat) source.chat = null; if (!a.ki) source.engines = null; return a; }, market: () => call('/api/market'), plans: () => call('/api/plans'), symbols: app => app.market?.watch.filter(w => w.price !== null).map(w => w.symbol) ?? null, chart: TRBChart.serverSource(call),
-    engines: {load: () => call('/api/ki'), change: (action, body) => post(`/api/ki/${action}`, body)}, profile: {load: () => call('/api/profile'), change: (action, body) => post(`/api/profile/${action}`, body)},
+    engines: {load: () => call('/api/ki'), change: (action, body) => post(`/api/ki/${action}`, body)}, profile: {load: () => call('/api/profile'), change: (action, body) => post(`/api/profile/${action}`, body), restart},
     chat: {state: () => call('/api/chat'), stop: () => post('/api/chat/stop', {}), reset: () => post('/api/chat/neu', {}), choose: id => post('/api/chat/modell', {id}), decide: (ja, risiko, id) => post('/api/chat/entscheide', {ja, risiko, id}),
       async *send(text, sichtbar) { const r = await request('/api/chat/send', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text, sichtbar})}); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `Fehler ${r.status}`); const reader = r.body.getReader(), dec = new TextDecoder(); let rest = '';
         for (;;) { const {done, value} = await reader.read(); rest += done ? dec.decode() : dec.decode(value, {stream: true}); const lines = rest.split('\n'); rest = lines.pop(); for (const l of lines) if (l.trim()) yield JSON.parse(l); if (done) return; } }}});
