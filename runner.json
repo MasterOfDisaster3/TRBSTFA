@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9362000465834021,
+  "fx_rate_to_eur": 0.9360000035705567,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1731,6 +1731,10 @@
     {
       "time": "2026-12-23T07:45:30+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T07:50:32+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2022,6 +2026,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "a9e642d6-43c9-33fc-899d-7a9a727d02c5",
       "f48a4b0a-05fd-3132-9696-2a2830ab8351",
       "f0c71529-994d-30e3-acf9-744071d18fb4",
       "5bde416c-55be-37c1-a161-e9389150abad",
@@ -2033,7 +2038,6 @@
       "3cd7f7bc-2b75-38dc-afd5-bcafe86639a9",
       "1bcc837d-2600-3ef8-a698-d8f94a8fdc5d",
       "9df705e3-3034-3c41-b91b-60f62fc01217",
-      "245a823b-4efd-3af8-a2ae-3557f0b67af9",
       "386ee224-4150-3931-bc6a-607890d0e587",
       "726b05e1-6093-3171-a80d-eee59df55d44",
       "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
@@ -2041,6 +2045,7 @@
       "cf0644c2-5180-38c2-ade5-d30f514bb109",
       "1dd0584b-2276-30f5-99bb-8fc465f4ade9",
       "4c0ce5f3-b56a-3912-b995-e3d88c6ee767",
+      "245a823b-4efd-3af8-a2ae-3557f0b67af9",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
       "c59dd5a8-430d-3319-b168-da0c5a049397",
       "c0f59c11-93b5-34d8-bcb7-68d02b90ff1d",
@@ -2320,8 +2325,7 @@
       "78f542a3-8e58-3804-ae6b-df1a1c433a65",
       "fcf33784-a45b-3a5f-a9d0-4dfbebb0646d",
       "8d90f000-8bea-3571-991b-7f8c8540b807",
-      "b63ce49f-12c8-373f-90dd-b161c82faba5",
-      "56a4eb30-2e1c-32a3-a421-783e6bcefc7a"
+      "b63ce49f-12c8-373f-90dd-b161c82faba5"
     ],
     "AMZN": [
       "aae10ce3-332f-31c3-9b35-82873aa07d47",
@@ -3344,25 +3348,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:40:10+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen beziehen sich auf generelle Entwicklungen im Markt und potenzielle Konkurrenz, aber weisen keine klaren Kursbewegungssignale auf. Die strategische Position im Portfolio ist momentan nicht relevant.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "This AI Stock Will Beat Nvidia in 2027 (Hint: It's Not Alphabet or Broadcom)",
-          "link": "https://www.fool.com/investing/2026/12/22/this-ai-stock-will-beat-nvidia-in-2027-hint-it-s-not-alphabet-or-broadcom/?.tsrc=rss"
-        },
-        {
-          "title": "Big Tech's $1 Trillion Rent Leaves Nvidia Exposed",
-          "link": "https://www.trefis.com/stock/nvda/articles/636954/big-tech-signed-1-trillion-of-rent-if-ai-slows-nvidia-gets-cut-first/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:40:13+00:00",
       "symbol": "AMZN",
@@ -6528,6 +6513,21 @@
           "link": "https://www.offshore-technology.com/news/mcdermott-subsea-campaign-brazil/?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T07:50:20+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Nvidia hat eine neue Ko-Design-Partnerschaft mit SpaceX, die die Zukunft ihrer Geschäftslinie in der Server-Branche beeinflussen könnte. Dies ist ein firmenspezifisches Ereignis, das die strategische Grundlage der Firma ändern kann.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia Co-Designed a 72-GPU Server for SpaceX Satellites. Here’s What That Means for the Chipmaker's Investors.",
+          "link": "https://www.fool.com/investing/2026/12/23/nvidia-co-designed-a-72-gpu-server-for-spacex-satellites-here-s-what-that-means-for-the-chipmaker-s-investors/?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6588,6 +6588,12 @@
       "timeframe": "1d",
       "count": 2,
       "reason": ""
+    },
+    "NVDA": {
+      "since": "2026-12-23T07:50:22+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "Nvidia hat eine neue Ko-Design-Partnerschaft mit SpaceX, die die Zukunft ihrer Geschäftslinie in der Server-Branche beeinflussen könnte. Dies ist ein firmenspezifisches Ereignis, das die strategische Grundlage der Firma ändern kann."
     }
   }
 }

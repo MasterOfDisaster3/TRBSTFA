@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,362.00 |
-| Marktwert Portfolio | 1,855.30 | 1,736.93 |
-| Liquidität (Cash) | 8,170.85 | 7,649.55 |
-| **Depotwert gesamt** | **10,026.15** | **9,386.49** |
+| Startkapital | 10,000.00 | 9,360.00 |
+| Marktwert Portfolio | 1,855.30 | 1,736.56 |
+| Liquidität (Cash) | 8,170.85 | 7,647.92 |
+| **Depotwert gesamt** | **10,026.15** | **9,384.48** |
 | **Performance seit Start** | **+26.15 (+0.26 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9362 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 341.54
 - MSFT (aufwaerts): hold – Kurs 458.91
-- NVDA (volatil): hold – Kurs 134.93
+- NVDA (volatil): hold – Kurs 134.93; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Nvidia hat eine neue Ko-Design-Partnerschaft mit SpaceX, die die Zukunft ihrer Geschäftslinie in der Server-Branche beeinflussen könnte. Dies ist ein firmenspezifisches Ereignis, das die strategische Grundlage der Firma ändern kann.)
 - AMZN (aufwaerts): hold – Kurs 272.83
 - GOOGL (abwaerts): hold – Kurs 289.92
 - META (aufwaerts): hold – Kurs 732.04
