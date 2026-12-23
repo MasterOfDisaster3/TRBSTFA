@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9358000460280298,
+  "fx_rate_to_eur": 0.9360000035705567,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1675,6 +1675,10 @@
     {
       "time": "2026-12-23T04:30:30+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T05:00:31+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1966,6 +1970,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
       "f48a4b0a-05fd-3132-9696-2a2830ab8351",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "d3c4ad27-1789-3a21-824f-d2fa9d4dfb1c",
@@ -1976,7 +1981,6 @@
       "245a823b-4efd-3af8-a2ae-3557f0b67af9",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
       "c59dd5a8-430d-3319-b168-da0c5a049397",
-      "6514fb41-0ef1-35ad-9029-1d24995e1f70",
       "726b05e1-6093-3171-a80d-eee59df55d44",
       "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
       "6d0bb6a1-759e-3f32-955a-bd46d90d84a6",
@@ -1985,6 +1989,7 @@
       "1dd0584b-2276-30f5-99bb-8fc465f4ade9",
       "4c0ce5f3-b56a-3912-b995-e3d88c6ee767",
       "2a536eff-708c-3342-8bb1-2d9931417eee",
+      "6514fb41-0ef1-35ad-9029-1d24995e1f70",
       "31e10e06-c409-3944-be0d-fbe527ceab2f",
       "31205f23-1cb2-3a62-9df2-8baeb7d0a7a1",
       "7cb8e8ce-9ff3-3e2c-9709-328cdc410951",
@@ -2264,8 +2269,7 @@
       "dff00df9-2c26-3c20-ae42-59cbbdb10a5f",
       "e8f92278-09a2-3df4-9c47-7e300375a761",
       "f7fba3a2-1476-36c4-9abc-b4d82e198806",
-      "0bc23b4b-f7d0-398f-b622-b3cab1d2bc57",
-      "0aec08df-f1b9-3f47-963f-e103cbaa7954"
+      "0bc23b4b-f7d0-398f-b622-b3cab1d2bc57"
     ],
     "AMZN": [
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
@@ -3021,7 +3025,9 @@
     ],
     "ANT": [
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
+      "43abbf44-7d1e-3237-a4f8-84a8c4907d37",
       "c5d2431c-3d2d-341d-89e1-6e4884072cd2",
+      "a6e48621-4872-3c51-80c2-5167457eeb6a",
       "9b62f705-083a-3f46-8cf2-fe3481ef2cde",
       "eb08aec8-edcb-3cf6-9417-74854e9895e5",
       "4ecfcf59-b351-3a50-b02c-963668c3384c",
@@ -3033,12 +3039,12 @@
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "772b092f-6cc9-38fd-af7c-d79a80114a30",
       "659e1bc4-734f-3596-9d77-1927e8a4bb3d",
-      "ba61774a-ea55-3852-b9d9-cad2f47b85c5",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "38810283-db83-3049-a3f2-ea129dbc350d",
       "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
+      "ba61774a-ea55-3852-b9d9-cad2f47b85c5",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
       "a5029380-0505-3803-a90a-521673743bac",
       "5d9d9a10-14e6-4371-a99f-07f627b6131b",
@@ -3280,35 +3286,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:15:25+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "I/O Fund’s Beth Kindig Flagged a Roughly 200-Fold Jump in Anthropic’s Agent Work. Today It’s Dropping 7% as Its Nasdaq-100 Slide Continues",
-          "link": "https://247wallst.com/investing/2026/12/22/i-o-funds-beth-kindig-flagged-a-roughly-200-fold-jump-in-anthropics-agent-work-today-its-dropping-7-as-its-nasdaq-100-slide-continues/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:20:09+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": [
-        {
-          "title": "Why You Should Think About Qualcomm Stock Differently Now?",
-          "link": "https://www.trefis.com/stock/qcom/articles/637554/why-you-should-think-about-qualcomm-stock-differently-now/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:25:09+00:00",
       "symbol": "AAPL",
@@ -6458,6 +6435,39 @@
         {
           "title": "'Unduly Burdensome Regulation': White House Orders Agencies to Police AI Using Existing Laws as Microsoft, OpenAI, Anthropic Seek Tougher Rules",
           "link": "https://finance.yahoo.com/technology/ai/articles/unduly-burdensome-regulation-white-house-031038508.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T05:00:18+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "The 1 Underappreciated ETF I'm Loading Up On Before 2027",
+          "link": "https://www.fool.com/investing/2026/12/22/the-1-underappreciated-etf-im-loading-up-on-before-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T05:00:28+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen beziehen sich auf Anthropic's Fortschritte in der Quantensicherheit und haben positive Auswirkungen auf den Markt, doch es gibt keine direkten positive oder negativen Nachrichten, die die laufende Strategie beeinflussen. Die Strategie rechnet auf Tageskerzen, und die nächste Ke",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "ZEC Leads Crypto Rally After Anthropic’s New Research On Quantum Security – Claude Calls Zcash’s Cryptography ‘Most Sophisticated’",
+          "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/zcash-bitcoin-anthropic-claude-quantum-security-research/cNdKBzYRaIq?.tsrc=rss"
+        },
+        {
+          "title": "'As Hard as Brute Force': Anthropic's Claude Finds Bitcoin's Post-Quantum Key Upgrade Tough to Crack",
+          "link": "https://finance.yahoo.com/markets/crypto/articles/hard-brute-force-anthropics-claude-033836610.html?.tsrc=rss"
         }
       ]
     }
