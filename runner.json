@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9353999699150429,
+  "fx_rate_to_eur": 0.9355000090331436,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1815,6 +1815,10 @@
     {
       "time": "2026-12-23T09:47:50+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T09:52:53+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2611,6 +2615,7 @@
       "a43241f5-3e88-36c7-8992-7ed2ce8c3919"
     ],
     "GOOGL": [
+      "47cee045-7c7f-3b00-800f-854df0e817d8",
       "6d2339c4-95f0-49ea-8235-47863fb8b4d1",
       "d0181619-e246-3b12-854c-14f203a338c7",
       "1f707adb-0630-38a4-b6bc-bb5457346e42",
@@ -3439,25 +3444,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:05:15+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "NVIDIA wird durch OpenAI-Unterstützung von AMD beeinträchtigt, was die Fundamentalanalyse des Unternehmens ändern könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia’s Software Moat in Trouble? OpenAI Helped AMD Beat Blackwell on Cost, SemiAnalysis Finds",
-          "link": "https://www.benzinga.com/markets/prediction-markets/26/12/64382467/openai-amd-nvidia-software-moat?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
-        },
-        {
-          "title": "Why the AI Bubble Could Hurt Investors Who Don’t Even Own Nvidia",
-          "link": "https://www.coinage.media/2026/why-the-ai-bubble-could-hurt-investors-who-dont-even-own-nvidia?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:05:17+00:00",
       "symbol": "AMZN",
@@ -6615,6 +6601,20 @@
         {
           "title": "If the Stock Market Crashes in 2027, You Can Rely on This Proven Advice From the Late Warren Buffett",
           "link": "https://www.fool.com/investing/2026/12/23/if-stock-market-crashes-2027-you-rely-proven-advice-late-warren-buffett/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T09:52:38+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": [
+        {
+          "title": "Waymo Faces Possible $2.5 Million California Fine Over Unaccompanied Minor Riders",
+          "link": "https://finance.yahoo.com/technology/articles/waymo-faces-possible-2-5-094801744.html?.tsrc=rss"
         }
       ]
     }
