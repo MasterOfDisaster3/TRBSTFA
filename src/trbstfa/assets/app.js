@@ -16,7 +16,7 @@ const ICONS = {
   stop: 'M12 3l7.5 3v5.5c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.5V6z', goal: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z', scale: 'M12 4v16M7.5 20h9M4.5 7h15M5.5 7L3 13.5h5zM18.5 7L16 13.5h5z',
   lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', up: 'M6 14.5l6-6 6 6', back: 'M14.5 5.5L8 12l6.5 6.5', next: 'M9.5 5.5L16 12l-6.5 6.5', down: 'M6 9.5l6 6 6-6', news: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h3.5',
   labor: 'M10 3.5V9.5L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.5V3.5M8.5 3.5h7M7.5 15.5h9', bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4', trades: 'M7.5 4v15M4 15.5L7.5 19l3.5-3.5M16.5 20V5M13 8.5L16.5 5 20 8.5',
-  send: 'M20.5 3.5L10 14M20.5 3.5L14 20.5 10 14 3.5 10z', halt: 'M7.5 7.5h9v9h-9z', mic: 'M12 3.5A2.5 2.5 0 0 0 9.5 6v5.5a2.5 2.5 0 0 0 5 0V6A2.5 2.5 0 0 0 12 3.5zM6 11.5a6 6 0 0 0 12 0M12 17.5v3', plus: 'M12 5v14M5 12h14', check: 'M5 12.5l4.5 4.5L19 7.5', close: 'M6.5 6.5l11 11M17.5 6.5l-11 11',
+  send: 'M20.5 3.5L10 14M20.5 3.5L14 20.5 10 14 3.5 10z', halt: 'M7.5 7.5h9v9h-9z', mic: 'M12 3.5A2.5 2.5 0 0 0 9.5 6v5.5a2.5 2.5 0 0 0 5 0V6A2.5 2.5 0 0 0 12 3.5zM6 11.5a6 6 0 0 0 12 0M12 17.5v3', wave: 'M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4', plus: 'M12 5v14M5 12h14', check: 'M5 12.5l4.5 4.5L19 7.5', close: 'M6.5 6.5l11 11M17.5 6.5l-11 11',
   sliders: 'M4 7.5h9M18 7.5h2M4 16.5h2M11 16.5h9M15.5 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8.5 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', clock: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 7.5V12l3 2', sum: 'M5 12.5l4.5 4.5L19 7.5', trophy: 'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.5a3.5 3.5 0 0 0 3.8 4M16 6h3.5a3.5 3.5 0 0 1-3.8 4M12 14v4M8.5 20h7',
   coins: 'M12 5c4 0 7 1.2 7 2.8s-3 2.8-7 2.8-7-1.2-7-2.8S8 5 12 5zM5 7.8v8.4C5 17.8 8 19 12 19s7-1.2 7-2.8V7.8M5 12c0 1.6 3 2.8 7 2.8s7-1.2 7-2.8', a: 'M4 16.5l5.5-5.5 3 3L20 6.5M14.5 6.5H20V12', b: 'M4 7.5L9.5 13l3-3 7.5 7.5M20 12v5.5h-5.5', s: 'M4 12h15M15 8l4 4-4 4', v: 'M3 12h2.5L8 5.5l4 13 4-13 2.5 6.5H21',
   profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20c.7-3.8 3.7-5.5 7.5-5.5s6.8 1.7 7.5 5.5', key: 'M8 11a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM11.3 12.4L19.5 4M15.5 8l3 3M8 15.4v.2', link: 'M9.5 14.5l5-5M11 7l2.5-2.5a4.2 4.2 0 0 1 6 6L17 13M13 17l-2.5 2.5a4.2 4.2 0 0 1-6-6L7 11', trash: 'M5 7h14M9.5 7V4.5h5V7M7 7l.8 13h8.4L17 7M10.3 10.5v6M13.7 10.5v6', pen: 'M4.5 19.5l1-4L16 5l3 3L8.5 18.5z', out: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5', note: 'M6 4h12v16l-6-4-6 4z',
@@ -102,14 +102,14 @@ class Shell {
   }
   render(fresh) {
     if (!this.account) return; const v = this.views[this.route.area];
-    if (!this.account.exists && !['chat', 'profile'].includes(this.route.area)) { fill(v, h('div', 'empty', icon('clock'), el('p', '', 'Der Bot hat noch keinen Lauf gemacht. Sobald er startet, stehen hier Depotwert, Trades und Charts.'))); return; }
+    if (!this.account.exists && !['chat', 'profile'].includes(this.route.area)) { fill(v, h('div', 'empty', icon('clock'), el('p', '', 'Der Bot hat noch keinen Lauf gemacht. Sobald er startet, stehen hier Depotwert, Trades und Charts.')), ['home', 'portfolio'].includes(this.route.area) && this.winding()); return; }
     ({home: () => this.home(v), portfolio: () => this.portfolio(v), chart: () => this.chartView(v, fresh), history: () => this.history(v), plan: () => this.plan(v), chat: () => this.chat(v, fresh), profile: () => this.profile(v, fresh)})[this.route.area]();
   }
 
   renderTop() {
     const a = this.account, m = (label, ico, area, value, cls, more) => btn('metric', '', () => this.go(area), h('small', '', icon(ico), label), h('b', cls, value, more && el('i', '', more)));
     const live = this.source.live && !a.stale; this.status = btn('status', 'Zustand des Bots', () => this.settings(), h('i', live ? 'dot on' : 'dot'), el('span', '', live ? 'Bot läuft' : a.updated ? `Stand ${clock(a.updated, {day: '2-digit', month: '2-digit'})} ${hm(a.updated)}` : 'Kein Lauf'), icon('sliders'));
-    fill(this.top, ...(a.exists ? [m('Depotwert', 'layers', 'home', money(a.total)), m('Rendite', 'a', 'home', `${gain(a.return_pct)} %`, tone(a.pnl), `${gain(a.pnl)} $`), m('Frei', 'wallet', 'portfolio', money(a.cash))] : []), el('div', 'space'), this.status);
+    fill(this.top, ...(a.exists ? [m('Depotwert', 'layers', 'home', money(a.total)), m('Rendite', 'a', 'home', `${gain(a.return_pct)} %`, tone(a.pnl), `${gain(a.pnl)} $`), m('Frei', 'wallet', 'portfolio', money(a.cash))] : []), el('div', 'space'), this.talk?.voice?.pill, this.status);
   }
   rules() {
     const a = this.account, s = a.settings, row = (ico, k, v) => h('div', 'kv', icon(ico), el('span', '', k), el('b', '', v));
@@ -181,13 +181,20 @@ class Shell {
   portfolio(v) {
     const a = this.account, held = new Set(a.positions.map(p => p.symbol)), open = a.positions.reduce((s, p) => s + p.pnl, 0), watch = (this.market?.watch || []).filter(w => !held.has(w.symbol));
     const list = h('section', 'card', h('div', 'sumline', h('div', '', el('small', '', 'Investiert'), el('b', '', money(a.invested)), el('span', tone(open), `${gain(open)} $`)), h('div', '', el('small', '', 'Frei'), el('b', '', money(a.cash)), el('span', '', `${num(a.cash / a.total * 100, 0)} %`))), this.allocation(),
-      a.positions.map(p => { const w = this.bySymbol?.[p.symbol], r = btn('row pos-row', '', () => this.go('chart', {symbol: p.symbol}), this.badge(p.symbol), h('span', 'who', el('b', '', this.name(p.symbol)), el('small', '', `${qty(p.qty)} Stück, Einstand ${money(p.avg)}`)), sparkline(w?.spark), this.track(p), h('span', 'end', el('b', '', money(p.value)), el('small', tone(p.pnl), `${gain(p.pnl)} $ · ${gain(p.pnl_pct)} %`))); return r; }),
+      a.positions.map(p => this.posRow(p)),
       !a.positions.length && el('p', 'quiet', 'Zurzeit hält der Bot keine Aktie.'));
-    fill(v, list, h('section', 'card', this.head('Beobachtet', 'eye'), watch.length ? h('div', 'watch', watch.map(w => this.watchRow(w))) : el('p', 'quiet', this.market ? 'Keine weiteren Aktien.' : 'Kurse werden geladen …')));
+    fill(v, list, this.winding(), h('section', 'card', this.head('Beobachtet', 'eye'), watch.length ? h('div', 'watch', watch.map(w => this.watchRow(w))) : el('p', 'quiet', this.market ? 'Keine weiteren Aktien.' : 'Kurse werden geladen …')));
+  }
+  posRow(p, old) {
+    const w = this.bySymbol?.[p.symbol]; return btn('row pos-row', '', () => this.go('chart', {symbol: p.symbol}), this.badge(p.symbol), h('span', 'who', el('b', '', p.name || this.name(p.symbol)), el('small', '', `${qty(p.qty)} Stück, Einstand ${money(p.avg)}`)), sparkline(w?.spark), this.track(p, old), h('span', 'end', el('b', '', money(p.value)), el('small', tone(p.pnl), `${gain(p.pnl)} $ · ${gain(p.pnl_pct)} %`)));
+  }
+  /* Nach einem Brokerwechsel: was beim früheren Broker noch liegt. Zählt nicht zum Depotwert des neuen Kontos. */
+  winding() {
+    return (this.account.auslauf || []).filter(x => x.positionen.length).map(x => h('section', 'card', this.head(`Noch bei ${x.broker}`, 'link', null, h('span', 'chip', icon(x.verkaufen ? 'verkauf' : 'stop'), x.verkaufen ? 'wird verkauft, sobald die Börse offen ist' : 'bis Stop oder Ziel')), x.positionen.map(p => this.posRow(p, true))));
   }
   /* Stop, Einstand, Kurs und Ziel auf einer Linie */
-  track(p) {
-    if (!p.stop || !p.target) return el('span', 'track'); const bought = this.account.trades.find(t => t.symbol === p.symbol && t.side === 'kauf'), r = bought && this.ratioOf(bought), at = v => clamp((v - p.stop) / (p.target - p.stop) * 100, 0, 100), t = h('span', 'track'), line = h('i', 'line'), pos = (cls, v) => { const i = el('i', cls); i.style.left = at(v) + '%'; return i; };
+  track(p, old) {
+    if (!p.stop || !p.target) return el('span', 'track'); const bought = !old && this.account.trades.find(t => t.symbol === p.symbol && t.side === 'kauf'), r = bought && this.ratioOf(bought), at = v => clamp((v - p.stop) / (p.target - p.stop) * 100, 0, 100), t = h('span', 'track'), line = h('i', 'line'), pos = (cls, v) => { const i = el('i', cls); i.style.left = at(v) + '%'; return i; };
     line.style.setProperty('--at', at(p.avg) + '%'); t.append(line, pos('entry', p.avg), pos('now ' + (p.pnl >= 0 ? 'up' : 'down'), p.price), h('small', '', h('span', '', icon('stop'), num(p.stop)), r && Object.assign(h('span', 'mid', icon('scale'), ratioText(r.value)), {title: r.wall ? `Gerechnet bis zum nächsten Widerstand bei ${money(r.wall)}` : 'Möglicher Gewinn zu möglichem Verlust'}), h('span', '', icon('goal'), num(p.target))));
     t.title = `Stop ${money(p.stop)}, Einstand ${money(p.avg)}, Kurs ${money(p.price)}, Ziel ${money(p.target)}`; return t;
   }
@@ -289,10 +296,18 @@ class Shell {
 class Talk {
   constructor(root, app) {
     Object.assign(this, {root, app, src: app.source.chat, busy: false}); this.bar = h('div', 'talk-bar'); this.log = h('div', 'talk-log'); this.log.setAttribute('role', 'log'); this.log.setAttribute('aria-live', 'polite'); this.card = el('div'); this.jobs = h('div', 'chips');
-    this.input = el('textarea'); this.input.id = 'talk-text'; this.input.rows = 1; this.input.placeholder = 'Frag die KI oder gib ihr einen Auftrag'; this.input.setAttribute('aria-label', 'Nachricht an die KI'); this.input.oninput = () => this.grow(); this.input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); this.say(this.input.value); } };
+    this.input = el('textarea'); this.input.id = 'talk-text'; this.input.rows = 1; this.input.placeholder = 'Frage oder Auftrag an die KI'; this.input.setAttribute('aria-label', 'Nachricht an die KI'); this.input.oninput = () => this.grow(); this.input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); this.say(this.input.value); } };
     this.sendBtn = btn('go', 'Senden', () => this.busy ? this.src.stop() : this.say(this.input.value), icon('send')); this.ctx = h('div', 'ctx');
-    this.form = h('div', 'talk-form', this.jobs, this.ctx, h('div', 'talk-input', this.input, app.account?.transcribe && navigator.mediaDevices && window.MediaRecorder ? this.mic() : null, this.sendBtn)); fill(root, h('div', 'talk', this.bar, this.log, this.card, this.form));
-    setInterval(() => { if (!this.busy && !document.hidden && app.route.area === 'chat') this.load(true); }, 8000);
+    this.form = h('div', 'talk-form', this.jobs, this.ctx, h('div', 'talk-input', this.input, app.account?.transcribe && navigator.mediaDevices && window.MediaRecorder ? this.mic() : null, this.voiceBtn = h('span'), this.sendBtn)); fill(root, h('div', 'talk', this.bar, this.log, this.card, this.form));
+    setInterval(() => { if (!this.busy && !document.hidden && app.route.area === 'chat') this.load(true); }, 8000); this.offerVoice();
+  }
+  /* Sprechen geht nur, wenn der Rechner zuhören kann. Fehlt etwas, sagt der Knopf, was. */
+  async offerVoice() {
+    const s = await this.src.speech().catch(() => null); if (!s || !navigator.mediaDevices || !window.AudioContext) return;
+    fill(this.voiceBtn, btn('round', 'Mit dem Bot sprechen', () => s.hoeren ? this.toggleVoice() : this.app.toast({ok: false, text: 'Zuhören geht hier noch nicht.', hinweis: s.text}), icon('wave')));
+  }
+  async toggleVoice() {
+    if (this.voice) { this.voice.stop(); return; } this.voice = new Voice(this); try { await this.voice.start(); } catch (e) { this.voice?.stop(); this.app.toast({ok: false, text: 'Das Mikrofon ist nicht verfügbar.', hinweis: e.name === 'NotAllowedError' ? 'Erlaube es im Browser und in den Systemeinstellungen unter Datenschutz.' : e.message}); }
   }
   grow() { this.input.style.height = 'auto'; this.input.style.height = Math.min(180, this.input.scrollHeight) + 'px'; }
   async load(quiet) {
@@ -318,17 +333,17 @@ class Talk {
   bottom(force) { const l = this.log; if (force || l.scrollHeight - l.scrollTop - l.clientHeight < 160) l.scrollTop = l.scrollHeight; }
   fail(text) { this.log.append(h('p', 'fail', icon('warn'), text)); this.bottom(true); }
   setBusy(on) { this.busy = on; fill(this.sendBtn, icon(on ? 'halt' : 'send')); this.sendBtn.setAttribute('aria-label', on ? 'Antwort abbrechen' : 'Senden'); this.sendBtn.title = on ? 'Antwort abbrechen' : 'Senden'; }
-  async say(text, shown) {
+  async say(text, shown, spoken) {
     if (this.busy || !text.trim()) return; if (!this.state?.verlauf.length) this.log.replaceChildren(); this.input.value = ''; this.grow(); this.setBusy(true); this.log.append(h('div', 'msg me', shown || text.trim()));
     const box = h('div', 'msg ki'), steps = el('div'), body = el('div'), wait = h('div', 'step', el('i', 'spin'), el('span', '', 'denkt nach')), open = {}; box.append(steps, body, wait); this.log.append(box); this.bottom(true); let full = '', done = '';
     try {
-      for await (const e of this.src.send(text, this.app.seen())) {
-        if (e.art === 'text') { full += e.text; fill(body, markdown(full)); wait.hidden = true; }
+      for await (const e of this.src.send(text, this.app.seen(), spoken)) {
+        if (e.art === 'text') { full += e.text; if (spoken) this.voice?.read(full); fill(body, markdown(full)); wait.hidden = true; }
         else if (e.art === 'schritt') { if (full && e.ok === null && !/\n$/.test(full)) full += '\n\n'; const n = this.step(e); open[e.id] ? open[e.id].replaceWith(n) : steps.append(n); open[e.id] = n; wait.hidden = e.ok === null; }
-        else if (e.art === 'vorschlag') this.proposal(e); else if (e.art === 'fehler') box.append(h('p', 'fail', icon('warn'), `${e.text} ${e.hinweis || ''}`.trim())); else if (e.art === 'fertig') done = e.hinweis; this.bottom();
+        else if (e.art === 'vorschlag') { this.proposal(e); if (spoken) this.voice?.tell('Das bestätigst du bitte am Bildschirm.'); } else if (e.art === 'fehler') { if (spoken) this.voice?.tell(e.text); box.append(h('p', 'fail', icon('warn'), `${e.text} ${e.hinweis || ''}`.trim())); } else if (e.art === 'fertig') done = e.hinweis; this.bottom();
       }
     } catch (e) { box.append(h('p', 'fail', icon('warn'), `Verbindung unterbrochen: ${e.message}`)); }
-    wait.remove(); if (done) box.append(el('p', 'quiet', done)); this.setBusy(false); this.sig = ''; this.bottom(); if (this.state) this.state.verlauf.push({}); this.app.loadAccount(true); try { this.state = await this.src.state(); this.renderBar(); } catch { /* beim nächsten Abgleich */ }
+    wait.remove(); if (spoken) this.voice?.read(full, true); if (done) box.append(el('p', 'quiet', done)); this.setBusy(false); this.sig = ''; this.bottom(); if (this.state) this.state.verlauf.push({}); this.app.loadAccount(true); try { this.state = await this.src.state(); this.renderBar(); } catch { /* beim nächsten Abgleich */ }
   }
   /* Vorschlag der KI: nichts gilt, bevor der Mensch bestätigt. Hohe Risikostufen brauchen ein zweites Ja. */
   proposal(p) {
@@ -340,7 +355,7 @@ class Talk {
   }
   mic() {
     let rec; const b = btn('round', 'Sprechen', async () => {
-      if (rec) { rec.stop(); return; }
+      if (rec) { rec.stop(); return; } this.app.source.chart.listenSoon();
       try {
         const stream = await navigator.mediaDevices.getUserMedia({audio: true}), parts = []; rec = new MediaRecorder(stream); rec.ondataavailable = e => parts.push(e.data);
         rec.onstop = async () => { stream.getTracks().forEach(t => t.stop()); const blob = new Blob(parts, {type: rec.mimeType}); rec = null; b.classList.remove('rec'); b.disabled = true; try { const r = await this.app.source.chart.transcribe(blob); this.input.value = `${this.input.value} ${r.text}`.trim(); this.grow(); this.input.focus(); } catch (e) { this.fail(`Sprache nicht erkannt: ${e.message}`); } b.disabled = false; };
@@ -348,6 +363,60 @@ class Talk {
       } catch (e) { rec = null; this.fail(`Mikrofon nicht verfügbar: ${e.message}`); }
     }, icon('mic')); return b;
   }
+}
+
+/* ---------------------------------------------------------------- Sprechen: zuhören, vorlesen, dazwischenreden */
+const words = t => t.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [], QUIET = /^(stop+|halt|ruhe|pause|warte|genug|danke|aufhören)$/;
+/* Text zum Vorlesen: ohne Auszeichnung, Tabellen und Code */
+const speakable = t => t.replace(/```[\s\S]*?(```|$)/g, '\n').replace(/^\s*\|.*$/gm, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^\s*(#+|[-*•]|\d+[.)])\s+/gm, '').replace(/[*_`#]/g, '');
+class Voice {
+  constructor(talk) {
+    Object.assign(this, {talk, app: talk.app, before: [], heard: [], floor: .004, loud: 0, still: 0, queue: [], said: [], done: 0}); this.orb = el('i', 'orb'); this.label = el('span'); this.pill = h('div', 'voice', this.orb, this.label, btn('round', 'Sprechen beenden', () => this.stop(), icon('close'))); this.pill.setAttribute('role', 'status');
+  }
+  async start() {
+    this.app.renderTop(); this.show('startet'); this.app.source.chart.listenSoon(); // "all" nimmt auch die Vorlesestimme des Rechners aus der Aufnahme, ältere Browser lesen es als true
+    const stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: {ideal: 'all'}, noiseSuppression: true, autoGainControl: true}}); if (this.ended) { stream.getTracks().forEach(t => t.stop()); return; } this.stream = stream;
+    this.ctx = new AudioContext(); const node = this.ctx.createScriptProcessor(2048, 1, 1), mute = this.ctx.createGain(); mute.gain.value = 0; // läuft anders als Timer auch im verdeckten Fenster gleichmäßig weiter
+    node.onaudioprocess = e => this.hear(new Float32Array(e.inputBuffer.getChannelData(0))); this.node = node; this.ctx.createMediaStreamSource(stream).connect(node).connect(mute).connect(this.ctx.destination); await this.ctx.resume(); this.frame = 2048 / this.ctx.sampleRate; this.active = this.ctx.currentTime; this.talk.voiceBtn.firstChild?.setAttribute('aria-pressed', 'true'); this.show();
+  }
+  stop() { this.ended = true; speechSynthesis.cancel(); this.stream?.getTracks().forEach(t => t.stop()); if (this.node) this.node.onaudioprocess = null; this.ctx?.close(); this.talk.voice = null; this.talk.voiceBtn.firstChild?.removeAttribute('aria-pressed'); this.app.renderTop(); }
+  get speaking() { return this.queue.length > 0; }
+  show(text) { this.label.textContent = text || (this.recording ? 'hört dir zu' : this.busy ? 'versteht' : this.speaking ? 'spricht' : this.talk.busy ? 'denkt nach' : 'hört zu'); }
+
+  /* Ein Stück Ton: Wird es deutlich lauter als das Grundrauschen, beginnt ein Satz. Nach einer Sekunde Stille ist er zu Ende. */
+  hear(pcm) {
+    const level = Math.sqrt(pcm.reduce((s, v) => s + v * v, 0) / pcm.length), limit = Math.max(.012, this.floor * 3) * (this.speaking && !this.recording ? 1.8 : 1), loud = level > (this.recording ? limit * .7 : limit); this.orb.style.setProperty('--level', clamp(level * 9, 0, 1).toFixed(2));
+    if (!this.recording) {
+      this.floor += (level - this.floor) * (level < this.floor ? .3 : .01); this.before.push(pcm); if (this.before.length > 10) this.before.shift(); this.loud = loud ? this.loud + 1 : 0;
+      if (this.loud * this.frame >= (this.speaking ? .25 : .12)) { this.recording = true; this.heard = this.before; this.before = []; this.voiced = this.loud; this.loud = this.still = 0; if (this.speaking) speechSynthesis.pause(); this.show(); }
+      else if (this.speaking || this.talk.busy || this.busy) this.active = this.ctx.currentTime; else if (this.ctx.currentTime - this.active > 180) { this.stop(); this.app.toast({ok: true, text: 'Mikrofon aus.', hinweis: 'Drei Minuten lang hat niemand gesprochen.'}); }
+      return;
+    }
+    this.heard.push(pcm); if (loud) { this.voiced++; this.still = 0; } else this.still += this.frame;
+    if (this.still >= 1 || this.heard.length * this.frame > 60) { const clip = this.heard, enough = this.voiced * this.frame > .25; this.recording = false; this.heard = []; this.active = this.ctx.currentTime; if (enough) this.understand(clip); else this.resume(); }
+  }
+  resume() { speechSynthesis.resume(); this.show(); }
+  join(clip) { const out = new Float32Array(clip.reduce((n, c) => n + c.length, 0)); let at = 0; for (const c of clip) { out.set(c, at); at += c.length; } return out; }
+  async understand(clip) {
+    this.busy = true; this.show(); let text = ''; try { text = (await this.app.source.chart.transcribe({pcm: this.join(clip), rate: this.ctx.sampleRate})).text.trim(); } catch (e) { this.app.toast({ok: false, text: 'Ich habe dich nicht verstanden.', hinweis: e.message}); } this.busy = false; if (this.ended) return;
+    const own = new Set(words(this.said.slice(-4).join(' '))), said = words(text), quiet = said.length === 1 && QUIET.test(said[0]);
+    if (!said.length || (!quiet && this.speaking && said.filter(w => own.has(w)).length / said.length >= .6)) { this.resume(); return; } // nichts verstanden oder sich selbst gehört
+    this.hush(); if (this.talk.busy) { await this.talk.src.stop(); for (let i = 0; i < 100 && this.talk.busy; i++) await new Promise(r => setTimeout(r, 100)); } if (quiet) { this.show(); return; }
+    this.done = 0; const answer = this.talk.say(text, '', true); this.show(); await answer; this.show();
+  }
+
+  /* Vorlesen, Satz für Satz, während die Antwort noch entsteht */
+  read(full, end) {
+    const text = speakable(full).slice(this.done), cut = end ? text.length : Math.max(...[...text.matchAll(/[.!?](?=\s)|\n/g)].map(m => m.index + 1), 0); if (!cut) return; this.done += cut;
+    let part = ''; for (const p of text.slice(0, cut).split(/(?<=[.!?])\s+|\n+/)) { part = `${part} ${p}`.trim(); if (part.length > 24) { this.tell(part); part = ''; } } if (part) this.tell(part); // kurze Stücke wie „z. B.“ bleiben beim nächsten Satz
+  }
+  /* Nur Stimmen, die auf dem Rechner liegen: Andere schicken den Text an einen Dienst im Internet. */
+  static pick() { const list = speechSynthesis.getVoices().filter(v => v.localService && /^de/i.test(v.lang)), rank = v => (/premium|enhanced|erweitert|siri/i.test(v.name) ? 0 : 2) + (v.default ? 0 : 1); return list.sort((a, b) => rank(a) - rank(b))[0]; }
+  tell(text) {
+    const voice = Voice.pick(); if (this.ended || !voice || !/[\p{L}\p{N}]/u.test(text)) return; const u = Object.assign(new SpeechSynthesisUtterance(text), {voice, lang: voice.lang, rate: 1.05}); // die Liste hält das Objekt fest, sonst bleibt onend manchmal aus
+    u.onstart = () => { this.said.push(text); this.show(); }; u.onend = u.onerror = () => { this.queue = this.queue.filter(x => x !== u); this.show(); }; this.queue.push(u); speechSynthesis.speak(u);
+  }
+  hush() { this.queue = []; speechSynthesis.cancel(); speechSynthesis.resume(); }
 }
 
 /* ---------------------------------------------------------------- Anbieter: welche KI welche Aufgabe übernimmt */
@@ -429,15 +498,19 @@ class Profile {
   platforms(list) { // Status: aktiv, bereit (angebunden, nicht ausgewählt) oder geplant. Steuer, Papierkonto und Kosten können fehlen.
     const look = {aktiv: [' ok', 'check'], bereit: ['', 'link']};
     return this.card('Handelsplattformen', 'link', list.map(p => { const [cls, ico] = look[p.status] || ['', 'clock'], more = [p.steuer, p.papierkonto && 'Papierkonto möglich', typeof p.kosten_jahr === 'number' && `etwa ${num(p.kosten_jahr, 0)} € Orderkosten im Jahr`].filter(Boolean).join(' · '), can = p.status === 'bereit' && p.wechselbar;
-      return h('div', 'platform', h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), this.asking === p.id ? h('span', 'step', el('i', 'spin'), el('span', '', 'prüft')) : can ? btn('ghost', `Zu ${p.name} wechseln`, () => this.askMove(p.id, false), 'Wechseln') : h('span', 'chip' + cls, icon(ico), p.status)), can && this.moving?.id === p.id && this.confirmMove(p)); }));
+      return h('div', 'platform', h('div', 'line-row' + (look[p.status] ? '' : ' off'), h('span', 'badge', icon(p.id === 'paper' ? 'coins' : 'link')), h('span', 'who', el('b', '', p.name), el('small', '', p.hinweis), more && el('small', '', more)), this.asking === p.id ? h('span', 'step', el('i', 'spin'), el('span', '', 'einen Moment')) : can ? btn('ghost', `Zu ${p.name} wechseln`, () => this.askMove(p.id, false), 'Wechseln') : h('span', 'chip' + cls, icon(ico), p.status)), can && this.moving?.id === p.id && this.confirmMove(p)); }));
   }
   /* Brokerwechsel: Der Server beschreibt erst die Folgen (warnung). Gewechselt wird nur mit bestaetigt, danach lädt die Seite neu, weil Konto, Verlauf und Gespräch andere sind. */
   async askMove(id, sell, sure = false) {
     if (this.asking) return; this.asking = id; this.render(); let r; // die Verbindung zu prüfen dauert bis zu zehn Sekunden
     try { r = await this.src.change('broker', {id, verkaufen: sell, bestaetigt: sure}); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.asking = null;
-    if (r.ok) { this.src.restart(r); return; } this.moving = r.warnung ? {id, sell, warning: r.warnung} : null; if (!r.warnung) this.app.toast(r); this.render(); this.root.querySelector(r.warnung ? '.platform-ask [aria-pressed=true]' : '.platform .ghost')?.focus();
+    if (r.ok) { this.src.restart(r); return; } this.moving = r.warnung ? {id, sell, warning: r.warnung} : r.paket_fehlt ? {id, missing: `${r.text} ${r.hinweis}`.trim()} : null; if (!this.moving) this.app.toast(r); this.render(); this.root.querySelector(r.paket_fehlt ? '.platform-ask .primary' : r.warnung ? '.platform-ask [aria-pressed=true]' : '.platform .ghost')?.focus();
+  }
+  async addPackage(id) { // die Anfrage kommt erst zurück, wenn das Paket da ist
+    this.asking = id; this.moving = null; this.render(); let r; try { r = await this.src.change('broker-paket', {id}); } catch (e) { r = {ok: false, text: e.message, hinweis: ''}; } this.asking = null; this.app.toast(r); if (r.ok) await this.askMove(id, false); else this.render();
   }
   confirmMove(p) {
+    if (this.moving.missing) return h('div', 'platform-ask pick', el('p', '', this.moving.missing), h('div', 'acts', btn('primary', '', () => this.addPackage(p.id), 'Installieren'), btn('ghost', '', () => { this.moving = null; this.render(); }, 'Zurück')));
     const {sell, warning} = this.moving, pill = (value, text) => { const b = btn('pill', '', () => value === sell || this.askMove(p.id, value), text); b.setAttribute('aria-pressed', value === sell); return b; };
     return h('div', 'platform-ask pick', h('small', '', icon('portfolio'), 'Dein bisheriges Portfolio'), h('div', 'chips', pill(false, 'bis Stop oder Ziel halten'), pill(true, 'verkaufen')), h('p', 'fail', icon('warn'), warning),
       h('div', 'acts', btn('primary', '', () => this.askMove(p.id, sell, true), `Zu ${p.name} wechseln`), btn('ghost', '', () => { this.moving = null; this.render(); }, 'Zurück')));
@@ -481,8 +554,8 @@ function serverSource() {
   return Object.assign(source, {
     account: async () => { const a = await call('/api/account'); source.chart.transcribes = a.transcribe; if (!a.chat) source.chat = null; if (!a.ki) source.engines = null; return a; }, market: () => call('/api/market'), plans: () => call('/api/plans'), symbols: app => app.market?.watch.filter(w => w.price !== null).map(w => w.symbol) ?? null, chart: TRBChart.serverSource(call),
     engines: {load: () => call('/api/ki'), change: (action, body) => post(`/api/ki/${action}`, body)}, profile: {load: () => call('/api/profile'), change: (action, body) => post(`/api/profile/${action}`, body), restart},
-    chat: {state: () => call('/api/chat'), stop: () => post('/api/chat/stop', {}), reset: () => post('/api/chat/neu', {}), choose: id => post('/api/chat/modell', {id}), decide: (ja, risiko, id) => post('/api/chat/entscheide', {ja, risiko, id}),
-      async *send(text, sichtbar) { const r = await request('/api/chat/send', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text, sichtbar})}); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `Fehler ${r.status}`); const reader = r.body.getReader(), dec = new TextDecoder(); let rest = '';
+    chat: {state: () => call('/api/chat'), speech: () => call('/api/sprache'), stop: () => post('/api/chat/stop', {}), reset: () => post('/api/chat/neu', {}), choose: id => post('/api/chat/modell', {id}), decide: (ja, risiko, id) => post('/api/chat/entscheide', {ja, risiko, id}),
+      async *send(text, sichtbar, gesprochen) { const r = await request('/api/chat/send', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text, sichtbar, gesprochen: !!gesprochen})}); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `Fehler ${r.status}`); const reader = r.body.getReader(), dec = new TextDecoder(); let rest = '';
         for (;;) { const {done, value} = await reader.read(); rest += done ? dec.decode() : dec.decode(value, {stream: true}); const lines = rest.split('\n'); rest = lines.pop(); for (const l of lines) if (l.trim()) yield JSON.parse(l); if (done) return; } }}});
 }
 /* Seite ohne Server: alle Daten liegen in der Seite */

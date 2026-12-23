@@ -694,7 +694,7 @@ class App {
   recorder(t, d, err) {
     const b = el('button', 'rec', 'Sprechen'); b.type = 'button'; b.setAttribute('aria-pressed', false); let rec;
     b.onclick = async () => {
-      if (rec) { rec.stop(); return; } err.textContent = '';
+      if (rec) { rec.stop(); return; } err.textContent = ''; this.source.listenSoon();
       try {
         const stream = await navigator.mediaDevices.getUserMedia({audio: true}), parts = []; rec = new MediaRecorder(stream); rec.ondataavailable = e => parts.push(e.data);
         rec.onstop = async () => { stream.getTracks().forEach(x => x.stop()); const blob = new Blob(parts, {type: rec.mimeType}); rec = null; b.setAttribute('aria-pressed', false); b.textContent = 'Wird geschrieben …'; b.disabled = true; try { const r = await this.source.transcribe(blob); t.value = d.text = (t.value ? t.value.trimEnd() + ' ' : '') + r.text; } catch (e) { err.textContent = `Sprache nicht erkannt: ${e.message}`; } b.textContent = 'Sprechen'; b.disabled = false; };
@@ -723,12 +723,24 @@ class App {
 function serverSource(call) {
   const p = o => '?' + new URLSearchParams(Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)));
   return {live: true, symbol: symbol => call('/api/symbol' + p({symbol})), frame: (symbol, tf, around) => call('/api/frame' + p({symbol, tf, around})), notes: symbol => call('/api/notes' + p({symbol})),
-    addNote: note => call('/api/notes', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(note)}), transcribe: blob => call('/api/transcribe', {method: 'POST', headers: {'Content-Type': blob.type || 'audio/webm'}, body: blob})};
+    addNote: note => call('/api/notes', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(note)}), 
+    listenSoon: () => call('/api/sprache/bereit', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'}).catch(() => {}), transcribe: async sound => call('/api/transcribe', {method: 'POST', headers: {'Content-Type': 'audio/wav'}, body: await wav(sound)})};
 }
 /* Seite ohne Server: alle Daten liegen in der Seite, Notizen bleiben im Browser */
 function staticSource(data) {
   return {live: false, symbol: async s => data.symbols[s], frame: async () => { throw new Error('Dieser Zeitrahmen ist in dieser Seite nicht enthalten.'); },
     notes: async s => store.get('notes', []).filter(n => n.symbol === s), addNote: async note => { const row = {...note, id: Date.now().toString(36), time: new Date().toISOString(), answers: [], status: 'offen'}; store.set('notes', [...store.get('notes', []), row]); return row; }};
 }
+/* Aufnahme als WAV mit 16 kHz, mono, 16 Bit: Das liest Whisper ohne ffmpeg. sound ist ein Blob des Browsers oder {pcm: Float32Array, rate}. */
+async function wav(sound) {
+  const RATE = 16000, audio = (n = 1) => new OfflineAudioContext(1, n, RATE); let pcm;
+  if (sound.pcm) {
+    const ctx = audio(Math.ceil(sound.pcm.length * RATE / sound.rate)), from = ctx.createBufferSource(); from.buffer = ctx.createBuffer(1, sound.pcm.length, sound.rate); from.buffer.copyToChannel(sound.pcm, 0); from.connect(ctx.destination); from.start(); pcm = (await ctx.startRendering()).getChannelData(0);
+  } else pcm = (await audio().decodeAudioData(await sound.arrayBuffer())).getChannelData(0);
+  const v = new DataView(new ArrayBuffer(44 + pcm.length * 2)), put = (at, text) => [...text].forEach((ch, i) => v.setUint8(at + i, ch.charCodeAt(0)));
+  put(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); put(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, RATE, true); v.setUint32(28, RATE * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); put(36, 'data'); v.setUint32(40, pcm.length * 2, true);
+  pcm.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true)); return new Blob([v], {type: 'audio/wav'});
+}
+
 return {mount: (root, source, options) => new App(root, source, options), serverSource, staticSource, util: {num, signed, clamp, el, svg, store, clock, dayText, REGIMES}};
 })();
