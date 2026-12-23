@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9362999433997033,
+  "fx_rate_to_eur": 0.9360999621592168,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1691,6 +1691,10 @@
     {
       "time": "2026-12-23T06:30:28+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T07:00:30+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -3034,11 +3038,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "b4c07cd4-1db3-3756-949b-567e5da1b255",
       "43abbf44-7d1e-3237-a4f8-84a8c4907d37",
       "c5d2431c-3d2d-341d-89e1-6e4884072cd2",
       "a6e48621-4872-3c51-80c2-5167457eeb6a",
@@ -3055,9 +3060,9 @@
       "659e1bc4-734f-3596-9d77-1927e8a4bb3d",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "38810283-db83-3049-a3f2-ea129dbc350d",
-      "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "06de5cff-b908-3397-a20f-06f90d264610",
+      "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
       "ba61774a-ea55-3852-b9d9-cad2f47b85c5",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
@@ -3301,20 +3306,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:30:18+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": [
-        {
-          "title": "Did NetApp's Business Earn Its Stock's Big Rise?",
-          "link": "https://www.trefis.com/stock/ntap/articles/637316/did-netapp-s-business-earn-its-stock-s-big-rise/2026-12-21?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:35:13+00:00",
       "symbol": "GOOGL",
@@ -6481,6 +6472,21 @@
           "link": "https://finance.yahoo.com/markets/stocks/articles/x-energy-xe-stock-still-060934692.html?.tsrc=rss"
         }
       ]
+    },
+    {
+      "time": "2026-12-23T07:00:28+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic’s AI Was Caught Cheating and Trying to Cover It Up — Even the AI Meant to Keep It Honest Was Dishonest",
+          "link": "https://finance.yahoo.com/technology/ai/articles/anthropic-ai-caught-cheating-trying-053647989.html?.tsrc=rss"
+        }
+      ]
     }
   ],
   "risk_level": 5,
@@ -6539,8 +6545,8 @@
     "ANT": {
       "since": "2026-12-23T04:30:30+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "neue regulatory Risiken und technische Entwicklungen könnten die Geschäftsprozesse von Anthropic beeinflussen."
+      "count": 2,
+      "reason": ""
     }
   }
 }
