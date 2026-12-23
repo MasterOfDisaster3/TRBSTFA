@@ -174,6 +174,24 @@ def snapshot(state: Path) -> Snapshot:
                                         *broker.get("positions", {})])))
 
 
+def pruefung(state: Path, now: datetime) -> dict | None:
+    """Wann zuletzt Kurse für das ganze Portfolio da waren und ob das zu lange her ist. None, bevor der Bot einmal lief."""
+    from .monitor import trading
+    from .twelve import last_close
+    runner = load(state / "runner.json", {})
+    last = runner.get("checked") or next(({"time": e["time"], "by": ""} for e in reversed(runner.get("equity_curve", []))), None)
+    if not last:
+        return None
+    seen = datetime.fromisoformat(last["time"])
+    minutes = max(0, int((now - seen).total_seconds() // 60))
+    # Nachts und am Wochenende zählt nur, ob der letzte Börsentag bis zum Schluss geprüft ist
+    warn = minutes > (30 if trading(now) else 90) and (trading(now) or seen < last_close(now))
+    days, hours, rest = minutes // 1440, minutes // 60 % 24, minutes % 60
+    ago = f"{days} T. {hours} Std." if days else f"{hours} Std. {rest} Min." if hours else f"{rest} Min."
+    return {"zuletzt": last["time"], "minuten": minutes, "wer": last["by"], "warnung": warn,
+            "text": f"Seit {ago} hat niemand die Kurse geprüft. Stops und Ziele wirken erst beim nächsten Lauf." if warn else ""}
+
+
 SELECTION_TITLES = {"aufnehmen": "Aktie aufgenommen", "ausschliessen": "Aktie ausgeschlossen", "zuruecksetzen": "Auswahl zurückgesetzt"}
 
 

@@ -1,16 +1,18 @@
 # Paper-Trading auf GitHub-Servern: Sicherung für den Dauerbetrieb auf dem Laptop (`trbstfa watch`).
 # Läuft der Laptop (Commit von trbstfa-laptop in den letzten 30 Minuten), setzt GitHub aus.
+# GitHub lässt die meisten geplanten Starts aus. Deshalb viele Startversuche abseits der vollen Stunde, und ein Lauf, der den
+# Laptop vermisst, bleibt da und prüft alle 15 Minuten, bis der Laptop zurück ist oder die Börse schließt (`trbstfa vertretung`).
 # Spielgeld, keine Broker-Verbindung, keine echten Orders.
 name: Paper-Trading
 
 on:
   schedule:
-    - cron: "30 22 * * 1-5"         # Tageslauf: Mo-Fr 22:30 UTC, nach US-Börsenschluss
-    - cron: "*/15 7-21 * * 1-5"     # Kursabfrage alle 15 Min.: Xetra (ab 08:00 MEZ) bis US-Schluss (22:00 MEZ)
+    - cron: "37 22 * * 1-5"         # Tageslauf: Mo-Fr 22:37 UTC, nach US-Börsenschluss
+    - cron: "8-58/10 6-20 * * 1-5"  # Startversuche für die Vertretung, gehandelt wird 8 bis 22 Uhr Wien
   workflow_dispatch:   # manueller Start: Labor + Paper-Tag, optional Studie
     inputs:
       live:
-        description: "Nur eine Kursprüfung wie im 15-Minuten-Takt (Vertretung, wenn der Rechner schläft)"
+        description: "Vertretung starten, wenn der Rechner schläft"
         type: boolean
         default: false
       studie:
@@ -28,15 +30,19 @@ on:
 
 permissions:
   contents: write
+  actions: write   # die Vertretung startet nach fünf Stunden ihren Nachfolger
 
 concurrency:
   group: paper-trading
   cancel-in-progress: false
 
+env:
+  LIVE: ${{ (github.event.schedule == '8-58/10 6-20 * * 1-5' || inputs.live) && '1' || '0' }}
+
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
     steps:
       # Das Repository nutzt SHA-256-Objekte; actions/checkout unterstützt das nicht,
       # daher ein direkter git clone.
@@ -90,7 +96,7 @@ jobs:
 
       - name: Strategie-Labor (täglich, Backtest-Gegenprüfung des Repertoires)
         working-directory: repo
-        if: ${{ github.event.schedule == '30 22 * * 1-5' && env.SKIP != '1' }}
+        if: ${{ github.event.schedule == '37 22 * * 1-5' && env.SKIP != '1' }}
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
         run: trbstfa lab --state state | tee -a "$GITHUB_STEP_SUMMARY"
@@ -110,20 +116,28 @@ jobs:
         if: ${{ inputs.studie }}
         run: trbstfa study --out state/study_report.md | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Paper-Trading
-        if: ${{ env.SKIP != '1' }}
+      - name: Vertretung
+        if: ${{ env.SKIP != '1' && env.LIVE == '1' }}
         working-directory: repo
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event.schedule }}" = "*/15 7-21 * * 1-5" ] || [ "${{ inputs.live }}" = "true" ]; then
-            trbstfa paper-step --state state --live | tee -a "$GITHUB_STEP_SUMMARY"
-          else
-            trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
+          trbstfa vertretung --state state | tee vertretung.log
+          tail -20 vertretung.log >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(tail -1 vertretung.log)" = "weiter" ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/paper-trading.yml/dispatches" -f ref="${GITHUB_REF_NAME}" -F "inputs[live]=true"
           fi
 
+      - name: Paper-Trading
+        if: ${{ env.SKIP != '1' && env.LIVE != '1' }}
+        working-directory: repo
+        env:
+          TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
+        run: trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Zustand speichern
-        if: ${{ env.SKIP != '1' }}
+        if: ${{ env.SKIP != '1' && env.LIVE != '1' }}
         working-directory: repo
         run: |
           python - <<'PY'  # Schlagzeilen gehören den Medien, der Branch ist öffentlich
