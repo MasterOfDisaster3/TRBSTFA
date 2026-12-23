@@ -13,9 +13,9 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9353 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf einen privaten Wirtschaftsfall in Kalifornien und haben keine direkte Auswirkung auf Apple oder den AI-Markt. Die makroökonomischen Indikatoren weisen weiterhin eine positive Tendenz auf, obwohl es kurzfristige Risiken gibt.)
+- AAPL (aufwaerts): hold – Kurs 341.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine hypothetische Investition und bringt keine kursrelevanten Informationen. Die positive Makrolage und die stabilisierenden Indikatoren wie die VIX und die US-Zinsen, die trotz kurzfristiger Unsicherheiten insgesamt positive Dynamik zeigen, lassen zu, dass die Stra)
 - MSFT (aufwaerts): hold – Kurs 458.91
-- NVDA (volatil): hold – Kurs 134.93; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Gemischtes Lagebild und positive Nachrichten über NVIDIA, die die laufende Strategie betreffen könnten.)
+- NVDA (volatil): hold – Kurs 134.93
 - AMZN (aufwaerts): hold – Kurs 272.83
 - GOOGL (abwaerts): hold – Kurs 289.92
 - META (aufwaerts): hold – Kurs 732.04

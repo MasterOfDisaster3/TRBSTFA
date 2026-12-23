@@ -1843,6 +1843,10 @@
     {
       "time": "2026-12-23T10:31:06+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T10:35:56+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1850,6 +1854,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "807a855c-1e84-3505-b536-307f4541dd4e",
       "48cbdebb-62f6-3daf-826e-b4e140829801",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "c5325a8e-a80d-38b5-8432-b4ae1155429d",
@@ -1861,13 +1866,13 @@
       "95bdadca-4c29-34d1-a749-5c16310e4da2",
       "0980894c-30a8-37b3-81dc-410979ed6b7d",
       "3c888f43-50f4-39bb-8c29-08a942155032",
-      "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "842bdbaa-5783-3c0b-b71d-9837a933750c",
       "6576a1d4-c5ce-31bf-b1bf-7241776503b7",
       "ea0a2db4-fc93-3420-93d6-c5fe8a49c3af",
       "654a4548-42b7-32cf-8e29-d37a19f07e98",
       "20a262f9-6141-3639-9afe-228fab2ed9a7",
+      "29d12d8c-503c-32b1-af5e-9fa56c6e2aba",
       "f953fc92-292c-3056-a3a6-b5e7d6683452",
       "d62b43b9-2dc9-3d32-b580-7772ef307562",
       "752fd63e-ecdd-3ed7-9a7d-748fa4b190f5",
@@ -2135,6 +2140,8 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "ec957efb-2ad8-3c24-98f5-1c9c6cd4faa5",
+      "592c2b3b-987d-3430-87c5-4487271ea785",
       "dfbfe10b-5762-323e-acb5-14c7e014add4",
       "2352680c-a575-3182-add6-af5356454c1a",
       "bf0262ea-f3c4-33b2-9e4c-9e4f72e23e48",
@@ -2148,13 +2155,13 @@
       "38369fc9-d137-3aaa-b042-5a9d313381de",
       "6f5e6b25-3086-379d-8fb6-1af21664dfd6",
       "f0c71529-994d-30e3-acf9-744071d18fb4",
-      "5bde416c-55be-37c1-a161-e9389150abad",
-      "06f2500c-f050-324c-80a7-73a0764c4e02",
       "5aa074c8-5df5-30bb-b52a-b595ea0c0377",
       "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
       "386ee224-4150-3931-bc6a-607890d0e587",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
       "35bdc641-6bfc-3853-88e9-60878c8fa315",
+      "5bde416c-55be-37c1-a161-e9389150abad",
+      "06f2500c-f050-324c-80a7-73a0764c4e02",
       "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "726b05e1-6093-3171-a80d-eee59df55d44",
@@ -2432,11 +2439,10 @@
       "1eeda7f2-1f22-3124-bced-df25013e963d",
       "0c7df52e-97d8-3ae0-92a7-1649d7c72a67",
       "05df068e-43e4-3396-8e95-9975d9d84d00",
-      "63108d4b-5def-3f4c-bb53-8ce446985d7a",
-      "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
-      "a022655c-4b1b-3cee-8fc9-96599e98fce3"
+      "63108d4b-5def-3f4c-bb53-8ce446985d7a"
     ],
     "AMZN": [
+      "993113be-4ddd-3c39-8b85-05e6befffc15",
       "e41570d9-9987-3508-800a-86c376a2b5a3",
       "aae10ce3-332f-31c3-9b35-82873aa07d47",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
@@ -2444,7 +2450,6 @@
       "741be27d-70ee-3d74-b56b-455202f6c0e4",
       "6b2ad7d2-463f-336c-b39a-3d49dd6d2501",
       "1cc78726-f145-304b-b6fd-4f857957c884",
-      "48faea7f-668d-3ff6-ab30-d3e0857813b7",
       "35bdc641-6bfc-3853-88e9-60878c8fa315",
       "01961a70-3daf-31cd-8cb5-115de23762bc",
       "585df3c5-135e-3a32-a0b6-18b1417730b0",
@@ -2455,6 +2460,7 @@
       "06de5cff-b908-3397-a20f-06f90d264610",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "e14e2d6c-d408-39e2-a9b9-5366ae422ceb",
+      "48faea7f-668d-3ff6-ab30-d3e0857813b7",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "1bf41aec-9eee-3a96-8d99-85bc1df19d3d",
       "e6219245-ae2f-3f31-8b37-3cc999558f7d",
@@ -3197,8 +3203,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3473,49 +3479,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:15:19+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": [
-        {
-          "title": "Amazon finds an outside shopping bot it can live with",
-          "link": "https://www.retaildive.com/news/amazon-ai-agent-instinct-shopping-bot-partnership/886546/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:20:10+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": [
-        {
-          "title": "Planning for Income at 95, Not 85, Changes What a 62-Year-Old Couple Can Safely Pull From $1.2 Million in Dividends",
-          "link": "https://247wallst.com/personal-finance/2026/12/22/planning-for-income-at-95-not-85-changes-what-a-62-year-old-couple-can-safely-pull-from-1-2-million-in-dividends/?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:20:17+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile berichtet über die Prognose für den Grüngetränkemarkt und betroffene Unternehmen, die nicht direkt KO betreffen. Der Markt und die Strатегie rechnen auf Tageskerzen, und der nächste Abschluss ist erst morgen. Derzeitige Makrolage und Abhängigkeiten bleiben neutral.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (10 Stück)",
-      "headlines": [
-        {
-          "title": "Green Tea Market Forecast to Grow from $18.0 Billion (2025) to $29.8 Billion by 2034, Profiling ITO EN, Coca-Cola, Kirin & 18 Other Key Players",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/green-tea-market-forecast-grow-171300808.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:20:21+00:00",
       "symbol": "SPY",
@@ -6641,6 +6604,53 @@
         {
           "title": "The “Hellish Scenario” Is a Bad Earnings Report From Anthropic, per the FT’s Robert Armstrong",
           "link": "https://www.tikr.com/blog/the-hellish-scenario-is-a-bad-earnings-report-from-anthropic-per-the-fts-robert-armstrong?ref=yahoofinance&tlnk=yf-261223-g4pwc3qq&.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T10:35:42+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf eine hypothetische Investition und bringt keine kursrelevanten Informationen. Die positive Makrolage und die stabilisierenden Indikatoren wie die VIX und die US-Zinsen, die trotz kurzfristiger Unsicherheiten insgesamt positive Dynamik zeigen, lassen zu, dass die Stra",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Prediction: A $10,000 Investment in Apple Made Now Will Be Worth This Much by 2030",
+          "link": "https://www.fool.com/investing/2026/12/23/prediction-a-usd10-000-investment-in-apple-made-now-will-be-worth-this-much-by-2030/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T10:35:47+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "If You Only Make 1 Investing Move in 2027, History Says It Should Be This",
+          "link": "https://www.fool.com/investing/2026/12/23/if-you-only-make-1-investing-move-in-2027-history-says-it-should-be-this/?.tsrc=rss"
+        },
+        {
+          "title": "Look Out Below: 2 of the Stock Market's Hottest AI Application Stocks Can Plunge Up to 61% in the New Year, According to Select Wall Street Analysts",
+          "link": "https://www.fool.com/investing/2026/12/23/look-out-below-2-stock-market-hottest-ai-stocks-plunge-up-to-61-new-year-according-to-wall-street-analysts/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T10:35:48+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 3.",
+          "link": "https://www.fool.com/investing/2026/12/23/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-3/?.tsrc=rss"
         }
       ]
     }
