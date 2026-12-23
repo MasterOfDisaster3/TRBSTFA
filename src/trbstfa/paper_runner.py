@@ -554,6 +554,14 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
                 "", "Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben)."]
         except Exception as exc:
             idea_lines = ["", f"Sprachmodell für Strategie-Ideen nicht erreichbar: {exc}"]
+    from .ideas import chat_ideas, finish_idea, validate_falsification
+    chat_path = state_dir.resolve().parent / "data" / "ideen.jsonl"  # im Gespräch entstandene Ideen, privat
+    waiting = [i for i in chat_ideas(chat_path) if i["result"] is None]
+    for idea in waiting:
+        spec = StrategySpec(idea["family"], tuple(idea["params"]))
+        extra.append(spec)
+        if validate_falsification(idea.get("widerlegt_wenn")):
+            rules.setdefault(spec.label(), idea["widerlegt_wenn"])
     lines = [f"# Laborbericht {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC", "",
              "Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).", "",
              "| Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |",
@@ -582,6 +590,12 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
                              f"{ev.test_bh.net_return_pct:.1f} | {ev.test.sharpe:.2f} / {ev.test_bh.sharpe:.2f} | {_robust_cell(o.robust)} | {o.note} |")
             else:
                 lines.append(f"| {symbol} | {o.regime} | {o.action} | – | – | – | – | – | {o.note} |")
+    if clear_pending and series:  # voller Lauf: Ergebnis der Ideen festhalten, damit der Agent davon berichten kann
+        for idea in waiting:
+            spec = StrategySpec(idea["family"], tuple(idea["params"]))
+            adopted = [f"{sym} {regime}" for sym in series for regime, e in repertoire.get(sym, {}).items()
+                       if e["family"] == spec.family and tuple(e["params"]) == spec.params]
+            finish_idea(chat_path, idea["id"], adopted, len(series))
     if recorder is not None:
         recorder.trials(trials, days, "tagesabschluss" if clear_pending else "widerlegung", fees)
     for symbol, entries in repertoire.items():  # Nullhypothese des Sprachmodells für seine übernommenen Ideen

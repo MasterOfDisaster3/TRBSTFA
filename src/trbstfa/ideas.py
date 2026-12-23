@@ -9,7 +9,11 @@ Strategie im Backtest auf unbekannten Daten und in der Gegenprobe besteht.
 from __future__ import annotations
 
 import json
+import os
 import re
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
 
 from .strategies import StrategySpec
 
@@ -91,3 +95,49 @@ def ask_ideas(brain, repertoire: dict, regime_stats: dict, lessons: list[str] | 
             if rule:
                 rules[spec.label()] = rule
     return str(data.get("comment", ""))[:600], ideas, rules
+
+
+# Ideen aus dem Gespräch mit dem Agenten. Liegen privat neben dem state-Ordner und werden nur angehängt:
+# eine Zeile "idee" beim Vormerken, eine Zeile "geprueft" nach dem Laborlauf.
+
+def _append(path: Path, row: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    try:
+        os.write(fd, (json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8"))
+    finally:
+        os.close(fd)
+
+
+def queue_idea(path: Path, family: str, params: list, why: str, rule: dict | None = None) -> dict:
+    """Merkt eine Strategie für den nächsten vollen Laborlauf vor. Ins Repertoire kommt sie nur, wenn sie dort besteht."""
+    spec = validate({"family": family, "params": params})
+    if spec is None:
+        raise ValueError(f"Kein gültiger Baustein: {family} {params}. Erlaubt sind {LIMITS}")
+    if any(i["family"] == spec.family and tuple(i["params"]) == spec.params for i in chat_ideas(path) if i["result"] is None):
+        raise ValueError("Genau diese Idee ist schon vorgemerkt")
+    row = {"type": "idee", "id": uuid.uuid4().hex[:12], "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "family": spec.family, "params": list(spec.params), "why": str(why)[:500], "widerlegt_wenn": validate_falsification(rule)}
+    _append(Path(path), row)
+    return row
+
+
+def chat_ideas(path: Path) -> list[dict]:
+    """Alle Ideen aus Gesprächen. result ist None, solange das Labor sie noch nicht geprüft hat."""
+    ideas, results = {}, {}
+    if Path(path).exists():
+        for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if row.get("type") == "idee":
+                ideas[row["id"]] = row
+            elif row.get("type") == "geprueft":
+                results[row["id"]] = row
+    return [{**row, "result": results.get(i)} for i, row in ideas.items()]
+
+
+def finish_idea(path: Path, idea_id: str, adopted: list[str], tested: int) -> None:
+    _append(Path(path), {"type": "geprueft", "id": idea_id, "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                         "uebernommen_fuer": adopted, "getestete_aktien": tested})

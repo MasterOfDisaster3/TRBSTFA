@@ -129,6 +129,9 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
         print(f"Trainingsdaten: {recorder.dir}", flush=True)
     except (OSError, ValueError) as exc:
         print(f"Trainingsdaten werden nicht gespeichert: {exc}", flush=True)
+    if brain:  # außen, damit die Trainingsdaten die vollständige Anfrage samt Anweisung enthalten
+        from .tuning import BriefedBrain, default_path
+        brain = BriefedBrain(brain, default_path(state))
     from .risk_profile import DISCLAIMER, watchlist_for
     from .settings import horizon_text, loss_text
     settings, shown = settings_from_config(config), None
