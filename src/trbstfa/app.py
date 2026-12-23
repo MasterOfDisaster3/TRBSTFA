@@ -1,4 +1,4 @@
-"""Die App: eine Oberfläche mit Übersicht, Portfolio, Chart, Verlauf, Plan und KI-Chat.
+"""Die App: eine Oberfläche mit Übersicht, Portfolio, Chart, Verlauf, Plan, KI-Chat und Profil.
 
 Zwei Wege führen in dieselbe Oberfläche (assets/app.js):
 - `AppServer` läuft auf dem eigenen Rechner (127.0.0.1, zufälliges Token) und liefert laufend frische Daten.
@@ -25,13 +25,14 @@ from urllib.parse import parse_qs, quote, urlparse
 from zoneinfo import ZoneInfo
 
 from . import notes, view
+from .account import Account
 from .assistant.home import Home
 from .chart import ASSETS, DECISION_TEXT, ChartData, _parse, assets, embed, fills_for, static_payload
 from .plan import next_check
 from .regime import classify
 from .trades import MIN_RATIO, TOLERANCE, summary, trade_rows
 
-AREAS = ("home", "portfolio", "chart", "history", "plan", "chat")
+AREAS = ("home", "portfolio", "chart", "history", "plan", "chat", "profile")
 PORT = 47823  # fester Port, damit sich der Browser Einstellungen merkt; ist er belegt, nimmt das System einen freien
 MAX_BODY = 25_000_000  # Sprachaufnahme
 NEW_YORK = ZoneInfo("America/New_York")
@@ -229,6 +230,7 @@ class AppServer:
     def __init__(self, home: Home, data: AppData | None = None, port: int = PORT, chat=None):
         self.home, self.data = home, data or live_data(home.state)
         self.chat = chat if chat is not None else _chat(home)
+        self.person = Account(home)  # Profil, Einstellungen, Zugänge
         self.token, self.last_seen = secrets.token_urlsafe(24), time.monotonic()
         handler = type("Handler", (_Handler,), {"app": self})
         try:
@@ -327,6 +329,8 @@ class _Handler(BaseHTTPRequestHandler):
             return self._json(data.plans())
         if path == "/api/chat" and chat is not None:
             return self._json({**chat.status(), "verlauf": chat.verlauf(), "befehle": chat.befehle()})
+        if path == "/api/profile":
+            return self._json(self.app.person.lesen())
         if path in ("/api/symbol", "/api/frame", "/api/notes"):
             symbol = q.get("symbol", "")
             if symbol not in data.symbols():
@@ -358,6 +362,8 @@ class _Handler(BaseHTTPRequestHandler):
             if row.get("symbol") not in self.app.data.symbols():
                 raise ValueError("Unbekannte Aktie")
             return self._json(notes.add(self.app.home.notes, row["symbol"], row.get("text", ""), row.get("anchor"), row.get("context")), 201)
+        if path.startswith("/api/profile/"):
+            return self._person(path.removeprefix("/api/profile/"), row)
         chat = self.app.chat
         if chat is None or not path.startswith("/api/chat/"):
             return self._json({"error": "Nicht gefunden"}, 404)
@@ -369,6 +375,20 @@ class _Handler(BaseHTTPRequestHandler):
         if path not in actions:
             return self._json({"error": "Nicht gefunden"}, 404)
         return self._json(actions[path]() or {"ok": True})
+
+    def _person(self, action: str, row: dict) -> None:
+        """Änderungen des Menschen an Profil, Einstellungen und Zugängen. Schlüssel gehen nur hinein, keine Antwort enthält sie."""
+        person = self.app.person
+        actions = {"name": lambda: person.profil_aendern({"name": row["name"]}),
+                   "handel": lambda: person.handel_aendern(dict(row["werte"]), risiko_bestaetigt=row.get("risiko") is True),
+                   "denker": lambda: person.denker_aendern({"taeglich": row["taeglich"]}),
+                   "merken": lambda: person.merken(str(row["text"])), "vergessen": lambda: person.vergessen(str(row["id"])),
+                   "schluessel": lambda: person.schluessel_setzen(str(row["id"]), str(row["wert"])),
+                   "schluessel-loeschen": lambda: person.schluessel_loeschen(str(row["id"])),
+                   "schluessel-pruefen": lambda: person.schluessel_pruefen(str(row["id"]))}
+        if action not in actions:
+            return self._json({"error": "Nicht gefunden"}, 404)
+        return self._json(actions[action]())
 
     def _stream(self, events) -> None:
         """Antwort der KI als JSON-Zeilen, sobald sie entsteht. Geht das Fenster zu, endet auch die Antwort (close)."""

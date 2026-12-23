@@ -11,8 +11,8 @@ const TRBChart = (() => {
 const LC = window.LightweightCharts;
 const VIENNA = 'Europe/Vienna', NEW_YORK = 'America/New_York';
 const LAYERS = [
-  ['trades', 'Käufe und Verkäufe'], ['plan', 'Geplant und Orders'], ['levels', 'Widerstände'], ['fib', 'Fibonacci'],
-  ['volume', 'Volumen'], ['waves', 'Swings und Wellen'], ['channel', 'Trendkanal'], ['danger', 'Gefahrenzonen'], ['rsi', 'RSI'],
+  ['trades', 'Trades'], ['plan', 'Orders'], ['levels', 'Widerstände'], ['fib', 'Fibonacci'],
+  ['volume', 'Volumen'], ['waves', 'Wellen'], ['channel', 'Trendkanäle'], ['danger', 'Gefahrenzonen'], ['rsi', 'RSI'],
 ];
 const WAVES = {klein: 'kleine Welle', mittel: 'mittlere Welle', gross: 'große Welle'};
 const REGIMES = {a: ['Aufwärts', '--reg-a'], b: ['Abwärts', '--reg-b'], s: ['Seitwärts', '--reg-s'], v: ['Volatil', '--reg-v']};
@@ -138,12 +138,11 @@ function drawFront(g, a) {
   const {ctx, z, c, w, h, n} = g, last = g.x(n - 1), labels = [];
   const right = (price, text, color, id, short, strong) => { const y = g.y(price); if (y !== null) labels.push({y, price, text, short, color, id, strong}); };
   const wave = a.wave(), trades = g.on('trades') ? layTrades(g, a) : [];
-  if (g.on('channel') && z.channel.found) {
-    const k = z.channel, x0 = g.x(k.from), x1 = g.x(k.to), ahead = 10, x2 = g.x(k.to + ahead);
-    for (const [name, dash] of [['upper', [6, 4]], ['lower', [6, 4]], ['middle', [2, 5]]]) {
-      const [p0, p1] = k[name], p2 = p1 + (p1 - p0) / (k.to - k.from) * ahead;
-      stroke(g, [[x0, g.y(p0)], [x1, g.y(p1)], [x2, g.y(p2)]], c.mute, name === 'middle' ? 1 : 1.5, dash, (name === 'middle' ? .5 : .9) * dim(g, k.id));
-    }
+  if (g.on('channel')) for (const k of z.channels) drawChannel(g, a, k, z.contacts.filter(q => q.small === k.id || q.big === k.id));
+  if (g.on('channel')) for (const q of z.contacts) { // erwarteter Kontakt zweier Kanäle, nur wenn er ins Bild passt
+    const x = xAt(g, q.i), y = g.y(q.price); if (x > w - 8 || y === null || y < 6 || y > h - 10) continue; const f = dim(g, q.id);
+    ctx.globalAlpha = f; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 7); ctx.fillStyle = c.card; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = c.ink; ctx.stroke(); ctx.globalAlpha = 1;
+    if (free(g, x, y - 16, 86)) halo(g, `Kontakt ${num(q.price)}`, x, y - 16, c.ink, f);
   }
   if (g.on('waves')) {
     const f = g.hi && !/^(swing|welle|elliott)/.test(g.hi) ? .25 : 1;
@@ -207,6 +206,21 @@ function drawFront(g, a) {
     const x = g.x(p.i), y = g.y(p.price); if (x === null || y === null) continue;
     ctx.fillStyle = c.card; ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(x - 5, y - 5, 10, 10); ctx.fill(); ctx.stroke();
     if (p.draft) { ctx.fillStyle = c.ink; ctx.fillRect(x - 2, y - 2, 4, 4); }
+  }
+}
+/* Position zwischen und hinter den Kerzen. Die Bibliothek kennt nur ganze Kerzennummern. */
+const xAt = (g, i) => g.x(g.n - 1) + (i - g.n + 1) * g.bs;
+/* Laufender Kanal: beide Linien verlängert in die Zukunft, der Hauptkanal kräftiger. Gebrochener Kanal: blass, endet an der Bruchstelle. */
+function drawChannel(g, a, k, contacts) {
+  const {ctx, c, w} = g, f = dim(g, k.id), len = k.to - k.from || 1, near = contacts.filter(q => q.ahead <= 40).map(q => q.i), ahead = k.running ? Math.max(12, ...near.map(i => i - k.to + 2)) : 0, end = k.to + ahead;
+  const at = (line, i) => line[0] + (line[1] - line[0]) * (i - k.from) / len, x0 = xAt(g, k.from), x1 = xAt(g, end), col = k.running ? k.direction === 'aufwaerts' ? c.up : c.down : c.mute; if (x1 < 0) return;
+  const edge = (line, i) => [xAt(g, i), g.y(at(line, i))], strong = k.running ? k.main ? 1.75 : 1.25 : 1;
+  if (k.running) { ctx.globalAlpha = (k.main ? .045 : .07) * f; ctx.fillStyle = col; ctx.beginPath(); [edge(k.upper, k.from), edge(k.upper, end), edge(k.lower, end), edge(k.lower, k.from)].forEach(([x, y], n) => n ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.fill(); ctx.globalAlpha = 1; }
+  for (const line of [k.upper, k.lower]) { stroke(g, [edge(line, k.from), edge(line, k.to)], col, strong, k.running ? [] : [5, 4], (k.running ? .85 : .5) * f); if (ahead) stroke(g, [edge(line, k.to), edge(line, end)], col, strong, [4, 4], .85 * f); }
+  if (k.main) stroke(g, [edge(k.middle, k.from), edge(k.middle, end)], col, 1, [2, 5], .45 * f);
+  if (!k.running && k.broken !== 'veraltet') { // Bruchstelle
+    const [x, y] = edge(k.broken === 'unten' ? k.lower : k.upper, k.to); if (x < 0 || x > w || y === null) return; const s = k.broken === 'unten' ? 1 : -1;
+    ctx.globalAlpha = f; ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fillStyle = c.card; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = c.danger; ctx.stroke(); ctx.globalAlpha = 1; if (free(g, x, y + s * 17, 78)) halo(g, 'Kanal gebrochen', x, y + s * 17, c.danger, f);
   }
 }
 /* Beschriftung von Stop, Mindestziel und Ziel am angeklickten Geschäft */
@@ -520,7 +534,7 @@ class App {
     for (const l of z.levels) out.push(['levels', l.id, `${l.name}: ${num(l.low)} bis ${num(l.high)}`, l.why]);
     if (w) out.push(['fib', w.id, `Fibonacci, ${WAVES[this.waveChoice === 'auto' ? z.fibonacci.chosen : this.waveChoice]}`, (this.waveChoice === 'auto' ? z.fibonacci.why : `Von dir gewählt: ${num(w.from.price)} bis ${num(w.to.price)}.`) + ` Retracement-Zone (50 bis 61,8 %): ${num(w.zone.low)} bis ${num(w.zone.high)}.`]);
     for (const d of z.danger) out.push(['danger', d.id, `Gefahrenzone: ${d.name}`, d.why]);
-    out.push(['channel', 'trendkanal', z.channel.found ? z.channel.name : 'Trendkanal', z.channel.why]); out.push(['waves', 'swing', 'Swings', z.structure + ' Geprüft an den letzten Wendepunkten.']); out.push(['waves', 'elliott', 'Elliott-Wellen', z.elliott.why]);
+    for (const k of z.channels) out.push(['channel', k.id, k.name, k.why]); for (const q of z.contacts) out.push(['channel', q.id, `Kontakt bei ${num(q.price)}`, q.why]); if (!z.channels.length) out.push(['channel', 'trendkanal', 'Trendkanal', z.channel.why]); out.push(['waves', 'swing', 'Swings', z.structure + ' Geprüft an den letzten Wendepunkten.']); out.push(['waves', 'elliott', 'Elliott-Wellen', z.elliott.why]);
     out.push(['volume', 'volumen', 'Hohes Volumen', z.volume.why + (z.spikes.length ? ` ${z.spikes.length} Kerzen mit auffällig hohem Volumen sind kräftiger gefärbt.` : '')]);
     out.push(['rsi', 'rsi', `RSI ${z.rsi.period}${z.rsi.custom ? ' statt 14' : ''}`, this.rsiText()]); return out;
   }
@@ -542,7 +556,7 @@ class App {
     return null;
   }
   byId(id) {
-    const z = this.frame.zones, zone = [...z.levels, ...z.danger].find(x => x.id === id); if (zone) return {id, kind: 'zone', item: zone};
+    const z = this.frame.zones, zone = [...z.levels, ...z.danger, ...(z.channels || [])].find(x => x.id === id); if (zone) return {id, kind: 'zone', item: zone};
     const p = this.info.plan.find(x => x.id === id); if (p) return {id, kind: 'plan', item: {...p, name: `${planName(p)} ${num(p.trigger_price)}`, why: p.reason + (p.blocked ? ` Gesperrt: ${p.blocked}` : '')}};
     const w = this.wave(); return w && w.id === id ? {id, kind: 'zone', item: {name: 'Fibonacci', why: z.fibonacci.why}} : null;
   }
@@ -593,7 +607,8 @@ class App {
       if (w) add({id: w.id, color: 'fib', i: w.to.i, price: (w.zone.low + w.zone.high) / 2, level: 2, title: `Fibonacci an der ${WAVES[this.waveChoice === 'auto' ? z.fibonacci.chosen : this.waveChoice].replace(/^(\S+)e /, '$1en ')}`, sub: `Zone ${num(w.zone.low)} bis ${num(w.zone.high)}`, text: z.fibonacci.why});
       z.danger.forEach(d => add({id: d.id, color: 'danger', i: d.from ?? n - 1, price: d.high <= this.info.price ? d.high : Math.max(d.low, Math.min(d.high, this.info.price)), level: 2, title: `Gefahr: ${d.name}`, sub: `${num(d.low)} bis ${num(d.high)}`, text: d.why}));
       first.forEach(l => add({id: l.id, color: 'level', i: l.last, price: l.mid, level: l.name.endsWith('1') ? 2 : 3, title: `${l.name} bei ${num(l.mid)}`, sub: `${l.touches}-mal gedreht`, text: l.why}));
-      if (z.channel.found) add({id: 'trendkanal', color: 'mute', i: z.channel.to, price: z.channel.middle[1], level: 3, title: z.channel.name, sub: '', text: z.channel.why});
+      for (const k of z.channels) add({id: k.id, color: k.running ? k.direction === 'aufwaerts' ? 'up' : 'down' : 'mute', i: k.to, price: k.running ? k.direction === 'aufwaerts' ? k.lower[1] : k.upper[1] : k.broken === 'unten' ? k.lower[1] : k.upper[1], level: k.main ? 1 : 2, title: k.name, sub: k.running ? `${num(k.lower[1])} bis ${num(k.upper[1])}` : `am ${dayText(this.days[clamp(k.to, 0, n - 1)]).slice(0, 6)}`, text: k.why});
+      for (const q of z.contacts) add({id: q.id, color: 'ink', i: Math.min(n + 1, Math.round(q.i)), price: q.price, level: 2, title: `Kontakt der Kanäle bei ${num(q.price)}`, sub: `in etwa ${q.ahead} Kerzen`, text: q.why});
       for (const p of z.rsi.points.filter(q => q.kind.startsWith('divergenz')).slice(-3)) add({id: 'div-' + p.i, color: p.kind.endsWith('oben') ? 'sell' : 'buy', i: p.i, price: p.price, level: 3, title: p.kind.endsWith('oben') ? 'Bärische Divergenz' : 'Bullische Divergenz', sub: 'Kurs und RSI laufen auseinander', text: p.text});
       for (const p of z.signals) add({id: 'sig-' + p.i, color: 'mute', i: p.i, price: p.price, level: 2, title: p.kind === 'golden_cross' ? 'Golden Cross' : 'Death Cross', sub: '', text: p.text});
     }
@@ -689,10 +704,10 @@ class App {
   }
   /* Was an dieser Stelle zu sehen war, damit die KI ohne Rückfrage antworten kann */
   context() {
-    const d = this.draft, z = this.frame.zones, n = this.frame.bars.length, b = this.frame.bars[Math.min(d.i, n - 1)], near = z.ok ? [...z.levels, ...z.danger].filter(l => d.price >= l.low - 1.5 * z.atr && d.price <= l.high + 1.5 * z.atr).map(l => ({name: l.name, von: l.low, bis: l.high, warum: l.why})) : [];
+    const d = this.draft, z = this.frame.zones, n = this.frame.bars.length, b = this.frame.bars[Math.min(d.i, n - 1)], kanaele = z.ok ? z.channels.map(k => ({name: k.name, unten: k.lower[1], oben: k.upper[1], warum: k.why})) : [], near = z.ok ? [...z.levels, ...z.danger].filter(l => d.price >= l.low - 1.5 * z.atr && d.price <= l.high + 1.5 * z.atr).map(l => ({name: l.name, von: l.low, bis: l.high, warum: l.why})) : [];
     const w = z.ok && this.wave(), day = this.days[Math.min(d.i, n - 1)], item = d.hit?.item;
     return {kerze: {zeit: this.tf === '1d' ? b[0] : new Date(b[0] * 1000).toISOString(), eroeffnung: b[1], hoch: b[2], tief: b[3], schluss: b[4], volumen: b[5]}, zeitrahmen: this.frame.name, marktlage: this.frame.regimes ? REGIMES[this.frame.regimes[Math.min(d.i, n - 1)]]?.[0] : this.info.regime,
-      rsi: z.ok ? {periode: z.rsi.period, wert: z.rsi.values[Math.min(d.i, n - 1)], kauf_unter: z.rsi.low, verkauf_ueber: z.rsi.high} : null, bezug: item ? {name: item.name || item.side, text: item.why || item.reason} : null, zonen_in_der_naehe: near,
+      rsi: z.ok ? {periode: z.rsi.period, wert: z.rsi.values[Math.min(d.i, n - 1)], kauf_unter: z.rsi.low, verkauf_ueber: z.rsi.high} : null, bezug: item ? {name: item.name || item.side, text: item.why || item.reason} : null, zonen_in_der_naehe: near, trendkanaele: kanaele, kontakte: z.ok ? z.contacts.map(q => q.why) : [],
       fibonacci: w ? {von: w.from.price, bis: w.to.price, zone: [w.zone.low, w.zone.high]} : null, trades_am_tag: this.info.fills.filter(f => f.day === day).map(f => ({id: f.id, art: f.side, stueck: f.qty, kurs: f.price, grund: f.reason, ergebnis: f.pnl})),
       geplant: this.info.plan.map(p => ({handlung: p.action, ausloeser: p.trigger_price, seite: p.direction, grund: p.reason, gesperrt: p.blocked})), kurs_jetzt: this.info.price};
   }
