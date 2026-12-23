@@ -77,7 +77,7 @@
       "cost": 992.075648891449
     }
   ],
-  "fx_rate_to_eur": 0.9346999822722951,
+  "fx_rate_to_eur": 0.9350000273078688,
   "last_equity": 10026.153170124053,
   "equity_curve": [
     {
@@ -1659,6 +1659,10 @@
     {
       "time": "2026-12-23T02:30:28+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T03:00:31+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -1949,6 +1953,7 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "d3c4ad27-1789-3a21-824f-d2fa9d4dfb1c",
       "498980cf-13d5-3527-a834-c70adc172c77",
       "3cd7f7bc-2b75-38dc-afd5-bcafe86639a9",
@@ -1959,16 +1964,17 @@
       "c59dd5a8-430d-3319-b168-da0c5a049397",
       "6514fb41-0ef1-35ad-9029-1d24995e1f70",
       "31e10e06-c409-3944-be0d-fbe527ceab2f",
-      "7cb8e8ce-9ff3-3e2c-9709-328cdc410951",
+      "726b05e1-6093-3171-a80d-eee59df55d44",
       "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
       "6d0bb6a1-759e-3f32-955a-bd46d90d84a6",
       "c0f59c11-93b5-34d8-bcb7-68d02b90ff1d",
       "31205f23-1cb2-3a62-9df2-8baeb7d0a7a1",
-      "7d1aaa32-106f-3857-a9df-da9d56f62651",
       "cf0644c2-5180-38c2-ade5-d30f514bb109",
       "1dd0584b-2276-30f5-99bb-8fc465f4ade9",
       "4c0ce5f3-b56a-3912-b995-e3d88c6ee767",
       "2a536eff-708c-3342-8bb1-2d9931417eee",
+      "7cb8e8ce-9ff3-3e2c-9709-328cdc410951",
+      "7d1aaa32-106f-3857-a9df-da9d56f62651",
       "0fabdc4d-9b31-3885-908c-511cf4f3e699",
       "3b04e3ba-ff1f-3f46-a34e-6375a1cd85d5",
       "4b95faee-019b-30ff-a640-e83e5f9309eb",
@@ -2246,11 +2252,10 @@
       "f7fba3a2-1476-36c4-9abc-b4d82e198806",
       "0bc23b4b-f7d0-398f-b622-b3cab1d2bc57",
       "0aec08df-f1b9-3f47-963f-e103cbaa7954",
-      "1c7c77d3-57f1-3e39-af10-9ee311b19c93",
-      "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
-      "6504224f-ef4a-3f45-aa4d-e7f636f67bd3"
+      "1c7c77d3-57f1-3e39-af10-9ee311b19c93"
     ],
     "AMZN": [
+      "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "5a8d137c-59e5-3319-a7a7-29522e6fadbb",
       "741be27d-70ee-3d74-b56b-455202f6c0e4",
       "6b2ad7d2-463f-336c-b39a-3d49dd6d2501",
@@ -2997,12 +3002,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "d000e623-48a5-4ece-adc1-3d77e303ad20",
+      "9b62f705-083a-3f46-8cf2-fe3481ef2cde",
       "eb08aec8-edcb-3cf6-9417-74854e9895e5",
       "4ecfcf59-b351-3a50-b02c-963668c3384c",
       "539e2e17-b1e4-32d3-8d8e-7a5d6ab4e539",
@@ -3014,11 +3020,12 @@
       "772b092f-6cc9-38fd-af7c-d79a80114a30",
       "659e1bc4-734f-3596-9d77-1927e8a4bb3d",
       "ba61774a-ea55-3852-b9d9-cad2f47b85c5",
-      "a5029380-0505-3803-a90a-521673743bac",
+      "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "38810283-db83-3049-a3f2-ea129dbc350d",
       "b73b47a4-48e3-3ceb-a66c-d358a0a903d2",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "5cde79d4-0919-46ec-af7c-c1c2c2c3cca1",
+      "a5029380-0505-3803-a90a-521673743bac",
       "5d9d9a10-14e6-4371-a99f-07f627b6131b",
       "3a098609-57f4-34f6-b901-ee6d07557fa4",
       "6670b852-7856-3a6c-aa86-684baf1e69af",
@@ -3258,54 +3265,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:10:14+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf einen Konkurrenten von Amazon und gibt keine direkten Auswirkungen auf Amazon selbst. Die Makroindikatoren weisen beide positiv und negativ ausgerichtete Meldungen auf und könnten im Moment unentscheidend sein. Da Amazon im Moment nicht im Portfolio ist und die Strat",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Lumentum Is Up 79% in 2026 as Amazon Backs a New Laser Rival: Take Profits, or Buy More?",
-          "link": "https://www.tikr.com/blog/lumentum-is-up-79-in-2026-as-amazon-backs-a-new-laser-rival-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261222-3rg5p43c&.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:10:18+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": [
-        {
-          "title": "What Just Happened To PLTR Stock?",
-          "link": "https://www.trefis.com/stock/pltr/articles/637499/what-just-happened-to-pltr-stock/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T16:10:28+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze). Anthropic ist eine neue, relevante Entwicklungsmitteilung, die die Strategie beeinflussen könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Anthropic Soars 21% in a Week Into Its Nasdaq-100 Debut: Every Fund “Has to Own Anthropic,” per Nomura",
-          "link": "https://www.tikr.com/blog/anthropic-soars-21-in-a-week-into-its-nasdaq-100-debut-every-fund-has-to-own-anthropic-per-nomura?ref=yahoofinance&tlnk=yf-261222-4fcvmw9f&.tsrc=rss"
-        },
-        {
-          "title": "Jensen Huang: AI Attacks “Should Be Defended by Swarms of Free Models.” That’s Bad News for Anthropic’s Cyber Business",
-          "link": "https://www.tikr.com/blog/jensen-huang-ai-attacks-should-be-defended-by-swarms-of-free-models-thats-bad-news-for-anthropics-cyber-business?ref=yahoofinance&tlnk=yf-261222-7rmv9rfw&.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:15:10+00:00",
       "symbol": "MSFT",
@@ -6435,6 +6394,53 @@
         {
           "title": "Tech giant files plans for massive LA development in bold expansion",
           "link": "https://nypost.com/2026/12/22/business/google-files-plans-for-massive-la-playa-vista-office-complex/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T03:00:18+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "5 Stocks I'm Most Excited to Own in 2027",
+          "link": "https://www.fool.com/investing/2026/12/22/5-stocks-im-most-excited-to-own-in-2027/?.tsrc=rss"
+        },
+        {
+          "title": "Strategy's Michael Saylor Opposes a Mandatory Post-Quantum Upgrade For Bitcoin. Here's Why He's [Right/Wrong].",
+          "link": "https://www.fool.com/investing/2026/12/22/strategy-s-michael-saylor-opposes-a-mandatory-post-quantum-upgrade-for-bitcoin-here-s-why-he-s-right-wrong/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T03:00:19+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": [
+        {
+          "title": "5 Stocks I'm Most Excited to Own in 2027",
+          "link": "https://www.fool.com/investing/2026/12/22/5-stocks-im-most-excited-to-own-in-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T03:00:27+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf eine seltene Aktienbewegung von Anthropic und bestätigt eine vorherige Warnung an Nasdaq-Investoren. Dieses Ereignis betrifft Anthropic direkt, ist aber bisherig nicht im Portfolio, und die strategische Routine, auf Tageskerzen zu warten, bleibt unverändert.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Anthropic’s $230 billion selloff vindicates a warning to Nasdaq investors",
+          "link": "https://www.thestreet.com/investing/anthropics-230-billion-loss-is-what-investor-advocates-warned-nasdaq-and-qqq-investors-about?.tsrc=rss"
         }
       ]
     }
