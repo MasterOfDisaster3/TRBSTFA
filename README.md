@@ -45,7 +45,7 @@ pip install -e .
 cp config.example.toml config.toml        # config.toml wird nie eingecheckt
 export TRBSTFA_BRAIN_API_KEY="..."        # API-Schlüssel nur als Umgebungsvariable
 trbstfa check-config
-pip install pytest && python -m pytest     # Tests
+pip install pytest && python -m pytest -q tests
 ```
 
 Für den KI-Anbieter braucht der Bot einen **API-Schlüssel**. Ein Chat-Abo
