@@ -42,6 +42,14 @@ def fetch_yahoo(symbol: str, range_: str = "5y", interval: str = "1d") -> list[B
     return bars
 
 
+def fetch_meta(symbol: str) -> dict:
+    """Währung, Art und Name einer Aktie, wie Yahoo sie führt."""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=5d&interval=1d"
+    meta = _get_json(url)["chart"]["result"][0]["meta"]
+    return {"currency": meta.get("currency"), "type": meta.get("instrumentType"),
+            "name": meta.get("longName") or meta.get("shortName") or symbol}
+
+
 def parse_events(result: dict) -> list[dict]:
     """Splits und Dividenden aus einer Yahoo-Antwort, älteste zuerst."""
     raw = result.get("events") or {}

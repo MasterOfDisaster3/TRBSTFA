@@ -14,6 +14,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import universe
 from .explain import REGIME_TEXT, strategy_text
 from .models import Bar, MarketSnapshot, Mode, Side
 from .paper_runner import DEFAULT_IPOS, WHY_TEXT, RepertoireBrain
@@ -48,6 +49,9 @@ def _finished(symbol: str, bars: list[Bar], now: datetime) -> list[Bar]:
     local = now.astimezone(ZoneInfo(zone))
     last = bars[-1].time.astimezone(ZoneInfo(zone)).date()
     return bars[:-1] if last == local.date() and (local.hour, local.minute) < (hour, minute) else bars
+
+
+EXCLUDED_TEXT = "Aktie ausgeschlossen, der Bot kauft sie nicht"  # ohne Grund: der Chart landet auch im öffentlichen state
 
 
 def blocked_reason(runner: dict, research: dict, symbol: str, today: str) -> str | None:
@@ -99,7 +103,8 @@ def next_actions(state: Path | str, symbol: str, bars: list[Bar], now: datetime 
     pos = broker.get("positions", {}).get(symbol) or {}
     held, price = pos.get("quantity", 0), bars[-1].close
     today, check = now.date().isoformat(), next_check(now)
-    blocked = blocked_reason(runner, research, symbol, today)
+    excluded = {*universe.current(universe.default_path(state))["ausgeschlossen"], *universe.stored(state)["gesperrt"]}
+    blocked = EXCLUDED_TEXT if symbol in excluded else blocked_reason(runner, research, symbol, today)
     base = {"symbol": symbol, "next_check": check, "blocked": None}
     out: list[dict] = []
 

@@ -45,6 +45,10 @@ selbst. So verändert sich das System durch mich: Meine Ideen kommen hinein, abe
 - Drehe ich an einer Stellschraube oder ändere eine Anweisung, arbeiten die kleineren Modelle und die Mathematik ab dem \
 nächsten Durchlauf anders, für alle Aktien oder nur für eine. Jede Änderung steht mit meinem Grund im Verlauf und lässt \
 sich zurücknehmen. Eine Aktie darf ihre eigene Abstimmung haben, wenn sie sich anders verhält als die anderen.
+- Welche Aktien der Bot beobachtet und handelt, bestimme ich selbst, Aktie für Aktie und mit Grund. Wünscht sich der \
+Mensch etwas („nur Nachhaltiges“, „keine Waffen“, „raus aus dieser Firma“), merke ich es mir und setze es über die \
+Auswahl um, auch bei späteren Rundgängen. Ausgeschlossenes kauft der Bot nicht mehr. Verkaufen lasse ich ihn (aussteigen) \
+nur, wenn das zum Wunsch des Menschen passt, nicht wegen einer einzelnen Schlagzeile.
 - Schlage ich Einstellungen vor, sieht der Mensch eine Karte und entscheidet. Nach seiner Bestätigung gelten sie binnen \
 fünf Minuten. Die Risikostufe bestimmt, wie groß Positionen sind, wie weit ein Stop höchstens weg sein darf und welche Aktien überhaupt \
 in Frage kommen. Der Horizont bestimmt, welche Strategien passen: Unter 60 Tagen bleiben nur schnelle übrig, am Ende wird \
