@@ -1,4 +1,4 @@
-"""Kommandozeile. Bisher: Konfiguration prüfen und Steuerbericht erzeugen."""
+"""Kommandozeile, aufrufbar als `trading-bot` oder `trbstfa`. Ohne Befehl öffnet sich die App."""
 
 from __future__ import annotations
 
@@ -7,15 +7,32 @@ import sys
 
 from pathlib import Path
 
+from . import universe
 from .config import load_config
 from .paper_runner import DEFAULT_WATCHLIST, run_lab, run_paper_step
 from .journal import Journal
 from .tax_at import build_report
 
 
+def _symbols(args) -> list[str]:
+    """Ausdrücklich genannte Aktien, sonst die gespeicherte Auswahl des Dauerbetriebs, sonst die Grundliste."""
+    if args.symbols:
+        return args.symbols.split(",")
+    from .monitor import with_holdings
+    saved = universe.stored(args.state)["aktien"]
+    return with_holdings(Path(args.state), saved) if saved else list(DEFAULT_WATCHLIST)
+
+
+def _excluded(state: str) -> set[str]:
+    local = universe.current(universe.default_path(state))["ausgeschlossen"]
+    return set(universe.stored(state)["gesperrt"]) | set(local)
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="trbstfa")
-    sub = parser.add_subparsers(dest="command", required=True)
+    parser = argparse.ArgumentParser(description="Ohne Befehl öffnet sich die App.")
+    sub = parser.add_subparsers(dest="command")
+    from .assistant import commands as talk
+    talk.add_parsers(sub)
 
     setup = sub.add_parser("setup", help="Einrichtungsassistent: Kapital, Risikostufe, Anlagehorizont")
     setup.add_argument("--out", default="config.toml")
@@ -30,12 +47,12 @@ def main(argv: list[str] | None = None) -> int:
 
     lab = sub.add_parser("lab", help="Strategie-Labor: Repertoire entwickeln, prüfen, verbessern")
     lab.add_argument("--state", default="state")
-    lab.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
+    lab.add_argument("--symbols", default=None, help="Standard: die Auswahl aus state, sonst die Grundliste")
     lab.add_argument("--config", default="config.toml", help="Sprachmodell für Strategie-Ideen (optional)")
 
     paper = sub.add_parser("paper-step", help="Einen Paper-Trading-Tag verarbeiten")
     paper.add_argument("--state", default="state")
-    paper.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
+    paper.add_argument("--symbols", default=None, help="Standard: die Auswahl aus state, sonst die Grundliste")
     paper.add_argument("--intraday", action="store_true", help="nur Kurse und offene Orders prüfen")
     paper.add_argument("--live", action="store_true", help="aktueller Kurs, Nachrichten und Strategie-Entscheidung")
 
@@ -62,20 +79,41 @@ def main(argv: list[str] | None = None) -> int:
     ds = sub.add_parser("data-status", help="Umfang der lokal gespeicherten Trainingsdaten zeigen")
     ds.add_argument("--state", default="state")
 
+    dr = sub.add_parser("decider-report", help="Wie gut liegt der Entscheider im Schattenbetrieb?")
+    dr.add_argument("--state", default="state")
+
     dash = sub.add_parser("dashboard", help="Dashboard als HTML-Datei erzeugen")
     dash.add_argument("--state", default="state")
-    dash.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
+    dash.add_argument("--symbols", default=None, help="Standard: die Auswahl aus state, sonst die Grundliste")
+
+    chart = sub.add_parser("chart", help="Chart mit Trades, Zonen und KI-Modus im Browser öffnen")
+    chart.add_argument("--state", default="state")
+    chart.add_argument("--symbol", default=None, help="Aktie, die zuerst gezeigt wird")
+    chart.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
+    chart.add_argument("--export", default=None, metavar="DATEI", help="statt des Fensters eine HTML-Datei schreiben")
 
     args = parser.parse_args(argv)
+    if args.command is None:
+        args = parser.parse_args(["app"])
+    if args.command in talk.NAMES:
+        return talk.run(args)
     if args.command == "data-status":
         from .record import Recorder, default_dir
         print(Recorder(default_dir(Path(args.state)), Path(args.state)).status())
         return 0
+    if args.command == "decider-report":
+        from .decider_report import report
+        from .record import Recorder, default_dir
+        print(report(Recorder(default_dir(Path(args.state)), Path(args.state))))
+        return 0
     if args.command == "dashboard":
         from .dashboard import build_dashboard
         from .data import fetch_bars
-        print(build_dashboard(Path(args.state), args.symbols.split(","), fetch_bars))
+        print(build_dashboard(Path(args.state), _symbols(args), fetch_bars))
         return 0
+    if args.command == "chart":
+        from .chart import run_chart
+        return run_chart(Path(args.state), args.symbols.split(","), args.symbol, args.export)
     if args.command == "study":
         from .data import fetch_bars
         from .study import STUDY_UNIVERSE, run_study
@@ -135,20 +173,21 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "lab":
         from .monitor import brain_from_config
-        print(run_lab(Path(args.state), args.symbols.split(","), brain=brain_from_config(args.config)))
+        print(run_lab(Path(args.state), _symbols(args), brain=brain_from_config(args.config)))
         return 0
     if args.command == "paper-step":
-        from .monitor import risk_level_from_config
+        from .monitor import settings_from_config, step_options
+        options = step_options(settings_from_config("config.toml")) | {"no_buy": _excluded(args.state)}
         if args.live:
             from .data import fetch_live
             from .monitor import brain_from_config
             from .news import fetch_news
-            print(run_paper_step(Path(args.state), args.symbols.split(","), live_price=fetch_live,
+            print(run_paper_step(Path(args.state), _symbols(args), live_price=fetch_live,
                                  news_fetch=fetch_news, news_brain=brain_from_config("config.toml"),
-                                 risk_level=risk_level_from_config("config.toml")))
+                                 **options))
         else:
-            print(run_paper_step(Path(args.state), args.symbols.split(","), intraday=args.intraday,
-                                 risk_level=risk_level_from_config("config.toml")))
+            print(run_paper_step(Path(args.state), _symbols(args), intraday=args.intraday,
+                                 **options))
         return 0
     if args.command == "check-config":
         cfg = load_config(args.path)

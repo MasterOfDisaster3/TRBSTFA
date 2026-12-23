@@ -22,10 +22,13 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
+
+from . import net
 
 DECISIONS = ("unveraendert", "kauf_pausieren", "verkaufen", "neu_pruefen", "nachkaufen")
 
@@ -76,15 +79,25 @@ def relevant_items(symbol: str, items: list[dict]) -> list[dict]:
     return [i for i in items if mentions(symbol, i["title"])]
 
 
+# Zeichen, die als Buchstaben oder Akzente gelten, aber nichts anzeigen
+_BLANK = re.compile("[\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0\ufe00-\ufe0f\U000e0100-\U000e01ef]")
+
+
+def visible(text: str | None) -> str:
+    """Fremder Text ohne Zeichen, die ein Mensch nicht sieht, ein Modell aber liest. Darin ließen sich Anweisungen verstecken."""
+    kept = (" " if (kind := unicodedata.category(c)) in ("Cc", "Zl", "Zp") else "" if kind[0] == "C" else c for c in _BLANK.sub("", text or ""))
+    return " ".join("".join(kept).split())
+
+
 def fetch_news(symbol: str, timeout: float = 20.0) -> list[dict]:
     url = ("https://feeds.finance.yahoo.com/rss/2.0/headline?"
            + urllib.parse.urlencode({"s": symbol, "region": "US", "lang": "en-US"}))
-    req = urllib.request.Request(url, headers={"user-agent": "Mozilla/5.0 (trbstfa paper-trading bot)"})
+    req = urllib.request.Request(url, headers={"user-agent": net.BOT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         root = ET.fromstring(resp.read())
     items = []
     for it in root.iter("item"):
-        title = (it.findtext("title") or "").strip()
+        title = visible(it.findtext("title"))
         link = (it.findtext("link") or "").strip()
         guid = (it.findtext("guid") or link or title).strip()
         try:

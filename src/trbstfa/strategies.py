@@ -6,22 +6,31 @@ Alle Signale verwenden nur Daten bis einschließlich der aktuellen Kerze (kein B
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
-from itertools import product
+from itertools import accumulate, product
 from typing import Callable
 
+from .models import Bar
+
+RULE = "regel"  # frei zusammengesetzte Regel aus rules.py, ihr einziger Parameter ist das JSON
 Signal = Callable[[list[float]], list[int]]
 
 
 def _sma(values: list[float], n: int) -> list[float | None]:
+    """Gleitender Durchschnitt, auf die letzte Stelle richtig gerundet.
+
+    Eine laufende Summe aus Kommazahlen sammelt Rundungsreste, dann liegt bei gleichbleibendem Kurs der kurze
+    Durchschnitt über dem langen. Deshalb wird mit ganzen Zahlen summiert: Jeder Kurs ist ein Vielfaches derselben
+    Zweierpotenz, und erst die Division am Ende rundet."""
     out: list[float | None] = [None] * len(values)
-    total = 0.0
-    for i, v in enumerate(values):
-        total += v
-        if i >= n:
-            total -= values[i - n]
-        if i >= n - 1:
-            out[i] = total / n
+    if len(values) < n:
+        return out
+    smallest = min(map(abs, filter(None, values)), default=1.0)
+    scale = 1 << max(0, 53 - math.frexp(smallest)[1])
+    sums = list(accumulate(map(int, map(float(scale).__mul__, values)), initial=0))
+    unit = n * scale
+    out[n - 1:] = [(end - start) / unit for start, end in zip(sums, sums[n:])]
     return out
 
 
@@ -110,6 +119,20 @@ def short_rsi(period: int, short_above: float, cover_below: float, trend: int) -
     return signal
 
 
+MAX_SIGNAL_AGE = 1  # Kerzen seit dem Einstiegssignal, bis zu denen noch gekauft wird
+
+
+def signal_age(signal: list[int], regimes: list[str | None]) -> int:
+    """Wie viele Kerzen steht das heutige Signal schon ununterbrochen in der heutigen Marktlage? 0 = neu mit dieser Kerze.
+
+    Der Backtest kauft eine Kerze nach dem Signal und lässt eine Strategie nur in ihrer Marktlage handeln. Ein Einstieg
+    mitten in einem alten Signal (Neustart, neue Strategie aus dem Labor, nach Stop-Loss oder Kaufpause) ist also ungetestet."""
+    age = 0
+    while age + 1 < len(signal) and signal[-age - 2] == signal[-1] and regimes[-age - 2] == regimes[-1]:
+        age += 1
+    return age
+
+
 SHORT_FAMILIES = {"short_sma_cross", "short_rsi"}
 
 
@@ -118,11 +141,63 @@ class StrategySpec:
     family: str
     params: tuple
 
+    @staticmethod
+    def of(entry: dict) -> "StrategySpec":
+        """Aus einem Eintrag im Repertoire oder einer vorgemerkten Idee."""
+        return StrategySpec(entry["family"], tuple(entry["params"]))
+
+    def _rule(self):
+        from .rules import from_compact
+        return from_compact(self.params[0])
+
+    def known(self) -> bool:
+        return self.family in FAMILIES or self.family == RULE
+
     def build(self) -> Signal:
+        if self.family == RULE:
+            raise ValueError("Eigene Regeln rechnen mit ganzen Kerzen, nicht nur mit Schlusskursen")
         return FAMILIES[self.family](*self.params)
 
+    def on(self, bars: list[Bar]) -> list[int]:
+        """Signal je Kerze. So rechnen Labor, Bot und Werkzeuge, auch mit eigenen Regeln."""
+        if self.family == RULE:
+            from .rules import signal
+            return signal(self._rule(), bars)
+        return self.build()([b.close for b in bars])
+
     def label(self) -> str:
-        return f"{self.family}{self.params}"
+        """Eindeutige Kennung, auch in Trades und Repertoire. parse() macht daraus wieder die Strategie."""
+        return f"{RULE}({self.params[0]})" if self.family == RULE else f"{self.family}{self.params}"
+
+    def title(self) -> str:
+        """Dasselbe zum Lesen. Eigene Regeln sind als Kennung zu lang."""
+        if self.family != RULE:
+            return self.label()
+        from .rules import title
+        return title(self._rule())
+
+    @staticmethod
+    def parse(label: str | None) -> "StrategySpec | None":
+        """Umkehrung von label(). None bei allem, was keine bekannte Strategie ist (z. B. "IPO-Regeln")."""
+        family, _, params = (label or "").partition("(")
+        if family == RULE:
+            spec = StrategySpec(RULE, (params.removesuffix(")"),))
+            try:
+                spec._rule()
+            except ValueError:  # auch unlesbares JSON
+                return None
+            return spec
+        try:
+            numbers = tuple(float(p) if "." in p else int(p) for p in params.rstrip(")").split(",") if p.strip())
+        except ValueError:
+            return None
+        return StrategySpec(family, numbers) if family in FAMILIES and numbers else None
+
+
+def readable(label: str | None) -> str | None:
+    """Kennung zum Lesen: Nur eigene Regeln bekommen einen kurzen Namen, alles andere bleibt."""
+    spec = StrategySpec.parse(label) if label and label.startswith(f"{RULE}(") else None
+    return spec.title() if spec else label
 
 
 FAMILIES: dict[str, Callable[..., Signal]] = {

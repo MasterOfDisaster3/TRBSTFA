@@ -15,24 +15,20 @@ committet und gepusht. GitHub Actions springt nur ein, wenn der Rechner länger 
 from __future__ import annotations
 
 import subprocess
+import tempfile
 import time
 import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import twelve, universe
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
 from .news import fetch_news
 from .paper_runner import _load, _save, run_lab, run_paper_step
+from .risk_profile import watchlist_for
 
 VIENNA = ZoneInfo("Europe/Vienna")
-
-
-def risk_level_from_config(path: str | Path | None) -> int:
-    if not path or not Path(path).exists():
-        return 5
-    from .config import load_config
-    return load_config(path).risk_level
 
 
 def brain_from_config(path: str | Path | None):
@@ -60,29 +56,84 @@ def sync_down(state: Path) -> None:
         _git(state, "reset", "--quiet", "--hard", "refs/remotes/origin/paper-state")
 
 
+def without_headlines(runner: dict) -> dict:
+    """Schlagzeilen gehören den Medien und dürfen nicht in den öffentlichen Branch. Einschätzung und Begründung bleiben."""
+    return {**runner, "news_log": [{**n, "headlines": []} for n in runner.get("news_log", [])]}
+
+
+def _stage(state: Path) -> bool:
+    """Merkt alles zum Hochladen vor, runner.json ohne Schlagzeilen. Auf dem Rechner behält die Datei sie."""
+    _git(state, "add", "-A")
+    if not (state / "runner.json").exists():
+        return True
+    with tempfile.TemporaryDirectory() as tmp:
+        public = Path(tmp) / "runner.json"
+        _save(public, without_headlines(_load(state / "runner.json", {})))
+        blob = _git(state, "hash-object", "-w", str(public)).stdout.strip()
+    return bool(blob) and _git(state, "update-index", "--cacheinfo", f"100644,{blob},runner.json").returncode == 0
+
+
 def sync_up(state: Path, label: str) -> None:
     if not (state / ".git").exists():
         return
-    _git(state, "add", "-A")
+    if not _stage(state):
+        print("Zustand nicht hochgeladen: Schlagzeilen ließen sich nicht entfernen", flush=True)
+        return
     stamp = datetime.now(VIENNA).strftime("%Y-%m-%d %H:%M")
     if _git(state, "-c", "user.name=trbstfa-laptop", "-c", "user.email=trbstfa-laptop@users.noreply.github.com",
             "commit", "--quiet", "-m", f"Laptop {label} {stamp}").returncode == 0:
         _git(state, "push", "--quiet", "origin", "HEAD:paper-state")
 
 
-def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, level: int = 5,
-          recorder=None) -> str:
-    """Ein Durchlauf; gibt die Art des Laufs zurück."""
+def settings_from_config(path: str | Path | None):
+    """Risikostufe, Anlagehorizont, Verlustgrenze und Startkapital des Anwenders."""
+    from .settings import Settings, read
+    return read(path) if path else Settings()
+
+
+def step_options(settings) -> dict:
+    """Die Einstellungen als Argumente für `run_paper_step`."""
+    return {"risk_level": settings.risk_level, "horizon_days": settings.horizon_days,
+            "horizon_start": settings.horizon_start, "max_loss_pct": settings.max_loss_pct,
+            "starting_cash": settings.starting_cash}
+
+
+def with_holdings(state: Path, watchlist: list[str]) -> list[str]:
+    """Gehaltene Titel bleiben unter Beobachtung, auch wenn die neue Risikostufe sie nicht mehr vorsieht."""
+    held = _load(state / "broker.json", {}).get("positions", {})
+    return watchlist + [s for s in held if s not in watchlist]
+
+
+def _live(state: Path, decide: bool):
+    """Aktuelle Kurse. Bei knappem Kontingent zuerst für Aktien im Portfolio, für die übrigen nur, wenn gekauft werden kann."""
+    held = _load(state / "broker.json", {}).get("positions", {})
+
+    def price(symbol: str):
+        if symbol in held:
+            return fetch_live(symbol, twelve.held_every(len(held)), urgent=True)
+        return fetch_live(symbol, twelve.RECENT if decide else twelve.IDLE)
+    return price
+
+
+def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, settings=None,
+          recorder=None, think=None, auswahl: dict | None = None) -> str:
+    """Ein Durchlauf; gibt die Art des Laufs zurück. `think` läuft einmal am Tag vor dem Labor (Rundgang des Denkers).
+    `auswahl`: was der Denker an der Aktienliste geändert hat (universe.current), None ohne Änderungen."""
+    options = step_options(settings or settings_from_config(None))
+    if auswahl:
+        options["no_buy"] = set(auswahl["ausgeschlossen"])
     local = now.astimezone(VIENNA)
     weekday = local.weekday() < 5
     runner = _load(state / "runner.json", {})
     kind = "ruhe"
     if weekday and 8 <= local.hour < 22:
-        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=decide,
-                       risk_level=level, recorder=recorder)
+        run_paper_step(state, watchlist, live_price=_live(state, decide), news_fetch=fetch_news, news_brain=brain, decide=decide,
+                       **options, recorder=recorder, sell_excluded=auswahl["aussteigen"] if auswahl else ())
         kind = "handel"
     elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
-        run_paper_step(state, watchlist, risk_level=level, recorder=recorder)
+        run_paper_step(state, watchlist, **options, recorder=recorder)
+        if think is not None:
+            think()
         run_lab(state, watchlist, brain=brain, recorder=recorder)
         runner = _load(state / "runner.json", {})
         runner["daily_done"] = local.date().isoformat()
@@ -91,8 +142,8 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
             recorder.end_of_day(watchlist, fetch_bars, lambda s: fetch_intraday(s, "1m"), fetch_events)
         kind = "tagesabschluss"
     else:
-        run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=False,
-                       risk_level=level, recorder=recorder)
+        run_paper_step(state, watchlist, live_price=_live(state, False), news_fetch=fetch_news, news_brain=brain, decide=False,
+                       **options, recorder=recorder)
         kind = "nachrichten"
     runner = _load(state / "runner.json", {})
     relab = runner.pop("relab", [])
@@ -100,9 +151,32 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
         _save(state / "runner.json", runner)
         run_lab(state, relab, brain=brain, clear_pending=False, recorder=recorder)  # nur nach Widerlegung sofort
         kind += "+labor"
+    _remember_selection(state, watchlist, auswahl)
     from .dashboard import build_dashboard
     build_dashboard(state, watchlist, fetch_bars)
     return kind
+
+
+def _remember_selection(state: Path, watchlist: list[str], auswahl: dict | None) -> None:
+    """Nur Kürzel in den öffentlichen state-Ordner: Der Sicherungslauf auf GitHub hat den privaten Ordner nicht.
+    Als gesperrt steht dort nur, was noch im Portfolio liegt. Die ganze Ausschlussliste verriete Vorlieben des Anwenders."""
+    runner = _load(state / "runner.json", {})
+    if not runner:
+        return
+    entry = {"aktien": watchlist, "gesperrt": sorted(set(watchlist) & set(auswahl["ausgeschlossen"]))} if auswahl else None
+    if runner.get("auswahl") != entry:
+        runner.pop("auswahl", None)
+        if entry:
+            runner["auswahl"] = entry
+        _save(state / "runner.json", runner)
+
+
+def selected(state: Path, base: list[str], level: int) -> tuple[list[str], dict | None]:
+    """Die zu überwachenden Aktien, bei jedem Durchlauf frisch gelesen."""
+    path = universe.default_path(state)
+    auswahl = universe.current(path) if universe.history(path) else None
+    symbols = universe.watched(base, level, auswahl) if auswahl else watchlist_for(base, level)
+    return with_holdings(state, symbols), auswahl
 
 
 def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes: int = 60,
@@ -116,10 +190,13 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
         print(f"Trainingsdaten: {recorder.dir}", flush=True)
     except (OSError, ValueError) as exc:
         print(f"Trainingsdaten werden nicht gespeichert: {exc}", flush=True)
-    from .risk_profile import DISCLAIMER, watchlist_for
-    level = risk_level_from_config(config)
-    watchlist = watchlist_for(watchlist, level)
-    print(f"Risikostufe {level}/10. {DISCLAIMER}", flush=True)
+    if brain:  # außen, damit die Trainingsdaten die vollständige Anfrage samt Anweisung enthalten
+        from .tuning import BriefedBrain, default_path
+        brain = BriefedBrain(brain, default_path(state))
+    from .assistant.thinker import daily
+    from .risk_profile import DISCLAIMER
+    from .settings import horizon_text, loss_text
+    settings, shown = settings_from_config(config), None
     print(f"TRBSTFA Dauerbetrieb: Takt {interval} s, Strategie-Entscheidung alle {decide_minutes} Min., "
           f"Sprachmodell: {'ja' if brain else 'nein (Stichwortregel)'}", flush=True)
     last_decision = 0.0
@@ -130,11 +207,26 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
         trading = local.weekday() < 5 and 8 <= local.hour < 22
         decide = started - last_decision >= decide_minutes * 60 - 5
         try:
+            settings = settings_from_config(config)  # im Chat geänderte Einstellungen gelten ab dem nächsten Durchlauf
+        except (OSError, ValueError) as exc:
+            print(f"config.toml nicht lesbar, bisherige Einstellungen gelten weiter: {exc}", flush=True)
+        if settings != shown:
+            print(f"Risikostufe {settings.risk_level}/10, Anlagehorizont {horizon_text(settings)}, "
+                  f"Verlustgrenze {loss_text(settings)}. {DISCLAIMER}", flush=True)
+            shown = settings
+        try:
             sync_down(state)
-            kind = cycle(state, watchlist, brain, decide, now, level, recorder)
+            symbols, auswahl = selected(state, watchlist, settings.risk_level)
+            kind = cycle(state, symbols, brain, decide, now, settings, recorder, lambda: daily(config, state), auswahl)
             if kind.startswith("handel") and decide:
                 last_decision = started
             sync_up(state, kind)
+            from .shadow import step
+            if judged := step(state, recorder):
+                kind += f", Entscheider im Schatten: {judged}"
+            from .world import step as world_step
+            if important := world_step(state, recorder):
+                kind += f", wichtige Weltnachrichten: {important}"
             print(f"{local:%Y-%m-%d %H:%M:%S} {kind}", flush=True)
         except Exception:
             traceback.print_exc()

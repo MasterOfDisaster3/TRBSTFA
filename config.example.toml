@@ -1,6 +1,7 @@
 # Kopiere diese Datei nach config.toml und trage deine Werte ein.
-# config.toml wird von Git ignoriert. API-Schlüssel stehen NICHT hier,
-# sondern in Umgebungsvariablen (siehe api_key_env).
+# config.toml wird von Git ignoriert. API-Schlüssel stehen NICHT hier. Du trägst sie in der App unter Profil und
+# Einstellungen ein. Auf dem Mac liegen sie im Schlüsselbund, sonst in einer Datei, die nur du lesen kannst.
+# Umgebungsvariablen gehen weiterhin und haben Vorrang. api_key_env nennt nur den Namen des Schlüssels.
 
 # Risikoregler 1 (sehr defensiv, "Sparbuch") bis 10 (sehr spekulativ, hochvolatile Titel).
 # Ziel auf jeder Stufe: möglichst wenig Verlust bei möglichst hoher Rendite.
@@ -10,6 +11,12 @@ risk_level = 5
 # Anlagehorizont: wie lange soll der Bot arbeiten dürfen? In Tagen, 0 = unbefristet.
 # Kurzer Horizont (< 60 Tage): nur Strategien mit kurzer Haltedauer; am Ende verkauft er alles.
 horizon_days = 0
+# Tag, ab dem der Horizont zählt ("2026-12-23"). Leer = Tag der Depoteröffnung. Der Chat setzt ihn selbst.
+horizon_start = ""
+
+# Verlustgrenze fürs ganze Depot in % des Startkapitals, 0 = keine. Wird sie erreicht, verkauft der Bot alles
+# und kauft nichts mehr, bis du die Grenze änderst.
+max_loss_pct = 0
 
 mode = "portfolio"          # "single_stock" | "portfolio" | "fund"
 trading_stage = "paper"     # "backtest" | "paper" | "live" (live nur nach Freigabe)
@@ -18,8 +25,23 @@ base_currency = "EUR"
 [brain]
 provider = "anthropic"      # "anthropic" | "openai_compatible" | "rule_based"
 model = "claude-sonnet-5-5"
-api_key_env = "TRBSTFA_BRAIN_API_KEY"
+api_key_env = "ANTHROPIC_API_KEY"   # der Schlüssel für Claude aus der App; andere Namen nur als Umgebungsvariable
 # base_url = "https://api.openai.com/v1"   # nur für openai_compatible (auch lokale Modelle)
+
+# Sprachmodell für das Gespräch in der CLI (`trbstfa`). Getrennt von [brain], das im Dauerbetrieb Nachrichten prüft.
+# [chat]
+# provider = "chatgpt"        # "chatgpt" (nach `trbstfa login chatgpt`) | "anthropic" | "openai_compatible"
+# model = ""                  # leer = Standardmodell des Anbieters
+# base_url = "http://127.0.0.1:11434/v1"   # nur für openai_compatible, z. B. Ollama
+# api_key_env = ""            # Name des Schlüssels, nie der Schlüssel selbst; leer = der übliche des Anbieters
+
+# Der Denker auf seinem täglichen Rundgang nach Börsenschluss: sieht sich alles an, testet Ideen, stellt die kleineren
+# Modelle ein. Mit enabled = true erlaubst du ihm, dein Sprachmodell einmal am Tag ohne dein Zutun zu benutzen. Bei
+# "chatgpt" zählt das auf dein Abo, bei "anthropic" auf dein API-Guthaben. Ohne provider gilt das Modell aus [chat].
+# [thinker]
+# enabled = false
+# provider = "anthropic"
+# model = "claude-opus-5-6"
 
 [risk]
 max_position_pct = 10.0        # max. Anteil am Depot je Position in %
