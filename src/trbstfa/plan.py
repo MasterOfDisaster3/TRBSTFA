@@ -13,17 +13,18 @@ Die Schwelle gilt für die nächste Prüfung. Indikatoren wandern mit jeder Tage
 from __future__ import annotations
 
 import json
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .explain import REGIME_TEXT, strategy_text
-from .levels import LOW_DAYS, MIN_RATIO, plan_trade
+from .levels import plan_trade
 from .models import Bar, MarketSnapshot, Mode, Side
-from .paper_runner import DEFAULT_IPOS, RepertoireBrain
+from .paper_runner import DEFAULT_IPOS, WHY_TEXT, RepertoireBrain
 from .risk_profile import annual_volatility, profile
 from .schedule import VIENNA, WEEKDAYS, next_evaluation
 from .strategies import MAX_SIGNAL_AGE, StrategySpec, _rsi, _sma
+from .tuning import default_path, tuned_profile
 
 SPAN = 0.15   # so weit nach oben und unten wird gesucht (Anteil vom Kurs)
 STEPS = 12    # Schritte je Richtung, danach wird die Schwelle eingegrenzt
@@ -72,13 +73,11 @@ def money(v: float) -> str:
 
 
 def refusal_text(code: str, trade: tuple | None) -> str:
+    """Welche Regel gegen den Kauf spricht, mit den Zahlen dazu."""
     if trade is None:
-        return f"Noch kein Kauf: Der Kurs steht am Tief der letzten {LOW_DAYS} Tage, ein Stop darunter läge zu nah. Der Bot wartet auf eine Erholung"
+        return WHY_TEXT[code]
     stop, target, ratio = trade
-    where = f"Stop {money(stop)}, Ziel {money(target)}"
-    if code == "stop_zu_weit":
-        return f"Kein Kauf: Der Stop läge weiter weg, als die Risikostufe erlaubt ({where})"
-    return f"Kein Kauf: nur {ratio:.1f}".replace(".", ",") + f" zu 1 statt mindestens {MIN_RATIO:.0f} zu 1 ({where})"
+    return f"{WHY_TEXT[code]} ({ratio:.1f}".replace(".", ",") + f" zu 1, Stop {money(stop)}, Ziel {money(target)})"
 
 
 def indicator_now(family: str, params, closes: list[float]) -> str:
@@ -131,7 +130,8 @@ def next_actions(state: Path | str, symbol: str, bars: list[Bar], now: datetime 
     if ipo_cfg:
         _ipo_actions(entry, runner.get("ipo", {}).get(symbol) or {}, held, price, ipo_cfg, blocked, now)
     else:
-        _strategy_actions(entry, symbol, _finished(symbol, bars, now), price, held, repertoire, runner, blocked, now)
+        _strategy_actions(entry, symbol, _finished(symbol, bars, now), price, held, repertoire, runner, blocked, now,
+                          tuned_profile(profile(runner.get("risk_level", 5)), default_path(state), symbol))
     if held > 0 and pos.get("stop_loss"):
         trail = f"{pos['trail_pct'] * 100:.0f} % unter dem Höchstkurs seit dem Kauf, zieht nach oben nach" if pos.get("trail_pct") else "fester Stop-Loss"
         entry("verkaufen", "order", pos["stop_loss"], "unter", f"Stehende Stop-Order: {trail}", next_check="sofort, alle 5 Minuten geprüft")
@@ -141,8 +141,7 @@ def next_actions(state: Path | str, symbol: str, bars: list[Bar], now: datetime 
     return sorted(out, key=lambda e: (not e["now"], abs(e["distance_pct"])))
 
 
-def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, blocked, now) -> None:
-    prof = profile(runner.get("risk_level", 5))
+def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, blocked, now, prof) -> None:
     brain = RepertoireBrain(repertoire, {symbol: held} if held else {})
     brain.profile, brain.opened = prof, runner.get("open", {})
     highs, lows = [b.high for b in done], [b.low for b in done]
@@ -178,8 +177,6 @@ def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, bloc
 
     def why(answer: tuple) -> str:
         side, label, regime, code, _ = answer
-        if code == "plan_laeuft":
-            return "Mit festem Stop und Ziel gekauft: Verkauft wird an einer dieser beiden Orders, nicht vorher."
         spec = StrategySpec.parse(label)
         rule = {"family": spec.family, "params": spec.params} if spec else None
         place = REGIME_TEXT.get(regime, "Marktlage unbekannt")
@@ -194,13 +191,15 @@ def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, bloc
                         f"{prof.max_volatility * 100:.0f} %)")
         if code == "signal_zu_alt":
             return f"Kaufsignal steht schon länger als {MAX_SIGNAL_AGE} Kerze, der Einstieg ist verpasst. Der Bot wartet auf das nächste neue Signal: {buy}. {note}"
+        if held and code in WHY_TEXT:
+            return f"{WHY_TEXT[code]}."
         return f"{sell if held else buy}. {note}".strip() + ("" if note.endswith(".") else ".")
 
     def levels(trade: tuple | None) -> dict:
         return dict(zip(("stop", "target", "ratio"), trade)) if trade else {}
 
     if current[0] == "refused":  # beim heutigen Kurs passiert nichts, der Grund ist die Grundregel und nicht das Signal
-        entry("halten", "strategie", None, None, f"Kaufsignal da. {refusal_text(current[3], current[4])}. {why(current)}",
+        entry("halten", "strategie", None, None, f"{refusal_text(current[3], current[4])}. {why(current)}",
               strategy=current[1], regime=current[2], now=True, **levels(current[4]))
     else:
         word = WORDS[current[0]]

@@ -7,6 +7,7 @@ Kommentare und alle übrigen Schlüssel der config.toml bleiben erhalten.
 
 from __future__ import annotations
 
+import math
 import os
 import re
 import tomllib
@@ -73,6 +74,10 @@ def horizon_text(s: Settings) -> str:
     return f"{s.horizon_days} Tage" + (f", bis {date.fromisoformat(end):%d.%m.%Y}" if end else "")
 
 
+def summary(s: Settings) -> str:
+    return f"Stufe {s.risk_level}, Horizont {horizon_text(s)}, Verlustgrenze {loss_text(s)}"
+
+
 def loss_text(s: Settings) -> str:
     return f"{number(s.max_loss_pct, 0 if s.max_loss_pct == int(s.max_loss_pct) else 1)} %" if s.max_loss_pct else "keine"
 
@@ -84,7 +89,7 @@ def validate(s: Settings) -> Settings:
         raise ValueError("Der Anlagehorizont muss zwischen 0 (unbefristet) und 40 Jahren liegen")
     if s.max_loss_pct and not 1 <= s.max_loss_pct <= 100:
         raise ValueError("Die Verlustgrenze muss zwischen 1 und 100 % liegen (0 = keine)")
-    if s.starting_cash <= 0:
+    if not math.isfinite(s.starting_cash) or s.starting_cash <= 0:
         raise ValueError("Das Startkapital muss größer als 0 sein")
     if s.horizon_start:
         date.fromisoformat(s.horizon_start)
@@ -99,7 +104,7 @@ def read(path: str | Path) -> Settings:
     return Settings(cfg.risk_level, cfg.horizon_days, cfg.horizon_start, cfg.max_loss_pct, cfg.starting_cash)
 
 
-_NEW_FILE = """# Erzeugt von TRB-STFA. API-Schlüssel gehören nicht hierher, sondern in Umgebungsvariablen.
+_NEW_FILE = """# Erzeugt von TRB-STFA. API-Schlüssel gehören nicht hierher, sondern in die Einstellungen der App.
 mode = "portfolio"
 trading_stage = "paper"
 base_currency = "EUR"

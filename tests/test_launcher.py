@@ -26,6 +26,10 @@ class LauncherTest(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.home = home_in(folder.name)
         self.addCleanup(lambda: launcher.stop(self.home))
+        # Der Server startet in einem anderen Ordner, ein relativer PYTHONPATH gälte dort nicht.
+        path = mock.patch.dict(os.environ, {"PYTHONPATH": str(Path(launcher.__file__).resolve().parents[1])})
+        path.start()
+        self.addCleanup(path.stop)
 
     def test_second_call_uses_the_running_app_and_an_update_restarts_it(self):
         self.assertIsNone(launcher.running(self.home))

@@ -250,15 +250,19 @@ class Toolbox:
         from ..fees import FeeModel
         from ..ideas import LIMITS, validate
         from ..lab import WARMUP, _gated
+        from ..levels import Planner
         from ..regime import classify
+        from ..risk_profile import profile
         spec = validate({"family": a["baustein"], "params": a["parameter"]})
         if spec is None:
             raise ValueError(f"Baustein oder Parameter ungültig. Erlaubte Bereiche: {LIMITS}")
         symbols = [a["symbol"]] if a.get("symbol") else view.snapshot(self.home.state).watchlist
+        max_stop = profile(settings.read(self.home.config).risk_level).stop_pct
         fees, rows, missing = FeeModel(), [], []
         for sym in symbols:
             try:
-                closes = [b.close for b in self.bars.get(sym)]
+                bars = self.bars.get(sym)
+                closes = [b.close for b in bars]
             except Exception:
                 missing.append(sym)
                 continue
@@ -270,7 +274,9 @@ class Toolbox:
             signal = spec.build()(closes)
             if a.get("marktlage"):
                 signal, always = _gated(signal, regimes, a["marktlage"]), _gated(always, regimes, a["marktlage"])
-            res, hold = run(closes, signal, split, len(closes), fees), run(closes, always, split, len(closes), fees)
+            planner = Planner(closes, [b.high for b in bars], [b.low for b in bars], max_stop, opens=[b.open for b in bars])
+            signal, fills = planner.positions(signal)  # dieselben Trades wie im Labor und beim Bot
+            res, hold = run(closes, signal, split, len(closes), fees, fills=fills), run(closes, always, split, len(closes), fees)
             rows.append({"aktie": sym, "netto_pct": _r(res.net_return_pct), "trades": res.trades, "trefferquote_pct": _r(res.win_rate_pct, 0),
                          "groesster_rueckgang_pct": _r(res.max_drawdown_pct), "gebuehren": _r(res.fees_paid, 0), "sharpe": _r(res.sharpe),
                          "kaufen_und_halten_pct": _r(hold.net_return_pct), "sharpe_kaufen_und_halten": _r(hold.sharpe),
@@ -316,6 +322,18 @@ class Toolbox:
         return {"liegt_dem_anwender_vor": {name: f"{before} → {after}" for name, before, after in p.changes() if before != after},
                 "was_jetzt_passiert": "Der Anwender sieht den Vorschlag und bestätigt oder verwirft ihn selbst. Vorher ändert sich nichts. "
                                       "Nach der Bestätigung gilt er ab dem nächsten Durchlauf des Bots, also nach höchstens fünf Minuten."}
+
+    def _einstellungen_ansehen(self, _: dict) -> object:
+        from ..account import Account
+        now = Account(self.home).lesen()
+        trade, thinker = now["handel"], now["denker"]
+        return {**self._settings(settings.read(self.home.config)), "startkapital": trade["startkapital"],
+                "risikostufen": {s["stufe"]: f"{s['name']}. {s['text']}" for s in trade["stufen"]},
+                "taeglicher_rundgang": thinker["taeglich"], "sprachmodell": thinker["modell"],
+                "zugaenge": {z["name"]: "eingerichtet" if z["gesetzt"] else f"fehlt. {z['wofuer']}" for z in now["zugaenge"]},
+                "handelsplattformen": {p["name"]: f"{p['status']}. {p['hinweis']}" for p in now["plattformen"]},
+                "lesart": "Risikostufe, Horizont und Verlustgrenze kann ich vorschlagen. Zugänge, Handelsplattform und den täglichen Rundgang "
+                          "stellt der Anwender selbst unter Einstellungen ein. Schlüssel gehören nie ins Gespräch."}
 
     def _notizen(self, a: dict) -> object:
         rows = notes.open_notes(self.home.notes, a.get("symbol"))
@@ -364,7 +382,7 @@ class Toolbox:
                          tage={"type": "integer", "description": "Frist in Kalendertagen"},
                          verlustgrenze_pct={"type": "number", "description": "bei diesem Verlust wird aufgehört, z. B. 20"}), self._ziel),
             Tool("strategie_testen", "Strategie im Backtest prüfen", "Testet eine Strategie auf den letzten 30 % der Kursdaten, netto nach "
-                 "Gebühren, gegen Kaufen und Halten. Ändert nichts am Bot.",
+                 "Gebühren, gegen Kaufen und Halten, mit Stop und Ziel wie beim Bot. Ändert nichts am Bot.",
                  _schema(("baustein", "parameter"), baustein=family, parameter=params, symbol=SYMBOL, marktlage=regime), self._strategie_testen),
             Tool("strategie_vormerken", "Strategie fürs Labor vormerken", "Gibt dem Bot eine neue Strategie. Das Labor testet sie beim nächsten "
                  "Tagesabschluss an allen Aktien. Besteht sie, handelt der Bot sie danach selbstständig im Paper-Trading.",
@@ -380,6 +398,8 @@ class Toolbox:
                          wert={"type": "string", "description": "neuer Wert, Zahlen als Text"}, symbol=SYMBOL,
                          zuruecksetzen={"type": "boolean", "description": "true: zurück zum Standard"},
                          grund={"type": "string", "description": "warum, für den Verlauf"}), self._stellschraube),
+            Tool("einstellungen_ansehen", "Einstellungen ansehen", "Alles, was der Anwender eingestellt hat: Risikostufe und was jede Stufe heißt, "
+                 "Horizont, Verlustgrenze, Rundgang, welche Zugänge und Handelsplattformen eingerichtet sind.", _schema(), self._einstellungen_ansehen),
             Tool("einstellungen_vorschlagen", "Einstellungen vorschlagen", "Legt dem Anwender neue Einstellungen zur Bestätigung vor. "
                  "Nur nennen, was sich ändern soll. Die Verlustgrenze gilt fürs ganze Depot: Ist sie erreicht, verkauft der Bot alles und stoppt.",
                  _schema(("begruendung",), risikostufe=level,

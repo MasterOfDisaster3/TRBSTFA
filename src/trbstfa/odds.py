@@ -41,18 +41,7 @@ class LevelRisk:
     level: int
     invested_pct: float
     volatility_pct: float   # Schwankung des Depots pro Jahr
-    stop_pct: float
-    target_pct: float
-
-    @property
-    def reward_ratio(self) -> float:
-        """Gewinn je Einheit Verlust eines Trades, 3 bedeutet 1:3."""
-        return self.target_pct / self.stop_pct
-
-    @property
-    def breakeven_hit_rate_pct(self) -> float:
-        """So viele Trades müssen gewinnen, damit unter dem Strich null herauskommt (vor Gebühren)."""
-        return 100 / (1 + self.reward_ratio)
+    stop_pct: float         # so weit darf ein Stop höchstens weg sein
 
 
 def level_risk(level: int) -> LevelRisk:
@@ -61,7 +50,7 @@ def level_risk(level: int) -> LevelRisk:
     invested = min(slots * p.max_position_pct, 100 - p.cash_reserve_pct) / 100
     title = TYPICAL_OF_CAP * (p.max_volatility or UNCAPPED_VOL)
     vol = invested * title * math.sqrt(CORRELATION + (1 - CORRELATION) / max(slots, 1))
-    return LevelRisk(level, invested * 100, vol * 100, p.stop_pct * 100, p.target_pct * 100)
+    return LevelRisk(level, invested * 100, vol * 100, p.stop_pct * 100)
 
 
 def _cdf(x: float) -> float:

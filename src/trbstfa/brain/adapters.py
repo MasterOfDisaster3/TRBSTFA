@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import json
-import os
 import urllib.request
 
+from .. import vault
 from .base import Brain, BrainError
 
 
@@ -24,9 +24,9 @@ def _post_json(url: str, headers: dict[str, str], payload: dict, timeout: float 
 
 
 def _api_key(env_name: str) -> str:
-    key = os.environ.get(env_name)
+    key = vault.lookup(env_name)
     if not key:
-        raise BrainError(f"Umgebungsvariable {env_name} mit dem API-Schlüssel fehlt")
+        raise BrainError(f"Der API-Schlüssel {env_name} fehlt")
     return key
 
 
@@ -61,7 +61,7 @@ class OpenAICompatibleBrain(Brain):
         self.base_url = base_url.rstrip("/")
 
     def _complete(self, system: str, user: str) -> str:
-        key = os.environ.get(self.api_key_env, "")  # lokale Modelle brauchen oft keinen Schlüssel
+        key = vault.lookup(self.api_key_env)  # lokale Modelle brauchen oft keinen Schlüssel
         headers = {"authorization": f"Bearer {key}"} if key else {}
         data = _post_json(
             f"{self.base_url}/chat/completions",

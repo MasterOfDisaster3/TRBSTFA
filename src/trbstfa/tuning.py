@@ -65,9 +65,8 @@ def register(*knobs: Knob) -> None:
 
 register(
     Knob("mathe.gewicht", "Anteil der normalen Positionsgröße: 1 = voll, 0 = keine neuen Käufe", "number", 1.0, 0.0, 1.0),
-    Knob("mathe.stop_faktor", "Abstand von Stop-Loss und Trailing-Stop im Verhältnis zur Risikostufe. Enger geht, weiter nicht",
-         "number", 1.0, 0.4, 1.0),
-    Knob("mathe.ziel_faktor", "Abstand des Kursziels im Verhältnis zur Risikostufe", "number", 1.0, 0.5, 3.0),
+    Knob("mathe.stop_faktor", "Wie weit der Stop aus dem Chart höchstens weg sein darf, im Verhältnis zur Risikostufe. Kleiner heißt: weniger "
+         "Käufe, nur mit engem Stop", "number", 1.0, 0.4, 1.0),
     Knob("anweisung.nachrichten", "Zusätzliche Anweisung an das Modell, das Schlagzeilen bewertet", "text", ""),
     Knob("anweisung.widerlegung", "Zusätzliche Anweisung an das Modell, das prüft, ob eine Strategie widerlegt ist", "text", ""),
     Knob("anweisung.lagebild", "Zusätzliche Anweisung für das Lagebild je Aktie (Makro, Geopolitik, Abhängigkeiten)", "text", ""),
@@ -134,10 +133,10 @@ def value_of(path: Path | str, key: str, symbol: str | None = None) -> object:
 def tuned_profile(prof, path: Path | str, symbol: str):
     """Die Risikostufe des Anwenders, abgestimmt auf eine Aktie. Position und Stop können nur kleiner werden als erlaubt."""
     try:
-        weight, stop, target = (value_of(path, f"mathe.{k}", symbol) for k in ("gewicht", "stop_faktor", "ziel_faktor"))
+        weight, stop = (value_of(path, f"mathe.{k}", symbol) for k in ("gewicht", "stop_faktor"))
     except OSError:
         return prof
-    return replace(prof, max_position_pct=prof.max_position_pct * weight, stop_pct=prof.stop_pct * stop, target_pct=prof.target_pct * target)
+    return replace(prof, max_position_pct=prof.max_position_pct * weight, stop_pct=prof.stop_pct * stop)
 
 
 def overview(path: Path | str) -> list[dict]:

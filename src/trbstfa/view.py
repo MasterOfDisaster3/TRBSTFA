@@ -21,6 +21,7 @@ VIENNA = ZoneInfo("Europe/Vienna")
 REGIME_SHORT = {"aufwaerts": "aufwärts", "abwaerts": "abwärts", "seitwaerts": "seitwärts", "volatil": "volatil",
                 "ipo": "Börsengang"}
 STALE_MINUTES = 20
+SELL_RULE = "am Stop oder am Ziel, beide beim Kauf aus dem Chart bestimmt"
 
 
 def load(path: Path, default):
@@ -198,9 +199,9 @@ def strategies(state: Path, symbol: str | None = None) -> list[Strategy]:
         for regime in REGIMES:
             e = entries.get(regime)
             if e:
-                buy, sell = strategy_text(e["family"], e["params"])
+                buy, _ = strategy_text(e["family"], e["params"])
                 out.append(Strategy(sym, regime, f"{e['family']}({', '.join(f'{p:g}' for p in e['params'])})", e["family"], tuple(e["params"]),
-                                    buy, sell, e["test"], e["test_buy_hold"], _rule_text(e), e.get("since", "")[:10],
+                                    buy, SELL_RULE, e["test"], e["test_buy_hold"], _rule_text(e), e.get("since", "")[:10],
                                     e.get("quelle", "Labor"), stats.get(sym, {}).get(regime)))
     return out
 

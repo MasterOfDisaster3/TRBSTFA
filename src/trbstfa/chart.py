@@ -263,7 +263,7 @@ class ChartData:
                          "trail_pct": pos.get("trail_pct"), "pnl_pct": round((price / pos["avg_price"] - 1) * 100, 2)} if pos else None,
             "plan": self.plan(symbol), "strategies": self.strategies(symbol),
             "strategy": {"label": f"{entry['family']}{tuple(entry['params'])}", "buy": strategy_text(entry["family"], entry["params"])[0],
-                         "sell": strategy_text(entry["family"], entry["params"])[1]} if entry else None,
+                         "sell": view.SELL_RULE} if entry else None,
             "rsi_why": rsi_reason(entry, regime, [b.close for b in bars], fees),
             "thoughts": thoughts_for(symbol, runner, repertoire, research, ipo.get("events", []), regime),
         }
