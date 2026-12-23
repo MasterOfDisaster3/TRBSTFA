@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import math
 
+from . import channels
 from .models import Bar
 from .strategies import _rsi, _sma
 
@@ -216,52 +217,66 @@ def fibonacci(bars: list[Bar], points: dict[str, list[dict]], atr: float) -> dic
     return {"waves": waves, "chosen": chosen, "why": why}
 
 
-def trend_channel(bars: list[Bar], small: list[dict], atr: float) -> dict:
-    """Parallele Linien um die Ausgleichsgerade. Nur gezeichnet, wenn beide Linien mehrfach berührt wurden."""
-    n, best = len(bars), None
-    starts = [s["i"] for s in small if 20 <= n - s["i"] <= 260]
-    for start in starts:
-        xs = range(start, n)
-        m = n - start
-        mx, my = (start + n - 1) / 2, sum(bars[i].close for i in xs) / m
-        sxx = sum((i - mx) ** 2 for i in xs)
-        slope = sum((i - mx) * (bars[i].close - my) for i in xs) / sxx
-        line = lambda i: my + slope * (i - mx)
-        sst = sum((bars[i].close - my) ** 2 for i in xs)
-        sse = sum((bars[i].close - line(i)) ** 2 for i in xs)
-        r2 = 1 - sse / sst if sst else 0.0
-        highs = [s for s in small if s["i"] >= start and s["kind"] == "hoch"]
-        lows = [s for s in small if s["i"] >= start and s["kind"] == "tief"]
-        if len(highs) < 2 or len(lows) < 2 or r2 < 0.55:
-            continue
-        up = max(s["price"] - line(s["i"]) for s in highs)
-        dn = min(s["price"] - line(s["i"]) for s in lows)
-        tol = 0.15 * (up - dn)
-        top = sum(up - (s["price"] - line(s["i"])) <= tol for s in highs)
-        bottom = sum((s["price"] - line(s["i"])) - dn <= tol for s in lows)
-        if top < 2 or bottom < 2:
-            continue
-        score = r2 * math.log(m) * (1 + 0.15 * (top + bottom - 4))
-        if best is None or score > best["score"]:
-            best = {"score": score, "start": start, "slope": slope, "r2": r2, "top": top, "bottom": bottom,
-                    "mid0": line(start), "mid1": line(n - 1), "up": up, "dn": dn}
-    if best is None:
-        return {"found": False, "why": "Kein sauberer Trendkanal: Keine zwei parallelen Linien wurden oben und unten mindestens zweimal berührt."}
-    price, width = bars[-1].close, best["up"] - best["dn"]
-    pos = (price - best["mid1"] - best["dn"]) / width
-    drift = (best["mid1"] / best["mid0"] - 1) * 100 if best["mid0"] > 0 else 0.0
-    direction = "aufwaerts" if drift > 3 else "abwaerts" if drift < -3 else "seitwaerts"
-    word = {"aufwaerts": "Aufwärtskanal", "abwaerts": "Abwärtskanal", "seitwaerts": "Seitwärtskanal"}[direction]
-    where = ("über der oberen Linie, also aus dem Kanal ausgebrochen" if pos > 1 else
-             "unter der unteren Linie, also aus dem Kanal gefallen" if pos < 0 else
-             "im oberen Drittel" if pos > 0.67 else "im unteren Drittel" if pos < 0.33 else "in der Mitte")
-    return {"found": True, "id": "trendkanal", "name": word, "direction": direction, "from": best["start"], "to": n - 1,
-            "upper": [_r(best["mid0"] + best["up"]), _r(best["mid1"] + best["up"])],
-            "lower": [_r(best["mid0"] + best["dn"]), _r(best["mid1"] + best["dn"])],
-            "middle": [_r(best["mid0"]), _r(best["mid1"])], "r2": _r(best["r2"], 2), "position": _r(pos, 2),
-            "touches": [best["top"], best["bottom"]],
-            "why": f"{word} seit {n - best['start']} Kerzen: obere Linie {best['top']}-mal, untere Linie {best['bottom']}-mal "
-                   f"berührt. Der Kurs steht {where}."}
+CHANNEL_WORD = {"aufwaerts": "Aufwärtskanal", "abwaerts": "Abwärtskanal"}
+CHANNEL_SIZE = ("klein", "mittel", "gross")
+BROKEN_FOR = 90  # so viele Kerzen lang bleibt ein gebrochener Kanal sichtbar
+
+
+def trend_channels(bars: list[Bar], offset: int, atr: float) -> dict:
+    """Trendkanäle für die Anzeige: alle laufenden, je Größe ohne laufenden der zuletzt gebrochene, dazu erwartete Kontakte.
+
+    Gerechnet wird in channels.py mit allen Kerzen, damit große Kanäle nicht am Rand des Ausschnitts abreißen. Positionen beziehen
+    sich auf den Ausschnitt und dürfen vor ihm liegen (negativ). Der größte laufende Kanal ist der Hauptkanal."""
+    n, found = len(bars), channels.analyse(bars)
+    day = lambda i: f"{bars[i].time:%d.%m.}"
+    price, items = bars[-1].close, []
+    for size in CHANNEL_SIZE:
+        rows = [c for c in found["kanaele"] if c["groesse"] == size]
+        if rows and (rows[-1]["ende"] is None or (rows[-1]["grund"] != "veraltet" and n - 1 - rows[-1]["ende"] <= BROKEN_FOR)):
+            items.append(rows[-1])
+    running = [c for c in items if c["ende"] is None]
+    out = []
+    for c in items:
+        main, word, end = bool(running) and c is running[-1], CHANNEL_WORD[c["richtung"]], c["ende"]
+        low, high = c["unten"][1], c["oben"][1]
+        row = {"id": f"kanal-{c['groesse']}", "size": c["groesse"], "direction": c["richtung"], "running": end is None, "main": main,
+               "from": c["beginn"] - offset, "to": c["bis"] - offset, "known": c["bekannt_ab"] - offset, "broken": c["grund"] or None,
+               "lower": [_r(x) for x in c["unten"]], "upper": [_r(x) for x in c["oben"]], "middle": [_r((x + y) / 2) for x, y in zip(c["unten"], c["oben"])],
+               "touches": [len(c["beruehrt_oben"]), len(c["beruehrt_unten"])]}
+        touched = f"untere Linie {row['touches'][1]}-mal, obere Linie {row['touches'][0]}-mal berührt"
+        if end is None:
+            pos = (price - low) / (high - low)
+            where = "über der oberen Linie" if pos > 1 else "unter der unteren Linie" if pos < 0 else \
+                "im oberen Drittel" if pos > 0.67 else "im unteren Drittel" if pos < 0.33 else "in der Mitte"
+            row |= {"name": ("Hauptkanal aufwärts" if c["richtung"] == "aufwaerts" else "Hauptkanal abwärts") if main and len(running) > 1 else
+                    word if main else f"Innerer {word}", "position": _r(pos, 2), "break_low": _r(low - channels.BREAK * atr), "break_high": _r(high + channels.BREAK * atr)}
+            row["why"] = (f"{word} seit {day(c['beginn'])}, {touched}. Der Kurs steht {where}. Gebrochen ist der Kanal mit einem Schluss "
+                          f"unter {de(row['break_low'])} oder über {de(row['break_high'])}.")
+        else:
+            row["name"] = f"Gebrochener {word}"
+            row["why"] = (f"{word} seit {day(c['beginn'])}, {touched}. Am {day(end)} gebrochen: Der Schluss lag mit {de(bars[end].close)} "
+                          + (f"unter der unteren Linie bei {de(low)}." if c["grund"] == "unten" else f"über der oberen Linie bei {de(high)}.")
+                          + " Ein neuer Kanal entsteht, sobald drei neue Wendepunkte zusammenpassen.")
+        out.append(row)
+    names = {row["size"]: row["name"] for row in out}
+    contacts = []
+    for k in found["kontakte"]:
+        ahead = k["kerze"] - (n - 1)
+        contacts.append({"id": f"kontakt-{k['klein']}", "small": f"kanal-{k['klein']}", "big": f"kanal-{k['gross']}", "i": round(k["kerze"] - offset, 1),
+                         "ahead": round(ahead), "price": _r(k["kurs"]), "line": k["linie"],
+                         "why": f"Laufen beide so weiter, trifft der Kanal „{names[k['klein']]}“ in etwa {max(1, round(ahead))} Kerzen bei {de(k['kurs'])} auf die "
+                                f"{'untere' if k['linie'] == 'unten' else 'obere'} Linie von „{names[k['gross']]}“. Das ist eine Verlängerung der Linien, keine Vorhersage des Kurses."})
+    return {"items": out, "contacts": contacts}
+
+
+def main_channel(found: dict) -> dict:
+    """Der maßgebliche Kanal in einem Feld, mit der Begründung aller: für Terminal und Werkzeuge der KI."""
+    items = found["items"]
+    if not items:
+        return {"found": False, "why": "Zurzeit kein Trendkanal: Die letzten Wendepunkte passen nicht in zwei parallele Linien."}
+    best = next((c for c in items if c["main"]), items[-1])
+    rest = [c["why"] for c in items if c is not best] + [k["why"] for k in found["contacts"]]
+    return {**best, "found": True, "why": " ".join([best["why"], *rest])}
 
 
 def volume_profile(bars: list[Bar], atr: float, window: int = 250) -> dict:
@@ -447,7 +462,8 @@ def analyse(bars: list[Bar], rsi_setting: dict | None = None, timeframe: str = "
     fine = SMALL if len(part) >= 60 else 1.5  # junge Aktien: feiner messen, sonst gibt es kaum Swings
     small, medium, large = swings(part, atr, fine), swings(part, atr, MEDIUM), swings(part, atr, LARGE)
     lv = levels(part, small, now)
-    channel = trend_channel(part, small, now)
+    found = trend_channels(bars, offset, now)
+    channel = main_channel(found)
     rsi = rsi_block(part, small, rsi_setting)
     rsi["values"] = rsi_all["values"][offset:]  # mit voller Vorgeschichte gerechnet, wie in der Strategie
     rsi["standard"] = rsi_all["standard"][offset:] if rsi_all["standard"] else None
@@ -466,5 +482,5 @@ def analyse(bars: list[Bar], rsi_setting: dict | None = None, timeframe: str = "
             x["why"] += " Dazu trifft hier zusammen: " + ", ".join(extra) + "."
     return {"ok": True, "timeframe": timeframe, "offset": offset, "count": len(part), "price": _r(part[-1].close), "atr": _r(now),
             "swings": small, "waves": medium, "structure": structure_text(small), "levels": lv, "fibonacci": fib,
-            "channel": channel, "volume": volume, "spikes": volume_spikes(part, 2.0 if timeframe == "1d" else 3.0), "danger": _danger(part, lv, channel, gap_list, rsi, now),
+            "channel": channel, "channels": found["items"], "contacts": found["contacts"], "volume": volume, "spikes": volume_spikes(part, 2.0 if timeframe == "1d" else 3.0), "danger": _danger(part, lv, channel, gap_list, rsi, now),
             "rsi": rsi, "signals": signals, "elliott": elliott(medium if len(medium) >= 5 else small)}
