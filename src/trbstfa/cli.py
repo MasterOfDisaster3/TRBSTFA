@@ -73,9 +73,6 @@ def main(argv: list[str] | None = None) -> int:
     chart.add_argument("--export", default=None, metavar="DATEI", help="statt des Fensters eine HTML-Datei schreiben")
 
     args = parser.parse_args(argv)
-    if args.command == "chart":
-        from .chart import run_chart
-        return run_chart(Path(args.state), args.symbols.split(","), args.symbol, args.export)
     if args.command == "data-status":
         from .record import Recorder, default_dir
         print(Recorder(default_dir(Path(args.state)), Path(args.state)).status())
@@ -85,6 +82,9 @@ def main(argv: list[str] | None = None) -> int:
         from .data import fetch_bars
         print(build_dashboard(Path(args.state), args.symbols.split(","), fetch_bars))
         return 0
+    if args.command == "chart":
+        from .chart import run_chart
+        return run_chart(Path(args.state), args.symbols.split(","), args.symbol, args.export)
     if args.command == "study":
         from .data import fetch_bars
         from .study import STUDY_UNIVERSE, run_study
