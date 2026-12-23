@@ -69,13 +69,15 @@ class Chat:
 
     # Gespräch
 
-    def send(self, text: str, sichtbar: str = "") -> Iterator[dict]:
-        """Schickt eine Nachricht oder die Kennung eines Auftrags aus befehle() und liefert die Antwort Stück für Stück."""
+    def send(self, text: str, sichtbar: str = "", gesprochen: bool = False) -> Iterator[dict]:
+        """Schickt eine Nachricht oder die Kennung eines Auftrags aus befehle() und liefert die Antwort Stück für Stück.
+        `gesprochen`: Der Anwender redet und lässt sich die Antwort vorlesen."""
         shown, text = present.JOBS.get(text.strip(), ("", text.strip()))
         if not text:
             yield {"art": "fehler", "text": "Die Nachricht ist leer.", "hinweis": ""}
             return
-        if not self._answering.acquire(blocking=False):
+        # Wer mir ins Wort fällt, spricht gleich weiter. Dann warte ich, bis die alte Antwort wirklich endet
+        if not self._answering.acquire(timeout=10 if self._cancel.is_set() else 0):
             yield {"art": "fehler", "text": "Ich bin noch bei der letzten Frage.", "hinweis": "Du kannst sie abbrechen."}
             return
         run = None
@@ -90,13 +92,15 @@ class Chat:
             if sichtbar.strip():
                 session.note(f"Der Anwender sieht gerade: {sichtbar.strip()[:300]}")
             reply = {"von": "ki", "text": "", "schritte": []}
+            if gesprochen:
+                session.note(present.SPOKEN)
             with self._state:
                 self._log += [{"von": "du", "text": shown or text}, reply]
             run = session.send(text)
             for event in run:
                 if self._cancel.is_set():
                     run.close()
-                    reply["hinweis"] = "Abgebrochen. Frage und Antwort sind aus dem Gedächtnis des Gesprächs gestrichen."
+                    reply["hinweis"] = "Abgebrochen."
                     yield {"art": "fertig", "hinweis": reply["hinweis"]}
                     return
                 if row := self._event(event, reply):

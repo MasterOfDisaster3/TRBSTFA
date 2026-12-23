@@ -217,11 +217,8 @@ def export_app(data: AppData, out: Path | str, frames=("1d",)) -> Path:
 # ---------------------------------------------------------------- Server
 
 def _transcriber():
-    try:
-        from .assistant.transcribe import transcribe
-        return transcribe
-    except ImportError:
-        return None
+    from .assistant import transcribe
+    return transcribe if transcribe.engine() else None
 
 
 def _chat(home: Home):
@@ -350,6 +347,10 @@ class _Handler(BaseHTTPRequestHandler):
             return self._json({**chat.status(), "verlauf": chat.verlauf(), "befehle": chat.befehle()})
         if path == "/api/profile":
             return self._json(self.app.person.lesen())
+        if path == "/api/sprache":
+            from .assistant import transcribe
+            found = transcribe.engine()
+            return self._json({"hoeren": found is not None, "text": f"{found.name} auf diesem Rechner" if found else "Whisper fehlt auf diesem Rechner"})
         if path == "/api/ki" and self.app.engines is not None:
             return self._json(self.app.engines.lesen())
         if path in ("/api/symbol", "/api/frame", "/api/notes"):
@@ -379,6 +380,9 @@ class _Handler(BaseHTTPRequestHandler):
         if path == "/api/transcribe":
             return self._transcribe(body)
         row = json.loads(body)
+        if path == "/api/sprache/bereit":  # beim Druck aufs Mikrofon, damit das Modell geladen ist, wenn der Satz zu Ende ist
+            from .assistant import transcribe
+            return self._json(transcribe.warm())
         if path == "/api/notes":
             if row.get("symbol") not in self.app.data.symbols():
                 raise ValueError("Unbekannte Aktie")
@@ -391,7 +395,7 @@ class _Handler(BaseHTTPRequestHandler):
         if chat is None or not path.startswith("/api/chat/"):
             return self._json({"error": "Nicht gefunden"}, 404)
         if path == "/api/chat/send":
-            return self._stream(chat.send(str(row["text"]), str(row.get("sichtbar", ""))))
+            return self._stream(chat.send(str(row["text"]), str(row.get("sichtbar", "")), row.get("gesprochen") is True))
         actions = {"/api/chat/stop": lambda: chat.stop(), "/api/chat/neu": lambda: chat.neu(),
                    "/api/chat/modell": lambda: chat.waehle(str(row["id"])),
                    "/api/chat/entscheide": lambda: chat.entscheide(row["ja"] is True, row.get("risiko") is True, str(row.get("id", "")))}
@@ -441,11 +445,12 @@ class _Handler(BaseHTTPRequestHandler):
         transcribe = _transcriber()
         if transcribe is None:
             return self._json({"error": "Transkription ist nicht eingerichtet"}, 501)
-        suffix = ".mp4" if "mp4" in self.headers.get("Content-Type", "") else ".webm"
+        kind = self.headers.get("Content-Type", "")
+        suffix = next((f".{s}" for s in ("wav", "mp4") if s in kind), ".webm")
         with tempfile.NamedTemporaryFile(suffix=suffix) as fh:
             fh.write(body)
             fh.flush()
-            self._json({"text": transcribe(fh.name)})
+            self._json({"text": transcribe.transcribe(fh.name)})
 
 
 _servers: dict[Path, AppServer] = {}

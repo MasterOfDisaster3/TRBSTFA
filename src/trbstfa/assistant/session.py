@@ -121,11 +121,11 @@ class Session:
             yield Failure("Das sieht nach einem Schlüssel aus, deshalb habe ich es nicht abgeschickt", "Trag ihn unter Einstellungen bei den Zugängen ein.")
             return
         parts = situation_parts(self.home)
-        facts = self._news(parts) + self._notes
+        facts = self._news(parts) + list(dict.fromkeys(self._notes))
         prefix = "<lage>\n" + "\n".join(facts) + "\n</lage>\n\n" if facts else ""
         provider, mark = self.provider, len(self.provider.history)
         provider.situation = "\n".join(parts.values())
-        complete = False
+        complete, said, used = False, "", []
         try:
             provider.add_user(prefix + text)
             for _ in range(MAX_ROUNDS):
@@ -136,6 +136,10 @@ class Session:
                     elif isinstance(event, Done):
                         note = event.note
                     else:
+                        if isinstance(event, Text):
+                            said += event.text
+                        elif isinstance(event, ToolFinished):
+                            used.append(event.label)
                         yield event
                 if not calls:
                     complete = True
@@ -150,6 +154,7 @@ class Session:
                     self.toolbox.proposal = None
                     result, ok = self.toolbox.call(call.name, call.args)
                     results.append((call, result, ok))
+                    used.append(label)
                     yield ToolFinished(call, label, result, ok)
                     if self.toolbox.proposal is not None:
                         yield ProposalReady(self.toolbox.proposal)
@@ -157,6 +162,12 @@ class Session:
             yield Failure(f"Nach {MAX_ROUNDS} Schritten ohne Antwort abgebrochen", "Stell die Frage enger, zum Beispiel für eine Aktie.")
         except ProviderError as exc:
             yield Failure(str(exc), exc.hint)
+        except GeneratorExit:  # Der Anwender fällt mir ins Wort. Worum es ging, weiß ich beim nächsten Satz noch
+            if not complete:
+                got = f"Ich war bis hierher gekommen: „{said.strip()[-500:]}“" if said.strip() else "Ich hatte noch nichts geantwortet."
+                self.note(" ".join([f"Der Anwender hat meine letzte Antwort unterbrochen. Er hatte gesagt: „{text[:500]}“", got,
+                                    *([f"Schon erledigt: {', '.join(dict.fromkeys(used))}."] if used else [])]))
+            raise
         finally:
             if not complete:  # Fehler oder Abbruch: Verlauf auf den letzten vollständigen Stand zurücksetzen
                 del provider.history[mark:]
