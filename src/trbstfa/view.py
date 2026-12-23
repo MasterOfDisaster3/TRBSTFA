@@ -205,10 +205,10 @@ def strategies(state: Path, symbol: str | None = None) -> list[Strategy]:
     return out
 
 
-def next_actions(state: Path, symbol: str, bars: list[Bar]) -> list[dict]:
+def next_actions(state: Path, symbol: str, bars: list[Bar], now: datetime | None = None) -> list[dict]:
     """Was der Bot mit einer Aktie vorhat (siehe plan.next_actions). Der erste Eintrag gilt beim heutigen Kurs."""
     from .plan import next_actions as compute
-    rows = compute(state, symbol, bars)
+    rows = compute(state, symbol, bars, now)
     if load(state / "runner.json", {}).get("loss_halt"):
         for row in rows:
             if row["action"] == "kaufen":
