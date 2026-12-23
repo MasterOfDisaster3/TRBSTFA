@@ -17,17 +17,17 @@ Die Wahrscheinlichkeiten sind nicht geeicht. Wie oft das Modell recht hat, zeigt
 from __future__ import annotations
 
 import json
-import os
 import re
 import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 
+from . import vault
 from .tuning import Knob, default_path, register, value_of
 
 DEFAULT_URL = "http://localhost:11434"
-# Anbieter mit derselben Schnittstelle: Adresse und Umgebungsvariable des Schlüssels. Bewusst fest im Code und keine
+# Anbieter mit derselben Schnittstelle: Adresse und Name des Schlüssels. Bewusst fest im Code und keine
 # Stellschraube, damit keine Einstellung den Schlüssel an eine fremde Adresse schicken kann.
 PROVIDERS = {"openrouter": ("https://openrouter.ai/api/v1/decisions", "OPENROUTER_API_KEY")}
 # Schwelle für "echtes Ereignis" je Modell. Nur wer im Vergleich (forschung/entscheider) war, steht hier.
@@ -131,13 +131,13 @@ class SystemOne:
 
 
 class Hosted(SystemOne):
-    """Entscheidungsmodell bei einem Anbieter. Der Schlüssel kommt nur aus der Umgebungsvariable."""
+    """Entscheidungsmodell bei einem Anbieter. Der Schlüssel kommt aus Umgebungsvariable oder Schlüsselbund."""
 
     def __init__(self, provider: str, model: str, timeout: float = 30.0):
         self.endpoint, env = PROVIDERS[provider]
-        self.model, self.timeout, self.key = model, timeout, os.environ.get(env, "")
+        self.model, self.timeout, self.key = model, timeout, vault.lookup(env)
         if not self.key:
-            raise ValueError(f"{env} ist nicht gesetzt")
+            raise ValueError(f"{env} ist nicht hinterlegt")
 
     def ask(self, state: str, asked: dict) -> dict:
         body = json.dumps({"model": self.model, "state": state, "questions": asked}).encode("utf-8")

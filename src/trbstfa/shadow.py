@@ -79,6 +79,12 @@ def advice_for(symbol: str, today, fetch) -> dict | None:
         return None
 
 
+def _delay(items: list[dict], now: datetime) -> int | None:
+    """Sekunden seit der jüngsten der neuen Schlagzeilen, also seit der Meldung, die diese Prüfung ausgelöst hat."""
+    from .world import delay
+    return delay(max((i.get("time") or "" for i in items), default=""), now)
+
+
 def step(state: Path, recorder, now: datetime | None = None, model=None, research=find_reports,
          fetch=fetch_bars) -> int:
     """Bewertet neue Nachrichten. Fehler dürfen den Handel nie stören. Gibt die Zahl der Entscheidungen zurück."""
@@ -115,6 +121,8 @@ def _step(state: Path, recorder, now: datetime, model, research, fetch) -> int:
             "id": f"{symbol}-{time.time_ns()}", "news_time": row["time"], "price": broker.get("last_prices", {}).get(symbol),
             "price_time": now.isoformat(), "held": situation.held, "heute": {k: row.get(k) for k in ("decision", "by", "reason")},
             "items": situation.headlines, "evidence": situation.evidence, "dates": situation.dates, "berater": situation.advice,
-            "schatten": True, **verdict})
+            "schatten": True,
+            "gesehen_nach_s": _delay(situation.headlines, datetime.fromisoformat(row["time"])),
+            "entschieden_nach_s": _delay(situation.headlines, datetime.now(timezone.utc)), **verdict})
         count += 1
     return count

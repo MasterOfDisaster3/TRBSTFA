@@ -36,3 +36,8 @@ schreibt alles mit.
 Eine Nachricht nimmt diesen Weg: neue Schlagzeile, Vorfilter nach Firmenname, Entscheider mit Terminen und Rat des Beraters, bei Bedarf
 Suche nach weiteren Meldungen, feste Schranken, Mitschrift. **Der Entscheider läuft zuerst im Schatten:** Seine Antwort wird neben die der heutigen
 Nachrichtenprüfung geschrieben, ausgeführt wird sie nicht. Nach 1, 5 und 20 Handelstagen trägt der Bot nach, was der Kurs machte.
+
+**Weltnachrichten** (`world.py`) nennen oft keine Firma und treffen trotzdem viele Aktien. Der Entscheider sortiert sie in Sekunden und sagt
+für jede Aktie des Bots: leidet, profitiert oder nicht betroffen. Wichtige Ereignisse gehen als Auftrag an den Denker. Er prüft die Folgen beim
+nächsten Rundgang weiter, auch für Aktien, die der Bot noch gar nicht beobachtet. Welches Ereignis welche Branche trifft, steht absichtlich
+nirgends im Code. Auch das läuft zuerst im Schatten.
