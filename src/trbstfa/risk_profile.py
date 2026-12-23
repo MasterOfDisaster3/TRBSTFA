@@ -26,7 +26,7 @@ _VOL_CAP = {1: 0.20, 2: 0.25, 3: 0.30, 4: 0.35, 5: 0.45, 6: 0.55, 7: 0.70}
 class RiskProfile:
     level: int
     max_position_pct: float   # Anteil des Depots je Aktie
-    stop_pct: float           # Abstand Stop-Loss / Trailing-Stop
+    stop_pct: float           # weitester erlaubter Stop-Loss, sonst kein Kauf
     target_pct: float         # Abstand Kursziel
     max_volatility: float | None  # höchste zulässige Jahresschwankung eines Titels (None = keine Grenze)
     max_daily_loss_pct: float

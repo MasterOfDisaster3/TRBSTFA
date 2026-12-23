@@ -138,6 +138,16 @@ class StrategySpec:
     def label(self) -> str:
         return f"{self.family}{self.params}"
 
+    @staticmethod
+    def parse(label: str | None) -> "StrategySpec | None":
+        """Umkehrung von label(). None bei allem, was keine bekannte Strategie ist (z. B. "IPO-Regeln")."""
+        family, _, params = (label or "").partition("(")
+        try:
+            numbers = tuple(float(p) if "." in p else int(p) for p in params.rstrip(")").split(",") if p.strip())
+        except ValueError:
+            return None
+        return StrategySpec(family, numbers) if family in FAMILIES and numbers else None
+
 
 FAMILIES: dict[str, Callable[..., Signal]] = {
     "sma_cross": sma_cross,

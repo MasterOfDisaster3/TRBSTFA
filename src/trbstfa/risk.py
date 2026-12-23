@@ -14,6 +14,8 @@ class RiskConfig:
     max_daily_loss_pct: float = 2.0
     max_open_positions: int = 10
     min_reward_to_cost_ratio: float = 3.0
+    min_reward_to_risk: float = 2.0  # Gewinnziel mindestens das Doppelte des möglichen Verlusts (Grundregel)
+    min_reward_to_risk_net: float = 1.5  # dasselbe nach Gebühren: unterste Grenze
     require_stop_loss: bool = True
     min_confidence: float = 0.6
     min_cash_reserve_pct: float = 0.0  # dieser Anteil des Depots bleibt immer als Liquidität
@@ -104,6 +106,13 @@ class RiskManager:
                 f"Erwarteter Gewinn {expected_gain:.2f} deckt Kosten {cost:.2f} nicht "
                 f"{c.min_reward_to_cost_ratio}-fach",
             )
+
+        risk = (proposal.entry_price - proposal.stop_loss) * quantity
+        if expected_gain < c.min_reward_to_risk * risk * (1 - 1e-9):
+            return RiskDecision(False, f"Gewinnziel nur {expected_gain / risk:.1f}:1 zum möglichen Verlust, nötig sind {c.min_reward_to_risk:g}:1")
+        net = (expected_gain - cost) / (risk + cost)
+        if net < c.min_reward_to_risk_net:
+            return RiskDecision(False, f"Nach Gebühren nur {net:.1f}:1 zum möglichen Verlust, nötig sind {c.min_reward_to_risk_net:g}:1")
 
         order = Order(
             proposal.symbol,
