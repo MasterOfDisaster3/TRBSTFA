@@ -21,9 +21,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import universe
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
 from .news import fetch_news
 from .paper_runner import _load, _save, run_lab, run_paper_step
+from .risk_profile import watchlist_for
 
 VIENNA = ZoneInfo("Europe/Vienna")
 
@@ -83,16 +85,19 @@ def with_holdings(state: Path, watchlist: list[str]) -> list[str]:
 
 
 def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime, settings=None,
-          recorder=None, think=None) -> str:
-    """Ein Durchlauf; gibt die Art des Laufs zurück. `think` läuft einmal am Tag vor dem Labor (Rundgang des Denkers)."""
+          recorder=None, think=None, auswahl: dict | None = None) -> str:
+    """Ein Durchlauf; gibt die Art des Laufs zurück. `think` läuft einmal am Tag vor dem Labor (Rundgang des Denkers).
+    `auswahl`: was der Denker an der Aktienliste geändert hat (universe.current), None ohne Änderungen."""
     options = step_options(settings or settings_from_config(None))
+    if auswahl:
+        options["no_buy"] = set(auswahl["ausgeschlossen"])
     local = now.astimezone(VIENNA)
     weekday = local.weekday() < 5
     runner = _load(state / "runner.json", {})
     kind = "ruhe"
     if weekday and 8 <= local.hour < 22:
         run_paper_step(state, watchlist, live_price=fetch_live, news_fetch=fetch_news, news_brain=brain, decide=decide,
-                       **options, recorder=recorder)
+                       **options, recorder=recorder, sell_excluded=auswahl["aussteigen"] if auswahl else ())
         kind = "handel"
     elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
         run_paper_step(state, watchlist, **options, recorder=recorder)
@@ -115,9 +120,31 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
         _save(state / "runner.json", runner)
         run_lab(state, relab, brain=brain, clear_pending=False, recorder=recorder)  # nur nach Widerlegung sofort
         kind += "+labor"
+    _remember_selection(state, watchlist, auswahl)
     from .dashboard import build_dashboard
     build_dashboard(state, watchlist, fetch_bars)
     return kind
+
+
+def _remember_selection(state: Path, watchlist: list[str], auswahl: dict | None) -> None:
+    """Nur Kürzel in den öffentlichen state-Ordner: Der Sicherungslauf auf GitHub hat den privaten Ordner nicht."""
+    runner = _load(state / "runner.json", {})
+    if not runner:
+        return
+    entry = {"aktien": watchlist, "gesperrt": sorted(auswahl["ausgeschlossen"])} if auswahl else None
+    if runner.get("auswahl") != entry:
+        runner.pop("auswahl", None)
+        if entry:
+            runner["auswahl"] = entry
+        _save(state / "runner.json", runner)
+
+
+def selected(state: Path, base: list[str], level: int) -> tuple[list[str], dict | None]:
+    """Die zu überwachenden Aktien, bei jedem Durchlauf frisch gelesen."""
+    path = universe.default_path(state)
+    auswahl = universe.current(path) if universe.history(path) else None
+    symbols = universe.watched(base, level, auswahl) if auswahl else watchlist_for(base, level)
+    return with_holdings(state, symbols), auswahl
 
 
 def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes: int = 60,
@@ -135,7 +162,7 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
         from .tuning import BriefedBrain, default_path
         brain = BriefedBrain(brain, default_path(state))
     from .assistant.thinker import daily
-    from .risk_profile import DISCLAIMER, watchlist_for
+    from .risk_profile import DISCLAIMER
     from .settings import horizon_text, loss_text
     settings, shown = settings_from_config(config), None
     print(f"TRBSTFA Dauerbetrieb: Takt {interval} s, Strategie-Entscheidung alle {decide_minutes} Min., "
@@ -157,8 +184,8 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
             shown = settings
         try:
             sync_down(state)
-            symbols = with_holdings(state, watchlist_for(watchlist, settings.risk_level))
-            kind = cycle(state, symbols, brain, decide, now, settings, recorder, lambda: daily(config, state))
+            symbols, auswahl = selected(state, watchlist, settings.risk_level)
+            kind = cycle(state, symbols, brain, decide, now, settings, recorder, lambda: daily(config, state), auswahl)
             if kind.startswith("handel") and decide:
                 last_decision = started
             sync_up(state, kind)

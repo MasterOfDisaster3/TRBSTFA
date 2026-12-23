@@ -24,6 +24,7 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 | Labor und Strategien | `lab.py`, `backtest.py`, `strategies.py`, `ideas.py`, `regime.py`, `learn.py` |
 | Denker: Gespräch, Werkzeuge, Modelle | `assistant/` (`tools.py`, `session.py`, `providers.py`, `prompt.py`, `thinker.py`) |
 | Stellschrauben, die der Denker drehen darf | `tuning.py` |
+| Aktienauswahl, die der Denker ändern darf | `universe.py` |
 | Einstellungen, Profil, Zugänge | `settings.py`, `account.py`, `vault.py` |
 | Daten zum Anzeigen, für jede Oberfläche gleich | `view.py`, `plan.py`, `trades.py`, `assistant/present.py` |
 | App im Browser | `app.py`, `chart.py`, `assets/`, gestartet von `launcher.py` |
