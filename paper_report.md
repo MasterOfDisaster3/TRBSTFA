@@ -13,18 +13,18 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9357 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 341.54
-- MSFT (aufwaerts): hold – Kurs 458.91; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- NVDA (volatil): hold – Kurs 134.93; 2 neue Meldung(en), Sprachmodell: unveraendert (die Schlagzeilen deuten auf allgemeine Unternehmenskonzentration hin und betreffen keine spezifischen, kursrelevanten Ereignisse für NVDA.)
-- AMZN (aufwaerts): hold – Kurs 272.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Google, Amazon, Nvidia - Unternehmen wurden am meisten erwähnt, was jedoch kein kursrelevantes Ereignis ist, sondern ein allgemeiner Marktzustand.)
-- GOOGL (abwaerts): hold – Kurs 289.92; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Trends für Google (GOOGL) und relevante Nachrichten für die Branche, jedoch kein direkter Einfluss auf die laufende Strategie, da diese auf Tageskerzen wartet.)
-- META (aufwaerts): hold – Kurs 732.04
-- JPM (seitwaerts): hold – Kurs 307.50
-- XOM (aufwaerts): hold – Kurs 158.67
-- KO (aufwaerts): hold – Kurs 93.28
-- SPY (seitwaerts): hold – Kurs 728.70
-- SH (seitwaerts): hold – Kurs 33.96
-- PSQ (seitwaerts): hold – Kurs 27.09
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (seitwaerts): hold – Kein Signal
+- PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
