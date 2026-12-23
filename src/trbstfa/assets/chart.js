@@ -125,7 +125,10 @@ function drawBack(g, a) {
   }
   const wave = a.wave();
   if (g.on('fib') && wave) band(g, Math.max(0, g.x(wave.to.i)), w, wave.zone.low, wave.zone.high, c.fib, .13 * (g.hi && !/^(fibonacci|retracement)/.test(g.hi) ? .3 : 1));
-  if (g.on('trades') && a.info.position && last !== null) { // Risiko und Gewinn seit dem Kauf
+  const deal = g.on('trades') && a.deal(); // Risiko rot, Chance grün, wie das Werkzeug „Long-Position“ auf Handelsplattformen
+  if (deal) {
+    const {buy, sell} = deal, x0 = g.x(buy.i), x1 = Math.max(x0 + 70, sell ? g.x(sell.i) : last); band(g, x0, x1, buy.stop, buy.price, c.down, .16, 1); if (buy.target) band(g, x0, x1, buy.price, buy.target, c.up, .14, 1);
+  } else if (g.on('trades') && a.info.position && last !== null) { // Gewinn oder Verlust seit dem Kauf
     const p = a.info.position, buy = a.fills.filter(f => f.side === 'kauf' && f.i >= 0).at(-1);
     if (buy) band(g, g.x(buy.i), last, Math.min(p.avg, a.info.price), Math.max(p.avg, a.info.price), a.info.price >= p.avg ? c.up : c.down, .12, 1);
   }
@@ -197,6 +200,7 @@ function drawFront(g, a) {
     if (y > 0 && y < h) { ctx.fillStyle = col; ctx.globalAlpha = f; const ax = Math.max(from + 10, last + 14); ctx.beginPath(); ctx.moveTo(ax - 4, y + edge * 3); ctx.lineTo(ax + 4, y + edge * 3); ctx.lineTo(ax, y + edge * 9); ctx.fill(); ctx.globalAlpha = 1; }
     const name = planName(p); right(p.trigger_price, `${name}  ${num(p.trigger_price)}`, col, p.id, `${name.split(' ')[0]} ${num(p.trigger_price)}`, true);
   }
+  const deal = g.on('trades') && a.deal(); if (deal) drawDeal(g, a, deal, last);
   drawLabels(g, a, labels, last);
   drawTrades(g, a, trades); // zuletzt: das X wird von nichts verdeckt
   if (a.ai) for (const p of a.pins()) { // eigene Notizen als kleine Quadrate
@@ -204,6 +208,12 @@ function drawFront(g, a) {
     ctx.fillStyle = c.card; ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(x - 5, y - 5, 10, 10); ctx.fill(); ctx.stroke();
     if (p.draft) { ctx.fillStyle = c.ink; ctx.fillRect(x - 2, y - 2, 4, 4); }
   }
+}
+/* Beschriftung von Stop, Mindestziel und Ziel am angeklickten Geschäft */
+function drawDeal(g, a, {buy, sell}, last) {
+  const {c, h, ctx} = g, x0 = g.x(buy.i), x1 = Math.max(x0 + 70, sell ? g.x(sell.i) : last), pct = p => `${signed((p / buy.price - 1) * 100, 1)} %`, least = buy.price + 2 * (buy.price - buy.stop);
+  const put = (price, text, color, dash) => { const y = g.y(price); if (y === null) return; if (y > 0 && y < h) stroke(g, [[x0, y], [x1, y]], color, 1.5, dash); const ty = clamp(y, 40, h - 14) + (y < 40 || y > h - 14 ? 0 : price > buy.price ? -9 : 10); ctx.font = '600 ' + FONT; const w = ctx.measureText(text).width; if (free(g, x0 + 4 + w / 2, ty, w + 8)) halo(g, text, x0 + 4, ty, color, 1, 'left'); ctx.font = FONT; };
+  put(buy.stop, `Stop ${num(buy.stop)}  ${pct(buy.stop)}`, c.down, []); if (buy.target) put(buy.target, `Ziel ${num(buy.target)}  ${pct(buy.target)}  ${num(buy.ratio, 1)} : 1`, c.up, []); if (!buy.target || Math.abs(g.y(least) - g.y(buy.target)) > 18) put(least, `2 : 1 ab ${num(least)}`, c.up, [4, 4]);
 }
 const inZone = (p, price) => !!p.until_price && (price - p.trigger_price) * (price - p.until_price) <= 0;
 const planName = p => p.source === 'order' ? (p.direction === 'unter' ? 'Stop-Order' : 'Take-Profit') : `${p.action === 'kaufen' ? 'Kauf' : 'Verkauf'} ${p.direction === 'unter' ? 'unter' : 'ab'}`;
@@ -318,12 +328,11 @@ class App {
 
   build() {
     const r = this.root; r.replaceChildren();
-    const bar = el('div', 'trb-bar'); this.sel = el('select'); this.sel.id = 'trb-symbol'; this.sel.setAttribute('aria-label', 'Aktie');
-    this.price = el('div', 'trb-price'); this.tfs = el('div', 'trb-seg'); this.tfs.setAttribute('role', 'group'); this.tfs.setAttribute('aria-label', 'Dauer einer Kerze');
+    const bar = el('div', 'trb-bar'); this.tfs = el('div', 'trb-seg'); this.tfs.setAttribute('role', 'group'); this.tfs.setAttribute('aria-label', 'Dauer einer Kerze');
     const zoom = el('div', 'trb-seg'); zoom.setAttribute('role', 'group'); zoom.setAttribute('aria-label', 'Zoom');
     for (const [t, l, f] of [['−', 'Herauszoomen', () => this.zoom(1.5)], ['+', 'Hineinzoomen', () => this.zoom(1 / 1.5)], ['Alles', 'Alles zeigen', () => this.zoom(0)]]) { const b = el('button', '', t); b.type = 'button'; b.setAttribute('aria-label', l); b.onclick = f; zoom.append(b); }
     this.aiBtn = el('button', 'trb-ai', 'KI-Modus'); this.aiBtn.type = 'button'; this.aiBtn.onclick = () => this.setAi(!this.ai);
-    bar.append(this.sel, this.price, el('div', 'trb-space'), this.tfs, zoom, this.aiBtn);
+    bar.append(this.tfs, zoom, el('div', 'trb-space'), this.aiBtn);
     this.layerBar = el('div', 'trb-layers'); this.layerBar.setAttribute('role', 'group'); this.layerBar.setAttribute('aria-label', 'Einzeichnungen ein- und ausschalten');
     for (const [k, name] of LAYERS) { const b = el('button'); b.type = 'button'; b.append(key(k), name); b.setAttribute('aria-pressed', this.layers[k]); b.onclick = () => { this.layers[k] = !this.layers[k]; b.setAttribute('aria-pressed', this.layers[k]); store.set('layers', this.layers); this.applyLayers(); }; this.layerBar.append(b); }
     this.stage = el('div', 'trb-stage'); this.plot = el('div', 'trb-plot'); this.lc = el('div', 'trb-lc'); this.read = el('div', 'trb-read');
@@ -334,7 +343,6 @@ class App {
     this.ask = el('div', 'trb-ask'); this.fields = el('div', 'trb-fields'); this.more = el('div', 'trb-more'); this.side.append(this.ask, this.fields, this.more);
     this.side.addEventListener('scroll', () => this.sync(), {passive: true}); this.lines = svg('svg', {class: 'trb-lines', 'aria-hidden': 'true'}); this.stage.append(this.plot, this.side, this.lines);
     this.below = el('div', 'trb-below'); r.append(bar, this.layerBar, this.stage, this.below);
-    this.sel.onchange = () => this.load(this.sel.value);
   }
 
   theme() {
@@ -357,7 +365,8 @@ class App {
     const c = this.colors; this.chart = LC.createChart(this.lc, this.chartOptions());
     this.volume = this.chart.addSeries(LC.HistogramSeries, {priceScaleId: 'vol', priceLineVisible: false, lastValueVisible: false, priceFormat: {type: 'volume'}});
     this.chart.priceScale('vol').applyOptions({scaleMargins: {top: .87, bottom: .01}, visible: false});
-    this.candles = this.chart.addSeries(LC.CandlestickSeries, {upColor: c.up, downColor: c.down, borderVisible: false, wickUpColor: c.up, wickDownColor: c.down});
+    this.candles = this.chart.addSeries(LC.CandlestickSeries, {upColor: c.up, downColor: c.down, borderVisible: false, wickUpColor: c.up, wickDownColor: c.down,
+      autoscaleInfoProvider: original => { const r = original(), d = this.frame && this.deal(); if (r?.priceRange && d) { const least = d.buy.price + 2.2 * (d.buy.price - d.buy.stop); r.priceRange.minValue = Math.min(r.priceRange.minValue, d.buy.stop); r.priceRange.maxValue = Math.max(r.priceRange.maxValue, Math.min(least, d.buy.target || least)); } return r; }});
     this.back = new Overlay(this, true); this.front = new Overlay(this, false); this.candles.attachPrimitive(this.back); this.candles.attachPrimitive(this.front);
     const scale = {autoscaleInfoProvider: () => ({priceRange: {minValue: 0, maxValue: 100}}), priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false};
     this.rsi14 = this.chart.addSeries(LC.LineSeries, {color: c.mute, lineWidth: 1, lineStyle: 2, ...scale}, 1);
@@ -369,26 +378,19 @@ class App {
     for (const e of ['wheel', 'pointermove', 'pointerup']) this.lc.addEventListener(e, () => this.sync(), {passive: true});
   }
 
-  async start() {
-    try {
-      const o = await this.source.overview(); this.canTranscribe = !!o.transcribe && !!navigator.mediaDevices && !!window.MediaRecorder;
-      const groups = {}; for (const r of o.overview) (groups[r.group] ??= []).push(r.symbol);
-      for (const [name, list] of Object.entries(groups)) { const g = el('optgroup'); g.label = name; for (const s of list) { const op = el('option', '', s); op.value = s; g.append(op); } this.sel.append(g); }
-      const all = o.overview.map(r => r.symbol), want = this.source.want?.symbol || store.get('symbol'); this.sel.value = all.includes(want) ? want : all[0];
-      if (!all.length) { this.message('Noch keine Aktien mit Kursdaten.'); return; }
-      if (this.source.want?.ai ?? store.get('ai', false)) this.setAi(true);
-      await this.load(this.sel.value, this.source.want?.focus);
-      if (this.source.poll) { setInterval(() => this.loadNotes(), 5000); setInterval(() => this.refresh(), 60000); }
-    } catch (e) { this.message(`Daten nicht erreichbar: ${e.message}`); }
+  start() {
+    this.canTranscribe = !!this.source.transcribes && !!navigator.mediaDevices && !!window.MediaRecorder; if (store.get('ai', false)) this.setAi(true);
+    if (this.source.live) { setInterval(() => this.visible() && this.loadNotes(), 5000); setInterval(() => this.visible() && this.refresh(), 60000); }
   }
+  visible() { return !document.hidden && this.plot.clientWidth > 0; }
   message(text) { this.msg.hidden = !text; this.msg.textContent = text || ''; }
 
   async load(symbol, focus) {
-    const req = ++this.req; this.message('Kurse werden geladen …'); store.set('symbol', symbol);
+    const req = ++this.req; this.message('Kurse werden geladen …'); this.picked = null;
     try {
       const d = await this.source.symbol(symbol); if (req !== this.req) return;
       this.info = d; this.info.plan.forEach((p, k) => { p.id = `plan-${k}`; }); this.frames = d.frames; this.draft = null; this.open.clear(); this.highlight = null; this.waveChoice = 'auto';
-      this.notes = []; this.noteSig = ''; this.options?.onSymbol?.(symbol); this.loadNotes(); await this.show('1d', focus);
+      this.notes = []; this.noteSig = ''; this.loadNotes(); await this.show('1d', focus);
     } catch (e) { if (req === this.req) this.message(`${symbol}: ${e.message}`); }
   }
   async show(tf, focus, around) {
@@ -450,17 +452,21 @@ class App {
   }
   focus(id) {
     const f = this.fills.find(x => x.id === id); if (!f || f.i < 0) { this.initialRange(); return; }
-    const n = this.frame.bars.length, k = this.tf === '1d' ? 9 : 40; this.highlight = id; this.setRange(Math.max(0, f.i - k), Math.min(n - 1, f.i + k)); setTimeout(() => { if (this.highlight === id) { this.highlight = null; this.paint(); } }, 2500); this.paint();
+    const n = this.frame.bars.length, k = this.tf === '1d' ? 14 : 60; this.picked = this.highlight = id; this.setRange(Math.max(0, f.i - k), Math.min(n - 1, f.i + k)); setTimeout(() => { if (this.highlight === id) { this.highlight = null; this.paint(); } }, 2500); this.paint();
+  }
+  /* Das angeklickte Geschäft: Kauf mit Stop und Ziel, dazu der Verkauf, falls es ihn schon gibt */
+  deal() {
+    const f = this.picked && this.fills.find(x => x.id === this.picked); if (!f) return null;
+    const buy = f.side === 'kauf' ? f : this.fills.find(x => x.id === f.entry); if (!buy || buy.i < 0 || !buy.stop) return null;
+    return {buy, sell: this.fills.find(x => x.entry === buy.id && x.i >= 0)};
   }
   wave() { const f = this.frame.zones.fibonacci; return f.waves[this.waveChoice === 'auto' ? f.chosen : this.waveChoice] || null; }
 
   /* ------------------------------------------------ Kopf und Listen */
   renderHead() {
-    const i = this.info, p = i.position; this.price.replaceChildren(`${num(i.price)} $`);
-    this.price.append(el('small', '', `${i.regime_text.split(' (')[0]}${p ? ` · ${num(p.qty, 0)} Stück im Portfolio, ${signed(p.pnl_pct, 2)} %` : ' · nicht im Portfolio'}${this.source.stamp ? ` · Stand ${this.source.stamp}` : ''}`));
     this.tfs.replaceChildren(); for (const [tf, name] of [['1d', '1 Tag'], ['1h', '1 Std.'], ['5m', '5 Min.']]) {
-      const has = this.source.live || this.frames[tf]; if (!has && this.source.only1d) continue;
-      const b = el('button', '', name); b.type = 'button'; b.disabled = !has; b.title = has ? `Eine Kerze steht für ${name}` : 'Für diese Aktie in dieser Vorschau nicht enthalten'; b.setAttribute('aria-pressed', tf === this.tf); b.onclick = () => this.show(tf); this.tfs.append(b);
+      const has = this.source.live || this.frames[tf]; if (!has) continue;
+      const b = el('button', '', name); b.type = 'button'; b.title = `Eine Kerze steht für ${name}`; b.setAttribute('aria-pressed', tf === this.tf); b.onclick = () => this.show(tf); this.tfs.append(b);
     }
     this.tfs.hidden = this.tfs.children.length < 2;
     this.readout();
@@ -473,19 +479,25 @@ class App {
     this.read.append(this.plot.clientWidth < 620 ? `  Schluss ${num(b[4])}` : `  Eröffnung ${num(b[1])}  Hoch ${num(b[2])}  Tief ${num(b[3])}  Schluss ${num(b[4])}${reg && this.plot.clientWidth > 620 ? '  Marktlage ' + reg[0].toLowerCase() : ''}`);
   }
   renderBelow() {
-    const z = this.frame.zones, box = title => { const b = el('section', 'trb-box'); b.append(el('h3', '', title)); return b; };
-    const trades = box('Wo genau gekauft und verkauft wurde'), all = this.info.fills;
+    const z = this.frame.zones, all = this.info.fills, box = (id, title, start) => { const b = el('details', 'trb-box'); b.open = store.get('box.' + id, start); b.ontoggle = () => store.set('box.' + id, b.open); b.append(el('summary', '', title)); return b; };
+    const trades = box('trades', `Trades (${all.length})`, true);
     if (!all.length) trades.append(el('p', '', 'Diese Aktie wurde noch nicht gehandelt.'));
     for (const f of [...all].reverse()) {
       const t = el('div', 'trb-trade'), top = el('div', 'top'), left = el('b'); left.append(key(f.side), ` ${f.side === 'kauf' ? 'Kauf' : 'Verkauf'} ${num(f.qty, f.qty % 1 ? 2 : 0)} Stück zu ${num(f.price)} $`);
       top.append(left, el('span', '', when(f))); t.append(top); if (f.bar) t.append(this.rangeBar(f));
-      if (f.pnl !== undefined) t.append(el('div', f.pnl >= 0 ? 'pos' : 'neg', `Ergebnis nach Gebühren ${signed(f.pnl, 2)} $${f.pnl_pct !== null && f.pnl_pct !== undefined ? ` (${signed(f.pnl_pct, 2)} %)` : ''}`));
+      if (f.pnl !== undefined) t.append(el('div', f.pnl >= 0 ? 'pos' : 'neg', `${signed(f.pnl, 2)} $ nach Gebühren${f.pnl_pct !== null && f.pnl_pct !== undefined ? ` (${signed(f.pnl_pct, 2)} %)` : ''}${f.reached !== undefined ? `, erreicht ${num(f.reached, 1)} : 1` : ''}`));
+      if (f.stop) t.append(el('div', 'trb-mute', `Stop ${num(f.stop)}${f.target ? `, Ziel ${num(f.target)}: ${num(f.ratio, 1)} : 1${f.assumed ? ' (Ziel pauschal aus der Risikostufe)' : ''}` : ''}${f.resistance_ratio ? `. Bis zum nächsten Widerstand bei ${num(f.resistance)} nur ${num(f.resistance_ratio, 1)} : 1` : ''}`));
       const links = el('div', 'trb-links'), go = (label, fn) => { const b = el('button', '', label); b.type = 'button'; b.onclick = fn; links.append(b); };
       go('Im Chart zeigen', () => { this.scrollUp(); this.fills.some(x => x.id === f.id && x.i >= 0) ? this.focus(f.id) : this.show('1d', f.id); });
       if (this.source.live || this.frames['5m']) go('Auf 5-Minuten-Kerzen zeigen', () => { this.scrollUp(); this.show('5m', f.id, this.source.live ? new Date(f.t * 1000).toISOString() : undefined); });
       t.append(links); trades.append(t);
     }
-    const why = box(`Was eingezeichnet ist und warum${this.tf === '1d' ? '' : this.tf === '1h' ? ' (Stundenkerzen)' : ' (5-Minuten-Kerzen)'}`);
+    const plans = box('strategien', 'Strategien je Marktlage', false); for (const q of this.info.strategies || []) {
+      const [name, color] = REGIMES[{aufwaerts: 'a', abwaerts: 'b', seitwaerts: 's', volatil: 'v'}[q.regime]], d = el('div', 'trb-trade'), top = el('div', 'top'), dot = el('i', 'trb-dot'), b = el('b'); dot.style.background = `var(${color})`; b.append(dot, name, q.regime === this.info.regime ? ' (gilt jetzt)' : ''); top.append(b, el('span', q.test_pct > 0 ? 'pos' : q.test_pct < 0 ? 'neg' : '', q.test_pct === null || q.test_pct === undefined ? '' : `Test ${signed(q.test_pct)} %`));
+      d.append(top, el('div', 'trb-mute', `Kauf: ${q.buy}. Verkauf: ${q.sell}. Widerlegt bei: ${q.refuted}.`)); plans.append(d);
+    }
+    if (!this.info.strategies?.length) plans.append(el('p', '', 'Für diese Aktie hat das Labor noch keine Strategie, die den Test besteht. Der Bot kauft sie nicht.'));
+    const why = box('zonen', `Einzeichnungen${this.tf === '1d' ? '' : this.tf === '1h' ? ' (Stundenkerzen)' : ' (5-Minuten-Kerzen)'}`, false);
     if (z.ok) for (const [kind, id, title, text] of this.reasons()) {
       const r = el('button', 'trb-row'); r.type = 'button'; const d = el('div'); d.append(el('strong', '', title), el('p', '', text)); r.append(key(kind), d);
       r.onclick = () => { this.scrollUp(); this.flash(id); }; r.onmouseenter = () => { this.highlight = id; this.paint(); }; r.onmouseleave = () => { this.highlight = null; this.paint(); }; why.append(r);
@@ -493,7 +505,7 @@ class App {
     const f = z.ok && z.fibonacci; if (f && Object.keys(f.waves).length > 1) { // andere Welle von Hand wählen
       const p = el('div', 'trb-links'); p.append(el('span', '', 'Fibonacci an:')); for (const [k, name] of [['auto', `automatisch (${WAVES[f.chosen]})`], ...Object.keys(f.waves).filter(k => k !== f.chosen).map(k => [k, WAVES[k]])]) { const b = el('button', '', name); b.type = 'button'; b.style.fontWeight = this.waveChoice === k ? 600 : 400; b.onclick = () => { this.waveChoice = k; this.renderBelow(); this.paint(); }; p.append(b); } why.append(p);
     }
-    this.below.replaceChildren(trades, why);
+    this.below.replaceChildren(trades, plans, why);
   }
   /* Lage des Ausführungskurses in der Spanne der Tageskerze */
   rangeBar(f) {
@@ -543,7 +555,8 @@ class App {
   }
   click(p) {
     if (!p.point || !this.frame) return; const hit = (p.paneIndex ?? 0) === 0 ? this.near(p.point) : {id: 'rsi', kind: 'zone', item: {name: 'RSI', why: this.info.rsi_why}};
-    if (!this.ai) { if (hit?.kind === 'trade') this.focus(hit.id); return; }
+    if (hit?.kind === 'trade') { this.picked = hit.id; this.paint(); } else if (this.picked) { this.picked = null; this.paint(); }
+    if (!this.ai) return;
     const i = clamp(Math.round(p.logical ?? this.chart.timeScale().coordinateToLogical(p.point.x)), 0, this.frame.bars.length), price = hit?.kind === 'trade' ? hit.item.price : (p.paneIndex ?? 0) === 0 ? this.candles.coordinateToPrice(p.point.y) : this.info.price;
     this.setDraft(hit?.kind === 'trade' ? hit.item.i : i, price, hit);
   }
@@ -563,6 +576,7 @@ class App {
     for (const q of this.notes) add({id: 'notiz-' + q.id, color: 'ink', i: this.indexOf(this.noteTime(q)), price: q.anchor?.price ?? this.info.price, level: 0, title: 'Deine Notiz', sub: q.answers?.length ? 'beantwortet' : this.source.live ? 'wartet auf die Antwort der KI' : 'nur in diesem Browser', note: q});
     for (const f of this.fills) if (f.i >= 0) {
       const buy = f.side === 'kauf', rows = [['Ausführung', when(f)], ['Kurs beim Auslösen', num(f.trigger) + ' $'], ['Slippage und Gebühr', `${num(f.slippage)} $ je Stück, ${num(f.fees)} $`], ['Kurswert', num(f.amount) + ' $']];
+      if (f.stop) rows.push(['Stop', `${num(f.stop)} $`]); if (f.target) rows.push(['Ziel', `${num(f.target)} $`], [f.assumed ? 'Gewinn zu Verlust, pauschal' : 'Gewinn zu Verlust', `${num(f.ratio, 1)} : 1`]); if (f.resistance_ratio) rows.push([`Nur bis zum Widerstand ${num(f.resistance)}`, `${num(f.resistance_ratio, 1)} : 1`]); if (f.reached !== undefined) rows.push(['Davon erreicht', `${num(f.reached, 1)} : 1`]);
       if (f.signal_since) rows.push(['Kaufsignal seit', dayText(f.signal_since)]); if (f.rsi !== undefined && f.rsi !== null) rows.push([`RSI ${f.rsi_period} am Kauftag`, num(f.rsi, 1)]); if (f.pnl !== undefined) rows.push(['Ergebnis', `${signed(f.pnl, 2)} $ (${signed(f.pnl_pct ?? 0, 2)} %)`]);
       const sell = this.info.strategy?.sell, changed = buy && this.info.position && sell && !f.reason.includes(sell) ? ` Seither hat das Labor die Einstellung geändert. Heute gilt: ${sell}.` : '';
       const late = f.signal_since && f.signal_since < f.day ? ` Das Signal war beim Kauf schon einige Tage alt.` : '';
@@ -660,7 +674,7 @@ class App {
     const q = el('div', 'trb-quick'); for (const s of QUICK) { const b = el('button', '', s); b.type = 'button'; b.onclick = () => { t.value = d.text = (t.value ? t.value.trimEnd() + ' ' : '') + s; t.focus(); }; q.append(b); }
     const act = el('div', 'trb-act'), go = el('button', 'go', 'Notiz senden'), no = el('button', '', 'Verwerfen'), err = el('p', 'trb-err'); go.type = no.type = 'button'; err.setAttribute('role', 'alert'); go.onclick = () => this.send(t.value, go, err); no.onclick = () => { this.draft = null; this.renderAsk(); this.paint(); }; act.append(go, no);
     if (this.canTranscribe) act.append(this.recorder(t, d, err)); t.onkeydown = e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) go.click(); };
-    a.append(p, t, q, act, err); if (!this.source.live) a.append(el('p', '', 'Diese Seite hat keine Verbindung zum Bot: Die Notiz bleibt nur in diesem Browser. Antworten gibt es im Chart-Fenster (trbstfa chart).')); if (focus) t.focus({preventScroll: !this.phone()});
+    a.append(p, t, q, act, err); if (!this.source.live) a.append(el('p', '', 'Diese Seite hat keine Verbindung zum Bot: Die Notiz bleibt nur in diesem Browser. Antworten gibt es in der App auf deinem Mac.')); if (focus) t.focus({preventScroll: !this.phone()});
   }
   recorder(t, d, err) {
     const b = el('button', 'rec', 'Sprechen'); b.type = 'button'; b.setAttribute('aria-pressed', false); let rec;
@@ -691,21 +705,15 @@ class App {
 }
 
 /* ---------------------------------------------------------------- Datenquellen */
-function serverSource() {
-  const q = new URLSearchParams(location.hash.slice(1)), token = q.get('token') || '';
-  const call = async (path, init = {}) => {
-    const r = await fetch(path, {...init, headers: {'X-TRB-Token': token, ...init.headers}}), body = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(body.error || `Fehler ${r.status}`); return body;
-  };
+function serverSource(call) {
   const p = o => '?' + new URLSearchParams(Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)));
-  return {live: true, poll: true, want: {symbol: q.get('symbol'), focus: q.get('focus') || undefined}, overview: () => call('/api/overview'), symbol: symbol => call('/api/symbol' + p({symbol})),
-    frame: (symbol, tf, around) => call('/api/frame' + p({symbol, tf, around})), notes: symbol => call('/api/notes' + p({symbol})),
+  return {live: true, symbol: symbol => call('/api/symbol' + p({symbol})), frame: (symbol, tf, around) => call('/api/frame' + p({symbol, tf, around})), notes: symbol => call('/api/notes' + p({symbol})),
     addNote: note => call('/api/notes', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(note)}), transcribe: blob => call('/api/transcribe', {method: 'POST', headers: {'Content-Type': blob.type || 'audio/webm'}, body: blob})};
 }
 /* Seite ohne Server: alle Daten liegen in der Seite, Notizen bleiben im Browser */
-function staticSource(data, options = {}) {
-  return {live: false, stamp: data.generated, ...options, overview: async () => ({overview: data.overview}), symbol: async s => data.symbols[s], frame: async () => { throw new Error('Dieser Zeitrahmen ist in dieser Seite nicht enthalten.'); },
+function staticSource(data) {
+  return {live: false, symbol: async s => data.symbols[s], frame: async () => { throw new Error('Dieser Zeitrahmen ist in dieser Seite nicht enthalten.'); },
     notes: async s => store.get('notes', []).filter(n => n.symbol === s), addNote: async note => { const row = {...note, id: Date.now().toString(36), time: new Date().toISOString(), answers: [], status: 'offen'}; store.set('notes', [...store.get('notes', []), row]); return row; }};
 }
-return {mount: (root, source, options) => new App(root, source, options), serverSource, staticSource};
+return {mount: (root, source, options) => new App(root, source, options), serverSource, staticSource, util: {num, signed, clamp, el, svg, store, clock, dayText, REGIMES}};
 })();
