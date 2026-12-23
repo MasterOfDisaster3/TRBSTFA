@@ -143,10 +143,10 @@ class Toolbox:
             "portfolio": [{"aktie": p.symbol, "stueck": p.quantity, "einstand": _r(p.avg_price), "kurs": _r(p.price),
                            "wert": _r(p.value), "gewinn_verlust_pct": _r(p.pnl_pct), "stop_loss": _r(p.stop),
                            "take_profit": _r(p.target), "warum_gekauft": p.why} for p in s.positions],
-            "einstellungen": self._settings(cfg), "letzte_aktualisierung": s.updated,
+            "einstellungen": self._settings(cfg), "letzte_kurspruefung": s.checked,
         }
-        if s.stale:
-            out["achtung"] = "Seit über 20 Minuten kein neuer Stand. Der Dauerbetrieb läuft vermutlich nicht."
+        if s.late_text:
+            out["achtung"] = s.late_text
         if s.loss_halt:
             out["achtung"] = "Die Verlustgrenze ist erreicht. Der Bot hat verkauft und kauft nichts, bis der Anwender die Grenze ändert."
         return out

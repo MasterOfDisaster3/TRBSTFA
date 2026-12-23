@@ -106,8 +106,8 @@ def waiting_for_you(home: Home, s: view.Snapshot) -> list[str]:
         out.append("Ein Vorschlag für neue Einstellungen wartet auf dich: /vorschlag")
     if n := len(notes.open_notes(home.notes)):
         out.append(f"{n} Notiz{'en' if n != 1 else ''} aus dem Chart {'sind' if n != 1 else 'ist'} noch offen: /notizen")
-    if s.exists and s.stale:
-        out.append(f"Der Bot läuft gerade nicht, letzter Stand {ago(s.updated)}. Starten mit: trbstfa watch")
+    if s.late_text:
+        out.append(f"{s.late_text} Der Bot arbeitet, solange der Rechner wach ist und trbstfa watch läuft.")
     return out
 
 
@@ -181,7 +181,7 @@ def setting_lines(s: view.Snapshot, cfg: settings.Settings, home: Home, width: i
             ("Verlustgrenze", Text(f"{settings.loss_text(cfg)}. Dann verkauft der Bot alles und stoppt." if cfg.max_loss_pct
                                    else "keine. Der Bot handelt auch bei großen Verlusten weiter.", p.text)),
             ("Denker", Text(f"täglicher Rundgang {'an' if daily else 'aus'}, {last}", p.text)),
-            ("Bot", Text(f"steht, letzte Prüfung {ago(s.updated)}", p.loss) if s.stale else Text(f"läuft, letzte Prüfung {ago(s.updated)}", p.text))]
+            ("Bot", Text(f"steht, letzte Prüfung {ago(s.checked)}", p.loss) if s.late else Text(f"läuft, letzte Prüfung {ago(s.checked)}", p.text))]
     out = []
     for name, value in rows:
         parts = value.wrap(_console(), max(20, width - 16))

@@ -102,6 +102,13 @@ class Snapshot:
     updated: datetime | None = None
     fx_to_eur: float = 0.92
     watchlist: list[str] = field(default_factory=list)
+    checked: datetime | None = None   # wann zuletzt jemand die Kurse geprüft hat, der Rechner oder GitHub
+    late: bool = False                # zu lange her, siehe pruefung()
+
+    @property
+    def late_text(self) -> str:
+        return (f"Die Kurse wurden zuletzt am {self.checked.astimezone(VIENNA):%d.%m. um %H:%M} Uhr geprüft. Stops und Ziele wirken erst "
+                "beim nächsten Lauf.") if self.late and self.checked else ""
 
     @property
     def total(self) -> float:
@@ -167,11 +174,13 @@ def snapshot(state: Path) -> Snapshot:
     closed = [Closed(c.get("day", ""), c["symbol"], c["pnl"], c["pnl"] / c["cost"] * 100 if c.get("cost") else None,
                      c.get("strategy"), c.get("regime")) for c in reversed(runner.get("closed", []))]
     equity = [(datetime.fromisoformat(e["time"]), e["equity"]) for e in runner.get("equity_curve", [])]
+    check = pruefung(state, datetime.now(timezone.utc)) or {"zuletzt": None, "warnung": False}
     return Snapshot(True, start, runner.get("start_date"), broker.get("cash", start), positions, trades, closed, equity,
                     _events(runner), runner.get("risk_level", 5), runner.get("horizon_end"), runner.get("loss_halt"),
                     equity[-1][0] if equity else None, runner.get("fx_rate_to_eur", 0.92),
                     list(dict.fromkeys([*((runner.get("auswahl") or {}).get("aktien") or runner.get("processed", {})),
-                                        *broker.get("positions", {})])))
+                                        *broker.get("positions", {})])),
+                    datetime.fromisoformat(check["zuletzt"]) if check["zuletzt"] else None, check["warnung"])
 
 
 def pruefung(state: Path, now: datetime) -> dict | None:
