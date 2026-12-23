@@ -17,6 +17,7 @@ from . import universe
 from .explain import reason_text, strategy_text
 from .models import Bar
 from .regime import REGIMES
+from .strategies import StrategySpec
 
 VIENNA = ZoneInfo("Europe/Vienna")
 REGIME_SHORT = {"aufwaerts": "aufwärts", "abwaerts": "abwärts", "seitwaerts": "seitwärts", "volatil": "volatil",
@@ -212,7 +213,7 @@ def strategies(state: Path, symbol: str | None = None) -> list[Strategy]:
             e = entries.get(regime)
             if e:
                 buy, _ = strategy_text(e["family"], e["params"])
-                out.append(Strategy(sym, regime, f"{e['family']}({', '.join(f'{p:g}' for p in e['params'])})", e["family"], tuple(e["params"]),
+                out.append(Strategy(sym, regime, StrategySpec.of(e).title(), e["family"], tuple(e["params"]),
                                     buy, SELL_RULE, e["test"], e["test_buy_hold"], _rule_text(e), e.get("since", "")[:10],
                                     e.get("quelle", "Labor"), stats.get(sym, {}).get(regime)))
     return out

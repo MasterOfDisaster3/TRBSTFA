@@ -30,6 +30,7 @@ from .assistant.home import Home
 from .chart import ASSETS, DECISION_TEXT, ChartData, _parse, assets, embed, fills_for, static_payload
 from .plan import next_check
 from .regime import classify
+from .strategies import readable
 from .trades import MIN_RATIO, TOLERANCE, summary, trade_rows
 
 AREAS = ("home", "portfolio", "chart", "history", "plan", "chat", "profile")
@@ -65,10 +66,10 @@ def feed(state: Path, runner: dict) -> list[dict]:
            for n in runner.get("news_log", []) if n.get("time") and n.get("decision") != "nicht_gefragt"]
     out += [{"t": seconds(n["time"]), "kind": "meldung", "symbol": None, "title": n["title"], "text": n["body"], "acted": True}
             for n in runner.get("notifications", []) if n.get("time")]
-    out += [{"t": seconds(f["time"]), "kind": "widerlegung", "symbol": f.get("symbol"), "text": f.get("reason", ""), "code": f.get("strategy"),
+    out += [{"t": seconds(f["time"]), "kind": "widerlegung", "symbol": f.get("symbol"), "text": f.get("reason", ""), "code": readable(f.get("strategy")),
              "title": "Strategie widerlegt" if f.get("widerlegt") else "Strategie bestätigt", "acted": bool(f.get("widerlegt"))}
             for f in runner.get("falsify_log", []) if f.get("time")]
-    out += [{"t": seconds(h["time"]), "kind": "labor", "symbol": h.get("symbol"), "regime": h.get("regime"), "code": h.get("strategy"),
+    out += [{"t": seconds(h["time"]), "kind": "labor", "symbol": h.get("symbol"), "regime": h.get("regime"), "code": readable(h.get("strategy")),
              "title": {"neu": "Neue Strategie", "verbessert": "Strategie verbessert", "verworfen": "Strategie verworfen"}[h["action"]],
              "text": h.get("note", ""), "acted": True}
             for h in view.load(state / "repertoire.json", {}).get("_history", []) if h.get("action") in ("neu", "verbessert", "verworfen")]

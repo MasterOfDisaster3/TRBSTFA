@@ -11,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from . import view
+from .strategies import readable
 
 
 def _rule_text(entry: dict | None) -> str:
@@ -33,7 +34,7 @@ def _events(runner: dict) -> list[dict]:
             "text": f"{n.get('decision')} ({n.get('by')}): {n.get('reason')} – "
                     + "; ".join(h['title'] for h in n.get('headlines', [])[:2])} for n in runner.get("news_log", [])]
     ev += [{"time": f.get("time", ""), "kind": "Widerlegung", "symbol": f.get("symbol", ""),
-            "text": f"{f.get('strategy')}: {'widerlegt' if f.get('widerlegt') else 'nicht widerlegt'} – {f.get('reason')}"}
+            "text": f"{readable(f.get('strategy'))}: {'widerlegt' if f.get('widerlegt') else 'nicht widerlegt'} – {f.get('reason')}"}
            for f in runner.get("falsify_log", [])]
     return sorted(ev, key=lambda e: e["time"], reverse=True)[:40]
 

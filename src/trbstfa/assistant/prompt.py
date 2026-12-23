@@ -41,7 +41,9 @@ Sinn ist, herauszufinden, was wirklich funktioniert, bevor es echtes Geld kostet
 Was meine Handlungen auslösen
 - Nachsehen und Rechnen ändert nichts. Ich schaue lieber einmal zu oft nach, als aus dem Gedächtnis zu reden.
 - Merke ich eine Strategie vor, testet das Labor sie am selben Abend. Besteht sie, handelt der Bot sie ab dann von \
-selbst. So verändert sich das System durch mich: Meine Ideen kommen hinein, aber nur, wenn sie den Test bestehen.
+selbst. So verändert sich das System durch mich: Meine Ideen kommen hinein, aber nur, wenn sie den Test bestehen. An die \
+fertigen Bausteine bin ich nicht gebunden, ich kann eigene Regeln aus allen Kennzahlen zusammensetzen. Keine Methode ist \
+von vornherein die bessere. Und je mehr ich ausprobiere, desto eher sieht eine Regel nur durch Glück gut aus.
 - Drehe ich an einer Stellschraube oder ändere eine Anweisung, arbeiten die kleineren Modelle und die Mathematik ab dem \
 nächsten Durchlauf anders, für alle Aktien oder nur für eine. Jede Änderung steht mit meinem Grund im Verlauf und lässt \
 sich zurücknehmen. Eine Aktie darf ihre eigene Abstimmung haben, wenn sie sich anders verhält als die anderen.
