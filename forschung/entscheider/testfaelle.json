@@ -1,0 +1,1142 @@
+[
+{
+"id": "017ff3fd218ee006",
+"symbol": "GOOGL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "0369c9a4707c694e",
+"symbol": "GOOGL",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "05535c0727b323a2",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "0585c7be71f606b8",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "06dd045b89e1ce0a",
+"symbol": "AMZN",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "07b09039c9584856",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "0aec2f8e470d9d4f",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "0b259e087f98ac50",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "0b43a623b315f2cd",
+"symbol": "META",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "0f5d3d450b9a45d5",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "0f956a6381b12d83",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "111c120edb785a47",
+"symbol": "GOOGL",
+"ereignis": true,
+"richtung": "positiv"
+},
+{
+"id": "11543ddc72718cd7",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "1193d215ccf13d52",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "129a86238f377fb8",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "13d2c75557c38b1f",
+"symbol": "META",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "1acac510cc33225f",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "1cf7d9b3da412f4d",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "1d1f2e95f6ee39d6",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "1fa32871b8f4ffa0",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "2121311580f7eafd",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "2155a202b68aed85",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "22a811b518d14b96",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "2338a30e3d81fcca",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "27b2e6ed150ed27f",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "293aaf750133d078",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "2a4440fe8b76db29",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "2ba416115fbf5a44",
+"symbol": "XOM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "2eda193414f2e3be",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "2edbe06015d38f22",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "2fdf91201441829c",
+"symbol": "JPM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "31347983f89150cc",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "3528eba0733f9250",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "3595c0b03d5711eb",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "3626404ffd1d296d",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "370e457bb6a413c7",
+"symbol": "AMZN",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "379b98d1166a1d04",
+"symbol": "GOOGL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "3874a87b905b4e12",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "38b7377df0e567ff",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "38c594f352ba0efc",
+"symbol": "META",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "3a2080a4d2240417",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "3a9a77ffb6fa99a4",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "3b3fb14191ed054c",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "419b41c0ea9ee673",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "43c8e5b6a94b67e8",
+"symbol": "JPM",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "446ab049035f7fb3",
+"symbol": "META",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "45e2188f5a346829",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "4632ada2765f5b18",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "469c3e1c6bd2a04b",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "4aa4b7f63bf024d2",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "4ab50a125d0bd03c",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "4bf6e4f85b0a79bd",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "positiv"
+},
+{
+"id": "4da309aa23b1b9e0",
+"symbol": "META",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "4e4fd57db64c9f86",
+"symbol": "AMZN",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "4e7d28e24d785716",
+"symbol": "AAPL",
+"ereignis": true,
+"richtung": "positiv"
+},
+{
+"id": "4f79e10e1d5569d4",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "500439700d2a7251",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "51551ab9987869d5",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "529a5a003eeacc96",
+"symbol": "GOOGL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "548af16bd0aa7e7e",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "569f155e5e8ee719",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "57f00753b1d0229c",
+"symbol": "JPM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "5807c829490f56db",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "5eadfcfd7130ab58",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "6214e5ba2dd227d5",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "62ed8061f81c06fc",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "630e45a7b601cf7b",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "64244ec4f46bcaf8",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "643118ebcd1257c5",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "6654e5f4090e23cc",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "6679eca9f4f758e0",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "6ccf0ab1c24ea4fa",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "6ebdd552eba492a8",
+"symbol": "GOOGL",
+"ereignis": true,
+"richtung": "positiv"
+},
+{
+"id": "6f5487d6c79a573e",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "7025746f2fd00c77",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "70f5dd2b84bec9ff",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "7186da288fec11ec",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "727206991c37691c",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "747af9f81fe20eb4",
+"symbol": "MSFT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "760c01c2489b6589",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "775a224c8f6ac329",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "777d0489f35cd6c2",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "78b01973ae899dbd",
+"symbol": "XOM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "79d9de154112ab0f",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "7ae511bdc18b837d",
+"symbol": "GOOGL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "7d5dcc55522abb60",
+"symbol": "GOOGL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "814ad90e84c2dcf8",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "82c4ef9d57c9613b",
+"symbol": "AMZN",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "83889d0b3f291b0b",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "83aac3963a00c7fd",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "83f4dd33330c1152",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "84661cf365b0dca1",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "84abc7c342ab225f",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "86558155e9449a3f",
+"symbol": "META",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "867f447e6d72d1bd",
+"symbol": "META",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "86a2c6e6c54c408a",
+"symbol": "JPM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "87e164676d5403fa",
+"symbol": "JPM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "884adea5384fa197",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "89a9b237bb9dc6ae",
+"symbol": "JPM",
+"ereignis": true,
+"richtung": "positiv"
+},
+{
+"id": "8a0b55adefe3f8bb",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "8b33c524ea819efe",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "8c14e8501c765427",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "8d0832402cd646fe",
+"symbol": "JPM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "8ebaa96cd68e195b",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "8ecd149c2f058bff",
+"symbol": "GOOGL",
+"ereignis": true,
+"richtung": "positiv"
+},
+{
+"id": "8fe18f6a17ca640b",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "900d7706140aaf3b",
+"symbol": "JPM",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "903380abf0db9eef",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "9171be9e169d187e",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "positiv"
+},
+{
+"id": "91f70490711df6de",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "93207bd466cf3c15",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "9428287d31da2a3a",
+"symbol": "META",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "954251c4094098e9",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "96c52a824442ede9",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "974495c595c7bc63",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "9748619e8d2ca9e7",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "9757e5c6fb7371a0",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "981ce6eb48c250c3",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "9b1c9b2aa5563492",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "9d65c253c226fcf1",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "9dfa4deeb9867482",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "a0a80022f83bca82",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "a20ba7a350df6d61",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "a36ffb4786ce7af2",
+"symbol": "GOOGL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "a735bb40b5838a14",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "a7d011764ba40823",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "a8bda4687e831b51",
+"symbol": "JPM",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "a8e129dbd876f9e1",
+"symbol": "GOOGL",
+"ereignis": true,
+"richtung": "positiv"
+},
+{
+"id": "aa16e68d7e2c2d18",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "aa9e0a619c314753",
+"symbol": "GOOGL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "aba14b5588637a8d",
+"symbol": "JPM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "ae0f7af53a4607d2",
+"symbol": "META",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "b0eab0a0aa3479c7",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "b2567adada42b163",
+"symbol": "NVDA",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "b4d5ae785f2b8adf",
+"symbol": "META",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "b556aa826f6bc00e",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "b5828dea34016afa",
+"symbol": "META",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "b6555397ab169b5d",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "b72317e574d6aa0d",
+"symbol": "GOOGL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "b7715484eaa204b8",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "b8be2bee8dcceaae",
+"symbol": "XOM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "b926d632e5ff98e2",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "b9f5d0b75a446868",
+"symbol": "JPM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "bea85a26b56bf837",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "c0ccf23ed910ffb4",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "c1dc8db97934b491",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "c698979753c92ccc",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "c87aa3e793f924fc",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "c974a2337a685a28",
+"symbol": "SPY",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "ca16a62dbbcce952",
+"symbol": "META",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "cb546358a8e1da6a",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "cc42f28e961e5225",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "cdadcb66151e735f",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "ce2cafe6804a0efa",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "ce79968089a9919d",
+"symbol": "JPM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "cef4d03575befa3d",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "d1520cbe42639c2a",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "d24ee48cfe0f40b4",
+"symbol": "AMZN",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "d3f740c4bbc77d6e",
+"symbol": "JPM",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "d4524d257307183d",
+"symbol": "SPY",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "d88412726cf6b484",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "d88433db498a71ff",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "d986645ec925ab53",
+"symbol": "GOOGL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "da87219d7414af3a",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "de7f5e9fd9cf857d",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "defb79998a284710",
+"symbol": "MSFT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "e1f37ed434429745",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "e276df19a7dc7793",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "e3227cdae7144628",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "e3658d4e7fc67a69",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "e4738ea0e083bb72",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "e76a51232568c562",
+"symbol": "XOM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "e7b21f9393d86d33",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "e8a532e5e0809124",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "e96263a754c97db6",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "e9b2aa28bf31136c",
+"symbol": "AAPL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "ec3e5c3b6202ba71",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "ed4bc3b7856fd860",
+"symbol": "ANT",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "efc6e81a74c9a02e",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "f06b124d67c2e748",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "f0bb06c4742ec3bd",
+"symbol": "AMZN",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "f4860ace25ccb88d",
+"symbol": "ANT",
+"ereignis": true,
+"richtung": "unklar"
+},
+{
+"id": "f488ead7bec6ebc9",
+"symbol": "KO",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "f715e665af015346",
+"symbol": "GOOGL",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "f71e2f9f8f6c878b",
+"symbol": "JPM",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "f8a95b709b1f2073",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "f90d2565a5a4bd8f",
+"symbol": "META",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "fd239a893288fb39",
+"symbol": "META",
+"ereignis": false,
+"richtung": null
+},
+{
+"id": "fdd86462460e8fe4",
+"symbol": "NVDA",
+"ereignis": true,
+"richtung": "negativ"
+},
+{
+"id": "ff332d7ad148f581",
+"symbol": "AMZN",
+"ereignis": false,
+"richtung": null
+}
+]

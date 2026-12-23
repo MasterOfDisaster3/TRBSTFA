@@ -54,7 +54,7 @@ ACCESS = {a.id: a for a in (
     Access("openai", "OPENAI_API_KEY", "OpenAI", "OpenAI-Modelle im Chat. Wird nach Verbrauch abgerechnet. Mit einem ChatGPT-Abo brauchst du ihn nicht.",
            "https://platform.openai.com/api-keys", r"sk-(?!ant-|or-)", "Ein API-Schlüssel von OpenAI beginnt mit sk-.",
            "https://api.openai.com/v1/models", (("authorization", "Bearer {}"),)),
-    Access("openrouter", "OPENROUTER_API_KEY", "OpenRouter", "Für Entscheidungsmodelle aus dem Netz, in Vorbereitung. Wird nach Verbrauch abgerechnet.",
+    Access("openrouter", "OPENROUTER_API_KEY", "OpenRouter", "Für Entscheidungsmodelle aus dem Netz. Wird nach Verbrauch abgerechnet.",
            "https://openrouter.ai/settings/keys", r"sk-or-", "Ein Schlüssel von OpenRouter beginnt mit sk-or-.",
            "https://openrouter.ai/api/v1/key", (("authorization", "Bearer {}"),)),
     Access("twelvedata", "TRBSTFA_TWELVEDATA_KEY", "Twelve Data", "Zweite Quelle für Kurse, falls Yahoo ausfällt. Es gibt einen kostenlosen Zugang.",

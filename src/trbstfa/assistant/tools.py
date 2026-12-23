@@ -18,7 +18,7 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import date, datetime, timezone
 
-from .. import notes, settings, tuning, view
+from .. import decider, notes, settings, tuning, view  # noqa: F401  decider meldet beim Laden seine Stellschrauben an
 from ..odds import chance_text, level_risk, odds, required_yearly_pct
 from ..zones import analyse
 from . import memory

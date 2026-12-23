@@ -46,7 +46,9 @@ def config(path: Path) -> tuple[bool, ChatConfig]:
 
 def _task(home: Home) -> str:
     earlier = memory.reports(home.thinker_log)[-3:]
-    return TASK + "".join(f"\n\nMein Rundgang vom {r['time'][:10]}:\n{r['bericht'] or r.get('fehler')}" for r in earlier)
+    from ..world import briefing, open_orders
+    world = briefing(open_orders(home.state, max((r["time"] for r in earlier if not r.get("fehler")), default="")))
+    return TASK + world + "".join(f"\n\nMein Rundgang vom {r['time'][:10]}:\n{r['bericht'] or r.get('fehler')}" for r in earlier)
 
 
 def run(home: Home, provider: Provider | None = None, bars: view.Bars | None = None, show=lambda event: None) -> dict:
