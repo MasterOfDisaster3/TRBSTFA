@@ -6,22 +6,28 @@ Alle Signale verwenden nur Daten bis einschließlich der aktuellen Kerze (kein B
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
-from itertools import product
+from itertools import accumulate, product
 from typing import Callable
 
 Signal = Callable[[list[float]], list[int]]
 
 
 def _sma(values: list[float], n: int) -> list[float | None]:
+    """Gleitender Durchschnitt, auf die letzte Stelle richtig gerundet.
+
+    Eine laufende Summe aus Kommazahlen sammelt Rundungsreste, dann liegt bei gleichbleibendem Kurs der kurze
+    Durchschnitt über dem langen. Deshalb wird mit ganzen Zahlen summiert: Jeder Kurs ist ein Vielfaches derselben
+    Zweierpotenz, und erst die Division am Ende rundet."""
     out: list[float | None] = [None] * len(values)
-    total = 0.0
-    for i, v in enumerate(values):
-        total += v
-        if i >= n:
-            total -= values[i - n]
-        if i >= n - 1:
-            out[i] = total / n
+    if len(values) < n:
+        return out
+    smallest = min(map(abs, filter(None, values)), default=1.0)
+    scale = 1 << max(0, 53 - math.frexp(smallest)[1])
+    sums = list(accumulate(map(int, map(float(scale).__mul__, values)), initial=0))
+    unit = n * scale
+    out[n - 1:] = [(end - start) / unit for start, end in zip(sums, sums[n:])]
     return out
 
 
