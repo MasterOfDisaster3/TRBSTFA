@@ -4,9 +4,11 @@ import json
 import subprocess
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
-from trbstfa import monitor
+from trbstfa import monitor, view
 from trbstfa.dashboard import build_dashboard
 
 TITLE = "Schlagzeile einer Zeitung"
@@ -44,6 +46,70 @@ class PublicStateTests(unittest.TestCase):
         self.assertEqual(out.resolve(), (self.root / "data" / "dashboard.html").resolve())
         self.assertTrue(out.exists())
         self.assertFalse((self.state / "dashboard.html").exists())
+
+    def runs(self, minutes=320, laptop_after=None):
+        """Vertretung mit gestellter Uhr. laptop_after: nach so vielen Läufen meldet sich der Rechner."""
+        git(self.root, "clone", "-q", str(self.root / "origin.git"), "laptop")
+        clock, done = [datetime(2026, 12, 23, 14, tzinfo=timezone.utc)], []
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return clock[0].astimezone(tz)
+
+        def cycle(state, symbols, brain, decide, now, settings, auswahl=None):
+            done.append((decide, settings.risk_level))
+            (state / "bericht.md").write_text(f"Lauf {len(done)}")
+            return "handel"
+
+        def sleep(seconds):
+            clock[0] += timedelta(seconds=seconds)
+            if len(done) == laptop_after:
+                laptop = self.root / "laptop"
+                git(laptop, "fetch", "-q", "origin")
+                git(laptop, "checkout", "-q", "origin/paper-state")
+                (laptop / "bericht.md").write_text("Laptop")
+                with mock.patch.dict("os.environ", {"GIT_COMMITTER_DATE": f"{int(clock[0].timestamp())} +0000"}):
+                    monitor.sync_up(laptop, "handel")
+        with mock.patch.object(monitor, "cycle", cycle), mock.patch.object(monitor, "datetime", Clock), \
+                mock.patch.object(monitor.time, "time", lambda: clock[0].timestamp()), mock.patch.object(monitor.time, "sleep", sleep):
+            return monitor.stand_in(self.state, ["KO"], minutes), done
+
+    def test_stand_in_until_the_time_is_up_or_the_market_closes(self):
+        (self.state / "runner.json").write_text(json.dumps({"risk_level": 7}))
+        again, done = self.runs(minutes=60)
+        self.assertTrue(again)
+        self.assertEqual([d for d, _ in done], [True, False, False, False])
+        self.assertEqual(done[0][1], 7)
+
+    def test_stand_in_ends_at_market_close(self):
+        again, done = self.runs(minutes=9999)  # 15 bis 22 Uhr Wien
+        self.assertFalse(again)
+        self.assertEqual(len(done), 28)
+
+    def test_stand_in_leaves_when_the_computer_is_back(self):
+        again, done = self.runs(laptop_after=2)
+        self.assertFalse(again)
+        self.assertEqual(len(done), 2)
+        self.assertIn("Laptop", git(self.root / "origin.git", "log", "-1", "--format=%s", "paper-state"))
+
+
+class CheckedTests(unittest.TestCase):
+    def check(self, last, now, by="Rechner"):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "runner.json").write_text(json.dumps({"checked": {"time": last.isoformat(), "by": by}}))
+            return view.pruefung(Path(tmp), now)
+
+    def test_warning(self):
+        at = lambda day, hour, minute=0: datetime(2026, 12, day, hour, minute, tzinfo=timezone.utc)
+        self.assertFalse(self.check(at(23, 14), at(23, 14, 30))["warnung"])
+        late = self.check(at(23, 11, 31), at(23, 13, 41))
+        self.assertTrue(late["warnung"])
+        self.assertIn("2 Std. 10 Min.", late["text"])
+        self.assertTrue(self.check(at(23, 11, 31), at(23, 22))["warnung"], "der Börsentag ist nicht bis zum Schluss geprüft")
+        self.assertFalse(self.check(at(25, 22), at(27, 12))["warnung"], "am Wochenende ändert sich kein Kurs")
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIsNone(view.pruefung(Path(tmp), at(23, 12)))
 
 
 if __name__ == "__main__":

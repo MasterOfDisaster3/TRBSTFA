@@ -29,6 +29,7 @@ from .paper_runner import _load, _save, run_lab, run_paper_step
 from .risk_profile import watchlist_for
 
 VIENNA = ZoneInfo("Europe/Vienna")
+LAPTOP, LAPTOP_SILENT = "trbstfa-laptop", 1800
 
 
 def brain_from_config(path: str | Path | None):
@@ -73,16 +74,57 @@ def _stage(state: Path) -> bool:
     return bool(blob) and _git(state, "update-index", "--cacheinfo", f"100644,{blob},runner.json").returncode == 0
 
 
-def sync_up(state: Path, label: str) -> None:
+def sync_up(state: Path, label: str, who: str = LAPTOP) -> None:
     if not (state / ".git").exists():
         return
     if not _stage(state):
         print("Zustand nicht hochgeladen: Schlagzeilen ließen sich nicht entfernen", flush=True)
         return
     stamp = datetime.now(VIENNA).strftime("%Y-%m-%d %H:%M")
-    if _git(state, "-c", "user.name=trbstfa-laptop", "-c", "user.email=trbstfa-laptop@users.noreply.github.com",
-            "commit", "--quiet", "-m", f"Laptop {label} {stamp}").returncode == 0:
-        _git(state, "push", "--quiet", "origin", "HEAD:paper-state")
+    if _git(state, "-c", f"user.name={who}", "-c", f"user.email={who}@users.noreply.github.com", "commit", "--quiet", "-m",
+            f"{'Laptop' if who == LAPTOP else 'GitHub'} {label} {stamp}").returncode == 0:
+        _git(state, "push", "--quiet", "origin", "HEAD:paper-state")  # abgelehnt, wenn der andere schneller war: dessen Stand gilt
+
+
+def trading(now: datetime) -> bool:
+    local = now.astimezone(VIENNA)
+    return local.weekday() < 5 and 8 <= local.hour < 22
+
+
+def laptop_active(state: Path) -> bool:
+    who, _, when = _git(state, "log", "-1", "--format=%cn|%ct", "refs/remotes/origin/paper-state").stdout.strip().partition("|")
+    return who == LAPTOP and time.time() - int(when) < LAPTOP_SILENT
+
+
+def stand_in(state: Path, base: list[str], minutes: int = 320, every: int = 900, decide_minutes: int = 60) -> bool:
+    """Vertretung auf GitHub, solange der Rechner schweigt. Endet, sobald er sich meldet, bei Handelsschluss oder wenn die Zeit
+    um ist. True: Es wird noch vertreten, ein neuer Lauf soll übernehmen."""
+    from dataclasses import replace
+    ends, last_decision = time.time() + minutes * 60, 0.0
+    while True:
+        started, now = time.time(), datetime.now(timezone.utc)
+        sync_down(state)
+        if not trading(now) or laptop_active(state):
+            print("Vertretung beendet: " + ("Der Rechner arbeitet wieder" if trading(now) else "Handelsschluss"), flush=True)
+            return False
+        if started >= ends:
+            return True
+        runner = _load(state / "runner.json", {})
+        settings = settings_from_config("config.toml")
+        settings = replace(settings, risk_level=runner.get("risk_level", settings.risk_level))  # config.toml liegt nur auf dem Rechner
+        saved = universe.stored(state)
+        symbols = with_holdings(state, saved["aktien"] or base)
+        decide = started - last_decision >= decide_minutes * 60 - 5
+        try:
+            kind = cycle(state, symbols, None, decide, now, settings, auswahl={"ausgeschlossen": saved["gesperrt"], "aussteigen": []}
+                         if saved["aktien"] else None)
+            if decide:
+                last_decision = started
+            sync_up(state, kind, "trbstfa-bot")
+            print(f"{now:%H:%M} UTC {kind}", flush=True)
+        except Exception:
+            traceback.print_exc()
+        time.sleep(max(10, every - (time.time() - started)))
 
 
 def settings_from_config(path: str | Path | None):
