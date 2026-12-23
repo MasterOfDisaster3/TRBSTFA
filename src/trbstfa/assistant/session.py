@@ -9,6 +9,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from dataclasses import dataclass
+from datetime import datetime
 
 from .. import settings, vault
 from .home import Home
@@ -19,11 +20,14 @@ MAX_ROUNDS = 25
 
 
 class ProviderError(RuntimeError):
-    """Verständliche Fehlermeldung für den Anwender. `hint` sagt, was er tun kann."""
+    """Verständliche Fehlermeldung für den Anwender. `hint` sagt, was er tun kann.
 
-    def __init__(self, message: str, hint: str = ""):
+    `kind` steht nur da, wenn ein anderer Anbieter dieselbe Frage beantworten könnte: "aufgebraucht" (bis `until`),
+    "anmelden", "fehlt" oder "weg" (nicht erreichbar)."""
+
+    def __init__(self, message: str, hint: str = "", kind: str = "", until: datetime | None = None):
         super().__init__(message)
-        self.hint = hint
+        self.hint, self.kind, self.until = hint, kind, until
 
 
 @dataclass(frozen=True)
