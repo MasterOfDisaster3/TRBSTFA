@@ -456,6 +456,20 @@ def table(rows: list[tuple[Variante, dict]]) -> str:
     return "\n".join(lines)
 
 
+def overview(rows: list[tuple[Variante, dict]]) -> str:
+    """Was bringt welche Eigenschaft? Mittel über alle Varianten mit genügend Trades, damit nicht ein Zufallstreffer das Bild bestimmt."""
+    lines = ["| Timeframe | Eigenschaft | Varianten | Ø netto | in Risiken | Vorsprung vor Zufall | im Plus |", "|" + " --- |" * 7]
+    good = [(v, s) for v, s in rows if s["trades"] >= 100]
+    for tf in FRAMES:
+        for field in ("kanal", "kauf", "verkauf"):
+            for value in dict.fromkeys(getattr(v, field) for v, _ in good):
+                x = [s for v, s in good if v.tf == tf and getattr(v, field) == value]
+                if x:
+                    lines.append(f"| {tf} | {field} {value} | {len(x)} | {np.mean([s['netto'] for s in x]):+.2%} | {np.mean([s['in_r'] for s in x]):+.2f} | "
+                                 f"{np.mean([s['vorsprung'] for s in x]):+.2%} | {np.mean([s['netto'] > 0 for s in x]):.0%} |")
+    return "\n".join(lines)
+
+
 def log(folder: Path, label: str, rows: list[tuple[Variante, dict]]) -> None:
     """Jeder Versuch wird festgehalten, auch die schlechten."""
     file = folder / "versuche.csv"
@@ -491,6 +505,8 @@ def run(folder: Path, name: str, variants: list[Variante], section: str, with_de
     rows.sort(key=lambda r: (list(FRAMES).index(r[0].tf), -r[1].get("t", 0)))
     log(folder, f"{name}/{section}", rows)
     text = f"# {name}, Abschnitt {section}\n\n{table(rows)}\n"
+    if len(rows) > 30:
+        text += f"\n## Mittel je Eigenschaft\n\n{overview(rows)}\n"
     if with_depot:
         for v, s in rows:
             if s["trades"]:
