@@ -29,3 +29,6 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 trbstfa = ["assets/*", "tui/*.tcss"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]  # forschung/ braucht Zusatzpakete und läuft für sich

@@ -1,6 +1,7 @@
 # Kopiere diese Datei nach config.toml und trage deine Werte ein.
-# config.toml wird von Git ignoriert. API-Schlüssel stehen NICHT hier,
-# sondern in Umgebungsvariablen (siehe api_key_env).
+# config.toml wird von Git ignoriert. API-Schlüssel stehen NICHT hier. Du trägst sie in der App unter Profil und
+# Einstellungen ein. Auf dem Mac liegen sie im Schlüsselbund, sonst in einer Datei, die nur du lesen kannst.
+# Umgebungsvariablen gehen weiterhin und haben Vorrang. api_key_env nennt nur den Namen des Schlüssels.
 
 # Risikoregler 1 (sehr defensiv, "Sparbuch") bis 10 (sehr spekulativ, hochvolatile Titel).
 # Ziel auf jeder Stufe: möglichst wenig Verlust bei möglichst hoher Rendite.
@@ -24,7 +25,7 @@ base_currency = "EUR"
 [brain]
 provider = "anthropic"      # "anthropic" | "openai_compatible" | "rule_based"
 model = "claude-sonnet-5-5"
-api_key_env = "TRBSTFA_BRAIN_API_KEY"
+api_key_env = "ANTHROPIC_API_KEY"   # der Schlüssel für Claude aus der App; andere Namen nur als Umgebungsvariable
 # base_url = "https://api.openai.com/v1"   # nur für openai_compatible (auch lokale Modelle)
 
 # Sprachmodell für das Gespräch in der CLI (`trbstfa`). Getrennt von [brain], das im Dauerbetrieb Nachrichten prüft.
@@ -32,7 +33,7 @@ api_key_env = "TRBSTFA_BRAIN_API_KEY"
 # provider = "chatgpt"        # "chatgpt" (nach `trbstfa login chatgpt`) | "anthropic" | "openai_compatible"
 # model = ""                  # leer = Standardmodell des Anbieters
 # base_url = "http://127.0.0.1:11434/v1"   # nur für openai_compatible, z. B. Ollama
-# api_key_env = ""            # Name der Umgebungsvariable, nie der Schlüssel selbst
+# api_key_env = ""            # Name des Schlüssels, nie der Schlüssel selbst; leer = der übliche des Anbieters
 
 # Der Denker auf seinem täglichen Rundgang nach Börsenschluss: sieht sich alles an, testet Ideen, stellt die kleineren
 # Modelle ein. Mit enabled = true erlaubst du ihm, dein Sprachmodell einmal am Tag ohne dein Zutun zu benutzen. Bei

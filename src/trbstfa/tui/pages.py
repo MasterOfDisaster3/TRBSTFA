@@ -10,10 +10,10 @@ from datetime import datetime, timezone
 
 from rich.text import Text
 
-from .. import settings, tuning, view
+from .. import settings, view
 from ..assistant import memory
 from ..assistant.home import Home
-from ..assistant.present import chances, strategy_name
+from ..assistant.present import chances, interventions, strategy_name
 from ..models import Bar
 from ..settings import money, number
 from .draw import AXIS, candles, change, curve, day_name, layout, leader, level_bar, share_bar, signed, tone, track
@@ -22,10 +22,6 @@ from .theme import Palette
 DECISION = {"unveraendert": "bleibt dabei", "kauf_pausieren": "kauft vorerst nicht", "neu_pruefen": "prüft die Strategie neu",
             "verkaufen": "verkauft", "nachkaufen": "kauft nach"}
 LEARNED = {"verworfen": "Strategie verworfen", "neu": "Neue Strategie", "ersetzt": "Strategie ersetzt", "verbessert": "Strategie verbessert"}
-KNOB = {"mathe.gewicht": "Positionsgröße", "mathe.stop_faktor": "Stop-Abstand",
-        "anweisung.nachrichten": "Anweisung für Nachrichten", "anweisung.widerlegung": "Anweisung für die Widerlegung",
-        "anweisung.lagebild": "Anweisung fürs Lagebild", "anweisung.ideen": "Anweisung für Strategie-Ideen",
-        "anweisung.nachbetrachtung": "Anweisung für die Nachbetrachtung", "anweisung.entscheider": "Anweisung fürs Entscheidungsmodell"}
 FILTERS = ("alles", "Trades", "Denker", "Nachrichten")
 
 
@@ -228,12 +224,7 @@ def journal(home: Home, s: view.Snapshot) -> list[Entry]:
         day = t.time.date().isoformat()
         out.append(Entry(t.time, "Trades", t.side, t.symbol, f"{t.quantity:g} Stück zu {number(t.price, 2)} $\n{t.reason}",
                          results.get((t.symbol, day)) if t.side == "Verkauf" else None))
-    for r in tuning.history(tuning.default_path(home.state)):
-        show = lambda v: number(v, 2) if isinstance(v, float) else f"„{v}“" if isinstance(v, str) else str(v)
-        new = "zurück auf Standard" if r.get("value") is None else show(r["value"]) if isinstance(r["value"], str) else f"{show(r.get('before'))} → {show(r['value'])}"
-        out.append(Entry(_when(r["time"]), "Denker", KNOB.get(r["key"], r["key"]), r.get("symbol") or "alle Aktien", f"{new}\n{r.get('reason', '')}"))
-    for r in memory.reports(home.thinker_log):
-        out.append(Entry(_when(r["time"]), "Denker", "Rundgang", "", r["bericht"] or r.get("fehler", "")))
+    out += [Entry(e["time"], "Denker", e["title"], e["symbol"], e["text"]) for e in interventions(home)]
     for h in view.load(home.state / "repertoire.json", {}).get("_history", []):
         if h.get("action") not in (None, "keine", "behalten"):
             regime = view.REGIME_SHORT.get(h.get("regime"), h.get("regime") or "")
