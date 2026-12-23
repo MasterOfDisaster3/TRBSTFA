@@ -129,6 +129,17 @@ def test_buy_trigger_matches_the_live_decision(tmp_path):
     assert live(buy["trigger_price"] * 1.001) is None
 
 
+def test_missed_signal_is_not_announced_as_buy(tmp_path):
+    """Der Bot kauft nur bei frischem Signal, der Chart sagt dann, dass er auf das nächste wartet."""
+    up = [100 * 1.002 ** i * (1.004 if i % 2 else 1.0) for i in range(320)]
+    low = up[-1] * 0.95
+    closes = up + [up[-1] * f for f in (0.99, 0.98, 0.965, 0.95)] + [low * (1 + 0.0002 * i) for i in range(1, 6)]
+    bars = bars_from(closes, spread=0.0)
+    now = bars[-1].time + timedelta(days=1)
+    first = next_actions(_state(tmp_path, ANY_REGIME), "TEST", bars, now)[0]
+    assert first["now"] and first["action"] == "halten" and "Einstieg ist verpasst" in first["reason"]
+
+
 def test_held_position_shows_standing_orders_and_no_buys(tmp_path):
     closes, bars = _series()
     price = closes[-1]
