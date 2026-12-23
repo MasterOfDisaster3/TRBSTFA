@@ -1,8 +1,8 @@
 """Dashboard als eine einzige HTML-Datei (ohne Server, auch am Handy lesbar).
 
 Charts: TradingView Lightweight Charts™ (Apache-2.0, https://www.tradingview.com/lightweight-charts/),
-eingebettet aus assets/. Alle Daten stehen als JSON in der Seite; Texte werden per textContent
-gesetzt, nicht als HTML.
+eingebettet aus assets/. Der Aktienchart mit Trades, Zonen und KI-Modus kommt aus chart.py und assets/chart.js,
+hier nur mit Tageskerzen. Alle Daten stehen als JSON in der Seite; Texte werden per textContent gesetzt, nicht als HTML.
 """
 
 from __future__ import annotations
@@ -11,12 +11,11 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .chart import ChartData, assets, embed, static_payload
 from .explain import REGIME_TEXT, reason_text, strategy_text
 from .journal import Journal
 from .regime import REGIMES, classify
 
-ASSET = Path(__file__).parent / "assets" / "lightweight-charts.standalone.production.js"
-REGIME_COLORS = {"aufwaerts": "#2e7d32", "abwaerts": "#c62828", "seitwaerts": "#9e9e9e", "volatil": "#ef6c00"}
 
 
 def _load(path: Path, default):
@@ -73,7 +72,15 @@ def _events(runner: dict) -> list[dict]:
     return sorted(ev, key=lambda e: e["time"], reverse=True)[:40]
 
 
-def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 300) -> dict:
+def _chart(state_dir: Path, watchlist: list[str], bars: dict) -> dict:
+    """Daten für den Aktienchart. Ein Fehler hier darf den Dauerbetrieb nicht anhalten, er steht dann in der Seite."""
+    try:
+        return static_payload(ChartData(state_dir, watchlist, bars.__getitem__))
+    except Exception as exc:
+        return {"overview": [], "symbols": {}, "error": f"Chart konnte nicht berechnet werden: {type(exc).__name__}: {exc}"}
+
+
+def collect(state_dir: Path, watchlist: list[str], fetch) -> dict:
     runner = _load(state_dir / "runner.json", {})
     broker = _load(state_dir / "broker.json", {})
     repertoire = _load(state_dir / "repertoire.json", {})
@@ -92,27 +99,15 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
     pos_value = sum(p["value"] for p in positions)
     total = cash + pos_value
 
-    symbols = {}
-    for sym in watchlist:
+    symbols, all_bars = {}, {}
+    for sym in dict.fromkeys([*watchlist, *broker.get("positions", {})]):
         try:
-            bars = fetch(sym)
+            bars = all_bars[sym] = fetch(sym)
         except Exception:
             continue
-        closes = [b.close for b in bars]
-        regimes = classify(closes)
-        bars, regimes = bars[-history_days:], regimes[-history_days:]
+        regimes = classify([b.close for b in bars])
         symbols[sym] = {
-            "bars": [{"time": b.time.date().isoformat(), "open": round(b.open, 4), "high": round(b.high, 4),
-                      "low": round(b.low, 4), "close": round(b.close, 4)} for b in bars],
-            "regimes": [{"time": b.time.date().isoformat(), "value": 1,
-                         "color": REGIME_COLORS.get(r or "", "#e0e0e0")} for b, r in zip(bars, regimes)],
             "current_regime": regimes[-1] if regimes else None,
-            "markers": [{"time": f.time.date().isoformat(),
-                         "position": "belowBar" if f.side.value == "buy" else "aboveBar",
-                         "color": "#1565c0" if f.side.value == "buy" else "#ad1457",
-                         "shape": "arrowUp" if f.side.value == "buy" else "arrowDown",
-                         "text": ("Kauf " if f.side.value == "buy" else "Verkauf ") + f"{f.quantity:g}"}
-                        for f in fills if f.symbol == sym],
             "repertoire": {r: repertoire.get(sym, {}).get(r) for r in REGIMES},
             "rules": {r: _rule_text(repertoire.get(sym, {}).get(r)) for r in REGIMES},
             "next_eval": next_eval_text(runner, sym),
@@ -139,9 +134,9 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
     spy_curve = []
     if "SPY" in symbols and runner.get("benchmark_start"):
         base = runner["benchmark_start"]
-        spy_curve = [{"time": int(datetime.fromisoformat(b["time"] + "T21:00:00+00:00").timestamp()),
-                      "value": round(start * b["close"] / base, 2)}
-                     for b in symbols["SPY"]["bars"] if b["time"] >= runner.get("start_date", "")]
+        days = ((b.time.date().isoformat(), b.close) for b in all_bars["SPY"])
+        spy_curve = [{"time": int(datetime.fromisoformat(day + "T21:00:00+00:00").timestamp()), "value": round(start * close / base, 2)}
+                     for day, close in days if day >= runner.get("start_date", "")]
     equity = {}
     for point in runner.get("equity_curve", []):
         ts = int(datetime.fromisoformat(point["time"]).timestamp())
@@ -161,6 +156,7 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
                     "amount": f.quantity * f.price, "fees": f.fees, "reason": reason_text(f.order_reason)}
                    for f in reversed(fills)][:200],
         "symbols": symbols,
+        "chart": _chart(state_dir, watchlist, all_bars),
         "history": [h for h in repertoire.get("_history", []) if h.get("action") != "keine"][-40:],
         "settings": _settings(runner),
         "ipo": [{"symbol": k, **v} for k, v in runner.get("ipo", {}).items()],
@@ -174,11 +170,11 @@ def collect(state_dir: Path, watchlist: list[str], fetch, history_days: int = 30
 _PAGE = """<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRBSTFA Dashboard</title>
-<meta name="claude:search" content="Dashboard eines Aktien-Trading-Bots im Paper-Trading mit Spielgeld. Zeigt Startkapital, Cash, Gesamtwert und Rendite, die Wertentwicklung gegen den S&amp;P 500 sowie Kerzencharts je Aktie mit Kauf- und Verkaufspfeilen und farbiger Marktlage. Darunter Strategie-Repertoire, offene und abgeschlossene Trades und die Laborhistorie.">
+<meta name="claude:search" content="Dashboard eines Aktien-Trading-Bots im Paper-Trading mit Spielgeld. Zeigt Startkapital, Cash, Gesamtwert und Rendite, die Wertentwicklung gegen den S&amp;P 500 sowie Kerzencharts je Aktie mit Kauf und Verkauf als X auf dem Ausführungskurs, Widerständen, Fibonacci, Volumen, Trendkanal, RSI und einem KI-Modus. Darunter Strategie-Repertoire, offene und abgeschlossene Trades und die Laborhistorie.">
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e4df;--pos:#2e7d32;--neg:#c62828}
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:0 0 10px}
+main{max-width:1320px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:0 0 10px}
 .sub{color:var(--mute);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
@@ -187,24 +183,21 @@ main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0}
 td.why{min-width:240px;max-width:380px;white-space:normal;font-size:12px;line-height:1.4}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
 th{color:var(--mute);font-weight:500}.scroll{overflow-x:auto}
-.chart{height:340px}.small{height:240px}
-select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff}
-.legend span{display:inline-block;margin-right:12px;font-size:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.chart{height:240px}
 footer{color:var(--mute);font-size:12px;margin:20px 0}a{color:#1565c0}
-</style></head><body><main>
+__CHART_CSS__</style></head><body><main>
 <h1>TRBSTFA – Paper-Trading</h1>
 <div class="sub" id="meta"></div>
 <div class="kpis" id="kpis"></div>
 
 <section class="card"><h2>Transaktionen (Trades)</h2><div class="sub" id="tradecount"></div><div class="scroll"><table id="trades"></table></div></section>
 
-<section class="card"><h2>Wertentwicklung</h2><div class="sub">Depotwert gesamt gegen S&amp;P 500 (SPY) mit gleichem Startkapital</div><div id="equity" class="chart small"></div></section>
+<section class="card"><h2>Wertentwicklung</h2><div class="sub">Depotwert gesamt gegen S&amp;P 500 (SPY) mit gleichem Startkapital</div><div id="equity" class="chart"></div></section>
 
 <section class="card"><h2>Kurs, Trades und Marktlage</h2>
-<select id="sym"></select> <span class="sub" id="regnow"></span>
-<div class="legend" id="legend"></div>
-<div id="price" class="chart"></div>
-<div class="sub" id="nexteval"></div><div class="scroll"><table id="rep"></table></div></section>
+<div id="chart" class="trb" data-theme="light"></div></section>
+
+<section class="card"><h2 id="reptitle">Strategien je Marktlage</h2><div class="sub" id="nexteval"></div><div class="scroll"><table id="rep"></table></div></section>
 
 <section class="card"><h2>Einstellungen des Bots</h2><div class="sub" id="settings"></div></section>
 <section class="card"><h2>Portfolio</h2><div class="sub">Gehaltene Wertpapiere aus ausgeführten Kauforders</div><div class="scroll"><table id="positions"></table></div></section>
@@ -220,13 +213,14 @@ Charts: <a href="https://www.tradingview.com/lightweight-charts/" rel="noopener"
 </main>
 <script id="data" type="application/json">__DATA__</script>
 <script>__LIB__</script>
+<script>__CHART_JS__</script>
 <script>
 (function(){
 const D = JSON.parse(document.getElementById('data').textContent);
 const LC = window.LightweightCharts;
 const fmt = (v, d=2) => Number(v).toLocaleString('de-AT', {minimumFractionDigits:d, maximumFractionDigits:d});
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
-const REG = {aufwaerts:['Aufwärts','#2e7d32'], abwaerts:['Abwärts','#c62828'], seitwaerts:['Seitwärts','#9e9e9e'], volatil:['Volatil','#ef6c00']};
+const REG = {aufwaerts:['Aufwärts'], abwaerts:['Abwärts'], seitwaerts:['Seitwärts'], volatil:['Volatil']};
 
 document.getElementById('meta').textContent = 'Depot eröffnet am ' + (D.start_date || '–') + ' · Stand ' + D.generated;
 const s = D.summary, fx = s.fx;
@@ -245,21 +239,9 @@ eq.addSeries(LC.LineSeries, {color:'#1565c0', lineWidth:2, title:'Bot'}).setData
 if (D.spy.length) eq.addSeries(LC.LineSeries, {color:'#9e9e9e', lineWidth:1, title:'SPY'}).setData(D.spy);
 eq.timeScale().fitContent();
 
-const legend = document.getElementById('legend');
-for (const [key, [name, color]] of Object.entries(REG)) { const sp = el('span'); const dot = el('span', undefined, 'dot'); dot.style.background = color; sp.append(dot, document.createTextNode(name)); legend.append(sp); }
-
-const pc = LC.createChart(document.getElementById('price'), base);
-const candles = pc.addSeries(LC.CandlestickSeries, {upColor:'#2e7d32', downColor:'#c62828', borderVisible:false, wickUpColor:'#2e7d32', wickDownColor:'#c62828'});
-const regime = pc.addSeries(LC.HistogramSeries, {priceScaleId:'regime', lastValueVisible:false, priceLineVisible:false});
-pc.priceScale('regime').applyOptions({scaleMargins:{top:0.93, bottom:0}, visible:false});
-const markers = LC.createSeriesMarkers(candles, []);
-
-const sel = document.getElementById('sym');
-for (const sym of Object.keys(D.symbols)) sel.append(el('option', sym));
 function show(sym) {
   const x = D.symbols[sym]; if (!x) return;
-  candles.setData(x.bars); regime.setData(x.regimes); markers.setMarkers(x.markers); pc.timeScale().fitContent();
-  document.getElementById('regnow').textContent = 'Aktuelle Marktlage: ' + (REG[x.current_regime] ? REG[x.current_regime][0] : '–');
+  document.getElementById('reptitle').textContent = 'Strategien für ' + sym + ' je Marktlage' + (REG[x.current_regime] ? ', aktuell: ' + REG[x.current_regime][0] : '');
   const t = document.getElementById('rep'); t.replaceChildren();
   const h = el('tr'); for (const c of ['Marktlage','Strategie im Repertoire','Test netto %','Kaufen-und-Halten %','Seit','Widerlegt wenn']) h.append(el('th', c)); t.append(h);
   for (const [key, [name]] of Object.entries(REG)) {
@@ -270,8 +252,8 @@ function show(sym) {
   }
   document.getElementById('nexteval').textContent = 'Nächste Prüfung der Strategien: ' + x.next_eval;
 }
-sel.addEventListener('change', () => show(sel.value));
-if (sel.options.length) show(sel.value);
+if (D.chart.error) document.getElementById('chart').textContent = D.chart.error;
+else TRBChart.mount(document.getElementById('chart'), TRBChart.staticSource(D.chart, {only1d: true}), {onSymbol: show});
 
 function table(id, cols, rows, empty) {
   const t = document.getElementById(id); const h = el('tr'); for (const c of cols) h.append(el('th', c)); t.append(h);
@@ -310,9 +292,11 @@ document.getElementById('lessons').textContent = L.time ? (L.time.slice(0,10) + 
 
 
 def render(data: dict) -> str:
-    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    lib = ASSET.read_text(encoding="utf-8").replace("</script", "<\\/script")
-    return _PAGE.replace("__DATA__", payload).replace("__LIB__", lib)
+    lib, js, css = assets()
+    out = _PAGE
+    for key, value in (("__CHART_CSS__", css), ("__LIB__", lib), ("__CHART_JS__", js), ("__DATA__", embed(data))):  # Daten zuletzt
+        out = out.replace(key, value, 1)
+    return out
 
 
 def build_dashboard(state_dir: Path, watchlist: list[str], fetch, out: Path | None = None) -> Path:

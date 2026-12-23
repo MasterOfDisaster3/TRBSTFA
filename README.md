@@ -208,6 +208,19 @@ trbstfa watch --state state --config config.toml --interval 300 --decide-minutes
 - Sprachmodell optional und kostenlos lokal, z. B. Ollama (`provider = "openai_compatible"`, `base_url = "http://localhost:11434/v1"`). Ohne Modell entscheidet eine Stichwortregel über Nachrichten.
 - Liegt `state` in einem Git-Worktree des Branches `paper-state`, wird jeder Durchlauf gepusht. GitHub Actions springt nur ein, wenn der Rechner länger als 30 Minuten schweigt.
 
+## Chart mit Trades, Zonen und KI-Modus
+
+```bash
+trbstfa chart --state state --symbol AAPL             # öffnet den Chart im Browser, läuft bis Strg+C
+trbstfa chart --state state --export chart.html       # Datei ohne Server, z. B. fürs Handy
+```
+
+- **Trades:** Jeder Kauf und Verkauf steht als X auf dem genauen Ausführungskurs. Beim Heranzoomen kommen Hoch, Tief, Eröffnung und Schluss der Kerze dazu, darunter zeigt ein Balken, wo in der Tagesspanne ausgeführt wurde. Zeitrahmen: 1 Tag, 1 Stunde, 5 Minuten.
+- **Automatisch eingezeichnet** (`zones.py`, feste Rechenregeln, keine KI): Widerstände und Unterstützungen, Fibonacci an der passenden Welle samt Retracement-Zone, Volumenprofil, Swings und Wellen, Trendkanal, Gefahrenzonen (Kurslücken, wenig Volumen unter dem Kurs, Abprallgefahr) und RSI. Weicht die RSI-Einstellung der Strategie vom üblichen RSI 14 ab, liegt der Standard gestrichelt daneben und der Grund steht dabei. Elliott-Wellen sind nur als Deutung markiert, weil sie sich nicht eindeutig berechnen lassen.
+- **KI-Modus:** Striche führen von der Stelle im Chart zu aufklappbaren Feldern neben dem Bild: warum gekauft oder verkauft wurde, was als Nächstes geplant ist (`plan.py`), Nachrichten, Labor und Lagebild. Je näher man heranzoomt, desto mehr Felder.
+- **Notizen:** Im KI-Modus in den Chart klicken und eine Frage hinterlassen. Sie landet mit Kerze, Zonen, RSI und Trades dieser Stelle in `data/notizen.jsonl` neben dem `state`-Ordner, nie auf GitHub. Antworten erscheinen im selben Feld.
+- Der Server läuft nur auf dem eigenen Rechner (127.0.0.1) und verlangt ein zufälliges Token. Das Dashboard enthält denselben Chart, dort nur mit Tageskerzen und ohne Verbindung zur KI.
+
 ## Trainingsdaten für ein eigenes Modell
 
 Im Dauerbetrieb schreibt der Bot mit, was er bei jeder Strategieentscheidung wusste: Kurs, Marktlage, Indikatoren (RSI, Durchschnitte, MACD, Bollinger, ATR, Fibonacci-Rücksetzer, Ichimoku), Strategie, Depot, Lagebild und Nachrichten, auch wenn er nicht handelt. Dazu kommen alle Schlagzeilen, die Rohantworten des Sprachmodells, Tages- und Minutenkerzen, Splits und Dividenden, jede im Labor getestete Strategie (auch die verworfenen) und später das Ergebnis nach 1, 5 und 20 Handelstagen. Eingaben und Ergebnisse liegen getrennt, damit beim Training kein Wissen aus der Zukunft einfließt.

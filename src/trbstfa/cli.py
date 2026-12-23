@@ -68,6 +68,12 @@ def main(argv: list[str] | None = None) -> int:
     dash.add_argument("--state", default="state")
     dash.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
 
+    chart = sub.add_parser("chart", help="Chart mit Trades, Zonen und KI-Modus im Browser öffnen")
+    chart.add_argument("--state", default="state")
+    chart.add_argument("--symbol", default=None, help="Aktie, die zuerst gezeigt wird")
+    chart.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
+    chart.add_argument("--export", default=None, metavar="DATEI", help="statt des Fensters eine HTML-Datei schreiben")
+
     args = parser.parse_args(argv)
     if args.command is None:
         args = parser.parse_args(["chat"])
@@ -82,6 +88,9 @@ def main(argv: list[str] | None = None) -> int:
         from .data import fetch_bars
         print(build_dashboard(Path(args.state), args.symbols.split(","), fetch_bars))
         return 0
+    if args.command == "chart":
+        from .chart import run_chart
+        return run_chart(Path(args.state), args.symbols.split(","), args.symbol, args.export)
     if args.command == "study":
         from .data import fetch_bars
         from .study import STUDY_UNIVERSE, run_study
