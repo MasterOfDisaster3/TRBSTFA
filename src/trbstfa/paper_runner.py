@@ -27,7 +27,7 @@ from .lab import pooled_ranking, research_symbol, update_repertoire
 from .models import Bar, MarketSnapshot, Mode, Proposal, Side
 from .regime import classify
 from .risk import RiskConfig, RiskManager
-from .strategies import StrategySpec
+from .strategies import MAX_SIGNAL_AGE, StrategySpec, signal_age
 
 DEFAULT_WATCHLIST = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "XOM", "KO", "SPY", "SH", "PSQ", "ANT"]
 # Frische Börsengänge mit eigenen IPO-Regeln (Lernfall). Termine aus Presseberichten, Stand 2026-12-20.
@@ -94,12 +94,14 @@ class RepertoireBrain(Brain):
 
     def propose(self, snapshot: MarketSnapshot, mode: Mode):  # type: ignore[override]
         closes = [b.close for b in snapshot.bars["1d"]]
-        regime = classify(closes)[-1]
+        regimes = classify(closes)
+        regime = regimes[-1]
         entry = self.repertoire.get(snapshot.symbol, {}).get(regime) if regime else None
         self.last_regime[snapshot.symbol] = regime
         spec = StrategySpec(entry["family"], tuple(entry["params"])) if entry else None
         self.last_strategy[snapshot.symbol] = spec.label() if spec else None
-        signal = spec.build()(closes)[-1] if spec else 0
+        signals = spec.build()(closes) if spec else [0]
+        signal = signals[-1]
         self.last_signal[snapshot.symbol] = signal
         why_not = self.last_why
         prof = getattr(self, "profile", None)
@@ -119,6 +121,9 @@ class RepertoireBrain(Brain):
             why_not[snapshot.symbol] = ("position_gehalten" if qty != 0 else "gesperrt" if signal != 0
                                         else "kein_signal" if spec else "keine_strategie")
             return None
+        if signal_age(signals, regimes) > MAX_SIGNAL_AGE:
+            why_not[snapshot.symbol] = "signal_zu_alt"
+            return None  # Einstieg verpasst: auf das nächste neue Signal warten
         from .risk_profile import allowed_for_horizon
         days_left = getattr(self, "days_left", None)
         if days_left is not None and days_left <= 2:
