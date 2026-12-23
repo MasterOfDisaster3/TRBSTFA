@@ -1883,6 +1883,10 @@
     {
       "time": "2026-12-23T11:15:14+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T11:20:16+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2182,6 +2186,8 @@
     "NVDA": [
       "f65abc83-86f6-4c92-94c3-df40d0465ab3",
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
+      "3dbbef05-65dc-3d04-b1e4-b5dc12ec7a4c",
+      "d7bbf378-8b7d-344a-a9bd-bf591e6e4af3",
       "253ba39c-a648-37f8-92cb-65b6a94723bb",
       "d0ed07a8-fff2-3142-8629-02e6e6d7d63b",
       "3fdf3962-5506-3424-a241-b862f7a5f722",
@@ -2196,8 +2202,8 @@
       "f198300b-7481-35a3-9589-29b141248b41",
       "5c6128dc-35f3-3d88-9e52-abcf20843366",
       "5aa074c8-5df5-30bb-b52a-b595ea0c0377",
-      "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
+      "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
       "35bdc641-6bfc-3853-88e9-60878c8fa315",
       "f48a4b0a-05fd-3132-9696-2a2830ab8351",
       "94a2cc68-eec0-3582-8ac8-31598d4b55b6",
@@ -2477,9 +2483,7 @@
       "f0a24d6b-ded1-307d-968a-432995994d18",
       "5487f757-9a70-3900-898f-eb57f6a71e30",
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
-      "7b70b617-0224-3c51-a6f6-c024dfadef52",
-      "290218dc-08cc-37e1-9f62-28e4f722622b",
-      "da0bcdf5-f7a7-3824-8280-e35f33016fff"
+      "7b70b617-0224-3c51-a6f6-c024dfadef52"
     ],
     "AMZN": [
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
@@ -3249,11 +3253,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "b02af6c1-003a-37f9-bd80-5fbaf4fe9c29",
       "7efd53c1-2f9d-3a74-95b6-1e8664d0264b",
       "c7a422ec-e201-38fe-b511-ccd29478f390",
       "a54b24fe-be8a-32a4-b351-358c6e123c8d",
@@ -3271,8 +3276,8 @@
       "62d1afca-5511-4c0d-82a1-bdd938c86e05",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
-      "06de5cff-b908-3397-a20f-06f90d264610",
       "592c2b3b-987d-3430-87c5-4487271ea785",
+      "06de5cff-b908-3397-a20f-06f90d264610",
       "1fd87d63-7384-3f98-93c1-534a07fdb925",
       "4ecfcf59-b351-3a50-b02c-963668c3384c",
       "539e2e17-b1e4-32d3-8d8e-7a5d6ab4e539",
@@ -3528,35 +3533,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T17:45:19+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf positive Konsummuster hin, was Amazon günstig auswirken könnte. Allerdings ist das Ereignis spezifisch für den US-Weihnachtsverkauf und wird erst in der kommenden Kerze sichtbar. Die strategische Reaktion auf dieses Ereignis muss warten bis zum Abschluss der Tageskerze.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "AMZN, COST, WMT, TGT In Focus: US Holiday Sales Clock Strongest Year Since 2022, Mastercard Data Shows",
-          "link": "https://stocktwits.com/news-articles/markets/equity/amzn-cost-wmt-tgt-in-focus-us-holiday-sales-clock-strongest-year-since-2022-mastercard-data-shows/cNdhVWsRaII?.tsrc=rss"
-        }
-      ]
-    },
-    {
-      "time": "2026-12-22T17:45:29+00:00",
-      "symbol": "KO",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": [
-        {
-          "title": "Will Poppi Acquisition Help PepsiCo Capture the Prebiotic Soda Market?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/poppi-acquisition-help-pepsico-capture-163800475.html?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T17:45:34+00:00",
       "symbol": "ANT",
@@ -6678,6 +6654,36 @@
         {
           "title": "Congress Passed a Bill Meant to Tighten Export Controls of Tech. Company Stocks Are Feeling It.",
           "link": "https://www.ibtimes.com/house-passes-match-act-ai-chip-export-controls-3811209?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:20:05+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "gemischtes Lagebild ohne klare Tendenz und kein direkter Einfluss auf NVDA",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "Nvidia Isn't the Only AI Stock Down 30%. Here Are 2 Others I'd Buy for 2027.",
+          "link": "https://www.fool.com/investing/2026/12/23/nvidia-isn-t-the-only-ai-stock-down-30-here-are-2-others-i-d-buy-for-2027/?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T11:20:16+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": [
+        {
+          "title": "A 27-year-old cashed part of his Roth IRA and moved $12,000 to Robinhood for a shot at Anthropic's record IPO",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/27-old-cashed-part-roth-111500537.html?.tsrc=rss"
         }
       ]
     }
