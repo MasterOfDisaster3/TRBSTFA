@@ -51,27 +51,26 @@ pip install pytest && python -m pytest -q tests
 Welcher Zugang wofür reicht (lokales Modell, ChatGPT-Abo, Claude Code, API-Schlüssel),
 steht unter [Sprachmodell anbinden](#sprachmodell-anbinden).
 
-## Mit dem Bot reden
+## Die App
 
 ```bash
 pip install -e ".[cli]"
-trbstfa
+trading-bot
 ```
 
-Statt Regler zu schieben, sagst du in eigenen Worten, was du vorhast: Betrag, Ziel, Zeit, wie viel Verlust du
-verkraftest. Der Denker rechnet nach, was realistisch ist, und legt dir passende Einstellungen vor. Wirksam werden
-sie erst, wenn du zustimmst, ab Stufe 7 mit einer zweiten Bestätigung.
+`trading-bot` öffnet ein Fenster mit Übersicht, Portfolio, Chart, Verlauf, Plan und dem Gespräch mit dem Denker. Das
+Terminal kann danach zu, die App läuft im Hintergrund weiter. `trading-bot stop` beendet sie, der Handel läuft in seinem
+eigenen Dienst weiter. Sie ist nur auf diesem Rechner erreichbar.
 
-| Bereich | Inhalt |
-| --- | --- |
-| Gespräch | Fragen, Aufträge, Vorschläge. Der Denker sieht, welchen Bereich du gerade offen hast |
-| Stand | Depotwert, Verlauf, Portfolio mit Stop-Loss und Kursziel |
-| Verlauf | Trades, Nachrichten und alles, was der Denker geändert hat, mit Grund |
-| Plan | Was der Bot bei welchem Kurs als Nächstes tut |
-| Markt | Kerzen mit Trades, Unterstützungen, Widerständen und RSI, von vier Wochen bis über ein Jahr. Enter öffnet den Browser |
+Im Gespräch sagst du in eigenen Worten, was du vorhast: Betrag, Ziel, Zeit, wie viel Verlust du verkraftest. Der Denker
+rechnet nach, was realistisch ist, und legt dir passende Einstellungen vor. Wirksam werden sie erst, wenn du zustimmst,
+ab Stufe 7 mit einer zweiten Bestätigung. Notizen aus dem Chart beantwortet er, solange die App läuft.
 
-Tab wechselt den Bereich, `/` zeigt alle Befehle, `/thema` schaltet zwischen hell und dunkel um. Notizen aus dem Chart
-beantwortet der Denker, solange die Oberfläche offen ist. Antwort und Notiz stehen dann im Chart.
+Diktieren statt tippen geht nach `pip install -e ".[sprache]"` und einmal `python -m trbstfa.assistant.transcribe`. Das
+lädt ein Sprachmodell (rund 1,6 GB). Die Aufnahmen bleiben auf dem Rechner.
+
+`trading-bot chat` zeigt dieselben Bereiche direkt im Terminal: Tab wechselt den Bereich, `/` zeigt alle Befehle.
+Alle Befehle gehen mit `trading-bot` und mit `trbstfa`.
 
 ### Vier Ebenen
 
@@ -96,7 +95,7 @@ Damit erlaubst du ihm, dein Sprachmodell einmal am Tag ohne dein Zutun zu benutz
 
 ### Sprachmodell anbinden
 
-`/modell` in der Oberfläche richtet alles ein.
+In der App im Gespräch, im Terminal mit `/modell`.
 
 | Zugang | Gespräch | Täglicher Rundgang | Kosten |
 | --- | --- | --- | --- |
