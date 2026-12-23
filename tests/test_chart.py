@@ -123,3 +123,11 @@ def test_dashboard_survives_chart_failure(state, monkeypatch):
 @pytest.mark.parametrize("name", ["chart.js", "app.js"])
 def test_javascript_parses(name):
     subprocess.run(["node", "--check", str(ASSETS / name)], check=True)
+
+
+def test_asset_shows_its_strategy_with_the_exit_rule(state):
+    from trbstfa.regime import REGIMES
+    from trbstfa.view import SELL_RULE
+    (state / "repertoire.json").write_text(json.dumps({"AAA": {r: {
+        "family": "rsi_reversion", "params": [5, 20, 70], "test": {"net_return_pct": 4.0}, "test_buy_hold": {"net_return_pct": 2.0}} for r in REGIMES}}))
+    assert data_for(state).symbol("AAA")["strategy"]["sell"] == SELL_RULE

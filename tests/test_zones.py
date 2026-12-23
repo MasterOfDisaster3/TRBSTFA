@@ -2,6 +2,7 @@
 
 import json
 import math
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -93,7 +94,7 @@ def test_custom_rsi_is_marked_and_keeps_standard_for_comparison():
 
 def _state(tmp_path, repertoire, position=None, **runner):
     state = tmp_path / "state"
-    state.mkdir()
+    state.mkdir(parents=True)
     (state / "repertoire.json").write_text(json.dumps({"TEST": repertoire}))
     (state / "broker.json").write_text(json.dumps({"cash": 5000, "positions": {"TEST": position} if position else {}}))
     (state / "runner.json").write_text(json.dumps({"risk_level": 5, **runner}))
@@ -103,10 +104,13 @@ def _state(tmp_path, repertoire, position=None, **runner):
 ANY_REGIME = {r: {"family": "rsi_reversion", "params": [5, 20, 70]} for r in REGIMES}
 
 
-def _series():
-    """Knapp über einem Rücksetzer: Fällt der Kurs weiter, kommt das Kaufsignal, und bis zum Widerstand ist Platz für 2:1."""
-    closes = [100 + 0.1 * i + 0.8 * math.sin(i / 12) for i in range(400)]
-    return closes, bars_from(closes, spread=2.5)
+def _series(room=True):
+    """room: kein Widerstand über dem Kurs und Platz für einen Stop unter dem letzten Tief (Grundregel 2:1)."""
+    closes = [100 + 0.1 * i + (0 if room else 0.8 * math.sin(i / 3)) for i in range(400)]
+    bars = bars_from(closes)
+    if room:
+        bars[-4] = replace(bars[-4], low=bars[-4].low * 0.96)
+    return closes, bars
 
 
 NOW = T0 + timedelta(days=402)
@@ -126,8 +130,30 @@ def test_buy_trigger_matches_the_live_decision(tmp_path):
         brain.profile = profile(5)
         return brain.propose(MarketSnapshot("TEST", "USD", price, {"1d": bars + [Bar(NOW, price, price, price, price)]}), Mode.SINGLE_STOCK)
 
-    assert live(buy["trigger_price"] * 0.999).side is Side.BUY
-    assert live(buy["trigger_price"] * 1.001) is None
+    proposal = live(buy["trigger_price"] * 0.999)
+    assert proposal.side is Side.BUY and live(buy["trigger_price"] * 1.001) is None
+    assert buy["blocked"] is None and buy["ratio"] >= 2 and buy["stop"] == pytest.approx(proposal.stop_loss)
+
+
+def test_buy_signal_against_the_ratio_rule_is_shown_as_blocked(tmp_path):
+    _, bars = _series(room=False)
+    buy = next(p for p in next_actions(_state(tmp_path, ANY_REGIME), "TEST", bars, NOW) if p["action"] == "kaufen")
+    assert "Kein sinnvoller Stop" in buy["blocked"] and buy["ratio"] is None
+
+    _, bars = _series()  # Widerstand knapp über dem Kurs: weniger als 2:1
+    bars[-20] = replace(bars[-20], high=bars[-1].close)
+    state = _state(tmp_path / "b", ANY_REGIME)
+    buy = next(p for p in next_actions(state, "TEST", bars, NOW) if p["action"] == "kaufen")
+    assert "nächsten Widerstand" in buy["blocked"] and " zu 1, Stop " in buy["blocked"] and 0 < buy["ratio"] < 2
+
+
+def test_position_bought_with_stop_and_target_ignores_the_signal(tmp_path):
+    closes, bars = _series()
+    state = _state(tmp_path, ANY_REGIME, {"quantity": 3, "avg_price": closes[-1], "stop_loss": 130.0, "take_profit": 160.0, "trail_pct": None},
+                   open={"TEST": {"regime": "aufwaerts", "strategy": "rsi_reversion(5, 20, 70)", "ratio": 2.4}})
+    plan = next_actions(state, "TEST", bars, NOW)
+    assert [p["source"] for p in plan if p["action"] == "verkaufen"] == ["order", "order"]
+    assert plan[0]["reason"] == "Im Portfolio, Verkauf am Stop oder am Ziel."
 
 
 def test_refused_buy_names_the_rule(tmp_path):
