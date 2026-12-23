@@ -15,4 +15,4 @@ jobs:
         run: |
           git clone --depth 1 --branch claude/quellen-messung "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
           cd repo/forschung/entscheider
-          PYTHONPATH=../../src python3 quellen.py 90
+          PYTHONPATH=../../src python3 gdelt.py 60
