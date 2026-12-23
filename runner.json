@@ -1783,6 +1783,10 @@
     {
       "time": "2026-12-23T09:09:57+00:00",
       "equity": 10026.15
+    },
+    {
+      "time": "2026-12-23T09:14:57+00:00",
+      "equity": 10026.15
     }
   ],
   "start_capital": 10000.0,
@@ -2085,7 +2089,7 @@
       "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
       "d3c4ad27-1789-3a21-824f-d2fa9d4dfb1c",
-      "498980cf-13d5-3527-a834-c70adc172c77",
+      "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
       "386ee224-4150-3931-bc6a-607890d0e587",
       "726b05e1-6093-3171-a80d-eee59df55d44",
       "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
@@ -2093,6 +2097,7 @@
       "cf0644c2-5180-38c2-ade5-d30f514bb109",
       "1dd0584b-2276-30f5-99bb-8fc465f4ade9",
       "4c0ce5f3-b56a-3912-b995-e3d88c6ee767",
+      "498980cf-13d5-3527-a834-c70adc172c77",
       "3cd7f7bc-2b75-38dc-afd5-bcafe86639a9",
       "1bcc837d-2600-3ef8-a698-d8f94a8fdc5d",
       "9df705e3-3034-3c41-b91b-60f62fc01217",
@@ -2372,8 +2377,7 @@
       "5dee18a8-6289-3600-8afd-1f1c5cb7df31",
       "c97d0848-dd46-30ee-94fd-cd72043f45b0",
       "aed49eed-c12a-3589-b668-f5a8a66e1121",
-      "2306bfbd-f3d0-35f3-baa9-06f0e9434823",
-      "78f542a3-8e58-3804-ae6b-df1a1c433a65"
+      "2306bfbd-f3d0-35f3-baa9-06f0e9434823"
     ],
     "AMZN": [
       "e41570d9-9987-3508-800a-86c376a2b5a3",
@@ -3130,8 +3134,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3400,21 +3404,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-22T16:50:14+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile gibt den Durchschnittspreis für eine bestimmte Anzahl an Nvidia-Aktien an und weist keine kursrelevanten Ereignisse oder Veränderungen auf. Die Strategie rechnet auf Tageskerzen, die nächste Kerze ist noch nicht abgeschlossen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": [
-        {
-          "title": "Nvidia Through VOO: About $108,000 Per $2 Million",
-          "link": "https://www.trefis.com/stock/voo/articles/637348/2-million-in-voo-holds-116-000-of-nvidia-keep-your-own-shares/2026-12-22?.tsrc=rss"
-        }
-      ]
-    },
     {
       "time": "2026-12-22T16:50:18+00:00",
       "symbol": "AMZN",
@@ -6575,6 +6564,20 @@
         {
           "title": "Jefferies reiterates Anthropic as top pick after Opus 5.6 launch",
           "link": "https://finance.yahoo.com/technology/ai/articles/jefferies-reiterates-anthropic-top-pick-082620606.html?.tsrc=rss"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-23T09:14:49+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": [
+        {
+          "title": "Prosus shares rise after Tencent jumps on report of Intel AI chip commitments",
+          "link": "https://finance.yahoo.com/technology/ai/articles/prosus-shares-rise-tencent-jumps-090817123.html?.tsrc=rss"
         }
       ]
     }
