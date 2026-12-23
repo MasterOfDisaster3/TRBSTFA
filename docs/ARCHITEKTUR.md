@@ -43,4 +43,5 @@ Nachrichtenprüfung geschrieben, ausgeführt wird sie nicht. Nach 1, 5 und 20 Ha
 **Weltnachrichten** (`world.py`) nennen oft keine Firma und treffen trotzdem viele Aktien. Der Entscheider sortiert sie in Sekunden und sagt
 für jede Aktie des Bots: leidet, profitiert oder nicht betroffen. Wichtige Ereignisse gehen als Auftrag an den Denker. Er prüft die Folgen beim
 nächsten Rundgang weiter, auch für Aktien, die der Bot noch gar nicht beobachtet. Welches Ereignis welche Branche trifft, steht absichtlich
-nirgends im Code. Auch das läuft zuerst im Schatten.
+nirgends im Code. Auch das läuft zuerst im Schatten. Die Schlagzeilen kommen von Google News und aus der offenen
+Artikelliste des [GDELT Project](https://www.gdeltproject.org) (`gdelt.py`), aus der nur zählt, was mehrere Häuser gleichzeitig melden.
