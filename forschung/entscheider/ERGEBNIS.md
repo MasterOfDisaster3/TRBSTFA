@@ -21,3 +21,33 @@ Gewählt: **pplx-decider-flash**. Der Abstand zu d3:4b ist klein. Mit der auf de
 anderen Hälfte knapp vorn (27 von 28 erkannt, 2 Fehlalarme gegen 26 und 3).
 
 Gemessen ist das Einordnen von Nachrichten, nicht ob sich ein Trade danach lohnt. Das zeigt erst der Schattenbetrieb.
+
+# Ergebnis: Wie schnell sind freie Nachrichtenquellen?
+
+Gemessen am 23.12.2026 auf einem GitHub-Rechner, 17:31 bis 19:00 Wien, jede Quelle einmal je Minute (`quellen.py`). Verspätung heißt: Zeit
+vom angegebenen Veröffentlichungszeitpunkt bis zum ersten Auftauchen im Abruf. Ein einzelner Abend mit wenigen Meldungen, also nur ein Anhalt.
+
+| Quelle | neue Meldungen | Verspätung im Median (Minuten) | innerhalb von 5 Minuten |
+| --- | --- | --- | --- |
+| SCMP | 2 | 0,7 | 2 |
+| MarketWatch | 8 | 3,0 | 8 |
+| CNBC Top | 6 | 5,3 | 3 |
+| CNBC Welt | 2 | 6,3 | 1 |
+| Bloomberg Märkte | 8 | 12,1 | 1 |
+| OilPrice | 2 | 19,5 | 1 |
+| Guardian Wirtschaft | 3 | 150,7 | 0 |
+| Google News Welt | 19 | 1310,2 | 0 |
+
+Keine neue Meldung in dieser Zeit: CNBC Wirtschaft, NYT Wirtschaft, EZB, US-Notenbank, Business Wire. Investing.com lieferte nichts, Google
+lehnte auf GitHub zeitweise ab (429).
+
+**Schnell reicht nicht, der Abruf muss erlaubt sein.** SCMP verbietet automatischen Abruf und die Verarbeitung durch KI ausdrücklich. Für CNBC,
+MarketWatch und Bloomberg ließ sich keine Erlaubnis finden. Angebunden ist keine davon.
+
+**GDELT** erlaubt jede Nutzung mit Quellenangabe. Eine Stunde Messung: 24.513 Artikel aus 3.331 Häusern, aber keine von Reuters, AP, Bloomberg,
+WSJ oder FT. Zwei neue Artikel des Guardian standen nach 8 bis 14 Minuten in der Liste. Zwei Fälle belegen kein Tempo, nur die Größenordnung.
+
+Die Liste erneuert sich etwa alle 15 Minuten und ist 1,4 MB groß, das Zusammenfassen dauert 0,2 Sekunden. Von rund 1.600 englischen
+Schlagzeilen melden mindestens 3 Häuser dasselbe: 55 Meldungen beim ersten Abruf, danach 15 bis 18 neue je Erneuerung. Ab 5 Häusern sind es 26
+und danach 3 bis 4. Gewählt sind 3 Häuser, das schafft der Entscheider in seinen 30 Sekunden. Ob darunter die wichtigen Meldungen sind, zeigt
+erst der Schattenbetrieb.
