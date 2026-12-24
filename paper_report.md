@@ -4,28 +4,28 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,338.00 |
+| Startkapital | 10,000.00 | 9,336.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,372.82 |
-| **Depotwert gesamt** | **10,037.29** | **9,372.82** |
+| Liquidität (Cash) | 10,037.29 | 9,370.81 |
+| **Depotwert gesamt** | **10,037.29** | **9,370.81** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.67 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.71 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- NVDA (volatil): hold – Kein Signal; 4 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- META (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (aufwaerts): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (abwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Kurs 159.17 außerhalb der Kaufzone 139.65–150.70, kein Ausbruch
+- AAPL (aufwaerts): hold – Kurs 344.73
+- MSFT (aufwaerts): hold – Kurs 464.36; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- NVDA (volatil): hold – Kurs 142.51
+- AMZN (aufwaerts): hold – Kurs 273.89; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- GOOGL (abwaerts): hold – Kurs 292.82
+- META (aufwaerts): hold – Kurs 737.38; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- JPM (seitwaerts): hold – Kurs 311.65
+- XOM (aufwaerts): hold – Kurs 159.56
+- KO (aufwaerts): hold – Kurs 93.86
+- SPY (aufwaerts): hold – Kurs 739.81
+- SH (volatil): hold – Kurs 33.17
+- PSQ (abwaerts): hold – Kurs 26.25
+- ANT (ipo): hold – IPO: abwarten – Kurs 159.38 außerhalb der Kaufzone 139.67–150.74, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
