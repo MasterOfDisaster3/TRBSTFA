@@ -4,19 +4,19 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,343.00 |
-| Marktwert Portfolio | 926.97 | 866.07 |
-| Liquidität (Cash) | 9,105.74 | 8,507.49 |
-| **Depotwert gesamt** | **10,032.71** | **9,373.56** |
+| Startkapital | 10,000.00 | 9,341.00 |
+| Marktwert Portfolio | 926.97 | 865.88 |
+| Liquidität (Cash) | 9,105.74 | 8,505.67 |
+| **Depotwert gesamt** | **10,032.71** | **9,371.55** |
 | **Performance seit Start** | **+32.71 (+0.33 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.97 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9343 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 342.43
 - MSFT (aufwaerts): hold – Kurs 460.21
-- NVDA (volatil): hold – Kurs 140.81; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- AMZN (aufwaerts): hold – Kurs 273.24; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- NVDA (volatil): hold – Kurs 140.81; 3 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- AMZN (aufwaerts): hold – Kurs 273.24
 - GOOGL (abwaerts): hold – Kurs 289.42
 - META (aufwaerts): hold – Kurs 730.22; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
 - JPM (seitwaerts): hold – Kurs 308.99
