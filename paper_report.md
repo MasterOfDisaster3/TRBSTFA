@@ -4,28 +4,28 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,332.00 |
+| Startkapital | 10,000.00 | 9,335.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,366.80 |
-| **Depotwert gesamt** | **10,037.29** | **9,366.80** |
+| Liquidität (Cash) | 10,037.29 | 9,369.81 |
+| **Depotwert gesamt** | **10,037.29** | **9,369.81** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.70 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.69 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9332 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.68
-- MSFT (aufwaerts): hold – Kurs 463.79
-- NVDA (volatil): hold – Kurs 142.74; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- AMZN (aufwaerts): hold – Kurs 273.82; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- GOOGL (abwaerts): hold – Kurs 292.36
-- META (aufwaerts): hold – Kurs 740.79
-- JPM (seitwaerts): hold – Kurs 311.23
-- XOM (aufwaerts): hold – Kurs 160.13
-- KO (aufwaerts): hold – Kurs 93.97
-- SPY (aufwaerts): hold – Kurs 739.73
+- AAPL (aufwaerts): hold – Kurs 344.59
+- MSFT (aufwaerts): hold – Kurs 463.90; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- NVDA (volatil): hold – Kurs 142.79
+- AMZN (aufwaerts): hold – Kurs 273.82
+- GOOGL (abwaerts): hold – Kurs 291.89
+- META (aufwaerts): hold – Kurs 738.42
+- JPM (seitwaerts): hold – Kurs 311.03
+- XOM (aufwaerts): hold – Kurs 160.05; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- KO (aufwaerts): hold – Kurs 93.98
+- SPY (aufwaerts): hold – Kurs 739.68
 - SH (volatil): hold – Kurs 33.17
-- PSQ (abwaerts): hold – Kurs 26.23
-- ANT (ipo): hold – IPO: abwarten – Kurs 159.17 außerhalb der Kaufzone 139.65–150.70, kein Ausbruch
+- PSQ (abwaerts): hold – Kurs 26.24
+- ANT (ipo): hold – IPO: abwarten – Kurs 159.37 außerhalb der Kaufzone 139.67–150.74, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
