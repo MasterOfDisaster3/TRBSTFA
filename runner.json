@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9338999710654494,
+  "fx_rate_to_eur": 0.9340000015587807,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2138,6 +2138,10 @@
     {
       "time": "2026-12-24T21:15:58+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-24T21:16:49+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2590,10 +2594,11 @@
       "318f3de6-d5b5-351a-bf65-d2d79e80d08d",
       "39574447-278d-31da-89e3-fdd5e00adfff",
       "db46ec15-7cf0-30af-9ef6-ab7032015c48",
-      "ea41a5ab-9d00-3f67-bac2-efba87c6a9fe",
+      "edce9aed-78e6-3d97-9779-06b2200543eb",
       "cca12d96-696b-34c9-b6ce-771b5dff5907",
       "1965acfe-4651-3d6e-adba-2fbc2c845835",
       "0cc20d30-0c55-3d61-9d01-87cda4264e02",
+      "ea41a5ab-9d00-3f67-bac2-efba87c6a9fe",
       "70a14c01-e912-3fbf-9843-bb03019c5058",
       "cad40da2-b986-3931-871b-beb124e5c3e1",
       "a5ed42dd-661b-3ed7-bfe9-132c97f589d9",
@@ -2873,8 +2878,7 @@
       "94a2cc68-eec0-3582-8ac8-31598d4b55b6",
       "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
       "e8ec69f5-555a-357e-a165-0021d9b8da44",
-      "9564837d-2340-3997-9e9e-92306ed1631f",
-      "a9e642d6-43c9-33fc-899d-7a9a727d02c5"
+      "9564837d-2340-3997-9e9e-92306ed1631f"
     ],
     "AMZN": [
       "87bc04a9-e25b-4c3a-ad32-af7487427972",
@@ -3481,6 +3485,7 @@
       "fe4a398f-268c-3677-8628-e408704442cc",
       "8329cb26-5c55-33ea-ab28-141d6108d730",
       "afe3d6fa-55b6-3e65-8fca-a810744161ab",
+      "909f5859-b3aa-3f27-a064-b448345058eb",
       "43fdfbbe-5281-3236-b83a-450d78f16341",
       "7abe6fe5-394a-3346-85b8-c64e502763de",
       "c6799445-46d8-4da8-9c6d-82acea47c405",
@@ -3491,8 +3496,8 @@
       "3e7d7c2e-2d4c-38c5-a59e-3c04cfa2f46e",
       "fafc355d-89c8-471a-9564-b51155134cc8",
       "fca7dfd1-bfec-3a9f-839f-504c4b592dce",
-      "c318d527-98a7-4c0a-bf2f-45186aab3874",
       "35bb6fec-7061-32db-ad10-015041f802ce",
+      "c318d527-98a7-4c0a-bf2f-45186aab3874",
       "0e8a8a2b-848c-3f5b-8b4c-a15e5bbe9b93",
       "be3c4b2d-ebf2-3186-afc0-3b4c9a0ac150",
       "0f827c2f-32c9-393e-aa71-f400af21ce3b",
@@ -4314,25 +4319,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-23T16:26:51+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T16:26:51+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-23T16:26:51+00:00",
       "symbol": "META",
@@ -6227,6 +6213,24 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-24T21:16:45+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-24T21:16:46+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6235,14 +6239,14 @@
     "ANT": {
       "losses_in_row": 0,
       "last": 157.05,
-      "anchor": 113.79,
+      "anchor": 112.97,
       "zone": [
         139.44,
         150.28
       ],
       "action": "abwarten",
       "why": "Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch",
-      "time": "2026-12-24T14:30:00+00:00"
+      "time": "2026-12-24T18:00:00+00:00"
     }
   },
   "news_block": {
@@ -6264,7 +6268,7 @@
   },
   "relab_pending": {},
   "checked": {
-    "time": "2026-12-24T20:59:05+00:00",
+    "time": "2026-12-24T21:16:49+00:00",
     "by": "GitHub"
   },
   "daily_stand_in": "2026-12-24"
