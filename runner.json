@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9334999593821186,
+  "fx_rate_to_eur": 0.9336999743440337,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2110,6 +2110,10 @@
     {
       "time": "2026-12-24T19:14:03+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-24T19:29:03+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3652,12 +3656,12 @@
     ],
     "JPM": [
       "14ad4895-de1e-4581-9aee-f6b2f88814a5",
+      "60297c19-45da-31bc-bd72-bc165a2e96cd",
       "1f68dcfb-c1e6-3a94-beac-2fb70e914931",
       "25903418-0940-3302-889a-748626b02c78",
       "816818d8-9766-3075-a3d3-123ddbd77e95",
       "8c249613-a649-3086-938b-f352110d2246",
       "d700f27a-b6f4-36ad-b24b-ce8432153414",
-      "c2796913-56e2-3bd3-b40d-e072049c3dce",
       "7c9ca740-ad93-369f-a210-aa9bd498e165",
       "5b1cf93e-d601-30ca-b448-114242231dfb",
       "3143b86d-f395-3da2-86bc-6579058d5bb0",
@@ -3671,6 +3675,7 @@
       "4119b448-c492-3e5d-91a6-ec07465ca81d",
       "bf17de79-3107-35f5-acc4-8d235cf48b06",
       "e1a5deb6-5af8-3f1a-8198-426e78b5bcc2",
+      "c2796913-56e2-3bd3-b40d-e072049c3dce",
       "54aad2de-bcc7-350a-82fb-306ef685dd2c",
       "dd9f8b97-10c6-3d73-b9b7-3f08d4657406",
       "60c3cf8a-09f5-3a74-a5c5-718377693700",
@@ -3956,8 +3961,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4280,15 +4285,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-23T15:56:53+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-23T15:56:54+00:00",
       "symbol": "ANT",
@@ -6197,6 +6193,16 @@
       "asked": false,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-24T19:28:57+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6265,7 +6271,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-24T19:14:03+00:00",
+    "time": "2026-12-24T19:29:03+00:00",
     "by": "GitHub"
   }
 }
