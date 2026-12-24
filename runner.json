@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.934099949467831,
+  "fx_rate_to_eur": 0.9338999710654494,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2130,6 +2130,10 @@
     {
       "time": "2026-12-24T20:44:05+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-24T20:59:05+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2571,6 +2575,7 @@
       "2ce0828a-c2e6-48f8-aba2-32904542e40a",
       "12fd6c31-5dbb-4866-9ae9-61c8c30f9a25",
       "ba325221-3ef6-42e8-a9ce-faafbbfb1dea",
+      "a04e3711-bbbc-31ef-80c9-c7d9ee5865b4",
       "6d5c274e-f523-334e-a51e-6ea595734213",
       "c611dc42-59c6-3110-866c-438a95e23dd7",
       "853b4fe0-41f2-322f-b71a-d4e5909808a6",
@@ -2582,10 +2587,10 @@
       "39574447-278d-31da-89e3-fdd5e00adfff",
       "db46ec15-7cf0-30af-9ef6-ab7032015c48",
       "ea41a5ab-9d00-3f67-bac2-efba87c6a9fe",
-      "70a14c01-e912-3fbf-9843-bb03019c5058",
       "cca12d96-696b-34c9-b6ce-771b5dff5907",
       "1965acfe-4651-3d6e-adba-2fbc2c845835",
       "0cc20d30-0c55-3d61-9d01-87cda4264e02",
+      "70a14c01-e912-3fbf-9843-bb03019c5058",
       "cad40da2-b986-3931-871b-beb124e5c3e1",
       "a5ed42dd-661b-3ed7-bfe9-132c97f589d9",
       "8bb95f58-de28-385b-9a3e-2049fb763160",
@@ -2865,8 +2870,7 @@
       "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
       "e8ec69f5-555a-357e-a165-0021d9b8da44",
       "9564837d-2340-3997-9e9e-92306ed1631f",
-      "a9e642d6-43c9-33fc-899d-7a9a727d02c5",
-      "38369fc9-d137-3aaa-b042-5a9d313381de"
+      "a9e642d6-43c9-33fc-899d-7a9a727d02c5"
     ],
     "AMZN": [
       "87bc04a9-e25b-4c3a-ad32-af7487427972",
@@ -3812,6 +3816,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "d705202a-3e02-3585-aee3-493050d859ed",
       "03d515a8-d7af-3d22-8584-d166e063edf3",
       "2f90d121-6234-34ef-bc09-ba66aed32ff3",
       "166d50ec-1ca1-3207-8cc8-15d57710cbf1",
@@ -3981,8 +3986,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4305,26 +4310,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-23T16:26:50+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T16:26:50+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-23T16:26:51+00:00",
       "symbol": "AMZN",
@@ -6220,6 +6205,24 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-24T20:58:56+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-24T20:59:01+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6288,7 +6291,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-24T20:44:05+00:00",
+    "time": "2026-12-24T20:59:05+00:00",
     "by": "GitHub"
   }
 }
