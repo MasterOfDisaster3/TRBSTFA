@@ -13,6 +13,19 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9355 EUR.
 
+- AAPL (aufwaerts): hold – Kurs 342.43; 1 neue Meldung(en), Sprachmodell: neu_pruefen (indirekte Nachricht über Verkaufsleistungen von Apple, die die Firma direkt betreffen und die Strategie im Fokus nehmen könnte.)
+- MSFT (aufwaerts): hold – Kurs 460.21; 2 neue Meldung(en), Sprachmodell: neu_pruefen (neues Unternehmensevent mit potenzieller Betroffenheit der Strategie (neuer Bedrohungszwang für MSFT), sowie ungewöhnliche Optionenaktivität, die auf mögliche zukünftige Ereignisse hinweisen.)
+- NVDA (volatil): hold – Kurs 140.81; 10 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die strategische Grundlage ändert (Nvidia's Stumbling in China und potenzielle Wettbewerbsdruck von AMD und Intel).)
+- AMZN (aufwaerts): hold – Kurs 273.24; 5 neue Meldung(en), Sprachmodell: unveraendert (die Schlagzeilen beziehen sich auf zukunftige Szenarien und Prognosen, die zurzeit noch nicht Kursrelevant sind. Das aktuelle Lagebild ist neutral, und es gibt keine klaren positive oder negativen Trends, die die Strategie beeinflussen.)
+- GOOGL (abwaerts): hold – Kurs 289.42; 2 neue Meldung(en), Sprachmodell: unveraendert (positive Trends für Google und Neutralität des Lagebildes, ohne klare Kursrelevanz der neuen Nachrichten)
+- META (aufwaerts): hold – Kurs 730.22; 1 neue Meldung(en), Sprachmodell: unveraendert ()
+- JPM (seitwaerts): hold – Kurs 308.99; 1 neue Meldung(en), Sprachmodell: unveraendert (ein Satz auf Deutsch)
+- XOM (aufwaerts): hold – Kurs 159.18
+- KO (aufwaerts): hold – Kurs 93.59
+- SPY (seitwaerts): hold – Kurs 734.44
+- SH (volatil): hold – Kurs 33.37
+- PSQ (abwaerts): hold – Kurs 26.41
+- ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 
