@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9336999743440337,
+  "fx_rate_to_eur": 0.9337999619961611,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2114,6 +2114,10 @@
     {
       "time": "2026-12-24T19:29:03+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-24T19:44:03+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2136,6 +2140,7 @@
       "257fd5be-d95b-38d4-afd9-e7b5626f8ec1",
       "e9caecdf-e0c5-3f73-ae54-19bd3a8994ff",
       "b4756dab-ffd7-3a47-be3e-c0613a5abd8c",
+      "d72d3de1-598e-360a-931d-1d01036466e5",
       "43fdfbbe-5281-3236-b83a-450d78f16341",
       "42b290c5-9933-3fb1-bc8d-b2c5b8455969",
       "b4137648-4a8e-4d78-9848-1e9c5b8d164f",
@@ -2553,20 +2558,25 @@
       "2ce0828a-c2e6-48f8-aba2-32904542e40a",
       "12fd6c31-5dbb-4866-9ae9-61c8c30f9a25",
       "ba325221-3ef6-42e8-a9ce-faafbbfb1dea",
+      "c611dc42-59c6-3110-866c-438a95e23dd7",
+      "853b4fe0-41f2-322f-b71a-d4e5909808a6",
       "aeb7f1d7-e843-3a56-8dd6-d13d9e8b5352",
+      "1cec4924-03d5-347a-8bb7-5306b53831ed",
       "b5290877-ed48-3605-8a7e-1e0e31c9fe84",
       "318f3de6-d5b5-351a-bf65-d2d79e80d08d",
       "39574447-278d-31da-89e3-fdd5e00adfff",
       "ea41a5ab-9d00-3f67-bac2-efba87c6a9fe",
       "70a14c01-e912-3fbf-9843-bb03019c5058",
       "cad40da2-b986-3931-871b-beb124e5c3e1",
+      "cca12d96-696b-34c9-b6ce-771b5dff5907",
+      "1965acfe-4651-3d6e-adba-2fbc2c845835",
+      "a5ed42dd-661b-3ed7-bfe9-132c97f589d9",
+      "0cc20d30-0c55-3d61-9d01-87cda4264e02",
+      "8bb95f58-de28-385b-9a3e-2049fb763160",
       "45a66226-b7aa-3c9e-8e37-d0c6031e57a8",
       "8e63ccd8-0196-32ab-9883-9f51e2f263f5",
       "ce9988f2-a03d-39fc-b972-650ece9e1ea7",
-      "1965acfe-4651-3d6e-adba-2fbc2c845835",
-      "a5ed42dd-661b-3ed7-bfe9-132c97f589d9",
       "9dc71098-22cd-3d98-8483-fd8cd00fb8b8",
-      "8bb95f58-de28-385b-9a3e-2049fb763160",
       "847acdc1-7147-39e4-a834-3ec1341f7928",
       "21cc2314-1206-379e-acee-fb4c3800cf75",
       "8d35b632-419c-36f1-9a46-7ecbe74b660d",
@@ -2843,12 +2853,7 @@
       "38369fc9-d137-3aaa-b042-5a9d313381de",
       "6f5e6b25-3086-379d-8fb6-1af21664dfd6",
       "f0c71529-994d-30e3-acf9-744071d18fb4",
-      "386ee224-4150-3931-bc6a-607890d0e587",
-      "5bde416c-55be-37c1-a161-e9389150abad",
-      "06f2500c-f050-324c-80a7-73a0764c4e02",
-      "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
-      "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
-      "726b05e1-6093-3171-a80d-eee59df55d44"
+      "386ee224-4150-3931-bc6a-607890d0e587"
     ],
     "AMZN": [
       "87bc04a9-e25b-4c3a-ad32-af7487427972",
@@ -4285,25 +4290,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-23T15:56:54+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T16:11:50+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-23T16:11:51+00:00",
       "symbol": "NVDA",
@@ -6203,6 +6189,25 @@
       "asked": false,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-24T19:43:52+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-24T19:43:54+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6211,7 +6216,7 @@
     "ANT": {
       "losses_in_row": 0,
       "last": 157.05,
-      "anchor": 112.96,
+      "anchor": 112.97,
       "zone": [
         139.44,
         150.28
@@ -6271,7 +6276,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-24T19:29:03+00:00",
+    "time": "2026-12-24T19:44:03+00:00",
     "by": "GitHub"
   }
 }
