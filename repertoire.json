@@ -12,7 +12,7 @@
       "generation": 2,
       "train": {
         "net_return_pct": 0.0,
-        "buy_hold_pct": 88.648,
+        "buy_hold_pct": 88.797,
         "max_drawdown_pct": 0.0,
         "trades": 0,
         "fees_paid": 0.0,
@@ -23,7 +23,7 @@
       },
       "test": {
         "net_return_pct": 7.875,
-        "buy_hold_pct": 34.481,
+        "buy_hold_pct": 35.318,
         "max_drawdown_pct": 1.49,
         "trades": 4,
         "fees_paid": 42.453,
@@ -33,12 +33,12 @@
         "max_losses_in_row": 0
       },
       "test_buy_hold": {
-        "net_return_pct": 10.042,
-        "buy_hold_pct": 34.481,
-        "max_drawdown_pct": 19.553,
+        "net_return_pct": 10.759,
+        "buy_hold_pct": 35.318,
+        "max_drawdown_pct": 19.604,
         "trades": 7,
-        "fees_paid": 72.957,
-        "sharpe": 0.459,
+        "fees_paid": 72.989,
+        "sharpe": 0.481,
         "exposure_pct": 90.997,
         "win_rate_pct": 33.333,
         "max_losses_in_row": 1
@@ -65,18 +65,18 @@
       "generation": 1,
       "train": {
         "net_return_pct": 2.385,
-        "buy_hold_pct": 88.648,
+        "buy_hold_pct": 88.797,
         "max_drawdown_pct": 2.127,
         "trades": 4,
         "fees_paid": 42.351,
-        "sharpe": 0.492,
-        "exposure_pct": 0.968,
+        "sharpe": 0.491,
+        "exposure_pct": 0.967,
         "win_rate_pct": 50.0,
         "max_losses_in_row": 1
       },
       "test": {
         "net_return_pct": 9.563,
-        "buy_hold_pct": 34.481,
+        "buy_hold_pct": 35.318,
         "max_drawdown_pct": 2.498,
         "trades": 2,
         "fees_paid": 21.473,
@@ -87,7 +87,7 @@
       },
       "test_buy_hold": {
         "net_return_pct": 0.512,
-        "buy_hold_pct": 34.481,
+        "buy_hold_pct": 35.318,
         "max_drawdown_pct": 0.102,
         "trades": 2,
         "fees_paid": 20.567,
@@ -109,390 +109,6 @@
     }
   },
   "_history": [
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "MSFT",
-      "regime": "aufwaerts",
-      "action": "verbessert",
-      "note": "Ersetzt rsi_reversion(2, 8, 50)",
-      "strategy": "trend_rsi(2, 8, 50, 100)"
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "MSFT",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "MSFT",
-      "regime": "seitwaerts",
-      "action": "verbessert",
-      "note": "Ersetzt trend_rsi(2, 30, 56, 250)",
-      "strategy": "rsi_reversion(5, 30, 40)"
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "MSFT",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "sma_cross(6, 200)"
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "GOOGL",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "rsi_reversion(14, 30, 62)"
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "GOOGL",
-      "regime": "abwaerts",
-      "action": "verbessert",
-      "note": "Ersetzt rsi_reversion(2, 10, 50)",
-      "strategy": "rsi_reversion(2, 10, 88)"
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "GOOGL",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "sma_cross(12, 200)"
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "GOOGL",
-      "regime": "volatil",
-      "action": "verbessert",
-      "note": "Ersetzt rsi_reversion(14, 30, 70)",
-      "strategy": "rsi_reversion(2, 15, 80)"
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "XOM",
-      "regime": "aufwaerts",
-      "action": "verbessert",
-      "note": "Ersetzt sma_cross(6, 50)",
-      "strategy": "rsi_reversion(2, 15, 80)"
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "XOM",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "XOM",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "rsi_reversion(5, 10, 50)"
-    },
-    {
-      "time": "2026-12-21T07:32:20+00:00",
-      "symbol": "XOM",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "rsi_reversion(2, 10, 70)"
-    },
-    {
-      "time": "2026-12-21T08:21:41+00:00",
-      "symbol": "NVDA",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "trend_rsi(2, 10, 56, 160)"
-    },
-    {
-      "time": "2026-12-21T08:21:41+00:00",
-      "symbol": "NVDA",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T08:21:41+00:00",
-      "symbol": "NVDA",
-      "regime": "seitwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T08:21:41+00:00",
-      "symbol": "NVDA",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "rsi_reversion(5, 30, 50)"
-    },
-    {
-      "time": "2026-12-21T08:41:48+00:00",
-      "symbol": "GOOGL",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "rsi_reversion(14, 30, 62)"
-    },
-    {
-      "time": "2026-12-21T08:41:48+00:00",
-      "symbol": "GOOGL",
-      "regime": "abwaerts",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "rsi_reversion(2, 10, 88)"
-    },
-    {
-      "time": "2026-12-21T08:41:48+00:00",
-      "symbol": "GOOGL",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "sma_cross(12, 200)"
-    },
-    {
-      "time": "2026-12-21T08:41:48+00:00",
-      "symbol": "GOOGL",
-      "regime": "volatil",
-      "action": "verbessert",
-      "note": "Ersetzt rsi_reversion(2, 15, 80)",
-      "strategy": "rsi_reversion(3, 20, 65)"
-    },
-    {
-      "time": "2026-12-21T09:36:41+00:00",
-      "symbol": "NVDA",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "trend_rsi(2, 10, 56, 160)"
-    },
-    {
-      "time": "2026-12-21T09:36:41+00:00",
-      "symbol": "NVDA",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T09:36:41+00:00",
-      "symbol": "NVDA",
-      "regime": "seitwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T09:36:41+00:00",
-      "symbol": "NVDA",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "rsi_reversion(5, 30, 50)"
-    },
-    {
-      "time": "2026-12-21T09:51:39+00:00",
-      "symbol": "AMZN",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "rsi_reversion(2, 10, 75)"
-    },
-    {
-      "time": "2026-12-21T09:51:39+00:00",
-      "symbol": "AMZN",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T09:51:39+00:00",
-      "symbol": "AMZN",
-      "regime": "seitwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T09:51:39+00:00",
-      "symbol": "AMZN",
-      "regime": "volatil",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T10:07:11+00:00",
-      "symbol": "AMZN",
-      "regime": "aufwaerts",
-      "action": "verbessert",
-      "note": "Ersetzt rsi_reversion(2, 10, 75)",
-      "strategy": "trend_rsi(3, 20, 70, 200)"
-    },
-    {
-      "time": "2026-12-21T10:07:11+00:00",
-      "symbol": "AMZN",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T10:07:11+00:00",
-      "symbol": "AMZN",
-      "regime": "seitwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T10:07:11+00:00",
-      "symbol": "AMZN",
-      "regime": "volatil",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T10:47:38+00:00",
-      "symbol": "MSFT",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "trend_rsi(2, 8, 50, 100)"
-    },
-    {
-      "time": "2026-12-21T10:47:38+00:00",
-      "symbol": "MSFT",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T10:47:38+00:00",
-      "symbol": "MSFT",
-      "regime": "seitwaerts",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "rsi_reversion(5, 30, 40)"
-    },
-    {
-      "time": "2026-12-21T10:47:38+00:00",
-      "symbol": "MSFT",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "sma_cross(6, 200)"
-    },
-    {
-      "time": "2026-12-21T10:47:38+00:00",
-      "symbol": "META",
-      "regime": "aufwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T10:47:38+00:00",
-      "symbol": "META",
-      "regime": "abwaerts",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "rsi_reversion(2, 20, 40)"
-    },
-    {
-      "time": "2026-12-21T10:47:38+00:00",
-      "symbol": "META",
-      "regime": "seitwaerts",
-      "action": "neu",
-      "note": "Neu ins Repertoire aufgenommen",
-      "strategy": "rsi_reversion(2, 30, 50)"
-    },
-    {
-      "time": "2026-12-21T10:47:38+00:00",
-      "symbol": "META",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "trend_rsi(2, 30, 70, 100)"
-    },
-    {
-      "time": "2026-12-21T10:49:08+00:00",
-      "symbol": "NVDA",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Kein besserer Kandidat gefunden",
-      "strategy": "trend_rsi(2, 10, 56, 160)"
-    },
-    {
-      "time": "2026-12-21T10:49:08+00:00",
-      "symbol": "NVDA",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T10:49:08+00:00",
-      "symbol": "NVDA",
-      "regime": "seitwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T10:49:08+00:00",
-      "symbol": "NVDA",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "rsi_reversion(5, 30, 50)"
-    },
-    {
-      "time": "2026-12-21T11:08:50+00:00",
-      "symbol": "NVDA",
-      "regime": "aufwaerts",
-      "action": "behalten",
-      "note": "Bestehende Strategie bleibt besser",
-      "strategy": "trend_rsi(2, 10, 56, 160)"
-    },
-    {
-      "time": "2026-12-21T11:08:50+00:00",
-      "symbol": "NVDA",
-      "regime": "abwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T11:08:50+00:00",
-      "symbol": "NVDA",
-      "regime": "seitwaerts",
-      "action": "keine",
-      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
-      "strategy": null
-    },
-    {
-      "time": "2026-12-21T11:08:50+00:00",
-      "symbol": "NVDA",
-      "regime": "volatil",
-      "action": "behalten",
-      "note": "Weiterhin bester Kandidat",
-      "strategy": "rsi_reversion(5, 30, 50)"
-    },
     {
       "time": "2026-12-21T11:29:31+00:00",
       "symbol": "NVDA",
@@ -4108,6 +3724,390 @@
       "action": "keine",
       "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
       "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:12+00:00",
+      "symbol": "AAPL",
+      "regime": "aufwaerts",
+      "action": "behalten",
+      "note": "Bestehende Strategie bleibt besser",
+      "strategy": "trend_rsi(5, 20, 50, 80)"
+    },
+    {
+      "time": "2026-12-24T21:16:12+00:00",
+      "symbol": "AAPL",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:12+00:00",
+      "symbol": "AAPL",
+      "regime": "seitwaerts",
+      "action": "behalten",
+      "note": "Weiterhin bester Kandidat",
+      "strategy": "rsi_reversion(5, 30, 50)"
+    },
+    {
+      "time": "2026-12-24T21:16:12+00:00",
+      "symbol": "AAPL",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:12+00:00",
+      "symbol": "MSFT",
+      "regime": "aufwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:12+00:00",
+      "symbol": "MSFT",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:12+00:00",
+      "symbol": "MSFT",
+      "regime": "seitwaerts",
+      "action": "behalten",
+      "note": "Bestehende Strategie bleibt besser",
+      "strategy": "rsi_reversion(2, 10, 56)"
+    },
+    {
+      "time": "2026-12-24T21:16:12+00:00",
+      "symbol": "MSFT",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "NVDA",
+      "regime": "aufwaerts",
+      "action": "behalten",
+      "note": "Kein besserer Kandidat gefunden",
+      "strategy": "sma_cross(20, 50)"
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "NVDA",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "NVDA",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "NVDA",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "AMZN",
+      "regime": "aufwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "AMZN",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "AMZN",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "AMZN",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "GOOGL",
+      "regime": "aufwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "GOOGL",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "GOOGL",
+      "regime": "seitwaerts",
+      "action": "behalten",
+      "note": "Bestehende Strategie bleibt besser",
+      "strategy": "sma_cross(12, 200)"
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "GOOGL",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "META",
+      "regime": "aufwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "META",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "META",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:13+00:00",
+      "symbol": "META",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "JPM",
+      "regime": "aufwaerts",
+      "action": "behalten",
+      "note": "Weiterhin bester Kandidat",
+      "strategy": "rsi_reversion(2, 8, 70)"
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "JPM",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "JPM",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "JPM",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "XOM",
+      "regime": "aufwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "XOM",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "XOM",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "XOM",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "KO",
+      "regime": "aufwaerts",
+      "action": "behalten",
+      "note": "Kein besserer Kandidat gefunden",
+      "strategy": "sma_cross(20, 50)"
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "KO",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "KO",
+      "regime": "seitwaerts",
+      "action": "behalten",
+      "note": "Weiterhin bester Kandidat",
+      "strategy": "rsi_reversion(2, 10, 70)"
+    },
+    {
+      "time": "2026-12-24T21:16:14+00:00",
+      "symbol": "KO",
+      "regime": "volatil",
+      "action": "behalten",
+      "note": "Kein besserer Kandidat gefunden",
+      "strategy": "trend_rsi(2, 25, 70, 100)"
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "SPY",
+      "regime": "aufwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "SPY",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "SPY",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "SPY",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "SH",
+      "regime": "aufwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "SH",
+      "regime": "abwaerts",
+      "action": "behalten",
+      "note": "Weiterhin bester Kandidat",
+      "strategy": "rsi_reversion(2, 30, 88)"
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "SH",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "SH",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "PSQ",
+      "regime": "aufwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "PSQ",
+      "regime": "abwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "PSQ",
+      "regime": "seitwaerts",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
+    },
+    {
+      "time": "2026-12-24T21:16:15+00:00",
+      "symbol": "PSQ",
+      "regime": "volatil",
+      "action": "keine",
+      "note": "Kein Kandidat besteht den Test, Bot bleibt in Cash",
+      "strategy": null
     }
   ],
   "MSFT": {
@@ -4122,18 +4122,18 @@
       "generation": 5,
       "train": {
         "net_return_pct": 1.615,
-        "buy_hold_pct": 129.21,
+        "buy_hold_pct": 130.702,
         "max_drawdown_pct": 1.415,
         "trades": 4,
         "fees_paid": 41.287,
         "sharpe": 0.353,
-        "exposure_pct": 0.692,
+        "exposure_pct": 0.691,
         "win_rate_pct": 50.0,
         "max_losses_in_row": 1
       },
       "test": {
         "net_return_pct": 3.308,
-        "buy_hold_pct": -11.148,
+        "buy_hold_pct": -10.213,
         "max_drawdown_pct": 0.103,
         "trades": 2,
         "fees_paid": 20.911,
@@ -4144,7 +4144,7 @@
       },
       "test_buy_hold": {
         "net_return_pct": -10.365,
-        "buy_hold_pct": -11.148,
+        "buy_hold_pct": -10.213,
         "max_drawdown_pct": 18.93,
         "trades": 12,
         "fees_paid": 112.631,
@@ -4176,18 +4176,18 @@
       "generation": 5,
       "train": {
         "net_return_pct": 26.797,
-        "buy_hold_pct": 1220.049,
+        "buy_hold_pct": 1254.384,
         "max_drawdown_pct": 0.119,
         "trades": 4,
         "fees_paid": 49.741,
         "sharpe": 0.95,
-        "exposure_pct": 0.553,
+        "exposure_pct": 0.552,
         "win_rate_pct": 100.0,
         "max_losses_in_row": 0
       },
       "test": {
         "net_return_pct": 13.854,
-        "buy_hold_pct": -24.531,
+        "buy_hold_pct": -24.252,
         "max_drawdown_pct": 6.516,
         "trades": 2,
         "fees_paid": 21.774,
@@ -4197,13 +4197,13 @@
         "max_losses_in_row": 0
       },
       "test_buy_hold": {
-        "net_return_pct": -7.469,
-        "buy_hold_pct": -24.531,
-        "max_drawdown_pct": 23.108,
+        "net_return_pct": -7.738,
+        "buy_hold_pct": -24.252,
+        "max_drawdown_pct": 22.775,
         "trades": 8,
-        "fees_paid": 80.757,
-        "sharpe": -0.006,
-        "exposure_pct": 84.566,
+        "fees_paid": 80.031,
+        "sharpe": -0.014,
+        "exposure_pct": 84.244,
         "win_rate_pct": 50.0,
         "max_losses_in_row": 1
       },
@@ -4231,18 +4231,18 @@
       "generation": 1,
       "train": {
         "net_return_pct": 5.229,
-        "buy_hold_pct": 179.489,
+        "buy_hold_pct": 178.401,
         "max_drawdown_pct": 0.103,
         "trades": 2,
         "fees_paid": 21.217,
-        "sharpe": 0.932,
-        "exposure_pct": 0.415,
+        "sharpe": 0.931,
+        "exposure_pct": 0.414,
         "win_rate_pct": 100.0,
         "max_losses_in_row": 0
       },
       "test": {
         "net_return_pct": 22.314,
-        "buy_hold_pct": 19.054,
+        "buy_hold_pct": 19.604,
         "max_drawdown_pct": 3.393,
         "trades": 6,
         "fees_paid": 69.766,
@@ -4253,7 +4253,7 @@
       },
       "test_buy_hold": {
         "net_return_pct": -7.752,
-        "buy_hold_pct": 19.054,
+        "buy_hold_pct": 19.604,
         "max_drawdown_pct": 17.266,
         "trades": 14,
         "fees_paid": 152.297,
@@ -4287,18 +4287,18 @@
       "generation": 3,
       "train": {
         "net_return_pct": -7.239,
-        "buy_hold_pct": 143.325,
+        "buy_hold_pct": 143.125,
         "max_drawdown_pct": 7.858,
         "trades": 4,
         "fees_paid": 39.983,
         "sharpe": -0.901,
-        "exposure_pct": 1.383,
+        "exposure_pct": 1.381,
         "win_rate_pct": 0.0,
         "max_losses_in_row": 2
       },
       "test": {
         "net_return_pct": 2.948,
-        "buy_hold_pct": -2.042,
+        "buy_hold_pct": 0.254,
         "max_drawdown_pct": 0.103,
         "trades": 2,
         "fees_paid": 20.984,
@@ -4308,13 +4308,13 @@
         "max_losses_in_row": 0
       },
       "test_buy_hold": {
-        "net_return_pct": -13.993,
-        "buy_hold_pct": -2.042,
-        "max_drawdown_pct": 21.382,
+        "net_return_pct": -12.725,
+        "buy_hold_pct": 0.254,
+        "max_drawdown_pct": 21.546,
         "trades": 12,
-        "fees_paid": 110.219,
-        "sharpe": -0.523,
-        "exposure_pct": 78.457,
+        "fees_paid": 112.512,
+        "sharpe": -0.453,
+        "exposure_pct": 78.135,
         "win_rate_pct": 16.667,
         "max_losses_in_row": 5
       },
@@ -4342,18 +4342,18 @@
       "generation": 3,
       "train": {
         "net_return_pct": 5.058,
-        "buy_hold_pct": 12.37,
+        "buy_hold_pct": 12.847,
         "max_drawdown_pct": 3.053,
         "trades": 4,
         "fees_paid": 44.212,
         "sharpe": 0.489,
-        "exposure_pct": 8.575,
+        "exposure_pct": 8.564,
         "win_rate_pct": 50.0,
         "max_losses_in_row": 1
       },
       "test": {
         "net_return_pct": 14.057,
-        "buy_hold_pct": 41.119,
+        "buy_hold_pct": 40.866,
         "max_drawdown_pct": 8.466,
         "trades": 2,
         "fees_paid": 22.392,
@@ -4363,13 +4363,13 @@
         "max_losses_in_row": 0
       },
       "test_buy_hold": {
-        "net_return_pct": 13.706,
-        "buy_hold_pct": 41.119,
+        "net_return_pct": 14.287,
+        "buy_hold_pct": 40.866,
         "max_drawdown_pct": 8.444,
         "trades": 15,
         "fees_paid": 159.395,
-        "sharpe": 0.743,
-        "exposure_pct": 75.241,
+        "sharpe": 0.769,
+        "exposure_pct": 75.563,
         "win_rate_pct": 28.571,
         "max_losses_in_row": 3
       },
@@ -4394,43 +4394,43 @@
       "since": "2026-12-23T23:40:49+00:00",
       "generation": 2,
       "train": {
-        "net_return_pct": -3.541,
-        "buy_hold_pct": 12.37,
+        "net_return_pct": -3.133,
+        "buy_hold_pct": 12.847,
         "max_drawdown_pct": 5.896,
         "trades": 5,
         "fees_paid": 51.766,
-        "sharpe": -0.447,
-        "exposure_pct": 4.288,
+        "sharpe": -0.39,
+        "exposure_pct": 4.42,
         "win_rate_pct": 0.0,
         "max_losses_in_row": 2
       },
       "test": {
-        "net_return_pct": 6.158,
-        "buy_hold_pct": 41.119,
-        "max_drawdown_pct": 1.014,
+        "net_return_pct": 5.431,
+        "buy_hold_pct": 40.866,
+        "max_drawdown_pct": 1.119,
         "trades": 2,
-        "fees_paid": 21.733,
-        "sharpe": 1.26,
-        "exposure_pct": 4.823,
+        "fees_paid": 21.657,
+        "sharpe": 1.131,
+        "exposure_pct": 4.502,
         "win_rate_pct": 100.0,
         "max_losses_in_row": 0
       },
       "test_buy_hold": {
-        "net_return_pct": 7.702,
-        "buy_hold_pct": 41.119,
-        "max_drawdown_pct": 4.073,
+        "net_return_pct": 6.964,
+        "buy_hold_pct": 40.866,
+        "max_drawdown_pct": 4.074,
         "trades": 12,
-        "fees_paid": 135.15,
-        "sharpe": 0.987,
-        "exposure_pct": 12.219,
+        "fees_paid": 134.331,
+        "sharpe": 0.902,
+        "exposure_pct": 11.897,
         "win_rate_pct": 66.667,
         "max_losses_in_row": 2
       },
       "robust_windows": [
         null,
         null,
-        -0.84,
-        -1.85
+        -1.63,
+        -1.54
       ],
       "widerlegt_wenn": {
         "verluste_in_folge": 3,
@@ -4449,7 +4449,7 @@
       "generation": 2,
       "train": {
         "net_return_pct": 0.0,
-        "buy_hold_pct": 12.37,
+        "buy_hold_pct": 12.847,
         "max_drawdown_pct": 0.0,
         "trades": 0,
         "fees_paid": 0.0,
@@ -4460,7 +4460,7 @@
       },
       "test": {
         "net_return_pct": 13.772,
-        "buy_hold_pct": 41.119,
+        "buy_hold_pct": 40.866,
         "max_drawdown_pct": 6.869,
         "trades": 2,
         "fees_paid": 22.228,
@@ -4471,7 +4471,7 @@
       },
       "test_buy_hold": {
         "net_return_pct": 7.098,
-        "buy_hold_pct": 41.119,
+        "buy_hold_pct": 40.866,
         "max_drawdown_pct": 3.98,
         "trades": 6,
         "fees_paid": 63.371,
@@ -4505,18 +4505,18 @@
       "generation": 2,
       "train": {
         "net_return_pct": 1.666,
-        "buy_hold_pct": -43.685,
+        "buy_hold_pct": -43.898,
         "max_drawdown_pct": 2.798,
         "trades": 8,
         "fees_paid": 88.221,
         "sharpe": 0.244,
-        "exposure_pct": 3.596,
+        "exposure_pct": 3.591,
         "win_rate_pct": 50.0,
         "max_losses_in_row": 1
       },
       "test": {
         "net_return_pct": 2.663,
-        "buy_hold_pct": -9.713,
+        "buy_hold_pct": -9.94,
         "max_drawdown_pct": 2.375,
         "trades": 8,
         "fees_paid": 89.125,
@@ -4526,13 +4526,13 @@
         "max_losses_in_row": 1
       },
       "test_buy_hold": {
-        "net_return_pct": -3.941,
-        "buy_hold_pct": -9.713,
-        "max_drawdown_pct": 12.321,
+        "net_return_pct": -3.574,
+        "buy_hold_pct": -9.94,
+        "max_drawdown_pct": 12.317,
         "trades": 6,
-        "fees_paid": 65.599,
-        "sharpe": -0.212,
-        "exposure_pct": 84.566,
+        "fees_paid": 65.796,
+        "sharpe": -0.186,
+        "exposure_pct": 84.244,
         "win_rate_pct": 66.667,
         "max_losses_in_row": 1
       },

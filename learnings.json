@@ -4423,5 +4423,104 @@
     "missing_info": [],
     "missed": [],
     "time": "2026-12-24T02:54:35+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [
+        {
+          "symbol": "JPM",
+          "day": "2026-12-24",
+          "pnl": 18.06,
+          "regime": "seitwaerts",
+          "strategy": "rsi_reversion(5, 10, 70)"
+        }
+      ],
+      "pnl_total": 18.06,
+      "big_moves": [],
+      "news": [
+        {
+          "symbol": "ANT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "JPM",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "AAPL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "AAPL",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel"
+        },
+        {
+          "symbol": "KO",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel"
+        }
+      ],
+      "falsified": []
+    },
+    "fees_paid": 0.35,
+    "by": "Regel",
+    "lessons": [],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-24T21:16:02+00:00"
   }
 ]

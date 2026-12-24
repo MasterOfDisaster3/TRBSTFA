@@ -1,18 +1,18 @@
 {
   "processed": {
-    "AAPL": "2026-12-23",
-    "MSFT": "2026-12-23",
-    "NVDA": "2026-12-23",
-    "AMZN": "2026-12-23",
-    "GOOGL": "2026-12-23",
-    "META": "2026-12-23",
-    "JPM": "2026-12-23",
-    "XOM": "2026-12-23",
-    "KO": "2026-12-23",
-    "SPY": "2026-12-23",
-    "SH": "2026-12-23",
-    "PSQ": "2026-12-23",
-    "ANT": "2026-12-23"
+    "AAPL": "2026-12-24",
+    "MSFT": "2026-12-24",
+    "NVDA": "2026-12-24",
+    "AMZN": "2026-12-24",
+    "GOOGL": "2026-12-24",
+    "META": "2026-12-24",
+    "JPM": "2026-12-24",
+    "XOM": "2026-12-24",
+    "KO": "2026-12-24",
+    "SPY": "2026-12-24",
+    "SH": "2026-12-24",
+    "PSQ": "2026-12-24",
+    "ANT": "2026-12-24"
   },
   "open": {},
   "regime_stats": {
@@ -2133,6 +2133,10 @@
     },
     {
       "time": "2026-12-24T20:59:05+00:00",
+      "equity": 10037.29
+    },
+    {
+      "time": "2026-12-24T21:15:58+00:00",
       "equity": 10037.29
     }
   ],
@@ -6231,14 +6235,14 @@
     "ANT": {
       "losses_in_row": 0,
       "last": 157.05,
-      "anchor": 112.97,
+      "anchor": 113.79,
       "zone": [
         139.44,
         150.28
       ],
       "action": "abwarten",
       "why": "Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch",
-      "time": "2026-12-24T18:00:00+00:00"
+      "time": "2026-12-24T14:30:00+00:00"
     }
   },
   "news_block": {
@@ -6258,40 +6262,10 @@
     "KO": "2026-12-23",
     "JPM": "2026-12-24"
   },
-  "relab_pending": {
-    "AAPL": {
-      "since": "2026-12-24T03:30:22+00:00",
-      "timeframe": "1d",
-      "count": 1,
-      "reason": "indirekte Nachricht über Verkaufsleistungen von Apple, die die Firma direkt betreffen und die Strategie im Fokus nehmen könnte."
-    },
-    "MSFT": {
-      "since": "2026-12-24T03:30:25+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft"
-    },
-    "NVDA": {
-      "since": "2026-12-24T03:30:41+00:00",
-      "timeframe": "1d",
-      "count": 3,
-      "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft"
-    },
-    "ANT": {
-      "since": "2026-12-24T03:31:34+00:00",
-      "timeframe": "1d",
-      "count": 1,
-      "reason": ""
-    },
-    "GOOGL": {
-      "since": "2026-12-24T15:43:35+00:00",
-      "timeframe": "1d",
-      "count": 1,
-      "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft"
-    }
-  },
+  "relab_pending": {},
   "checked": {
     "time": "2026-12-24T20:59:05+00:00",
     "by": "GitHub"
-  }
+  },
+  "daily_stand_in": "2026-12-24"
 }
