@@ -4,48 +4,48 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,337.00 |
-| Marktwert Portfolio | 926.97 | 865.51 |
-| Liquidität (Cash) | 9,105.74 | 8,502.02 |
-| **Depotwert gesamt** | **10,032.71** | **9,367.54** |
-| **Performance seit Start** | **+32.71 (+0.33 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.97 % | |
+| Startkapital | 10,000.00 | 9,338.00 |
+| Marktwert Portfolio | 0.00 | 0.00 |
+| Liquidität (Cash) | 10,037.29 | 9,372.82 |
+| **Depotwert gesamt** | **10,037.29** | **9,372.82** |
+| **Performance seit Start** | **+37.29 (+0.37 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +1.57 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.43; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- MSFT (aufwaerts): hold – Kurs 460.21
-- NVDA (volatil): hold – Kurs 140.81; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- AMZN (aufwaerts): hold – Kurs 273.24; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- GOOGL (abwaerts): hold – Kurs 289.42
-- META (aufwaerts): hold – Kurs 730.22
-- JPM (seitwaerts): hold – Kurs 308.99
-- XOM (aufwaerts): hold – Kurs 159.18
-- KO (aufwaerts): hold – Kurs 93.59
-- SPY (seitwaerts): hold – Kurs 734.44
-- SH (volatil): hold – Kurs 33.37
-- PSQ (abwaerts): hold – Kurs 26.41
-- ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- META (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- **JPM** (seitwaerts): executed – seitwaerts: rsi_reversion(5, 10, 70) steigt aus
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (aufwaerts): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 158.39 außerhalb der Kaufzone 139.57–150.54, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| JPM | 3 | 304.38 | 308.99 | 926.97 | +1.51 |
+| – | – | – | – | – | – |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
 | Wertpapier | Ordertyp | Stück | Auslösekurs |
 | --- | --- | --- | --- |
-| JPM | Trailing-Stop-Order (Verkauf), 8 % unter Höchstkurs 309.67 | 3 | bei 284.89 USD oder tiefer |
-| JPM | Take-Profit-Order (Limit-Verkauf) | 3 | bei 395.50 USD oder höher |
+| – | – | – | – |
 
 ## Transaktionen (Trades: ausgeführte Käufe und Verkäufe)
 
-Bisher 9 Transaktionen: 5 Käufe, 4 Verkäufe.
+Bisher 10 Transaktionen: 5 Käufe, 5 Verkäufe.
 
 | Datum | Wertpapier | Art | Stück | Ausführungskurs USD | Kurswert USD | Gebühr USD | Grund |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | JPM | Verkauf | 3 | 310.63 | 931.90 | 0.35 | Marktlage: Seitwärtsphase (kein klarer Trend). Verkaufssignal: RSI steigt über 70 (Erholung abgeschlossen). |
 | 2026-12-23 | KO | Verkauf | 10 | 93.52 | 935.23 | 0.35 | Marktlage: Aufwärtstrend (Kurs über dem steigenden 200-Tage-Durchschnitt). Verkaufssignal: RSI steigt über 50 oder Kurs fällt unter diesen Durchschnitt. |
 | 2026-12-22 | PSQ | Verkauf | 37 | 27.18 | 1,005.52 | 0.35 | seitwaerts: keine Strategie für diese Marktlage |
 | 2026-12-22 | SH | Verkauf | 29 | 34.01 | 986.23 | 0.35 | seitwaerts: keine Strategie für diese Marktlage |
@@ -56,4 +56,4 @@ Bisher 9 Transaktionen: 5 Käufe, 4 Verkäufe.
 | 2026-12-18 | JPM | Kauf | 3 | 304.38 | 913.15 | 0.35 | Marktlage: Seitwärtsphase (kein klarer Trend). Kaufsignal: Kurzer Rücksetzer: RSI über 5 Tage fällt unter 10 (überverkauft). Verkaufsbedingung: RSI steigt über 70 (Erholung abgeschlossen). |
 | 2026-12-18 | AAPL | Kauf | 2 | 337.93 | 675.86 | 0.35 | Marktlage: Aufwärtstrend (Kurs über dem steigenden 200-Tage-Durchschnitt). Kaufsignal: Kurzer Rücksetzer: RSI über 5 Tage fällt unter 20 (überverkauft). Verkaufsbedingung: RSI steigt über 70 (Erholung abgeschlossen). |
 
-Geschlossene Positionen mit realisiertem G/V: 4
+Geschlossene Positionen mit realisiertem G/V: 5
