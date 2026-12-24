@@ -9,23 +9,23 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,372.82 |
 | **Depotwert gesamt** | **10,037.29** | **9,372.82** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.69 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.67 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
 - AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (das Schlagzeilenspektrum ist gemischt und die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.)
+- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- NVDA (volatil): hold – Kein Signal; 4 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft)
 - AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- META (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
 - JPM (seitwaerts): hold – Kein Signal
 - XOM (aufwaerts): hold – Kein Signal
 - KO (aufwaerts): hold – Kein Signal
 - SPY (aufwaerts): hold – Kein Signal
 - SH (volatil): hold – Kein Signal
 - PSQ (abwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Kurs 160.44 außerhalb der Kaufzone 139.77–150.95, kein Ausbruch
+- ANT (ipo): hold – IPO: abwarten – Kurs 159.17 außerhalb der Kaufzone 139.65–150.70, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
