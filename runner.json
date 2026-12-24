@@ -2102,6 +2102,10 @@
     {
       "time": "2026-12-24T18:43:39+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-24T18:58:39+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2549,13 +2553,15 @@
       "45a66226-b7aa-3c9e-8e37-d0c6031e57a8",
       "8e63ccd8-0196-32ab-9883-9f51e2f263f5",
       "ce9988f2-a03d-39fc-b972-650ece9e1ea7",
-      "2046ae88-1419-3835-a6ce-228eabd8d4f9",
-      "ad27b532-fac4-3f40-9e6e-05d19876558d",
+      "21cc2314-1206-379e-acee-fb4c3800cf75",
+      "8d35b632-419c-36f1-9a46-7ecbe74b660d",
       "a5ed42dd-661b-3ed7-bfe9-132c97f589d9",
       "9dc71098-22cd-3d98-8483-fd8cd00fb8b8",
       "8b358c3b-f145-3562-b20f-b54781bd4058",
       "8bb95f58-de28-385b-9a3e-2049fb763160",
       "847acdc1-7147-39e4-a834-3ec1341f7928",
+      "2046ae88-1419-3835-a6ce-228eabd8d4f9",
+      "ad27b532-fac4-3f40-9e6e-05d19876558d",
       "189c463c-6d40-3a0a-a68c-e1c9e0583ce4",
       "7abe6fe5-394a-3346-85b8-c64e502763de",
       "779d5488-ae23-3ee5-bbb6-608878018982",
@@ -2834,12 +2840,11 @@
       "726b05e1-6093-3171-a80d-eee59df55d44",
       "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
       "cf0644c2-5180-38c2-ade5-d30f514bb109",
-      "1dd0584b-2276-30f5-99bb-8fc465f4ade9",
-      "d3c4ad27-1789-3a21-824f-d2fa9d4dfb1c",
-      "6d0bb6a1-759e-3f32-955a-bd46d90d84a6"
+      "1dd0584b-2276-30f5-99bb-8fc465f4ade9"
     ],
     "AMZN": [
       "87bc04a9-e25b-4c3a-ad32-af7487427972",
+      "bf2201c1-5078-38a7-a022-b069f622eea5",
       "91b024b6-9386-3c0b-9885-df5620955e5e",
       "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2",
       "fe4a398f-268c-3677-8628-e408704442cc",
@@ -3137,17 +3142,16 @@
       "7da6c6c9-9409-30e9-af76-7683ae52f811",
       "629fba29-4dd5-3c0e-ac8f-5edbf5b40a50",
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2",
-      "ceb5c042-c99e-3b66-82e0-7696a72054c4",
-      "372c22ae-deaf-3a7b-a407-0bdb63279c3d"
+      "ceb5c042-c99e-3b66-82e0-7696a72054c4"
     ],
     "GOOGL": [
-      "9a7b7082-d0f7-4965-ae73-bd568186d814",
       "2ce0828a-c2e6-48f8-aba2-32904542e40a",
       "0ef28540-9360-4616-943a-e80d811f41ea",
       "8bb95f58-de28-385b-9a3e-2049fb763160",
       "43fdfbbe-5281-3236-b83a-450d78f16341",
       "b1a62c74-1452-337d-872e-b52a56b890a2",
       "98bb7764-f88e-3f65-8b10-e4c804a01f09",
+      "8d35b632-419c-36f1-9a46-7ecbe74b660d",
       "3e7d7c2e-2d4c-38c5-a59e-3c04cfa2f46e",
       "8fe96dae-db6c-32e1-a5ba-bcdfa1e11088",
       "7c4631c6-cb15-3a77-aa35-6c6b6a4bbcbd",
@@ -3159,6 +3163,7 @@
       "fafc355d-89c8-471a-9564-b51155134cc8",
       "ea057369-a524-34cb-af4a-f61e1bf026e4",
       "9e1cbc13-45d6-3aa9-b96d-f981a8243362",
+      "9a7b7082-d0f7-4965-ae73-bd568186d814",
       "8beb5ad8-3899-3bbd-8af7-cfe0490b8801",
       "c318d527-98a7-4c0a-bf2f-45186aab3874",
       "832cd794-e559-353a-a1ea-1bca29f374d7",
@@ -3642,12 +3647,12 @@
     ],
     "JPM": [
       "14ad4895-de1e-4581-9aee-f6b2f88814a5",
+      "1f68dcfb-c1e6-3a94-beac-2fb70e914931",
       "25903418-0940-3302-889a-748626b02c78",
       "816818d8-9766-3075-a3d3-123ddbd77e95",
       "8c249613-a649-3086-938b-f352110d2246",
       "d700f27a-b6f4-36ad-b24b-ce8432153414",
       "c2796913-56e2-3bd3-b40d-e072049c3dce",
-      "54aad2de-bcc7-350a-82fb-306ef685dd2c",
       "7c9ca740-ad93-369f-a210-aa9bd498e165",
       "5b1cf93e-d601-30ca-b448-114242231dfb",
       "3143b86d-f395-3da2-86bc-6579058d5bb0",
@@ -3661,6 +3666,7 @@
       "4119b448-c492-3e5d-91a6-ec07465ca81d",
       "bf17de79-3107-35f5-acc4-8d235cf48b06",
       "e1a5deb6-5af8-3f1a-8198-426e78b5bcc2",
+      "54aad2de-bcc7-350a-82fb-306ef685dd2c",
       "dd9f8b97-10c6-3d73-b9b7-3f08d4657406",
       "60c3cf8a-09f5-3a74-a5c5-718377693700",
       "46c24dab-3b4b-3cf0-81c4-29c1d38f4a99",
@@ -3945,8 +3951,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3960,6 +3966,7 @@
       "ad27b532-fac4-3f40-9e6e-05d19876558d",
       "432f43e3-f138-3bff-a950-20aeb22f4600",
       "7c4631c6-cb15-3a77-aa35-6c6b6a4bbcbd",
+      "8d35b632-419c-36f1-9a46-7ecbe74b660d",
       "7f9d393e-40ab-337f-9f9c-e941c3cb6d71",
       "847acdc1-7147-39e4-a834-3ec1341f7928",
       "43fdfbbe-5281-3236-b83a-450d78f16341",
@@ -4248,8 +4255,7 @@
       "a914898a-a82d-371f-9da7-fa0b06183cb2",
       "0041c13a-f446-4514-9870-44cc74a6fade",
       "adfe3ccf-aed0-3109-a0ee-40ae60fef5c8",
-      "2e863df0-01b9-30ac-9056-f76db8afc1f3",
-      "bfca509c-e28e-4dd5-82fd-1ef3d762cd16"
+      "2e863df0-01b9-30ac-9056-f76db8afc1f3"
     ]
   },
   "last_check": {
@@ -4259,64 +4265,16 @@
     "AMZN": "2026-12-24T18:00:00+00:00",
     "GOOGL": "2026-12-24T18:00:00+00:00",
     "META": "2026-12-24T18:00:00+00:00",
-    "JPM": "2026-12-24T17:45:00+00:00",
+    "JPM": "2026-12-24T18:00:00+00:00",
     "XOM": "2026-12-24T17:45:00+00:00",
-    "KO": "2026-12-24T17:45:00+00:00",
+    "KO": "2026-12-24T18:00:00+00:00",
     "SPY": "2026-12-24T18:00:00+00:00",
     "SH": "2026-12-24T18:00:00+00:00",
-    "PSQ": "2026-12-24T17:45:00+00:00",
+    "PSQ": "2026-12-24T18:00:00+00:00",
     "ANT": "2026-12-24T18:00:00+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-23T15:41:51+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T15:41:54+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T15:56:50+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T15:56:50+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T15:56:50+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-23T15:56:51+00:00",
       "symbol": "AMZN",
@@ -6185,6 +6143,54 @@
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-24T18:58:35+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-24T18:58:35+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-24T18:58:36+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-24T18:58:36+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-24T18:58:39+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6253,7 +6259,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-24T18:43:39+00:00",
+    "time": "2026-12-24T18:58:39+00:00",
     "by": "GitHub"
   }
 }
