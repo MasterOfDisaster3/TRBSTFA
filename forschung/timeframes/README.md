@@ -67,12 +67,13 @@ kleineren) plus die Bot-Regel, zusammen 224 Varianten. Weitere Runden ändern nu
 Abstand des Stops, die Grenze für den Bruch, das Verhältnis ab 1,5:1 oder einen Filter für den großen Trend. Jede Variante steht mit
 Ergebnis in `versuche.csv` und zählt als Versuch. Gewählt wird je Timeframe die Variante mit dem höchsten t-Wert ab 300 Trades,
 ohne `bot` und `frueh`. Liegt in einem Timeframe keine Variante im Plus, bleibt die Schlussprüfung dort ungeöffnet.
+Ergänzt am 24.12.: Sie bleibt auch zu, wenn sich die besten Varianten auf neuen Aktien der Entwicklungsjahre nicht wiederholen.
 
 Runde 2 (`runde2`, 900 Varianten) ändert an 18 Kanalstrategien je Timeframe immer nur eine Eigenschaft. Runde 3 (432 Varianten) kombiniert
 Stop und Bruchgrenze mit dem kleinen Abwärtskanal zum Boden, der einzigen Änderung, die in Runde 2 auf Stundenkerzen durchgehend half.
 
 Weil der Mac am 23.12. nicht erreichbar war, liefen die Runden zuerst auf einer zweiten Ziehung: 64 der 410 Aktien, die im Juli 2020 und heute
-im S&P 500 sind, nur mit Kursen bis Ende 2023. Die Aktien aus dem Plan dienen danach als Wiederholung in denselben Jahren.
+im S&P 500 sind, nur mit Kursen bis Ende 2023. Am 24.12. folgten als Wiederholung die nächsten 136 Aktien dieser Ziehung, nur mit Stundenkerzen.
 
 **Bestanden, wenn in der Schlussprüfung alle vier Punkte erfüllt sind**
 1. Durchschnitt je Trade nach Kosten über null, t ≥ 2,5, denn vier Timeframes werden geprüft. Der t-Wert berücksichtigt, dass Trades mit

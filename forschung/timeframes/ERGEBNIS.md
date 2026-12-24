@@ -20,14 +20,43 @@ wird mit zufälligen Tagen derselben Aktie im selben Jahr mit gleich weit entfer
 - **Grenzen:** Gemessen wird ab dem Schluss der Kerze, nicht ab einer Limit-Order auf der Linie. Kosten sind nicht enthalten. Viele
   verschwundene Aktien fehlen bei Yahoo. Über Stunden- und Minutenkerzen sagt der Test nichts.
 
-## Stunden- und Minutenkerzen: Entwicklungsjahre, Zwischenstand (23.12.2026)
+## Stunden- und Minutenkerzen: Entwicklungsjahre (23. und 24.12.2026)
 
-**Bisher ist keine Strategie belegt.** Gerechnet sind 1.668 Varianten in vier Runden, keine kommt auch nur in die Nähe von t = 2,5, weder beim
+### Wiederholung auf 136 neuen Aktien: der Hinweis war Zufall
+
+Dieselben Varianten auf Stundenkerzen, dieselben Jahre, aber 136 Aktien, die in keiner Runde vorkamen (die nächsten aus derselben
+Ziehung). Die Prüfung stand vorher fest: Bleibt der Vorsprung des kleinen Abwärtskanals zum Boden bestehen?
+
+| Kauf mit kleinem Abwärtskanal, 24 Varianten je Kauf | 62 Aktien | 136 neue Aktien |
+| --- | --- | --- |
+| `boden`: Vorsprung vor Zufallskäufen | +0,15 % (t 0,7) | -0,07 % (t -0,3) |
+| `dreh`: Vorsprung vor Zufallskäufen | +0,07 % (t 0,2) | +0,06 % (t 0,2) |
+| Beste Variante aus Runde 3: Gewinn je Trade nach Kosten | +1,02 % (67 Trades) | -0,09 % (163 Trades) |
+
+- **Nein.** Von den zehn Varianten mit dem größten t-Wert gegen den Zufall bleibt auf den neuen Aktien im Mittel +0,01 % übrig.
+- **Auch dort ist nichts belegt:** 65 von 282 Varianten liegen im Plus, der höchste t-Wert ist 1,4, beim Gewinn wie beim Vorsprung.
+- **Später Kauf über der Kanalmitte** (`spaet`) ist als einzige Gruppe auf beiden Aktienmengen meist im Plus, zusammen bis +0,6 % je Trade,
+  t höchstens 0,7. Der
+  Gewinn stammt aus dem Marktanstieg 2021 (+2,4 %), 2022 waren es -1,9 %. Zufallskäufe derselben Aktien bringen fast dasselbe.
+- **Rücksetzer** (RSI 2 über dem 200-Tage-Durchschnitt) mit engem Stop: Vorsprung +0,05 und +0,03 %, also gleiches Vorzeichen, aber nur ein
+  Zehntel der Kosten.
+- **Mehr Aktien helfen kaum:** Sie bewegen sich mit dem Markt, deshalb wächst der t-Wert langsamer als die Zahl der Trades.
+
+**Folge:** Kanalstrategien auf Stundenkerzen werden nicht weiter verfeinert, und keine kommt in den Bot. Die Schlussprüfung bleibt
+ungeöffnet, denn keine Variante hat sie verdient. Die Jahre ab 2024 stehen so für eine bessere Idee unberührt bereit.
+
+**Noch offen sind 5 und 15 Minuten,** denn geprüft sind sie erst auf 8 Aktien. Vor der Wiederholung auf ungefähr 160 neuen Aktien steht fest,
+worauf es ankommt: auf die 15-Minuten-Variante `klein dreh` mit Stop 4 ATR, Verkauf `laufen` oder `ziel` (auf 8 Aktien +0,20 % und -0,03 % je
+Trade, Vorsprung +0,43 % und +0,33 %, t = 1,2 und 1,1), und darauf, ob auf 5 Minuten irgendeine Variante nach Kosten im Plus liegt.
+
+### Vier Runden auf 62 Aktien
+
+**Keine Strategie ist belegt.** Gerechnet sind 1.668 Varianten in vier Runden, keine kommt auch nur in die Nähe von t = 2,5, weder beim
 Gewinn nach Kosten noch beim Vorsprung vor Zufallskäufen. Die Schlussprüfung wurde nicht geöffnet.
 
 Aktien: 62 zufällig gezogene S&P-500-Mitglieder von Juli 2020, die heute noch im Index sind (Startwert 2020, Kurse von Twelve Data bis Ende
 2023). Ausgeschiedene Firmen fehlen, das schönt den Gewinn, aber nicht den Vergleich mit Zufallskäufen. 5- und 15-Minuten-Kerzen liegen erst
-für 8 Aktien und ein Jahr vor. Dividenden sind nicht enthalten. Die im Plan gezogenen 64 Aktien folgen, wenn der Mac wieder erreichbar ist.
+für 8 Aktien und ein Jahr vor. Dividenden sind nicht enthalten. 
 
 | Timeframe | Varianten ab 100 Trades | davon im Plus | höchster t-Wert Gewinn | höchster t-Wert gegen Zufall |
 | --- | --- | --- | --- | --- |
@@ -45,9 +74,8 @@ Ohne Bot-Regel und ohne `frueh`, Kosten 0,17 % je Order.
 - **Kauf am Boden** ist auf Stundenkerzen nicht besser als ein späterer Kauf (-0,30 % gegen -0,02 % je Trade, beides nicht belegt).
 - **Weiter Stop:** Auf Stunden- und Tageskerzen steigt der Gewinn je Trade mit dem Abstand, der von Zufallskäufen aber ebenso. Das ist der
   steigende Markt bei längerer Haltedauer, kein Vorteil der Regel.
-- **Einziger Hinweis:** Führt auf Stundenkerzen ein kleiner Abwärtskanal zum Boden des mittleren Aufwärtskanals, verbessern sich alle sechs
+- **Einziger Hinweis (auf neuen Aktien nicht bestätigt, siehe oben):** Führt auf Stundenkerzen ein kleiner Abwärtskanal zum Boden des mittleren Aufwärtskanals, verbessern sich alle sechs
   Paare in Runde 2, im Mittel von -0,37 % auf -0,01 % je Trade. In Runde 3 liegen 48 solche Varianten im Mittel 0,09 Punkte vor dem Zufall, die beste
-  bei +1,02 % je Trade mit nur 67 Trades und t = 1,0. Das kann Zufall sein. Um 0,4 Punkte zu belegen, braucht es ungefähr 1.200 Trades,
-  also mehrere hundert Aktien.
+  bei +1,02 % je Trade mit nur 67 Trades und t = 1,0. Das kann Zufall sein.
 - **Regeln aus Studien:** Der Rücksetzer (RSI 2 über dem 200-Tage-Durchschnitt) ist auf Stundenkerzen mit +0,1 bis +0,6 % je Trade im Plus, der
   Vorsprung vor Zufallskäufen beträgt höchstens 0,2 Punkte (t = 0,7). Jahreshoch und Sturz in einer Stunde bringen keinen Vorsprung.
