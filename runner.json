@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9337999619961611,
+  "fx_rate_to_eur": 0.934099949467831,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2126,6 +2126,10 @@
     {
       "time": "2026-12-24T20:29:05+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-24T20:44:05+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3167,6 +3171,7 @@
       "7895c70a-3a98-3ad7-b4d3-d7c3f9526fc2"
     ],
     "GOOGL": [
+      "1cfb94cc-5463-3d80-841d-f8d6cc898c6e",
       "7ff3cc43-f6ed-3489-b2d3-ea66b80cd18a",
       "aeb7f1d7-e843-3a56-8dd6-d13d9e8b5352",
       "2ce0828a-c2e6-48f8-aba2-32904542e40a",
@@ -3976,8 +3981,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -3990,7 +3995,7 @@
       "6feccef6-b366-37dd-b9d7-bca1d02cb80f",
       "ad27b532-fac4-3f40-9e6e-05d19876558d",
       "432f43e3-f138-3bff-a950-20aeb22f4600",
-      "7c4631c6-cb15-3a77-aa35-6c6b6a4bbcbd",
+      "5321c5fc-5cfb-3951-9ee4-a07a0cf71b97",
       "d870c290-d96e-4f63-b251-d25bbba9fe05",
       "db46ec15-7cf0-30af-9ef6-ab7032015c48",
       "8d35b632-419c-36f1-9a46-7ecbe74b660d",
@@ -3998,6 +4003,7 @@
       "43fdfbbe-5281-3236-b83a-450d78f16341",
       "2369caf7-1736-395c-a738-d446ed111c86",
       "b1a62c74-1452-337d-872e-b52a56b890a2",
+      "7c4631c6-cb15-3a77-aa35-6c6b6a4bbcbd",
       "7f9d393e-40ab-337f-9f9c-e941c3cb6d71",
       "440b9f67-4538-311c-a5a6-1932fd6d2aaf",
       "35bb6fec-7061-32db-ad10-015041f802ce",
@@ -4279,8 +4285,7 @@
       "bf07146c-5197-4da0-b4b5-beaa0e2e259c",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "53c48ab6-f4b7-3762-b02b-d30660737006",
-      "a914898a-a82d-371f-9da7-fa0b06183cb2",
-      "0041c13a-f446-4514-9870-44cc74a6fade"
+      "a914898a-a82d-371f-9da7-fa0b06183cb2"
     ]
   },
   "last_check": {
@@ -4300,26 +4305,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-23T16:11:54+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T16:26:50+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-23T16:26:50+00:00",
       "symbol": "MSFT",
@@ -6216,6 +6201,25 @@
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-24T20:43:58+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-24T20:44:05+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6284,7 +6288,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-24T20:29:05+00:00",
+    "time": "2026-12-24T20:44:05+00:00",
     "by": "GitHub"
   }
 }
