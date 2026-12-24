@@ -1,16 +1,16 @@
 # IPO-Analyse ANT
 
-Seit Börsengang 2026-11-19 (23 Handelstage): Kurs 152.91 USD, Ausgabepreis 83.0 USD (+84.2 %).
-Schwankung (annualisiert) 94 %, durchschnittliche Tagesspanne (ATR) 12.05 USD.
+Seit Börsengang 2026-11-19 (24 Handelstage): Kurs 152.91 USD, Ausgabepreis 83.0 USD (+84.2 %).
+Schwankung (annualisiert) 101 %, durchschnittliche Tagesspanne (ATR) 12.38 USD.
 
 | Marke | USD |
 | --- | --- |
 | Allzeithoch | 155.99 |
-| 5-Tage-Schnitt | 145.08 |
-| 10-Tage-Schnitt | 133.41 |
-| Anker (VWAP seit IPO) | 112.11 |
-| Kaufzone | 133.41–145.08 |
-| Stop-Abstand (2 x ATR) | 24.10 |
+| 5-Tage-Schnitt | 146.37 |
+| 10-Tage-Schnitt | 135.35 |
+| Anker (VWAP seit IPO) | 112.95 |
+| Kaufzone | 135.35–146.37 |
+| Stop-Abstand (2 x ATR) | 24.75 |
 
 **Entscheidung jetzt:** abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 

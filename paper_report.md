@@ -1,31 +1,18 @@
-# Paper-Trading 2026-12-23 (Spielgeld, keine echten Orders)
+# Paper-Trading 2026-12-24 (Spielgeld, keine echten Orders)
 
 Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,365.00 |
-| Marktwert Portfolio | 926.97 | 868.11 |
-| Liquidität (Cash) | 9,105.74 | 8,527.52 |
-| **Depotwert gesamt** | **10,032.71** | **9,395.63** |
+| Startkapital | 10,000.00 | 9,355.00 |
+| Marktwert Portfolio | 926.97 | 867.18 |
+| Liquidität (Cash) | 9,105.74 | 8,518.42 |
+| **Depotwert gesamt** | **10,032.71** | **9,385.60** |
 | **Performance seit Start** | **+32.71 (+0.33 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.97 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9355 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (abwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Terminfenster: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung) am 2026-12-21, keine neuen Käufe
 
 ## Portfolio (gehaltene Wertpapiere)
 

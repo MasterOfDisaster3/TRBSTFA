@@ -4322,5 +4322,106 @@
     "missing_info": [],
     "missed": [],
     "time": "2026-12-23T23:40:40+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [
+        {
+          "symbol": "KO",
+          "day": "2026-12-23",
+          "pnl": 0.27,
+          "regime": "aufwaerts",
+          "strategy": "trend_rsi(4, 30, 50, 100)"
+        }
+      ],
+      "pnl_total": 0.27,
+      "big_moves": [],
+      "news": [
+        {
+          "symbol": "ANT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "META",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "META",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "kauf_pausieren",
+          "reason": "Stichwortregel: negative Meldung, Käufe pausiert"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 3 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "META",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "MSFT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel"
+        }
+      ],
+      "falsified": []
+    },
+    "fees_paid": 0.35,
+    "by": "Regel",
+    "lessons": [
+      "Gebühren übersteigen das Handelsergebnis: weniger, dafür größere Bewegungen handeln"
+    ],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-24T02:54:35+00:00"
   }
 ]
