@@ -4,28 +4,28 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,337.00 |
+| Startkapital | 10,000.00 | 9,333.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,371.82 |
-| **Depotwert gesamt** | **10,037.29** | **9,371.82** |
+| Liquidität (Cash) | 10,037.29 | 9,367.80 |
+| **Depotwert gesamt** | **10,037.29** | **9,367.80** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.67 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.76 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9337 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9333 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 345.55
-- MSFT (aufwaerts): hold – Kurs 466.40
-- NVDA (volatil): hold – Kurs 141.75; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- AMZN (aufwaerts): hold – Kurs 274.32; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- GOOGL (abwaerts): hold – Kurs 293.07; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- META (aufwaerts): hold – Kurs 736.95
-- JPM (seitwaerts): hold – Kurs 311.57
-- XOM (aufwaerts): hold – Kurs 159.92
-- KO (aufwaerts): hold – Kurs 94.06
-- SPY (aufwaerts): hold – Kurs 739.55
-- SH (volatil): hold – Kurs 33.17
-- PSQ (abwaerts): hold – Kurs 26.32
-- ANT (ipo): hold – IPO: abwarten – Kurs 156.96 außerhalb der Kaufzone 139.43–150.26, kein Ausbruch
+- AAPL (aufwaerts): hold – Kurs 345.67
+- MSFT (aufwaerts): hold – Kurs 466.63
+- NVDA (volatil): hold – Kurs 141.83
+- AMZN (aufwaerts): hold – Kurs 274.21
+- GOOGL (abwaerts): hold – Kurs 292.91; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- META (aufwaerts): hold – Kurs 736.89
+- JPM (seitwaerts): hold – Kurs 311.72
+- XOM (aufwaerts): hold – Kurs 160.18
+- KO (aufwaerts): hold – Kurs 94.16
+- SPY (aufwaerts): hold – Kurs 740.21
+- SH (volatil): hold – Kurs 33.14
+- PSQ (abwaerts): hold – Kurs 26.30
+- ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
