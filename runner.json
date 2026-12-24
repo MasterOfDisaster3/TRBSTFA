@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9336000081021881,
+  "fx_rate_to_eur": 0.9334999593821186,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2106,6 +2106,10 @@
     {
       "time": "2026-12-24T18:58:39+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-24T19:14:03+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2545,21 +2549,24 @@
       "2ce0828a-c2e6-48f8-aba2-32904542e40a",
       "12fd6c31-5dbb-4866-9ae9-61c8c30f9a25",
       "ba325221-3ef6-42e8-a9ce-faafbbfb1dea",
+      "aeb7f1d7-e843-3a56-8dd6-d13d9e8b5352",
       "b5290877-ed48-3605-8a7e-1e0e31c9fe84",
       "318f3de6-d5b5-351a-bf65-d2d79e80d08d",
       "39574447-278d-31da-89e3-fdd5e00adfff",
       "ea41a5ab-9d00-3f67-bac2-efba87c6a9fe",
+      "70a14c01-e912-3fbf-9843-bb03019c5058",
       "cad40da2-b986-3931-871b-beb124e5c3e1",
       "45a66226-b7aa-3c9e-8e37-d0c6031e57a8",
       "8e63ccd8-0196-32ab-9883-9f51e2f263f5",
       "ce9988f2-a03d-39fc-b972-650ece9e1ea7",
-      "21cc2314-1206-379e-acee-fb4c3800cf75",
-      "8d35b632-419c-36f1-9a46-7ecbe74b660d",
+      "1965acfe-4651-3d6e-adba-2fbc2c845835",
       "a5ed42dd-661b-3ed7-bfe9-132c97f589d9",
       "9dc71098-22cd-3d98-8483-fd8cd00fb8b8",
-      "8b358c3b-f145-3562-b20f-b54781bd4058",
       "8bb95f58-de28-385b-9a3e-2049fb763160",
       "847acdc1-7147-39e4-a834-3ec1341f7928",
+      "21cc2314-1206-379e-acee-fb4c3800cf75",
+      "8d35b632-419c-36f1-9a46-7ecbe74b660d",
+      "8b358c3b-f145-3562-b20f-b54781bd4058",
       "2046ae88-1419-3835-a6ce-228eabd8d4f9",
       "ad27b532-fac4-3f40-9e6e-05d19876558d",
       "189c463c-6d40-3a0a-a68c-e1c9e0583ce4",
@@ -2837,10 +2844,7 @@
       "06f2500c-f050-324c-80a7-73a0764c4e02",
       "12f64b6b-1b17-34ca-9cff-8f4682ea263b",
       "8572c31b-acc4-3cc1-8ac9-4baa5c32a8c7",
-      "726b05e1-6093-3171-a80d-eee59df55d44",
-      "0ac0ab5a-15ac-3514-8193-cf420ecb9f1f",
-      "cf0644c2-5180-38c2-ade5-d30f514bb109",
-      "1dd0584b-2276-30f5-99bb-8fc465f4ade9"
+      "726b05e1-6093-3171-a80d-eee59df55d44"
     ],
     "AMZN": [
       "87bc04a9-e25b-4c3a-ad32-af7487427972",
@@ -3145,6 +3149,7 @@
       "ceb5c042-c99e-3b66-82e0-7696a72054c4"
     ],
     "GOOGL": [
+      "aeb7f1d7-e843-3a56-8dd6-d13d9e8b5352",
       "2ce0828a-c2e6-48f8-aba2-32904542e40a",
       "0ef28540-9360-4616-943a-e80d811f41ea",
       "8bb95f58-de28-385b-9a3e-2049fb763160",
@@ -4275,25 +4280,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-23T15:56:51+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T15:56:51+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-23T15:56:53+00:00",
       "symbol": "SPY",
@@ -6191,6 +6177,26 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-24T19:13:54+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-24T19:13:56+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6259,7 +6265,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-24T18:58:39+00:00",
+    "time": "2026-12-24T19:14:03+00:00",
     "by": "GitHub"
   }
 }
