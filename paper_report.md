@@ -4,28 +4,28 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,340.00 |
+| Startkapital | 10,000.00 | 9,338.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,374.83 |
-| **Depotwert gesamt** | **10,037.29** | **9,374.83** |
+| Liquidität (Cash) | 10,037.29 | 9,372.82 |
+| **Depotwert gesamt** | **10,037.29** | **9,372.82** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.73 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.69 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9340 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9338 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.77; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- MSFT (aufwaerts): hold – Kurs 464.08
-- NVDA (volatil): hold – Kurs 142.66; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- AMZN (aufwaerts): hold – Kurs 274.05; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- GOOGL (abwaerts): hold – Kurs 292.23
-- META (aufwaerts): hold – Kurs 738.46
-- JPM (seitwaerts): hold – Kurs 311.67
-- XOM (aufwaerts): hold – Kurs 159.89
-- KO (aufwaerts): hold – Kurs 94.01
-- SPY (aufwaerts): hold – Kurs 739.98
-- SH (volatil): hold – Kurs 33.15
-- PSQ (abwaerts): hold – Kurs 26.24
-- ANT (ipo): hold – IPO: abwarten – Kurs 159.79 außerhalb der Kaufzone 139.71–150.82, kein Ausbruch
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (das Schlagzeilenspektrum ist gemischt und die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.)
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (aufwaerts): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 160.44 außerhalb der Kaufzone 139.77–150.95, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
