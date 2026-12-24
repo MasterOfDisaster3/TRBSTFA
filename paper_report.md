@@ -9,23 +9,23 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,369.81 |
 | **Depotwert gesamt** | **10,037.29** | **9,369.81** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.69 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.73 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9335 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.59
-- MSFT (aufwaerts): hold – Kurs 463.90; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- NVDA (volatil): hold – Kurs 142.79
-- AMZN (aufwaerts): hold – Kurs 273.82
-- GOOGL (abwaerts): hold – Kurs 291.89
-- META (aufwaerts): hold – Kurs 738.42
-- JPM (seitwaerts): hold – Kurs 311.03
-- XOM (aufwaerts): hold – Kurs 160.05; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
-- KO (aufwaerts): hold – Kurs 93.98
-- SPY (aufwaerts): hold – Kurs 739.68
-- SH (volatil): hold – Kurs 33.17
-- PSQ (abwaerts): hold – Kurs 26.24
-- ANT (ipo): hold – IPO: abwarten – Kurs 159.37 außerhalb der Kaufzone 139.67–150.74, kein Ausbruch
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft)
+- NVDA (volatil): hold – Kein Signal; 4 neue Meldung(en), Regel: kauf_pausieren (Stichwortregel: negative Meldung, Käufe pausiert)
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft)
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (aufwaerts): hold – Kein Signal
+- SH (volatil): hold – Kein Signal
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 159.56 außerhalb der Kaufzone 139.69–150.78, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
