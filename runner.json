@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9336000081021881,
+  "fx_rate_to_eur": 0.9332000456554054,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2150,6 +2150,10 @@
     {
       "time": "2026-12-25T07:25:06+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-25T09:41:26+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2158,7 +2162,6 @@
   "news_seen": {
     "AAPL": [
       "0ef28540-9360-4616-943a-e80d811f41ea",
-      "bad0a6c6-c12c-4211-bedc-07570c19d02d",
       "755d6761-5e84-39f7-88e8-7b5ffa4f2143",
       "7102803e-9ae7-3b22-a1b0-a576158dd245",
       "1196b4d6-33b0-3b88-9b2e-3b6269a4556e",
@@ -2166,6 +2169,7 @@
       "b5929451-ed0e-32f5-aaaf-3888b356bdde",
       "3e7d7c2e-2d4c-38c5-a59e-3c04cfa2f46e",
       "66fc0d7f-7bd1-37a5-8f19-9d42158913ba",
+      "bad0a6c6-c12c-4211-bedc-07570c19d02d",
       "9a7b7082-d0f7-4965-ae73-bd568186d814",
       "c318d527-98a7-4c0a-bf2f-45186aab3874",
       "4e7b1454-7227-394b-b22c-39380243c83b",
@@ -2596,6 +2600,26 @@
       "5ac47ded-b0f9-36fc-9404-88a5af651ca5"
     ],
     "NVDA": [
+      "019e7d89-8966-313c-9507-9d94fb4ce430",
+      "76c6af31-f8e8-3813-8520-660319262f56",
+      "b551fcc2-4db8-3da8-9c7c-8465aafc6638",
+      "552d8ff2-99fd-3884-bc9d-566e3a855484",
+      "c15cacb8-ec99-31ac-a79b-e1a66c9ce8f4",
+      "ebd88111-ad19-3d24-975b-da18d059b5e1",
+      "173a8451-ede4-3fc4-a31d-f0f4b999bca8",
+      "0dac3d6c-0d4d-39e2-bcb9-32bad9fe00ae",
+      "92268f8b-ee20-3697-8e0b-fc2f1187288e",
+      "ec11f565-8df8-3e2d-9c58-8cf17146473d",
+      "3abb4475-701a-32f3-96fc-92e612c1c766",
+      "3608148a-4bc3-3111-bfec-8a9882a2c3b5",
+      "f04deaff-70f8-3efb-9b8b-febf13201553",
+      "e022b50b-e846-3e94-9915-c058c6237d83",
+      "ad7cf2be-a550-30ed-aa38-2cd503aefa6f",
+      "8e926a52-0ecc-361e-8584-b4142543cb31",
+      "db32835c-bcf6-3384-8370-1284335bcaa4",
+      "8a793a49-2257-3507-ac55-bb3bd0780c64",
+      "f593761f-72f6-3fd0-91fb-48ac16768d1f",
+      "444a12b5-9c0d-34d9-9016-cb28c2eaab80",
       "e729067e-1941-4cea-8966-ca15ae088a65",
       "2ce0828a-c2e6-48f8-aba2-32904542e40a",
       "12fd6c31-5dbb-4866-9ae9-61c8c30f9a25",
@@ -2875,27 +2899,7 @@
       "d0ed07a8-fff2-3142-8629-02e6e6d7d63b",
       "3fdf3962-5506-3424-a241-b862f7a5f722",
       "bcce1030-acde-39dd-be4c-3a7974be0c47",
-      "ec957efb-2ad8-3c24-98f5-1c9c6cd4faa5",
-      "592c2b3b-987d-3430-87c5-4487271ea785",
-      "19330254-86da-31d9-9360-ee06f9488507",
-      "807b6d4b-9614-3f0a-9e6f-20e2f63db992",
-      "5c6128dc-35f3-3d88-9e52-abcf20843366",
-      "20626d65-33c4-336e-94bd-3ee1cf380050",
-      "a0c7bc14-d9a9-3720-a201-d790eec1caa9",
-      "45c5ac57-b716-3782-bbe7-37d1b5957470",
-      "dfbfe10b-5762-323e-acb5-14c7e014add4",
-      "2352680c-a575-3182-add6-af5356454c1a",
-      "bf0262ea-f3c4-33b2-9e4c-9e4f72e23e48",
-      "09cf33c2-870b-3597-9253-e25335ffdc08",
-      "5aa074c8-5df5-30bb-b52a-b595ea0c0377",
-      "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
-      "f198300b-7481-35a3-9589-29b141248b41",
-      "13beb6b6-f640-34d6-b69b-aa5d9775fa0b",
-      "35bdc641-6bfc-3853-88e9-60878c8fa315",
-      "94a2cc68-eec0-3582-8ac8-31598d4b55b6",
-      "b3fcafff-5aa5-3e65-af1c-e4dffcbcc482",
-      "e8ec69f5-555a-357e-a165-0021d9b8da44",
-      "9564837d-2340-3997-9e9e-92306ed1631f"
+      "ec957efb-2ad8-3c24-98f5-1c9c6cd4faa5"
     ],
     "AMZN": [
       "62e77659-1551-3004-b3eb-a3e45973c0ad",
@@ -3710,15 +3714,15 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
-      "14ad4895-de1e-4581-9aee-f6b2f88814a5",
       "60297c19-45da-31bc-bd72-bc165a2e96cd",
       "1f68dcfb-c1e6-3a94-beac-2fb70e914931",
+      "14ad4895-de1e-4581-9aee-f6b2f88814a5",
       "25903418-0940-3302-889a-748626b02c78",
       "816818d8-9766-3075-a3d3-123ddbd77e95",
       "8c249613-a649-3086-938b-f352110d2246",
-      "d700f27a-b6f4-36ad-b24b-ce8432153414",
       "7c9ca740-ad93-369f-a210-aa9bd498e165",
       "5b1cf93e-d601-30ca-b448-114242231dfb",
+      "825dc796-f82c-3b8c-932f-eed7eb176031",
       "3143b86d-f395-3da2-86bc-6579058d5bb0",
       "024707d2-aeae-398c-99e0-a55257cb166c",
       "39e9d080-b2ce-31b6-a7af-cfd448f24167",
@@ -3730,6 +3734,7 @@
       "4119b448-c492-3e5d-91a6-ec07465ca81d",
       "bf17de79-3107-35f5-acc4-8d235cf48b06",
       "e1a5deb6-5af8-3f1a-8198-426e78b5bcc2",
+      "d700f27a-b6f4-36ad-b24b-ce8432153414",
       "c2796913-56e2-3bd3-b40d-e072049c3dce",
       "54aad2de-bcc7-350a-82fb-306ef685dd2c",
       "dd9f8b97-10c6-3d73-b9b7-3f08d4657406",
@@ -4020,8 +4025,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4031,17 +4036,20 @@
       "71755fa2-81cd-3776-8929-0a1a9d19bf67",
       "63498ea4-b088-3a33-965d-a40aea53f2de",
       "94299dd5-2564-379a-a8b1-b2be0013c542",
-      "2d4d552c-3e1a-38e6-bfb5-5c97ea72c82d",
-      "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2",
+      "1b7dc775-bdda-3b13-b58b-d80f98310e0a",
+      "e7df7f17-1a64-37e5-b6e4-9df14e0e44c8",
+      "50525bda-b7b6-31f4-848c-89ad0043d149",
       "5321c5fc-5cfb-3951-9ee4-a07a0cf71b97",
       "d870c290-d96e-4f63-b251-d25bbba9fe05",
       "db46ec15-7cf0-30af-9ef6-ab7032015c48",
-      "8d35b632-419c-36f1-9a46-7ecbe74b660d",
       "78280957-b67b-3dd3-b2f4-daf444694b08",
       "4e7b1454-7227-394b-b22c-39380243c83b",
       "847acdc1-7147-39e4-a834-3ec1341f7928",
       "43fdfbbe-5281-3236-b83a-450d78f16341",
       "b1a62c74-1452-337d-872e-b52a56b890a2",
+      "2d4d552c-3e1a-38e6-bfb5-5c97ea72c82d",
+      "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2",
+      "8d35b632-419c-36f1-9a46-7ecbe74b660d",
       "6feccef6-b366-37dd-b9d7-bca1d02cb80f",
       "ad27b532-fac4-3f40-9e6e-05d19876558d",
       "432f43e3-f138-3bff-a950-20aeb22f4600",
@@ -4321,10 +4329,7 @@
       "55b54d0b-e361-3006-8f8c-4c2523778753",
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "683c2eed-2999-3b99-81e5-139a05248b50",
-      "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f",
-      "3aaad1b8-78a7-4594-b759-002f2d683e50",
-      "7d47a4b9-0eef-32d0-8b41-c08a01f9b2dc",
-      "97197dde-2dbf-337c-a425-c2491c0d2289"
+      "4f7befeb-f1d5-3ddd-a05e-f21a4eab339f"
     ]
   },
   "last_check": {
@@ -4344,35 +4349,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-23T18:06:09+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T18:06:09+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 3 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-23T18:06:10+00:00",
-      "symbol": "XOM",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-23T18:06:10+00:00",
       "symbol": "SPY",
@@ -6255,6 +6231,34 @@
       "by": "Sprachmodell",
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-25T08:07:02+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beinhalten sowohl positive als auch negative Indikationen, und es gibt keine klaren Anzeichen für einen schnellen Kursumschwung. Die Strategie rechnet auf dem Tageskerzenrahmen, und die nächste Kerze beendet erst mit dem Tagesabschluss. Geopolitische Unsicherheit und Makroindikatore",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-25T09:23:45+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-25T09:41:26+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 3 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
     }
   ],
