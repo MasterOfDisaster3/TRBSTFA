@@ -13,18 +13,18 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9332 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeile weist auf eine signifikante Verkaufstransaktion in NVDA hin, die die strategische Position der Firma beeinflussen könnte. Dies ist ein firmenspezifisches Ereignis, das die Grundlage für die Strategie ändern könnte.)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (aufwaerts): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 345.67
+- MSFT (aufwaerts): hold – Kurs 466.63; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- AMZN (aufwaerts): hold – Kurs 274.21
+- GOOGL (abwaerts): hold – Kurs 292.91
+- META (aufwaerts): hold – Kurs 736.89
+- JPM (seitwaerts): hold – Kurs 311.50
+- XOM (aufwaerts): hold – Kurs 160.04
+- KO (aufwaerts): hold – Kurs 94.07
+- SPY (aufwaerts): hold – Kurs 740.23
+- SH (volatil): hold – Kurs 33.16
+- PSQ (abwaerts): hold – Kurs 26.30
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
