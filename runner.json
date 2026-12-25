@@ -2230,6 +2230,10 @@
     {
       "time": "2026-12-25T17:51:53+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-25T18:06:54+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2426,7 +2430,7 @@
       "9706f0af-3b6a-39f8-af86-305114fcab0e",
       "0dac3d6c-0d4d-39e2-bcb9-32bad9fe00ae",
       "26471dc9-b00d-3708-a0fe-fcc4de7ae8f2",
-      "ab064d96-c538-37ea-9511-0a713add5e6c",
+      "760f1b7b-acbd-3a17-999d-1ce45f3d45be",
       "9e22a9d4-5ac4-3f0d-9448-ad4c0ef52bcb",
       "62cac2ae-c1fa-3048-92dc-4b9d3cc91018",
       "df2ab990-7c4a-3a54-99ad-7b4a8efe18e9",
@@ -2434,6 +2438,7 @@
       "ff842e37-f6df-37fe-8a08-1dfa6ed19b02",
       "dcbb34c8-7630-300e-b446-2bec3d327f8f",
       "414cb033-a8ea-39ae-85d5-6394ee119492",
+      "ab064d96-c538-37ea-9511-0a713add5e6c",
       "9fb3029b-dd8f-3939-9b5b-28334dc3728e",
       "0ef28540-9360-4616-943a-e80d811f41ea",
       "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2",
@@ -3610,6 +3615,7 @@
       "bd66eef3-e6ff-3fcf-aa8e-d23553dd0ccd",
       "ff842e37-f6df-37fe-8a08-1dfa6ed19b02",
       "18952db8-66a8-303d-89b6-f5523b1c5161",
+      "760f1b7b-acbd-3a17-999d-1ce45f3d45be",
       "0736ab82-3b33-34d7-baba-5a9eec32a6ed",
       "909f5859-b3aa-3f27-a064-b448345058eb",
       "43fdfbbe-5281-3236-b83a-450d78f16341",
@@ -4467,25 +4473,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T13:58:35+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T13:58:35+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-24T13:58:37+00:00",
       "symbol": "SPY",
@@ -6366,6 +6353,24 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-25T18:06:47+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-25T18:06:49+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6428,7 +6433,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-25T17:51:53+00:00",
+    "time": "2026-12-25T18:06:54+00:00",
     "by": "GitHub"
   },
   "daily_stand_in": "2026-12-24"
