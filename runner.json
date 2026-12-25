@@ -2206,6 +2206,10 @@
     {
       "time": "2026-12-25T16:21:55+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-25T16:36:56+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2390,6 +2394,9 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "8cfb5cdd-284d-325f-9db3-6f3433e96a47",
+      "3f7916cf-ed4a-38a4-bbff-3915c08f0d36",
+      "e7a63277-6b77-3420-9abd-687402faaa73",
       "0962cb00-f42c-3c40-9e14-5aaca66a35f5",
       "109d4ceb-f242-3c1b-abe1-5c17268b189e",
       "bd66eef3-e6ff-3fcf-aa8e-d23553dd0ccd",
@@ -2978,6 +2985,7 @@
       "20ff41eb-fbfa-387e-a513-a8fac1b7bd15",
       "667f3fcf-e63b-324c-8edb-1d057044ccdf",
       "0736ab82-3b33-34d7-baba-5a9eec32a6ed",
+      "4d7c1ba4-a490-33a2-9b03-88a88ac02b70",
       "62e77659-1551-3004-b3eb-a3e45973c0ad",
       "bf2201c1-5078-38a7-a022-b069f622eea5",
       "29619ea7-5a4f-3082-8458-0a0970cb5437",
@@ -2990,8 +2998,8 @@
       "ff842e37-f6df-37fe-8a08-1dfa6ed19b02",
       "dcbb34c8-7630-300e-b446-2bec3d327f8f",
       "f593761f-72f6-3fd0-91fb-48ac16768d1f",
-      "2ce0828a-c2e6-48f8-aba2-32904542e40a",
       "a9c5ea24-3745-307d-971e-fce1147d0e08",
+      "2ce0828a-c2e6-48f8-aba2-32904542e40a",
       "91b024b6-9386-3c0b-9885-df5620955e5e",
       "0ef28540-9360-4616-943a-e80d811f41ea",
       "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2",
@@ -3270,11 +3278,11 @@
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "d9c7922d-79af-3740-8b5d-4e589801a425",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
-      "c007b001-6459-3f03-809f-7c5a39257c7a",
-      "e308811a-17fa-3d04-a287-3c92fcf8cd6a"
+      "c007b001-6459-3f03-809f-7c5a39257c7a"
     ],
     "GOOGL": [
       "dcbb34c8-7630-300e-b446-2bec3d327f8f",
+      "8cfb5cdd-284d-325f-9db3-6f3433e96a47",
       "e95971a6-cff5-3ffb-9063-698ce8407389",
       "1ff5afc4-13fc-39f2-af62-86bca0d2eb14",
       "5bdd463b-e482-3eb3-9372-28a16bba1b55",
@@ -3572,8 +3580,7 @@
       "61fa00c4-ce0c-3546-b957-0a77a2a21dff",
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "e5dd89a1-8a41-35d3-947d-7b90abaf4eb7",
-      "d18f3673-172b-3577-89fe-f36235ea1cb2",
-      "0801210d-76a7-3a8a-94a9-92b965cb48d0"
+      "d18f3673-172b-3577-89fe-f36235ea1cb2"
     ],
     "META": [
       "5ed3f4ff-dc29-30cd-83bb-07617501d1e2",
@@ -4125,14 +4132,16 @@
       "939468f5-9413-3ec9-b6ec-dca683a32262",
       "55b1f355-7982-3b75-9b18-76b8a0869d0d",
       "c4ee2c5f-0931-3b6f-9339-c5ea76f4f8de",
-      "50060188-4439-3630-9da9-0774f972f06d",
-      "414cb033-a8ea-39ae-85d5-6394ee119492",
+      "63f0f25b-e830-3026-9935-51155196e88f",
+      "e7a63277-6b77-3420-9abd-687402faaa73",
       "49d81bfb-5789-3f62-b8f2-6a694a48fa89",
       "1b7dc775-bdda-3b13-b58b-d80f98310e0a",
       "e7df7f17-1a64-37e5-b6e4-9df14e0e44c8",
       "50525bda-b7b6-31f4-848c-89ad0043d149",
       "ae399cca-b7f5-3c1c-8bc1-b151d9c7063f",
       "78280957-b67b-3dd3-b2f4-daf444694b08",
+      "50060188-4439-3630-9da9-0774f972f06d",
+      "414cb033-a8ea-39ae-85d5-6394ee119492",
       "4e7b1454-7227-394b-b22c-39380243c83b",
       "5321c5fc-5cfb-3951-9ee4-a07a0cf71b97",
       "d870c290-d96e-4f63-b251-d25bbba9fe05",
@@ -4412,9 +4421,7 @@
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "95cbe335-6295-3e33-ae44-0b27d7bb75b1",
-      "ba2dba86-9234-37ce-96b6-d2c639d5b6e3",
-      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
-      "14011f58-17dc-4bc9-9890-9cd7f1002e13"
+      "ba2dba86-9234-37ce-96b6-d2c639d5b6e3"
     ]
   },
   "last_check": {
@@ -4434,45 +4441,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T13:43:33+00:00",
-      "symbol": "AAPL",
-      "decision": "kauf_pausieren",
-      "reason": "Stichwortregel: negative Meldung, Käufe pausiert",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T13:43:34+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 9 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T13:43:34+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T13:43:35+00:00",
-      "symbol": "AMZN",
-      "decision": "kauf_pausieren",
-      "reason": "Stichwortregel: negative Meldung, Käufe pausiert",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-24T13:43:35+00:00",
       "symbol": "GOOGL",
@@ -6340,6 +6308,44 @@
       "asked": false,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-25T16:36:47+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-25T16:36:49+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-25T16:36:50+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-25T16:36:56+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6379,8 +6385,8 @@
     "MSFT": {
       "since": "2026-12-25T07:06:05+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Mögliche politische Bedrohung durch Trumps Maßnahmen gegen White-Collar-Job-Offshoring könnten Microsoft betreffen, was ein neues Ereignis ist, das die Grundlage der Strategie ändern könnte."
+      "count": 2,
+      "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft"
     },
     "AMZN": {
       "since": "2026-12-25T07:23:48+00:00",
@@ -6397,12 +6403,12 @@
     "GOOGL": {
       "since": "2026-12-25T10:57:54+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "neue Entwicklung in der Technologiebranche, die die Marktposition von wichtigen Akteuren beeinflussen könnte"
+      "count": 2,
+      "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft"
     }
   },
   "checked": {
-    "time": "2026-12-25T16:21:55+00:00",
+    "time": "2026-12-25T16:36:56+00:00",
     "by": "GitHub"
   },
   "daily_stand_in": "2026-12-24"
