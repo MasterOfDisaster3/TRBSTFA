@@ -2274,6 +2274,10 @@
     {
       "time": "2026-12-25T21:15:07+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-25T21:15:50+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4200,6 +4204,7 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "85c69348-9f7a-3bab-89e4-b59831882bc6",
       "a8dc31fe-8a02-3bb9-97b9-ce4f896a89e1",
       "1ff5afc4-13fc-39f2-af62-86bca0d2eb14",
       "4e031707-38b7-302d-96ad-94dd1757e36a",
@@ -4215,8 +4220,8 @@
       "e7a63277-6b77-3420-9abd-687402faaa73",
       "49d81bfb-5789-3f62-b8f2-6a694a48fa89",
       "1b7dc775-bdda-3b13-b58b-d80f98310e0a",
-      "e7df7f17-1a64-37e5-b6e4-9df14e0e44c8",
       "ae399cca-b7f5-3c1c-8bc1-b151d9c7063f",
+      "e7df7f17-1a64-37e5-b6e4-9df14e0e44c8",
       "50525bda-b7b6-31f4-848c-89ad0043d149",
       "78280957-b67b-3dd3-b2f4-daf444694b08",
       "50060188-4439-3630-9da9-0774f972f06d",
@@ -4498,8 +4503,7 @@
       "e8ebe05a-e518-3889-8408-519f5e32aed2",
       "caea37ab-65bf-3cb8-a4ee-4c019d2237b7",
       "f78da209-7103-3e9b-9b11-9c1bf99809a7",
-      "df233b79-e883-3f7b-847b-2f78f9752713",
-      "95cbe335-6295-3e33-ae44-0b27d7bb75b1"
+      "df233b79-e883-3f7b-847b-2f78f9752713"
     ]
   },
   "last_check": {
@@ -4519,15 +4523,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T14:43:37+00:00",
-      "symbol": "XOM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt XOM (Exxon, ExxonMobil) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-24T14:43:39+00:00",
       "symbol": "ANT",
@@ -6420,6 +6415,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-25T21:15:50+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6488,7 +6493,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-25T20:52:14+00:00",
+    "time": "2026-12-25T21:15:50+00:00",
     "by": "GitHub"
   },
   "daily_stand_in": "2026-12-25"
