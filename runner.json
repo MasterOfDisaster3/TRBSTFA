@@ -2214,6 +2214,10 @@
     {
       "time": "2026-12-25T16:51:53+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-25T17:06:53+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3947,6 +3951,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "1fe3d7a4-44fe-3b8c-baa5-84f0b2c1c37f",
       "f04deaff-70f8-3efb-9b8b-febf13201553",
       "d705202a-3e02-3585-aee3-493050d859ed",
       "03d515a8-d7af-3d22-8584-d166e063edf3",
@@ -3960,13 +3965,13 @@
       "3580e772-4830-3e9c-8bee-06f12c5b0408",
       "03be7bb1-9ca0-37d3-9764-512858d46924",
       "596672f7-181b-3b72-aa21-4410420daec6",
-      "cc70ef45-ab5c-3d61-b720-d0a3b94cec47",
       "548c51c9-fdc9-3e43-ae06-4539cfe5c906",
       "e2fab2d9-8c15-3bcd-acf1-a147a7414b31",
       "fd6732b5-85a2-3a83-a72a-f4409e5561ac",
       "f5e1c9cc-0550-3b8b-947e-882e9676cac1",
       "3eb604e4-9e1e-386f-88b7-557494c625e8",
       "3635d579-9c46-3a84-bab0-97134c38b291",
+      "cc70ef45-ab5c-3d61-b720-d0a3b94cec47",
       "c47b1a93-27fb-3f39-a14d-f51817bcadbb",
       "af54432c-92cc-32c7-a6db-f8ab4484f3d2",
       "3aed5922-da6b-331a-9f89-cf185cd17a28",
@@ -4447,16 +4452,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T13:43:37+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-24T13:43:39+00:00",
       "symbol": "ANT",
@@ -6349,6 +6344,15 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-25T17:06:51+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6411,7 +6415,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-25T16:51:53+00:00",
+    "time": "2026-12-25T17:06:53+00:00",
     "by": "GitHub"
   },
   "daily_stand_in": "2026-12-24"
