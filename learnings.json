@@ -4639,5 +4639,104 @@
       "KO: Fehlen Informationen über Coca-Cola oder Coke, die eventuell Einfluss auf den Kurs gehabt hätten."
     ],
     "time": "2026-12-24T22:50:30+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [
+        {
+          "symbol": "JPM",
+          "day": "2026-12-24",
+          "pnl": 18.06,
+          "regime": "seitwaerts",
+          "strategy": "rsi_reversion(5, 10, 70)"
+        }
+      ],
+      "pnl_total": 18.06,
+      "big_moves": [],
+      "news": [
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "neu_pruefen",
+          "reason": "Die Schlagzeile weist auf eine signifikante Verkaufstransaktion in NVDA hin, die die strategische Position der Firma beeinflussen könnte. Dies ist ein firmenspezifisches Ereignis, das die Grundlage für die Strategie ändern könnte."
+        },
+        {
+          "symbol": "MSFT",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "AAPL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel"
+        },
+        {
+          "symbol": "MSFT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel"
+        },
+        {
+          "symbol": "KO",
+          "decision": "neu_pruefen",
+          "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "unveraendert",
+          "reason": "Keine kursrelevanten Stichworte"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel"
+        },
+        {
+          "symbol": "SPY",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel"
+        }
+      ],
+      "falsified": []
+    },
+    "fees_paid": 0.35,
+    "by": "Regel",
+    "lessons": [],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-25T21:15:12+00:00"
   }
 ]

@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-24T22:50:34+00:00",
+    "time": "2026-12-25T21:15:14+00:00",
     "werte": {
       "Rohöl WTI (CL=F)": -0.71,
-      "Rohöl Brent (BZ=F)": -1.61,
+      "Rohöl Brent (BZ=F)": 1.27,
       "Weizen (ZW=F)": -0.41,
       "Gold (GC=F)": -2.35,
-      "Erdgas (NG=F)": -13.36,
+      "Erdgas (NG=F)": -4.52,
       "Volatilitätsindex VIX (^VIX)": -27.28,
       "US-Zinsen 10 Jahre (^TNX)": 1.15,
-      "Euro in Dollar (EURUSD=X)": 0.26
+      "Euro in Dollar (EURUSD=X)": -0.14
     }
   },
   "NVDA": {

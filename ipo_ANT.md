@@ -22,11 +22,11 @@ Schwankung (annualisiert) 99 %, durchschnittliche Tagesspanne (ATR) 11.82 USD.
 
 | Strategie | Training % | Test % | Trades Test | max. Rückgang Test % | Kaufen und Halten Test % |
 | --- | --- | --- | --- | --- | --- |
-| sma_cross(5, 20) | +24.5 | +4.7 | 3 | 12.2 | +16.8 |
-| sma_cross(8, 35) | +23.3 | +15.6 | 3 | 12.2 | +16.8 |
-| rsi_reversion(2, 10, 60) | +1.5 | +10.9 | 2 | 0.1 | +16.8 |
-| rsi_reversion(5, 25, 70) | +4.9 | +0.0 | 0 | 0.0 | +16.8 |
-| breakout(20, 10) | +13.5 | -0.2 | 3 | 13.4 | +16.8 |
-| breakout(35, 14) | +16.0 | -0.8 | 3 | 14.0 | +16.8 |
+| sma_cross(5, 20) | +24.5 | +6.6 | 3 | 12.2 | +18.7 |
+| sma_cross(8, 35) | +23.3 | +17.5 | 3 | 12.2 | +18.7 |
+| rsi_reversion(2, 10, 60) | +1.5 | +10.9 | 2 | 0.1 | +18.7 |
+| rsi_reversion(5, 25, 70) | +4.9 | +0.0 | 0 | 0.0 | +18.7 |
+| breakout(20, 10) | +13.4 | +1.6 | 3 | 13.6 | +18.7 |
+| breakout(35, 14) | +16.0 | +0.9 | 3 | 14.2 | +18.7 |
 
 Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker oder zwei Verlusttrades in Folge.
