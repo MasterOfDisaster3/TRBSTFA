@@ -2202,6 +2202,10 @@
     {
       "time": "2026-12-25T16:06:53+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-25T16:21:55+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2667,15 +2671,16 @@
     ],
     "NVDA": [
       "60b0c755-36a2-4bff-ac73-89228a11e71f",
+      "bfed9380-c02c-32bb-a01a-2309b228b0a6",
+      "5d6f9908-fa5c-384e-ae9c-de9eedd218da",
+      "d4eae9c8-9682-3219-8ca2-4f74f7b5720f",
       "54009f78-8c6b-383f-b0d2-8f8366516671",
       "df22899b-51fc-3b8e-ad86-e7ed62b61324",
       "2310313e-4756-3416-9291-276144673d4c",
       "49d81bfb-5789-3f62-b8f2-6a694a48fa89",
       "6ce29c77-cac1-320a-a050-58191239dff1",
       "d2498673-2ee0-39cc-b2d9-dfad848cf5a5",
-      "ac753303-3e14-352c-9b46-e1402ce4779a",
-      "a26c9ce7-5f26-3f98-af46-8dfccc35ae43",
-      "3685cd1f-a57a-3f8f-acc3-5c203d773667",
+      "af16046a-2ba8-3770-b6f8-940350bb63cb",
       "7ff108fc-e929-3a3d-a8cd-4c1dbf533031",
       "e3bd0bc5-c029-33e2-901a-0f27ec616baa",
       "222abc78-b24a-31e0-aa34-68395b92e446",
@@ -2683,8 +2688,11 @@
       "6bf29848-2999-3f2f-aa06-49acb844191d",
       "93ac6044-aa90-3859-b3e8-ed25b0849707",
       "144d206f-b424-336b-b482-4407d9dfd225",
-      "efda2b4a-0a12-3624-b8b7-198ee190fef6",
       "3ff41eb6-47f9-3d88-8350-b042778e0131",
+      "ac753303-3e14-352c-9b46-e1402ce4779a",
+      "a26c9ce7-5f26-3f98-af46-8dfccc35ae43",
+      "3685cd1f-a57a-3f8f-acc3-5c203d773667",
+      "efda2b4a-0a12-3624-b8b7-198ee190fef6",
       "708ca015-926d-38d5-82d5-75cbd93525e4",
       "0060525c-4d29-3d60-a9e4-0100552d25e8",
       "ec463d60-69a2-312d-94a4-9af3ab9d66bb",
@@ -2961,11 +2969,7 @@
       "d25802e9-9156-376b-a2c1-24b572ac80e5",
       "168412ae-82ad-33b2-b994-48297e8ce82c",
       "62cf4ce4-d5af-3a01-a4a4-df8fb43808cc",
-      "823f17eb-d65e-3cab-b051-4c702b41b084",
-      "02c2f53f-c8f3-3c2f-841b-6804488e7ba9",
-      "7895c86a-4f6c-3119-a173-45888533be7f",
-      "a11427da-0eae-37b4-83b8-a557882ccf87",
-      "f33aaef6-4966-35c4-9090-0f215c014813"
+      "823f17eb-d65e-3cab-b051-4c702b41b084"
     ],
     "AMZN": [
       "54009f78-8c6b-383f-b0d2-8f8366516671",
@@ -4430,16 +4434,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T03:31:27+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-24T13:43:33+00:00",
       "symbol": "AAPL",
@@ -6336,6 +6330,16 @@
       "asked": false,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-25T16:21:48+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6398,7 +6402,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-25T16:06:53+00:00",
+    "time": "2026-12-25T16:21:55+00:00",
     "by": "GitHub"
   },
   "daily_stand_in": "2026-12-24"
