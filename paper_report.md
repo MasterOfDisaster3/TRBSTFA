@@ -1,18 +1,31 @@
-# Paper-Trading 2026-12-24 (Spielgeld, keine echten Orders)
+# Paper-Trading 2026-12-25 (Spielgeld, keine echten Orders)
 
 Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,346.00 |
+| Startkapital | 10,000.00 | 9,336.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,380.85 |
-| **Depotwert gesamt** | **10,037.29** | **9,380.85** |
+| Liquidität (Cash) | 10,037.29 | 9,370.81 |
+| **Depotwert gesamt** | **10,037.29** | **9,370.81** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9346 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9336 EUR.
 
+- AAPL (aufwaerts): hold – Kurs 345.67; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen spezifische Strategien und Pläne von Apple, die noch nicht sichtbar in den Marktanlagen wirken. Es handelt sich um langfristige Aussagen und keine aktuellen, kursrelevanten Ereignisse. Die Makroindikatoren weisen gemischte Trends auf, aber keine direkten Risiken oder Chanc)
+- MSFT (aufwaerts): hold – Kurs 466.63; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Mögliche politische Bedrohung durch Trumps Maßnahmen gegen White-Collar-Job-Offshoring könnten Microsoft betreffen, was ein neues Ereignis ist, das die Grundlage der Strategie ändern könnte.)
+- NVDA: keine Kursdaten (The read operation timed out)
+- AMZN (aufwaerts): hold – Kurs 274.21; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Negative Schlagzeilen über AI-Kontroversen, welche die strategische Grundlage betreffen.)
+- GOOGL (abwaerts): hold – Kurs 292.91; 4 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Vergangenheit oder allgemeine Performance von Google und Alphabet, ohne spezifische Kursrelevante Ereignisse zu signalisieren. Die Strategie rechnet auf Tageskerzen, derzeit gibt es keinen Grund zur Eile.)
+- META (aufwaerts): hold – Kurs 736.89
+- JPM (seitwaerts): hold – Kurs 311.50
+- XOM (aufwaerts): hold – Kurs 160.04
+- KO (aufwaerts): hold – Kurs 94.07; 1 neue Meldung(en), Sprachmodell: unveraendert (Einige Schlagzeilen beziehen sich auf Dividendendetails und haben keinen direkten Einfluss auf den Kurs.)
+- SPY (aufwaerts): hold – Kurs 740.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf einen positiven Trend hin, der jedoch noch nicht sichtbar ist. Die Makroindikatoren weisen gemischte Tendenzen auf, mit insbesondere starkem Abstieg des Erdgas-Kurses. Die Strategie rechnet auf Tageskerzen, die noch nicht abgelaufen sind.)
+- SH (volatil): hold – Kurs 33.16
+- PSQ (abwaerts): hold – Kurs 26.30
+- ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
