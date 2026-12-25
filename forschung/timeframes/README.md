@@ -19,7 +19,7 @@ ablehnte. Auf Tageskerzen des Jahres 2025 waren da schon 56 Varianten gerechnet,
 
 - Quelle: Twelve Data, Gratistarif. Stundenkerzen gibt es dort ab 2019, sauber beschriftet erst ab Juli 2020.
 - Aktien: zuerst 64 zufällig gezogene Mitglieder des S&P 500 vom 01.07.2020 (Startwert 2020), die ersten 32 davon auch mit 5-Minuten-Kerzen.
-  An den Feiertagen folgen die übrigen in derselben zufälligen Reihenfolge, denn der Hinweis aus Runde 2 braucht mehrere hundert Aktien. Aktien ohne Tageskurse bei Yahoo fehlen, das schönt das Ergebnis etwas.
+  Danach folgen die übrigen in derselben zufälligen Reihenfolge. Aktien ohne Tageskurse bei Yahoo fehlen, das schönt das Ergebnis etwas.
 - Für den Vergleich der Timeframes laufen Stunde und Tag zusätzlich auf denselben 32 Aktien und Zeiten wie 5 und 15 Minuten.
 - Splits und Dividenden werden mit den Tageskursen bereinigt, auch wenn Twelve Data einen Split vergessen hat (gefunden bei APH). Weicht der
   letzte Kurs des Tages im Mittel mehr als 0,5 % oder an mehr als einem von hundert Tagen über 2 % vom Tagesschluss ab, fällt die Aktie heraus.
@@ -73,7 +73,8 @@ Runde 2 (`runde2`, 900 Varianten) ändert an 18 Kanalstrategien je Timeframe imm
 Stop und Bruchgrenze mit dem kleinen Abwärtskanal zum Boden, der einzigen Änderung, die in Runde 2 auf Stundenkerzen durchgehend half.
 
 Weil der Mac am 23.12. nicht erreichbar war, liefen die Runden zuerst auf einer zweiten Ziehung: 64 der 410 Aktien, die im Juli 2020 und heute
-im S&P 500 sind, nur mit Kursen bis Ende 2023. Am 24.12. folgten als Wiederholung die nächsten 136 Aktien dieser Ziehung, nur mit Stundenkerzen.
+im S&P 500 sind, nur mit Kursen bis Ende 2023. Am 24.12. folgten als Wiederholung die nächsten 136 Aktien
+dieser Ziehung mit Stundenkerzen, am 25.12. 156 Aktien mit 5-Minuten-Kerzen, die dort noch nicht vorkamen.
 
 **Bestanden, wenn in der Schlussprüfung alle vier Punkte erfüllt sind**
 1. Durchschnitt je Trade nach Kosten über null, t ≥ 2,5, denn vier Timeframes werden geprüft. Der t-Wert berücksichtigt, dass Trades mit

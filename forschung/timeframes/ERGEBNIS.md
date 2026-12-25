@@ -20,7 +20,30 @@ wird mit zufälligen Tagen derselben Aktie im selben Jahr mit gleich weit entfer
 - **Grenzen:** Gemessen wird ab dem Schluss der Kerze, nicht ab einer Limit-Order auf der Linie. Kosten sind nicht enthalten. Viele
   verschwundene Aktien fehlen bei Yahoo. Über Stunden- und Minutenkerzen sagt der Test nichts.
 
-## Stunden- und Minutenkerzen: Entwicklungsjahre (23. und 24.12.2026)
+## Stunden- und Minutenkerzen: Entwicklungsjahre (23. bis 25.12.2026)
+
+**Ergebnis: Auf 5 Minuten, 15 Minuten und Stundenkerzen verdient keine der Strategien nach Kosten nachweisbar Geld.** Kauf am Boden des
+Kanals, Ziel mindestens 2:1, weiter oder enger Stop, Trendfilter, kleiner Kanal im großen: Alles liegt nach Kosten so weit hinten, wie die
+Kosten hoch sind, und unterscheidet sich nicht von Zufallskäufen derselben Aktien. Die Schlussprüfung bleibt ungeöffnet.
+
+### 5 und 15 Minuten auf 156 neuen Aktien (Juli 2022 bis Juni 2023)
+
+Vorher festgelegt waren zwei Fragen:
+
+1. **Hält die beste 15-Minuten-Variante (`klein dreh`, Stop 4 ATR)? Nein.** Mit Verkauf `laufen` wurden aus +0,20 % je Trade -0,16 % (3.894 Trades),
+   mit `ziel` aus -0,03 % -0,20 %. Der Vorsprung vor Zufallskäufen fiel von +0,43 und +0,33 % auf -0,02 und -0,08 %.
+2. **Liegt auf 5 Minuten eine Variante im Plus? Praktisch nicht.** Eine von 298, mit +0,02 % je Trade (t = 0,1).
+
+| Timeframe | Varianten ab 300 Trades | im Plus | Ø je Trade nach Kosten | Ø Vorsprung vor Zufall | höchster t-Wert Gewinn | höchster t-Wert gegen Zufall |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 Minuten | 298 | 1 | -0,29 % | -0,02 % | 0,1 | 1,3 |
+| 15 Minuten | 254 | 5 | -0,25 % | -0,05 % | 0,3 | 1,0 |
+
+- **Niedrigere Kosten retten es nicht:** Mit 0,05 % statt 0,17 % je Order bleiben im Mittel -0,06 % (5 Minuten) und -0,02 % (15 Minuten).
+- **Die Regel hinter dem Apple-Trade** (`bot`) verliert auf 5 Minuten 0,31 % und auf 15 Minuten 0,25 % je Trade, bei 42.577 und 15.154 Trades.
+- **Kleiner Kanal im großen:** auf 5 Minuten 0,05 Punkte besser als ohne, das ist ein Siebtel der Kosten.
+- BALL und BNY fehlen: Unter diesen Kürzeln liefert Twelve Data für die Zeit davor ein anderes Wertpapier. BNY steckt noch in den 136 Aktien
+  mit Stundenkerzen, eine von 136 ändert dort nichts Wesentliches.
 
 ### Wiederholung auf 136 neuen Aktien: der Hinweis war Zufall
 
@@ -44,10 +67,6 @@ Ziehung). Die Prüfung stand vorher fest: Bleibt der Vorsprung des kleinen Abwä
 
 **Folge:** Kanalstrategien auf Stundenkerzen werden nicht weiter verfeinert, und keine kommt in den Bot. Die Schlussprüfung bleibt
 ungeöffnet, denn keine Variante hat sie verdient. Die Jahre ab 2024 stehen so für eine bessere Idee unberührt bereit.
-
-**Noch offen sind 5 und 15 Minuten,** denn geprüft sind sie erst auf 8 Aktien. Vor der Wiederholung auf ungefähr 160 neuen Aktien steht fest,
-worauf es ankommt: auf die 15-Minuten-Variante `klein dreh` mit Stop 4 ATR, Verkauf `laufen` oder `ziel` (auf 8 Aktien +0,20 % und -0,03 % je
-Trade, Vorsprung +0,43 % und +0,33 %, t = 1,2 und 1,1), und darauf, ob auf 5 Minuten irgendeine Variante nach Kosten im Plus liegt.
 
 ### Vier Runden auf 62 Aktien
 
