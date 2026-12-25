@@ -14,8 +14,8 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9332 EUR.
 
 - AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 7 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beinhalten sowohl positive als auch negative Indikationen, und es gibt keine klaren Anzeichen für einen schnellen Kursumschwung. Die Strategie rechnet auf dem Tageskerzenrahmen, und die nächste Kerze beendet erst mit dem Tagesabschluss. Geopolitische Unsicherheit und Makroindikatore)
+- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf einen Rat für Anleger und tritt als Vorschlag für das Vermögensverwalten auf. Es gibt keine direkten Geschäftsrisiken oder marktorientierte Ereignisse, die die laufende Strategie beeinflussen.)
+- NVDA (volatil): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten deuten weder auf ein klarsichtig negatives noch positives Ereignis hin. Das Lagebild bleibt neutral, und die Strategie rechnet auf Tageskerzen, die noch nicht sichtbar sind.)
 - AMZN (aufwaerts): hold – Kein Signal
 - GOOGL (abwaerts): hold – Kein Signal
 - META (aufwaerts): hold – Kein Signal
