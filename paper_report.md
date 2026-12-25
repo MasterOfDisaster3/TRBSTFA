@@ -15,9 +15,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9332 EUR.
 
 - AAPL (aufwaerts): hold – Kein Signal
 - MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeile weist auf eine signifikante Verkaufstransaktion in NVDA hin, die die strategische Position der Firma beeinflussen könnte. Dies ist ein firmenspezifisches Ereignis, das die Grundlage für die Strategie ändern könnte.)
 - AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte)
+- GOOGL (abwaerts): hold – Kein Signal
 - META (aufwaerts): hold – Kein Signal
 - JPM (seitwaerts): hold – Kein Signal
 - XOM (aufwaerts): hold – Kein Signal

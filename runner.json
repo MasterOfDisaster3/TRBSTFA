@@ -2246,6 +2246,10 @@
     {
       "time": "2026-12-25T19:07:10+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-25T19:18:40+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2717,6 +2721,7 @@
     ],
     "NVDA": [
       "7bb0d4a4-5e1a-3c46-882f-cff740d6fc31",
+      "eff562ac-4e08-306b-ae96-924d247ad26c",
       "bfed9380-c02c-32bb-a01a-2309b228b0a6",
       "5d6f9908-fa5c-384e-ae9c-de9eedd218da",
       "d4eae9c8-9682-3219-8ca2-4f74f7b5720f",
@@ -2725,13 +2730,13 @@
       "150d4d28-a62f-3f09-8d0d-f991b3b3fcc7",
       "af16046a-2ba8-3770-b6f8-940350bb63cb",
       "7ff108fc-e929-3a3d-a8cd-4c1dbf533031",
-      "e3bd0bc5-c029-33e2-901a-0f27ec616baa",
       "53974aba-b6ce-367f-bb14-da1f7ecb7be3",
       "9e22a9d4-5ac4-3f0d-9448-ad4c0ef52bcb",
       "6bf29848-2999-3f2f-aa06-49acb844191d",
       "93ac6044-aa90-3859-b3e8-ed25b0849707",
       "3ff41eb6-47f9-3d88-8350-b042778e0131",
       "c81d54d5-04c9-33b8-a93c-97111f8b311c",
+      "e3bd0bc5-c029-33e2-901a-0f27ec616baa",
       "df22899b-51fc-3b8e-ad86-e7ed62b61324",
       "60b0c755-36a2-4bff-ac73-89228a11e71f",
       "2310313e-4756-3416-9291-276144673d4c",
@@ -3014,8 +3019,7 @@
       "85cee32c-4c94-3e3d-b47e-c122a8e9d78b",
       "ec500dfb-af17-330a-9dcf-ef8bda2700f1",
       "1ae23fe8-e2b7-383b-b6b8-5a22a0224823",
-      "4c73314e-ab9a-3c98-891a-f41d176c4110",
-      "330dea3d-bf2a-4fd0-8094-bbce2f671630"
+      "4c73314e-ab9a-3c98-891a-f41d176c4110"
     ],
     "AMZN": [
       "54009f78-8c6b-383f-b0d2-8f8366516671",
@@ -4486,15 +4490,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T14:28:34+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-24T14:28:34+00:00",
       "symbol": "NVDA",
@@ -6385,6 +6380,16 @@
       "asked": false,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-25T19:18:06+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Die Schlagzeile weist auf eine signifikante Verkaufstransaktion in NVDA hin, die die strategische Position der Firma beeinflussen könnte. Dies ist ein firmenspezifisches Ereignis, das die Grundlage für die Strategie ändern könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6436,8 +6441,8 @@
     "NVDA": {
       "since": "2026-12-25T10:57:43+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Nvidia und Micron, TPU-Chips von Alphabet und ihre Auswirkungen auf Nvidia's Pricing Power)"
+      "count": 2,
+      "reason": "Die Schlagzeile weist auf eine signifikante Verkaufstransaktion in NVDA hin, die die strategische Position der Firma beeinflussen könnte. Dies ist ein firmenspezifisches Ereignis, das die Grundlage für die Strategie ändern könnte."
     },
     "GOOGL": {
       "since": "2026-12-25T10:57:54+00:00",
