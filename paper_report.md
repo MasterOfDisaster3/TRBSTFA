@@ -13,13 +13,13 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9332 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Nvidia und Micron, TPU-Chips von Alphabet und ihre Auswirkungen auf Nvidia's Pricing Power))
+- AAPL (aufwaerts): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen diskutieren zukünftige Trends und Strategien ohne direkte Kursauswirkungen im Near-Term. Makroindikatoren weisen gemischte Trends auf, was die Strategie nicht beeinflusst.)
+- MSFT (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Nachrichten beziehen sich auf allgemeine Tendenzen im AI-Bereich und spezifische Bewertungen von Microsofts Aktienpositionen, was bisher keine direkten Kursauswirkungen hat. Die strategische Pauschale betrachtet die nächste Kerze erst zum Abschluss des Tages.)
+- NVDA (volatil): hold – Kein Signal; 4 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen enthalten sowohl positive als auch negative Indikationen und weisen keine klare Kursrichtung auf. Sie betreffen mehrere Unternehmen und sind nicht spezifisch für Nvidia (NVDA). Geopolitische Unsicherheit und Makro-Marktindikatoren sind variabel, aber keine neuen Kursentscheidungen r)
 - AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen (neue Entwicklung in der Technologiebranche, die die Marktposition von wichtigen Akteuren beeinflussen könnte)
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine gemischte Performance der Big Tech-Unternehmen hin, wobei Google (GOOGL) die Marktrenden übertrifft. Da keine klaren negative oder positive Ereignisse für Google vorliegen, rechnet die Strategie weiter auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.)
+- META (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile deuten auf zukünftige Schuldenemissionen bei Meta an, was kein direktes Kursbewegungssignal ist. Die aktuelle strategische Position bleibt unverändert, da keine aktive Strategie eingesetzt wird und die Kerze noch nicht abgelaufen ist.)
+- JPM (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (neue Entwicklungen in der Blockchain-Bereitstellung sind firmenspezifisch und haben keine klare Kursrelevanz im aktuellen Zeitrahmen.)
 - XOM (aufwaerts): hold – Kein Signal
 - KO (aufwaerts): hold – Kein Signal
 - SPY (aufwaerts): hold – Kein Signal
