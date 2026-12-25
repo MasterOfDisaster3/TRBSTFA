@@ -1,6 +1,6 @@
 {
   "_makro": {
-    "time": "2026-12-24T21:16:05+00:00",
+    "time": "2026-12-24T22:50:34+00:00",
     "werte": {
       "Rohöl WTI (CL=F)": -0.71,
       "Rohöl Brent (BZ=F)": -1.61,
@@ -9,302 +9,308 @@
       "Erdgas (NG=F)": -13.36,
       "Volatilitätsindex VIX (^VIX)": -27.28,
       "US-Zinsen 10 Jahre (^TNX)": 1.15,
-      "Euro in Dollar (EURUSD=X)": 0.34
+      "Euro in Dollar (EURUSD=X)": 0.26
     }
   },
   "NVDA": {
-    "time": "2026-12-22T21:31:24+00:00",
+    "time": "2026-12-25T01:00:50+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen weisen sowohl auf positive als auch negative Aspekte hin. Es gibt ein gemischtes Bild in der Technologie-Sektorengeschäftslandschaft, und die makroökonomischen Indikatoren deuten auf eine variierende Volatilität hin, die sowohl Chancen als auch Risiken beinhaltet.",
+    "reason": "Die Schlagzeilen weisen sowohl positive als auch negative Indikationen auf. Die Aktie von Nvidia (NVDA) bleibt in den Schlagzeilen positiv erwähnt, obwohl es auch Warnungen von Analysten gibt. Die geopolitischen Entwicklungen und die Zinssatzentwicklung sind variabel, was das Risiko erhöht, aber auch potenzielle Chancen bietet.",
     "risks": [
-      "Niedrigkeitsrisiko in der AI-Branche aufgrund von exportkontrollen und-ratingen",
-      "Steigende Rohstoffpreise könnten langfristige Kosten für die Branche steigern",
-      "Wettbewerbsdruck von AMD und INTC könnte den Markt beeinflussen"
+      "Geopolitische Unsicherheit in der China-US-Handelsbeziehung",
+      "Wettbewerbsrisiken durch neue Technologien und Produktentwicklung",
+      "Interessensatzentwicklung und ihre Auswirkungen auf den Markt",
+      "Risiko von Preisanstiegen im Rohstoffmarkt",
+      "Risiko von Konkurrenz durch andere Hersteller in der Semiconductor-Branche"
     ],
     "related": [
       "AMD",
       "MSFT",
-      "INTC",
-      "OIL",
+      "GOOGL",
       "CL=F"
     ],
     "topics": [
-      "semikonditorische Branche",
-      "Energemarkt",
-      "Microchip-Markt",
-      "Technologie-Sektoren"
+      "Semiconductor Warnings",
+      "Tech Sector Performance",
+      "Interest Rates",
+      "China-US Trade Relations"
     ]
   },
   "JPM": {
-    "time": "2026-12-22T21:32:16+00:00",
+    "time": "2026-12-25T02:35:17+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen sind weitgehend positiv und beinhalten Pressemitteilungen von Unternehmen, deren Aktien präsentiert werden. Die Makrolage zeigt gemischte Trends, die für JPM weder eine klare positive noch negative Auswirkung haben. Die US-Wirtschaft und die Börsenperformance sind auch nicht eindeutig positiv oder negativ.",
+    "reason": "Die Makro-Indikatoren sind gemischt, mit einer signifikanten Fallquote bei Erdgas, was das Risiko erhöht. Die Schlagzeilen weisen beide Richtungen auf, und JPMorgan gibt positive und negative Analysen. Das Verbundsspektrum zeigt keinen eindeutigen Trend, was den neutralen Standpunkt rechtfertigt.",
     "risks": [
-      "Regionaler Konflikt in Russland-Ukraine könnte zu zusätzlichen Unstabilitäten führen, die die Finanzmärkte beeinflussen können.",
-      "Die steigenden US-Zinsen könnten für JPM und andere Finanzdienstleister eine Herausforderung darstellen, insbesondere wenn sie auf Kreditgewinnung angewiesen sind."
+      "Fallquote bei Erdgas (NG=F) von -13.36%",
+      "Unbestimmtheit in US-Militäramtungen",
+      "Varianz in Zinserhöhungen und -reduktionen"
     ],
     "related": [
-      "JPM",
-      "JPM.N",
-      "WFC",
-      "MS",
-      "XOM",
-      "CL=F"
+      "JPM"
     ],
     "topics": [
+      "Bundesbank-Zinsen",
       "US-Wirtschaft",
-      "Börsenperformance",
-      "US-Zinskursentwicklung",
-      "Krise in Russland-Ukraine"
+      "Börsenindizes"
     ]
   },
   "MSFT": {
-    "time": "2026-12-22T21:31:11+00:00",
-    "bias": "positiv",
-    "reason": "MSFT verzeichnet positive Kursentwicklungen in den letzten 5 Tagen, unterstützt durch positive Schlagzeilen. Die Börsen und Marktindikatoren weisen ebenfalls positive Trends auf. Neben den positiven technologischen Trends gibt es auch ein positives Klima in den semikonductortechnologien und Cloud-Diensten.",
+    "time": "2026-12-25T00:16:06+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuellen Makroindikatoren weisen gemischte Trends auf, während positive Nachrichten für Microsoft vorhanden sind. Die zukünftigen Trends in Technologie und Cloud-Betrieb könnten positive, aber auch negative Auswirkungen haben.",
     "risks": [
-      "Risiko des marktweiteren Ölpreisanstiegs, was potenziell negative Auswirkungen auf verschiedene Sektoren haben könnte.",
-      "Gemeinschaftliches Marktrisiko, da viele technologische Unternehmen eng miteinander verbunden sind und sich gegenseitig beeinflussen können."
+      "Mögliche Schwankungen im Rohölpreis, der einen signifikanten Anteil der Gesamteinnahmen von Technologie-Unternehmen beiträgt.",
+      "Risiken im Semikoderrahmen, da Intel, ein wichtiger Anbieter von Prozessoren, Schwierigkeiten haben könnte.",
+      "Wettbewerbsrivalitäten in der Cloud-Bereitstellung könnten zu preiswettbewerberischen Druck führen."
     ],
     "related": [
       "INTC",
       "AMZN",
-      "GOOGL",
+      "ADBE",
       "FB",
       "CL=F"
     ],
     "topics": [
-      " semiconductors",
-      "tech competition",
-      "cloud services",
-      "advertising market"
+      "Semiconductor Industry",
+      "Tech Sector Performance",
+      "Cloud Computing Trends",
+      "Social Media Advertising"
     ]
   },
   "AMZN": {
-    "time": "2026-12-22T21:31:37+00:00",
+    "time": "2026-12-25T01:01:44+00:00",
     "bias": "neutral",
-    "reason": "Die Aktie Amazon (AMZN) hat einen positiven Trend in den letzten 5 Tagen, jedoch gibt es auch einige negative Indikatoren wie der VIX, der ein Ansteigen der Volatilität voraussagt. Die Schlagzeilen sind variabel und weisen weder überwiegend positive noch negative Trends auf. Die Verbundenheit mit anderen Technologie-Aktien zeigt gemischte Ergebnisse, was den Gesamtposten neutral biegt.",
+    "reason": "Der Makro-Markt zeigt gemischte Trends, mit insgesamt einiger Abkühlung in der Ölbranche. Die Amazon-Aktie profitierte kurzfristig, aber es gibt mehrere negative Schlagzeilen und Risiken. Das Thema Cloud-Rechnungsstellungen fehlt, während Streaming-Dienste einigermaßen stabil sind. Die geopolitischen Risiken und Abhängigkeiten bleiben anhaltend.",
     "risks": [
-      "Hochrelevante Volatilitätsspike im Markt, könnte auf Schwankungen in AMZN’s Aktie hindeuten",
-      "Niedrigere Kurse von Abhängigen wie Netflix (NFLX), was ein möglicherweise negativer Trend im Tech-Bereich zeigt"
+      "Negative Schlagzeilen über AI-Kontroversen und -Aufrufe",
+      "Risiko von Wettbewerbsverlusten durch Nachfolger in der Cloud-Branche",
+      "Politisches Risiko durch potenzielle Paywall-Backlash",
+      "Geopolitische Risiken im Öl- und Gassektor",
+      "Fachkräftemangel könnte langfristig die Wachstumschancen einschränken"
     ],
     "related": [
-      "AMZN.DE",
+      "AMZN",
       "NFLX",
       "GOOGL",
       "FB",
       "CL=F"
     ],
     "topics": [
-      "China-US Handelskrieg",
-      "Cloud-Dienstleistungen",
-      "E-Commerce"
+      "Cloud-Rechnungsstellen",
+      "Streaming-Dienste",
+      "Wirtschaftswachstum",
+      "Oil Prices"
     ]
   },
   "GOOGL": {
-    "time": "2026-12-22T21:31:50+00:00",
+    "time": "2026-12-25T01:02:36+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen deuten auf positive Trends für Google (GOOGL), da die Aktie stieg und es positive Nachrichten aus der Branche gibt. Allerdings gibt es auch einige Risiken, insbesondere in der Konzernwechsel-Thematik, die potenziell negative Auswirkungen haben können.",
+    "reason": "Die aktuellen Makroindikatoren weisen auf eine stabilisierte Volatilität hin, während US-Zinsen leicht gestiegen sind. Die Schlagzeilen deuten auf eine gemischte Performance der Big Tech-Unternehmen hin, wobei Google (GOOGL) die Marktrenden übertrifft.",
     "risks": [
-      "Risiken in der Konzernwechsel-Thematik",
-      "Fallender Volatilitätsindex, was möglicherweise einen Rückgang der Aktienpreise zeigt",
-      "Schwankungen in den Rohölpreisen, die die Aktie beeinflussen können"
+      "Potenzielle Wirkung von US-Zinsen auf die Nachfrage nach tech-Produkten",
+      "Geopolitische Unsicherheit und ihre Auswirkungen auf die Globalisierung der Wirtschaft",
+      "Wachsende Datenschutz- und Regulierungsprobleme in der Tech-Branche"
     ],
     "related": [
       "GOOGL",
-      "AMZN",
-      "MSFT",
+      "GOOGL.C",
       "FB",
+      "AMZN",
       "NFLX",
-      "AAPL"
+      "INTC"
     ],
     "topics": [
-      "Konzernwechsel",
-      "Cloud-Dienste",
-      "Wachstumsinvestitionen",
-      "Digitalisierung"
+      "Tech-Industrie",
+      "Marketing-Technologien",
+      "Privacy-Schikanen",
+      "Wirtschaftswachstum"
     ]
   },
   "XOM": {
-    "time": "2026-12-21T21:36:25+00:00",
+    "time": "2026-12-25T02:50:50+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Marktdaten und Schlagzeilen weisen keine deutlich positive oder negative Dynamik auf. Rohölpreise und ExxonMobil's Aktie steigen, jedoch wird die Erdgaspreisbewegung negativ beeinflusst. Die geopolitischen Entwicklungen im OPEC+ kontrahieren mit den wirtschaftlichen Perspektiven.",
+    "reason": "Die makroökonomischen Indikatoren zeigen gemischtes Bild. Erdgas und Gold zeigen negative Tendenz, während andere Rohstoffe leicht ansteigen. ExxonMobil hat positive Zuwächse, was auf wachsende Antriebskraft hindeutet. Die verbundenen Aktien zeigten ähnliche Bewegungen, was auf eine starker Korrelation im Segment hinweist. Schlagzeilen deuten auf positive Entwicklungen hin, aber auch auf Risiken.",
     "risks": [
-      "Niedrigere Erdgaspreise könnten negative Auswirkungen auf ExxonMobil's EBITDA",
-      "Geopolitische Unsicherheiten im OPEC+ können zu unvorhersehbaren Preisfluktuationen führen",
-      "Die steigende US-Dollar-Währung könnte die Aktie abkochen"
+      "Erdgas-Kursrückgang",
+      "Fallende Gold-Kurse",
+      "Mikroökonomische Unsicherheiten",
+      "Umwelt- und Klimaregulierungen"
     ],
     "related": [
-      "CL=F",
-      "SHY"
-    ],
-    "topics": [
-      "OPEC+",
-      "Crude Oil Prices",
-      "US Dollar Index",
-      "Global Economic Growth"
-    ]
-  },
-  "ANT": {
-    "time": "2026-12-22T21:33:26+00:00",
-    "bias": "neutral",
-    "reason": "Die Makro-Marktindikatoren sind gemischt, mit einigen steigenden und anderen fallenden Preisen. Die Schlagzeilen zeigen verschiedene Themen, die beide positive und negative Elemente enthalten. Aktuell gibt es keine klare Tendenz, die die Zukunft der Aktie deutlich beeinflussen würde.",
-    "risks": [
-      "Fallende Rohstoffpreise können den Druck auf die Gewinne von Anthropic reduzieren, da es auf Rohstoffe angewiesen ist.",
-      "Die politischen und gesellschaftlichen Anomalien, wie erwähnt in den Schlagzeilen, könnten kurzfristige Volatilität hervorrufen."
-    ],
-    "related": [
-      "ANTG",
-      "VOD",
-      "ZAL",
-      "COF",
+      "CVX",
+      "SLB",
+      "BP",
+      "OXY",
       "CL=F"
     ],
     "topics": [
-      "Deutschland",
-      "5G",
-      "Telekommunikation",
-      "Rohstoffpreisentwicklung"
+      "Umweltregulierungen",
+      "Erdölpreise",
+      "Klimapolitik",
+      "Pandemieentwicklung"
+    ]
+  },
+  "ANT": {
+    "time": "2026-12-25T05:46:46+00:00",
+    "bias": "neutral",
+    "reason": "Die Makro-Indikatoren weisen gemischte Trends auf, wobei einige Anzeichen von Stärke in den Finanzmärkten zu erkennen sind, während andere wie Erdgaspreise und Goldbewegungen deutliche Schwächezeichen aufweisen. Die Aktie ANT hat sich in den letzten fünf Tagen gut entwickelt, aber Schlagzeilen deuten auf potenzielle Schwierigkeiten in der Streaming-Industrie hin. Verbundene Unternehmen und Themen fallen insgesamt nicht stark negativ aus.",
+    "risks": [
+      "Fallender Erdgaspreis und Allgemeine Volatilität",
+      "Niedriger Goldpreis und möglicherweise geringere Nachfrage",
+      "Schwierigkeiten in der Streaming-Industrie",
+      "Mögliche Veränderungen bei Amazon"
+    ],
+    "related": [
+      "ANTG",
+      "AMZN",
+      "NFLX",
+      "CL=F",
+      "OIL"
+    ],
+    "topics": [
+      "Amazon Geschäftsführungsänderung",
+      "Streaming-Industrie",
+      "Energiepreise"
     ]
   },
   "META": {
-    "time": "2026-12-22T21:32:02+00:00",
-    "bias": "positiv",
-    "reason": "Die Schlagzeilen deuten auf positive Entwicklungen hin, insbesondere in Bezug auf die AI-Ausgaben und die KI-Strategie von Meta. Der Metaverse-Bereich bietet auch potenzielle Chancen, obwohl es kontroverse Meinungen gibt. Allerdings bleiben gesundheitsbedingte Risiken und mögliche Zuwächse in den Rohstoffkursen aufmerksam.",
+    "time": "2026-12-25T01:35:09+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuelle Makrolage und die Schlagzeilen deuten in verschiedenen Richtungen, was eine neutrale Bilanz ergibt. Es gibt einige positive Elemente wie die Verbesserung des VIX und ein starker Aktienanstieg, aber auch negative Aspekte wie die Warnungen in den Schlagzeilen und die wachsende Bedeutung von Zulieferern und Technologie-Mikrochiphändel, die Unsicherheiten bereiten können.",
     "risks": [
-      "Gesundheitsrisiken könnten negative Wirkungen auf die Aktie haben.",
-      "Zuwächse in Rohstoffkursen könnten die Inflation steigern und Zinssätze anheben, was potenziell negativen Einfluss auf Meta hat.",
-      "Regulierungsmaßnahmen im Bereich der Datenschutzpolitik könnten Einschränkungen erfordern."
+      "Warnungen in Schlagzeilen",
+      "Unsicherheiten im Handel von Technologie-Mikrochips",
+      "Zulieferer-Performance und Kostenaggression"
     ],
     "related": [
       "FB",
       "AMZN",
       "NFLX",
+      "INTC",
       "GOOGL",
-      "OIL"
+      "AAPL"
     ],
     "topics": [
-      "Metaverse",
-      "Privacy regulations",
-      "Advertising market trends",
-      "Cloud services competition"
+      "Zulieferer-Performance",
+      "Digitalisierung",
+      "Wachstumsmärkte",
+      "Technologie-Mikrochip-Handel"
     ]
   },
   "SPY": {
-    "time": "2026-12-22T21:32:48+00:00",
+    "time": "2026-12-25T04:02:56+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen deuten sowohl auf positive als auch negative Entwicklungen hin. Die Rohölpreise sind gestiegen, was die Aktienpreise in den letzten Tagen positiv beeinflusst hat, obwohl der VIX Index, ein Indikator für Marktvorfreude, deutlich gesunken ist. Dies könnte darauf hindeuten, dass die Markterwartungen weniger Unsicherheit sind. Allerdings gibt es auch Risiken, wie die potenzielle Steigerung von US-Zinsen, die eine höhere Kostenschuldigkeit für Unternehmen und eine höhere Kapitalanlagequote für Anleger mit Einfluss auf die Aktienmarktpreise haben könnten.",
+    "reason": "Die Makroindikatoren weisen gemischte Tendenzen auf, wobei einige Kurse abstiegen, insbesondere Erdgas, was ein Potential für SPY abzusehen ist. Geht es jedoch um die Schlagzeilen, so deuten einige auf wachsende Marktkonzenpte hin, während andere Risiken und Herausforderungen hervorheben. Die verbundenen ETFs und deren Tagesleistungen variieren, was einen stabilen, aber nicht optimistischen Markt vorhersagen lässt.",
     "risks": [
-      "Potenzielle Steigerung der US-Zinsen",
-      "Globale Wirtschaftsunsicherheit",
-      "Geopolitische Spannungen",
-      "Fallende Kurse von Gold ETFs"
+      "Geringe Rohölpreise und Erdgas-Kursabstiege könnten kurzfristig auf SPY ein negative Wirkung ausüben.",
+      "Risiken in Emerging Markets ETFs (EEM) bleiben bestehen, da sie hohen Wachstumspotenzial mit erhöhtem Risiko verbinden.",
+      "Die Debatten um die US-Debt-Ceiling könnten kurzfristige Unsicherheiten verursachen, was wiederum SPY belasten könnte."
     ],
     "related": [
-      "GLD",
+      "QQQ",
+      "DIA",
+      "EEM",
       "TLT",
-      "EFA",
-      "EMB",
-      "TLH"
+      "IWM"
     ],
     "topics": [
-      "US-Dollar",
-      "Bundesrechnungsbilanz",
-      "EU-Staatsschulden",
-      "US-Zinsen"
+      "US-Elektronik-Sektorausschuss",
+      "Europäische Börsen",
+      "Wachstumsmarkt-ETF",
+      "Debt-Ceiling-Diskussionen"
     ]
   },
   "AAPL": {
-    "time": "2026-12-22T21:30:59+00:00",
-    "bias": "positiv",
-    "reason": "Apple hat positive Veröffentlichungen bezüglich der Verkaufsleistungen ihrer Produkte und gibt indirekt eine optimistische Nachricht über den AI-Markt. Makroökonomische Indikatoren wie die VIX und die US-Zinsen sind positiv, was die Marktkonjunktur stabilisieren kann. Das Semicondusctor-Index zeigt trotz der Korrigerung eine positive Dynamik.",
+    "time": "2026-12-24T22:51:32+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuellen Makroindikatoren weisen gemischte Trends auf, wobei einige Kurse steigen und andere fallen. Die positiven Werte in der Volatilitätsindex und US-Zinsen dehnen sich, während Rohöl, Gold und Erdgas preismäßig abnehmen. In der Schlagzeilenanalyse zeigt Apple eine starke Wachstumsquote, wobei die Verbundenheit mit anderen Unternehmen eher neutral ausgewogen ist. Die aktuellen Themen wie Elektrische Autos, Cloud-Dienstleistungen und Klimapolitik bieten both Chancen und Risiken, die im Moment ausgeglichen wirken.",
     "risks": [
-      "Die Veröffentlichungen zur Verkaufsleistung könnten kurzfristig zu einem Overheating des Marktes führen, was zu einem Korrekturfall führen könnte.",
-      "Die US-China-Handelsbeziehungen könnten weiterhin Unsicherheiten bereitstellen, da sie direkt mit Apple verbunden sind."
+      "Fallender Erdgas-Kurs und damit verbundene Risiken für Energieintensive Branchen",
+      "Niedrigere Rohöl-Kurse könnten einen Rückgang der Margen in der Automobilindustrie bedeuten",
+      "Schwankungen in den Zinssätzen könnten den Wertpapiermarktwert beeinflussen",
+      "Klimapolitik und Umweltgesetze könnten langfristig zu Einschränkungen in der Produktionsweise führen"
     ],
     "related": [
-      "AAPL",
       "TSLA",
-      "AMZN",
+      "GOOGL",
       "MSFT",
-      "CL=F"
+      "AMZN",
+      "OIL"
     ],
     "topics": [
-      "Semiconductor Index",
-      "Technology Sector Performance",
-      "US-China Trade Relations",
-      "Global Economic Growth"
+      "Elektrische Autos",
+      "Cloud-Dienstleistungen",
+      "5G-Technologie",
+      "Klimapolitik"
     ]
   },
   "KO": {
-    "time": "2026-12-22T21:32:34+00:00",
+    "time": "2026-12-25T03:51:41+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Schlagzeilen zeigen eine Mischung von positiven und negativen Aspekten. Coca-Cola erfreut sich einer stabilen Performance, während andere Konkurrenten wie PepsiCo und Kimberly-Clark einige Herausforderungen erleben. Das Rohöl markt sich stärker, was das Unternehmen positiv beeinflussen könnte, jedoch gibt es auch Risiken im Hinblick auf mögliche Schwankungen.",
+    "reason": "Die aktuellen Makroindikatoren weisen auf eine stabilisierende Tendenz hin, insbesondere der fallende Erdgaspreis könnte für Coca-Cola positive Auswirkungen haben. Die aktie hat ebenfalls einen positiven Trend. Allerdings gibt es einige Risiken, insbesondere bei dem fallenden Erdgaspreis, der den Einfluss von Kosteneinsparungen auf die Gewinne beeinträchtigen könnte.",
     "risks": [
-      "Rohöl-Preisbewegungen können auf die Unternehmensrevelen Einfluss nehmen.",
-      "Wettbewerbsentwicklung und Strategien von Konkurrenten könnten die Marktposition beeinflussen.",
-      "Geopolitische Risiken und gesundheitliche Herausforderungen könnten kurz- und langfristig relevant sein."
+      "Fallender Erdgaspreis (NG=F): Kann negativer Einfluss auf Kosten haben",
+      "Komplexität von Apple und andere verbundene Aktien: Potenzielle Negativeffekte"
     ],
     "related": [
       "AAPL",
       "PEP",
-      "MDT",
+      "MCD",
       "CL=F",
-      "OIL"
+      "OIH"
     ],
     "topics": [
       "Apple",
       "PepsiCo",
-      "Medtronic",
+      "McDonald's",
       "Crude Oil Futures"
     ]
   },
   "SH": {
-    "time": "2026-12-22T21:32:59+00:00",
+    "time": "2026-12-25T05:04:35+00:00",
     "bias": "negativ",
-    "reason": "Die aktuelle Makrolage zeigt eine globale Wachstumskorrektur, insbesondere aufgrund der steigenden Rohstoffkurse, was die Aktie SH negativ beeinflussen könnte. Die Schlagzeilen deuten auf eine zögerliche Akzeptanz der Energiewende und hohen Strompreise hin, was die Risiken erhöht. Zudem ist der Trend der Aktie SH in den letzten fünf Tagen abwärts gerichtet.",
+    "reason": "Der Makroindex zeigte eine negative Entwicklung, insbesondere bei Erdgas, was die Energiesektor- Aktien negativ beeinflussen könnte. Schlagzeilen deuten auf einen möglichen Bearischen Markt zu, was das Risiko erhöht. Im Unternehmensbereich sind keine klaren positive Trends zu erkennen.",
     "risks": [
-      "Steigende Rohstoffkurse",
-      "Hochfliegende Strompreise",
-      "Zögerliche Energiewende-Aktionen",
-      "Abwärtskurs der Aktie SH"
+      "Fallender Erdgas-Kurs",
+      "Inverse ETFs für kurzfristige Vermutungen",
+      "Viele schadende Nachrichten im Bereich Hygieneprodukte und Klimawandel",
+      "Niedriges Interesse an den verknüpften Aktien"
     ],
     "related": [
-      "HSHN.DE",
-      "VOW3.DE",
-      "E.ON.DE",
-      "TTF.N"
+      "HSY",
+      "KHC",
+      "KO",
+      "CL=F",
+      "OIH"
     ],
     "topics": [
-      "Energiewende",
-      "Nuclear Energy",
-      "Renewable Energy",
-      "Gas Prices"
+      "Coronavirus",
+      "Vaccinationen",
+      "Hygieneprodukte",
+      "Klimawandel"
     ]
   },
   "PSQ": {
-    "time": "2026-12-22T21:33:13+00:00",
+    "time": "2026-12-25T05:21:11+00:00",
     "bias": "negativ",
-    "reason": "Die aktuelle Entwicklung zeigt eine negative Richtung, insbesondere durch die Falltrends von Rohöl und Gold, sowie durch die Schlagzeilen, die den Tech-Sektoren Schwierigkeiten signalisieren. Diese Faktoren könnten PSQ negativ beeinflussen, insbesondere wenn die technische Unterlage schwankt.",
+    "reason": "Die aktuellen Marktdepressionen und besondere AI-Sicherheitsbesorgnisse beeinträchtigen die Aktie PSQ. Die Rohölpreise sind stabil, was das Risiko für PSQ reduziert, aber die allgemeine Marktstimmung ist negativ.",
     "risks": [
-      "Technische Schwierigkeiten und Mangelware im Apple-Unternehmensbereich",
-      "Niedrigere Goldpreise und damit verbundene Anlagenerwartungen",
-      "Steigende Ölpreise können den Gesamtkonsum reduzieren",
-      "Geringe Aktivität in den Schlagzeilen des eigenen ETF, was möglicherweise eine mangelnde Aktualität oder Schwierigkeiten bei der Attraktivität darstellt",
-      "Fokus auf inversen ETFs, die auf kurzfristigen Trends basieren, können instabile Kursentwicklungen verursachen"
+      "Marktdepressionen und AI-Sicherheitsbesorgnisse",
+      "Stabilität der Rohölpreise",
+      "Geringe Performanz im E&P-Sektor"
     ],
     "related": [
-      "AAPL",
-      "MSFT",
-      "GOOGL",
+      "EOG",
+      "DVN",
+      "SLB",
       "CL=F",
-      "OIL"
+      "OIH"
     ],
     "topics": [
-      "Apple Supply Chain",
-      "Tech Market Trends",
-      "Oil Prices",
-      "Semiconductor Industry"
+      "Crude Oil Prices",
+      "E&P Sector Performance",
+      "US Dollar Index",
+      "Energy Prices"
     ]
   }
 }

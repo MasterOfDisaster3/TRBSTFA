@@ -1,4 +1,4 @@
-# Laborbericht 2026-12-24 21:16 UTC
+# Laborbericht 2026-12-25 06:21 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
@@ -54,9 +54,30 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | PSQ | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | ANT | alle | keine | – | – | – | – | – | Zu wenig Kursdaten |
 
-## Nachbetrachtung (Regel)
+## Nachbetrachtung (Sprachmodell)
 
 Geschlossene Trades seit 2026-12-24: 1, Ergebnis +18.06 USD, Gebühren 0.35 USD.
+
+**Lehren:**
+- Das RSI-Verfahren für den Umschwung erkannt hat, scheint in diesem Fall funktioniert zu haben.
+- Der Bot hat keine große Kursbewegung verpasst, da keine großen News-Auswirkungen in den Nachrichten zu finden waren.
+- Gebühren betrug 0,35, was im Verhältnis zum Gewinn von 18,06 verhältnismäßig niedrig war.
+
+**Fehlende Informationen:**
+- Für AAPL: Keine relevante Nachrichten über Apple, iPhone, etc.
+- Für AMZN: Keine relevante Nachrichten über Amazon.
+- Für GOOGL: Keine relevante Nachrichten über Alphabet oder Google.
+- Für ANT: Keine relevante Nachrichten über Anthropic oder Claude.
+- Für NVDA: Keine relevante Nachrichten über Nvidia oder NVIDIA.
+- Für KO: Keine relevante Nachrichten über Coca-Cola oder Coke.
+
+**Verpasste oder falsch gehandelte Bewegungen:**
+- AAPL: Fehlen Informationen über Apple und iPhone, die eventuell Einfluss auf den Kurs gehabt hätten.
+- AMZN: Fehlen Informationen über Amazon, die eventuell Einfluss auf den Kurs gehabt hätten.
+- GOOGL: Fehlen Informationen über Alphabet oder Google, die eventuell Einfluss auf den Kurs gehabt hätten.
+- ANT: Fehlen Informationen über Anthropic oder Claude, die eventuell Einfluss auf den Kurs gehabt hätten.
+- NVDA: Fehlen Informationen über Nvidia oder NVIDIA, die eventuell Einfluss auf den Kurs gehabt hätten.
+- KO: Fehlen Informationen über Coca-Cola oder Coke, die eventuell Einfluss auf den Kurs gehabt hätten.
 
 ## IPO-Analyse ANT
 
@@ -68,7 +89,7 @@ Schwankung (annualisiert) 99 %, durchschnittliche Tagesspanne (ATR) 11.82 USD.
 | Allzeithoch | 161.87 |
 | 5-Tage-Schnitt | 150.28 |
 | 10-Tage-Schnitt | 139.44 |
-| Anker (VWAP seit IPO) | 113.79 |
+| Anker (VWAP seit IPO) | 113.80 |
 | Kaufzone | 139.44–150.28 |
 | Stop-Abstand (2 x ATR) | 23.64 |
 
@@ -96,10 +117,25 @@ Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker 
 
 Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) -0.7 %, Rohöl Brent (BZ=F) -1.6 %, Weizen (ZW=F) -0.4 %, Gold (GC=F) -2.4 %, Erdgas (NG=F) -13.4 %, Volatilitätsindex VIX (^VIX) -27.3 %, US-Zinsen 10 Jahre (^TNX) +1.1 %, Euro in Dollar (EURUSD=X) +0.3 %
 
-## Vorgemerkte Neuprüfungen erledigt
+| Aktie | Einschätzung | Begründung | verfolgt |
+| --- | --- | --- | --- |
+| AAPL | neutral | Die aktuellen Makroindikatoren weisen gemischte Trends auf, wobei einige Kurse steigen und andere fallen. Die positiven Werte in der Volatilitätsindex und US-Zinsen dehnen sich, während Rohöl, Gold und Erdgas preismäßig abnehmen. In der Schlagzeilenanalyse zeigt Apple eine starke Wachstumsquote, wobei die Verbundenheit mit anderen Unternehmen eher neutral ausgewogen ist. Die aktuellen Themen wie Elektrische Autos, Cloud-Dienstleistungen und Klimapolitik bieten both Chancen und Risiken, die im Moment ausgeglichen wirken. | TSLA, GOOGL, MSFT, AMZN, OIL, Elektrische Autos, Cloud-Dienstleistungen, 5G-Technologie, Klimapolitik |
+| MSFT | neutral | Die aktuellen Makroindikatoren weisen gemischte Trends auf, während positive Nachrichten für Microsoft vorhanden sind. Die zukünftigen Trends in Technologie und Cloud-Betrieb könnten positive, aber auch negative Auswirkungen haben. | INTC, AMZN, ADBE, FB, CL=F, Semiconductor Industry, Tech Sector Performance, Cloud Computing Trends, Social Media Advertising |
+| NVDA | neutral | Die Schlagzeilen weisen sowohl positive als auch negative Indikationen auf. Die Aktie von Nvidia (NVDA) bleibt in den Schlagzeilen positiv erwähnt, obwohl es auch Warnungen von Analysten gibt. Die geopolitischen Entwicklungen und die Zinssatzentwicklung sind variabel, was das Risiko erhöht, aber auch potenzielle Chancen bietet. | AMD, MSFT, GOOGL, CL=F, Semiconductor Warnings, Tech Sector Performance, Interest Rates, China-US Trade Relations |
+| AMZN | neutral | Der Makro-Markt zeigt gemischte Trends, mit insgesamt einiger Abkühlung in der Ölbranche. Die Amazon-Aktie profitierte kurzfristig, aber es gibt mehrere negative Schlagzeilen und Risiken. Das Thema Cloud-Rechnungsstellungen fehlt, während Streaming-Dienste einigermaßen stabil sind. Die geopolitischen Risiken und Abhängigkeiten bleiben anhaltend. | AMZN, NFLX, GOOGL, FB, CL=F, Cloud-Rechnungsstellen, Streaming-Dienste, Wirtschaftswachstum, Oil Prices |
+| GOOGL | neutral | Die aktuellen Makroindikatoren weisen auf eine stabilisierte Volatilität hin, während US-Zinsen leicht gestiegen sind. Die Schlagzeilen deuten auf eine gemischte Performance der Big Tech-Unternehmen hin, wobei Google (GOOGL) die Marktrenden übertrifft. | GOOGL, GOOGL.C, FB, AMZN, NFLX, INTC, Tech-Industrie, Marketing-Technologien, Privacy-Schikanen, Wirtschaftswachstum |
+| META | neutral | Die aktuelle Makrolage und die Schlagzeilen deuten in verschiedenen Richtungen, was eine neutrale Bilanz ergibt. Es gibt einige positive Elemente wie die Verbesserung des VIX und ein starker Aktienanstieg, aber auch negative Aspekte wie die Warnungen in den Schlagzeilen und die wachsende Bedeutung von Zulieferern und Technologie-Mikrochiphändel, die Unsicherheiten bereiten können. | FB, AMZN, NFLX, INTC, GOOGL, AAPL, Zulieferer-Performance, Digitalisierung, Wachstumsmärkte, Technologie-Mikrochip-Handel |
+| JPM | neutral | Die Makro-Indikatoren sind gemischt, mit einer signifikanten Fallquote bei Erdgas, was das Risiko erhöht. Die Schlagzeilen weisen beide Richtungen auf, und JPMorgan gibt positive und negative Analysen. Das Verbundsspektrum zeigt keinen eindeutigen Trend, was den neutralen Standpunkt rechtfertigt. | JPM, Bundesbank-Zinsen, US-Wirtschaft, Börsenindizes |
+| XOM | neutral | Die makroökonomischen Indikatoren zeigen gemischtes Bild. Erdgas und Gold zeigen negative Tendenz, während andere Rohstoffe leicht ansteigen. ExxonMobil hat positive Zuwächse, was auf wachsende Antriebskraft hindeutet. Die verbundenen Aktien zeigten ähnliche Bewegungen, was auf eine starker Korrelation im Segment hinweist. Schlagzeilen deuten auf positive Entwicklungen hin, aber auch auf Risiken. | CVX, SLB, BP, OXY, CL=F, Umweltregulierungen, Erdölpreise, Klimapolitik, Pandemieentwicklung |
+| KO | neutral | Die aktuellen Makroindikatoren weisen auf eine stabilisierende Tendenz hin, insbesondere der fallende Erdgaspreis könnte für Coca-Cola positive Auswirkungen haben. Die aktie hat ebenfalls einen positiven Trend. Allerdings gibt es einige Risiken, insbesondere bei dem fallenden Erdgaspreis, der den Einfluss von Kosteneinsparungen auf die Gewinne beeinträchtigen könnte. | AAPL, PEP, MCD, CL=F, OIH, Apple, PepsiCo, McDonald's, Crude Oil Futures |
+| SPY | neutral | Die Makroindikatoren weisen gemischte Tendenzen auf, wobei einige Kurse abstiegen, insbesondere Erdgas, was ein Potential für SPY abzusehen ist. Geht es jedoch um die Schlagzeilen, so deuten einige auf wachsende Marktkonzenpte hin, während andere Risiken und Herausforderungen hervorheben. Die verbundenen ETFs und deren Tagesleistungen variieren, was einen stabilen, aber nicht optimistischen Markt vorhersagen lässt. | QQQ, DIA, EEM, TLT, IWM, US-Elektronik-Sektorausschuss, Europäische Börsen, Wachstumsmarkt-ETF, Debt-Ceiling-Diskussionen |
+| SH | negativ | Der Makroindex zeigte eine negative Entwicklung, insbesondere bei Erdgas, was die Energiesektor- Aktien negativ beeinflussen könnte. Schlagzeilen deuten auf einen möglichen Bearischen Markt zu, was das Risiko erhöht. Im Unternehmensbereich sind keine klaren positive Trends zu erkennen. | HSY, KHC, KO, CL=F, OIH, Coronavirus, Vaccinationen, Hygieneprodukte, Klimawandel |
+| PSQ | negativ | Die aktuellen Marktdepressionen und besondere AI-Sicherheitsbesorgnisse beeinträchtigen die Aktie PSQ. Die Rohölpreise sind stabil, was das Risiko für PSQ reduziert, aber die allgemeine Marktstimmung ist negativ. | EOG, DVN, SLB, CL=F, OIH, Crude Oil Prices, E&P Sector Performance, US Dollar Index, Energy Prices |
+| ANT | neutral | Die Makro-Indikatoren weisen gemischte Trends auf, wobei einige Anzeichen von Stärke in den Finanzmärkten zu erkennen sind, während andere wie Erdgaspreise und Goldbewegungen deutliche Schwächezeichen aufweisen. Die Aktie ANT hat sich in den letzten fünf Tagen gut entwickelt, aber Schlagzeilen deuten auf potenzielle Schwierigkeiten in der Streaming-Industrie hin. Verbundene Unternehmen und Themen fallen insgesamt nicht stark negativ aus. | ANTG, AMZN, NFLX, CL=F, OIL, Amazon Geschäftsführungsänderung, Streaming-Industrie, Energiepreise |
 
-- AAPL: 1 Meldung(en) seit 2026-12-24T03:30, zuletzt: indirekte Nachricht über Verkaufsleistungen von Apple, die die Firma direkt betreffen und die Strategie im Fokus nehmen könnte.
-- MSFT: 2 Meldung(en) seit 2026-12-24T03:30, zuletzt: Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft
-- NVDA: 3 Meldung(en) seit 2026-12-24T03:30, zuletzt: Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft
-- ANT: 1 Meldung(en) seit 2026-12-24T03:31, zuletzt: 
-- GOOGL: 1 Meldung(en) seit 2026-12-24T15:43, zuletzt: Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft
+## Ideen des Sprachmodells
+
+Betrachtung der aktuellen Ergebnisse und Fehlende Information zu Nachrichten und Makrodaten. Vorschläge für neue Strategien, die diese Punkte berücksichtigen.
+
+
+Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).
