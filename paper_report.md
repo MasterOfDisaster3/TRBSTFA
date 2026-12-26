@@ -1,18 +1,31 @@
-# Paper-Trading 2026-12-25 (Spielgeld, keine echten Orders)
+# Paper-Trading 2026-12-26 (Spielgeld, keine echten Orders)
 
 Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,332.00 |
+| Startkapital | 10,000.00 | 9,342.30 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,366.80 |
-| **Depotwert gesamt** | **10,037.29** | **9,366.80** |
+| Liquidität (Cash) | 10,037.29 | 9,377.14 |
+| **Depotwert gesamt** | **10,037.29** | **9,377.14** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9332 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
+- AAPL (aufwaerts): hold – Kurs 345.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Firmenspezifisches Ereignis, das ohne direkte Negativwirkung nicht sofort handelswert ist.)
+- MSFT (aufwaerts): hold – Kurs 466.63
+- NVDA (volatil): hold – Kurs 141.83; 2 neue Meldung(en), Sprachmodell: unveraendert (neuere positive Nachrichten betreffen die Firma direkt, aber ohne eindeutige Indikation, dass diese Nachricht die laufende Strategie betreffen würde. Zudem sind die Kursentwicklungen und Makroindikatoren momentan neutral.)
+- AMZN (aufwaerts): hold – Kurs 274.21; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Cancellation eines Biopics von Sam Altman hat keinerlei direkten Einfluss auf die Geschäftsfähigkeit und die zukünftige Leistung von Amazon. Dieses Ereignis ist eher ein Unterhaltungsaspekt und dürfte den Markt nur minimal beeinflussen.)
+- GOOGL (abwaerts): hold – Kurs 292.91; 2 neue Meldung(en), Sprachmodell: unveraendert (die Schlagzeilen beziehen sich auf unwahrscheinlich negative, nicht direkt mit dem Geschäft von Google verbundene Ereignisse und sind bisher nicht kursrelevant.)
+- META (aufwaerts): hold – Kurs 736.89
+- JPM (seitwaerts): hold – Kurs 311.50
+- XOM (aufwaerts): hold – Kurs 160.04
+- KO (aufwaerts): hold – Kurs 94.07
+- SPY (aufwaerts): hold – Kurs 740.23
+- SH (volatil): hold – Kurs 33.16
+- PSQ (abwaerts): hold – Kurs 26.30
+- ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
