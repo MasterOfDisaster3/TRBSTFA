@@ -3195,5 +3195,58 @@
     "time": "2026-12-25T06:21:26+00:00",
     "comment": "Betrachtung der aktuellen Ergebnisse und Fehlende Information zu Nachrichten und Makrodaten. Vorschläge für neue Strategien, die diese Punkte berücksichtigen.",
     "ideas": []
+  },
+  {
+    "time": "2026-12-26T03:13:43+00:00",
+    "comment": "Basierend auf den Ergebnissen und der Nachbetrachtung, scheint das RSI-Verfahren in bestimmten Fällen besser zu funktionieren, insbesondere bei Umschwungen. Die Gebühren sind relativ niedrig, was die Ergebnisse verbessert.",
+    "ideas": [
+      {
+        "strategy": "trend_rsi(2, 10, 50, 80)",
+        "why": "Eine kürzere Periode und ein höherer Verkaufs-Signal-Wert können bei Umschwungen das Verhalten der Strategie verbessern.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "rsi_reversion(2, 20, 70)",
+        "why": "Ein kürzere Periode und ein höhere Käufersignal-Wert können bei Trendreversal Strategie helfen, schneller zu reagieren.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "sma_cross(20, 50)",
+        "why": "Eine Kombination von SMACross und RSI Reversion kann bei flacheren Marktlagen hilfreich sein.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(3, 30, 80)",
+        "why": "Ein kleinerer RSI Wert kann bei Trendreversal Strategie besser reagieren und weniger Fehlsignale produzieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(5, 20, 60, 90)",
+        "why": "Ein leicht längeres Trend Tages-Zeitraum kann bei flacheren Marktlagen helfen, um die Tendenz besser zu erkennen.",
+        "widerlegt_wenn": null
+      },
+      {
+        "strategy": "sma_cross(15, 50)",
+        "why": "Ein kürzeres Schnell-SMA-Zeitraum kann bei flacheren Marktlagen besser reagieren, indem es die Schwankungen besser fängt.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(2, 15, 70)",
+        "why": "Ein kürzere Periode kann bei RSI Reversion Strategie besser reagieren, indem sie schneller auf Schwankungen reagiert.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 10,
+          "verlust_pct": -10.0
+        }
+      }
+    ]
   }
 ]

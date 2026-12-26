@@ -1,18 +1,15 @@
-# Laborbericht 2026-12-25 21:15 UTC
+# Laborbericht 2026-12-26 03:13 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MSFT | – | Fehler | – | – | – | – | – | The read operation timed out |
 | AAPL | aufwaerts | behalten | trend_rsi(5, 20, 50, 80) | 7.9 | 10.8 | 1.54 / 0.48 | 0/0 im Plus (–, –, –, –) | Bestehende Strategie bleibt besser |
 | AAPL | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | AAPL | seitwaerts | behalten | rsi_reversion(5, 30, 50) | 9.6 | 0.5 | 1.17 / 0.74 | 1/1 im Plus (–, +2.4, –, –) | Weiterhin bester Kandidat |
 | AAPL | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| MSFT | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| MSFT | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| MSFT | seitwaerts | behalten | rsi_reversion(2, 10, 56) | 3.3 | -10.4 | 1.18 / -0.61 | 1/2 im Plus (–, –, +3.1, -1.4) | Bestehende Strategie bleibt besser |
-| MSFT | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| NVDA | aufwaerts | behalten | sma_cross(20, 50) | 13.9 | -7.7 | 1.09 / -0.01 | 2/2 im Plus (+12.7, –, +12.5, –) | Kein besserer Kandidat gefunden |
+| NVDA | aufwaerts | behalten | sma_cross(20, 50) | 13.9 | -7.7 | 1.09 / -0.01 | 2/2 im Plus (+12.7, –, +12.5, –) | Weiterhin bester Kandidat |
 | NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | NVDA | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
@@ -36,9 +33,9 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | XOM | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | XOM | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | XOM | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| KO | aufwaerts | behalten | sma_cross(20, 50) | 14.1 | 14.3 | 0.97 / 0.77 | 1/2 im Plus (–, –, +7.2, -2.0) | Kein besserer Kandidat gefunden |
+| KO | aufwaerts | behalten | sma_cross(20, 50) | 14.1 | 14.3 | 0.97 / 0.77 | 1/2 im Plus (–, –, +7.2, -2.0) | Weiterhin bester Kandidat |
 | KO | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| KO | seitwaerts | behalten | rsi_reversion(2, 10, 70) | 5.4 | 7.0 | 1.13 / 0.90 | 0/2 im Plus (–, –, -1.6, -1.5) | Weiterhin bester Kandidat |
+| KO | seitwaerts | behalten | rsi_reversion(2, 10, 70) | 5.4 | 7.0 | 1.13 / 0.90 | 0/2 im Plus (–, –, -1.6, -1.5) | Bestehende Strategie bleibt besser |
 | KO | volatil | behalten | trend_rsi(2, 25, 70, 100) | 13.8 | 7.1 | 1.35 / 0.77 | 0/0 im Plus (–, –, –, –) | Kein besserer Kandidat gefunden |
 | SPY | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SPY | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
@@ -54,9 +51,18 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | PSQ | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | ANT | alle | keine | – | – | – | – | – | Zu wenig Kursdaten |
 
-## Nachbetrachtung (Regel)
+## Nachbetrachtung (Sprachmodell)
 
-Geschlossene Trades seit 2026-12-24: 1, Ergebnis +18.06 USD, Gebühren 0.35 USD.
+Geschlossene Trades seit 2026-12-25: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
+
+**Lehren:**
+- Keine Aktivierungsregeln wurden für Aktien berücksichtigt, die signifikante Firmenspezifität haben.
+
+**Fehlende Informationen:**
+- Keine spezifischen Firmen- oder Industrie-Meldungen, die die Strategie beeinflussen könnten.
+
+**Verpasste oder falsch gehandelte Bewegungen:**
+- NVDA: Firmenspezifische Ereignisse wurden nicht erkannt, die die Strategie ändern könnten.
 
 ## IPO-Analyse ANT
 
@@ -95,3 +101,33 @@ Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
 Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) -0.7 %, Rohöl Brent (BZ=F) +1.3 %, Weizen (ZW=F) -0.4 %, Gold (GC=F) -2.4 %, Erdgas (NG=F) -4.5 %, Volatilitätsindex VIX (^VIX) -27.3 %, US-Zinsen 10 Jahre (^TNX) +1.1 %, Euro in Dollar (EURUSD=X) -0.1 %
+
+| Aktie | Einschätzung | Begründung | verfolgt |
+| --- | --- | --- | --- |
+| AAPL | neutral | Die Makroökonomischen Indikatoren weisen auf eine gemischte Entwicklung hin. Obwohl die Volatilität zurückgegangen ist, haben einige Kursmärkte wie Erdgas signifikante Abwärtstrenden. Der technologische Sektor, darunter Apple, ist in verschiedenen Schlagzeilen positiv erwähnt, was ein optimistischer Ton hinsichtlich der Zukunft potenziell positiv beeinflusst. Allerdings besteht das Risiko, dass dieser Trend zurückgehen kann, besonders wenn es zu weiteren Schwankungen in den Rohstoffmärkten kommt. | AAPL, TSLA, AMZN, MSFT, CL=F, Semiconductors, Technology Sector Performance, Economic Growth, Trade Policies |
+| MSFT | neutral | Die Makroindikatoren weisen gemischte Trends auf, wobei einige Kurse steigen und andere fallen. Die positiven Schlagzeilen um Microsoft wirken sich positiv auf die Aktie aus, jedoch bleiben einige Konkurrenten im Niedergang. Das Thema Cloud-Dienste und die fortschreitende Digitalisierung könnten zu weiteren Chancen führen, aber auch Risiken bestehen. | INTC, GOOGL, AMZN, AAPL, TXN, Semiconductor Supply Chain, Cloud Services Market Share, 5G Technologies, Remote Work Trends |
+| NVDA | neutral | Die aktuellen Makroindikatoren weisen unterschiedliche Trends auf, was einen neutralen Standpunkt ermöglicht. Der VIX und andere Indikatoren deuten auf eine Wohlgehegten-Marktstimmung hin, während Kursentwicklungen und Schlagzeilen sowohl positive als auch negative Aspekte aufzeigen. | AMD, MSFT, AAPL, INTC, Semiconductor Warnings, Tech Sector Performance, Economic Recovery, Chip Shortage |
+| AMZN | neutral | Die Schlagzeilen und Makroindikatoren sind gemischt, was keinen starken positiven oder negativen Trend deutet. Der 5-Tage-Performance von Amazon ist gut, aber die anderen Aktien in der Branche weisen ebenfalls positive Trends auf, was einen relativ stabilen Markt nahelegt. | AMZN, NFLX, GOOGL, ADBE, CL=F, Kaufhausmarktpenale, Streaming-Dienste, Wolke-Dienste, E-Commerce |
+| GOOGL | positiv | Google (GOOGL) profitiert von einem positiven makroökonomischen Hintergrund, insbesondere durch eine abnehmende Volatilität. Schlagzeilen deuten auf potenzielle neue Geschäftschancen hin, einschließlich der KI-Aussichten und einer möglichen Expansion in Indien. Die Werte sind in den letzten 5 Tagen gestiegen, was eine positive Entwicklung zeigt. | GOOGL, AMZN, FB, NFLX, PANW, CL=F, Cloud-Dienste, E-Commerce, Soziale Medien, Streaming |
+| META | neutral | Die Makrolage zeigt eine Mischung von positiven und negativen Indikatoren, was die Aktie von META in den kommenden Wochen neutral aussehen lässt. Zudem gibt es keine überwältigenden positiven oder negativen Schlagzeilen, die eine klare Richtung voraussagen lassen. Die Verbundenheit mit anderen Tech-Aktien zeigt, dass es auch positive Trends gibt, aber keine starken Anregungen. | FB, AMZN, NFLX, GOOGL, CL=F, Kommunikationstechnologien, Digitalisierung, Wirtschaftswachstum, USA-Elektronischer Handel |
+| JPM | neutral | Die Schlagzeilen weisen weder stark positive noch negative Tendenzen auf. Die Makrolage ist gemischt, da es sowohl positive als auch negative Trends gibt. Die Aktie JPM verlagert sich insgesamt positiv, aber es gibt auch Herausforderungen, insbesondere in Bezug auf den Erdölpreis und die steigenden Zinsen. | AXP, BAC, C, MS, CL=F, US-Elektronikexport, Bundesreserverate, Erdölpreis, Bundesbank-Zinsraten |
+| XOM | neutral | Die Aktie XOM hat in den letzten fünf Tagen ein positives Performance-Spektrum gezeigt. Allerdings weisen die Makroindikatoren eine gemischte Dynamik auf, insbesondere das Fallende Erdgas-Kursniveau und der fallende Gold-Kurs könnten negative Auswirkungen haben. | CVX, BP, SHY, OIL, CL=F, OPEC+ Meetings, Energy Prices, Climate Policy, Recovery from Pandemic |
+| KO | neutral | Die Makrolage zeigt gemischte Trends, aber der VIX-Index und die US-Zinssätze sind stabil oder leichten Anstieg. Die Schlagzeilen sind positiv, da sie auf Dividenden und starker Marktpositionen schließen. Allerdings könnte ein Fall in andere Aktien wie PFE und PG negativ beeinflussen. | AAPL, PG, ADM, PFE, CL=F, Technologie Marktposition, Wettbewerber im Getränkebereich, Rohstoffpreise, Pharmaindustrie Trends |
+| SPY | neutral | Der Aktienmarkt verliert in den letzten Tagen an Kurs, obwohl einige ETFs wie SPY und IVV positiv entwickeln. Das VIX-Minimum zeigt eine erhöhte Unsicherheit, was die Mischung komplex macht. Schlagzeilen deuten auf positive Entwicklungen hin, insbesondere in der Dividendenszene, aber auch auf Schwierigkeiten in der US-Ernte und Zinssatzentwicklung. | IVV, QQQ, DIA, TLT, IEF, US-Ernte, Zinssätze, Währungsgeschwindigkeit, Kürzefonds |
+| SH | neutral | Die Schlagzeilen weisen keine klare Tendenz auf, sondern behandeln verschiedene Themen. Derzeitige Entwicklungsmeldungen sind weder deutlich positiv noch negativ, sondern vielmehr neutral. | HO, VH, Deutsche Börse, Siliciumpreise |
+| PSQ | negativ | Der makroökonomische Umfeld zeigt ein gemischtes Bild, mit Verringerungen beispielsweise bei Erdgas und Rohöl. Allerdings steigen US-Zinsen, was oft negativ auf Aktien Einfluss hat. Die Schlagzeilen deuten auf mögliche Marktunsicherheit hin, was zu Kursrückgängen führen kann. Zudem sind weitere Risiken aus den abhängigen Aktien und Themen zu bedenken. | SHY, AMC, TSLA, CL=F, UNG, BundesREP10Y, Kunstmarkt, Automotive, Energiesektoren |
+| ANT | neutral | Die Schlagzeilen zeigen ein Mischbild positiver und negativer Nachrichten, wobei keine eindeutig positive oder negative Trends für Anthropic deutlich sind. Die technologische Branche zeigt einige Herausforderungen und Chancen, aber insgesamt gibt es keine klaren Indikatoren für eine starke Bewegung der Aktie im nächsten Monat. | INTC, MSFT, AMZN, FB, CL=F, Semikonduktor-Markt, Technologie-Industrie, Wirtschaftswachstum, US-Dollar-Wechselfälle |
+
+## Ideen des Sprachmodells
+
+Basierend auf den Ergebnissen und der Nachbetrachtung, scheint das RSI-Verfahren in bestimmten Fällen besser zu funktionieren, insbesondere bei Umschwungen. Die Gebühren sind relativ niedrig, was die Ergebnisse verbessert.
+
+- trend_rsi(2, 10, 50, 80): Eine kürzere Periode und ein höherer Verkaufs-Signal-Wert können bei Umschwungen das Verhalten der Strategie verbessern.
+- rsi_reversion(2, 20, 70): Ein kürzere Periode und ein höhere Käufersignal-Wert können bei Trendreversal Strategie helfen, schneller zu reagieren.
+- sma_cross(20, 50): Eine Kombination von SMACross und RSI Reversion kann bei flacheren Marktlagen hilfreich sein.
+- rsi_reversion(3, 30, 80): Ein kleinerer RSI Wert kann bei Trendreversal Strategie besser reagieren und weniger Fehlsignale produzieren.
+- trend_rsi(5, 20, 60, 90): Ein leicht längeres Trend Tages-Zeitraum kann bei flacheren Marktlagen helfen, um die Tendenz besser zu erkennen.
+- sma_cross(15, 50): Ein kürzeres Schnell-SMA-Zeitraum kann bei flacheren Marktlagen besser reagieren, indem es die Schwankungen besser fängt.
+- rsi_reversion(2, 15, 70): Ein kürzere Periode kann bei RSI Reversion Strategie besser reagieren, indem sie schneller auf Schwankungen reagiert.
+
+Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).
