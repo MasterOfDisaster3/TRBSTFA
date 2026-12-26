@@ -13,16 +13,16 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 345.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Firmenspezifisches Ereignis, das ohne direkte Negativwirkung nicht sofort handelswert ist.)
-- MSFT (aufwaerts): hold – Kurs 466.63
-- NVDA (volatil): hold – Kurs 141.83; 2 neue Meldung(en), Sprachmodell: unveraendert (neuere positive Nachrichten betreffen die Firma direkt, aber ohne eindeutige Indikation, dass diese Nachricht die laufende Strategie betreffen würde. Zudem sind die Kursentwicklungen und Makroindikatoren momentan neutral.)
-- AMZN (aufwaerts): hold – Kurs 274.21; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Cancellation eines Biopics von Sam Altman hat keinerlei direkten Einfluss auf die Geschäftsfähigkeit und die zukünftige Leistung von Amazon. Dieses Ereignis ist eher ein Unterhaltungsaspekt und dürfte den Markt nur minimal beeinflussen.)
-- GOOGL (abwaerts): hold – Kurs 292.91; 2 neue Meldung(en), Sprachmodell: unveraendert (die Schlagzeilen beziehen sich auf unwahrscheinlich negative, nicht direkt mit dem Geschäft von Google verbundene Ereignisse und sind bisher nicht kursrelevant.)
-- META (aufwaerts): hold – Kurs 736.89
-- JPM (seitwaerts): hold – Kurs 311.50
+- AAPL: keine Kursdaten (The read operation timed out)
+- MSFT: kein aktueller Kurs (The read operation timed out)
+- NVDA (volatil): hold – Kurs 141.83; 6 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen keine klaren Kursrelevanzfaktoren auf, die die laufende Strategie betreffen. Es handelt sich hauptsächlich um Prognosen und allgemeine Informationen über die Aktie, die nicht direkt mit der Marktposition von NVDA verbunden sind. Die Makroindikatoren weisen auch keine deutlich)
+- AMZN (aufwaerts): hold – Kurs 274.21; 6 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- GOOGL (abwaerts): hold – Kurs 292.91; 4 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich hauptsächlich auf Vergleiche zwischen Google und anderen Unternehmen, was keinen direkten Einfluss auf die Aktie hat. Die Makroindikatoren weisen auf eine allgemein positive Entwicklung hin, wobei die Werte in den letzten 5 Tagen gestiegen sind. Es gibt keine klaren ne)
+- META (aufwaerts): hold – Kurs 736.89; 5 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- JPM (seitwaerts): hold – Kurs 311.50; 3 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
-- SPY (aufwaerts): hold – Kurs 740.23
+- SPY (aufwaerts): hold – Kurs 740.23; 4 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten deuten auf spezifische Firmenentwicklungen hin, die für SPY nicht relevant sind. Die Marktrichtung bleibt neutral, mit erhöhter Unsicherheit.)
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
