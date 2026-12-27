@@ -81,8 +81,10 @@ class WorldTests(unittest.TestCase):
 
     def test_one_blocked_source_does_not_stop_the_others(self):
         xml = b"<rss><channel><item><title>A</title><guid>g</guid><pubDate>Wed, 23 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>"
-        with mock.patch("trbstfa.world.urllib.request.urlopen", side_effect=[OSError("429"), io.BytesIO(xml), OSError("gdelt")]):
+        with mock.patch("trbstfa.world.urllib.request.urlopen", side_effect=[OSError("429"), io.BytesIO(xml), OSError("gestört")]), \
+                mock.patch("sys.stderr", io.StringIO()) as log:
             self.assertEqual([r["title"] for r in fetch_world()], ["A"])
+        self.assertIn("GDELT ausgefallen: OSError: gestört", log.getvalue())
         with mock.patch("trbstfa.world.urllib.request.urlopen", side_effect=OSError("429")), self.assertRaises(OSError):
             fetch_world()
 
