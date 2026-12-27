@@ -65,13 +65,14 @@ def judge(model, title: str, symbols: list[str]) -> dict:
 
 def fetch_world(timeout: float = 15.0) -> list[dict]:
     items, errors = {}, []
-    sources = [lambda url=url: _feed(url, timeout) for url in FEEDS] + [lambda: gdelt.fetch(timeout)]
-    for source in sources:
+    sources = [("Google News", lambda url=url: _feed(url, timeout)) for url in FEEDS] + [("GDELT", lambda: gdelt.fetch(timeout))]
+    for name, source in sources:
         try:
             for row in source():
                 items.setdefault(row["id"], row)
         except Exception as exc:  # eine gestörte oder gedrosselte Quelle hält die anderen nicht auf
             errors.append(exc)
+            print(f"Weltnachrichten: {name} ausgefallen: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
     if len(errors) == len(sources):
         raise errors[0]
     return list(items.values())
