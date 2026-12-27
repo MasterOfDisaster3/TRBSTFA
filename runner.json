@@ -2334,6 +2334,10 @@
     {
       "time": "2026-12-27T19:04:25+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-27T19:34:01+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2846,6 +2850,8 @@
       "335f02a6-5988-3ac0-9fe6-09b03c51ffc0"
     ],
     "NVDA": [
+      "9cbe9995-dcd0-3313-9d06-c4a33598def9",
+      "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e",
       "98199412-5fb4-32a2-b6b4-0f45df095e63",
       "c79e7b58-bca0-3e16-b35d-aac9034cea1c",
       "2f57769c-3c30-3735-8a94-481de995c993",
@@ -2859,13 +2865,13 @@
       "ae0aabec-3123-3a20-adce-76b5cc8e18c2",
       "5dc431d9-b51a-3eb9-932c-cd217a2c28f6",
       "b82775e6-95a7-31ce-9e31-e10ffc00c299",
-      "8bc5c1aa-e052-35d8-bb56-0509a04bb80e",
       "2bc9460c-b71b-361f-a4a6-89d4fe784363",
       "6dec481b-2d9e-322b-b295-5cc5483bb880",
       "2f3b9d59-8b77-39e4-a2fb-26c7e536acbd",
-      "fa57797a-ddf3-3aa4-a90f-ec9ac7563f11",
       "982f0858-8bfc-32ed-9e39-1dcfb860865a",
       "e2523079-fdfc-3227-8013-130e40f17c96",
+      "8bc5c1aa-e052-35d8-bb56-0509a04bb80e",
+      "fa57797a-ddf3-3aa4-a90f-ec9ac7563f11",
       "6e8d9e2a-76ad-31d8-a0ba-8e36eba07155",
       "a89ec236-bc8a-3b8c-bea8-8a70409054dd",
       "2054faf6-d7e6-329c-bf00-3930d8457d88",
@@ -3143,9 +3149,7 @@
       "fbf1344d-e74d-3b91-b710-65659f1b51f1",
       "82f683f9-83b4-3e05-ad4b-35755fa73478",
       "6cc69b91-777b-3e86-b324-817b407de139",
-      "a26e6765-9202-31eb-b2d6-fca270cad9fc",
-      "eca5ac8f-3a34-318e-b5f4-7c19d156c7fd",
-      "e354fb7a-1a1d-3283-9e09-b615ce91b7b3"
+      "a26e6765-9202-31eb-b2d6-fca270cad9fc"
     ],
     "AMZN": [
       "982f0858-8bfc-32ed-9e39-1dcfb860865a",
@@ -3161,6 +3165,7 @@
       "5dc431d9-b51a-3eb9-932c-cd217a2c28f6",
       "f85cccb7-c937-3e1f-92bc-9c131c29ef7a",
       "b567a777-b4d6-3c65-93bf-0f1c3a8e901d",
+      "b5cdaca4-5df8-3906-b543-a4f4d2a56e9f",
       "d9eed03c-6c24-3029-bfae-db1f59d6d607",
       "0109fdf6-0b9d-3da5-a432-5463e1883a87",
       "bb5df31c-81ec-3f73-947e-2f2f00820645",
@@ -3446,11 +3451,11 @@
       "2964555b-d93b-3160-b353-77d15952fdf3",
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "97197dde-2dbf-337c-a425-c2491c0d2289",
-      "c6a72e64-42e7-323f-bf5d-dfb3a75d7238",
-      "a9c133ae-dcf2-30c2-97fd-a0fee97c749d"
+      "c6a72e64-42e7-323f-bf5d-dfb3a75d7238"
     ],
     "GOOGL": [
       "6b9ffb4e-8dcf-3c22-b951-05fe96fcc3ed",
+      "da49d592-6d04-3d94-b2da-561f31a41754",
       "844b99cf-7b81-38f5-acc8-d8363899fc3d",
       "e2e14009-5bc5-3407-ba1a-0aab0d0f212b",
       "d9eed03c-6c24-3029-bfae-db1f59d6d607",
@@ -3748,8 +3753,7 @@
       "a5e69a99-0c27-3fb2-8dbe-5af60aa553f5",
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "472a6908-3df4-330e-8b1e-bca1d9eeec56",
-      "9c6b257e-009a-304d-9330-67585681898a",
-      "7911a8d5-fdd4-3f9d-8a34-434a2e396427"
+      "9c6b257e-009a-304d-9330-67585681898a"
     ],
     "META": [
       "0d9f23e1-ad7a-3268-8824-4f8ec8e9959d",
@@ -4119,6 +4123,7 @@
       "92c2f3c1-8cc0-395e-821c-c40ad3dacaca",
       "255eeb7e-58ff-3252-a8ea-18ad3db48053",
       "d6551608-a841-3f8a-a650-341800b29400",
+      "4470434b-78e7-3ac2-b318-239e0af0991f",
       "54148af2-13ce-36ae-9cc5-7b7617480a3a",
       "7237ca2d-1b66-371d-ad2c-bbc7d46bd879",
       "0fdd2472-160c-3d5c-bff5-02a52b61cbd5",
@@ -4679,45 +4684,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T17:58:39+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T18:13:35+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T18:13:36+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T18:13:39+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-24T18:28:34+00:00",
       "symbol": "AAPL",
@@ -6588,6 +6554,43 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-27T19:33:43+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "nicht kursrelevant",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-27T19:33:47+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-27T19:33:48+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-27T19:33:54+00:00",
+      "symbol": "XOM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt XOM (Exxon, ExxonMobil) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6674,7 +6677,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-27T19:04:25+00:00",
+    "time": "2026-12-27T19:34:01+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
