@@ -2350,6 +2350,10 @@
     {
       "time": "2026-12-27T21:04:06+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-27T21:33:58+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2863,6 +2867,8 @@
       "cd8e37dd-d1d7-35ca-ba27-a75b26ccafa3"
     ],
     "NVDA": [
+      "aa60b3e3-99c6-30ad-b98e-5ff9e3224ba9",
+      "cda9c91e-2d69-35cb-bf03-95a5c8a9b834",
       "d803d91a-9893-3ef5-94dc-9d56821eb33b",
       "e3642c49-7e44-301a-811c-139477b696f7",
       "440bf52e-e3d7-377d-8ec5-9dc1916a92df",
@@ -2877,12 +2883,12 @@
       "59670786-a834-314a-a4ba-06313988fc8b",
       "70da31cd-cd0e-3bf9-872c-96a0e5995b31",
       "2bc9460c-b71b-361f-a4a6-89d4fe784363",
-      "6dec481b-2d9e-322b-b295-5cc5483bb880",
-      "2f3b9d59-8b77-39e4-a2fb-26c7e536acbd",
       "857fe376-ce98-35d3-928c-5fe98e6a23f8",
       "fb1c4485-57e6-32d6-ba49-2ba9579dd566",
       "126733de-1ffb-3db5-b11b-6d6d3eea804a",
       "798d49c9-c96e-302b-ba97-be2cf9835e41",
+      "6dec481b-2d9e-322b-b295-5cc5483bb880",
+      "2f3b9d59-8b77-39e4-a2fb-26c7e536acbd",
       "0109fdf6-0b9d-3da5-a432-5463e1883a87",
       "85c8d7d0-12b8-3e70-b23a-017f597a7c8e",
       "982f0858-8bfc-32ed-9e39-1dcfb860865a",
@@ -3160,9 +3166,7 @@
       "3a8d2920-e6b5-3711-8808-3ac61fa2c253",
       "9acea722-81ce-334e-a6e0-e85b55908cf4",
       "5e977133-edcc-3ab0-88fd-56495d6c55bf",
-      "e81578eb-aab8-3ee7-8007-6e1b5afca9a0",
-      "bb858a30-3b80-3656-aa28-bf2fcb12f2d9",
-      "23f426f9-08cf-3fea-8393-661c79c059ce"
+      "e81578eb-aab8-3ee7-8007-6e1b5afca9a0"
     ],
     "AMZN": [
       "982f0858-8bfc-32ed-9e39-1dcfb860865a",
@@ -4700,16 +4704,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T19:13:54+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-24T19:13:56+00:00",
       "symbol": "GOOGL",
@@ -6609,6 +6603,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-27T21:33:43+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6701,7 +6704,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-27T21:04:06+00:00",
+    "time": "2026-12-27T21:33:58+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
