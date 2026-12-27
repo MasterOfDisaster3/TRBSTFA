@@ -2298,6 +2298,10 @@
     {
       "time": "2026-12-27T15:09:06+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-27T15:15:35+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3716,7 +3720,7 @@
       "edc3d38a-e033-3f5b-b89e-3a00a1f6b5b4",
       "e615f758-f4fe-3ad8-82c2-6306d2ae9044",
       "0ce03ca8-eeba-3ef6-a126-11ee694e3e17",
-      "f7007279-9cdb-327b-bbd3-0a582ba85117",
+      "2d31b009-a662-3100-b28d-ec672362fa1b",
       "ea071512-8f47-38e9-8645-148be9869d7e",
       "b567a777-b4d6-3c65-93bf-0f1c3a8e901d",
       "7521c7ea-b606-3129-9379-9e9f4a8c5202",
@@ -3729,6 +3733,7 @@
       "d253d329-a28a-36d9-8fe6-e76776ff926e",
       "383a70ba-197d-4eea-9141-292a81b3aa8b",
       "a6bde617-f1d2-3742-b678-507836737ac3",
+      "f7007279-9cdb-327b-bbd3-0a582ba85117",
       "3572f112-cc97-31c3-8a14-64b0486b3445",
       "a58e0495-f087-35d5-9f31-a5d7f3d84a1d",
       "287dcbd0-5b3d-3804-9429-df2937e686cf",
@@ -4295,8 +4300,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4315,11 +4320,12 @@
       "db8cc084-d4cd-38de-a1bc-6b1c339f77dd",
       "1289d6f4-dd71-3398-8bce-ca62db9a052d",
       "63b34baa-0d9a-3004-b688-73ad5861125f",
-      "eb5e8413-e0d9-3979-a544-601594e4b3a7",
       "8116c5e4-e6a8-39f9-aab6-38443ea26e57",
       "f39e5cf7-39ba-3c56-a52c-7c34bcd883ac",
       "0e610491-68bc-31f7-a8fe-37b0788fa704",
+      "2d31b009-a662-3100-b28d-ec672362fa1b",
       "11042ca2-da29-3d7c-a152-f952b6b610ac",
+      "eb5e8413-e0d9-3979-a544-601594e4b3a7",
       "099893a8-245a-3a55-8898-548669d950b3",
       "5842000b-765f-3833-ba0e-5e7580f2b140",
       "440d86d9-6ec0-37e2-a631-b1161b0d83be",
@@ -4598,8 +4604,7 @@
       "38ffc1b8-6187-38da-a699-ac623998f077",
       "b2a1630d-203d-34af-b62c-5f950f7f4486",
       "4b5a9c7d-842e-3700-a9ff-cd3a79bfe8ff",
-      "de0f1938-074d-30ee-a8fd-cba1c19d7583",
-      "5a163987-3090-38c5-8a40-bc332343f670"
+      "de0f1938-074d-30ee-a8fd-cba1c19d7583"
     ]
   },
   "last_check": {
@@ -4619,24 +4624,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T15:58:35+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T15:58:35+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-24T15:58:36+00:00",
       "symbol": "JPM",
@@ -6528,6 +6515,24 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-27T15:15:24+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-27T15:15:35+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6608,8 +6613,8 @@
     }
   },
   "checked": {
-    "time": "2026-12-25T21:15:50+00:00",
-    "by": "GitHub"
+    "time": "2026-12-27T15:15:35+00:00",
+    "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
 }

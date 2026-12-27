@@ -13,15 +13,15 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 345.67; 8 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- MSFT (aufwaerts): hold – Kurs 466.63; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- NVDA (volatil): hold – Kurs 141.83; 9 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- AMZN (aufwaerts): hold – Kurs 274.21; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf strategische Aspekte von Amazon, die jedoch im aktuellen Zeitrahmen nicht direkt Kursrelevant sind. Die Strategie rechnet auf Tageskerzen, und der Markt befindet sich in einem relativ stabilen Zustand. Die Nachrichten beinhalten keine spezifischen Risiken oder posi)
-- GOOGL (abwaerts): hold – Kurs 292.91; 2 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- META (aufwaerts): hold – Kurs 736.89; 1 neue Meldung(en), Sprachmodell: unveraendert (positives Ereignis, aber nicht kursrelevant für die Tageskerzenstrategie, da erst die nächste Kerze die genaue Auswirkung zeigt.)
-- JPM (seitwaerts): hold – Kurs 311.50; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf SoFi und haben keinen direkten Einfluss auf JPM. Die Makrolage ist gemischt, aber keine starken Trends sind zu erkennen. Die nächste Kerze wird zum Tagesabschluss kommen, und bis dahin ist es zu früh, handelnde Entscheidungen zu treffen.)
+- AAPL (aufwaerts): hold – Kurs 345.67
+- MSFT (aufwaerts): hold – Kurs 466.63
+- NVDA (volatil): hold – Kurs 141.83
+- AMZN (aufwaerts): hold – Kurs 274.21
+- GOOGL (abwaerts): hold – Kurs 292.91
+- META (aufwaerts): hold – Kurs 736.89
+- JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
-- KO (aufwaerts): hold – Kurs 94.07; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf historische Daten und spezifische Ereignisse, die die laufende Strategie nicht beeinflussen. Die Makrolage ist stabil und die Tageskerze ist noch nicht abgeschlossen, sodass keine Eile geboten ist.)
+- KO (aufwaerts): hold – Kurs 94.07
 - SPY (aufwaerts): hold – Kurs 740.23
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30
