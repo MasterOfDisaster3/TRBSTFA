@@ -14,12 +14,12 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
-- MSFT (aufwaerts): hold – Kurs 466.63
-- NVDA (volatil): hold – Kurs 141.83
-- AMZN (aufwaerts): hold – Kurs 274.21
+- MSFT (aufwaerts): hold – Kurs 466.63; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.83; 3 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze). Die Schlagzeilen weisen auf mögliche Unternehmensentwicklungen hin, die die Strategie betreffen könnten.)
+- AMZN (aufwaerts): hold – Kurs 274.21; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - GOOGL (abwaerts): hold – Kurs 292.91
-- META (aufwaerts): hold – Kurs 736.89
-- JPM (seitwaerts): hold – Kurs 311.50; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf eine spezifische Analysten- und Handelsanalyse, die insbesondere Michael Burry betreffen könnte. Sie weisen weder einen stark positiven noch negativen Kursimpuls auf und tragen nicht zu einem sofortigen Handelshinweis bei. Die gegebene Makrolage und die aktuelle st)
+- META (aufwaerts): hold – Kurs 736.89; 2 neue Meldung(en), Sprachmodell: neu_pruefen (neue Nachrichten könnten die Geschäftsprozesse und langfristige Perspektiven von Meta beeinflussen)
+- JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
 - SPY (aufwaerts): hold – Kurs 740.23
