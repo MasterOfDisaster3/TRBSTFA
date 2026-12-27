@@ -48,6 +48,8 @@ if args == ["update"]:
     out("aktuell", 1 if (here / "kaputt").exists() else 0)
 if name == "codex" and "fork" in args and "--no-read-memories" in args:
     print("Error: --read-memories and --no-read-memories require a fresh local prompt or review.", file=sys.stderr); sys.exit(1)
+if name == "codex" and (here / "andere_fassung").exists() and any("code_mode" in a for a in args):
+    print("Error: unknown configuration field `features.code_mode.direct_only_tool_namespaces` for -c/--config.", file=sys.stderr); sys.exit(1)
 (here / "eingabe.txt").write_text(sys.stdin.read())
 script = here / f"{{name}}.jsonl"
 for line in script.read_text().splitlines():
@@ -245,18 +247,16 @@ class ConversationTest(Base):
         self.assertEqual(self.calls("codex")[-1]["args"][-2:], ["--no-read-memories", "-"])
         self.assertIsInstance(list(session.send("Und jetzt?"))[-1], Done)
         self.assertEqual(self.calls("codex")[-1]["args"][-3:], ["fork", "th1", "-"])
+        self.assertIn('features.code_mode.direct_only_tool_namespaces=["mcp__trbstfa"]', self.calls("codex")[-1]["args"])
 
-    def test_spoken_questions_are_answered_quickly(self):
-        fast = {"claude": ["--effort", "low"], "codex": ["-c", 'model_reasoning_effort="low"']}
-        self.program("claude", claude_says())
-        self.program("codex", [{"type": "thread.started", "thread_id": "th1"}, {"type": "turn.completed"}])
-        for name, expected in fast.items():
-            provider = ProgramProvider(name, self.home)
-            for provider.spoken in (True, False):
-                provider.add_user("x")
-                list(provider.stream())
-                args = self.calls(name)[-1]["args"]
-                self.assertEqual(any(args[i:i + 2] == expected for i in range(len(args))), provider.spoken, name)
+    def test_codex_without_direct_tools_still_answers(self):
+        self.program("codex", [{"type": "thread.started", "thread_id": "th1"},
+                               {"type": "item.completed", "item": {"id": "i2", "type": "agent_message", "text": "Alles gut."}}, {"type": "turn.completed"}])
+        (self.bin / "andere_fassung").touch()
+        session = self.session("codex")
+        for starts in (2, 3):  # bei der zweiten Frage weiß die App es schon
+            self.assertEqual([type(e) for e in session.send("Stand?") if e != Text("")], [Text, Done])
+            self.assertEqual(sum(c["args"][:1] == ["exec"] for c in self.calls("codex")), starts)
 
     def test_problems_are_told_apart(self):
         busy = "Server is temporarily limiting requests (not your usage limit) · Rate limited"

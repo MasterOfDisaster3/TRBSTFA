@@ -83,7 +83,6 @@ class Provider(ABC):
         self.system = ""
         self.situation = ""  # vollständige Lage, falls der Anfang des Verlaufs nicht mehr mitgeschickt wird
         self.tools: list[Tool] = []
-        self.spoken = False  # Der Anwender spricht und wartet auf die Stimme: lieber schnell als gründlich
 
     @abstractmethod
     def add_user(self, text: str) -> None: ...

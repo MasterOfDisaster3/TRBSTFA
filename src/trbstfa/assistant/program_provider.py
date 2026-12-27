@@ -25,6 +25,8 @@ from .tools import load_pending
 
 SILENCE = 900   # Sekunden ohne Lebenszeichen, dann gilt das Programm als hängengeblieben
 MAX_STEPS = 50
+# Codex versteckt fremde Werkzeuge sonst hinter einem eigenen und sucht sie erst. Direkt sind es zwei statt fünf Runden, etwa 8 statt 17 Sekunden.
+DIRECT = ["-c", f'features.code_mode.direct_only_tool_namespaces=["mcp__{NAME}"]']
 _LIMIT = re.compile(r"hit your .*limit|usage limit|out of (?:usage )?credits|credits? (?:ran|balance|required)|spend limit|quota|rate.?limit", re.I)
 _SIGN_IN = re.compile(r"not logged in|please run /login|log ?in again|sign ?in again|unauthorized|\b401\b|authentication", re.I)
 _CLOCK = re.compile(r"(?:resets|again at)\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)", re.I)
@@ -67,6 +69,7 @@ class ProgramProvider(Provider):
         self._calls: dict[str, ToolCall] = {}
         self._until: datetime | None = None
         self._id = self._problem = ""
+        self._direct = True
 
     def add_user(self, text: str) -> None:
         self.history.append(("frage", text))
@@ -81,10 +84,9 @@ class ProgramProvider(Provider):
         if self.program == "claude":
             extra = ["--output-format", "stream-json", "--verbose", "--include-partial-messages", "--max-turns", str(MAX_STEPS)]
             extra += (["--resume", earlier, "--fork-session"] if earlier else []) + (["--model", self.model] if self.model else [])
-            extra += ["--effort", "low"] if self.spoken else []
             return prepare("claude", self.home, extra, ("-p",), in_app=True)
         extra = ["--json", "--skip-git-repo-check", "--ignore-user-config", "--web-search", "disabled"]
-        extra += (["-m", self.model] if self.model else []) + (["-c", 'model_reasoning_effort="low"'] if self.spoken else [])
+        extra += (["-m", self.model] if self.model else []) + (DIRECT if self._direct else [])
         extra += ["fork", earlier, "-"] if earlier else ["--no-read-memories", "-"]  # den Schalter nimmt Codex nur beim Beginn eines Gesprächs an
         return prepare("codex", self.home, extra, ("exec",), in_app=True)
 
@@ -154,6 +156,10 @@ class ProgramProvider(Provider):
             raise ProviderError(f"{self.name} lässt sich nicht starten", "", "fehlt") from exc
         finally:
             rows.close()
+        if note is None and self._direct and "code_mode" in self._problem:
+            self._direct = False  # Diese Fassung von Codex kennt die Einstellung nicht und startet damit gar nicht erst
+            yield from self.stream()
+            return
         if note is None:
             raise self._error(self._problem)
         if self._id:

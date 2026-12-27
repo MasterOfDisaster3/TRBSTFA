@@ -92,7 +92,6 @@ class Chat:
             if sichtbar.strip():
                 session.note(f"Der Anwender sieht gerade: {sichtbar.strip()[:300]}")
             reply = {"von": "ki", "text": "", "schritte": []}
-            session.provider.spoken = gesprochen
             if gesprochen:
                 session.note(present.SPOKEN)
             with self._state:
