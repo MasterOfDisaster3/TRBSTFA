@@ -4,17 +4,17 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,350.00 |
+| Startkapital | 10,000.00 | 9,348.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,384.87 |
-| **Depotwert gesamt** | **10,037.29** | **9,384.87** |
+| Liquidität (Cash) | 10,037.29 | 9,382.86 |
+| **Depotwert gesamt** | **10,037.29** | **9,382.86** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9350 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9348 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
-- MSFT (aufwaerts): hold – Kurs 466.63
+- MSFT (aufwaerts): hold – Kurs 466.63; 1 neue Meldung(en), Sprachmodell: unveraendert (Das neue Nachrichtenstück bezieht sich auf Steve Ballmer und den Verkauf des Clippers. Es hat keinen direkten Einfluss auf Microsofts Geschäft oder den Markt und ist eher ein Geschichts- oder Unternehmensnachrichtenaspekt, der die Strategie des Bots nicht beeinflussen sollte.)
 - NVDA (volatil): hold – Kurs 141.83
 - AMZN (aufwaerts): hold – Kurs 274.21
 - GOOGL (abwaerts): hold – Kurs 292.91
