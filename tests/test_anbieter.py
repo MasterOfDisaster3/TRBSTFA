@@ -21,8 +21,11 @@ from trbstfa.assistant.session import Done, Failure, ProposalReady, ProviderErro
 from trbstfa.assistant.tools import Toolbox
 from trbstfa.assistant.web import Chat
 
-# Spielt ein Drehbuch ab: Zeilen aus antwort.jsonl, und merkt sich Aufruf und Eingabe.
-FAKE = f"""#!{sys.executable}
+# Spielt ein Drehbuch ab: Zeilen aus antwort.jsonl, und merkt sich Aufruf und Eingabe. Python startet über sh, weil eine #!-Zeile
+# keine Leerzeichen im Pfad verträgt („Application Support“). Für Python sind die ersten Zeilen nur ein Text.
+FAKE = f"""#!/bin/sh
+'''exec' "{sys.executable}" "$0" "$@"
+' '''
 import json, os, pathlib, sys, time
 here = pathlib.Path(__file__).parent
 name, args = pathlib.Path(__file__).name, sys.argv[1:]
