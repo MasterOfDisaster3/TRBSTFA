@@ -7,6 +7,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from importlib.util import find_spec
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 from test_assistant import home_in
@@ -80,7 +81,7 @@ class PublicStateTests(unittest.TestCase):
                 with mock.patch.dict("os.environ", {"GIT_COMMITTER_DATE": f"{int(clock[0].timestamp())} +0000"}):
                     monitor.sync_up(laptop, "handel")
         with mock.patch.object(monitor, "cycle", cycle), mock.patch.object(monitor, "datetime", Clock), \
-                mock.patch.object(monitor.time, "time", lambda: clock[0].timestamp()), mock.patch.object(monitor.time, "sleep", sleep):
+                mock.patch.object(monitor, "time", SimpleNamespace(time=lambda: clock[0].timestamp(), sleep=sleep)):  # nur hier, git wartet echt
             return monitor.stand_in(self.state, ["KO"], minutes), done
 
     def test_stand_in_until_the_time_is_up_or_the_market_closes(self):
