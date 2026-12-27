@@ -98,11 +98,13 @@ class ChatTest(unittest.TestCase):
                 break
         run.close()  # der Anwender redet dazwischen
         self.assertEqual(self.script.history, [])
+        self.assertTrue(self.script.spoken)
         list(chat.send("Nein, nur Coca-Cola", gesprochen=True))
         asked = self.script.history[0][1]
         for part in ("Wie steht es?", "Dein Depot", "Schon erledigt: Depot ansehen", "auf dem Bildschirm, nie mit einem gesprochenen Ja"):
             self.assertEqual(asked.count(part), 1, part)
         list(chat.send("Danke"))
+        self.assertFalse(self.script.spoken)
         self.assertNotIn("unterbrochen", self.script.history[-2][1])
         self.assertNotIn("vorgelesen", self.script.history[-2][1])
 

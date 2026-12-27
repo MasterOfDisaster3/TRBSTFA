@@ -246,6 +246,18 @@ class ConversationTest(Base):
         self.assertIsInstance(list(session.send("Und jetzt?"))[-1], Done)
         self.assertEqual(self.calls("codex")[-1]["args"][-3:], ["fork", "th1", "-"])
 
+    def test_spoken_questions_are_answered_quickly(self):
+        fast = {"claude": ["--effort", "low"], "codex": ["-c", 'model_reasoning_effort="low"']}
+        self.program("claude", claude_says())
+        self.program("codex", [{"type": "thread.started", "thread_id": "th1"}, {"type": "turn.completed"}])
+        for name, expected in fast.items():
+            provider = ProgramProvider(name, self.home)
+            for provider.spoken in (True, False):
+                provider.add_user("x")
+                list(provider.stream())
+                args = self.calls(name)[-1]["args"]
+                self.assertEqual(any(args[i:i + 2] == expected for i in range(len(args))), provider.spoken, name)
+
     def test_problems_are_told_apart(self):
         busy = "Server is temporarily limiting requests (not your usage limit) · Rate limited"
         for rows, kind in ((LIMIT, "aufgebraucht"), ([{"type": "result", "is_error": True, "result": "Not logged in · Please run /login"}], "anmelden"),

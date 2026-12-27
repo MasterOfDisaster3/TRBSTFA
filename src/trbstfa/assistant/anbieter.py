@@ -476,7 +476,7 @@ class Kette(Provider):
         text, inner = self.history[at]["text"], self._inner
         if not inner.history and (at or len(self.history) > 1):
             text = f"{self._handover(at)}\n\n{text}"
-        inner.system, inner.tools, inner.situation = self.system, self.tools, self.situation
+        inner.system, inner.tools, inner.situation, inner.spoken = self.system, self.tools, self.situation, self.spoken
         self._mark = len(inner.history)
         inner.add_user(text)
 
