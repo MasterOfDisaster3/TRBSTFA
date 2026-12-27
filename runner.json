@@ -2302,6 +2302,10 @@
     {
       "time": "2026-12-27T15:15:35+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-27T15:34:00+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2808,6 +2812,7 @@
       "31876e60-8bf4-36e1-a277-edd4aef4d774"
     ],
     "NVDA": [
+      "2054faf6-d7e6-329c-bf00-3930d8457d88",
       "d64cd5b4-2378-3df1-8c1b-d0be41ef9cd6",
       "b21c1971-5693-3ffe-ad42-e7b9f9130297",
       "1ba5da9b-94bc-3ac4-bfb1-f170bd5e7832",
@@ -2817,17 +2822,19 @@
       "aa18ab41-c2ab-3e9a-8dda-7a97a2dcb34d",
       "5a173089-cf44-33cd-8bf6-26f4974997b0",
       "5a27082f-486f-36c8-87c9-6fa16b83d3a0",
-      "a6bf1c56-4c53-3e16-8c07-49dff918d7dc",
-      "d7bbcecf-0ca7-3096-8e3d-b562fd4d52f7",
       "83e33b16-cf1b-33f1-9a20-0b46bd8f8067",
       "92869778-af48-3e6b-9555-5039a4fd8a60",
       "98f92cee-58f7-314b-baa6-5d73e4237c70",
       "b12562d1-1477-3eec-8d76-36e77e8f0f82",
-      "83e96d46-c7d3-37f3-ab5e-1ad844309a67",
+      "8a9bce37-7dac-3517-952a-44bc4eb43706",
+      "c53a8df6-e38e-323c-9304-55c910b7545d",
       "d1829377-b766-3dba-bf11-61f05e67709d",
       "7e143cb7-99a5-4206-b964-504637657403",
       "4d1e76d2-8c37-3b9a-9fff-251d4837c685",
       "897e996d-5777-3b0e-9011-ee60b9bc50ee",
+      "a6bf1c56-4c53-3e16-8c07-49dff918d7dc",
+      "d7bbcecf-0ca7-3096-8e3d-b562fd4d52f7",
+      "83e96d46-c7d3-37f3-ab5e-1ad844309a67",
       "a725467f-fa4d-3922-b670-945ad8d86f77",
       "c786d2b8-ced7-30c3-aa48-51ccb23e9242",
       "d158af9d-5e69-32bc-b81d-67852854847f",
@@ -3104,10 +3111,7 @@
       "67d1090e-62e4-3bd5-b56f-bacb4165413b",
       "aa1d2faf-f2db-3c25-a7d6-8dc87e826f2c",
       "603149fc-8429-34bf-8f6a-2c9c1ef79c3d",
-      "fcc17112-7eb8-343e-85d0-504334cb558b",
-      "3fb6a176-b6e3-3acb-a93d-3353e3da9497",
-      "fa0c0a8b-fa76-36c2-806d-038a6ec8d066",
-      "e42bc167-b70f-3b5d-a0d1-c85bf936f41c"
+      "fcc17112-7eb8-343e-85d0-504334cb558b"
     ],
     "AMZN": [
       "066f168b-40f7-3520-b78a-e33ced72ef03",
@@ -3412,6 +3416,7 @@
       "861b2759-6efc-3167-9c6d-191ea16472e8"
     ],
     "GOOGL": [
+      "c53a8df6-e38e-323c-9304-55c910b7545d",
       "783d4da8-4595-34cc-bcb6-7f41058b6ed0",
       "a96bc338-af03-39fa-86ed-bf1d6d620151",
       "1250df03-1af5-3498-9cc2-4f9188012ad3",
@@ -3710,8 +3715,7 @@
       "64ceab13-5e47-4cdb-a155-d8be3273e92d",
       "3c19e668-b759-34e3-93a7-e27a3701dd3a",
       "555e37a5-891c-3142-b7c7-3f24e17c58ad",
-      "0e7e8726-ad5e-3156-8231-f454c9a3a711",
-      "86f34864-d14a-49c9-8bef-4eff55aa3084"
+      "0e7e8726-ad5e-3156-8231-f454c9a3a711"
     ],
     "META": [
       "a5be7b02-f5e5-3c88-bf27-b56af5a1b768",
@@ -4624,24 +4628,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T15:58:36+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T15:58:37+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-24T15:58:39+00:00",
       "symbol": "ANT",
@@ -6533,6 +6519,25 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-27T15:33:42+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-27T15:33:45+00:00",
+      "symbol": "GOOGL",
+      "decision": "kauf_pausieren",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6554,7 +6559,7 @@
   "news_block": {
     "ANT": "2026-12-25",
     "NVDA": "2026-12-27",
-    "GOOGL": "2026-12-24",
+    "GOOGL": "2026-12-27",
     "AAPL": "2026-12-26",
     "AMZN": "2026-12-26",
     "META": "2026-12-26"
@@ -6613,7 +6618,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-27T15:15:35+00:00",
+    "time": "2026-12-27T15:34:00+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
