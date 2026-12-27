@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9343000135323347,
+  "fx_rate_to_eur": 0.9344999551053664,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2366,6 +2366,10 @@
     {
       "time": "2026-12-27T23:04:05+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-27T23:34:01+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2896,10 +2900,11 @@
       "7bfaad88-4e69-3086-87e9-c08e12916cba",
       "da9d49c3-7502-39df-a056-d6b4b8019148",
       "59670786-a834-314a-a4ba-06313988fc8b",
+      "6516fd98-4d13-3e60-b4b6-bab37c50babe",
       "857fe376-ce98-35d3-928c-5fe98e6a23f8",
       "fb1c4485-57e6-32d6-ba49-2ba9579dd566",
-      "126733de-1ffb-3db5-b11b-6d6d3eea804a",
       "abd7a11b-c744-40e7-a97d-f16a0345259e",
+      "126733de-1ffb-3db5-b11b-6d6d3eea804a",
       "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e",
       "70da31cd-cd0e-3bf9-872c-96a0e5995b31",
       "798d49c9-c96e-302b-ba97-be2cf9835e41",
@@ -3178,8 +3183,7 @@
       "d69df424-83c8-39d9-b779-1d39435bf650",
       "92aef790-9ed6-382f-9826-45e85eff86fd",
       "f939f5de-0fbd-3a58-839d-3d3c2c663d19",
-      "9faa1aa6-9969-30b4-b640-ee4b1f9900e8",
-      "ecb500f6-5e91-32dd-a474-e975e50d8f0f"
+      "9faa1aa6-9969-30b4-b640-ee4b1f9900e8"
     ],
     "AMZN": [
       "982f0858-8bfc-32ed-9e39-1dcfb860865a",
@@ -3485,6 +3489,7 @@
     ],
     "GOOGL": [
       "6b9ffb4e-8dcf-3c22-b951-05fe96fcc3ed",
+      "e9a5e1dc-7afd-39e0-b369-e85b218d0c7f",
       "be15aa34-3791-3701-ace6-8ecb06db1bcf",
       "03411e24-6b30-3755-a762-9a6ae11fac56",
       "8ce37f41-3ccc-33db-ac39-0d2221ec53be",
@@ -3782,8 +3787,7 @@
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
       "14011f58-17dc-4bc9-9890-9cd7f1002e13",
-      "1042fb3c-3ddf-4c06-bba0-6ed331520bcc",
-      "c33fc52e-45f7-36fd-9159-511ad3299db4"
+      "1042fb3c-3ddf-4c06-bba0-6ed331520bcc"
     ],
     "META": [
       "be15aa34-3791-3701-ace6-8ecb06db1bcf",
@@ -4054,6 +4058,7 @@
       "b55102b9-7fb9-3b09-a5ff-272dde4c7c84",
       "831c1690-67d5-39c3-b892-5559f557bf94",
       "543e9144-8909-3049-bf39-d944386dd07e",
+      "e9a5e1dc-7afd-39e0-b369-e85b218d0c7f",
       "54148af2-13ce-36ae-9cc5-7b7617480a3a",
       "18ec64db-5fe1-3fcd-a8d0-8fe48def3760",
       "d0ed1257-c98a-3ce9-a718-4441efe0c102",
@@ -4719,33 +4724,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-24T20:59:01+00:00",
-      "symbol": "KO",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T21:16:45+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-24T21:16:46+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T07:05:58+00:00",
       "symbol": "AAPL",
@@ -6625,6 +6603,34 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-27T23:33:43+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-27T23:33:46+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "Google stellt neue Sicherheitsmaßnahmen für seine AI-Plattform Gemini zur Verfügung, was Firmenspezifisches Ereignis ist und die Grundlage der Strategie ändern könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-27T23:33:52+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6682,8 +6688,8 @@
     "GOOGL": {
       "since": "2026-12-25T10:57:54+00:00",
       "timeframe": "1d",
-      "count": 4,
-      "reason": ""
+      "count": 5,
+      "reason": "Google stellt neue Sicherheitsmaßnahmen für seine AI-Plattform Gemini zur Verfügung, was Firmenspezifisches Ereignis ist und die Grundlage der Strategie ändern könnte."
     },
     "KO": {
       "since": "2026-12-25T20:22:09+00:00",
@@ -6717,7 +6723,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-27T23:04:05+00:00",
+    "time": "2026-12-27T23:34:01+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
