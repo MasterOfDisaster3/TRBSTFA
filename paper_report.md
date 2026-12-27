@@ -1,4 +1,4 @@
-# Paper-Trading 2026-12-26 (Spielgeld, keine echten Orders)
+# Paper-Trading 2026-12-27 (Spielgeld, keine echten Orders)
 
 Depot eröffnet am 2026-12-20.
 
@@ -9,22 +9,23 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,377.14 |
 | **Depotwert gesamt** | **10,037.29** | **9,377.14** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- MSFT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- NVDA: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- AMZN: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- GOOGL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- META: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- JPM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- XOM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- KO: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- SPY: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- SH: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- PSQ: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- ANT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- AAPL (aufwaerts): hold – Kurs 345.67; 8 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- MSFT (aufwaerts): hold – Kurs 466.63; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.83; 9 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AMZN (aufwaerts): hold – Kurs 274.21; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf strategische Aspekte von Amazon, die jedoch im aktuellen Zeitrahmen nicht direkt Kursrelevant sind. Die Strategie rechnet auf Tageskerzen, und der Markt befindet sich in einem relativ stabilen Zustand. Die Nachrichten beinhalten keine spezifischen Risiken oder posi)
+- GOOGL (abwaerts): hold – Kurs 292.91; 2 neue Meldung(en), Regel: neu_pruefen (Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- META (aufwaerts): hold – Kurs 736.89; 1 neue Meldung(en), Sprachmodell: unveraendert (positives Ereignis, aber nicht kursrelevant für die Tageskerzenstrategie, da erst die nächste Kerze die genaue Auswirkung zeigt.)
+- JPM (seitwaerts): hold – Kurs 311.50; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf SoFi und haben keinen direkten Einfluss auf JPM. Die Makrolage ist gemischt, aber keine starken Trends sind zu erkennen. Die nächste Kerze wird zum Tagesabschluss kommen, und bis dahin ist es zu früh, handelnde Entscheidungen zu treffen.)
+- XOM (aufwaerts): hold – Kurs 160.04
+- KO (aufwaerts): hold – Kurs 94.07; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf historische Daten und spezifische Ereignisse, die die laufende Strategie nicht beeinflussen. Die Makrolage ist stabil und die Tageskerze ist noch nicht abgeschlossen, sodass keine Eile geboten ist.)
+- SPY (aufwaerts): hold – Kurs 740.23
+- SH (volatil): hold – Kurs 33.16
+- PSQ (abwaerts): hold – Kurs 26.30
+- ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
 
 ## Portfolio (gehaltene Wertpapiere)
 
