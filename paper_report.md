@@ -17,9 +17,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 - MSFT (aufwaerts): hold – Kurs 466.63
 - NVDA (volatil): hold – Kurs 141.83
 - AMZN (aufwaerts): hold – Kurs 274.21
-- GOOGL (abwaerts): hold – Kurs 292.91; 1 neue Meldung(en), Sprachmodell: kauf_pausieren ()
+- GOOGL (abwaerts): hold – Kurs 292.91
 - META (aufwaerts): hold – Kurs 736.89
-- JPM (seitwaerts): hold – Kurs 311.50
+- JPM (seitwaerts): hold – Kurs 311.50; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf eine spezifische Analysten- und Handelsanalyse, die insbesondere Michael Burry betreffen könnte. Sie weisen weder einen stark positiven noch negativen Kursimpuls auf und tragen nicht zu einem sofortigen Handelshinweis bei. Die gegebene Makrolage und die aktuelle st)
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
 - SPY (aufwaerts): hold – Kurs 740.23
