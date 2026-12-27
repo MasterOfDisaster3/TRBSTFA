@@ -13,12 +13,12 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 345.67; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AAPL (aufwaerts): hold – Kurs 345.67; 1 neue Meldung(en), Sprachmodell: unveraendert (positives Entwicklungsmeldung für Apple, aber die Zukunft der Tageskerze ist noch nicht sichtbar und die Strategie rechnet auf dem genannten Zeitrahmen, was erst mit der nächsten Kerze sichtbar wird.)
 - MSFT (aufwaerts): hold – Kurs 466.63
-- NVDA (volatil): hold – Kurs 141.83; 4 neue Meldung(en), Sprachmodell: unveraendert (nebenbuergerliche Schlagzeilen, keine direkten Kursauffalle)
-- AMZN (aufwaerts): hold – Kurs 274.21; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen betreffen keine firmenspezifischen Ereignisse, die die Grundlage für die Strategie ändern könnten. Sie sind vage und deuten weder auf ein positives noch auf ein negatives Ereignis hin. Die makroökonomischen Indikatoren sind gemischt, was keinen starken Trend vermuten lässt. Di)
-- GOOGL (abwaerts): hold – Kurs 292.91; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- META (aufwaerts): hold – Kurs 736.89; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft eine potenzielle Verhandlung über Gebühren und zeigt keine klare Kursbewegungssignale. Die Strategie rechnet auf dem Tagesrahmen und die nächste Kerze ist noch nicht abgeschlossen.)
+- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine spezifische Börsengruppe (Magnificent 7) und nicht direkt auf Nvidia. Da die Strategie auf Tageskerzen basiert und keine aktive Position besteht, ist keine Eingreifnotwendigkeit vorhanden.)
+- AMZN (aufwaerts): hold – Kurs 274.21; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Anthropic, einen Konkurrenten in der AI-Branche, und weist keine direkten Auswirkungen auf Amazon aus. Der Markt und die Branche sind gemischt, und die Strategie rechnet auf Tageskerzen, wobei noch keine erheblichen Trends deutlich sind.)
+- GOOGL (abwaerts): hold – Kurs 292.91
+- META (aufwaerts): hold – Kurs 736.89; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Klare Entwicklung im Bereich der AI-Tech, mit positive Nachrichten bezüglich Muse Hype und einem zukunftsweisenden Vertrag. Dies könnte die Strategie betreffen und eine weitere Prüfung erfordern.)
 - JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
