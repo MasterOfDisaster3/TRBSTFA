@@ -82,8 +82,9 @@ class ProgramProvider(Provider):
             extra = ["--output-format", "stream-json", "--verbose", "--include-partial-messages", "--max-turns", str(MAX_STEPS)]
             extra += (["--resume", earlier, "--fork-session"] if earlier else []) + (["--model", self.model] if self.model else [])
             return prepare("claude", self.home, extra, ("-p",), in_app=True)
-        extra = ["--json", "--skip-git-repo-check", "--ignore-user-config", "--no-read-memories", "--web-search", "disabled"]
-        extra += (["-m", self.model] if self.model else []) + (["fork", earlier, "-"] if earlier else ["-"])
+        extra = ["--json", "--skip-git-repo-check", "--ignore-user-config", "--web-search", "disabled"]
+        extra += (["-m", self.model] if self.model else [])
+        extra += ["fork", earlier, "-"] if earlier else ["--no-read-memories", "-"]  # den Schalter nimmt Codex nur beim Beginn eines Gesprächs an
         return prepare("codex", self.home, extra, ("exec",), in_app=True)
 
     def _rows(self, text: str) -> Iterator[dict | None]:

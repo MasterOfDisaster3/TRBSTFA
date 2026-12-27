@@ -40,7 +40,7 @@ def command(program: str, home: Home, prompt_file: str, extra: list[str], sub: t
     # Ohne die Werkzeuge würde das Modell Zahlen erfinden, deshalb required. Ein Test im Labor dauert länger als die üblichen 60 Sekunden.
     options = {f"{server}.command": run, f"{server}.args": args, f"{server}.default_tools_approval_mode": "approve", f"{server}.required": True,
                f"{server}.tool_timeout_sec": 600, **{f"{server}.env.{k}": v for k, v in env.items()},
-               "model_instructions_file": prompt_file, "features.shell_tool": False, "project_doc_max_bytes": 0}
+               "model_instructions_file": prompt_file, "features.shell_tool": False, "features.memories": False, "project_doc_max_bytes": 0}
     flags = [part for key, value in options.items() for part in ("-c", f"{key}={json.dumps(value)}")]
     return [path, *sub, *flags, "--sandbox", "read-only", *extra]
 
