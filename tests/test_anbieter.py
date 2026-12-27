@@ -46,6 +46,8 @@ if args in (["auth", "login"], ["login"]):
     (here / f"{{name}}.angemeldet").touch(); out("ok")
 if args == ["update"]:
     out("aktuell", 1 if (here / "kaputt").exists() else 0)
+if name == "codex" and "fork" in args and "--no-read-memories" in args:
+    print("Error: --read-memories and --no-read-memories require a fresh local prompt or review.", file=sys.stderr); sys.exit(1)
 (here / "eingabe.txt").write_text(sys.stdin.read())
 script = here / f"{{name}}.jsonl"
 for line in script.read_text().splitlines():
@@ -240,8 +242,8 @@ class ConversationTest(Base):
         events = [e for e in session.send("Stand?") if e != Text("")]
         self.assertEqual([type(e) for e in events], [ToolStarted, ToolFinished, Text, Done])
         self.assertEqual((events[1].result, events[1].ok), ("kaputt", False))
-        self.assertEqual(self.calls("codex")[-1]["args"][-1], "-")
-        list(session.send("Und jetzt?"))
+        self.assertEqual(self.calls("codex")[-1]["args"][-2:], ["--no-read-memories", "-"])
+        self.assertIsInstance(list(session.send("Und jetzt?"))[-1], Done)
         self.assertEqual(self.calls("codex")[-1]["args"][-3:], ["fork", "th1", "-"])
 
     def test_problems_are_told_apart(self):
