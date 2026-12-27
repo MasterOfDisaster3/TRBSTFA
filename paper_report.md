@@ -15,11 +15,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
-- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: unveraendert (nicht kursrelevant)
+- NVDA (volatil): hold – Kurs 141.83
 - AMZN (aufwaerts): hold – Kurs 274.21
-- GOOGL (abwaerts): hold – Kurs 292.91
+- GOOGL (abwaerts): hold – Kurs 292.91; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Überlegungen zum Besitz von mehreren Unternehmen und bietet keine klaren Kursrelevanzinformationen für Google (GOOGL). Die aktuelle Strategie rechnet auf dem Tagesrahmen, und der nächste Tagesabschluss ist noch ausstehend.)
 - META (aufwaerts): hold – Kurs 736.89
-- JPM (seitwaerts): hold – Kurs 311.50
+- JPM (seitwaerts): hold – Kurs 311.50; 1 neue Meldung(en), Sprachmodell: neu_pruefen (JPMorgan identifiziert einen großen Cash-Flow-Defizit bei Big Tech-Unternehmen, was potenzielle Auswirkungen auf die Finanzmärkte hat und JPM direkt betrifft.)
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
 - SPY (aufwaerts): hold – Kurs 740.23
