@@ -4,31 +4,31 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,364.00 |
+| Startkapital | 10,000.00 | 9,365.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,398.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,398.92** |
+| Liquidität (Cash) | 10,037.29 | 9,399.92 |
+| **Depotwert gesamt** | **10,037.29** | **9,399.92** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
-- MSFT (aufwaerts): hold – Kurs 466.63; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Gewinnwarnung oder ähnliches, das die Grundlage ändert. Microsoft CEO sendet einen starken Warnhinweis auf gefährliche AI-Risiken, was die strategische Position ändern könnte.)
-- NVDA (volatil): hold – Kurs 141.83
+- MSFT (aufwaerts): hold – Kurs 466.63; 1 neue Meldung(en), Sprachmodell: neu_pruefen (… - Dieses Ereignis könnte signifikante Risiken im Cloud-Dienstmarkt und für die Strategie von Microsoft nach sich ziehen. Es könnte die Wachstumspotentiale im Bereich AI-Chips und Cloud-Dienste beeinträchtigen und damit die Strategie b)
+- NVDA (volatil): hold – Kurs 141.83; 2 neue Meldung(en), Sprachmodell: unveraendert (neutrale Schlagzeilen ohne Kursrelevanz)
 - AMZN (aufwaerts): hold – Kurs 274.21
 - GOOGL (abwaerts): hold – Kurs 292.91
 - META (aufwaerts): hold – Kurs 736.89
 - JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
-- SPY (aufwaerts): hold – Kurs 740.23
+- SPY (aufwaerts): hold – Kurs 740.23; 1 neue Meldung(en), Sprachmodell: neu_pruefen (nebenbei vorkommende positive Entwicklung der Dividendenszene, aber Unsicherheit im Markt)
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
 - TSLA (seitwaerts): hold – Kurs 393.52
 - PLTR (aufwaerts): hold – Kurs 208.16
-- COIN (abwaerts): hold – Kurs 101.72; 1 neue Meldung(en), Sprachmodell: unveraendert ()
+- COIN (abwaerts): hold – Kurs 101.72
 - AMD (aufwaerts): hold – Kurs 481.10
 - SMCI (abwaerts): hold – Kurs 27.68
 

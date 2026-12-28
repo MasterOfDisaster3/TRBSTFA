@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9363999660652172,
+  "fx_rate_to_eur": 0.9365000101033748,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2738,6 +2738,10 @@
     {
       "time": "2026-12-28T13:29:36+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T13:34:29+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2959,6 +2963,7 @@
     "MSFT": [
       "6a75c524-cbfb-4d1d-b55f-dcc8d61f14f0",
       "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
+      "f0a4466d-ff49-33da-a8b7-9f1549eeec3a",
       "2916c243-0d48-3f0e-8c66-b28d916af6e6",
       "6e8f032d-0014-385b-871a-d1b636c46361",
       "90fea0cf-2004-3bf5-a6ef-a3253ee2e584",
@@ -3255,10 +3260,11 @@
       "c98efa18-518b-3a3c-a086-286b0ddac85e",
       "31d5c0dd-06cb-347c-9478-5d2b37c67050",
       "aeb5688a-1928-3932-b629-8aa25e8782f8",
-      "8963d9a0-a5c7-303e-a99e-0db50c8b6175",
-      "ad72de91-86f1-3c8f-b71c-4ba588f6214e"
+      "8963d9a0-a5c7-303e-a99e-0db50c8b6175"
     ],
     "NVDA": [
+      "c7e008f7-7a2e-3dbb-998a-46269e9b2375",
+      "d25133cb-cb94-3b55-870f-07af87a2897f",
       "d4424e73-50e2-3904-983d-8ff9e1c0bede",
       "25e73c67-e935-3c3d-b1aa-e10a01918074",
       "33fba045-7635-3fde-b41f-97d48ed872e6",
@@ -3268,16 +3274,16 @@
       "aa3b8981-0fd3-381a-bba7-36af95bf1d24",
       "4012c0cd-0265-3b59-9d84-10e595b3a113",
       "c6ea35c1-d9bd-320e-ba85-d63770f0c82c",
-      "38156846-d6bf-3c05-b901-4ce05de53aca",
       "1064d4b6-3da2-3c1f-9c77-a60736383680",
       "bacb8e0b-b0dd-3637-8d33-ad5f2ac6cd8f",
       "4901b6c1-737b-3c6f-a2ed-cffb517ad0c3",
-      "86664223-532e-37a6-a234-2350cf24639a",
       "6a75c524-cbfb-4d1d-b55f-dcc8d61f14f0",
       "499535e4-8277-33af-89fe-f1eaa407d3d2",
       "37f77b3f-f10f-32d9-97f5-a016adcb971c",
       "18861633-cd8c-38c8-aa26-9098d48fd2aa",
       "49a2a394-d3f7-39e9-a161-0233d7e8dc78",
+      "38156846-d6bf-3c05-b901-4ce05de53aca",
+      "86664223-532e-37a6-a234-2350cf24639a",
       "33e7924b-c9bb-3cef-8e6b-67000597e93d",
       "a2cb5517-ad1e-3892-bac9-65707d83b1a2",
       "75dd0499-7f25-3b98-8e6f-a6b9ebc84149",
@@ -3556,9 +3562,7 @@
       "a121d8ba-d137-33d8-b647-0b676caab4fd",
       "431864ec-05e5-3649-8d18-871f6b9e2e97",
       "68c42834-adf2-393a-9cca-191547276c7b",
-      "efb413b2-c6c4-354e-9669-d6798de0f09a",
-      "c6799445-46d8-4da8-9c6d-82acea47c405",
-      "42b290c5-9933-3fb1-bc8d-b2c5b8455969"
+      "efb413b2-c6c4-354e-9669-d6798de0f09a"
     ],
     "AMZN": [
       "2b1af07b-aa21-3ffb-a3b8-7f4d4ab7e367",
@@ -3864,6 +3868,7 @@
     ],
     "GOOGL": [
       "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
+      "c7e008f7-7a2e-3dbb-998a-46269e9b2375",
       "33fba045-7635-3fde-b41f-97d48ed872e6",
       "815a7a5d-f725-3465-8a80-d367e58353a9",
       "18861633-cd8c-38c8-aa26-9098d48fd2aa",
@@ -3871,6 +3876,7 @@
       "dec87aef-7bfd-3630-b3e2-acd59bed41cc",
       "a0eb64cb-3ff3-3222-a2ac-3e4406654f97",
       "ac8cc758-1aea-31e0-9614-023e16a376a4",
+      "f18fe5d3-2736-3a1e-8e03-8ca9e09fae11",
       "c151d334-eaba-361d-8f2e-e4a9627d703d",
       "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f",
       "aad0ee4d-e2bd-34ca-b598-e610854bc6fc",
@@ -4160,9 +4166,7 @@
       "252fe277-e001-39b0-9b73-673ec0e3d303",
       "96526e07-7dc1-365a-aeda-58f1cc7e258e",
       "f7bf46f1-7fac-352b-914c-c23aefe2ceb6",
-      "ee1064ac-fc6c-3988-b750-542cc565eb1f",
-      "d598f257-391f-3a91-8fbf-f38fd8b962c1",
-      "f23340d8-cc4c-38d5-a611-6d521240dcf5"
+      "ee1064ac-fc6c-3988-b750-542cc565eb1f"
     ],
     "META": [
       "5557fee0-bdcb-3c51-9494-2377ee3f0667",
@@ -4674,6 +4678,7 @@
       "a6f36cae-c1ba-3930-a3f7-f748d1946275",
       "e920e85b-9342-3f16-9c0f-8586aaedcfa6",
       "8dfe277b-59f6-3bb0-9e4c-16bcfa3b4c08",
+      "2a14024b-d5d3-39f2-85dd-7dcf474fb105",
       "1ed2428c-3791-3d5a-b29b-0b564dc6ea74",
       "815a7a5d-f725-3465-8a80-d367e58353a9",
       "29f3919f-c1d9-3e64-a30d-7fc32bef0d0f",
@@ -4687,10 +4692,10 @@
       "87f62824-11b6-35ac-8095-0b00027f3768",
       "53974aba-b6ce-367f-bb14-da1f7ecb7be3",
       "7f884ef8-a820-37fc-9b4e-e21dab234108",
-      "bd23e0dd-7b4a-3548-a1f0-719e52c2167c",
       "e861dbda-abd0-364b-b58b-cdaab5fc4e30",
       "6d4a3b92-5cd0-34f0-87c5-29fed5d50bd4",
       "a8805861-ec09-3a2b-b889-20fc282d7401",
+      "bd23e0dd-7b4a-3548-a1f0-719e52c2167c",
       "0fdd2472-160c-3d5c-bff5-02a52b61cbd5",
       "5f24bc82-5d63-3a88-9b91-2e72e5d5e952",
       "2431c07d-842d-3f25-99c8-c8e67fd1736c",
@@ -4809,17 +4814,18 @@
       "c8135438-17af-369b-a23a-cfc27e0f6811",
       "dd6700c2-ca89-3af9-a3ba-315126dda48e",
       "abfcd422-8f00-3273-80c2-041a44d2ee6c",
+      "f18fe5d3-2736-3a1e-8e03-8ca9e09fae11",
       "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f",
       "4c6671a3-648a-375d-8dde-6a3e48a690cd",
       "f74d9f2d-4e5a-38cb-a486-43dc023800c9",
       "dd21bfbb-8483-3305-ae7c-bcef7d527c4d",
-      "c99b83d9-3789-3c4e-b750-2297fc4eeb11",
       "6a75c524-cbfb-4d1d-b55f-dcc8d61f14f0",
       "620687ea-e176-305b-8ee3-53bce310ae9d",
       "6f93ee9b-f207-36f6-b741-4009e3ff5d3f",
       "03411e24-6b30-3755-a762-9a6ae11fac56",
       "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
       "dbd1951e-b42b-3415-8185-bc86d890ffdf",
+      "c99b83d9-3789-3c4e-b750-2297fc4eeb11",
       "9f207871-5dfb-3dac-aee8-c2d1fd270d8c",
       "59670786-a834-314a-a4ba-06313988fc8b",
       "da9d49c3-7502-39df-a056-d6b4b8019148",
@@ -5100,8 +5106,7 @@
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "c8ea7eb9-d40f-382e-af52-f677e6b8bab6",
       "0a2a06d8-2cff-327f-b6f5-155a8953de0c",
-      "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
-      "55bfdaf6-1b54-3109-b5a7-bc92bbbc0fe1"
+      "9b1ba242-114b-3cd4-bd59-60b5a86021f0"
     ],
     "TSLA": [
       "903084e6-2e0d-343c-ae02-e563ed1a25c7",
@@ -5112,7 +5117,6 @@
       "fdef8396-56a4-3738-b459-a2aa0c672f63",
       "e5aac44c-df02-31a0-aa2c-9adf8f9e1881",
       "2d1f2a42-d65a-3fd4-9c16-1ab34583d11a",
-      "b70c33e3-9c8a-3e59-ac3c-f90df6b4b4e7",
       "c151d334-eaba-361d-8f2e-e4a9627d703d",
       "f59200fd-59e2-317f-9fa7-c5a0d1da30f5",
       "d2b784f9-569f-3660-a31d-24382d9a9b6c",
@@ -5121,6 +5125,7 @@
       "dbd1951e-b42b-3415-8185-bc86d890ffdf",
       "dec87aef-7bfd-3630-b3e2-acd59bed41cc",
       "75dd0499-7f25-3b98-8e6f-a6b9ebc84149",
+      "b70c33e3-9c8a-3e59-ac3c-f90df6b4b4e7",
       "d3c3ae9a-5de4-31c3-8e1f-b25ee53071a0",
       "a96bc338-af03-39fa-86ed-bf1d6d620151",
       "ad5cc2c8-4dec-3f0d-b401-0c1013ae6e05",
@@ -5258,54 +5263,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-27T16:03:45+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T16:03:47+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T16:03:48+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf eine spezifische Analysten- und Handelsanalyse, die insbesondere Michael Burry betreffen könnte. Sie weisen weder einen stark positiven noch negativen Kursimpuls auf und tragen nicht zu einem sofortigen Handelshinweis bei. Die gegebene Makrolage und die aktuelle st",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T16:04:02+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen behandeln ein allgemeines Anlagerausch und nicht spezifische Firmeninformationen, die die laufende Strategie betreffen würden. Es gibt keine klaren Indikatoren für einen Kursumschwung der Aktie im nächsten Monat.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T16:33:40+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-27T16:33:45+00:00",
       "symbol": "NVDA",
@@ -7165,6 +7122,55 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T13:33:53+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "… - Dieses Ereignis könnte signifikante Risiken im Cloud-Dienstmarkt und für die Strategie von Microsoft nach sich ziehen. Es könnte die Wachstumspotentiale im Bereich AI-Chips und Cloud-Dienste beeinträchtigen und damit die Strategie b",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T13:33:57+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "neutrale Schlagzeilen ohne Kursrelevanz",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T13:34:01+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T13:34:11+00:00",
+      "symbol": "SPY",
+      "decision": "neu_pruefen",
+      "reason": "nebenbei vorkommende positive Entwicklung der Dividendenszene, aber Unsicherheit im Markt",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T13:34:16+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen weisen auf eine Mischung von positiven und negativen Nachrichten hin, die für Anthropic spezifisch sind und nicht eindeutig Kursrelevant sind. Die technologische Branche und die spezifischen Risiken sind vielfältig und nicht in der Lage, eine starke Bewegung der Aktie im nächsten Mo",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7204,8 +7210,8 @@
     "MSFT": {
       "since": "2026-12-25T07:06:05+00:00",
       "timeframe": "1d",
-      "count": 9,
-      "reason": "Gewinnwarnung oder ähnliches, das die Grundlage ändert. Microsoft CEO sendet einen starken Warnhinweis auf gefährliche AI-Risiken, was die strategische Position ändern könnte."
+      "count": 10,
+      "reason": "… - Dieses Ereignis könnte signifikante Risiken im Cloud-Dienstmarkt und für die Strategie von Microsoft nach sich ziehen. Es könnte die Wachstumspotentiale im Bereich AI-Chips und Cloud-Dienste beeinträchtigen und damit die Strategie b"
     },
     "AMZN": {
       "since": "2026-12-25T07:23:48+00:00",
@@ -7266,10 +7272,16 @@
       "timeframe": "1d",
       "count": 1,
       "reason": ""
+    },
+    "SPY": {
+      "since": "2026-12-28T13:34:12+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "nebenbei vorkommende positive Entwicklung der Dividendenszene, aber Unsicherheit im Markt"
     }
   },
   "checked": {
-    "time": "2026-12-28T13:29:36+00:00",
+    "time": "2026-12-28T13:34:29+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
