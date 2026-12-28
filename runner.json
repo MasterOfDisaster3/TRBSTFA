@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9360999621592168,
+  "fx_rate_to_eur": 0.9358000460280298,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2442,6 +2442,10 @@
     {
       "time": "2026-12-28T07:19:13+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T07:24:20+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2967,6 +2971,7 @@
       "fa654d6f-b4e9-3518-a278-a0da1ef85a26",
       "7efd313a-9d01-3f41-a221-20b142e1d8bc",
       "f22648c0-e01b-36fb-8a81-703afe88d075",
+      "7538f427-6a1d-36ce-9086-3704729d7ecc",
       "8e011601-2808-3be4-9457-a8ff50df3f7f",
       "011c2563-7976-3506-ad38-2556fe539e38",
       "f1ac9450-480a-3b38-b9aa-1b32d1371080",
@@ -3256,8 +3261,7 @@
       "be668ac7-9ce8-303c-963f-320059d2b864",
       "3102c4fe-0edb-3a5b-aac5-315c4d3cb980",
       "b4aee9df-cf9f-390c-bf71-a265504fc970",
-      "b98c3375-4b86-3f9b-8784-449b1109c25e",
-      "98b0d226-c669-32ba-a125-7c6648c71ac6"
+      "b98c3375-4b86-3f9b-8784-449b1109c25e"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4480,8 +4484,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4804,16 +4808,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T13:14:32+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "neue Entwicklungen in der Blockchain-Bereitstellung sind firmenspezifisch und haben keine klare Kursrelevanz im aktuellen Zeitrahmen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T13:14:45+00:00",
       "symbol": "KO",
@@ -6712,6 +6706,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T07:23:50+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6804,7 +6807,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T07:19:13+00:00",
+    "time": "2026-12-28T07:24:20+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"

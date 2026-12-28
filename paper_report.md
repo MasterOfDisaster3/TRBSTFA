@@ -4,23 +4,23 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,361.00 |
+| Startkapital | 10,000.00 | 9,358.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,395.91 |
-| **Depotwert gesamt** | **10,037.29** | **9,395.91** |
+| Liquidität (Cash) | 10,037.29 | 9,392.90 |
+| **Depotwert gesamt** | **10,037.29** | **9,392.90** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9361 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9358 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 345.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile erwähnt Apple, jedoch ohne Kursrelevantes. Die strategische Position bleibt unverändert, da keine aktive Strategie vorliegt und die Nachricht nicht genügend Einfluss hat, um die laufende Strategie zu beeinflussen.)
+- AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
 - NVDA (volatil): hold – Kurs 141.83
 - AMZN (aufwaerts): hold – Kurs 274.21
 - GOOGL (abwaerts): hold – Kurs 292.91
 - META (aufwaerts): hold – Kurs 736.89
 - JPM (seitwaerts): hold – Kurs 311.50
-- XOM (aufwaerts): hold – Kurs 160.04; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf ein allgemeines Industrieverzeichnis und weisen keine spezifischen Kursbewegungen auf, die die laufende Strategie betreffen würden.)
+- XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
 - SPY (aufwaerts): hold – Kurs 740.23
 - SH (volatil): hold – Kurs 33.16
