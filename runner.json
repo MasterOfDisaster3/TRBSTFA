@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9362999433997033,
+  "fx_rate_to_eur": 0.9360999621592168,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2438,6 +2438,10 @@
     {
       "time": "2026-12-28T07:14:15+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T07:19:13+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2445,6 +2449,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "9c476b65-1ef8-3a7e-ae81-c9206616d772",
       "a2e7e8a1-693e-3f3c-9663-5cc53f7129d2",
       "cf4ea0d5-40e0-38ae-bc8e-f788347457e5",
       "8d4ea684-41c0-355c-8b5a-809816c84bf2",
@@ -4230,6 +4235,7 @@
       "f612f8f1-8117-3a29-bc40-937be07ceb0a"
     ],
     "XOM": [
+      "e6d2bd37-117a-30b5-bf77-270d65059a6a",
       "e95e9382-8049-3d06-8c80-1dbb94f80231",
       "92c2f3c1-8cc0-395e-821c-c40ad3dacaca",
       "255eeb7e-58ff-3252-a8ea-18ad3db48053",
@@ -4798,26 +4804,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T13:13:52+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf eine gemischte Performance der Big Tech-Unternehmen hin, wobei Google (GOOGL) die Marktrenden übertrifft. Da keine klaren negative oder positive Ereignisse für Google vorliegen, rechnet die Strategie weiter auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T13:14:13+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "Die neue Schlagzeile deuten auf zukünftige Schuldenemissionen bei Meta an, was kein direktes Kursbewegungssignal ist. Die aktuelle strategische Position bleibt unverändert, da keine aktive Strategie eingesetzt wird und die Kerze noch nicht abgelaufen ist.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T13:14:32+00:00",
       "symbol": "JPM",
@@ -6706,6 +6692,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T07:18:46+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile erwähnt Apple, jedoch ohne Kursrelevantes. Die strategische Position bleibt unverändert, da keine aktive Strategie vorliegt und die Nachricht nicht genügend Einfluss hat, um die laufende Strategie zu beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T07:19:03+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf ein allgemeines Industrieverzeichnis und weisen keine spezifischen Kursbewegungen auf, die die laufende Strategie betreffen würden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6798,7 +6804,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T07:14:15+00:00",
+    "time": "2026-12-28T07:19:13+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
