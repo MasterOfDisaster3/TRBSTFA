@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,373.00 |
+| Startkapital | 10,000.00 | 9,372.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,407.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,407.95** |
+| Liquidität (Cash) | 10,037.29 | 9,406.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.35 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.36 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.66
-- MSFT (aufwaerts): hold – Kurs 464.93
-- NVDA (volatil): hold – Kurs 140.01
-- AMZN (aufwaerts): hold – Kurs 273.48
-- GOOGL (abwaerts): hold – Kurs 289.55
-- META (aufwaerts): hold – Kurs 728.18
-- JPM (seitwaerts): hold – Kurs 311.34
-- XOM (aufwaerts): hold – Kurs 160.97
-- KO (aufwaerts): hold – Kurs 95.19
-- SPY (seitwaerts): hold – Kurs 737.25
+- AAPL (aufwaerts): hold – Kurs 344.70
+- MSFT (aufwaerts): hold – Kurs 465.07
+- NVDA (volatil): hold – Kurs 139.96; 1 neue Meldung(en), Sprachmodell: unveraendert (nebenblicher Vermerk)
+- AMZN (aufwaerts): hold – Kurs 273.39; 1 neue Meldung(en), Sprachmodell: unveraendert (…)
+- GOOGL (abwaerts): hold – Kurs 289.50; 1 neue Meldung(en), Sprachmodell: unveraendert (META's Advertising Growth Accelerates ist nicht direkt relevant für GOOGL. Die Strategie rechnet auf dem Tageskerzen-zeitrahmen und der Einfluss von META auf GOOGL ist indirekt und zu früh zu bewerten.)
+- META (aufwaerts): hold – Kurs 727.70; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- JPM (seitwaerts): hold – Kurs 311.30
+- XOM (aufwaerts): hold – Kurs 161.10
+- KO (aufwaerts): hold – Kurs 95.22
+- SPY (seitwaerts): hold – Kurs 737.20
 - SH (abwaerts): hold – Kurs 33.28
 - PSQ (abwaerts): hold – Kurs 26.51
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.19 außerhalb der Kaufzone 142.69–150.10, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 382.60
-- PLTR (aufwaerts): hold – Kurs 206.02
-- COIN (abwaerts): hold – Kurs 97.50
-- AMD (aufwaerts): hold – Kurs 470.22
-- SMCI (abwaerts): hold – Kurs 26.54
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.57 außerhalb der Kaufzone 142.73–150.18, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 382.80; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf allgemeine Markentwicklungen und spezifische Prognosen von Elon Musk bezüglich seiner Firma Tesla. Diese Ereignisse sind nicht kürzfristig kursrelevant und die Strategie rechnet auf dem genannten Zeitrahmen, was erst mit der nächsten Kerze sichtbar wird.)
+- PLTR (aufwaerts): hold – Kurs 205.90; 1 neue Meldung(en), Sprachmodell: unveraendert (Neues Vertragsgeschäft von BBAI hat keine direkte Auswirkung auf PLTR.)
+- COIN (abwaerts): hold – Kurs 97.60
+- AMD (aufwaerts): hold – Kurs 470.27
+- SMCI (abwaerts): hold – Kurs 26.55
 
 ## Portfolio (gehaltene Wertpapiere)
 
