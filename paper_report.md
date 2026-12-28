@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,403.94 |
 | **Depotwert gesamt** | **10,037.29** | **9,403.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.26 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.35 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.88
-- MSFT (aufwaerts): hold – Kurs 465.04
-- NVDA (volatil): hold – Kurs 140.59
-- AMZN (aufwaerts): hold – Kurs 273.25
-- GOOGL (abwaerts): hold – Kurs 288.57
-- META (aufwaerts): hold – Kurs 726.57
-- JPM (seitwaerts): hold – Kurs 311.05
-- XOM (aufwaerts): hold – Kurs 161.10
-- KO (aufwaerts): hold – Kurs 95.04
-- SPY (seitwaerts): hold – Kurs 736.64
-- SH (abwaerts): hold – Kurs 33.31
-- PSQ (abwaerts): hold – Kurs 26.52
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.70 außerhalb der Kaufzone 142.84–150.40, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 381.78; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine Kursrelevanten Informationen im Text.)
-- PLTR (aufwaerts): hold – Kurs 205.67
-- COIN (abwaerts): hold – Kurs 97.25
-- AMD (aufwaerts): hold – Kurs 470.66
-- SMCI (abwaerts): hold – Kurs 26.69; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AAPL (aufwaerts): hold – Kurs 344.32
+- MSFT (aufwaerts): hold – Kurs 465.66
+- NVDA (volatil): hold – Kurs 140.83
+- AMZN (aufwaerts): hold – Kurs 273.36
+- GOOGL (abwaerts): hold – Kurs 288.80; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur Hinweis, kein Nachkauf (nicht im Portfolio): Die Nachricht über die US-Militärattacken auf Kuba könnte geopolitische Unsicherheiten hervorrufen, die die Aktie negativ beeinflussen können. Obwohl Google eine sicherheitsorientierte Maßnahme eingeführt hat, könnte dies in Panikhandels eine Rolle spielen. Da die Strategie auf Tageskerzen basiert, )
+- META (aufwaerts): hold – Kurs 727.15
+- JPM (seitwaerts): hold – Kurs 311.37
+- XOM (aufwaerts): hold – Kurs 161.08
+- KO (aufwaerts): hold – Kurs 95.00
+- SPY (seitwaerts): hold – Kurs 737.26
+- SH (abwaerts): hold – Kurs 33.28
+- PSQ (abwaerts): hold – Kurs 26.49
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.78 außerhalb der Kaufzone 142.85–150.42, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 382.62
+- PLTR (aufwaerts): hold – Kurs 205.85
+- COIN (abwaerts): hold – Kurs 97.57; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Bericht bezieht sich auf das allgemeine Crypto-Bereich und macht keine spezifischen Aussagen zu COIN. Die Volatilität und Zinsen sind in den Makrodaten ruhig, was die Strategie nicht beeinflusst.)
+- AMD (aufwaerts): hold – Kurs 471.63
+- SMCI (abwaerts): hold – Kurs 26.78
 
 ## Portfolio (gehaltene Wertpapiere)
 

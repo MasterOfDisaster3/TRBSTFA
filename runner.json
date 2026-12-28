@@ -2894,6 +2894,10 @@
     {
       "time": "2026-12-28T16:44:42+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T16:49:24+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3131,7 +3135,6 @@
       "3a56a85a-7a12-3914-b6b6-d380d116f321",
       "59efc6b7-fab6-39aa-bcef-03d20ecce81a",
       "f0a4466d-ff49-33da-a8b7-9f1549eeec3a",
-      "2916c243-0d48-3f0e-8c66-b28d916af6e6",
       "bec8dcaf-0256-3d5a-bfb4-37fd61377164",
       "0d3fceb5-fa0b-3696-97e6-cfe0648bc539",
       "1582baf2-94f3-47f7-a2db-f300b4861319",
@@ -3140,10 +3143,12 @@
       "535b6b1e-c4b7-3d0b-8aba-4113e970ab7a",
       "1aa336d0-f282-3819-b5ab-415427f81675",
       "821282a4-b422-389c-baf2-2ef27c94e4e4",
+      "d57a6b5c-3c11-3f43-bec2-0db00bdf6496",
       "bd30691d-1520-3d03-98a2-a033e49c11d6",
       "ad1b4ded-eee2-3288-b3a8-e1c3f1baac05",
       "95a78139-f8e5-33f0-9e79-53020b4793f4",
       "bf591015-a108-3f31-bf54-5d169a3e5a14",
+      "2916c243-0d48-3f0e-8c66-b28d916af6e6",
       "6a75c524-cbfb-4d1d-b55f-dcc8d61f14f0",
       "2a637c35-ff1b-324d-975b-12886671bf9b",
       "382363c0-ce74-3576-a4ab-974235e1c625",
@@ -3423,8 +3428,7 @@
       "6f7275e7-cc12-4881-a72b-bca3f1f9403b",
       "a26c8237-f701-3d0e-bffb-685080180634",
       "a1a7c681-1a34-32c1-8b71-cda7293475a3",
-      "89f0b357-f8fc-3599-8b35-5fe691fa9f5a",
-      "8320f3d9-3455-3dc1-bf3f-970d5ce28a1b"
+      "89f0b357-f8fc-3599-8b35-5fe691fa9f5a"
     ],
     "NVDA": [
       "e43616b4-f0c5-4ceb-8754-5835781aa1dc",
@@ -4032,6 +4036,7 @@
     ],
     "GOOGL": [
       "3a56a85a-7a12-3914-b6b6-d380d116f321",
+      "150c9a64-6cb8-3724-9573-e762f9d7c956",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
       "22a68149-ab21-389d-9fa2-0adb62217a98",
       "4799f803-b1c8-33b4-9b88-2571c9208f5a",
@@ -4329,8 +4334,7 @@
       "de1d1fc9-6f7b-3985-8ac1-23abdeb5f213",
       "50266684-1727-3e90-bb26-77e5eec0df52",
       "385f1fa2-3614-3349-9464-4dd6640f6ca5",
-      "e495f884-a4bf-3f12-be44-18cfa6bbe3a7",
-      "57e87ad2-6f87-3d5b-a108-09270993f566"
+      "e495f884-a4bf-3f12-be44-18cfa6bbe3a7"
     ],
     "META": [
       "1582baf2-94f3-47f7-a2db-f300b4861319",
@@ -4860,6 +4864,7 @@
       "b5256d93-8801-3700-9930-a67bdb295094"
     ],
     "SPY": [
+      "28b4e777-6643-3137-824d-3d9a1a67d087",
       "d7d2af9f-58df-3053-943c-6377d3587413",
       "410e2fc1-dfd5-3da9-825e-e3e037967fbd",
       "38f9dd10-c1a9-3e02-9c1a-e38fe0ca26c0",
@@ -5000,8 +5005,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5375,6 +5380,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "2df9738f-a96d-4349-9251-91d754398286",
       "d341bbf0-5a0d-32c4-b227-729583eb0483",
       "ebd44337-c8a3-3dbd-b2d0-aca8ae21cf5c",
       "c3f1fecc-7e37-3504-90ba-273ed806963b",
@@ -5391,10 +5397,10 @@
       "538b6d21-32d6-374a-ab28-ff4c535bd947",
       "f3502dfe-59ea-3918-976e-82de23d7b180",
       "eebcf96c-25cb-33c7-9287-34a150e2c4d0",
-      "7ecc0e8a-7800-3d60-b377-6cb5926de6f0",
       "d39b86ff-4643-4507-b7e4-888b4f88eb62",
       "c4f4c872-b75e-4c8f-902c-ae15b136bb9c",
       "1064d4b6-3da2-3c1f-9c77-a60736383680",
+      "7ecc0e8a-7800-3d60-b377-6cb5926de6f0",
       "3eb03e82-a665-3844-a0ad-1db19350476f",
       "78d7201a-a943-3117-8260-3fa24219248f",
       "1d8e8b65-c230-3803-b074-10e4a499991b",
@@ -5480,65 +5486,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T16:44:18+00:00",
-    "MSFT": "2026-12-28T16:44:18+00:00",
-    "NVDA": "2026-12-28T16:44:19+00:00",
-    "AMZN": "2026-12-28T16:44:21+00:00",
-    "GOOGL": "2026-12-28T16:44:21+00:00",
-    "META": "2026-12-28T16:44:15+00:00",
-    "JPM": "2026-12-28T16:44:11+00:00",
-    "XOM": "2026-12-28T16:44:26+00:00",
-    "KO": "2026-12-28T16:44:23+00:00",
-    "SPY": "2026-12-28T16:44:27+00:00",
-    "SH": "2026-12-28T16:42:43+00:00",
-    "PSQ": "2026-12-28T16:43:00+00:00",
-    "ANT": "2026-12-28T16:44:31+00:00",
-    "TSLA": "2026-12-28T16:44:31+00:00",
-    "PLTR": "2026-12-28T16:44:36+00:00",
-    "COIN": "2026-12-28T16:44:37+00:00",
-    "AMD": "2026-12-28T16:44:39+00:00",
-    "SMCI": "2026-12-28T16:44:38+00:00"
+    "AAPL": "2026-12-28T16:48:52+00:00",
+    "MSFT": "2026-12-28T16:48:53+00:00",
+    "NVDA": "2026-12-28T16:48:57+00:00",
+    "AMZN": "2026-12-28T16:48:57+00:00",
+    "GOOGL": "2026-12-28T16:48:55+00:00",
+    "META": "2026-12-28T16:48:55+00:00",
+    "JPM": "2026-12-28T16:48:59+00:00",
+    "XOM": "2026-12-28T16:48:52+00:00",
+    "KO": "2026-12-28T16:49:08+00:00",
+    "SPY": "2026-12-28T16:49:10+00:00",
+    "SH": "2026-12-28T16:48:46+00:00",
+    "PSQ": "2026-12-28T16:49:12+00:00",
+    "ANT": "2026-12-28T16:49:13+00:00",
+    "TSLA": "2026-12-28T16:49:14+00:00",
+    "PLTR": "2026-12-28T16:49:18+00:00",
+    "COIN": "2026-12-28T16:49:10+00:00",
+    "AMD": "2026-12-28T16:49:20+00:00",
+    "SMCI": "2026-12-28T16:49:23+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T12:59:01+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T12:59:20+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine eindeutig positiven oder negativen Nachrichten, die die laufende Strategie beeinflussen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T13:08:51+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T13:08:54+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "aktuelle Schlagzeilen weisen keine kürzfristig kursrelevanten Aspekte für Nvidia auf, da die Marktstimmung neutral ist und keine spezifischen negative Ereignisse für die Firma vorliegen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T13:09:13+00:00",
       "symbol": "ANT",
@@ -7413,6 +7381,44 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T16:48:57+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T16:49:01+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Nur Hinweis, kein Nachkauf (nicht im Portfolio): Die Nachricht über die US-Militärattacken auf Kuba könnte geopolitische Unsicherheiten hervorrufen, die die Aktie negativ beeinflussen können. Obwohl Google eine sicherheitsorientierte Maßnahme eingeführt hat, könnte dies in Panikhandels eine Rolle spielen. Da die Strategie auf Tageskerzen basiert, ",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T16:49:11+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T16:49:21+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Der Bericht bezieht sich auf das allgemeine Crypto-Bereich und macht keine spezifischen Aussagen zu COIN. Die Volatilität und Zinsen sind in den Makrodaten ruhig, was die Strategie nicht beeinflusst.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7420,15 +7426,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 155.7,
+      "last": 155.78,
       "anchor": 113.8,
       "zone": [
-        142.84,
-        150.4
+        142.85,
+        150.42
       ],
       "action": "abwarten",
-      "why": "Kurs 155.70 außerhalb der Kaufzone 142.84–150.40, kein Ausbruch",
-      "time": "2026-12-28T16:44:31+00:00"
+      "why": "Kurs 155.78 außerhalb der Kaufzone 142.85–150.42, kein Ausbruch",
+      "time": "2026-12-28T16:49:13+00:00"
     }
   },
   "news_block": {
@@ -7535,7 +7541,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T16:44:42+00:00",
+    "time": "2026-12-28T16:49:24+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
