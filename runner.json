@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9371999750187499,
+  "fx_rate_to_eur": 0.9370000278130778,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2830,6 +2830,10 @@
     {
       "time": "2026-12-28T15:24:14+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T15:29:12+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3060,6 +3064,7 @@
       "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
       "ead74b93-9c3a-39eb-8909-3440147cc235",
       "04021ba0-9d02-3dec-9a17-8a8e3a12fa45",
+      "d1020f44-e9a2-3594-863c-102bc1775e44",
       "3a56a85a-7a12-3914-b6b6-d380d116f321",
       "59efc6b7-fab6-39aa-bcef-03d20ecce81a",
       "f0a4466d-ff49-33da-a8b7-9f1549eeec3a",
@@ -3354,12 +3359,12 @@
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "63a0d1aa-9182-370f-a369-5675ff687dd9",
-      "6741b734-af1a-35eb-85e6-767248d59021",
-      "ab74ab9e-d012-3356-b972-f2d1956f9d25"
+      "6741b734-af1a-35eb-85e6-767248d59021"
     ],
     "NVDA": [
       "2b5e2fa4-ab3a-465c-9847-81c587d4c270",
       "5c417590-9081-4129-9fd5-722cdd2b93a1",
+      "9eb96622-6401-3f7c-8cc1-5c51f0709eb2",
       "b47740b1-3961-332b-9f7d-987ec711355f",
       "821282a4-b422-389c-baf2-2ef27c94e4e4",
       "3a2dce36-f731-320a-b839-20fd6fc233f7",
@@ -3374,6 +3379,7 @@
       "c414f3d7-5598-34f2-9f9a-29ca938d830d",
       "0d3fceb5-fa0b-3696-97e6-cfe0648bc539",
       "bd30691d-1520-3d03-98a2-a033e49c11d6",
+      "1a4d8f1a-e1a2-4083-b015-591e6ff6b04e",
       "a14e59bb-83dd-335a-8468-827a228fa771",
       "402d587a-cf21-3a24-9b5d-7e6ca9708553",
       "ef3d110f-66fb-45f2-9f3c-d6a5662db294",
@@ -3655,9 +3661,7 @@
       "db46ec15-7cf0-30af-9ef6-ab7032015c48",
       "edce9aed-78e6-3d97-9779-06b2200543eb",
       "cca12d96-696b-34c9-b6ce-771b5dff5907",
-      "1965acfe-4651-3d6e-adba-2fbc2c845835",
-      "0cc20d30-0c55-3d61-9d01-87cda4264e02",
-      "ea41a5ab-9d00-3f67-bac2-efba87c6a9fe"
+      "1965acfe-4651-3d6e-adba-2fbc2c845835"
     ],
     "AMZN": [
       "05e5d25f-539e-3347-a1ef-a9c75f0d5b3b",
@@ -5379,45 +5383,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T15:23:49+00:00",
-    "MSFT": "2026-12-28T15:23:51+00:00",
-    "NVDA": "2026-12-28T15:23:52+00:00",
-    "AMZN": "2026-12-28T15:23:53+00:00",
-    "GOOGL": "2026-12-28T15:23:52+00:00",
-    "META": "2026-12-28T15:23:56+00:00",
-    "JPM": "2026-12-28T15:23:44+00:00",
-    "XOM": "2026-12-28T15:23:51+00:00",
-    "KO": "2026-12-28T15:23:52+00:00",
-    "SPY": "2026-12-28T15:24:02+00:00",
-    "SH": "2026-12-28T15:23:58+00:00",
-    "PSQ": "2026-12-28T15:24:04+00:00",
-    "ANT": "2026-12-28T15:24:06+00:00",
-    "TSLA": "2026-12-28T15:24:07+00:00",
-    "PLTR": "2026-12-28T15:24:01+00:00",
-    "COIN": "2026-12-28T15:24:09+00:00",
-    "AMD": "2026-12-28T15:24:10+00:00",
-    "SMCI": "2026-12-28T15:24:12+00:00"
+    "AAPL": "2026-12-28T15:28:50+00:00",
+    "MSFT": "2026-12-28T15:28:50+00:00",
+    "NVDA": "2026-12-28T15:28:54+00:00",
+    "AMZN": "2026-12-28T15:28:54+00:00",
+    "GOOGL": "2026-12-28T15:28:46+00:00",
+    "META": "2026-12-28T15:28:56+00:00",
+    "JPM": "2026-12-28T15:28:56+00:00",
+    "XOM": "2026-12-28T15:28:58+00:00",
+    "KO": "2026-12-28T15:28:00+00:00",
+    "SPY": "2026-12-28T15:28:59+00:00",
+    "SH": "2026-12-28T15:28:53+00:00",
+    "PSQ": "2026-12-28T15:29:02+00:00",
+    "ANT": "2026-12-28T15:29:03+00:00",
+    "TSLA": "2026-12-28T15:29:04+00:00",
+    "PLTR": "2026-12-28T15:29:05+00:00",
+    "COIN": "2026-12-28T15:29:07+00:00",
+    "AMD": "2026-12-28T15:29:09+00:00",
+    "SMCI": "2026-12-28T15:29:09+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T07:38:49+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T07:38:51+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T07:38:54+00:00",
       "symbol": "GOOGL",
@@ -7312,6 +7298,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T15:28:53+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "neutrale Schlagzeile über einen Wettbewerbsaspekt, der bisherige Trends nicht beeinflusst.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T15:28:55+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7319,15 +7324,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 155.2,
+      "last": 156.08,
       "anchor": 113.8,
       "zone": [
-        142.79,
-        150.3
+        142.88,
+        150.48
       ],
       "action": "abwarten",
-      "why": "Kurs 155.20 außerhalb der Kaufzone 142.79–150.30, kein Ausbruch",
-      "time": "2026-12-28T15:24:06+00:00"
+      "why": "Kurs 156.08 außerhalb der Kaufzone 142.88–150.48, kein Ausbruch",
+      "time": "2026-12-28T15:29:03+00:00"
     }
   },
   "news_block": {
@@ -7428,7 +7433,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T15:24:14+00:00",
+    "time": "2026-12-28T15:29:12+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
