@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,406.95 |
 | **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.49 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.47 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.57
-- MSFT (aufwaerts): hold – Kurs 465.12
-- NVDA (volatil): hold – Kurs 140.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Nvidia übertraf Micron und Broadcom in Freiflutkapitalströmen, was positiv für die Firma ist, aber im Rahmen der Routine und keine Notwendigkeit zur Aktionsänderung.)
+- AAPL (aufwaerts): hold – Kurs 344.38
+- MSFT (aufwaerts): hold – Kurs 465.00
+- NVDA (volatil): hold – Kurs 140.43
 - AMZN (aufwaerts): hold – Kurs 274.05
-- GOOGL (abwaerts): hold – Kurs 290.50
-- META (aufwaerts): hold – Kurs 731.20
-- JPM (seitwaerts): hold – Kurs 311.48
-- XOM (aufwaerts): hold – Kurs 161.11
-- KO (aufwaerts): hold – Kurs 95.11
-- SPY (aufwaerts): hold – Kurs 738.27
-- SH (abwaerts): hold – Kurs 33.23
-- PSQ (abwaerts): hold – Kurs 26.44
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.41 außerhalb der Kaufzone 142.71–150.14, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 384.80
-- PLTR (aufwaerts): hold – Kurs 206.99
-- COIN (abwaerts): hold – Kurs 97.69
-- AMD (aufwaerts): hold – Kurs 474.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Nvidia's finanzieller Erfolg hat keinen direkten Einfluss auf AMD und ist nicht relevant für die aktuelle Strategie.)
-- SMCI (abwaerts): hold – Kurs 26.70
+- GOOGL (abwaerts): hold – Kurs 290.32
+- META (aufwaerts): hold – Kurs 730.91
+- JPM (seitwaerts): hold – Kurs 311.38
+- XOM (aufwaerts): hold – Kurs 161.02
+- KO (aufwaerts): hold – Kurs 95.10
+- SPY (aufwaerts): hold – Kurs 738.01
+- SH (abwaerts): hold – Kurs 33.24
+- PSQ (abwaerts): hold – Kurs 26.45
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.54 außerhalb der Kaufzone 142.73–150.17, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 384.38
+- PLTR (aufwaerts): hold – Kurs 207.11
+- COIN (abwaerts): hold – Kurs 97.69; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betreffen einen vergangenen Diebstahl, der als unbedeutend für COIN eingeschätzt wird. Dieses Ereignis ist bereits eingepreist und hat keine Kursrelevanz im aktuellen Zeitrahmen.)
+- AMD (aufwaerts): hold – Kurs 475.09
+- SMCI (abwaerts): hold – Kurs 26.69
 
 ## Portfolio (gehaltene Wertpapiere)
 
