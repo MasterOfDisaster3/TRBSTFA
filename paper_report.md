@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,405.94 |
 | **Depotwert gesamt** | **10,037.29** | **9,405.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.18 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.37 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.44
-- MSFT (aufwaerts): hold – Kurs 463.18; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf zukünftige finanzielle Maßnahmen und hat keine direkte Kursrelevanz für die laufende Strategie. Die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.)
-- NVDA (volatil): hold – Kurs 139.50; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf allgemeine Marktbewegungen und spezifische Ereignisse, die nicht im Portfolio der Aktie NVDA direkt eine Änderung der Strategie bedingen. Geopolitische und makroökonomische Indikatoren weisen eine neutral-befriedigende Richtung auf, und es gibt keine klaren negativ)
-- AMZN (aufwaerts): hold – Kurs 273.32
-- GOOGL (abwaerts): hold – Kurs 287.99
-- META (aufwaerts): hold – Kurs 727.49
-- JPM (seitwaerts): hold – Kurs 310.80
-- XOM (aufwaerts): hold – Kurs 160.96
-- KO (aufwaerts): hold – Kurs 94.64
-- SPY (seitwaerts): hold – Kurs 736.09
-- SH (abwaerts): hold – Kurs 33.33
-- PSQ (abwaerts): hold – Kurs 26.53
-- ANT (ipo): hold – IPO: abwarten – Kurs 156.62 außerhalb der Kaufzone 142.93–150.59, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 381.40; 1 neue Meldung(en), Sprachmodell: unveraendert (TSLA wurde nicht direkt erwähnt und die Nachricht betrifft das Geschäft von Uber, was keine direkte Kursrelevanz für TSLA hat.)
-- PLTR (aufwaerts): hold – Kurs 206.29
-- COIN (abwaerts): hold – Kurs 97.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf eine Generalisierung für Defensive Aktien und speziell auf Nvidia, was nicht spezifisch auf COIN hindeutet. Die anderen Makroindikatoren weisen auch keine signifikanten negative Trends auf.)
-- AMD (aufwaerts): hold – Kurs 471.86
-- SMCI (abwaerts): hold – Kurs 26.87
+- AAPL (aufwaerts): hold – Kurs 343.98; 1 neue Meldung(en), Sprachmodell: unveraendert (optimistischer Ton im Lagebild, aber keine kürzfristig kursrelevanten Ereignisse; Mischung aus positiven und negativen Faktoren in der Schlagzeile)
+- MSFT (aufwaerts): hold – Kurs 464.85
+- NVDA (volatil): hold – Kurs 140.02; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten weisen keine kursrelevanten Informationen für NVDA auf.)
+- AMZN (aufwaerts): hold – Kurs 274.31
+- GOOGL (abwaerts): hold – Kurs 288.80
+- META (aufwaerts): hold – Kurs 729.25
+- JPM (seitwaerts): hold – Kurs 311.04
+- XOM (aufwaerts): hold – Kurs 160.79
+- KO (aufwaerts): hold – Kurs 94.68
+- SPY (seitwaerts): hold – Kurs 737.26
+- SH (abwaerts): hold – Kurs 33.27
+- PSQ (abwaerts): hold – Kurs 26.46
+- ANT (ipo): hold – IPO: abwarten – Kurs 156.21 außerhalb der Kaufzone 142.89–150.50, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 381.88
+- PLTR (aufwaerts): hold – Kurs 206.55
+- COIN (abwaerts): hold – Kurs 97.75
+- AMD (aufwaerts): hold – Kurs 474.30
+- SMCI (abwaerts): hold – Kurs 27.05
 
 ## Portfolio (gehaltene Wertpapiere)
 
