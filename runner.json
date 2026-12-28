@@ -2370,6 +2370,10 @@
     {
       "time": "2026-12-27T23:34:01+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T00:04:01+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2884,6 +2888,7 @@
       "d8b74d2a-73e2-3255-b878-5cc710eca6db"
     ],
     "NVDA": [
+      "f22648c0-e01b-36fb-8a81-703afe88d075",
       "a2e7e8a1-693e-3f3c-9663-5cc53f7129d2",
       "697a4ead-910c-31b3-946a-5d158985662d",
       "aa60b3e3-99c6-30ad-b98e-5ff9e3224ba9",
@@ -2891,7 +2896,6 @@
       "d803d91a-9893-3ef5-94dc-9d56821eb33b",
       "e3642c49-7e44-301a-811c-139477b696f7",
       "440bf52e-e3d7-377d-8ec5-9dc1916a92df",
-      "9cbe9995-dcd0-3313-9d06-c4a33598def9",
       "f1ac9450-480a-3b38-b9aa-1b32d1371080",
       "887acafd-1284-31f8-9b8c-565c8041ea65",
       "fdef8396-56a4-3738-b459-a2aa0c672f63",
@@ -2904,6 +2908,7 @@
       "857fe376-ce98-35d3-928c-5fe98e6a23f8",
       "fb1c4485-57e6-32d6-ba49-2ba9579dd566",
       "abd7a11b-c744-40e7-a97d-f16a0345259e",
+      "9cbe9995-dcd0-3313-9d06-c4a33598def9",
       "126733de-1ffb-3db5-b11b-6d6d3eea804a",
       "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e",
       "70da31cd-cd0e-3bf9-872c-96a0e5995b31",
@@ -3182,8 +3187,7 @@
       "0d00cf92-6156-3292-9861-bf8cda428a98",
       "d69df424-83c8-39d9-b779-1d39435bf650",
       "92aef790-9ed6-382f-9826-45e85eff86fd",
-      "f939f5de-0fbd-3a58-839d-3d3c2c663d19",
-      "9faa1aa6-9969-30b4-b640-ee4b1f9900e8"
+      "f939f5de-0fbd-3a58-839d-3d3c2c663d19"
     ],
     "AMZN": [
       "982f0858-8bfc-32ed-9e39-1dcfb860865a",
@@ -4724,16 +4728,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T07:05:58+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen betreffen spezifische Strategien und Pläne von Apple, die noch nicht sichtbar in den Marktanlagen wirken. Es handelt sich um langfristige Aussagen und keine aktuellen, kursrelevanten Ereignisse. Die Makroindikatoren weisen gemischte Trends auf, aber keine direkten Risiken oder Chanc",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T07:06:02+00:00",
       "symbol": "MSFT",
@@ -6631,6 +6625,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T00:03:44+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Potential für zukünftige Positiveentwicklung)",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6682,8 +6686,8 @@
     "NVDA": {
       "since": "2026-12-25T10:57:43+00:00",
       "timeframe": "1d",
-      "count": 6,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze)."
+      "count": 7,
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Potential für zukünftige Positiveentwicklung)"
     },
     "GOOGL": {
       "since": "2026-12-25T10:57:54+00:00",
@@ -6723,7 +6727,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-27T23:34:01+00:00",
+    "time": "2026-12-28T00:04:01+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
