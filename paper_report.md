@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,354.00 |
+| Startkapital | 10,000.00 | 9,355.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,388.88 |
-| **Depotwert gesamt** | **10,037.29** | **9,388.88** |
+| Liquidität (Cash) | 10,037.29 | 9,389.88 |
+| **Depotwert gesamt** | **10,037.29** | **9,389.88** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9354 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9355 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
-- MSFT (aufwaerts): hold – Kurs 466.63
+- MSFT (aufwaerts): hold – Kurs 466.63; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - NVDA (volatil): hold – Kurs 141.83
-- AMZN (aufwaerts): hold – Kurs 274.21; 1 neue Meldung(en), Sprachmodell: unveraendert (nicht genug Kursrelevantes Ereignis in den Schlagzeilen, stattdessen allgemeine Marktaktivitäten und Trends)
-- GOOGL (abwaerts): hold – Kurs 292.91; 2 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- META (aufwaerts): hold – Kurs 736.89; 1 neue Meldung(en), Sprachmodell: unveraendert (keine kursrelevanten Schlagzeilen)
+- AMZN (aufwaerts): hold – Kurs 274.21
+- GOOGL (abwaerts): hold – Kurs 292.91
+- META (aufwaerts): hold – Kurs 736.89; 1 neue Meldung(en), Sprachmodell: unveraendert (neutrale Makrolage und fehlende relevante Nachrichten für META)
 - JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
