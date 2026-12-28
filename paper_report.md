@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,351.00 |
+| Startkapital | 10,000.00 | 9,363.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,385.87 |
-| **Depotwert gesamt** | **10,037.29** | **9,385.87** |
+| Liquidität (Cash) | 10,037.29 | 9,397.91 |
+| **Depotwert gesamt** | **10,037.29** | **9,397.91** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9351 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
 - NVDA (volatil): hold – Kurs 141.83
 - AMZN (aufwaerts): hold – Kurs 274.21
-- GOOGL (abwaerts): hold – Kurs 292.91
+- GOOGL (abwaerts): hold – Kurs 292.91; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf den AI-Bereich allgemein und gibt keine spezifischen negativen oder positiven Nachrichten für Google (GOOGL) bekannt. Da die Strategie auf den Tagesabschluss basiert, wird sie aufgrund der momentanen positiven Entwicklung und der neutralen Nachricht nicht angepasst.)
 - META (aufwaerts): hold – Kurs 736.89
 - JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04

@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9350999808935956,
+  "fx_rate_to_eur": 0.9362999433997033,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2434,6 +2434,10 @@
     {
       "time": "2026-12-28T07:09:09+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T07:14:15+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3554,6 +3558,7 @@
     ],
     "GOOGL": [
       "6b9ffb4e-8dcf-3c22-b951-05fe96fcc3ed",
+      "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f",
       "aad0ee4d-e2bd-34ca-b598-e610854bc6fc",
       "a8a20599-df76-3540-87ee-7682bfaf8159",
       "f74d9f2d-4e5a-38cb-a486-43dc023800c9",
@@ -3851,8 +3856,7 @@
       "5fa33326-c65a-3376-8255-bd2839ecd7a0",
       "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
       "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
-      "d54c4efd-689a-3807-b40b-fd4e418dfa87",
-      "df233b79-e883-3f7b-847b-2f78f9752713"
+      "d54c4efd-689a-3807-b40b-fd4e418dfa87"
     ],
     "META": [
       "5557fee0-bdcb-3c51-9494-2377ee3f0667",
@@ -4475,6 +4479,7 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f",
       "f74d9f2d-4e5a-38cb-a486-43dc023800c9",
       "dd21bfbb-8483-3305-ae7c-bcef7d527c4d",
       "c99b83d9-3789-3c4e-b750-2297fc4eeb11",
@@ -4486,7 +4491,6 @@
       "bb5df31c-81ec-3f73-947e-2f2f00820645",
       "4d1e76d2-8c37-3b9a-9fff-251d4837c685",
       "c37f579c-c37e-37ba-85ed-82cf7a59c12e",
-      "f85cccb7-c937-3e1f-92bc-9c131c29ef7a",
       "03411e24-6b30-3755-a762-9a6ae11fac56",
       "da49d592-6d04-3d94-b2da-561f31a41754",
       "520c9c79-27c6-3847-bf0f-8c5f878616fb",
@@ -4494,6 +4498,7 @@
       "da9d49c3-7502-39df-a056-d6b4b8019148",
       "5dc431d9-b51a-3eb9-932c-cd217a2c28f6",
       "2d31b009-a662-3100-b28d-ec672362fa1b",
+      "f85cccb7-c937-3e1f-92bc-9c131c29ef7a",
       "b567a777-b4d6-3c65-93bf-0f1c3a8e901d",
       "5a173089-cf44-33cd-8bf6-26f4974997b0",
       "cccb0c68-9add-3b0a-93f6-d95ad7d7eb09",
@@ -4773,8 +4778,7 @@
       "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
-      "8b6f5a74-82dd-3d04-8532-4027d1422802",
-      "09033f6e-4c65-368e-82c0-9064f570fc96"
+      "8b6f5a74-82dd-3d04-8532-4027d1422802"
     ]
   },
   "last_check": {
@@ -4794,25 +4798,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T13:13:37+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen enthalten sowohl positive als auch negative Indikationen und weisen keine klare Kursrichtung auf. Sie betreffen mehrere Unternehmen und sind nicht spezifisch für Nvidia (NVDA). Geopolitische Unsicherheit und Makro-Marktindikatoren sind variabel, aber keine neuen Kursentscheidungen r",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T13:13:50+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 6 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T13:13:52+00:00",
       "symbol": "GOOGL",
@@ -6701,6 +6686,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T07:13:52+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf den AI-Bereich allgemein und gibt keine spezifischen negativen oder positiven Nachrichten für Google (GOOGL) bekannt. Da die Strategie auf den Tagesabschluss basiert, wird sie aufgrund der momentanen positiven Entwicklung und der neutralen Nachricht nicht angepasst.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T07:14:14+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "keine eindeutig positiven oder negativen Nachrichten für Anthropic, keine starke Bewegung der Aktie im nächsten Monat erwartet.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6793,7 +6798,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T07:09:09+00:00",
+    "time": "2026-12-28T07:14:15+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
