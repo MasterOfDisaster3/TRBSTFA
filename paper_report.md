@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,367.00 |
+| Startkapital | 10,000.00 | 9,369.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,401.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,401.93** |
+| Liquidität (Cash) | 10,037.29 | 9,403.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,403.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.52 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.33
-- MSFT (aufwaerts): hold – Kurs 464.49
-- NVDA (volatil): hold – Kurs 141.68
-- AMZN (aufwaerts): hold – Kurs 273.82
-- GOOGL (abwaerts): hold – Kurs 290.57
-- META (aufwaerts): hold – Kurs 728.62
-- JPM (seitwaerts): hold – Kurs 311.46
-- XOM (aufwaerts): hold – Kurs 161.11
-- KO (aufwaerts): hold – Kurs 95.00
-- SPY (aufwaerts): hold – Kurs 738.45
-- SH (abwaerts): hold – Kurs 33.22
-- PSQ (abwaerts): hold – Kurs 26.43
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.10 außerhalb der Kaufzone 142.68–150.08, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 384.02
-- PLTR (aufwaerts): hold – Kurs 207.04
-- COIN (abwaerts): hold – Kurs 97.92
-- AMD (aufwaerts): hold – Kurs 477.40
-- SMCI (abwaerts): hold – Kurs 26.68
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (aufwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.10, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
