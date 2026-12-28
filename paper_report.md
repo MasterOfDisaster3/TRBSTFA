@@ -4,14 +4,14 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,369.00 |
+| Startkapital | 10,000.00 | 9,364.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,403.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,403.94** |
+| Liquidität (Cash) | 10,037.29 | 9,398.92 |
+| **Depotwert gesamt** | **10,037.29** | **9,398.92** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
@@ -19,7 +19,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 - AMZN (aufwaerts): hold – Kurs 274.21
 - GOOGL (abwaerts): hold – Kurs 292.91
 - META (aufwaerts): hold – Kurs 736.89
-- JPM (seitwaerts): hold – Kurs 311.50
+- JPM (seitwaerts): hold – Kurs 311.50; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
 - SPY (aufwaerts): hold – Kurs 740.23
@@ -27,7 +27,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 - PSQ (abwaerts): hold – Kurs 26.30
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
 - TSLA (seitwaerts): hold – Kurs 393.52
-- PLTR (aufwaerts): hold – Kurs 208.16
+- PLTR (aufwaerts): hold – Kurs 208.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine allgemeine Entwicklung im Nasdaq Markt und macht keinen spezifischen Einfluss auf PLTR.)
 - COIN (abwaerts): hold – Kurs 101.72
 - AMD (aufwaerts): hold – Kurs 481.10
 - SMCI (abwaerts): hold – Kurs 27.68
