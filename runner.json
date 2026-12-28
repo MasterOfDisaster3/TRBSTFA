@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9355000090331436,
+  "fx_rate_to_eur": 0.9353999699150429,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2606,6 +2606,10 @@
     {
       "time": "2026-12-28T10:44:11+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T10:49:15+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3728,6 +3732,7 @@
     ],
     "GOOGL": [
       "6b9ffb4e-8dcf-3c22-b951-05fe96fcc3ed",
+      "ac8cc758-1aea-31e0-9614-023e16a376a4",
       "c151d334-eaba-361d-8f2e-e4a9627d703d",
       "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f",
       "aad0ee4d-e2bd-34ca-b598-e610854bc6fc",
@@ -4025,8 +4030,7 @@
       "1ca15634-444e-3d4b-91ba-73c7c6d9720e",
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "5fa33326-c65a-3376-8255-bd2839ecd7a0",
-      "5fef79d9-2e38-3534-b042-87fbc9a8a4f3",
-      "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a"
+      "5fef79d9-2e38-3534-b042-87fbc9a8a4f3"
     ],
     "META": [
       "5557fee0-bdcb-3c51-9494-2377ee3f0667",
@@ -4647,8 +4651,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4971,16 +4975,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T15:06:49+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T15:06:50+00:00",
       "symbol": "JPM",
@@ -6873,6 +6867,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T10:48:59+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf einen Vergleichszeitraum, der noch nicht sichtbar ist in Bezug auf die Tageskerzenstrategie. Die aktuelle makroökonomische Situation und die positive Entwicklung der Werte in den letzten 5 Tagen deuten eher auf eine stärkere Positionierung.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6965,7 +6969,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T10:44:11+00:00",
+    "time": "2026-12-28T10:49:15+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
