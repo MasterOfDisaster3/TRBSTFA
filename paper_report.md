@@ -26,6 +26,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9359 EUR.
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 393.52
+- PLTR (aufwaerts): hold – Kurs 208.16
+- COIN (abwaerts): hold – Kurs 101.72
+- AMD (aufwaerts): hold – Kurs 481.10
+- SMCI (abwaerts): hold – Kurs 27.68
 
 ## Portfolio (gehaltene Wertpapiere)
 
