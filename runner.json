@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.936699953134898,
+  "fx_rate_to_eur": 0.9368999815604464,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2782,6 +2782,10 @@
     {
       "time": "2026-12-28T14:24:19+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T14:29:11+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2790,6 +2794,8 @@
   "news_seen": {
     "AAPL": [
       "c95e8f79-e79c-4faf-90ee-67981cd8ca06",
+      "c33f44f5-0524-3e23-94a7-f3294bff18f2",
+      "0d85e924-dde0-39f0-a46f-9ca938d9b509",
       "ad1b4ded-eee2-3288-b3a8-e1c3f1baac05",
       "7bd4d2c4-b9bb-393f-b41a-4efbe15ed44e",
       "fa4d3a70-4a79-300e-843d-d9b6b25929f9",
@@ -2803,12 +2809,12 @@
       "4ca942d1-d386-3e06-86bc-ebcd17114529",
       "d9eed03c-6c24-3029-bfae-db1f59d6d607",
       "19a6f891-f654-3eda-824f-6f8574d2451c",
-      "7e143cb7-99a5-4206-b964-504637657403",
-      "1582baf2-94f3-47f7-a2db-f300b4861319",
       "f7d245dc-33e0-37cd-9e6c-ca861dfd0e15",
       "49a2a394-d3f7-39e9-a161-0233d7e8dc78",
       "2bc9460c-b71b-361f-a4a6-89d4fe784363",
       "520c9c79-27c6-3847-bf0f-8c5f878616fb",
+      "7e143cb7-99a5-4206-b964-504637657403",
+      "1582baf2-94f3-47f7-a2db-f300b4861319",
       "ea071512-8f47-38e9-8645-148be9869d7e",
       "8c419f46-2ef0-34ea-8918-c8221fcd4d9f",
       "91c9786b-c5dd-3c68-bd96-5cfeb811bc9a",
@@ -3314,18 +3320,21 @@
       "c7e008f7-7a2e-3dbb-998a-46269e9b2375",
       "d25133cb-cb94-3b55-870f-07af87a2897f",
       "d4424e73-50e2-3904-983d-8ff9e1c0bede",
-      "25e73c67-e935-3c3d-b1aa-e10a01918074",
-      "33fba045-7635-3fde-b41f-97d48ed872e6",
+      "c414f3d7-5598-34f2-9f9a-29ca938d830d",
       "ee09ed00-5ea4-36c2-a71e-2e3c121e1a98",
-      "1064d4b6-3da2-3c1f-9c77-a60736383680",
+      "a14e59bb-83dd-335a-8468-827a228fa771",
       "402d587a-cf21-3a24-9b5d-7e6ca9708553",
       "ef3d110f-66fb-45f2-9f3c-d6a5662db294",
       "32a90b9f-2f1f-3642-9ba7-e749af0f3616",
+      "0d85e924-dde0-39f0-a46f-9ca938d9b509",
       "7bd4d2c4-b9bb-393f-b41a-4efbe15ed44e",
       "9ab108a0-cee5-3e0b-871b-dbf143a23966",
       "c4f4c872-b75e-4c8f-902c-ae15b136bb9c",
       "1582baf2-94f3-47f7-a2db-f300b4861319",
       "6a75c524-cbfb-4d1d-b55f-dcc8d61f14f0",
+      "25e73c67-e935-3c3d-b1aa-e10a01918074",
+      "33fba045-7635-3fde-b41f-97d48ed872e6",
+      "1064d4b6-3da2-3c1f-9c77-a60736383680",
       "2ef8bdde-fa02-3b78-8bd7-79cbe3a97864",
       "18952fcc-8139-3625-ad0f-6f2b9df79a99",
       "538b6d21-32d6-374a-ab28-ff4c535bd947",
@@ -3603,10 +3612,7 @@
       "21cc2314-1206-379e-acee-fb4c3800cf75",
       "8d35b632-419c-36f1-9a46-7ecbe74b660d",
       "8b358c3b-f145-3562-b20f-b54781bd4058",
-      "2046ae88-1419-3835-a6ce-228eabd8d4f9",
-      "ad27b532-fac4-3f40-9e6e-05d19876558d",
-      "189c463c-6d40-3a0a-a68c-e1c9e0583ce4",
-      "7abe6fe5-394a-3346-85b8-c64e502763de"
+      "2046ae88-1419-3835-a6ce-228eabd8d4f9"
     ],
     "AMZN": [
       "59efc6b7-fab6-39aa-bcef-03d20ecce81a",
@@ -4871,13 +4877,13 @@
       "f18fe5d3-2736-3a1e-8e03-8ca9e09fae11",
       "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f",
       "4c6671a3-648a-375d-8dde-6a3e48a690cd",
+      "f74d9f2d-4e5a-38cb-a486-43dc023800c9",
       "6a75c524-cbfb-4d1d-b55f-dcc8d61f14f0",
       "620687ea-e176-305b-8ee3-53bce310ae9d",
       "6f93ee9b-f207-36f6-b741-4009e3ff5d3f",
-      "1582baf2-94f3-47f7-a2db-f300b4861319",
       "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
       "dbd1951e-b42b-3415-8185-bc86d890ffdf",
-      "f74d9f2d-4e5a-38cb-a486-43dc023800c9",
+      "1582baf2-94f3-47f7-a2db-f300b4861319",
       "03411e24-6b30-3755-a762-9a6ae11fac56",
       "dd21bfbb-8483-3305-ae7c-bcef7d527c4d",
       "c99b83d9-3789-3c4e-b750-2297fc4eeb11",
@@ -5328,26 +5334,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-27T21:03:53+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "JPMorgan's View on SmartStop (SMA) wurde geändert, was möglicherweise die Geschäftsprognose der Firma beeinflusst und das Unternehmen direkt trifft.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T21:04:04+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "keine eindeutig negativen oder positiven Nachrichten, die die laufende Strategie betreffen würden. Die Nachrichten beziehen sich auf Anthropic und zeigen einen Wandel in der Wachstumsprognose, aber insgesamt sind die Techniken auf Tagesbasis noch nicht beeinflusst.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-27T21:33:43+00:00",
       "symbol": "NVDA",
@@ -7239,6 +7225,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:28:52+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "positive Nachrichten über Micron und Apple sowie ein neutraler Lagebild mit gemischten Makroökonomischen Indikatoren und einiger Unsicherheiten, die die Handlung nicht dringend rechtfertigen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:28:56+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7355,7 +7360,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T14:24:19+00:00",
+    "time": "2026-12-28T14:29:11+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
