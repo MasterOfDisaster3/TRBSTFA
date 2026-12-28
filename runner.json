@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9370000278130778,
+  "fx_rate_to_eur": 0.9370999907503272,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2902,6 +2902,10 @@
     {
       "time": "2026-12-28T16:54:19+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T16:59:22+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3437,6 +3441,7 @@
     "NVDA": [
       "e43616b4-f0c5-4ceb-8754-5835781aa1dc",
       "5442829f-96ac-41fb-85fa-9d862009dc90",
+      "abfa8427-b01b-332a-90f2-5270469a1ead",
       "cb1e1b82-2dc7-35d1-9ce2-313ce08c57bf",
       "c24a2966-9dda-39ca-96c0-15d4856a180c",
       "3c2e9a44-7dc7-3cb0-ac5a-fc3304681a32",
@@ -3733,8 +3738,7 @@
       "444a12b5-9c0d-34d9-9016-cb28c2eaab80",
       "92268f8b-ee20-3697-8e0b-fc2f1187288e",
       "ec11f565-8df8-3e2d-9c58-8cf17146473d",
-      "3abb4475-701a-32f3-96fc-92e612c1c766",
-      "f04deaff-70f8-3efb-9b8b-febf13201553"
+      "3abb4475-701a-32f3-96fc-92e612c1c766"
     ],
     "AMZN": [
       "5b519324-e1b1-4ddc-8ac1-01c8c450c0c5",
@@ -5009,8 +5013,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5490,37 +5494,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T16:53:50+00:00",
-    "MSFT": "2026-12-28T16:53:54+00:00",
-    "NVDA": "2026-12-28T16:53:57+00:00",
-    "AMZN": "2026-12-28T16:53:59+00:00",
-    "GOOGL": "2026-12-28T16:53:00+00:00",
-    "META": "2026-12-28T16:53:00+00:00",
-    "JPM": "2026-12-28T16:53:50+00:00",
-    "XOM": "2026-12-28T16:54:03+00:00",
-    "KO": "2026-12-28T16:54:02+00:00",
-    "SPY": "2026-12-28T16:54:07+00:00",
-    "SH": "2026-12-28T16:52:30+00:00",
-    "PSQ": "2026-12-28T16:54:09+00:00",
-    "ANT": "2026-12-28T16:54:12+00:00",
-    "TSLA": "2026-12-28T16:54:10+00:00",
-    "PLTR": "2026-12-28T16:54:14+00:00",
-    "COIN": "2026-12-28T16:54:07+00:00",
-    "AMD": "2026-12-28T16:54:16+00:00",
-    "SMCI": "2026-12-28T16:54:16+00:00"
+    "AAPL": "2026-12-28T16:58:52+00:00",
+    "MSFT": "2026-12-28T16:58:50+00:00",
+    "NVDA": "2026-12-28T16:58:54+00:00",
+    "AMZN": "2026-12-28T16:58:55+00:00",
+    "GOOGL": "2026-12-28T16:58:58+00:00",
+    "META": "2026-12-28T16:58:51+00:00",
+    "JPM": "2026-12-28T16:58:58+00:00",
+    "XOM": "2026-12-28T16:59:03+00:00",
+    "KO": "2026-12-28T16:58:55+00:00",
+    "SPY": "2026-12-28T16:59:07+00:00",
+    "SH": "2026-12-28T16:59:10+00:00",
+    "PSQ": "2026-12-28T16:58:50+00:00",
+    "ANT": "2026-12-28T16:59:11+00:00",
+    "TSLA": "2026-12-28T16:59:11+00:00",
+    "PLTR": "2026-12-28T16:59:13+00:00",
+    "COIN": "2026-12-28T16:59:14+00:00",
+    "AMD": "2026-12-28T16:59:15+00:00",
+    "SMCI": "2026-12-28T16:59:19+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T13:09:17+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "nachkaufen",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T13:09:22+00:00",
       "symbol": "COIN",
@@ -7422,6 +7416,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T16:58:56+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7429,15 +7433,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 155.17,
+      "last": 155.34,
       "anchor": 113.8,
       "zone": [
-        142.79,
-        150.3
+        142.8,
+        150.33
       ],
       "action": "abwarten",
-      "why": "Kurs 155.17 außerhalb der Kaufzone 142.79–150.30, kein Ausbruch",
-      "time": "2026-12-28T16:54:12+00:00"
+      "why": "Kurs 155.34 außerhalb der Kaufzone 142.80–150.33, kein Ausbruch",
+      "time": "2026-12-28T16:59:11+00:00"
     }
   },
   "news_block": {
@@ -7473,7 +7477,7 @@
     "NVDA": {
       "since": "2026-12-25T10:57:43+00:00",
       "timeframe": "1d",
-      "count": 21,
+      "count": 22,
       "reason": ""
     },
     "GOOGL": {
@@ -7544,7 +7548,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T16:54:19+00:00",
+    "time": "2026-12-28T16:59:22+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
