@@ -2934,6 +2934,10 @@
     {
       "time": "2026-12-28T17:34:18+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T17:39:19+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3482,6 +3486,7 @@
       "9eb7b031-9ea2-329f-8420-6988f1d636c7",
       "36d2e2b6-f1a1-3b72-aab0-dbf27e35031d",
       "bcf31605-02ef-354e-ab0d-30c6cc043435",
+      "f27e6807-1841-3df0-b6f6-758f10c6db44",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
       "627a0b29-9590-34c0-b55e-ddfdf9c534e6",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
@@ -3766,8 +3771,7 @@
       "ce20bae1-3f15-3ced-8c47-6d5128ca2c2d",
       "db32835c-bcf6-3384-8370-1284335bcaa4",
       "b551fcc2-4db8-3da8-9c7c-8465aafc6638",
-      "552d8ff2-99fd-3884-bc9d-566e3a855484",
-      "c15cacb8-ec99-31ac-a79b-e1a66c9ce8f4"
+      "552d8ff2-99fd-3884-bc9d-566e3a855484"
     ],
     "AMZN": [
       "5b519324-e1b1-4ddc-8ac1-01c8c450c0c5",
@@ -5423,6 +5427,7 @@
     "COIN": [
       "2df9738f-a96d-4349-9251-91d754398286",
       "d4e21ae5-a067-30c5-8a91-c7a2d0cc33dd",
+      "745ea4a2-c1ea-3326-b0bb-0c26af0a74bd",
       "d341bbf0-5a0d-32c4-b227-729583eb0483",
       "ebd44337-c8a3-3dbd-b2d0-aca8ae21cf5c",
       "c3f1fecc-7e37-3504-90ba-273ed806963b",
@@ -5433,7 +5438,6 @@
       "04021ba0-9d02-3dec-9a17-8a8e3a12fa45",
       "60f1b2f0-2863-3fce-add1-d7a5f7cc80f0",
       "919b0e51-34ce-34fb-b54b-6c0983c700c4",
-      "fefff411-2b6f-3b1b-a6c3-a89d4a4f8045",
       "668668a0-93f4-3055-8afe-ff5e38da0570",
       "809365a9-8aaa-35cc-9751-76bf387011fc",
       "538b6d21-32d6-374a-ab28-ff4c535bd947",
@@ -5441,6 +5445,7 @@
       "d39b86ff-4643-4507-b7e4-888b4f88eb62",
       "c4f4c872-b75e-4c8f-902c-ae15b136bb9c",
       "1064d4b6-3da2-3c1f-9c77-a60736383680",
+      "fefff411-2b6f-3b1b-a6c3-a89d4a4f8045",
       "dec6c85f-c389-31a9-a474-0558ec456021",
       "6c798535-fd64-3cf3-b581-f41a6c228547",
       "eebcf96c-25cb-33c7-9287-34a150e2c4d0",
@@ -5531,47 +5536,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T17:33:55+00:00",
-    "MSFT": "2026-12-28T17:33:48+00:00",
-    "NVDA": "2026-12-28T17:33:56+00:00",
-    "AMZN": "2026-12-28T17:33:57+00:00",
-    "GOOGL": "2026-12-28T17:33:59+00:00",
-    "META": "2026-12-28T17:33:56+00:00",
-    "JPM": "2026-12-28T17:33:59+00:00",
-    "XOM": "2026-12-28T17:33:57+00:00",
-    "KO": "2026-12-28T17:34:03+00:00",
-    "SPY": "2026-12-28T17:34:05+00:00",
-    "SH": "2026-12-28T17:32:46+00:00",
-    "PSQ": "2026-12-28T17:34:08+00:00",
-    "ANT": "2026-12-28T17:34:09+00:00",
-    "TSLA": "2026-12-28T17:34:09+00:00",
-    "PLTR": "2026-12-28T17:34:12+00:00",
-    "COIN": "2026-12-28T17:34:08+00:00",
-    "AMD": "2026-12-28T17:34:15+00:00",
-    "SMCI": "2026-12-28T17:34:15+00:00"
+    "AAPL": "2026-12-28T17:38:54+00:00",
+    "MSFT": "2026-12-28T17:38:54+00:00",
+    "NVDA": "2026-12-28T17:38:56+00:00",
+    "AMZN": "2026-12-28T17:38:57+00:00",
+    "GOOGL": "2026-12-28T17:38:53+00:00",
+    "META": "2026-12-28T17:38:46+00:00",
+    "JPM": "2026-12-28T17:38:36+00:00",
+    "XOM": "2026-12-28T17:39:01+00:00",
+    "KO": "2026-12-28T17:39:02+00:00",
+    "SPY": "2026-12-28T17:39:06+00:00",
+    "SH": "2026-12-28T17:37:00+00:00",
+    "PSQ": "2026-12-28T17:36:39+00:00",
+    "ANT": "2026-12-28T17:39:08+00:00",
+    "TSLA": "2026-12-28T17:39:11+00:00",
+    "PLTR": "2026-12-28T17:39:11+00:00",
+    "COIN": "2026-12-28T17:39:07+00:00",
+    "AMD": "2026-12-28T17:39:15+00:00",
+    "SMCI": "2026-12-28T17:39:05+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T13:24:24+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf Ranglisten von Gründern und trifft keine spezifischen Firmen wie COIN. Es gibt keine Kursrelevanten Informationen, und da keine Strategie aktiv ist, ist keine Änderung angebracht.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T13:28:53+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "Gewinnwarnung oder ähnliches, das die Grundlage ändert. Microsoft CEO sendet einen starken Warnhinweis auf gefährliche AI-Risiken, was die strategische Position ändern könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T13:29:17+00:00",
       "symbol": "SPY",
@@ -7459,6 +7444,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T17:38:59+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T17:39:15+00:00",
+      "symbol": "COIN",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7466,15 +7470,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 154.3,
+      "last": 154.52,
       "anchor": 113.8,
       "zone": [
-        142.7,
-        150.12
+        142.72,
+        150.17
       ],
       "action": "abwarten",
-      "why": "Kurs 154.30 außerhalb der Kaufzone 142.70–150.12, kein Ausbruch",
-      "time": "2026-12-28T17:34:09+00:00"
+      "why": "Kurs 154.52 außerhalb der Kaufzone 142.72–150.17, kein Ausbruch",
+      "time": "2026-12-28T17:39:08+00:00"
     }
   },
   "news_block": {
@@ -7570,7 +7574,7 @@
     "COIN": {
       "since": "2026-12-28T14:04:12+00:00",
       "timeframe": "1d",
-      "count": 3,
+      "count": 4,
       "reason": ""
     },
     "TSLA": {
@@ -7581,7 +7585,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T17:34:18+00:00",
+    "time": "2026-12-28T17:39:19+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
