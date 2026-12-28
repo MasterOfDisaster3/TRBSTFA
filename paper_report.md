@@ -13,24 +13,24 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.71
-- MSFT (aufwaerts): hold – Kurs 464.79
-- NVDA (volatil): hold – Kurs 140.64; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- AMZN (aufwaerts): hold – Kurs 273.21
-- GOOGL (abwaerts): hold – Kurs 288.41
-- META (aufwaerts): hold – Kurs 726.64
-- JPM (seitwaerts): hold – Kurs 311.12
-- XOM (aufwaerts): hold – Kurs 161.16
-- KO (aufwaerts): hold – Kurs 95.05
-- SPY (seitwaerts): hold – Kurs 736.66; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf allgemeine Marktentwicklungen und eventuelle Ereignisse, die erst in der nächsten Kerze sichtbar werden. Die Strategie rechnet auf Tageskerzen, die nächste Kerze ist noch nicht abgeschlossen, und das Lagebild ist momentan neutral.)
+- AAPL (aufwaerts): hold – Kurs 343.88
+- MSFT (aufwaerts): hold – Kurs 465.04
+- NVDA (volatil): hold – Kurs 140.59
+- AMZN (aufwaerts): hold – Kurs 273.25
+- GOOGL (abwaerts): hold – Kurs 288.57
+- META (aufwaerts): hold – Kurs 726.57
+- JPM (seitwaerts): hold – Kurs 311.05
+- XOM (aufwaerts): hold – Kurs 161.10
+- KO (aufwaerts): hold – Kurs 95.04
+- SPY (seitwaerts): hold – Kurs 736.64
 - SH (abwaerts): hold – Kurs 33.31
-- PSQ (abwaerts): hold – Kurs 26.53
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.47 außerhalb der Kaufzone 142.82–150.36, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 381.90
-- PLTR (aufwaerts): hold – Kurs 205.34
-- COIN (abwaerts): hold – Kurs 97.26
-- AMD (aufwaerts): hold – Kurs 470.90
-- SMCI (abwaerts): hold – Kurs 26.68
+- PSQ (abwaerts): hold – Kurs 26.52
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.70 außerhalb der Kaufzone 142.84–150.40, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 381.78; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine Kursrelevanten Informationen im Text.)
+- PLTR (aufwaerts): hold – Kurs 205.67
+- COIN (abwaerts): hold – Kurs 97.25
+- AMD (aufwaerts): hold – Kurs 470.66
+- SMCI (abwaerts): hold – Kurs 26.69; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 
 ## Portfolio (gehaltene Wertpapiere)
 
