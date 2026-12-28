@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,372.00 |
+| Startkapital | 10,000.00 | 9,370.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,406.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
+| Liquidität (Cash) | 10,037.29 | 9,404.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,404.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.18 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.15 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9370 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.70
-- MSFT (aufwaerts): hold – Kurs 463.12
-- NVDA (volatil): hold – Kurs 139.39; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Nvidia hat eine neue Chip-Bill-Cover-Prognose von 130 Milliarden USD, was spezifisches Ereignis für die Firma bedeutet und die Grundlage für die Aktie ändern könnte.)
-- AMZN (aufwaerts): hold – Kurs 272.80
-- GOOGL (abwaerts): hold – Kurs 288.39
-- META (aufwaerts): hold – Kurs 730.55
-- JPM (seitwaerts): hold – Kurs 310.82
-- XOM (aufwaerts): hold – Kurs 160.97
-- KO (aufwaerts): hold – Kurs 94.59
-- SPY (seitwaerts): hold – Kurs 735.99
-- SH (abwaerts): hold – Kurs 33.34
-- PSQ (abwaerts): hold – Kurs 26.54
-- ANT (ipo): hold – IPO: abwarten – Kurs 156.88 außerhalb der Kaufzone 142.96–150.64, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 380.99
-- PLTR (aufwaerts): hold – Kurs 206.44; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Meldung spricht positiv über die Zukunftsentwicklung von Palantir und könnte langfristige Strategien beeinflussen, aber für die aktuelle Tagesstrategie ist es zu früh, reagiert zu werden.)
-- COIN (abwaerts): hold – Kurs 97.89; 1 neue Meldung(en), Sprachmodell: unveraendert (Unsicherheit im IT-Sektor, aber keine spezifische Nachricht über COIN. Die Strategie rechnet auf Tageskerzen und ist derzeit nicht aktiv.)
-- AMD (aufwaerts): hold – Kurs 472.48; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen beziehen sich auf Marvell und nicht AMD, und es handelt sich um ein allgemeines Thema, das bereits eingepreist ist.)
-- SMCI (abwaerts): hold – Kurs 26.80
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine positive Entwicklung für Zulieferer von NVIDIA hin, jedoch ist dies kein direkter Einfluss auf NVIDIA selbst. Die Strategie rechnet auf Tageskerzen, was im Moment noch nicht sichtbar ist.)
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Bis zum nächsten Widerstand ist weniger als das Doppelte des möglichen Verlusts drin
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.95 außerhalb der Kaufzone 142.87–150.45, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf Broadcom und NVIDIA und hat keine direkte Auswirkung auf AMD.)
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
