@@ -4,14 +4,14 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,366.00 |
+| Startkapital | 10,000.00 | 9,368.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,400.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,400.93** |
+| Liquidität (Cash) | 10,037.29 | 9,402.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,402.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
@@ -28,7 +28,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
 - TSLA (seitwaerts): hold – Kurs 393.52
 - PLTR (aufwaerts): hold – Kurs 208.16
-- COIN (abwaerts): hold – Kurs 101.72
+- COIN (abwaerts): hold – Kurs 101.72; 1 neue Meldung(en), Sprachmodell: unveraendert (Das Schlagwort bezieht sich auf eine Veräußerung von Aktien und Bitcoin von einer Strategie und bezieht sich nicht spezifisch auf die Aktie COIN. Es gibt keine direkten Kursrelevanz oder Faktoren, die die laufende Strategie betreffen.)
 - AMD (aufwaerts): hold – Kurs 481.10
 - SMCI (abwaerts): hold – Kurs 27.68
 
