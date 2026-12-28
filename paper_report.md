@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,368.00 |
+| Startkapital | 10,000.00 | 9,369.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,402.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,402.93** |
+| Liquidität (Cash) | 10,037.29 | 9,403.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,403.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.57 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.52
-- MSFT (aufwaerts): hold – Kurs 464.74
-- NVDA (volatil): hold – Kurs 141.30
-- AMZN (aufwaerts): hold – Kurs 274.20
-- GOOGL (abwaerts): hold – Kurs 290.73
-- META (aufwaerts): hold – Kurs 729.12
-- JPM (seitwaerts): hold – Kurs 311.40
-- XOM (aufwaerts): hold – Kurs 161.21
-- KO (aufwaerts): hold – Kurs 95.07
-- SPY (aufwaerts): hold – Kurs 738.78
-- SH (abwaerts): hold – Kurs 33.21
-- PSQ (abwaerts): hold – Kurs 26.41
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.63 außerhalb der Kaufzone 142.73–150.19, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 384.17; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- PLTR (aufwaerts): hold – Kurs 207.43
-- COIN (abwaerts): hold – Kurs 97.91
-- AMD (aufwaerts): hold – Kurs 477.98
-- SMCI (abwaerts): hold – Kurs 26.74
+- AAPL (aufwaerts): hold – Kurs 344.46
+- MSFT (aufwaerts): hold – Kurs 464.61; 1 neue Meldung(en), Sprachmodell: neu_pruefen (positive Nachricht über Azure, die Potenzial für das Unternehmen offenbart und den Markt zum Wachstum motiviert. Dieses Ereignis könnte die strategische Grundlage für Microsoft ändern.)
+- NVDA (volatil): hold – Kurs 141.51
+- AMZN (aufwaerts): hold – Kurs 274.06; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf einen Kalendertermin für Amazon-Backed Anthropic hin und stellen keine direkten Risiken oder Vorteile für Amazon selbst dar. Die Marktbedingungen bleiben gemischt, was keinen schnellen Handel rechtfertigt.)
+- GOOGL (abwaerts): hold – Kurs 290.59
+- META (aufwaerts): hold – Kurs 728.72
+- JPM (seitwaerts): hold – Kurs 311.39
+- XOM (aufwaerts): hold – Kurs 161.15
+- KO (aufwaerts): hold – Kurs 95.03
+- SPY (aufwaerts): hold – Kurs 738.60
+- SH (abwaerts): hold – Kurs 33.22
+- PSQ (abwaerts): hold – Kurs 26.42
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.07 außerhalb der Kaufzone 142.68–150.08, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 383.96
+- PLTR (aufwaerts): hold – Kurs 207.19
+- COIN (abwaerts): hold – Kurs 97.95
+- AMD (aufwaerts): hold – Kurs 478.02
+- SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
 
