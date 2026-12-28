@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,404.94 |
 | **Depotwert gesamt** | **10,037.29** | **9,404.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.17 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.20 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9370 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.70
-- MSFT (aufwaerts): hold – Kurs 463.40
-- NVDA (volatil): hold – Kurs 139.65; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- AMZN (aufwaerts): hold – Kurs 272.86
-- GOOGL (abwaerts): hold – Kurs 288.24
-- META (aufwaerts): hold – Kurs 724.56
-- JPM (seitwaerts): hold – Kurs 310.95
-- XOM (aufwaerts): hold – Kurs 160.93
-- KO (aufwaerts): hold – Kurs 95.05
-- SPY (seitwaerts): hold – Kurs 735.73
-- SH (abwaerts): hold – Kurs 33.35
+- AAPL (aufwaerts): hold – Kurs 343.73
+- MSFT (aufwaerts): hold – Kurs 463.87
+- NVDA (volatil): hold – Kurs 139.99
+- AMZN (aufwaerts): hold – Kurs 272.91
+- GOOGL (abwaerts): hold – Kurs 288.31
+- META (aufwaerts): hold – Kurs 724.15
+- JPM (seitwaerts): hold – Kurs 311.20
+- XOM (aufwaerts): hold – Kurs 161.32
+- KO (aufwaerts): hold – Kurs 95.07
+- SPY (seitwaerts): hold – Kurs 736.09
+- SH (abwaerts): hold – Kurs 33.32
 - PSQ (abwaerts): hold – Kurs 26.56
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.25 außerhalb der Kaufzone 142.80–150.31, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 382.32; 1 neue Meldung(en), Sprachmodell: unveraendert ()
-- PLTR (aufwaerts): hold – Kurs 205.71
-- COIN (abwaerts): hold – Kurs 97.74
-- AMD (aufwaerts): hold – Kurs 470.80
-- SMCI (abwaerts): hold – Kurs 26.68
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.05 außerhalb der Kaufzone 142.78–150.27, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 382.23
+- PLTR (aufwaerts): hold – Kurs 205.57
+- COIN (abwaerts): hold – Kurs 97.46
+- AMD (aufwaerts): hold – Kurs 470.58
+- SMCI (abwaerts): hold – Kurs 26.58; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
 
 ## Portfolio (gehaltene Wertpapiere)
 
