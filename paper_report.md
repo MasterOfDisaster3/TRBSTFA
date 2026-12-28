@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,405.94 |
 | **Depotwert gesamt** | **10,037.29** | **9,405.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.38 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.37 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.16
-- MSFT (aufwaerts): hold – Kurs 465.93
-- NVDA (volatil): hold – Kurs 140.70; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- AMZN (aufwaerts): hold – Kurs 273.32
-- GOOGL (abwaerts): hold – Kurs 288.80
-- META (aufwaerts): hold – Kurs 728.30
-- JPM (seitwaerts): hold – Kurs 311.40
-- XOM (aufwaerts): hold – Kurs 161.04
-- KO (aufwaerts): hold – Kurs 95.03
-- SPY (aufwaerts): hold – Kurs 737.47
-- SH (abwaerts): hold – Kurs 33.26
-- PSQ (abwaerts): hold – Kurs 26.49
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.34 außerhalb der Kaufzone 142.80–150.33, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 382.46
-- PLTR (aufwaerts): hold – Kurs 206.18
-- COIN (abwaerts): hold – Kurs 97.61
-- AMD (aufwaerts): hold – Kurs 471.88
-- SMCI (abwaerts): hold – Kurs 26.69
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.20 außerhalb der Kaufzone 142.79–150.30, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Musk bemerkt, dass TSLA's FSD bei Gleißungsstellen zu vorsichtig ist, was möglicherweise die Geschwindigkeit von Robotaxis beeinträchtigt. Dies ist ein internes Produktions- oder Entwicklungsnachrichten und hat keinen direkten Einfluss auf den Kurs.)
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Makroindikatoren stabil, keine direkte Auswirkung auf COIN, Nachrichten beziehen sich auf andere Unternehmen.)
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
