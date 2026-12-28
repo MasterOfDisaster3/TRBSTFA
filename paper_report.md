@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,368.00 |
+| Startkapital | 10,000.00 | 9,370.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,402.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,402.93** |
+| Liquidität (Cash) | 10,037.29 | 9,404.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,404.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9370 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (keine klaren kursrelevanten Informationen in den Schlagzeilen)
-- AMZN (aufwaerts): hold – Kurs 274.04
+- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf einen angeblich größeren Kreditvertrag zwischen Amazon und Nvidia und weist keine klare negative oder positive Auswirkung auf die Aktie auf. Da die Strategie auf Tageskerzen basiert, wird der Einfluss erst mit der nächsten Kerze sichtbar. Im Moment besteht keine notw)
+- AMZN (aufwaerts): hold – Kurs 274.04; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Amazon wird durch eine mögliche Partnerschaft mit Nvidia in der Chip-Branchen-Ökosysteme betroffen, was einen fundierten Einfluss auf die Firma und ihre strategischen Richtungen haben könnte.)
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
-- JPM (seitwaerts): hold – Kurs 311.42; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
 - SPY (aufwaerts): hold – Kurs 738.58
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83; 2 neue Meldung(en), Sprachmodell: neu_pruefen (neue Entwicklung bezüglich eines wichtigen Faktors (Elon Musk) und geopolitische Risiken (Tensions mit Cuba, Exportbremse))
+- TSLA (seitwaerts): hold – Kurs 385.83
 - PLTR (aufwaerts): hold – Kurs 206.82
-- COIN (abwaerts): hold – Kurs 98.08
+- COIN (abwaerts): hold – Kurs 98.08; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft ein persönliches Investitionsentscheidungspotpourri und keine spezifischen kryptowirtschaftlichen oder COIN-spezifischen Ereignisse. Die allgemeine Situation bleibt negativ, und es gibt keinen Grund zur Eile in der Strategie.)
 - AMD (aufwaerts): hold – Kurs 484.13
-- SMCI (abwaerts): hold – Kurs 26.73; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich auf breite Markteffekte und globale Ereignisse, die SMCI spezifisch nicht betreffen. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.)
+- SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
 
