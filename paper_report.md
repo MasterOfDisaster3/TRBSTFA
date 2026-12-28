@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,370.00 |
+| Startkapital | 10,000.00 | 9,372.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,404.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,404.94** |
+| Liquidität (Cash) | 10,037.29 | 9,406.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.35 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.30 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9370 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.07
-- MSFT (aufwaerts): hold – Kurs 465.40
-- NVDA (volatil): hold – Kurs 140.13
-- AMZN (aufwaerts): hold – Kurs 274.32
-- GOOGL (abwaerts): hold – Kurs 288.88
-- META (aufwaerts): hold – Kurs 729.08
-- JPM (seitwaerts): hold – Kurs 310.86
-- XOM (aufwaerts): hold – Kurs 160.66
-- KO (aufwaerts): hold – Kurs 94.70; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- SPY (seitwaerts): hold – Kurs 737.24; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen deuten auf positive Entwicklungen in der Biotech-Branche hin, aber es besteht Unsicherheit aufgrund der erhöhten VIX-Werte und der Potentialität für weiteres Wetterbedingtes in der US-Ernte. Da die Strategie auf Tageskerzen basiert, ist noch kein Grund zur Eile vorhanden.)
-- SH (abwaerts): hold – Kurs 33.27
-- PSQ (abwaerts): hold – Kurs 26.48
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.78 außerhalb der Kaufzone 142.85–150.42, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 381.82
-- PLTR (aufwaerts): hold – Kurs 206.74
-- COIN (abwaerts): hold – Kurs 97.52
-- AMD (aufwaerts): hold – Kurs 474.43; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine Kursrelevanten Informationen für AMD in der Schlagzeile vorhanden.)
-- SMCI (abwaerts): hold – Kurs 26.96
+- AAPL (aufwaerts): hold – Kurs 343.69
+- MSFT (aufwaerts): hold – Kurs 464.90
+- NVDA (volatil): hold – Kurs 139.93
+- AMZN (aufwaerts): hold – Kurs 274.58
+- GOOGL (abwaerts): hold – Kurs 288.80
+- META (aufwaerts): hold – Kurs 729.46
+- JPM (seitwaerts): hold – Kurs 311.11
+- XOM (aufwaerts): hold – Kurs 160.64
+- KO (aufwaerts): hold – Kurs 94.78; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf eine zukünftige Analyse und stellen keine aktuelle, kursrelevanten Ereignisse dar. Die aktuelle Strategie basiert auf Tageskerzen und rechnet mit einer sichtbaren Änderung erst zum Tagesabschluss. Da keine negativen oder positiven Ereignisse eingetreten sind, die d)
+- SPY (seitwaerts): hold – Kurs 736.83
+- SH (abwaerts): hold – Kurs 33.29
+- PSQ (abwaerts): hold – Kurs 26.51
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.20 außerhalb der Kaufzone 142.79–150.30, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 381.45
+- PLTR (aufwaerts): hold – Kurs 206.69
+- COIN (abwaerts): hold – Kurs 97.97
+- AMD (aufwaerts): hold – Kurs 472.61; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft den Export von AI-Chipern nach China und hat keinen direkten Einfluss auf AMD. Die Makroindikatoren weisen keine besorgniserregenden Tendenzen auf.)
+- SMCI (abwaerts): hold – Kurs 26.93
 
 ## Portfolio (gehaltene Wertpapiere)
 
