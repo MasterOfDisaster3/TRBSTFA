@@ -3062,6 +3062,10 @@
     {
       "time": "2026-12-28T20:14:16+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T20:19:25+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3599,6 +3603,7 @@
     ],
     "NVDA": [
       "fee70bf8-08ef-40c3-9ef5-9de6e0bbfd92",
+      "66002cad-3386-3b51-bbab-bd34d4678cea",
       "e38b14bb-b74c-35c8-8fdc-f0faf99683a7",
       "09c391e3-66fb-3cbe-a16b-cfe0363ae5f6",
       "9124c59b-c3a4-3530-8945-2d18745e270c",
@@ -3609,15 +3614,15 @@
       "16031dfc-33ce-3c7b-9d6c-75e3237c2c6b",
       "d656b430-3bfb-3dae-b9c6-b8bd686f2323",
       "25d3cd68-77d9-3c95-9718-b1077f692e02",
-      "74a01fa7-24c3-34dd-b4a4-07817847d5ef",
       "6173cd6c-b772-3349-b54b-b3497604aa27",
       "658b53b8-9966-3264-af85-544f7136f38f",
       "9ad5a86e-12f4-345e-bcdf-f572116b596a",
       "bf8f559e-21d8-30da-881d-ce1b732cc2b0",
-      "f46a6c49-278b-3deb-b7b5-2815590c389e",
       "557b198e-91d3-3883-83f4-e15dc748f861",
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
       "72b07caf-77f5-3d21-80ab-627e27e3b317",
+      "74a01fa7-24c3-34dd-b4a4-07817847d5ef",
+      "f46a6c49-278b-3deb-b7b5-2815590c389e",
       "d2e92ec7-d3c9-3be7-b714-5685897484ac",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "f27e6807-1841-3df0-b6f6-758f10c6db44",
@@ -3896,8 +3901,7 @@
       "6045e7f1-683d-3330-b281-2a8352542ed6",
       "3dd4a267-48d9-364d-912e-94959008f442",
       "503346e6-281e-3fe6-b5cf-c7fb00e287a6",
-      "0736ab82-3b33-34d7-baba-5a9eec32a6ed",
-      "a2fb3c1b-1726-3539-ab76-bb5907e53905"
+      "0736ab82-3b33-34d7-baba-5a9eec32a6ed"
     ],
     "AMZN": [
       "5b519324-e1b1-4ddc-8ac1-01c8c450c0c5",
@@ -4207,7 +4211,7 @@
       "fd252a7f-be4b-34f0-af4f-209a5f601eee",
       "7d4d2a5b-ddf8-3984-a553-dcf945282119",
       "32ebce95-bb36-4a3d-8926-58c9b4cb6e8d",
-      "5b7525f0-9951-348c-a3a6-387531f3d821",
+      "ae5c5b7e-a0d7-36f8-8168-3b219e654ee1",
       "4d085174-9b89-33a9-b085-4a3070fc279b",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "c699680a-a861-3ad5-8d4b-725acbf5a857",
@@ -4219,7 +4223,7 @@
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
       "22a68149-ab21-389d-9fa2-0adb62217a98",
       "4799f803-b1c8-33b4-9b88-2571c9208f5a",
-      "ae5c5b7e-a0d7-36f8-8168-3b219e654ee1",
+      "5b7525f0-9951-348c-a3a6-387531f3d821",
       "0ef8ffac-0b3c-3b57-9112-37a81effec29",
       "0f3deb3f-62e9-3aab-883b-aae8be001376",
       "d90831c2-ae84-39e7-b731-268928830030",
@@ -5503,6 +5507,7 @@
     "TSLA": [
       "6d40fe55-994c-3ca6-97a3-2ce0444ddf2b",
       "75bef951-5aff-3a29-be7c-56d14d193db5",
+      "dad073f0-812c-3946-9943-dcc0977a0c0c",
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
       "6e56a2e0-7e20-30e3-b772-cbfa10085db8",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
@@ -5514,13 +5519,14 @@
       "4799f803-b1c8-33b4-9b88-2571c9208f5a",
       "c7b6b763-a69c-3636-8dd5-fdb545f919c6",
       "d161d7a7-3d27-3dab-98bf-906e9579d33a",
+      "3f0918ad-6491-3cfb-912a-1477218e1abf",
       "0e7f9f8c-d43d-325b-99e0-f6b9b028315c",
-      "4e5e8997-514c-3ad9-8e05-3d239d194f67",
-      "74e38dfc-1310-39ed-b3a5-28b1a0f1d637",
       "10a637f4-d6ce-3645-b3e5-61522c40dbdf",
       "f0483e17-fa18-3a3a-b280-e7da8a611391",
       "e71a2e04-a4e8-3090-a9f1-59e282555914",
       "0f3deb3f-62e9-3aab-883b-aae8be001376",
+      "4e5e8997-514c-3ad9-8e05-3d239d194f67",
+      "74e38dfc-1310-39ed-b3a5-28b1a0f1d637",
       "1ed2428c-3791-3d5a-b29b-0b564dc6ea74",
       "68d514be-4917-334a-8202-28867302ea6b",
       "903084e6-2e0d-343c-ae02-e563ed1a25c7",
@@ -5704,47 +5710,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T20:13:52+00:00",
-    "MSFT": "2026-12-28T20:13:56+00:00",
-    "NVDA": "2026-12-28T20:13:58+00:00",
-    "AMZN": "2026-12-28T20:13:00+00:00",
-    "GOOGL": "2026-12-28T20:14:02+00:00",
-    "META": "2026-12-28T20:14:02+00:00",
-    "JPM": "2026-12-28T20:14:03+00:00",
-    "XOM": "2026-12-28T20:14:04+00:00",
-    "KO": "2026-12-28T20:13:55+00:00",
-    "SPY": "2026-12-28T20:14:05+00:00",
-    "SH": "2026-12-28T20:13:50+00:00",
-    "PSQ": "2026-12-28T20:13:31+00:00",
-    "ANT": "2026-12-28T20:14:09+00:00",
-    "TSLA": "2026-12-28T20:14:10+00:00",
-    "PLTR": "2026-12-28T20:14:12+00:00",
-    "COIN": "2026-12-28T20:14:11+00:00",
-    "AMD": "2026-12-28T20:14:13+00:00",
-    "SMCI": "2026-12-28T20:14:13+00:00"
+    "AAPL": "2026-12-28T20:18:58+00:00",
+    "MSFT": "2026-12-28T20:18:58+00:00",
+    "NVDA": "2026-12-28T20:19:01+00:00",
+    "AMZN": "2026-12-28T20:19:03+00:00",
+    "GOOGL": "2026-12-28T20:19:05+00:00",
+    "META": "2026-12-28T20:19:05+00:00",
+    "JPM": "2026-12-28T20:19:01+00:00",
+    "XOM": "2026-12-28T20:19:09+00:00",
+    "KO": "2026-12-28T20:18:00+00:00",
+    "SPY": "2026-12-28T20:19:12+00:00",
+    "SH": "2026-12-28T20:18:01+00:00",
+    "PSQ": "2026-12-28T20:19:10+00:00",
+    "ANT": "2026-12-28T20:19:15+00:00",
+    "TSLA": "2026-12-28T20:19:14+00:00",
+    "PLTR": "2026-12-28T20:19:19+00:00",
+    "COIN": "2026-12-28T20:19:17+00:00",
+    "AMD": "2026-12-28T20:19:22+00:00",
+    "SMCI": "2026-12-28T20:19:23+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T15:09:16+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf eine Generalisierung für Defensive Aktien und speziell auf Nvidia, was nicht spezifisch auf COIN hindeutet. Die anderen Makroindikatoren weisen auch keine signifikanten negative Trends auf.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T15:13:51+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "optimistischer Ton im Lagebild, aber keine kürzfristig kursrelevanten Ereignisse; Mischung aus positiven und negativen Faktoren in der Schlagzeile",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T15:13:54+00:00",
       "symbol": "MSFT",
@@ -7632,6 +7618,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T20:19:03+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft)",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T20:19:17+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "TSLA wird in den Nachrichten nicht direkt erwähnt. Die anderen erwähnten Unternehmen (Rivian und Nio) haben eine negative Auswirkung, aber dies betroff die EV-Sektorengemeinschaft im Allgemeinen und nicht spezifisch TSLA.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7639,15 +7645,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 154.41,
+      "last": 154.3,
       "anchor": 113.8,
       "zone": [
-        142.71,
-        150.14
+        142.7,
+        150.12
       ],
       "action": "abwarten",
-      "why": "Kurs 154.41 außerhalb der Kaufzone 142.71–150.14, kein Ausbruch",
-      "time": "2026-12-28T20:14:09+00:00"
+      "why": "Kurs 154.30 außerhalb der Kaufzone 142.70–150.12, kein Ausbruch",
+      "time": "2026-12-28T20:19:15+00:00"
     }
   },
   "news_block": {
@@ -7683,7 +7689,7 @@
     "NVDA": {
       "since": "2026-12-25T10:57:43+00:00",
       "timeframe": "1d",
-      "count": 27,
+      "count": 28,
       "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft)"
     },
     "GOOGL": {
@@ -7754,7 +7760,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T20:14:16+00:00",
+    "time": "2026-12-28T20:19:25+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
