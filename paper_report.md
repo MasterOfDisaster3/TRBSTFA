@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,369.00 |
+| Startkapital | 10,000.00 | 9,371.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,403.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,403.94** |
+| Liquidität (Cash) | 10,037.29 | 9,405.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,405.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.15 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.19 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.32
-- MSFT (aufwaerts): hold – Kurs 462.39
-- NVDA (volatil): hold – Kurs 138.60
-- AMZN (aufwaerts): hold – Kurs 273.00
-- GOOGL (abwaerts): hold – Kurs 288.11
-- META (aufwaerts): hold – Kurs 726.11
-- JPM (seitwaerts): hold – Kurs 311.13
-- XOM (aufwaerts): hold – Kurs 161.10
-- KO (aufwaerts): hold – Kurs 94.76
-- SPY (seitwaerts): hold – Kurs 735.72
-- SH (abwaerts): hold – Kurs 33.35
-- PSQ (abwaerts): hold – Kurs 26.58
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.42 außerhalb der Kaufzone 142.71–150.15, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 381.96
-- PLTR (aufwaerts): hold – Kurs 205.55
-- COIN (abwaerts): hold – Kurs 97.18; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Bitcoin und Cuba, was keinen direkten Einfluss auf COIN hat. Die makroökonomischen Indikatoren weisen keine besonderen Anzeichen von Unsicherheit oder negativer Entwicklung aus.)
-- AMD (aufwaerts): hold – Kurs 469.84; 1 neue Meldung(en), Sprachmodell: unveraendert (intel-verluste-aktien-wert-verfall-37-prozent-margenguide)
-- SMCI (abwaerts): hold – Kurs 26.63
+- AAPL (aufwaerts): hold – Kurs 343.45
+- MSFT (aufwaerts): hold – Kurs 462.24
+- NVDA (volatil): hold – Kurs 139.27
+- AMZN (aufwaerts): hold – Kurs 272.89; 1 neue Meldung(en), Sprachmodell: unveraendert (historischer Vergleich ohne direktes Kursimpakt)
+- GOOGL (abwaerts): hold – Kurs 288.51
+- META (aufwaerts): hold – Kurs 727.07
+- JPM (seitwaerts): hold – Kurs 311.12
+- XOM (aufwaerts): hold – Kurs 160.95
+- KO (aufwaerts): hold – Kurs 94.68; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine historische Analyse und ist rein positiv, da sie auf Dividenden schließt. Sie hat kein direktes Kursrelevantes Impact und die Strategie rechnet auf dem genannten Zeitrahmen.)
+- SPY (seitwaerts): hold – Kurs 736.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf die Eröffnung der Börsenaufschläge hin und weisen keine direkten Kursrelevanz auf. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.)
+- SH (abwaerts): hold – Kurs 33.33
+- PSQ (abwaerts): hold – Kurs 26.54
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.92 außerhalb der Kaufzone 142.86–150.45, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 381.86
+- PLTR (aufwaerts): hold – Kurs 205.83
+- COIN (abwaerts): hold – Kurs 97.15
+- AMD (aufwaerts): hold – Kurs 472.76
+- SMCI (abwaerts): hold – Kurs 26.70
 
 ## Portfolio (gehaltene Wertpapiere)
 
