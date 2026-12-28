@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9360999621592168,
+  "fx_rate_to_eur": 0.9355999652019513,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2534,6 +2534,10 @@
     {
       "time": "2026-12-28T09:14:09+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T09:19:07+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3062,13 +3066,14 @@
       "ad346663-4cc3-3d98-9db8-30af6ff87a6e",
       "e9c68d7f-11ee-3567-855f-15089a793711",
       "fa654d6f-b4e9-3518-a278-a0da1ef85a26",
-      "7efd313a-9d01-3f41-a221-20b142e1d8bc",
+      "b9461b2f-9558-35f2-a1e8-5a4a914d05c3",
       "1ced9916-0c9b-3e62-af97-7b63a1b7ec45",
       "7538f427-6a1d-36ce-9086-3704729d7ecc",
       "8e011601-2808-3be4-9457-a8ff50df3f7f",
       "011c2563-7976-3506-ad38-2556fe539e38",
       "a6661f5f-dcc9-3527-b4b3-ab13488c8bc0",
       "8d25f6b6-95b9-385e-af43-2a4a70a59103",
+      "7efd313a-9d01-3f41-a221-20b142e1d8bc",
       "3c374908-c753-3df3-911b-3eb1d428f5f9",
       "f22648c0-e01b-36fb-8a81-703afe88d075",
       "6516fd98-4d13-3e60-b4b6-bab37c50babe",
@@ -3349,8 +3354,7 @@
       "6970cc76-34df-3bcb-ba0c-0cfa8a9a6a7e",
       "9823a882-9b59-32ff-a93b-439663746edf",
       "720e022f-c296-4768-999f-05d6a3d08b7c",
-      "df55a351-70a5-3209-937f-477ae5ad7a6d",
-      "e905e8dd-5f28-39ba-8c90-f2a50bd87985"
+      "df55a351-70a5-3209-937f-477ae5ad7a6d"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4589,7 +4593,7 @@
       "1558d134-1db2-3a27-90bd-b5937a47817a",
       "bb5df31c-81ec-3f73-947e-2f2f00820645",
       "4d1e76d2-8c37-3b9a-9fff-251d4837c685",
-      "c37f579c-c37e-37ba-85ed-82cf7a59c12e",
+      "6f93ee9b-f207-36f6-b741-4009e3ff5d3f",
       "03411e24-6b30-3755-a762-9a6ae11fac56",
       "da49d592-6d04-3d94-b2da-561f31a41754",
       "520c9c79-27c6-3847-bf0f-8c5f878616fb",
@@ -4597,6 +4601,7 @@
       "da9d49c3-7502-39df-a056-d6b4b8019148",
       "5dc431d9-b51a-3eb9-932c-cd217a2c28f6",
       "2d31b009-a662-3100-b28d-ec672362fa1b",
+      "c37f579c-c37e-37ba-85ed-82cf7a59c12e",
       "f85cccb7-c937-3e1f-92bc-9c131c29ef7a",
       "b567a777-b4d6-3c65-93bf-0f1c3a8e901d",
       "5a173089-cf44-33cd-8bf6-26f4974997b0",
@@ -4876,8 +4881,7 @@
       "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
       "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
       "00af4bd9-4fae-32b3-acc9-2d15fce94010",
-      "fb2fd31f-f5bb-331e-9345-20e003840d84",
-      "8b6f5a74-82dd-3d04-8532-4027d1422802"
+      "fb2fd31f-f5bb-331e-9345-20e003840d84"
     ]
   },
   "last_check": {
@@ -4897,26 +4901,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T14:36:48+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T14:36:49+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T14:36:49+00:00",
       "symbol": "META",
@@ -6801,6 +6785,24 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T09:18:50+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T09:19:07+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6893,7 +6895,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T09:14:09+00:00",
+    "time": "2026-12-28T09:19:07+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
