@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9363999660652172,
+  "fx_rate_to_eur": 0.9362999433997033,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2662,6 +2662,10 @@
     {
       "time": "2026-12-28T11:54:24+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T11:59:20+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3187,8 +3191,6 @@
       "010b0eb3-cb23-3009-bf82-cbae833a9878",
       "06e1bb14-66cc-3593-8da3-22ede50658cd",
       "b47740b1-3961-332b-9f7d-987ec711355f",
-      "91fd4095-adcb-36f6-8917-d8d4329037ff",
-      "4bff6071-1937-3746-abdb-3cd9d03854a6",
       "b3079c34-4654-3cd4-ba96-255f0a810836",
       "7b64130c-3a00-3436-b3e2-1f9c58998f96",
       "b53542e4-10bc-3fcc-aa15-ce19f24429e2",
@@ -3200,6 +3202,10 @@
       "c8135438-17af-369b-a23a-cfc27e0f6811",
       "dec87aef-7bfd-3630-b3e2-acd59bed41cc",
       "a6661f5f-dcc9-3527-b4b3-ab13488c8bc0",
+      "75dd0499-7f25-3b98-8e6f-a6b9ebc84149",
+      "7787ff8d-ea83-3a46-9525-566511e43c40",
+      "91fd4095-adcb-36f6-8917-d8d4329037ff",
+      "4bff6071-1937-3746-abdb-3cd9d03854a6",
       "356dd6cd-017b-31e7-9b4a-6e7f9bf6c8d9",
       "c151d334-eaba-361d-8f2e-e4a9627d703d",
       "7538f427-6a1d-36ce-9086-3704729d7ecc",
@@ -3478,9 +3484,7 @@
       "a23f2a95-e83a-3cda-8220-7d0724769307",
       "8403ddf8-12b9-374d-9a5a-deabe44fd7db",
       "fa2ed034-4742-379f-b3be-e2a7d6ea9383",
-      "c318d527-98a7-4c0a-bf2f-45186aab3874",
-      "ccb7aa50-8a00-3bf3-9afc-570d601abc35",
-      "7a165c0d-93b6-46e9-9596-657d0542c222"
+      "c318d527-98a7-4c0a-bf2f-45186aab3874"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4706,8 +4710,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5023,13 +5027,14 @@
       "a96bc338-af03-39fa-86ed-bf1d6d620151",
       "ad5cc2c8-4dec-3f0d-b401-0c1013ae6e05",
       "4181faff-a7e3-3333-a29e-412b9246739f",
-      "8c419f46-2ef0-34ea-8918-c8221fcd4d9f",
       "c151d334-eaba-361d-8f2e-e4a9627d703d",
       "f59200fd-59e2-317f-9fa7-c5a0d1da30f5",
       "d2b784f9-569f-3660-a31d-24382d9a9b6c",
       "57958a01-3032-3305-83a9-5b5196a194b0",
       "d76f1c9c-2703-3e9e-9c65-962ab1341fe4",
       "dec87aef-7bfd-3630-b3e2-acd59bed41cc",
+      "75dd0499-7f25-3b98-8e6f-a6b9ebc84149",
+      "8c419f46-2ef0-34ea-8918-c8221fcd4d9f",
       "e67e9550-324f-3ca3-9588-232b5cae85f2",
       "f446c75a-f5d6-30ba-b0e8-eea1248027b6"
     ],
@@ -5146,24 +5151,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T16:51:51+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T17:06:51+00:00",
-      "symbol": "KO",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T17:21:49+00:00",
       "symbol": "GOOGL",
@@ -7048,6 +7035,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T11:58:53+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T11:59:11+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht betrifft ETF-Distributionsanunicierungen und hat keine direkte Auswirkung auf Tesla (TSLA).",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7152,7 +7158,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T11:54:24+00:00",
+    "time": "2026-12-28T11:59:20+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
