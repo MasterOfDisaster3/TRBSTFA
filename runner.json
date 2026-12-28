@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.936600075521027,
+  "fx_rate_to_eur": 0.9365000101033748,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2790,6 +2790,10 @@
     {
       "time": "2026-12-28T14:34:11+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T14:39:09+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4881,6 +4885,7 @@
       "abfcd422-8f00-3273-80c2-041a44d2ee6c",
       "f18fe5d3-2736-3a1e-8e03-8ca9e09fae11",
       "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f",
+      "49fb7a46-7cff-4e9a-a737-6caa7b41927f",
       "6a75c524-cbfb-4d1d-b55f-dcc8d61f14f0",
       "620687ea-e176-305b-8ee3-53bce310ae9d",
       "6f93ee9b-f207-36f6-b741-4009e3ff5d3f",
@@ -5167,8 +5172,7 @@
       "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
       "9285246d-fdde-377f-9aeb-f4a19819a1f6",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
-      "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3",
-      "a7764030-65de-3df4-a035-45ecc9bb3409"
+      "6f5c88a5-3fa3-3ff4-8006-c967ca9f64f3"
     ],
     "TSLA": [
       "68d514be-4917-334a-8202-28867302ea6b",
@@ -5317,36 +5321,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T14:33:49+00:00",
-    "MSFT": "2026-12-28T14:33:46+00:00",
-    "NVDA": "2026-12-28T14:33:51+00:00",
-    "AMZN": "2026-12-28T14:33:53+00:00",
-    "GOOGL": "2026-12-28T14:33:55+00:00",
-    "META": "2026-12-28T14:33:56+00:00",
-    "JPM": "2026-12-28T14:33:57+00:00",
-    "XOM": "2026-12-28T14:33:54+00:00",
-    "KO": "2026-12-28T14:33:00+00:00",
-    "SPY": "2026-12-28T14:33:00+00:00",
-    "SH": "2026-12-28T14:34:01+00:00",
-    "PSQ": "2026-12-28T14:33:57+00:00",
-    "ANT": "2026-12-28T14:34:03+00:00",
-    "TSLA": "2026-12-28T14:34:05+00:00",
-    "PLTR": "2026-12-28T14:34:05+00:00",
-    "COIN": "2026-12-28T14:34:06+00:00",
-    "AMD": "2026-12-28T14:34:08+00:00",
-    "SMCI": "2026-12-28T14:34:10+00:00"
+    "AAPL": "2026-12-28T14:38:48+00:00",
+    "MSFT": "2026-12-28T14:38:50+00:00",
+    "NVDA": "2026-12-28T14:38:51+00:00",
+    "AMZN": "2026-12-28T14:38:52+00:00",
+    "GOOGL": "2026-12-28T14:38:52+00:00",
+    "META": "2026-12-28T14:38:54+00:00",
+    "JPM": "2026-12-28T14:38:52+00:00",
+    "XOM": "2026-12-28T14:38:56+00:00",
+    "KO": "2026-12-28T14:38:52+00:00",
+    "SPY": "2026-12-28T14:38:59+00:00",
+    "SH": "2026-12-28T14:38:57+00:00",
+    "PSQ": "2026-12-28T14:39:01+00:00",
+    "ANT": "2026-12-28T14:39:02+00:00",
+    "TSLA": "2026-12-28T14:39:03+00:00",
+    "PLTR": "2026-12-28T14:39:02+00:00",
+    "COIN": "2026-12-28T14:39:05+00:00",
+    "AMD": "2026-12-28T14:39:05+00:00",
+    "SMCI": "2026-12-28T14:39:06+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-27T22:03:43+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-27T22:33:42+00:00",
       "symbol": "MSFT",
@@ -7250,6 +7245,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:39:03+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7257,15 +7261,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 156.1,
+      "last": 154.9,
       "anchor": 113.8,
       "zone": [
-        142.88,
-        150.48
+        142.76,
+        150.24
       ],
       "action": "abwarten",
-      "why": "Kurs 156.10 außerhalb der Kaufzone 142.88–150.48, kein Ausbruch",
-      "time": "2026-12-28T14:34:03+00:00"
+      "why": "Kurs 154.90 außerhalb der Kaufzone 142.76–150.24, kein Ausbruch",
+      "time": "2026-12-28T14:39:02+00:00"
     }
   },
   "news_block": {
@@ -7366,7 +7370,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T14:34:11+00:00",
+    "time": "2026-12-28T14:39:09+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
