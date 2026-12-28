@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,367.00 |
+| Startkapital | 10,000.00 | 9,369.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,401.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,401.93** |
+| Liquidität (Cash) | 10,037.29 | 9,403.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,403.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.34 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.84; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- MSFT (aufwaerts): hold – Kurs 464.42
-- NVDA (volatil): hold – Kurs 139.76; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf allgemeine Bemerkungen und ETFs, die NVDA erwähnen. Da keine spezifischen negativen Ereignisse oder veränderte Faktoren genannt werden, die die Strategie beeinflussen könnten, bleibt die Routinehaltung bestehen.)
-- AMZN (aufwaerts): hold – Kurs 274.17
-- GOOGL (abwaerts): hold – Kurs 288.38
-- META (aufwaerts): hold – Kurs 727.69
-- JPM (seitwaerts): hold – Kurs 311.27
-- XOM (aufwaerts): hold – Kurs 160.53; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine langfristige Investition und bringt keine kürzfristig kursrelevanten Informationen.)
-- KO (aufwaerts): hold – Kurs 94.86
-- SPY (seitwaerts): hold – Kurs 737.17
-- SH (abwaerts): hold – Kurs 33.28
-- PSQ (abwaerts): hold – Kurs 26.49
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.94 außerhalb der Kaufzone 142.87–150.45, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 382.27
-- PLTR (aufwaerts): hold – Kurs 206.32; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Snowflake und andere US-Software-Unternehmen im Kontext von Zinsen. Da es sich um einen Marktbericht handelt und keine spezifischen Ereignisse für PLTR angegeben sind, ist dies kein Grund zur Änderung der Strategie.)
-- COIN (abwaerts): hold – Kurs 98.49
-- AMD (aufwaerts): hold – Kurs 474.04
-- SMCI (abwaerts): hold – Kurs 27.00
+- AAPL (aufwaerts): hold – Kurs 343.82
+- MSFT (aufwaerts): hold – Kurs 464.05
+- NVDA (volatil): hold – Kurs 139.74
+- AMZN (aufwaerts): hold – Kurs 274.09
+- GOOGL (abwaerts): hold – Kurs 287.99
+- META (aufwaerts): hold – Kurs 727.55
+- JPM (seitwaerts): hold – Kurs 311.24
+- XOM (aufwaerts): hold – Kurs 160.55
+- KO (aufwaerts): hold – Kurs 94.94
+- SPY (seitwaerts): hold – Kurs 737.03
+- SH (abwaerts): hold – Kurs 33.29
+- PSQ (abwaerts): hold – Kurs 26.50
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.74 außerhalb der Kaufzone 142.84–150.41, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 382.70
+- PLTR (aufwaerts): hold – Kurs 206.29
+- COIN (abwaerts): hold – Kurs 98.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Kurze Sicht, keine direkten Auswirkungen auf COIN)
+- AMD (aufwaerts): hold – Kurs 472.43
+- SMCI (abwaerts): hold – Kurs 26.89
 
 ## Portfolio (gehaltene Wertpapiere)
 
