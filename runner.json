@@ -2650,6 +2650,10 @@
     {
       "time": "2026-12-28T11:39:17+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T11:44:21+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3179,6 +3183,7 @@
       "4bff6071-1937-3746-abdb-3cd9d03854a6",
       "356dd6cd-017b-31e7-9b4a-6e7f9bf6c8d9",
       "c151d334-eaba-361d-8f2e-e4a9627d703d",
+      "b53542e4-10bc-3fcc-aa15-ce19f24429e2",
       "781455e8-18f1-39f0-b00f-72b40e0ff01b",
       "3df5f1de-2f1a-37d2-a425-ba8f873c65c9",
       "b9461b2f-9558-35f2-a1e8-5a4a914d05c3",
@@ -3467,8 +3472,7 @@
       "7a165c0d-93b6-46e9-9596-657d0542c222",
       "bf4833c1-eaa4-3d39-a5fc-7b1e38640f01",
       "134aac9a-d8c8-3550-bf71-4001c4c02dd8",
-      "b4137648-4a8e-4d78-9848-1e9c5b8d164f",
-      "d3ff16b9-227f-4d09-9c81-88d6ac147a7d"
+      "b4137648-4a8e-4d78-9848-1e9c5b8d164f"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -5133,16 +5137,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T16:36:50+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T16:36:56+00:00",
       "symbol": "ANT",
@@ -7034,6 +7028,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T11:43:53+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7132,7 +7135,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T11:39:17+00:00",
+    "time": "2026-12-28T11:44:21+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
