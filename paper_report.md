@@ -4,14 +4,14 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,364.00 |
+| Startkapital | 10,000.00 | 9,365.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,398.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,398.92** |
+| Liquidität (Cash) | 10,037.29 | 9,399.92 |
+| **Depotwert gesamt** | **10,037.29** | **9,399.92** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
@@ -19,7 +19,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
 - AMZN (aufwaerts): hold – Kurs 274.21
 - GOOGL (abwaerts): hold – Kurs 292.91
 - META (aufwaerts): hold – Kurs 736.89
-- JPM (seitwaerts): hold – Kurs 311.50; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeile bezieht sich auf ein Ereignis des Unternehmens J.P. Morgan in Zusammenhang mit einer zukünftigen Konferenz. Dieses Ereignis hat keine sichtbaren Kursauswirkungen und ist im Rahmen der aktuellen Strategie nicht berücksichtigt.)
+- JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
 - SPY (aufwaerts): hold – Kurs 740.23
@@ -30,7 +30,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
 - PLTR (aufwaerts): hold – Kurs 208.16
 - COIN (abwaerts): hold – Kurs 101.72
 - AMD (aufwaerts): hold – Kurs 481.10
-- SMCI (abwaerts): hold – Kurs 27.68
+- SMCI (abwaerts): hold – Kurs 27.68; 1 neue Meldung(en), Sprachmodell: unveraendert (Super Micros Antrag auf zusätzliche Aktienoffenbarung hat keinerlei direkte Auswirkungen auf SMCI.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
