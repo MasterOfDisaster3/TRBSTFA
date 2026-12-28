@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,406.95 |
 | **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.40 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.39 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.50
-- MSFT (aufwaerts): hold – Kurs 465.74
-- NVDA (volatil): hold – Kurs 140.35; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile berichtet über Vergleichsmärkte und Unternehmen, die nicht direkt mit NVDA verbunden sind. Es besteht keine direkte Auswirkung auf die Aktie, und es gibt keine Kursrelevanten Informationen, die die Strategie beeinflussen.)
-- AMZN (aufwaerts): hold – Kurs 273.92
-- GOOGL (abwaerts): hold – Kurs 289.63
-- META (aufwaerts): hold – Kurs 728.89
-- JPM (seitwaerts): hold – Kurs 311.30
-- XOM (aufwaerts): hold – Kurs 160.96
-- KO (aufwaerts): hold – Kurs 95.10
-- SPY (aufwaerts): hold – Kurs 737.57
-- SH (abwaerts): hold – Kurs 33.26
-- PSQ (abwaerts): hold – Kurs 26.49
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.09 außerhalb der Kaufzone 142.78–150.28, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 382.38
-- PLTR (aufwaerts): hold – Kurs 206.18
-- COIN (abwaerts): hold – Kurs 97.64
-- AMD (aufwaerts): hold – Kurs 471.09
-- SMCI (abwaerts): hold – Kurs 26.68
+- AAPL (aufwaerts): hold – Kurs 344.64
+- MSFT (aufwaerts): hold – Kurs 465.30; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 140.12
+- AMZN (aufwaerts): hold – Kurs 273.53
+- GOOGL (abwaerts): hold – Kurs 289.57
+- META (aufwaerts): hold – Kurs 728.39
+- JPM (seitwaerts): hold – Kurs 311.32
+- XOM (aufwaerts): hold – Kurs 161.03
+- KO (aufwaerts): hold – Kurs 95.11
+- SPY (aufwaerts): hold – Kurs 737.40
+- SH (abwaerts): hold – Kurs 33.28
+- PSQ (abwaerts): hold – Kurs 26.50
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.38 außerhalb der Kaufzone 142.71–150.14, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 382.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf ein allgemeines Thema über aktienpreise und bezieht sich nicht spezifisch auf Tesla (TSLA). Es gibt keine direkten Einflüsse auf die Aktie oder den Markt im Allgemeinen, die die Strategie beeinflussen würden.)
+- PLTR (aufwaerts): hold – Kurs 205.98
+- COIN (abwaerts): hold – Kurs 97.66
+- AMD (aufwaerts): hold – Kurs 470.82
+- SMCI (abwaerts): hold – Kurs 26.62
 
 ## Portfolio (gehaltene Wertpapiere)
 
