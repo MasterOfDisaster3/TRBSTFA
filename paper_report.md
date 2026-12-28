@@ -13,24 +13,24 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.46
-- MSFT (aufwaerts): hold – Kurs 464.61; 1 neue Meldung(en), Sprachmodell: neu_pruefen (positive Nachricht über Azure, die Potenzial für das Unternehmen offenbart und den Markt zum Wachstum motiviert. Dieses Ereignis könnte die strategische Grundlage für Microsoft ändern.)
-- NVDA (volatil): hold – Kurs 141.51
-- AMZN (aufwaerts): hold – Kurs 274.06; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf einen Kalendertermin für Amazon-Backed Anthropic hin und stellen keine direkten Risiken oder Vorteile für Amazon selbst dar. Die Marktbedingungen bleiben gemischt, was keinen schnellen Handel rechtfertigt.)
-- GOOGL (abwaerts): hold – Kurs 290.59
-- META (aufwaerts): hold – Kurs 728.72
-- JPM (seitwaerts): hold – Kurs 311.39
-- XOM (aufwaerts): hold – Kurs 161.15
-- KO (aufwaerts): hold – Kurs 95.03
-- SPY (aufwaerts): hold – Kurs 738.60
+- AAPL (aufwaerts): hold – Kurs 344.36
+- MSFT (aufwaerts): hold – Kurs 464.62
+- NVDA (volatil): hold – Kurs 141.65
+- AMZN (aufwaerts): hold – Kurs 273.98
+- GOOGL (abwaerts): hold – Kurs 290.43
+- META (aufwaerts): hold – Kurs 728.91
+- JPM (seitwaerts): hold – Kurs 311.65
+- XOM (aufwaerts): hold – Kurs 161.13
+- KO (aufwaerts): hold – Kurs 95.01
+- SPY (aufwaerts): hold – Kurs 738.55
 - SH (abwaerts): hold – Kurs 33.22
 - PSQ (abwaerts): hold – Kurs 26.42
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.07 außerhalb der Kaufzone 142.68–150.08, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 383.96
-- PLTR (aufwaerts): hold – Kurs 207.19
-- COIN (abwaerts): hold – Kurs 97.95
-- AMD (aufwaerts): hold – Kurs 478.02
-- SMCI (abwaerts): hold – Kurs 26.73
+- ANT (ipo): hold – IPO: abwarten – Kurs 153.96 außerhalb der Kaufzone 142.67–150.05, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 383.99
+- PLTR (aufwaerts): hold – Kurs 207.05
+- COIN (abwaerts): hold – Kurs 97.90
+- AMD (aufwaerts): hold – Kurs 478.07
+- SMCI (abwaerts): hold – Kurs 26.70
 
 ## Portfolio (gehaltene Wertpapiere)
 
