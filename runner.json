@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9362999433997033,
+  "fx_rate_to_eur": 0.9358000460280298,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2406,6 +2406,10 @@
     {
       "time": "2026-12-28T04:04:14+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T04:34:07+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2619,6 +2623,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "90fea0cf-2004-3bf5-a6ef-a3253ee2e584",
       "698c5031-569c-3c2b-bd68-1c0a1af99cc2",
       "b1ea0e30-24e5-3c65-9e84-24776d6a9fb7",
       "6726b50f-589f-355e-94de-ad1e2af907ac",
@@ -2917,8 +2922,7 @@
       "8a531c00-a267-3001-85b0-38f6f771cc81",
       "fad37706-6829-3b18-8eb8-59efdaded48e",
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
-      "be73af04-789e-3c96-a9c2-135a1ca33bd3",
-      "6f6c259a-47a9-3046-91fe-fcd4bfbaae87"
+      "be73af04-789e-3c96-a9c2-135a1ca33bd3"
     ],
     "NVDA": [
       "e9c68d7f-11ee-3567-855f-15089a793711",
@@ -3527,6 +3531,7 @@
     "GOOGL": [
       "6b9ffb4e-8dcf-3c22-b951-05fe96fcc3ed",
       "aad0ee4d-e2bd-34ca-b598-e610854bc6fc",
+      "a8a20599-df76-3540-87ee-7682bfaf8159",
       "f74d9f2d-4e5a-38cb-a486-43dc023800c9",
       "e9a5e1dc-7afd-39e0-b369-e85b218d0c7f",
       "be15aa34-3791-3701-ace6-8ecb06db1bcf",
@@ -3544,7 +3549,6 @@
       "0109fdf6-0b9d-3da5-a432-5463e1883a87",
       "520c9c79-27c6-3847-bf0f-8c5f878616fb",
       "5dc431d9-b51a-3eb9-932c-cd217a2c28f6",
-      "a8a20599-df76-3540-87ee-7682bfaf8159",
       "bb5df31c-81ec-3f73-947e-2f2f00820645",
       "b82775e6-95a7-31ce-9e31-e10ffc00c299",
       "ffa74781-7c50-3642-8d74-e463928c4804",
@@ -4766,16 +4770,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T10:58:07+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Der aktuelle Lagebildbericht weist gemischte Trends auf, aber keine klar negativen Indikatoren für ANT. Die Schlagzeilen betreffen Anthropic, eine unrelated Firma, und haben keine direkte Auswirkung auf ANT.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T13:13:31+00:00",
       "symbol": "AAPL",
@@ -6674,6 +6668,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T04:33:45+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile betraf Satya Nadella’s Anmerkungen bezüglich AI und seine Sichtweise, was jedoch kein direktes Kursbewegungsergreifendes Ereignis ist. Die Strategie rechnet auf Tageskerzen, und der Markt reagiert wahrscheinlich erst ab dem kommenden Tagesabschluss.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6766,7 +6770,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T04:04:14+00:00",
+    "time": "2026-12-28T04:34:07+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
