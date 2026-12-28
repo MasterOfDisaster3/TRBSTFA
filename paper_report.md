@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,366.00 |
+| Startkapital | 10,000.00 | 9,365.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,400.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,400.93** |
+| Liquidität (Cash) | 10,037.29 | 9,399.92 |
+| **Depotwert gesamt** | **10,037.29** | **9,399.92** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 345.67
+- AAPL (aufwaerts): hold – Kurs 345.67; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf spezifische Marktthemen und haben keinen klaren negativen Einfluss auf Apple im breiteren Umfeld. Der technologische Sektor, darunter Apple, ist in positiver Perspektive, und die Makroökonomie weist gemischte, aber nicht bedrohliche Indikatoren auf. Der VIX ist nie)
 - MSFT (aufwaerts): hold – Kurs 466.63
-- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: unveraendert (der Text bezieht sich zukunftig und ist nicht kursrelevant für die laufende Strategie.)
 - AMZN (aufwaerts): hold – Kurs 274.21
-- GOOGL (abwaerts): hold – Kurs 292.91; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine Maßnahme, die Google in Bezug auf AI und Kryptografie ergreift. Obwohl dies wichtiges geopolitisch-kryptografisches Material ist, hat es keinen direkten Kursbeinfluss und wird erst in der nächsten Kerze sichtbar, da die Strategie auf Tageskerzen basiert.)
+- GOOGL (abwaerts): hold – Kurs 292.91
 - META (aufwaerts): hold – Kurs 736.89
 - JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
-- SPY (aufwaerts): hold – Kurs 740.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf 4 Commodities-ETFs und ihren Vergleich zum S&P 500. Es handelt sich um allgemeine Entwicklungen, die für die SPY-Aktie unerheblich sind. Der Markt verliert in den letzten Tagen an Kurs, aber die aktuelle Strategie rechnet auf Tageskerzen, die noch nicht abgelaufen si)
+- SPY (aufwaerts): hold – Kurs 740.23
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 393.52; 1 neue Meldung(en), Sprachmodell: unveraendert (neues Ereignis bezieht sich auf Uber und ist firmenspezifisch, ohne direkten Einfluss auf Tesla.)
-- PLTR (aufwaerts): hold – Kurs 208.16; 1 neue Meldung(en), Sprachmodell: unveraendert (kein kursrelevantes Ereignis, nur eine Anfrage nach Kaufempfehlung)
+- TSLA (seitwaerts): hold – Kurs 393.52
+- PLTR (aufwaerts): hold – Kurs 208.16
 - COIN (abwaerts): hold – Kurs 101.72
-- AMD (aufwaerts): hold – Kurs 481.10; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firma spezifisches Ereignis, das die Grundlage ändert)
-- SMCI (abwaerts): hold – Kurs 27.68; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AMD (aufwaerts): hold – Kurs 481.10; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- SMCI (abwaerts): hold – Kurs 27.68; 1 neue Meldung(en), Sprachmodell: unveraendert (Einzelne Nutzer verloren Geld durch Dilution Plan, kein Kursrelevantes Ereignis.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
