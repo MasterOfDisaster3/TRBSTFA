@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,402.93 |
 | **Depotwert gesamt** | **10,037.29** | **9,402.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.60 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.57 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.48
-- MSFT (aufwaerts): hold – Kurs 464.59
-- NVDA (volatil): hold – Kurs 142.20
-- AMZN (aufwaerts): hold – Kurs 273.85
-- GOOGL (abwaerts): hold – Kurs 291.05
-- META (aufwaerts): hold – Kurs 729.57
-- JPM (seitwaerts): hold – Kurs 311.63
-- XOM (aufwaerts): hold – Kurs 161.20
-- KO (aufwaerts): hold – Kurs 94.89
-- SPY (aufwaerts): hold – Kurs 739.01
-- SH (abwaerts): hold – Kurs 33.19
-- PSQ (abwaerts): hold – Kurs 26.41
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.07 außerhalb der Kaufzone 142.68–150.08, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 384.58
-- PLTR (aufwaerts): hold – Kurs 207.43
-- COIN (abwaerts): hold – Kurs 98.68
-- AMD (aufwaerts): hold – Kurs 480.20
-- SMCI (abwaerts): hold – Kurs 26.71
+- AAPL (aufwaerts): hold – Kurs 344.31
+- MSFT (aufwaerts): hold – Kurs 464.61
+- NVDA (volatil): hold – Kurs 142.07
+- AMZN (aufwaerts): hold – Kurs 273.86
+- GOOGL (abwaerts): hold – Kurs 290.76
+- META (aufwaerts): hold – Kurs 729.34
+- JPM (seitwaerts): hold – Kurs 311.58
+- XOM (aufwaerts): hold – Kurs 161.15
+- KO (aufwaerts): hold – Kurs 94.88
+- SPY (aufwaerts): hold – Kurs 738.77
+- SH (abwaerts): hold – Kurs 33.20
+- PSQ (abwaerts): hold – Kurs 26.40
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.19 außerhalb der Kaufzone 142.69–150.10, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 384.51
+- PLTR (aufwaerts): hold – Kurs 207.49
+- COIN (abwaerts): hold – Kurs 98.48
+- AMD (aufwaerts): hold – Kurs 480.39
+- SMCI (abwaerts): hold – Kurs 26.69
 
 ## Portfolio (gehaltene Wertpapiere)
 
