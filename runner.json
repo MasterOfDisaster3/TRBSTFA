@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9372999806251745,
+  "fx_rate_to_eur": 0.9371999750187499,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2970,6 +2970,10 @@
     {
       "time": "2026-12-28T18:19:26+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T18:24:21+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -5095,8 +5099,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5516,6 +5520,7 @@
       "e2faa2f5-5ffb-30d4-8251-bd172a5e0d5f"
     ],
     "AMD": [
+      "6902d474-2ada-3940-ad7e-41ce4b7badc2",
       "9ad5a86e-12f4-345e-bcdf-f572116b596a",
       "c7e8a59f-1eb5-3c79-97d9-85883ba3e6de",
       "b2058184-726d-3cc8-9043-d2c8aac1e077",
@@ -5524,7 +5529,6 @@
       "31f97f78-10de-3ce0-89bd-f429084245dc",
       "da6b4161-4ca9-3c7e-b7b8-e3b2dc5d7e8b",
       "51bfeaf2-1019-3b21-8c8c-f95807067710",
-      "33e7924b-c9bb-3cef-8e6b-67000597e93d",
       "d2e92ec7-d3c9-3be7-b714-5685897484ac",
       "15ec883f-bf8e-3b64-9cc3-a383824e71ab",
       "2b5e2fa4-ab3a-465c-9847-81c587d4c270",
@@ -5536,6 +5540,7 @@
       "33fba045-7635-3fde-b41f-97d48ed872e6",
       "49a2a394-d3f7-39e9-a161-0233d7e8dc78",
       "402d587a-cf21-3a24-9b5d-7e6ca9708553",
+      "33e7924b-c9bb-3cef-8e6b-67000597e93d",
       "7b64130c-3a00-3436-b3e2-1f9c58998f96",
       "a2cb5517-ad1e-3892-bac9-65707d83b1a2",
       "63f2be8b-fecb-3c4c-9799-a240e0a5f8db",
@@ -5593,36 +5598,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T18:18:54+00:00",
-    "MSFT": "2026-12-28T18:18:54+00:00",
-    "NVDA": "2026-12-28T18:18:59+00:00",
-    "AMZN": "2026-12-28T18:18:00+00:00",
-    "GOOGL": "2026-12-28T18:19:04+00:00",
-    "META": "2026-12-28T18:19:06+00:00",
-    "JPM": "2026-12-28T18:19:07+00:00",
-    "XOM": "2026-12-28T18:19:04+00:00",
-    "KO": "2026-12-28T18:19:12+00:00",
-    "SPY": "2026-12-28T18:19:13+00:00",
-    "SH": "2026-12-28T18:18:44+00:00",
-    "PSQ": "2026-12-28T18:19:08+00:00",
-    "ANT": "2026-12-28T18:19:16+00:00",
-    "TSLA": "2026-12-28T18:19:17+00:00",
-    "PLTR": "2026-12-28T18:19:20+00:00",
-    "COIN": "2026-12-28T18:19:21+00:00",
-    "AMD": "2026-12-28T18:19:19+00:00",
-    "SMCI": "2026-12-28T18:19:23+00:00"
+    "AAPL": "2026-12-28T18:23:54+00:00",
+    "MSFT": "2026-12-28T18:23:52+00:00",
+    "NVDA": "2026-12-28T18:23:55+00:00",
+    "AMZN": "2026-12-28T18:23:54+00:00",
+    "GOOGL": "2026-12-28T18:23:58+00:00",
+    "META": "2026-12-28T18:23:00+00:00",
+    "JPM": "2026-12-28T18:23:00+00:00",
+    "XOM": "2026-12-28T18:24:02+00:00",
+    "KO": "2026-12-28T18:23:00+00:00",
+    "SPY": "2026-12-28T18:24:03+00:00",
+    "SH": "2026-12-28T18:23:41+00:00",
+    "PSQ": "2026-12-28T18:23:46+00:00",
+    "ANT": "2026-12-28T18:24:09+00:00",
+    "TSLA": "2026-12-28T18:24:13+00:00",
+    "PLTR": "2026-12-28T18:24:14+00:00",
+    "COIN": "2026-12-28T18:24:13+00:00",
+    "AMD": "2026-12-28T18:24:17+00:00",
+    "SMCI": "2026-12-28T18:24:17+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T14:09:09+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T14:09:13+00:00",
       "symbol": "AMD",
@@ -7523,6 +7519,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T18:24:19+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile voraussichtliche Zukunftsszenarien anbietet, ohne aktuelle Kursveränderungen zu beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7530,15 +7536,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 154.3,
+      "last": 154.59,
       "anchor": 113.8,
       "zone": [
-        142.7,
-        150.12
+        142.73,
+        150.18
       ],
       "action": "abwarten",
-      "why": "Kurs 154.30 außerhalb der Kaufzone 142.70–150.12, kein Ausbruch",
-      "time": "2026-12-28T18:19:16+00:00"
+      "why": "Kurs 154.59 außerhalb der Kaufzone 142.73–150.18, kein Ausbruch",
+      "time": "2026-12-28T18:24:09+00:00"
     }
   },
   "news_block": {
@@ -7645,7 +7651,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T18:19:26+00:00",
+    "time": "2026-12-28T18:24:21+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

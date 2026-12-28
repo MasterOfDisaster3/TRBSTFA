@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,373.00 |
+| Startkapital | 10,000.00 | 9,372.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,407.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,407.95** |
+| Liquidität (Cash) | 10,037.29 | 9,406.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.37 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.38 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.99; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- MSFT (aufwaerts): hold – Kurs 465.04
-- NVDA (volatil): hold – Kurs 140.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf strategische Empfehlungen und nicht direkt auf NVDA. Die aktuelle Marktstimmung und die neutralen Makroindikatoren deuten auf keine dringenden Handlungsanweisungen hin.)
-- AMZN (aufwaerts): hold – Kurs 273.81; 1 neue Meldung(en), Sprachmodell: unveraendert (neue Schlagzeilen beinhalten spekulatives Meinungsbild und weisen keine klaren Kursrelevanz auf. Die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.)
-- GOOGL (abwaerts): hold – Kurs 289.89
-- META (aufwaerts): hold – Kurs 730.06; 1 neue Meldung(en), Sprachmodell: unveraendert ()
-- JPM (seitwaerts): hold – Kurs 311.24
-- XOM (aufwaerts): hold – Kurs 161.11
+- AAPL (aufwaerts): hold – Kurs 343.96
+- MSFT (aufwaerts): hold – Kurs 465.27
+- NVDA (volatil): hold – Kurs 140.34
+- AMZN (aufwaerts): hold – Kurs 274.11
+- GOOGL (abwaerts): hold – Kurs 290.03
+- META (aufwaerts): hold – Kurs 731.41
+- JPM (seitwaerts): hold – Kurs 311.36
+- XOM (aufwaerts): hold – Kurs 161.02
 - KO (aufwaerts): hold – Kurs 95.07
-- SPY (seitwaerts): hold – Kurs 737.30
+- SPY (aufwaerts): hold – Kurs 737.48
 - SH (abwaerts): hold – Kurs 33.27
-- PSQ (abwaerts): hold – Kurs 26.50
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.30 außerhalb der Kaufzone 142.70–150.12, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 383.25; 1 neue Meldung(en), Sprachmodell: unveraendert (… - Der Artikel diskutiert Meinungen zum Tesla-Aktienpreis und bietet mögliche Entscheidungskriterien. Dies ist spezifisch für Tesla und könnte die Strategie beeinflussen, wenn sie aktiv wäre, ist aber momentan noch nicht kurs)
-- PLTR (aufwaerts): hold – Kurs 206.38
-- COIN (abwaerts): hold – Kurs 97.51
-- AMD (aufwaerts): hold – Kurs 471.26
-- SMCI (abwaerts): hold – Kurs 26.61
+- PSQ (abwaerts): hold – Kurs 26.48
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.59 außerhalb der Kaufzone 142.73–150.18, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 383.87
+- PLTR (aufwaerts): hold – Kurs 206.47
+- COIN (abwaerts): hold – Kurs 97.70
+- AMD (aufwaerts): hold – Kurs 471.45; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile voraussichtliche Zukunftsszenarien anbietet, ohne aktuelle Kursveränderungen zu beeinflussen.)
+- SMCI (abwaerts): hold – Kurs 26.55
 
 ## Portfolio (gehaltene Wertpapiere)
 
