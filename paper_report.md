@@ -13,24 +13,24 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 345.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf das Verkaufen alter Apple-Geräte und hat keinen direkten Einfluss auf die Aktienstrategie oder den Wert von AAPL.)
+- AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
-- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur Hinweis, kein Nachkauf (nicht im Portfolio): Die Schlagzeilen weisen darauf hin, dass es Exportproben bei Nvidia gibt, was keine direkte negativen Auswirkungen auf die Aktie bedeutet. Es ist eher ein Hinweis auf potenzielle zukünftige Entwicklungen. Da die Strategie auf Tageskerzen basiert und die Aktie nicht im Portfolio ist, bietet sich eine)
+- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - AMZN (aufwaerts): hold – Kurs 274.21
-- GOOGL (abwaerts): hold – Kurs 292.91
+- GOOGL (abwaerts): hold – Kurs 292.91; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine Maßnahme, die Google in Bezug auf AI und Kryptografie ergreift. Obwohl dies wichtiges geopolitisch-kryptografisches Material ist, hat es keinen direkten Kursbeinfluss und wird erst in der nächsten Kerze sichtbar, da die Strategie auf Tageskerzen basiert.)
 - META (aufwaerts): hold – Kurs 736.89
-- JPM (seitwaerts): hold – Kurs 311.50; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf ein Ereignis im Bereich der Gesundheitswirtschaft und gibt keine klaren Kursanregungen für JPM. Die aktuelle Strategie rechnet auf dem Tagesrahmen, und es gibt keine dringenden Anhaltspunkte für eine Änderung der Strategie.)
+- JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
-- SPY (aufwaerts): hold – Kurs 740.23
+- SPY (aufwaerts): hold – Kurs 740.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf 4 Commodities-ETFs und ihren Vergleich zum S&P 500. Es handelt sich um allgemeine Entwicklungen, die für die SPY-Aktie unerheblich sind. Der Markt verliert in den letzten Tagen an Kurs, aber die aktuelle Strategie rechnet auf Tageskerzen, die noch nicht abgelaufen si)
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 393.52
-- PLTR (aufwaerts): hold – Kurs 208.16
+- TSLA (seitwaerts): hold – Kurs 393.52; 1 neue Meldung(en), Sprachmodell: unveraendert (neues Ereignis bezieht sich auf Uber und ist firmenspezifisch, ohne direkten Einfluss auf Tesla.)
+- PLTR (aufwaerts): hold – Kurs 208.16; 1 neue Meldung(en), Sprachmodell: unveraendert (kein kursrelevantes Ereignis, nur eine Anfrage nach Kaufempfehlung)
 - COIN (abwaerts): hold – Kurs 101.72
-- AMD (aufwaerts): hold – Kurs 481.10; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf Exportproben zwischen Nvidia und einer anderen Firma und ist spezifisch und nicht direkt auf AMD zugeschnitten. Es handelt sich um keine Kursrelevanten Informationen im Kontext der aktuellen Strategie und Marktlage.)
-- SMCI (abwaerts): hold – Kurs 27.68
+- AMD (aufwaerts): hold – Kurs 481.10; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firma spezifisches Ereignis, das die Grundlage ändert)
+- SMCI (abwaerts): hold – Kurs 27.68; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
 
 ## Portfolio (gehaltene Wertpapiere)
 
