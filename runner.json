@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9365000101033748,
+  "fx_rate_to_eur": 0.936699953134898,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2778,6 +2778,10 @@
     {
       "time": "2026-12-28T14:19:16+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T14:24:19+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3304,6 +3308,7 @@
     ],
     "NVDA": [
       "55799013-b3bd-4808-959b-fcdf90dc4fd3",
+      "6d5e2a8e-d6df-326d-bf45-c2097857c5dc",
       "9fa82ae3-c0e0-3c7b-bb2e-e48bc449f439",
       "0abf1745-9d8a-3638-b892-bcd4dd7e042c",
       "c7e008f7-7a2e-3dbb-998a-46269e9b2375",
@@ -3311,10 +3316,9 @@
       "d4424e73-50e2-3904-983d-8ff9e1c0bede",
       "25e73c67-e935-3c3d-b1aa-e10a01918074",
       "33fba045-7635-3fde-b41f-97d48ed872e6",
-      "2ef8bdde-fa02-3b78-8bd7-79cbe3a97864",
       "ee09ed00-5ea4-36c2-a71e-2e3c121e1a98",
       "1064d4b6-3da2-3c1f-9c77-a60736383680",
-      "18952fcc-8139-3625-ad0f-6f2b9df79a99",
+      "402d587a-cf21-3a24-9b5d-7e6ca9708553",
       "ef3d110f-66fb-45f2-9f3c-d6a5662db294",
       "32a90b9f-2f1f-3642-9ba7-e749af0f3616",
       "7bd4d2c4-b9bb-393f-b41a-4efbe15ed44e",
@@ -3322,6 +3326,8 @@
       "c4f4c872-b75e-4c8f-902c-ae15b136bb9c",
       "1582baf2-94f3-47f7-a2db-f300b4861319",
       "6a75c524-cbfb-4d1d-b55f-dcc8d61f14f0",
+      "2ef8bdde-fa02-3b78-8bd7-79cbe3a97864",
+      "18952fcc-8139-3625-ad0f-6f2b9df79a99",
       "538b6d21-32d6-374a-ab28-ff4c535bd947",
       "241860ea-8955-3deb-b38d-37d5b996084b",
       "4ecaf62d-adc1-31f1-825b-2ad5299db4e0",
@@ -3600,9 +3606,7 @@
       "2046ae88-1419-3835-a6ce-228eabd8d4f9",
       "ad27b532-fac4-3f40-9e6e-05d19876558d",
       "189c463c-6d40-3a0a-a68c-e1c9e0583ce4",
-      "7abe6fe5-394a-3346-85b8-c64e502763de",
-      "779d5488-ae23-3ee5-bbb6-608878018982",
-      "52760682-275f-3790-a33d-377f52bd3fca"
+      "7abe6fe5-394a-3346-85b8-c64e502763de"
     ],
     "AMZN": [
       "59efc6b7-fab6-39aa-bcef-03d20ecce81a",
@@ -4491,12 +4495,13 @@
       "a54c1ab4-5c9f-35ac-b14d-0528359b1a28",
       "7040135e-1e42-3520-8dd1-025eb474317c",
       "97fc7aad-9124-32b4-a303-dad320619aac",
-      "fb5e8706-6974-37c7-b58b-659af934d454",
       "831c1690-67d5-39c3-b892-5559f557bf94",
+      "64d21f22-8d86-3e22-8cf1-f1395cc6336e",
       "e9a5e1dc-7afd-39e0-b369-e85b218d0c7f",
       "54148af2-13ce-36ae-9cc5-7b7617480a3a",
       "18ec64db-5fe1-3fcd-a8d0-8fe48def3760",
       "d0ed1257-c98a-3ce9-a718-4441efe0c102",
+      "fb5e8706-6974-37c7-b58b-659af934d454",
       "2afafbc4-1911-37ea-b6c8-450855b191b2",
       "543e9144-8909-3049-bf39-d944386dd07e",
       "b55102b9-7fb9-3b09-a5ff-272dde4c7c84",
@@ -4849,8 +4854,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5198,13 +5203,14 @@
       "a3c4759c-d6be-3ffc-bfa5-14d3e1469cca",
       "35a68c6c-39bd-3c08-9d7a-1f417ac70f8a",
       "a2913136-9cc6-3db3-adfe-ec3f9b556aa9",
-      "0f6ef2a8-c4b0-3460-a484-f2e6f9cd5205",
       "4c6671a3-648a-375d-8dde-6a3e48a690cd",
+      "00490afe-3f5f-39f5-ba93-e236004c8f53",
       "2a637c35-ff1b-324d-975b-12886671bf9b",
       "24a0e781-d20b-30bf-b6a0-3927c5135265",
       "394eb63e-06d7-390a-908e-322379532436",
       "1208ddd3-0462-353f-b3b6-f294f1da20f2",
       "09b20f7b-2ec9-3d50-86ba-030d74dbea9f",
+      "0f6ef2a8-c4b0-3460-a484-f2e6f9cd5205",
       "7ff3cc43-f6ed-3489-b2d3-ea66b80cd18a",
       "a2165a77-2d11-392e-9e06-f7c7360d80c7",
       "72fe2b84-bd48-35e6-b1c6-7f6fd07c4ffe",
@@ -5248,7 +5254,6 @@
       "356dd6cd-017b-31e7-9b4a-6e7f9bf6c8d9",
       "fa654d6f-b4e9-3518-a278-a0da1ef85a26",
       "126733de-1ffb-3db5-b11b-6d6d3eea804a",
-      "ac3bc5e6-1446-3833-bc95-3064e9e8ddba",
       "a2cb5517-ad1e-3892-bac9-65707d83b1a2",
       "0abf1745-9d8a-3638-b892-bcd4dd7e042c",
       "33fba045-7635-3fde-b41f-97d48ed872e6",
@@ -5259,6 +5264,8 @@
       "e0eb5025-7504-384f-833a-6eba05092b79",
       "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e",
       "cf86672e-1d0f-3efd-95c9-d6d08b662cf3",
+      "402d587a-cf21-3a24-9b5d-7e6ca9708553",
+      "ac3bc5e6-1446-3833-bc95-3064e9e8ddba",
       "d0478061-9d15-32af-9d9b-ece52235639d",
       "2d31b009-a662-3100-b28d-ec672362fa1b",
       "83e96d46-c7d3-37f3-ab5e-1ad844309a67",
@@ -5321,44 +5328,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-27T21:03:42+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T21:03:45+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "neuere Schlagzeilen beziehen sich auf langefristige Prognosen und strategische Anweisungen des Managements, die erst mit der nächsten Tageskette sichtbar werden.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T21:03:48+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T21:03:50+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 3 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-27T21:03:53+00:00",
       "symbol": "JPM",
@@ -7231,6 +7200,45 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:23:54+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "neu_pruefen",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:24:01+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:24:12+00:00",
+      "symbol": "PLTR",
+      "decision": "unveraendert",
+      "reason": "Keine direkten Anhaltspunkte für die Aktie PLTR in der Nachricht. Makroökonomische Indikatoren weisen auch keine besonderen Trends hin.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:24:15+00:00",
+      "symbol": "AMD",
+      "decision": "neu_pruefen",
+      "reason": "Geopolitik: US-Chipmaker-Exportkontrollen könnten die Marktposition von AMD beeinflussen. Firmenspezifisches Ereignis, da AMD als US-Chipmacher mit relevanten Exportoperationen betroffen sein könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7330,8 +7338,8 @@
     "AMD": {
       "since": "2026-12-28T11:54:23+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": ""
+      "count": 4,
+      "reason": "Geopolitik: US-Chipmaker-Exportkontrollen könnten die Marktposition von AMD beeinflussen. Firmenspezifisches Ereignis, da AMD als US-Chipmacher mit relevanten Exportoperationen betroffen sein könnte."
     },
     "SPY": {
       "since": "2026-12-28T13:34:12+00:00",
@@ -7347,7 +7355,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T14:19:16+00:00",
+    "time": "2026-12-28T14:24:19+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
