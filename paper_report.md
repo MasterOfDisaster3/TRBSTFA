@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,371.00 |
+| Startkapital | 10,000.00 | 9,370.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,405.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,405.94** |
+| Liquidität (Cash) | 10,037.29 | 9,404.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,404.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.44 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.41 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9370 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf ein spezifisches Ereignis von Megaspeed und ist nicht direkt relevant für die strategische Positionierung der Aktie NVDA. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (aufwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
-- PSQ (abwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.56 außerhalb der Kaufzone 142.73–150.17, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 344.17
+- MSFT (aufwaerts): hold – Kurs 464.65
+- NVDA (volatil): hold – Kurs 140.46
+- AMZN (aufwaerts): hold – Kurs 273.82
+- GOOGL (abwaerts): hold – Kurs 290.36
+- META (aufwaerts): hold – Kurs 729.68
+- JPM (seitwaerts): hold – Kurs 311.17
+- XOM (aufwaerts): hold – Kurs 161.07
+- KO (aufwaerts): hold – Kurs 95.05
+- SPY (aufwaerts): hold – Kurs 737.61
+- SH (abwaerts): hold – Kurs 33.25
+- PSQ (abwaerts): hold – Kurs 26.46
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.26 außerhalb der Kaufzone 142.70–150.11, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 384.14
+- PLTR (aufwaerts): hold – Kurs 206.86
+- COIN (abwaerts): hold – Kurs 97.74
+- AMD (aufwaerts): hold – Kurs 474.83
+- SMCI (abwaerts): hold – Kurs 26.67
 
 ## Portfolio (gehaltene Wertpapiere)
 
