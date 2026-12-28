@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,372.00 |
+| Startkapital | 10,000.00 | 9,371.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,406.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
+| Liquidität (Cash) | 10,037.29 | 9,405.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,405.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.34 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.35 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.80
-- MSFT (aufwaerts): hold – Kurs 464.86
-- NVDA (volatil): hold – Kurs 139.83
-- AMZN (aufwaerts): hold – Kurs 273.47
-- GOOGL (abwaerts): hold – Kurs 289.53
-- META (aufwaerts): hold – Kurs 728.58
-- JPM (seitwaerts): hold – Kurs 311.33
-- XOM (aufwaerts): hold – Kurs 161.23
+- AAPL (aufwaerts): hold – Kurs 344.72
+- MSFT (aufwaerts): hold – Kurs 464.64
+- NVDA (volatil): hold – Kurs 139.82
+- AMZN (aufwaerts): hold – Kurs 273.42
+- GOOGL (abwaerts): hold – Kurs 289.52; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile weist darauf hin, dass Wall Street den Aktien von Alphabet (GOOGL) positive Bewertungen gibt, jedoch gibt sie keinen neuen Kursbewegungsgrund. Die strategische Reaktion auf die nächste Kerze bleibt unverändert, da keine dringende Handlung notwendig scheint.)
+- META (aufwaerts): hold – Kurs 728.42
+- JPM (seitwaerts): hold – Kurs 311.37
+- XOM (aufwaerts): hold – Kurs 161.27
 - KO (aufwaerts): hold – Kurs 95.21
-- SPY (seitwaerts): hold – Kurs 737.15
+- SPY (seitwaerts): hold – Kurs 737.16
 - SH (abwaerts): hold – Kurs 33.28
-- PSQ (abwaerts): hold – Kurs 26.51
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.15 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 382.89
-- PLTR (aufwaerts): hold – Kurs 205.77
-- COIN (abwaerts): hold – Kurs 97.62
-- AMD (aufwaerts): hold – Kurs 469.86
-- SMCI (abwaerts): hold – Kurs 26.50
+- PSQ (abwaerts): hold – Kurs 26.52
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.12 außerhalb der Kaufzone 142.68–150.09, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 383.47
+- PLTR (aufwaerts): hold – Kurs 205.82
+- COIN (abwaerts): hold – Kurs 97.63
+- AMD (aufwaerts): hold – Kurs 469.73
+- SMCI (abwaerts): hold – Kurs 26.56
 
 ## Portfolio (gehaltene Wertpapiere)
 
