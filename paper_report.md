@@ -15,8 +15,8 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
-- NVDA (volatil): hold – Kurs 141.83; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Gewinnwarnung, Übernahme oder Regulierung, die diese Firma direkt trifft)
-- AMZN (aufwaerts): hold – Kurs 274.21; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf vergleichbare Unternehmen im Raum Raumflugsektor und geben keine Kursrelevanten Informationen für Amazon.)
+- NVDA (volatil): hold – Kurs 141.83
+- AMZN (aufwaerts): hold – Kurs 274.21
 - GOOGL (abwaerts): hold – Kurs 292.91
 - META (aufwaerts): hold – Kurs 736.89
 - JPM (seitwaerts): hold – Kurs 311.50
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 - TSLA (seitwaerts): hold – Kurs 393.52
 - PLTR (aufwaerts): hold – Kurs 208.16
 - COIN (abwaerts): hold – Kurs 101.72
-- AMD (aufwaerts): hold – Kurs 481.10; 1 neue Meldung(en), Sprachmodell: unveraendert (keine relevante Nachricht zum AMD-Aktienpreis)
+- AMD (aufwaerts): hold – Kurs 481.10
 - SMCI (abwaerts): hold – Kurs 27.68
 
 ## Portfolio (gehaltene Wertpapiere)
