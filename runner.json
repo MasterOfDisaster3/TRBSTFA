@@ -2498,6 +2498,10 @@
     {
       "time": "2026-12-28T08:29:19+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T08:34:10+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2505,6 +2509,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "91fd4095-adcb-36f6-8917-d8d4329037ff",
       "9c476b65-1ef8-3a7e-ae81-c9206616d772",
       "a2e7e8a1-693e-3f3c-9663-5cc53f7129d2",
       "cf4ea0d5-40e0-38ae-bc8e-f788347457e5",
@@ -2513,7 +2518,6 @@
       "91c9786b-c5dd-3c68-bd96-5cfeb811bc9a",
       "e38fcf20-eae1-3ead-a4c0-7a2e00400761",
       "6074ac74-ad6f-3b9c-b775-d332b33d59ec",
-      "d253d329-a28a-36d9-8fe6-e76776ff926e",
       "ecbd006f-6d5f-35d2-aeba-5e40dafb1a65",
       "4ca942d1-d386-3e06-86bc-ebcd17114529",
       "d9eed03c-6c24-3029-bfae-db1f59d6d607",
@@ -2525,6 +2529,7 @@
       "520c9c79-27c6-3847-bf0f-8c5f878616fb",
       "8c419f46-2ef0-34ea-8918-c8221fcd4d9f",
       "a984c47f-baef-3006-9ba1-cc4e81836b0c",
+      "d253d329-a28a-36d9-8fe6-e76776ff926e",
       "890499f6-a0d6-300f-b72c-b18c9d4898de",
       "383a70ba-197d-4eea-9141-292a81b3aa8b",
       "87f62824-11b6-35ac-8095-0b00027f3768",
@@ -3014,10 +3019,11 @@
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce"
     ],
     "NVDA": [
+      "b47740b1-3961-332b-9f7d-987ec711355f",
+      "91fd4095-adcb-36f6-8917-d8d4329037ff",
       "4bff6071-1937-3746-abdb-3cd9d03854a6",
       "356dd6cd-017b-31e7-9b4a-6e7f9bf6c8d9",
       "c151d334-eaba-361d-8f2e-e4a9627d703d",
-      "b47740b1-3961-332b-9f7d-987ec711355f",
       "c46da371-2fcb-3d28-a5a3-7764bf3a0859",
       "6dc0f522-3e50-37ed-9653-392f8c8fb2fe",
       "350569f5-029d-3688-bf88-57c846e85ec9",
@@ -3312,8 +3318,7 @@
       "df55a351-70a5-3209-937f-477ae5ad7a6d",
       "e905e8dd-5f28-39ba-8c90-f2a50bd87985",
       "5c15a18f-f8bb-3935-b8ee-6d550d804671",
-      "074c5619-ed02-3af6-907b-870628aa299c",
-      "be668ac7-9ce8-303c-963f-320059d2b864"
+      "074c5619-ed02-3af6-907b-870628aa299c"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4536,8 +4541,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4860,25 +4865,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T14:06:56+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T14:21:48+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T14:21:51+00:00",
       "symbol": "META",
@@ -6765,6 +6751,26 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T08:33:46+00:00",
+      "symbol": "AAPL",
+      "decision": "neu_pruefen",
+      "reason": "Apple hat einen erwarteten Leistungsbeitrag bei AI, was spezifisches Firmen- und Marktneues ist, das die strategische Grundlage ändern könnte. Es besteht jedoch auch das Risiko, dass dieser Trend im kommenden Quartal abnehmen könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T08:33:52+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "neutrale Lage und keine direkte Beeinflussung der Aktie NVDA",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6840,8 +6846,8 @@
     "AAPL": {
       "since": "2026-12-27T15:08:33+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": ""
+      "count": 3,
+      "reason": "Apple hat einen erwarteten Leistungsbeitrag bei AI, was spezifisches Firmen- und Marktneues ist, das die strategische Grundlage ändern könnte. Es besteht jedoch auch das Risiko, dass dieser Trend im kommenden Quartal abnehmen könnte."
     },
     "META": {
       "since": "2026-12-27T16:33:53+00:00",
@@ -6857,7 +6863,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T08:29:19+00:00",
+    "time": "2026-12-28T08:34:10+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
