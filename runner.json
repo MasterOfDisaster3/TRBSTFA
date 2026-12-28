@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9368999815604464,
+  "fx_rate_to_eur": 0.9370000278130778,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3078,6 +3078,10 @@
     {
       "time": "2026-12-28T20:34:24+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T20:39:31+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3917,6 +3921,7 @@
     ],
     "AMZN": [
       "5b519324-e1b1-4ddc-8ac1-01c8c450c0c5",
+      "b149616d-8356-3789-b123-fadbd8921722",
       "c79be206-27a9-3b82-bb5c-d006ca20e412",
       "37cec7ab-4aac-3a53-8bd4-633a06ae327c",
       "5b7525f0-9951-348c-a3a6-387531f3d821",
@@ -4214,12 +4219,12 @@
       "893745df-45d8-3c6f-bd1b-89b6524ac31d",
       "ce10295f-4e85-328f-8efb-57fe3b16b79f",
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
-      "db227381-2734-3d59-bf74-21b9202c27b7",
-      "aa194ba5-ba78-3dae-ba8a-eacdd76818a4"
+      "db227381-2734-3d59-bf74-21b9202c27b7"
     ],
     "GOOGL": [
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
       "6c5e3c3c-2617-3816-8055-0e51d5bd10cd",
+      "bdbe2ced-2290-3868-8d13-7d2df65d2294",
       "0483ee1a-ddf4-34ef-8505-7690f71cbe37",
       "fd252a7f-be4b-34f0-af4f-209a5f601eee",
       "7d4d2a5b-ddf8-3984-a553-dcf945282119",
@@ -4516,8 +4521,7 @@
       "a289a481-6e4f-3490-89ab-ac190ffa7f5d",
       "6ac87515-186c-355f-9840-234a134b78f7",
       "cf0586f1-59ff-32c3-a719-06837607a60a",
-      "ebcd4b74-5ebb-359a-bb25-8c8e72093c84",
-      "6f84a70c-0aec-3365-8084-8a037cba9722"
+      "ebcd4b74-5ebb-359a-bb25-8c8e72093c84"
     ],
     "META": [
       "e168172c-41d3-335f-9fbc-2d80fc97ba78",
@@ -5211,8 +5215,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5723,46 +5727,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T20:33:57+00:00",
-    "MSFT": "2026-12-28T20:33:58+00:00",
-    "NVDA": "2026-12-28T20:33:59+00:00",
-    "AMZN": "2026-12-28T20:33:00+00:00",
-    "GOOGL": "2026-12-28T20:34:03+00:00",
-    "META": "2026-12-28T20:34:07+00:00",
-    "JPM": "2026-12-28T20:34:03+00:00",
-    "XOM": "2026-12-28T20:34:07+00:00",
-    "KO": "2026-12-28T20:34:10+00:00",
-    "SPY": "2026-12-28T20:34:12+00:00",
-    "SH": "2026-12-28T20:33:50+00:00",
-    "PSQ": "2026-12-28T20:33:02+00:00",
-    "ANT": "2026-12-28T20:34:14+00:00",
-    "TSLA": "2026-12-28T20:34:17+00:00",
-    "PLTR": "2026-12-28T20:34:13+00:00",
-    "COIN": "2026-12-28T20:34:16+00:00",
-    "AMD": "2026-12-28T20:34:20+00:00",
-    "SMCI": "2026-12-28T20:34:22+00:00"
+    "AAPL": "2026-12-28T20:38:56+00:00",
+    "MSFT": "2026-12-28T20:38:57+00:00",
+    "NVDA": "2026-12-28T20:39:01+00:00",
+    "AMZN": "2026-12-28T20:39:06+00:00",
+    "GOOGL": "2026-12-28T20:39:11+00:00",
+    "META": "2026-12-28T20:39:09+00:00",
+    "JPM": "2026-12-28T20:39:12+00:00",
+    "XOM": "2026-12-28T20:39:13+00:00",
+    "KO": "2026-12-28T20:39:17+00:00",
+    "SPY": "2026-12-28T20:39:16+00:00",
+    "SH": "2026-12-28T20:38:27+00:00",
+    "PSQ": "2026-12-28T20:39:02+00:00",
+    "ANT": "2026-12-28T20:39:21+00:00",
+    "TSLA": "2026-12-28T20:39:21+00:00",
+    "PLTR": "2026-12-28T20:39:19+00:00",
+    "COIN": "2026-12-28T20:39:24+00:00",
+    "AMD": "2026-12-28T20:39:28+00:00",
+    "SMCI": "2026-12-28T20:39:29+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T15:14:07+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "keine eindeutig positive oder negative Nachrichten, und die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T15:18:53+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T15:18:56+00:00",
       "symbol": "GOOGL",
@@ -7650,6 +7635,26 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T20:39:08+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen weisen keine klaren negativen oder positiven Trends auf, die die laufende Strategie beeinflussen würden. Die Satellitenschüsseverschiebungen von Starlink und Amazon haben insbesondere auf der langfristigen Ebene Auswirkungen, die erst in den kommenden Kerzen sichtbar werden könnten.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T20:39:12+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7657,15 +7662,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 154.11,
+      "last": 154.32,
       "anchor": 113.8,
       "zone": [
-        142.68,
-        150.08
+        142.7,
+        150.13
       ],
       "action": "abwarten",
-      "why": "Kurs 154.11 außerhalb der Kaufzone 142.68–150.08, kein Ausbruch",
-      "time": "2026-12-28T20:34:14+00:00"
+      "why": "Kurs 154.32 außerhalb der Kaufzone 142.70–150.13, kein Ausbruch",
+      "time": "2026-12-28T20:39:21+00:00"
     }
   },
   "news_block": {
@@ -7707,8 +7712,8 @@
     "GOOGL": {
       "since": "2026-12-25T10:57:54+00:00",
       "timeframe": "1d",
-      "count": 10,
-      "reason": "Google profitiert potenziell von neueren Geschäftschancen im TV-Ad-markt, was die strategische Grundlage ändern könnte."
+      "count": 11,
+      "reason": ""
     },
     "KO": {
       "since": "2026-12-25T20:22:09+00:00",
@@ -7772,7 +7777,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T20:34:24+00:00",
+    "time": "2026-12-28T20:39:31+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
