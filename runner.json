@@ -2526,6 +2526,10 @@
     {
       "time": "2026-12-28T09:04:06+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T09:09:05+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3059,6 +3063,7 @@
       "7538f427-6a1d-36ce-9086-3704729d7ecc",
       "8e011601-2808-3be4-9457-a8ff50df3f7f",
       "011c2563-7976-3506-ad38-2556fe539e38",
+      "a6661f5f-dcc9-3527-b4b3-ab13488c8bc0",
       "8d25f6b6-95b9-385e-af43-2a4a70a59103",
       "3c374908-c753-3df3-911b-3eb1d428f5f9",
       "f22648c0-e01b-36fb-8a81-703afe88d075",
@@ -3341,8 +3346,7 @@
       "9823a882-9b59-32ff-a93b-439663746edf",
       "720e022f-c296-4768-999f-05d6a3d08b7c",
       "df55a351-70a5-3209-937f-477ae5ad7a6d",
-      "e905e8dd-5f28-39ba-8c90-f2a50bd87985",
-      "5c15a18f-f8bb-3935-b8ee-6d550d804671"
+      "e905e8dd-5f28-39ba-8c90-f2a50bd87985"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4889,16 +4893,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T14:21:56+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T14:36:48+00:00",
       "symbol": "NVDA",
@@ -6794,6 +6788,15 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T09:08:49+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6886,7 +6889,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T09:04:06+00:00",
+    "time": "2026-12-28T09:09:05+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
