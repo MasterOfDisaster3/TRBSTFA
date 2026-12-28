@@ -9,27 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,405.94 |
 | **Depotwert gesamt** | **10,037.29** | **9,405.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +1.38 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
 
-- AAPL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- MSFT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- NVDA: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- AMZN: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- GOOGL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- META: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- JPM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- XOM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- KO: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- SPY: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- SH: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- PSQ: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- ANT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- TSLA: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- PLTR: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- COIN: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- AMD: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- SMCI: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- AAPL (aufwaerts): hold – Kurs 344.20
+- MSFT (aufwaerts): hold – Kurs 465.78
+- NVDA (volatil): hold – Kurs 140.38
+- AMZN (aufwaerts): hold – Kurs 273.73
+- GOOGL (abwaerts): hold – Kurs 289.23
+- META (aufwaerts): hold – Kurs 729.28
+- JPM (seitwaerts): hold – Kurs 311.41
+- XOM (aufwaerts): hold – Kurs 161.05
+- KO (aufwaerts): hold – Kurs 95.01
+- SPY (aufwaerts): hold – Kurs 737.45
+- SH (abwaerts): hold – Kurs 33.28
+- PSQ (abwaerts): hold – Kurs 26.49
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.31 außerhalb der Kaufzone 142.80–150.32, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 382.45
+- PLTR (aufwaerts): hold – Kurs 206.38
+- COIN (abwaerts): hold – Kurs 97.75
+- AMD (aufwaerts): hold – Kurs 471.36; 1 neue Meldung(en), Sprachmodell: unveraendert (Geopolitische Ereignisse haben keinen direkten Einfluss auf AMD.)
+- SMCI (abwaerts): hold – Kurs 26.70
 
 ## Portfolio (gehaltene Wertpapiere)
 
