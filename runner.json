@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9353999699150429,
+  "fx_rate_to_eur": 0.9357000471050894,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2598,6 +2598,10 @@
     {
       "time": "2026-12-28T10:34:11+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T10:39:16+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3126,13 +3130,14 @@
       "6dc0f522-3e50-37ed-9653-392f8c8fb2fe",
       "350569f5-029d-3688-bf88-57c846e85ec9",
       "ad346663-4cc3-3d98-9db8-30af6ff87a6e",
-      "e9c68d7f-11ee-3567-855f-15089a793711",
+      "781455e8-18f1-39f0-b00f-72b40e0ff01b",
       "3df5f1de-2f1a-37d2-a425-ba8f873c65c9",
       "b9461b2f-9558-35f2-a1e8-5a4a914d05c3",
       "a20e2087-7896-32dc-95e7-496c66e54c2b",
       "1ced9916-0c9b-3e62-af97-7b63a1b7ec45",
       "7538f427-6a1d-36ce-9086-3704729d7ecc",
       "a6661f5f-dcc9-3527-b4b3-ab13488c8bc0",
+      "e9c68d7f-11ee-3567-855f-15089a793711",
       "8e011601-2808-3be4-9457-a8ff50df3f7f",
       "fa654d6f-b4e9-3518-a278-a0da1ef85a26",
       "8d25f6b6-95b9-385e-af43-2a4a70a59103",
@@ -3413,8 +3418,7 @@
       "b3dd424f-5bac-3f38-b99d-9690cb2f77a0",
       "bd620703-d3e2-3109-9d19-5ba0be839f08",
       "0b6378fb-862e-3a56-8c04-2dba06eab952",
-      "efe95df9-7144-3937-8973-73348987bdb7",
-      "e7ac1870-15b3-4c48-8987-ef0a66833e0e"
+      "efe95df9-7144-3937-8973-73348987bdb7"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4441,6 +4445,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "f020367a-9f10-3692-b80c-b6da7b697906",
       "bca12971-667d-36d1-9efa-d1990aae744f",
       "884e0714-ae99-3154-92db-ef1f9b638add",
       "cf003799-93f0-326d-91fe-e56d5ed2a418",
@@ -4645,6 +4650,7 @@
     "ANT": [
       "abfcd422-8f00-3273-80c2-041a44d2ee6c",
       "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f",
+      "4c6671a3-648a-375d-8dde-6a3e48a690cd",
       "f74d9f2d-4e5a-38cb-a486-43dc023800c9",
       "dd21bfbb-8483-3305-ae7c-bcef7d527c4d",
       "c99b83d9-3789-3c4e-b750-2297fc4eeb11",
@@ -4941,8 +4947,7 @@
       "aa6870aa-d0e0-3021-bc22-26bd7ecc66cb",
       "de23152a-aa1b-3778-8887-bcc493f5e5a0",
       "67d8bcb0-6812-3a42-84fa-cfa2c199da6a",
-      "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a",
-      "00af4bd9-4fae-32b3-acc9-2d15fce94010"
+      "9779e7ba-8c5e-3da9-9dc9-dae2cf9ff80a"
     ]
   },
   "last_check": {
@@ -4962,34 +4967,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T14:51:55+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T15:06:47+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T15:06:48+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T15:06:49+00:00",
       "symbol": "GOOGL",
@@ -6863,6 +6840,35 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T10:38:51+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T10:39:05+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "positive Schlagzeilen und stabiler Makro背景信息：当前策略基于每日蜡烛图进行操作，直到次日收盘才能看到结果；可口可乐（KO）不在当前的投资组合中。最近的新闻文章对比了Kimberly-Clark和可口可乐作为分红股票的投资价值，但没有提供新的关键信息或市场动向。宏观经济指标显示相对稳定，未出现需要立即行动的不利因素。",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T10:39:15+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze).",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6932,8 +6938,8 @@
     "ANT": {
       "since": "2026-12-26T04:29:09+00:00",
       "timeframe": "1d",
-      "count": 4,
-      "reason": ""
+      "count": 5,
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze)."
     },
     "AAPL": {
       "since": "2026-12-27T15:08:33+00:00",
@@ -6955,7 +6961,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T10:34:11+00:00",
+    "time": "2026-12-28T10:39:16+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
