@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,365.00 |
+| Startkapital | 10,000.00 | 9,366.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,399.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,399.92** |
+| Liquidität (Cash) | 10,037.29 | 9,400.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,400.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.24 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.27 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.71
-- MSFT (aufwaerts): hold – Kurs 464.20
-- NVDA (volatil): hold – Kurs 139.99; 1 neue Meldung(en), Sprachmodell: unveraendert (nebenbei menitioniert, nicht direkt relevant)
-- AMZN (aufwaerts): hold – Kurs 273.16
-- GOOGL (abwaerts): hold – Kurs 288.60
-- META (aufwaerts): hold – Kurs 726.03
-- JPM (seitwaerts): hold – Kurs 311.24
-- XOM (aufwaerts): hold – Kurs 161.16
+- AAPL (aufwaerts): hold – Kurs 343.98
+- MSFT (aufwaerts): hold – Kurs 464.39
+- NVDA (volatil): hold – Kurs 140.43
+- AMZN (aufwaerts): hold – Kurs 273.27
+- GOOGL (abwaerts): hold – Kurs 288.57
+- META (aufwaerts): hold – Kurs 726.54
+- JPM (seitwaerts): hold – Kurs 311.34
+- XOM (aufwaerts): hold – Kurs 161.13
 - KO (aufwaerts): hold – Kurs 95.12
-- SPY (seitwaerts): hold – Kurs 736.39; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine einzelne Aktie (Comfort Systems) und hat keine direkte Auswirkung auf den SPY ETF. Die aktuelle Strategie auf Tageskerzen wartet auf weitere Informationen.)
+- SPY (seitwaerts): hold – Kurs 736.67
 - SH (abwaerts): hold – Kurs 33.32
-- PSQ (abwaerts): hold – Kurs 26.54
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.39 außerhalb der Kaufzone 142.81–150.34, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 382.17
-- PLTR (aufwaerts): hold – Kurs 205.60; 1 neue Meldung(en), Sprachmodell: unveraendert (kein relevantes Ereignis für PLTR)
-- COIN (abwaerts): hold – Kurs 97.12; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Gewinnwarnung und IT-Sicherheitsprobleme, die die Zukunft des Unternehmens betreffen.)
-- AMD (aufwaerts): hold – Kurs 470.55
-- SMCI (abwaerts): hold – Kurs 26.63
+- PSQ (abwaerts): hold – Kurs 26.53
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.07 außerhalb der Kaufzone 142.78–150.28, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 381.95
+- PLTR (aufwaerts): hold – Kurs 205.27
+- COIN (abwaerts): hold – Kurs 97.42
+- AMD (aufwaerts): hold – Kurs 470.98
+- SMCI (abwaerts): hold – Kurs 26.65
 
 ## Portfolio (gehaltene Wertpapiere)
 
