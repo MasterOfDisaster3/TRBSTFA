@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,406.95 |
 | **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.34 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.32 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
-- PSQ (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 344.27
+- MSFT (aufwaerts): hold – Kurs 464.57
+- NVDA (volatil): hold – Kurs 140.18; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Nvidia erwähnt geopolitische Risiken mit Verkaufsumsätzen, die die Geschäftsstruktur stark beeinflussen könnten.)
+- AMZN (aufwaerts): hold – Kurs 273.85
+- GOOGL (abwaerts): hold – Kurs 289.95
+- META (aufwaerts): hold – Kurs 730.15
+- JPM (seitwaerts): hold – Kurs 311.13
+- XOM (aufwaerts): hold – Kurs 161.10
+- KO (aufwaerts): hold – Kurs 95.11
+- SPY (seitwaerts): hold – Kurs 737.06
+- SH (abwaerts): hold – Kurs 33.28
+- PSQ (abwaerts): hold – Kurs 26.51
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.07 außerhalb der Kaufzone 142.68–150.08, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (neue Nachrichten beziehen sich auf einen langfristigen Analysten, der sich zu Tesla äußert. Dies ist kein direkter Kursinhalt und hat bisher keine beeinflussten Trends.)
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Artikel spricht von einem zukünftigen AI-Growth-Prognosis von Apollo und weist auf eine Bedingung hin. Dieses Ereignis bet trifft die Strategie nicht direkt und ist noch nicht in den Kurs eingepreist.)
-- SMCI (abwaerts): hold – Kein Signal
+- TSLA (seitwaerts): hold – Kurs 383.75; 1 neue Meldung(en), Sprachmodell: unveraendert (geopolitische Entwicklungen haben im Rahmen der Strategie aktuell keine Kurswirkung.)
+- PLTR (aufwaerts): hold – Kurs 205.90
+- COIN (abwaerts): hold – Kurs 97.47
+- AMD (aufwaerts): hold – Kurs 470.94; 3 neue Meldung(en), Sprachmodell: unveraendert (keine direkten Firmenereignisse, die die aktuelle Strategie betreffen. Die Nachrichten beziehen sich auf höhere Management-Aktivitäten bei AMD und Marktreize für das Unternehmen, die aber im Rahmen der Strategie noch nicht sichtbar sind.)
+- SMCI (abwaerts): hold – Kurs 26.57
 
 ## Portfolio (gehaltene Wertpapiere)
 
