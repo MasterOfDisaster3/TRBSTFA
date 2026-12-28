@@ -4,14 +4,14 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,365.00 |
+| Startkapital | 10,000.00 | 9,364.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,399.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,399.92** |
+| Liquidität (Cash) | 10,037.29 | 9,398.92 |
+| **Depotwert gesamt** | **10,037.29** | **9,398.92** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
 - TSLA (seitwaerts): hold – Kurs 393.52
 - PLTR (aufwaerts): hold – Kurs 208.16
 - COIN (abwaerts): hold – Kurs 101.72
-- AMD (aufwaerts): hold – Kurs 481.10
+- AMD (aufwaerts): hold – Kurs 481.10; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - SMCI (abwaerts): hold – Kurs 27.68
 
 ## Portfolio (gehaltene Wertpapiere)
