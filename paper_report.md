@@ -9,28 +9,27 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,405.94 |
 | **Depotwert gesamt** | **10,037.29** | **9,405.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.37 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
-- PSQ (abwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.20 außerhalb der Kaufzone 142.79–150.30, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Musk bemerkt, dass TSLA's FSD bei Gleißungsstellen zu vorsichtig ist, was möglicherweise die Geschwindigkeit von Robotaxis beeinträchtigt. Dies ist ein internes Produktions- oder Entwicklungsnachrichten und hat keinen direkten Einfluss auf den Kurs.)
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Makroindikatoren stabil, keine direkte Auswirkung auf COIN, Nachrichten beziehen sich auf andere Unternehmen.)
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- AAPL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- MSFT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- NVDA: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- AMZN: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- GOOGL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- META: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- JPM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- XOM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- KO: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- SPY: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- SH: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- PSQ: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- ANT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- TSLA: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- PLTR: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- COIN: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- AMD: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- SMCI: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
 
 ## Portfolio (gehaltene Wertpapiere)
 
