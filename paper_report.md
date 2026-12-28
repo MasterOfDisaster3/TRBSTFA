@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,372.00 |
+| Startkapital | 10,000.00 | 9,373.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,406.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
+| Liquidität (Cash) | 10,037.29 | 9,407.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,407.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.44 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.50 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.19
-- MSFT (aufwaerts): hold – Kurs 465.36
-- NVDA (volatil): hold – Kurs 140.40
-- AMZN (aufwaerts): hold – Kurs 274.10
-- GOOGL (abwaerts): hold – Kurs 290.34; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- META (aufwaerts): hold – Kurs 732.26
-- JPM (seitwaerts): hold – Kurs 311.52
-- XOM (aufwaerts): hold – Kurs 161.15
-- KO (aufwaerts): hold – Kurs 95.10
-- SPY (aufwaerts): hold – Kurs 737.82
-- SH (abwaerts): hold – Kurs 33.25
-- PSQ (abwaerts): hold – Kurs 26.47
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.29 außerhalb der Kaufzone 142.70–150.12, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 383.88
-- PLTR (aufwaerts): hold – Kurs 206.64
-- COIN (abwaerts): hold – Kurs 97.76
-- AMD (aufwaerts): hold – Kurs 471.95
-- SMCI (abwaerts): hold – Kurs 26.58
+- AAPL (aufwaerts): hold – Kurs 344.64
+- MSFT (aufwaerts): hold – Kurs 465.55
+- NVDA (volatil): hold – Kurs 140.42; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten beziehen sich auf künftige Anlageentscheidungen von Cathie Wood und Prognosen, die noch nicht konkrete Auswirkungen auf die Aktie haben. Die strategische Position bleibt unverändert, da keine neuen, kursrelevanten Ereignisse vorliegen.)
+- AMZN (aufwaerts): hold – Kurs 274.37
+- GOOGL (abwaerts): hold – Kurs 290.74
+- META (aufwaerts): hold – Kurs 732.84
+- JPM (seitwaerts): hold – Kurs 311.60
+- XOM (aufwaerts): hold – Kurs 161.21
+- KO (aufwaerts): hold – Kurs 95.11
+- SPY (aufwaerts): hold – Kurs 738.27
+- SH (abwaerts): hold – Kurs 33.24
+- PSQ (abwaerts): hold – Kurs 26.45
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.34 außerhalb der Kaufzone 142.71–150.13, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 384.20; 1 neue Meldung(en), Sprachmodell: unveraendert (Cathie Wood's investment activities do not directly impact Tesla's stock price at this time, as she is investing in a different company. The information is more relevant to TSMC and Nvidia.)
+- PLTR (aufwaerts): hold – Kurs 207.10; 2 neue Meldung(en), Sprachmodell: unveraendert (keine Kursrelevanten Ereignisse im Fremden Text)
+- COIN (abwaerts): hold – Kurs 97.85
+- AMD (aufwaerts): hold – Kurs 472.98
+- SMCI (abwaerts): hold – Kurs 26.65
 
 ## Portfolio (gehaltene Wertpapiere)
 
