@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9367999566700002,
+  "fx_rate_to_eur": 0.936699953134898,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2702,6 +2702,10 @@
     {
       "time": "2026-12-28T12:44:25+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T12:49:22+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2932,13 +2936,14 @@
       "7aab1953-5c91-399b-bf19-812e9652f73c",
       "9660d3fb-d80b-3c4d-9274-fe0abfe1b31a",
       "317379e4-7043-3518-8e6c-608b866c373c",
-      "ac3bc5e6-1446-3833-bc95-3064e9e8ddba",
+      "382363c0-ce74-3576-a4ab-974235e1c625",
       "dec87aef-7bfd-3630-b3e2-acd59bed41cc",
       "abfcd422-8f00-3273-80c2-041a44d2ee6c",
       "c151d334-eaba-361d-8f2e-e4a9627d703d",
       "be15aa34-3791-3701-ace6-8ecb06db1bcf",
       "8ce37f41-3ccc-33db-ac39-0d2221ec53be",
       "19a6f891-f654-3eda-824f-6f8574d2451c",
+      "ac3bc5e6-1446-3833-bc95-3064e9e8ddba",
       "4d1e76d2-8c37-3b9a-9fff-251d4837c685",
       "625631e3-e451-3ded-82e5-1a570b385cbe",
       "8c419f46-2ef0-34ea-8918-c8221fcd4d9f",
@@ -3218,8 +3223,7 @@
       "ad72de91-86f1-3c8f-b71c-4ba588f6214e",
       "5ba36f3a-77cf-3633-b03d-3472efb7ac27",
       "37ecbcf7-f935-34a0-b75d-296354dcccc7",
-      "bd5e16cf-8f22-3a38-af56-4e19bacb2c05",
-      "adca3a83-bb8a-4a81-8995-c3a3dda68ea0"
+      "bd5e16cf-8f22-3a38-af56-4e19bacb2c05"
     ],
     "NVDA": [
       "b47740b1-3961-332b-9f7d-987ec711355f",
@@ -3230,7 +3234,6 @@
       "33e7924b-c9bb-3cef-8e6b-67000597e93d",
       "a2cb5517-ad1e-3892-bac9-65707d83b1a2",
       "81e92723-0fec-3c16-bf67-54facfa36da8",
-      "6e8f032d-0014-385b-871a-d1b636c46361",
       "4901b6c1-737b-3c6f-a2ed-cffb517ad0c3",
       "86664223-532e-37a6-a234-2350cf24639a",
       "dbd1951e-b42b-3415-8185-bc86d890ffdf",
@@ -3242,6 +3245,8 @@
       "c8135438-17af-369b-a23a-cfc27e0f6811",
       "dec87aef-7bfd-3630-b3e2-acd59bed41cc",
       "75dd0499-7f25-3b98-8e6f-a6b9ebc84149",
+      "18861633-cd8c-38c8-aa26-9098d48fd2aa",
+      "6e8f032d-0014-385b-871a-d1b636c46361",
       "8ccce98d-2710-393e-ba47-d85a09772523",
       "010b0eb3-cb23-3009-bf82-cbae833a9878",
       "781455e8-18f1-39f0-b00f-72b40e0ff01b",
@@ -3520,8 +3525,7 @@
       "bef18aef-5e20-3bdb-89f4-5a9c6255d157",
       "d3660535-c089-3d1e-833f-bf6143aa6c85",
       "19473963-839a-3eb0-b93d-6b98715083f1",
-      "bad0a6c6-c12c-4211-bedc-07570c19d02d",
-      "112397a1-d56c-475c-a66c-7b6368c2acea"
+      "bad0a6c6-c12c-4211-bedc-07570c19d02d"
     ],
     "AMZN": [
       "2b1af07b-aa21-3ffb-a3b8-7f4d4ab7e367",
@@ -3827,6 +3831,7 @@
     ],
     "GOOGL": [
       "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
+      "18861633-cd8c-38c8-aa26-9098d48fd2aa",
       "81805d26-4087-3986-b237-a25095c36452",
       "dec87aef-7bfd-3630-b3e2-acd59bed41cc",
       "a0eb64cb-3ff3-3222-a2ac-3e4406654f97",
@@ -4124,8 +4129,7 @@
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
       "f23340d8-cc4c-38d5-a611-6d521240dcf5",
       "11777987-ba33-3b5a-8b21-81427c52c184",
-      "4c4ba5f5-4bcf-39ab-8564-5fef6a7e036c",
-      "d92f7275-9232-355d-951e-5a6837030ec0"
+      "4c4ba5f5-4bcf-39ab-8564-5fef6a7e036c"
     ],
     "META": [
       "5557fee0-bdcb-3c51-9494-2377ee3f0667",
@@ -4754,8 +4758,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5203,35 +5207,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-26T04:27:53+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-26T04:27:54+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "neuere positive Nachrichten betreffen die Firma direkt, aber ohne eindeutige Indikation, dass diese Nachricht die laufende Strategie betreffen würde. Zudem sind die Kursentwicklungen und Makroindikatoren momentan neutral.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-26T04:28:15+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Die Cancellation eines Biopics von Sam Altman hat keinerlei direkten Einfluss auf die Geschäftsfähigkeit und die zukünftige Leistung von Amazon. Dieses Ereignis ist eher ein Unterhaltungsaspekt und dürfte den Markt nur minimal beeinflussen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-26T04:28:37+00:00",
       "symbol": "GOOGL",
@@ -7110,6 +7085,33 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T12:48:51+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T12:48:53+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T12:48:56+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7214,7 +7216,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T12:44:25+00:00",
+    "time": "2026-12-28T12:49:22+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
