@@ -21,7 +21,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9342 EUR.
 - META (aufwaerts): hold – Kurs 736.89
 - JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
-- KO (aufwaerts): hold – Kurs 94.07; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- KO (aufwaerts): hold – Kurs 94.07
 - SPY (aufwaerts): hold – Kurs 740.23
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30

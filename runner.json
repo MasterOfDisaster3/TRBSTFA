@@ -2382,6 +2382,10 @@
     {
       "time": "2026-12-28T01:04:21+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T01:34:13+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2397,8 +2401,8 @@
       "e38fcf20-eae1-3ead-a4c0-7a2e00400761",
       "6074ac74-ad6f-3b9c-b775-d332b33d59ec",
       "d253d329-a28a-36d9-8fe6-e76776ff926e",
-      "383a70ba-197d-4eea-9141-292a81b3aa8b",
       "ecbd006f-6d5f-35d2-aeba-5e40dafb1a65",
+      "4ca942d1-d386-3e06-86bc-ebcd17114529",
       "d9eed03c-6c24-3029-bfae-db1f59d6d607",
       "19a6f891-f654-3eda-824f-6f8574d2451c",
       "7e143cb7-99a5-4206-b964-504637657403",
@@ -2409,6 +2413,7 @@
       "8c419f46-2ef0-34ea-8918-c8221fcd4d9f",
       "a984c47f-baef-3006-9ba1-cc4e81836b0c",
       "890499f6-a0d6-300f-b72c-b18c9d4898de",
+      "383a70ba-197d-4eea-9141-292a81b3aa8b",
       "87f62824-11b6-35ac-8095-0b00027f3768",
       "1592a8b5-ceac-3727-8e03-cbd89b3fc92a",
       "414ef8e1-c84a-3def-b6ad-97aac8fe0aa5",
@@ -2904,7 +2909,7 @@
       "cda9c91e-2d69-35cb-bf03-95a5c8a9b834",
       "d803d91a-9893-3ef5-94dc-9d56821eb33b",
       "e3642c49-7e44-301a-811c-139477b696f7",
-      "440bf52e-e3d7-377d-8ec5-9dc1916a92df",
+      "011c2563-7976-3506-ad38-2556fe539e38",
       "f1ac9450-480a-3b38-b9aa-1b32d1371080",
       "887acafd-1284-31f8-9b8c-565c8041ea65",
       "fdef8396-56a4-3738-b459-a2aa0c672f63",
@@ -2914,8 +2919,9 @@
       "da9d49c3-7502-39df-a056-d6b4b8019148",
       "3c374908-c753-3df3-911b-3eb1d428f5f9",
       "6516fd98-4d13-3e60-b4b6-bab37c50babe",
-      "857fe376-ce98-35d3-928c-5fe98e6a23f8",
       "abd7a11b-c744-40e7-a97d-f16a0345259e",
+      "440bf52e-e3d7-377d-8ec5-9dc1916a92df",
+      "857fe376-ce98-35d3-928c-5fe98e6a23f8",
       "59670786-a834-314a-a4ba-06313988fc8b",
       "fb1c4485-57e6-32d6-ba49-2ba9579dd566",
       "9cbe9995-dcd0-3313-9d06-c4a33598def9",
@@ -3194,8 +3200,7 @@
       "7542a267-a184-36d4-8ae1-87425265b220",
       "20162f46-3b77-347f-8ea5-a155541bf64b",
       "aec97d4c-c13f-3c21-b14a-2e0e37d590d1",
-      "0d00cf92-6156-3292-9861-bf8cda428a98",
-      "d69df424-83c8-39d9-b779-1d39435bf650"
+      "0d00cf92-6156-3292-9861-bf8cda428a98"
     ],
     "AMZN": [
       "982f0858-8bfc-32ed-9e39-1dcfb860865a",
@@ -4738,25 +4743,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T08:07:02+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beinhalten sowohl positive als auch negative Indikationen, und es gibt keine klaren Anzeichen für einen schnellen Kursumschwung. Die Strategie rechnet auf dem Tageskerzenrahmen, und die nächste Kerze beendet erst mit dem Tagesabschluss. Geopolitische Unsicherheit und Makroindikatore",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T09:23:45+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T09:41:26+00:00",
       "symbol": "ANT",
@@ -6644,6 +6630,24 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T01:33:41+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T01:33:47+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6736,7 +6740,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T01:04:21+00:00",
+    "time": "2026-12-28T01:34:13+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
