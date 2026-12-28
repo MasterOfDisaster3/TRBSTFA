@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9371999750187499,
+  "fx_rate_to_eur": 0.9372999806251745,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2986,6 +2986,10 @@
     {
       "time": "2026-12-28T18:39:20+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T18:44:19+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3824,6 +3828,7 @@
     ],
     "AMZN": [
       "5b519324-e1b1-4ddc-8ac1-01c8c450c0c5",
+      "5b7525f0-9951-348c-a3a6-387531f3d821",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "adaae88c-923c-3069-9898-1c2c450bb49e",
       "09a64ff1-4faa-3ddd-bda4-b8465a26285d",
@@ -3841,7 +3846,6 @@
       "1aa336d0-f282-3819-b5ab-415427f81675",
       "83243902-9a8f-349e-be47-a9c0510a7c42",
       "bd30691d-1520-3d03-98a2-a033e49c11d6",
-      "5b7525f0-9951-348c-a3a6-387531f3d821",
       "05e5d25f-539e-3347-a1ef-a9c75f0d5b3b",
       "31f97f78-10de-3ce0-89bd-f429084245dc",
       "59efc6b7-fab6-39aa-bcef-03d20ecce81a",
@@ -4427,7 +4431,7 @@
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6"
     ],
     "META": [
-      "1582baf2-94f3-47f7-a2db-f300b4861319",
+      "e168172c-41d3-335f-9fbc-2d80fc97ba78",
       "adaae88c-923c-3069-9898-1c2c450bb49e",
       "1aa336d0-f282-3819-b5ab-415427f81675",
       "ead74b93-9c3a-39eb-8909-3440147cc235",
@@ -4444,6 +4448,7 @@
       "bec8dcaf-0256-3d5a-bfb4-37fd61377164",
       "fa4d3a70-4a79-300e-843d-d9b6b25929f9",
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
+      "1582baf2-94f3-47f7-a2db-f300b4861319",
       "2468241a-5d0a-39ff-9812-1427e2491007",
       "bf591015-a108-3f31-bf54-5d169a3e5a14",
       "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
@@ -5134,6 +5139,7 @@
       "d90831c2-ae84-39e7-b731-268928830030",
       "d39b86ff-4643-4507-b7e4-888b4f88eb62",
       "49fb7a46-7cff-4e9a-a737-6caa7b41927f",
+      "e168172c-41d3-335f-9fbc-2d80fc97ba78",
       "3c2e9a44-7dc7-3cb0-ac5a-fc3304681a32",
       "0ef8ffac-0b3c-3b57-9112-37a81effec29",
       "1582baf2-94f3-47f7-a2db-f300b4861319",
@@ -5416,8 +5422,7 @@
       "6aa715c8-e7ee-3008-b85d-fd224f7115d7",
       "617abfde-67c4-33d1-8f3c-7d6733f30c13",
       "18fc0283-cdab-481f-8cdf-5a2cf11f9bf3",
-      "801449fc-83e9-3032-924e-08e900479cf8",
-      "333e2d19-c577-3c35-9592-30de617042c1"
+      "801449fc-83e9-3032-924e-08e900479cf8"
     ],
     "TSLA": [
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
@@ -5431,7 +5436,7 @@
       "4799f803-b1c8-33b4-9b88-2571c9208f5a",
       "c7b6b763-a69c-3636-8dd5-fdb545f919c6",
       "d161d7a7-3d27-3dab-98bf-906e9579d33a",
-      "68d514be-4917-334a-8202-28867302ea6b",
+      "0e7f9f8c-d43d-325b-99e0-f6b9b028315c",
       "4e5e8997-514c-3ad9-8e05-3d239d194f67",
       "74e38dfc-1310-39ed-b3a5-28b1a0f1d637",
       "10a637f4-d6ce-3645-b3e5-61522c40dbdf",
@@ -5439,6 +5444,7 @@
       "e71a2e04-a4e8-3090-a9f1-59e282555914",
       "0f3deb3f-62e9-3aab-883b-aae8be001376",
       "1ed2428c-3791-3d5a-b29b-0b564dc6ea74",
+      "68d514be-4917-334a-8202-28867302ea6b",
       "903084e6-2e0d-343c-ae02-e563ed1a25c7",
       "eda8ae55-8f54-3683-9f14-70b5106b6f32",
       "75dd0499-7f25-3b98-8e6f-a6b9ebc84149",
@@ -5616,56 +5622,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T18:38:54+00:00",
-    "MSFT": "2026-12-28T18:38:55+00:00",
-    "NVDA": "2026-12-28T18:38:56+00:00",
-    "AMZN": "2026-12-28T18:38:58+00:00",
-    "GOOGL": "2026-12-28T18:38:57+00:00",
-    "META": "2026-12-28T18:39:01+00:00",
-    "JPM": "2026-12-28T18:38:00+00:00",
-    "XOM": "2026-12-28T18:38:57+00:00",
-    "KO": "2026-12-28T18:39:06+00:00",
-    "SPY": "2026-12-28T18:39:07+00:00",
-    "SH": "2026-12-28T18:38:55+00:00",
-    "PSQ": "2026-12-28T18:39:02+00:00",
-    "ANT": "2026-12-28T18:39:08+00:00",
-    "TSLA": "2026-12-28T18:39:12+00:00",
-    "PLTR": "2026-12-28T18:39:10+00:00",
-    "COIN": "2026-12-28T18:39:11+00:00",
-    "AMD": "2026-12-28T18:39:15+00:00",
-    "SMCI": "2026-12-28T18:39:18+00:00"
+    "AAPL": "2026-12-28T18:43:53+00:00",
+    "MSFT": "2026-12-28T18:43:57+00:00",
+    "NVDA": "2026-12-28T18:43:58+00:00",
+    "AMZN": "2026-12-28T18:43:58+00:00",
+    "GOOGL": "2026-12-28T18:44:01+00:00",
+    "META": "2026-12-28T18:44:02+00:00",
+    "JPM": "2026-12-28T18:43:52+00:00",
+    "XOM": "2026-12-28T18:44:03+00:00",
+    "KO": "2026-12-28T18:43:43+00:00",
+    "SPY": "2026-12-28T18:44:05+00:00",
+    "SH": "2026-12-28T18:43:48+00:00",
+    "PSQ": "2026-12-28T18:44:01+00:00",
+    "ANT": "2026-12-28T18:44:09+00:00",
+    "TSLA": "2026-12-28T18:44:10+00:00",
+    "PLTR": "2026-12-28T18:44:08+00:00",
+    "COIN": "2026-12-28T18:44:13+00:00",
+    "AMD": "2026-12-28T18:44:16+00:00",
+    "SMCI": "2026-12-28T18:44:14+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T14:19:16+00:00",
-      "symbol": "SMCI",
-      "decision": "unveraendert",
-      "reason": "Einzelne Nutzer verloren Geld durch Dilution Plan, kein Kursrelevantes Ereignis.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T14:23:54+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "neu_pruefen",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T14:24:01+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T14:24:12+00:00",
       "symbol": "PLTR",
@@ -7544,6 +7521,35 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T18:44:03+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T18:44:12+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T18:44:13+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Musk erwähnt GE Vernova im Zusammenhang mit dem Elektrizitätsnachschlag, was für Tesla eher ein positiver Aspekt ist. Die Strategie rechnet auf der Tagesbasis, und es gibt aktuell keine Indikationen, dass dies das aktuelle Trading-Potential beeinträchtigt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7551,15 +7557,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 154.41,
+      "last": 154.94,
       "anchor": 113.8,
       "zone": [
-        142.71,
-        150.14
+        142.77,
+        150.25
       ],
       "action": "abwarten",
-      "why": "Kurs 154.41 außerhalb der Kaufzone 142.71–150.14, kein Ausbruch",
-      "time": "2026-12-28T18:39:08+00:00"
+      "why": "Kurs 154.94 außerhalb der Kaufzone 142.77–150.25, kein Ausbruch",
+      "time": "2026-12-28T18:44:09+00:00"
     }
   },
   "news_block": {
@@ -7666,7 +7672,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T18:39:20+00:00",
+    "time": "2026-12-28T18:44:19+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
