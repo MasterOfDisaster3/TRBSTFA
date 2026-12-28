@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,371.00 |
+| Startkapital | 10,000.00 | 9,372.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,405.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,405.94** |
+| Liquidität (Cash) | 10,037.29 | 9,406.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.35 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.34 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.72
-- MSFT (aufwaerts): hold – Kurs 464.64
-- NVDA (volatil): hold – Kurs 139.82
-- AMZN (aufwaerts): hold – Kurs 273.42
-- GOOGL (abwaerts): hold – Kurs 289.52; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile weist darauf hin, dass Wall Street den Aktien von Alphabet (GOOGL) positive Bewertungen gibt, jedoch gibt sie keinen neuen Kursbewegungsgrund. Die strategische Reaktion auf die nächste Kerze bleibt unverändert, da keine dringende Handlung notwendig scheint.)
-- META (aufwaerts): hold – Kurs 728.42
-- JPM (seitwaerts): hold – Kurs 311.37
-- XOM (aufwaerts): hold – Kurs 161.27
-- KO (aufwaerts): hold – Kurs 95.21
-- SPY (seitwaerts): hold – Kurs 737.16
-- SH (abwaerts): hold – Kurs 33.28
-- PSQ (abwaerts): hold – Kurs 26.52
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.12 außerhalb der Kaufzone 142.68–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 383.47
-- PLTR (aufwaerts): hold – Kurs 205.82
-- COIN (abwaerts): hold – Kurs 97.63
-- AMD (aufwaerts): hold – Kurs 469.73
-- SMCI (abwaerts): hold – Kurs 26.56
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.07 außerhalb der Kaufzone 142.68–150.08, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (neue Nachrichten beziehen sich auf einen langfristigen Analysten, der sich zu Tesla äußert. Dies ist kein direkter Kursinhalt und hat bisher keine beeinflussten Trends.)
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Artikel spricht von einem zukünftigen AI-Growth-Prognosis von Apollo und weist auf eine Bedingung hin. Dieses Ereignis bet trifft die Strategie nicht direkt und ist noch nicht in den Kurs eingepreist.)
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
