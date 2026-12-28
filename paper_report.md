@@ -4,24 +4,24 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,345.00 |
+| Startkapital | 10,000.00 | 9,341.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,379.85 |
-| **Depotwert gesamt** | **10,037.29** | **9,379.85** |
+| Liquidität (Cash) | 10,037.29 | 9,375.83 |
+| **Depotwert gesamt** | **10,037.29** | **9,375.83** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9345 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9341 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
-- MSFT (aufwaerts): hold – Kurs 466.63
-- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Potential für zukünftige Positiveentwicklung))
+- MSFT (aufwaerts): hold – Kurs 466.63; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Trump’s Offshoring Memo könnte die Strategie betreffen, da es Microsoft (MSFT) direkt betrifft und die Auswirkungen unklar sind.)
+- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Nvidia hat eine potenziell bedeutende Geschäftsmöglichkeit in der Bereich der AI, was die Geschäftsgrundlage der Firma beeinflussen könnte.)
 - AMZN (aufwaerts): hold – Kurs 274.21
 - GOOGL (abwaerts): hold – Kurs 292.91
 - META (aufwaerts): hold – Kurs 736.89
 - JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
-- KO (aufwaerts): hold – Kurs 94.07
+- KO (aufwaerts): hold – Kurs 94.07; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf eine positive Bewertung eines Konsumsektors, was für KO irrelevant ist. Die Makrolage zeigt stabile Indikatoren, und es gibt keine direkten Risiken für die Aktie KO.)
 - SPY (aufwaerts): hold – Kurs 740.23
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30

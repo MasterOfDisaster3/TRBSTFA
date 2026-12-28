@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9344999551053664,
+  "fx_rate_to_eur": 0.934099949467831,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2374,6 +2374,10 @@
     {
       "time": "2026-12-28T00:04:01+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T00:34:11+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2586,6 +2590,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "b1ea0e30-24e5-3c65-9e84-24776d6a9fb7",
       "6726b50f-589f-355e-94de-ad1e2af907ac",
       "0065960f-db96-373a-ba33-07bf0549faaa",
       "c2d23c68-4ab1-37fb-83a3-8be076a9c25e",
@@ -2884,10 +2889,10 @@
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce",
       "be73af04-789e-3c96-a9c2-135a1ca33bd3",
       "6f6c259a-47a9-3046-91fe-fcd4bfbaae87",
-      "ceb71838-0afd-338f-b633-ece73ee730a7",
-      "d8b74d2a-73e2-3255-b878-5cc710eca6db"
+      "ceb71838-0afd-338f-b633-ece73ee730a7"
     ],
     "NVDA": [
+      "7efd313a-9d01-3f41-a221-20b142e1d8bc",
       "f22648c0-e01b-36fb-8a81-703afe88d075",
       "a2e7e8a1-693e-3f3c-9663-5cc53f7129d2",
       "697a4ead-910c-31b3-946a-5d158985662d",
@@ -2903,11 +2908,12 @@
       "b93ca24f-ed6b-3c16-885b-6095ef65a35f",
       "7bfaad88-4e69-3086-87e9-c08e12916cba",
       "da9d49c3-7502-39df-a056-d6b4b8019148",
-      "59670786-a834-314a-a4ba-06313988fc8b",
+      "3c374908-c753-3df3-911b-3eb1d428f5f9",
       "6516fd98-4d13-3e60-b4b6-bab37c50babe",
       "857fe376-ce98-35d3-928c-5fe98e6a23f8",
-      "fb1c4485-57e6-32d6-ba49-2ba9579dd566",
       "abd7a11b-c744-40e7-a97d-f16a0345259e",
+      "59670786-a834-314a-a4ba-06313988fc8b",
+      "fb1c4485-57e6-32d6-ba49-2ba9579dd566",
       "9cbe9995-dcd0-3313-9d06-c4a33598def9",
       "126733de-1ffb-3db5-b11b-6d6d3eea804a",
       "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e",
@@ -3185,9 +3191,7 @@
       "20162f46-3b77-347f-8ea5-a155541bf64b",
       "aec97d4c-c13f-3c21-b14a-2e0e37d590d1",
       "0d00cf92-6156-3292-9861-bf8cda428a98",
-      "d69df424-83c8-39d9-b779-1d39435bf650",
-      "92aef790-9ed6-382f-9826-45e85eff86fd",
-      "f939f5de-0fbd-3a58-839d-3d3c2c663d19"
+      "d69df424-83c8-39d9-b779-1d39435bf650"
     ],
     "AMZN": [
       "982f0858-8bfc-32ed-9e39-1dcfb860865a",
@@ -4210,6 +4214,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "884e0714-ae99-3154-92db-ef1f9b638add",
       "cf003799-93f0-326d-91fe-e56d5ed2a418",
       "5fc3ec60-0154-3362-ab08-029e3810016d",
       "f04deaff-70f8-3efb-9b8b-febf13201553",
@@ -4218,7 +4223,6 @@
       "2f90d121-6234-34ef-bc09-ba66aed32ff3",
       "166d50ec-1ca1-3207-8cc8-15d57710cbf1",
       "12dfc6c6-7ecb-3b93-b5a1-dc8bcaa99859",
-      "69dc2b98-b965-31ae-b4fe-0ca57851ad25",
       "d47bdf99-0435-388c-8c6b-38be5497ca9a",
       "03be7bb1-9ca0-37d3-9764-512858d46924",
       "d0d44665-4abd-35cd-856b-728008204817",
@@ -4228,6 +4232,7 @@
       "f5e1c9cc-0550-3b8b-947e-882e9676cac1",
       "3eb604e4-9e1e-386f-88b7-557494c625e8",
       "3635d579-9c46-3a84-bab0-97134c38b291",
+      "69dc2b98-b965-31ae-b4fe-0ca57851ad25",
       "25e91ed7-3a29-37f9-a7bc-58d810efc985",
       "2ce2209f-9586-32be-980e-00b20ff789e9",
       "0dc963cc-0b16-3eab-a3c9-1f8fb3d0ee20",
@@ -4404,8 +4409,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4728,36 +4733,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T07:06:02+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "Mögliche politische Bedrohung durch Trumps Maßnahmen gegen White-Collar-Job-Offshoring könnten Microsoft betreffen, was ein neues Ereignis ist, das die Grundlage der Strategie ändern könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T07:23:46+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "Negative Schlagzeilen über AI-Kontroversen, welche die strategische Grundlage betreffen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T07:23:49+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Vergangenheit oder allgemeine Performance von Google und Alphabet, ohne spezifische Kursrelevante Ereignisse zu signalisieren. Die Strategie rechnet auf Tageskerzen, derzeit gibt es keinen Grund zur Eile.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T07:24:17+00:00",
       "symbol": "KO",
@@ -6635,6 +6610,36 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T00:33:46+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "Trump’s Offshoring Memo könnte die Strategie betreffen, da es Microsoft (MSFT) direkt betrifft und die Auswirkungen unklar sind.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T00:33:51+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Nvidia hat eine potenziell bedeutende Geschäftsmöglichkeit in der Bereich der AI, was die Geschäftsgrundlage der Firma beeinflussen könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T00:34:03+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf eine positive Bewertung eines Konsumsektors, was für KO irrelevant ist. Die Makrolage zeigt stabile Indikatoren, und es gibt keine direkten Risiken für die Aktie KO.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6674,8 +6679,8 @@
     "MSFT": {
       "since": "2026-12-25T07:06:05+00:00",
       "timeframe": "1d",
-      "count": 5,
-      "reason": ""
+      "count": 6,
+      "reason": "Trump’s Offshoring Memo könnte die Strategie betreffen, da es Microsoft (MSFT) direkt betrifft und die Auswirkungen unklar sind."
     },
     "AMZN": {
       "since": "2026-12-25T07:23:48+00:00",
@@ -6686,8 +6691,8 @@
     "NVDA": {
       "since": "2026-12-25T10:57:43+00:00",
       "timeframe": "1d",
-      "count": 7,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Potential für zukünftige Positiveentwicklung)"
+      "count": 8,
+      "reason": "Nvidia hat eine potenziell bedeutende Geschäftsmöglichkeit in der Bereich der AI, was die Geschäftsgrundlage der Firma beeinflussen könnte."
     },
     "GOOGL": {
       "since": "2026-12-25T10:57:54+00:00",
@@ -6727,7 +6732,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T00:04:01+00:00",
+    "time": "2026-12-28T00:34:11+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
