@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9362000465834021,
+  "fx_rate_to_eur": 0.9365000101033748,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2670,6 +2670,10 @@
     {
       "time": "2026-12-28T12:04:24+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T12:09:20+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2887,6 +2891,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
       "6e8f032d-0014-385b-871a-d1b636c46361",
       "90fea0cf-2004-3bf5-a6ef-a3253ee2e584",
       "698c5031-569c-3c2b-bd68-1c0a1af99cc2",
@@ -2905,7 +2910,6 @@
       "be15aa34-3791-3701-ace6-8ecb06db1bcf",
       "8ce37f41-3ccc-33db-ac39-0d2221ec53be",
       "19a6f891-f654-3eda-824f-6f8574d2451c",
-      "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
       "4d1e76d2-8c37-3b9a-9fff-251d4837c685",
       "625631e3-e451-3ded-82e5-1a570b385cbe",
       "8c419f46-2ef0-34ea-8918-c8221fcd4d9f",
@@ -4106,6 +4110,7 @@
       "5dc431d9-b51a-3eb9-932c-cd217a2c28f6",
       "844b99cf-7b81-38f5-acc8-d8363899fc3d",
       "2d31b009-a662-3100-b28d-ec672362fa1b",
+      "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
       "dec87aef-7bfd-3630-b3e2-acd59bed41cc",
       "aad0ee4d-e2bd-34ca-b598-e610854bc6fc",
       "7aab1953-5c91-399b-bf19-812e9652f73c",
@@ -4114,7 +4119,6 @@
       "317379e4-7043-3518-8e6c-608b866c373c",
       "ac3bc5e6-1446-3833-bc95-3064e9e8ddba",
       "0109fdf6-0b9d-3da5-a432-5463e1883a87",
-      "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
       "ea071512-8f47-38e9-8645-148be9869d7e",
       "b567a777-b4d6-3c65-93bf-0f1c3a8e901d",
       "a5be7b02-f5e5-3c88-bf27-b56af5a1b768",
@@ -4358,6 +4362,9 @@
       "648c3266-dc2f-34f6-b51b-562b10826121"
     ],
     "JPM": [
+      "e4727627-3b36-35f3-9dae-5c2c1b48e7a8",
+      "3bd62dba-caa1-34eb-9be7-7bc594d272e4",
+      "27b48782-706b-3648-8033-438e7c71e98f",
       "0fbc6281-55dc-3bd8-ad1a-b7d29279e5bd",
       "6d0c7f78-49b6-3d20-8d84-a2bc8b500ded",
       "c035b876-cb8e-346e-891d-413cd6a83930",
@@ -4735,9 +4742,9 @@
       "6f93ee9b-f207-36f6-b741-4009e3ff5d3f",
       "03411e24-6b30-3755-a762-9a6ae11fac56",
       "da49d592-6d04-3d94-b2da-561f31a41754",
+      "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
       "dbd1951e-b42b-3415-8185-bc86d890ffdf",
       "da9d49c3-7502-39df-a056-d6b4b8019148",
-      "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
       "1558d134-1db2-3a27-90bd-b5937a47817a",
       "520c9c79-27c6-3847-bf0f-8c5f878616fb",
       "5dc431d9-b51a-3eb9-932c-cd217a2c28f6",
@@ -5157,15 +5164,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T18:51:49+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T18:51:50+00:00",
       "symbol": "GOOGL",
@@ -7062,6 +7060,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T12:09:01+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7166,7 +7174,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T12:04:24+00:00",
+    "time": "2026-12-28T12:09:20+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
