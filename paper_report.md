@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,359.00 |
+| Startkapital | 10,000.00 | 9,361.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,393.90 |
-| **Depotwert gesamt** | **10,037.29** | **9,393.90** |
+| Liquidität (Cash) | 10,037.29 | 9,395.91 |
+| **Depotwert gesamt** | **10,037.29** | **9,395.91** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9359 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9361 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
-- MSFT (aufwaerts): hold – Kurs 466.63
-- NVDA (volatil): hold – Kurs 141.83
+- MSFT (aufwaerts): hold – Kurs 466.63; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.83; 2 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze).)
 - AMZN (aufwaerts): hold – Kurs 274.21
 - GOOGL (abwaerts): hold – Kurs 292.91
 - META (aufwaerts): hold – Kurs 736.89
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9359 EUR.
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 393.52
-- PLTR (aufwaerts): hold – Kurs 208.16
-- COIN (abwaerts): hold – Kurs 101.72; 1 neue Meldung(en), Sprachmodell: unveraendert (Rohstoffe und Makroindikatoren sind stabil, VIX in Abfall. Crypto-Markt irrelevant für COIN im aktuellen Kontext.)
-- AMD (aufwaerts): hold – Kurs 481.10; 1 neue Meldung(en), Sprachmodell: unveraendert (NVIDIA und AMD sind Konkurrenten, aber die Nachricht bezieht sich spezifischer auf NVIDIAs AI-Marktanteil. Für AMD hat das bisher keinen direkten Einfluss.)
+- TSLA (seitwaerts): hold – Kurs 393.52; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine Kursrelevanten Informationen zur Aktie TSLA enthalten.)
+- PLTR (aufwaerts): hold – Kurs 208.16; 1 neue Meldung(en), Sprachmodell: unveraendert (firma_neutral)
+- COIN (abwaerts): hold – Kurs 101.72; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Ranglisten von Gründern und trifft keine spezifischen Firmen wie COIN. Es gibt keine Kursrelevanten Informationen, und da keine Strategie aktiv ist, ist keine Änderung angebracht.)
+- AMD (aufwaerts): hold – Kurs 481.10
 - SMCI (abwaerts): hold – Kurs 27.68
 
 ## Portfolio (gehaltene Wertpapiere)
