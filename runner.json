@@ -2618,6 +2618,10 @@
     {
       "time": "2026-12-28T10:59:16+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T11:04:09+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2644,6 +2648,7 @@
       "2bc9460c-b71b-361f-a4a6-89d4fe784363",
       "520c9c79-27c6-3847-bf0f-8c5f878616fb",
       "8c419f46-2ef0-34ea-8918-c8221fcd4d9f",
+      "c95e8f79-e79c-4faf-90ee-67981cd8ca06",
       "a984c47f-baef-3006-9ba1-cc4e81836b0c",
       "d253d329-a28a-36d9-8fe6-e76776ff926e",
       "890499f6-a0d6-300f-b72c-b18c9d4898de",
@@ -4659,8 +4664,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4983,15 +4988,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T15:21:48+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T15:21:49+00:00",
       "symbol": "GOOGL",
@@ -6886,6 +6882,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T11:03:49+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6978,7 +6983,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T10:59:16+00:00",
+    "time": "2026-12-28T11:04:09+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
