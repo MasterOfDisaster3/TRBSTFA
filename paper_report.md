@@ -4,19 +4,19 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,368.00 |
+| Startkapital | 10,000.00 | 9,367.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,402.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,402.93** |
+| Liquidität (Cash) | 10,037.29 | 9,401.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,401.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
-- MSFT (aufwaerts): hold – Kurs 466.63; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile vergleicht die finanziellen Ausgaben von Amazon und Microsoft bezüglich AI. Dieses Vergleich ist firmenspezifisch und wird erst in der nächsten Tageskerze sichtbar, ob es die strategische Richtung der Aktie beeinflusst. Da die Strategie auf Tageskerzen basiert, ist die aktuelle Situa)
-- NVDA (volatil): hold – Kurs 141.83
-- AMZN (aufwaerts): hold – Kurs 274.21; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf die Finanzierung von KI-Projekten bei Amazon und Microsoft und weist keine klaren Kursrelevanz zu. Der Bericht dürfte weder eine stark negative noch positive Auswirkung haben, sondern eher eine Neutralität des aktuellen Marktsyntroms.)
+- MSFT (aufwaerts): hold – Kurs 466.63
+- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile vergleicht die Performance von NVDA mit AVGO im zukünftigen Jahr und bietet keine aktuelle Kursrelevanten Informationen für die laufende Strategie.)
+- AMZN (aufwaerts): hold – Kurs 274.21
 - GOOGL (abwaerts): hold – Kurs 292.91
 - META (aufwaerts): hold – Kurs 736.89
 - JPM (seitwaerts): hold – Kurs 311.50
