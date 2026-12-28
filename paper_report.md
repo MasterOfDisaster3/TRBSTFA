@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,369.00 |
+| Startkapital | 10,000.00 | 9,366.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,403.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,403.94** |
+| Liquidität (Cash) | 10,037.29 | 9,400.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,400.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (aufwaerts): hold – Kein Signal
-- SH (volatil): hold – Kein Signal
-- PSQ (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 345.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf das Verkaufen alter Apple-Geräte und hat keinen direkten Einfluss auf die Aktienstrategie oder den Wert von AAPL.)
+- MSFT (aufwaerts): hold – Kurs 466.63
+- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur Hinweis, kein Nachkauf (nicht im Portfolio): Die Schlagzeilen weisen darauf hin, dass es Exportproben bei Nvidia gibt, was keine direkte negativen Auswirkungen auf die Aktie bedeutet. Es ist eher ein Hinweis auf potenzielle zukünftige Entwicklungen. Da die Strategie auf Tageskerzen basiert und die Aktie nicht im Portfolio ist, bietet sich eine)
+- AMZN (aufwaerts): hold – Kurs 274.21
+- GOOGL (abwaerts): hold – Kurs 292.91
+- META (aufwaerts): hold – Kurs 736.89
+- JPM (seitwaerts): hold – Kurs 311.50; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf ein Ereignis im Bereich der Gesundheitswirtschaft und gibt keine klaren Kursanregungen für JPM. Die aktuelle Strategie rechnet auf dem Tagesrahmen, und es gibt keine dringenden Anhaltspunkte für eine Änderung der Strategie.)
+- XOM (aufwaerts): hold – Kurs 160.04
+- KO (aufwaerts): hold – Kurs 94.07
+- SPY (aufwaerts): hold – Kurs 740.23
+- SH (volatil): hold – Kurs 33.16
+- PSQ (abwaerts): hold – Kurs 26.30
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen (geopolitische Spannungen und Handelsbeschränkungen könnten die laufende Strategie beeinflussen)
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- TSLA (seitwaerts): hold – Kurs 393.52
+- PLTR (aufwaerts): hold – Kurs 208.16
+- COIN (abwaerts): hold – Kurs 101.72
+- AMD (aufwaerts): hold – Kurs 481.10; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf Exportproben zwischen Nvidia und einer anderen Firma und ist spezifisch und nicht direkt auf AMD zugeschnitten. Es handelt sich um keine Kursrelevanten Informationen im Kontext der aktuellen Strategie und Marktlage.)
+- SMCI (abwaerts): hold – Kurs 27.68
 
 ## Portfolio (gehaltene Wertpapiere)
 
