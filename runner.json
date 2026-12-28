@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9355000090331436,
+  "fx_rate_to_eur": 0.9353999699150429,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2398,6 +2398,10 @@
     {
       "time": "2026-12-28T03:04:18+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T03:34:11+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -2921,17 +2925,18 @@
       "697a4ead-910c-31b3-946a-5d158985662d",
       "aa60b3e3-99c6-30ad-b98e-5ff9e3224ba9",
       "cda9c91e-2d69-35cb-bf03-95a5c8a9b834",
+      "8e011601-2808-3be4-9457-a8ff50df3f7f",
       "011c2563-7976-3506-ad38-2556fe539e38",
       "f1ac9450-480a-3b38-b9aa-1b32d1371080",
       "887acafd-1284-31f8-9b8c-565c8041ea65",
       "fdef8396-56a4-3738-b459-a2aa0c672f63",
       "128d0e21-493c-3629-8db4-7cc118391252",
       "b93ca24f-ed6b-3c16-885b-6095ef65a35f",
-      "7bfaad88-4e69-3086-87e9-c08e12916cba",
       "8d25f6b6-95b9-385e-af43-2a4a70a59103",
       "3c374908-c753-3df3-911b-3eb1d428f5f9",
       "6516fd98-4d13-3e60-b4b6-bab37c50babe",
       "abd7a11b-c744-40e7-a97d-f16a0345259e",
+      "7bfaad88-4e69-3086-87e9-c08e12916cba",
       "d803d91a-9893-3ef5-94dc-9d56821eb33b",
       "e3642c49-7e44-301a-811c-139477b696f7",
       "da9d49c3-7502-39df-a056-d6b4b8019148",
@@ -3211,8 +3216,7 @@
       "68d4618d-436e-426b-bd1a-aa53a5f404ca",
       "3ea64957-05a4-3034-8b56-7bdcdb8b0ed3",
       "36493cbe-394e-3daf-a329-08bcbd54be88",
-      "659fa8dd-d536-3840-8e35-736791514941",
-      "7542a267-a184-36d4-8ae1-87425265b220"
+      "659fa8dd-d536-3840-8e35-736791514941"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4434,8 +4438,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4758,16 +4762,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T10:57:42+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Nvidia und Micron, TPU-Chips von Alphabet und ihre Auswirkungen auf Nvidia's Pricing Power)",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T10:57:44+00:00",
       "symbol": "AMZN",
@@ -6667,6 +6661,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T03:33:45+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6759,7 +6762,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T03:04:18+00:00",
+    "time": "2026-12-28T03:34:11+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
