@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.934099949467831,
+  "fx_rate_to_eur": 0.9342000228076177,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2378,6 +2378,10 @@
     {
       "time": "2026-12-28T00:34:11+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T01:04:21+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3497,6 +3501,7 @@
     ],
     "GOOGL": [
       "6b9ffb4e-8dcf-3c22-b951-05fe96fcc3ed",
+      "f74d9f2d-4e5a-38cb-a486-43dc023800c9",
       "e9a5e1dc-7afd-39e0-b369-e85b218d0c7f",
       "be15aa34-3791-3701-ace6-8ecb06db1bcf",
       "03411e24-6b30-3755-a762-9a6ae11fac56",
@@ -3794,8 +3799,7 @@
       "d54c4efd-689a-3807-b40b-fd4e418dfa87",
       "df233b79-e883-3f7b-847b-2f78f9752713",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
-      "14011f58-17dc-4bc9-9890-9cd7f1002e13",
-      "1042fb3c-3ddf-4c06-bba0-6ed331520bcc"
+      "14011f58-17dc-4bc9-9890-9cd7f1002e13"
     ],
     "META": [
       "be15aa34-3791-3701-ace6-8ecb06db1bcf",
@@ -4214,6 +4218,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "bca12971-667d-36d1-9efa-d1990aae744f",
       "884e0714-ae99-3154-92db-ef1f9b638add",
       "cf003799-93f0-326d-91fe-e56d5ed2a418",
       "5fc3ec60-0154-3362-ab08-029e3810016d",
@@ -4222,7 +4227,6 @@
       "03d515a8-d7af-3d22-8584-d166e063edf3",
       "2f90d121-6234-34ef-bc09-ba66aed32ff3",
       "166d50ec-1ca1-3207-8cc8-15d57710cbf1",
-      "12dfc6c6-7ecb-3b93-b5a1-dc8bcaa99859",
       "d47bdf99-0435-388c-8c6b-38be5497ca9a",
       "03be7bb1-9ca0-37d3-9764-512858d46924",
       "d0d44665-4abd-35cd-856b-728008204817",
@@ -4232,6 +4236,7 @@
       "f5e1c9cc-0550-3b8b-947e-882e9676cac1",
       "3eb604e4-9e1e-386f-88b7-557494c625e8",
       "3635d579-9c46-3a84-bab0-97134c38b291",
+      "12dfc6c6-7ecb-3b93-b5a1-dc8bcaa99859",
       "69dc2b98-b965-31ae-b4fe-0ca57851ad25",
       "25e91ed7-3a29-37f9-a7bc-58d810efc985",
       "2ce2209f-9586-32be-980e-00b20ff789e9",
@@ -4414,6 +4419,7 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "f74d9f2d-4e5a-38cb-a486-43dc023800c9",
       "c99b83d9-3789-3c4e-b750-2297fc4eeb11",
       "9f207871-5dfb-3dac-aee8-c2d1fd270d8c",
       "59670786-a834-314a-a4ba-06313988fc8b",
@@ -4426,7 +4432,6 @@
       "f85cccb7-c937-3e1f-92bc-9c131c29ef7a",
       "b567a777-b4d6-3c65-93bf-0f1c3a8e901d",
       "5a173089-cf44-33cd-8bf6-26f4974997b0",
-      "cccb0c68-9add-3b0a-93f6-d95ad7d7eb09",
       "03411e24-6b30-3755-a762-9a6ae11fac56",
       "da49d592-6d04-3d94-b2da-561f31a41754",
       "520c9c79-27c6-3847-bf0f-8c5f878616fb",
@@ -4434,6 +4439,7 @@
       "da9d49c3-7502-39df-a056-d6b4b8019148",
       "5dc431d9-b51a-3eb9-932c-cd217a2c28f6",
       "2d31b009-a662-3100-b28d-ec672362fa1b",
+      "cccb0c68-9add-3b0a-93f6-d95ad7d7eb09",
       "8116c5e4-e6a8-39f9-aab6-38443ea26e57",
       "756956f0-5330-3417-80c7-284b9ed2f282",
       "0871e386-5724-381b-b6dd-0b9b025703ea",
@@ -4712,8 +4718,7 @@
       "fb2fd31f-f5bb-331e-9345-20e003840d84",
       "8b6f5a74-82dd-3d04-8532-4027d1422802",
       "09033f6e-4c65-368e-82c0-9064f570fc96",
-      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
-      "db57e827-f5d9-3052-8342-10c3c4e58d69"
+      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e"
     ]
   },
   "last_check": {
@@ -4733,36 +4738,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T07:24:17+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "Einige Schlagzeilen beziehen sich auf Dividendendetails und haben keinen direkten Einfluss auf den Kurs.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T07:24:26+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten auf einen positiven Trend hin, der jedoch noch nicht sichtbar ist. Die Makroindikatoren weisen gemischte Tendenzen auf, mit insbesondere starkem Abstieg des Erdgas-Kurses. Die Strategie rechnet auf Tageskerzen, die noch nicht abgelaufen sind.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-25T07:24:53+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "keine direkten Auswirkungen auf ANT, stattdessen Schwierigkeiten in der Streaming-Industrie erwähnt, aber keine klaren Anzeichen für ein negatives Ereignis.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T08:07:02+00:00",
       "symbol": "NVDA",
@@ -6640,6 +6615,35 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T01:04:02+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T01:04:10+00:00",
+      "symbol": "KO",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T01:04:20+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6703,13 +6707,13 @@
     "KO": {
       "since": "2026-12-25T20:22:09+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Stichwortregel: strukturelle Meldung, Strategie wird neu geprüft"
+      "count": 2,
+      "reason": ""
     },
     "ANT": {
       "since": "2026-12-26T04:29:09+00:00",
       "timeframe": "1d",
-      "count": 2,
+      "count": 3,
       "reason": ""
     },
     "AAPL": {
@@ -6732,7 +6736,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T00:34:11+00:00",
+    "time": "2026-12-28T01:04:21+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
