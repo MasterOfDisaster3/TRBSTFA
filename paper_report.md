@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,364.00 |
+| Startkapital | 10,000.00 | 9,361.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,398.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,398.92** |
+| Liquidität (Cash) | 10,037.29 | 9,395.91 |
+| **Depotwert gesamt** | **10,037.29** | **9,395.91** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9361 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
-- NVDA (volatil): hold – Kurs 141.83; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen weisen keine kürzfristig kursrelevanten Aspekte für Nvidia auf, da die Marktstimmung neutral ist und keine spezifischen negative Ereignisse für die Firma vorliegen.)
+- NVDA (volatil): hold – Kurs 141.83; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten beziehen sich auf Anleitungen zur Aktienkauflage und vergleichen die Werte von Cisco und Nvidia. Da es sich um allgemeine Marktberichte handelt und keine spezifischen Kursbewegungen oder firmenspezifischen Ereignisse mit großer Tragweite gibt, führt dies keine Änderung der Stra)
 - AMZN (aufwaerts): hold – Kurs 274.21
-- GOOGL (abwaerts): hold – Kurs 292.91
+- GOOGL (abwaerts): hold – Kurs 292.91; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine potenzielle Aktieinschränkung in Hongkong, die bereits eingepreist ist und keine neue Information bringt.)
 - META (aufwaerts): hold – Kurs 736.89
-- JPM (seitwaerts): hold – Kurs 311.50
+- JPM (seitwaerts): hold – Kurs 311.50; 2 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert)
 - XOM (aufwaerts): hold – Kurs 160.04
 - KO (aufwaerts): hold – Kurs 94.07
-- SPY (aufwaerts): hold – Kurs 740.23
+- SPY (aufwaerts): hold – Kurs 740.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Earnings-Calls der S&P 500 Unternehmen und weisen keine direkte negative Auswirkung auf SPY auf. Die Strategie rechnet auf Tageskerzen, was noch nicht sichtbar ist, und da SPY nicht im Portfolio ist, ist keine Aktion notwendig.)
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30
 - ANT (ipo): hold – IPO: abwarten – Kurs 157.05 außerhalb der Kaufzone 139.44–150.28, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 393.52; 1 neue Meldung(en), Sprachmodell: unveraendert (nachkaufen)
-- PLTR (aufwaerts): hold – Kurs 208.16
-- COIN (abwaerts): hold – Kurs 101.72; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- AMD (aufwaerts): hold – Kurs 481.10
-- SMCI (abwaerts): hold – Kurs 27.68
+- TSLA (seitwaerts): hold – Kurs 393.52
+- PLTR (aufwaerts): hold – Kurs 208.16; 1 neue Meldung(en), Sprachmodell: unveraendert (firma_neutral)
+- COIN (abwaerts): hold – Kurs 101.72
+- AMD (aufwaerts): hold – Kurs 481.10; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile berichtet über eine personalbezogene Erhöhung der Rankingposition von Lisa Su als CEO bei AMD. Dieses Ereignis hat wahrscheinlich keine direkte finanzielle Auswirkung auf die Aktie und ist bereits im Markt integriert.)
+- SMCI (abwaerts): hold – Kurs 27.68; 2 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Einflüsse auf SMCI, sondern Berichte über andere Unternehmen. Makroindikatoren weisen keinen deutlichen Trend hin.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
