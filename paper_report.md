@@ -9,27 +9,27 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,406.95 |
 | **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.51 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.49 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.56
-- MSFT (aufwaerts): hold – Kurs 465.44
-- NVDA (volatil): hold – Kurs 140.63
-- AMZN (aufwaerts): hold – Kurs 274.42
-- GOOGL (abwaerts): hold – Kurs 290.84; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Google profitiert potenziell von neueren Geschäftschancen im TV-Ad-markt, was die strategische Grundlage ändern könnte.)
-- META (aufwaerts): hold – Kurs 732.41
-- JPM (seitwaerts): hold – Kurs 311.49
-- XOM (aufwaerts): hold – Kurs 161.08
-- KO (aufwaerts): hold – Kurs 95.10
-- SPY (aufwaerts): hold – Kurs 738.39
-- SH (abwaerts): hold – Kurs 33.22
-- PSQ (abwaerts): hold – Kurs 26.42
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.81 außerhalb der Kaufzone 142.75–150.22, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 384.92
-- PLTR (aufwaerts): hold – Kurs 207.18
-- COIN (abwaerts): hold – Kurs 97.85
-- AMD (aufwaerts): hold – Kurs 474.81; 1 neue Meldung(en), Sprachmodell: unveraendert (Tageskerzen sind noch nicht zu Ende, und das Update betrifft einen allgemeinen Marktbericht und nicht AMD speziell.)
+- AAPL (aufwaerts): hold – Kurs 344.57
+- MSFT (aufwaerts): hold – Kurs 465.12
+- NVDA (volatil): hold – Kurs 140.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Nvidia übertraf Micron und Broadcom in Freiflutkapitalströmen, was positiv für die Firma ist, aber im Rahmen der Routine und keine Notwendigkeit zur Aktionsänderung.)
+- AMZN (aufwaerts): hold – Kurs 274.05
+- GOOGL (abwaerts): hold – Kurs 290.50
+- META (aufwaerts): hold – Kurs 731.20
+- JPM (seitwaerts): hold – Kurs 311.48
+- XOM (aufwaerts): hold – Kurs 161.11
+- KO (aufwaerts): hold – Kurs 95.11
+- SPY (aufwaerts): hold – Kurs 738.27
+- SH (abwaerts): hold – Kurs 33.23
+- PSQ (abwaerts): hold – Kurs 26.44
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.41 außerhalb der Kaufzone 142.71–150.14, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 384.80
+- PLTR (aufwaerts): hold – Kurs 206.99
+- COIN (abwaerts): hold – Kurs 97.69
+- AMD (aufwaerts): hold – Kurs 474.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Nvidia's finanzieller Erfolg hat keinen direkten Einfluss auf AMD und ist nicht relevant für die aktuelle Strategie.)
 - SMCI (abwaerts): hold – Kurs 26.70
 
 ## Portfolio (gehaltene Wertpapiere)
