@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9370999907503272,
+  "fx_rate_to_eur": 0.9370000278130778,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2822,6 +2822,10 @@
     {
       "time": "2026-12-28T15:14:14+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T15:19:13+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3050,6 +3054,7 @@
     "MSFT": [
       "6a75c524-cbfb-4d1d-b55f-dcc8d61f14f0",
       "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
+      "ead74b93-9c3a-39eb-8909-3440147cc235",
       "04021ba0-9d02-3dec-9a17-8a8e3a12fa45",
       "3a56a85a-7a12-3914-b6b6-d380d116f321",
       "59efc6b7-fab6-39aa-bcef-03d20ecce81a",
@@ -3346,8 +3351,7 @@
       "4c9d12e9-0d78-365a-9a82-382380d77862",
       "63a0d1aa-9182-370f-a369-5675ff687dd9",
       "6741b734-af1a-35eb-85e6-767248d59021",
-      "ab74ab9e-d012-3356-b972-f2d1956f9d25",
-      "d51559f5-299e-3396-af3d-5ee7c5f6f406"
+      "ab74ab9e-d012-3356-b972-f2d1956f9d25"
     ],
     "NVDA": [
       "5c417590-9081-4129-9fd5-722cdd2b93a1",
@@ -3956,6 +3960,7 @@
     "GOOGL": [
       "3a56a85a-7a12-3914-b6b6-d380d116f321",
       "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
+      "ead74b93-9c3a-39eb-8909-3440147cc235",
       "3a2dce36-f731-320a-b839-20fd6fc233f7",
       "4e5e8997-514c-3ad9-8e05-3d239d194f67",
       "7dea5390-5aaa-42a2-aa5e-ee4bb571dd6c",
@@ -4252,11 +4257,11 @@
       "fece3ad6-da85-324a-9d2a-25f56a821180",
       "7247f536-b131-3b81-bfee-5eb1840f976e",
       "4e208f67-1d7e-4dde-ad77-ff7967c3342a",
-      "63b41581-5595-4e28-9860-af316581ef20",
-      "ce1ae29f-5080-39f9-b02e-e6456de75e3c"
+      "63b41581-5595-4e28-9860-af316581ef20"
     ],
     "META": [
       "1582baf2-94f3-47f7-a2db-f300b4861319",
+      "ead74b93-9c3a-39eb-8909-3440147cc235",
       "2468241a-5d0a-39ff-9812-1427e2491007",
       "5557fee0-bdcb-3c51-9494-2377ee3f0667",
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4273,8 +4278,8 @@
       "aad0ee4d-e2bd-34ca-b598-e610854bc6fc",
       "7aab1953-5c91-399b-bf19-812e9652f73c",
       "2f57769c-3c30-3735-8a94-481de995c993",
-      "71f37989-5a62-3220-a187-a8b7529ac474",
       "0109fdf6-0b9d-3da5-a432-5463e1883a87",
+      "71f37989-5a62-3220-a187-a8b7529ac474",
       "c2d23c68-4ab1-37fb-83a3-8be076a9c25e",
       "ce7b1a64-4869-383b-9589-c82a3dce2cc8",
       "5dc431d9-b51a-3eb9-932c-cd217a2c28f6",
@@ -4695,6 +4700,7 @@
     "KO": [
       "d4965934-089d-3c62-8def-2a570a44af1b",
       "d2665672-ff3a-3c68-9d10-0b6ec3ffd299",
+      "946d7db0-3670-3784-8f60-652a60c69efe",
       "f020367a-9f10-3692-b80c-b6da7b697906",
       "bca12971-667d-36d1-9efa-d1990aae744f",
       "884e0714-ae99-3154-92db-ef1f9b638add",
@@ -4771,6 +4777,7 @@
       "b5256d93-8801-3700-9930-a67bdb295094"
     ],
     "SPY": [
+      "d7d2af9f-58df-3053-943c-6377d3587413",
       "410e2fc1-dfd5-3da9-825e-e3e037967fbd",
       "a6f36cae-c1ba-3930-a3f7-f748d1946275",
       "821282a4-b422-389c-baf2-2ef27c94e4e4",
@@ -5299,6 +5306,7 @@
       "e2faa2f5-5ffb-30d4-8251-bd172a5e0d5f"
     ],
     "AMD": [
+      "ead74b93-9c3a-39eb-8909-3440147cc235",
       "31f97f78-10de-3ce0-89bd-f429084245dc",
       "da6b4161-4ca9-3c7e-b7b8-e3b2dc5d7e8b",
       "51bfeaf2-1019-3b21-8c8c-f95807067710",
@@ -5317,8 +5325,8 @@
       "63f2be8b-fecb-3c4c-9799-a240e0a5f8db",
       "8ccce98d-2710-393e-ba47-d85a09772523",
       "64614efd-5dcb-3bc3-91b6-6438bf08e1bd",
-      "e0eb5025-7504-384f-833a-6eba05092b79",
       "402d587a-cf21-3a24-9b5d-7e6ca9708553",
+      "e0eb5025-7504-384f-833a-6eba05092b79",
       "126733de-1ffb-3db5-b11b-6d6d3eea804a",
       "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e",
       "cf86672e-1d0f-3efd-95c9-d6d08b662cf3",
@@ -5364,85 +5372,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T15:13:48+00:00",
-    "MSFT": "2026-12-28T15:13:49+00:00",
-    "NVDA": "2026-12-28T15:13:54+00:00",
-    "AMZN": "2026-12-28T15:13:56+00:00",
-    "GOOGL": "2026-12-28T15:13:57+00:00",
-    "META": "2026-12-28T15:13:56+00:00",
-    "JPM": "2026-12-28T15:13:58+00:00",
-    "XOM": "2026-12-28T15:13:56+00:00",
-    "KO": "2026-12-28T15:13:58+00:00",
-    "SPY": "2026-12-28T15:14:01+00:00",
-    "SH": "2026-12-28T15:13:53+00:00",
-    "PSQ": "2026-12-28T15:13:43+00:00",
-    "ANT": "2026-12-28T15:14:05+00:00",
-    "TSLA": "2026-12-28T15:14:07+00:00",
-    "PLTR": "2026-12-28T15:14:08+00:00",
-    "COIN": "2026-12-28T15:14:10+00:00",
-    "AMD": "2026-12-28T15:14:11+00:00",
-    "SMCI": "2026-12-28T15:14:11+00:00"
+    "AAPL": "2026-12-28T15:18:49+00:00",
+    "MSFT": "2026-12-28T15:18:48+00:00",
+    "NVDA": "2026-12-28T15:18:52+00:00",
+    "AMZN": "2026-12-28T15:18:52+00:00",
+    "GOOGL": "2026-12-28T15:18:53+00:00",
+    "META": "2026-12-28T15:18:55+00:00",
+    "JPM": "2026-12-28T15:18:54+00:00",
+    "XOM": "2026-12-28T15:18:56+00:00",
+    "KO": "2026-12-28T15:18:57+00:00",
+    "SPY": "2026-12-28T15:18:59+00:00",
+    "SH": "2026-12-28T15:18:36+00:00",
+    "PSQ": "2026-12-28T15:18:57+00:00",
+    "ANT": "2026-12-28T15:19:05+00:00",
+    "TSLA": "2026-12-28T15:19:06+00:00",
+    "PLTR": "2026-12-28T15:19:04+00:00",
+    "COIN": "2026-12-28T15:19:06+00:00",
+    "AMD": "2026-12-28T15:19:09+00:00",
+    "SMCI": "2026-12-28T15:19:11+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T04:03:48+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T04:04:12+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Nachrichten im Meldungsbereich, technischer Anpassungsbedarf erst nach Tagesabschluss.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T04:33:45+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile betraf Satya Nadella’s Anmerkungen bezüglich AI und seine Sichtweise, was jedoch kein direktes Kursbewegungsergreifendes Ereignis ist. Die Strategie rechnet auf Tageskerzen, und der Markt reagiert wahrscheinlich erst ab dem kommenden Tagesabschluss.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T05:03:46+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T05:33:49+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T07:13:52+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf den AI-Bereich allgemein und gibt keine spezifischen negativen oder positiven Nachrichten für Google (GOOGL) bekannt. Da die Strategie auf den Tagesabschluss basiert, wird sie aufgrund der momentanen positiven Entwicklung und der neutralen Nachricht nicht angepasst.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T07:14:14+00:00",
       "symbol": "ANT",
@@ -7299,6 +7249,63 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T15:18:53+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T15:18:56+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T15:18:57+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T15:19:00+00:00",
+      "symbol": "KO",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T15:19:02+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen deuten auf positive Entwicklungen in der Biotech-Branche hin, aber es besteht Unsicherheit aufgrund der erhöhten VIX-Werte und der Potentialität für weiteres Wetterbedingtes in der US-Ernte. Da die Strategie auf Tageskerzen basiert, ist noch kein Grund zur Eile vorhanden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T15:19:11+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Keine Kursrelevanten Informationen für AMD in der Schlagzeile vorhanden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7306,15 +7313,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 156.21,
+      "last": 155.78,
       "anchor": 113.8,
       "zone": [
-        142.89,
-        150.5
+        142.85,
+        150.42
       ],
       "action": "abwarten",
-      "why": "Kurs 156.21 außerhalb der Kaufzone 142.89–150.50, kein Ausbruch",
-      "time": "2026-12-28T15:14:05+00:00"
+      "why": "Kurs 155.78 außerhalb der Kaufzone 142.85–150.42, kein Ausbruch",
+      "time": "2026-12-28T15:19:05+00:00"
     }
   },
   "news_block": {
@@ -7362,7 +7369,7 @@
     "KO": {
       "since": "2026-12-25T20:22:09+00:00",
       "timeframe": "1d",
-      "count": 2,
+      "count": 3,
       "reason": ""
     },
     "ANT": {
@@ -7415,7 +7422,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T15:14:14+00:00",
+    "time": "2026-12-28T15:19:13+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
