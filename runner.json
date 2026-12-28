@@ -2562,6 +2562,10 @@
     {
       "time": "2026-12-28T09:49:16+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T09:54:11+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3079,6 +3083,7 @@
       "ee58ee55-8f01-38ea-960a-ecaa7145cfce"
     ],
     "NVDA": [
+      "06e1bb14-66cc-3593-8da3-22ede50658cd",
       "b47740b1-3961-332b-9f7d-987ec711355f",
       "91fd4095-adcb-36f6-8917-d8d4329037ff",
       "4bff6071-1937-3746-abdb-3cd9d03854a6",
@@ -3089,13 +3094,14 @@
       "350569f5-029d-3688-bf88-57c846e85ec9",
       "ad346663-4cc3-3d98-9db8-30af6ff87a6e",
       "e9c68d7f-11ee-3567-855f-15089a793711",
-      "fa654d6f-b4e9-3518-a278-a0da1ef85a26",
+      "3df5f1de-2f1a-37d2-a425-ba8f873c65c9",
       "b9461b2f-9558-35f2-a1e8-5a4a914d05c3",
       "a20e2087-7896-32dc-95e7-496c66e54c2b",
       "1ced9916-0c9b-3e62-af97-7b63a1b7ec45",
       "7538f427-6a1d-36ce-9086-3704729d7ecc",
       "8e011601-2808-3be4-9457-a8ff50df3f7f",
       "a6661f5f-dcc9-3527-b4b3-ab13488c8bc0",
+      "fa654d6f-b4e9-3518-a278-a0da1ef85a26",
       "8d25f6b6-95b9-385e-af43-2a4a70a59103",
       "011c2563-7976-3506-ad38-2556fe539e38",
       "7efd313a-9d01-3f41-a221-20b142e1d8bc",
@@ -3376,9 +3382,7 @@
       "0b6378fb-862e-3a56-8c04-2dba06eab952",
       "efe95df9-7144-3937-8973-73348987bdb7",
       "e7ac1870-15b3-4c48-8987-ef0a66833e0e",
-      "6970cc76-34df-3bcb-ba0c-0cfa8a9a6a7e",
-      "9823a882-9b59-32ff-a93b-439663746edf",
-      "720e022f-c296-4768-999f-05d6a3d08b7c"
+      "6970cc76-34df-3bcb-ba0c-0cfa8a9a6a7e"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4602,8 +4606,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -4926,15 +4930,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T14:51:47+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T14:51:48+00:00",
       "symbol": "NVDA",
@@ -6827,6 +6822,15 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T09:53:55+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6919,7 +6923,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T09:49:16+00:00",
+    "time": "2026-12-28T09:54:11+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
