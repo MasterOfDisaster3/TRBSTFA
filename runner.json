@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9365000101033748,
+  "fx_rate_to_eur": 0.9370000278130778,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2750,6 +2750,10 @@
     {
       "time": "2026-12-28T13:44:12+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T13:49:28+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4179,6 +4183,7 @@
     ],
     "META": [
       "1582baf2-94f3-47f7-a2db-f300b4861319",
+      "2468241a-5d0a-39ff-9812-1427e2491007",
       "5557fee0-bdcb-3c51-9494-2377ee3f0667",
       "a8a20599-df76-3540-87ee-7682bfaf8159",
       "be15aa34-3791-3701-ace6-8ecb06db1bcf",
@@ -4196,8 +4201,8 @@
       "7aab1953-5c91-399b-bf19-812e9652f73c",
       "2f57769c-3c30-3735-8a94-481de995c993",
       "71f37989-5a62-3220-a187-a8b7529ac474",
-      "317379e4-7043-3518-8e6c-608b866c373c",
       "0109fdf6-0b9d-3da5-a432-5463e1883a87",
+      "317379e4-7043-3518-8e6c-608b866c373c",
       "ac3bc5e6-1446-3833-bc95-3064e9e8ddba",
       "2d31b009-a662-3100-b28d-ec672362fa1b",
       "ea071512-8f47-38e9-8645-148be9869d7e",
@@ -4813,8 +4818,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5120,6 +5125,7 @@
       "0a2a06d8-2cff-327f-b6f5-155a8953de0c"
     ],
     "TSLA": [
+      "68d514be-4917-334a-8202-28867302ea6b",
       "903084e6-2e0d-343c-ae02-e563ed1a25c7",
       "eda8ae55-8f54-3683-9f14-70b5106b6f32",
       "ce812236-7d6f-38c5-b186-fbe69d46d53d",
@@ -5131,11 +5137,11 @@
       "c151d334-eaba-361d-8f2e-e4a9627d703d",
       "f59200fd-59e2-317f-9fa7-c5a0d1da30f5",
       "d2b784f9-569f-3660-a31d-24382d9a9b6c",
-      "57958a01-3032-3305-83a9-5b5196a194b0",
       "1ed2428c-3791-3d5a-b29b-0b564dc6ea74",
       "dbd1951e-b42b-3415-8185-bc86d890ffdf",
       "dec87aef-7bfd-3630-b3e2-acd59bed41cc",
       "75dd0499-7f25-3b98-8e6f-a6b9ebc84149",
+      "57958a01-3032-3305-83a9-5b5196a194b0",
       "b70c33e3-9c8a-3e59-ac3c-f90df6b4b4e7",
       "d3c3ae9a-5de4-31c3-8e1f-b25ee53071a0",
       "a96bc338-af03-39fa-86ed-bf1d6d620151",
@@ -5275,26 +5281,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-27T17:04:06+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "die Schlagzeilen weisen weder eindeutig positive noch negative Indikatoren für Anthropic auf. Sie diskutieren eher die Strategien von Investoren bezüglich Anthropic und Google, aber geben keinen klaren Hinweis auf eine Kursbewegung. Die technologische Branche und Anthropic selbst sind in einem neutr",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T17:33:39+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "positives Entwicklungsmeldung für Apple, aber die Zukunft der Tageskerze ist noch nicht sichtbar und die Strategie rechnet auf dem genannten Zeitrahmen, was erst mit der nächsten Kerze sichtbar wird.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-27T17:33:43+00:00",
       "symbol": "MSFT",
@@ -7177,6 +7163,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T13:49:02+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Neutraler Lagebild und keine klaren Kursanregungen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T13:49:21+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Das Ereignis betrifft die EV-Marktentwicklung und die zukünftige Dynamik von mehreren Automobilmärkten, ist aber nicht firmenspezifisch und hat keine direkte Auswirkung auf TSLA. Die Strategie rechnet auf derer Basis nicht mit drastischen Handlungen im kurzfristigen Zeitrahmen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7287,7 +7293,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T13:44:12+00:00",
+    "time": "2026-12-28T13:49:28+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
