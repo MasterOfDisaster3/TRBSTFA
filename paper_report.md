@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,370.00 |
+| Startkapital | 10,000.00 | 9,371.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,404.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,404.94** |
+| Liquidität (Cash) | 10,037.29 | 9,405.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,405.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.15 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.18 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9370 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf eine positive Entwicklung für Zulieferer von NVIDIA hin, jedoch ist dies kein direkter Einfluss auf NVIDIA selbst. Die Strategie rechnet auf Tageskerzen, was im Moment noch nicht sichtbar ist.)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Bis zum nächsten Widerstand ist weniger als das Doppelte des möglichen Verlusts drin
-- PSQ (abwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.95 außerhalb der Kaufzone 142.87–150.45, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf Broadcom und NVIDIA und hat keine direkte Auswirkung auf AMD.)
-- SMCI (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 343.44
+- MSFT (aufwaerts): hold – Kurs 463.18; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf zukünftige finanzielle Maßnahmen und hat keine direkte Kursrelevanz für die laufende Strategie. Die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.)
+- NVDA (volatil): hold – Kurs 139.50; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf allgemeine Marktbewegungen und spezifische Ereignisse, die nicht im Portfolio der Aktie NVDA direkt eine Änderung der Strategie bedingen. Geopolitische und makroökonomische Indikatoren weisen eine neutral-befriedigende Richtung auf, und es gibt keine klaren negativ)
+- AMZN (aufwaerts): hold – Kurs 273.32
+- GOOGL (abwaerts): hold – Kurs 287.99
+- META (aufwaerts): hold – Kurs 727.49
+- JPM (seitwaerts): hold – Kurs 310.80
+- XOM (aufwaerts): hold – Kurs 160.96
+- KO (aufwaerts): hold – Kurs 94.64
+- SPY (seitwaerts): hold – Kurs 736.09
+- SH (abwaerts): hold – Kurs 33.33
+- PSQ (abwaerts): hold – Kurs 26.53
+- ANT (ipo): hold – IPO: abwarten – Kurs 156.62 außerhalb der Kaufzone 142.93–150.59, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 381.40; 1 neue Meldung(en), Sprachmodell: unveraendert (TSLA wurde nicht direkt erwähnt und die Nachricht betrifft das Geschäft von Uber, was keine direkte Kursrelevanz für TSLA hat.)
+- PLTR (aufwaerts): hold – Kurs 206.29
+- COIN (abwaerts): hold – Kurs 97.01; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf eine Generalisierung für Defensive Aktien und speziell auf Nvidia, was nicht spezifisch auf COIN hindeutet. Die anderen Makroindikatoren weisen auch keine signifikanten negative Trends auf.)
+- AMD (aufwaerts): hold – Kurs 471.86
+- SMCI (abwaerts): hold – Kurs 26.87
 
 ## Portfolio (gehaltene Wertpapiere)
 
