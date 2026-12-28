@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9355999652019513,
+  "fx_rate_to_eur": 0.9358000460280298,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2538,6 +2538,10 @@
     {
       "time": "2026-12-28T09:19:07+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T09:24:15+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3067,12 +3071,13 @@
       "e9c68d7f-11ee-3567-855f-15089a793711",
       "fa654d6f-b4e9-3518-a278-a0da1ef85a26",
       "b9461b2f-9558-35f2-a1e8-5a4a914d05c3",
+      "a20e2087-7896-32dc-95e7-496c66e54c2b",
       "1ced9916-0c9b-3e62-af97-7b63a1b7ec45",
       "7538f427-6a1d-36ce-9086-3704729d7ecc",
       "8e011601-2808-3be4-9457-a8ff50df3f7f",
-      "011c2563-7976-3506-ad38-2556fe539e38",
       "a6661f5f-dcc9-3527-b4b3-ab13488c8bc0",
       "8d25f6b6-95b9-385e-af43-2a4a70a59103",
+      "011c2563-7976-3506-ad38-2556fe539e38",
       "7efd313a-9d01-3f41-a221-20b142e1d8bc",
       "3c374908-c753-3df3-911b-3eb1d428f5f9",
       "f22648c0-e01b-36fb-8a81-703afe88d075",
@@ -3353,8 +3358,7 @@
       "e7ac1870-15b3-4c48-8987-ef0a66833e0e",
       "6970cc76-34df-3bcb-ba0c-0cfa8a9a6a7e",
       "9823a882-9b59-32ff-a93b-439663746edf",
-      "720e022f-c296-4768-999f-05d6a3d08b7c",
-      "df55a351-70a5-3209-937f-477ae5ad7a6d"
+      "720e022f-c296-4768-999f-05d6a3d08b7c"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4901,15 +4905,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T14:36:49+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T14:36:53+00:00",
       "symbol": "ANT",
@@ -6803,6 +6798,15 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T09:23:50+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6895,7 +6899,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T09:19:07+00:00",
+    "time": "2026-12-28T09:24:15+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
