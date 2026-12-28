@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,372.00 |
+| Startkapital | 10,000.00 | 9,368.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,406.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
+| Liquidität (Cash) | 10,037.29 | 9,402.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,402.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Analystenberichte für Apple und seine Konkurrenten. Da es sich um Routineanalyse handelt und keine klar negativen oder positiven Ereignisse für Apple sind, die die laufende Strategie betreffen, wird die Strategie unverändert gehalten. Die neutrale Makroökonomie und)
+- AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 2 neue Meldung(en), Sprachmodell: unveraendert (Mischsignale in der Makroenvironement und neutraler Lagebildstatus ohne klare positive oder negative Nachrichten zur NVDA.)
-- AMZN (aufwaerts): hold – Kurs 274.04; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeile betreibt Amazon Web Services, ein Nebenthema, und die Strategie rechnet auf Tageskerzen, bei denen der Einfluss erst mit der nächsten Kerze sichtbar wird.)
+- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (keine klaren kursrelevanten Informationen in den Schlagzeilen)
+- AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
-- JPM (seitwaerts): hold – Kurs 311.42; 6 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf präzisionsmedizinische Konferenzen, was für JPM in diesem Bereich positiv ist. Allerdings sind die makroökonomischen Indikatoren neutral und stabil, und es gibt keine direkten Risiken für JPM. Die Aktie ist nicht im Portfolio, und es ist keine aktive Strategi)
+- JPM (seitwaerts): hold – Kurs 311.42; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
-- SPY (aufwaerts): hold – Kurs 738.58; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile betraf die Diversifikation und ist spezifisch, ohne direkte Auswirkungen auf den SPY. Die strategische Position bleibt unverändert.)
+- SPY (aufwaerts): hold – Kurs 738.58
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deuten weder entschieden positiv noch negativ auf und berichtet über den Voranziehung Chinas im Solarenergiemarkt. Für Tesla hat dies möglicherweise weder einen direkten noch einen indirekten signifikanten Einfluss. Die aktuellen negativen Trends in Rohstoffpreisen und Makroindikator)
+- TSLA (seitwaerts): hold – Kurs 385.83; 2 neue Meldung(en), Sprachmodell: neu_pruefen (neue Entwicklung bezüglich eines wichtigen Faktors (Elon Musk) und geopolitische Risiken (Tensions mit Cuba, Exportbremse))
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung))
-- SMCI (abwaerts): hold – Kurs 26.73
+- AMD (aufwaerts): hold – Kurs 484.13
+- SMCI (abwaerts): hold – Kurs 26.73; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich auf breite Markteffekte und globale Ereignisse, die SMCI spezifisch nicht betreffen. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
