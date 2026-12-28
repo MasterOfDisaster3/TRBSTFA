@@ -1,18 +1,23 @@
 {
   "processed": {
-    "AAPL": "2026-12-24",
-    "MSFT": "2026-12-24",
-    "NVDA": "2026-12-24",
-    "AMZN": "2026-12-24",
-    "GOOGL": "2026-12-24",
-    "META": "2026-12-24",
-    "JPM": "2026-12-24",
-    "XOM": "2026-12-24",
-    "KO": "2026-12-24",
-    "SPY": "2026-12-24",
-    "SH": "2026-12-24",
-    "PSQ": "2026-12-24",
-    "ANT": "2026-12-24"
+    "AAPL": "2026-12-28",
+    "MSFT": "2026-12-28",
+    "NVDA": "2026-12-28",
+    "AMZN": "2026-12-28",
+    "GOOGL": "2026-12-28",
+    "META": "2026-12-28",
+    "JPM": "2026-12-28",
+    "XOM": "2026-12-28",
+    "KO": "2026-12-28",
+    "SPY": "2026-12-28",
+    "SH": "2026-12-28",
+    "PSQ": "2026-12-28",
+    "ANT": "2026-12-28",
+    "TSLA": "2026-12-28",
+    "PLTR": "2026-12-28",
+    "COIN": "2026-12-28",
+    "AMD": "2026-12-28",
+    "SMCI": "2026-12-28"
   },
   "open": {},
   "regime_stats": {
@@ -96,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9371999750187499,
+  "fx_rate_to_eur": 0.9368999815604464,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3101,6 +3106,10 @@
     },
     {
       "time": "2026-12-28T21:04:21+00:00",
+      "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T21:34:06+00:00",
       "equity": 10037.29
     }
   ],
@@ -7687,14 +7696,14 @@
     "ANT": {
       "losses_in_row": 0,
       "last": 154.16,
-      "anchor": 113.8,
+      "anchor": 114.47,
       "zone": [
         142.69,
         150.09
       ],
       "action": "abwarten",
       "why": "Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch",
-      "time": "2026-12-28T21:00:00+00:00"
+      "time": "2026-12-28T14:30:00+00:00"
     }
   },
   "news_block": {
@@ -7705,7 +7714,7 @@
     "AMZN": "2026-12-26",
     "META": "2026-12-26"
   },
-  "daily_done": "2026-12-25",
+  "daily_done": "2026-12-28",
   "dip_buys": {},
   "sold_on": {
     "AAPL": "2026-12-21",
@@ -7714,92 +7723,7 @@
     "KO": "2026-12-23",
     "JPM": "2026-12-24"
   },
-  "relab_pending": {
-    "MSFT": {
-      "since": "2026-12-25T07:06:05+00:00",
-      "timeframe": "1d",
-      "count": 14,
-      "reason": "positive Nachricht über Azure, die Potenzial für das Unternehmen offenbart und den Markt zum Wachstum motiviert. Dieses Ereignis könnte die strategische Grundlage für Microsoft ändern."
-    },
-    "AMZN": {
-      "since": "2026-12-25T07:23:48+00:00",
-      "timeframe": "1d",
-      "count": 5,
-      "reason": ""
-    },
-    "NVDA": {
-      "since": "2026-12-25T10:57:43+00:00",
-      "timeframe": "1d",
-      "count": 28,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft)"
-    },
-    "GOOGL": {
-      "since": "2026-12-25T10:57:54+00:00",
-      "timeframe": "1d",
-      "count": 11,
-      "reason": ""
-    },
-    "KO": {
-      "since": "2026-12-25T20:22:09+00:00",
-      "timeframe": "1d",
-      "count": 4,
-      "reason": ""
-    },
-    "ANT": {
-      "since": "2026-12-26T04:29:09+00:00",
-      "timeframe": "1d",
-      "count": 14,
-      "reason": ""
-    },
-    "AAPL": {
-      "since": "2026-12-27T15:08:33+00:00",
-      "timeframe": "1d",
-      "count": 4,
-      "reason": ""
-    },
-    "META": {
-      "since": "2026-12-27T16:33:53+00:00",
-      "timeframe": "1d",
-      "count": 3,
-      "reason": ""
-    },
-    "JPM": {
-      "since": "2026-12-27T20:03:54+00:00",
-      "timeframe": "1d",
-      "count": 4,
-      "reason": ""
-    },
-    "SMCI": {
-      "since": "2026-12-28T11:29:24+00:00",
-      "timeframe": "1d",
-      "count": 3,
-      "reason": ""
-    },
-    "AMD": {
-      "since": "2026-12-28T11:54:23+00:00",
-      "timeframe": "1d",
-      "count": 7,
-      "reason": ""
-    },
-    "SPY": {
-      "since": "2026-12-28T13:34:12+00:00",
-      "timeframe": "1d",
-      "count": 1,
-      "reason": "nebenbei vorkommende positive Entwicklung der Dividendenszene, aber Unsicherheit im Markt"
-    },
-    "COIN": {
-      "since": "2026-12-28T14:04:12+00:00",
-      "timeframe": "1d",
-      "count": 4,
-      "reason": ""
-    },
-    "TSLA": {
-      "since": "2026-12-28T15:54:11+00:00",
-      "timeframe": "1d",
-      "count": 4,
-      "reason": ""
-    }
-  },
+  "relab_pending": {},
   "checked": {
     "time": "2026-12-28T21:04:21+00:00",
     "by": "Rechner"
