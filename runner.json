@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9371999750187499,
+  "fx_rate_to_eur": 0.9370999907503272,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3002,6 +3002,10 @@
     {
       "time": "2026-12-28T18:59:16+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T19:04:20+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3546,17 +3550,18 @@
       "74a01fa7-24c3-34dd-b4a4-07817847d5ef",
       "d2e92ec7-d3c9-3be7-b714-5685897484ac",
       "b8ce2589-ff72-34b9-bff7-4bf8513f6536",
-      "adaae88c-923c-3069-9898-1c2c450bb49e",
       "658b53b8-9966-3264-af85-544f7136f38f",
       "9ad5a86e-12f4-345e-bcdf-f572116b596a",
       "bf8f559e-21d8-30da-881d-ce1b732cc2b0",
       "f46a6c49-278b-3deb-b7b5-2815590c389e",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
+      "3b0c127c-2128-3f85-a6fb-d7d08d187bdb",
       "557b198e-91d3-3883-83f4-e15dc748f861",
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
       "72b07caf-77f5-3d21-80ab-627e27e3b317",
       "f27e6807-1841-3df0-b6f6-758f10c6db44",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
+      "adaae88c-923c-3069-9898-1c2c450bb49e",
       "fe9a1c70-19c3-383b-b623-a877f5f2fae7",
       "643b6afc-d4c9-420b-b4fe-76f4f8f8b8c4",
       "c7e8a59f-1eb5-3c79-97d9-85883ba3e6de",
@@ -3835,8 +3840,7 @@
       "f6299464-480c-3cbe-8dac-3a464e395e1d",
       "e6ca9be3-8c5f-31e7-95c1-e9309da5edc5",
       "df2ab990-7c4a-3a54-99ad-7b4a8efe18e9",
-      "f4b51335-0d5e-319b-b594-b59b38acfeb5",
-      "b51b66b3-a0f7-35b0-b5c1-27c44c932970"
+      "f4b51335-0d5e-319b-b594-b59b38acfeb5"
     ],
     "AMZN": [
       "5b519324-e1b1-4ddc-8ac1-01c8c450c0c5",
@@ -5638,36 +5642,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T18:58:55+00:00",
-    "MSFT": "2026-12-28T18:58:54+00:00",
-    "NVDA": "2026-12-28T18:58:53+00:00",
-    "AMZN": "2026-12-28T18:58:58+00:00",
-    "GOOGL": "2026-12-28T18:58:57+00:00",
-    "META": "2026-12-28T18:58:59+00:00",
-    "JPM": "2026-12-28T18:58:00+00:00",
-    "XOM": "2026-12-28T18:58:58+00:00",
-    "KO": "2026-12-28T18:59:01+00:00",
-    "SPY": "2026-12-28T18:59:03+00:00",
-    "SH": "2026-12-28T18:58:04+00:00",
-    "PSQ": "2026-12-28T18:58:37+00:00",
-    "ANT": "2026-12-28T18:59:07+00:00",
-    "TSLA": "2026-12-28T18:59:07+00:00",
-    "PLTR": "2026-12-28T18:59:07+00:00",
-    "COIN": "2026-12-28T18:59:08+00:00",
-    "AMD": "2026-12-28T18:59:11+00:00",
-    "SMCI": "2026-12-28T18:59:13+00:00"
+    "AAPL": "2026-12-28T19:03:51+00:00",
+    "MSFT": "2026-12-28T19:03:56+00:00",
+    "NVDA": "2026-12-28T19:03:56+00:00",
+    "AMZN": "2026-12-28T19:03:58+00:00",
+    "GOOGL": "2026-12-28T19:03:59+00:00",
+    "META": "2026-12-28T19:04:01+00:00",
+    "JPM": "2026-12-28T19:04:04+00:00",
+    "XOM": "2026-12-28T19:04:02+00:00",
+    "KO": "2026-12-28T19:03:58+00:00",
+    "SPY": "2026-12-28T19:04:06+00:00",
+    "SH": "2026-12-28T19:03:31+00:00",
+    "PSQ": "2026-12-28T19:04:10+00:00",
+    "ANT": "2026-12-28T19:04:12+00:00",
+    "TSLA": "2026-12-28T19:04:12+00:00",
+    "PLTR": "2026-12-28T19:04:03+00:00",
+    "COIN": "2026-12-28T19:04:14+00:00",
+    "AMD": "2026-12-28T19:04:16+00:00",
+    "SMCI": "2026-12-28T19:04:08+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T14:48:53+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T14:48:55+00:00",
       "symbol": "AMZN",
@@ -7566,6 +7561,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T19:03:58+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf ein spezifisches Ereignis von Megaspeed und ist nicht direkt relevant für die strategische Positionierung der Aktie NVDA. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7573,15 +7578,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 154.54,
+      "last": 154.56,
       "anchor": 113.8,
       "zone": [
         142.73,
         150.17
       ],
       "action": "abwarten",
-      "why": "Kurs 154.54 außerhalb der Kaufzone 142.73–150.17, kein Ausbruch",
-      "time": "2026-12-28T18:59:07+00:00"
+      "why": "Kurs 154.56 außerhalb der Kaufzone 142.73–150.17, kein Ausbruch",
+      "time": "2026-12-28T19:04:12+00:00"
     }
   },
   "news_block": {
@@ -7688,7 +7693,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T18:59:16+00:00",
+    "time": "2026-12-28T19:04:20+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
