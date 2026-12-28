@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9357000471050894,
+  "fx_rate_to_eur": 0.9358000460280298,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2614,6 +2614,10 @@
     {
       "time": "2026-12-28T10:54:32+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T10:59:16+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3131,6 +3135,7 @@
       "fad37706-6829-3b18-8eb8-59efdaded48e"
     ],
     "NVDA": [
+      "8ccce98d-2710-393e-ba47-d85a09772523",
       "010b0eb3-cb23-3009-bf82-cbae833a9878",
       "06e1bb14-66cc-3593-8da3-22ede50658cd",
       "b47740b1-3961-332b-9f7d-987ec711355f",
@@ -3141,7 +3146,6 @@
       "c46da371-2fcb-3d28-a5a3-7764bf3a0859",
       "6dc0f522-3e50-37ed-9653-392f8c8fb2fe",
       "350569f5-029d-3688-bf88-57c846e85ec9",
-      "ad346663-4cc3-3d98-9db8-30af6ff87a6e",
       "781455e8-18f1-39f0-b00f-72b40e0ff01b",
       "3df5f1de-2f1a-37d2-a425-ba8f873c65c9",
       "b9461b2f-9558-35f2-a1e8-5a4a914d05c3",
@@ -3149,6 +3153,7 @@
       "1ced9916-0c9b-3e62-af97-7b63a1b7ec45",
       "7538f427-6a1d-36ce-9086-3704729d7ecc",
       "a6661f5f-dcc9-3527-b4b3-ab13488c8bc0",
+      "ad346663-4cc3-3d98-9db8-30af6ff87a6e",
       "e9c68d7f-11ee-3567-855f-15089a793711",
       "8e011601-2808-3be4-9457-a8ff50df3f7f",
       "fa654d6f-b4e9-3518-a278-a0da1ef85a26",
@@ -3429,8 +3434,7 @@
       "d3ff16b9-227f-4d09-9c81-88d6ac147a7d",
       "b3dd424f-5bac-3f38-b99d-9690cb2f77a0",
       "bd620703-d3e2-3109-9d19-5ba0be839f08",
-      "0b6378fb-862e-3a56-8c04-2dba06eab952",
-      "efe95df9-7144-3937-8973-73348987bdb7"
+      "0b6378fb-862e-3a56-8c04-2dba06eab952"
     ],
     "AMZN": [
       "a8a20599-df76-3540-87ee-7682bfaf8159",
@@ -4979,15 +4983,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-25T15:06:50+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-25T15:21:48+00:00",
       "symbol": "NVDA",
@@ -6881,6 +6876,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T10:58:54+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 5,
@@ -6932,7 +6937,7 @@
     "NVDA": {
       "since": "2026-12-25T10:57:43+00:00",
       "timeframe": "1d",
-      "count": 10,
+      "count": 11,
       "reason": ""
     },
     "GOOGL": {
@@ -6973,7 +6978,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T10:54:32+00:00",
+    "time": "2026-12-28T10:59:16+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25"
