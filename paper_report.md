@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,373.00 |
+| Startkapital | 10,000.00 | 9,372.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,407.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,407.95** |
+| Liquidität (Cash) | 10,037.29 | 9,406.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.51 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.67
-- MSFT (aufwaerts): hold – Kurs 465.51
-- NVDA (volatil): hold – Kurs 140.65
-- AMZN (aufwaerts): hold – Kurs 274.51
-- GOOGL (abwaerts): hold – Kurs 290.64
-- META (aufwaerts): hold – Kurs 731.93; 1 neue Meldung(en), Sprachmodell: unveraendert ()
-- JPM (seitwaerts): hold – Kurs 311.52
-- XOM (aufwaerts): hold – Kurs 161.10
-- KO (aufwaerts): hold – Kurs 95.14
-- SPY (aufwaerts): hold – Kurs 738.41
+- AAPL (aufwaerts): hold – Kurs 344.56
+- MSFT (aufwaerts): hold – Kurs 465.44
+- NVDA (volatil): hold – Kurs 140.63
+- AMZN (aufwaerts): hold – Kurs 274.42
+- GOOGL (abwaerts): hold – Kurs 290.84; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Google profitiert potenziell von neueren Geschäftschancen im TV-Ad-markt, was die strategische Grundlage ändern könnte.)
+- META (aufwaerts): hold – Kurs 732.41
+- JPM (seitwaerts): hold – Kurs 311.49
+- XOM (aufwaerts): hold – Kurs 161.08
+- KO (aufwaerts): hold – Kurs 95.10
+- SPY (aufwaerts): hold – Kurs 738.39
 - SH (abwaerts): hold – Kurs 33.22
-- PSQ (abwaerts): hold – Kurs 26.43
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.94 außerhalb der Kaufzone 142.77–150.25, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 384.48; 1 neue Meldung(en), Sprachmodell: unveraendert (Musk erwähnt GE Vernova im Zusammenhang mit dem Elektrizitätsnachschlag, was für Tesla eher ein positiver Aspekt ist. Die Strategie rechnet auf der Tagesbasis, und es gibt aktuell keine Indikationen, dass dies das aktuelle Trading-Potential beeinträchtigt.)
-- PLTR (aufwaerts): hold – Kurs 207.17
-- COIN (abwaerts): hold – Kurs 97.83
-- AMD (aufwaerts): hold – Kurs 474.51
-- SMCI (abwaerts): hold – Kurs 26.68
+- PSQ (abwaerts): hold – Kurs 26.42
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.81 außerhalb der Kaufzone 142.75–150.22, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 384.92
+- PLTR (aufwaerts): hold – Kurs 207.18
+- COIN (abwaerts): hold – Kurs 97.85
+- AMD (aufwaerts): hold – Kurs 474.81; 1 neue Meldung(en), Sprachmodell: unveraendert (Tageskerzen sind noch nicht zu Ende, und das Update betrifft einen allgemeinen Marktbericht und nicht AMD speziell.)
+- SMCI (abwaerts): hold – Kurs 26.70
 
 ## Portfolio (gehaltene Wertpapiere)
 
