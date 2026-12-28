@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9368999815604464,
+  "fx_rate_to_eur": 0.936699953134898,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3014,6 +3014,10 @@
     {
       "time": "2026-12-28T19:14:14+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T19:19:22+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3852,12 +3856,13 @@
     ],
     "AMZN": [
       "5b519324-e1b1-4ddc-8ac1-01c8c450c0c5",
+      "37cec7ab-4aac-3a53-8bd4-633a06ae327c",
       "5b7525f0-9951-348c-a3a6-387531f3d821",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "adaae88c-923c-3069-9898-1c2c450bb49e",
       "09a64ff1-4faa-3ddd-bda4-b8465a26285d",
-      "bec8dcaf-0256-3d5a-bfb4-37fd61377164",
       "4d085174-9b89-33a9-b085-4a3070fc279b",
+      "3a6375f8-2388-4773-a61b-281f7a9ce6fb",
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
@@ -3868,6 +3873,7 @@
       "e579d7b4-ca16-3edf-a1ec-b7ae48480630",
       "7f828968-162a-3d97-b833-e23062833c07",
       "1aa336d0-f282-3819-b5ab-415427f81675",
+      "bec8dcaf-0256-3d5a-bfb4-37fd61377164",
       "83243902-9a8f-349e-be47-a9c0510a7c42",
       "bd30691d-1520-3d03-98a2-a033e49c11d6",
       "05e5d25f-539e-3347-a1ef-a9c75f0d5b3b",
@@ -4148,9 +4154,7 @@
       "fb56dd3f-62bb-3655-8ff4-85f461cf3343",
       "db227381-2734-3d59-bf74-21b9202c27b7",
       "aa194ba5-ba78-3dae-ba8a-eacdd76818a4",
-      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e",
-      "844a1a7e-ac0e-31ab-b69d-e380b524a4a4",
-      "1d2bec5f-664b-3280-bfd0-94be20d06182"
+      "df7ff7e9-c8f7-37b5-8577-1b3bb5c6bc3e"
     ],
     "GOOGL": [
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
@@ -5143,8 +5147,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5539,7 +5543,6 @@
       "c3f1fecc-7e37-3504-90ba-273ed806963b",
       "d1446c6a-a286-3366-a143-64a186f36cda",
       "396a0e85-32e1-3e8e-9ef0-799c3a39a52d",
-      "fbbbfa55-d5bc-36e9-9cc9-97b3ca032dd6",
       "643b6afc-d4c9-420b-b4fe-76f4f8f8b8c4",
       "04021ba0-9d02-3dec-9a17-8a8e3a12fa45",
       "60f1b2f0-2863-3fce-add1-d7a5f7cc80f0",
@@ -5550,6 +5553,7 @@
       "d39b86ff-4643-4507-b7e4-888b4f88eb62",
       "c4f4c872-b75e-4c8f-902c-ae15b136bb9c",
       "1064d4b6-3da2-3c1f-9c77-a60736383680",
+      "fbbbfa55-d5bc-36e9-9cc9-97b3ca032dd6",
       "f3502dfe-59ea-3918-976e-82de23d7b180",
       "fefff411-2b6f-3b1b-a6c3-a89d4a4f8045",
       "dec6c85f-c389-31a9-a474-0558ec456021",
@@ -5650,37 +5654,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T19:13:53+00:00",
-    "MSFT": "2026-12-28T19:13:55+00:00",
-    "NVDA": "2026-12-28T19:13:56+00:00",
-    "AMZN": "2026-12-28T19:13:57+00:00",
-    "GOOGL": "2026-12-28T19:13:59+00:00",
-    "META": "2026-12-28T19:13:59+00:00",
-    "JPM": "2026-12-28T19:13:58+00:00",
-    "XOM": "2026-12-28T19:13:59+00:00",
-    "KO": "2026-12-28T19:14:01+00:00",
-    "SPY": "2026-12-28T19:14:04+00:00",
-    "SH": "2026-12-28T19:11:45+00:00",
-    "PSQ": "2026-12-28T19:13:57+00:00",
-    "ANT": "2026-12-28T19:14:06+00:00",
-    "TSLA": "2026-12-28T19:14:08+00:00",
-    "PLTR": "2026-12-28T19:13:00+00:00",
-    "COIN": "2026-12-28T19:14:08+00:00",
-    "AMD": "2026-12-28T19:14:10+00:00",
-    "SMCI": "2026-12-28T19:14:08+00:00"
+    "AAPL": "2026-12-28T19:18:53+00:00",
+    "MSFT": "2026-12-28T19:18:56+00:00",
+    "NVDA": "2026-12-28T19:19:01+00:00",
+    "AMZN": "2026-12-28T19:19:02+00:00",
+    "GOOGL": "2026-12-28T19:19:06+00:00",
+    "META": "2026-12-28T19:19:05+00:00",
+    "JPM": "2026-12-28T19:19:08+00:00",
+    "XOM": "2026-12-28T19:19:08+00:00",
+    "KO": "2026-12-28T19:18:58+00:00",
+    "SPY": "2026-12-28T19:19:13+00:00",
+    "SH": "2026-12-28T19:15:41+00:00",
+    "PSQ": "2026-12-28T19:18:11+00:00",
+    "ANT": "2026-12-28T19:19:10+00:00",
+    "TSLA": "2026-12-28T19:19:13+00:00",
+    "PLTR": "2026-12-28T19:19:13+00:00",
+    "COIN": "2026-12-28T19:19:08+00:00",
+    "AMD": "2026-12-28T19:19:19+00:00",
+    "SMCI": "2026-12-28T19:19:16+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T14:49:07+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Bitcoin und Cuba, was keinen direkten Einfluss auf COIN hat. Die makroökonomischen Indikatoren weisen keine besonderen Anzeichen von Unsicherheit oder negativer Entwicklung aus.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T14:49:11+00:00",
       "symbol": "AMD",
@@ -7579,6 +7573,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T19:19:04+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die neue Schlagzeile bezieht sich auf einen weiteren Erfolg von Amazon in der Raumtechnologie, was keine direkte Einflussfaktor für die Aktienkursentwicklung ist. Die Strategie rechnet auf Tageskerzen, und die aktuelle Marktlage ist neutral mit gemischten Makroindikatoren.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7586,15 +7590,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 154.38,
+      "last": 154.53,
       "anchor": 113.8,
       "zone": [
-        142.71,
-        150.14
+        142.72,
+        150.17
       ],
       "action": "abwarten",
-      "why": "Kurs 154.38 außerhalb der Kaufzone 142.71–150.14, kein Ausbruch",
-      "time": "2026-12-28T19:14:06+00:00"
+      "why": "Kurs 154.53 außerhalb der Kaufzone 142.72–150.17, kein Ausbruch",
+      "time": "2026-12-28T19:19:10+00:00"
     }
   },
   "news_block": {
@@ -7701,7 +7705,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T19:14:14+00:00",
+    "time": "2026-12-28T19:19:22+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
