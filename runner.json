@@ -96,7 +96,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9370999907503272,
+  "fx_rate_to_eur": 0.9371999750187499,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -2806,6 +2806,10 @@
     {
       "time": "2026-12-28T14:54:16+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-28T14:59:16+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3033,13 +3037,13 @@
     "MSFT": [
       "6a75c524-cbfb-4d1d-b55f-dcc8d61f14f0",
       "203afa58-7fc2-46dd-a8e5-2c1b7c698f2f",
+      "04021ba0-9d02-3dec-9a17-8a8e3a12fa45",
       "59efc6b7-fab6-39aa-bcef-03d20ecce81a",
       "f0a4466d-ff49-33da-a8b7-9f1549eeec3a",
       "2916c243-0d48-3f0e-8c66-b28d916af6e6",
       "6e8f032d-0014-385b-871a-d1b636c46361",
       "90fea0cf-2004-3bf5-a6ef-a3253ee2e584",
       "698c5031-569c-3c2b-bd68-1c0a1af99cc2",
-      "b1ea0e30-24e5-3c65-9e84-24776d6a9fb7",
       "1582baf2-94f3-47f7-a2db-f300b4861319",
       "bd30691d-1520-3d03-98a2-a033e49c11d6",
       "ad1b4ded-eee2-3288-b3a8-e1c3f1baac05",
@@ -3050,6 +3054,7 @@
       "dec87aef-7bfd-3630-b3e2-acd59bed41cc",
       "abfcd422-8f00-3273-80c2-041a44d2ee6c",
       "c151d334-eaba-361d-8f2e-e4a9627d703d",
+      "b1ea0e30-24e5-3c65-9e84-24776d6a9fb7",
       "6726b50f-589f-355e-94de-ad1e2af907ac",
       "be15aa34-3791-3701-ace6-8ecb06db1bcf",
       "8ce37f41-3ccc-33db-ac39-0d2221ec53be",
@@ -3329,16 +3334,15 @@
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
       "a87976e1-24e3-3c60-8897-1c05b316ce53",
       "d2bd2816-5b50-38aa-8559-d06c17173757",
-      "811436f8-55b7-3bae-a923-e27398d13560",
-      "f74f7c25-4bf1-3945-96cf-697abd96b93d"
+      "811436f8-55b7-3bae-a923-e27398d13560"
     ],
     "NVDA": [
+      "ff393719-0716-3584-b9f1-9701c6747786",
       "b805280b-9476-3e32-af77-4ed0c6e4cbaf",
       "6cad1620-ad86-3169-b05d-511b9e4f61a6",
       "55799013-b3bd-4808-959b-fcdf90dc4fd3",
       "6d5e2a8e-d6df-326d-bf45-c2097857c5dc",
-      "9fa82ae3-c0e0-3c7b-bb2e-e48bc449f439",
-      "0abf1745-9d8a-3638-b892-bcd4dd7e042c",
+      "bdbb5f60-79e1-30d9-ab46-7b9644176a78",
       "2d027b01-4ed2-3e08-9aee-1a49f967fa76",
       "e1095962-9511-37b7-ad3b-e2b3bbd5bb35",
       "c414f3d7-5598-34f2-9f9a-29ca938d830d",
@@ -3351,6 +3355,8 @@
       "7bd4d2c4-b9bb-393f-b41a-4efbe15ed44e",
       "9ab108a0-cee5-3e0b-871b-dbf143a23966",
       "c4f4c872-b75e-4c8f-902c-ae15b136bb9c",
+      "9fa82ae3-c0e0-3c7b-bb2e-e48bc449f439",
+      "0abf1745-9d8a-3638-b892-bcd4dd7e042c",
       "1582baf2-94f3-47f7-a2db-f300b4861319",
       "ee09ed00-5ea4-36c2-a71e-2e3c121e1a98",
       "c7e008f7-7a2e-3dbb-998a-46269e9b2375",
@@ -3630,9 +3636,7 @@
       "a5ed42dd-661b-3ed7-bfe9-132c97f589d9",
       "8bb95f58-de28-385b-9a3e-2049fb763160",
       "45a66226-b7aa-3c9e-8e37-d0c6031e57a8",
-      "8e63ccd8-0196-32ab-9883-9f51e2f263f5",
-      "ce9988f2-a03d-39fc-b972-650ece9e1ea7",
-      "9dc71098-22cd-3d98-8483-fd8cd00fb8b8"
+      "8e63ccd8-0196-32ab-9883-9f51e2f263f5"
     ],
     "AMZN": [
       "05e5d25f-539e-3347-a1ef-a9c75f0d5b3b",
@@ -4755,6 +4759,7 @@
     "SPY": [
       "410e2fc1-dfd5-3da9-825e-e3e037967fbd",
       "a6f36cae-c1ba-3930-a3f7-f748d1946275",
+      "00391be4-8dc4-39ae-bf32-365ff3fa191c",
       "847b1a2c-a221-3c9c-84b1-92240a24c52f",
       "57d437ee-1761-393d-a771-e9df08e1d8f9",
       "8dfe277b-59f6-3bb0-9e4c-16bcfa3b4c08",
@@ -4770,9 +4775,9 @@
       "a6ec8855-27b9-3e0a-8268-cefaba1971d3",
       "f3e28426-4c65-38ec-85c6-5695b5067680",
       "87f62824-11b6-35ac-8095-0b00027f3768",
-      "53974aba-b6ce-367f-bb14-da1f7ecb7be3",
       "e861dbda-abd0-364b-b58b-cdaab5fc4e30",
       "6d4a3b92-5cd0-34f0-87c5-29fed5d50bd4",
+      "53974aba-b6ce-367f-bb14-da1f7ecb7be3",
       "e920e85b-9342-3f16-9c0f-8586aaedcfa6",
       "a8805861-ec09-3a2b-b889-20fc282d7401",
       "7f884ef8-a820-37fc-9b4e-e21dab234108",
@@ -4883,8 +4888,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5219,6 +5224,7 @@
       "f446c75a-f5d6-30ba-b0e8-eea1248027b6"
     ],
     "PLTR": [
+      "1ef4371f-1c40-31f2-8ec7-b358507d60e3",
       "1064d4b6-3da2-3c1f-9c77-a60736383680",
       "39efb0ae-70b4-3706-8e30-a650ca011392",
       "c035b876-cb8e-346e-891d-413cd6a83930",
@@ -5231,7 +5237,6 @@
       "9e22a9d4-5ac4-3f0d-9448-ad4c0ef52bcb",
       "a3c4759c-d6be-3ffc-bfa5-14d3e1469cca",
       "35a68c6c-39bd-3c08-9d7a-1f417ac70f8a",
-      "a2913136-9cc6-3db3-adfe-ec3f9b556aa9",
       "4c6671a3-648a-375d-8dde-6a3e48a690cd",
       "00490afe-3f5f-39f5-ba93-e236004c8f53",
       "2a637c35-ff1b-324d-975b-12886671bf9b",
@@ -5239,6 +5244,7 @@
       "394eb63e-06d7-390a-908e-322379532436",
       "1208ddd3-0462-353f-b3b6-f294f1da20f2",
       "09b20f7b-2ec9-3d50-86ba-030d74dbea9f",
+      "a2913136-9cc6-3db3-adfe-ec3f9b556aa9",
       "0f6ef2a8-c4b0-3460-a484-f2e6f9cd5205",
       "7ff3cc43-f6ed-3489-b2d3-ea66b80cd18a",
       "a2165a77-2d11-392e-9e06-f7c7360d80c7",
@@ -5254,7 +5260,7 @@
       "6c798535-fd64-3cf3-b581-f41a6c228547",
       "78d7201a-a943-3117-8260-3fa24219248f",
       "1d8e8b65-c230-3803-b074-10e4a499991b",
-      "797ca4ce-e3a8-39cc-b583-e70c486e2b47",
+      "04021ba0-9d02-3dec-9a17-8a8e3a12fa45",
       "60f1b2f0-2863-3fce-add1-d7a5f7cc80f0",
       "919b0e51-34ce-34fb-b54b-6c0983c700c4",
       "fefff411-2b6f-3b1b-a6c3-a89d4a4f8045",
@@ -5266,6 +5272,7 @@
       "7ecc0e8a-7800-3d60-b377-6cb5926de6f0",
       "c4f4c872-b75e-4c8f-902c-ae15b136bb9c",
       "1064d4b6-3da2-3c1f-9c77-a60736383680",
+      "797ca4ce-e3a8-39cc-b583-e70c486e2b47",
       "74248103-18d8-30e1-bbf6-6ce2c043347d",
       "4a974519-a7c4-3402-81bb-e9792081b016",
       "c6b970a6-2287-3177-b91b-2d63af184c6c",
@@ -5286,6 +5293,7 @@
       "126733de-1ffb-3db5-b11b-6d6d3eea804a",
       "a2cb5517-ad1e-3892-bac9-65707d83b1a2",
       "7a76d6c4-a130-316b-b162-49b7910b9082",
+      "80cd90e4-702a-32fc-b429-88be1883efcf",
       "0abf1745-9d8a-3638-b892-bcd4dd7e042c",
       "33fba045-7635-3fde-b41f-97d48ed872e6",
       "49a2a394-d3f7-39e9-a161-0233d7e8dc78",
@@ -5293,8 +5301,8 @@
       "8ccce98d-2710-393e-ba47-d85a09772523",
       "64614efd-5dcb-3bc3-91b6-6438bf08e1bd",
       "e0eb5025-7504-384f-833a-6eba05092b79",
-      "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e",
       "402d587a-cf21-3a24-9b5d-7e6ca9708553",
+      "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e",
       "cf86672e-1d0f-3efd-95c9-d6d08b662cf3",
       "ac3bc5e6-1446-3833-bc95-3064e9e8ddba",
       "d0478061-9d15-32af-9d9b-ece52235639d",
@@ -5338,85 +5346,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-28T14:53:50+00:00",
-    "MSFT": "2026-12-28T14:53:49+00:00",
-    "NVDA": "2026-12-28T14:53:51+00:00",
-    "AMZN": "2026-12-28T14:53:53+00:00",
-    "GOOGL": "2026-12-28T14:53:55+00:00",
-    "META": "2026-12-28T14:53:52+00:00",
-    "JPM": "2026-12-28T14:53:57+00:00",
-    "XOM": "2026-12-28T14:53:56+00:00",
-    "KO": "2026-12-28T14:53:59+00:00",
-    "SPY": "2026-12-28T14:54:02+00:00",
-    "SH": "2026-12-28T14:54:01+00:00",
-    "PSQ": "2026-12-28T14:53:58+00:00",
-    "ANT": "2026-12-28T14:54:07+00:00",
-    "TSLA": "2026-12-28T14:54:08+00:00",
-    "PLTR": "2026-12-28T14:54:08+00:00",
-    "COIN": "2026-12-28T14:54:06+00:00",
-    "AMD": "2026-12-28T14:54:13+00:00",
-    "SMCI": "2026-12-28T14:54:14+00:00"
+    "AAPL": "2026-12-28T14:58:50+00:00",
+    "MSFT": "2026-12-28T14:58:52+00:00",
+    "NVDA": "2026-12-28T14:58:53+00:00",
+    "AMZN": "2026-12-28T14:58:56+00:00",
+    "GOOGL": "2026-12-28T14:58:56+00:00",
+    "META": "2026-12-28T14:58:57+00:00",
+    "JPM": "2026-12-28T14:58:57+00:00",
+    "XOM": "2026-12-28T14:58:00+00:00",
+    "KO": "2026-12-28T14:58:53+00:00",
+    "SPY": "2026-12-28T14:59:02+00:00",
+    "SH": "2026-12-28T14:58:27+00:00",
+    "PSQ": "2026-12-28T14:58:50+00:00",
+    "ANT": "2026-12-28T14:59:05+00:00",
+    "TSLA": "2026-12-28T14:59:05+00:00",
+    "PLTR": "2026-12-28T14:59:06+00:00",
+    "COIN": "2026-12-28T14:59:09+00:00",
+    "AMD": "2026-12-28T14:59:12+00:00",
+    "SMCI": "2026-12-28T14:59:13+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-27T23:33:43+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T23:33:46+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Google stellt neue Sicherheitsmaßnahmen für seine AI-Plattform Gemini zur Verfügung, was Firmenspezifisches Ereignis ist und die Grundlage der Strategie ändern könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-27T23:33:52+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T00:03:44+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Potential für zukünftige Positiveentwicklung)",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T00:33:46+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "Trump’s Offshoring Memo könnte die Strategie betreffen, da es Microsoft (MSFT) direkt betrifft und die Auswirkungen unklar sind.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T00:33:51+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Nvidia hat eine potenziell bedeutende Geschäftsmöglichkeit in der Bereich der AI, was die Geschäftsgrundlage der Firma beeinflussen könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T00:34:03+00:00",
       "symbol": "KO",
@@ -7272,6 +7222,64 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:58:54+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:58:55+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Nvidia hat eine neue Chip-Bill-Cover-Prognose von 130 Milliarden USD, was spezifisches Ereignis für die Firma bedeutet und die Grundlage für die Aktie ändern könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:59:04+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:59:08+00:00",
+      "symbol": "PLTR",
+      "decision": "unveraendert",
+      "reason": "Neue Meldung spricht positiv über die Zukunftsentwicklung von Palantir und könnte langfristige Strategien beeinflussen, aber für die aktuelle Tagesstrategie ist es zu früh, reagiert zu werden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:59:11+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Unsicherheit im IT-Sektor, aber keine spezifische Nachricht über COIN. Die Strategie rechnet auf Tageskerzen und ist derzeit nicht aktiv.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-28T14:59:13+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Neue Schlagzeilen beziehen sich auf Marvell und nicht AMD, und es handelt sich um ein allgemeines Thema, das bereits eingepreist ist.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7279,15 +7287,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 155.92,
+      "last": 156.88,
       "anchor": 113.8,
       "zone": [
-        142.86,
-        150.45
+        142.96,
+        150.64
       ],
       "action": "abwarten",
-      "why": "Kurs 155.92 außerhalb der Kaufzone 142.86–150.45, kein Ausbruch",
-      "time": "2026-12-28T14:54:07+00:00"
+      "why": "Kurs 156.88 außerhalb der Kaufzone 142.96–150.64, kein Ausbruch",
+      "time": "2026-12-28T14:59:05+00:00"
     }
   },
   "news_block": {
@@ -7323,8 +7331,8 @@
     "NVDA": {
       "since": "2026-12-25T10:57:43+00:00",
       "timeframe": "1d",
-      "count": 15,
-      "reason": ""
+      "count": 16,
+      "reason": "Nvidia hat eine neue Chip-Bill-Cover-Prognose von 130 Milliarden USD, was spezifisches Ereignis für die Firma bedeutet und die Grundlage für die Aktie ändern könnte."
     },
     "GOOGL": {
       "since": "2026-12-25T10:57:54+00:00",
@@ -7388,7 +7396,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-28T14:54:16+00:00",
+    "time": "2026-12-28T14:59:16+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

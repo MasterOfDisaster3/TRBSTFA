@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,371.00 |
+| Startkapital | 10,000.00 | 9,372.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,405.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,405.94** |
+| Liquidität (Cash) | 10,037.29 | 9,406.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.19 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.18 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.45
-- MSFT (aufwaerts): hold – Kurs 462.24
-- NVDA (volatil): hold – Kurs 139.27
-- AMZN (aufwaerts): hold – Kurs 272.89; 1 neue Meldung(en), Sprachmodell: unveraendert (historischer Vergleich ohne direktes Kursimpakt)
-- GOOGL (abwaerts): hold – Kurs 288.51
-- META (aufwaerts): hold – Kurs 727.07
-- JPM (seitwaerts): hold – Kurs 311.12
-- XOM (aufwaerts): hold – Kurs 160.95
-- KO (aufwaerts): hold – Kurs 94.68; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine historische Analyse und ist rein positiv, da sie auf Dividenden schließt. Sie hat kein direktes Kursrelevantes Impact und die Strategie rechnet auf dem genannten Zeitrahmen.)
-- SPY (seitwaerts): hold – Kurs 736.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf die Eröffnung der Börsenaufschläge hin und weisen keine direkten Kursrelevanz auf. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.)
-- SH (abwaerts): hold – Kurs 33.33
+- AAPL (aufwaerts): hold – Kurs 343.70
+- MSFT (aufwaerts): hold – Kurs 463.12
+- NVDA (volatil): hold – Kurs 139.39; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Nvidia hat eine neue Chip-Bill-Cover-Prognose von 130 Milliarden USD, was spezifisches Ereignis für die Firma bedeutet und die Grundlage für die Aktie ändern könnte.)
+- AMZN (aufwaerts): hold – Kurs 272.80
+- GOOGL (abwaerts): hold – Kurs 288.39
+- META (aufwaerts): hold – Kurs 730.55
+- JPM (seitwaerts): hold – Kurs 310.82
+- XOM (aufwaerts): hold – Kurs 160.97
+- KO (aufwaerts): hold – Kurs 94.59
+- SPY (seitwaerts): hold – Kurs 735.99
+- SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.54
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.92 außerhalb der Kaufzone 142.86–150.45, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 381.86
-- PLTR (aufwaerts): hold – Kurs 205.83
-- COIN (abwaerts): hold – Kurs 97.15
-- AMD (aufwaerts): hold – Kurs 472.76
-- SMCI (abwaerts): hold – Kurs 26.70
+- ANT (ipo): hold – IPO: abwarten – Kurs 156.88 außerhalb der Kaufzone 142.96–150.64, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 380.99
+- PLTR (aufwaerts): hold – Kurs 206.44; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Meldung spricht positiv über die Zukunftsentwicklung von Palantir und könnte langfristige Strategien beeinflussen, aber für die aktuelle Tagesstrategie ist es zu früh, reagiert zu werden.)
+- COIN (abwaerts): hold – Kurs 97.89; 1 neue Meldung(en), Sprachmodell: unveraendert (Unsicherheit im IT-Sektor, aber keine spezifische Nachricht über COIN. Die Strategie rechnet auf Tageskerzen und ist derzeit nicht aktiv.)
+- AMD (aufwaerts): hold – Kurs 472.48; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen beziehen sich auf Marvell und nicht AMD, und es handelt sich um ein allgemeines Thema, das bereits eingepreist ist.)
+- SMCI (abwaerts): hold – Kurs 26.80
 
 ## Portfolio (gehaltene Wertpapiere)
 
