@@ -4,14 +4,14 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,357.00 |
+| Startkapital | 10,000.00 | 9,355.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,391.89 |
-| **Depotwert gesamt** | **10,037.29** | **9,391.89** |
+| Liquidität (Cash) | 10,037.29 | 9,389.88 |
+| **Depotwert gesamt** | **10,037.29** | **9,389.88** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.77 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9357 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9355 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 345.67
 - MSFT (aufwaerts): hold – Kurs 466.63
@@ -21,7 +21,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9357 EUR.
 - META (aufwaerts): hold – Kurs 736.89
 - JPM (seitwaerts): hold – Kurs 311.50
 - XOM (aufwaerts): hold – Kurs 160.04
-- KO (aufwaerts): hold – Kurs 94.07; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Schlagzeilen und stabiler Makro背景信息：当前策略基于每日蜡烛图进行操作，直到次日收盘才能看到结果；可口可乐（KO）不在当前的投资组合中。最近的新闻文章对比了Kimberly-Clark和可口可乐作为分红股票的投资价值，但没有提供新的关键信息或市场动向。宏观经济指标显示相对稳定，未出现需要立即行动的不利因素。)
+- KO (aufwaerts): hold – Kurs 94.07
 - SPY (aufwaerts): hold – Kurs 740.23
 - SH (volatil): hold – Kurs 33.16
 - PSQ (abwaerts): hold – Kurs 26.30
