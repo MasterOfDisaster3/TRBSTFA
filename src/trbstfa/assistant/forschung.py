@@ -5,10 +5,12 @@ Gerechnet wird in werkstatt.py, festgehalten im Versuchsbuch. Die Prüfjahre bek
 
 from __future__ import annotations
 
+import json
 import time
+from collections import Counter
 from datetime import datetime, timezone
 
-from .. import rules, settings, view, werkstatt
+from .. import rules, settings, testbetrieb, view, werkstatt
 from ..data import fetch_long
 from ..explain import strategy_text
 from ..ideas import chat_ideas, choose, queue_idea, waiting
@@ -167,8 +169,29 @@ class Forschung:
                                                                      **{k: e[k] for k in ("stand", "beobachtet") if e.get(k)}})
         return [{"strategie": i.get("name") or StrategySpec.of(i).title(), "warum": i["why"],
                  **({"experiment": True, "marktlage": i.get("marktlage", "alle")} if i.get("experiment") else {}),
-                 "ergebnis": {"uebernommen_fuer": i["result"]["uebernommen_fuer"]} if i["result"] else "wartet auf den nächsten Laborlauf",
+                 "ergebnis": "wartet auf den nächsten Laborlauf" if not i["result"] else "läuft im Testbetrieb, siehe experimente" if i.get("experiment")
+                 else {"uebernommen_fuer": i["result"]["uebernommen_fuer"]},
                  "heute_im_einsatz": heute.get(StrategySpec.of(i), [])} for i in chat_ideas(self.home.ideas)[-10:]]
+
+    def experimente(self, suche: str = "") -> dict:
+        """Was der Bot im Paper-Trading gerade ausprobiert, mit meinen eigenen Ideen unter ihrem Namen."""
+        namen = {StrategySpec.of(i).label(): (i.get("name"), i["why"]) for i in chat_ideas(self.home.ideas)}
+        zeilen = []
+        for v in testbetrieb.uebersicht(self.home.state):
+            name, warum = namen.get(v["label"], (None, None))
+            zeilen.append({"versuch": name or v["titel"], **({"meine_vermutung": warum} if warum else {}), "kennung": v["label"],
+                           **{k: v[k] for k in ("marktlage", "herkunft", "stand", "seit", "trades", "laufend", "netto_pct", "vorsprung_pct", "kaeufe", "grund")
+                              if v[k] not in (None, 0)}})
+        if suche:
+            return {"treffer": [z for z in zeilen if suche in json.dumps(z, ensure_ascii=False).casefold()][:12]}
+        kurz = lambda zz: [{k: x for k, x in z.items() if k != "kennung"} for z in zz]
+        laufend, weg = [z for z in zeilen if z["stand"] != "verworfen"], [z for z in zeilen if z["stand"] == "verworfen"]
+        mit_trades = [z for z in laufend if z.get("trades")]
+        return {"laufen_je_marktlage": dict(Counter(z["marktlage"] for z in laufend)), "verworfen": len(weg),
+                "von_mir": kurz(z for z in laufend if z["herkunft"] == "denker")[:12], "liegen_vorn": mit_trades[:6],
+                "liegen_hinten": kurz(mit_trades[6:])[-4:], "zuletzt_verworfen": kurz(weg[:6]),
+                "lesehilfe": "trades und vorsprung_pct zählen auf dem Papier über alle beobachteten Aktien, kaeufe im Paper-Depot. Unter so vielen "
+                             "Versuchen liegt immer einer durch Glück vorn. Unter 30 Trades sagt ein Vorsprung fast nichts. kennung ist die ganze Regel, mit suche für jeden Versuch."}
 
     def versuchsbuch(self, a: dict) -> object:
         eintraege, n = buch.alle(self.home.versuche)[::-1], buch.anzahl(self.home.versuche)
@@ -180,7 +203,7 @@ class Forschung:
                             "zahlen": {k: x for k, x in v["zahlen"].items() if suche or k != "strategie"}, "lehre": v["lehre"] or "noch keine festgehalten"}
         return {"versuche_bisher": n, "eintraege": [zeigen(v) for v in eintraege[:12]],
                 "aeltere_lehren": [v["lehre"] for v in eintraege[12:] if v["lehre"]][:15],
-                **({} if suche else {"vorgemerkte_strategien": self.ideen(), "aus_der_forschung": list(buch.BEKANNT)})}
+                "experimente": self.experimente(suche), **({} if suche else {"vorgemerkte_strategien": self.ideen(), "aus_der_forschung": list(buch.BEKANNT)})}
 
     def lehre_festhalten(self, a: dict) -> object:
         buch.lehre(self.home.versuche, a["versuch"], a["lehre"])
