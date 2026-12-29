@@ -13,24 +13,24 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9380 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.70
-- MSFT (aufwaerts): hold – Kurs 461.21
-- NVDA (volatil): hold – Kurs 141.18
-- AMZN (aufwaerts): hold – Kurs 272.64
-- GOOGL (abwaerts): hold – Kurs 285.20
-- META (aufwaerts): hold – Kurs 725.47
-- JPM (seitwaerts): hold – Kurs 311.08
-- XOM (aufwaerts): hold – Kurs 162.72; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet darauf hin, dass die Erdölpreise hoch bleiben und die Upstream-Business-Performance von ExxonMobil möglicherweise davon profitieren könnte. Da dies kein klar negatives Ereignis ist und keine spezifischen Firmenänderungen bekannt sind, bereitet die Strategie keine Änderungen vo)
-- KO (aufwaerts): hold – Kurs 94.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf die Ratenung von Schulden und zeigt keine direkten Kurswirkungen für Coca-Cola KO. Das Ereignis ist eher finanzieller Natur und nicht firmenspezifisch. Die aktuelle Strategie rechnet auf der Tagesbasis, und da keine klaren Kursbewegungen erwartet werden, bleibt die S)
-- SPY (seitwaerts): hold – Kurs 736.51
+- AAPL (aufwaerts): hold – Kurs 343.52
+- MSFT (aufwaerts): hold – Kurs 460.80
+- NVDA (volatil): hold – Kurs 141.21; 2 neue Meldung(en), Sprachmodell: unveraendert (keine klare positive oder negative Nachrichten zur aktuellen Strategie und Lage von NVDA, die den Handel beeinflussen würde. Die Nachrichten beziehen sich eher auf historische Entwicklung und zukünftige Risiken, die erst mit der nächsten Tageskerze sichtbar werden könnten.)
+- AMZN (aufwaerts): hold – Kurs 272.56; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine kleine Kernkraftaktie und ihre Ankaufsstrategie. Für Amazon hat dies keinen direkten Einfluss. Die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss. )
+- GOOGL (abwaerts): hold – Kurs 284.67
+- META (aufwaerts): hold – Kurs 725.27
+- JPM (seitwaerts): hold – Kurs 311.17
+- XOM (aufwaerts): hold – Kurs 162.83
+- KO (aufwaerts): hold – Kurs 94.40
+- SPY (seitwaerts): hold – Kurs 736.45
 - SH (abwaerts): hold – Kurs 33.32
-- PSQ (abwaerts): hold – Kurs 26.43
-- ANT (ipo): hold – IPO: abwarten – Kurs 157.10 außerhalb der Kaufzone 146.08–151.81, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 386.34
-- PLTR (aufwaerts): hold – Kurs 209.32
-- COIN (abwaerts): hold – Kurs 96.81
-- AMD (aufwaerts): hold – Kurs 481.46
-- SMCI (abwaerts): hold – Kurs 26.61
+- PSQ (abwaerts): hold – Kurs 26.44
+- ANT (ipo): hold – IPO: abwarten – Kurs 156.71 außerhalb der Kaufzone 146.04–151.74, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.89; 1 neue Meldung(en), Sprachmodell: unveraendert (die Schlagzeilen beziehen sich auf Nvidia und weisen keinen direkten Einfluss auf Tesla auf. Die Makroindikatoren zeigen gemischte Trends, aber es besteht insgesamt kein klares Risiko oder Vorteil für Tesla.)
+- PLTR (aufwaerts): hold – Kurs 209.50; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf einzelne Anleger und Analysten, die ihren Positionen äußern. Dies hat keine direkte Kursrelevanz für die laufende Strategie, da sie auf Tageskerzen basiert, die erst mit der nächsten Tagesabschlusskerze sichtbar werden. Die Lagebildanalyse zeigt kein deutliches Ris)
+- COIN (abwaerts): hold – Kurs 96.63
+- AMD (aufwaerts): hold – Kurs 480.40; 1 neue Meldung(en), Sprachmodell: neu_pruefen (neue Entwicklung bei Arm, die direkte Auswirkungen auf AMD haben könnte, da Arm ein wichtiges Unternehmen für die Chip-Branche ist.)
+- SMCI (abwaerts): hold – Kurs 26.62; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Super Micros Umsatz steigert sich drastisch, aber die Aktie leidet trotzdem an einem Preissenkungsprozess. Dieses firmenspezifische Ereignis könnte die strategische Grundlage ändern.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
