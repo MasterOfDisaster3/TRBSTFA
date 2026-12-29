@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,443.08 |
 | **Depotwert gesamt** | **10,037.29** | **9,443.08** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.05 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.10 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9408 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.23
-- MSFT (aufwaerts): hold – Kurs 460.60; 1 neue Meldung(en), Sprachmodell: unveraendert (Mischung von positiven und negativen Schlagzeilen, aber kein offizielles Firmenergebnis oder offiziell angekündigtes Ereignis. Das Makroenvironment zeigt gemischte Trends, wobei die 5-Tage-Performance von MSFT positiv ist. Die Schlagzeile vermutet potenzielle negative Trends, aber das ist keine konk)
-- NVDA (volatil): hold – Kurs 139.57
-- AMZN (aufwaerts): hold – Kurs 273.48
-- GOOGL (abwaerts): hold – Kurs 285.29
-- META (aufwaerts): hold – Kurs 721.52
-- JPM (seitwaerts): hold – Kurs 310.85
-- XOM (aufwaerts): hold – Kurs 163.02
+- AAPL (aufwaerts): hold – Kurs 343.12
+- MSFT (aufwaerts): hold – Kurs 460.79
+- NVDA (volatil): hold – Kurs 139.74
+- AMZN (aufwaerts): hold – Kurs 273.45
+- GOOGL (abwaerts): hold – Kurs 285.58
+- META (aufwaerts): hold – Kurs 721.66
+- JPM (seitwaerts): hold – Kurs 310.92
+- XOM (aufwaerts): hold – Kurs 163.09
 - KO (aufwaerts): hold – Kurs 94.75
-- SPY (seitwaerts): hold – Kurs 735.13
-- SH (abwaerts): hold – Kurs 33.38
-- PSQ (abwaerts): hold – Kurs 26.60
-- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.41–150.48 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 383.20
-- PLTR (aufwaerts): hold – Kurs 206.90
-- COIN (abwaerts): hold – Kurs 95.13
-- AMD (aufwaerts): hold – Kurs 475.90
-- SMCI (abwaerts): hold – Kurs 26.28
+- SPY (seitwaerts): hold – Kurs 735.35
+- SH (abwaerts): hold – Kurs 33.37
+- PSQ (abwaerts): hold – Kurs 26.59
+- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.33–150.32 bei intaktem IPO-Trend (Anker 114.48)
+- TSLA (seitwaerts): hold – Kurs 383.16; 1 neue Meldung(en), Sprachmodell: unveraendert (neue Schlagzeilen deuten weder entschieden positiv noch negativ auf TSLA ein. Sie berichten über andere Firmen und potenzielle Trends, aber nicht über TSLA selbst.)
+- PLTR (aufwaerts): hold – Kurs 207.20
+- COIN (abwaerts): hold – Kurs 95.21; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- AMD (aufwaerts): hold – Kurs 476.61; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- SMCI (abwaerts): hold – Kurs 26.31
 
 ## Portfolio (gehaltene Wertpapiere)
 
