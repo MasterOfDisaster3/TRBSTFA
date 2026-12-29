@@ -51,6 +51,7 @@ class Forschung:
         self.ki = os.environ.get(KI, "")  # wer gerade forscht, damit sich die Modelle vergleichen lassen (forscher.py)
         self._neue: tuple[object, gegenprobe.Gegenprobe | None] | None = None
         self._frueher: gegenprobe.Gegenprobe | None | bool = False  # False: noch nicht geladen
+        self._gemeldet: dict | None = None
         self._alle: tuple[object, float, list[str], werkstatt.Werkstatt] | None = None
 
     # Kurse
@@ -59,18 +60,25 @@ class Forschung:
         """Ohne Aktie: die beobachteten Aktien und dazu ein breiter Querschnitt, damit eine Regel nicht nur zu einer Handvoll passt."""
         max_stop = profile(settings.read(self.home.config).risk_level).stop_pct
         laden = lambda symbole: werkstatt.laden(self.home.data / "werkstatt", symbole, self.bars.fetch or fetch_long)
+        if self._gemeldet is None:
+            self._gemeldet = werkstatt.meldungen(self.home.data / "meldungen.json")
+
+        def bauen(*a, **k) -> werkstatt.Werkstatt:
+            w = werkstatt.Werkstatt(*a, **k)
+            w.markt.meldungen = self._gemeldet
+            return w
         if symbol:
             kurse, fehlt = laden([symbol])
-            return werkstatt.Werkstatt(kurse, max_stop, umfeld={**self._werkstatt()[0].kurse, **kurse}), fehlt
+            return bauen(kurse, max_stop, umfeld={**self._werkstatt()[0].kurse, **kurse}), fehlt
         symbole = list(dict.fromkeys([*view.snapshot(self.home.state).watchlist, *STUDY_UNIVERSE]))
         key = (datetime.now(timezone.utc).date(), max_stop, *symbole)
         if self._alle is None or self._alle[0] != key:
             kurse, fehlt = laden(symbole)
-            self._alle = key, time.monotonic(), fehlt, werkstatt.Werkstatt(kurse, max_stop)
+            self._alle = key, time.monotonic(), fehlt, bauen(kurse, max_stop)
         elif self._alle[2] and time.monotonic() - self._alle[1] > NACHLADEN:
             kurse, fehlt = laden(self._alle[2])
             if kurse:
-                self._alle = key, time.monotonic(), fehlt, werkstatt.Werkstatt({**self._alle[3].kurse, **kurse}, max_stop)
+                self._alle = key, time.monotonic(), fehlt, bauen({**self._alle[3].kurse, **kurse}, max_stop)
             else:
                 self._alle = key, time.monotonic(), fehlt, self._alle[3]
         return self._alle[3], self._alle[2]
@@ -80,6 +88,8 @@ class Forschung:
         w, _ = self._werkstatt()
         if self._neue is None or self._neue[0] != w.max_stop:
             self._neue = w.max_stop, gegenprobe.laden(self.home.data / gegenprobe.ORDNER, w.kurse, w.max_stop)
+            if self._neue[1]:
+                self._neue[1].markt.meldungen = self._gemeldet
         return self._neue[1]
 
     def _frueher_gerechnet(self, lage: str | None, *nodes) -> dict | str | None:
@@ -113,6 +123,8 @@ class Forschung:
         node, lage = rules.bedingung(a["bedingung"]), a.get("marktlage")
         kontrolle = rules.bedingung(a["kontrolle"]) if a.get("kontrolle") else None
         w, fehlt = self._werkstatt(a.get("symbol"))
+        if not self._gemeldet and any("meldungen" in rules.felder(n) for n in (node, kontrolle) if n):
+            raise ValueError("Auf diesem Rechner liegen keine Meldungen, diese Größe lässt sich hier nicht messen")
         ergebnis = w.vermutung(node, lage, kontrolle)
         kennung = buch.kennung(buch.BEDINGUNG, rules.bedingung_json(node), lage, a.get("symbol"))
         n = buch.anzahl(self.home.versuche, [kennung])

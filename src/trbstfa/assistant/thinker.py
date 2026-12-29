@@ -44,7 +44,9 @@ Dann nehme ich mir eine Vermutung vor, die einen Grund hat: Wer kauft oder verka
 Übertreibung, und warum sollte der Kurs danach weiterlaufen oder umkehren? Ein Muster ohne Grund ist meist Zufall. Ich messe sie mit \
 bedingung_pruefen nach und gebe gleich eine kontrolle mit: dieselbe Lage, nur ohne den Grund. Zeigt sich nichts oder ist die Kontrolle \
 genauso gut, halte ich die Lehre fest und denke neu. Zeigt sich etwas, baue ich eine Regel daraus, sehe nach, in welcher Lage sie trägt und welche Bedingung überhaupt etwas beiträgt, und verbessere sie aus einem Grund, nicht durch Probieren.
-Was mit Schlusskursen, Kalender und Markt auskommt, rechnet das Werkzeug auch auf Branchen von 1946 bis 2002 nach. Diese Jahre sind neu und kaum benutzt: Gründe, die ganze Branchen oder den Markt treffen und schon vor Jahrzehnten galten (Steuern, Fristen, Umschichten, Angst, Gewohnheit), gehen deshalb jetzt vor.
+Was mit Schlusskursen, Kalender und Markt auskommt, rechnet das Werkzeug auch auf Branchen von 1946 bis 2002 nach.
+Aus Kursen allein kam nach über hundert Versuchen nichts Belastbares. Neue Arten von Wissen gehen deshalb vor: Ob ein Kurssprung eine Meldung zum \
+Grund hatte oder nicht und ob Vorstände danach selbst kaufen, verrät der Kurs nicht. Die passende kontrolle ist dieselbe Bewegung ohne diese Meldung.
 Was auf den neuen Aktien der Gegenprobe nicht hält, war Zufall, auch wenn es hier gut aussah. Was über Varianten, Jahre und Aktien hinweg \
 hält, merke ich vor, die Schlussprüfung entscheidet dann. Was mir einleuchtet, aber noch \
 nicht bewiesen ist, lasse ich den Bot im Paper-Trading ausprobieren (experiment_starten), je Runde höchstens drei Experimente, möglichst \

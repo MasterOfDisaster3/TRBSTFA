@@ -73,6 +73,16 @@ def laden(ordner: Path, symbole: Iterable[str], holen: Callable[[str], list[Bar]
     return kurse, fehlt
 
 
+def meldungen(datei: Path) -> dict[str, dict[str, list]]:
+    """Je Aktie, wann Quartalszahlen, Pflichtmeldungen und Käufe von Vorständen öffentlich wurden. Leer, wenn auf diesem Rechner keine liegen.
+    Anlegen: forschung/meldungen/bauen.py."""
+    if not datei.exists():
+        return {}
+    tag = date.fromisoformat
+    return {s: {**{art: [tag(t) for t in m[art]] for art in ("bericht", "meldung")}, "vorstand": [(tag(t), wer) for t, wer in m["vorstand"]]}
+            for s, m in json.loads(datei.read_text(encoding="utf-8")).items()}
+
+
 class Markt:
     """Mittlere Tagesrendite aller Aktien. Je Aktie ohne sie selbst, sonst steckte ihr eigener Ausschlag im Maßstab."""
 
@@ -84,6 +94,7 @@ class Markt:
                 self.zahl[tag] += 1
         self.tage = sorted(self.zahl)
         self.kurse, self._breite = kurse, {}
+        self.meldungen: dict[str, dict[str, list]] = {}  # je Aktie, siehe meldungen()
 
     def breite(self, n: int) -> dict[date, float]:
         """Je Tag der Anteil der Aktien über ihrem Durchschnitt der letzten n Tage, in Prozent. Tage mit wenigen Aktien fehlen."""
@@ -226,7 +237,7 @@ class Abschnitt:
         self.closes = [b.close for b in bars]
         self.lagen = classify(self.closes)
         self.planer = Planner.of(bars, max_stop)
-        self.reihen = rules.Reihen(bars, umfeld.seit_beginn(bars, markt), umfeld.breite) if umfeld else rules.Reihen(bars)
+        self.reihen = rules.Reihen(bars, umfeld.seit_beginn(bars, markt), umfeld.breite, umfeld.meldungen.get(symbol)) if umfeld else rules.Reihen(bars)
         tage = range(start, len(bars))
         taeglich = [self.gegen_markt(t - 1, t) if t >= start else None for t in range(len(bars))]
         self.schnitt = _Schnitt(taeglich)
