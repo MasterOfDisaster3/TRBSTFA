@@ -183,8 +183,8 @@ def in_euro(d: pd.DataFrame, dollar_je_euro: pd.Series) -> pd.DataFrame:
 
 def bericht_euro(usa: pd.DataFrame, daten: dict[str, pd.DataFrame], dollar_je_euro: pd.Series) -> str:
     """Die drei Regionen in Euro entscheiden. Zum Vergleich dieselben Jahre in Dollar, dazu die USA und der Dollar selbst."""
-    z, euro = md.num, {k: in_euro(d, dollar_je_euro) for k, d in daten.items()}
-    ab = max(d.index[0] for d in euro.values())
+    ab = "1999-01-06"  # am 05.01.1999 endet ein Fenster, von dem es sonst keinen Kurs in Euro gibt
+    z, euro = md.num, {k: in_euro(d, dollar_je_euro).loc[ab:] for k, d in daten.items()}
     dollar = pd.DataFrame({"ueber": in_euro(usa * 0, dollar_je_euro)["ueber"], "geld": 0.0}).loc[ab:]
     fenster = monatsfenster(usa.index, dollar.index)
     x = dollar["ueber"].to_numpy()
@@ -192,7 +192,7 @@ def bericht_euro(usa: pd.DataFrame, daten: dict[str, pd.DataFrame], dollar_je_eu
     return "\n".join((
         bericht_regionen(regionen(usa.index, euro), "Weihnachtsrallye außerhalb der USA, in Euro"),
         bericht_regionen(regionen(usa.index, {k: d.loc[ab:] for k, d in daten.items()}), "Zum Vergleich: dieselben Jahre in Dollar").rsplit("\n\n", 1)[0] + "\n",
-        bericht_regionen(regionen(usa.index, {k: in_euro(d, dollar_je_euro) for k, d in paar.items()})[:1], "Zur Ansicht: US-Aktien in Euro").rsplit("\n\n", 1)[0] + "\n",
+        bericht_regionen(regionen(usa.index, {k: in_euro(d, dollar_je_euro).loc[ab:] for k, d in paar.items()})[:1], "Zur Ansicht: US-Aktien in Euro").rsplit("\n\n", 1)[0] + "\n",
         bericht_regionen(regionen(usa.index, {k: d.loc[ab:] for k, d in paar.items()})[:1], "Zur Ansicht: US-Aktien in Dollar").rsplit("\n\n", 1)[0] + "\n",
         f"Der Dollar selbst gegen den Euro, Punkte je Tag: Weihnachten {z(x[fenster == 12].mean() * 1e4, 1)}, andere Monatswechsel {z(x[(fenster > 0) & (fenster != 12)].mean() * 1e4, 1)}, "
         f"übrige Tage {z(x[fenster == 0].mean() * 1e4, 1)}.\n"))

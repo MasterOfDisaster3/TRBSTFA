@@ -241,7 +241,7 @@ Erscheinen (Tagesdaten von Kenneth French, in Dollar, `kalender.py regionen`).
 Außerhalb der USA bestand die Weihnachtsrallye mit t = 4,04, aber in Dollar gerechnet. Wer in Euro rechnet, hat nichts davon, wenn in diesen Tagen nur der Dollar fällt (`kalender.py euro`).
 
 - **Rechnung:** dieselben drei Regionen und Tage, umgerechnet mit den [Referenzkursen der EZB](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) ab Januar 1999. Das
-  sind noch 27 Jahreswechsel. An Tagen ohne neuen Kurs gilt der letzte.
+  sind noch 27 volle Jahreswechsel, gezählt ab 06.01.1999. An Tagen ohne neuen Kurs gilt der letzte.
 - **Urteil** wie in Nachtrag 8: „bestätigt“ ab t 2,0 im Mittel der drei Regionen mit beiden Hälften über null und mindestens zwei Regionen über null.
 - **Zur Ansicht:** dieselben Jahre in Dollar, US-Aktien in Euro und in Dollar, und was der Dollar selbst in diesen Tagen tat.
 - **Grenze:** Die EZB legt ihre Kurse am Nachmittag fest, die Börsen schließen zu anderen Zeiten. Das macht einzelne Tage ungenau, über das ganze Fenster hebt es sich weitgehend auf.

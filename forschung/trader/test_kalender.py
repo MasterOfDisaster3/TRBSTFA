@@ -106,6 +106,7 @@ class Kalender(unittest.TestCase):
         text = k.bericht_euro(usa, daten, fx)
         self.assertNotIn("nan", text)
         self.assertIn("Weihnachten -2", text)
+        self.assertEqual(text.count("| 27 |"), 4 + 4 + 1 + 1)  # nur volle Fenster, in jeder Tabelle
 
 
 if __name__ == "__main__":
