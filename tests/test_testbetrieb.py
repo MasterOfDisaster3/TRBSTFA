@@ -5,6 +5,7 @@ import random
 import tempfile
 import unittest
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 from unittest import mock
 
@@ -237,6 +238,15 @@ class MoreStocks(unittest.TestCase):
             return [symbol]
         with mock.patch("builtins.print"):
             self.assertEqual(len(_attempt_stocks(self.state, {}, {}, fetch)), len(testbetrieb.AKTIEN) - 1)
+
+
+class Clock(unittest.TestCase):
+    def test_wakes_up_in_time_for_the_daily_close(self):
+        at = lambda day, hour, minute: datetime(2026, 12, day, hour, minute, tzinfo=monitor.VIENNA)
+        self.assertEqual(monitor.pause(at(29, 22, 4), 1800), 11 * 60 + 5)
+        self.assertEqual(monitor.pause(at(29, 21, 58), 300), 300)
+        self.assertEqual(monitor.pause(at(29, 22, 40), 1800), 1800)
+        self.assertEqual(monitor.pause(at(26, 22, 4), 1800), 1800)  # Samstag
 
 
 class Circle(unittest.TestCase):

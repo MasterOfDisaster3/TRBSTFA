@@ -32,6 +32,7 @@ from .news import fetch_news
 from .paper_runner import _load, _save, run_lab, run_paper_step
 from .paths import account_dir, broker_of, data_dir
 from .risk_profile import watchlist_for
+from .schedule import next_evaluation
 
 VIENNA = ZoneInfo("Europe/Vienna")
 LAPTOP, LAPTOP_SILENT = "trbstfa-laptop", 1800
@@ -113,6 +114,11 @@ def sync_up(state: Path, label: str, who: str = LAPTOP) -> None:
 def trading(now: datetime) -> bool:
     local = now.astimezone(VIENNA)
     return local.weekday() < 5 and 8 <= local.hour < 22
+
+
+def pause(local: datetime, usual: float) -> float:
+    """Sekunden bis zum nächsten Durchlauf. Läge der Tagesabschluss dazwischen, wacht der Bot pünktlich dafür auf."""
+    return min(usual, (next_evaluation(local) - local).total_seconds() + 5)
 
 
 def last_close(now: datetime) -> str:
@@ -356,5 +362,4 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
             traceback.print_exc()
         if once:
             return
-        pause = interval if trading else 1800
-        time.sleep(max(10, pause - (time.time() - started)))
+        time.sleep(max(10, pause(local, interval if trading else 1800) - (time.time() - started)))
