@@ -4,32 +4,32 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,361.00 |
+| Startkapital | 10,000.00 | 9,371.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,395.91 |
-| **Depotwert gesamt** | **10,037.29** | **9,395.91** |
+| Liquidität (Cash) | 10,037.29 | 9,405.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,405.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9361 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf allgemeine Investmentratgeber und betreffen keine spezifischen, kursrelevanten Ereignisse für Apple. Die Makroökonomischen Indikatoren weisen gemischte Trends auf, was einen neutralen Standpunkt rechtfertigt. Da die Strategie auf Tageskerzen basiert und keine aktiv)
+- MSFT (aufwaerts): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: neu_pruefen (neue Regulierungsmaßnahmen und Risiken im AI-Sektor könnten die strategische Grundlage von Microsoft beeinflussen.)
+- NVDA (volatil): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Mikrochipmangel und Exportbeschränkungen könnten weiterhin negativ auf die Aktie Einfluss nehmen).)
+- AMZN (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten beziehen sich auf langfristige Aspekte und sind in der aktuellen Strategie noch nicht berücksichtigt. Die Kursentwicklung wird erst mit der nächsten Tageskerze sichtbar.)
+- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Gemischte technische und marktliche Entwicklungen sowie die nicht spezifischen Nachrichten über Meta/Alphabet weisen keine Kursrelevanten Informationen für Google hervor. Die Rohöl- und Erdgaspreise, die im Lagebild erwähnt wurden, könnten langfristig relevant sein, aber dies trifft erst mit der näc)
+- META (aufwaerts): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft).)
+- JPM (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen einen Teilnahmeeinsatz bei einer Konferenz, was für JPM in diesem Bereich positiv ist, aber nicht kursrelevant im kurzfristigen Umfeld der laufenden Tageskerzenstrategie.)
 - XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf positive Leistungen von Coca-Cola KO und anderen Getränkeunternehmen. Sie deuten darauf hin, dass die Aktie möglicherweise stärker als andere im Markt positioniert ist. Allerdings sind die Indikatoren auf den Rohstoffen wie Erdgas noch negativ und die Börsenkurse z)
+- SPY (aufwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen behandeln Allgemeinmärkte und sind noch nicht kursrelevant. Die S&P 500-Fund-Aussage bezieht sich auf ein generelles Marktrisiko, während die zweite Nachricht positiv auf den Markt einwirkt. Keine neuen Käufe oder Verkaufsempfehlungen sind abzuleiten. Die Strategie rechnet auf dem T)
 - SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
 - PSQ (abwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal
+- TSLA (seitwaerts): hold – Kein Signal; 4 neue Meldung(en), Sprachmodell: neu_pruefen (neue rechtliche Ermittlungen und eine NHTSA-Untersuchung beeinträchtigen die Firmenstruktur und könnten langfristige Auswirkungen haben.)
 - PLTR (aufwaerts): hold – Kein Signal
 - COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: unveraendert (Nur Hinweis, kein Nachkauf (nicht im Portfolio): Die Schlagzeilen deuten auf Schwierigkeiten im Chipmärkte hin, insbesondere aufgrund neuer Exportregelungen, die AMDs Umsatz beeinträchtigen könnten. Dies kombiniert sich mit negativen Trends in der KI-Blase und allgemeinen Schwächen in der Makrolage. Obwohl keine direkten Negativereignisse bekannt )
 - SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
