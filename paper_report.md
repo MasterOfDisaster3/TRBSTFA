@@ -4,32 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,363.00 |
+| Startkapital | 10,000.00 | 9,360.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,397.91 |
-| **Depotwert gesamt** | **10,037.29** | **9,397.91** |
+| Liquidität (Cash) | 10,037.29 | 9,394.90 |
+| **Depotwert gesamt** | **10,037.29** | **9,394.90** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9360 EUR.
 
-- AAPL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- MSFT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- NVDA: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- AMZN: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- GOOGL: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- META: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- JPM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- XOM: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- KO: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- SPY: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- SH: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- PSQ: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- ANT: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- TSLA: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- PLTR: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- COIN: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- AMD: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
-- SMCI: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
+- AAPL (aufwaerts): hold – Kurs 343.76
+- MSFT (aufwaerts): hold – Kurs 463.73
+- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet nur auf mögliche zukünftige Herausforderungen im Bereich AI hin und betrafes bisher noch keine kursrelevanten Ereignisse.)
+- AMZN (aufwaerts): hold – Kurs 274.04
+- GOOGL (abwaerts): hold – Kurs 290.16
+- META (aufwaerts): hold – Kurs 729.11
+- JPM (seitwaerts): hold – Kurs 311.42
+- XOM (aufwaerts): hold – Kurs 161.40
+- KO (aufwaerts): hold – Kurs 94.86
+- SPY (aufwaerts): hold – Kurs 738.58
+- SH (abwaerts): hold – Kurs 33.21
+- PSQ (abwaerts): hold – Kurs 26.38
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.83
+- PLTR (aufwaerts): hold – Kurs 206.82
+- COIN (abwaerts): hold – Kurs 98.08
+- AMD (aufwaerts): hold – Kurs 484.13
+- SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
 

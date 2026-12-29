@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9362999433997033,
+  "fx_rate_to_eur": 0.9360000035705567,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3379,6 +3379,10 @@
     {
       "time": "2026-12-29T11:04:17+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T11:09:41+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3930,6 +3934,7 @@
       "683c2eed-2999-3b99-81e5-139a05248b50"
     ],
     "NVDA": [
+      "42d5cb89-8964-31d8-98d6-4a6adbcdf8a8",
       "ce2fa7a5-9580-31e3-8d9f-ca0a0e5c4974",
       "2e4b330f-32e0-3f07-96f2-3f332c985852",
       "5c8348ce-0b02-3ed7-ac8d-e88fa5077347",
@@ -3938,8 +3943,6 @@
       "29ab2f41-9865-32b4-9352-f57b766428a1",
       "2dada888-0262-3b81-a23a-f033e18f15d0",
       "214371e7-6ca9-3bd1-a081-eba4a1111a1b",
-      "ab892191-a3b3-388c-b685-0320556bc931",
-      "66d2fc17-6832-375c-ae03-afb5a2731281",
       "3b614c9f-f572-3ad2-b086-10da31236b0d",
       "0f14227e-9aab-39a6-866b-f126c3fa92d2",
       "23e16283-4d13-38b4-aeab-a48c1942fe6d",
@@ -3947,8 +3950,11 @@
       "2f4e7293-01d5-3f71-a66e-a5de849c75cc",
       "439e406c-efbd-3a4a-99d3-e282158942bb",
       "df5e3e70-37c3-35d7-974e-a1ce142ac418",
+      "05391f7b-8340-3be7-b552-84fcebee53db",
       "016c4ae0-bf7d-3f58-87be-bdf558efdf79",
       "d5adca96-c8e6-36dc-ba41-de9fa7181d44",
+      "ab892191-a3b3-388c-b685-0320556bc931",
+      "66d2fc17-6832-375c-ae03-afb5a2731281",
       "5edf9654-5d2d-3efe-93a6-7b858dec0c4c",
       "48b9d141-81f5-3ff0-bfe6-0c43a47ff2a6",
       "1f34df9a-a7e7-3bae-8822-d45dc3fc7684",
@@ -4227,9 +4233,7 @@
       "c491d244-873b-37d7-8ba1-ce4829ad5414",
       "97f6711b-f971-3c00-97bd-7acca28fee92",
       "eff987ac-3083-32cc-bbb6-11cc92159446",
-      "a984c47f-baef-3006-9ba1-cc4e81836b0c",
-      "4339e4cc-afbe-3098-b8ae-0d18ea391d3f",
-      "0e7a2b08-00e1-35dd-bc8b-6b3530fd81aa"
+      "a984c47f-baef-3006-9ba1-cc4e81836b0c"
     ],
     "AMZN": [
       "a04c3d9c-f841-3274-b6a4-4a2f620cbbd2",
@@ -4250,6 +4254,7 @@
       "4bc461a9-c1ee-3c95-87ec-e98c1f9cb5dd",
       "d76fc6fb-8898-3271-a691-96a63cf3b886",
       "9a442886-1691-3b00-81bc-5a9a285506e6",
+      "d47a2b79-97d3-40d5-af05-e3a8e5484c39",
       "3a6375f8-2388-4773-a61b-281f7a9ce6fb",
       "37cec7ab-4aac-3a53-8bd4-633a06ae327c",
       "5b7525f0-9951-348c-a3a6-387531f3d821",
@@ -4530,8 +4535,7 @@
       "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
       "60dd43b7-ce09-3b75-a025-5106c9c02637",
       "2b16012e-633a-4915-bf79-28c7b2699f14",
-      "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
-      "dadc4424-0c06-3175-89b9-521a823f7b70"
+      "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5"
     ],
     "GOOGL": [
       "3b614c9f-f572-3ad2-b086-10da31236b0d",
@@ -5149,11 +5153,12 @@
       "f9615f0a-c3b5-355b-a1b5-e9533c7a042f",
       "e4727627-3b36-35f3-9dae-5c2c1b48e7a8",
       "3bd62dba-caa1-34eb-9be7-7bc594d272e4",
-      "27b48782-706b-3648-8033-438e7c71e98f",
       "0b39160e-fbfa-3066-9941-5e5b1d98d816",
       "38f76d1c-9fef-384d-bc02-839a03e3b948",
       "c59f7f12-1ada-3c11-945d-0abc99ae2ce1",
       "64d21f22-8d86-3e22-8cf1-f1395cc6336e",
+      "d47a2b79-97d3-40d5-af05-e3a8e5484c39",
+      "27b48782-706b-3648-8033-438e7c71e98f",
       "f55389dc-df01-360f-b707-9bb42cb2e948",
       "0fbc6281-55dc-3bd8-ad1a-b7d29279e5bd",
       "6d0c7f78-49b6-3d20-8d84-a2bc8b500ded",
@@ -6114,34 +6119,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T18:09:03+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Nvidia erwähnt geopolitische Risiken mit Verkaufsumsätzen, die die Geschäftsstruktur stark beeinflussen könnten.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T18:09:10+00:00",
-      "symbol": "XOM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt XOM (Exxon, ExxonMobil) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T18:09:12+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T18:09:16+00:00",
       "symbol": "TSLA",
@@ -8036,6 +8013,34 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T11:09:21+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet nur auf mögliche zukünftige Herausforderungen im Bereich AI hin und betrafes bisher noch keine kursrelevanten Ereignisse.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T11:09:26+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T11:09:29+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8129,7 +8134,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T10:59:35+00:00",
+    "time": "2026-12-29T11:09:41+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
