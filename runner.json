@@ -3347,6 +3347,10 @@
     {
       "time": "2026-12-29T10:24:30+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T10:29:41+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3904,17 +3908,18 @@
       "1c83e735-39f1-368c-9ff6-3c0b0968e5b7",
       "768d7af1-50bb-34d1-89c1-c51276463797",
       "29ab2f41-9865-32b4-9352-f57b766428a1",
+      "2dada888-0262-3b81-a23a-f033e18f15d0",
       "214371e7-6ca9-3bd1-a081-eba4a1111a1b",
       "ab892191-a3b3-388c-b685-0320556bc931",
       "66d2fc17-6832-375c-ae03-afb5a2731281",
       "5edf9654-5d2d-3efe-93a6-7b858dec0c4c",
-      "de0fdf26-c40a-30cc-8916-5af35fdf7ace",
       "2f4e7293-01d5-3f71-a66e-a5de849c75cc",
       "439e406c-efbd-3a4a-99d3-e282158942bb",
       "48b9d141-81f5-3ff0-bfe6-0c43a47ff2a6",
       "d5adca96-c8e6-36dc-ba41-de9fa7181d44",
       "1f34df9a-a7e7-3bae-8822-d45dc3fc7684",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
+      "de0fdf26-c40a-30cc-8916-5af35fdf7ace",
       "ee1bdaea-6c27-3e24-b406-49aec394baf7",
       "ba9c0ada-b03c-3db1-af0c-4526ac14ce8e",
       "edf03076-ed33-3aaa-a45c-5d4716516d0d",
@@ -4196,8 +4201,7 @@
       "481b178a-4806-32e9-8193-3bfc507b96c6",
       "7bb0d4a4-5e1a-3c46-882f-cff740d6fc31",
       "18fd2760-5d8e-3179-b3b0-38b497752ad7",
-      "eebb9f35-35ba-3bc5-abaa-b1eb1e53c491",
-      "372ba1ab-aa49-31f3-9f30-1e5719128c3f"
+      "eebb9f35-35ba-3bc5-abaa-b1eb1e53c491"
     ],
     "AMZN": [
       "a04c3d9c-f841-3274-b6a4-4a2f620cbbd2",
@@ -5519,13 +5523,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "69555859-4d6a-4f6f-8485-557af742253d",
-      "d6cfce8c-d3e2-4537-9293-b010d153b444",
       "c87b038b-15eb-3edb-9f59-c05efe660576",
       "16adeac7-a7c9-3466-908a-0be56b0a11e6",
       "38195f78-3d3e-382d-95dd-37289c9ff5f1",
@@ -5534,6 +5537,7 @@
       "277be4de-c1ae-3125-bb9c-ad53cc1a25d6",
       "557b198e-91d3-3883-83f4-e15dc748f861",
       "ee5f01a7-b2e7-3291-8ac4-ae2a24bea477",
+      "d6cfce8c-d3e2-4537-9293-b010d153b444",
       "0ce3693a-6dad-3195-87c2-3cefde01b725",
       "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "0ee9153d-e6c1-3122-a4cf-0f4489472976",
@@ -5826,6 +5830,7 @@
       "b9190b52-7c44-3e55-9753-723f509d2da4"
     ],
     "TSLA": [
+      "ceeb3ac4-7fd3-3d61-9c3a-4895866112f0",
       "63472938-fdca-33a6-9ba3-5a2123eb7615",
       "2787ec8a-2a2b-3b7b-af56-3f486740fe10",
       "d4412062-12f0-3bad-8953-baf259b150e5",
@@ -5844,8 +5849,8 @@
       "0e7f9f8c-d43d-325b-99e0-f6b9b028315c",
       "8685f28a-14e8-3b72-972c-0470c4781700",
       "10a637f4-d6ce-3645-b3e5-61522c40dbdf",
-      "f0483e17-fa18-3a3a-b280-e7da8a611391",
       "12b00251-a9a8-358d-b944-6e9f2d1f4f1b",
+      "f0483e17-fa18-3a3a-b280-e7da8a611391",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "a52050df-7dcb-31bc-a988-7cb3f68a0327",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
@@ -5976,8 +5981,8 @@
       "9ad5a86e-12f4-345e-bcdf-f572116b596a",
       "c7e8a59f-1eb5-3c79-97d9-85883ba3e6de",
       "b2058184-726d-3cc8-9043-d2c8aac1e077",
-      "535b6b1e-c4b7-3d0b-8aba-4113e970ab7a",
       "5c8348ce-0b02-3ed7-ac8d-e88fa5077347",
+      "2dada888-0262-3b81-a23a-f033e18f15d0",
       "16031dfc-33ce-3c7b-9d6c-75e3237c2c6b",
       "d2e92ec7-d3c9-3be7-b714-5685897484ac",
       "15ec883f-bf8e-3b64-9cc3-a383824e71ab",
@@ -5985,6 +5990,7 @@
       "bf8f559e-21d8-30da-881d-ce1b732cc2b0",
       "74a01fa7-24c3-34dd-b4a4-07817847d5ef",
       "557b198e-91d3-3883-83f4-e15dc748f861",
+      "535b6b1e-c4b7-3d0b-8aba-4113e970ab7a",
       "2b5e2fa4-ab3a-465c-9847-81c587d4c270",
       "ead74b93-9c3a-39eb-8909-3440147cc235",
       "3a2dce36-f731-320a-b839-20fd6fc233f7",
@@ -6076,34 +6082,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:44:11+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T17:48:56+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T17:49:00+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "nebenblicher Vermerk",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:49:02+00:00",
       "symbol": "AMZN",
@@ -7997,6 +7975,36 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T10:29:09+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet nur an, dass der Gewinnwachstum des S&P 500 stark von Semiconductorkompanien abhängt und Nvidia eine bedeutende Rolle spielt, ohne einen klaren Einfluss auf die Aktie NVDA zu verursachen. Da die Strategie auf Tageskerzen reagiert, gibt es keine dringenden Anhaltspunkte für ein",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T10:29:28+00:00",
+      "symbol": "TSLA",
+      "decision": "neu_pruefen",
+      "reason": "Die Schlagzeilen deuten auf potenzielle technische Probleme hin, die für das Unternehmen ein neues Risiko darstellen könnten. Dieser Fall betrifft TSLA direkt und könnte die Geschäftsgrundlage beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T10:29:36+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Die aktuellen Schlagzeilen deuten auf zukünftige positive Entwicklung des S&P 500 im Zusammenhang mit der Halbleiterindustrie hin, was für AMD im Allgemeinen neutral ist. Die Marktdaten zeigen allgemeine Unsicherheit, insbesondere im Energy-Sektor, ohne direkte Betroffenheit AMDs.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8049,8 +8057,8 @@
     "TSLA": {
       "since": "2026-12-28T22:34:22+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": "neues Produkt (Cybercab) mit möglichen strategischen Implikationen und öffentlicher Aufmerksamkeit durch Marques Brownlee"
+      "count": 4,
+      "reason": "Die Schlagzeilen deuten auf potenzielle technische Probleme hin, die für das Unternehmen ein neues Risiko darstellen könnten. Dieser Fall betrifft TSLA direkt und könnte die Geschäftsgrundlage beeinflussen."
     },
     "AMZN": {
       "since": "2026-12-28T23:04:09+00:00",
@@ -8090,7 +8098,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T10:24:30+00:00",
+    "time": "2026-12-29T10:29:41+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
