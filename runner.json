@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9365000101033748,
+  "fx_rate_to_eur": 0.936699953134898,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3363,6 +3363,10 @@
     {
       "time": "2026-12-29T10:44:30+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T10:49:28+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3930,6 +3934,7 @@
       "6e6a82c8-81d6-3735-89e8-8b05da1ff7a6",
       "2f4e7293-01d5-3f71-a66e-a5de849c75cc",
       "439e406c-efbd-3a4a-99d3-e282158942bb",
+      "df5e3e70-37c3-35d7-974e-a1ce142ac418",
       "016c4ae0-bf7d-3f58-87be-bdf558efdf79",
       "d5adca96-c8e6-36dc-ba41-de9fa7181d44",
       "48b9d141-81f5-3ff0-bfe6-0c43a47ff2a6",
@@ -4212,8 +4217,7 @@
       "a984c47f-baef-3006-9ba1-cc4e81836b0c",
       "4339e4cc-afbe-3098-b8ae-0d18ea391d3f",
       "0e7a2b08-00e1-35dd-bc8b-6b3530fd81aa",
-      "a40638d5-e953-3922-b960-d034389ec155",
-      "d1ed574c-4403-3f99-9d71-19d618d733b7"
+      "a40638d5-e953-3922-b960-d034389ec155"
     ],
     "AMZN": [
       "a04c3d9c-f841-3274-b6a4-4a2f620cbbd2",
@@ -6097,15 +6101,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:59:03+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:59:04+00:00",
       "symbol": "JPM",
@@ -8017,6 +8012,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T10:49:09+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Zulieferer, Abnehmer, Rohstoffe)",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8093,8 +8098,8 @@
     "NVDA": {
       "since": "2026-12-29T01:34:07+00:00",
       "timeframe": "1d",
-      "count": 4,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert. Das Ereignis bezieht sich auf Nvidia und könnte die strategische Position der Firma beeinflussen."
+      "count": 5,
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Zulieferer, Abnehmer, Rohstoffe)"
     },
     "ANT": {
       "since": "2026-12-29T01:34:20+00:00",
@@ -8110,7 +8115,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T10:44:30+00:00",
+    "time": "2026-12-29T10:49:28+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
