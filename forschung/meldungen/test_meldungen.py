@@ -34,10 +34,15 @@ def main() -> None:
         ziel = ordner / "meldungen.json"
         ziel.write_text(json.dumps(bauen.bauen(ordner)))
         m = werkstatt.meldungen(ziel)
+        (ordner / "kurse-neu").mkdir()
+        (ordner / "kurse-neu" / "ZZ.csv.gz").touch()
+        (ordner / "neu.json").write_text(json.dumps({"ZZ": 99, "OHNE": 5}))
+        neu = bauen.bauen(ordner, "kurse-neu")
         assert "101" not in ziel.read_text()  # keine Nummern von Personen
     # Zwei Käufe einer Meldung zählen zusammen (10.500 $), 5.000 $ sind zu wenig, dieselbe Person behält ihre Nummer
     assert m == {"AA": {"bericht": [date(2012, 5, 2)], "meldung": [date(2012, 5, 2), date(2012, 6, 2)], "vorstand": []},
                  "BRK-B": {"bericht": [], "meldung": [], "vorstand": [(date(2020, 3, 4), 0), (date(2020, 3, 6), 0)]}}
+    assert list(neu) == ["ZZ"] and neu["ZZ"]["bericht"] == ["2012-05-02"] and len(neu["ZZ"]["vorstand"]) == 2
     print("Selbsttest bestanden")
 
 

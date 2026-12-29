@@ -27,6 +27,8 @@ Festgelegt am 29.12.2026, bevor die KI damit zum ersten Mal gerechnet hat:
 - Was so auffällt, ist noch kein Beleg. Es folgt eine Prüfung mit vorher eingechecktem Plan auf Aktien, die bis dahin niemand dafür benutzt hat.
 - Der Bot bekommt Meldungen beim Handeln noch nicht. Eine Regel, die sie braucht, lehnt er ab. Gebaut wird das erst, wenn sich etwas belegen lässt.
 
+Zwei Spuren aus der ersten Reihe werden so geprüft: [PRUEFPLAN.md](PRUEFPLAN.md).
+
 ## Kein Blick in die Zukunft
 
 Eine Meldung zählt ab dem Tag, an dem sie bei der Börsenaufsicht einging, am Wochenende ab dem nächsten Handelstag. Oft ist das nach Börsenschluss. Gekauft
