@@ -218,7 +218,14 @@ def test_exported_page_contains_no_profile(state, tmp_path):  # noqa: F811
     """Das tägliche Dashboard ist öffentlich: weder Name noch Zugänge noch Gedächtnis dürfen darin stehen."""
     from trbstfa.app import app_payload
     data = AppData(state, ["AAA"], lambda s: make_bars(), None, NOW)
-    assert not {"profile", "profil", "zugaenge", "gedaechtnis"} & set(app_payload(data))
+    payload = app_payload(data)
+    assert not {"profile", "profil", "zugaenge", "gedaechtnis"} & set(payload)
+    assert "betrieb" not in payload["account"]  # nennt Ordner auf dem Rechner
+
+
+def test_app_says_which_bot_is_running(server):
+    now = json.loads(call(server, "/api/account", **{"X-TRB-Token": server.token})[1])
+    assert set(now["betrieb"]) == {"ort", "wo", "seit", "fassung", "aktuell", "bots", "hinweise"} and now["mitteilungen"]["liste"] == []
 
 
 class FakeEngines:
