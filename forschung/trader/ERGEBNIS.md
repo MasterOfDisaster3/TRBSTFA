@@ -2,7 +2,7 @@
 
 Gerechnet am 29.12.2026 nach dem Prüfplan in [README.md](README.md), Stand `dfe2b09`, jedes Programm genau einmal, Selbsttests 11 von 11 bestanden.
 
-**Keine der 22 Regeln ist belegt, keine erreicht die Vorstufe „Kandidat“.** Von 44 Fonds, die bekannte Strategien mit echtem Geld umsetzen, schlugen 7 den S&P 500.
+**Keine der 22 Regeln ist belegt, keine erreicht die Vorstufe „Kandidat“.** Von 44 Fonds, die bekannte Strategien mit echtem Geld umsetzen, schlugen 6 den S&P 500.
 Die Wiederholung auf anderen Aktien und die Jahre ab 2024 blieben deshalb zu.
 
 ## 1. Regeln auf Aktien des S&P 500, 2005 bis 2023
@@ -43,18 +43,21 @@ Kosten 0,05 % je Kauf und je Verkauf, in Klammern das Alpha bei 0,17 %.
 | Williams, „Oops“ | 1.740 | 61 % | 0,6 : 1 | -4,0 % (-10,1 %) | -2,88 | -1,1 % (-1,07) | -2,0 % (-2,56) |
 | Williams, Ausbruch nach Spanne | 5.082 | 63 % | 0,5 : 1 | -7,3 % (-24,6 %) | -4,06 | -5,9 % (-4,10) | -5,8 % (-4,01) |
 
-## 3. Fonds mit echtem Geld, vom ersten Tag bis 28.12.2026
+## 3. Fonds mit echtem Geld, vom ersten Tag bis 30.11.2026
 
 | Gruppe | Fonds | vor dem S&P 500 | alle zusammen pro Jahr | S&P 500 | Alpha (t) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Regeln bekannter Trader und Autoren, seit 2005 | 23 | 2 | +8,3 % | +10,6 % | -1,1 % (-1,18) |
-| Terminmarkt-Trendfolge, Erben der Turtles, seit 2010 | 7 | 0 | +3,3 % | +13,7 % | +1,5 % (0,70) |
-| Käufe anderer nachmachen, seit 2006 | 5 | 2 | +10,2 % | +10,6 % | -0,3 % (-0,25) |
-| Bekannte Investoren selbst, seit 2005 | 9 | 3 | +10,4 % | +10,6 % | +0,5 % (0,24) |
+| Regeln bekannter Trader und Autoren, seit 2005 | 23 | 2 | +8,4 % | +10,6 % | -1,0 % (-1,14) |
+| Terminmarkt-Trendfolge, Erben der Turtles, seit 2010 | 7 | 0 | +3,5 % | +13,7 % | +1,8 % (0,81) |
+| Käufe anderer nachmachen, seit 2006 | 5 | 1 | +10,2 % | +10,6 % | -0,3 % (-0,27) |
+| Bekannte Investoren selbst, seit 2005 | 9 | 3 | +10,4 % | +10,6 % | +0,5 % (0,23) |
 
-Vorn lagen SPMO (Momentum im S&P 500, +2,9 Punkte pro Jahr), MTUM (+0,3), NANC (Käufe demokratischer Abgeordneter, +0,8), GVIP (Hedgefonds, +0,1), TMFC (Motley
-Fool, +3,5), Fairholme (+1,4) und Berkshire Hathaway (+1,0). Bei keinem ist das Alpha belegt, das höchste t ist 1,65 und gehört Harry Brownes Permanent Portfolio, das
-weniger brachte, aber viel ruhiger lief. O'Neils Methode als Fonds (FFTY) brachte seit 2015 +1,9 % pro Jahr gegen +13,3 %, mit t = -2,39.
+Vorn lagen SPMO (Momentum im S&P 500, +2,8 Punkte pro Jahr), MTUM (hauchdünn), NANC (Käufe demokratischer Abgeordneter, +0,7), TMFC (Motley Fool, +3,4), Fairholme (+1,5) und
+Berkshire Hathaway (+0,9). Bei keinem ist das Alpha belegt, das höchste t ist 1,65 und gehört Harry Brownes Permanent Portfolio, das weniger brachte, aber viel ruhiger lief. O'Neils Methode
+als Fonds (FFTY) brachte seit 2015 +1,9 % pro Jahr gegen +13,2 %, mit t = -2,38.
+
+**Berichtigt:** Der erste Lauf ging bis 28.12.2026 und zählte 7 Fonds. Danach fiel auf, dass Yahoo im Dezember 2026 Ausschüttungen fehlen. Mit Ende November liegt GVIP knapp hinter statt knapp vor
+dem S&P 500 (-0,1 statt +0,1 Punkte). TFPN, CTA, GMOM und KMLM liegen 0,7 bis 5 Punkte pro Jahr weniger weit zurück. Die Aussage bleibt.
 
 ## 4. Nachkaufen, was bekannte Investoren melden (Nachtrag 2 des Prüfplans)
 
@@ -112,6 +115,31 @@ Der Bot prüft jeden Versuch vorher auf 200 anderen Aktien (2003 bis 2023) mit s
 | O'Neil | 1.023 | -0,77 % | | belegt hinter dem Markt (p = 0,979) |
 
 Langsame Trendregeln kaufen auf den Aktien des Bots so selten, dass ein Versuch nichts zeigen könnte. Verlangt sind mindestens fünf Trades in 60 Tagen.
+
+## 7. Bekannte Fondsdepots, jedes erst ab seinem Erscheinen (Nachtrag 5 des Prüfplans)
+
+Bis 30.11.2026, Stand `b94c324`, ein Lauf, Selbsttests bestanden. Kosten 0,05 % je Kauf und je Verkauf. Permanent Portfolio und All Weather wurden mit eigenem Code nachgerechnet und stimmen überein.
+
+| Regel | geprüft ab | pro Jahr | S&P 500 | 60/40 | größter Rückgang | S&P 500 | Alpha gegen S&P 500 (t) | Hälften | Alpha gegen 60/40 (t) | Urteil |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Permanent Portfolio (Browne) | 01/2005 | +7,0 % | +10,6 % | +8,0 % | -18,4 % | -55,2 % | +3,5 % (2,52) | +4,7 % und +2,0 % | +2,6 % (2,11) | **Kandidat** |
+| GTAA 5 (Faber) | 07/2007 | +4,5 % | +10,5 % | +8,0 % | -14,5 % | -55,2 % | +0,8 % (0,58) | +0,8 % und +0,8 % | +0,3 % (0,22) | nein |
+| drei stärkste Branchen (Faber) | 01/2011 | +7,7 % | +13,6 % | +9,3 % | -21,0 % | -33,7 % | +0,1 % (0,05) | -3,3 % und +2,4 % | +0,0 % (0,00) | nein |
+| Global Equities Momentum (Antonacci) | 01/2015 | +6,7 % | +13,1 % | +8,5 % | -33,7 % | -33,7 % | -3,9 % (-1,88) | -6,9 % und -0,9 % | -3,3 % (-1,34) | nein |
+| All Weather (Dalio) | 01/2015 | +5,3 % | +13,1 % | +8,5 % | -23,0 % | -33,7 % | +0,5 % (0,26) | +4,5 % und -3,6 % | -0,3 % (-0,22) | nein |
+| doppelter S&P 500 über dem 200-Tage-Schnitt | 04/2016 | +15,2 % | +14,4 % | +9,1 % | -42,2 % | -33,7 % | +3,0 % (0,54) | +9,0 % und -3,1 % | +4,1 % (0,75) | nein |
+| VAA-G4 (Keller) | 08/2017 | +4,0 % | +14,1 % | +9,0 % | -21,1 % | -33,7 % | -0,1 % (-0,02) | +4,0 % und -3,7 % | -0,3 % (-0,10) | nein |
+| Accelerating Dual Momentum | 06/2018 | +11,3 % | +14,1 % | +9,2 % | -32,1 % | -33,7 % | +4,4 % (0,94) | +9,6 % und -2,4 % | +4,0 % (0,96) | nein |
+| DAA-G12 (Keller) | 08/2018 | +6,3 % | +13,9 % | +9,2 % | -19,9 % | -33,7 % | +1,0 % (0,34) | +3,1 % und -2,8 % | +0,8 % (0,30) | nein |
+| 55 % dreifacher S&P 500, 45 % dreifache Anleihen | 09/2019 | +1,5 % | +15,3 % | +9,1 % | -70,9 % | -33,7 % | -12,9 % (-1,64) | -14,5 % und -14,4 % | -12,4 % (-2,49) | nein |
+| BAA-G12 (Keller) | 08/2022 | +4,5 % | +15,9 % | +9,5 % | -11,1 % | -18,8 % | -3,0 % (-0,89) | -6,7 % und +0,8 % | -1,9 % (-0,56) | nein |
+| BAA-G4 (Keller) | 08/2022 | +0,9 % | +15,9 % | +9,5 % | -18,8 % | -18,8 % | -7,6 % (-1,61) | -5,2 % und -9,5 % | -5,9 % (-1,24) | nein |
+| HAA (Keller) | 03/2023 | +9,0 % | +19,5 % | +12,7 % | -14,6 % | -18,8 % | -3,3 % (-0,96) | -10,4 % und +4,2 % | -2,3 % (-0,63) | nein |
+
+- **Eine von 13 brachte mehr als der S&P 500,** der doppelte S&P 500 mit Trendfilter, und der mit einem Rückgang von 42 %. Zwei brachten mehr als die schlichte Mischung aus 60 % Aktien und 40 % Anleihen.
+- **Alle zusammen seit 2015:** Alpha -0,6 % pro Jahr (t = -0,34). Was in den Rückrechnungen der Erfinder glänzte, war nach dem Erscheinen im Mittel weg.
+- **Permanent Portfolio:** Je Einheit Risiko das beste, aber mit weniger Rendite als beide Maßstäbe. Bei 13 Versuchen kommt ein t von 2,1 leicht durch Zufall zustande. Deshalb folgt die Wiederholung auf anderen
+  Jahren (Nachtrag 6).
 
 ## Was das heißt
 

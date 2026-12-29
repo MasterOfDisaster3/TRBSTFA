@@ -185,6 +185,21 @@ gebaut wurde. `fondsdepots.py` rechnet deshalb jede Regel **erst ab dem Monat na
 Dezember noch nicht eingetragen. Sie sähen wie ein Verlust von 1 bis 3 % aus. Der Vergleich der Fonds mit echtem Geld (ERGEBNIS.md, Abschnitt 3) lief bis 28.12.2026 und wird deshalb mit demselben Enddatum
 noch einmal gerechnet.
 
+## Nachtrag 6: Permanent Portfolio auf älteren Jahren, festgelegt am 29.12.2026 nach Nachtrag 5
+
+Von 13 Fondsdepots kam nur eines auf „Kandidat“ (t = 2,11). Bei so vielen Versuchen ist das wenig. Harry Browne beschrieb die Aufteilung schon in seinem
+[Buch vom November 1987](https://www.kirkusreviews.com/book-reviews/harry-browne-4/why-the-best-laid-investment-plans-usually-go-w/print/), Aktien, Anleihen, Gold und Geld „etwa gleich viel“. Die Jahre **1988 bis 2004**
+liegen also nach dem Erscheinen und vor dem Test mit Indexfonds. Sie entscheiden (`dauerdepot.py`).
+
+- **Bausteine:** US-Aktienmarkt und Geldzins von Kenneth French, eine 30-jährige und für 60/40 eine 10-jährige US-Staatsanleihe, monatlich aus den Marktrenditen nachgerechnet (Yahoo, `^TYX` und `^TNX`), Gold aus
+  der Preisliste der Weltbank ([datahub](https://datahub.io/core/gold-prices), gemeinfrei). Browne nahm Geld statt kurzer Anleihen.
+- **Eichung zuerst:** Für 02/2005 bis 2026 muss der Nachbau die +7,0 % pro Jahr der Indexfonds auf 0,5 Punkte treffen, dazu Alpha gegen Aktien über null. Sonst wird nicht weiter gerechnet.
+- **Urteil:** „bestätigt“, wenn das Alpha gegen Aktien und gegen 60/40 je t ab 2,0 hat und gegen Aktien in beiden Hälften über null liegt. „Offen“, wenn nur die Vorzeichen stimmen, sonst „nicht bestätigt“.
+- **Zur Ansicht:** 1978 bis 1987, die Jahre vor dem Buch mit der großen Goldblase, und was jeder Baustein je Zeitraum über dem Geldzins brachte.
+- **Schon bekannt:** Gold trat von 1988 bis 2004 auf der Stelle, Aktien und Anleihen liefen gut. William Bernstein kam für [1964 bis 2009](https://www.efficientfrontier.com/ef/0adhoc/harry.htm) auf 8,5 % pro Jahr bei
+  7,7 % Schwankung, fast so viel wie eine 60/20/20-Mischung mit 11,3 %.
+- **Grenze:** Der Goldpreis ist ein Monatsmittel, kein Schlusskurs. Das glättet ihn etwas.
+
 ## Abweichungen von den Vorlagen
 
 - **Kein Kredit, keine fallenden Kurse.** Die Turtles handelten Terminkontrakte in beide Richtungen und mit Hebel, hier zählt nur die Kaufseite mit Aktien.
@@ -214,6 +229,7 @@ python forschung/trader/trader.py aktien ORDNER     # ebenso: indexfonds, fonds,
 python forschung/trader/intraday.py KERZENORDNER     # ebenso: tagehandel.py
 python forschung/trader/nachkaufen.py ORDNER
 python forschung/trader/fondsdepots.py laden ORDNER  # dann pruefen, dann rechnen
+python forschung/trader/dauerdepot.py eichen ORDNER   # dann rechnen
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```
 
