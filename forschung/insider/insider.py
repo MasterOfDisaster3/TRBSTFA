@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import sys
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -154,34 +155,41 @@ def segments(m: Market, a: int, b: int) -> list[tuple[int, int, int]]:
     return out
 
 
-def follow(m: Market, buys: pd.DataFrame, alike: bool = False, days: int | None = None) -> pd.DataFrame:
+def follow(m: Market, buys: pd.DataFrame, alike: bool = False, days: int | None = None, pool: np.ndarray | None = None,
+           label: np.ndarray | None = None) -> pd.DataFrame:
     """Je Kauf und Woche die Rendite der Aktie und die ihrer Vergleiche. Verglichen wird mit dem, was am Tag des Kaufs sonst zu haben war,
-    solange es nicht selbst zum Fall wird. days: andere Haltedauer."""
+    solange es nicht selbst zum Fall wird.
+
+    days: andere Haltedauer. pool: Tage mal Aktien, wer zum Vergleich taugt, dann auch laufende Fälle. label: nur Aktien mit gleichem Merkmal."""
     busy = np.zeros(m.price.shape, bool)
-    for x in buys.itertuples():
-        busy[x.von:x.bis + 1, x.aktie] = True
-    cache, rows = {}, []
+    if pool is None:
+        for x in buys.itertuples():
+            busy[x.von:x.bis + 1, x.aktie] = True
+    returns, rows = lru_cache(4096)(m.returns), []
     for i, x in enumerate(buys.itertuples()):
         others = m.size[x.von] == x.klasse
         if alike:
             others &= m.third[x.von] == x.drittel
+        if pool is not None:
+            others &= pool[x.von]
+        if label is not None:
+            others &= label == label[x.aktie]
         others[x.aktie] = False
         for week, a, b in segments(m, x.von, min(x.von + days, int(m.last[x.aktie])) if days else x.bis):
-            if (a, b) not in cache:
-                cache[a, b] = m.returns(a, b)
-            r = cache[a, b]
+            r = returns(a, b)
             peers = r[others & ~busy[a] & np.isfinite(r)]
             rows.append((i, week, r[x.aktie], peers.mean() if len(peers) >= FEWEST else np.nan, a == x.von, b == x.bis))
     d = pd.DataFrame(rows, columns=["kauf", "woche", "r", "vergleich", "erste", "letzte"])
     return d[np.isfinite(d["r"]) & np.isfinite(d["vergleich"])]
 
 
-def judge(m: Market, buys: pd.DataFrame, held: pd.DataFrame) -> dict | None:
-    """Alpha der laufenden Fälle gegen ihre Vergleiche, je Woche."""
+def judge(m: Market, buys: pd.DataFrame, held: pd.DataFrame, fees: tuple[np.ndarray, np.ndarray] | None = None, split: int = SPLIT) -> dict | None:
+    """Alpha der laufenden Fälle gegen ihre Vergleiche, je Woche. fees: Kosten je Kauf und je Verkauf, sonst nach Größenklasse."""
     if held.empty:
         return None
-    fee = COSTS[buys["klasse"].to_numpy()][held["kauf"].to_numpy()]
-    d = held.assign(netto=held["r"] - fee * (held["erste"].astype(int) + held["letzte"]))
+    buy, sell = fees or (COSTS[buys["klasse"].to_numpy()],) * 2
+    k = held["kauf"].to_numpy()
+    d = held.assign(netto=held["r"] - buy[k] * held["erste"] - sell[k] * held["letzte"])
     w = d.groupby("woche").agg(netto=("netto", "mean"), brutto=("r", "mean"), basis=("vergleich", "mean"), n=("r", "size"))
     w = w[w["n"] >= LEAST]
     if len(w) < 104:
@@ -190,11 +198,11 @@ def judge(m: Market, buys: pd.DataFrame, held: pd.DataFrame) -> dict | None:
     run = lambda k, on: alpha(w[k].to_numpy()[on], w["basis"].to_numpy()[on], LAG)
     everywhere = np.ones(len(w), bool)
     a, t, beta = run("netto", everywhere)
+    parts = [run("netto", on) for on in (year < split, year >= split)]
     grown = d.assign(a=1 + d["r"], b=1 + d["vergleich"]).groupby("kauf")[["a", "b"]].prod()
-    cost = 2 * COSTS[buys["klasse"].to_numpy()][grown.index]
-    trade = (grown["a"] - grown["b"]).to_numpy() - cost
+    trade = (grown["a"] - grown["b"]).to_numpy() - buy[grown.index] - sell[grown.index]
     yearly = 52 / 12  # alpha rechnet mit zwölf Zeiträumen im Jahr
-    return {"alpha": a * yearly, "t": t, "beta": beta, "haelften": [run("netto", k)[0] * yearly for k in (year < SPLIT, year >= SPLIT)],
+    return {"alpha": a * yearly, "t": t, "beta": beta, "haelften": [x[0] * yearly for x in parts], "t_haelften": [x[1] for x in parts],
             "vor_kosten": run("brutto", everywhere)[0] * yearly, "t_vor": run("brutto", everywhere)[1], "faelle": int(len(grown)), "laufend": float(w["n"].mean()),
             "wochen": len(w), "je_trade": float(trade.mean()), "median": float(np.median(trade)), "besser": float((trade > 0).mean()),
             "netto": w["netto"].tolist(), "basis": w["basis"].tolist(), "woche": [str(x.date()) for x in m.days[m.week_ends[w.index]]]}
