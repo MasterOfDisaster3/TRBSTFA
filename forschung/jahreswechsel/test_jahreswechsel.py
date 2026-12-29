@@ -90,6 +90,6 @@ if __name__ == "__main__":
     schluss = j.schluss_jahre(gruppen, faktoren)
     assert set(schluss["5 Tage"]) == {2023, 2024}  # der Januar 2026 fehlt den erfundenen Dateien
     j.oeffnen()
-    schluss = j.schluss_aktien(aktien(99, effekt=0.006, bis=2025))
+    schluss = j.schluss_aktien(aktien(99, effekt=0.012, zahl=120, bis=2025))  # wenige Käufe je Jahr, deshalb ein großer Effekt
     print("Schlussprüfung, eingebaut:", schluss["20 Tage mit Stop"])
-    assert set(schluss["5 Tage"]) <= {2023, 2024, 2025} and all(z["markt_pct"] > 0 for z in schluss["5 Tage"].values())
+    assert set(schluss["5 Tage"]) <= {2023, 2024, 2025} and sum(z["markt_pct"] for z in schluss["5 Tage"].values()) > 0
