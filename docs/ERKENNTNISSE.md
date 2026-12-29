@@ -16,6 +16,9 @@
 | Kaum geänderter Text in Jahres- und Quartalsberichten | -0,1 % pro Jahr | ebenso |
 | Trendregeln für Fonds (Anlageklassen, Länder, Branchen) | größter Rückgang nur ein Drittel bis die Hälfte, aber weniger Rendite | [fondstrend](../forschung/fondstrend/ERGEBNIS.md) |
 | Investierten Anteil nach Schwankung oder Trend des Markts steuern | Trend hilft in 10 von 20 Ländern und schadet seit 2012, Schwankung bringt seit 2012 nichts | [marktanteil](../forschung/marktanteil/ERGEBNIS.md) |
+| 14 Regeln bekannter Trader (Turtles, O'Neil, Minervini, Weinstein, Clenow und andere) | bester +2,5 % pro Jahr, t = 0,94, seit Mitte 2014 -0,6 %. Kurze Haltedauer verliert belegt | [trader](../forschung/trader/ERGEBNIS.md) |
+| 8 kurzfristige Regeln für Indexfonds (Connors, Williams) | höchstens +0,7 % pro Jahr, t = 0,49 | ebenso |
+| Nachkaufen, was Buffett, Ackman, Einhorn und andere melden | die zehn größten Positionen -3,1 % pro Jahr, t = -1,42 | ebenso |
 | Boden und Bruch von Trendkanälen, Käufe auf 5 Minuten bis 1 Stunde | nicht besser als zufällige Tage, verliert nach Kosten | [timeframes](../forschung/timeframes/ERGEBNIS.md) |
 
 Belegt sind nur Aussagen über Unruhe, nicht über die Richtung:

@@ -37,6 +37,8 @@ BEKANNT = (
     "kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
     "Regeln bekannter Trader mit ihrem eigenen Ausstieg (S&P 500, 2005 bis 2023): Keine schlägt das Halten derselben Aktien. Was nur Tage hält, verliert belegt "
     "(Turtles, Raschke, Connors, Kullamägi). Clenow, Minervinis Trendvorlage, O'Neil, Weinstein und Wilcox lagen bis 2014 leicht vorn, danach nicht mehr.",
+    "Nachkaufen, was sechs bekannte Investoren (Buffett, Ackman, Einhorn, Loeb, Mandel, Paulson) in Quartalsberichten melden, 2013 bis 2023: kein Vorteil "
+    "gegenüber dem S&P 500, auch nicht bei neuen Käufen oder der jeweils größten Position.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
     "als geplant, sonst 7 %.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",

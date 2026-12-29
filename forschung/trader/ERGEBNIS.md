@@ -56,6 +56,29 @@ Vorn lagen SPMO (Momentum im S&P 500, +2,9 Punkte pro Jahr), MTUM (+0,3), NANC (
 Fool, +3,5), Fairholme (+1,4) und Berkshire Hathaway (+1,0). Bei keinem ist das Alpha belegt, das höchste t ist 1,65 und gehört Harry Brownes Permanent Portfolio, das
 weniger brachte, aber viel ruhiger lief. O'Neils Methode als Fonds (FFTY) brachte seit 2015 +1,9 % pro Jahr gegen +13,3 %, mit t = -2,39.
 
+## 4. Nachkaufen, was bekannte Investoren melden (Nachtrag 2 des Prüfplans)
+
+Berkshire Hathaway, Greenlight, Lone Pine, Paulson, Pershing Square und Third Point, 15.11.2013 bis Ende 2023, Stand `c28973b`, ein Lauf, Selbsttests 8 von 8 bestanden.
+Gekauft am Handelstag nach der Meldung, Kosten 0,17 % je Kauf und je Verkauf.
+
+| Nachgekauft | mit Kursen | pro Jahr | S&P 500 | Alpha (t) | bis und ab 2019 | größter Rückgang | Urteil |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| die zehn größten Positionen | 84 % | +9,0 % | +12,2 % | -3,1 % (-1,42) | -6,0 % und -0,2 % | -38,4 % | nein |
+| nur die größte Position | 88 % | +12,6 % | +12,2 % | +0,8 % (0,20) | -2,7 % und +4,9 % | -50,7 % | nein |
+| neue Käufe ab 2 % des Depots, ein Jahr gehalten (218 Käufe) | 69 % | +9,2 % | +12,2 % | -2,5 % (-0,78) | -3,2 % und -1,9 % | -47,0 % | nein |
+
+Ein neuer Kauf lag nach einem Jahr im Schnitt 0,7 Punkte hinter dem S&P 500, 51 % lagen davor. Mit SPY an der Stelle fehlender Kurse ändert sich nichts (Alpha -2,6 %, +1,4 % und
+-2,7 %, t höchstens 0,34).
+
+Zur Ansicht, die zehn größten Positionen je Verwalter, Alpha pro Jahr: AQR +0,7 %, Third Point -0,4 %, Greenlight -0,6 %, Bridgewater -1,0 %, Lone Pine -1,7 %, Pershing Square -1,9 %,
+Berkshire -4,4 %, ARK -5,8 %, Paulson -9,6 %. Kein Wert ist belegt, auch die schlechten nicht.
+
+- **Mehr Lücken als geplant:** Im Prüfplan stand jede zehnte Position, das galt für alle neun Verwalter bis 2026. Bei den sechs entscheidenden fehlt bis 2023 jede sechste, bei Paulson 40 %.
+  Von 316 neuen Käufen haben 98 keinen Kurs, für 36 davon wurde nie gesucht. Diese Regel ist am schwächsten geprüft.
+- **Kursfehler:** Yahoo verrechnet bei Danaher die Abspaltung vom 05.07.2016 doppelt (+61 % an einem Tag). Das macht die erste Regel überschlagen um 0,1 Punkte pro Jahr zu gut.
+- Berkshires Meldung zum 30.09.2023 fällt weg, weil im Datensatz der Tag der Nachmeldung steht.
+- Nachgekauft ist nicht nachgemacht: Der Verwalter kaufte bis zu viereinhalb Monate früher, dazu fehlen Leerverkäufe, Geldbestand und ganze Firmen, wie sie Berkshire besitzt.
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.
@@ -64,7 +87,7 @@ weniger brachte, aber viel ruhiger lief. O'Neils Methode als Fonds (FFTY) bracht
    hält, verliert auf Aktien nachweislich.
 3. **Der Vorsprung ist verschwunden, falls es ihn gab.** Alle fünf lagen bis Mitte 2014 vorn und danach nicht mehr.
 4. **Viele Gewinner heißt nicht Gewinn.** Connors' Regeln gewinnen bis zu 71 % der Trades, verlieren aber beim Verlust mehr als sie sonst gewinnen.
-5. **Nachmachen, was Berühmte kaufen, bringt ungefähr den Markt.**
+5. **Nachmachen, was Berühmte kaufen, bringt höchstens den Markt.** Das zeigen die Fonds, die es mit echtem Geld tun, und die Nachrechnung mit den Meldungen selbst.
 
 ## Was es nicht beweist
 
