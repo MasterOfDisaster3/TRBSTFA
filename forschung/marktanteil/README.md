@@ -37,7 +37,7 @@ zum Vergleich 0,05 %. Kein Kredit, kein Leerverkauf.
 
 ## Märkte
 
-Fonds aus dem Gratiszugang von Twelve Data, Tageskurse ab 1996 oder ab Auflage bis 24.12.2026:
+Fonds aus dem Gratiszugang von Twelve Data, Tageskurse ab 1996 oder ab Auflage, bis 24.12.2026:
 
 - **Hauptmarkt:** SPY (S&P 500).
 - **Wiederholung Länder (20):** EWA EWC EWD EWG EWH EWI EWJ EWK EWL EWM EWN EWO EWP EWQ EWS EWT EWU EWW EWY EWZ.
@@ -45,6 +45,9 @@ Fonds aus dem Gratiszugang von Twelve Data, Tageskurse ab 1996 oder ab Auflage b
 
 Die Kurse enthalten keine Ausschüttungen, Bargeld bringt hier keine Zinsen. Beides trifft Regel und Vergleich gleich, weil beide im Mittel gleich
 viel investiert haben. Absolute Renditen sind deshalb zu niedrig und werden nicht als Ergebnis ausgegeben.
+
+Vor dem ersten Lauf an den Kursen geprüft: Drei Tage (EWD 24.08.2000, EWM 21.12.2015, EWT 13.12.2022) sehen nach einer Sonderausschüttung aus,
+dort zählt nur die Bewegung von der Eröffnung bis zum Schluss. EWA, EWC und DBC beginnen bei Twelve Data erst 2008.
 
 ## Vergleich
 
@@ -54,7 +57,8 @@ Zeitpunkt etwas bringt. Wer einfach weniger investiert, verliert natürlich auch
 - **Zeitgewinn:** Rendite der Regel minus Rendite der festen Mischung, pro Jahr nach Kosten. t-Wert nach Newey-West mit 63 Handelstagen.
 - **Rückgang:** größter Rückgang der Regel geteilt durch den der festen Mischung. Unter 1 ist besser.
 - **Zufallsprobe:** Die Anteile werden 2.000-mal um eine zufällige Zeitspanne (mindestens ein Jahr) gegen die Kurse verschoben, für alle Märkte
-  gleich. So bleiben Höhe, Wechsel und Kosten erhalten, nur der Zeitpunkt wird zufällig. p ist der Anteil der Proben, die mindestens so gut sind.
+  gleich. So bleiben Höhe, Wechsel und Kosten erhalten, nur der Zeitpunkt wird zufällig. p ist der Anteil der Proben, die mindestens so gut sind,
+  gemessen am Mittel der logarithmierten Rückgangsverhältnisse (Frage 1) und am mittleren Zeitgewinn (Frage 2) aller Länder.
 
 ## Bestanden, wenn alles zutrifft
 
