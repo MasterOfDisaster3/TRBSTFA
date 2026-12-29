@@ -4,24 +4,24 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,353.00 |
+| Startkapital | 10,000.00 | 9,352.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,387.88 |
-| **Depotwert gesamt** | **10,037.29** | **9,387.88** |
+| Liquidität (Cash) | 10,037.29 | 9,386.87 |
+| **Depotwert gesamt** | **10,037.29** | **9,386.87** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9353 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9352 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85
+- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Nicht genug kursrelevante Informationen in den Schlagzeilen.)
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
-- KO (aufwaerts): hold – Kurs 94.86
+- KO (aufwaerts): hold – Kurs 94.86; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine persönliche Erfahrung von Warren Buffett und hat keinen direkten Einfluss auf die Aktie KO. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.)
 - SPY (aufwaerts): hold – Kurs 738.58
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9353 EUR.
 - TSLA (seitwaerts): hold – Kurs 385.83
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13
+- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft).)
 - SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
