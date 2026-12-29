@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9372999806251745,
+  "fx_rate_to_eur": 0.9370000278130778,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3331,6 +3331,10 @@
     {
       "time": "2026-12-29T10:04:30+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T10:09:35+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3893,12 +3897,12 @@
       "de0fdf26-c40a-30cc-8916-5af35fdf7ace",
       "ee1bdaea-6c27-3e24-b406-49aec394baf7",
       "ba9c0ada-b03c-3db1-af0c-4526ac14ce8e",
-      "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "2f4e7293-01d5-3f71-a66e-a5de849c75cc",
       "439e406c-efbd-3a4a-99d3-e282158942bb",
       "48b9d141-81f5-3ff0-bfe6-0c43a47ff2a6",
       "1f34df9a-a7e7-3bae-8822-d45dc3fc7684",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
+      "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "f13bbef5-457b-349c-9c1b-615c76088435",
       "8e823e65-c210-34e5-be89-87c000bd74a4",
       "174a641b-7e13-39fa-8fa8-75caba0fdbb7",
@@ -4502,9 +4506,9 @@
       "7d4d2a5b-ddf8-3984-a553-dcf945282119",
       "32ebce95-bb36-4a3d-8926-58c9b4cb6e8d",
       "5424f330-eca6-3ceb-981f-1f3c98469e72",
-      "5b7525f0-9951-348c-a3a6-387531f3d821",
-      "553696e9-0055-37e7-8e65-dfa093363dae",
       "ae5c5b7e-a0d7-36f8-8168-3b219e654ee1",
+      "553696e9-0055-37e7-8e65-dfa093363dae",
+      "5b7525f0-9951-348c-a3a6-387531f3d821",
       "4d085174-9b89-33a9-b085-4a3070fc279b",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "c699680a-a861-3ad5-8d4b-725acbf5a857",
@@ -5510,6 +5514,7 @@
     "ANT": [
       "69555859-4d6a-4f6f-8485-557af742253d",
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
+      "c87b038b-15eb-3edb-9f59-c05efe660576",
       "16adeac7-a7c9-3466-908a-0be56b0a11e6",
       "38195f78-3d3e-382d-95dd-37289c9ff5f1",
       "9124c59b-c3a4-3530-8945-2d18745e270c",
@@ -5517,7 +5522,6 @@
       "277be4de-c1ae-3125-bb9c-ad53cc1a25d6",
       "557b198e-91d3-3883-83f4-e15dc748f861",
       "ee5f01a7-b2e7-3291-8ac4-ae2a24bea477",
-      "8504d49b-cdc2-4468-adae-9cb172a06055",
       "0ce3693a-6dad-3195-87c2-3cefde01b725",
       "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "0ee9153d-e6c1-3122-a4cf-0f4489472976",
@@ -5527,6 +5531,7 @@
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
       "9a2fa408-9764-3b20-ac39-fe3bd4eca26e",
       "e168172c-41d3-335f-9fbc-2d80fc97ba78",
+      "8504d49b-cdc2-4468-adae-9cb172a06055",
       "96ed33e8-6b4a-3f6c-b99f-84282d903b8e",
       "31519225-8ef0-35dc-99f5-6a196099f572",
       "3c2e9a44-7dc7-3cb0-ac5a-fc3304681a32",
@@ -5806,8 +5811,7 @@
       "28e77921-ee5c-331e-a8ad-7c0548ff99b3",
       "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "7219ec65-c255-380d-ba2d-f12e3c1c537a",
-      "b9190b52-7c44-3e55-9753-723f509d2da4",
-      "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a"
+      "b9190b52-7c44-3e55-9753-723f509d2da4"
     ],
     "TSLA": [
       "63472938-fdca-33a6-9ba3-5a2123eb7615",
@@ -6060,15 +6064,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:44:02+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:44:04+00:00",
       "symbol": "JPM",
@@ -7979,6 +7974,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T10:09:26+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8061,7 +8066,7 @@
     "ANT": {
       "since": "2026-12-29T01:34:20+00:00",
       "timeframe": "1d",
-      "count": 1,
+      "count": 2,
       "reason": ""
     },
     "MSFT": {
@@ -8072,7 +8077,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T10:04:30+00:00",
+    "time": "2026-12-29T10:09:35+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
