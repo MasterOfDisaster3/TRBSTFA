@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from bisect import bisect_left, insort
 from collections import deque
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
@@ -68,7 +69,7 @@ class Groesse:
     vorlauf: Callable[[dict], int]  # Kerzen bis zum ersten Wert
     text: Callable[[dict], str] | None = None
     pruefen: Callable[[dict], str | None] | None = None  # Bedingung zwischen Parametern, Meldung oder None
-    markt: bool = False  # braucht neben den Kerzen der Aktie den Gesamtmarkt
+    markt: bool = False  # braucht mehr als die Kerzen der Aktie, den Gesamtmarkt oder Meldungen. Das sieht der Bot beim Handeln noch nicht
 
 
 REGISTRY: dict[str, Groesse] = {}
@@ -91,10 +92,13 @@ def catalog() -> list[dict]:
 class Reihen:
     """Kerzen eines Aufrufs mit Zwischenspeicher für alles, was schon berechnet ist.
     markt: Stand des Gesamtmarkts je Kerze, None vor seinem ersten Tag. breite(n): je Tag der Anteil der Aktien über ihrem Durchschnitt n.
-    Ohne sie bleiben die Größen des Markts unbekannt."""
+    meldungen: je Art die Tage, an denen etwas öffentlich wurde, aufsteigend: „bericht“, „meldung“ und „vorstand“ (dort mit einer Nummer je Käufer).
+    branche: liefert erst bei Bedarf „stand“ (die Wettbewerber je Kerze) und „berichte“ (wie der Markt auf deren Quartalszahlen reagierte).
+    Ohne sie bleiben die Größen unbekannt, die sie brauchen."""
 
-    def __init__(self, bars: list[Bar], markt: Reihe | None = None, breite: Callable[[int], dict[date, float]] | None = None):
-        self.bars, self.markt, self.breite = bars, markt, breite
+    def __init__(self, bars: list[Bar], markt: Reihe | None = None, breite: Callable[[int], dict[date, float]] | None = None,
+                 meldungen: dict[str, list] | None = None, branche: Callable[[], dict | None] | None = None):
+        self.bars, self.markt, self.breite, self.meldungen, self.branche = bars, markt, breite, meldungen, branche
         self._cache: dict[tuple, Reihe] = {}
 
     def __len__(self) -> int:
@@ -107,6 +111,13 @@ class Reihen:
 
     def feld(self, name: str) -> Reihe:
         return self.merken(("feld", name), lambda: [float(getattr(b, name)) for b in self.bars])
+
+    def gemeldet(self, art: str) -> list | None:
+        """Vermerkt wie feld(), dass eine Bedingung Meldungen braucht."""
+        return self.merken(("feld", "meldungen"), lambda: self.meldungen or {}).get(art)
+
+    def aus_branche(self, art: str) -> list | None:
+        return self.merken(("feld", "branche"), lambda: (self.branche() if self.branche else None) or {}).get(art)
 
     def wert(self, groesse: str, **params) -> Reihe:
         g = REGISTRY[groesse]
@@ -368,7 +379,104 @@ def _marktbreite(r, n):
     return [je_tag.get(b.time.date()) for b in r.bars]
 
 
+def _tage_seit(r, art):
+    """0 am Tag der Veröffentlichung, am Wochenende Gemeldetes zählt ab dem nächsten Handelstag. Vor der ersten bekannten Meldung unbekannt,
+    ebenso nach langer Stille: Dann hat die Firma meist eine neue Nummer bei der Börsenaufsicht, und ihre Meldungen fehlen hier."""
+    tage, out, k, letzte = r.gemeldet(art) or [], [], 0, None
+    for i, b in enumerate(r.bars):
+        heute = b.time.date()
+        while k < len(tage) and tage[k] <= heute:
+            letzte = i if i or tage[k] == heute else None  # was vor der ersten Kerze lag, ist unbekannt lange her
+            k += 1
+        out.append(None if letzte is None or i - letzte > STILLE else float(i - letzte))
+    return out
+
+
+def _tage_seit_inhalt(r, inhalt):
+    """Wie oben, nur für Meldungen eines Inhalts. Manche Firma meldet jahrelang keinen, das ist nicht unbekannt, sondern lange her."""
+    alle = _tage_seit(r, "meldung")
+    if inhalt == "alle":
+        return alle
+    tage, out, k, letzte = (r.gemeldet("inhalt") or {}).get(inhalt), [], 0, None
+    if tage is None:
+        return [None] * len(r)
+    for i, b in enumerate(r.bars):
+        while k < len(tage) and tage[k] <= b.time.date():
+            letzte = i if i or tage[k] == b.time.date() else None
+            k += 1
+        out.append(None if alle[i] is None else float(NIE if letzte is None else i - letzte))
+    return out
+
+
+def _berichtsandrang(r):
+    zahl = r.gemeldet("andrang")
+    if not zahl:
+        return [None] * len(r)
+    ab, je_tag, fenster, out = min(zahl), [zahl.get(b.time.date(), 0) for b in r.bars], [], []
+    for i, b in enumerate(r.bars):
+        voll = len(fenster) == JAHR
+        out.append(100 * bisect_left(fenster, je_tag[i]) / JAHR if voll and r.bars[i - JAHR].time.date() >= ab else None)
+        if voll:
+            del fenster[bisect_left(fenster, je_tag[i - JAHR])]
+        insort(fenster, je_tag[i])
+    return out
+
+
+def _vorstand_kaeufe(r, n):
+    kaeufe, meldungen = r.gemeldet("vorstand") or [], r.gemeldet("meldung")
+    if not meldungen:  # ohne Zuordnung bei der Börsenaufsicht fehlen auch die Käufe
+        return [None] * len(r)
+    ab = max(VORSTAND_AB, meldungen[0])
+    tage, out, k, fenster = [b.time.date() for b in r.bars], [], 0, deque()
+    for i, heute in enumerate(tage):
+        while k < len(kaeufe) and kaeufe[k][0] <= heute:
+            fenster.append((i, kaeufe[k][1]))
+            k += 1
+        while fenster and fenster[0][0] <= i - n:
+            fenster.popleft()
+        out.append(float(len({wer for _, wer in fenster})) if i >= n and tage[i - n] >= ab else None)
+    return out
+
+
+def _branche(r, n):
+    m = r.aus_branche("stand") or [None] * len(r)
+    return [None if i < n or None in (m[i], m[i - n]) else (m[i] / m[i - n] - 1) * 100 for i in range(len(r))]
+
+
+def _gegen_branche(r, n):
+    return _je_kerze(lambda a, b: a - b, _veraenderung(r, n), _branche(r, n))
+
+
+def _branchenberichte(r, n):
+    berichte = r.aus_branche("berichte")
+    if berichte is None:
+        return [None] * len(r)
+    out, k, fenster = [], 0, deque()
+    for i, b in enumerate(r.bars):
+        while k < len(berichte) and berichte[k][0] <= b.time.date():
+            fenster.append((i, berichte[k][1]))
+            k += 1
+        while fenster and fenster[0][0] <= i - n:
+            fenster.popleft()
+        out.append(sum(x for _, x in fenster) / len(fenster) if fenster and i >= n else None)
+    return out
+
+
 # Namen und Texte
+
+VORSTAND_AB = date(2006, 1, 1)  # so weit reichen die Meldungen über Käufe zurück
+STILLE = 130  # Handelstage. Quartalszahlen kommen alle 60 bis 65
+NIE, JAHR = 9999, 250
+INHALTE = {  # Punkte der 8-K
+    "vertrag": ("wichtiger Vertrag geschlossen oder beendet", ("1.01", "1.02")),
+    "uebernahme": ("Firma oder Firmenteil gekauft oder verkauft, neuer Eigentümer", ("2.01", "5.01")),
+    "schulden": ("neue Schulden oder Schulden vorzeitig fällig", ("2.03", "2.04")),
+    "umbau": ("Stellenabbau, Umbau oder Abschreibung", ("2.05", "2.06")),
+    "spitze": ("Wechsel im Vorstand oder Aufsichtsrat", ("5.02",)),
+    "zweifel": ("Insolvenz, Börsenregeln verletzt, Prüfer gewechselt oder alte Zahlen falsch", ("1.03", "3.01", "4.01", "4.02")),
+    "mitteilung": ("freiwillige Mitteilung oder sonstiges Ereignis", ("7.01", "8.01")),
+}
+
 
 def _de(value: float) -> str:
     return (str(int(value)) if value == int(value) and abs(value) < 1e15 else repr(float(value))).replace(".", ",")
@@ -417,6 +525,9 @@ def _feld(standard: str = "close") -> Param:
 
 
 KALENDER = ". Trifft alle Aktien zugleich und hilft deshalb nur zusammen mit etwas, das diese Aktie von anderen unterscheidet"
+MELDUNGEN = (". Zum Messen und Testen, der Bot bekommt Meldungen beim Handeln noch nicht. Oft wird nach Börsenschluss gemeldet, dann wirkt es erst am nächsten Tag. "
+             "Allein bringen Meldungen nichts, offen ist das Zusammenspiel mit dem Kurs")
+BRANCHE = ". Zum Messen und Testen, der Bot sieht die Wettbewerber beim Handeln noch nicht"
 NUR_MESSEN = ". Zum Messen und Testen, der Bot sieht den Gesamtmarkt beim Handeln noch nicht"
 
 for _g in (
@@ -487,6 +598,26 @@ for _g in (
             _gegen_markt, lambda p: p["n"] + 1, lambda p: f"Vorsprung vor dem Markt über {p['n']} Kerzen in %", markt=True),
     Groesse("marktbreite_pct", f"Anteil aller Aktien über ihrem Durchschnitt n, 0 bis 100{KALENDER}{NUR_MESSEN}", (_n(50),), _marktbreite,
             lambda p: p["n"], lambda p: f"Anteil der Aktien über ihrem Durchschnitt {p['n']} in %", markt=True),
+    Groesse("branche_veraenderung_pct", f"Veränderung der Wettbewerber (andere Firmen derselben Branche, im Mittel) über n Kerzen in Prozent{BRANCHE}", (_n(20),),
+            _branche, lambda p: p["n"] + 1, lambda p: f"Veränderung der Wettbewerber über {p['n']} Kerzen in %", markt=True),
+    Groesse("gegen_branche_pct", "Veränderung der Aktie minus Veränderung ihrer Wettbewerber über n Kerzen, in Prozentpunkten. Trennt, ob nur sie fiel oder die "
+            f"ganze Branche{BRANCHE}", (_n(20),), _gegen_branche, lambda p: p["n"] + 1, lambda p: f"Vorsprung vor den Wettbewerbern über {p['n']} Kerzen in %",
+            markt=True),
+    Groesse("branchenberichte_pct", "Wie die Kurse der Wettbewerber auf ihre Quartalszahlen reagierten (gegen den Markt, vom Tag davor bis zum Tag danach), im "
+            f"Mittel aller, deren Reaktion in den letzten n Kerzen feststand. Unbekannt, wenn keiner berichtet hat{BRANCHE}", (_n(5),), _branchenberichte,
+            lambda p: p["n"] + 1, lambda p: f"Reaktion auf die Quartalszahlen der Wettbewerber in {p['n']} Kerzen in %", markt=True),
+    Groesse("tage_seit_bericht", f"Handelstage, seit die Firma zuletzt Quartalszahlen gemeldet hat, 0 am Tag selbst{MELDUNGEN}", (),
+            lambda r: _tage_seit(r, "bericht"), lambda p: 1, lambda p: "Handelstage seit den letzten Quartalszahlen", markt=True),
+    Groesse("tage_seit_meldung", "Handelstage seit der letzten Pflichtmeldung der Firma an die Börsenaufsicht (8-K), 0 am Tag selbst. inhalt: alle, auch "
+            f"Quartalszahlen, oder nur {', '.join(f'{k} ({text})' for k, (text, _) in INHALTE.items())}. {NIE}, wenn von diesem Inhalt noch keine bekannt ist{MELDUNGEN}",
+            (_wahl("inhalt", "alle", *INHALTE),), _tage_seit_inhalt, lambda p: 1,
+            lambda p: "Handelstage seit der letzten Pflichtmeldung" + ("" if p["inhalt"] == "alle" else f" ({INHALTE[p['inhalt']][0]})"), markt=True),
+    Groesse("berichtsandrang_pct", "Wie viele Firmen an diesem Tag Quartalszahlen melden, als Rang: Anteil der letzten 250 Handelstage mit weniger Berichten, 0 bis 100. "
+            f"Bei hohem Rang geht ein einzelner Bericht leichter unter{MELDUNGEN}", (), _berichtsandrang, lambda p: JAHR + 1,
+            lambda p: "Andrang an Quartalszahlen (Rang im Jahr, 0 bis 100)", markt=True),
+    Groesse("vorstand_kaeufe", "Wie viele verschiedene Vorstände und Aufsichtsräte in den letzten n Kerzen gemeldet haben, dass sie an der Börse eigene Aktien für "
+            f"mindestens 10.000 $ gekauft haben{MELDUNGEN}", (_n(20),), _vorstand_kaeufe, lambda p: p["n"] + 1,
+            lambda p: f"Vorstände mit gemeldeten Käufen in {p['n']} Kerzen", markt=True),
 ):
     register(_g)
 

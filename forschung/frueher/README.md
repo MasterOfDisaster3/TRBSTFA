@@ -18,7 +18,7 @@ python forschung/frueher/bauen.py QUELLE ZIEL
 Festgelegt am 29.12.2026, bevor die KI damit zum ersten Mal gerechnet hat:
 
 - Jede Branche zählt wie eine Aktie, der Markt ist das Mittel der anderen Branchen. Gerechnet wird wie in der Gegenprobe, vor Kosten.
-- **Auch dort zu sehen:** bei der Haltedauer, die hier am auffälligsten war, Vorsprung über null und p höchstens 0,05. Gibt es eine Kontrolle, muss auch der
+- **Dort zu sehen:** bei der Haltedauer, die hier am auffälligsten war, Vorsprung über null und p höchstens 0,05. Gibt es eine Kontrolle, muss auch der
   Abstand zu ihr über null liegen, mit p höchstens 0,05.
 - Das Ergebnis steht im Urteil und im Versuchsbuch, sperrt aber nichts. Ein Grund, der nur einzelne Firmen betrifft, muss sich in Branchen nicht zeigen.
 - 1946, weil Weltwirtschaftskrise und Krieg um ein Vielfaches stärker schwankten und alles andere überdeckt hätten. Bis 2002, weil danach die
