@@ -68,6 +68,8 @@ weniger brachte, aber viel ruhiger lief. O'Neils Methode als Fonds (FFTY) bracht
 
 ## Was es nicht beweist
 
+- **Nicht mit den Zahlen des Bots vergleichen.** Hier steigt jede Regel so aus, wie es der Trader beschreibt. Im Paper-Trading und in der Gegenprobe des Bots gelten immer Stop und Ziel
+  im Verhältnis 2:1, der Ausstieg der Regel kommt nur dazu. Trendfolge, die Gewinne lange laufen lässt, ist dort eine andere Strategie.
 - Bei kleineren, wilderen Firmen kann es anders sein. Minervini und Kullamägi handeln dort. Der Maßstab dafür fehlt: Pleitegegangene kleine Firmen haben wir nicht.
 - Die Turtles handelten Rohstoffe, Zinsen und Währungen in beide Richtungen. Auf Aktien zahlen ihre vielen kleinen Käufe vor allem Gebühren.
 - O'Neil und Minervini verlangen dazu wachsende Gewinne. Das fehlt im Nachbau, nicht aber bei FFTY.

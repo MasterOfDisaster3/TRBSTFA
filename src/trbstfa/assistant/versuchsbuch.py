@@ -35,6 +35,8 @@ BEKANNT = (
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
     "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen über 5 Tage bis 12 Monate, Schwankung, Beta, größter Tagesgewinn, Marktbreite, VIX): "
     "kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
+    "Regeln bekannter Trader mit ihrem eigenen Ausstieg (S&P 500, 2005 bis 2023): Keine schlägt das Halten derselben Aktien. Was nur Tage hält, verliert belegt "
+    "(Turtles, Raschke, Connors, Kullamägi). Clenow, Minervinis Trendvorlage, O'Neil, Weinstein und Wilcox lagen bis 2014 leicht vorn, danach nicht mehr.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
     "als geplant, sonst 7 %.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",
