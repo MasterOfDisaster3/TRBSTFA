@@ -4,14 +4,14 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,375.00 |
+| Startkapital | 10,000.00 | 9,374.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,409.96 |
-| **Depotwert gesamt** | **10,037.29** | **9,409.96** |
+| Liquidität (Cash) | 10,037.29 | 9,408.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,408.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9375 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9374 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
@@ -22,11 +22,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9375 EUR.
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
-- SPY (aufwaerts): hold – Kurs 738.58; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf Dividenden ETFs im Allgemeinen und weist keine direkte Kursrelevanz für die SPY-Aktie aus. Die aktuelle strategische Position bleibt unverändert.)
+- SPY (aufwaerts): hold – Kurs 738.58
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83
+- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: unveraendert (die Schlagzeilen deuten weder auf klare positive noch negative Ereignisse hin, die die Strategie betreffen würden. Sie berichten über mögliche zukünftige Entwicklungsmöglichkeiten, die noch nicht Kursrelevant sind.)
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
 - AMD (aufwaerts): hold – Kurs 484.13
