@@ -4,7 +4,8 @@ Gerechnet nach dem Prüfplan in `README.md`, Teil 1 bis 3 mit Stand `6f7ee2d`, j
 Aktien (581 von 606 über die Firmennummer), alle 457 Fälle der Vorstandskäufe aus den Rohdaten nachgerechnet, gemeldete Preise gegen Kurse verglichen
 (99,4 % passen).
 
-**Keine der Regeln ist belegt, und keine erreicht die niedrigere Stufe für einen Versuch im Paper-Trading.**
+**Keine der Regeln für Käufe ist belegt, und keine erreicht die niedrigere Stufe für einen Versuch im Paper-Trading.** Belegt ist eine Aussage zum Risiko: Kurz vor
+Quartalszahlen fällt der Verlust am Stop größer aus als geplant (Teil 4). Teil 4 bis 6 kamen am selben Tag dazu, jeder Plan stand vor seinem Ergebnis fest.
 
 ## Teil 1: Körbe aus Firmenzahlen (29.03.2012 bis 21.12.2026, 50 Aktien, nach Kosten)
 
@@ -93,10 +94,32 @@ Von 1.000 gezogenen Firmen hatten 946 Kurse, die meisten übrigen wurden 2026 ü
 CVSA, VIAV, BFH, FHI, TNL). Sie hatten in keinem früheren Test Kurse aus ihrer Indexzeit, die Ziehung blieb deshalb unverändert. Alle 24 Tagessprünge über +100 %
 oder unter -70 % wurden vor dem Lauf angesehen, offensichtliche Datenfehler waren nicht dabei.
 
+## Teil 6: Nachlauf nach dem Bericht (Stand `9a3a793`, ein Lauf, dieselben neuen Aktien)
+
+| Aktien | Regel | Fälle | Vorsprung je Fall vor Kosten | Alpha pro Jahr | t | Alpha bis 2015 und ab 2016 | Urteil |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| neue (entscheiden) | kaufen, Reaktion ab +2 | 4.211 | -0,2 % | -1,8 % | -1,35 | -0,8 % und -2,7 % | nein |
+| neue (entscheiden) | meiden, Reaktion ab -2 | 4.047 | -0,1 % | -2,9 % | -2,07 | -4,7 % und -0,8 % | Kandidat |
+| S&P 500 | kaufen | 6.619 | -0,0 % | -1,2 % | -1,50 | -0,2 % und -2,1 % | |
+| S&P 500 | meiden | 6.315 | +0,0 % | +0,1 % | 0,12 | +0,3 % und -0,2 % | |
+
+| Reaktion in üblichen Bewegungen | neue Aktien, 60 Tage danach | S&P 500, 60 Tage danach |
+| --- | --- | --- |
+| unter -4 | +0,28 % | -0,38 % |
+| -4 bis -2 | -0,40 % | +0,24 % |
+| -2 bis 0 | -0,06 % | +0,10 % |
+| 0 bis 2 | +0,14 % | -0,07 % |
+| 2 bis 4 | +0,32 % | -0,26 % |
+| über 4 | -0,79 % | +0,40 % |
+
+**Kaufen nach starken Zahlen bringt nichts.** „Meiden“ nach schwachen Zahlen erreicht nach der festgelegten Regel gerade die Stufe Kandidat. Eingebaut werden sollte es
+trotzdem nicht: Seit 2016 ist fast nichts davon übrig (t = -0,55), nach den schwächsten Berichten liefen die Aktien sogar etwas besser als der Durchschnitt, beim S&P 500
+zeigt sich nichts, und bei 27 Aussagen ist ein t-Wert um 2 schon durch Zufall zu erwarten.
+
 ## Was daraus folgt
 
 - Bei großen US-Aktien steckt in frei verfügbaren Firmendaten kein Vorteil, der sich mit dieser Datenmenge belegen lässt. Das deckt sich mit den
   Tests aus Kursen (`../timeframes`, `../rangliste`, `../lernen`).
 - Die Art der Meldung allein sagt nichts über die Richtung. Was drinsteht, wurde nicht geprüft.
 - Bekannte Grenzen: 82 von 7.967 Indexjahren ohne Meldungen (vor allem Zweitaktien wie GOOG und NWS), Kurse verschwundener Firmen fehlen zum Teil.
-- Versuche in diesem Ordner bisher: fünf Körbe, eine Regel zu Käufen, elf Arten von Meldungen, vier Aussagen zu Käufen vor Berichten.
+- Versuche in diesem Ordner bisher: fünf Körbe, eine Regel zu Käufen, elf Arten von Meldungen, vier Aussagen zu Käufen vor Berichten, zwei zum Nachlauf.
