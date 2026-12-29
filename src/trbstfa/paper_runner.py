@@ -19,7 +19,7 @@ from pathlib import Path
 from .brain.base import Brain
 from .broker import Broker, BrokerError, BrokerOffline, profiles
 from .broker.accounts import empty_runner, open_broker
-from .data import fetch_bars
+from .data import fetch_bars, fetch_long
 from .engine import Engine, StepResult
 from .explain import reason_text
 from .fees import FeeModel
@@ -594,9 +594,9 @@ def _attempt_stocks(state: Path, runner: dict, known: dict, fetch) -> dict[str, 
 
 
 def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
-            brain: Brain | None = None, clear_pending: bool = True, recorder=None) -> str:
-    """Strategielabor. clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie
-    eine Kerze ab dem Vormerk-Tag enthalten (Tagesabschluss). Läufe nach einer Widerlegung räumen nichts ab."""
+            brain: Brain | None = None, clear_pending: bool = True, recorder=None, luck=None) -> str:
+    """Strategielabor. luck: Glücksgrenze (glueck.py), sonst aus den langen Kursen gerechnet.
+    clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie eine Kerze ab dem Vormerk-Tag enthalten (Tagesabschluss). Läufe nach einer Widerlegung räumen nichts ab."""
     fees = fees or FeeModel()
     state_dir.mkdir(parents=True, exist_ok=True)
     rep_path = state_dir / "repertoire.json"
@@ -690,6 +690,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         days[symbol] = [b.time.date().isoformat() for b in bars]
         last_bar[symbol] = bars[-1].time.date().isoformat() if bars else ""
     from . import testbetrieb
+    from .glueck import Glueck
     market: list[Bar] = []
     before = {s: {r: StrategySpec.of(e) for r, e in entries.items()} for s, entries in repertoire.items() if not s.startswith("_")}
     lernen.remember(book, llm_ideas + [spec for entries in before.values() for spec in entries.values()], now[:10])
@@ -702,11 +703,13 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         except Exception as exc:
             learn_lines.append(f"\nBeobachtung der Strategien ausgefallen: {exc}")
     ranking = pooled_ranking(series, fees, planners=planners)
+    luck = luck or Glueck(state_dir, fetch_long if fetch is fetch_bars else fetch, max_stop)
+    worse = lernen.rejects(book)
     trials: list[dict] | None = [] if recorder is not None else None
     for symbol, closes in series.items():
         report = research_symbol(symbol, closes, fees, repertoire.get(symbol, {}),
                                  runner.get("regime_stats", {}).get(symbol, {}), ranking=ranking, extra=extra, trials=trials,
-                                 planner=planners[symbol], reject=lernen.rejects(book))
+                                 planner=planners[symbol], reject=lambda spec, regime: worse(spec, regime) or luck.grund(spec, regime))
         update_repertoire(repertoire, report)
         for o in report.outcomes:
             ev = o.evaluation
@@ -735,13 +738,18 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
             if label in rules and bar and bar > entry.get("widerlegt_wenn_bar", ""):
                 entry["widerlegt_wenn"], entry["quelle"] = rules[label], "Sprachmodell"
                 entry["widerlegt_wenn_bar"] = bar
+    for symbol, entries in before.items():  # gerade nicht überwachte Aktien kommen später vielleicht wieder dran, die Glücksgrenze gilt auch dort
+        for regime, spec in entries.items() if symbol not in series else ():
+            if luck.grund(spec, regime):
+                del repertoire[symbol][regime]
     lernen.note_dropped(book, {s: e for s, e in before.items() if s in series}, repertoire, now)
     lernen.grade(book, repertoire, now)
     if clear_pending and market:
-        testbetrieb.add_ideas(book, [(StrategySpec.of(i), i.get("marktlage")) for i in waiting], "denker", now[:10])
+        testbetrieb.add_ideas(book, [(StrategySpec.of(i), i.get("marktlage"), i.get("zufall_p")) for i in waiting], "denker", now[:10])
         testbetrieb.add_ideas(book, [(spec, None) for spec in llm_ideas], "modell", now[:10])
-        testbetrieb.evolve(book, stocks, market, max_stop, now[:10])
+        testbetrieb.evolve(book, stocks, market, max_stop, now[:10], luck)
         testbetrieb.mark(book, runner, more, max_stop)
+    luck.sichern()
     lernen.overview(book, now)
     book["zeit"] = now
     _save(state_dir / "lernbuch.json", book)
@@ -797,6 +805,33 @@ def _tell(runner: dict, notify, title: str, body: str, kind: str, **figures) -> 
         runner.setdefault("notifications", []).append({"time": now.isoformat(timespec="seconds"), "title": title, "body": body, "channels": channels,
                                                        "art": kind, **figures})
     return bool(channels)
+
+
+def _believable(symbol: str, bars: list[Bar], price: float, now: datetime, seen: str | None, broker: Broker, journal: Journal, runner: dict,
+                log: list[str], notify) -> float:
+    """Neue Stücke je alter Aktie, ohne Split 1. 0: Der Kurssprung ist ungeklärt, die Aktie bleibt in diesem Lauf unangetastet. Ein Split wird im Papierdepot umgerechnet."""
+    from .spruenge import check
+    open_jumps = runner.setdefault("spruenge", {})
+    jump = open_jumps.get(symbol) or {"seit": now.date().isoformat(), "tag": (seen or "")[:10] or None}
+    verdict, factor = check(bars, price, broker.last_prices.get(symbol), jump["tag"], jump["seit"], now.date().isoformat())
+    held = symbol in broker.positions
+    if verdict == "warten":
+        if held and symbol not in open_jumps:
+            _tell(runner, notify, f"{symbol}: Kurs unklar",
+                  f"Der gemeldete Kurs {price:,.2f} passt nicht zum letzten von {broker.last_prices.get(symbol, 0):,.2f}. Vielleicht ein Split oder "
+                  "ein Fehler der Kursquelle. Bis das klar ist, verkauft der Bot die Aktie nicht.", "kurs")
+        open_jumps[symbol] = jump
+        log.append(f"- {symbol}: Kurs {price:,.2f} nicht glaubhaft, kein Kauf und kein Verkauf, bis das geklärt ist")
+        return 0.0
+    open_jumps.pop(symbol, None)
+    if verdict == "split" and held and broker.id == "paper":
+        broker.split(symbol, factor)
+        journal.record_split(now, symbol, factor)
+        for name in ("price", "stop", "target"):
+            if value := runner["open"].get(symbol, {}).get(name):
+                runner["open"][symbol][name] = round(value / factor, 4)
+        log.append(f"- **{symbol}**: Aktiensplit, aus einer Aktie werden {factor:g}. Stop und Ziel sind umgerechnet")
+    return factor
 
 
 def _broker_problem(state_dir: Path, problem: str, notify=None) -> None:
@@ -928,7 +963,13 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
                 log.append(f"- {symbol}: kein aktueller Kurs ({exc})")
                 return
             price, t = new[-1].close, new[-1].time
+            seen = runner["last_check"].get(symbol) or runner["processed"].get(symbol)
             runner["last_check"][symbol] = t.isoformat()
+            split = _believable(symbol, bars, price, t, seen, broker, journal, runner, log, notify)
+            if not split:
+                return
+            if split != 1:  # Minuten vor dem Split können noch auf dem alten Kurs stehen
+                new = [m for m in new if 0.8 < m.close / price < 1.25]
             checked.add(symbol)
             bars = [b for b in bars if b.time.date() < t.date()] + [Bar(t, price, price, price, price, 0.0)]
             # Stehende Orders gegen Hoch und Tief seit der letzten Prüfung. Nach einer Pause Tag für Tag, sonst fiele ein
@@ -943,6 +984,9 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
             news_note = _unusual_move(symbol, bars, runner, news_brain, brain, t, broker, journal, prof)
             if news_fetch is not None:
                 news_note += _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, engine, t)
+        elif not _believable(symbol, bars, bars[-1].close, bars[-1].time, runner.get("last_check", {}).get(symbol) or runner["processed"].get(symbol),
+                             broker, journal, runner, log, notify):
+            return
         last_day = bars[-1].time.date().isoformat()
         if symbol in ipo_cfg:  # frischer Börsengang: eigene, feste IPO-Regeln statt Repertoire
             if live_price is None and not intraday and runner["processed"].get(symbol) == last_day:

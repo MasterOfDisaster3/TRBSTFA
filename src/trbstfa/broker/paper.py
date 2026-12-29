@@ -65,6 +65,15 @@ class PaperBroker(Broker):
             pos.stop_loss = max(pos.stop_loss or 0.0, pos.high_water * (1 - pos.trail_pct))
         return []
 
+    def split(self, symbol: str, factor: float) -> None:
+        """Aktiensplit: factor neue Stücke je alter Aktie. Der Wert bleibt gleich. Echte Broker rechnen das selbst um."""
+        pos = self.positions[symbol]
+        pos.quantity *= factor
+        for name in ("avg_price", "stop_loss", "take_profit", "high_water"):
+            if value := getattr(pos, name):
+                setattr(pos, name, value / factor)
+        self.last_prices[symbol] /= factor
+
     def place_order(self, order: Order) -> Fill:
         price = self.last_prices.get(order.symbol, order.limit_price)
         if price is None:

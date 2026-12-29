@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import csv
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 from .journal import Journal
@@ -96,9 +97,13 @@ class TaxReport:
 def build_report(journal: Journal, year: int) -> TaxReport:
     report = TaxReport(year)
     holdings: dict[str, tuple[float, float]] = {}  # Symbol -> (Stück, Anschaffungskosten EUR gesamt)
+    last: dict[str, datetime] = {}
 
     for fill in journal.fills(year):
         qty, cost = holdings.get(fill.symbol, (0.0, 0.0))
+        if fill.symbol in last:  # ein Split ändert die Stückzahl, nicht die Anschaffungskosten
+            qty *= journal.split_factor(fill.symbol, last[fill.symbol], fill.time)
+        last[fill.symbol] = fill.time
         in_year = fill.time.year == year
         fees_eur = fill.fees * fill.fx_rate_to_eur
         if in_year:

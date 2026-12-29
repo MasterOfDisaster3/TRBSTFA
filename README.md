@@ -178,6 +178,8 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
   vielen Versuchen sonst irgendwann eine zufällig gut aussieht. Danach handelt der Bot sie wie jede andere.
 - **Verbessern:** Vom Gewinner werden Varianten getestet. Eine Variante ersetzt
   ihn nur, wenn sie im Training und im Test besser ist.
+- **Falsche Kurse:** Ein Kurssprung, der nach Aktiensplit oder falsch eingerechneter Kapitalmaßnahme aussieht, löst keinen Verkauf aus
+  (`spruenge.py`). Ein echter Split ändert Stückzahl, Stop und Ziel im Papierdepot.
 - **Verwerfen:** Jede Strategie wird bei jedem Laborlauf neu geprüft und fliegt
   raus, wenn sie nicht mehr besteht oder im Paper-Trading mehr als 5 % ihres
   Budgets verliert.
@@ -186,6 +188,7 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
   Strategie nachweislich besser (`forschung/lernen/ERGEBNIS.md`).
 - **Testbetrieb:** Solange nichts bewährt ist, probiert der Bot im Paper-Trading Versuche aus (`testbetrieb.py`), je Marktlage bis zu 24:
   vorhandene Strategien mit einer Zusatzbedingung und ganz neue Regeln, dazu die Ideen der KI. Schwache fallen heraus, neue rücken nach.
+  Gehandelt wird nur, was in den Jahren vor 2024 zu höchstens 25 % auch Glück gewesen sein kann, ebenso im Repertoire (`glueck.py`).
   Damit genug Gelegenheiten zusammenkommen, prüft er nach Börsenschluss 26 weitere große Aktien. Wer dort ein Kaufsignal hat, wird am nächsten
   Tag live mit überwacht. Dass ein Versuch vorn liegt, sagt nichts über das nächste Jahr (`forschung/testbetrieb/ERGEBNIS.md`).
 - **Dauerbetrieb:** `.github/workflows/paper-trading.yml` läuft Mo–Fr nach
