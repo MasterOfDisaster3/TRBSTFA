@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9370000278130778,
+  "fx_rate_to_eur": 0.936699953134898,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3335,6 +3335,10 @@
     {
       "time": "2026-12-29T10:09:35+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T10:14:37+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3896,12 +3900,13 @@
       "5edf9654-5d2d-3efe-93a6-7b858dec0c4c",
       "de0fdf26-c40a-30cc-8916-5af35fdf7ace",
       "ee1bdaea-6c27-3e24-b406-49aec394baf7",
-      "ba9c0ada-b03c-3db1-af0c-4526ac14ce8e",
       "2f4e7293-01d5-3f71-a66e-a5de849c75cc",
       "439e406c-efbd-3a4a-99d3-e282158942bb",
       "48b9d141-81f5-3ff0-bfe6-0c43a47ff2a6",
+      "d5adca96-c8e6-36dc-ba41-de9fa7181d44",
       "1f34df9a-a7e7-3bae-8822-d45dc3fc7684",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
+      "ba9c0ada-b03c-3db1-af0c-4526ac14ce8e",
       "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "f13bbef5-457b-349c-9c1b-615c76088435",
       "8e823e65-c210-34e5-be89-87c000bd74a4",
@@ -4184,8 +4189,7 @@
       "eebb9f35-35ba-3bc5-abaa-b1eb1e53c491",
       "372ba1ab-aa49-31f3-9f30-1e5719128c3f",
       "f32d384f-6ecb-3a19-86e4-cd4cc97a48d7",
-      "65c4f74d-2728-366b-973f-54256c112963",
-      "4d9dac64-0066-30a1-9a01-bdda83405af1"
+      "65c4f74d-2728-366b-973f-54256c112963"
     ],
     "AMZN": [
       "a04c3d9c-f841-3274-b6a4-4a2f620cbbd2",
@@ -5507,8 +5511,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6064,15 +6068,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:44:04+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:44:07+00:00",
       "symbol": "KO",
@@ -7984,6 +7979,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T10:14:09+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8077,7 +8081,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T10:09:35+00:00",
+    "time": "2026-12-29T10:14:37+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
