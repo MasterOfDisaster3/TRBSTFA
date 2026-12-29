@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9357000471050894,
+  "fx_rate_to_eur": 0.9358999619106952,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3391,6 +3391,10 @@
     {
       "time": "2026-12-29T11:19:53+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T11:24:43+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3648,9 +3652,10 @@
       "c1574df7-92d1-37a1-9c88-9a8e38f07f58",
       "65eada86-c91e-3fb2-a1ee-deec6da45593",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
-      "21f6413c-60a2-37eb-ae14-f258ae7c58d0",
+      "0581aa0a-7faa-3ed8-b7ea-6136f2a5d129",
       "f13bbef5-457b-349c-9c1b-615c76088435",
       "8504d49b-cdc2-4468-adae-9cb172a06055",
+      "0e16c32b-1cff-3604-ab62-b88491b03e18",
       "5edf9654-5d2d-3efe-93a6-7b858dec0c4c",
       "20ad3196-6c11-3c04-870c-a6e50f423223",
       "d76fc6fb-8898-3271-a691-96a63cf3b886",
@@ -3658,7 +3663,7 @@
       "32ebce95-bb36-4a3d-8926-58c9b4cb6e8d",
       "c699680a-a861-3ad5-8d4b-725acbf5a857",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
-      "0581aa0a-7faa-3ed8-b7ea-6136f2a5d129",
+      "21f6413c-60a2-37eb-ae14-f258ae7c58d0",
       "15d314cc-e354-34ac-93cf-10703f7d976b",
       "627a0b29-9590-34c0-b55e-ddfdf9c534e6",
       "bdd0ca8a-1e26-3852-88a1-629201a96e10",
@@ -3938,8 +3943,7 @@
       "2ba7b509-e371-4d21-b444-086d4e8c05c9",
       "7128b0c6-cbdf-3b2c-bff4-8d1f6a7dce9a",
       "28f5d789-c831-3c9e-8380-9ede78678b8d",
-      "a35404bb-5600-31c9-9dec-81f3a15d30c4",
-      "dac56efc-bfd0-3033-9e8b-09a03362a72c"
+      "a35404bb-5600-31c9-9dec-81f3a15d30c4"
     ],
     "NVDA": [
       "e25c5148-c2be-3922-87c3-7a264cf9b5ec",
@@ -4253,16 +4257,18 @@
       "ffa549d9-9726-3434-8f9c-1aea15aa7e59",
       "e69007fb-3e11-3ffd-aff5-9966505d92cd",
       "b149616d-8356-3789-b123-fadbd8921722",
-      "dbbcb34f-7d2d-37ec-89a9-89a5a1c75c9d",
-      "c79be206-27a9-3b82-bb5c-d006ca20e412",
       "4753d37f-9f52-3ed8-9145-98d36cbcb774",
       "7c954d11-dfd8-30b0-b845-f7ac7301c834",
       "98c2b5f7-b4c7-3415-b801-0b8d84756301",
       "51a5c031-a958-3880-8e4e-7fb7b3195380",
+      "d47a2b79-97d3-40d5-af05-e3a8e5484c39",
+      "0e16c32b-1cff-3604-ab62-b88491b03e18",
+      "0581aa0a-7faa-3ed8-b7ea-6136f2a5d129",
       "2f977b6f-702b-3357-8849-dc9028d28e43",
       "4bc461a9-c1ee-3c95-87ec-e98c1f9cb5dd",
       "d76fc6fb-8898-3271-a691-96a63cf3b886",
-      "d47a2b79-97d3-40d5-af05-e3a8e5484c39",
+      "dbbcb34f-7d2d-37ec-89a9-89a5a1c75c9d",
+      "c79be206-27a9-3b82-bb5c-d006ca20e412",
       "9a442886-1691-3b00-81bc-5a9a285506e6",
       "3a6375f8-2388-4773-a61b-281f7a9ce6fb",
       "37cec7ab-4aac-3a53-8bd4-633a06ae327c",
@@ -4541,9 +4547,7 @@
       "ca4333ac-2eab-349d-a6fb-3d8e4bf0aeaa",
       "c641669e-8e2c-3b4e-9f03-3c6d4d0bf6d6",
       "ae0af90e-fb08-3aa7-8593-21185b0deb65",
-      "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1",
-      "60dd43b7-ce09-3b75-a025-5106c9c02637",
-      "2b16012e-633a-4915-bf79-28c7b2699f14"
+      "bb8291d3-fa0b-33ac-aa1d-879d4ea9a1f1"
     ],
     "GOOGL": [
       "0e16c32b-1cff-3604-ab62-b88491b03e18",
@@ -6127,26 +6131,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T18:19:04+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "neue Schlagzeilen beinhalten spekulatives Meinungsbild und weisen keine klaren Kursrelevanz auf. Die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T18:19:08+00:00",
-      "symbol": "META",
-      "decision": "unveraendert",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T18:19:16+00:00",
       "symbol": "SPY",
@@ -8047,6 +8031,24 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T11:24:20+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T11:24:27+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8140,7 +8142,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T11:19:53+00:00",
+    "time": "2026-12-29T11:24:43+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
