@@ -329,8 +329,10 @@ class RiskAndNotifyTests(unittest.TestCase):
         from trbstfa.notify import message, milestones
         self.assertEqual(milestones(11.0, [5]), [10])
         self.assertEqual(milestones(-6.0, []), [-3, -5])
-        self.assertIn("Glückwunsch", message(10, 11.0, 11_100, 10_000)[1])
-        self.assertIn("Achtung", message(-5, -6.0, 9_400, 10_000)[1])
+        self.assertEqual(message(10, 11.0, 11_100, 10_000), ("Glückwunsch, 10 % im Plus", "Paper Trading mit Spielgeld: 11.100,00 statt 10.000,00 "
+                                                             "zum Start, das sind +11,0 %."))
+        title, body = message(-5, -6.0, 9_400, 10_000, paper=False)
+        self.assertEqual((title, body[:12], "−6,0 %" in body, "Spielgeld" in body), ("Depot 5 % im Minus", "Dein Depot: ", True, False))
 
     def test_lab_score_prefers_less_drawdown(self):
         from trbstfa.backtest import Result

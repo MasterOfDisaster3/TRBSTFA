@@ -7,6 +7,7 @@ und geschlossen werden kann. Ein zweiter Aufruf benutzt den laufenden Server. Na
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import signal
@@ -14,10 +15,12 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.request
 import webbrowser
 from pathlib import Path
 from urllib.parse import quote
 
+from . import macapp
 from .assistant.home import Home
 from .assistant.session import ProviderError
 
@@ -125,10 +128,21 @@ def stop(home: Home, timeout: float = 10.0) -> bool:
     return True
 
 
-def ensure(home: Home) -> str:
-    """Adresse der laufenden App. Startet sie, wenn nötig."""
+def _answering(url: str) -> bool:
+    """Spricht die KI in der laufenden App gerade?"""
+    address, _, token = url.partition("#token=")
+    try:
+        direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with direct.open(urllib.request.Request(address + "api/chat", headers={"X-TRB-Token": token}), timeout=5) as r:
+            return json.load(r)["antwortet"]
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def ensure(home: Home, patient: bool = False) -> str:
+    """Adresse der laufenden App. Startet sie, wenn nötig, nach einem Update neu. patient: nicht mitten in einer Antwort der KI."""
     found = running(home)
-    if found and found["code"] != _code():
+    if found and found["code"] != _code() and not (patient and _answering(found["url"])):
         stop(home)
         found = None
     if found:
@@ -148,7 +162,7 @@ def ensure(home: Home) -> str:
 
 
 def show(url: str, browser: bool = False) -> None:
-    """Eigenes Fenster ohne Adressleiste, wenn ein passender Browser da ist, sonst der Standardbrowser."""
+    """Eigenes Fenster ohne Adressleiste, wenn ein passender Browser da ist, sonst der Standardbrowser. Nur ohne eigene Mac-App."""
     if sys.platform == "darwin" and not browser:
         for name in WINDOWS:
             if any((folder / f"{name}.app").exists() for folder in (Path("/Applications"), Path.home() / "Applications")):
@@ -158,7 +172,17 @@ def show(url: str, browser: bool = False) -> None:
         raise ProviderError("Es ließ sich kein Browser öffnen", f"Adresse zum Kopieren: {url}")
 
 
+def _own_window(home: Home, area: str | None, symbol: str | None) -> bool:
+    """Gibt es die Mac-App, zeigt sie die Oberfläche. So ist immer nur ein Fenster offen."""
+    with contextlib.suppress(ProviderError):  # lässt sie sich gerade nicht neu bauen, tut es die alte
+        if macapp.veraltet(home):
+            macapp.einrichten(home)
+    return macapp.zeigen(home, area=area, symbol=symbol)
+
+
 def run(home: Home, area: str | None = None, symbol: str | None = None, browser: bool = False) -> int:
+    if not browser and _own_window(home, area, symbol):
+        return 0
     url = ensure(home)
     url += "".join(f"&{key}={quote(value)}" for key, value in (("area", area), ("symbol", symbol)) if value)
     show(url, browser)

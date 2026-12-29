@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import testbetrieb, twelve, universe
+from . import notify, testbetrieb, twelve, universe
 from .broker import accounts
 from .config import Config
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
@@ -216,7 +216,7 @@ def wind_down(state: Path, active: str, brain, decide: bool, settings, cfg: Conf
     for folder in accounts.winding_down(state, active):
         held = _held(folder)
         run_paper_step(folder, held, live_price=_live(folder, decide), news_fetch=fetch_news, news_brain=brain, decide=decide, no_buy=held,
-                       **step_options(settings), **broker_options(folder, cfg))
+                       notify=notify.fuer(folder), **step_options(settings), **broker_options(folder, cfg))
 
 
 def _live(state: Path, decide: bool):
@@ -234,7 +234,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
           recorder=None, think=None, auswahl: dict | None = None, cfg: Config | None = None) -> str:
     """Ein Durchlauf; gibt die Art des Laufs zurück. `think` läuft einmal am Tag vor dem Labor (Rundgang des Denkers).
     `auswahl`: was der Denker an der Aktienliste geändert hat (universe.current), None ohne Änderungen."""
-    options = step_options(settings or settings_from_config(None)) | broker_options(state, cfg)
+    options = step_options(settings or settings_from_config(None)) | broker_options(state, cfg) | {"notify": notify.fuer(state)}
     runner = _load(state / "runner.json", {})
     waiting = set(runner.get("relab", []))  # widerlegt oder neuer Broker: erst neu rechnen, dann entscheiden
     options["no_buy"] = waiting | set(auswahl["ausgeschlossen"] if auswahl else ())
