@@ -97,9 +97,10 @@ class Forschung:
         return self._neue[1]
 
     def _wettbewerber(self) -> dict:
-        """Alle Aktien mit Kursen. Die eigenen allein ergäben kaum eine Branche."""
+        """Alle Aktien mit Kursen, die eigenen allein ergäben kaum eine Branche. Indexaktien zählen erst ab ihrer Aufnahme (umfeld),
+        vorher wusste niemand, dass sie dazukommen."""
         g = self._gegenprobe()
-        return {**(g.kurse if g else {}), **self._werkstatt()[0].kurse}
+        return {**(g.umfeld if g else {}), **self._werkstatt()[0].kurse}
 
     def _frueher_gerechnet(self, lage: str | None, *nodes) -> dict | str | None:
         """Dieselbe Vermutung samt Kontrolle in den Jahren vor der Gegenprobe. None ohne Daten, ein Satz, wenn sie mehr als Schlusskurse braucht."""
@@ -251,7 +252,8 @@ class Forschung:
         spec, lage = choose(a.get("baustein"), a.get("parameter"), a.get("regel")), a.get("marktlage")
         if waiting(self.home.ideas, spec, lage, experiment=True):
             raise ValueError("Genau dieses Experiment wartet schon auf den Start")
-        hier, erwartet = self._nachgerechnet(spec, lage, a)
+        hier, e = self._nachgerechnet(spec, lage, a)
+        erwartet = self._erwartet(self._werkstatt()[0], e) if e else None
         neu, dort = self._neu_gerechnet(spec, lage, buch.anzahl(self.home.versuche))
         if dort and not a.get("trotzdem") and self._gegenprobe().schadet(dort):
             raise ValueError(f"Nicht gestartet: Auf {neu['aktien']} neuen Aktien ({neu['zeitraum']}) liegt sie nach Kosten belegt hinter dem Markt "
@@ -261,7 +263,15 @@ class Forschung:
             raise ValueError(f"Nicht gestartet: Sie kauft zu selten. In {testbetrieb.STALE_DAYS} Tagen kämen etwa {settings.number(erwartet)} Trades zusammen, "
                              f"unter {testbetrieb.FEW_TRADES} fliegt ein Experiment ohne Ergebnis heraus. Nimm eine häufigere Lage: weniger Bedingungen, "
                              "mildere Schwellen oder alle Marktlagen")
-        row = queue_idea(self.home.ideas, spec, a["vermutung"], None, _name(a), buch.anzahl(self.home.versuche), experiment=True, marktlage=lage,
+        zufall = {wo: x.p for wo, x in (("auf den eigenen Aktien", e), ("auf den neuen Aktien", dort))
+                  if x and x.p is not None and len(x.trades) >= werkstatt.MIN_TRADES}
+        if (not zufall or max(zufall.values()) > werkstatt.MAX_GLUECK) and not a.get("trotzdem"):
+            grenze, stand = round(werkstatt.MAX_GLUECK * 100), " und ".join(f"{round(p * 100)} % {wo}" for wo, p in zufall.items())
+            raise ValueError(f"Nicht gestartet: {f'So gut wäre auch der Zufall, mit {stand}' if zufall else 'Ob es Zufall ist, lässt sich nicht sagen, dafür fehlen Kurse oder Trades'}. "
+                             f"Der Anwender will höchstens {grenze} % auf beiden. Denk die Idee neu, statt Schwellen zu verschieben, bis es passt"
+                             + (f". Im Versuchsbuch steht sie als {hier['id']}" if hier else ""))
+        row = queue_idea(self.home.ideas, spec, a["vermutung"], None, _name(a), buch.anzahl(self.home.versuche), max(zufall.values(), default=None),
+                         experiment=True, marktlage=lage,
                          mehr={**({"ki": self.ki} if self.ki else {}), **({"gegenprobe": neu} if neu else {})})
         return {"experiment": row["name"] or spec.title(), "kennung": row["id"], "marktlage": lage or "alle",
                 **({"versuch": hier["id"], "entwicklungsjahre": _zahlen(hier["zahlen"])} if hier else {}), **({"gegenprobe": neu} if neu else {}),
@@ -271,15 +281,14 @@ class Forschung:
                                       "im Paper-Trading aus, solange dort keine bewährte Strategie dran ist. Wie es läuft, steht im Versuchsbuch. "
                                       "Bis dahin kann ich es mit idee_zurueckziehen zurücknehmen."}
 
-    def _nachgerechnet(self, spec: StrategySpec, lage: str | None, a: dict) -> tuple[dict, float | None]:
-        """Der neue Eintrag im Versuchsbuch, falls sie noch nie gerechnet wurde, und wie viele Trades das Experiment erwarten lässt.
-        Ohne Kurse bleibt nur, es auszuprobieren."""
+    def _nachgerechnet(self, spec: StrategySpec, lage: str | None, a: dict) -> tuple[dict, werkstatt.Ergebnis | None]:
+        """Der neue Eintrag im Versuchsbuch, falls sie noch nie gerechnet wurde, und das Ergebnis der Entwicklungsjahre. None ohne Kurse."""
         w, _ = self._werkstatt()
         try:
             e, row = (w.bewerten(spec, lage), {}) if self._gerechnet(spec, lage) else self._messen(w, {**a, "symbol": None}, [({}, spec)])[:2]
         except ValueError:
             return {}, None
-        return row, self._erwartet(w, e)
+        return row, e
 
     def _erwartet(self, w: werkstatt.Werkstatt, e: werkstatt.Ergebnis) -> float:
         """Trades, die der Testbetrieb auf seinen Aktien sähe, bevor er eine Strategie ohne Ergebnis aussortiert."""

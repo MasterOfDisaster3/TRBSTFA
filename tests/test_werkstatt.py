@@ -105,11 +105,29 @@ class MeasureTest(unittest.TestCase):
         self.assertIsNone(branche["stand"][0])  # am ersten Tag gibt es noch keine Rendite
         (tag, reaktion), = branche["berichte"]  # die eigene Branche, nicht die andere
         self.assertEqual(tag, tage[301])  # bekannt erst, wenn der Tag danach vorbei ist
-        k, gesamt = kurse[namen[1]], werkstatt.Markt(kurse).verlauf(kurse[namen[1]], kurse[namen[1]])
+        k, gesamt = kurse[namen[1]], werkstatt.Markt({s: kurse[s] for s in gruppen}).verlauf(kurse[namen[1]], kurse[namen[1]])
         self.assertAlmostEqual(reaktion, (k[301].close / k[299].close - gesamt[301] / gesamt[299]) * 100)
         self.assertEqual(b.fuer(namen[1], eigene)["berichte"], [])  # der eigene Bericht zählt nicht
         self.assertIsNone(b.fuer(namen[-1], eigene))  # Branche unbekannt
         self.assertIsNone(b.fuer(namen[-2], eigene))  # zu wenige Wettbewerber
+
+    def test_who_joins_later_does_not_change_the_past(self):
+        """Werte eines Tages bleiben gleich, wenn alle Kurse danach fehlen, auch wenn später weitere Wettbewerber dazukommen."""
+        kurse = markt(9, tage=700, aktien=8)
+        gruppen, eigene, schnitt = dict.fromkeys(list(kurse)[:-1], "A") | {"S7": "C"}, kurse["S0"], kurse["S0"][400].time
+        for s, ab in (("S4", 250), ("S5", 450), ("S6", 450)):
+            kurse[s] = kurse[s][ab:]
+        gemeldet = {s: {"bericht": [b.time.date() for b in bars[20::40]]} for s, bars in kurse.items()}
+
+        def werte(bis):
+            pool = {s: k for s, bars in kurse.items() if (k := [b for b in bars if b.time <= bis])}
+            b = werkstatt.Branchen(gruppen, lambda: pool, gemeldet)
+            r = rules.Reihen(pool["S0"], branche=lambda: b.fuer("S0", pool["S0"]))
+            return [r.wert(name, n=20)[:380] for name in ("branche_veraenderung_pct", "gegen_branche_pct", "branchenberichte_pct")]
+        voll, gekuerzt = werte(eigene[-1].time), werte(schnitt)
+        for a, b in zip(voll, gekuerzt):
+            self.assertTrue(any(x is not None for x in a))
+            self.assertEqual(a, b)
 
     def test_before_its_first_day_the_market_is_unknown(self):
         """Sonst sähe es aus, als hätte der Markt sich dort nicht bewegt."""
@@ -306,18 +324,20 @@ class ToolTest(unittest.TestCase):
 
     def test_an_experiment_needs_no_proof_and_leaves_the_sealed_years_closed(self):
         box = self.box({})
-        got, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
+        text, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
+        self.assertEqual((ok, "lässt sich nicht sagen" in text), (False, True), text)  # ohne Kurse weiß niemand, ob es bloß Zufall wäre
+        got, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe", trotzdem=True)
         self.assertTrue(ok, got)
         self.assertIn(f"nach {testbetrieb.WEAK_TRADES} Trades", got["gilt_als_widerlegt"])  # genau das, was der Testbetrieb auch tut
-        self.assertTrue(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe")[1])
-        self.assertFalse(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe")[1])
+        self.assertTrue(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe", trotzdem=True)[1])
+        self.assertFalse(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe", trotzdem=True)[1])
         rows = ideas.chat_ideas(self.home.ideas)
         self.assertEqual([(r["experiment"], r["marktlage"], r["zufall_p"]) for r in rows], [(True, "abwaerts", None), (True, "volatil", None)])
         self.assertEqual(versuchsbuch.pruefungen(self.home.versuche), [])
 
     def test_the_ai_reads_how_its_experiments_are_doing(self):
         box, day, book = self.box({}), "2026-12-29", {}
-        self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
+        self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe", trotzdem=True)
         idee = ideas.chat_ideas(self.home.ideas)[0]
         spec, other = StrategySpec.of(idee), StrategySpec("rsi_reversion", (2, 10, 60))
         testbetrieb.add_ideas(book, [(spec, idee["marktlage"])], "denker", day)

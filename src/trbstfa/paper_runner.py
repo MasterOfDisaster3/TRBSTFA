@@ -19,7 +19,7 @@ from pathlib import Path
 from .brain.base import Brain
 from .broker import Broker, BrokerError, BrokerOffline, profiles
 from .broker.accounts import empty_runner, open_broker
-from .data import fetch_bars
+from .data import fetch_bars, fetch_long
 from .engine import Engine, StepResult
 from .explain import reason_text
 from .fees import FeeModel
@@ -594,8 +594,8 @@ def _attempt_stocks(state: Path, runner: dict, known: dict, fetch) -> dict[str, 
 
 
 def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
-            brain: Brain | None = None, clear_pending: bool = True, recorder=None) -> str:
-    """Strategielabor. clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie
+            brain: Brain | None = None, clear_pending: bool = True, recorder=None, luck=None) -> str:
+    """Strategielabor. luck: Glücksgrenze (glueck.py), sonst aus den langen Kursen gerechnet. clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie
     eine Kerze ab dem Vormerk-Tag enthalten (Tagesabschluss). Läufe nach einer Widerlegung räumen nichts ab."""
     fees = fees or FeeModel()
     state_dir.mkdir(parents=True, exist_ok=True)
@@ -690,6 +690,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         days[symbol] = [b.time.date().isoformat() for b in bars]
         last_bar[symbol] = bars[-1].time.date().isoformat() if bars else ""
     from . import testbetrieb
+    from .glueck import Glueck
     market: list[Bar] = []
     before = {s: {r: StrategySpec.of(e) for r, e in entries.items()} for s, entries in repertoire.items() if not s.startswith("_")}
     lernen.remember(book, llm_ideas + [spec for entries in before.values() for spec in entries.values()], now[:10])
@@ -702,11 +703,13 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         except Exception as exc:
             learn_lines.append(f"\nBeobachtung der Strategien ausgefallen: {exc}")
     ranking = pooled_ranking(series, fees, planners=planners)
+    luck = luck or Glueck(state_dir, fetch_long if fetch is fetch_bars else fetch, max_stop)
+    worse = lernen.rejects(book)
     trials: list[dict] | None = [] if recorder is not None else None
     for symbol, closes in series.items():
         report = research_symbol(symbol, closes, fees, repertoire.get(symbol, {}),
                                  runner.get("regime_stats", {}).get(symbol, {}), ranking=ranking, extra=extra, trials=trials,
-                                 planner=planners[symbol], reject=lernen.rejects(book))
+                                 planner=planners[symbol], reject=lambda spec, regime: worse(spec, regime) or luck.grund(spec, regime))
         update_repertoire(repertoire, report)
         for o in report.outcomes:
             ev = o.evaluation
@@ -738,10 +741,11 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     lernen.note_dropped(book, {s: e for s, e in before.items() if s in series}, repertoire, now)
     lernen.grade(book, repertoire, now)
     if clear_pending and market:
-        testbetrieb.add_ideas(book, [(StrategySpec.of(i), i.get("marktlage")) for i in waiting], "denker", now[:10])
+        testbetrieb.add_ideas(book, [(StrategySpec.of(i), i.get("marktlage"), i.get("zufall_p")) for i in waiting], "denker", now[:10])
         testbetrieb.add_ideas(book, [(spec, None) for spec in llm_ideas], "modell", now[:10])
-        testbetrieb.evolve(book, stocks, market, max_stop, now[:10])
+        testbetrieb.evolve(book, stocks, market, max_stop, now[:10], luck)
         testbetrieb.mark(book, runner, more, max_stop)
+    luck.sichern()
     lernen.overview(book, now)
     book["zeit"] = now
     _save(state_dir / "lernbuch.json", book)

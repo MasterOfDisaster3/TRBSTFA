@@ -94,7 +94,7 @@ class LabTests(unittest.TestCase):
         with mock.patch.object(lab, "MIN_TEST_TRADES", 1), mock.patch.object(lab, "MIN_TRAIN_TRADES", 3):
             first = lab.update_repertoire({}, lab.research_symbol("A", closes, FeeModel()))
             self.assertTrue(first["A"])
-            report = lab.research_symbol("A", closes, FeeModel(), first["A"], reject=lambda spec, regime: "Beleg")
+            report = lab.research_symbol("A", closes, FeeModel(), first["A"], reject=lambda spec, regime: "schlechter als der Markt, Beleg")
         self.assertTrue(all(o.evaluation is None for o in report.outcomes))
         self.assertIn("schlechter als der Markt, Beleg", " ".join(o.note for o in report.outcomes))
         after = lab.update_repertoire(first, report)

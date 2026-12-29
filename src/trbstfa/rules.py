@@ -448,8 +448,8 @@ def _gegen_branche(r, n):
 
 
 def _branchenberichte(r, n):
-    berichte = r.aus_branche("berichte")
-    if berichte is None:
+    berichte, stand = r.aus_branche("berichte"), r.aus_branche("stand")
+    if berichte is None or not stand:
         return [None] * len(r)
     out, k, fenster = [], 0, deque()
     for i, b in enumerate(r.bars):
@@ -458,7 +458,7 @@ def _branchenberichte(r, n):
             k += 1
         while fenster and fenster[0][0] <= i - n:
             fenster.popleft()
-        out.append(sum(x for _, x in fenster) / len(fenster) if fenster and i >= n else None)
+        out.append(sum(x for _, x in fenster) / len(fenster) if fenster and i >= n and stand[i] is not None else None)
     return out
 
 

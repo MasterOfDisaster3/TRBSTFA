@@ -477,8 +477,8 @@ class Toolbox:
                  self.forschung.vormerken),
             Tool("experiment_starten", "Experiment fürs Paper-Trading", "Lässt den Bot eine Strategie mit Spielgeld ausprobieren, auch wenn nichts bewiesen "
                  "ist, auf Wunsch nur in einer Marktlage. Dafür ist das Paper-Trading da: Diese Kurse kennt noch niemand. Je verschiedener die "
-                 "Experimente, desto mehr lerne ich. Braucht keine Schlussprüfung, aber genug Trades, und auf den neuen Aktien darf sie nicht schon "
-                 "widerlegt sein.",
+                 "Experimente, desto mehr lerne ich. Braucht keine Schlussprüfung, aber genug Trades, und der Zufallswert (zufall_p) darf auf den "
+                 "eigenen und auf den neuen Aktien höchstens 0,25 sein.",
                  _schema(("vermutung",), baustein=family, parameter=params, regel=own, marktlage=regime, vermutung=why,
                          trotzdem={"type": "boolean", "description": "true nur, wenn der Anwender den Einwand kennt und es trotzdem will"}),
                  self.forschung.experiment_starten),

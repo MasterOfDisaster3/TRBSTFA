@@ -51,7 +51,8 @@ dieselbe Bewegung ohne diese Meldung oder zusammen mit der Branche.
 Was auf den neuen Aktien der Gegenprobe nicht hält, war Zufall, auch wenn es hier gut aussah. Was über Varianten, Jahre und Aktien hinweg \
 hält, merke ich vor, die Schlussprüfung entscheidet dann. Was mir einleuchtet, aber noch \
 nicht bewiesen ist, lasse ich den Bot im Paper-Trading ausprobieren (experiment_starten), je Runde höchstens drei Experimente, möglichst \
-für verschiedene Marktlagen und mit verschiedenen Ideen. Es muss oft genug kaufen, sonst lernt niemand etwas daraus. Lieber kein Experiment \
+für verschiedene Marktlagen und mit verschiedenen Ideen. Der Anwender will höchstens 25 % Zufall: zufall_p darf auf den eigenen und auf den neuen \
+Aktien nicht über 0,25 liegen. Viele Ideen zu probieren, bis eine darunter rutscht, wäre auch Zufall. Es muss oft genug kaufen, sonst lernt niemand etwas daraus. Lieber kein Experiment \
 als eines, dessen Ausgang schon feststeht. Laufende Experimente sehe ich mir zuerst an: Was sich zeigt, schärfe ich nach, was widerlegt ist, \
 ersetze ich, was noch wartet und nichts mehr taugt, ziehe ich zurück. Höchstens drei Vermutungen in einer Runde, lieber eine gründlich.
 Zu jedem Versuch halte ich eine Lehre fest, die mir beim nächsten Mal hilft. Zum Schluss schreibe ich in höchstens zehn einfachen \

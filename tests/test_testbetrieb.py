@@ -28,8 +28,27 @@ def seen(trades, edge, t=None, quarters=1):
     return {"trades": trades, "laufend": 0, "netto_pct": edge, "vorsprung_pct": edge, "t": t, "quartale": quarters}
 
 
-def entry(spec, regime="aufwaerts", since="2026-12-01"):
-    return testbetrieb._entry(spec, regime, "neu", since)
+def entry(spec, regime="aufwaerts", since="2026-12-01", p=0.1):
+    return testbetrieb._entry(spec, regime, "neu", since, p=p)
+
+
+class Luck:
+    """Glückszahl ohne Kurse: jede zweite Strategie besteht."""
+
+    def __init__(self, ready=True, p=None):
+        self.ready, self.fixed = ready, p
+
+    def bereit(self):
+        return self.ready
+
+    def p(self, spec, regime):
+        return self.fixed if self.fixed is not None else 0.2 if len(spec.label()) % 2 else 0.77
+
+    def grund(self, spec, regime):
+        return None
+
+    def sichern(self):
+        pass
 
 
 class Drafts(unittest.TestCase):
@@ -71,13 +90,30 @@ class Drafts(unittest.TestCase):
         series = {str(i): synthetic(1300, i) for i in range(6)}
         books = [{}, {}]
         for book in books:
-            testbetrieb.evolve(book, series, series["0"], 0.08, DAY)
+            testbetrieb.evolve(book, series, series["0"], 0.08, DAY, Luck())
         self.assertEqual(*books)
         count = Counter((e["marktlage"], e["herkunft"]) for e in books[0]["versuche"].values())
         self.assertEqual({r for r, _ in count}, set(REGIMES))
         self.assertEqual({h for _, h in count}, {"neu", "geschaerft"})
         self.assertGreater(min(count[r, "neu"] + count[r, "geschaerft"] for r in REGIMES), 0)
         self.assertLessEqual(max(count[r, "neu"] + count[r, "geschaerft"] for r in REGIMES), testbetrieb.SLOTS)
+        self.assertEqual({e["zufall_p"] for e in books[0]["versuche"].values()}, {0.2})
+        self.assertGreater(books[0]["entwuerfe"]["aufwaerts"]["geprueft"], books[0]["entwuerfe"]["aufwaerts"]["aufgenommen"])
+
+    def test_more_than_a_quarter_luck_is_neither_kept_nor_bought(self):
+        a, b, c, d = candidate_grid()[:4]
+        keys = [testbetrieb.key_of(s.label(), "aufwaerts") for s in (a, b, c, d)]
+        book = {"versuche": {k: entry(s, p=p) for k, s, p in zip(keys, (a, b, c, d), (0.25, 0.26, None, 0.9))}}
+        book["versuche"][keys[3]]["stand"] = "bewaehrt"
+        choice = testbetrieb.Choice({"versuche": {k: e for k, e in book["versuche"].items() if k != keys[3]}}, {})
+        self.assertEqual(choice.candidates("aufwaerts"), [a])  # die Grenze gehört dazu, Ungeprüftes wartet
+        testbetrieb.gate(book, Luck(ready=False), DAY)
+        self.assertEqual(set(book["versuche"]), {keys[0], keys[2], keys[3]})
+        self.assertIn("zu 26 % auch durch Glück", book["verworfen"][0]["grund"])
+        testbetrieb.gate(book, Luck(p=0.77), DAY)
+        self.assertEqual(set(book["versuche"]), {keys[0], keys[3]})
+        testbetrieb.refill(book, None, Luck(ready=False), DAY, "x")  # ohne alte Kurse kommt nichts dazu
+        self.assertEqual(len(book["versuche"]), 2)
 
 
 class Judging(unittest.TestCase):
@@ -213,7 +249,7 @@ class Circle(unittest.TestCase):
             ideas.queue_idea(path, spec, "geheimer Grund", None, "geheimer Name")
             line = json.loads(path.read_text())
             path.write_text(json.dumps({**line, "experiment": True, "marktlage": "volatil"}) + "\n")
-            run_lab(state, list(data), fetch=lambda s: data[s])
+            run_lab(state, list(data), fetch=lambda s: data[s], luck=Luck(p=0.1))
             rows = testbetrieb.uebersicht(state)
             mine = [r for r in rows if r["herkunft"] == "denker"]
             self.assertEqual([(r["label"], r["marktlage"]) for r in mine], [(spec.label(), "volatil")])
