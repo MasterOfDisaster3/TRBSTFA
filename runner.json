@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.940000006723404,
+  "fx_rate_to_eur": 0.9398000212862496,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3695,6 +3695,10 @@
     {
       "time": "2026-12-29T17:21:39+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T17:26:36+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3702,6 +3706,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "7991b091-c856-3d4b-bec4-62adff782562",
       "d96dfe4b-632e-3319-922f-b6d324666fa3",
       "411ccacd-b030-3d5d-94f9-5104296a9c38",
       "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
@@ -6544,36 +6549,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T17:21:16+00:00",
-    "MSFT": "2026-12-29T17:21:19+00:00",
-    "NVDA": "2026-12-29T17:21:20+00:00",
-    "AMZN": "2026-12-29T17:21:20+00:00",
-    "GOOGL": "2026-12-29T17:21:23+00:00",
-    "META": "2026-12-29T17:21:22+00:00",
-    "JPM": "2026-12-29T17:21:25+00:00",
-    "XOM": "2026-12-29T17:21:20+00:00",
-    "KO": "2026-12-29T17:21:25+00:00",
-    "SPY": "2026-12-29T17:21:28+00:00",
-    "SH": "2026-12-29T17:20:36+00:00",
-    "PSQ": "2026-12-29T17:21:21+00:00",
-    "ANT": "2026-12-29T17:21:32+00:00",
-    "TSLA": "2026-12-29T17:21:32+00:00",
-    "PLTR": "2026-12-29T17:21:33+00:00",
-    "COIN": "2026-12-29T17:21:31+00:00",
-    "AMD": "2026-12-29T17:21:35+00:00",
-    "SMCI": "2026-12-29T17:21:36+00:00"
+    "AAPL": "2026-12-29T17:26:17+00:00",
+    "MSFT": "2026-12-29T17:26:16+00:00",
+    "NVDA": "2026-12-29T17:26:20+00:00",
+    "AMZN": "2026-12-29T17:26:18+00:00",
+    "GOOGL": "2026-12-29T17:26:21+00:00",
+    "META": "2026-12-29T17:26:15+00:00",
+    "JPM": "2026-12-29T17:26:23+00:00",
+    "XOM": "2026-12-29T17:26:13+00:00",
+    "KO": "2026-12-29T17:26:19+00:00",
+    "SPY": "2026-12-29T17:26:26+00:00",
+    "SH": "2026-12-29T17:26:12+00:00",
+    "PSQ": "2026-12-29T17:26:08+00:00",
+    "ANT": "2026-12-29T17:26:28+00:00",
+    "TSLA": "2026-12-29T17:26:29+00:00",
+    "PLTR": "2026-12-29T17:26:31+00:00",
+    "COIN": "2026-12-29T17:26:25+00:00",
+    "AMD": "2026-12-29T17:26:31+00:00",
+    "SMCI": "2026-12-29T17:26:27+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T13:10:15+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T13:10:16+00:00",
       "symbol": "GOOGL",
@@ -8487,6 +8483,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T17:26:18+00:00",
+      "symbol": "AAPL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8494,15 +8500,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 155.15,
+      "last": 155.1,
       "anchor": 114.48,
       "zone": [
         145.88,
-        151.43
+        151.41
       ],
       "action": "abwarten",
-      "why": "Kurs 155.15 außerhalb der Kaufzone 145.88–151.43, kein Ausbruch",
-      "time": "2026-12-29T17:21:32+00:00"
+      "why": "Kurs 155.10 außerhalb der Kaufzone 145.88–151.41, kein Ausbruch",
+      "time": "2026-12-29T17:26:28+00:00"
     }
   },
   "news_block": {
@@ -8551,8 +8557,8 @@
     "AAPL": {
       "since": "2026-12-28T23:34:02+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": "Kundenerfordernis und Geschäftsleistung von Apple wurden positiv berichtet, was die strategische Grundlage ändern könnte."
+      "count": 4,
+      "reason": ""
     },
     "COIN": {
       "since": "2026-12-29T01:04:27+00:00",
@@ -8610,7 +8616,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T17:21:39+00:00",
+    "time": "2026-12-29T17:26:36+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
