@@ -246,6 +246,7 @@ class Shell {
   notices(v, fresh) {
     const {liste, regel} = this.account.mitteilungen, want = +this.route.t || 0, hit = want && liste.find(n => Math.abs(n.t - want) < 5), days = new Map(); liste.forEach(n => { const d = viennaDay(n.t); (days.get(d) ?? days.set(d, []).get(d)).push(n); });
     if (liste.length) { store.set('gelesen', liste[0].t); this.unread(); }
+    if (want && !hit && fresh) this.loadAccount(true); // gerade erst verschickt
     fill(v, want > 0 && !hit && Date.now() / 1000 - want < 900 && el('p', 'quiet', 'Diese Mitteilung ist noch nicht eingetragen. Sie steht hier, sobald der Bot seinen Lauf beendet hat.'),
       ...[...days].map(([d, list]) => h('section', 'card', el('h3', 'day', dayHead(d)), list.map(n => this.noticeRow(n, n === hit)))),
       h('section', 'card about', this.head(liste.length ? 'Wann sich der Bot meldet' : 'Noch keine Mitteilung', 'bell'), el('p', 'quiet', regel), el('p', 'quiet', 'Jede Mitteilung bleibt hier stehen. Was hier fehlt, kam nicht von diesem Bot.')));
