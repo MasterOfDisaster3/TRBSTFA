@@ -98,15 +98,16 @@ def test_paused_strategies_tell_why_and_do_not_count_as_in_use(state):
               "beleg": "9355 Trades seit 2003, -0,40 % je Trade gegen den Markt", "anzahl": 9355, "symbole": ["AAA"]}
     got = strategien.overview(state(repertoire={"AAA": {"aufwaerts": entry(stand="pausiert"), "volatil": entry()}}, lernbuch={"aenderungen": [change]},
                                     runner={"relab_pending": {"AAA": {"since": "2026-12-28T21:00:00+00:00", "reason": "Neue Zahlen"}}}))
-    assert [(s["stand"], s["pausiert_weil"]) for s in got["aktiv"]] == [("pausiert", change["beleg"]), ("erprobung", None)]
+    assert [(s["stand"], s["pausiert_weil"]) for s in got["aktiv"]] == [("pausiert", "9355 Trades seit 2003, je Trade 0,40 % schlechter als der Markt"), ("erprobung", None)]
     assert got["pruefung"][0]["strategien"] == 1
+    assert [g["einsatz"] for g in got["gelernt"]] == ["Verwendet er nicht mehr"]
 
 
 def test_a_paused_strategy_without_a_written_reason_still_shows(state):
     assert strategien.overview(state(repertoire={"AAA": {"aufwaerts": entry(stand="pausiert")}}))["aktiv"][0]["pausiert_weil"] == ""
 
 
-def test_experiments_are_private_and_newest_first(state, tmp_path):
+def test_experiments_are_private_and_sorted_by_what_came_of_them(state, tmp_path):
     folder, path = state(repertoire={"AAA": {"aufwaerts": entry()}}), tmp_path / "data" / "versuche.jsonl"
     first = versuchsbuch.eintragen(path, "bedingung", "Nach drei roten Tagen steigt der Kurs", "RSI(2) < 10", ["a"], "nicht besser als Zufall",
                                    {"tage": 5, "faelle": 1840, "danach_pct": 0.31, "sonst_pct": 0.28, "vorsprung_pct": 0.03, "zufall_p": 0.41}, "aufwaerts")
@@ -115,12 +116,15 @@ def test_experiments_are_private_and_newest_first(state, tmp_path):
     versuchsbuch.eintragen(path, "schlusspruefung", "Rücksetzer mit Volumen", "rsi_reversion(4, 18, 70)", ["c"], "bestanden",
                            {"trades": 311, "netto_je_trade_pct": 0.42, "vorsprung_je_trade_pct": 0.31, "zufall_p": 0.004, "bestanden": True})
     got = strategien.overview(folder, versuche=path)["versuche"]
-    assert (got["anzahl"], got["bestanden"], [v["art"] for v in got["zeilen"]]) == (2, 1, ["schlusspruefung", "bedingung", "bedingung"])
-    newest, rare, old = got["zeilen"]
+    assert (got["anzahl"], got["fazit"]) == (2, "3 Ideen geprüft: 1 funktioniert nicht, 2 sind noch offen.")
+    assert [(g["stand"], len(g["zeilen"])) for g in got["gruppen"]] == [("offen", 2), ("durchgefallen", 1)]
+    newest, rare, old = [v for g in got["gruppen"] for v in g["zeilen"]]
     assert newest["urteil"] == "Bestanden" and newest["zahlen"] == [
-        ["Geprüfte Käufe", "311"], ["Nach Kosten je Kauf", "+0,42 %"], ["Vorsprung je Kauf", "+0,31 %"], ["So gut auch per Zufall", "in unter 1 % der Fälle"]]
+        ["Geprüfte Käufe", "311"], ["Ergebnis je Kauf nach Kosten", "+0,42 %"], ["Verglichen mit dem Markt", "0,31 % besser"],
+        ["Könnte es bloß Glück sein?", *strategien.luck(0.004)]]
     assert rare["zahlen"] == [] and old["lehre"] == "Drei rote Tage allein sagen nichts voraus."
-    assert ["Kurs nach 5 Tagen", "+0,31 %"] in old["zahlen"] and ["So gut auch per Zufall", "in 41 % der Fälle"] in old["zahlen"]
+    assert ["Geprüfte Fälle", "1.840"] in old["zahlen"] and ["Kursänderung nach 5 Tagen", "+0,31 %"] in old["zahlen"]
+    assert old["zahlen"][-1][:2] == ["Könnte es bloß Glück sein?", "Gut möglich"] and "in 41 von 100 Fällen" in old["zahlen"][-1][2]
     payload = app_payload(AppData(folder, [], lambda s: []))
     assert payload["strategien"]["versuche"] is None and "drei roten Tagen" not in json.dumps(payload, ensure_ascii=False)
 
@@ -129,7 +133,71 @@ def test_an_idea_shows_how_many_variants_came_before(state, tmp_path):
     path = tmp_path / "data" / "ideen.jsonl"
     ideas.queue_idea(path, StrategySpec("rsi_reversion", (4, 18, 70)), "Rücksetzer mit Volumen", versuche=12, zufall_p=0.03)
     idea = strategien.overview(state(), path)["pruefung"][0]
-    assert (idea["versuche"], idea["zufall"]) == (12, "in 3 % der Fälle")
+    assert (idea["versuche"], idea["glueck"][0]) == (12, "Möglich") and "in 3 von 100 Fällen" in idea["glueck"][1]
+
+
+def test_luck_never_contradicts_its_own_number():
+    assert "weniger als 1 von 100" in strategien.luck(0.004)[1]
+    for p, word, often in ((0.05, "Eher nicht", "in 5 von"), (0.052, "Möglich", "in 6 von"), (0.25, "Möglich", "in 25 von"), (0.251, "Gut möglich", "in 26 von"),
+                           (0.999, "Gut möglich", "in 99 von")):
+        assert strategien.luck(p, confirmed=True)[0] == word and often in strategien.luck(p)[1]
+    assert strategien.luck(0.01)[0] == "Möglich"  # noch auf keiner neuen Aktie bestätigt
+
+
+def verdict(kind="strategie", judged="", new=None, **z):
+    z = {"trades": 400, "netto_je_trade_pct": 0.4, "vorsprung_je_trade_pct": 0.3, "zufall_p": 0.1, **z, **({"gegenprobe": {"aktien": 301, "trades": 900, **new}} if new else {})}
+    return strategien._verdict({"art": kind, "massstab": versuchsbuch.MASSSTAB, "urteil": judged, "zahlen": z})
+
+
+def test_every_idea_gets_a_verdict_that_says_why():
+    good = {"vorsprung_je_trade_pct": 0.2, "zufall_p": 0.2}
+    for (group, text), stand, said in (
+            (verdict(), strategien.OPEN, "in 10 von 100 Fällen"), (verdict(new=good), strategien.OPEN, "in 20 von 100 Fällen"),
+            (verdict(new={**good, "zufall_p": 0.77}), strategien.FAILED, "Wohl nur Glück. Durch reinen Zufall kommt man in 77 von 100"),
+            (verdict(zufall_p=0.61, new=good), strategien.FAILED, "in 61 von 100"),  # der schlechtere der beiden Werte zählt
+            (verdict(new={**good, "zufall_p": 0.9, "trades": 12}), strategien.OPEN, "in 10 von 100"),  # zwölf Trades sagen nichts
+            (verdict(new={**good, "vorsprung_je_trade_pct": -0.1}), strategien.FAILED, "Auf 301 neuen Aktien war der Vorteil wieder weg"),
+            (verdict(vorsprung_je_trade_pct=-0.1), strategien.FAILED, "nicht mehr, als der Markt"), (verdict(netto_je_trade_pct=-0.1), strategien.FAILED, "trotzdem Geld"),
+            (verdict("bedingung", "Vorsprung kleiner als die Kosten"), strategien.FAILED, "kleiner als die Kosten"),
+            (verdict(trades=12, zufall_p=None), strategien.OPEN, "zu selten"),
+            (verdict("schlusspruefung", bestanden=True), strategien.OPEN, "Schlussprüfung bestanden"),
+            (verdict("schlusspruefung", bestanden=False, trades=4), strategien.FAILED, "zu wenige Trades"),
+            (verdict("schlusspruefung", bestanden=True, zufall_p=0.4), strategien.FAILED, "Wohl nur Glück")):
+        assert group == stand and said in text, (group, text)
+
+
+def test_an_idea_says_whether_the_bot_uses_it(state, tmp_path):
+    folder, path, own = state(), tmp_path / "data" / "versuche.jsonl", tmp_path / "data" / "ideen.jsonl"
+    third = StrategySpec("sma_cross", (10, 40))
+    for spec, regime in ((PULLBACK, "aufwaerts"), (SLOW, "abwaerts"), (third, "volatil"), (third, "aufwaerts")):
+        numbers = {"trades": 400, "netto_je_trade_pct": 0.4, "vorsprung_je_trade_pct": 0.3, "zufall_p": 0.77, "strategie": spec.label()}
+        versuchsbuch.eintragen(path, "strategie", spec.label(), "", [spec.label() + regime], "", numbers, regime)
+    attempts(folder, (PULLBACK, "aufwaerts", "denker"), seen={f"{PULLBACK.label()}|aufwaerts": {"trades": 3, "vorsprung_pct": 0.4}}, gone=[
+        ((SLOW, "abwaerts", "neu"), {"stand": "verworfen", "bis": "2026-12-30", "trades": 40, "grund": "40 Trades auf dem Papier, je Trade -0.71 % gegen den Markt"})])
+    ideas.queue_idea(own, third, "Grund", experiment=True, marktlage="volatil")
+    tried, failed = strategien.overview(folder, own, path)["versuche"]["gruppen"]
+    assert [v["einsatz"] for v in tried["zeilen"]] == [
+        "Startet nach dem nächsten Tagesabschluss.", "Läuft seit 29.12. im Paper-Trading. 3 Trades bisher, je Trade 0,40 % besser als der Markt."]
+    assert "Wohl nur Glück" in tried["zeilen"][0]["fazit"]  # auch wer läuft, bekommt das ehrliche Urteil
+    assert [v["fazit"].partition(".")[0].partition(":")[0] for v in failed["zeilen"]] == ["Wohl nur Glück", "Im Paper-Trading ausprobiert und aussortiert"]
+    assert not any(v["einsatz"] for v in failed["zeilen"])
+
+
+def test_figures_explain_themselves():
+    z = {"tage": 5, "faelle": 90, "danach_pct": -0.2, "vorsprung_pct": -0.4, "zufall_p": 0.9, "kontrolle": {"abstand_je_jahr_pct": 1.2, "zufall_p": 0.01}}
+    names = {row[0]: row[1:] for row in strategien._figures(z)}
+    assert names["Verglichen mit dem Markt"] == ["0,40 % schlechter"] and "Könnte es bloß Glück sein?" not in names
+    assert names["Liegt es am vermuteten Grund?"][0] == "Wohl ja" and "1,20 % besser" in names["Liegt es am vermuteten Grund?"][1]
+    for control in ({"abstand_je_jahr_pct": -0.3, "zufall_p": 0.8}, {"abstand_je_jahr_pct": 0.3, "zufall_p": None}):
+        assert strategien._figures({"kontrolle": control})[-1][1] == "Nicht belegt"
+
+
+def test_technical_verdicts_are_put_plainly():
+    plain = strategien._plain
+    assert plain("Hält auch auf 12 neuen Aktien, Abstand zur Kontrolle größer als Zufall") == "Hält auch auf 12 neuen Aktien, und es liegt wohl wirklich am vermuteten Grund"
+    assert plain("Auffälliger Vorsprung, bei 40 Versuchen aber nicht belegt") == "Auffälliger Vorsprung, kann bei 40 Versuchen aber ein Glückstreffer sein"
+    assert plain("104 Trades seit 2003, -0.41 % je Trade gegen den Markt (Schnitt des Bausteins)") == \
+        "104 Trades seit 2003, je Trade 0,41 % schlechter als der Markt (Durchschnitt ähnlicher Strategien)"
 
 
 def attempts(folder, *rows, gone=(), seen=None, runner=None):
@@ -157,7 +225,7 @@ def test_attempts_show_names_and_reasons_only_on_the_own_machine(state, tmp_path
     running, dropped, waiting = got["testbetrieb"]
     assert (running["titel"], running["warum"], running["trades"], running["laufend"], running["kaeufe"]) == ("Rücksetzer mit Volumen", "privater Grund", 3, 1, 1)
     assert running["kaufen"] == "RSI über 4 Tage fällt unter 18 (überverkauft)" and running["herkunft"] == "Idee der KI" and running["seit"]
-    assert (dropped["stand"], dropped["grund"]) == ("verworfen", "40 Trades auf dem Papier, je Trade -0,71 % gegen den Markt")
+    assert (dropped["stand"], dropped["grund"]) == ("verworfen", "40 Trades auf dem Papier, je Trade 0,71 % schlechter als der Markt")
     assert (waiting["titel"], waiting["marktlage"], waiting["stand"]) == ("Ruhiger Trend", "volatil", "wartet")
     assert len({t["id"] for t in got["testbetrieb"]}) == 3
     assert got["pruefung"] == []  # Versuche laufen ohne Laborprüfung

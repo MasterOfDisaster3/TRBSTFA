@@ -103,7 +103,7 @@ button.row:hover .badge{background:var(--card)}
 .item{position:relative}.item.open-able .row{padding-right:46px!important}
 .chev{position:absolute;right:-4px;top:12px;width:36px;height:36px;display:grid!important;place-items:center;border-radius:9px;color:var(--mute)}.chev:hover{color:var(--ink)}.chev .ico{width:17px;height:17px;transition:transform .15s}.chev[aria-expanded=true] .ico{transform:rotate(180deg)}
 .detail{padding:4px 40px 14px 48px;font-size:14px;display:grid;gap:8px;overflow-wrap:anywhere}.detail p{max-width:75ch;color:var(--mute)}.detail p b{color:var(--ink)}.detail .src{color:var(--ink)}
-.kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 34px;max-width:900px}.kvs .kv{padding:4px 0}
+.kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 34px;max-width:900px}.kvs .kv{padding:4px 0}.kvs .kv.why{grid-column:1/-1;flex-wrap:wrap}.kv.why p{flex-basis:100%;margin:-6px 0 4px 28px;color:var(--mute);font-size:13px;max-width:75ch}
 .day{font-size:14px;font-weight:600;color:var(--mute);padding-bottom:4px}
 .feed summary{list-style:none;cursor:pointer;grid-template-columns:36px 210px minmax(0,1fr) auto}.feed summary::-webkit-details-marker{display:none}.feed summary:hover{background:var(--soft)}
 .feed .line{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.feed[open] .line{visibility:hidden}.feed .time{font-variant-numeric:tabular-nums}
@@ -127,7 +127,7 @@ button.row:hover .badge{background:var(--card)}
 .trb-app .rest{margin:8px 0 4px}.group{padding:6px 0}.grouphead{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;padding:6px 0}.grouphead .ico{width:16px;height:16px}.grouphead small{font-weight:400}.card>.acts{padding:8px 0 4px}
 .say{font-size:16px;font-weight:550;max-width:70ch;padding:2px 0 6px}
 .lesson-fold summary{list-style:none;cursor:pointer}.lesson-fold summary::-webkit-details-marker{display:none}.lesson-fold p .ico{width:16px;height:16px;vertical-align:-3px}
-.lesson{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:12px 0;align-items:start}.lesson .who{display:grid;gap:4px;max-width:75ch}.lesson .who b,.lesson .who small{white-space:normal}.lesson p{display:flex;gap:6px;font-size:14px}.lesson p .ico{width:16px;height:16px;flex:none;margin-top:3px;color:var(--up)}.lesson .end{display:grid;gap:4px;justify-items:end}
+.lesson{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:12px 0;align-items:start}.lesson .who{display:grid;gap:4px;max-width:75ch}.lesson .who b,.lesson .who small{white-space:normal}.lesson p{display:flex;gap:6px;font-size:14px}.lesson p .ico{width:16px;height:16px;flex:none;margin-top:3px;color:var(--mute)}.lesson .side.ok{color:var(--up)}.lesson .side.mid{color:var(--level)}.lesson .side.low{color:var(--down)}.lesson .end{display:grid;gap:4px;justify-items:end}
 
 /* Chart */
 .v-chart{grid-template-columns:270px minmax(0,1fr);align-items:start}
@@ -213,6 +213,7 @@ button.row:hover .badge{background:var(--card)}
   .hero-tools{flex-direction:column-reverse;align-items:flex-end}.hero-tools .toggle{height:32px;padding:0 2px!important}.hero-top{gap:8px}.hero-value{font-size:32px}.hero-chart{height:210px}
   .facts{grid-template-columns:1fr 1fr;gap:8px}.fact{padding:11px 13px!important}.fact b{font-size:17px}.fact:first-child:nth-last-child(odd){grid-column:1/-1}
   .row.asset{grid-template-columns:42px minmax(0,1fr) 54px auto;gap:10px}.row.watch-row{grid-template-columns:42px minmax(0,1fr) 54px auto;gap:10px}
+  .lesson{grid-template-columns:36px minmax(0,1fr)}.lesson .end{grid-area:1/2;display:flex;align-items:center;justify-content:space-between}.lesson .side{grid-area:1/1}.lesson .who{grid-area:2/2}
   .item .row.trade .mid{display:none}.detail{padding:2px 8px 12px 8px}.segs.big button{padding:0 11px!important}
   .asset-head{padding:8px 12px 8px 4px;gap:8px}.asset-head h1{font-size:17px}.asset-head .own{display:none}
   .wide{display:none}.access-edit,.platform-ask{padding-left:0}.voice span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.metric b{white-space:nowrap}.voice~.status{display:none}.said{left:50%;width:max-content;bottom:calc(76px + env(safe-area-inset-bottom))}.levels button{height:70px}

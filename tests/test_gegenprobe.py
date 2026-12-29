@@ -100,8 +100,8 @@ class ToolTest(unittest.TestCase):
         text, ok = self.call(box, "strategie_vormerken", regel=regel(), warum="Notverkäufe")
         self.assertEqual((ok, "neuen Aktien" in text), (False, True))
         self.assertEqual(versuchsbuch.pruefungen(self.home.versuche), [])  # die verdeckten Jahre blieben zu
-        zahlen = strategien.experiments(self.home.versuche)["zeilen"][0]["zahlen"]
-        self.assertIn("Auf 8 neuen Aktien", [name for name, _ in zahlen])
+        zahlen = strategien.experiments(self.home.versuche)["gruppen"][0]["zeilen"][0]["zahlen"]
+        self.assertIn("Auf 8 neuen Aktien", [name for name, *_ in zahlen])
         self.assertEqual({v["ki"] for v in versuchsbuch.alle(self.home.versuche)}, {"codex"})
 
     def test_a_real_edge_holds_on_new_stocks(self):
@@ -130,7 +130,7 @@ class ToolTest(unittest.TestCase):
         eintrag = versuchsbuch.alle(self.home.versuche)[0]
         self.assertGreater(eintrag["zahlen"]["kontrolle"]["abstand_je_jahr_pct"], 1)
         self.assertEqual(versuchsbuch.anzahl(self.home.versuche), 1)  # die Kontrolle ist keine eigene Vermutung
-        self.assertIn("Abstand zur Kontrolle", [name for name, _ in strategien.experiments(self.home.versuche)["zeilen"][0]["zahlen"]])
+        self.assertIn("Liegt es am vermuteten Grund?", [name for name, *_ in strategien.experiments(self.home.versuche)["gruppen"][0]["zeilen"][0]["zahlen"]])
         got, _ = self.call(box, "bedingung_pruefen", bedingung={"alle": [GEFALLEN, {"links": {"groesse": "kurs"}, "vergleich": ">", "rechts": 0}]},
                            kontrolle=GEFALLEN, vermutung="Notverkäufe bei Kursen über null")
         self.assertTrue(got["urteil"].endswith("nicht belegt besser als die Kontrolle"), got["urteil"])
@@ -149,7 +149,7 @@ class ToolTest(unittest.TestCase):
                 self.assertEqual((got["fruehere_jahre"]["branchen"], len(got["fruehere_jahre"]["gegen_kontrolle"])), (12, 4))
         eintrag = versuchsbuch.alle(self.home.versuche)[0]
         self.assertIn("vorsprung_pct", eintrag["zahlen"]["frueher"])
-        self.assertIn("In Branchen vor 2003", [name for name, _ in strategien.experiments(self.home.versuche)["zeilen"][0]["zahlen"]])
+        self.assertIn("Vor 2003, ganze Branchen", [name for name, *_ in strategien.experiments(self.home.versuche)["gruppen"][0]["zeilen"][0]["zahlen"]])
 
     def test_a_rare_case_is_measured_where_there_are_enough(self):
         """Hier nur drei Aktien und kaum Fälle: Früher brach die Rechnung dann ab, ohne die vielen neuen Aktien zu fragen."""
@@ -161,7 +161,7 @@ class ToolTest(unittest.TestCase):
         self.assertIn("auf 12 neuen Aktien", got["urteil"])
         eintrag = versuchsbuch.alle(self.home.versuche)[0]
         self.assertEqual(eintrag["zahlen"]["gegenprobe"]["aktien"], 12)
-        self.assertIn("Auf 12 neuen Aktien", [name for name, _ in strategien.experiments(self.home.versuche)["zeilen"][0]["zahlen"]])
+        self.assertIn("Auf 12 neuen Aktien", [name for name, *_ in strategien.experiments(self.home.versuche)["gruppen"][0]["zeilen"][0]["zahlen"]])
 
     def test_only_what_closing_prices_can_answer_is_asked_of_other_years(self):
         with mock.patch.object(gegenprobe, "MIN_BRANCHEN", 5):
@@ -298,7 +298,7 @@ class ToolTest(unittest.TestCase):
                                                   "kennungen": ["k"], "urteil": "gut", "zahlen": {}}) + "\n", encoding="utf-8")
         got, _ = self.call(self.box({}, {}), "versuchsbuch")
         self.assertIn("Alter Maßstab", got["eintraege"][0])
-        self.assertIn("alten Maßstab", strategien.experiments(self.home.versuche)["zeilen"][0]["urteil"])
+        self.assertIn("alten Maßstab", strategien.experiments(self.home.versuche)["gruppen"][0]["zeilen"][0]["fazit"])
 
 
 class ResearcherTest(unittest.TestCase):
