@@ -5,6 +5,8 @@ Gerechnet am 29.12.2026 nach dem Prüfplan in [README.md](README.md), Stand `dfe
 **Keine der 22 Regeln ist belegt, keine erreicht die Vorstufe „Kandidat“.** Von 44 Fonds, die bekannte Strategien mit echtem Geld umsetzen, schlugen 6 den S&P 500.
 Die Wiederholung auf anderen Aktien und die Jahre ab 2024 blieben deshalb zu.
 
+**Von 13 Fondsdepots und 7 Kalenderregeln hielt eine:** Die Weihnachtsrallye ist in Japan und Asien-Pazifik belegt, auch in Euro. Bei US-Aktien ist sie seit 1999 nicht mehr zu erkennen, dem Bot nützt sie also nicht.
+
 ## 1. Regeln auf Aktien des S&P 500, 2005 bis 2023
 
 586 Aktien, Kosten 0,17 % je Kauf und je Verkauf. Alpha gegen den Durchschnitt derselben Aktien. „Depot“: höchstens 20 Aktien zu je 5 %.
@@ -200,6 +202,23 @@ Punkte je Tag sind hundertstel Prozent über dem Geldzins, ohne Kosten.
 - **Alles in Dollar:** Fällt der Dollar um den Jahreswechsel, sieht das hier wie ein Aktiengewinn aus. Deshalb folgt die Rechnung in Euro (Nachtrag 9).
 - Die Fenster enthalten auch Feiertage, an denen viele Börsen zu sind. Das drückt die Punkte je Tag, nicht das Alpha pro Jahr. Bemerkt vor dem Ergebnis.
 
+## 11. Weihnachtsrallye in Euro: bestätigt, aber nicht bei US-Aktien (Nachtrag 9 des Prüfplans)
+
+06.01.1999 bis 30.10.2026, 27 volle Jahreswechsel, Stand `5c3a492`, ein Lauf, Selbsttests 7 von 7 bestanden, mit eigenem Code nachgerechnet. Nach 0,05 % je Kauf und je Verkauf.
+
+| Märkte, in Euro | davon im Plus | Punkte je Tag: Weihnachten | andere Monatswechsel | übrige Tage | Alpha (t) | Hälften | dieselben Jahre in Dollar (t) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Europa | 20 | 12,8 | 6,4 | 1,9 | +0,9 % (1,94) | +1,1 % und +0,7 % | +1,1 % (2,46) |
+| Japan | 22 | 17,1 | 6,7 | 2,0 | +1,2 % (2,88) | +1,2 % und +1,1 % | +1,4 % (3,49) |
+| Asien-Pazifik ohne Japan | 24 | 21,7 | 7,4 | 2,4 | +1,5 % (2,97) | +1,6 % und +1,5 % | +1,8 % (3,72) |
+| **alle drei, entscheidet** | 25 | 17,2 | 6,8 | 2,1 | **+1,2 % (3,02)** | +1,3 % und +1,1 % | +1,4 % (3,82) |
+| US-Aktien, zur Ansicht | 16 | 5,4 | 7,3 | 3,5 | +0,1 % (0,10) | -0,0 % und +0,2 % | +0,4 % (0,82) |
+
+- **Der Dollar erklärt nur einen kleinen Teil.** Er fiel an diesen Tagen im Mittel um 0,04 % je Tag gegen den Euro.
+- **US-Aktien:** Seit 1999 ist nichts mehr zu erkennen. Der „Kandidat“ aus Abschnitt 9 lebt von den Jahren davor.
+- **Europa allein ist wackelig:** Ohne die drei besten Jahre bleibt mit einem Wert je Jahreswechsel t = 1,03.
+- **Noch nicht handelbar geprüft:** Gerechnet ist mit US-Handelstagen. In Japan und Teilen Asiens sind die Börsen um Neujahr zu, und passende Fonds kosten mehr als 0,05 % je Order. Es geht um rund 1 % einmal im Jahr.
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.
@@ -210,6 +229,8 @@ Punkte je Tag sind hundertstel Prozent über dem Geldzins, ohne Kosten.
 4. **Viele Gewinner heißt nicht Gewinn.** Connors' Regeln gewinnen bis zu 71 % der Trades, verlieren aber beim Verlust mehr als sie sonst gewinnen.
 5. **Nachmachen, was Berühmte kaufen, bringt höchstens den Markt.** Das zeigen die Fonds, die es mit echtem Geld tun, und die Nachrechnung mit den Meldungen selbst. Auch wer zuletzt vorn lag, ist kein besserer Wegweiser.
 6. **Rückrechnungen im Internet zählen erst ab dem Tag, an dem sie erschienen.** Von 13 bekannten Fondsdepots brachte danach eines mehr als der S&P 500, mit größerem Rückgang. Das einzige auffällige hielt auf anderen Jahren nicht.
+7. **Eine Regel hat gehalten, aber nicht dort, wo der Bot handelt.** Die Weihnachtsrallye besteht in Japan und Asien-Pazifik, bei US-Aktien seit 1999 nicht. Sell in May, Monatswechsel, Feiertage und Montag brachten nach
+   ihrem Erscheinen und nach Kosten nichts Belegbares.
 
 ## Was es nicht beweist
 

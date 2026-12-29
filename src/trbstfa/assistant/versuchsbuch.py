@@ -40,6 +40,7 @@ BEKANNT = (
     "Bekannte Trader mit ihrem eigenen Ausstieg: Turtles, Raschke, Connors, Kullamägi verlieren belegt, Clenow, Minervini, O'Neil, Weinstein und Wilcox lagen "
     "nur bis 2014 leicht vorn. Käufe von Buffett, Ackman und anderen oder der zuletzt besten von 3.497 Verwaltern nachzumachen bringt nichts.",
     "13 bekannte Fondsdepots (All Weather, Permanent Portfolio, Faber, Antonacci, Keller), erst ab ihrem Erscheinen gerechnet: kein Vorteil.",
+    "Kalenderregeln für US-Aktien (Sell in May, Monatswechsel, Feiertage, Montag, Januar-Barometer, Weihnachtsrallye): seit dem Erscheinen nicht belegt.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
     "als geplant, sonst 7 %.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",
