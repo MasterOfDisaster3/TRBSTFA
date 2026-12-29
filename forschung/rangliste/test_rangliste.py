@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 import berater as br
+import berichte_kopie as bk
 import berichte_laden as bl
 import merkmale as mk
 import modell as md
@@ -245,6 +246,36 @@ class Quartalszahlen(unittest.TestCase):
             else:
                 self.assertTrue(np.isnan(value[w]))
         self.assertTrue(np.isnan(f["gewinn_zu_kurs"][:, 1]).all())
+
+    def test_kopie_ergibt_dieselben_berichte_wie_die_sec_datei(self):
+        facts = company_facts({(y, q): 10.0 + q for y in range(2010, 2014) for q in range(1, 5)})
+        rows = [("CIK0000000007_X", tag, unit, f.get("start"), f["end"], f["val"], f["accn"], f["form"], f["filed"])
+                for tag, t in facts["us-gaap"].items() for unit, items in t["units"].items() for f in items]
+        self.assertEqual(bl.reports({"us-gaap": bk.as_facts(rows)[7]}), bl.reports(facts))
+
+    def test_splits_stehen_in_den_berichten(self):
+        """Aktienzahl 100, ab Mitte 2012 im Maßstab 1:7, ab Anfang 2014 zusätzlich 10:1 zusammengelegt. Jeder Split darf nur einmal zählen."""
+        scale = lambda filed: (7 if filed > "2012-06-15" else 1) * (0.1 if filed > "2014-01-20" else 1)
+        items = []
+        for y in range(2010, 2016):
+            for q, (a, b) in enumerate((("01-01", "03-31"), ("04-01", "06-30"), ("07-01", "09-30"), ("01-01", "12-31")), 1):
+                filed = (pd.Timestamp(f"{y}-{b}") + pd.Timedelta(days=35)).strftime("%Y-%m-%d")
+                for back in ((y - 2, y - 1, y) if q == 4 else (y - 1, y)):
+                    items.append({"start": f"{back}-{a}", "end": f"{back}-{b}", "val": 100e6 * scale(filed) * 1.01 ** (back - 2010), "filed": filed,
+                                  "form": "10-K" if q == 4 else "10-Q", "accn": filed})
+        gaap = {"WeightedAverageNumberOfDilutedSharesOutstanding": {"units": {"shares": items}}}
+        self.assertEqual(bk.splits_from_reports(gaap), [["2012-08-04", 7.0], ["2014-02-04", 0.1]])
+
+    def test_kuerzel_gehoeren_der_firma_die_damals_berichtet_hat(self):
+        quarterly = lambda a, b: [f"{y}-{m}-01" for y in range(a, b) for m in ("02", "05", "08", "11")]
+        filed = {1: quarterly(2010, 2027), 2: quarterly(2010, 2016), 3: quarterly(2020, 2027)}
+        symbols = {"NEU": ("2012-01-01", "9999-12-31"), "ALT": ("2010-01-01", "2015-06-01"), "FALSCH": ("2012-01-01", "2015-01-01")}
+        self.assertEqual(bk.choose(symbols, [{"NEU": 1, "ALT": 3, "FALSCH": 3}, {"ALT": 2, "FALSCH": 1}], filed), {"NEU": 1, "ALT": 2})
+
+    def test_berichtstage_aus_der_liste(self):
+        row = {"cik": "0000000007", "ticker": "brk.b", "form": "8-K", "items": "2.02,9.01", "filing_date": "2020-02-03"}
+        days, names = bk.result_days([row, {**row, "items": "5.02"}, {**row, "form": "8-K/A", "filing_date": "2020-02-09"}])
+        self.assertEqual((days, names), ({7: ["2020-02-03"]}, {"BRK-B": 7}))
 
     def test_naechster_termin(self):
         past = [pd.Timestamp(d) for d in ("2023-01-31", "2023-05-02", "2023-08-01", "2023-10-31", "2024-01-30")]

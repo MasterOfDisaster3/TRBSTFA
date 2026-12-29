@@ -85,6 +85,15 @@ Bestanden, wenn die vier Punkte von oben erfüllt sind, mit einer höheren Hürd
 **Höhere Hürde:** Das sind mit den vier früheren Versuchen acht geprüfte Aussagen. Bei so vielen Versuchen gilt ein t-Wert erst ab 2,7 als gesichert (Bonferroni, 5 %).
 Das gilt für alle t-Werte in diesem Abschnitt.
 
+**Datenquelle, geändert am 29.12.2026 vor dem ersten Lauf:** Die SEC gibt die Sammeldateien nur mit Kontaktangabe heraus. Stattdessen dienen frei
+zugängliche Kopien derselben Daten (`berichte_kopie.py`). In 300 zufälligen Berichten stimmten Gewinn, Bilanzsumme und Meldetag mit einer zweiten
+Kopie überein. Fragen, Verfahren und Hürden bleiben, drei Einzelheiten ändern sich:
+- **Reaktion auf den letzten Bericht (Frage 1)** zählt rund um den Tag, an dem der Quartalsbericht eingereicht wurde. Die Liste der Berichtstage
+  bittet darum, sie nicht zum Training zu verwenden. Sie dient nur Frage 2, dort wird nichts trainiert.
+- **Splits** kommen aus den Berichten selbst statt von Yahoo: Nach einem Split melden Firmen auch alte Aktienzahlen im neuen Maßstab.
+- **Zuordnung:** Ein Kürzel gehört nur dann zu einer Firma, wenn sie in ihrer Indexzeit auch berichtet hat. Zweitaktien (GOOG, FOX, NWS) fehlen.
+  Die Zahlen reichen bis zum 02.10.2026.
+
 ## Weitere Versuche
 
 Jede weitere Variante, die nach dem ersten Ergebnis gerechnet wird, zählt als zusätzlicher Versuch und steht im Bericht.
@@ -121,7 +130,7 @@ venv/bin/python modell.py ORDNER                # Training, Test, Bericht in ORD
 venv/bin/python berater.py ORDNER pruefen       # Aussagen des Beraters prüfen, ORDNER/berater.md
 venv/bin/python berater.py ORDNER               # Rat für alle Aktien, ORDNER/berater.json
 venv/bin/python stops.py ORDNER                 # Stops und Ordergrößen prüfen, ORDNER/stops.md
-venv/bin/python berichte_laden.py ORDNER        # Firmenzahlen aufbereiten (ORDNER/sec), siehe Kopf der Datei
+venv/bin/python berichte_kopie.py ORDNER        # Firmenzahlen aufbereiten (ORDNER/sec-kopie), siehe Kopf der Datei
 venv/bin/python quartal.py ORDNER               # Quartalszahlen prüfen, ORDNER/quartal.md
 ```
 

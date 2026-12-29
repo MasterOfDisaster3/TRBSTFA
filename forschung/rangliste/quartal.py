@@ -1,6 +1,6 @@
 """Prüft, ob Quartalszahlen eine bessere Rangliste ergeben und was sich über den nächsten Bericht sagen lässt (Prüfplan: README.md).
 
-Aufruf: python quartal.py ORDNER     (vorher berichte_laden.py)
+Aufruf: python quartal.py ORDNER     (vorher berichte_kopie.py oder berichte_laden.py)
 """
 
 from __future__ import annotations
@@ -38,6 +38,11 @@ def raw_closes(folder: Path, panel: md.Panel) -> np.ndarray:
     read = lambda s: pd.read_csv(folder / "kurse" / f"{urllib.parse.quote(s)}.csv.gz", index_col="date", parse_dates=["date"])["close"]
     f = {s: (c := read(s))[~c.index.duplicated(keep="last")] for s in panel.close.columns}
     return pd.DataFrame(f).reindex(panel.days).ffill(limit=3)[list(panel.close.columns)].to_numpy()
+
+
+def filing_days(reports: dict) -> dict:
+    """Einreichungstage der Berichte im selben Aufbau wie die Berichtstage."""
+    return {s: {"termine": [r["gemeldet"] for r in v["berichte"]]} for s, v in reports.items()}
 
 
 def reactions(panel: md.Panel, reports: dict) -> pd.DataFrame:
@@ -200,7 +205,7 @@ def main(folder: Path) -> None:
         reports = json.load(fh)
     splits = json.loads((folder / "splits.json").read_text())
     moves = reactions(panel, reports)
-    new = features(panel, reports, splits, raw_closes(folder, panel), moves)
+    new = features(panel, reports, splits, raw_closes(folder, panel), reactions(panel, filing_days(reports)))  # siehe README, Datenquelle
     use_reports(panel, new)
     dates, result = check_dates(panel, moves)
     ranking, ok = check_ranking(panel, new)

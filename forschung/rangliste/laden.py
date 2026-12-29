@@ -24,7 +24,7 @@ MEMBERS_FROM = "2005-01-01"
 SECTOR_ETFS = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
 EXTRA = ["SPY", "RSP", "^VIX", *SECTOR_ETFS]
 REPO = "https://api.github.com/repos/fja05680/sp500/contents/"
-UA = {"User-Agent": "Mozilla/5.0"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; paper-trading bot)"}  # wie trbstfa/net.py: als Bot erkennbar, ohne Namen
 PAUSE = 0.35
 
 
