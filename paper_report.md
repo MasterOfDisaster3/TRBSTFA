@@ -13,24 +13,24 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9394 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.74
-- MSFT (aufwaerts): hold – Kurs 461.89
-- NVDA (volatil): hold – Kurs 141.07
-- AMZN (aufwaerts): hold – Kurs 273.18
-- GOOGL (abwaerts): hold – Kurs 286.27
-- META (aufwaerts): hold – Kurs 726.16
-- JPM (seitwaerts): hold – Kurs 311.11
-- XOM (aufwaerts): hold – Kurs 162.93
-- KO (aufwaerts): hold – Kurs 94.49
-- SPY (seitwaerts): hold – Kurs 736.85
-- SH (abwaerts): hold – Kurs 33.31
-- PSQ (abwaerts): hold – Kurs 26.43
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.72 außerhalb der Kaufzone 145.94–151.54, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.62
-- PLTR (aufwaerts): hold – Kurs 209.25
-- COIN (abwaerts): hold – Kurs 96.39
-- AMD (aufwaerts): hold – Kurs 480.48; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Gewinnanpassungen und Schwierigkeiten im Chipmärkte könnten die strategische Richtung ändern, obwohl der Markt noch nicht vollständig einpreisbar ist.)
-- SMCI (abwaerts): hold – Kurs 26.59
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Nachricht bezieht sich auf eine Meinung und Prognose und betrifft die Firma MSFT nicht offiziell. Das Makroenvironment weist gemischte Trends auf, mit einer allgemeinen Abkühlung der AI-Spending-Sorgen und einigen negativen Indikatoren wie das Erdgas-Kursniveau. Die 5-Tage-Performance von M)
+- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (neutrale Schlagzeile mit positivem Ton, keine klare positive oder negative Einflussrichtung auf die Aktie erkennbar, keine Firmenereignisse oder direkten Einflüsse auf die Makroenvironement.)
+- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Top Holding Status von Amazon durch Enterprise Cloud und Logistik Domination unterstützt. Dies ist ein positives Ereignis, das jedoch im Rahmen der Strategie bereits berücksichtigt wurde und keinen dringenden Handlungsbedarf erzeugt.)
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Bis zum nächsten Widerstand ist weniger als das Doppelte des möglichen Verlusts drin
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.86 außerhalb der Kaufzone 145.95–151.57, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf potenzielle zukünftige Trends in verschiedenen Branchensegmenten hin, die aber nicht direkt auf Tesla einwirken. Das Makrolagebild ist gemischt, was das Unternehmen und den Markt im Allgemeinen in einem neutralen Zustand belässt. Da keine offiziell angekündigten Firmenere)
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (der Artikel handelt von schlechten Hedge-Fonds, was keine direkten negativen Nachrichten für COIN beinhaltet. Der Markt ist trotz negativer Trends relativ stabil, da der VIX ansteigt, was für eine gewisse Ruhe spricht.)
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
