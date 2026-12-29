@@ -56,7 +56,7 @@ liegen in Krisen (55 allein 2008), danach erholten sich solche Aktien mit dem Ma
 | 3.03 Rechte der Aktionäre geändert | 266 | -0,0 % | -1,6 % | -0,29 |
 
 Keine Art erreichte t = 2,0, deshalb gab es ab 2015 nichts zu bestätigen. Diese Jahre sind für diese Frage unbenutzt. Bei elf Arten wäre schon durch
-Zufall ein Wert um 1,7 zu erwarten.
+Zufall ein Wert um 1,9 zu erwarten.
 
 ## Was daraus folgt
 
