@@ -194,7 +194,7 @@ class Shell {
     fill(v, list, this.winding(), h('section', 'card', this.head('Beobachtet', 'eye'), watch.length ? h('div', 'watch', watch.map(w => this.watchRow(w))) : el('p', 'quiet', this.market ? 'Keine weiteren Aktien.' : 'Kurse werden geladen …')));
   }
   posRow(p, old) {
-    const w = this.bySymbol?.[p.symbol]; return btn('row pos-row', '', () => this.go('chart', {symbol: p.symbol}), this.badge(p.symbol), h('span', 'who', el('b', '', p.name || this.name(p.symbol)), el('small', '', `${qty(p.qty)} Stück, Einstand ${money(p.avg)}`)), sparkline(w?.spark), this.track(p, old), h('span', 'end', el('b', '', money(p.value)), el('small', tone(p.pnl), `${gain(p.pnl)} $ · ${gain(p.pnl_pct)} %`)));
+    const w = this.bySymbol?.[p.symbol]; return btn('row pos-row', '', () => this.go('chart', {symbol: p.symbol}), this.badge(p.symbol), h('span', 'who', el('b', '', p.name || this.name(p.symbol)), el('small', '', `${qty(p.qty)} Stück, Einstand ${money(p.avg)}${p.versuch ? " · Versuch" : ""}`)), sparkline(w?.spark), this.track(p, old), h('span', 'end', el('b', '', money(p.value)), el('small', tone(p.pnl), `${gain(p.pnl)} $ · ${gain(p.pnl_pct)} %`)));
   }
   /* Nach einem Brokerwechsel: was beim früheren Broker noch liegt. Zählt nicht zum Depotwert des neuen Kontos. */
   winding() {
@@ -214,9 +214,11 @@ class Shell {
   /* Verhältnis, das zählt: früher war das Ziel pauschal, dann gilt der Weg bis zum nächsten Widerstand */
   ratioOf(t) { const wall = this.market?.walls?.[`${t.symbol}/${t.id}`]; return t.assumed && wall ? {value: wall.ratio, wall: wall.price} : t.ratio ? {value: t.ratio} : null; }
   ratioChip(r) { const {min, tolerance} = this.account.rule, c = h('span', 'chip ' + (r.value >= min ? 'ok' : r.value >= tolerance ? 'mid' : 'low'), icon('scale'), ratioText(r.value)); c.title = `Möglicher Gewinn zu möglichem Verlust${r.wall ? `, gerechnet bis zum nächsten Widerstand bei ${money(r.wall)}` : ''}. Regel: mindestens ${num(min, 0)} : 1`; return c; }
+  /* Kauf aus dem Testbetrieb, nicht aus dem Repertoire */
+  trialChip(x) { return x.versuch && h('span', 'chip', icon('labor'), 'Versuch'); }
   tradeRow(t, brief) {
     const id = `${t.symbol}/${t.id}`, sell = t.side === 'verkauf', r = !sell && this.ratioOf(t), when = `${qty(t.qty)} × ${money(t.price)}`, box = h('div', 'item');
-    const main = btn('row trade', '', () => this.go('chart', {symbol: t.symbol, focus: t.id}), h('span', `side ${t.side}`, icon(t.side)), h('span', 'who', el('b', '', this.name(t.symbol)), el('small', '', `${sell ? 'Verkauf' : 'Kauf'} · ${brief ? dayText(t.day).slice(0, 6) : t.at_close ? 'Tagesschluss' : hm(t.t)} · ${when}`)), !brief && h('span', 'mid', r && this.ratioChip(r)),
+    const main = btn('row trade', '', () => this.go('chart', {symbol: t.symbol, focus: t.id}), h('span', `side ${t.side}`, icon(t.side)), h('span', 'who', el('b', '', this.name(t.symbol)), el('small', '', `${sell ? 'Verkauf' : 'Kauf'} · ${brief ? dayText(t.day).slice(0, 6) : t.at_close ? 'Tagesschluss' : hm(t.t)} · ${when}`)), !brief && h('span', 'mid', this.trialChip(t), r && this.ratioChip(r)),
       h('span', 'end', sell && t.pnl !== undefined ? [el('b', tone(t.pnl), `${gain(t.pnl)} $`), h('small', '', `${gain(t.pnl_pct ?? 0)} %`, !brief && t.reached !== undefined && el('span', 'wide', `, erreicht ${ratioText(t.reached)}`))] : [el('b', '', money(t.amount)), brief && r ? h('small', '', ratioText(r.value)) : el('small', '', `Gebühr ${num(t.fees)} $`)]));
     box.append(main); if (brief) return box;
     const more = h('div', 'detail'), wall = this.market?.walls?.[id], kv = (ico, k, val) => h('div', 'kv', icon(ico), el('span', '', k), el('b', '', val)); more.hidden = !this.opened.has(id);
@@ -261,27 +263,41 @@ class Shell {
   regimeOf(symbol) { return this.bySymbol?.[symbol]?.regime; }
   strategies(d) {
     const day = t => clock(t, {day: '2-digit', month: '2-digit'}), use = d.aktiv.filter(s => s.stand !== 'pausiert'), now = use.filter(s => this.regimeOf(s.symbol) === s.marktlage), known = !!this.market?.watch.some(w => w.regime), idle = use.filter(s => !now.includes(s));
-    const why = d.gelernt.find(g => g.id === 'ueberblick'), none = Object.keys(d.ohne).filter(s => d.ohne[s].includes(this.regimeOf(s))), card = (name, ico, rows, note, unit) => rows.length > 0 && h('section', 'card', this.head(name, ico, null, unit && el('small', '', 'Test nach Gebühren')), note && el('p', 'quiet', note), rows);
+    const trials = d.testbetrieb.filter(t => t.stand !== 'verworfen'), why = d.gelernt.find(g => g.id === 'ueberblick'), none = Object.keys(d.ohne).filter(s => d.ohne[s].includes(this.regimeOf(s))), card = (name, ico, rows, note, unit) => rows.length > 0 && h('section', 'card', this.head(name, ico, null, unit && el('small', '', 'Test nach Gebühren')), note && el('p', 'quiet', note), rows);
     return [
-      h('div', 'facts', this.fact('layers', 'Im Einsatz', num(use.length, 0), '', known && use.length ? `${now.length} passen zur heutigen Marktlage` : ''), this.fact('labor', 'Wird geprüft', num(d.pruefung.length, 0), '', d.zuletzt ? `zuletzt getestet ${day(d.zuletzt)} ${hm(d.zuletzt)}` : ''), this.fact('trash', 'Verworfen', num(d.verworfen.length, 0), '', d.seit ? `seit ${day(d.seit)}` : ''), d.ideen.geprueft > 0 && this.fact('spark', 'Ideen der KI', `${num(d.ideen.uebernommen, 0)} von ${num(d.ideen.geprueft, 0)}`, '', 'haben den Test bestanden')),
-      !use.length && (d.aktiv.length > 0 || d.verworfen.length > 0) && this.idleCard(d),
+      h('div', 'facts', this.fact('layers', 'Im Einsatz', num(use.length, 0), '', known && use.length ? `${now.length} passen zur heutigen Marktlage` : ''), trials.length > 0 && this.fact('labor', 'Versuche', num(trials.length, 0), '', `${num(trials.reduce((n, t) => n + t.kaeufe, 0), 0)} Käufe im Paper-Trading`), this.fact('eye', 'Wird geprüft', num(d.pruefung.length, 0), '', d.zuletzt ? `zuletzt getestet ${day(d.zuletzt)} ${hm(d.zuletzt)}` : ''), this.fact('trash', 'Verworfen', num(d.verworfen.length, 0), '', d.seit ? `seit ${day(d.seit)}` : ''), d.ideen.geprueft > 0 && this.fact('spark', 'Ideen der KI', `${num(d.ideen.uebernommen, 0)} von ${num(d.ideen.geprueft, 0)}`, '', 'haben den Test bestanden')),
+      this.trialsCard(trials), !use.length && !trials.length && (d.aktiv.length > 0 || d.verworfen.length > 0) && this.idleCard(d),
       ...(known ? [card('Passt zur heutigen Marktlage', 'check', now.map(s => this.stratRow(s)), '', true), card('Wartet auf eine andere Marktlage', 'clock', idle.map(s => this.stratRow(s)), '', true)] : [card('Im Einsatz', 'layers', use.map(s => this.stratRow(s)), '', true)]),
       card('Pausiert', 'lock', d.aktiv.filter(s => s.stand === 'pausiert').map(s => this.stratRow(s)), 'Über viele Aktien nachgerechnet waren sie schlechter als der Markt. Der Bot beobachtet sie weiter, kauft damit aber nicht.', true),
-      none.length > 0 && use.length > 0 && h('section', 'card', this.head('Heute ohne Strategie', 'eye'), el('p', 'quiet', `Für die heutige Marktlage besteht hier nichts den Test. Der Bot kauft diese Aktien nicht.${why ? ` ${why.text}` : ''}`), h('div', 'chips', none.map(s => btn('pill', this.name(s), () => this.go('chart', {symbol: s}), s)))),
-      card('Wird geprüft', 'labor', d.pruefung.map(p => this.testRow(p)), 'Das Labor testet diese Aktien und Ideen nach dem nächsten Tagesabschluss neu.'),
-      this.goneCard(d.verworfen), !d.aktiv.length && !d.verworfen.length && el('p', 'quiet', 'Das Labor hat noch keine Strategie getestet.')].filter(Boolean);
+      none.length > 0 && use.length > 0 && !trials.length && h('section', 'card', this.head('Heute ohne Strategie', 'eye'), el('p', 'quiet', `Für die heutige Marktlage besteht hier nichts den Test. Der Bot kauft diese Aktien nicht.${why ? ` ${why.text}` : ''}`), h('div', 'chips', none.map(s => btn('pill', this.name(s), () => this.go('chart', {symbol: s}), s)))),
+      card('Wird geprüft', 'eye', d.pruefung.map(p => this.testRow(p)), 'Das Labor testet diese Aktien und Ideen nach dem nächsten Tagesabschluss neu.'),
+      this.trialsGone(d.testbetrieb.filter(t => t.stand === 'verworfen')), this.goneCard(d.verworfen), !d.testbetrieb.length && !d.aktiv.length && !d.verworfen.length && el('p', 'quiet', 'Das Labor hat noch keine Strategie getestet.')].filter(Boolean);
   }
   /* Warum der Bot gerade nichts kauft: Er handelt nur, was sich im Test bewährt */
   idleCard(d) {
     const why = d.gelernt.find(g => g.id === 'ueberblick'), own = d.eigene_regeln.map(s => this.name(s));
-    return h('section', 'card', this.head('Keine Strategie im Einsatz', 'lock'), el('p', 'say', `Der Bot kauft nur mit Strategien, die den Test bestehen. Zurzeit gibt es keine.${own.length ? ` Ausnahme: Für ${own.join(', ')} gilt die eigene Regel für Börsenneulinge.` : ''}`), why && h('p', 'quiet', `${why.text} (${why.beleg})`), h('div', 'acts', btn('ghost', '', () => this.go('plan', {part: 'gelernt'}), icon('bulb'), 'Was er gelernt hat'), this.develop()));
+    return h('section', 'card', this.head('Keine Strategie im Einsatz', 'lock'), el('p', 'say', `Zurzeit ist keine Strategie bewährt. Nach dem nächsten Tagesabschluss probiert der Bot im Paper-Trading verschiedene Versuche aus.${own.length ? ` Ausnahme: Für ${own.join(', ')} gilt die eigene Regel für Börsenneulinge.` : ''}`), why && h('p', 'quiet', `${why.text} (${why.beleg})`), h('div', 'acts', btn('ghost', '', () => this.go('plan', {part: 'gelernt'}), icon('bulb'), 'Was er gelernt hat'), this.develop()));
   }
+  /* Testbetrieb: Solange nichts bewährt ist, probiert der Bot mit Spielgeld aus, je Marktlage etwas anderes. Die Lagen von heute stehen oben. */
+  trialsCard(list) {
+    const today = r => this.market?.watch.filter(w => w.regime === r).length || 0, proven = list.some(t => t.stand === 'bewaehrt');
+    const groups = [...Object.keys(REGIME_CODE), null].map(r => [r, list.filter(t => t.marktlage === r)]).filter(([, rows]) => rows.length).sort((a, b) => today(b[0]) - today(a[0]));
+    return list.length > 0 && h('section', 'card', this.head('Laufende Versuche', 'labor', null, el('small', '', 'je Trade gegen den Markt')), el('p', 'quiet', `${proven ? '' : 'Noch ist keine Strategie bewiesen. '}Der Bot kauft im Paper-Trading reihum nach diesen Versuchen und ersetzt die schwachen. Ein Vorsprung aus wenigen Trades beweist noch nichts.`),
+      groups.map(([r, rows]) => h('div', 'group', h('div', 'grouphead', r ? this.regimeText(r) : 'Alle Marktlagen', el('small', '', [`${num(rows.length, 0)} ${rows.length === 1 ? 'Versuch' : 'Versuche'}`, today(r) > 0 && `heute ${today(r)} ${today(r) === 1 ? 'Aktie' : 'Aktien'}`].filter(Boolean).join(' · '))), this.short(`trials/${r}`, rows, t => this.trialRow(t), 5))), h('div', 'acts', this.develop()));
+  }
+  trialRow(t) {
+    const pct = v => `${gain(v, 2)} %`, kv = (ico, k, val, cls) => h('div', 'kv', icon(ico), el('span', '', k), el('b', cls || '', val)), done = t.trades > 0 && t.vorsprung_pct !== null, gone = t.stand === 'verworfen', sure = t.trades >= 10;
+    return this.foldRow(`trial/${t.id}`, 'strat', [h('span', 'side', icon(gone ? 'close' : t.ki ? 'spark' : 'labor')), h('span', 'who', el('b', '', t.titel), h('small', '', gone && t.marktlage && [this.regimeText(t.marktlage), ' · '].flat(), t.herkunft)), h('span', 'mid', t.stand === 'bewaehrt' && h('span', 'chip ok', icon('check'), 'Bewährt'), t.kaeufe > 0 && h('span', 'chip', icon('wallet'), `${num(t.kaeufe, 0)} gekauft`), t.stand === 'wartet' ? el('span', 'chip', 'Startet bald') : t.trades > 0 && el('span', 'chip', `${num(t.trades, 0)} ${t.trades === 1 ? 'Trade' : 'Trades'}`)), h('span', 'end', el('b', done && sure ? tone(t.vorsprung_pct) : '', done ? pct(t.vorsprung_pct) : '–'), el('small', '', done ? `Ergebnis ${pct(t.netto_pct)}` : 'noch kein Trade'))],
+      t.stand === 'wartet' && el('p', '', 'Startet nach dem nächsten Tagesabschluss.'), t.grund && h('p', '', el('b', '', 'Verworfen: '), t.grund), t.warum && h('p', '', el('b', '', 'Idee: '), t.warum), h('p', '', el('b', '', 'Kauft: '), t.kaufen), h('p', '', el('b', '', 'Verkauft: '), t.verkaufen),
+      done && !sure && h('p', 'doubt', icon('warn'), `Erst ${num(t.trades, 0)} ${t.trades === 1 ? 'Trade' : 'Trades'}. Das kann Zufall sein.`), h('div', 'kvs', kv('trades', 'Auf dem Papier', `${num(t.trades, 0)} Trades${t.laufend ? `, ${num(t.laufend, 0)} laufen` : ''}`), kv('wallet', 'Käufe im Paper-Depot', num(t.kaeufe, 0)), done && kv('coins', 'Nach Gebühren je Trade', pct(t.netto_pct), tone(t.netto_pct)), done && kv('scale', 'Gegen den Markt je Trade', pct(t.vorsprung_pct), tone(t.vorsprung_pct)), t.seit && kv('history', 'Seit', clock(t.seit, {day: '2-digit', month: '2-digit', year: '2-digit'}))));
+  }
+  trialsGone(list) { return list.length > 0 && h('section', 'card', this.head('Verworfene Versuche', 'trash', null, el('small', '', 'je Trade gegen den Markt')), this.short('trials/gone', list, t => this.trialRow(t), 5)); }
   /* Auftrag an die KI: selbst eine Strategie suchen und prüfen */
   develop() {
     return this.source.chat && btn('ghost', '', async () => { this.go('chat'); await this.talk.load(); const job = this.talk.state?.verbunden && this.talk.state.befehle.find(b => b.id === 'forschen'); if (!job) return; if (this.talk.busy) this.toast({ok: false, text: 'Die KI arbeitet gerade.', hinweis: 'Warte, bis sie fertig ist.'}); else this.talk.say(job.id, job.name); }, icon('spark'), 'Strategie entwickeln');
   }
   /* Lange Listen beginnen kurz */
-  short(id, list, row) { const all = this.opened.has(id); return [(all ? list : list.slice(0, 8)).flatMap(row), list.length > 8 && btn('ghost rest', '', () => { all ? this.opened.delete(id) : this.opened.add(id); this.render(); }, icon(all ? 'up' : 'down'), all ? 'Weniger zeigen' : `Alle ${list.length} zeigen`)]; }
+  short(id, list, row, start = 8) { const all = this.opened.has(id); return [(all ? list : list.slice(0, start)).flatMap(row), list.length > start && btn('ghost rest', '', () => { all ? this.opened.delete(id) : this.opened.add(id); this.render(); }, icon(all ? 'up' : 'down'), all ? 'Weniger zeigen' : `Alle ${list.length} zeigen`)]; }
   /* Aufklappbare Zeile. Was offen ist, bleibt beim Neuzeichnen offen. */
   foldRow(id, cls, summary, ...detail) { const box = h('details', 'item feed ' + cls, h('summary', 'row', ...summary), h('div', 'detail', ...detail)); box.open = this.opened.has(id); box.ontoggle = () => box.open ? this.opened.add(id) : this.opened.delete(id); return box; }
   regimeText(code) { const c = REGIME_CODE[code]; return c ? [icon(c, 'reg-' + c), REGIMES[c][0]] : [code]; }
@@ -310,8 +326,8 @@ class Shell {
   }
   /* Versuchsbuch der KI: Vermutung, Urteil und Lehre. Die Zahlen stehen hinter einem Klick. */
   triesCard(b) {
-    if (!b) return null; const start = this.develop(); if (!b.zeilen.length) return start && h('section', 'card', this.head('Versuche der KI', 'spark'), el('p', 'quiet', 'Die KI hat noch nichts selbst ausprobiert. Auf deinen Auftrag stellt sie eine Vermutung auf und misst sie an alten Kursen nach.'), h('div', 'acts', start));
-    return h('section', 'card', this.head('Versuche der KI', 'spark', null, el('small', '', `${num(b.anzahl, 0)} gerechnet, ${num(b.bestanden, 0)} bestanden`)), this.short('tries', b.zeilen, v => this.tryRow(v)), start && h('div', 'acts', start));
+    if (!b) return null; const start = this.develop(); if (!b.zeilen.length) return start && h('section', 'card', this.head('Forschung der KI', 'spark'), el('p', 'quiet', 'Die KI hat noch nichts selbst erforscht. Auf deinen Auftrag stellt sie eine Vermutung auf und misst sie an alten Kursen nach.'), h('div', 'acts', start));
+    return h('section', 'card', this.head('Forschung der KI', 'spark', null, el('small', '', `${num(b.anzahl, 0)} gerechnet, ${num(b.bestanden, 0)} bestanden`)), this.short('tries', b.zeilen, v => this.tryRow(v)), start && h('div', 'acts', start));
   }
   tryRow(v) {
     const [name, ico] = {bedingung: ['Vermutung', 'eye'], strategie: ['Strategie', 'labor'], schlusspruefung: ['Schlussprüfung', v.bestanden ? 'check' : 'close']}[v.art] || [v.art, 'labor'], id = `try/${v.id}`;

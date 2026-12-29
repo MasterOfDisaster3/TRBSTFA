@@ -74,6 +74,8 @@ def trade_rows(state: Path, fees: FeeModel | None = None) -> list[dict]:
             if deal:
                 row["pnl"] = round(deal["pnl"], 2)
                 row["pnl_pct"] = round(deal["pnl"] / deal["cost"] * 100, 2) if deal.get("cost") else None
+        if deal.get("versuch"):  # aus dem Testbetrieb, nicht aus dem Repertoire
+            row["versuch"] = True
         out.append(row)
     return out
 
