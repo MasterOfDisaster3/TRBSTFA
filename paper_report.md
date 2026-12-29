@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,404.00 |
+| Startkapital | 10,000.00 | 9,405.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,439.07 |
-| **Depotwert gesamt** | **10,037.29** | **9,439.07** |
+| Liquidität (Cash) | 10,037.29 | 9,440.07 |
+| **Depotwert gesamt** | **10,037.29** | **9,440.07** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.13 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.14 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9404 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9405 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.15
-- MSFT (aufwaerts): hold – Kurs 459.77
-- NVDA (volatil): hold – Kurs 139.91; 1 neue Meldung(en), Sprachmodell: unveraendert (keine klare positive oder negative Richtung in den Schlagzeilen, lediglich Aktienvergleich ohne direkten Einfluss auf NVDA)
-- AMZN (aufwaerts): hold – Kurs 272.90
-- GOOGL (abwaerts): hold – Kurs 286.10
-- META (aufwaerts): hold – Kurs 724.21
-- JPM (seitwaerts): hold – Kurs 311.08
-- XOM (aufwaerts): hold – Kurs 163.10
-- KO (aufwaerts): hold – Kurs 94.67
-- SPY (seitwaerts): hold – Kurs 735.66
-- SH (abwaerts): hold – Kurs 33.36
+- AAPL (aufwaerts): hold – Kurs 343.30
+- MSFT (aufwaerts): hold – Kurs 459.78
+- NVDA (volatil): hold – Kurs 139.91
+- AMZN (aufwaerts): hold – Kurs 272.89
+- GOOGL (abwaerts): hold – Kurs 285.81
+- META (aufwaerts): hold – Kurs 723.41
+- JPM (seitwaerts): hold – Kurs 311.11
+- XOM (aufwaerts): hold – Kurs 163.13
+- KO (aufwaerts): hold – Kurs 94.64
+- SPY (seitwaerts): hold – Kurs 735.68
+- SH (abwaerts): hold – Kurs 33.35
 - PSQ (abwaerts): hold – Kurs 26.52
-- ANT (ipo): hold – IPO: abwarten – Kurs 152.60 außerhalb der Kaufzone 145.63–150.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 384.77; 2 neue Meldung(en), Sprachmodell: unveraendert (neuere Schlagzeilen deuten weder negativ noch positiv auf Tesla ein, sondern berichten über andere Unternehmen. Die Makroindikatoren weisen gemischte Trends auf, was keine klare Richtung gibt. Die Strategie rechnet auf derer Tageskerze, die erst zum Tagesabschluss sichtbar wird.)
-- PLTR (aufwaerts): hold – Kurs 208.14
-- COIN (abwaerts): hold – Kurs 95.25
-- AMD (aufwaerts): hold – Kurs 478.20
-- SMCI (abwaerts): hold – Kurs 26.46
+- ANT (ipo): hold – IPO: abwarten – Kurs 153.10 außerhalb der Kaufzone 145.68–151.01, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 384.92
+- PLTR (aufwaerts): hold – Kurs 208.21
+- COIN (abwaerts): hold – Kurs 95.28
+- AMD (aufwaerts): hold – Kurs 477.99
+- SMCI (abwaerts): hold – Kurs 26.52
 
 ## Portfolio (gehaltene Wertpapiere)
 

@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9404000221966748,
+  "fx_rate_to_eur": 0.940499973820836,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3747,6 +3747,10 @@
     {
       "time": "2026-12-29T18:19:01+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T18:24:01+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4336,6 +4340,7 @@
       "6896bbb0-03bb-3b01-ab61-6c9599402814",
       "a90359a0-e896-3a14-8bfd-e8daecd6b98e",
       "bc0d733c-2ad6-343f-ae2e-7708455c7ba5",
+      "56ad81cf-e896-3906-8cdd-20782585bac1",
       "1fe4393d-8584-4260-ac74-ddb6da7976bd",
       "7fe717c7-1804-4ecf-8f49-e696569ddf03",
       "161db970-aeb2-3a3c-95e4-d461d2a1e6dc",
@@ -4619,8 +4624,7 @@
       "91fd4095-adcb-36f6-8917-d8d4329037ff",
       "4bff6071-1937-3746-abdb-3cd9d03854a6",
       "356dd6cd-017b-31e7-9b4a-6e7f9bf6c8d9",
-      "c151d334-eaba-361d-8f2e-e4a9627d703d",
-      "7538f427-6a1d-36ce-9086-3704729d7ecc"
+      "c151d334-eaba-361d-8f2e-e4a9627d703d"
     ],
     "AMZN": [
       "fb855e62-d9b9-3a92-abb0-1e58ffef8dc3",
@@ -5993,7 +5997,7 @@
     "ANT": [
       "9050b9c9-51f0-4ad9-946b-69d29cb8028e",
       "7fe717c7-1804-4ecf-8f49-e696569ddf03",
-      "ebb1ed6e-6a28-45a8-b628-1434e373222f",
+      "141ffc38-93fd-3207-bb04-1302e4d136b5",
       "6a324e7b-9984-3260-a65a-14360504dc4c",
       "6a10c7dc-dbd2-3945-acb7-a1b16eafcb1f",
       "942f4eed-38ae-39d2-bb93-7eec7071e47e",
@@ -6010,6 +6014,7 @@
       "dcc4d07b-35b2-3487-89ee-29be0918edf7",
       "3e28a956-6db1-4248-8202-6d73a19c4c07",
       "f14295df-b02c-31d5-8862-3ad315609dd2",
+      "ebb1ed6e-6a28-45a8-b628-1434e373222f",
       "a352dd3e-d038-318d-9a79-d84cf84e9eb0",
       "4557159d-9845-371b-822b-00162a18f682",
       "cfe26d1d-8218-318f-b024-fde226a745a2",
@@ -6289,8 +6294,7 @@
       "a6e48621-4872-3c51-80c2-5167457eeb6a",
       "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
       "0dde9b67-939c-3515-b7a2-fc5a8c633981",
-      "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
-      "9b62f705-083a-3f46-8cf2-fe3481ef2cde"
+      "98d76ab8-550d-3ac0-a1e2-36cb12539b6c"
     ],
     "TSLA": [
       "d77544b5-9871-39fc-8699-e7db24258712",
@@ -6607,47 +6611,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T18:18:37+00:00",
-    "MSFT": "2026-12-29T18:18:34+00:00",
-    "NVDA": "2026-12-29T18:18:40+00:00",
-    "AMZN": "2026-12-29T18:18:41+00:00",
-    "GOOGL": "2026-12-29T18:18:40+00:00",
-    "META": "2026-12-29T18:18:45+00:00",
-    "JPM": "2026-12-29T18:18:34+00:00",
-    "XOM": "2026-12-29T18:18:43+00:00",
-    "KO": "2026-12-29T18:18:41+00:00",
-    "SPY": "2026-12-29T18:18:49+00:00",
-    "SH": "2026-12-29T18:18:27+00:00",
-    "PSQ": "2026-12-29T18:17:59+00:00",
-    "ANT": "2026-12-29T18:18:53+00:00",
-    "TSLA": "2026-12-29T18:18:52+00:00",
-    "PLTR": "2026-12-29T18:18:54+00:00",
-    "COIN": "2026-12-29T18:18:56+00:00",
-    "AMD": "2026-12-29T18:18:58+00:00",
-    "SMCI": "2026-12-29T18:18:48+00:00"
+    "AAPL": "2026-12-29T18:23:36+00:00",
+    "MSFT": "2026-12-29T18:23:38+00:00",
+    "NVDA": "2026-12-29T18:23:39+00:00",
+    "AMZN": "2026-12-29T18:23:40+00:00",
+    "GOOGL": "2026-12-29T18:23:40+00:00",
+    "META": "2026-12-29T18:23:43+00:00",
+    "JPM": "2026-12-29T18:23:33+00:00",
+    "XOM": "2026-12-29T18:23:21+00:00",
+    "KO": "2026-12-29T18:23:47+00:00",
+    "SPY": "2026-12-29T18:23:47+00:00",
+    "SH": "2026-12-29T18:19:12+00:00",
+    "PSQ": "2026-12-29T18:23:49+00:00",
+    "ANT": "2026-12-29T18:23:51+00:00",
+    "TSLA": "2026-12-29T18:23:53+00:00",
+    "PLTR": "2026-12-29T18:23:51+00:00",
+    "COIN": "2026-12-29T18:23:55+00:00",
+    "AMD": "2026-12-29T18:23:58+00:00",
+    "SMCI": "2026-12-29T18:23:58+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T13:53:46+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf eine mögliche Erleichterung für Apple in Bezug auf Komponentenlieferungen aus China und bezieht sich nicht direkt auf Apple. Das Ereignis ist eher firmenintern und hat keinen direkten Einfluss auf den Kurs. Die Makroökonomischen Indikatoren zeigten gemischte Trends, ",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T13:54:18+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht betraf den Konkurrenten Coinbase und beleuchtete einen technologischen Aspekt, der nicht direkt COIN betreffen sollte. Die volatilitätsbezogenen Indikatoren deuten auf eine allgemeine Beruhigung hin, was COIN unwahrscheinlich beeinflussen würde.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T13:54:22+00:00",
       "symbol": "AMD",
@@ -8552,6 +8536,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T18:23:41+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T18:23:53+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Der Text diskutiert die möglichen Reaktionen der Investoren auf ein Firmenereignis und weist keine direkten, bereits eingetretenen oder angekündigten Ereignisse aus der Technologiebranche oder von Macquarie Tech Group auf. Die Geopolitik und die makroökonomischen Indikatoren deuten auf Unsicherheite",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8559,15 +8562,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 152.6,
+      "last": 153.1,
       "anchor": 114.48,
       "zone": [
-        145.63,
-        150.92
+        145.68,
+        151.01
       ],
       "action": "abwarten",
-      "why": "Kurs 152.60 außerhalb der Kaufzone 145.63–150.92, kein Ausbruch",
-      "time": "2026-12-29T18:18:53+00:00"
+      "why": "Kurs 153.10 außerhalb der Kaufzone 145.68–151.01, kein Ausbruch",
+      "time": "2026-12-29T18:23:51+00:00"
     }
   },
   "news_block": {
@@ -8675,7 +8678,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T18:19:01+00:00",
+    "time": "2026-12-29T18:24:01+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
