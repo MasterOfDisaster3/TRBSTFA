@@ -110,5 +110,7 @@ Langsame Trendregeln kaufen auf den Aktien des Bots so selten, dass ein Versuch 
 - Die Turtles handelten Rohstoffe, Zinsen und Währungen in beide Richtungen. Auf Aktien zahlen ihre vielen kleinen Käufe vor allem Gebühren.
 - O'Neil und Minervini verlangen dazu wachsende Gewinne. Das fehlt im Nachbau, nicht aber bei FFTY.
 - Drei der sechs Fonds ohne Kurse enden bei Yahoo 2021, 2024 und Anfang 2026 und sind vermutlich geschlossen. Das Bild der Fonds ist damit eher zu gut.
+- Yahoo rechnet nach Abspaltungen manchmal alte Kurse herunter, die Dividenden davor aber nicht. Dann entstehen erfundene Gewinne. Bei den Aktien aus Abschnitt 1 fand die Suche zwei Fälle, Danaher
+  (05.07.2016) und Xerox (03.01.2017). Solche Fehler schönen Regeln, die starke Aktien kaufen, am „nein“ ändern sie also nichts.
 - GMOM beginnt bei Yahoo erst Ende 2018. GLRE springt am 30.09.2008 um 28 % und am nächsten Tag zurück, auf den ganzen Zeitraum hebt sich das auf.
 - „Netto je Kauf“ der Turtles in der Ausgabe des Programms wiegt Käufe, die gleich ausgestoppt wurden, zu stark. Entscheidend ist das Alpha.
