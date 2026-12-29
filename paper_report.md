@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,369.00 |
+| Startkapital | 10,000.00 | 9,368.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,403.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,403.94** |
+| Liquidität (Cash) | 10,037.29 | 9,402.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,402.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.36 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.78
-- MSFT (aufwaerts): hold – Kurs 462.21
-- NVDA (volatil): hold – Kurs 141.84
-- AMZN (aufwaerts): hold – Kurs 273.22
-- GOOGL (abwaerts): hold – Kurs 287.42; 3 neue Meldung(en), Sprachmodell: neu_pruefen (neue technische Herausforderung durch Cyberattacke und vergleichende AI-Marktberichte könnten die Geschäftsprozesse und -modelle von Google beeinflussen.)
-- META (aufwaerts): hold – Kurs 727.44
-- JPM (seitwaerts): hold – Kurs 311.38
-- XOM (aufwaerts): hold – Kurs 162.88
-- KO (aufwaerts): hold – Kurs 94.09
-- SPY (seitwaerts): hold – Kurs 737.31
-- SH (abwaerts): hold – Kurs 33.28
-- PSQ (abwaerts): hold – Kurs 26.39
-- ANT (ipo): hold – IPO: abwarten – Kurs 158.48 außerhalb der Kaufzone 146.21–152.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 386.65; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen deuten auf eine nominelle Verlustbilanz für Tesla und SpaceX hin, was zwar relevant ist, aber nicht unmittelbar die Kursentwicklung von Tesla beeinflusst. Die strategische Position bleibt unverändert, da es sich um eine Bilanzveröffentlichung handelt, die zum Ende des Geschäft)
-- PLTR (aufwaerts): hold – Kurs 209.66; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine allgemeine Anmerkung und eine Warnung von einem Investor bezüglich Palantirs AI-Position. Dieses Ereignis tritt im Kontext gemischt positiver und negativer Nachrichten in einem neutralen Makroumfeld auf. Da die Strategie auf Tageskerzen basiert und die nächste Ker)
-- COIN (abwaerts): hold – Kurs 97.28; 1 neue Meldung(en), Sprachmodell: unveraendert (Die berichteten Diebstähle bei Coinbase haben nur einen geringen Einfluss und bestätigen die allgemeine negativerne Lage. Da die Strategie auf Tageskerzen basiert, wird sie noch warten, bis die nächste Kerze abgeschlossen ist.)
-- AMD (aufwaerts): hold – Kurs 482.25
-- SMCI (abwaerts): hold – Kurs 26.69
+- AAPL (aufwaerts): hold – Kurs 343.74
+- MSFT (aufwaerts): hold – Kurs 461.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Mikroelektronik-Sektor-Risiko und AI-Boom-Spezifikation sind noch unspezifisch, und die Schlagzeilen weisen weder klare negative noch positive Trends hin. Die wöchentliche Dynamik ist neutral.)
+- NVDA (volatil): hold – Kurs 141.64; 1 neue Meldung(en), Sprachmodell: unveraendert (keine klare positive oder negative Nachricht, die den Kurs beeinflussen könnte)
+- AMZN (aufwaerts): hold – Kurs 273.23
+- GOOGL (abwaerts): hold – Kurs 287.33
+- META (aufwaerts): hold – Kurs 727.29
+- JPM (seitwaerts): hold – Kurs 311.22
+- XOM (aufwaerts): hold – Kurs 162.87
+- KO (aufwaerts): hold – Kurs 94.16
+- SPY (seitwaerts): hold – Kurs 737.11
+- SH (abwaerts): hold – Kurs 33.29
+- PSQ (abwaerts): hold – Kurs 26.40
+- ANT (ipo): hold – IPO: abwarten – Kurs 158.83 außerhalb der Kaufzone 146.25–152.16, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 386.61; 1 neue Meldung(en), Sprachmodell: unveraendert (Der aktuelle geopolitische Konflikt und die gemischten Makroindikatoren deuten weder auf einen klaren Kauf- noch Verkaufsbefehl hin. Die Schlagzeilen beziehen sich auf den allgemeinen Markt und nicht spezifisch auf Tesla. Das aktuelle Strategie-Vorgehen, das auf den Kursverlauf der nächsten Kerze an)
+- PLTR (aufwaerts): hold – Kurs 209.59; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf allgemeine Markt- und Geopolitik-Aspekte und weisen keinen direkten Einfluss auf PLTR auf. Die Makroindikatoren weisen ebenfalls keine starke Trends auf, die die Situation für PLTR dramatisch ändern würden. Deshalb bleibt die Strategie unverändert.)
+- COIN (abwaerts): hold – Kurs 97.00; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen den Allgemeinmarkt und die Geopolitik, was im aktuellen Strategiezeitrahmen nicht spezifisch auf COIN einwirkt. Die Marktbewegungen zeigen geringe bis moderate Volatilität, was im Moment keine eindeutige Handlungsanweisung für COIN liefert.)
+- AMD (aufwaerts): hold – Kurs 480.63; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
+- SMCI (abwaerts): hold – Kurs 26.66
 
 ## Portfolio (gehaltene Wertpapiere)
 
