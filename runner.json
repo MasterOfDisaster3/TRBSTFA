@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9376000207446293,
+  "fx_rate_to_eur": 0.9379999885945322,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3623,6 +3623,10 @@
     {
       "time": "2026-12-29T15:58:40+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T16:03:46+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -5543,6 +5547,7 @@
       "e6d2bd37-117a-30b5-bf77-270d65059a6a",
       "e95e9382-8049-3d06-8c80-1dbb94f80231",
       "92c2f3c1-8cc0-395e-821c-c40ad3dacaca",
+      "0bd14f47-9760-3c5b-b846-bd123daae8a8",
       "d6551608-a841-3f8a-a650-341800b29400",
       "c6572e70-b51e-3b9f-ac7f-8d3b093d6a38",
       "d88ad7be-c828-3f10-b478-fecd27d5278b",
@@ -5594,6 +5599,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "1e62e9f2-2e00-3a73-9010-91ce14e4dbc6",
       "a848d4e5-3a8d-3509-944f-e89c6622fb93",
       "abdaa8ea-e246-330c-94f9-c3f46ddcb6bc",
       "16ed7f90-07cd-33f6-bc74-4b3ef6c688ac",
@@ -5607,13 +5613,13 @@
       "d2665672-ff3a-3c68-9d10-0b6ec3ffd299",
       "946d7db0-3670-3784-8f60-652a60c69efe",
       "f020367a-9f10-3692-b80c-b6da7b697906",
-      "bca12971-667d-36d1-9efa-d1990aae744f",
       "2922cff4-5d2d-4763-8c7a-400b8e1bc389",
       "068e94c1-bf38-3d6a-9b10-4590cd978eca",
       "ea58585c-d7a5-3d65-aafa-2d076c302802",
       "4d7436cc-f632-3dae-9428-38b64047243f",
       "8e52c305-699e-37d3-b8ed-44acba7418ec",
       "bec8dcaf-0256-3d5a-bfb4-37fd61377164",
+      "bca12971-667d-36d1-9efa-d1990aae744f",
       "884e0714-ae99-3154-92db-ef1f9b638add",
       "d0d44665-4abd-35cd-856b-728008204817",
       "cf003799-93f0-326d-91fe-e56d5ed2a418",
@@ -6349,12 +6355,12 @@
       "cab9a3b5-03b1-3a61-8edd-75f4ee39a6fe",
       "5c8348ce-0b02-3ed7-ac8d-e88fa5077347",
       "e3829b2b-6a71-39a6-b9cd-bdd697fae20f",
-      "5c33d0c8-43ba-3097-95a7-1097e0872e03",
+      "8c2ac28f-0b17-33d8-8be6-d3ae41ff4092",
       "b9a0cecc-1776-3edc-8157-f0eeb757fd00",
       "1f3e07e9-710b-3fff-9491-3644f0a1458f",
       "3b1cdcf0-d0aa-334b-9042-dba51cba71e5",
+      "5c33d0c8-43ba-3097-95a7-1097e0872e03",
       "3db81760-cf55-3e06-9418-2d5656e20951",
-      "8c2ac28f-0b17-33d8-8be6-d3ae41ff4092",
       "2dada888-0262-3b81-a23a-f033e18f15d0",
       "3b0828d8-7721-3a75-9f82-7496615bdb6b",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
@@ -6446,46 +6452,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T15:58:19+00:00",
-    "MSFT": "2026-12-29T15:58:14+00:00",
-    "NVDA": "2026-12-29T15:58:21+00:00",
-    "AMZN": "2026-12-29T15:58:23+00:00",
-    "GOOGL": "2026-12-29T15:58:22+00:00",
-    "META": "2026-12-29T15:58:23+00:00",
-    "JPM": "2026-12-29T15:58:17+00:00",
-    "XOM": "2026-12-29T15:58:21+00:00",
-    "KO": "2026-12-29T15:58:26+00:00",
-    "SPY": "2026-12-29T15:58:30+00:00",
-    "SH": "2026-12-29T15:58:27+00:00",
-    "PSQ": "2026-12-29T15:58:31+00:00",
-    "ANT": "2026-12-29T15:58:33+00:00",
-    "TSLA": "2026-12-29T15:58:33+00:00",
-    "PLTR": "2026-12-29T15:58:34+00:00",
-    "COIN": "2026-12-29T15:58:36+00:00",
-    "AMD": "2026-12-29T15:58:37+00:00",
-    "SMCI": "2026-12-29T15:58:38+00:00"
+    "AAPL": "2026-12-29T16:03:20+00:00",
+    "MSFT": "2026-12-29T16:03:21+00:00",
+    "NVDA": "2026-12-29T16:03:23+00:00",
+    "AMZN": "2026-12-29T16:03:23+00:00",
+    "GOOGL": "2026-12-29T16:03:25+00:00",
+    "META": "2026-12-29T16:03:24+00:00",
+    "JPM": "2026-12-29T16:03:27+00:00",
+    "XOM": "2026-12-29T16:03:09+00:00",
+    "KO": "2026-12-29T16:03:23+00:00",
+    "SPY": "2026-12-29T16:03:36+00:00",
+    "SH": "2026-12-29T16:03:33+00:00",
+    "PSQ": "2026-12-29T16:03:34+00:00",
+    "ANT": "2026-12-29T16:03:39+00:00",
+    "TSLA": "2026-12-29T16:03:39+00:00",
+    "PLTR": "2026-12-29T16:03:36+00:00",
+    "COIN": "2026-12-29T16:03:40+00:00",
+    "AMD": "2026-12-29T16:03:38+00:00",
+    "SMCI": "2026-12-29T16:03:40+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T11:45:07+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Nicht genug kursrelevante Informationen in den Schlagzeilen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T11:45:11+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T11:45:17+00:00",
       "symbol": "KO",
@@ -8390,6 +8377,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T16:03:30+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet darauf hin, dass die Erdölpreise hoch bleiben und die Upstream-Business-Performance von ExxonMobil möglicherweise davon profitieren könnte. Da dies kein klar negatives Ereignis ist und keine spezifischen Firmenänderungen bekannt sind, bereitet die Strategie keine Änderungen vo",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T16:03:34+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf die Ratenung von Schulden und zeigt keine direkten Kurswirkungen für Coca-Cola KO. Das Ereignis ist eher finanzieller Natur und nicht firmenspezifisch. Die aktuelle Strategie rechnet auf der Tagesbasis, und da keine klaren Kursbewegungen erwartet werden, bleibt die S",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8397,15 +8404,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 157.89,
+      "last": 157.1,
       "anchor": 114.48,
       "zone": [
-        146.16,
-        151.97
+        146.08,
+        151.81
       ],
       "action": "abwarten",
-      "why": "Kurs 157.89 außerhalb der Kaufzone 146.16–151.97, kein Ausbruch",
-      "time": "2026-12-29T15:58:33+00:00"
+      "why": "Kurs 157.10 außerhalb der Kaufzone 146.08–151.81, kein Ausbruch",
+      "time": "2026-12-29T16:03:39+00:00"
     }
   },
   "news_block": {
@@ -8513,7 +8520,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T15:58:40+00:00",
+    "time": "2026-12-29T16:03:46+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

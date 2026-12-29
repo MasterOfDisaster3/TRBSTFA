@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,376.00 |
+| Startkapital | 10,000.00 | 9,380.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,410.96 |
-| **Depotwert gesamt** | **10,037.29** | **9,410.96** |
+| Liquidität (Cash) | 10,037.29 | 9,414.98 |
+| **Depotwert gesamt** | **10,037.29** | **9,414.98** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.23 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.25 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9376 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9380 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Bis zum nächsten Widerstand ist weniger als das Doppelte des möglichen Verlusts drin
-- PSQ (abwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Kurs 157.89 außerhalb der Kaufzone 146.16–151.97, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 343.70
+- MSFT (aufwaerts): hold – Kurs 461.21
+- NVDA (volatil): hold – Kurs 141.18
+- AMZN (aufwaerts): hold – Kurs 272.64
+- GOOGL (abwaerts): hold – Kurs 285.20
+- META (aufwaerts): hold – Kurs 725.47
+- JPM (seitwaerts): hold – Kurs 311.08
+- XOM (aufwaerts): hold – Kurs 162.72; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet darauf hin, dass die Erdölpreise hoch bleiben und die Upstream-Business-Performance von ExxonMobil möglicherweise davon profitieren könnte. Da dies kein klar negatives Ereignis ist und keine spezifischen Firmenänderungen bekannt sind, bereitet die Strategie keine Änderungen vo)
+- KO (aufwaerts): hold – Kurs 94.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf die Ratenung von Schulden und zeigt keine direkten Kurswirkungen für Coca-Cola KO. Das Ereignis ist eher finanzieller Natur und nicht firmenspezifisch. Die aktuelle Strategie rechnet auf der Tagesbasis, und da keine klaren Kursbewegungen erwartet werden, bleibt die S)
+- SPY (seitwaerts): hold – Kurs 736.51
+- SH (abwaerts): hold – Kurs 33.32
+- PSQ (abwaerts): hold – Kurs 26.43
+- ANT (ipo): hold – IPO: abwarten – Kurs 157.10 außerhalb der Kaufzone 146.08–151.81, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 386.34
+- PLTR (aufwaerts): hold – Kurs 209.32
+- COIN (abwaerts): hold – Kurs 96.81
+- AMD (aufwaerts): hold – Kurs 481.46
+- SMCI (abwaerts): hold – Kurs 26.61
 
 ## Portfolio (gehaltene Wertpapiere)
 
