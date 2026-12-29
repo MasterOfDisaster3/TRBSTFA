@@ -3179,6 +3179,10 @@
     {
       "time": "2026-12-29T06:04:30+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T06:34:21+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -5207,6 +5211,7 @@
       "b1e04d22-df21-36ce-8e1b-6a7a7c93165e",
       "2e516e15-9075-3d43-9d77-d36fc9a86a5e",
       "10a637f4-d6ce-3645-b3e5-61522c40dbdf",
+      "d2e92ec7-d3c9-3be7-b714-5685897484ac",
       "38f9dd10-c1a9-3e02-9c1a-e38fe0ca26c0",
       "3c2e9a44-7dc7-3cb0-ac5a-fc3304681a32",
       "dd7bd418-bb53-3865-8ed1-eecf3155e1ae",
@@ -5347,8 +5352,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5362,7 +5367,7 @@
       "277be4de-c1ae-3125-bb9c-ad53cc1a25d6",
       "557b198e-91d3-3883-83f4-e15dc748f861",
       "ee5f01a7-b2e7-3291-8ac4-ae2a24bea477",
-      "96ed33e8-6b4a-3f6c-b99f-84282d903b8e",
+      "0ce3693a-6dad-3195-87c2-3cefde01b725",
       "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "0ee9153d-e6c1-3122-a4cf-0f4489472976",
       "e69007fb-3e11-3ffd-aff5-9966505d92cd",
@@ -5371,6 +5376,7 @@
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
       "9a2fa408-9764-3b20-ac39-fe3bd4eca26e",
       "e168172c-41d3-335f-9fbc-2d80fc97ba78",
+      "96ed33e8-6b4a-3f6c-b99f-84282d903b8e",
       "31519225-8ef0-35dc-99f5-6a196099f572",
       "3c2e9a44-7dc7-3cb0-ac5a-fc3304681a32",
       "e579d7b4-ca16-3edf-a1ec-b7ae48480630",
@@ -5650,8 +5656,7 @@
       "eb4426a9-9e97-3bc6-8e7c-a448fefe3408",
       "7219ec65-c255-380d-ba2d-f12e3c1c537a",
       "b9190b52-7c44-3e55-9753-723f509d2da4",
-      "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
-      "f84a5d13-af78-32ef-bd0c-42748743cc9a"
+      "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a"
     ],
     "TSLA": [
       "63472938-fdca-33a6-9ba3-5a2123eb7615",
@@ -5900,25 +5905,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:04:06+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T17:04:13+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:04:14+00:00",
       "symbol": "TSLA",
@@ -7818,6 +7804,24 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T06:34:11+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T06:34:15+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7911,7 +7915,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T06:04:30+00:00",
+    "time": "2026-12-29T06:34:21+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

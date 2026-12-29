@@ -15,9 +15,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (keine klaren positive oder negativen Ereignisse im Schlagzeilenbericht; Mikrochipmangel und Zinssatzentwicklung sind allgemeine Themen ohne direkte Auswirkung auf NVDA.)
+- NVDA (volatil): hold – Kurs 141.85
 - AMZN (aufwaerts): hold – Kurs 274.04
-- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (mischte Nachrichten und technische Entwicklungen haben nur kurzfristige Auswirkungen, keine klare Negativträchtigkeit.)
+- GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
