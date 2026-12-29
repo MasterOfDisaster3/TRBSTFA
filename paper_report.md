@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,403.00 |
+| Startkapital | 10,000.00 | 9,402.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,438.06 |
-| **Depotwert gesamt** | **10,037.29** | **9,438.06** |
+| Liquidität (Cash) | 10,037.29 | 9,437.06 |
+| **Depotwert gesamt** | **10,037.29** | **9,437.06** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.20 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.19 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9403 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9402 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.47
-- MSFT: kein aktueller Kurs (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>)
-- NVDA (volatil): hold – Kurs 140.53
-- AMZN (aufwaerts): hold – Kurs 273.13
-- GOOGL (abwaerts): hold – Kurs 286.64
-- META (aufwaerts): hold – Kurs 724.96
-- JPM (seitwaerts): hold – Kurs 311.30
-- XOM (aufwaerts): hold – Kurs 163.08
-- KO (aufwaerts): hold – Kurs 94.60
-- SPY (seitwaerts): hold – Kurs 736.09
-- SH (abwaerts): hold – Kurs 33.33
-- PSQ (abwaerts): hold – Kurs 26.49
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.23 außerhalb der Kaufzone 145.79–151.24, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.51
-- PLTR (aufwaerts): hold – Kurs 208.46
-- COIN (abwaerts): hold – Kurs 96.52; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- AMD (aufwaerts): hold – Kurs 480.06
-- SMCI (abwaerts): hold – Kurs 26.53
+- AAPL (aufwaerts): hold – Kurs 342.58; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen vergleichen Apple mit Alphabet im Kontext von AI, was keine direkte Kursrelevanz für Apple hat. Die Makroökonomischen Indikatoren sind gemischt, aber keine der Negativen hat einen direkten Einfluss auf Apple. Die Voraussagen von Kommentatoren sind nicht Kursrelevante Ereignisse.)
+- MSFT (aufwaerts): hold – Kurs 459.89
+- NVDA (volatil): hold – Kurs 140.39; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beinhalten Meinungen und Prognosen, die noch keine offiziellen Ankündigungen sind. Die Makrodaten sind geringfügig und weisen keine klare Tendenz auf. Die Aktie ist nicht im Portfolio und es gibt keine direkten Firmenereignisse, die die Strategie beeinflussen.)
+- AMZN (aufwaerts): hold – Kurs 272.87
+- GOOGL (abwaerts): hold – Kurs 286.56; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf einen Vergleich zwischen Alphabet (GOOGL) und Apple im Kontext der AI-Stocks und stellen keine firmenspezifischen Ereignisse dar, sondern generelle Marktdebatte. Die makroökonomischen Indikatoren zeigen eine gemischte Tendenz ohne eindeutigen negativen Trend, der d)
+- META (aufwaerts): hold – Kurs 724.74
+- JPM (seitwaerts): hold – Kurs 311.33
+- XOM (aufwaerts): hold – Kurs 163.20
+- KO (aufwaerts): hold – Kurs 94.61
+- SPY (seitwaerts): hold – Kurs 735.94
+- SH (abwaerts): hold – Kurs 33.34
+- PSQ (abwaerts): hold – Kurs 26.50
+- ANT (ipo): hold – IPO: abwarten – Kurs 153.35 außerhalb der Kaufzone 145.70–151.06, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.01
+- PLTR (aufwaerts): hold – Kurs 208.12
+- COIN (abwaerts): hold – Kurs 96.20
+- AMD (aufwaerts): hold – Kurs 480.07; 1 neue Meldung(en), Sprachmodell: unveraendert (negatives Lagebild und Marktdepression, keine direkt betreffenden Firmenereignisse)
+- SMCI (abwaerts): hold – Kurs 26.49
 
 ## Portfolio (gehaltene Wertpapiere)
 
