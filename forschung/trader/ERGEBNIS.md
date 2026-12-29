@@ -181,6 +181,25 @@ US-Aktienmarkt bis 30.10.2026, Stand `4a35713`, ein Lauf, Selbsttests 5 von 5 be
 - **Weihnachtsrallye:** An den sieben Tagen stieg der Markt im Mittel um 0,17 % je Tag, sonst um 0,03 %. Das sind rund 1 % im Jahr, zuletzt eher die Hälfte. Bei sieben Regeln und 53 Jahreswechseln ist das ein Hinweis, kein
   Beleg. Deshalb folgt die Wiederholung in anderen Ländern (Nachtrag 8).
 
+## 10. Weihnachtsrallye außerhalb der USA: bestätigt (Nachtrag 8 des Prüfplans)
+
+Juli 1990 bis Oktober 2026, 36 Jahreswechsel, Stand `bb83255`, ein Lauf, Selbsttests 6 von 6 bestanden, mit eigenem Code nachgerechnet. In Dollar, nach 0,05 % je Kauf und je Verkauf.
+
+| Region | davon im Plus | Punkte je Tag: Weihnachten | andere Monatswechsel | übrige Tage | Alpha (t) | Hälften |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Europa | 30 | 16,2 | 6,9 | 2,0 | +1,2 % (3,09) | +1,5 % und +0,8 % |
+| Japan | 27 | 13,4 | 6,1 | 0,7 | +1,0 % (2,58) | +0,9 % und +1,1 % |
+| Asien-Pazifik ohne Japan | 28 | 22,8 | 8,2 | 2,0 | +1,7 % (3,88) | +1,5 % und +1,9 % |
+| **alle drei, entscheidet** | 30 | 17,5 | 7,0 | 1,5 | **+1,3 % (4,04)** | +1,3 % und +1,3 % |
+
+Punkte je Tag sind hundertstel Prozent über dem Geldzins, ohne Kosten.
+
+- **Das ist die erste bekannte Regel, die eine Wiederholung besteht.** Ein Weihnachtsfenster brachte im Mittel 1,5 % über dem Geldzins, mehr als die elf anderen Monatswechsel (t = 2,96). Mit nur einem Wert je
+  Jahreswechsel gerechnet bleibt t bei 4,75, ohne die drei besten Jahre bei 4,23.
+- **Kein unabhängiger zweiter Beweis:** Börsen bewegen sich weltweit gemeinsam. In den USA selbst ist der Effekt schwächer geworden, ohne die drei besten Jahre sinkt dort t auf 1,82.
+- **Alles in Dollar:** Fällt der Dollar um den Jahreswechsel, sieht das hier wie ein Aktiengewinn aus. Deshalb folgt die Rechnung in Euro (Nachtrag 9).
+- Die Fenster enthalten auch Feiertage, an denen viele Börsen zu sind. Das drückt die Punkte je Tag, nicht das Alpha pro Jahr. Bemerkt vor dem Ergebnis.
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.

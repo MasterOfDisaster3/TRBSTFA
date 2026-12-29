@@ -2,9 +2,10 @@
 
     python kalender.py usa ORDNER [ERGEBNIS.md]
     python kalender.py regionen ORDNER [ERGEBNIS.md]    # Weihnachtsrallye außerhalb der USA, Nachtrag 8
+    python kalender.py euro ORDNER [ERGEBNIS.md]        # dasselbe in Euro gerechnet, Nachtrag 9
 
 ORDNER/french-taeglich enthält die Tagesfaktoren von Kenneth French (alle US-Aktien seit 1926), ORDNER/trader/kalender dieselben für Europa, Japan und
-Asien-Pazifik (seit 1990). Schreibt Ergebnisse, keine Kurse.
+Asien-Pazifik (seit 1990), dazu eurofxref-hist.csv, die Referenzkurse der EZB (seit 1999). Schreibt Ergebnisse, keine Kurse.
 """
 
 from __future__ import annotations
@@ -173,22 +174,54 @@ def urteil_regionen(zeilen: list[dict]) -> str:
     return "bestätigt" if e["t"] >= 2 else "offen"
 
 
-def bericht_regionen(zeilen: list[dict]) -> str:
+def in_euro(d: pd.DataFrame, dollar_je_euro: pd.Series) -> pd.DataFrame:
+    """Rendite für jemanden, der in Euro rechnet. Als Geldzins gilt weiter der amerikanische, über sieben Tage macht das kaum etwas aus."""
+    kurs = dollar_je_euro.reindex(d.index, method="ffill")
+    d = d.assign(ueber=(1 + d["ueber"] + d["geld"]) * kurs.shift(1) / kurs - 1 - d["geld"])
+    return d[kurs.shift(1).notna()]
+
+
+def bericht_euro(usa: pd.DataFrame, daten: dict[str, pd.DataFrame], dollar_je_euro: pd.Series) -> str:
+    """Die drei Regionen in Euro entscheiden. Zum Vergleich dieselben Jahre in Dollar, dazu die USA und der Dollar selbst."""
+    z, euro = md.num, {k: in_euro(d, dollar_je_euro) for k, d in daten.items()}
+    ab = max(d.index[0] for d in euro.values())
+    dollar = pd.DataFrame({"ueber": in_euro(usa * 0, dollar_je_euro)["ueber"], "geld": 0.0}).loc[ab:]
+    fenster = monatsfenster(usa.index, dollar.index)
+    x = dollar["ueber"].to_numpy()
+    paar = {"USA": usa}
+    return "\n".join((
+        bericht_regionen(regionen(usa.index, euro), "Weihnachtsrallye außerhalb der USA, in Euro"),
+        bericht_regionen(regionen(usa.index, {k: d.loc[ab:] for k, d in daten.items()}), "Zum Vergleich: dieselben Jahre in Dollar").rsplit("\n\n", 1)[0] + "\n",
+        bericht_regionen(regionen(usa.index, {k: in_euro(d, dollar_je_euro) for k, d in paar.items()})[:1], "Zur Ansicht: US-Aktien in Euro").rsplit("\n\n", 1)[0] + "\n",
+        bericht_regionen(regionen(usa.index, {k: d.loc[ab:] for k, d in paar.items()})[:1], "Zur Ansicht: US-Aktien in Dollar").rsplit("\n\n", 1)[0] + "\n",
+        f"Der Dollar selbst gegen den Euro, Punkte je Tag: Weihnachten {z(x[fenster == 12].mean() * 1e4, 1)}, andere Monatswechsel {z(x[(fenster > 0) & (fenster != 12)].mean() * 1e4, 1)}, "
+        f"übrige Tage {z(x[fenster == 0].mean() * 1e4, 1)}.\n"))
+
+
+def bericht_regionen(zeilen: list[dict], titel: str = "Weihnachtsrallye außerhalb der USA, in Dollar") -> str:
     p, z = md.pct, md.num
-    out = [f"## Weihnachtsrallye außerhalb der USA, {zeilen[-1]['von']:%d.%m.%Y} bis {zeilen[-1]['bis']:%d.%m.%Y}", "",
+    out = [f"## {titel}, {zeilen[-1]['von']:%d.%m.%Y} bis {zeilen[-1]['bis']:%d.%m.%Y}", "",
            "| Region | Jahreswechsel | davon im Plus | Punkte je Tag: Weihnachten | andere Monatswechsel | t des Unterschieds | übrige Tage | Alpha nach Kosten (t) | Hälften |", "| --- |" + " --- |" * 8]
     for e in zeilen:
         g = e["gewonnen"]
         out.append(f"| {e['name']} | {len(g)} | {int((g > 0).sum())} | {z(e['je_tag'][0], 1)} | {z(e['andere'], 1)} | {z(e['mehr_t'])} | {z(e['je_tag'][1], 1)} | {p(e['alpha'])} ({z(e['t'])}) | "
                    f"{p(e['haelften'][0])} und {p(e['haelften'][1])} |")
-    return "\n".join(out) + f"\n\nUrteil: **{urteil_regionen(zeilen)}**. Punkte je Tag: hundertstel Prozent über dem Geldzins, ohne Kosten, in Dollar.\n"
+    return "\n".join(out) + f"\n\nUrteil: **{urteil_regionen(zeilen)}**. Punkte je Tag: hundertstel Prozent über dem Geldzins, ohne Kosten.\n"
 
 
 def main() -> None:
     was, folder, *ziel = sys.argv[1:]
     folder = Path(folder).expanduser()
     usa = lies(folder / "french-taeglich")
-    text = bericht(usa) if was == "usa" else bericht_regionen(regionen(usa.index, {k: lies(folder / "trader" / "kalender", v) for k, v in REGIONEN.items()}))
+    if was == "usa":
+        text = bericht(usa)
+    else:
+        daten = {k: lies(folder / "trader" / "kalender", v) for k, v in REGIONEN.items()}
+        if was == "euro":
+            ezb = pd.read_csv(folder / "trader" / "kalender" / "eurofxref-hist.csv", index_col="Date", parse_dates=["Date"], na_values="N/A")["USD"]
+            text = bericht_euro(usa, daten, ezb.dropna().sort_index())
+        else:
+            text = bericht_regionen(regionen(usa.index, daten))
     print(text)
     if ziel:
         Path(ziel[0]).write_text(text)

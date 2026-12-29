@@ -91,6 +91,22 @@ class Kalender(unittest.TestCase):
         self.assertGreater(z[-1]["mehr_t"], 3)
         self.assertNotIn("nan", k.bericht_regionen(z))
 
+    def test_euro(self):
+        d = pd.DataFrame({"ueber": [0.0, 0.02, 0.0], "geld": 0.0}, pd.to_datetime(["2020-01-02", "2020-01-03", "2020-01-06"]))
+        kurs = pd.Series([1.0, 1.02, 1.0], d.index)  # Dollar je Euro: erst fällt der Dollar, dann steigt er
+        self.assertEqual([round(x, 6) for x in k.in_euro(d, kurs)["ueber"]], [0.0, 0.02])
+        usa = markt(1)
+        daten = {n: markt(i + 5, "1990-07-02") for i, n in enumerate(k.REGIONEN)}
+        weihnachten = pd.Series(k.weihnachten(usa), usa.index)
+        fx = pd.Series(np.cumprod(1 + np.where(weihnachten["1999-01-04":], 0.003, 0.0)), usa.loc["1999-01-04":].index)
+        for x in daten.values():  # der ganze scheinbare Vorteil ist der fallende Dollar
+            x.loc[k.weihnachten(x), "ueber"] += 0.003
+        self.assertEqual(k.urteil_regionen(k.regionen(usa.index, daten)), "bestätigt")
+        self.assertNotEqual(k.urteil_regionen(k.regionen(usa.index, {n: k.in_euro(x, fx) for n, x in daten.items()})), "bestätigt")
+        text = k.bericht_euro(usa, daten, fx)
+        self.assertNotIn("nan", text)
+        self.assertIn("Weihnachten -2", text)
+
 
 if __name__ == "__main__":
     unittest.main()

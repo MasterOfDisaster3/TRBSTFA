@@ -236,6 +236,19 @@ Erscheinen (Tagesdaten von Kenneth French, in Dollar, `kalender.py regionen`).
 - **Zur Ansicht:** Ist Weihnachten besser als die elf anderen Monatswechsel, oder ist es nur einer davon?
 - **Grenze:** Börsen steigen und fallen weltweit gemeinsam. Ein Bestehen wäre deshalb kein unabhängiger zweiter Beweis, ein Scheitern spräche aber klar gegen die Regel. Es sind nur 36 Jahreswechsel.
 
+## Nachtrag 9: Weihnachtsrallye in Euro, festgelegt am 29.12.2026 nach Nachtrag 8
+
+Außerhalb der USA bestand die Weihnachtsrallye mit t = 4,04, aber in Dollar gerechnet. Wer in Euro rechnet, hat nichts davon, wenn in diesen Tagen nur der Dollar fällt (`kalender.py euro`).
+
+- **Rechnung:** dieselben drei Regionen und Tage, umgerechnet mit den [Referenzkursen der EZB](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) ab Januar 1999. Das
+  sind noch 27 Jahreswechsel. An Tagen ohne neuen Kurs gilt der letzte.
+- **Urteil** wie in Nachtrag 8: „bestätigt“ ab t 2,0 im Mittel der drei Regionen mit beiden Hälften über null und mindestens zwei Regionen über null.
+- **Zur Ansicht:** dieselben Jahre in Dollar, US-Aktien in Euro und in Dollar, und was der Dollar selbst in diesen Tagen tat.
+- **Grenze:** Die EZB legt ihre Kurse am Nachmittag fest, die Börsen schließen zu anderen Zeiten. Das macht einzelne Tage ungenau, über das ganze Fenster hebt es sich weitgehend auf.
+
+**Erste echte Vorhersage:** Das laufende Fenster vom 24.12.2026 bis 05.01.2027 liegt außerhalb aller Daten. Danach wird verglichen, was der S&P 500 vom Schluss am 23.12. bis zum Schluss am 05.01. brachte. Ein einzelnes
+Jahr beweist nichts, in den Regionen ging es in 6 von 36 Fällen schief.
+
 ## Abweichungen von den Vorlagen
 
 - **Kein Kredit, keine fallenden Kurse.** Die Turtles handelten Terminkontrakte in beide Richtungen und mit Hebel, hier zählt nur die Kaufseite mit Aktien.
@@ -266,7 +279,7 @@ python forschung/trader/intraday.py KERZENORDNER     # ebenso: tagehandel.py
 python forschung/trader/nachkaufen.py ORDNER
 python forschung/trader/fondsdepots.py laden ORDNER  # dann pruefen, dann rechnen
 python forschung/trader/dauerdepot.py eichen ORDNER   # dann rechnen
-python forschung/trader/kalender.py usa ORDNER       # ebenso: regionen
+python forschung/trader/kalender.py usa ORDNER       # ebenso: regionen, euro
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```
 
