@@ -45,3 +45,11 @@ für jede Aktie des Bots: leidet, profitiert oder nicht betroffen. Wichtige Erei
 nächsten Rundgang weiter, auch für Aktien, die der Bot noch gar nicht beobachtet. Welches Ereignis welche Branche trifft, steht absichtlich
 nirgends im Code. Auch das läuft zuerst im Schatten. Die Schlagzeilen kommen von Google News und aus der offenen
 Artikelliste des [GDELT Project](https://www.gdeltproject.org) (`gdelt.py`), aus der nur zählt, was mehrere Häuser gleichzeitig melden.
+
+## Wie der Bot lernt
+
+Der Bot lernt nicht aus einzelnen eigenen Trades, dafür sind es zu wenige. Jeden Abend rechnet `lernen.py` alle Strategien seit dem Start auf
+allen überwachten Aktien nach und vergleicht jeden Trade mit dem S&P 500 in denselben Tagen. `wissen.json` bringt dasselbe für 2003 bis 2026 als
+Vorwissen mit. Daraus folgt je Strategie und Marktlage der Stand: `erprobung` (unbewiesen), `bewaehrt` oder `pausiert` (nachweislich schlechter).
+Das Labor nimmt keine pausierten auf, der Bot kauft damit nicht. Beobachtet werden sie weiter, damit sie das Gegenteil beweisen können.
+`learn.gelernt` macht daraus Sätze mit Beleg für App, Terminal und KI. In `state/lernbuch.json` stehen nur Mittelwerte und Prozentwerte, keine Kurse.

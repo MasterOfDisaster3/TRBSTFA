@@ -10,6 +10,8 @@ Ablauf je Aktie und Marktlage (aufwaerts, abwaerts, seitwaerts, volatil):
    ersetzt ihn nur, wenn sie im Training besser ist UND im Test besteht und mehr verdient.
 4. Behalten oder verwerfen: bestehende Repertoire-Strategien werden bei jedem Lauf neu geprüft.
    Wer nicht mehr besteht oder im Paper-Trading zu viel verliert, fliegt raus.
+5. Aussortieren: Was über viele Aktien nachweislich schlechter war als der Markt (lernen.py), kommt nicht ins Repertoire,
+   auch wenn es auf einer einzelnen Aktie glänzt.
 
 Ergebnisse sind Forschungsbefunde, kein Gewinnversprechen.
 """
@@ -26,8 +28,8 @@ from .regime import REGIMES, classify
 from .strategies import FAMILIES, RULE, StrategySpec, candidate_grid
 
 WARMUP = 220
-MIN_TRAIN_TRADES = 3
-MIN_TEST_TRADES = 1
+MIN_TRAIN_TRADES = 6   # Kauf und Verkauf zählen einzeln: drei abgeschlossene Trades
+MIN_TEST_TRADES = 6    # ein einziger Treffer sagt nichts
 TOP_K = 5
 MIN_SHARPE_EDGE = 0.05  # muss Kaufen-und-Halten echt schlagen, Gleichstand reicht nicht
 MAX_PAPER_LOSS_PCT = -5.0  # verwirft eine Strategie, wenn sie im Paper-Trading so viel verliert
@@ -44,6 +46,7 @@ class Evaluation:
     def passes(self) -> bool:
         return (
             self.test.trades >= MIN_TEST_TRADES
+            and self.train.sharpe > 0
             and self.test.net_return_pct > 0
             and self.test.sharpe >= self.test_bh.sharpe + MIN_SHARPE_EDGE
         )
@@ -187,11 +190,12 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
                     paper_stats: dict | None = None, train_share: float = 0.7,
                     ranking: dict[str, list[StrategySpec]] | None = None,
                     extra: list[StrategySpec] | None = None, trials: list[dict] | None = None,
-                    planner: Planner | None = None) -> SymbolReport:
-    """trials: Falls übergeben, kommt jede getestete Strategie hinein, auch die verworfenen. Ohne die Zahl
+                    planner: Planner | None = None, reject=None) -> SymbolReport:
+    """reject(Strategie, Marktlage): Grund, warum sie nachweislich nichts taugt, sonst None (lernen.rejects).
+    trials: Falls übergeben, kommt jede getestete Strategie hinein, auch die verworfenen. Ohne die Zahl
     der Versuche lässt sich später nicht beurteilen, ob ein gutes Ergebnis nur ein Glückstreffer war."""
     planner = planner or Planner(closes)  # ein Planer für alle Strategien: jeder Trade wird nur einmal gerechnet
-    existing = existing or {}
+    existing, reject = existing or {}, reject or (lambda spec, regime: None)
     paper_stats = paper_stats or {}
     report = SymbolReport(symbol)
     if len(closes) < WARMUP + 300:
@@ -220,7 +224,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
                 continue
             ev = _evaluate(spec, closes, regimes, regime, split, fees, planner=planner)
             note_trial(regime, spec, "sprachmodell" if spec in extra else "raster", ev)
-            if ev and ev.train.trades >= MIN_TRAIN_TRADES:
+            if ev and ev.train.trades >= MIN_TRAIN_TRADES and not reject(spec, regime):
                 scored.append(ev)
         if ranking and ranking.get(regime):
             order = {spec: i for i, spec in enumerate(ranking[regime])}
@@ -233,8 +237,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         shortlist = scored[:TOP_K] + [e for e in scored[TOP_K:] if e.spec in extra]
         passing = [e for e in shortlist if e.passes]
         best = next((e for e in passing
-                     if robust_ok(robustness(e.spec, closes, regimes, regime, split, fees, planner=planner))), None) \
-            or next((e for e in passing if e.spec.family != RULE), None)  # eigene Regeln nur mit bestandener Gegenprobe, sonst siegt das Glück
+                     if robust_ok(robustness(e.spec, closes, regimes, regime, split, fees, planner=planner))), None)
 
         # 3. Verbessern
         variants_tested = 0
@@ -246,7 +249,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
                     ev = _evaluate(v, closes, regimes, regime, split, fees, planner=planner)
                     variants_tested += 1
                     note_trial(regime, v, "variante", ev)
-                    if (ev and ev.passes and ev.train.trades >= MIN_TRAIN_TRADES
+                    if (ev and ev.passes and not reject(v, regime) and ev.train.trades >= MIN_TRAIN_TRADES
                             and ev.train.sharpe > best.train.sharpe
                             and score(ev.test) > score(best.test)):
                         best, improved = ev, True
@@ -258,8 +261,10 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         if old:
             old_ev = _evaluate(StrategySpec.of(old), closes, regimes, regime, split, fees, planner=planner)
             note_trial(regime, StrategySpec.of(old), "bestand", old_ev)
-            paper = paper_stats.get(regime, {})
-            if paper.get("return_pct", 0.0) <= MAX_PAPER_LOSS_PCT:
+            paper, weak = paper_stats.get(regime, {}), reject(StrategySpec.of(old), regime)
+            if weak:
+                old_ev, note_old = None, f"schlechter als der Markt, {weak}"
+            elif paper.get("return_pct", 0.0) <= MAX_PAPER_LOSS_PCT:
                 old_ev = None
                 note_old = f"Paper-Verlust {paper['return_pct']:.1f} %"
             elif old_ev and not old_ev.passes:
@@ -273,7 +278,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         elif best and old_ev and score(old_ev.test) >= score(best.test):
             outcome = RegimeOutcome(regime, old_ev, "behalten", "Bestehende Strategie bleibt besser")
         elif best and old:
-            outcome = RegimeOutcome(regime, best, "verbessert", f"Ersetzt {StrategySpec.of(old).title()}")
+            outcome = RegimeOutcome(regime, best, "verbessert", f"Ersetzt {StrategySpec.of(old).title()}" + (f": {note_old}" if note_old else ""))
         elif best:
             outcome = RegimeOutcome(regime, best, "neu", "Neu ins Repertoire aufgenommen")
         elif old_ev:
@@ -318,6 +323,8 @@ def update_repertoire(repertoire: dict, report: SymbolReport) -> dict:
                 "robust_windows": o.robust,
                 "widerlegt_wenn": falsification(o.evaluation),
             }
+        if o.action == "keine":
+            continue
         history.append({"time": now, "symbol": report.symbol, "regime": o.regime, "action": o.action, "note": o.note,
                          "strategy": None if o.evaluation is None else o.evaluation.spec.label()})
     del history[:-500]

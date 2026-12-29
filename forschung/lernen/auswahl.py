@@ -181,7 +181,7 @@ def main(folder: Path) -> None:
 
 
 def table(folder: Path) -> None:
-    """Was 2005 bis heute je Strategie und Marktlage geschah, für den Bot (src/trbstfa/wissen.json). Nur Mittelwerte, keine Kurse.
+    """Was seit Beginn der Kursdaten je Strategie und Marktlage geschah, für den Bot (src/trbstfa/wissen.json). Nur Mittelwerte, keine Kurse.
     Der t-Wert rechnet mit Quartalen, weil sich die Haltedauern benachbarter Monate überschneiden."""
     import json
 

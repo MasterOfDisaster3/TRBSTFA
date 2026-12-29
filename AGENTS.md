@@ -21,7 +21,7 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 | Bereich | Dateien |
 | --- | --- |
 | Bot im Dauerbetrieb | `monitor.py`, `paper_runner.py`, `engine.py`, `risk.py`, `levels.py`, `broker/` |
-| Labor und Strategien | `lab.py`, `backtest.py`, `strategies.py`, `rules.py` (eigene Regeln der KI), `ideas.py`, `regime.py`, `learn.py` |
+| Labor und Strategien | `lab.py`, `backtest.py`, `strategies.py`, `rules.py` (eigene Regeln der KI), `ideas.py`, `regime.py`, `lernen.py` (was taugt, was wird aussortiert), `learn.py` (Nachbetrachtung, Erkenntnisse in Sätzen) |
 | Denker: Gespräch, Werkzeuge, Modelle | `assistant/` (`tools.py`, `session.py`, `providers.py`, `prompt.py`, `thinker.py`) |
 | KI-Anbieter: an und aus, Reihenfolge, Wechsel, Claude Code und Codex | `assistant/anbieter.py`, `assistant/programs.py`, `assistant/program_provider.py` |
 | Entscheider: schnelle Einordnung von Nachrichten, läuft im Schatten | `decider.py`, `shadow.py`, `world.py`, `advisor.py`, `decider_report.py` |
