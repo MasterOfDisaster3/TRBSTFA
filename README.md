@@ -57,7 +57,7 @@ pip install -e ".[cli]"
 trading-bot
 ```
 
-`trading-bot` öffnet ein Fenster mit Übersicht, Portfolio, Chart, Verlauf, Plan und dem Gespräch mit dem Denker. Das
+`trading-bot` öffnet ein Fenster mit Übersicht, Portfolio, Chart, Verlauf, Strategie und dem Gespräch mit dem Denker. Das
 Terminal kann danach zu, die App läuft im Hintergrund weiter. `trading-bot stop` beendet sie, der Handel läuft in seinem
 eigenen Dienst weiter. Sie ist nur auf diesem Rechner erreichbar.
 
