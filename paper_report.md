@@ -4,32 +4,32 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,370.00 |
+| Startkapital | 10,000.00 | 9,373.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,404.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,404.94** |
+| Liquidität (Cash) | 10,037.29 | 9,407.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,407.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9370 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeile deutet auf mögliche Einschränkungen der AI-Guidance bei den Einnahmestatistiken hin, was für Nvidia, einer Firma, die stark von AI-Technologien profitiert, eine potenzielle negative Auswirkung haben könnte. Dies ist ein firmenspezifisches Ereignis, das die grundlegende Situation ände)
+- NVDA (volatil): hold – Kurs 141.85; 4 neue Meldung(en), Sprachmodell: unveraendert (nicht genug Kursrelevantes Daten in den Nachrichten, die direkte Auswirkungen auf NVDA prognostizieren.)
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
-- JPM (seitwaerts): hold – Kurs 311.42; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf einen Termin zur Teilnahme an einer Konferenz, das Unternehmen selbst nicht direkt negativ beeinflusst und noch nicht sichtbar in den Kursentwicklungen zum Tragen kommt.)
+- JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
 - SPY (aufwaerts): hold – Kurs 738.58
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83
-- PLTR (aufwaerts): hold – Kurs 206.82
+- TSLA (seitwaerts): hold – Kurs 385.83; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern berichten über unterschiedliche Themen, die unterschiedliche Auswirkungen auf das Unternehmen haben können. Der Kursentwicklung der Tageskerze ist neutral, und die Makroindikatoren weisen gemischte Trends auf. Da keine klare)
+- PLTR (aufwaerts): hold – Kurs 206.82; 1 neue Meldung(en), Sprachmodell: unveraendert ()
 - COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen deuten zwar auf mögliche Veränderungen im Chipmärkte hin, jedoch ist dies insbesondere für AMD noch nicht konsensfähig und erfordert weitere Beobachtung. Die allgemeine Makrolage mit den fallenden Rohstoffpreisen und den negativen Auswirkungen auf andere Technologieunternehmen)
+- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
 - SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
