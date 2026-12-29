@@ -59,9 +59,10 @@ Jahr etwa ein Sechstel zu klein aus, der t-Wert bleibt brauchbar.
 Schwelle, Steuern und die Kursberichtigung (krumme Kurse werden nur in Europa gedeutet) wurden am 29.12.2026 nach einer Prüfung der Termine und vor jeder
 Rendite so festgelegt.
 
-Gerechnet wird einmal. Danach rechnet ein zweites, unabhängig geschriebenes Programm nach. Jede spätere Variante zählt als weiterer Versuch.
+Gerechnet wird je Gruppe einmal, die USA zuerst, weil ihre Kurse schon da sind. Der Plan für Europa ändert sich dadurch nicht mehr. Danach rechnet ein
+zweites, unabhängig geschriebenes Programm nach. Jede spätere Variante zählt als weiterer Versuch.
 
 ```bash
 python dividenden.py ORDNER abdeckung      # zählt nur, zeigt keine Rendite
-python dividenden.py ORDNER                # ORDNER/dividenden.md
+python dividenden.py ORDNER usa            # ORDNER/dividenden-usa.md, danach ebenso europa
 ```

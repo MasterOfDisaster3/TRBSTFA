@@ -1,7 +1,7 @@
 """Laufen Aktien in den Wochen vor ihrer Dividende besser? (Prüfplan: README.md)
 
 Aufruf: python dividenden.py ORDNER abdeckung    zählt nur, zeigt keine Rendite
-        python dividenden.py ORDNER
+        python dividenden.py ORDNER usa          die beiden amerikanischen Gruppen, mit europa die beiden europäischen
 Liest ORDNER/europa (siehe ../nebenwerte), ORDNER/kurse mit mitglieder.json (siehe ../rangliste) und ORDNER/kurse-neu (siehe ../firmendaten).
 """
 
@@ -213,11 +213,17 @@ def america(folder: Path, name: str) -> tuple[Area, list[str]]:
     return a, [f"{name}: {len(parts)} Aktien. {errors[0]} Tage als Ausreißer entfernt, {errors[1]} Sprünge überbrückt, {errors[2]} falsche Ausschüttungen berichtigt"]
 
 
-def areas(folder: Path) -> tuple[dict[str, Area], list[str]]:
-    eu, notes = europe(folder)
-    sp, more = america(folder, "kurse")
-    new, last = america(folder, "kurse-neu")
-    return {"Europa, große": only(eu, LARGE), "Europa, mittlere": only(eu, MIDDLE), "USA, S&P 500": sp, "USA, andere Firmen": only(new, LARGE)}, notes + more + last
+def areas(folder: Path, where: str = "") -> tuple[dict[str, Area], list[str]]:
+    out, notes = {}, []
+    if where != "usa":
+        eu, notes = europe(folder)
+        out |= {"Europa, große": only(eu, LARGE), "Europa, mittlere": only(eu, MIDDLE)}
+    if where != "europa":
+        sp, more = america(folder, "kurse")
+        new, last = america(folder, "kurse-neu")
+        out |= {"USA, S&P 500": sp, "USA, andere Firmen": only(new, LARGE)}
+        notes = notes + more + last
+    return out, notes
 
 
 HEAD = ["| | Käufe | im Schnitt zugleich | Alpha pro Jahr | t | bis 2018 und ab 2019 (t) | vor Kosten (t) | je Trade gegen Vergleich | besser als Vergleich | Urteil |",
@@ -267,17 +273,19 @@ def report(found: dict[str, Area], notes: list[str]) -> tuple[str, dict]:
     return "\n".join(text) + "\n", raw
 
 
-def main(folder: Path, what: str = "") -> None:
-    found, notes = areas(folder)
+def main(folder: Path, what: str) -> None:
+    found, notes = areas(folder, what)
     notes += [l for name, a in found.items() for l in coverage(name, a)]
     if what == "abdeckung":
         print("\n".join(notes))
         return
     text, raw = report(found, notes)
-    (folder / "dividenden.md").write_text(text)
-    (folder / "dividenden.json").write_text(json.dumps(raw))
+    (folder / f"dividenden-{what}.md").write_text(text)
+    (folder / f"dividenden-{what}.json").write_text(json.dumps(raw))
     print(text)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).expanduser(), *sys.argv[2:])
+    if sys.argv[2] not in ("abdeckung", "usa", "europa"):
+        raise SystemExit(__doc__)
+    main(Path(sys.argv[1]).expanduser(), sys.argv[2])

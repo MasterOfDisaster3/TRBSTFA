@@ -160,6 +160,8 @@ def test_all_four_areas_from_files(tmp_path, capsys):
     assert buys["USA, S&P 500"]["aktie"].nunique() == 40 and buys["USA, andere Firmen"]["aktie"].nunique() == 45
     d.main(tmp_path, "abdeckung")
     assert "Alpha" not in capsys.readouterr().out
-    d.main(tmp_path)
-    text = (tmp_path / "dividenden.md").read_text()
-    assert text.count("| Europa, große") == 8 and "Verlauf" not in text and json.loads((tmp_path / "dividenden.json").read_text())
+    for where, name, other in (("usa", "USA, S&P 500", "Europa"), ("europa", "Europa, große", "USA")):
+        d.main(tmp_path, where)
+        text = (tmp_path / f"dividenden-{where}.md").read_text()
+        assert text.count(f"| {name}") == (8 if where == "europa" else 7) and other not in text
+        assert json.loads((tmp_path / f"dividenden-{where}.json").read_text())
