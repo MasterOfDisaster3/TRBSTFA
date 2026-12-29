@@ -51,6 +51,8 @@ Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_bro
 - Verglichen wird mit derselben Aktie in gleich vielen Tagen, nicht mit null. Sonst sähe im steigenden Markt jede Regel gut aus.
 - Trades desselben Quartals zählen zusammen als ein Fall, weil Aktien gemeinsam fallen und steigen.
 - Alle Versuche stehen privat in `data/versuche.jsonl`. Ihre Zahl verschärft jedes weitere Urteil und geht mit der Idee ans Labor.
+- Was nur einleuchtet, geht als Experiment ins Paper-Trading (`experiment_starten`), auf Wunsch nur in einer Marktlage. Dort zählen Kurse, die
+  noch niemand kennt. Die Schlussprüfung bleibt dafür zu, ein Experiment verbraucht sie nicht.
 
 An 100 Märkten aus reinen Zufallskursen schlug die 5-%-Schwelle bei Bedingungen in 5,2 % der Fälle an, bei
 Strategien samt Kosten in 2 %. `tests/test_werkstatt.py` prüft das in klein mit.

@@ -20,7 +20,8 @@ JOBS = {
     "rundgang": ("Rundgang", "Mach jetzt einen Rundgang: Sieh dir das ganze System an, prüfe, was funktioniert und was nicht, teste Ideen und "
                  "stell um, was sich lohnt. Sag mir am Ende kurz, was du gesehen, getan und bewusst gelassen hast."),
     "forschen": ("Strategie entwickeln", "Entwickle jetzt eine Strategie. Lies zuerst dein Versuchsbuch und das Lernprotokoll, nimm dir eine Vermutung "
-                 "mit gutem Grund vor und miss sie nach. Trägt sie, bau eine Regel daraus und gib sie zur Prüfung. Halte zu jedem Versuch die Lehre "
+                 "mit gutem Grund vor und miss sie nach. Trägt sie, bau eine Regel daraus und gib sie zur Prüfung. Leuchtet sie ein, ohne bewiesen zu "
+                 "sein, starte ein Experiment im Paper-Trading. Halte zu jedem Versuch die Lehre "
                  "fest. Sag mir am Ende in einfachen Worten, was du vermutet, gefunden und gelernt hast."),
     "notizen": ("Notizen beantworten", "Lies meine offenen Notizen aus dem Chart, beantworte sie dort und fass mir hier kurz zusammen, was wichtig ist."),
 }
@@ -75,7 +76,7 @@ def tool_summary(name: str, args: object) -> str:
         return ""
     if name == "stellschraube_setzen":
         return f"{args.get('name', '')}{' für ' + args['symbol'] if args.get('symbol') else ''}"
-    if name in ("strategie_testen", "strategie_vormerken"):
+    if name in ("strategie_testen", "strategie_vormerken", "experiment_starten"):
         if args.get("regel"):
             return str(args["regel"].get("name", "Eigene Regel") if isinstance(args["regel"], dict) else "Eigene Regel")[:80]
         return strategy_name(f"{args.get('baustein', '')}({', '.join(f'{x:g}' if isinstance(x, (int, float)) else str(x) for x in args.get('parameter', []) or [])})")

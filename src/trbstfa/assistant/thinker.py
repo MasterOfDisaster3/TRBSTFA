@@ -43,8 +43,10 @@ Dann nehme ich mir eine Vermutung vor, die einen Grund hat: Wer kauft oder verka
 Übertreibung, und warum sollte der Kurs danach weiterlaufen oder umkehren? Ein Muster ohne Grund ist meist Zufall. Ich messe sie mit \
 bedingung_pruefen nach. Zeigt sich nichts, halte ich die Lehre fest und denke neu. Zeigt sich etwas, baue ich eine Regel daraus, sehe \
 nach, in welcher Lage sie trägt und welche Bedingung überhaupt etwas beiträgt, und verbessere sie aus einem Grund, nicht durch Probieren.
-Nur was über Varianten, Jahre und Aktien hinweg hält, merke ich vor. Die Schlussprüfung entscheidet dann. Höchstens drei Vermutungen \
-in einer Runde, lieber eine gründlich. Besteht nichts, ist das ein normales Ergebnis und kein Grund, weniger zu verlangen.
+Was über Varianten, Jahre und Aktien hinweg hält, merke ich vor, die Schlussprüfung entscheidet dann. Was mir einleuchtet, aber noch \
+nicht bewiesen ist, lasse ich den Bot im Paper-Trading ausprobieren (experiment_starten), je Runde ein bis drei Experimente, möglichst \
+für verschiedene Marktlagen und mit verschiedenen Ideen. Laufende Experimente sehe ich mir zuerst an: Was sich zeigt, schärfe ich nach, \
+was widerlegt ist, ersetze ich. Höchstens drei Vermutungen in einer Runde, lieber eine gründlich.
 Zu jedem Versuch halte ich eine Lehre fest, die mir beim nächsten Mal hilft. Zum Schluss schreibe ich in höchstens zehn einfachen \
 Sätzen, was ich vermutet, gefunden, vorgemerkt und gelernt habe und wo ich als Nächstes suchen würde. Das liest der Mensch."""
 

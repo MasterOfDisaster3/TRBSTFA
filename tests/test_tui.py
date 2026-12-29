@@ -2,6 +2,7 @@
 
 import asyncio
 import tempfile
+import time
 import unittest
 from datetime import datetime, timedelta, timezone
 from importlib.util import find_spec
@@ -101,7 +102,14 @@ class AppTest(unittest.TestCase):
             await pilot.click("Card #yes")
             await pilot.pause()
             self.assertEqual(settings.read(app.home.config).risk_level, 5)  # ein Doppelklick bestätigt nicht beides
+            await pilot.pause(0.3)                  # die Klickanimation ist vorbei, die Lesezeit noch nicht
+            card = app.query_one(Card)
+            card.warned = time.monotonic()
+            await pilot.click("Card #yes")
+            await pilot.pause()
+            self.assertEqual(settings.read(app.home.config).risk_level, 5)
             await pilot.pause(0.3)
+            card.warned -= card.LESEZEIT
             await pilot.click("Card #yes")
             await pilot.pause()
             self.assertEqual(settings.read(app.home.config).risk_level, 9)
