@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9360999621592168,
+  "fx_rate_to_eur": 0.9360000035705567,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3539,6 +3539,10 @@
     {
       "time": "2026-12-29T14:16:15+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T14:21:11+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3550,11 +3554,11 @@
       "7de16cd9-b102-369c-8a53-99126d3d6a1f",
       "27f810de-cebc-3986-b324-dd39e2e82568",
       "a2820881-1d39-3884-ac59-f9086c3f12fb",
+      "1855ae7b-39e5-3751-86e8-6c0de7337fb7",
       "1f34df9a-a7e7-3bae-8822-d45dc3fc7684",
       "a4a10303-94cd-3383-8622-7cccbb0f5b94",
       "b1cdd897-30b4-3096-bab8-b4d7f4a959f7",
       "54354c46-89d6-3854-a426-a9513b407099",
-      "20ad3196-6c11-3c04-870c-a6e50f423223",
       "5121be79-4074-35f1-bb0a-4a8d290fe6dc",
       "0713c1a8-c170-3c9f-86e7-3be1752738bc",
       "5edf9654-5d2d-3efe-93a6-7b858dec0c4c",
@@ -3565,6 +3569,7 @@
       "c01249ed-1e4a-3961-8111-979c7376e74a",
       "2f977b6f-702b-3357-8849-dc9028d28e43",
       "5d041d6d-a983-34db-9440-1defabaa45d4",
+      "20ad3196-6c11-3c04-870c-a6e50f423223",
       "40e437e5-7579-32a7-a59e-35e27793592c",
       "f536dcf7-c441-3b1e-a2f6-9b3787802331",
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
@@ -4719,6 +4724,7 @@
       "03c3a0f5-6a41-3652-a420-7a0729161081",
       "0e16c32b-1cff-3604-ab62-b88491b03e18",
       "3b614c9f-f572-3ad2-b086-10da31236b0d",
+      "1855ae7b-39e5-3751-86e8-6c0de7337fb7",
       "ecea6b22-1192-3d29-9232-16963d459972",
       "3db81760-cf55-3e06-9418-2d5656e20951",
       "214371e7-6ca9-3bd1-a081-eba4a1111a1b",
@@ -5003,8 +5009,7 @@
       "0e398bb0-f1f5-31fc-b9f5-97ea6e037782",
       "5a53d8d6-528c-3a96-a99f-0ffda4235560",
       "84b76cb2-387c-3757-893e-a7b13725b99a",
-      "53b58e08-6b1c-37cb-b159-708132e1f365",
-      "8211763d-b1c9-44a2-ac6b-14fafafbadf4"
+      "53b58e08-6b1c-37cb-b159-708132e1f365"
     ],
     "META": [
       "3232e91e-8999-3366-a94b-96ac9ef36a7f",
@@ -5754,6 +5759,7 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "ebb1ed6e-6a28-45a8-b628-1434e373222f",
       "3915a586-4100-458b-8e89-44ab26d3fc9d",
       "a352dd3e-d038-318d-9a79-d84cf84e9eb0",
       "4c1ca96d-0f2f-3c4b-8815-306416afb014",
@@ -5771,7 +5777,6 @@
       "b7015cbe-ec41-36b4-a6cb-82496760da32",
       "2f977b6f-702b-3357-8849-dc9028d28e43",
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
-      "ebb1ed6e-6a28-45a8-b628-1434e373222f",
       "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
       "0ee9153d-e6c1-3122-a4cf-0f4489472976",
@@ -6058,6 +6063,7 @@
     "TSLA": [
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
       "0b4c0167-9735-4c4d-bf3b-67a2e6a5d38e",
+      "33da28ae-821c-32e1-935f-96e6afcd2c8b",
       "b8db5a25-6d6f-38b6-96df-5855ec60c470",
       "6480f83b-5ca5-32c3-91b2-b090af0bfef3",
       "90311655-53ba-35a9-aba4-5341a74e7ec0",
@@ -6068,13 +6074,14 @@
       "2787ec8a-2a2b-3b7b-af56-3f486740fe10",
       "d4412062-12f0-3bad-8953-baf259b150e5",
       "2d7d1d6f-1fe8-3f99-b23d-6b39ecd6d250",
-      "85e01721-59fb-3c04-9460-9f6a8c276908",
       "bdf3399c-12b1-4746-a552-c9133b99f438",
       "016c4ae0-bf7d-3f58-87be-bdf558efdf79",
       "33daac76-3898-3869-8036-7329cf2b93f3",
+      "231d0a2b-59f3-3483-aa02-cc52c9a6ce6a",
       "9665edd1-abff-4d8e-950e-86c574b10551",
       "b7015cbe-ec41-36b4-a6cb-82496760da32",
       "8685f28a-14e8-3b72-972c-0470c4781700",
+      "85e01721-59fb-3c04-9460-9f6a8c276908",
       "12b00251-a9a8-358d-b944-6e9f2d1f4f1b",
       "f446c75a-f5d6-30ba-b0e8-eea1248027b6",
       "ec1166c4-61d6-3f16-b22b-4db256c6a3d3",
@@ -6344,36 +6351,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T01:04:06+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen zeigen technische und marktliche Entwicklungen, die sowohl für Google als auch für andere Unternehmen relevant sind. Die Mischung aus positiven und negativen Nachrichten, insbesondere die gemischten Prognosen und Optionsbewegungen, erfordert Aufmerksamkeit, aber nichts deutet auf ei",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T01:04:23+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile berichtet über die Erlaubnis für Waymo, Robotaxis in Pennsylvania zu betreiben. Dieses Ereignis hat keinen direkten Einfluss auf Tesla und beeinflusst die Aktie daher nicht kursrelevant.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T01:04:27+00:00",
-      "symbol": "COIN",
-      "decision": "neu_pruefen",
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T01:34:03+00:00",
       "symbol": "MSFT",
@@ -8267,6 +8244,34 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T14:20:51+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T14:20:55+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T14:21:05+00:00",
+      "symbol": "TSLA",
+      "decision": "neu_pruefen",
+      "reason": "neue Schlagzeilen deuten auf potenzielle wichtigere Ereignisse hin, die die Strategie und die laufende Lage von Tesla beeinflussen könnten.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8319,8 +8324,8 @@
     "TSLA": {
       "since": "2026-12-28T22:34:22+00:00",
       "timeframe": "1d",
-      "count": 6,
-      "reason": "Tesla könnte mögliche USA-Rückrufe bei fünf Modellen erwartet werden, was ein firmenspezifisches Ereignis ist, das die Grundlage für die Strategie ändern könnte."
+      "count": 7,
+      "reason": "neue Schlagzeilen deuten auf potenzielle wichtigere Ereignisse hin, die die Strategie und die laufende Lage von Tesla beeinflussen könnten."
     },
     "AMZN": {
       "since": "2026-12-28T23:04:09+00:00",
@@ -8378,7 +8383,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T14:16:15+00:00",
+    "time": "2026-12-29T14:21:11+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
