@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,384.00 |
+| Startkapital | 10,000.00 | 9,395.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,418.99 |
-| **Depotwert gesamt** | **10,037.29** | **9,418.99** |
+| Liquidität (Cash) | 10,037.29 | 9,430.03 |
+| **Depotwert gesamt** | **10,037.29** | **9,430.03** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.26 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9384 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9395 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.05; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Kundenerfordernis und Geschäftsleistung von Apple wurden positiv berichtet, was die strategische Grundlage ändern könnte.)
-- MSFT (aufwaerts): hold – Kurs 461.52
-- NVDA (volatil): hold – Kurs 141.13
-- AMZN (aufwaerts): hold – Kurs 273.02; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Marktbeurteilung, aber keine direkten Kurswirkungen im short-term; keine Aktie im Portfolio.)
-- GOOGL (abwaerts): hold – Kurs 286.29
-- META (aufwaerts): hold – Kurs 725.74
-- JPM (seitwaerts): hold – Kurs 311.14
-- XOM (aufwaerts): hold – Kurs 162.81
-- KO (aufwaerts): hold – Kurs 94.53
-- SPY (seitwaerts): hold – Kurs 736.58
-- SH (abwaerts): hold – Kurs 33.31
-- PSQ (abwaerts): hold – Kurs 26.45
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.87 außerhalb der Kaufzone 145.95–151.57, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.38; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen deuten weder entschieden positiv noch negativ auf Tesla ein. Sie betreffen andere Unternehmen und weisen keine direkten Auswirkungen auf das Geschäft von Tesla auf. Die Makroindikatoren weisen gemischte Trends auf, aber es gibt keinen klaren Einfluss auf Tesla. Da die Strategi)
-- PLTR (aufwaerts): hold – Kurs 209.08
-- COIN (abwaerts): hold – Kurs 96.31
-- AMD (aufwaerts): hold – Kurs 479.93
-- SMCI (abwaerts): hold – Kurs 26.58
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Bis zum nächsten Widerstand ist weniger als das Doppelte des möglichen Verlusts drin
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.39 außerhalb der Kaufzone 145.91–151.47, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten nicht auf kürzfristig kursrelevantes Ereignis hin. Die Aktie ist nicht im Portfolio und die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.)
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
