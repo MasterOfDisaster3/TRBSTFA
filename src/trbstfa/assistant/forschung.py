@@ -164,7 +164,7 @@ class Forschung:
             out["ohne_diese_bedingung"] = {text: w.bewerten(spec, lage).zeile() for text, spec in teile}
         if a.get("symbol"):
             out["achtung"] = "Eine einzelne Aktie beweist nichts. Ohne symbol rechne ich über alle Aktien."
-        return {**out, **_hinweis(schon), "lesart": self._lesart(n) + OHNE_KAUF + (NEUE if "gegenprobe" in out else ""), **({"ohne_kurse": fehlt} if fehlt else {})}
+        return {**out, **_hinweis(schon, beste.spec.label()), "lesart": self._lesart(n) + OHNE_KAUF + (NEUE if "gegenprobe" in out else ""), **({"ohne_kurse": fehlt} if fehlt else {})}
 
     def vormerken(self, a: dict) -> object:
         """Erst die Entwicklungsjahre, dann einmal die Prüfjahre, dann das Labor. Durchgefallenes geht nur auf Wunsch des Anwenders weiter."""
@@ -255,16 +255,26 @@ class Forschung:
         return self._eintragen(buch.PRUEFUNG, a["warum"], _kaufregel(spec), [kennung], urteil,
                                {**e.zeile(), "bestanden": bestanden, "strategie": spec.label()}, lage)
 
-    def wartende(self, suche: str = "") -> list[str]:
-        """Was heute Abend beginnt, neueste zuerst, je eine kurze Zeile: Nur was die KI hier sieht, kann sie zurückziehen."""
+    def wartende(self, suche: str = "", zurueckgezogene: bool = False) -> list[str]:
+        """Was heute Abend beginnt (oder zurückgezogen wurde), neueste zuerst, je eine kurze Zeile: Nur was die KI hier sieht, kann sie
+        zurückziehen. Wer sucht, bekommt auch die Kaufregel."""
         zeilen = []
-        for i in reversed([i for i in chat_ideas(self.home.ideas) if not i["result"]]):
+        for i in reversed([i for i in chat_ideas(self.home.ideas, zurueckgezogene) if not i["result"] and ("zurueckgezogen" in i) == zurueckgezogene]):
             spec, neu = StrategySpec.of(i), i.get("gegenprobe") or {}
-            if _trifft(suche, f"{i['id']} {i.get('name')} {spec.label()} {spec.title()} {i['why']}"):
+            if _trifft(suche, f"{i['id']} {i.get('name')} {spec.label()} {spec.title()} {i.get('marktlage') or ''} {i['why']}"):
                 zeilen.append(f"{i['id']} {textwrap.shorten(i.get('name') or spec.title(), 80, placeholder=' …')}, "
                               f"{'Experiment' if i.get('experiment') else 'fürs Labor'}, {i.get('marktlage') or 'alle Lagen'}"
-                              + (f": neue Aktien {settings.number(neu['vorsprung_je_trade_pct'], 2)} % Vorsprung aus {neu['trades']} Trades" if neu.get("trades") else ""))
+                              + (f": neue Aktien {settings.number(neu['vorsprung_je_trade_pct'], 2)} % Vorsprung aus {neu['trades']} Trades" if neu.get("trades") else "")
+                              + (f". Kauf: {_kaufregel(spec)}" if suche else "") + (f". Zurückgezogen: {i['zurueckgezogen']}" if zurueckgezogene else ""))
         return zeilen
+
+    def _namen(self) -> dict[str, str]:
+        """Zu jeder gerechneten Strategie Kennung und Name der Idee, die aus ihr wurde, damit die Suche von der Idee zu ihren Zahlen führt."""
+        namen: dict[str, str] = {}
+        for i in chat_ideas(self.home.ideas, zurueckgezogene=True):
+            k = buch.kennung(buch.STRATEGIE, StrategySpec.of(i).label(), i.get("marktlage"), None)
+            namen[k] = f"{namen.get(k, '')} {i['id']} {i.get('name') or ''}"
+        return namen
 
     def ideen(self) -> list[dict]:
         """Was aus den Ideen geworden ist, die das Labor schon hatte, bis hin zum Paper-Trading."""
@@ -304,11 +314,15 @@ class Forschung:
         """Der Überblick nennt jeden Versuch in einer Zeile, damit möglichst viele hineinpassen. Alles zu einem Versuch zeigt suche."""
         from . import forscher  # erst hier: Die Anbieter brauchen ihrerseits diese Werkzeuge
         eintraege, n = buch.alle(self.home.versuche)[::-1], buch.anzahl(self.home.versuche)
-        suche = str(a.get("suche") or "").casefold()
+        suche = str(a.get("suche") or "").strip()
         out: dict = {"versuche_bisher": n}
         if suche:
-            treffer = [v for v in eintraege if _trifft(suche, f"{v['id']} {v['vermutung']} {v['was']} {v['urteil']} {v['lehre']}")]
-            out |= {"treffer": len(treffer), "warten_auf_den_start": passend(self.wartende(suche), 1500), "experimente": self.experimente(suche)}
+            namen = self._namen()
+            treffer = [v for v in eintraege if _trifft(suche, " ".join([v["id"], v["vermutung"], v["was"], v.get("marktlage") or "", v["urteil"], v["lehre"],
+                                                                        *(namen.get(k, "") for k in v["kennungen"])]))]
+            out |= {"treffer": len(treffer), "warten_auf_den_start": passend(self.wartende(suche), 1500),
+                    "zurueckgezogen": passend(self.wartende(suche, zurueckgezogene=True), 1000), "experimente": self.experimente(suche),
+                    "aus_der_forschung": passend([s for s in buch.BEKANNT if _trifft(suche, s)], 1000)}
             gezeigt = passend([_ganz(v) for v in treffer], PLATZ - _laenge(out) - 150)
             return {**out, "eintraege": gezeigt, **({"nicht_gezeigt": f"{len(treffer) - len(gezeigt)} ältere Treffer, mit mehr Stichwörtern enger suchen"}
                                                     if len(gezeigt) < len(treffer) else {})}
@@ -325,15 +339,23 @@ class Forschung:
         return "Festgehalten. Die letzten Lehren stehen am Anfang jedes Gesprächs und jedes Rundgangs, alle im Versuchsbuch."
 
 
-def _hinweis(schon: dict | None) -> dict:
-    return {"schon_gerechnet": f"am {schon['time'][:10]} als {schon['id']}: {schon['urteil']}"
-                               + (f". Lehre damals: {schon['lehre']}" if schon["lehre"] else "")} if schon else {}
+def _hinweis(schon: dict | None, strategie: str = "") -> dict:
+    if not schon:
+        return {}
+    nebenbei = strategie and strategie != schon["zahlen"].get("strategie", strategie)  # dann gilt das alte Urteil einer anderen Variante
+    return {"schon_gerechnet": f"am {schon['time'][:10]} als {schon['id']}" + (", dort nur als Variante neben einer besseren" if nebenbei else f": {schon['urteil']}")
+                               + (f". Lehre damals: {schon['lehre']}" if schon["lehre"] else "")}
 
 
 def _trifft(suche: str, text: str) -> bool:
     """Alle Wörter müssen vorkommen, die Reihenfolge ist egal. Wer sucht, kennt den genauen Wortlaut meist nicht."""
-    text = text.casefold()
-    return all(wort in text for wort in suche.split())
+    text = _einfach(text)
+    return all(wort in text for wort in _einfach(suche).split())
+
+
+def _einfach(text: str) -> str:
+    """Klein und ohne Umlaute: Die Marktlagen heißen im Code „aufwaerts“, in Sätzen „aufwärts“."""
+    return text.casefold().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
 
 
 def _laenge(x: object) -> int:

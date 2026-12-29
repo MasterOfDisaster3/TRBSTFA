@@ -442,7 +442,8 @@ class Toolbox:
                          verlustgrenze_pct={"type": "number", "description": "bei diesem Verlust wird aufgehört, z. B. 20"}), self._ziel),
             Tool("versuchsbuch", "Versuchsbuch lesen", "Alles, was ich schon geprüft habe, mit Ergebnis und Lehre, wie die Experimente im "
                  "Paper-Trading laufen, was aus vorgemerkten Strategien wurde und was aus der Forschung bekannt ist. Vor jeder neuen Idee lesen.",
-                 _schema(suche={"type": "string", "description": "Stichwörter oder Kennung eines Versuchs, dann mit der ganzen Strategie"}),
+                 _schema(suche={"type": "string", "description": "Stichwörter, Marktlage oder Kennung eines Versuchs oder einer Idee, "
+                                                                    "auch einer zurückgezogenen. Dann mit der ganzen Strategie"}),
                  self.forschung.versuchsbuch),
             Tool("bedingung_pruefen", "Vermutung nachmessen", "Der schnellste Test einer Idee: Wie lief der Kurs 5, 10, 20 und 60 Tage nach einer Lage "
                  "(etwa „drei Tage gefallen bei hohem Volumen“) im Vergleich zu sonst? Über viele Aktien, nur mit Kursen der Entwicklungsjahre.",

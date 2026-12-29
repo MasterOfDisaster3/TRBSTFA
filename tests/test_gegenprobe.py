@@ -153,6 +153,31 @@ class ToolTest(unittest.TestCase):
         text, ok = self.call(box, "idee_zurueckziehen", kennung=got["kennung"], grund="läuft schlecht")
         self.assertEqual((ok, "läuft schon" in text), (False, True))
 
+    def test_every_way_of_asking_finds_the_numbers(self):
+        """Name, Kennung und Marktlage einer Idee führen zu ihrer Rechnung, auch nachdem sie zurückgezogen wurde."""
+        box = self.box(markt(2), markt(9))
+        idee, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="aufwaerts", vermutung="Notverkäufe", trotzdem=True)
+        self.assertTrue(ok, idee)
+        suche = lambda text: self.call(box, "versuchsbuch", suche=text)[0]
+        for text in (idee["kennung"], "Aufwärts", "aufwaerts", regel()["name"], "NOTVERKÄUFE"):
+            got = suche(text)
+            self.assertEqual([e["versuch"] for e in got["eintraege"]], [idee["versuch"]], text)
+            self.assertIn("Kauf: ", got["warten_auf_den_start"][0])
+        self.call(box, "idee_zurueckziehen", kennung=idee["kennung"], grund="trägt nicht")
+        got = suche(idee["kennung"])
+        self.assertEqual((got["warten_auf_den_start"], len(got["eintraege"])), ([], 1))
+        self.assertIn("Zurückgezogen: trägt nicht", got["zurueckgezogen"][0])
+        self.assertIn("364 Tage", suche("364 Tage")["aus_der_forschung"][0])
+
+    def test_a_side_variant_does_not_borrow_the_verdict_of_the_best(self):
+        box = self.box(markt(2), markt(9))
+        args = {"baustein": "rsi_reversion", "vermutung": "x"}
+        got, _ = self.call(box, "strategie_testen", parameter=["$n", 30, 60], varianten={"n": [2, 5]}, **args)
+        beste = versuchsbuch.alle(self.home.versuche)[0]["zahlen"]["strategie"]
+        for n in (2, 5):
+            hinweis = self.call(box, "strategie_testen", parameter=[n, 30, 60], **args)[0]["schon_gerechnet"]
+            self.assertEqual("nur als Variante" in hinweis, ideas.choose("rsi_reversion", [n, 30, 60]).label() != beste, hinweis)
+
     def test_the_overview_always_fits(self):
         """Sonst schneidet der Rahmen mitten heraus, und die KI sucht zweimal am selben Ort."""
         from trbstfa.assistant.tools import MAX_RESULT
@@ -169,7 +194,7 @@ class ToolTest(unittest.TestCase):
         book["beobachtet"] = {k: {"trades": 12, "laufend": 1, "netto_pct": 0.1, "vorsprung_pct": 0.1, "t": 1.0, "quartale": 1} for k in book["versuche"]}
         self.home.state.mkdir(parents=True, exist_ok=True)
         (self.home.state / "lernbuch.json").write_text(json.dumps(book), encoding="utf-8")
-        for args in ({}, {"suche": "Regel"}, {"suche": "rsi"}):
+        for args in ({}, {"suche": "Regel"}, {"suche": "rsi"}, {"suche": "e"}):
             text, ok = box.call("versuchsbuch", args)
             self.assertTrue(ok and len(text) <= MAX_RESULT, len(text))
             json.loads(text)
@@ -178,6 +203,10 @@ class ToolTest(unittest.TestCase):
         self.assertTrue(got["eintraege"][0].split()[2] == "59" and got["experimente"]["von_mir"] and got["aeltere_lehren"])
         self.assertEqual(len(got["warten_auf_den_start"]), 12)  # alle, sonst kann die KI sie nicht zurückziehen
         self.assertIn("ältere Versuche", got["nicht_gezeigt"])
+        for i in ideas.chat_ideas(self.home.ideas)[:8]:
+            ideas.withdraw_idea(self.home.ideas, i["id"], "Grund " * 80)
+        text, ok = box.call("versuchsbuch", {"suche": "e"})
+        self.assertTrue(ok and len(text) <= MAX_RESULT and json.loads(text)["eintraege"], len(text))
 
     def test_old_entries_are_marked(self):
         self.home.versuche.parent.mkdir(parents=True, exist_ok=True)
