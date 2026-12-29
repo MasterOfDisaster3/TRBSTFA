@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import twelve, universe
+from . import testbetrieb, twelve, universe
 from .broker import accounts
 from .config import Config
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
@@ -159,7 +159,7 @@ def stand_in(state: Path, base: list[str], minutes: int = 320, every: int = 900,
         settings = settings_from_config("config.toml")
         settings = replace(settings, risk_level=runner.get("risk_level", settings.risk_level))  # config.toml liegt nur auf dem Rechner
         saved = universe.stored(state)
-        symbols = with_holdings(state, saved["aktien"] or base)
+        symbols = with_holdings(state, with_marked(state, saved["aktien"] or base, saved["gesperrt"]))
         decide = started - last_decision >= decide_minutes * 60 - 5
         try:
             kind = cycle(state, symbols, None, decide, now, settings, auswahl={"ausgeschlossen": saved["gesperrt"], "aussteigen": []}
@@ -193,6 +193,11 @@ def _held(state: Path) -> list[str]:
     """Aktien im Portfolio und solche, zu denen beim Broker noch eine Order läuft."""
     book = _load(state / "broker.json", {})
     return list(dict.fromkeys([*book.get("positions", {}), *(o["symbol"] for o in book.get("auftraege", []))]))
+
+
+def with_marked(state: Path, watchlist: list[str], excluded=()) -> list[str]:
+    """Dazu die Versuchsaktien, die beim letzten Tagesabschluss ein Kaufsignal hatten."""
+    return watchlist + [s for s in testbetrieb.marked(state) if s not in watchlist and s not in excluded]
 
 
 def with_holdings(state: Path, watchlist: list[str]) -> list[str]:
@@ -288,6 +293,7 @@ def selected(state: Path, base: list[str], level: int) -> tuple[list[str], dict 
     path = universe.default_path(state)
     auswahl = universe.current(path) if universe.history(path) else None
     symbols = universe.watched(base, level, auswahl) if auswahl else watchlist_for(base, level)
+    symbols = with_marked(state, symbols, auswahl["ausgeschlossen"] if auswahl else ())
     return with_holdings(state, symbols), auswahl
 
 

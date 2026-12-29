@@ -1,8 +1,8 @@
 """Testbetrieb: Solange keine Strategie bewährt ist, probiert der Bot im Paper-Trading verschiedenste Versuche aus.
 
 Ein Versuch ist eine Strategie für eine Marktlage. Vier Quellen:
-- geschaerft: eine vorhandene Strategie, enger gefasst durch eine Zusatzbedingung oder einen anderen Wert. Wer bisher am besten liegt, wird
-  am ehesten weiterentwickelt.
+- geschaerft: eine vorhandene Strategie, enger gefasst durch eine Zusatzbedingung oder einen anderen Wert. Wer vorn liegt,
+  wird nicht bevorzugt: Das bringt nachweislich nichts (forschung/testbetrieb).
 - neu: frei zusammengesetzt aus den Größen der Regelsprache (rules.py)
 - modell und denker: Ideen des Sprachmodells und des Denkers
 
@@ -22,7 +22,7 @@ from pathlib import Path
 from . import rules
 from .lernen import MIN_TRADES as ENOUGH
 from .lernen import REFUTED_T, needed_t, pct, shadow_trades, spec_title, summary, verdict
-from .levels import Planner
+from .levels import LOOKBACK, LOW_DAYS, Planner, plan_trade
 from .models import Bar
 from .regime import REGIMES, classify
 from .strategies import MAX_SIGNAL_AGE, RULE, StrategySpec, candidate_grid, signal_age
@@ -30,9 +30,15 @@ from .strategies import MAX_SIGNAL_AGE, RULE, StrategySpec, candidate_grid, sign
 SLOTS = 24             # Versuche je Marktlage aus geschärften und neuen Regeln
 TRIES = 12             # so viele Entwürfe je freiem Platz, bis einer handelt
 MAX_IDEAS = 40         # Ideen der KI zusätzlich, je Quelle
-MIN_PAST_TRADES = 20   # Entwürfe, die früher fast nie gekauft hätten, liefern auch künftig nichts
+MIN_PAST_TRADES = 20   # so oft soll ein Entwurf früher gekauft haben, sonst liefert er auch künftig nichts
+RARE_PAST_TRADES = 3   # in seltenen Marktlagen genügt der Entwurf, der noch am öftesten gekauft hat
 WEAK_TRADES = 30       # ab hier fällt ein Versuch, der schlechter liegt als der Markt
 STALE_DAYS = 60        # ohne Ergebnis Platz machen
+MAX_MARKED = 8         # so viele Versuchsaktien kommen höchstens für einen Tag in die laufende Überwachung
+# Nur an rund jedem fünften Tag erlaubt 2:1 bei einer Aktie überhaupt einen Kauf. Mit neun Aktien probiert der Bot deshalb kaum etwas aus.
+# Diese großen Aktien aus allen Branchen prüft er einmal am Tag nach Börsenschluss, live überwacht werden nur die mit einem Kaufsignal.
+AKTIEN = ("AVGO", "TSLA", "NFLX", "DIS", "HD", "MCD", "WMT", "PG", "COST", "LLY", "JNJ", "UNH", "V", "BRK-B", "BAC", "CVX", "COP", "CAT", "GE",
+          "BA", "LIN", "FCX", "NEE", "DUK", "PLD", "AMT")
 AI = ("denker", "modell")
 WIDERLEGT = (f"Es fliegt heraus, sobald es nach {WEAK_TRADES} Trades auf dem Papier schlechter liegt als der Markt, früher bei klarem Rückstand. "
              f"Auch wenn es in {STALE_DAYS} Tagen keine 5 Trades bringt.")
@@ -218,13 +224,11 @@ def judge(book: dict, today: str) -> None:
 
 
 def _parents(book: dict, regime: str) -> list[StrategySpec]:
-    """Woraus geschärft wird: zuerst Versuche, die bisher vorn liegen, dazu alle Bausteine, die nicht widerlegt sind."""
+    """Woraus geschärft wird: laufende Versuche und alle Bausteine, die nicht widerlegt sind. Alle gleich oft."""
     seen = book.get("beobachtet", {})
-    ahead = [(seen[k]["vorsprung_pct"], StrategySpec.of(e)) for k, e in book.get("versuche", {}).items()
-             if e["marktlage"] == regime and k in seen and seen[k]["trades"] >= 10 and seen[k]["vorsprung_pct"] > 0]
-    best = [spec for _, spec in sorted(ahead, key=lambda x: -x[0])[:8]]
+    running = [StrategySpec.of(e) for e in book.get("versuche", {}).values() if e["marktlage"] == regime]
     base = [s for s in candidate_grid() if verdict(s, regime, seen.get(key_of(s.label(), regime)))[0] != "pausiert"]
-    return best * 3 + (base or candidate_grid())
+    return list(dict.fromkeys(running + (base or candidate_grid())))
 
 
 class Past:
@@ -234,7 +238,8 @@ class Past:
         self.stocks = [(Planner.of(b, max_stop), classify([x.close for x in b])) for b in series.values()]
         self.days = {b.time.date().isoformat(): b.close for b in market}
 
-    def acceptable(self, spec: StrategySpec, regime: str) -> bool:
+    def trades(self, spec: StrategySpec, regime: str) -> int:
+        """Zahl der früheren Trades, 0 für nachweislich schlechte Entwürfe."""
         rows = []
         for planner, regimes in self.stocks:
             for r, bought, _, net, sold, running in shadow_trades(spec, planner, [x if x == regime else None for x in regimes], "0000"):
@@ -242,10 +247,8 @@ class Past:
                 if a and b:
                     rows.append((bought, net, net - (b / a - 1) * 100, running))
             planner.forget(spec)
-        if len(rows) < MIN_PAST_TRADES:
-            return False
-        t = summary(rows)["t"]
-        return t is None or t > REFUTED_T
+        t = summary(rows)["t"] if rows else None
+        return len(rows) if t is None or t > REFUTED_T else 0
 
 
 def refill(book: dict, past: Past, today: str, seed: str) -> None:
@@ -255,18 +258,25 @@ def refill(book: dict, past: Past, today: str, seed: str) -> None:
         free = SLOTS - sum(e["marktlage"] == regime and e["herkunft"] not in AI for e in pool.values())
         parents = _parents(book, regime)
         for i in range(free):
+            best = (RARE_PAST_TRADES - 1, None, None)
             for _ in range(TRIES):
                 parent = rng.choice(parents) if i % 2 == 0 else None
                 try:
                     spec = sharpen(parent, rng) if parent else fresh(rng)
                 except rules.RuleError:
                     continue  # verstellter Wert liegt außerhalb der Grenzen
-                key = key_of(spec.label(), regime)
-                if key in known or not past.acceptable(spec, regime):
+                if key_of(spec.label(), regime) in known:
                     continue
+                count = past.trades(spec, regime)
+                if count > best[0]:
+                    best = (count, spec, parent)
+                if count >= MIN_PAST_TRADES:
+                    break
+            _, spec, parent = best
+            if spec:
+                key = key_of(spec.label(), regime)
                 known.add(key)
                 pool[key] = _entry(spec, regime, "geschaerft" if parent else "neu", today, parent.label() if parent else None)
-                break
 
 
 def evolve(book: dict, series: dict[str, list[Bar]], market: list[Bar], max_stop: float, today: str) -> None:
@@ -301,6 +311,26 @@ class Choice:
             if signal[-1] == 1 and signal_age(signal, regimes) <= MAX_SIGNAL_AGE:
                 return spec
         return None
+
+
+def mark(book: dict, runner: dict, series: dict[str, list[Bar]], max_stop: float) -> None:
+    """Versuchsaktien, bei denen heute ein Versuch kaufen würde und 2:1 passt. Sie werden bis zum nächsten Abschluss mit überwacht."""
+    choice, found = Choice(book, runner), []
+    for symbol, bars in series.items():
+        plan = plan_trade([b.high for b in bars[-LOOKBACK:]], [b.low for b in bars[-LOW_DAYS:]], bars[-1].close, max_stop)
+        if not plan or plan.refusal:
+            continue
+        regimes = classify([b.close for b in bars])
+        if spec := choice.pick(bars, regimes):
+            found.append((choice.bought[key_of(spec.label(), regimes[-1])], symbol))
+    book["vorgemerkt"] = [symbol for _, symbol in sorted(found)[:MAX_MARKED]]
+
+
+def marked(state: Path | str) -> list[str]:
+    try:
+        return list(json.loads((Path(state) / "lernbuch.json").read_text(encoding="utf-8")).get("vorgemerkt") or [])
+    except (OSError, ValueError, AttributeError):
+        return []
 
 
 def purchases(runner: dict) -> Counter:

@@ -575,6 +575,24 @@ def _review(state_dir: Path, runner: dict, brain, bars_of: dict, book: dict, now
     return learnings, learned
 
 
+def _attempt_stocks(state: Path, runner: dict, known: dict, fetch) -> dict[str, list[Bar]]:
+    """Tageskerzen der Versuchsaktien, ohne die vom Anwender ausgeschlossenen. Der Sicherungslauf kennt die Ausschlüsse nicht und lässt sie
+    weg, sobald es welche geben könnte."""
+    from . import testbetrieb, universe
+    path = universe.default_path(state)
+    if runner.get("auswahl") and not path.exists():
+        return {}
+    excluded, out = universe.current(path)["ausgeschlossen"], {}
+    for symbol in testbetrieb.AKTIEN:
+        if symbol in known or symbol in excluded:
+            continue
+        try:
+            out[symbol] = fetch(symbol)
+        except Exception as exc:
+            print(f"Versuchsaktie {symbol} heute ohne Kurse: {type(exc).__name__}", flush=True)
+    return {s: b for s, b in out.items() if b}
+
+
 def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
             brain: Brain | None = None, clear_pending: bool = True, recorder=None) -> str:
     """Strategielabor. clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie
@@ -678,7 +696,8 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     if clear_pending:  # voller Lauf: alle Strategien seit dem Start gegen den Markt beobachten (Fonds auf fallende Kurse messen anderes)
         try:
             market = bars_of.get(BENCHMARK) or fetch(BENCHMARK)
-            stocks = {s: b for s, b in bars_of.items() if b and s not in (BENCHMARK, *INVERSE_ETFS)}
+            more = _attempt_stocks(state_dir, runner, bars_of, fetch)
+            stocks = {s: b for s, b in (bars_of | more).items() if b and s not in (BENCHMARK, *INVERSE_ETFS)}
             lernen.watch(book, stocks, market, runner.get("start_date") or now[:10], max_stop, testbetrieb.watched(book))
         except Exception as exc:
             learn_lines.append(f"\nBeobachtung der Strategien ausgefallen: {exc}")
@@ -722,6 +741,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         testbetrieb.add_ideas(book, [(StrategySpec.of(i), i.get("marktlage")) for i in waiting], "denker", now[:10])
         testbetrieb.add_ideas(book, [(spec, None) for spec in llm_ideas], "modell", now[:10])
         testbetrieb.evolve(book, stocks, market, max_stop, now[:10])
+        testbetrieb.mark(book, runner, more, max_stop)
     lernen.overview(book, now)
     book["zeit"] = now
     _save(state_dir / "lernbuch.json", book)

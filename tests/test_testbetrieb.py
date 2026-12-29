@@ -10,12 +10,13 @@ from unittest import mock
 
 from test_lab import synthetic
 
-from trbstfa import ideas, learn, lernen, testbetrieb
+from trbstfa import ideas, learn, lernen, monitor, testbetrieb, universe
 from trbstfa.broker import PaperBroker
 from trbstfa.broker.base import Broker
 from trbstfa.fees import FeeModel
+from trbstfa.levels import plan_trade
 from trbstfa.models import MarketSnapshot, Mode
-from trbstfa.paper_runner import RepertoireBrain, run_lab, run_paper_step
+from trbstfa.paper_runner import _attempt_stocks, RepertoireBrain, run_lab, run_paper_step
 from trbstfa.paths import data_dir
 from trbstfa.regime import REGIMES, classify
 from trbstfa.strategies import RULE, StrategySpec, candidate_grid
@@ -75,6 +76,7 @@ class Drafts(unittest.TestCase):
         count = Counter((e["marktlage"], e["herkunft"]) for e in books[0]["versuche"].values())
         self.assertEqual({r for r, _ in count}, set(REGIMES))
         self.assertEqual({h for _, h in count}, {"neu", "geschaerft"})
+        self.assertGreater(min(count[r, "neu"] + count[r, "geschaerft"] for r in REGIMES), 0)
         self.assertLessEqual(max(count[r, "neu"] + count[r, "geschaerft"] for r in REGIMES), testbetrieb.SLOTS)
 
 
@@ -158,6 +160,47 @@ class Trading(unittest.TestCase):
             self.assertTrue(runner["open"]["AAA"]["versuch"])
             row = testbetrieb.uebersicht(state)[0]
             self.assertEqual((row["kaeufe"], row["stand"], row["marktlage"], row["label"]), (1, "laeuft", self.regime, self.spec.label()))
+
+
+class MoreStocks(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.state = Path(self.tmp.name) / "state"
+        self.state.mkdir()
+
+    def test_only_stocks_that_could_be_bought_are_marked(self):
+        always = testbetrieb._spec({"links": testbetrieb.CLOSE, "vergleich": ">", "rechts": 0}, {"links": testbetrieb.CLOSE, "vergleich": "<", "rechts": 0})
+        series = {str(i): synthetic(600 + i, i) for i in range(30)}
+        book = {"versuche": {testbetrieb.key_of(always.label(), r): entry(always, r) for r in REGIMES}}
+        with mock.patch.object(testbetrieb, "signal_age", return_value=0):
+            testbetrieb.mark(book, {}, series, 0.08)
+        self.assertTrue(0 < len(book["vorgemerkt"]) <= testbetrieb.MAX_MARKED)
+        for s in book["vorgemerkt"]:
+            bars = series[s]
+            plan = plan_trade([b.high for b in bars[-120:]], [b.low for b in bars[-10:]], bars[-1].close, 0.08)
+            self.assertIsNone(plan.refusal)
+        testbetrieb.mark(book, {}, {}, 0.08)
+        self.assertEqual(book["vorgemerkt"], [])
+
+    def test_marked_stocks_are_watched_live_unless_excluded(self):
+        (self.state / "lernbuch.json").write_text(json.dumps({"vorgemerkt": ["CAT", "PG"]}))
+        self.assertEqual(monitor.selected(self.state, ["AAPL"], 5)[0], ["AAPL", "CAT", "PG"])
+        universe.change(universe.default_path(self.state), "ausschliessen", ["CAT"], "Wunsch", base=["AAPL"])
+        self.assertEqual(monitor.selected(self.state, ["AAPL"], 5)[0], ["AAPL", "PG"])
+        fetched = _attempt_stocks(self.state, {}, {"PG": []}, lambda s: [s])
+        self.assertEqual(set(fetched), set(testbetrieb.AKTIEN) - {"CAT", "PG"})
+
+    def test_stand_in_without_the_private_list_takes_none(self):
+        self.assertEqual(_attempt_stocks(self.state, {"auswahl": {"aktien": ["AAPL"]}}, {}, lambda s: [s]), {})
+
+    def test_a_missing_price_does_not_stop_the_others(self):
+        def fetch(symbol):
+            if symbol == "BA":
+                raise OSError("weg")
+            return [symbol]
+        with mock.patch("builtins.print"):
+            self.assertEqual(len(_attempt_stocks(self.state, {}, {}, fetch)), len(testbetrieb.AKTIEN) - 1)
 
 
 class Circle(unittest.TestCase):

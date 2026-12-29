@@ -65,3 +65,12 @@ Strategien auf Intraday-Kerzen verlieren nach Gebühren meist. Die Strategien bl
 | alle 5 Minuten | +0,92 % | 16,6 | 161 $ |
 
 Stündliches Nachprüfen der Tagesstrategie mit dem aktuellen Kurs war am besten. Häufiger erzeugt mehr Hin und Her, und die Gebühren fressen den Vorteil. Die Stichprobe ist klein (60 Tage). Stop-Loss, Trailing-Stop und Kursziel sind deshalb stehende Orders und werden alle 5 Minuten gegen Hoch und Tief der Minutenkerzen geprüft.
+
+## Setzt sich fort, was vorn liegt? (2026-12-29, 554 Aktien, 2003 bis 2023)
+
+Nein. 726 Regeln, 300 davon frei gewürfelt, die Hälfte geschärfte Fassungen anderer, 3,9 Mio. Trades: Die vorderen der letzten fünf Jahre waren im Folgejahr nicht
+besser als die hinteren (-0,01 % je Trade), geschärfte Fassungen der vorderen nicht besser als andere (-0,10 %), behaltene nicht besser als
+verworfene. Im Schnitt fehlen gegen den Markt 0,38 % je Trade, ungefähr die Kosten. Einzelheiten: `forschung/testbetrieb/ERGEBNIS.md`.
+
+Nebenbei zeigte sich: Die Grundregel 2:1 erlaubt bei einer Aktie nur an rund jedem fünften Tag einen Kauf (35 Aktien, gut vier Jahre), meist weil das
+nächste Zwischenhoch zu nah liegt.

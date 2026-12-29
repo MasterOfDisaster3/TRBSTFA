@@ -181,6 +181,8 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
   Strategie nachweislich besser (`forschung/lernen/ERGEBNIS.md`).
 - **Testbetrieb:** Solange nichts bewährt ist, probiert der Bot im Paper-Trading Versuche aus (`testbetrieb.py`), je Marktlage bis zu 24:
   vorhandene Strategien mit einer Zusatzbedingung und ganz neue Regeln, dazu die Ideen der KI. Schwache fallen heraus, neue rücken nach.
+  Damit genug Gelegenheiten zusammenkommen, prüft er nach Börsenschluss 26 weitere große Aktien. Wer dort ein Kaufsignal hat, wird am nächsten
+  Tag live mit überwacht. Dass ein Versuch vorn liegt, sagt nichts über das nächste Jahr (`forschung/testbetrieb/ERGEBNIS.md`).
 - **Dauerbetrieb:** `.github/workflows/paper-trading.yml` läuft Mo–Fr nach
   US-Börsenschluss auf GitHub-Servern, das Labor montags. Der Zustand (Repertoire,
   Paper-Konto, Journal, Berichte) liegt im Branch `paper-state`. Er ist öffentlich und enthält weder Schlagzeilen noch Kursreihen; das Dashboard liegt deshalb in `data/`.
