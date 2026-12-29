@@ -34,6 +34,8 @@ MIN_PAST_TRADES = 20   # Entwürfe, die früher fast nie gekauft hätten, liefer
 WEAK_TRADES = 30       # ab hier fällt ein Versuch, der schlechter liegt als der Markt
 STALE_DAYS = 60        # ohne Ergebnis Platz machen
 AI = ("denker", "modell")
+WIDERLEGT = (f"Es fliegt heraus, sobald es nach {WEAK_TRADES} Trades auf dem Papier schlechter liegt als der Markt, früher bei klarem Rückstand. "
+             f"Auch wenn es in {STALE_DAYS} Tagen keine 5 Trades bringt.")
 
 
 # Entwerfen

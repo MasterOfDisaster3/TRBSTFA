@@ -194,6 +194,7 @@ class ToolTest(unittest.TestCase):
         box = self.box({})
         got, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
         self.assertTrue(ok, got)
+        self.assertIn(f"nach {testbetrieb.WEAK_TRADES} Trades", got["gilt_als_widerlegt"])  # genau das, was der Testbetrieb auch tut
         self.assertTrue(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe")[1])
         self.assertFalse(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe")[1])
         rows = ideas.chat_ideas(self.home.ideas)
