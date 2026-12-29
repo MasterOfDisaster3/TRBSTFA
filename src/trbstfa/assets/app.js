@@ -676,9 +676,10 @@ class Profile {
 function serverSource() {
   const q = new URLSearchParams(location.hash.slice(1)); let token = q.get('token'); // steht nur beim Öffnen in der Adresse, danach im Speicher dieses Fensters
   try { if (token) sessionStorage.setItem('trbstfa.token', token); else token = sessionStorage.getItem('trbstfa.token'); } catch { /* ohne Speicher gilt das Token bis zum Neuladen */ }
+  const renew = () => window.webkit?.messageHandlers?.trbstfa?.postMessage('neu'); // das Fenster der Mac-App holt sich dann selbst den neuen Server
   const headers = {'X-TRB-Token': token || ''}, request = async (path, init = {}) => {
-    let r; try { r = await fetch(path, {...init, headers: {...headers, ...init.headers}}); } catch { throw new Error('Die App läuft nicht mehr. Schließ das Fenster und öffne TRB-STFA neu.'); }
-    if (r.status === 403) throw new Error('Die App wurde neu gestartet. Schließ das Fenster und öffne TRB-STFA neu.'); return r;
+    let r; try { r = await fetch(path, {...init, headers: {...headers, ...init.headers}}); } catch { renew(); throw new Error('Die App läuft nicht mehr. Schließ das Fenster und öffne TRB-STFA neu.'); }
+    if (r.status === 403) { renew(); throw new Error('Die App wurde neu gestartet. Schließ das Fenster und öffne TRB-STFA neu.'); } return r;
   };
   const call = async (path, init) => { const r = await request(path, init), body = await r.json().catch(() => ({})); if (!r.ok) throw new Error(body.error || `Fehler ${r.status}`); return body; };
   const restart = said => { try { sessionStorage.setItem('trbstfa.said', JSON.stringify(said)); } catch { /* dann ohne Meldung */ } location.hash = new URLSearchParams({token, area: 'profile'}); location.reload(); };
