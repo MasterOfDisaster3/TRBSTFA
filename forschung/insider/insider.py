@@ -80,7 +80,7 @@ def load(folder: Path) -> tuple[Market, list[str]]:
         close = d["close"].to_numpy()
         paid, wrong = nw.dividends(close, d["adj"].to_numpy())
         paid, early = nw.too_early(d.index.to_numpy(), d["high"].to_numpy(), d["low"].to_numpy(), close, paid)
-        fixed, ok, spikes, bridged = nw.clean(paid)
+        fixed, ok, spikes, bridged = nw.clean(paid, d["volume"].to_numpy())
         errors += (spikes, bridged, wrong, early)
         moved = np.append(False, close[1:] != close[:-1]) | (d["high"] > d["low"]).to_numpy() | (d["volume"] > 0).to_numpy()
         columns["adj"][s] = pd.Series(fixed, d.index)[ok]

@@ -121,10 +121,11 @@ def too_early(day: np.ndarray, high: np.ndarray, low: np.ndarray, close: np.ndar
     return adj, found
 
 
-def clean(adj: np.ndarray) -> tuple[np.ndarray, np.ndarray, int, int]:
+def clean(adj: np.ndarray, volume: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray, int, int]:
     """(Kurse, brauchbare Tage, entfernte Ausreißer, überbrückte Sprünge).
 
-    Ein bleibender Sprung um mehr als das Vierfache oder um mehr als -95 % ist fast immer eine vergessene Umrechnung. Er zählt als Rendite null."""
+    Ein bleibender Sprung um mehr als das Vierfache oder um mehr als -95 % ist fast immer eine vergessene Umrechnung. Er zählt als Rendite null.
+    Mit volume bleibt ein Sprung nach oben stehen, wenn an dem Tag mindestens zehnmal so viel gehandelt wurde wie sonst, dann war er echt."""
     adj, ok, bridged = adj.copy(), np.ones(len(adj), bool), 0
     move = adj[1:] / adj[:-1]
     for i in np.flatnonzero((move > 2.5) | (move < 0.25)) + 1:
@@ -134,10 +135,15 @@ def clean(adj: np.ndarray) -> tuple[np.ndarray, np.ndarray, int, int]:
         back = np.flatnonzero(np.abs(adj[i:i + 6] / before - 1) < 0.3)
         if len(back) and back[0] > 0:
             ok[i:i + back[0]] = False
-        elif not 0.05 < adj[i] / before < 4:
+        elif not 0.05 < adj[i] / before < 4 and not (volume is not None and adj[i] > before and lively(volume, i)):
             adj[:i] *= adj[i] / before
             bridged += 1
     return adj, ok, int((~ok).sum()), bridged
+
+
+def lively(volume: np.ndarray, i: int) -> bool:
+    usual = np.median(volume[max(0, i - 60):i])
+    return bool(volume[i] > 0 and volume[i] >= 10 * usual)
 
 
 def half_spread(high: np.ndarray, low: np.ndarray, close: np.ndarray) -> np.ndarray:
@@ -150,7 +156,7 @@ def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[di
     """Je Monat, was am Monatsende bekannt war, und die Kurse der Ausführung danach. d: high, low, close, adj, volume."""
     paid, wrong = dividends(d["close"].to_numpy(), d["adj"].to_numpy())
     paid, early = too_early(d.index.to_numpy(), *(d[k].to_numpy() for k in ("high", "low", "close")), paid)
-    fixed, ok, spikes, bridged = clean(paid)
+    fixed, ok, spikes, bridged = clean(paid, d["volume"].to_numpy())
     d = d.assign(adj=fixed)[ok]
     rate = fx.reindex(d.index, method="ffill").to_numpy()
     close, adj, vol = d["close"].to_numpy(), d["adj"].to_numpy() * rate, d["volume"].to_numpy()

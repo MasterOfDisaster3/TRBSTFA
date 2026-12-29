@@ -186,3 +186,13 @@ def write(path, d):
         w = csv.writer(fh)
         w.writerow(["date", *d.columns])
         w.writerows([day.date().isoformat(), *row] for day, row in zip(d.index, d.to_numpy().tolist()))
+
+
+def test_real_jump_with_heavy_trading_stays():
+    price = np.concatenate([np.full(80, 10.0), np.full(80, 50.0)])
+    quiet, busy = np.full(160, 1000.0), np.full(160, 1000.0)
+    busy[80] = 40000
+    assert nw.clean(price, quiet)[3] == 1 and nw.clean(price)[3] == 1
+    kept, _, _, bridged = nw.clean(price, busy)
+    assert bridged == 0 and kept[80] / kept[79] == 5
+    assert nw.clean(price[::-1] / 60, busy)[3] == 0 and nw.clean(np.where(price > 10, 0.2, price), busy)[3] == 1  # nach unten gilt die Ausnahme nicht
