@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,433.04 |
 | **Depotwert gesamt** | **10,037.29** | **9,433.04** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.20 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.17 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9398 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.33
-- MSFT (aufwaerts): hold – Kurs 461.43
-- NVDA (volatil): hold – Kurs 140.48
-- AMZN (aufwaerts): hold – Kurs 272.81
-- GOOGL (abwaerts): hold – Kurs 286.42; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- META (aufwaerts): hold – Kurs 724.76
-- JPM (seitwaerts): hold – Kurs 311.19
-- XOM (aufwaerts): hold – Kurs 162.84
-- KO (aufwaerts): hold – Kurs 94.61
-- SPY (seitwaerts): hold – Kurs 736.19
-- SH (abwaerts): hold – Kurs 33.33
-- PSQ (abwaerts): hold – Kurs 26.48
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.27 außerhalb der Kaufzone 145.89–151.45, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.38
-- PLTR (aufwaerts): hold – Kurs 208.58
-- COIN (abwaerts): hold – Kurs 96.43
-- AMD (aufwaerts): hold – Kurs 478.73
-- SMCI (abwaerts): hold – Kurs 26.53
+- AAPL (aufwaerts): hold – Kurs 343.27
+- MSFT (aufwaerts): hold – Kurs 461.39
+- NVDA (volatil): hold – Kurs 140.05; 1 neue Meldung(en), Sprachmodell: unveraendert (Meinungen und Prognosen von Kommentatoren, wie die des Jim Cramer, sind keine Firmenereignisse. Die Nachricht bezieht sich auf eine Meinung zu NVDA und nicht auf ein offizielles Ereignis, das die Firma selbst betrifft.)
+- AMZN (aufwaerts): hold – Kurs 272.77
+- GOOGL (abwaerts): hold – Kurs 286.34
+- META (aufwaerts): hold – Kurs 724.51
+- JPM (seitwaerts): hold – Kurs 311.18
+- XOM (aufwaerts): hold – Kurs 162.95
+- KO (aufwaerts): hold – Kurs 94.63
+- SPY (seitwaerts): hold – Kurs 735.86
+- SH (abwaerts): hold – Kurs 33.35
+- PSQ (abwaerts): hold – Kurs 26.51
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.08 außerhalb der Kaufzone 145.87–151.41, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.09
+- PLTR (aufwaerts): hold – Kurs 208.15
+- COIN (abwaerts): hold – Kurs 96.32
+- AMD (aufwaerts): hold – Kurs 477.50
+- SMCI (abwaerts): hold – Kurs 26.49
 
 ## Portfolio (gehaltene Wertpapiere)
 

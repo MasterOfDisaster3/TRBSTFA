@@ -3683,6 +3683,10 @@
     {
       "time": "2026-12-29T17:06:36+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T17:11:39+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4254,6 +4258,7 @@
       "86405da7-be57-327c-a21f-42fac8bfe617"
     ],
     "NVDA": [
+      "3617cc2e-e81a-346a-8da2-4c0d63a2de66",
       "8e0c954b-3f53-3767-b499-4c0ea95f1688",
       "7cacf002-4464-3b4c-be9f-4e95bf22b623",
       "6821d25d-4f33-3994-8426-871c59dd59fd",
@@ -4267,11 +4272,11 @@
       "9f3489e7-050f-300b-8548-73715606cf1e",
       "898f95f4-d1bc-4978-a1b4-5667d0237549",
       "930185db-5b3e-323a-b02a-17f8fbf2e567",
-      "f26194a6-cf70-3654-9ba2-cc317626079f",
       "7fe717c7-1804-4ecf-8f49-e696569ddf03",
       "161db970-aeb2-3a3c-95e4-d461d2a1e6dc",
       "da3eeb7d-c154-3c9a-9cbe-3782c34c1246",
       "2889b8eb-1f4c-35e9-aa85-8a04825d5a1b",
+      "f26194a6-cf70-3654-9ba2-cc317626079f",
       "f14295df-b02c-31d5-8862-3ad315609dd2",
       "0bc30d7c-8b2c-3b8d-87dd-fd7eb73f7333",
       "188b96b3-760c-3914-994d-fd010d3df997",
@@ -4552,8 +4557,7 @@
       "011c2563-7976-3506-ad38-2556fe539e38",
       "7efd313a-9d01-3f41-a221-20b142e1d8bc",
       "3c374908-c753-3df3-911b-3eb1d428f5f9",
-      "f22648c0-e01b-36fb-8a81-703afe88d075",
-      "6516fd98-4d13-3e60-b4b6-bab37c50babe"
+      "f22648c0-e01b-36fb-8a81-703afe88d075"
     ],
     "AMZN": [
       "fb855e62-d9b9-3a92-abb0-1e58ffef8dc3",
@@ -5918,8 +5922,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6530,37 +6534,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T17:06:15+00:00",
-    "MSFT": "2026-12-29T17:06:13+00:00",
-    "NVDA": "2026-12-29T17:06:19+00:00",
-    "AMZN": "2026-12-29T17:06:19+00:00",
-    "GOOGL": "2026-12-29T17:06:20+00:00",
-    "META": "2026-12-29T17:06:16+00:00",
-    "JPM": "2026-12-29T17:06:19+00:00",
-    "XOM": "2026-12-29T17:06:15+00:00",
-    "KO": "2026-12-29T17:06:25+00:00",
-    "SPY": "2026-12-29T17:06:26+00:00",
-    "SH": "2026-12-29T17:03:52+00:00",
-    "PSQ": "2026-12-29T17:05:49+00:00",
-    "ANT": "2026-12-29T17:06:30+00:00",
-    "TSLA": "2026-12-29T17:06:31+00:00",
-    "PLTR": "2026-12-29T17:06:29+00:00",
-    "COIN": "2026-12-29T17:06:32+00:00",
-    "AMD": "2026-12-29T17:06:33+00:00",
-    "SMCI": "2026-12-29T17:06:32+00:00"
+    "AAPL": "2026-12-29T17:11:15+00:00",
+    "MSFT": "2026-12-29T17:11:16+00:00",
+    "NVDA": "2026-12-29T17:11:19+00:00",
+    "AMZN": "2026-12-29T17:11:20+00:00",
+    "GOOGL": "2026-12-29T17:11:23+00:00",
+    "META": "2026-12-29T17:11:22+00:00",
+    "JPM": "2026-12-29T17:11:19+00:00",
+    "XOM": "2026-12-29T17:11:23+00:00",
+    "KO": "2026-12-29T17:11:24+00:00",
+    "SPY": "2026-12-29T17:11:26+00:00",
+    "SH": "2026-12-29T17:11:04+00:00",
+    "PSQ": "2026-12-29T17:11:25+00:00",
+    "ANT": "2026-12-29T17:11:31+00:00",
+    "TSLA": "2026-12-29T17:11:31+00:00",
+    "PLTR": "2026-12-29T17:11:31+00:00",
+    "COIN": "2026-12-29T17:11:36+00:00",
+    "AMD": "2026-12-29T17:11:36+00:00",
+    "SMCI": "2026-12-29T17:11:33+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T13:02:42+00:00",
-      "symbol": "PLTR",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf allgemeine Aussagen von CEO's und sind nicht spezifisch auf PLTR gerichtet. Die aktuelle Lage ist neutral, und es gibt keine klaren Indikationen, die die Strategie ändern würden. Die Makroindikatoren sind gemischt, aber die Bewegungen sind eher unidirekt.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T13:03:37+00:00",
       "symbol": "KO",
@@ -8475,6 +8469,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T17:11:20+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Meinungen und Prognosen von Kommentatoren, wie die des Jim Cramer, sind keine Firmenereignisse. Die Nachricht bezieht sich auf eine Meinung zu NVDA und nicht auf ein offizielles Ereignis, das die Firma selbst betrifft.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8482,15 +8486,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 155.27,
+      "last": 155.08,
       "anchor": 114.48,
       "zone": [
-        145.89,
-        151.45
+        145.87,
+        151.41
       ],
       "action": "abwarten",
-      "why": "Kurs 155.27 außerhalb der Kaufzone 145.89–151.45, kein Ausbruch",
-      "time": "2026-12-29T17:06:30+00:00"
+      "why": "Kurs 155.08 außerhalb der Kaufzone 145.87–151.41, kein Ausbruch",
+      "time": "2026-12-29T17:11:31+00:00"
     }
   },
   "news_block": {
@@ -8598,7 +8602,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T17:06:36+00:00",
+    "time": "2026-12-29T17:11:39+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
