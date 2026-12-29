@@ -168,7 +168,7 @@ class SessionTest(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("Erlaubt: symbol", text)
         schema = self.box.tools["strategie_testen"].parameters
-        self.assertEqual(tools.check(schema, {"baustein": "Trend_RSI", "parameter": [2, 10, 70, 200]})["baustein"], "trend_rsi")
+        self.assertEqual(tools.check(schema, {"baustein": "Trend_RSI", "parameter": [2, 10, 70, 200], "vermutung": "Rücksetzer"})["baustein"], "trend_rsi")
         long = tools._shorten("A" * 9000 + "ENDE")
         self.assertTrue(long.endswith("ENDE") and "hier fehlen 4 von 9004" in long)
 

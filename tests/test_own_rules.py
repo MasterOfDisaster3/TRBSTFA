@@ -3,12 +3,13 @@
 import json
 import tempfile
 import unittest
+from unittest import mock
 
 from test_assistant import home_in
 from test_lab import synthetic
 
-from trbstfa import explain, ideas, pine, view
-from trbstfa.assistant import present
+from trbstfa import explain, ideas, lab, pine, view
+from trbstfa.assistant import forschung, present, versuchsbuch
 from trbstfa.assistant.tools import EXAMPLE, Toolbox
 from trbstfa.fees import FeeModel
 from trbstfa.lab import mutate, research_symbol, update_repertoire
@@ -65,13 +66,16 @@ class OwnRulesTest(unittest.TestCase):
         found, _ = self.call("regel_bausteine")
         self.assertEqual(found["beispiel"], EXAMPLE)
         self.assertIn("ichimoku", found["groessen"])
-        first, ok = self.call("strategie_testen", regel=rule(), symbol="KO")
+        first, ok = self.call("strategie_testen", regel=rule(), symbol="KO", vermutung="Test")
         self.assertTrue(ok, first)
-        self.assertEqual((first["ergebnis"][0]["aktie"], first["verschiedene_strategien_bisher_getestet"]), ("KO", 1))
-        self.call("strategie_testen", regel=rule(name="egal"), symbol="KO")
-        self.assertEqual(self.call("strategie_testen", baustein="sma_cross", parameter=[5, 20], symbol="KO")[0]["verschiedene_strategien_bisher_getestet"], 2)
-        self.assertEqual(self.call("strategie_vormerken", regel=rule(), warum="Test")[0]["vorgemerkt"], "Geheimer Name")
-        self.assertEqual(self.call("lernprotokoll")[0]["ideen_aus_gespraechen"][0]["strategie"], "Geheimer Name")
+        self.assertIn("Eine einzelne Aktie beweist nichts", first["achtung"])
+        self.call("strategie_testen", regel=rule(name="egal"), symbol="KO", vermutung="dieselbe Regel zählt nicht doppelt")
+        self.assertEqual(versuchsbuch.anzahl(self.home.versuche), 1)
+        self.call("strategie_testen", baustein="sma_cross", parameter=[5, 20], symbol="KO", vermutung="Trend")
+        self.assertEqual(versuchsbuch.anzahl(self.home.versuche), 2)
+        with mock.patch.object(forschung, "STUDY_UNIVERSE", ["KO"]):
+            self.assertEqual(self.call("strategie_vormerken", regel=rule(), warum="Test", trotzdem=True)[0]["vorgemerkt"], "Geheimer Name")
+        self.assertEqual(self.call("lernprotokoll")[0]["meine_vorgemerkten_strategien"][0]["strategie"], "Geheimer Name")
         for bad in ({"regel": rule()}, {"regel": {"name": "x"}}, {"regel": rule(), "baustein": "sma_cross", "parameter": [5, 20]}, {}):
             self.assertFalse(self.call("strategie_vormerken", warum="x", **bad)[1], bad)  # doppelt, unvollständig, beides, nichts
         self.assertEqual(present.tool_summary("strategie_testen", {"regel": rule()}), "Geheimer Name")
@@ -79,7 +83,8 @@ class OwnRulesTest(unittest.TestCase):
     def test_lab_adopts_it_and_the_bot_trades_it(self):
         spec = ideas.choose(rule=rule())
         ideas.queue_idea(self.home.ideas, spec, "privater Grund", {"verluste_in_folge": 4, "verlust_pct": -7}, "Geheimer Name")
-        run_lab(self.home.state, ["AAA"], fetch=lambda s: self.bars)
+        with mock.patch.object(lab, "MIN_TEST_TRADES", 1), mock.patch.object(lab, "MIN_TRAIN_TRADES", 3):  # kurze Testreihe
+            run_lab(self.home.state, ["AAA"], fetch=lambda s: self.bars)
         repertoire = json.loads((self.home.state / "repertoire.json").read_text())
         regime, entry = next((r, e) for r, e in repertoire["AAA"].items() if e["family"] == RULE)
         self.assertEqual((StrategySpec.of(entry), entry["widerlegt_wenn"]), (spec, {"verluste_in_folge": 4, "verlust_pct": -7.0}))
@@ -107,9 +112,6 @@ class OwnRulesTest(unittest.TestCase):
         self.assertIn("nicht nach Pine", pine.to_pine("AAA", repertoire["AAA"]))
 
     def test_a_lucky_rule_without_the_check_on_earlier_years_stays_out(self):
-        from unittest import mock
-
-        from trbstfa import lab
         with mock.patch.object(lab, "robust_ok", lambda windows: False):
             rep = update_repertoire({}, research_symbol("AAA", [b.close for b in self.bars], FeeModel(), extra=[ideas.choose(rule=rule())],
                                                         planner=Planner.of(self.bars, 0.08)))

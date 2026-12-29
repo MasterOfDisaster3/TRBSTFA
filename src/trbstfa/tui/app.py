@@ -43,7 +43,8 @@ EXAMPLES = ("Ich habe 1.000 € und zwei Monate. Was ist drin, und was kann ich 
             "Warum hat der Bot zuletzt gekauft oder verkauft, und stimmt die Idee dahinter noch?",
             "Wo verschenken wir gerade Rendite? Mach einen Vorschlag und teste ihn.")
 COMMANDS = {"modell": "Sprachmodell wählen", "claude": "Claude Code mit unseren Werkzeugen öffnen", "codex": "Codex mit unseren Werkzeugen öffnen",
-            "rundgang": "Den Denker jetzt alles prüfen lassen", "vorschlag": "Wartenden Vorschlag ansehen", "notizen": "Offene Notizen aus dem Chart beantworten",
+            "rundgang": "Den Denker jetzt alles prüfen lassen", "forschen": "Den Denker eine Strategie entwickeln lassen",
+            "vorschlag": "Wartenden Vorschlag ansehen", "notizen": "Offene Notizen aus dem Chart beantworten",
             "chart": "Chart im Browser öffnen, z. B. /chart JPM", "neu": "Neues Gespräch", "thema": "Hell oder dunkel",
             "hilfe": "Alle Befehle und Tasten", "ende": "Beenden"}
 SPINNER = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"

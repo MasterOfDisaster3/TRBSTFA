@@ -1,12 +1,12 @@
-/* Die App von TRB-STFA: Übersicht, Portfolio, Chart, Verlauf, Plan, KI und Profil in einem Fenster.
+/* Die App von TRB-STFA: Übersicht, Portfolio, Chart, Verlauf, Strategie, KI und Profil in einem Fenster.
  *
- * Gerechnet wird in Python (app.py, view.py, trades.py, plan.py), hier wird nur dargestellt. Der Chart kommt aus chart.js.
+ * Gerechnet wird in Python (app.py, view.py, trades.py, plan.py, strategien.py), hier wird nur dargestellt. Der Chart kommt aus chart.js.
  * Texte aus Daten kommen nur per textContent in die Seite, nie als HTML.
  */
 const TRBApp = (() => {
 'use strict';
 const LC = window.LightweightCharts, {num, signed, clamp, el, svg, store, clock, dayText, REGIMES} = TRBChart.util;
-const AREAS = [['home', 'Übersicht'], ['portfolio', 'Portfolio'], ['chart', 'Chart'], ['history', 'Verlauf'], ['plan', 'Plan'], ['chat', 'KI'], ['profile', 'Profil']];
+const AREAS = [['home', 'Übersicht'], ['portfolio', 'Portfolio'], ['chart', 'Chart'], ['history', 'Verlauf'], ['plan', 'Strategie'], ['chat', 'KI'], ['profile', 'Profil']];
 const ICONS = {
   home: 'M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z', portfolio: 'M11 4a8.5 8.5 0 1 0 9 9h-9zM15 3.6A8.5 8.5 0 0 1 20.4 9H15z',
   chart: 'M7 3v4M7 15v5M4.5 7h5v8h-5zM17 4v5M17 17v4M14.5 9h5v8h-5z', history: 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4.2l3 1.8',
@@ -20,7 +20,7 @@ const ICONS = {
   sliders: 'M4 7.5h9M18 7.5h2M4 16.5h2M11 16.5h9M15.5 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8.5 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', clock: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 7.5V12l3 2', sum: 'M5 12.5l4.5 4.5L19 7.5', trophy: 'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.5a3.5 3.5 0 0 0 3.8 4M16 6h3.5a3.5 3.5 0 0 1-3.8 4M12 14v4M8.5 20h7',
   coins: 'M12 5c4 0 7 1.2 7 2.8s-3 2.8-7 2.8-7-1.2-7-2.8S8 5 12 5zM5 7.8v8.4C5 17.8 8 19 12 19s7-1.2 7-2.8V7.8M5 12c0 1.6 3 2.8 7 2.8s7-1.2 7-2.8', a: 'M4 16.5l5.5-5.5 3 3L20 6.5M14.5 6.5H20V12', b: 'M4 7.5L9.5 13l3-3 7.5 7.5M20 12v5.5h-5.5', s: 'M4 12h15M15 8l4 4-4 4', v: 'M3 12h2.5L8 5.5l4 13 4-13 2.5 6.5H21',
   profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20c.7-3.8 3.7-5.5 7.5-5.5s6.8 1.7 7.5 5.5', key: 'M8 11a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM11.3 12.4L19.5 4M15.5 8l3 3M8 15.4v.2', link: 'M9.5 14.5l5-5M11 7l2.5-2.5a4.2 4.2 0 0 1 6 6L17 13M13 17l-2.5 2.5a4.2 4.2 0 0 1-6-6L7 11', trash: 'M5 7h14M9.5 7V4.5h5V7M7 7l.8 13h8.4L17 7M10.3 10.5v6M13.7 10.5v6', pen: 'M4.5 19.5l1-4L16 5l3 3L8.5 18.5z', out: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5', note: 'M6 4h12v16l-6-4-6 4z',
-  spark: 'M12 4l1.9 5.6L19.5 11.5l-5.6 1.9L12 19l-1.9-5.6L4.5 11.5l5.6-1.9z', warn: 'M12 4.5l8.5 15h-17zM12 10v4.5M12 17v.1', eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'};
+  bulb: 'M9 17.5c0-2-3-3.3-3-7.3a6 6 0 0 1 12 0c0 4-3 5.3-3 7.3zM9.5 20.5h5', spark: 'M12 4l1.9 5.6L19.5 11.5l-5.6 1.9L12 19l-1.9-5.6L4.5 11.5l5.6-1.9z', warn: 'M12 4.5l8.5 15h-17zM12 10v4.5M12 17v.1', eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'};
 const REGIME_CODE = {aufwaerts: 'a', abwaerts: 'b', seitwaerts: 's', volatil: 'v'};
 
 /* ---------------------------------------------------------------- Bausteine */
@@ -87,7 +87,7 @@ class Shell {
   async loadAccount(quiet) {
     try {
       const a = await this.source.account(), check = this.source.live && a.pruefung, sig = JSON.stringify({...a, pruefung: check?.warnung && check.zuletzt}); this.note('app', ''); if (this.lost) this.lost = this.accountSig = null; // die Minuten allein sollen nicht alles neu zeichnen
-      this.note('halt', a.halt ? `Verlustgrenze erreicht. Der Bot kauft nichts mehr${a.halt.limit_pct ? ` (Grenze ${num(a.halt.limit_pct, 0)} %)` : ''}.` : ''); this.note('check', check?.warnung ? check.text : '', true); this.account = a; if (sig === this.accountSig) return; this.accountSig = sig; this.renderTop(); if (quiet) this.render();
+      this.note('halt', a.halt ? `Verlustgrenze erreicht. Der Bot kauft nichts mehr${a.halt.limit_pct ? ` (Grenze ${num(a.halt.limit_pct, 0)} %)` : ''}.` : ''); this.note('check', check?.warnung ? check.text : '', true); this.account = a; if (sig === this.accountSig) return; this.accountSig = sig; this.renderTop(); if (quiet) this.render(); if (quiet && this.route.area === 'plan' && this.route.part) this.loadStrategies();
     } catch (e) { this.note('app', e.message, true); this.note('check', ''); if (this.account && !this.lost) { this.lost = true; this.renderTop(); } }
   }
   async loadMarket() {
@@ -109,7 +109,7 @@ class Shell {
   render(fresh) {
     if (!this.account) return; const v = this.views[this.route.area];
     if (!this.account.exists && !['chat', 'profile'].includes(this.route.area)) { fill(v, h('div', 'empty', icon('clock'), el('p', '', 'Der Bot hat noch keinen Lauf gemacht. Sobald er startet, stehen hier Depotwert, Trades und Charts.')), ['home', 'portfolio'].includes(this.route.area) && this.winding()); return; }
-    ({home: () => this.home(v), portfolio: () => this.portfolio(v), chart: () => this.chartView(v, fresh), history: () => this.history(v), plan: () => this.plan(v), chat: () => this.chat(v, fresh), profile: () => this.profile(v, fresh)})[this.route.area]();
+    ({home: () => this.home(v), portfolio: () => this.portfolio(v), chart: () => this.chartView(v, fresh), history: () => this.history(v), plan: () => this.strategy(v, fresh), chat: () => this.chat(v, fresh), profile: () => this.profile(v, fresh)})[this.route.area]();
   }
 
   renderTop() {
@@ -228,7 +228,7 @@ class Shell {
     const seg = h('div', 'segs big', tabs.map(([id, name, ico]) => { const b = btn('', '', () => { this.tab = id; this.history(v); }, icon(ico), name); b.setAttribute('aria-pressed', this.tab === id); return b; })), days = new Map(), put = (t, node) => { const d = viennaDay(t); (days.get(d) ?? days.set(d, []).get(d)).push(node); };
     if (this.tab === 'trades') a.trades.forEach(t => put(t.at_close ? Date.parse(t.day + 'T12:00:00Z') / 1000 : t.t, this.tradeRow(t))); else a.feed.filter(f => ({labor: ['labor', 'widerlegung'], ki: ['ki']}[this.tab] || ['nachricht', 'meldung']).includes(f.kind)).forEach(f => put(f.t, this.feedRow(f)));
     const top = this.tab === 'trades' && s.closed > 0 && h('div', 'facts', stat('coins', 'Realisiert', `${gain(s.realized)} $`, tone(s.realized)), stat('trophy', 'Gewinner', `${s.wins} von ${s.closed}`), s.avg_reached !== null && stat('scale', 'Im Schnitt erreicht', ratioText(s.avg_reached)), stat('wallet', 'Gebühren', money(s.fees)));
-    fill(v, seg, ...(top ? [top] : []), ...(this.tab === 'labor' && a.lessons.length ? [h('section', 'card', this.head('Nachbetrachtung', 'spark'), h('ul', 'lessons', a.lessons.map(l => el('li', '', typeof l === 'string' ? l : JSON.stringify(l)))))] : []), ...(days.size ? [...days].map(([d, rows]) => h('section', 'card', el('h3', 'day', dayHead(d)), rows)) : [el('p', 'quiet', 'Hier ist noch nichts passiert.')]));
+    fill(v, seg, ...(top ? [top] : []), ...(days.size ? [...days].map(([d, rows]) => h('section', 'card', el('h3', 'day', dayHead(d)), rows)) : [el('p', 'quiet', 'Hier ist noch nichts passiert.')]));
   }
   feedRow(f) {
     const id = `${f.kind}${f.t}${f.symbol}`, box = h('details', 'item feed'), ico = {nachricht: 'news', meldung: 'bell', widerlegung: 'warn', labor: 'labor', ki: 'spark'}[f.kind], code = REGIME_CODE[f.regime]; box.open = this.opened.has(id); box.ontoggle = () => box.open ? this.opened.add(id) : this.opened.delete(id);
@@ -245,10 +245,66 @@ class Shell {
   triggerRow({symbol, p}) {
     const side = p.action === 'kaufen' ? 'kauf' : 'verkauf', price = this.bySymbol?.[symbol]?.price ?? p.trigger_price; return btn('row trade', '', () => this.go('chart', {symbol}), h('span', `side ${side}`, icon(p.source === 'order' ? p.direction === 'unter' ? 'stop' : 'goal' : side)), h('span', 'who', el('b', '', this.name(symbol)), el('small', '', `${side === 'kauf' ? 'Kauf' : 'Verkauf'} ${this.triggerText(p, price)}`)), h('span', 'end', el('b', '', `${gain(p.distance_pct, 1)} %`), el('small', '', 'vom Kurs')));
   }
-  plan(v) {
-    const a = this.account, chip = h('div', 'nextcheck', icon('clock'), el('span', '', 'Nächste Prüfung'), el('b', '', a.next_check)); if (!this.plans) { fill(v, chip, el('p', 'quiet', 'Der Bot rechnet durch, ab welchen Kursen er handeln würde …')); return; }
+  /* ------------------------------------------------ Strategie: Plan, Strategien, Gelerntes */
+  strategy(v, fresh) {
+    const parts = [['plan', 'Plan', 'plan'], ['strategien', 'Strategien', 'layers'], ['gelernt', 'Gelernt', 'bulb']], part = this.source.strategies && parts.some(([id]) => id === this.route.part) ? this.route.part : 'plan';
+    const seg = this.source.strategies && h('div', 'segs big', parts.map(([id, name, ico]) => { const b = btn('', '', () => this.go('plan', {part: id === 'plan' ? undefined : id}), icon(ico), name); b.setAttribute('aria-pressed', id === part); return b; }));
+    if (part !== 'plan' && fresh) this.loadStrategies(); if (part === 'plan') return this.plan(v, seg);
+    if (!this.lab) { fill(v, seg, el('p', 'quiet', this.labError || 'Strategien werden geladen …')); return; }
+    fill(v, seg, ...(part === 'gelernt' ? this.learned(this.lab) : this.strategies(this.lab)));
+  }
+  async loadStrategies() {
+    try { const d = await this.source.strategies(), sig = JSON.stringify(d); this.labError = ''; if (sig === this.labSig) return; this.labSig = sig; this.lab = d; } catch (e) { this.labError = e.message; }
+    if (this.route.area === 'plan' && this.route.part) this.render();
+  }
+  fact(ico, k, val, cls, more) { return h('div', 'fact', h('small', '', icon(ico), k), el('b', cls || '', val), more && el('span', '', more)); }
+  regimeOf(symbol) { return this.bySymbol?.[symbol]?.regime; }
+  strategies(d) {
+    const day = t => clock(t, {day: '2-digit', month: '2-digit'}), use = d.aktiv.filter(s => s.stand !== 'pausiert'), now = use.filter(s => this.regimeOf(s.symbol) === s.marktlage), known = !!this.market?.watch.some(w => w.regime), idle = use.filter(s => !now.includes(s));
+    const none = Object.keys(d.ohne).filter(s => d.ohne[s].includes(this.regimeOf(s))), card = (name, ico, rows, note, unit) => rows.length > 0 && h('section', 'card', this.head(name, ico, null, unit && el('small', '', 'Test nach Gebühren')), note && el('p', 'quiet', note), rows);
+    return [
+      h('div', 'facts', this.fact('layers', 'Im Einsatz', num(use.length, 0), '', known ? `${now.length} passen zur heutigen Marktlage` : ''), this.fact('labor', 'Wird geprüft', num(d.pruefung.length, 0), '', d.zuletzt ? `zuletzt getestet ${day(d.zuletzt)} ${hm(d.zuletzt)}` : ''), this.fact('trash', 'Verworfen', num(d.verworfen.length, 0), '', d.seit ? `seit ${day(d.seit)}` : ''), d.ideen.geprueft > 0 && this.fact('spark', 'Ideen der KI', `${num(d.ideen.uebernommen, 0)} von ${num(d.ideen.geprueft, 0)}`, '', 'haben den Test bestanden')),
+      ...(known ? [card('Passt zur heutigen Marktlage', 'check', now.map(s => this.stratRow(s)), '', true), card('Wartet auf eine andere Marktlage', 'clock', idle.map(s => this.stratRow(s)), '', true)] : [card('Im Einsatz', 'layers', use.map(s => this.stratRow(s)), '', true)]),
+      card('Pausiert', 'lock', d.aktiv.filter(s => s.stand === 'pausiert').map(s => this.stratRow(s)), 'Der Bot beobachtet diese Strategien weiter, kauft damit aber nicht.', true),
+      none.length > 0 && h('section', 'card', this.head('Heute ohne Strategie', 'eye'), el('p', 'quiet', 'Für die heutige Marktlage besteht hier nichts den Test. Der Bot kauft diese Aktien nicht.'), h('div', 'chips', none.map(s => btn('pill', this.name(s), () => this.go('chart', {symbol: s}), s)))),
+      card('Wird geprüft', 'labor', d.pruefung.map(p => this.testRow(p)), 'Das Labor testet diese Aktien und Ideen nach dem nächsten Tagesabschluss neu.'),
+      this.goneCard(d.verworfen), !d.aktiv.length && !d.verworfen.length && el('p', 'quiet', 'Das Labor hat noch keine Strategie getestet.')].filter(Boolean);
+  }
+  /* Aufklappbare Zeile. Was offen ist, bleibt beim Neuzeichnen offen. */
+  foldRow(id, cls, summary, ...detail) { const box = h('details', 'item feed ' + cls, h('summary', 'row', ...summary), h('div', 'detail', ...detail)); box.open = this.opened.has(id); box.ontoggle = () => box.open ? this.opened.add(id) : this.opened.delete(id); return box; }
+  regimeText(code) { const c = REGIME_CODE[code]; return c ? [icon(c, 'reg-' + c), REGIMES[c][0]] : [code]; }
+  toChart(symbol) { return symbol && this.bySymbol?.[symbol] && btn('ghost', '', () => this.go('chart', {symbol}), icon('chart'), 'Chart'); }
+  stratRow(s) {
+    const t = s.test, pct = (v, d = 1) => `${gain(v, d)} %`, kv = (ico, k, val, cls) => h('div', 'kv', icon(ico), el('span', '', k), el('b', cls || '', val)), w = s.beobachtet;
+    const state = s.stand === 'bewaehrt' && h('span', 'chip ok', icon('check'), s.stand_text), doubt = s.zweifel && Object.assign(h('span', 'chip', icon('warn'), `${num(t.trades, 0)} Trades`), {title: s.zweifel}), paper = s.paper && Object.assign(h('span', 'chip ' + (s.paper.netto >= 0 ? 'ok' : 'low'), icon('trades'), `${gain(s.paper.netto)} $`), {title: `Bisher gehandelt: ${s.paper.trades}`});
+    return this.foldRow(`strat/${s.symbol}/${s.marktlage}`, 'strat', [this.badge(s.symbol), h('span', 'who', el('b', '', this.name(s.symbol)), h('small', '', this.regimeText(s.marktlage), ` · ${s.art}`)), h('span', 'mid', state, paper, doubt), h('span', 'end', el('b', tone(t.netto_pct), pct(t.netto_pct)), el('small', '', `Halten ${pct(t.halten_pct)}`))],
+      h('p', '', el('b', '', 'Kauft: '), s.kaufen.replace(/^[^:]*: /, '')), h('p', '', el('b', '', 'Verkauft: '), s.verkaufen), h('p', '', el('b', '', 'Gilt als widerlegt: '), s.widerlegt_wenn), s.zweifel && h('p', 'doubt', icon('warn'), s.zweifel),
+      h('div', 'kvs', kv('labor', 'Test nach Gebühren', pct(t.netto_pct), tone(t.netto_pct)), kv('scale', 'Halten in dieser Marktlage', pct(t.halten_pct), tone(t.halten_pct)), kv('chart', 'Durchgehend gehalten', pct(t.durchgehend_pct), tone(t.durchgehend_pct)), kv('trophy', 'Gewinner im Test', `${num(t.treffer_pct, 0)} % von ${num(t.trades, 0)}`), kv('drop', 'Größter Rückgang', `${num(-t.rueckgang_pct, 1)} %`), s.frueher.von > 0 && kv('history', 'Frühere Zeiträume im Plus', `${s.frueher.plus} von ${s.frueher.von}`),
+        kv('trades', 'Im Paper-Trading', s.paper ? `${gain(s.paper.netto)} $ in ${s.paper.trades} ${s.paper.trades === 1 ? 'Trade' : 'Trades'}` : 'noch kein Trade', s.paper ? tone(s.paper.netto) : ''), w && kv('eye', 'Beobachtet je Trade', `${pct(w.netto_pct, 2)} in ${w.trades}`, tone(w.netto_pct)), w && w.vorsprung_pct !== null && w.vorsprung_pct !== undefined && kv('a', 'Vorsprung vor Zufallskäufen', pct(w.vorsprung_pct, 2), tone(w.vorsprung_pct)), kv('clock', 'Im Einsatz seit', s.seit ? dayText(viennaDay(s.seit)) : 'unbekannt')),
+      h('div', 'acts', el('code', '', s.kennung), el('small', '', s.von), el('small', '', s.stand_text), this.toChart(s.symbol)));
+  }
+  testRow(p) {
+    return this.foldRow(`test/${p.was}/${p.symbol || p.titel}/${p.seit}`, '', [h('span', 'side', icon(p.was === 'idee' ? 'spark' : 'labor')), h('span', 'who', el('b', '', p.symbol ? this.name(p.symbol) : p.titel), el('small', '', p.was === 'idee' ? 'Idee aus dem Gespräch' : p.strategien ? `${p.strategien} ${p.strategien === 1 ? 'Strategie' : 'Strategien'} im Einsatz` : 'ohne Strategie')), el('span', 'mid line', p.grund), el('small', 'time', p.seit ? clock(p.seit, {day: '2-digit', month: '2-digit'}) : 'jetzt')], el('p', '', p.grund), h('div', 'acts', this.toChart(p.symbol)));
+  }
+  goneCard(list) {
+    if (!list.length) return null; const all = this.opened.has('gone'), rows = (all ? list : list.slice(0, 8)).map(g => this.foldRow(`gone/${g.t}/${g.symbol}/${g.marktlage}`, '', [h('span', 'side', icon(g.ersetzt ? 'trades' : 'close')), h('span', 'who', el('b', '', this.name(g.symbol)), h('small', '', this.regimeText(g.marktlage), ` · ${g.art}`)), el('span', 'mid line', g.grund), el('small', 'time', clock(g.t, {day: '2-digit', month: '2-digit'}))],
+      el('p', '', `${g.grund}.${g.ersetzt ? ` Jetzt: ${g.ersetzt.art}.` : ''}${g.tage !== null ? ` War ${num(g.tage, g.tage < 10 ? 1 : 0)} Tage im Einsatz.` : ''}`), g.kaufen && h('p', '', el('b', '', 'Kaufte: '), g.kaufen.replace(/^[^:]*: /, '')), h('div', 'acts', el('code', '', g.kennung), g.ersetzt && [icon('next'), el('code', '', g.ersetzt.kennung)], this.toChart(g.symbol))));
+    return h('section', 'card', this.head('Verworfen', 'trash'), rows, list.length > 8 && btn('ghost rest', '', () => { all ? this.opened.delete('gone') : this.opened.add('gone'); this.render(); }, icon(all ? 'up' : 'down'), all ? 'Weniger zeigen' : `Alle ${list.length} zeigen`));
+  }
+  learned(d) {
+    const s = this.account.stats, done = d.gelernt.filter(g => g.folge), open = d.gelernt.filter(g => !g.folge), card = (name, ico, list) => list.length > 0 && h('section', 'card', this.head(name, ico), list.map(g => this.lessonRow(g)));
+    return [s.closed > 0 && h('div', 'facts', this.fact('trades', 'Abgeschlossen', `${num(s.closed, 0)} ${s.closed === 1 ? 'Trade' : 'Trades'}`), this.fact('trophy', 'Gewinner', `${s.wins} von ${s.closed}`), this.fact('coins', 'Realisiert', `${gain(s.realized)} $`, tone(s.realized)), this.fact('wallet', 'Gebühren', money(s.fees))),
+      card('Daraus geändert', 'check', done), card('Beobachtet', 'eye', open), !d.gelernt.length && h('div', 'empty', icon('bulb'), el('p', '', `Aus ${s.closed ? `erst ${num(s.closed, 0)} abgeschlossenen ${s.closed === 1 ? 'Trade' : 'Trades'}` : 'den bisherigen Tests'} lässt sich noch nichts ablesen. Sobald es genug Fälle gibt, steht hier, was der Bot daraus gelernt und geändert hat.`))].filter(Boolean);
+  }
+  lessonRow(g) {
+    const [say, cls] = {belegt: ['Belegt', ' ok'], hinweis: ['Hinweis', ' mid']}[g.sicher] || ['Zu wenig Daten', ''], ico = {trade: 'trades', test: 'labor', verpasst: 'eye', gebuehren: 'coins', daten: 'news'}[g.art] || 'bulb', t = Date.parse(g.zeit) / 1000;
+    return h('div', 'lesson', h('span', 'side', icon(ico)), h('div', 'who', el('b', '', g.text), g.beleg && el('small', '', g.beleg), g.folge && h('p', '', icon('next'), el('span', '', g.folge)), g.symbole?.length > 0 && h('div', 'chips', g.symbole.map(s => btn('pill', this.name(s), () => this.go('chart', {symbol: s}), s)))), h('div', 'end', h('span', 'chip' + cls, say), el('small', '', [t && clock(t, {day: '2-digit', month: '2-digit'}), g.von === 'Sprachmodell' && 'KI'].filter(Boolean).join(' · '))));
+  }
+
+  plan(v, seg) {
+    const a = this.account, chip = h('div', 'nextcheck', icon('clock'), el('span', '', 'Nächste Prüfung'), el('b', '', a.next_check)); if (!this.plans) { fill(v, seg, chip, el('p', 'quiet', 'Der Bot rechnet durch, ab welchen Kursen er handeln würde …')); return; }
     const near = this.nearest(), rest = Object.keys(this.plans).filter(s => !near.some(n => n.symbol === s)), held = new Set(a.positions.map(p => p.symbol)), groups = [['Gehalten', 'portfolio', near.filter(n => held.has(n.symbol))], ['Kauf möglich', 'kauf', near.filter(n => !held.has(n.symbol) && !n.p.blocked)], ['Gesperrt', 'lock', near.filter(n => !held.has(n.symbol) && n.p.blocked)]];
-    fill(v, chip, ...groups.filter(([, , l]) => l.length).map(([name, ico, list]) => h('section', 'card', this.head(name, ico), list.map(x => this.planRow(x)))), ...(rest.length ? [h('section', 'card', this.head('Kein Auslöser in Reichweite', 'eye'), h('div', 'chips', rest.map(s => btn('pill', this.name(s), () => this.go('chart', {symbol: s}), s))))] : []));
+    fill(v, seg, chip, ...groups.filter(([, , l]) => l.length).map(([name, ico, list]) => h('section', 'card', this.head(name, ico), list.map(x => this.planRow(x)))), ...(rest.length ? [h('section', 'card', this.head('Kein Auslöser in Reichweite', 'eye'), h('div', 'chips', rest.map(s => btn('pill', this.name(s), () => this.go('chart', {symbol: s}), s))))] : []));
   }
   planRow({symbol, p, rows}) {
     const id = 'plan/' + symbol, price = this.bySymbol?.[symbol]?.price ?? p.trigger_price / (1 + p.distance_pct / 100), side = p.action === 'kaufen' ? 'kauf' : 'verkauf', box = h('div', 'item open-able');
@@ -560,7 +616,7 @@ function serverSource() {
   const restart = said => { try { sessionStorage.setItem('trbstfa.said', JSON.stringify(said)); } catch { /* dann ohne Meldung */ } location.hash = new URLSearchParams({token, area: 'profile'}); location.reload(); };
   const post = (path, body) => call(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}), source = {live: true, want: {area: q.get('area') || undefined, symbol: q.get('symbol') || undefined, focus: q.get('focus') || undefined, part: q.get('part') || undefined}};
   return Object.assign(source, {
-    account: async () => { const a = await call('/api/account'); source.chart.transcribes = a.transcribe; if (!a.chat) source.chat = null; if (!a.ki) source.engines = null; return a; }, market: () => call('/api/market'), plans: () => call('/api/plans'), symbols: app => app.market?.watch.filter(w => w.price !== null).map(w => w.symbol) ?? null, chart: TRBChart.serverSource(call),
+    account: async () => { const a = await call('/api/account'); source.chart.transcribes = a.transcribe; if (!a.chat) source.chat = null; if (!a.ki) source.engines = null; return a; }, market: () => call('/api/market'), plans: () => call('/api/plans'), strategies: () => call('/api/strategien'), symbols: app => app.market?.watch.filter(w => w.price !== null).map(w => w.symbol) ?? null, chart: TRBChart.serverSource(call),
     engines: {load: () => call('/api/ki'), change: (action, body) => post(`/api/ki/${action}`, body)}, profile: {load: () => call('/api/profile'), change: (action, body) => post(`/api/profile/${action}`, body), restart},
     chat: {state: () => call('/api/chat'), speech: () => call('/api/sprache'), stop: () => post('/api/chat/stop', {}), reset: () => post('/api/chat/neu', {}), choose: id => post('/api/chat/modell', {id}), decide: (ja, risiko, id) => post('/api/chat/entscheide', {ja, risiko, id}),
       async *send(text, sichtbar, gesprochen) { const r = await request('/api/chat/send', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text, sichtbar, gesprochen: !!gesprochen})}); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `Fehler ${r.status}`); const reader = r.body.getReader(), dec = new TextDecoder(); let rest = '';
@@ -568,7 +624,7 @@ function serverSource() {
 }
 /* Seite ohne Server: alle Daten liegen in der Seite */
 function staticSource(data) {
-  const {charts} = data, preview = async () => ({ok: false, text: 'Das hier ist nur eine Vorschau.', hinweis: 'Ändern geht in der App auf deinem Mac.'}); return {live: false, account: async () => data.account, market: async () => { if (data.error) throw new Error(data.error); return data.market; }, plans: async () => Object.fromEntries(Object.entries(charts.symbols).map(([s, d]) => [s, d.plan])), symbols: () => charts.overview.map(r => r.symbol), chart: TRBChart.staticSource(charts), chat: null,
+  const {charts} = data, preview = async () => ({ok: false, text: 'Das hier ist nur eine Vorschau.', hinweis: 'Ändern geht in der App auf deinem Mac.'}); return {live: false, account: async () => data.account, market: async () => { if (data.error) throw new Error(data.error); return data.market; }, strategies: data.strategien ? async () => data.strategien : null, plans: async () => Object.fromEntries(Object.entries(charts.symbols).map(([s, d]) => [s, d.plan])), symbols: () => charts.overview.map(r => r.symbol), chart: TRBChart.staticSource(charts), chat: null,
     profile: data.profile ? {load: async () => data.profile, change: preview} : null, engines: data.ki ? {load: async () => data.ki, change: preview} : null};
 }
 return {mount: (root, source) => new Shell(root, source), serverSource, staticSource};

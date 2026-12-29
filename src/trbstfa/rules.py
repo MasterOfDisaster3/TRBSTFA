@@ -626,8 +626,27 @@ def _auswerten(node: Vergleich | Gruppe, r: Reihen) -> list[bool | None]:
     return [entscheidet if entscheidet in row else None if None in row else not entscheidet for row in zip(*parts)]
 
 
-def signal(rule: Rule, bars: list[Bar]) -> list[int]:
-    r = Reihen(bars)
+def bedingung(data: dict) -> Vergleich | Gruppe:
+    """Prüft eine einzelne Bedingung, etwa um eine Vermutung ohne ganze Regel nachzumessen."""
+    return _pruefe_bedingung(data, "bedingung", 1, [0])
+
+
+def trifft_zu(node: Vergleich | Gruppe, r: Reihen) -> list[bool | None]:
+    return _auswerten(node, r)
+
+
+def bedingung_text(node: Vergleich | Gruppe) -> str:
+    return _bedingung_text(node)
+
+
+def bedingung_json(node: Vergleich | Gruppe) -> str:
+    """Eindeutige Fassung zum Vergleichen, unabhängig von Reihenfolge und weggelassenen Standardwerten."""
+    return _kanonisch(_sortiert(_json(node)))
+
+
+def signal(rule: Rule, bars: list[Bar], reihen: Reihen | None = None) -> list[int]:
+    """reihen: Zwischenspeicher, wenn viele Regeln dieselben Kerzen auswerten."""
+    r = reihen or Reihen(bars)
     pos, out = 0, []
     for rein, raus in zip(_auswerten(rule.einstieg, r), _auswerten(rule.ausstieg, r)):
         if pos == 0 and rein is True:

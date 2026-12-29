@@ -16,7 +16,10 @@ from . import settings, vault, view
 from .assistant import memory, present, thinker
 from .assistant.home import Home
 from .assistant.session import ProviderError
+from .broker import accounts, profiles
+from .broker.base import PackageMissing
 from .odds import level_risk
+from .paths import broker_of
 from .risk_profile import profile
 
 NAMES = ("sehr vorsichtig", "vorsichtig", "vorsichtig", "eher vorsichtig", "ausgewogen", "eher mutig", "mutig", "spekulativ",
@@ -24,11 +27,6 @@ NAMES = ("sehr vorsichtig", "vorsichtig", "vorsichtig", "eher vorsichtig", "ausg
 WARN_FROM = 7
 FIELDS = {"risikostufe": "risk_level", "horizont_tage": "horizon_days", "verlustgrenze_pct": "max_loss_pct", "startkapital": "starting_cash"}
 SOON = "Gilt ab dem nächsten Durchlauf des Bots, also in höchstens fünf Minuten."
-PLATFORMS = (
-    {"id": "paper", "name": "Paper-Trading", "status": "aktiv", "hinweis": "Echte Kurse, Spielgeld. Kein Konto nötig."},
-    {"id": "ibkr", "name": "Interactive Brokers", "status": "geplant", "hinweis": "Braucht ein eigenes Konto. Handel mit echtem Geld ist noch gesperrt."},
-    {"id": "scalable", "name": "Scalable Capital", "status": "geplant", "hinweis": "Braucht ein eigenes Konto. Handel mit echtem Geld ist noch gesperrt."},
-)
 
 
 def _ok(text: str, hint: str = "") -> dict:
@@ -65,7 +63,7 @@ class Account:
                        "startkapital": s.start if s.exists else cfg.starting_cash, "startkapital_fest": s.exists, "warnung_ab": WARN_FROM},
             "denker": self._thinker(),
             "zugaenge": [self._access(a) for a in vault.ACCESS.values()],
-            "plattformen": [dict(p) for p in PLATFORMS],
+            "plattformen": profiles.platforms(broker_of(self.home.state)),
             "gedaechtnis": [{"id": e["id"], "zeit": e["time"], "text": e["text"]} for e in memory.entries(self.home.memory)][::-1],
         }
 
@@ -73,7 +71,7 @@ class Account:
         name, billing = thinker.who(self.home)
         last = next(iter(memory.reports(self.home.thinker_log)[::-1]), None)
         return {"taeglich": thinker.enabled(self.home), "modell": name,
-                "hinweis": f"Läuft einmal am Tag nach Börsenschluss mit {name}. {billing}".strip() if name else "Schalte zuerst eine KI ein.",
+                "hinweis": f"Prüft das System und entwickelt Strategien, einmal am Tag nach Börsenschluss mit {name}. {billing}".strip() if name else "Schalte zuerst eine KI ein.",
                 "letzter": {"zeit": last["time"], "bericht": last["bericht"] or last.get("fehler", "")} if last else None}
 
     def _access(self, a: vault.Access) -> dict:
@@ -137,6 +135,31 @@ class Account:
                 return _no("Bitte bestätige das Risiko.") | {"warnung": present.risk_warning(p.new.risk_level)}
             settings.apply(self.home.config, p, risk_ack=True)
             return _ok("Gespeichert.", SOON)
+        return self._try(change)
+
+    def broker_wechseln(self, id: str, verkaufen: bool = False, bestaetigt: bool = False) -> dict:
+        """Ohne Bestätigung nur die Rückfrage. `verkaufen` gilt für das Portfolio beim bisherigen Broker."""
+        def change() -> dict:
+            cfg = accounts.config(self.home.config)
+            if id not in profiles.ready():
+                raise ValueError("Dieser Broker ist noch nicht angebunden")
+            if id == cfg.broker:
+                return _ok(f"{profiles.get(id).name} ist schon ausgewählt.")
+            try:
+                accounts.check(id, cfg)  # ohne Verbindung stünde der Bot nach dem Wechsel still
+            except PackageMissing:
+                return _no("Dafür fehlt noch ein Zusatzpaket.", "Es wird einmal aus dem Internet geladen, etwa 1 MB.") | {"paket_fehlt": True}
+            if not bestaetigt:
+                return _no("Bitte bestätige den Wechsel.") | {"warnung": accounts.notice(self.home.state, cfg.broker, id, verkaufen)}
+            accounts.switch(self.home.config, self.home.state, id, verkaufen)
+            return _ok(f"Gewechselt zu {profiles.get(id).name}.", SOON)
+        return self._try(change)
+
+    def broker_paket(self, id: str) -> dict:
+        """Installiert, was die Anbindung an diesen Broker zusätzlich braucht."""
+        def change() -> dict:
+            accounts.install(id)
+            return _ok("Zusatzpaket installiert.", "Du kannst jetzt wechseln.")
         return self._try(change)
 
     def denker_aendern(self, werte: dict) -> dict:

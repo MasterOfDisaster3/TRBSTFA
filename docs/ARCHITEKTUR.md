@@ -17,10 +17,12 @@ Stand: 2026-12-20, entschieden von Fabian und Stanislaus.
 9. **Vier Ebenen** (23.12.2026): Auftraggeber (Mensch oder eine KI in seinem Auftrag), Denker (starkes Modell, läuft ab und
    zu), Entscheider (günstiges Modell fürs Tagesgeschäft), Mathematik. Der Denker darf Strategien, Stellschrauben und
    Anweisungen selbst ändern. Risikostufe, Verlustgrenze und Konto bleiben beim Menschen.
-10. **Eine App, und darin das Gespräch:** Der Befehl `trading-bot` öffnet Übersicht, Portfolio, Chart, Verlauf, Plan, Einstellungen und Chat in
+10. **Eine App, und darin das Gespräch:** Der Befehl `trading-bot` öffnet Übersicht, Portfolio, Chart, Verlauf, Strategie, Einstellungen und Chat in
     einem Fenster. Wünsche des Anwenders laufen über das Gespräch, nicht über immer mehr Schalter. Terminal und App nutzen dieselben Daten.
 11. **Grundregel 2:1** (23.12.2026): Kein Kauf, dessen Ziel weniger als das Doppelte des möglichen Verlusts bringt.
 12. **Schlüssel** liegen im Schlüsselbund des Macs, sonst in einer Datei, die nur der eigene Benutzer lesen kann. Die KI kommt nicht heran.
+13. **Broker wechselbar** (23.12.2026): Jeder Broker steckt hinter derselben Schnittstelle und hat sein eigenes Konto. Welcher gilt, steht nur in
+    `config.toml`, wechseln kann nur der Mensch.
 
 Ausführliche Recherche: https://claude.ai/artifact/4Rx6tEn6jNUFxkvyY7CPr3 (Claude Doc der Projektmitglieder)
 
@@ -36,6 +38,23 @@ Ausführliche Recherche: https://claude.ai/artifact/4Rx6tEn6jNUFxkvyY7CPr3 (Clau
 Darunter führt der Bot aus (`engine.py`, `risk.py`, `broker/`): Er hält sich stur an die Regeln, prüft jede Order auf Risiko und Kosten und
 schreibt alles mit.
 
+**Broker** (`broker/`): Alle führen dasselbe Buch (`base.py`), nur die Herkunft der Ausführungen unterscheidet sich. `paper.py` rechnet sie aus,
+`ibkr.py` übernimmt sie von Interactive Brokers. Der Broker ergibt sich aus dem Ordner des Kontos (`paths.py`): `state` ist Paper Trading und
+öffentlich, `data/konten/<Broker>` ist privat. Getrennte Journale passen auch zur Steuer, der gleitende Durchschnittspreis gilt je Depot. Ist ein
+Broker nicht erreichbar, fällt nur der Durchlauf aus. Ein neuer Broker braucht ein Profil (`profiles.py`: Gebühren, Steuer, was er nicht darf), eine
+Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_broker`.
+
+**Wie der Denker Strategien entwickelt** (`werkstatt.py`, `assistant/forschung.py`, `assistant/versuchsbuch.py`): Vermutung aufschreiben, mit
+`bedingung_pruefen` nachmessen, Regel bauen und in Varianten rechnen, vormerken, Lehre festhalten. Damit er sich dabei nicht selbst täuscht, gilt:
+- Er sieht beim Entwickeln nur Kurse vor 2024. Die Jahre danach öffnet jede Strategie genau einmal, in der Schlussprüfung beim Vormerken. Das Datum
+  steht fest, eine mitwandernde Grenze würde Prüftage nach und nach verbrauchen.
+- Verglichen wird mit derselben Aktie in gleich vielen Tagen, nicht mit null. Sonst sähe im steigenden Markt jede Regel gut aus.
+- Trades desselben Quartals zählen zusammen als ein Fall, weil Aktien gemeinsam fallen und steigen.
+- Alle Versuche stehen privat in `data/versuche.jsonl`. Ihre Zahl verschärft jedes weitere Urteil und geht mit der Idee ans Labor.
+
+An 100 Märkten aus reinen Zufallskursen schlug die 5-%-Schwelle bei Bedingungen in 5,2 % der Fälle an, bei
+Strategien samt Kosten in 2 %. `tests/test_werkstatt.py` prüft das in klein mit.
+
 Eine Nachricht nimmt diesen Weg: neue Schlagzeile, Vorfilter nach Firmenname, Entscheider mit Terminen und Rat des Beraters, bei Bedarf
 Suche nach weiteren Meldungen, feste Schranken, Mitschrift. **Der Entscheider läuft zuerst im Schatten:** Seine Antwort wird neben die der heutigen
 Nachrichtenprüfung geschrieben, ausgeführt wird sie nicht. Nach 1, 5 und 20 Handelstagen trägt der Bot nach, was der Kurs machte.
@@ -45,3 +64,11 @@ für jede Aktie des Bots: leidet, profitiert oder nicht betroffen. Wichtige Erei
 nächsten Rundgang weiter, auch für Aktien, die der Bot noch gar nicht beobachtet. Welches Ereignis welche Branche trifft, steht absichtlich
 nirgends im Code. Auch das läuft zuerst im Schatten. Die Schlagzeilen kommen von Google News und aus der offenen
 Artikelliste des [GDELT Project](https://www.gdeltproject.org) (`gdelt.py`), aus der nur zählt, was mehrere Häuser gleichzeitig melden.
+
+## Wie der Bot lernt
+
+Der Bot lernt nicht aus einzelnen eigenen Trades, dafür sind es zu wenige. Jeden Abend rechnet `lernen.py` alle Strategien seit dem Start auf
+allen überwachten Aktien nach und vergleicht jeden Trade mit dem S&P 500 in denselben Tagen. `wissen.json` bringt dasselbe für 2003 bis 2026 als
+Vorwissen mit. Daraus folgt je Strategie und Marktlage der Stand: `erprobung` (unbewiesen), `bewaehrt` oder `pausiert` (nachweislich schlechter).
+Das Labor nimmt keine pausierten auf, der Bot kauft damit nicht. Beobachtet werden sie weiter, damit sie das Gegenteil beweisen können.
+`learn.gelernt` macht daraus Sätze mit Beleg für App, Terminal und KI. In `state/lernbuch.json` stehen nur Mittelwerte und Prozentwerte, keine Kurse.

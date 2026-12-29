@@ -18,6 +18,8 @@ from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .paths import data_dir
+
 MAX_TEXT = 1500
 
 
@@ -76,7 +78,7 @@ register(
 
 
 def default_path(state: Path | str) -> Path:
-    return Path(state).resolve().parent / "data" / "stellschrauben.jsonl"
+    return data_dir(state) / "stellschrauben.jsonl"
 
 
 def history(path: Path | str) -> list[dict]:

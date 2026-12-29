@@ -6,9 +6,11 @@ description: Eine Handelsidee für TRB-STFA von der Vermutung bis ins Paper-Trad
 
 Lies zuerst `docs/ERKENNTNISSE.md` und die Ergebnisse in `forschung/`. Vieles ist schon getestet und verworfen.
 
-1. **Vermutung in einem Satz**, dazu die Bedingung, ab der sie als widerlegt gilt. Beides steht fest, bevor gerechnet wird.
+1. **Vermutung in einem Satz**, dazu die Bedingung, ab der sie als widerlegt gilt. Beides steht fest, bevor gerechnet wird. `versuchsbuch` zeigt,
+   was schon versucht wurde, `bedingung_pruefen` misst eine Vermutung in Sekunden nach, bevor jemand eine Regel daraus baut.
 2. **Passt sie in einen vorhandenen Baustein?** (`strategies.py`: `rsi_reversion`, `trend_rsi`, `sma_cross`, `breakout`) Dann reicht das Werkzeug
-   `strategie_testen`, danach `strategie_vormerken`. Das Labor prüft sie am selben Abend an allen Aktien.
+   `strategie_testen` (mit `varianten` auch mehrere auf einmal), danach `strategie_vormerken`. Das öffnet einmal die Jahre ab 2024, am selben
+   Abend prüft sie das Labor an allen Aktien.
    **Sonst als eigene Regel:** Dieselben Werkzeuge nehmen unter `regel` eine freie Verknüpfung aus Kursen, Durchschnitten, RSI, Ichimoku,
    Fibonacci und mehr. `regel_bausteine` zeigt, was es gibt und wie eine Regel aussieht (`rules.py`). Das Labor übernimmt sie nur mit
    bestandener Gegenprobe auf älteren Jahren, danach handelt sie der Bot wie jeden Baustein.
@@ -16,8 +18,8 @@ Lies zuerst `docs/ERKENNTNISSE.md` und die Ergebnisse in `forschung/`. Vieles is
    Grenzen in `ideas.LIMITS`, Text in `explain.strategy_text`, Name in `assistant/present.STRATEGY`.
 4. **Rechnen wie der Bot:** Signale immer durch `levels.Planner` (Stop, Ziel, 2:1), Gebühren aus `FeeModel`, Entscheidung mit dem Schluss von
    Tag t, Kauf frühestens danach. Kein Wert aus der Zukunft.
-5. **Fair vergleichen:** Suchen auf den ersten 70 %, urteilen auf den letzten 30 %, gegen Kaufen und Halten, über viele Aktien. Die Zahl der
-   Versuche mitschreiben. Wer hundert Varianten probiert, findet zufällig eine gute.
+5. **Fair vergleichen:** Entwickeln nur vor `werkstatt.GRENZE`, gegen dieselbe Aktie in gleich vielen Tagen und gegen Kaufen und Halten, über
+   viele Aktien. Die Zahl der Versuche mitschreiben. Wer hundert Varianten probiert, findet zufällig eine gute.
 6. **Ergebnis festhalten,** auch wenn es schlecht ist: Ordner in `forschung/` mit Skript und `ERGEBNIS.md` (Datum, Daten, Zahl der Versuche,
    Netto-Ergebnis, was es nicht beweist). Kursdaten nicht einchecken.
 7. **Paper-Trading entscheidet.** Erst wer dort hält, was der Test versprach, bleibt.

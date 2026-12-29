@@ -6,6 +6,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .broker import profiles
 from .fees import FeeModel
 from .models import Mode, Stage
 from .risk import RiskConfig
@@ -28,6 +29,8 @@ class Config:
     risk: RiskConfig = field(default_factory=RiskConfig)
     fees: FeeModel = field(default_factory=FeeModel)
     broker: str = "paper"
+    broker_port: int = 4002  # IB Gateway auf diesem Rechner, Papierkonto
+    sell_old: bool = False  # nach einem Brokerwechsel: Bestand im früheren Konto verkaufen statt auslaufen lassen
     starting_cash: float = 10_000.0
     risk_level: int = 5  # Risikoregler 1 (defensiv) bis 10 (spekulativ)
     horizon_days: int = 0  # Anlagehorizont in Tagen, 0 = unbefristet
@@ -52,13 +55,22 @@ def load_config(path: str | Path) -> Config:
         brain=BrainConfig(**raw.get("brain", {})),
         risk=RiskConfig(**raw.get("risk", {})),
         fees=FeeModel(**raw.get("fees", {})),
-        broker=broker.get("name", "paper"),
+        broker=_broker(broker.get("name", "paper")),
+        broker_port=int(broker.get("port", 4002)),
+        sell_old=broker.get("altes_konto_verkaufen", False) is True,
         starting_cash=float(broker.get("starting_cash", 10_000.0)),
         risk_level=_risk_level(raw.get("risk_level", 5)),
         horizon_days=max(0, int(raw.get("horizon_days", 0))),
         horizon_start=raw.get("horizon_start") or None,
         max_loss_pct=min(100.0, max(0.0, float(raw.get("max_loss_pct", 0)))),
     )
+
+
+def _broker(name: str) -> str:
+    profile = profiles.get(name)
+    if profile.status != "bereit":
+        raise ValueError(f"{profile.name} ist noch nicht angebunden. Möglich sind: {', '.join(profiles.ready())}")
+    return name
 
 
 def _risk_level(value) -> int:

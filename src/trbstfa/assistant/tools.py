@@ -1,9 +1,9 @@
 """Werkzeuge des Agenten.
 
 Lesen darf er alles, was der Anwender auch sieht. Ändern kann er sechserlei, und bei jedem ist klar, was es auslöst:
-- sich etwas merken oder es vergessen,
+- sich etwas merken, es vergessen oder eine Lehre ins Versuchsbuch schreiben,
 - eine Notiz beantworten,
-- eine Strategie fürs Labor vormerken (ins Repertoire kommt sie nur, wenn sie den Test besteht),
+- eine Strategie fürs Labor vormerken (ins Repertoire kommt sie nur, wenn sie Schlussprüfung und Labor besteht),
 - bestimmen, welche Aktien der Bot beobachtet und handelt (Aktie für Aktie, mit Grund),
 - Stellschrauben und Anweisungen der kleineren Modelle ändern (nur im erlaubten Bereich, jede Änderung mit Grund),
 - Risikostufe, Horizont und Verlustgrenze vorschlagen (wirkt erst, wenn der Anwender bestätigt).
@@ -17,14 +17,15 @@ import json
 import re
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
-from datetime import date, datetime, timezone
+from datetime import date
 
-from .. import decider, notes, settings, tuning, universe, vault, view  # noqa: F401  decider meldet beim Laden seine Stellschrauben an
-from ..explain import strategy_text
+from .. import decider, learn, notes, settings, strategien, tuning, universe, vault, view  # noqa: F401  decider meldet beim Laden seine Stellschrauben an
 from ..odds import chance_text, level_risk, odds, required_yearly_pct
-from ..strategies import StrategySpec
+from ..strategies import readable
+from ..werkstatt import MAX_VARIANTEN
 from ..zones import analyse
 from . import memory
+from .forschung import Forschung
 from .home import Home
 
 MAX_RESULT = 9000
@@ -33,7 +34,7 @@ EXAMPLE = {"name": "Panik im Aufwärtstrend",
                                  {"links": {"groesse": "kurs"}, "vergleich": ">", "rechts": {"groesse": "sma", "n": 200}},
                                  {"links": {"groesse": "volumen_verhaeltnis"}, "vergleich": ">", "rechts": 1.5}]},
            "ausstieg": {"links": {"groesse": "rsi", "n": 2}, "vergleich": ">", "rechts": 60}}
-CHANGING = {"strategie_vormerken", "stellschraube_setzen", "einstellungen_vorschlagen", "notiz_beantworten", "merken", "vergessen",
+CHANGING = {"strategie_vormerken", "lehre_festhalten", "stellschraube_setzen", "einstellungen_vorschlagen", "notiz_beantworten", "merken", "vergessen",
             "auswahl_aendern"}
 _SYMBOL = re.compile(r"^[A-Z0-9][A-Z0-9.\-=^]{0,14}$")
 
@@ -115,6 +116,7 @@ class Toolbox:
         self.home, self.check_symbol = home, check_symbol
         self.bars = bars or view.Bars(home.state)
         self.proposal: settings.Proposal | None = None
+        self.forschung = Forschung(home, self.bars)
         self.tools = {t.name: t for t in self._build()}
 
     def call(self, name: str, args: object) -> tuple[str, bool]:
@@ -256,15 +258,14 @@ class Toolbox:
                 "zeit": x["time"].astimezone(view.VIENNA).isoformat(timespec="minutes")}
 
     def _lernprotokoll(self, _: dict) -> object:
-        from ..ideas import chat_ideas
+        repertoire = view.load(self.home.state / "repertoire.json", {})
+        changes = [h for h in reversed(strategien.history(repertoire)) if h.get("action") not in ("keine", "behalten")][:15]
         entries = view.load(self.home.state / "learnings.json", [])[-3:]
-        history = view.load(self.home.state / "repertoire.json", {}).get("_history", [])
-        return {"nachbetrachtungen": [{k: e.get(k) for k in ("time", "by", "lessons", "missing_info", "missed")} for e in reversed(entries)],
-                "letzte_aenderungen_am_repertoire": [h for h in reversed(history) if h.get("action") not in ("keine", "behalten")][:15],
+        return {"gelernt": getattr(learn, "gelernt", lambda _: [])(self.home.state)[:20],
+                "nachbetrachtungen": [{k: e.get(k) for k in ("time", "by", "lessons", "missing_info", "missed")} for e in reversed(entries)],
+                "letzte_aenderungen_am_repertoire": [{k: readable(v) if k in ("strategy", "weg") else v for k, v in h.items() if v} for h in changes],
                 "meine_rundgaenge": [{"tag": r["time"][:10], "bericht": r["bericht"] or r.get("fehler")} for r in memory.reports(self.home.thinker_log)[-3:]],
-                "ideen_aus_gespraechen": [{"strategie": i.get("name") or StrategySpec.of(i).title(), "warum": i["why"],
-                                           "ergebnis": i["result"] or "wartet auf den nächsten Laborlauf"}
-                                          for i in chat_ideas(self.home.ideas)[-10:]]}
+                "meine_vorgemerkten_strategien": self.forschung.ideen()}
 
     # Rechnen
 
@@ -284,49 +285,6 @@ class Toolbox:
                 "annahmen": "7 % Marktrendite im Jahr auf den investierten Teil, kein Vorsprung durch die Strategien eingerechnet, "
                             "vor Gebühren und Steuern. Große Einbrüche sind in echt häufiger als in diesem Modell."}
 
-    def _strategie_testen(self, a: dict) -> object:
-        from ..backtest import run
-        from ..fees import FeeModel
-        from ..ideas import choose, count_try
-        from ..lab import WARMUP, _gated
-        from ..levels import Planner
-        from ..regime import classify
-        from ..risk_profile import profile
-        spec = choose(a.get("baustein"), a.get("parameter"), a.get("regel"))
-        tries = count_try(self.home.ideas, spec)
-        symbols = [a["symbol"]] if a.get("symbol") else view.snapshot(self.home.state).watchlist
-        max_stop = profile(settings.read(self.home.config).risk_level).stop_pct
-        fees, rows, missing = FeeModel(), [], []
-        for sym in symbols:
-            try:
-                bars = self.bars.get(sym)
-                closes = [b.close for b in bars]
-            except Exception:
-                missing.append(sym)
-                continue
-            if len(closes) < WARMUP + 300:
-                missing.append(sym)
-                continue
-            regimes = classify(closes)
-            always, split = [1] * len(closes), WARMUP + int((len(closes) - WARMUP) * 0.7)
-            planner = Planner.of(bars, max_stop)
-            signal = planner.signal(spec)
-            if a.get("marktlage"):
-                signal, always = _gated(signal, regimes, a["marktlage"]), _gated(always, regimes, a["marktlage"])
-            signal, fills = planner.positions(signal)  # dieselben Trades wie im Labor und beim Bot
-            res, hold = run(closes, signal, split, len(closes), fees, fills=fills), run(closes, always, split, len(closes), fees)
-            rows.append({"aktie": sym, "netto_pct": _r(res.net_return_pct), "trades": res.trades, "trefferquote_pct": _r(res.win_rate_pct, 0),
-                         "groesster_rueckgang_pct": _r(res.max_drawdown_pct), "gebuehren": _r(res.fees_paid, 0), "sharpe": _r(res.sharpe),
-                         "kaufen_und_halten_pct": _r(hold.net_return_pct), "sharpe_kaufen_und_halten": _r(hold.sharpe),
-                         "besser": res.trades > 0 and res.net_return_pct > 0 and res.sharpe > hold.sharpe + 0.05})
-        traded = [r for r in rows if r["trades"]]
-        buy, exit_ = strategy_text(spec.family, spec.params)
-        return {"strategie": spec.title(), "kauf": buy, "neues_signal_erst_nach": exit_, "verkauf": view.SELL_RULE, "zeitraum": "letzte 30 % der Kursdaten, netto nach Gebühren", "ergebnis": rows,
-                "besser_als_kaufen_und_halten": f"{sum(r['besser'] for r in rows)} von {len(traded)} Aktien mit Trades",
-                "ohne_ausreichende_kursdaten": missing, "verschiedene_strategien_bisher_getestet": tries,
-                "vorsicht": "Wer viele Varianten durchprobiert, findet zufällig eine gute. Ein Ergebnis zählt erst, wenn es über "
-                            "mehrere Aktien und danach im Paper-Trading hält."}
-
     @staticmethod
     def _regel_bausteine(_: dict) -> object:
         from .. import rules
@@ -340,16 +298,6 @@ class Toolbox:
                                      "Verkauft wird am Stop oder am Ziel. ausstieg beendet nur das Signal, danach kann ein neues kommen."}
 
     # Ändern
-
-    def _strategie_vormerken(self, a: dict) -> object:
-        from ..ideas import choose, queue_idea
-        from ..schedule import evaluation_text
-        rule = {"verluste_in_folge": a.get("widerlegt_nach_verlusten", 3), "verlust_pct": a.get("widerlegt_ab_verlust_pct", -5)}
-        spec = choose(a.get("baustein"), a.get("parameter"), a.get("regel"))
-        row = queue_idea(self.home.ideas, spec, a["warum"], rule, (a.get("regel") or {}).get("name", ""))
-        return {"vorgemerkt": row["name"] or spec.title(), "gilt_als_widerlegt": row["widerlegt_wenn"],
-                "was_jetzt_passiert": f"Das Labor testet sie beim nächsten Tagesabschluss ({evaluation_text(datetime.now(timezone.utc))}) an allen "
-                                      "Aktien und Marktlagen. Besteht sie, handelt der Bot sie ab dann im Paper-Trading. Sonst nicht."}
 
     def _auswahl_ansehen(self, _: dict) -> object:
         from ..monitor import with_holdings
@@ -451,9 +399,11 @@ class Toolbox:
         params = {"type": "array", "items": {"type": "number"},
                   "description": "rsi_reversion [Tage, kaufen unter, verkaufen über]; trend_rsi [Tage, kaufen unter, verkaufen über, "
                                  "Trendtage]; sma_cross [schnell, langsam]; breakout [Einstieg Tage, Ausstieg Tage]"}
+        params_or_names = {**params, "items": {"type": ["number", "string"]}, "description": params["description"] + '. Statt einer Zahl geht "$n"'}
         own = {"type": "object", "description": "eigene Regel statt baustein und parameter, frei zusammengesetzt: {name, einstieg, ausstieg}. "
                                                 "Schreibweise und Größen stehen in regel_bausteine."}
         regime = {"type": "string", "enum": ["aufwaerts", "abwaerts", "seitwaerts", "volatil"]}
+        why = {"type": "string", "description": "Was ich erwarte und warum es so sein sollte (wer handelt da aus welchem Grund falsch?), in ein, zwei Sätzen"}
         symbols = lambda text: {"type": "array", "items": {"type": "string"}, "description": text}
         return [
             Tool("depot", "Depot ansehen", "Aktueller Stand: Depotwert, Rendite, Portfolio mit Stop-Loss und Kaufgrund, Liquidität, "
@@ -485,18 +435,37 @@ class Toolbox:
                          ziel={"type": "number", "description": "gewünschter Endbetrag, nicht der Gewinn"},
                          tage={"type": "integer", "description": "Frist in Kalendertagen"},
                          verlustgrenze_pct={"type": "number", "description": "bei diesem Verlust wird aufgehört, z. B. 20"}), self._ziel),
-            Tool("strategie_testen", "Strategie im Backtest prüfen", "Testet eine Strategie auf den letzten 30 % der Kursdaten, netto nach "
-                 "Gebühren, gegen Kaufen und Halten, mit Stop und Ziel wie beim Bot. Ändert nichts am Bot.",
-                 _schema(baustein=family, parameter=params, regel=own, symbol=SYMBOL, marktlage=regime), self._strategie_testen),
+            Tool("versuchsbuch", "Versuchsbuch lesen", "Alles, was ich schon geprüft habe, mit Ergebnis und Lehre, was aus vorgemerkten Strategien "
+                 "wurde und was aus der Forschung bekannt ist. Vor jeder neuen Idee lesen.",
+                 _schema(suche={"type": "string", "description": "Stichwort oder Kennung eines Versuchs, dann mit der ganzen Strategie"}),
+                 self.forschung.versuchsbuch),
+            Tool("bedingung_pruefen", "Vermutung nachmessen", "Der schnellste Test einer Idee: Wie lief der Kurs 5, 10, 20 und 60 Tage nach einer Lage "
+                 "(etwa „drei Tage gefallen bei hohem Volumen“) im Vergleich zu sonst? Über viele Aktien, nur mit Kursen der Entwicklungsjahre.",
+                 _schema(("bedingung", "vermutung"), bedingung={"type": "object", "description": "eine BEDINGUNG, Schreibweise in regel_bausteine"},
+                         vermutung=why, marktlage=regime, symbol=SYMBOL), self.forschung.bedingung_pruefen),
+            Tool("strategie_testen", "Strategie im Backtest prüfen", "Rechnet eine Strategie, auf Wunsch in mehreren Varianten, mit Stop, Ziel und "
+                 "Kosten wie beim Bot, gegen dieselben Aktien an beliebigen Tagen und gegen Kaufen und Halten. Zeigt, in welcher Marktlage und in welchen "
+                 "Jahren sie trägt. Nur Kurse der Entwicklungsjahre, ändert nichts am Bot.",
+                 _schema(("vermutung",), baustein=family, parameter=params_or_names, regel=own,
+                         varianten={"type": "object", "description": f'Werte für Platzhalter, z. B. {{"n": [2, 3, 5]}} für "$n" in parameter oder regel, '
+                                                                     f"höchstens {MAX_VARIANTEN} Kombinationen"},
+                         vermutung=why, symbol=SYMBOL, marktlage=regime), self.forschung.testen),
+            Tool("lehre_festhalten", "Lehre festhalten", "Schreibt zu einem Versuch, was ich daraus für die nächsten Ideen lerne, auch und gerade wenn "
+                 "er gescheitert ist.", _schema(("versuch", "lehre"), versuch={"type": "string", "description": "Kennung des Versuchs"},
+                                                lehre={"type": "string", "description": "höchstens 400 Zeichen, allgemeiner als das Ergebnis selbst"}),
+                 self.forschung.lehre_festhalten),
             Tool("regel_bausteine", "Größen für eigene Regeln ansehen", "Alle Größen, aus denen ich eigene Regeln zusammensetzen kann "
                  "(Durchschnitte, RSI, MACD, Ichimoku, Fibonacci, Volumen …), mit Parametern, Schreibweise und Beispiel. Vor der ersten "
                  "eigenen Regel lesen.", _schema(), self._regel_bausteine),
-            Tool("strategie_vormerken", "Strategie fürs Labor vormerken", "Gibt dem Bot eine neue Strategie. Das Labor testet sie beim nächsten "
-                 "Tagesabschluss an allen Aktien. Besteht sie, handelt der Bot sie danach selbstständig im Paper-Trading.",
-                 _schema(("warum",), baustein=family, parameter=params, regel=own,
+            Tool("strategie_vormerken", "Strategie prüfen und fürs Labor vormerken", "Gibt dem Bot eine neue Strategie. Vorher muss sie einmal auf den Jahren "
+                 "bestehen, die beim Entwickeln verdeckt waren (Schlussprüfung). Danach testet sie das Labor beim nächsten Tagesabschluss an allen "
+                 "beobachteten Aktien, und besteht sie auch dort, handelt der Bot sie selbstständig im Paper-Trading.",
+                 _schema(("warum",), baustein=family, parameter=params, regel=own, marktlage=regime,
                          warum={"type": "string", "description": "die Idee in ein, zwei Sätzen"},
                          widerlegt_nach_verlusten={"type": "integer", "description": "2 bis 10 Verluste in Folge"},
-                         widerlegt_ab_verlust_pct={"type": "number", "description": "-1 bis -30"}), self._strategie_vormerken),
+                         widerlegt_ab_verlust_pct={"type": "number", "description": "-1 bis -30"},
+                         trotzdem={"type": "boolean", "description": "true nur, wenn der Anwender das Ergebnis der Prüfung kennt und sie trotzdem will"}),
+                 self.forschung.vormerken),
             Tool("stellschrauben", "Stellschrauben ansehen", "Alle Werte und Anweisungen, mit denen ich die Mathematik und die kleineren "
                  "Modelle einstelle: Bereich, Standard, was heute gilt, letzte Änderungen.", _schema(), self._stellschrauben),
             Tool("stellschraube_setzen", "Stellschraube drehen", "Ändert einen Wert oder die Anweisung an ein kleineres Modell, für alle Aktien "

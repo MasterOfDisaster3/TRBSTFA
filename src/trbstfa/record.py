@@ -36,6 +36,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .models import Bar
+from .paths import data_dir
 from .strategies import _rsi
 
 SCHEMA = 1
@@ -44,7 +45,7 @@ HORIZONS = (1, 5, 20)
 
 def default_dir(state: Path) -> Path:
     env = os.environ.get("TRBSTFA_DATA_DIR")
-    return Path(env).expanduser() if env else Path(state).resolve().parent / "data" / "training"
+    return Path(env).expanduser() if env else data_dir(state) / "training"
 
 
 def code_version() -> str | None:

@@ -22,8 +22,8 @@ Marktdaten + News ──> KI-Gehirn (Claude, OpenAI, lokal …) ──> Vorschla
 - **Risikoprüfung** (`risk.py`): Positionsgröße, Pflicht-Stop-Loss,
   Tagesverlustgrenze, Mindestzuversicht und Gebührenregel (erwarteter Gewinn
   muss ein Vielfaches der Gesamtkosten sein).
-- **Ausführung** (`broker/`): Paper-Broker mit Gebühren und Slippage. Der
-  Interactive-Brokers-Adapter folgt.
+- **Ausführung** (`broker/`): Paper Trading mit Gebühren und Slippage oder das
+  Papierkonto von Interactive Brokers. Jederzeit wechselbar, siehe [Broker](#broker).
 - **Journal** (`journal.py`): jede Ausführung mit Gebühren und EUR-Tageskurs.
 - **Steuerbericht** (`tax_at.py`): gleitender Durchschnittspreis, Gebühren nicht
   steuerwirksam, Summen für E1kv-Kennzahlen 994, 892, 863, 998. Vorlage für den
@@ -57,7 +57,7 @@ pip install -e ".[cli]"
 trading-bot
 ```
 
-`trading-bot` öffnet ein Fenster mit Übersicht, Portfolio, Chart, Verlauf, Plan und dem Gespräch mit dem Denker. Das
+`trading-bot` öffnet ein Fenster mit Übersicht, Portfolio, Chart, Verlauf, Strategie und dem Gespräch mit dem Denker. Das
 Terminal kann danach zu, die App läuft im Hintergrund weiter. `trading-bot stop` beendet sie, der Handel läuft in seinem
 eigenen Dienst weiter. Sie ist nur auf diesem Rechner erreichbar.
 
@@ -84,7 +84,10 @@ Alle Befehle gehen mit `trading-bot` und mit `trbstfa`.
 Verlustgrenzen, Risikostufe und Konto kann keine KI ändern. Sie kann es vorschlagen, bestätigen muss ein Mensch.
 
 Mit `trbstfa think` schickst du den Denker auf einen Rundgang: Er sieht sich alles an, testet Ideen, stellt nach und
-berichtet. Soll er das täglich nach dem Tagesabschluss von selbst tun, setze in `config.toml`:
+berichtet. Mit `trbstfa think forschen` (in der App „Strategie entwickeln“) entwickelt er eine Strategie: Er stellt eine Vermutung auf, misst sie
+an zehn Jahren Kursen vieler Aktien nach, baut eine Regel daraus und hält jede Lehre in seinem Versuchsbuch fest. Neue Regeln müssen einmal auf den
+Jahren ab 2024 bestehen, die beim Entwickeln verdeckt sind, und danach im Labor. Soll beides täglich nach dem Tagesabschluss von selbst laufen,
+setze in `config.toml`:
 
 ```toml
 [thinker]
@@ -172,6 +175,9 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
 - **Verwerfen:** Jede Strategie wird bei jedem Laborlauf neu geprüft und fliegt
   raus, wenn sie nicht mehr besteht oder im Paper-Trading mehr als 5 % ihres
   Budgets verliert.
+- **Lernen:** Alle Strategien laufen auf dem Papier mit, auf jeder überwachten Aktie, gemessen am S&P 500 in denselben Tagen
+  (`lernen.py`). Was über viele Aktien nachweislich schlechter war als der Markt, kommt nicht ins Repertoire. Bisher ist keine
+  Strategie nachweislich besser (`forschung/lernen/ERGEBNIS.md`), der Bot kauft deshalb selten.
 - **Dauerbetrieb:** `.github/workflows/paper-trading.yml` läuft Mo–Fr nach
   US-Börsenschluss auf GitHub-Servern, das Labor montags. Der Zustand (Repertoire,
   Paper-Konto, Journal, Berichte) liegt im Branch `paper-state`. Er ist öffentlich und enthält weder Schlagzeilen noch Kursreihen; das Dashboard liegt deshalb in `data/`.
@@ -186,7 +192,7 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
 1. Grundgerüst: Konfiguration, KI-Adapter, Risiko, Paper-Broker, Journal, Steuerbericht ✔
 2. Kursdaten, Backtest, Strategie-Labor mit Repertoire je Marktlage, Paper-Trading-Dauerlauf ✔
 3. News und mehrere Timeframes (Event-Datenbank für historische News-Reaktionen), KI-Gehirn im Labor
-4. Interactive-Brokers-Adapter (zuerst Paper-Konto)
+4. Broker wechselbar ✔, Interactive Brokers im Papierkonto gebaut, mit einem echten Konto noch nicht erprobt
 5. Strategie-Labor: Strategien automatisch erzeugen, im Backtest und Paper-Trading prüfen
 6. Fondsmodus
 
@@ -203,6 +209,34 @@ Hintergrund und Recherche: siehe `docs/`.
 ```bash
 trbstfa setup     # fragt Startkapital, Risikostufe, Anlagehorizont und Sprachmodell ab, schreibt config.toml
 ```
+
+## Broker
+
+```bash
+trbstfa broker                       # welcher Broker ist ausgewählt, welche gibt es
+trbstfa broker vorschlag             # rechnet nach, welcher passt (--orders, --betrag, --absicherung …)
+trbstfa broker pruefen               # Verbindung zu Interactive Brokers testen, ohne eine Order
+trbstfa broker wechseln ibkr         # wechseln, zurück mit `wechseln paper`
+```
+
+In der App geht der Wechsel im Profil unter Handelsplattformen. Zu Interactive Brokers wechselt der Bot nur, wenn die Verbindung steht.
+
+Jeder Broker hat sein eigenes Konto mit Portfolio, Journal und Verlauf. Beim Wechsel nimmt der Bot mit, was er gelernt hat, und rechnet alle
+Strategien zuerst mit den Gebühren des neuen Brokers durch. Beim alten Broker kauft er nichts mehr. Was dort liegt, läuft bis zum Stop oder
+Ziel weiter, mit `--verkaufen` verkauft er es, sobald die Börse offen ist. Paper Trading bleibt im Ordner `state`, alle anderen Konten liegen
+privat in `data/konten`.
+
+**Interactive Brokers, vorerst nur das Papierkonto.** Ein echtes Konto lehnt der Bot ab.
+
+1. Konto bei Interactive Brokers eröffnen, dort das Papierkonto freischalten. Das macht jeder selbst.
+2. IB Gateway ab Version 10.51 auf demselben Rechner installieren und mit „Paper Trading“ anmelden. Es muss dauernd laufen.
+3. Unter Configure, Settings, API, Settings das Häkchen bei „Read-Only API“ entfernen. Der Port ist 4002.
+4. Im Ordner des Bots `pip install -e ".[ibkr]"`, dann `trbstfa broker pruefen` und `trbstfa broker wechseln ibkr`.
+
+Stop und Ziel liegen als Orders bei Interactive Brokers und gelten auch, wenn der Bot nicht läuft. Bitte dort nicht von Hand mit denselben Aktien
+handeln, sonst pausiert der Bot diese Aktie. Er kauft nur in USD, tauscht keine Euro und arbeitet mit höchstens dem Startkapital aus den
+Einstellungen. US-Fonds wie SH und PSQ darf er dort nicht kaufen, weil ihnen das Informationsblatt für die EU fehlt. Dividenden, Zinsen und Aktiensplits
+stehen noch nicht im Buch des Bots.
 
 ## Lagebild, Nachkauf und fallende Kurse
 
