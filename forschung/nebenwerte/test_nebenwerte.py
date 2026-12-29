@@ -15,17 +15,19 @@ def daily(n=600, seed=0, start="2004-01-01"):
     rng = np.random.default_rng(seed)
     p = 10 * np.exp(np.cumsum(rng.normal(0, 0.01, n)))
     day = pd.bdate_range(start, periods=n)
-    return pd.DataFrame({"high": p * 1.005, "low": p * 0.995, "close": p, "adj": p, "volume": 20000.0, "roh": p}, day)
+    return pd.DataFrame({"high": p * 1.005, "low": p * 0.995, "close": p, "adj": p, "volume": 20000.0}, day)
 
 
-def test_ausreisser_fallen_weg_und_dauerhafte_spruenge_kuerzen_die_reihe():
+def test_ausreisser_fallen_weg_und_bleibende_spruenge_werden_ueberbrueckt():
     p = np.full(50, 10.0)
     p[20] = 100.0
-    ok, n, start = nw.clean(p, p)
-    assert n == 1 and not ok[20] and start == 0
-    q = np.where(np.arange(50) < 30, 10.0, 100.0)
-    ok, n, start = nw.clean(q, q)
-    assert n == 0 and start == 30
+    _, ok, n, bridged = nw.clean(p)
+    assert n == 1 and not ok[20] and bridged == 0
+    q = np.where(np.arange(50) < 30, 10.0, np.where(np.arange(50) < 40, 100.0, 1.0))
+    fixed, ok, n, bridged = nw.clean(q)
+    assert n == 0 and bridged == 2 and np.allclose(fixed, 1.0) and ok.all()
+    half = np.where(np.arange(50) < 30, 10.0, 2.0)  # -80 % an einem Tag kommt vor und bleibt
+    assert np.allclose(nw.clean(half)[0], half)
 
 
 def test_merkmale_kennen_nur_die_vergangenheit():
@@ -33,26 +35,19 @@ def test_merkmale_kennen_nur_die_vergangenheit():
     fx = pd.Series(1.0, pd.date_range("2003-01-01", "2026-12-31"))
     a, *_ = nw.features(d, fx, MONTHS)
     changed = d.copy()
-    changed.loc["2005-07-01":, ["high", "low", "close", "adj", "roh"]] *= 1.3
+    changed.loc["2005-07-01":, ["high", "low", "close", "adj"]] *= 1.3
     b, *_ = nw.features(changed, fx, MONTHS)
     i = MONTHS.get_loc(pd.Period("2005-06"))
-    for k in ("adj", "price", "turnover", "share", "spread"):
+    for k in ("adj", "turnover", "share", "spread"):
         assert a[k][i] == b[k][i]
     assert b["exec"][i] == pytest.approx(1.3 * a["exec"][i])
     assert a["exec"][i] == d["adj"]["2005-07-01"] and a["late"][i] == d["adj"]["2005-07-08"]
 
 
-def test_mindestkurs_nimmt_den_damaligen_kurs():
-    d = daily()
-    d["roh"] = d["close"] / 100  # später 100 zu 1 zusammengelegt
-    f, *_ = nw.features(d, pd.Series(1.0, pd.date_range("2003-01-01", "2026-12-31")), MONTHS)
-    assert np.nanmax(f["price"]) < 1 < np.nanmin(f["adj"]) and np.nanmedian(f["turnover"]) > 1e5
-
-
 def test_nicht_gehandelt_heisst_nicht_kaufbar():
     d = daily()
     still = d.loc["2005-06-30", "close"]
-    d.loc["2005-07-01":"2005-07-12", ["high", "low", "close", "adj", "roh"]] = still
+    d.loc["2005-07-01":"2005-07-12", ["high", "low", "close", "adj"]] = still
     d.loc["2005-07-01":"2005-07-12", "volume"] = 0
     f, *_ = nw.features(d, pd.Series(1.0, pd.date_range("2003-01-01", "2026-12-31")), MONTHS)
     assert f["alive"][MONTHS.get_loc(pd.Period("2005-06"))] == 0 and f["alive"][MONTHS.get_loc(pd.Period("2005-05"))] == 1
@@ -89,7 +84,7 @@ def world(edge: float, n=240, seed=1):
         r[i] += edge * (np.argsort(np.argsort(past)) / n - 0.5)
     p = 10 * np.cumprod(1 + np.clip(r, -0.6, 2), axis=0)
     shifted = np.vstack([p[1:], p[-1:]])  # Ausführung: Kurs am Monatsende plus nichts, hier vereinfacht
-    x = {"adj": p, "price": np.full_like(p, 5.0), "turnover": np.full_like(p, 3e5), "share": np.ones_like(p), "spread": np.full_like(p, 0.004), "exec": p, "late": shifted,
+    x = {"adj": p, "turnover": np.full_like(p, 3e5), "share": np.ones_like(p), "spread": np.full_like(p, 0.004), "exec": p, "late": shifted,
          "alive": np.ones_like(p)}
     return x, np.array(["DE", "SE", "GB", "FR"] * (n // 4))
 
@@ -143,16 +138,16 @@ def test_teil_a_und_teil_b_laufen_durch(tmp_path):
     for i in range(48):
         land, cur = [("DE", "EUR"), ("SE", "SEK"), ("GB", "GBp"), ("FR", "EUR")][i % 4]
         d = daily(5900, seed=i, start="2004-01-02")
-        d[["high", "low", "close", "adj", "roh"]] *= {"EUR": 1, "SEK": 10, "GBp": 85}[cur]
+        d[["high", "low", "close", "adj"]] *= {"EUR": 1, "SEK": 10, "GBp": 85}[cur]
         info[f"A{i}"] = {"land": land, "waehrung": cur}
         write(tmp_path / "europa" / "kurse" / f"A{i}.csv.gz", d)
     for cur, rate in (("SEK", 10.0), ("GBP", 0.85)):
         d = daily(5900)
-        d[["high", "low", "close", "adj", "roh"]] = rate
+        d[["high", "low", "close", "adj"]] = rate
         write(tmp_path / "europa" / "kurse" / f"EUR{cur}=X.csv.gz", d)
     (tmp_path / "europa" / "aktien-mit-kursen.json").write_text(json.dumps(info))
     x, country, months, notes = nw.load(tmp_path)
-    assert 1 < np.nanmedian(x["price"][:, 2]) < 100  # Pence richtig umgerechnet
+    assert 1 < np.nanmedian(x["adj"][:, 2]) < 100  # Pence richtig umgerechnet
     assert any("klein: zulässig 2006: 4" in l for l in nw.coverage(nw.Panel(x, country, months)))
     text, raw = nw.part_b(tmp_path)
     assert "zu wenige Aktien" in text and raw["groessen"]["klein"]["aktien"] > 30

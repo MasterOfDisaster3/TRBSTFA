@@ -27,7 +27,7 @@ SIZES = {"klein": (5e4, 1e6, 0.010), "mittel": (1e6, 1e7, 0.004), "groß": (1e7,
 STAMP = 0.005  # Steuer beim Kauf in Großbritannien
 FIRST, SPLIT, FEWEST = "2006-01", 2016, 40
 PROVEN, TRACE = 3.5, 2.0
-WINDOW, TRADED, MIN_PRICE = 126, 0.9, 1.0
+WINDOW, TRADED = 126, 0.9
 
 
 # Teil A
@@ -85,20 +85,23 @@ def firm_sizes(t: dict[str, pd.DataFrame]) -> list[str]:
 
 # Teil B: ein Datensatz je Aktie und Monat
 
-def clean(close: np.ndarray, adj: np.ndarray) -> tuple[np.ndarray, int, int]:
-    """(brauchbare Tage, entfernte Ausreißer, Tag, ab dem die Reihe zählt)."""
-    ok, start = np.ones(len(adj), bool), 0
+def clean(adj: np.ndarray) -> tuple[np.ndarray, np.ndarray, int, int]:
+    """(Kurse, brauchbare Tage, entfernte Ausreißer, überbrückte Sprünge).
+
+    Ein bleibender Sprung um mehr als das Vierfache oder um mehr als -95 % ist fast immer eine vergessene Umrechnung. Er zählt als Rendite null."""
+    adj, ok, bridged = adj.copy(), np.ones(len(adj), bool), 0
     move = adj[1:] / adj[:-1]
     for i in np.flatnonzero((move > 2.5) | (move < 0.25)) + 1:
         if not ok[i]:
             continue
-        before = adj[:i][ok[:i]][-1] if ok[:i].any() else np.nan
+        before = adj[:i][ok[:i]][-1]
         back = np.flatnonzero(np.abs(adj[i:i + 6] / before - 1) < 0.3)
         if len(back) and back[0] > 0:
             ok[i:i + back[0]] = False
-        elif adj[i] / before > 4:
-            start = i
-    return ok, int((~ok).sum()), start
+        elif not 0.05 < adj[i] / before < 4:
+            adj[:i] *= adj[i] / before
+            bridged += 1
+    return adj, ok, int((~ok).sum()), bridged
 
 
 def half_spread(high: np.ndarray, low: np.ndarray, close: np.ndarray) -> np.ndarray:
@@ -108,18 +111,18 @@ def half_spread(high: np.ndarray, low: np.ndarray, close: np.ndarray) -> np.ndar
 
 
 def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[dict[str, np.ndarray], int, int]:
-    """Je Monat, was am Monatsende bekannt war, und die Kurse der Ausführung danach. d: high, low, close, adj, volume, roh (damaliger Kurs)."""
-    ok, spikes, start = clean(d["close"].to_numpy(), d["adj"].to_numpy())
-    d = d[ok & (np.arange(len(d)) >= start)]
+    """Je Monat, was am Monatsende bekannt war, und die Kurse der Ausführung danach. d: high, low, close, adj, volume."""
+    fixed, ok, spikes, bridged = clean(d["adj"].to_numpy())
+    d = d.assign(adj=fixed)[ok]
     rate = fx.reindex(d.index, method="ffill").to_numpy()
-    close, price, adj, vol = d["close"].to_numpy(), d["roh"].to_numpy() * rate, d["adj"].to_numpy() * rate, d["volume"].to_numpy()
+    close, adj, vol = d["close"].to_numpy(), d["adj"].to_numpy() * rate, d["volume"].to_numpy()
     moved = np.concatenate(([False], close[1:] != close[:-1])) | (d["high"].to_numpy() > d["low"].to_numpy())  # Yahoo rundet kleine Umsätze auf null
     turnover, traded = pd.Series(close * rate * vol), pd.Series(((vol > 0) | moved).astype(float))
     median, share = turnover.rolling(WINDOW).median().to_numpy(), traded.rolling(WINDOW).mean().to_numpy()
     spread = pd.Series(half_spread(d["high"].to_numpy(), d["low"].to_numpy(), d["close"].to_numpy())).shift(1).rolling(WINDOW, min_periods=60).mean().to_numpy()
     day = d.index.to_numpy()
     starts = (months + 1).to_timestamp().to_numpy()  # erster Tag des Folgemonats
-    out = {k: np.full(len(months), np.nan) for k in ("adj", "price", "turnover", "share", "spread", "exec", "late", "alive")}
+    out = {k: np.full(len(months), np.nan) for k in ("adj", "turnover", "share", "spread", "exec", "late", "alive")}
     live = np.flatnonzero((vol > 0) | moved)
     for i, s in enumerate(starts):
         last = np.searchsorted(day, s) - 1
@@ -127,7 +130,7 @@ def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[di
             continue
         fresh = s - day[last] <= np.timedelta64(10, "D")
         if fresh:
-            out["adj"][i], out["price"][i], out["turnover"][i], out["share"][i], out["spread"][i] = adj[last], price[last], median[last], share[last], spread[last]
+            out["adj"][i], out["turnover"][i], out["share"][i], out["spread"][i] = adj[last], median[last], share[last], spread[last]
         for key, shift in (("exec", 0), ("late", 7)):
             a = s + np.timedelta64(shift, "D")
             hit = live[np.searchsorted(day[live], a):][:1]
@@ -135,7 +138,7 @@ def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[di
             out[key][i] = adj[hit[0]] if bought else adj[np.searchsorted(day, a) - 1]
             if key == "exec":
                 out["alive"][i] = 1.0 if bought else 0.0
-    return out, spikes, start
+    return out, spikes, bridged
 
 
 def simulate(score: np.ndarray, buy: np.ndarray, keep: np.ndarray, can: np.ndarray, r: np.ndarray, cost: np.ndarray, extra: np.ndarray,
@@ -203,7 +206,7 @@ class Panel:
     def eligible(self, size: str) -> np.ndarray:
         x, (low, high, _) = self.x, SIZES[size]
         with np.errstate(invalid="ignore"):
-            return (x["turnover"] >= low) & (x["turnover"] < high) & (x["share"] >= TRADED) & (x["price"] >= MIN_PRICE) & np.isfinite(self.score)
+            return (x["turnover"] >= low) & (x["turnover"] < high) & (x["share"] >= TRADED) & np.isfinite(self.score)
 
     def run(self, size: str, free: pd.Series, countries: list[str] | None = None, limit: int | None = None) -> dict | None:
         member = self.eligible(size)
@@ -276,7 +279,7 @@ def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodInde
         fx[cur] = rate(cur)
     if "GBp" in {v["waehrung"] for v in info.values()}:
         fx["GBp"] = rate("GBP") / 100
-    parts, country, spikes, cut, short = [], [], 0, 0, 0
+    parts, country, spikes, bridged, short = [], [], 0, 0, 0
     for s, v in info.items():
         path = folder / "europa" / "kurse" / f"{s}.csv.gz"
         d = read(path) if path.exists() else pd.DataFrame()
@@ -286,10 +289,10 @@ def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodInde
         f, a, b = features(d, fx[v["waehrung"]], months)
         parts.append(f)
         country.append(v["land"])
-        spikes, cut = spikes + a, cut + (b > 0)
+        spikes, bridged = spikes + a, bridged + b
     x = {k: np.column_stack([p[k] for p in parts]) for k in parts[0]}
     return x, np.array(country), months, [f"{len(parts)} Aktien mit Kursen, {short} ohne oder mit zu kurzer Reihe",
-                                          f"{spikes} Tage als Ausreißer entfernt, {cut} Aktien zählen erst nach einem Sprung"]
+                                          f"{spikes} Tage als Ausreißer entfernt, {bridged} bleibende Sprünge überbrückt"]
 
 
 def coverage(p: Panel) -> list[str]:

@@ -52,20 +52,7 @@ def choose(d: pd.DataFrame) -> tuple[dict[str, dict], list[str]]:
     return {s: {"land": PLACES[e][0], "firma": f} for s, e, f in zip(d["symbol"], d["endung"], d["firma"])}, [f"{int(fund.sum())} Fonds und Ähnliches weggelassen", *counts]
 
 
-HEAD = ["date", "high", "low", "close", "adj", "volume", "roh"]
-
-
-def as_traded(stamps: list[int], splits: dict) -> list[float]:
-    """Faktor je Tag, der aus dem rückwirkend geteilten Kurs wieder den damaligen macht. Sonst wüsste ein Mindestkurs von späteren Zusammenlegungen."""
-    known = [(int(v["date"]), float(v["numerator"]) / float(v["denominator"])) for v in splits.values()
-             if float(v.get("denominator") or 0) and float(v.get("numerator") or 0)]
-    out = []
-    for ts in stamps:
-        factor = 1.0
-        for day, ratio in known:
-            factor *= ratio if day // 86400 > ts // 86400 else 1.0
-        out.append(factor)
-    return out
+HEAD = ["date", "high", "low", "close", "adj", "volume"]
 
 
 def fetch(symbol: str) -> tuple[list[list], str]:
@@ -82,12 +69,11 @@ def fetch(symbol: str) -> tuple[list[list], str]:
         raise
     quote, off = res["indicators"]["quote"][0], res["meta"].get("gmtoffset", 0)
     adj = (res["indicators"].get("adjclose") or [{}])[0].get("adjclose") or quote.get("close") or []
-    stamps = res.get("timestamp") or []
-    factors, out = as_traded(stamps, (res.get("events") or {}).get("splits") or {}), []
-    for i, ts in enumerate(stamps):
+    out = []
+    for i, ts in enumerate(res.get("timestamp") or []):
         row = [quote[k][i] for k in ("high", "low", "close")] + [adj[i]]
         if None not in row and min(row) > 0:
-            out.append([datetime.fromtimestamp(ts + off, timezone.utc).date().isoformat(), *row, quote["volume"][i] or 0, row[2] * factors[i]])
+            out.append([datetime.fromtimestamp(ts + off, timezone.utc).date().isoformat(), *row, quote["volume"][i] or 0])
     return out, res["meta"].get("currency") or ""
 
 

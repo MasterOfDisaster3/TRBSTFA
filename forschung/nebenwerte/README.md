@@ -28,8 +28,8 @@ Dazu gezeigt: wie groß diese Firmen in Europa sind und welche Kosten je Order d
   Börse, ohne Fonds und Investment-Trusts. Kurse von Yahoo, alles in Euro.
 - **Größe:** nach dem üblichen Tagesumsatz der letzten sechs Monate (Median). *Klein* 50.000 bis 1 Million Euro, *mittel* bis 10 Millionen, *groß* darüber.
   Das ist zu jedem Zeitpunkt bekannt und sagt zugleich, was handelbar ist.
-- **Zulässig:** an mindestens 90 % der Tage gehandelt, damaliger Kurs ab 1 Euro (spätere Teilungen und Zusammenlegungen herausgerechnet), zwölf Monate
-  Vorgeschichte.
+- **Zulässig:** an mindestens 90 % der Tage gehandelt, zwölf Monate Vorgeschichte. Ein Mindestkurs war geplant und fiel vor dem Laden weg: Yahoo rechnet alte
+  Kurse nach Zusammenlegungen und Kapitalerhöhungen um, ein Filter darauf wüsste, wer später in Not kam.
 - **Regel:** Am Monatsende nach dem Kursanstieg der letzten zwölf Monate ohne den jüngsten Monat ordnen. Kaufen, was unter den besten 20 % seiner Größe liegt.
   Halten, bis es nicht mehr zur besseren Hälfte gehört. Bestehendes wird nicht umgeschichtet, nur eine Position über dem Dreifachen des Durchschnitts wird
   gekürzt.
@@ -61,5 +61,5 @@ Woche später, und ein Abschlag von 30 % auf jede Aktie, die von der Börse vers
   übrig bleibt. Unabhängig ist nur Teil A.
 - Yahoo führt fast nur Firmen, die es noch gibt. Pleiten fehlen in der Regel und im Vergleich. Wie viele fehlen, wird anhand der Liste gezählt, die auch
   verschwundene Firmen kennt.
-- Kurse kleiner Firmen enthalten Fehler. Sprünge über 150 % oder unter -75 %, die binnen fünf Tagen zurückgehen, werden entfernt. Aktien mit einem bleibenden
-  Tagessprung über 300 % zählen erst ab dem Tag danach. Beides wird gezählt.
+- Kurse kleiner Firmen enthalten Fehler. Sprünge über 150 % oder unter -75 %, die binnen fünf Tagen zurückgehen, werden entfernt. Ein bleibender Tagessprung
+  über 300 % oder unter -95 % ist fast immer eine vergessene Umrechnung und zählt als Rendite null. Beides wird gezählt.

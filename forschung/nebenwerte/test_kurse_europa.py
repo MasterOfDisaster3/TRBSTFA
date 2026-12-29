@@ -23,7 +23,7 @@ def test_laden_hoert_bei_ablehnung_auf_und_setzt_fort(tmp_path, monkeypatch):
         asked.append(s)
         if s == "X.ST" and len(asked) < 4:
             raise ke.Refused("Quelle lehnt ab (429)")
-        return [[d, 1.0, 1.0, 1.0, 1.0, 100 if s == "A.ST" else 500, 1.0] for d in (days if s != "X.ST" else days[:5])], "SEK"
+        return [[d, 1.0, 1.0, 1.0, 1.0, 100 if s == "A.ST" else 500] for d in (days if s != "X.ST" else days[:5])], "SEK"
 
     monkeypatch.setattr(ke, "fetch", answer)
     ke.load_all(tmp_path, ["A.ST", "B.ST", "X.ST"])
@@ -33,8 +33,3 @@ def test_laden_hoert_bei_ablehnung_auf_und_setzt_fort(tmp_path, monkeypatch):
     assert ke.finish(tmp_path) == ["SE: 2 Firmen auf der Liste, 1 mit Kursen"]
     assert json.loads((tmp_path / "aktien-mit-kursen.json").read_text()) == {"B.ST": {"land": "SE", "waehrung": "SEK"}}
 
-
-def test_damaliger_kurs_aus_spaeteren_teilungen():
-    day = 86400
-    splits = {"a": {"date": 10 * day + 100, "numerator": 1, "denominator": 100}, "b": {"date": 20 * day, "numerator": 4, "denominator": 1}}
-    assert ke.as_traded([5 * day, 10 * day + 50, 15 * day, 25 * day], splits) == [0.04, 4.0, 4.0, 1.0]

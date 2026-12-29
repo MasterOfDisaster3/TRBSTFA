@@ -3,7 +3,7 @@
 Aufruf: python leerverkaeufer.py ORDNER laden            Kurse nach ORDNER/short/roh/kurse, langsam
         python leerverkaeufer.py ORDNER nur-abdeckung    zählt nur
         python leerverkaeufer.py ORDNER
-Liest ORDNER/short: die Meldungen, kuerzel_LAND.csv (isin, kuerzel) und die Kurse samt damaligem Kurs.
+Liest ORDNER/short: die Meldungen, kuerzel_LAND.csv (isin, kuerzel) und die Kurse.
 """
 
 from __future__ import annotations
@@ -25,7 +25,9 @@ from landkarte import alpha, num, pct  # noqa: E402
 
 LEAST, STRONG, WAIT, MIN_STOCKS = 0.5, 3.0, 12, 10
 SPLIT, NONSENSE = 2020, 25.0  # Meldungen über 25 % sind Tippfehler
-LIMITS = {"EUR": (1.0, 1e6), "KR": (10.0, 1e7)}  # kleinster Kurs, kleinster Umsatz je Woche
+LEAST_TURNOVER = {"EUR": 1e6, "KR": 1e7}  # je Woche
+WRONG_WEEKS = [("ATO.PA", "2024-11-08", "2024-12-06"), ("EMEIS.PA", "2023-11-10", "2023-12-01"), ("ALNEV.PA", "2022-01-28", "2022-02-04"),
+               ("VIV.PA", "2024-12-06", "2024-12-13")]  # falsch umgerechnet, bei VIV fehlt der Wert der Abspaltungen; festgelegt vor der ersten Rendite
 PROVEN, TRACE, LAG = 3.5, 2.0, 8
 KINDS = {"leer": "mit Leerverkäufern", "stark": "Summe ab 3 %", "beendet": "gerade beendet"}
 
@@ -60,7 +62,7 @@ def groups(total: np.ndarray, seen: np.ndarray, usable: np.ndarray) -> dict[str,
     return {"leer": ok & busy, "stark": ok & (total >= STRONG), "beendet": ok & ~busy & lately, "frei": ok & ~busy & ~lately}
 
 
-def weekly(close: pd.DataFrame, adj: pd.DataFrame, turnover: pd.DataFrame, money: str = "EUR") -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
+def weekly(adj: pd.DataFrame, turnover: pd.DataFrame, money: str = "EUR") -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
     """(Wochen, Rendite bis zum nächsten Wochenschluss, handelbar)"""
     days = adj.index
     number = days.isocalendar().week.to_numpy()
@@ -72,10 +74,11 @@ def weekly(close: pd.DataFrame, adj: pd.DataFrame, turnover: pd.DataFrame, money
         back = (np.abs(r[:-1]) > 0.5) & (np.abs((1 + r[:-1]) * (1 + r[1:]) - 1) < 0.1)
     r[:-1][back] = np.nan
     r[1:][back] = np.nan
+    for symbol, a, b in WRONG_WEEKS:
+        if symbol in adj:
+            r[(days[ends] >= a) & (days[ends] < b), adj.columns.get_loc(symbol)] = np.nan
     per_week = turnover.rolling(5, min_periods=3).sum().rolling(126, min_periods=60).median().to_numpy()[ends]
-    price, volume = LIMITS[money]
-    usable = (close.ffill(limit=5).to_numpy()[ends] >= price) & (per_week >= volume) & np.isfinite(last)
-    return days[ends], r, usable
+    return days[ends], r, (per_week >= LEAST_TURNOVER[money]) & np.isfinite(last)
 
 
 def means(r: np.ndarray, member: np.ndarray) -> np.ndarray:
@@ -141,9 +144,9 @@ def _utf8(raw: bytes) -> bool:
 COUNTRIES = {"Frankreich": ("fr", "frankreich.csv", france, "EUR")}
 
 
-def prices(folder: Path, symbols: list[str]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """(damaliger Kurs, bereinigter Kurs, Umsatz)"""
-    parts = {"roh": {}, "adj": {}, "umsatz": {}}
+def prices(folder: Path, symbols: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(bereinigter Kurs, Umsatz)"""
+    parts = {"adj": {}, "umsatz": {}}
     for s in symbols:
         path = folder / f"{s}.csv.gz"
         if not path.exists():
@@ -152,10 +155,10 @@ def prices(folder: Path, symbols: list[str]) -> tuple[pd.DataFrame, pd.DataFrame
             d = pd.DataFrame(list(csv.DictReader(fh)))
         d = d.set_index(pd.DatetimeIndex(d.pop("date"))).astype(float)
         d = d[~d.index.duplicated(keep="last")]
-        parts["roh"][s], parts["adj"][s], parts["umsatz"][s] = d["roh"], d["adj"], d["close"] * d["volume"]
-    close, adj, turnover = (pd.DataFrame(parts[k]).sort_index() for k in ("roh", "adj", "umsatz"))
+        parts["adj"][s], parts["umsatz"][s] = d["adj"], d["close"] * d["volume"]
+    adj, turnover = (pd.DataFrame(parts[k]).sort_index() for k in ("adj", "umsatz"))
     busy = adj.notna().sum(axis=1) >= 0.3 * adj.notna().sum(axis=1).rolling(20, min_periods=1).max()  # Feiertage mit einzelnen Kursen
-    return close[busy], adj[busy], turnover[busy]
+    return adj[busy], turnover[busy]
 
 
 def load(folder: Path, country: str) -> tuple[pd.DataFrame, tuple, list[str]]:
@@ -179,8 +182,8 @@ def symbols(folder: Path) -> list[str]:
 def main(folder: Path, only_count: bool) -> None:
     per, notes = {}, []
     for country, (*_, money) in COUNTRIES.items():
-        rows, (close, adj, turnover), n = load(folder, country)
-        weeks, r, usable = weekly(close, adj, turnover, money)
+        rows, (adj, turnover), n = load(folder, country)
+        weeks, r, usable = weekly(adj, turnover, money)
         g = groups(*open_positions(rows, weeks, list(adj.columns)), usable)
         counts = pd.DataFrame({k: g[k].sum(axis=1) for k in (*KINDS, "frei")}, weeks).groupby(weeks.year).mean().round().astype(int)
         notes += [*n, "", f"Von {weeks[0]:%d.%m.%Y} bis {weeks[-1]:%d.%m.%Y}. Aktien je Woche im Schnitt:", "", "| Jahr | " + " | ".join(counts.columns) + " |",

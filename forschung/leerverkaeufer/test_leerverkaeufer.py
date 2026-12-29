@@ -36,7 +36,7 @@ def world(drift: float, after: float = 0.0, seed=0, n=120):
 
 
 def run(rows, adj, turnover):
-    weeks, r, usable = lv.weekly(adj, adj, turnover)
+    weeks, r, usable = lv.weekly(adj, turnover)
     return lv.judge(weeks, r, lv.groups(*lv.open_positions(rows, weeks, list(adj.columns)), usable))
 
 
@@ -77,8 +77,10 @@ class Leerverkaeufer(unittest.TestCase):
     def test_datenfehler_faellt_heraus(self):
         _, adj, turnover = world(0.0, n=3)
         adj.iloc[1000:1005, 0] *= 10
-        _, r, _ = lv.weekly(adj, adj, turnover)
+        _, r, _ = lv.weekly(adj, turnover)
         self.assertLess(np.nanmax(np.abs(r)), 0.5)
+        weeks, r, _ = lv.weekly(adj.rename(columns={"X001": "VIV.PA"}), turnover)
+        self.assertEqual([f"{w.date()}" for w in weeks[np.isnan(r[:, 1])][:-1]], ["2024-12-06"])
 
     def test_ganzer_lauf_mit_franzoesischer_datei(self):
         rows, adj, _ = world(-0.12, -0.12, seed=5, n=60)
@@ -97,7 +99,7 @@ class Leerverkaeufer(unittest.TestCase):
                 with gzip.open(folder / "short" / "roh" / "kurse" / f"{i}.PA.csv.gz", "wt", newline="") as fh:
                     w = csv.writer(fh)
                     w.writerow(lv.ke.HEAD)
-                    w.writerows([t.date().isoformat(), p, p, p, p, 20000, p] for t, p in adj[i].items())
+                    w.writerows([t.date().isoformat(), p, p, p, p, 20000] for t, p in adj[i].items())
             found, _, notes = lv.load(folder, "Frankreich")
             self.assertIn("1 unsinnige", notes[0])
             self.assertNotIn("X000.PA", set(found["isin"]))

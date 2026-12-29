@@ -19,7 +19,7 @@ danach. Der Bot verkauft nicht leer. Nützlich wäre das Ergebnis als Warnung: d
 
 - **Wann bekannt:** Eine Position zählt ab dem Tag nach ihrer Veröffentlichung. Gemessen wird von Wochenschluss zu Wochenschluss.
 - **Auswahl:** nur Firmen, für die bis dahin schon einmal eine Position veröffentlicht war. Wer erst später dazukommt, zählt vorher nicht, sonst flösse Wissen
-  aus der Zukunft ein. Kurs ab 1 Euro (10 Kronen), üblicher Umsatz ab 1 Million Euro (10 Millionen Kronen) je Woche.
+  aus der Zukunft ein. üblicher Umsatz ab 1 Million Euro (10 Millionen Kronen) je Woche.
 - **Gruppen, jede Woche neu, gleich gewichtet, ab 10 Aktien:** *leer* (Summe der Positionen über null), *stark leer* (Summe ab 3 %), *gerade beendet* (die
   letzte Position ist in den vergangenen 12 Wochen weggefallen), *frei* (alle übrigen).
 - **Messung:** Alpha pro Jahr gegen die Gruppe *frei*, Wochenrenditen, Fehler nach Newey-West mit 8 Wochen. Hälften bis 2019 und ab 2020.
@@ -48,5 +48,8 @@ Kosten, denn etwas nicht zu kaufen, kostet nichts.
 - Frankreich wird einmal gerechnet, Nordeuropa später einmal für sich.
 - Veröffentlicht ein Halter am selben Tag mehrere Meldungen, gilt die mit der jüngsten Position. Was nachgereicht wird, obwohl schon eine jüngere Position
   bekannt ist, zählt nicht.
-- Der Mindestkurs gilt für den damaligen Kurs. Yahoo rechnet alte Kurse nach einer Zusammenlegung hoch (Atos stünde dann bei 10.000 Euro). Ein Filter auf
-  diese Kurse wüsste, wer später abgestürzt ist. Die Teilungen werden deshalb mitgeladen und herausgerechnet.
+- **Kein Mindestkurs mehr.** Yahoo rechnet alte Kurse nach Zusammenlegungen hoch und nach Kapitalerhöhungen herunter, den damaligen Kurs gibt es dort nicht.
+  Orpea stünde 2021 bei 6 statt bei 97 Euro. Jeder Filter auf den Kurs wüsste, wer später frisches Geld brauchte. Es bleibt der Mindestumsatz, den die
+  Umrechnung nicht verändert.
+- Vier falsch umgerechnete Stellen zählen nicht: Atos (Wochen ab 08.11. bis 29.11.2024), Emeis (10.11. bis 24.11.2023), Neovacs (28.01.2022) und Vivendi
+  (06.12.2024, der Wert der Abspaltungen fehlt). Festgelegt, bevor eine Gruppenrendite berechnet war.
