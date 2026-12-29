@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from bisect import bisect_left, insort
 from collections import deque
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
@@ -387,6 +388,36 @@ def _tage_seit(r, art):
     return out
 
 
+def _tage_seit_inhalt(r, inhalt):
+    """Wie oben, nur für Meldungen eines Inhalts. Manche Firma meldet jahrelang keinen, das ist nicht unbekannt, sondern lange her."""
+    alle = _tage_seit(r, "meldung")
+    if inhalt == "alle":
+        return alle
+    tage, out, k, letzte = (r.gemeldet("inhalt") or {}).get(inhalt), [], 0, None
+    if tage is None:
+        return [None] * len(r)
+    for i, b in enumerate(r.bars):
+        while k < len(tage) and tage[k] <= b.time.date():
+            letzte = i if i or tage[k] == b.time.date() else None
+            k += 1
+        out.append(None if alle[i] is None else float(NIE if letzte is None else i - letzte))
+    return out
+
+
+def _berichtsandrang(r):
+    zahl = r.gemeldet("andrang")
+    if not zahl:
+        return [None] * len(r)
+    ab, je_tag, fenster, out = min(zahl), [zahl.get(b.time.date(), 0) for b in r.bars], [], []
+    for i, b in enumerate(r.bars):
+        voll = len(fenster) == JAHR
+        out.append(100 * bisect_left(fenster, je_tag[i]) / JAHR if voll and r.bars[i - JAHR].time.date() >= ab else None)
+        if voll:
+            del fenster[bisect_left(fenster, je_tag[i - JAHR])]
+        insort(fenster, je_tag[i])
+    return out
+
+
 def _vorstand_kaeufe(r, n):
     kaeufe, meldungen = r.gemeldet("vorstand") or [], r.gemeldet("meldung")
     if not meldungen:  # ohne Zuordnung bei der Börsenaufsicht fehlen auch die Käufe
@@ -407,6 +438,18 @@ def _vorstand_kaeufe(r, n):
 
 VORSTAND_AB = date(2006, 1, 1)  # so weit reichen die Meldungen über Käufe zurück
 STILLE = 130  # Handelstage. Quartalszahlen kommen alle 60 bis 65
+NIE, JAHR = 9999, 250
+INHALTE = {  # Punkte der 8-K
+    "vertrag": ("wichtiger Vertrag geschlossen oder beendet", ("1.01", "1.02")),
+    "uebernahme": ("Firma oder Firmenteil gekauft oder verkauft, neuer Eigentümer", ("2.01", "5.01")),
+    "schulden": ("neue Schulden oder Schulden vorzeitig fällig", ("2.03", "2.04")),
+    "umbau": ("Stellenabbau, Umbau oder Abschreibung", ("2.05", "2.06")),
+    "spitze": ("Wechsel im Vorstand oder Aufsichtsrat", ("5.02",)),
+    "zweifel": ("Insolvenz, Börsenregeln verletzt, Prüfer gewechselt oder alte Zahlen falsch", ("1.03", "3.01", "4.01", "4.02")),
+    "mitteilung": ("freiwillige Mitteilung oder sonstiges Ereignis", ("7.01", "8.01")),
+}
+
+
 def _de(value: float) -> str:
     return (str(int(value)) if value == int(value) and abs(value) < 1e15 else repr(float(value))).replace(".", ",")
 
@@ -528,9 +571,13 @@ for _g in (
             lambda p: p["n"], lambda p: f"Anteil der Aktien über ihrem Durchschnitt {p['n']} in %", markt=True),
     Groesse("tage_seit_bericht", f"Handelstage, seit die Firma zuletzt Quartalszahlen gemeldet hat, 0 am Tag selbst{MELDUNGEN}", (),
             lambda r: _tage_seit(r, "bericht"), lambda p: 1, lambda p: "Handelstage seit den letzten Quartalszahlen", markt=True),
-    Groesse("tage_seit_meldung", "Handelstage seit der letzten Pflichtmeldung der Firma an die Börsenaufsicht (8-K: Quartalszahlen, Übernahme, Vertrag, "
-            f"Wechsel an der Spitze, Abschreibung und mehr), 0 am Tag selbst{MELDUNGEN}", (),
-            lambda r: _tage_seit(r, "meldung"), lambda p: 1, lambda p: "Handelstage seit der letzten Pflichtmeldung", markt=True),
+    Groesse("tage_seit_meldung", "Handelstage seit der letzten Pflichtmeldung der Firma an die Börsenaufsicht (8-K), 0 am Tag selbst. inhalt: alle, auch "
+            f"Quartalszahlen, oder nur {', '.join(f'{k} ({text})' for k, (text, _) in INHALTE.items())}. {NIE}, wenn von diesem Inhalt noch keine bekannt ist{MELDUNGEN}",
+            (_wahl("inhalt", "alle", *INHALTE),), _tage_seit_inhalt, lambda p: 1,
+            lambda p: "Handelstage seit der letzten Pflichtmeldung" + ("" if p["inhalt"] == "alle" else f" ({INHALTE[p['inhalt']][0]})"), markt=True),
+    Groesse("berichtsandrang_pct", "Wie viele Firmen an diesem Tag Quartalszahlen melden, als Rang: Anteil der letzten 250 Handelstage mit weniger Berichten, 0 bis 100. "
+            f"Bei hohem Rang geht ein einzelner Bericht leichter unter{MELDUNGEN}", (), _berichtsandrang, lambda p: JAHR + 1,
+            lambda p: "Andrang an Quartalszahlen (Rang im Jahr, 0 bis 100)", markt=True),
     Groesse("vorstand_kaeufe", "Wie viele verschiedene Vorstände und Aufsichtsräte in den letzten n Kerzen gemeldet haben, dass sie an der Börse eigene Aktien für "
             f"mindestens 10.000 $ gekauft haben{MELDUNGEN}", (_n(20),), _vorstand_kaeufe, lambda p: p["n"] + 1,
             lambda p: f"Vorstände mit gemeldeten Käufen in {p['n']} Kerzen", markt=True),

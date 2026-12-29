@@ -1,6 +1,6 @@
 # Prüfplan: Zwei Spuren aus der ersten Reihe mit Meldungen
 
-Eingecheckt am 29.12.2026 vor der Rechnung. Ergebnis: ERGEBNIS.md, sobald gerechnet ist.
+Eingecheckt am 29.12.2026 vor der Rechnung. Ergebnis: [ERGEBNIS.md](ERGEBNIS.md).
 
 ## Woher die Spuren kommen
 

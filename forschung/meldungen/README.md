@@ -1,12 +1,13 @@
 # Meldungen: Hatte die Kursbewegung einen bekannten Grund?
 
 Aus Kurs und Umsatz allein fand die KI in über hundert Vermutungen nichts, was auf neuen Aktien hielt. Ob ein Kurssturz auf eine Meldung folgte oder aus
-dem Nichts kam, steht aber nicht im Kurs. Deshalb bekommt sie drei weitere Größen zum Messen:
+dem Nichts kam, steht aber nicht im Kurs. Deshalb bekommt sie weitere Größen zum Messen (Inhalt und Andrang seit der neunten Reihe, Vorschlag der KIs):
 
 | Größe | Bedeutung |
 | --- | --- |
 | `tage_seit_bericht` | Handelstage seit den letzten Quartalszahlen (8-K, Punkt 2.02) |
-| `tage_seit_meldung` | Handelstage seit der letzten Pflichtmeldung (8-K, alle Arten) |
+| `tage_seit_meldung` | Handelstage seit der letzten Pflichtmeldung (8-K), auf Wunsch nur von einem Inhalt: Vertrag, Übernahme, Schulden, Umbau, Spitze, Zweifel, Mitteilung |
+| `berichtsandrang_pct` | wie viele Firmen an diesem Tag Quartalszahlen melden, als Rang unter den letzten 250 Handelstagen |
 | `vorstand_kaeufe` | verschiedene Vorstände und Aufsichtsräte, deren Käufe ab 10.000 $ in den letzten n Kerzen gemeldet wurden |
 
 ## Anlegen
@@ -27,7 +28,7 @@ Festgelegt am 29.12.2026, bevor die KI damit zum ersten Mal gerechnet hat:
 - Was so auffällt, ist noch kein Beleg. Es folgt eine Prüfung mit vorher eingechecktem Plan auf Aktien, die bis dahin niemand dafür benutzt hat.
 - Der Bot bekommt Meldungen beim Handeln noch nicht. Eine Regel, die sie braucht, lehnt er ab. Gebaut wird das erst, wenn sich etwas belegen lässt.
 
-Zwei Spuren aus der ersten Reihe werden so geprüft: [PRUEFPLAN.md](PRUEFPLAN.md).
+Zwei Spuren aus der ersten Reihe wurden so geprüft ([PRUEFPLAN.md](PRUEFPLAN.md)) und nicht bestätigt ([ERGEBNIS.md](ERGEBNIS.md)).
 
 ## Kein Blick in die Zukunft
 
