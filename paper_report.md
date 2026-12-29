@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,394.00 |
+| Startkapital | 10,000.00 | 9,396.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,429.03 |
-| **Depotwert gesamt** | **10,037.29** | **9,429.03** |
+| Liquidität (Cash) | 10,037.29 | 9,431.04 |
+| **Depotwert gesamt** | **10,037.29** | **9,431.04** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.30 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.27 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9394 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9396 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Nachricht bezieht sich auf eine Meinung und Prognose und betrifft die Firma MSFT nicht offiziell. Das Makroenvironment weist gemischte Trends auf, mit einer allgemeinen Abkühlung der AI-Spending-Sorgen und einigen negativen Indikatoren wie das Erdgas-Kursniveau. Die 5-Tage-Performance von M)
-- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (neutrale Schlagzeile mit positivem Ton, keine klare positive oder negative Einflussrichtung auf die Aktie erkennbar, keine Firmenereignisse oder direkten Einflüsse auf die Makroenvironement.)
-- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Top Holding Status von Amazon durch Enterprise Cloud und Logistik Domination unterstützt. Dies ist ein positives Ereignis, das jedoch im Rahmen der Strategie bereits berücksichtigt wurde und keinen dringenden Handlungsbedarf erzeugt.)
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Bis zum nächsten Widerstand ist weniger als das Doppelte des möglichen Verlusts drin
-- PSQ (abwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.86 außerhalb der Kaufzone 145.95–151.57, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf potenzielle zukünftige Trends in verschiedenen Branchensegmenten hin, die aber nicht direkt auf Tesla einwirken. Das Makrolagebild ist gemischt, was das Unternehmen und den Markt im Allgemeinen in einem neutralen Zustand belässt. Da keine offiziell angekündigten Firmenere)
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (der Artikel handelt von schlechten Hedge-Fonds, was keine direkten negativen Nachrichten für COIN beinhaltet. Der Markt ist trotz negativer Trends relativ stabil, da der VIX ansteigt, was für eine gewisse Ruhe spricht.)
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 343.71
+- MSFT (aufwaerts): hold – Kurs 461.78
+- NVDA (volatil): hold – Kurs 140.97
+- AMZN (aufwaerts): hold – Kurs 273.03
+- GOOGL (abwaerts): hold – Kurs 286.37; 1 neue Meldung(en), Sprachmodell: unveraendert (nach gemischten technischen und marktlichen Entwicklungen und einem Firmenereignis, das noch offiziell nicht angekündigt ist, besteht keine Notwendigkeit zur Änderung der Strategie.)
+- META (aufwaerts): hold – Kurs 726.02
+- JPM (seitwaerts): hold – Kurs 311.19
+- XOM (aufwaerts): hold – Kurs 162.90
+- KO (aufwaerts): hold – Kurs 94.47
+- SPY (seitwaerts): hold – Kurs 736.60
+- SH (abwaerts): hold – Kurs 33.31
+- PSQ (abwaerts): hold – Kurs 26.45
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.60 außerhalb der Kaufzone 145.93–151.52, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.42; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf und berichten über unterschiedliche Themen, die für Tesla keine direkten Auswirkungen haben. Die Makroindikatoren weisen gemischte Trends auf, aber ohne spezifische negativen Ereignisse, die das Unternehmen direkt betreffen, bleibt d)
+- PLTR (aufwaerts): hold – Kurs 209.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf ein erreichten Marktkapital und eine mögliche Zukunftsentwicklung, was weder ein offizielles Ereignis noch eine direkte Veränderung im Geschäftsmodell von PLTR ist. Die Makroindikatoren weisen keine starken Trends auf, die PLTR beeinflussen würden. Das Lagebi)
+- COIN (abwaerts): hold – Kurs 96.56
+- AMD (aufwaerts): hold – Kurs 479.33
+- SMCI (abwaerts): hold – Kurs 26.59
 
 ## Portfolio (gehaltene Wertpapiere)
 
