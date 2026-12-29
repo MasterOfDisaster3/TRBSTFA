@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9377000069305182,
+  "fx_rate_to_eur": 0.9376000207446293,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3471,6 +3471,10 @@
     {
       "time": "2026-12-29T13:10:36+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T13:12:39+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4634,6 +4638,7 @@
       "6746246b-62ee-302b-bcdb-969d3d35a8bf"
     ],
     "GOOGL": [
+      "48dc70de-c86f-323c-8aa1-15ada030086f",
       "a54424df-c61b-3427-b01f-36b6471922d4",
       "a8ed5f49-a065-394b-8d76-0db15ece396a",
       "fd3adc65-0825-39e9-bff7-638b92c46a60",
@@ -4932,8 +4937,7 @@
       "53b58e08-6b1c-37cb-b159-708132e1f365",
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4",
       "0e1120d4-ca15-384b-b612-ccdb60e99590",
-      "796e926d-814a-3e13-998b-8bfc47dabe46",
-      "ede17f6e-0862-34d4-bf66-e700f45ceb6c"
+      "796e926d-814a-3e13-998b-8bfc47dabe46"
     ],
     "META": [
       "a54424df-c61b-3427-b01f-36b6471922d4",
@@ -5517,6 +5521,7 @@
     ],
     "SPY": [
       "28b4e777-6643-3137-824d-3d9a1a67d087",
+      "cbea99a6-6b49-3aaf-ac94-74f162184116",
       "1f3e07e9-710b-3fff-9491-3644f0a1458f",
       "2ed5be43-76fa-37a8-ba57-797bb7d16292",
       "2173cba0-ce29-3ff5-a5f1-c38db366db44",
@@ -5670,13 +5675,14 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "3915a586-4100-458b-8e89-44ab26d3fc9d",
       "69555859-4d6a-4f6f-8485-557af742253d",
+      "48dc70de-c86f-323c-8aa1-15ada030086f",
       "a443f747-9034-36b6-aa70-5680fcb68518",
       "ca281d28-9c7d-3313-8880-8ff636a14186",
       "ffac2ae8-872b-308d-8027-b88b5999fa5e",
@@ -5684,7 +5690,6 @@
       "0581aa0a-7faa-3ed8-b7ea-6136f2a5d129",
       "c87b038b-15eb-3edb-9f59-c05efe660576",
       "16adeac7-a7c9-3466-908a-0be56b0a11e6",
-      "04147fbc-3b5d-3ed6-af2e-73aa6a9969f4",
       "0ce3693a-6dad-3195-87c2-3cefde01b725",
       "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "0ee9153d-e6c1-3122-a4cf-0f4489472976",
@@ -5693,6 +5698,7 @@
       "2f977b6f-702b-3357-8849-dc9028d28e43",
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
+      "04147fbc-3b5d-3ed6-af2e-73aa6a9969f4",
       "9a2fa408-9764-3b20-ac39-fe3bd4eca26e",
       "38195f78-3d3e-382d-95dd-37289c9ff5f1",
       "9124c59b-c3a4-3530-8945-2d18745e270c",
@@ -5973,8 +5979,7 @@
       "28c9871e-0ca3-3a6d-b6fa-94ce6ec1f3b0",
       "881bc7ab-9f48-326c-a72d-e3dae56f396e",
       "6240822f-8b8b-4b39-b060-1440946dae99",
-      "9a9392f1-faad-3a0d-aa1c-f075a98dec57",
-      "71509724-e2e0-3db4-bb35-342a42d336c4"
+      "9a9392f1-faad-3a0d-aa1c-f075a98dec57"
     ],
     "TSLA": [
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
@@ -6255,34 +6260,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T20:54:06+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T20:54:17+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T20:58:59+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "positive Schlagzeile, aber ohne direkte Kursrelevanz und in Routine-Zeitrahorne.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T20:59:04+00:00",
       "symbol": "MSFT",
@@ -8172,6 +8149,35 @@
       "asked": false,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:12:20+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:12:26+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Der Artikel behandelt Healthcare-Dividenden-Aktien und könnte sich auf eine spezifische Branche beziehen, die nicht direkt mit SPY assoziiert ist. Der VIX und US-Zinsen sind im Moment stabil, und die Meldungen umfassen keine klaren negatives Ereignisse, die die laufende Strategie betreffen würden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:12:31+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf TeraWulf und Anthropic und weist keine direkten Auswirkungen auf ANT aus. Geopolitische Spannungen und Makro-Ereignisse sind bisher nicht kursrelevant für ANT.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8277,7 +8283,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T13:10:36+00:00",
+    "time": "2026-12-29T13:12:39+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

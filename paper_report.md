@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,377.00 |
+| Startkapital | 10,000.00 | 9,376.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,411.97 |
-| **Depotwert gesamt** | **10,037.29** | **9,411.97** |
+| Liquidität (Cash) | 10,037.29 | 9,410.96 |
+| **Depotwert gesamt** | **10,037.29** | **9,410.96** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9377 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9376 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.76; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Schlagzeilen und stabilisierende Makroindikatoren sorgen für Rückhalt, obwohl Erdgaspreise tief liegen, das längere Sichtfeld der Strategie vermutet weiterhin Stabilität.)
-- MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- AMZN (aufwaerts): hold – Kurs 274.04
-- GOOGL (abwaerts): hold – Kurs 290.16
-- META (aufwaerts): hold – Kurs 729.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf die Geschäftsführung von Facebook, was nicht spezifisch auf Meta bezogen ist. Die Makroindikatoren deuten auf ein gemischtes Bild hin, aber der Fall des Erdgaspreises könnte negative Auswirkungen auf Meta haben. Da es sich um eine Einzelausgabe handelt und keine klaren)
-- JPM (seitwaerts): hold – Kurs 311.42
-- XOM (aufwaerts): hold – Kurs 161.40
-- KO (aufwaerts): hold – Kurs 94.86
-- SPY (aufwaerts): hold – Kurs 738.58
-- SH (abwaerts): hold – Kurs 33.21
-- PSQ (abwaerts): hold – Kurs 26.38
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Der Artikel behandelt Healthcare-Dividenden-Aktien und könnte sich auf eine spezifische Branche beziehen, die nicht direkt mit SPY assoziiert ist. Der VIX und US-Zinsen sind im Moment stabil, und die Meldungen umfassen keine klaren negatives Ereignisse, die die laufende Strategie betreffen würden.)
+- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
+- PSQ (abwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83
-- PLTR (aufwaerts): hold – Kurs 206.82
-- COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- SMCI (abwaerts): hold – Kurs 26.73
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
