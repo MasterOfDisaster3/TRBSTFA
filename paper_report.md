@@ -28,7 +28,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
 - TSLA (seitwaerts): hold – Kurs 385.83
 - PLTR (aufwaerts): hold – Kurs 206.82
-- COIN (abwaerts): hold – Kurs 98.08
+- COIN (abwaerts): hold – Kurs 98.08; 1 neue Meldung(en), Sprachmodell: neu_pruefen (COIN ist stark abhängig von dem Kryptobereich und die Schlagzeile erwähnt eine Sicherheitsteilnahme bei anderen Exchanges. Dies könnte eine weite Auswirkung auf COIN haben, insbesondere wenn es sich um eine ernsthafte Sicherheitslücke handelt.)
 - AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
 

@@ -3307,6 +3307,10 @@
     {
       "time": "2026-12-29T09:34:27+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T09:39:26+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -5883,6 +5887,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "f8fa0d35-c34f-3193-ba6e-a2e52d17366a",
       "d2967541-d755-3074-9d0f-a27a941fb912",
       "af642669-abfb-3141-8357-ac52ae17893e",
       "d4e21ae5-a067-30c5-8a91-c7a2d0cc33dd",
@@ -5891,7 +5896,6 @@
       "d341bbf0-5a0d-32c4-b227-729583eb0483",
       "ebd44337-c8a3-3dbd-b2d0-aca8ae21cf5c",
       "c3f1fecc-7e37-3504-90ba-273ed806963b",
-      "d1446c6a-a286-3366-a143-64a186f36cda",
       "643b6afc-d4c9-420b-b4fe-76f4f8f8b8c4",
       "04021ba0-9d02-3dec-9a17-8a8e3a12fa45",
       "60f1b2f0-2863-3fce-add1-d7a5f7cc80f0",
@@ -5902,6 +5906,7 @@
       "d39b86ff-4643-4507-b7e4-888b4f88eb62",
       "c4f4c872-b75e-4c8f-902c-ae15b136bb9c",
       "1064d4b6-3da2-3c1f-9c77-a60736383680",
+      "d1446c6a-a286-3366-a143-64a186f36cda",
       "919b0e51-34ce-34fb-b54b-6c0983c700c4",
       "396a0e85-32e1-3e8e-9ef0-799c3a39a52d",
       "fbbbfa55-d5bc-36e9-9cc9-97b3ca032dd6",
@@ -6034,16 +6039,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:34:15+00:00",
-      "symbol": "COIN",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:38:59+00:00",
       "symbol": "NVDA",
@@ -7952,6 +7947,16 @@
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T09:39:21+00:00",
+      "symbol": "COIN",
+      "decision": "neu_pruefen",
+      "reason": "COIN ist stark abhängig von dem Kryptobereich und die Schlagzeile erwähnt eine Sicherheitsteilnahme bei anderen Exchanges. Dies könnte eine weite Auswirkung auf COIN haben, insbesondere wenn es sich um eine ernsthafte Sicherheitslücke handelt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8022,8 +8027,8 @@
     "COIN": {
       "since": "2026-12-29T01:04:27+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert"
+      "count": 2,
+      "reason": "COIN ist stark abhängig von dem Kryptobereich und die Schlagzeile erwähnt eine Sicherheitsteilnahme bei anderen Exchanges. Dies könnte eine weite Auswirkung auf COIN haben, insbesondere wenn es sich um eine ernsthafte Sicherheitslücke handelt."
     },
     "NVDA": {
       "since": "2026-12-29T01:34:07+00:00",
@@ -8045,7 +8050,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T09:34:27+00:00",
+    "time": "2026-12-29T09:39:26+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
