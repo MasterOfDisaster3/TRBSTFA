@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9408000617285197,
+  "fx_rate_to_eur": 0.940700046313896,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3763,6 +3763,10 @@
     {
       "time": "2026-12-29T18:34:45+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T18:39:53+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4337,7 +4341,9 @@
       "af1e223c-d13d-32e2-a01c-4fc4ba2c4580"
     ],
     "NVDA": [
+      "224cd42a-9d3b-45ca-83df-0246b6bae282",
       "7c161b84-0e25-409a-8dc2-f1b7d1a4d4e0",
+      "e85ccc71-10e7-3715-bcf3-cf7eb62705cb",
       "7c0a2300-d12a-353a-ac86-51040ca325a2",
       "78645e64-f04b-3df0-b842-0fe154d5e023",
       "dd77637b-6c7b-30c8-a529-7d8d880a4fc1",
@@ -4346,14 +4352,14 @@
       "08bba2a5-63fd-3f2f-ba89-d1175ac7151b",
       "3617cc2e-e81a-346a-8da2-4c0d63a2de66",
       "8e0c954b-3f53-3767-b499-4c0ea95f1688",
-      "d96dfe4b-632e-3319-922f-b6d324666fa3",
-      "7cacf002-4464-3b4c-be9f-4e95bf22b623",
       "6a324e7b-9984-3260-a65a-14360504dc4c",
       "6896bbb0-03bb-3b01-ab61-6c9599402814",
       "a90359a0-e896-3a14-8bfd-e8daecd6b98e",
       "bc0d733c-2ad6-343f-ae2e-7708455c7ba5",
       "56ad81cf-e896-3906-8cdd-20782585bac1",
       "1fe4393d-8584-4260-ac74-ddb6da7976bd",
+      "d96dfe4b-632e-3319-922f-b6d324666fa3",
+      "7cacf002-4464-3b4c-be9f-4e95bf22b623",
       "7fe717c7-1804-4ecf-8f49-e696569ddf03",
       "161db970-aeb2-3a3c-95e4-d461d2a1e6dc",
       "da3eeb7d-c154-3c9a-9cbe-3782c34c1246",
@@ -4634,9 +4640,7 @@
       "1ced9916-0c9b-3e62-af97-7b63a1b7ec45",
       "a6661f5f-dcc9-3527-b4b3-ab13488c8bc0",
       "91fd4095-adcb-36f6-8917-d8d4329037ff",
-      "4bff6071-1937-3746-abdb-3cd9d03854a6",
-      "356dd6cd-017b-31e7-9b4a-6e7f9bf6c8d9",
-      "c151d334-eaba-361d-8f2e-e4a9627d703d"
+      "4bff6071-1937-3746-abdb-3cd9d03854a6"
     ],
     "AMZN": [
       "fb855e62-d9b9-3a92-abb0-1e58ffef8dc3",
@@ -6017,7 +6021,7 @@
       "7adb6387-d283-39bf-b946-0ec39afa7bc3",
       "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
       "6b74ed5e-2a17-3fab-b1c3-bdf49b63b81b",
-      "2609bc6a-0d81-334b-ab0a-072cfdc1831a",
+      "224cd42a-9d3b-45ca-83df-0246b6bae282",
       "8022047a-cc49-4789-be21-266f4fcc72df",
       "61ddd33a-f3e0-3d0e-82a4-e1e65ea7fb22",
       "74d2c794-dd57-3a45-ab87-03510454be8b",
@@ -6027,6 +6031,7 @@
       "8942e3ba-7442-3eb2-851f-6a8c5cc08f96",
       "3e28a956-6db1-4248-8202-6d73a19c4c07",
       "f14295df-b02c-31d5-8862-3ad315609dd2",
+      "2609bc6a-0d81-334b-ab0a-072cfdc1831a",
       "2e93310e-2fa2-3ed4-88b0-1e0abb82fedf",
       "dcc4d07b-35b2-3487-89ee-29be0918edf7",
       "ebb1ed6e-6a28-45a8-b628-1434e373222f",
@@ -6305,8 +6310,7 @@
       "b4c07cd4-1db3-3756-949b-567e5da1b255",
       "1f707adb-0630-38a4-b6bc-bb5457346e42",
       "43abbf44-7d1e-3237-a4f8-84a8c4907d37",
-      "c5d2431c-3d2d-341d-89e1-6e4884072cd2",
-      "a6e48621-4872-3c51-80c2-5167457eeb6a"
+      "c5d2431c-3d2d-341d-89e1-6e4884072cd2"
     ],
     "TSLA": [
       "d77544b5-9871-39fc-8699-e7db24258712",
@@ -6463,13 +6467,14 @@
       "af642669-abfb-3141-8357-ac52ae17893e",
       "d4e21ae5-a067-30c5-8a91-c7a2d0cc33dd",
       "745ea4a2-c1ea-3326-b0bb-0c26af0a74bd",
-      "643b6afc-d4c9-420b-b4fe-76f4f8f8b8c4",
+      "26e616e8-c9f6-34b2-a5b6-93138fd4abf6",
       "2502de9b-32f5-46c3-a03a-b7a5bfadf4d6",
       "da5944bc-cdf7-3bf1-8619-3fb4484a4113",
       "3e9f7dde-a35c-4fcc-a25f-6a314a3b39a3",
       "1a183ed6-c269-34ef-838e-9119797c75f2",
       "292bd91c-8ea7-3fef-a84a-be27da5f6ff1",
       "5980293c-0117-34e4-8012-ce010291a43e",
+      "643b6afc-d4c9-420b-b4fe-76f4f8f8b8c4",
       "2df9738f-a96d-4349-9251-91d754398286",
       "668668a0-93f4-3055-8afe-ff5e38da0570",
       "d39b86ff-4643-4507-b7e4-888b4f88eb62",
@@ -6513,6 +6518,7 @@
       "0bc30d7c-8b2c-3b8d-87dd-fd7eb73f7333",
       "ca7225b9-7582-3a4e-ac3c-35335e2e7419",
       "691b2875-9f50-3154-8c85-08e326e89569",
+      "e85ccc71-10e7-3715-bcf3-cf7eb62705cb",
       "1fe4393d-8584-4260-ac74-ddb6da7976bd",
       "abb0c216-ffb9-36ff-b448-8dfeb163fe89",
       "cde6db55-e8af-3728-b902-2407a351c9fe",
@@ -6624,66 +6630,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T18:34:24+00:00",
-    "MSFT": "2026-12-29T18:34:26+00:00",
-    "NVDA": "2026-12-29T18:34:26+00:00",
-    "AMZN": "2026-12-29T18:34:26+00:00",
-    "GOOGL": "2026-12-29T18:34:28+00:00",
-    "META": "2026-12-29T18:34:29+00:00",
-    "JPM": "2026-12-29T18:34:22+00:00",
-    "XOM": "2026-12-29T18:34:31+00:00",
-    "KO": "2026-12-29T18:34:31+00:00",
-    "SPY": "2026-12-29T18:34:34+00:00",
-    "SH": "2026-12-29T18:34:14+00:00",
-    "PSQ": "2026-12-29T18:34:35+00:00",
-    "ANT": "2026-12-29T18:34:37+00:00",
-    "TSLA": "2026-12-29T18:34:36+00:00",
-    "PLTR": "2026-12-29T18:34:39+00:00",
-    "COIN": "2026-12-29T18:34:38+00:00",
-    "AMD": "2026-12-29T18:34:42+00:00",
-    "SMCI": "2026-12-29T18:34:37+00:00"
+    "AAPL": "2026-12-29T18:39:23+00:00",
+    "MSFT": "2026-12-29T18:39:26+00:00",
+    "NVDA": "2026-12-29T18:39:27+00:00",
+    "AMZN": "2026-12-29T18:39:31+00:00",
+    "GOOGL": "2026-12-29T18:39:32+00:00",
+    "META": "2026-12-29T18:39:32+00:00",
+    "JPM": "2026-12-29T18:39:30+00:00",
+    "XOM": "2026-12-29T18:39:32+00:00",
+    "KO": "2026-12-29T18:39:35+00:00",
+    "SPY": "2026-12-29T18:39:36+00:00",
+    "SH": "2026-12-29T18:39:08+00:00",
+    "PSQ": "2026-12-29T18:39:36+00:00",
+    "ANT": "2026-12-29T18:39:41+00:00",
+    "TSLA": "2026-12-29T18:39:42+00:00",
+    "PLTR": "2026-12-29T18:39:39+00:00",
+    "COIN": "2026-12-29T18:39:38+00:00",
+    "AMD": "2026-12-29T18:39:45+00:00",
+    "SMCI": "2026-12-29T18:39:34+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T14:03:50+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Analysten-Aufsätze, die positive Assoziationen mit MSFT signalisieren, aber ohne spezifische Kursbewegungen zu verursachen. Das Makroenvironment ist gemischt, mit weder klaren positiven noch negativen Trends, und die kurzfristige Performance von MSFT ist positiv. D",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T14:03:54+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "keine klaren positiven oder negativen Nachrichten, die die laufende Strategie beeinflussen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T14:03:57+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T14:03:59+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen enthalten technische und marktliche Entwicklungen, die sowohl für Google als auch andere Unternehmen relevant sind. Es gibt keine klaren negative Nachrichten, die die Strategie beeinflussen würden. Die gemischten Nachrichten und die stabilen Makro-Zahlen deuten auf kurzfristige Fluk",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T14:04:02+00:00",
       "symbol": "META",
@@ -8567,6 +8534,45 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T18:39:29+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "nichts Kursrelevantes oder schon eingepreist",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T18:39:42+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T18:39:46+00:00",
+      "symbol": "COIN",
+      "decision": "neu_pruefen",
+      "reason": "Unbekanntes Firmenereignis mit besorgniserregenden Schlagzeilen, das die Marktposition von COIN betreffen könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T18:39:49+00:00",
+      "symbol": "AMD",
+      "decision": "neu_pruefen",
+      "reason": "Schwierigkeiten im Chipmarkt und neue Exportregelungen könnten AMD beeinträchtigen, was durch negative Schlagzeilen und Makroindikatoren unterstützt wird. Dies betrifft direkt die Firma und könnte langfristige Auswirkungen haben.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8574,15 +8580,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 152.93,
+      "last": 153.37,
       "anchor": 114.48,
       "zone": [
-        145.66,
-        150.98
+        145.7,
+        151.07
       ],
       "action": "abwarten",
-      "why": "Kurs 152.93 außerhalb der Kaufzone 145.66–150.98, kein Ausbruch",
-      "time": "2026-12-29T18:34:37+00:00"
+      "why": "Kurs 153.37 außerhalb der Kaufzone 145.70–151.07, kein Ausbruch",
+      "time": "2026-12-29T18:39:41+00:00"
     }
   },
   "news_block": {
@@ -8607,8 +8613,8 @@
     "AMD": {
       "since": "2026-12-28T22:04:37+00:00",
       "timeframe": "1d",
-      "count": 10,
-      "reason": ""
+      "count": 11,
+      "reason": "Schwierigkeiten im Chipmarkt und neue Exportregelungen könnten AMD beeinträchtigen, was durch negative Schlagzeilen und Makroindikatoren unterstützt wird. Dies betrifft direkt die Firma und könnte langfristige Auswirkungen haben."
     },
     "JPM": {
       "since": "2026-12-28T22:34:12+00:00",
@@ -8637,8 +8643,8 @@
     "COIN": {
       "since": "2026-12-29T01:04:27+00:00",
       "timeframe": "1d",
-      "count": 4,
-      "reason": "COIN (Coinbase) wurde vor der Tagesabschlusskerze mit einem wichtigen Firmenereignis betroffen, da das Gericht die Single-Stock Perp Trading auf Kalshi und Coinbase für den Augenblick verboten hat. Dies betrifft die Firma selbst und könnte ihre Marktposition stark beeinflussen."
+      "count": 5,
+      "reason": "Unbekanntes Firmenereignis mit besorgniserregenden Schlagzeilen, das die Marktposition von COIN betreffen könnte."
     },
     "NVDA": {
       "since": "2026-12-29T01:34:07+00:00",
@@ -8690,7 +8696,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T18:34:45+00:00",
+    "time": "2026-12-29T18:39:53+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
