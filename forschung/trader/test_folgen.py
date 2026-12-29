@@ -19,7 +19,7 @@ def welt(koennen=0.0, seed=0, verwalter=300, aktien=400, quartale=42):
     r[:, 0] = markt
     preis = 50 * np.cumprod(1 + np.clip(r, -0.5, 1), axis=0)
     namen = [f.SPY] + [f"{j:09d}" for j in range(1, aktien)]
-    p = pd.DataFrame({"cusip": np.tile(namen, quartale), "period": np.repeat(zeit, aktien), "preis": preis.ravel(), "stueck": 1.0, "gemeinsame": 50})
+    p = pd.DataFrame({"cusip": np.tile(namen, quartale), "period": np.repeat(zeit, aktien), "preis": preis.ravel(), "stueck": 1.0, "streuung": 1.0, "gemeinsame": 50})
     zeilen = []
     for q in range(quartale):
         spaeter = r[min(q + 2, quartale - 1)] - markt[min(q + 2, quartale - 1)]
@@ -67,17 +67,21 @@ class Folgen(unittest.TestCase):
             self.assertFalse(all(np.allclose(x[k], y[k]) for k in x if k > t))
 
     def test_splits_und_luecken(self):
-        preis = np.array([[100.0, 100, 100, 100], [26, 30, 25, np.nan]])
-        stueck, gemeinsame = np.array([[1.0] * 4, [4.0, 1.0, np.nan, np.nan]]), np.array([[9.0] * 4, [9, 9, 1, 0]])
-        r = f.renditen(preis, stueck, gemeinsame)
+        preis = np.array([[100.0] * 7, [26, 30, 25, np.nan, 80, 50, 1010]])
+        stueck = np.array([[1.0] * 7, [3.95, 1.0, np.nan, np.nan, 1.32, 2.0, 0.1]])
+        streuung, gemeinsame = np.array([[1.0] * 7, [1.1, 1.1, np.nan, np.nan, 2.5, 3.0, 1.0]]), np.array([[9.0] * 7, [9, 9, 1, 0, 30, 30, 9]])
+        r = f.renditen(preis, stueck, streuung, gemeinsame)
         self.assertTrue(np.isnan(r[0]).all())
         self.assertAlmostEqual(r[1, 0], 0.04)   # Split 4:1
         self.assertAlmostEqual(r[1, 1], -0.70)  # echter Absturz, genug gemeinsame Halter
         self.assertTrue(np.isnan(r[1, 2]) and np.isnan(r[1, 3]))
+        self.assertAlmostEqual(r[1, 4], -0.20)  # die Halter kauften nur dazu
+        self.assertAlmostEqual(r[1, 5], -0.50)
+        self.assertAlmostEqual(r[1, 6], 0.01)   # Zusammenlegung 1:10
 
     def test_verschwundene_aktie_zaehlt_wie_der_markt(self):
         zeit = pd.date_range("2020-03-31", periods=3, freq="QE")
-        p = pd.DataFrame({"cusip": [f.SPY] * 3 + ["A"] * 2, "period": [*zeit, *zeit[:2]], "preis": [100, 110, 121, 50, 60], "stueck": 1.0, "gemeinsame": 9})
+        p = pd.DataFrame({"cusip": [f.SPY] * 3 + ["A"] * 2, "period": [*zeit, *zeit[:2]], "preis": [100, 110, 121, 50, 60], "stueck": 1.0, "streuung": 1.0, "gemeinsame": 9})
         d = f.Daten(p, pd.DataFrame({"cik": ["1"], "period": [zeit[0]], "cusip": ["A"], "rang": [1], "positionen": [12]}), bis=None)
         w = np.zeros(2)
         w[d.aktien.get_loc("A")] = 1.0

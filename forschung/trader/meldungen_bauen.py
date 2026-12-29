@@ -23,9 +23,10 @@ FONDS = (r"ISHARES|VANGUARD|SPDR|\bETFS?\b|PROSHARES|POWERSHARES|INVESCO (EXCH|Q
 SQL = f"""
 create temp table meldung as
 with f as (
-  select accession, cik, cast(periodOfReport as date) period, cast(filingDate as date) gemeldet,
-         coalesce(upper(cast(amendmentType as varchar)), '') art, coalesce(try_cast(isAmendment as boolean), false) nachtrag
-  from filings
+  -- isAmendment ist bei alten Meldungen leer, submissionType nie. 13F-NT enthält keine Positionen.
+  select accession, lpad(cik, 10, '0') cik, cast(periodOfReport as date) period, cast(filingDate as date) gemeldet,
+         coalesce(upper(amendmentType), '') art, submissionType = '13F-HR/A' nachtrag
+  from filings where submissionType in ('13F-HR', '13F-HR/A')
 ), rechtzeitig as (
   -- Gehandelt wird am Ende des nächsten Quartals. Was später kam, kannte dann niemand.
   select * from f where period = last_day(period) and month(period) % 3 = 0 and gemeldet > period and gemeldet <= last_day(period + interval 3 month)
@@ -38,25 +39,22 @@ union
 select r.accession, r.cik, r.period from rechtzeitig r semi join voll using (cik, period) where r.nachtrag and r.art like '%NEW%';
 
 create temp table bestand as
-select m.cik, m.period, upper(trim(h.cusip)) cusip, sum(h.sharesAmount::double) stueck, sum(h.value::double) wert, any_value(upper(h.issuerName)) firma
+select m.cik, m.period, lpad(upper(trim(h.cusip)), 9, '0') cusip, sum(h.sharesAmount::double) stueck, sum(h.value::double) wert, any_value(upper(h.issuerName)) firma
 from holdings h join meldung m using (accession)
-where coalesce(trim(cast(h.putCall as varchar)), '') = '' and upper(h.sharesType) = 'SH' and h.sharesAmount > 0 and h.value > 0 and length(trim(h.cusip)) = 9
+where coalesce(trim(cast(h.putCall as varchar)), '') = '' and upper(h.sharesType) = 'SH' and h.sharesAmount > 0 and h.value > 0 and length(trim(h.cusip)) in (8, 9) and trim(h.cusip) != '000000000'
 group by all;
 
+-- value steht im Datensatz durchgehend in Dollar, ältere Werte sind auf Tausend gerundet. Kleine Positionen verraten deshalb keinen genauen Kurs.
 create temp table roh as
-select period, cusip, median(wert / stueck) preis, count(*) melder from bestand where wert >= 100 and stueck >= 1000 group by all having count(*) >= {MIN_MELDER};
-
--- Bis Ende 2022 wurde in Tausend Dollar gemeldet. Der S&P-500-Fonds verrät, was gilt.
-create temp table einheit as select period, case when preis < 10 then 1000 else 1 end mal from roh where cusip = '{SPY}';
+select period, cusip, median(wert / stueck) preis, count(*) melder from bestand where wert >= 100000 group by all having count(*) >= {MIN_MELDER};
 
 create temp table wechsel as
-select a.period, a.cusip, median(a.stueck / b.stueck) stueck, count(*) gemeinsame
+select a.period, a.cusip, median(a.stueck / b.stueck) stueck, quantile_cont(a.stueck / b.stueck, 0.75) / quantile_cont(a.stueck / b.stueck, 0.25) streuung, count(*) gemeinsame
 from bestand a join bestand b on a.cik = b.cik and a.cusip = b.cusip and b.period = last_day(a.period - interval 3 month)
 group by all;
 
 create temp table preise as
-select r.period, r.cusip, r.preis * e.mal preis, w.stueck, coalesce(w.gemeinsame, 0) gemeinsame, r.melder
-from roh r join einheit e using (period) left join wechsel w using (period, cusip);
+select r.period, r.cusip, r.preis, w.stueck, w.streuung, coalesce(w.gemeinsame, 0) gemeinsame, r.melder from roh r left join wechsel w using (period, cusip);
 
 create temp table fonds as
 select cusip, avg(regexp_matches(firma, '{FONDS}')::int) > 0.5 ist_fonds from bestand group by cusip;
@@ -82,7 +80,7 @@ def bauen(quelle: Path, ziel: Path) -> list[tuple]:
     for name in ("holdings", "filings"):
         con.execute(f"create view {name} as select * from read_parquet('{quelle}/institutional_{name}/**/*.parquet', union_by_name = true)")
     con.execute(SQL)
-    con.execute(f"copy (select cusip, period, preis, stueck, gemeinsame from preise order by all) to '{ziel / 'preise.csv.gz'}' (header, compression gzip)")
+    con.execute(f"copy (select cusip, period, preis, stueck, streuung, gemeinsame from preise order by all) to '{ziel / 'preise.csv.gz'}' (header, compression gzip)")
     con.execute(f"copy (select * from positionen order by cik, period, rang) to '{ziel / 'positionen.csv.gz'}' (header, compression gzip)")
     return con.execute("select period, count(*), (select count(distinct cik) from positionen q where q.period = p.period), "
                        f"max(preis) filter (cusip = '{SPY}'), median(gemeinsame) from preise p group by period order by period").fetchall()

@@ -128,7 +128,10 @@ der beiden t-Werte: ab 3,0 belegt, ab 2,0 Kandidat, jeweils nur mit beiden Hälf
 Zur Ansicht: der Vorsprung im nächsten Quartal für alle fünf Fünftel der Verwalter, vom zuletzt besten bis zum schlechtesten.
 
 **Grenze:** Die Regel handelt nur viermal im Jahr und sechs Wochen später, als es ginge, weil es aus den Meldungen nur Quartalskurse gibt. Bei rund 33 Quartalen lässt sich nur ein Vorsprung von mehreren
-Prozentpunkten pro Jahr belegen.
+Prozentpunkten pro Jahr belegen. Abspaltungen sehen wie Verluste aus, weil die neue Aktie unter einer eigenen Nummer steht. Ändert eine Firma ihre Nummer, zählt sie ein Quartal lang wie der S&P 500.
+
+**Vor dem Lauf an den Daten geprüft, ohne Renditen:** Die Kurse aus den Meldungen treffen den Tagesschluss am Quartalsende bei bekannten Split-Tagen in 99,7 % der Fälle auf 1 % genau. Als Split gilt nur ein runder
+Faktor, den fast alle Halter zugleich zeigen. Sonst haben sie bloß dazugekauft.
 
 ## Abweichungen von den Vorlagen
 

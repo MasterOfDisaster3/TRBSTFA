@@ -3,7 +3,7 @@
     python folgen.py ORDNER [ERGEBNIS.md]          bis Ende 2023
 
 ORDNER/trader/13f-alle enthält, was meldungen_bauen.py aus allen Quartalsmeldungen macht:
-preise.csv.gz (cusip, period, preis, stueck, gemeinsame) und positionen.csv.gz (cik, period, cusip, rang, positionen).
+preise.csv.gz (cusip, period, preis, stueck, streuung, gemeinsame) und positionen.csv.gz (cik, period, cusip, rang, positionen).
 Alle Renditen kommen aus den Meldungen selbst, deshalb fehlen auch Firmen nicht, die es nicht mehr gibt. Schreibt Ergebnisse, keine Kurse.
 """
 
@@ -24,6 +24,8 @@ BIS, SPY = "2023-12-31", "78462F103"
 KOSTEN = tr.KOSTEN
 OBEN, RUECKBLICK, BESTE = 10, 8, 20      # Positionen je Verwalter, Quartale für die Wertung, Verwalter im Depot
 KORB, HALTER, WICHTIG = 50, 10, 5        # Aktien im Korb, Mindestzahl an Haltern, „wichtig“: unter den ersten fünf
+GANZE = np.arange(2, 101)
+SPLITS = np.unique(np.r_[GANZE, 1 / GANZE, 1.25, 4 / 3, 1.5, 2.5])
 
 
 class Daten:
@@ -37,24 +39,27 @@ class Daten:
         self.verwalter = pd.Index(sorted(positionen["cik"].unique()))
         form = (len(self.quartale), len(self.aktien))
         q, j = self.quartale.get_indexer(preise["period"]), self.aktien.get_indexer(preise["cusip"])
-        preis, stueck, gemeinsame = np.full(form, np.nan), np.full(form, np.nan), np.zeros(form)
-        preis[q, j], stueck[q, j], gemeinsame[q, j] = preise["preis"], preise["stueck"], preise["gemeinsame"]
-        self.preis, self.rend = preis, renditen(preis, stueck, gemeinsame)
+        preis, stueck, streuung, gemeinsame = np.full(form, np.nan), np.full(form, np.nan), np.full(form, np.nan), np.zeros(form)
+        preis[q, j], stueck[q, j], streuung[q, j], gemeinsame[q, j] = preise["preis"], preise["stueck"], preise["streuung"], preise["gemeinsame"]
+        self.preis, self.rend = preis, renditen(preis, stueck, streuung, gemeinsame)
         self.markt = self.rend[:, self.aktien.get_loc(SPY)]
         p = positionen[positionen["cusip"].isin(self.aktien)]
         self.pos = pd.DataFrame({"q": self.quartale.get_indexer(p["period"]), "m": self.verwalter.get_indexer(p["cik"]), "j": self.aktien.get_indexer(p["cusip"]),
                                  "rang": p["rang"].to_numpy()})
 
 
-def renditen(preis: np.ndarray, stueck: np.ndarray, gemeinsame: np.ndarray) -> np.ndarray:
-    """stueck: Um welchen Faktor hat sich die Stückzahl je Halter im Median verändert. Weit weg von 1 und gegenläufig zum Preis: ein Split.
-    Unglaubwürdige Sprünge ohne genug gemeinsame Halter bleiben leer."""
+def renditen(preis: np.ndarray, stueck: np.ndarray, streuung: np.ndarray, gemeinsame: np.ndarray) -> np.ndarray:
+    """stueck: Um welchen Faktor hat sich die Stückzahl je Halter im Median verändert. Ein Split ist es nur nahe einem runden Faktor, bei fast allen
+    Haltern zugleich und gegenläufig zum Preis. Sonst haben die Halter bloß gekauft. Unglaubwürdige Sprünge mit wenigen gemeinsamen Haltern bleiben leer."""
     out = np.full(preis.shape, np.nan)
     with np.errstate(invalid="ignore", divide="ignore"):
         roh = preis[1:] / preis[:-1]
-        faktor = np.where((gemeinsame[1:] >= 3) & (np.abs(stueck[1:] - 1) > 0.15), stueck[1:], 1.0)
-        geteilt = np.where((faktor != 1) & (np.abs(np.log(roh * faktor)) < np.abs(np.log(roh))), roh * faktor, roh) - 1
-        geteilt[((geteilt < -0.6) | (geteilt > 2)) & (gemeinsame[1:] < 3)] = np.nan
+        x = np.nan_to_num(stueck[1:], nan=1.0)
+        hoch = np.clip(np.searchsorted(SPLITS, x), 1, len(SPLITS) - 1)
+        rund = np.where(np.abs(x / SPLITS[hoch - 1] - 1) < np.abs(x / SPLITS[hoch] - 1), SPLITS[hoch - 1], SPLITS[hoch])
+        split = (gemeinsame[1:] >= 5) & (np.abs(stueck[1:] / rund - 1) <= 0.03) & (streuung[1:] < 1.6)
+        geteilt = np.where(split & (np.abs(np.log(roh * rund)) < np.abs(np.log(roh))), roh * rund, roh) - 1
+        geteilt[((geteilt < -0.6) | (geteilt > 2)) & (gemeinsame[1:] < 5)] = np.nan
     out[1:] = geteilt
     return out
 
