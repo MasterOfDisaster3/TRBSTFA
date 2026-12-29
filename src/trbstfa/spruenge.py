@@ -6,7 +6,7 @@ Zwei Fälle täuschen einen Sturz vor:
 - Zu früh eingerechnet: Yahoo verrechnet Kapitalerhöhungen und Abspaltungen seit 2024 teils Tage vor dem Stichtag und lässt die Kurse davor
   stehen. Die Tageskerzen wechseln dann von glatten zu krummen Kursen. Richtig wäre nur der umgekehrte Wechsel.
 
-Im Zweifel handelt der Bot mit der Aktie nicht. Ein echter Absturz wird höchstens zwei Tage später verkauft.
+Im Zweifel handelt der Bot mit der Aktie nicht. Ein echter Absturz auf rund die Hälfte wird dadurch bis zu zwei Tage später verkauft.
 """
 
 from __future__ import annotations
@@ -16,7 +16,9 @@ from datetime import date
 from .models import Bar
 
 SPLITS = [f for n in (1.5, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50) for f in (n, 1 / n)]
-SMALL, BIG = 0.08, 0.25   # ab hier lohnt die Prüfung auf krumme Kurse, ab hier die auf einen Split
+# Gemessen an 55 US-Aktien seit 2024 (Yahoo): Darunter kommen krumme Schlusskurse auch einfach so vor. Einen zu früh eingerechneten Fall gab es
+# dort nicht, bekannt ist er von europäischen Aktien, einmal mit 40 % statt 6 %.
+SMALL, BIG = 0.15, 0.25   # ab hier lohnt die Prüfung auf krumme Kurse, ab hier die auf einen Split
 WAIT_DAYS = 2             # so lange kann es dauern, bis die Quelle einen Split überall eingerechnet hat
 
 
@@ -31,7 +33,7 @@ def too_early(bars: list[Bar]) -> bool:
     smooth = [sum(map(_smooth, (b.open, b.high, b.low, b.close))) >= 3 for b in bars]
     for t in range(max(len(bars) - 10, 5), len(bars)):
         if sum(smooth[t - 5:t]) >= 4 and smooth[t - 1] and not any(smooth[t:]):
-            return abs(bars[t].open / bars[t - 1].close - 1) >= SMALL / 2 or abs(bars[t].close / bars[t - 1].close - 1) >= SMALL / 2
+            return abs(bars[t].close / bars[t - 1].close - 1) >= SMALL
     return False
 
 
@@ -53,6 +55,7 @@ def check(bars: list[Bar], price: float, known: float | None, day: str | None, s
         if then and day < today and (factor := _split(known / then, 0.06)) and abs(jump * factor - 1) < BIG:
             return "split", factor
         waited = (date.fromisoformat(today) - date.fromisoformat(since)).days if since else 0
-        if _split(1 / jump, 0.08) and waited < WAIT_DAYS:
+        like = _split(1 / jump, 0.08)
+        if like and not 0.6 < like < 1.7 and waited < WAIT_DAYS:  # ein Drittel Verlust ist viel öfter ein echter Absturz als ein Split 3:2
             return "warten", 1.0
     return ("warten" if too_early(bars) else "echt"), 1.0

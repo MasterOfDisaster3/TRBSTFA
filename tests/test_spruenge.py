@@ -24,7 +24,7 @@ def bars(closes, end=DAY):
 class Judging(unittest.TestCase):
     def test_small_moves_and_real_crashes_count(self):
         before = bars([100.0] * 20 + [101.0])
-        for price, verdict in ((97.0, "echt"), (60.0, "echt"), (150.0, "warten"), (50.5, "warten")):
+        for price, verdict in ((97.0, "echt"), (60.0, "echt"), (68.0, "echt"), (150.0, "echt"), (50.5, "warten"), (202.0, "warten")):
             self.assertEqual(check(before, price, 101.0, "2026-12-13", None, "2026-12-14")[0], verdict, price)
         self.assertEqual(check(before, 50.5, 101.0, "2026-12-13", "2026-12-12", "2026-12-14")[0], "echt")  # nach zwei Tagen gilt er
 
