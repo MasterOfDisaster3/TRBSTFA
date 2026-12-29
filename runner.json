@@ -3499,6 +3499,10 @@
     {
       "time": "2026-12-29T13:39:00+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T13:42:35+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4060,6 +4064,7 @@
     "NVDA": [
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
       "bdf3399c-12b1-4746-a552-c9133b99f438",
+      "e21eb660-fb5b-3cdd-9dad-88e8d880b46f",
       "6293ac65-916c-3d87-8246-1d090f23cf99",
       "232f1dd0-8113-3b99-97a8-3329e85a5ac9",
       "3910c6cb-ba40-3122-9605-44df1ba6c538",
@@ -4356,8 +4361,7 @@
       "c53a8df6-e38e-323c-9304-55c910b7545d",
       "d1829377-b766-3dba-bf11-61f05e67709d",
       "1ba5da9b-94bc-3ac4-bfb1-f170bd5e7832",
-      "7e143cb7-99a5-4206-b964-504637657403",
-      "4d1e76d2-8c37-3b9a-9fff-251d4837c685"
+      "7e143cb7-99a5-4206-b964-504637657403"
     ],
     "AMZN": [
       "69794f0e-a97b-39b2-87df-763303f308b5",
@@ -5406,8 +5410,8 @@
       "e6d2bd37-117a-30b5-bf77-270d65059a6a",
       "e95e9382-8049-3d06-8c80-1dbb94f80231",
       "92c2f3c1-8cc0-395e-821c-c40ad3dacaca",
-      "255eeb7e-58ff-3252-a8ea-18ad3db48053",
       "d6551608-a841-3f8a-a650-341800b29400",
+      "d88ad7be-c828-3f10-b478-fecd27d5278b",
       "d9578c0f-c5d5-362a-ac80-4e815a2b83b3",
       "dd2a1064-25c2-30b1-bc7e-30ebaef315d2",
       "1e3bbe95-c155-35c4-8573-04ce99e1bdfd",
@@ -5423,6 +5427,7 @@
       "0b643d7c-0df6-36f6-baea-c30fc37abe2f",
       "e60f716b-505e-3f6a-809a-d030d2491cb3",
       "afcb6f71-dc9b-37e5-b277-7c7c9f7648af",
+      "255eeb7e-58ff-3252-a8ea-18ad3db48053",
       "473ad38c-070f-349d-bc37-73bdca39db25",
       "ae27c038-9a76-35a9-b06c-e4f5c8b8765b",
       "74eba2b7-021d-3cdb-8830-281c9246a596",
@@ -6170,7 +6175,6 @@
       "9a2fa408-9764-3b20-ac39-fe3bd4eca26e",
       "1081921c-092e-3e2a-99de-a99c670d7161",
       "d7641b83-1399-383f-97a9-8e1f082ace7f",
-      "09c391e3-66fb-3cbe-a16b-cfe0363ae5f6",
       "232f1dd0-8113-3b99-97a8-3329e85a5ac9",
       "30e8dfd1-12fe-34e5-abc3-ba979fd59bd3",
       "b7015cbe-ec41-36b4-a6cb-82496760da32",
@@ -6183,6 +6187,8 @@
       "1f3e07e9-710b-3fff-9491-3644f0a1458f",
       "3b1cdcf0-d0aa-334b-9042-dba51cba71e5",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
+      "80a66b3b-f777-34fe-9432-07f88b06b472",
+      "09c391e3-66fb-3cbe-a16b-cfe0363ae5f6",
       "557b198e-91d3-3883-83f4-e15dc748f861",
       "16031dfc-33ce-3c7b-9d6c-75e3237c2c6b",
       "5c33d0c8-43ba-3097-95a7-1097e0872e03",
@@ -6289,35 +6295,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T22:04:21+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile betraf die Diversifikation und ist spezifisch, ohne direkte Auswirkungen auf den SPY. Die strategische Position bleibt unverändert.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T22:04:28+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T22:04:30+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deuten weder entschieden positiv noch negativ auf und berichtet über den Voranziehung Chinas im Solarenergiemarkt. Für Tesla hat dies möglicherweise weder einen direkten noch einen indirekten signifikanten Einfluss. Die aktuellen negativen Trends in Rohstoffpreisen und Makroindikator",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T22:04:36+00:00",
       "symbol": "AMD",
@@ -8208,6 +8185,36 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:42:03+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Kathie Wood's Investition in NVDA ist ein individueller Handel und hat keine direkten Auswirkungen auf die strategische Richtung des Bots. Die aktuelle Situation bleibt neutral, da keine klaren positive oder negativen Trends in den Schlagzeilen oder Makrodaten deutlich sind.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:42:16+00:00",
+      "symbol": "XOM",
+      "decision": "neu_pruefen",
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert. Die Schlagzeile deutet auf eine relevante Zukunftsvision für ExxonMobil hin, die die Strategie betreffen könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:42:31+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf Schwierigkeiten im Chipmärkte hin, insbesondere bei Nvidia, aber es gibt keine direkten Anweisungen oder spezifischen Einflüsse auf AMD. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8310,10 +8317,16 @@
       "timeframe": "1d",
       "count": 1,
       "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze)."
+    },
+    "XOM": {
+      "since": "2026-12-29T13:42:18+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert. Die Schlagzeile deutet auf eine relevante Zukunftsvision für ExxonMobil hin, die die Strategie betreffen könnte."
     }
   },
   "checked": {
-    "time": "2026-12-29T13:39:00+00:00",
+    "time": "2026-12-29T13:42:35+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
