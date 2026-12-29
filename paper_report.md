@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,444.09 |
 | **Depotwert gesamt** | **10,037.29** | **9,444.09** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.20 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9409 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.23
-- MSFT (aufwaerts): hold – Kurs 461.76
-- NVDA (volatil): hold – Kurs 139.97
-- AMZN (aufwaerts): hold – Kurs 273.81
-- GOOGL (abwaerts): hold – Kurs 286.04; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf technische Entwicklungen und Potenziale von Google, die bisherige Strategie jedoch nicht beeinflussen. Die makroökonomischen Indikatoren weisen auf eine stabilisierte Volatilität hin, was den Handel beruhigt. Da es sich um ein Ereignis für andere Firmen hande)
-- META (aufwaerts): hold – Kurs 721.00
-- JPM (seitwaerts): hold – Kurs 311.38
-- XOM (aufwaerts): hold – Kurs 162.98
-- KO (aufwaerts): hold – Kurs 94.64
-- SPY (seitwaerts): hold – Kurs 736.11
-- SH (abwaerts): hold – Kurs 33.34
-- PSQ (abwaerts): hold – Kurs 26.55
-- ANT (ipo): hold – IPO: abwarten – Kurs 150.63 außerhalb der Kaufzone 145.43–150.52, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 384.74
-- PLTR (aufwaerts): hold – Kurs 208.21; 1 neue Meldung(en), Sprachmodell: unveraendert (Das Ereignis betrifft einen anderen Firmenkonzern und ist eine Meinung eines Kommentators, kein direkter Einfluss auf PLTR.)
+- AAPL (aufwaerts): hold – Kurs 343.48
+- MSFT (aufwaerts): hold – Kurs 462.00
+- NVDA (volatil): hold – Kurs 139.80
+- AMZN (aufwaerts): hold – Kurs 273.98
+- GOOGL (abwaerts): hold – Kurs 286.22
+- META (aufwaerts): hold – Kurs 721.77
+- JPM (seitwaerts): hold – Kurs 311.44
+- XOM (aufwaerts): hold – Kurs 163.10
+- KO (aufwaerts): hold – Kurs 94.69
+- SPY (seitwaerts): hold – Kurs 736.26
+- SH (abwaerts): hold – Kurs 33.33
+- PSQ (abwaerts): hold – Kurs 26.56
+- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.41–150.48 bei intaktem IPO-Trend (Anker 114.48)
+- TSLA (seitwaerts): hold – Kurs 384.57
+- PLTR (aufwaerts): hold – Kurs 208.24
 - COIN (abwaerts): hold – Kurs 96.03
-- AMD (aufwaerts): hold – Kurs 477.45
-- SMCI (abwaerts): hold – Kurs 26.40
+- AMD (aufwaerts): hold – Kurs 476.87
+- SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
 
