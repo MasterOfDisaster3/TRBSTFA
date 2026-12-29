@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,373.00 |
+| Startkapital | 10,000.00 | 9,372.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,407.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,407.95** |
+| Liquidität (Cash) | 10,037.29 | 9,406.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 2 neue Meldung(en), Sprachmodell: unveraendert (nichts Kursrelevantes)
+- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (keine klaren positive oder negativen Ereignisse im Schlagzeilenbericht; Mikrochipmangel und Zinssatzentwicklung sind allgemeine Themen ohne direkte Auswirkung auf NVDA.)
 - AMZN (aufwaerts): hold – Kurs 274.04
-- GOOGL (abwaerts): hold – Kurs 290.16
+- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (mischte Nachrichten und technische Entwicklungen haben nur kurzfristige Auswirkungen, keine klare Negativträchtigkeit.)
 - META (aufwaerts): hold – Kurs 729.11
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
@@ -26,7 +26,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern berichten über unterschiedliche Themen, die unterschiedliche Auswirkungen auf das Unternehmen haben können. Das Risiko geografischer Abhängigkeiten und die potenziellen Einschränkungen in der Elektrofahrzeugbranche und der C)
+- TSLA (seitwaerts): hold – Kurs 385.83
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
 - AMD (aufwaerts): hold – Kurs 484.13
