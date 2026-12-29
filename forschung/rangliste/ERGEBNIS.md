@@ -1,6 +1,7 @@
-# Ergebnis vom 23.12.2026: Rangliste nicht bestanden, Schwankung bestanden
+# Ergebnis: Ranglisten nicht bestanden, Schwankung und Berichtstage bestanden
 
-Gerechnet nach dem Prüfplan in `README.md`, ein Durchlauf, keine Einstellung nachträglich geändert (Stand `b50b5af`).
+Gerechnet am 23.12.2026 nach dem Prüfplan in `README.md`, ein Durchlauf, keine Einstellung nachträglich geändert (Stand `b50b5af`). Der Test der Quartalszahlen
+kam am 29.12.2026 dazu, eigener Abschnitt unten.
 Test vom 01.02.2012 bis 21.12.2026 auf 592 Aktien des S&P 500, 408.212 Zeilen, scikit-learn 1.10.0.
 
 ## Was belegt ist und was nicht
@@ -14,6 +15,9 @@ Test vom 01.02.2012 bis 21.12.2026 auf 592 Aktien des S&P 500, 408.212 Zeilen, s
 | Auffälliger Tag warnt vor Unruhe | 5.548 Fälle, danach 1,36-fache Schwankung, t = 3,06 | ja |
 | Stop-Abstand nach Schwankung statt fester 8 % | +0,04 % je Trade, t = 0,23 | nein |
 | Ordergröße nach Schwankung statt gleicher Beträge | Alpha +0,2 % pro Jahr, t = 0,55 | nein |
+| Rangliste aus Quartalszahlen (29.12.) | Alpha -1,3 % pro Jahr nach Kosten, t = -0,37 | nein |
+| Nächster Berichtstag aus dem Vorjahr (29.12.) | 84 % auf fünf Handelstage genau | ja |
+| Sprung am Berichtstag (29.12.) | 3,2-fache Bewegung, je Aktie verschieden und vorhersagbar, t = 23,8 | ja |
 
 ## Prüfplan der Rangliste
 
