@@ -28,10 +28,9 @@ BEKANNT = (
     "Keine getestete Regel schlug einfaches Halten aller Indexaktien (rund 12 % im Jahr).",
     "26 bekannte Lagen (RSI, neue Hochs und Tiefs, Kurslücken, Bollinger, MACD, Ichimoku, Fibonacci, Kreuzungen, Volumen, Panik) mit je vier Stops "
     "auf 35 Aktien, 2017 bis 2023: Mit Ziel im doppelten Abstand des Stops ist keine belegt. Weitere Stops machen es schlechter.",
-    "Kauf nach über 5 % Minus in drei Tagen, Verkauf nach fünf Tagen: auf 585 Aktien, 2003 bis 2023, nach Kosten 0,21 % je Trade schlechter als der "
-    "Markt. Was wie eine Erholung der Aktie aussieht, ist meist die Erholung des ganzen Markts.",
-    "Länger halten nach Kursverlusten (20 oder 60 Tage, mit und ohne Stop, vier Lagen): auf 301 neuen Aktien nichts belegt, gegen den Markt nach Kosten "
-    "höchstens 0,15 %. Der späte Vorteil kommt von Aktien, die heute noch im Index sind. Stop, Ziel und Haltedauer sind nicht das Problem.",
+    "Kauf nach Kursverlusten (5 % Minus in drei Tagen, RSI 2 unter 10 mit und ohne hohen Umsatz, 20 % unter dem Hoch mit Wende, Wochenverlust nach starkem "
+    "Halbjahr): auf 301 bis 585 neuen Aktien nicht belegt, nach Kosten -0,7 bis +0,4 % gegen den Markt. Auch 20 oder 60 Tage zu halten hilft nicht. Was wie "
+    "eine Erholung der Aktie aussieht, ist meist die des ganzen Markts, kommt aus den Krisen 2008/09 und 2020 oder von Aktien, die heute noch im Index sind.",
     "Firmendaten bei großen US-Aktien: Ranglisten und Körbe aus Quartalszahlen, Käufe von Vorständen, Pflichtmeldungen (8-K), geänderte Berichtstexte, "
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "

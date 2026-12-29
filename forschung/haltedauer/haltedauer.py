@@ -22,7 +22,7 @@ from trbstfa import gegenprobe, rules, werkstatt as w  # noqa: E402
 
 MAX_STOP, SEITE, SCHWANKUNG, RUHE = 0.08, 5, 60, 20  # je Seite fünf ähnliche Aktien, ohne Signal in den letzten 20 Tagen
 # (Handelstage, Stop in %, Ziel in %), None: Stop und Ziel des Bots
-AUSSTIEGE = {"wie der Bot": None, "20 Tage": (20, None, None), "60 Tage": (60, None, None), "20 Tage mit Stop": (20, 8, 16), "60 Tage mit Stop": (60, 8, 16)}
+AUSSTIEGE = {"wie der Bot": None, **{f"{n} Tage": (n, None, None) for n in (5, 10, 20, 60)}, **{f"{n} Tage mit Stop": (n, 8, 16) for n in (10, 20, 60)}}
 OHNE_STOP, MIT_STOP = ("20 Tage", "60 Tage"), ("20 Tage mit Stop", "60 Tage mit Stop")
 KRISEN = {(2008, 1), (2009, 0), (2020, 0)}
 
@@ -125,9 +125,9 @@ class Feld:
         return links[:k] + rechts[:k]
 
 
-def signale(feld: Feld, node) -> tuple[list[list[bool]], list[tuple[int, int]]]:
+def signale(feld: Feld, node, marktlage: str | None = None) -> tuple[list[list[bool]], list[tuple[int, int]]]:
     """(je Aktie und Tag: hatte sie in letzter Zeit das Signal, alle neuen Signale)"""
-    wahr = [rules.trifft_zu(node, a.reihen) for a in feld.teile]
+    wahr = [[x if marktlage in (None, lage) else False for x, lage in zip(rules.trifft_zu(node, a.reihen), a.lagen)] for a in feld.teile]
     belegt = []
     for reihe in wahr:
         zuletzt, out = -RUHE - 1, []
@@ -179,32 +179,43 @@ def _r(x: float | None) -> float | None:
     return None if x is None else round(x, 2)
 
 
-def rechnen(teile: list[w.Abschnitt], lagen: dict[str, dict], proben: int = 5) -> dict:
+def rechnen(teile: list[w.Abschnitt], lagen: dict[str, dict], proben: int = 5, marktlage: str | None = None,
+            ohne_stop: tuple[str, ...] = OHNE_STOP, mit_stop: tuple[str, ...] = MIT_STOP) -> dict:
     feld, out, zufall = Feld(teile), {}, random.Random(2026)
     for name, lage in lagen.items():
         node = rules.bedingung(lage)
-        belegt, faelle = signale(feld, node)
-        out[name] = {"lage": rules.bedingung_text(node), "signale": len(faelle), "ausstiege": {s: messen(feld, belegt, faelle, s) for s in AUSSTIEGE},
+        belegt, faelle = signale(feld, node, marktlage)
+        out[name] = {"lage": rules.bedingung_text(node) + (f", nur {marktlage}" if marktlage else ""), "signale": len(faelle),
+                     "ausstiege": {s: messen(feld, belegt, faelle, s) for s in dict.fromkeys(("wie der Bot", *ohne_stop, *mit_stop))},
                      "kontrolle": [{s: {k: m.get(k) for k in ("kaeufe", "aehnlich_pct", "aehnlich_p", "markt_pct", "markt_p")}
-                                    for s in OHNE_STOP + MIT_STOP for m in [kontrolle(feld, belegt, faelle, s, zufall)]} for _ in range(proben)]}
-    schwelle = w.SIGNIFIKANT / (len(lagen) * len(OHNE_STOP))
+                                    for s in ohne_stop + mit_stop for m in [kontrolle(feld, belegt, faelle, s, zufall)]} for _ in range(proben)]}
+    schwelle = w.SIGNIFIKANT / (len(lagen) * len(ohne_stop))
     ja = lambda m, was: bool(m["kaeufe"] and m[f"{was}_p"] is not None and m[f"{was}_pct"] > 0 and m[f"{was}_p"] <= schwelle)
     for r in out.values():
-        r["information_belegt"] = [s for s in OHNE_STOP if ja(r["ausstiege"][s], "aehnlich")]
-        r["handelbar_belegt"] = [s for s in MIT_STOP if ja(r["ausstiege"][s], "markt")]
+        r["information_belegt"] = [s for s in ohne_stop if ja(r["ausstiege"][s], "aehnlich")]
+        r["handelbar_belegt"] = [s for s in mit_stop if ja(r["ausstiege"][s], "markt")]
     ps = [m["aehnlich_p"] for r in out.values() for probe in r["kontrolle"] for m in probe.values() if m["aehnlich_p"] is not None]
     return {"aktien": len(teile), "zeitraum": w.Werkstatt.zeitraum(teile), "schwelle": schwelle, "lagen": out,
             "kontrolle_unter_5_pct": f"{sum(p <= 0.05 for p in ps)} von {len(ps)}"}
 
 
-def main() -> None:
-    quelle, ordner, lagen = Path(sys.argv[1]).expanduser(), Path(sys.argv[2]).expanduser(), json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
+def aktien(quelle: Path, ordner: Path) -> tuple[gegenprobe.Gegenprobe, gegenprobe.Gegenprobe]:
+    """(Aktien, die entscheiden, die 200 der Gegenprobe zum Vergleich)"""
     alt = gegenprobe.laden(ordner, [], MAX_STOP)
     neu = gegenprobe.Gegenprobe(*rest(quelle, set(alt.kurse)), MAX_STOP)
     assert not set(neu.kurse) & set(alt.kurse)
-    ergebnis = {name: rechnen(g.abschnitte(), lagen) for name, g in (("entscheidend", neu), ("zum_vergleich", alt))}
-    if len(sys.argv) > 4:
-        Path(sys.argv[4]).write_text(json.dumps(ergebnis, ensure_ascii=False, indent=1), encoding="utf-8")
+    return neu, alt
+
+
+def main() -> None:
+    quelle, ordner, lagen = Path(sys.argv[1]).expanduser(), Path(sys.argv[2]).expanduser(), json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
+    neu, alt = aktien(quelle, ordner)
+    zeigen({name: rechnen(g.abschnitte(), lagen) for name, g in (("entscheidend", neu), ("zum_vergleich", alt))}, sys.argv[4:])
+
+
+def zeigen(ergebnis: dict, datei: list[str]) -> None:
+    if datei:
+        Path(datei[0]).write_text(json.dumps(ergebnis, ensure_ascii=False, indent=1), encoding="utf-8")
     for teil, e in ergebnis.items():
         print(f"\n{teil}: {e['zeitraum']}, belegt ab p {e['schwelle']:.4f}, Kontrolle unter 0,05: {e['kontrolle_unter_5_pct']}")
         for name, r in e["lagen"].items():
