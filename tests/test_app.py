@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from test_chart import NOW, make_bars, state  # noqa: F401  (state ist eine Fixture)
-from trbstfa.app import AppData, AppServer, account, export_app, thin_curve
+from trbstfa.app import AppData, AppServer, account, export_app, feed, thin_curve
 from trbstfa.assistant.home import Home
 
 
@@ -162,6 +162,20 @@ def test_changes_by_the_thinker_show_only_on_the_own_machine(server, state, tmp_
     assert "keine Waffen" in str(rows)
     html = export_app(server.data, tmp_path / "seite.html").read_text(encoding="utf-8")
     assert "keine Waffen" not in html and "Schwankt mehr" not in html
+
+
+def test_strategies_need_the_token_and_arrive_complete(server):
+    assert call(server, "/api/strategien")[0] == 403
+    status, body, *_ = call(server, "/api/strategien", **{"X-TRB-Token": server.token})
+    assert status == 200 and {"aktiv", "pruefung", "verworfen", "ohne", "gelernt"} <= set(json.loads(body))
+
+
+def test_news_do_not_push_the_lab_out_of_the_history(state):  # noqa: F811
+    (state / "repertoire.json").write_text(json.dumps({"_history": [{"time": "2026-12-01T21:00:00+00:00", "symbol": "AAA", "regime": "volatil",
+                                                                     "action": "neu", "strategy": "sma_cross(20, 50)", "note": ""}]}))
+    news = [{"time": f"2026-12-{d:02}T{h:02}:00:00+00:00", "symbol": "AAA", "decision": "halten"} for d in range(2, 20) for h in range(24)]
+    rows = feed(state, {"news_log": news})
+    assert rows[-1]["kind"] == "labor" and len(rows) == 101
 
 
 def test_curve_stays_small_but_keeps_recent_detail():
