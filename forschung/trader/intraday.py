@@ -23,12 +23,40 @@ TAGE_RUHE = 14                  # so viele Tage bestimmen, welche Bewegung zu di
 KOSTEN = (0.0002, 0.00001, 0.0005)  # je Kauf und je Verkauf: entscheidet, wie in der Studie, wie bei den Indexfonds
 FONDS = ("SPY", "QQQ", "IWM", "DIA")
 KERZEN = 13                     # 9:30 bis 16:00
+# An diesen Tagen schloss die Börse in New York schon um 13 Uhr. Was danach noch in den Kerzen steht, ist Nachhandel.
+HALBTAGE = pd.to_datetime(["2020-11-27", "2020-12-24", "2021-11-26", "2022-11-25", "2023-07-03", "2023-11-24", "2024-07-03", "2024-11-29", "2024-12-24",
+                           "2025-07-03", "2025-11-28", "2025-12-24", "2026-11-27", "2026-12-24"])
+VOLUMEN_TAGE, VOLUMEN_MAL = 14, 5   # mehr als das Fünffache des Üblichen zu dieser Uhrzeit zählt nicht
+
+
+def volumen_deckeln(d: pd.DataFrame) -> pd.DataFrame:
+    """Kappt das Volumen beim Fünffachen dessen, was in den letzten 14 Tagen zu dieser Uhrzeit üblich war. Die Quelle bucht seit Ende 2025 an vielen Tagen
+    Millionen Anteile auf einzelne Minuten, das verzerrt den Durchschnittskurs."""
+    ueblich = d["volume"].groupby(d.index.time).transform(lambda v: v.shift(1).rolling(VOLUMEN_TAGE, min_periods=5).median())
+    return d.assign(volume=d["volume"].where(~(d["volume"] > VOLUMEN_MAL * ueblich), VOLUMEN_MAL * ueblich))
+
+
+def _dochte(d: pd.DataFrame) -> tuple[pd.Series, pd.Series, pd.DataFrame]:
+    """(wie weit das Hoch, wie weit das Tief über die eigenen Kurse und die der Nachbarkerzen hinausgeht, diese Kurse)."""
+    tag = d.index.normalize()
+    rand = pd.concat([d["open"], d["close"], d["close"].groupby(tag).shift(1), d["open"].groupby(tag).shift(-1)], axis=1)
+    return d["high"] / rand.max(axis=1) - 1, 1 - d["low"] / rand.min(axis=1), rand
+
+
+def ohne_fehlkurse(d: pd.DataFrame, andere: list[pd.DataFrame]) -> pd.DataFrame:
+    """Stutzt Hochs und Tiefs, die mehr als 0,7 % herausragen, während die anderen Fonds in derselben Kerze stillhielten. Das sind falsch gemeldete Kurse."""
+    oben, unten, rand = _dochte(d)
+    dort = [_dochte(x)[:2] for x in andere]
+    ruhig = [pd.concat([x[i].reindex(d.index) for x in dort], axis=1).max(axis=1).fillna(0) for i in (0, 1)]
+    falsch = [(w > 0.007) & (w > 3 * r + 0.003) for w, r in zip((oben, unten), ruhig)]
+    return d.assign(high=d["high"].where(~falsch[0], rand.max(axis=1)), low=d["low"].where(~falsch[1], rand.min(axis=1)))
 
 
 def lies(ordner: Path, name: str) -> pd.DataFrame:
     teile = [pd.read_csv(p, sep=None, engine="python", parse_dates=["datetime"]) for p in sorted(ordner.glob(f"{name}*.csv"))]
     d = pd.concat(teile).drop_duplicates("datetime").set_index("datetime").sort_index().astype(float)
-    return d.between_time("09:30", "15:59")
+    d = d.between_time("09:30", "15:59")
+    return volumen_deckeln(d[~(d.index.normalize().isin(HALBTAGE) & (d.index.hour >= 13))])
 
 
 def tafel(d: pd.DataFrame) -> dict[str, pd.DataFrame]:
@@ -131,7 +159,8 @@ def bericht(kerzen: dict[str, pd.DataFrame]) -> str:
 
 def main() -> None:
     ordner = Path(sys.argv[1]).expanduser()
-    text = bericht({n: lies(ordner, n) for n in FONDS})
+    roh = {n: lies(ordner, n) for n in FONDS}
+    text = bericht({n: ohne_fehlkurse(d, [x for m, x in roh.items() if m != n]) for n, d in roh.items()})
     print(text)
     if len(sys.argv) > 2:
         Path(sys.argv[2]).write_text(text)

@@ -270,6 +270,19 @@ aus, nicht wie der Trader. Clenows Rangliste vergleicht alle Aktien miteinander,
 Rund ein Drittel der früheren Indexaktien fehlt, vor allem Pleiten und Übernahmen. Deshalb der Vergleich mit denselben Aktien. Käufe nach Kursverlusten sehen
 trotzdem etwas zu gut aus.
 
+## Nachtrag 10: Kurse für die Daytrading-Strategien bereinigt, festgelegt am 29.12.2026, bevor eine Rendite gerechnet war
+
+Die Kerzen kommen von Twelve Data: 30 Minuten für SPY, QQQ, IWM und DIA ab Juli 2020, 5 Minuten für QQQ und SPY ab März 2023, 1 Minute für QQQ ab Oktober 2023, alle bis 29.12.2026.
+Minuten, 5 und 30 Minuten passen zueinander. Eine Prüfung ohne Renditen fand drei Fehler, die `intraday.py` jetzt beim Einlesen behebt:
+
+- **Halbe Handelstage:** An fünf von vierzehn Tagen, an denen die Börse um 13 Uhr schloss, reichten die Kerzen bis in den Nachhandel. Nach 13 Uhr zählt dort nichts mehr.
+- **Falsches Volumen:** Seit Ende 2025 stehen bei QQQ an vielen Tagen Millionen Anteile in einzelnen Minuten, im letzten Quartal 2026 neun Zehntel des Tagesvolumens. Das verschiebt den Durchschnittskurs.
+  Gezählt wird höchstens das Fünffache dessen, was in den 14 Tagen davor zu dieser Uhrzeit üblich war. In den sauberen Quartalen ändert das bei 0,3 bis 1,0 % der Minuten, ob der Kurs darüber oder
+  darunter liegt, in den fehlerhaften bei 4 bis 8 %.
+- **Falsche Hochs und Tiefs:** Einzelne Kerzen zeigen einen Ausschlag von 1 bis 15 %, während die anderen Fonds stillhielten. Ragt ein Hoch oder Tief mehr als 0,7 % über die Kurse der Kerze und ihrer Nachbarn
+  hinaus und mehr als das Dreifache (plus 0,3 Prozentpunkte) des größten Ausschlags der anderen, wird es gestutzt. Das trifft bei QQQ 7 von 74.659 Kerzen mit 5 Minuten. In den Minutenkerzen bleiben sie stehen, dort verschieben sie
+  den Durchschnittskurs kaum.
+
 ## Laufen lassen
 
 ```bash

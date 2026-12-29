@@ -95,7 +95,8 @@ def bericht(qqq5: pd.DataFrame, spy5: pd.DataFrame, qqq1: pd.DataFrame) -> str:
 
 def main() -> None:
     ordner = Path(sys.argv[1]).expanduser()
-    text = bericht(*(it.lies(ordner, n) for n in ("QQQ_5min", "SPY_5min", "QQQ_1min")))
+    qqq5, spy5, qqq1 = (it.lies(ordner, n) for n in ("QQQ_5min", "SPY_5min", "QQQ_1min"))
+    text = bericht(it.ohne_fehlkurse(qqq5, [spy5]), it.ohne_fehlkurse(spy5, [qqq5]), qqq1)
     print(text)
     if len(sys.argv) > 2:
         Path(sys.argv[2]).write_text(text)

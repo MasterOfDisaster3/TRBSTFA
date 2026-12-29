@@ -58,6 +58,26 @@ class Intraday(unittest.TestCase):
         self.assertAlmostEqual(r.iloc[0], 102 / 101 * (1 - (103 / 102 - 1)) - 1)
         self.assertEqual(orders, 4)
 
+    def test_nachhandel_volumen_und_fehlkurse(self):
+        d = kerzen(tage=30, seed=3)
+        d["volume"] = 1000.0
+        d = d[d.index.normalize() >= "2022-01-03"]
+        d.index += pd.Timestamp("2024-11-15") - d.index[0].normalize()
+        with tempfile.TemporaryDirectory() as x:
+            d.rename_axis("datetime").reset_index().to_csv(Path(x) / "SPY_1.csv", index=False)
+            halb = it.lies(Path(x), "SPY").loc["2024-11-29"]
+        self.assertEqual(halb.index[-1].strftime("%H:%M"), "12:30")
+        d.iloc[-3, d.columns.get_loc("volume")] = 90_000
+        g = it.volumen_deckeln(d)["volume"]
+        self.assertEqual((g.iloc[-3], g.drop(g.index[-3]).max()), (5000, 1000))
+        k = d.index[40]
+        d.loc[k, "high"] *= 1.05
+        ruhig = d.assign(high=d[["open", "close"]].max(axis=1))
+        sauber = it.ohne_fehlkurse(d, [ruhig])
+        self.assertLess(sauber.loc[k, "high"], d.loc[k, "high"] / 1.03)
+        self.assertGreaterEqual(sauber.loc[k, "high"], max(d.loc[k, "open"], d.loc[k, "close"]))
+        self.assertTrue(it.ohne_fehlkurse(d, [d]).equals(d))  # bewegen sich beide, war es echt
+
     def test_dateien_und_bericht(self):
         with tempfile.TemporaryDirectory() as x:
             for i, n in enumerate(it.FONDS):
