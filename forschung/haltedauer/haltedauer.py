@@ -139,8 +139,9 @@ def signale(feld: Feld, node, marktlage: str | None = None) -> tuple[list[list[b
                   if wahr[nr][t] is True and wahr[nr][t - 1] is not True]
 
 
-def messen(feld: Feld, belegt: list[list[bool]], faelle: list[tuple[int, int]], name: str) -> dict:
-    """Käufe mit einem Ausstieg, je Aktie nie zwei zugleich. aehnlich: gegen ähnliche Aktien am selben Tag. markt: gegen den Markt nach Kosten."""
+def kaeufe(feld: Feld, belegt: list[list[bool]], faelle: list[tuple[int, int]], name: str) -> tuple[list[dict], dict]:
+    """(Käufe mit einem Ausstieg, je Aktie nie zwei zugleich; Abweichung des Marktvergleichs je Halbjahr).
+    aehnlich: gegen ähnliche Aktien am selben Tag. markt: gegen den Markt nach Kosten."""
     frei, zeilen, vergleich = {}, [], defaultdict(float)
     for nr, t in faelle:
         k = feld.kauf(nr, t, name) if t >= frei.get(nr, 0) else None
@@ -153,6 +154,11 @@ def messen(feld: Feld, belegt: list[list[bool]], faelle: list[tuple[int, int]], 
                        "aehnlich": netto - fmean(andere) if andere else None})
         for (jahr, quartal), x in a.quartale.items():
             vergleich[jahr, quartal // 2] += x * (tag - t - 1)
+    return zeilen, vergleich
+
+
+def messen(feld: Feld, belegt: list[list[bool]], faelle: list[tuple[int, int]], name: str) -> dict:
+    zeilen, vergleich = kaeufe(feld, belegt, faelle, name)
     if not zeilen:
         return {"kaeufe": 0}
     ende = max(a.bars[-1].time for a in feld.teile).date().toordinal()
