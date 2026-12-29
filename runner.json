@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9368999815604464,
+  "fx_rate_to_eur": 0.9370999907503272,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3575,6 +3575,10 @@
     {
       "time": "2026-12-29T15:01:27+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T15:06:14+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4144,6 +4148,7 @@
     ],
     "NVDA": [
       "71d4c8b9-9afa-3bdc-b7c2-f993d66385ba",
+      "6c404bf1-7fbb-38f7-9de7-98ffcd05f647",
       "39914a69-d997-39ea-947b-e53c29e5d415",
       "84eb6ff9-b6b6-3115-8294-e25029b20c8d",
       "104bfb74-27dd-3f71-a796-e402f12839f0",
@@ -4162,7 +4167,6 @@
       "9432163a-b607-35aa-9faf-e84a0d809493",
       "8bb81516-2a0c-4200-9340-ee4187cde60b",
       "cf4c56c5-ed21-360e-9ff0-43cdccee6af1",
-      "6c404bf1-7fbb-38f7-9de7-98ffcd05f647",
       "e21eb660-fb5b-3cdd-9dad-88e8d880b46f",
       "ce8a34ed-da91-364d-9109-9fea12874651",
       "b2bd2457-14e2-33ef-9620-0d572c88ac1c",
@@ -4748,6 +4752,7 @@
     ],
     "GOOGL": [
       "4b889776-e6fd-3e35-8f08-cc9a9a55d851",
+      "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
       "a43e3537-5438-407e-84cd-f935bff16238",
       "a49c7ada-c1c8-38a0-9de2-95e309504d76",
       "3e28a956-6db1-4248-8202-6d73a19c4c07",
@@ -5045,8 +5050,7 @@
       "89fb6083-5399-35a3-a6dd-da85abefb0c5",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "b927a552-d72b-3654-b925-2f3e0a04edd4",
-      "62e86607-b378-317d-88cb-30fb5e555e94",
-      "df8a139c-c02e-46ef-aa8c-08e34d0fd482"
+      "62e86607-b378-317d-88cb-30fb5e555e94"
     ],
     "META": [
       "10eeec2d-698e-3281-858b-57bcd3d26edb",
@@ -5803,7 +5807,7 @@
     ],
     "ANT": [
       "ebb1ed6e-6a28-45a8-b628-1434e373222f",
-      "3915a586-4100-458b-8e89-44ab26d3fc9d",
+      "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
       "6b74ed5e-2a17-3fab-b1c3-bdf49b63b81b",
       "2e93310e-2fa2-3ed4-88b0-1e0abb82fedf",
       "a352dd3e-d038-318d-9a79-d84cf84e9eb0",
@@ -5815,12 +5819,14 @@
       "6a9f9621-a396-31d3-a0ce-46a269564dd7",
       "a443f747-9034-36b6-aa70-5680fcb68518",
       "ca281d28-9c7d-3313-8880-8ff636a14186",
-      "ffac2ae8-872b-308d-8027-b88b5999fa5e",
+      "0fcdefbf-3c30-38e3-bbd1-16b4632dd8fe",
       "dcc4d07b-35b2-3487-89ee-29be0918edf7",
       "3e28a956-6db1-4248-8202-6d73a19c4c07",
       "cfe26d1d-8218-318f-b024-fde226a745a2",
       "b7015cbe-ec41-36b4-a6cb-82496760da32",
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
+      "3915a586-4100-458b-8e89-44ab26d3fc9d",
+      "ffac2ae8-872b-308d-8027-b88b5999fa5e",
       "cab9a3b5-03b1-3a61-8edd-75f4ee39a6fe",
       "0581aa0a-7faa-3ed8-b7ea-6136f2a5d129",
       "c87b038b-15eb-3edb-9f59-c05efe660576",
@@ -6099,9 +6105,7 @@
       "51a680eb-d38d-37ed-a32d-d88b3692c161",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
       "38810283-db83-3049-a3f2-ea129dbc350d",
-      "772b092f-6cc9-38fd-af7c-d79a80114a30",
-      "659e1bc4-734f-3596-9d77-1927e8a4bb3d",
-      "b73b47a4-48e3-3ceb-a66c-d358a0a903d2"
+      "772b092f-6cc9-38fd-af7c-d79a80114a30"
     ],
     "TSLA": [
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
@@ -6378,46 +6382,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T15:00:49+00:00",
-    "MSFT": "2026-12-29T15:00:52+00:00",
-    "NVDA": "2026-12-29T15:00:53+00:00",
-    "AMZN": "2026-12-29T15:00:55+00:00",
-    "GOOGL": "2026-12-29T15:00:58+00:00",
-    "META": "2026-12-29T15:01:02+00:00",
-    "JPM": "2026-12-29T15:00:54+00:00",
-    "XOM": "2026-12-29T15:01:01+00:00",
-    "KO": "2026-12-29T15:01:09+00:00",
-    "SPY": "2026-12-29T15:01:10+00:00",
-    "SH": "2026-12-29T15:00:46+00:00",
-    "PSQ": "2026-12-29T15:01:05+00:00",
-    "ANT": "2026-12-29T15:01:12+00:00",
-    "TSLA": "2026-12-29T15:01:15+00:00",
-    "PLTR": "2026-12-29T15:01:20+00:00",
-    "COIN": "2026-12-29T15:01:19+00:00",
-    "AMD": "2026-12-29T15:01:24+00:00",
-    "SMCI": "2026-12-29T15:01:24+00:00"
+    "AAPL": "2026-12-29T15:05:50+00:00",
+    "MSFT": "2026-12-29T15:05:52+00:00",
+    "NVDA": "2026-12-29T15:05:54+00:00",
+    "AMZN": "2026-12-29T15:05:53+00:00",
+    "GOOGL": "2026-12-29T15:05:56+00:00",
+    "META": "2026-12-29T15:05:55+00:00",
+    "JPM": "2026-12-29T15:05:00+00:00",
+    "XOM": "2026-12-29T15:06:01+00:00",
+    "KO": "2026-12-29T15:06:02+00:00",
+    "SPY": "2026-12-29T15:06:04+00:00",
+    "SH": "2026-12-29T15:06:02+00:00",
+    "PSQ": "2026-12-29T15:05:24+00:00",
+    "ANT": "2026-12-29T15:06:08+00:00",
+    "TSLA": "2026-12-29T15:06:08+00:00",
+    "PLTR": "2026-12-29T15:06:09+00:00",
+    "COIN": "2026-12-29T15:06:05+00:00",
+    "AMD": "2026-12-29T15:06:11+00:00",
+    "SMCI": "2026-12-29T15:06:09+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T08:04:16+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T08:34:07+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Elon Musks positive Nachricht für Nvidia und SpaceX könnte die strategische Richtung der Firma betreffen und den Unternehmenswert beeinflussen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T08:44:08+00:00",
       "symbol": "NVDA",
@@ -8319,6 +8304,24 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T15:05:58+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T15:06:09+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8326,15 +8329,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 157.07,
+      "last": 156.79,
       "anchor": 114.48,
       "zone": [
-        146.07,
-        151.81
+        146.04,
+        151.75
       ],
       "action": "abwarten",
-      "why": "Kurs 157.07 außerhalb der Kaufzone 146.07–151.81, kein Ausbruch",
-      "time": "2026-12-29T15:01:12+00:00"
+      "why": "Kurs 156.79 außerhalb der Kaufzone 146.04–151.75, kein Ausbruch",
+      "time": "2026-12-29T15:06:08+00:00"
     }
   },
   "news_block": {
@@ -8442,7 +8445,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T15:01:27+00:00",
+    "time": "2026-12-29T15:06:14+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
