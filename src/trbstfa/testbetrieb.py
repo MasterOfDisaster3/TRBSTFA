@@ -114,7 +114,8 @@ def fresh(rng: random.Random) -> StrategySpec:
 def as_rule(spec: StrategySpec) -> dict:
     """Ein fester Baustein in der Regelsprache, damit er sich mit allem anderen verbinden lässt."""
     if spec.family == RULE:
-        return json.loads(spec.params[0])
+        # Ausführlich: In der kurzen Fassung fehlen Standardwerte, eine MACD-Regel hätte dann keine einzige Zahl zum Verstellen.
+        return {k: v for k, v in rules.from_compact(spec.params[0]).as_dict().items() if k != "name"}
     p = spec.params
     if spec.family == "sma_cross":
         fast, slow = _is("sma", n=p[0]), _is("sma", n=p[1])

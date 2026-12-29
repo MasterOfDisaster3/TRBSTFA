@@ -54,6 +54,18 @@ class Drafts(unittest.TestCase):
                     continue
                 self.assertEqual((out.family, StrategySpec.parse(out.label())), (RULE, out))
 
+    def test_rules_with_only_standard_values_can_be_sharpened(self):
+        macd, signal = {"groesse": "macd"}, {"groesse": "macd", "linie": "signal"}
+        spec = testbetrieb._spec({"links": macd, "vergleich": "kreuzt_ueber", "rechts": signal}, {"links": macd, "vergleich": "<", "rechts": signal})
+        self.assertNotIn("12", spec.label())
+        changed = set()
+        for seed in range(40):
+            try:
+                changed.add(testbetrieb.sharpen(spec, random.Random(seed)))
+            except testbetrieb.rules.RuleError:
+                continue
+        self.assertGreater(len(changed), 10)
+
     def test_pool_fills_every_market_and_is_repeatable(self):
         series = {str(i): synthetic(1300, i) for i in range(6)}
         books = [{}, {}]
