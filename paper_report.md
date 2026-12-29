@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,374.00 |
+| Startkapital | 10,000.00 | 9,376.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,408.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,408.95** |
+| Liquidität (Cash) | 10,037.29 | 9,410.96 |
+| **Depotwert gesamt** | **10,037.29** | **9,410.96** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.23 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9374 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9376 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.54
-- MSFT (aufwaerts): hold – Kurs 461.05
-- NVDA (volatil): hold – Kurs 141.29; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Jim Cramer hat eine neue Einschätzung über den Markt für AMD und Nvidia hinsichtlich der Nutzung von CPUs und GPUs in Robotern geäußert. Dies beeinflusst die Zukunftspotenzial dieser Aktien und sollte die Strategie erneut prüfen lassen.)
-- AMZN (aufwaerts): hold – Kurs 272.67
-- GOOGL (abwaerts): hold – Kurs 286.08
-- META (aufwaerts): hold – Kurs 725.95
-- JPM (seitwaerts): hold – Kurs 311.15
-- XOM (aufwaerts): hold – Kurs 162.73
-- KO (aufwaerts): hold – Kurs 94.12
-- SPY (seitwaerts): hold – Kurs 736.34
-- SH (abwaerts): hold – Kurs 33.32
-- PSQ (abwaerts): hold – Kurs 26.44
-- ANT (ipo): hold – IPO: abwarten – Kurs 157.52 außerhalb der Kaufzone 146.12–151.90, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 386.48
-- PLTR (aufwaerts): hold – Kurs 209.42
-- COIN (abwaerts): hold – Kurs 97.08; 2 neue Meldung(en), Sprachmodell: unveraendert (Nur Hinweis, kein Nachkauf (nicht im Portfolio): Die Nachrichten betreffen COIN, was eine firmenspezifische Entwicklung ist, obwohl die Aktie nicht im Portfolio ist. Die Schwierigkeiten von COIN und die erwähnten Schwierigkeiten im Kryptosegment dehnen sich auf die Marktposition aus. Allerdings handelt es sich um einen kurzfristigen Anstieg, der v)
-- AMD (aufwaerts): hold – Kurs 480.37; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Potenzial für eine neue Marktposition))
-- SMCI (abwaerts): hold – Kurs 26.58
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Bis zum nächsten Widerstand ist weniger als das Doppelte des möglichen Verlusts drin
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 157.89 außerhalb der Kaufzone 146.16–151.97, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
