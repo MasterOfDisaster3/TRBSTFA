@@ -4,31 +4,31 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,366.00 |
+| Startkapital | 10,000.00 | 9,363.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,400.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,400.93** |
+| Liquidität (Cash) | 10,037.29 | 9,397.91 |
+| **Depotwert gesamt** | **10,037.29** | **9,397.91** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.76; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Schlagzeilen über Apple und stabilisierende Makroökonomische Indikatoren)
+- AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 2 neue Meldung(en), Sprachmodell: unveraendert (keine klare positive oder negative Nachricht im Kontext der aktuellen Lage, die die Strategie beeinflussen würde.)
-- AMZN (aufwaerts): hold – Kurs 274.04; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile besagt, dass Amazon eine Alternative zu GPUs für den AI-Boom gefunden hat, was potenziell positiv sein könnte. Dieses Ereignis ist firmenspezifisch und tritt in einem neutralen Markt ein. Da die Strategie auf der nächsten Tageskerze basiert, wird es noch einigen Zeitraum dauern,)
-- GOOGL (abwaerts): hold – Kurs 290.16
+- NVDA (volatil): hold – Kurs 141.85
+- AMZN (aufwaerts): hold – Kurs 274.04
+- GOOGL (abwaerts): hold – Kurs 290.16; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen zeigen technische und marktliche Entwicklungen, die sowohl für Google als auch für andere Unternehmen relevant sind. Die Mischung aus positiven und negativen Nachrichten, insbesondere die gemischten Prognosen und Optionsbewegungen, erfordert Aufmerksamkeit, aber nichts deutet auf ei)
 - META (aufwaerts): hold – Kurs 729.11
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
-- SPY (aufwaerts): hold – Kurs 738.58; 1 neue Meldung(en), Sprachmodell: unveraendert (Makro-Markt signalisiert gemischte Entwicklung, Rohstoffpreise fallen, VIX fällt, US-Zinsen steigen; geopolitische Risiken dehnen das Risiko, aber positive Aspekte wie Diversifikation gibt es auch.)
+- SPY (aufwaerts): hold – Kurs 738.58
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83
+- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile berichtet über die Erlaubnis für Waymo, Robotaxis in Pennsylvania zu betreiben. Dieses Ereignis hat keinen direkten Einfluss auf Tesla und beeinflusst die Aktie daher nicht kursrelevant.)
 - PLTR (aufwaerts): hold – Kurs 206.82
-- COIN (abwaerts): hold – Kurs 98.08
+- COIN (abwaerts): hold – Kurs 98.08; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert)
 - AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
 
