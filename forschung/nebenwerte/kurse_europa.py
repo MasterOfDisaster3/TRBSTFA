@@ -28,8 +28,9 @@ PLACES = {".DE": ("DE", "Germany"), ".VI": ("AT", "Austria"), ".SW": ("CH LI", "
           ".OL": ("NO", "Norway"), ".CO": ("DK FO GL", "Denmark|Faroe Islands|Greenland"), ".HE": ("FI", "Finland"),
           ".L": ("GB GG JE IM", "United Kingdom|Guernsey|Jersey|Isle of Man"), ".IR": ("IE", "Ireland"), ".PA": ("FR", "France"),
           ".AS": ("NL", "Netherlands"), ".BR": ("BE", "Belgium"), ".MI": ("IT", "Italy"), ".MC": ("ES", "Spain"), ".LS": ("PT", "Portugal")}
-FUND = re.compile(r"\b(?:investment trust|vct|funds?|sicav|sicaf|etf|etn|warrants?|rights)\b", re.I)
-OTHER = re.compile(r"-(?:PREF|D)\.[A-Z]+$|^BE\d|^0.*\.L$")  # Vorzugs- und D-Aktien, Auktionspapiere, Zweitnotierungen
+FUND = re.compile(r"\b(?:investment trust|vct|funds?|sicav|sicaf|etf|etn|warrants?|rights|zdp|zero dividend)\b", re.I)
+REAL = re.compile(r"daily mail|secure trust|caledonian trust", re.I)  # heißen Trust, sind aber keine Fonds
+OTHER = re.compile(r"-PREF|-D\.[A-Z]+$|^BE\d|^0.*\.L$")  # Vorzugs- und D-Aktien, Auktionspapiere, Zweitnotierungen
 EXTRA = ["EURSEK=X", "EURNOK=X", "EURDKK=X", "EURCHF=X", "EURGBP=X", "EURUSD=X", "EXSA.DE"]
 START, PAUSE = datetime(2003, 1, 1, tzinfo=timezone.utc), 1.2
 
@@ -66,8 +67,9 @@ def choose(d: pd.DataFrame) -> tuple[dict[str, dict], list[str]]:
             for e, c, i in zip(d["endung"], d["country"], d["isin"])]
     d = d[home]
     market = (d["industry"] == "Capital Markets") | (d["industry_group"] == "Capital Markets")
-    fund = d["name"].fillna("").str.contains(FUND) | (market & (d["endung"] == ".L"))
-    other = d["symbol"].str.contains(OTHER) | d["name"].fillna("").str.contains(r"\bPRF\b")
+    london, name = d["endung"] == ".L", d["name"].fillna("")
+    fund = name.str.contains(FUND) | (london & (market | (name.str.contains(r"\btrust\b", case=False) & ~name.str.contains(REAL))))
+    other = d["symbol"].str.contains(OTHER) | name.str.contains(r"\bPRF\b")
     notes = [f"{int(fund.sum())} Fonds und {int((other & ~fund).sum())} andere Papiere weggelassen"]
     d = d[~fund & ~other].copy()
     d["land"] = [PLACES[e][0][:2] for e in d["endung"]]

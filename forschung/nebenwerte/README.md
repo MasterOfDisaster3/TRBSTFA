@@ -43,6 +43,11 @@ Dazu gezeigt: wie groß diese Firmen in Europa sind und welche Kosten je Order d
   größten Firmen Europas.
 - **Zeitraum:** Januar 2006 bis November 2026, Hälften bis 2015 und ab 2016.
 
+**Abschlag für fehlende Pleiten** (ergänzt am 29.12., bevor Kurse geladen waren): Yahoo hat von verschwundenen Firmen fast keine Kurse mehr, in einer
+Stichprobe von 21 nur eine. Um wie viel das den Vorsprung schönt, zeigt ein Vergleich mit French, wo alle Pleiten mitzählen: Dieselbe strenge Regel (jeden
+Monat die stärksten 20 %, vor Kosten) wird hier und dort über dieselben Monate gerechnet. Ist sie hier besser, wird der Unterschied von jedem Ergebnis
+abgezogen.
+
 **Drei Aussagen,** eine je Größe. Die kleinen Firmen entscheiden.
 
 Nur gezeigt: vier Ländergruppen einzeln (deutschsprachig, Norden, Großbritannien und Irland, Süden und Westen), ein Depot aus nur 20 Aktien, Kauf erst eine
@@ -50,7 +55,7 @@ Woche später, und ein Abschlag von 30 % auf jede Aktie, die von der Börse vers
 
 ## Wann es zählt
 
-- **Belegt:** t ab 3,5 (rund 200 Aussagen samt allen bisherigen) und beide Hälften im Plus.
+- **Belegt** wird hier nichts, dafür fehlen zu viele Pleiten. Ab t = 3,5 (rund 200 Aussagen samt allen bisherigen) heißt es *auffällig*.
 - **Reif für einen Versuch im Paper-Trading:** kleine Firmen mit t ab 2,0 nach Kosten, beide Hälften, die Zeit ab 2019 und mindestens drei von vier
   Ländergruppen im Plus, und das Depot aus 20 Aktien vor dem Vergleich.
 - Alles andere: verworfen.

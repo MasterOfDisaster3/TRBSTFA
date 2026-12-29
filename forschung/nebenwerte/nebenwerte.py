@@ -209,7 +209,8 @@ class Panel:
         with np.errstate(invalid="ignore"):
             return (x["turnover"] >= low) & (x["turnover"] < high) & (x["share"] >= TRADED) & np.isfinite(self.score)
 
-    def run(self, size: str, free: pd.Series, countries: list[str] | None = None, limit: int | None = None) -> dict | None:
+    def run(self, size: str, free: pd.Series, countries: list[str] | None = None, limit: int | None = None, strict: bool = False, deduct: float = 0.0) -> dict | None:
+        """strict: jeden Monat nur die besten 20 % halten, wie bei French. deduct: Abschlag pro Jahr für fehlende Pleiten."""
         member = self.eligible(size)
         if countries:
             member &= np.isin(self.country, countries)
@@ -223,11 +224,12 @@ class Panel:
         top, half = (np.nanquantile(s[rows], q, axis=1)[:, None] for q in (0.8, 0.5))
         m, score = member[rows], self.score[rows]
         with np.errstate(invalid="ignore"):
-            buy, keep = m & (score >= top), (score >= half) & (self.x["turnover"][rows] >= SIZES["klein"][0] / 2)
+            buy, keep = m & (score >= top), (score >= (top if strict else half)) & (self.x["turnover"][rows] >= SIZES["klein"][0] / 2)
         r, can, cost, none = self.r[rows], self.can[rows], np.array(SIZES[size][2]), np.zeros(self.r.shape[1])
         net, traded = simulate(score, buy, keep, can, r, cost, self.stamp, limit)
         gross, _ = simulate(score, buy, keep, can, r, np.array(0.0), none, limit)
         base, _ = simulate(score, m, m, can, r, np.array(0.0), none)
+        net, gross = net - deduct / 12, gross - deduct / 12
         when = self.months[rows] + 1  # Monat, in dem gehalten wird
         rf = free.reindex(when.to_timestamp("M").normalize()).ffill().fillna(0.0).to_numpy()
         out = judge(net, gross, base, rf, traded, when.year.to_numpy())
@@ -235,6 +237,13 @@ class Panel:
             spread = float(np.nanmedian(np.where(buy, self.x["spread"][rows], np.nan)))
         return out | {"spanne": spread, "aktien": float(m.sum(axis=1).mean()), "von": str(when[0]), "bis": str(when[-1]),
                       "netto": net.tolist(), "basis": base.tolist()}
+
+
+def french_excess(t: dict[str, pd.DataFrame], free: pd.Series, first: str, last: str) -> float:
+    """Dasselbe Muster bei French, wo auch verschwundene Firmen mitzählen: Mittel der kleinsten und der kleinen Firmen, vor Kosten."""
+    d = next(v for k, v in t.items() if "value weighted" in k.lower() and "return" in k.lower())[first:last] / 100
+    rf = free.reindex(d.index).ffill().fillna(0.0).to_numpy()
+    return float(np.mean([alpha(d[(s, 5)].to_numpy() - rf, d[[(s, k) for k in range(1, 6)]].mean(axis=1).to_numpy() - rf)[0] for s in (1, 2)]))
 
 
 def words(main: dict[str, dict], areas: dict[str, dict | None], twenty: dict) -> dict[str, str]:
@@ -245,9 +254,9 @@ def words(main: dict[str, dict], areas: dict[str, dict | None], twenty: dict) ->
             out[size] = ""
             continue
         steady = min(v["haelften"]) > 0
-        out[size] = "belegt" if steady and v["t"] >= PROVEN else "nein"
+        out[size] = "auffällig" if steady and v["t"] >= PROVEN else "nein"  # belegt geht hier nicht, dafür fehlen zu viele Pleiten
         if size == "klein" and steady and v["t"] >= TRACE and v["ab_2019"][0] > 0 and ahead and twenty and twenty["alpha"] > 0:
-            out[size] = "belegt und reif für einen Versuch" if out[size] == "belegt" else "reif für einen Versuch"
+            out[size] = "reif für einen Versuch"
     return out
 
 
@@ -345,13 +354,18 @@ def part_a(folder: Path) -> str:
 def part_b(folder: Path) -> tuple[str, dict]:
     x, country, months, notes = load(folder)
     p, free = Panel(x, country, months), riskless(folder)
-    main = {s: p.run(s, free) for s in SIZES}
-    areas = {g: p.run("klein", free, c) for g, c in GROUPS.items()}
-    more = {"Depot aus 20 Aktien": p.run("klein", free, limit=20),
-            "Kauf eine Woche später": Panel(x, country, months, late=True).run("klein", free),
-            "30 % Abschlag auf Verschwundene": Panel(x, country, months, loss=0.3).run("klein", free)}
+    same = p.run("klein", free, strict=True)
+    honest = french_excess(tables(text_of(french_file(folder, r"europe_25.*prior_12_2"))), free, same["von"], same["bis"])
+    deduct = max(0.0, same["vor_kosten"] - honest)
+    small = lambda panel=p, **more: panel.run("klein", free, deduct=deduct, **more)
+    main = {s: p.run(s, free, deduct=deduct) for s in SIZES}
+    areas = {g: small(countries=c) for g, c in GROUPS.items()}
+    more = {"Depot aus 20 Aktien": small(limit=20), "Kauf eine Woche später": small(Panel(x, country, months, late=True)),
+            "30 % Abschlag auf Verschwundene": small(Panel(x, country, months, loss=0.3))}
     word = words(main, areas, more["Depot aus 20 Aktien"])
     out = ["# Kleine europäische Firmen, einzelne Aktien, nach Kosten", "", f"{main['klein']['von']} bis {main['klein']['bis']}", "", *HEAD]
+    out[3:3] = [f"Eichung: Kauf der stärksten 20 % jeden Monat, kleine Firmen, vor Kosten: {pct(same['vor_kosten'])} pro Jahr. Bei French mit allen Pleiten: "
+                f"{pct(honest)}. Abschlag für fehlende Pleiten, unten überall schon abgezogen: {pct(-deduct)} pro Jahr.", ""]
     out += [row(s, v, word[s]) for s, v in main.items()] + ["", "## Kleine Firmen, nur gezeigt", "", *HEAD]
     out += [row(k, v) for k, v in {**areas, **more}.items()]
     out += ["", "Geschätzte Kosten je Order aus der Spanne, ohne Gebühren: " + ", ".join(f"{s} {pct(v['spanne'])}" for s, v in main.items() if v) + ".",
@@ -361,7 +375,7 @@ def part_b(folder: Path) -> tuple[str, dict]:
         c = read(fund)["adj"].resample("ME").last()[FIRST:"2026-11"]
         yearly = (c.iloc[-1] / c.iloc[0]) ** (12 / (len(c) - 1)) - 1
         out.append(f"Fonds auf die 600 größten Firmen Europas, {c.index[0]:%m.%Y} bis {c.index[-1]:%m.%Y}: {pct(yearly)} pro Jahr.")
-    return "\n".join([*out, "", *(f"- {n}" for n in [*notes, *coverage(p)])]) + "\n", {"groessen": main, "laender": areas, "weitere": more}
+    return "\n".join([*out, "", *(f"- {n}" for n in [*notes, *coverage(p)])]) + "\n", {"groessen": main, "laender": areas, "weitere": more, "abschlag": deduct, "eichung": same}
 
 
 def main(folder: Path, what: str) -> None:

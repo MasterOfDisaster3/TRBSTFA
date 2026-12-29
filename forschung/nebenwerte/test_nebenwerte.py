@@ -98,6 +98,8 @@ def test_erfundener_vorsprung_wird_gefunden_und_ohne_ihn_kostet_es_nur():
     v = p.run("klein", FREE)
     assert v["t"] > 4 and v["von"] == "2006-01" and v["bis"] == "2026-11" and 0.5 < v["handel"] < 8
     assert v["grenze"] > 0.01 and p.run("groß", FREE) is None
+    cut = p.run("klein", FREE, deduct=0.05)
+    assert cut["alpha"] == pytest.approx(v["alpha"] - 0.05, abs=0.002) and p.run("klein", FREE, strict=True)["handel"] > 1.5 * v["handel"]
     x, land = world(0.0)
     w = nw.Panel(x, land, MONTHS).run("klein", FREE)
     assert abs(w["vor_kosten"]) < 0.03 and w["alpha"] < w["vor_kosten"]
@@ -109,7 +111,7 @@ def test_urteile():
     assert nw.words({"klein": good, "groß": good}, areas, {"alpha": 0.01}) == {"klein": "reif für einen Versuch", "groß": "nein"}
     assert nw.words({"klein": good}, areas, {"alpha": -0.01}) == {"klein": "nein"}
     assert nw.words({"klein": good | {"ab_2019": (-0.01, -1.0)}}, areas, {"alpha": 0.01}) == {"klein": "nein"}
-    assert nw.words({"klein": good | {"t": 4}}, areas, {"alpha": 0.01}) == {"klein": "belegt und reif für einen Versuch"}
+    assert nw.words({"klein": good | {"t": 4}}, areas, {"alpha": 0.01}) == {"klein": "reif für einen Versuch"}
 
 
 def french_text(value=1.0, first=199011, months=432):
@@ -151,7 +153,7 @@ def test_teil_a_und_teil_b_laufen_durch(tmp_path):
     assert 1 < np.nanmedian(x["adj"][:, 2]) < 100  # Pence richtig umgerechnet
     assert any("klein: zulässig 2006: 4" in l for l in nw.coverage(nw.Panel(x, country, months)))
     text, raw = nw.part_b(tmp_path)
-    assert "zu wenige Aktien" in text and raw["groessen"]["klein"]["aktien"] > 30
+    assert "zu wenige Aktien" in text and "Eichung" in text and raw["abschlag"] >= 0 and raw["groessen"]["klein"]["aktien"] > 30
 
 
 def write(path, d):

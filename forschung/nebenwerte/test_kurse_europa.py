@@ -19,9 +19,10 @@ def test_auswahl_nur_heimatboerse_ohne_fonds_und_vorzuege():
                        ("HICL.L", "HICL Infrastructure", "Guernsey", "Capital Markets"), ("INV.ST", "Investor AB", "Sweden", "Capital Markets"),
                        ("DMGT.L", "Daily Mail and General Trust plc", "United Kingdom", "Media"), ("SBB-D.ST", "Samhalls D", "Sweden"),
                        ("BE0941244536.BR", "Auktion", "Belgium"), ("0ABC.L", "Zweitnotiz", "United Kingdom"), ("EEE", "Epsilon", "United States"),
-                       ("ACQ.MI", "Acinque", None, None, None, "IT0001382024"), ("US.MI", "Fremd", None, None, None, "US0000000001"), ("FFF.L", None, "Jersey"))
-    assert sorted(info) == ["AAA.DE", "ACQ.MI", "DMGT.L", "FFF.L", "INV.ST"]
-    assert notes[0].startswith("2 Fonds und 3 andere") and info["FFF.L"]["land"] == "GB"
+                       ("ACQ.MI", "Acinque", None, None, None, "IT0001382024"), ("US.MI", "Fremd", None, None, None, "US0000000001"), ("FFF.L", None, "Jersey"),
+                       ("DGN.L", "Asia Dragon Trust plc", "United Kingdom"), ("LLO.DE", "Lloyd Trust AG", "Germany"), ("AROS-PREF-B.ST", "Aros", "Sweden"))
+    assert sorted(info) == ["AAA.DE", "ACQ.MI", "DMGT.L", "FFF.L", "INV.ST", "LLO.DE"]
+    assert notes[0].startswith("3 Fonds und 4 andere") and info["FFF.L"]["land"] == "GB"
 
 
 def test_gleiche_firma_ueber_name_isin_und_lei():
