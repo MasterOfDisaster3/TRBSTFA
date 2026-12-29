@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,411.00 |
+| Startkapital | 10,000.00 | 9,410.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,446.09 |
-| **Depotwert gesamt** | **10,037.29** | **9,446.09** |
+| Liquidität (Cash) | 10,037.29 | 9,445.09 |
+| **Depotwert gesamt** | **10,037.29** | **9,445.09** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.16 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.18 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9411 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9410 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.23
-- MSFT (aufwaerts): hold – Kurs 461.06
-- NVDA (volatil): hold – Kurs 139.90
+- AAPL (aufwaerts): hold – Kurs 343.20
+- MSFT (aufwaerts): hold – Kurs 461.13
+- NVDA (volatil): hold – Kurs 139.88; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse oder eindeutig negative Nachrichten. Die Schlagzeile deutet nur auf Konkurrenzpression hin, wodurch die Strategie nicht beeinflusst wird.)
 - AMZN (aufwaerts): hold – Kurs 273.61
-- GOOGL (abwaerts): hold – Kurs 285.91
-- META (aufwaerts): hold – Kurs 722.22
-- JPM (seitwaerts): hold – Kurs 311.18
-- XOM (aufwaerts): hold – Kurs 163.25
-- KO (aufwaerts): hold – Kurs 94.75
-- SPY (seitwaerts): hold – Kurs 735.84
-- SH (abwaerts): hold – Kurs 33.35
-- PSQ (abwaerts): hold – Kurs 26.57
-- ANT (ipo): hold – IPO: abwarten – Kurs 151.04 außerhalb der Kaufzone 145.47–150.60, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 383.55
-- PLTR (aufwaerts): hold – Kurs 207.26
-- COIN (abwaerts): hold – Kurs 95.46
-- AMD (aufwaerts): hold – Kurs 477.01
-- SMCI (abwaerts): hold – Kurs 26.36
+- GOOGL (abwaerts): hold – Kurs 285.70; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf technische Entwicklungen und Markteinträge, die sowohl für Google als auch für andere Unternehmen relevant sind, und keine spezifischen Firmenergebnisse oder offiziell angekündigten Ereignisse betreffen. Die makroökonomischen Indikatoren weisen auf eine gemischte S)
+- META (aufwaerts): hold – Kurs 722.00
+- JPM (seitwaerts): hold – Kurs 311.29
+- XOM (aufwaerts): hold – Kurs 163.24
+- KO (aufwaerts): hold – Kurs 94.78
+- SPY (seitwaerts): hold – Kurs 735.93
+- SH (abwaerts): hold – Kurs 33.34
+- PSQ (abwaerts): hold – Kurs 26.58
+- ANT (ipo): hold – IPO: abwarten – Kurs 150.83 außerhalb der Kaufzone 145.45–150.56, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 383.71; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Ein Opinion von Gene Munster, der das Unternehmen positiv aussehen lässt, kann die Zukunft des Unternehmens beeinflussen und die Strategie anpassen. Obwohl es sich um eine Meinung handelt, kann sie die Zukunft von Tesla beeinflussen und es lohnt sich, die Strategie zu überprüfen.)
+- PLTR (aufwaerts): hold – Kurs 207.31
+- COIN (abwaerts): hold – Kurs 95.66
+- AMD (aufwaerts): hold – Kurs 477.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- SMCI (abwaerts): hold – Kurs 26.38
 
 ## Portfolio (gehaltene Wertpapiere)
 
