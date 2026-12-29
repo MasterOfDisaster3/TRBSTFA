@@ -69,6 +69,18 @@ das Alpha der täglichen Rendite gegen diesen Durchschnitt, der t-Wert berücksi
 weiterer Fall derselben Art nicht. Belegt heißt t ≥ 3,0 und beide Hälften über null, in Teil 3 t ≥ 3,0 ab 2015 mit demselben Vorzeichen wie davor.
 Kandidat heißt dasselbe mit t ≥ 2,0.
 
+### Teil 4: Kauf kurz vor einem Bericht (ergänzt am 29.12.2026, vor jedem Ergebnis der Teile 1 bis 4)
+
+Rund um Quartalszahlen bewegt sich eine Aktie etwa dreimal so stark wie sonst, der Termin lässt sich aus dem Vorjahr vorhersagen (`../rangliste`).
+Soll der Bot kurz davor nicht kaufen? Geprüft wird das an seinen eigenen Trades: Stop, Ziel und die Grundregel 2:1 rechnet `trbstfa.levels`.
+- Als Kaufsignal gilt jeder fünfte Handelstag bei jeder Indexaktie, damit das Ergebnis nicht an einer Strategie hängt.
+- „Kurz davor“ heißt: Der erwartete Bericht (Vorjahrestermin plus 364 Tage) liegt ein bis fünf Handelstage nach dem Kauf. Verglichen wird mit den
+  anderen Käufen desselben Tages, 2006 bis 2026, Hälften bis 2015 und ab 2016. Ein Tag zählt ab fünf Käufen kurz vor einem Bericht.
+- **Sperre:** belegt, wenn Käufe kurz davor nach Kosten schlechter ausgehen, t ≤ -3,0 und in beiden Hälften. Kandidat bei t ≤ -2,0.
+- **Übersprungener Stop:** belegt, wenn der Verlust am Stop, gemessen am geplanten Verlust, bei diesen Käufen größer ist, t ≥ 3,0 und in beiden Hälften.
+
+Damit sind es höchstens 20 Aussagen. Die Hürde läge genau gerechnet bei 3,02, es bleibt bei 3,0.
+
 ## Was der Test nicht kann
 
 - **Kleine Vorteile bleiben unsichtbar.** Ein Korb aus 50 Aktien weicht im Jahr um etwa 4 bis 5 % vom Durchschnitt ab. Über 15 Jahre fällt erst ein
@@ -92,4 +104,5 @@ python -m pytest forschung/firmendaten          # Selbsttests mit künstlichen K
 python koerbe.py ORDNER                         # Teil 1, ORDNER/koerbe.md
 python ereignisse.py ORDNER vorstand            # Teil 2, ORDNER/vorstand.md
 python ereignisse.py ORDNER meldungen           # Teil 3, ORDNER/meldungen.md
+python berichtssperre.py ORDNER                 # Teil 4, ORDNER/berichtssperre.md
 ```

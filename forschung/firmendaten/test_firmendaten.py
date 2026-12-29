@@ -9,6 +9,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "rangliste")]
+import berichtssperre as bs  # noqa: E402
 import ereignisse as ev  # noqa: E402
 import koerbe as kb  # noqa: E402
 import modell as md  # noqa: E402
@@ -182,6 +183,41 @@ class Ereignisse(unittest.TestCase):
         self.assertEqual((r["bestaetigung"]["4.02"]["richtung"], r["bestaetigung"]["4.02"]["urteil"]), ("meiden", "belegt"))
         self.assertIn("4.02 alte Zahlen falsch: meiden, belegt", ev.report_kinds(r))
         self.assertTrue(all(v["urteil"] != "belegt" for k, v in r["bestaetigung"].items() if k != "4.02"))
+
+
+class Berichtssperre(unittest.TestCase):
+    def world(self, size, drop):
+        """Berichte alle 91 Tage mit Sprung der angegebenen Größe, im Mittel um drop nach unten."""
+        wide, adj, member = world(200, (2004, 2020), seed=2)
+        rng, reports = np.random.default_rng(3), {}
+        jump = np.zeros(wide["close"].shape)
+        for j in range(200):
+            days = [pd.Timestamp("2004-02-02") + pd.Timedelta(days=int(j % 45) + 91 * i) for i in range(67)]
+            reports[j] = [d for d in days if d < member.index[-5]]
+            jump[member.index.searchsorted(pd.DatetimeIndex(reports[j])), j] = rng.normal(-drop, size, len(reports[j]))
+        factor = np.exp(np.cumsum(jump, axis=0))
+        wide = {k: v * factor if k != "volume" else v for k, v in wide.items()}
+        wide["open"] = (wide["close"].shift(1) * np.exp(jump)).fillna(wide["close"])
+        wide["high"], wide["low"] = np.maximum(wide["high"], wide["open"]), np.minimum(wide["low"], wide["open"])
+        return md.Panel(wide, adj, member, 2006), reports
+
+    def test_erwarteter_termin_kennt_die_zukunft_nicht(self):
+        days = pd.bdate_range("2019-01-01", "2021-12-31")
+        past = [pd.Timestamp(d) for d in ("2019-01-30", "2019-05-01", "2019-07-31", "2019-10-30", "2020-01-29", "2020-06-17")]
+        at = lambda d: int(days.searchsorted(pd.Timestamp(d)))
+        due = bs.expected(days, past, np.array([at("2019-10-30"), at("2019-10-31"), at("2020-01-30")]))
+        self.assertEqual(due.tolist(), [-1, at("2020-01-29"), at("2020-04-29")])  # der verspätete Bericht im Juni ist noch unbekannt
+
+    def test_schlechte_berichte_werden_erkannt(self):
+        p, reports = self.world(0.05, 0.05)
+        r = bs.judge(bs.collect(p, reports, 2), p.days)
+        self.assertEqual((r["sperre"]["urteil"], r["stop"]["urteil"]), ("belegt", "belegt"), r)
+        self.assertIn("| 1 bis 5 |", bs.report(r))
+
+    def test_ohne_spruenge_keine_sperre(self):
+        p, reports = self.world(0.0, 0.0)
+        r = bs.judge(bs.collect(p, reports, 2), p.days)
+        self.assertEqual((r["sperre"]["urteil"], r["stop"]["urteil"]), ("nein", "nein"), r)
 
 
 if __name__ == "__main__":
