@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9362000465834021,
+  "fx_rate_to_eur": 0.9362999433997033,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3263,6 +3263,10 @@
     {
       "time": "2026-12-29T08:39:28+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T08:44:27+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3822,7 +3826,6 @@
       "ba9c0ada-b03c-3db1-af0c-4526ac14ce8e",
       "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "174a641b-7e13-39fa-8fa8-75caba0fdbb7",
-      "54354c46-89d6-3854-a426-a9513b407099",
       "439e406c-efbd-3a4a-99d3-e282158942bb",
       "48b9d141-81f5-3ff0-bfe6-0c43a47ff2a6",
       "8e823e65-c210-34e5-be89-87c000bd74a4",
@@ -3830,6 +3833,8 @@
       "1f34df9a-a7e7-3bae-8822-d45dc3fc7684",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
       "f13bbef5-457b-349c-9c1b-615c76088435",
+      "2f4e7293-01d5-3f71-a66e-a5de849c75cc",
+      "54354c46-89d6-3854-a426-a9513b407099",
       "b4a5ab0b-ddc5-356c-9dc1-09eefd57a221",
       "20ad3196-6c11-3c04-870c-a6e50f423223",
       "079396d3-a25d-3e10-9478-7127cba5dc59",
@@ -4111,8 +4116,7 @@
       "09b20f7b-2ec9-3d50-86ba-030d74dbea9f",
       "a58e0495-f087-35d5-9f31-a5d7f3d84a1d",
       "08d7b692-43ba-37d9-bab7-0e97314eba4a",
-      "6d4a3b92-5cd0-34f0-87c5-29fed5d50bd4",
-      "78d88b79-1757-3124-bb74-00d391ff043a"
+      "6d4a3b92-5cd0-34f0-87c5-29fed5d50bd4"
     ],
     "AMZN": [
       "174a641b-7e13-39fa-8fa8-75caba0fdbb7",
@@ -5988,16 +5992,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:19:14+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen zeigen Mischbilanz, wobei Anthropic keine eindeutig positive oder negative Nachricht enthält. Die strategische Routine auf Tageskerzen wird weiter beibehalten.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:23:59+00:00",
       "symbol": "NVDA",
@@ -7906,6 +7900,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T08:44:08+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7999,7 +8002,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T08:39:28+00:00",
+    "time": "2026-12-29T08:44:27+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
