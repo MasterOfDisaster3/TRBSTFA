@@ -13,6 +13,8 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 - **Grundregel 2:1.** Kein Kauf, dessen Ziel weniger als das Doppelte des möglichen Verlusts bringt (`levels.py`). Backtest, Labor und Bot
   rechnen mit derselben Funktion.
 - **Nichts nach außen senden,** was den Anwender erkennbar macht, auch nicht in einem User-Agent.
+- **Den Anwender nicht erschrecken.** Mitteilungen verschickt nur der Dauerbetrieb für das echte Depot (`notify.fuer`). Tests, Probeläufe und
+  Kopien des Bots melden nichts, denn ihre Depots sind erfunden.
 - **Offen statt festverdrahtet.** Wünsche des Anwenders (Branchen, Ausschlüsse, Stil) sagt er der KI im Gespräch, sie merkt sie sich. Dafür
   baut niemand Schalter oder Filter. Keine Methode (Fibonacci, RSI, Ichimoku) ist bevorzugt, entscheiden soll der Test.
 
@@ -32,6 +34,7 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 | Einstellungen, Profil, Zugänge | `settings.py`, `account.py`, `vault.py` |
 | Daten zum Anzeigen, für jede Oberfläche gleich | `view.py`, `plan.py`, `strategien.py`, `trades.py`, `mitteilungen.py`, `assistant/present.py` |
 | App im Browser | `app.py`, `chart.py`, `assets/`, gestartet von `launcher.py` |
+| Eigenes Fenster und Mitteilungen auf dem Mac | `macapp.py`, `mac/Fenster.swift`, `notify.py` |
 | Oberfläche im Terminal | `tui/` |
 | Versuche und ihre Ergebnisse | `forschung/`, `docs/ERKENNTNISSE.md` |
 

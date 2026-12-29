@@ -15,7 +15,7 @@ import sys
 from .home import Home, find_home
 from .session import Done, Failure, ProposalReady, ProviderError, Session, Text, ToolFinished, ToolStarted
 
-NAMES = ("app", "stop", "chat", "ask", "think", "tool", "confirm", "agent", "mcp", "login", "logout")
+NAMES = ("app", "einrichten", "stop", "chat", "ask", "think", "tool", "confirm", "agent", "mcp", "login", "logout")
 AREAS = ("home", "portfolio", "chart", "history", "plan", "chat")
 INSTALL = 'pip install -e ".[cli]"'
 
@@ -32,6 +32,8 @@ def add_parsers(sub) -> None:
     app.add_argument("--symbol", type=str.upper, help="Aktie, die zuerst gezeigt wird")
     app.add_argument("--browser", action="store_true", help="im Standardbrowser statt im eigenen Fenster")
     app.add_argument("--serve", action="store_true", help=argparse.SUPPRESS)
+    app.add_argument("--adresse", action="store_true", help=argparse.SUPPRESS)  # fragt das Fenster der Mac-App
+    add("einrichten", "TRB-STFA als App in die Programme legen, mit eigenem Fenster und eigenen Mitteilungen (Mac)")
     add("stop", "Die App im Hintergrund beenden. Der Handel läuft weiter")
     add("chat", "Dieselben Bereiche direkt im Terminal")
     ask = add("ask", "Dem Denker eine Frage stellen und die Antwort ausgeben")
@@ -72,7 +74,16 @@ def _home(args) -> Home:
 def _app(args) -> int:
     from .. import launcher
     home = _home(args)
+    if args.adresse:
+        print(launcher.ensure(home, patient=True))
+        return 0
     return launcher.serve(home) if args.serve else launcher.run(home, args.area, args.symbol, args.browser)
+
+
+def _einrichten(args) -> int:
+    from .. import macapp
+    print(f"Fertig: {macapp.einrichten(_home(args))}. Du findest TRB-STFA in den Programmen.")
+    return 0
 
 
 def _stop(args) -> int:
