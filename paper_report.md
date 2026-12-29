@@ -13,16 +13,16 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.76
+- AAPL (aufwaerts): hold – Kurs 343.76; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Schlagzeilen über Apple und stabilisierende Makroökonomische Indikatoren)
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85
-- AMZN (aufwaerts): hold – Kurs 274.04
+- NVDA (volatil): hold – Kurs 141.85; 2 neue Meldung(en), Sprachmodell: unveraendert (keine klare positive oder negative Nachricht im Kontext der aktuellen Lage, die die Strategie beeinflussen würde.)
+- AMZN (aufwaerts): hold – Kurs 274.04; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neue Schlagzeile besagt, dass Amazon eine Alternative zu GPUs für den AI-Boom gefunden hat, was potenziell positiv sein könnte. Dieses Ereignis ist firmenspezifisch und tritt in einem neutralen Markt ein. Da die Strategie auf der nächsten Tageskerze basiert, wird es noch einigen Zeitraum dauern,)
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
-- SPY (aufwaerts): hold – Kurs 738.58
+- SPY (aufwaerts): hold – Kurs 738.58; 1 neue Meldung(en), Sprachmodell: unveraendert (Makro-Markt signalisiert gemischte Entwicklung, Rohstoffpreise fallen, VIX fällt, US-Zinsen steigen; geopolitische Risiken dehnen das Risiko, aber positive Aspekte wie Diversifikation gibt es auch.)
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
