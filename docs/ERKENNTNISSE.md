@@ -1,5 +1,13 @@
 # Erkenntnisse aus Backtests
 
+## Bekannte Kursmuster (2026-12-29, 35 Aktien, 2017 bis 2023)
+
+Einzelheiten: [forschung/rundschau/ERGEBNIS.md](../forschung/rundschau/ERGEBNIS.md)
+
+1. **Keines von 26 bekannten Mustern bringt mit Stop, Ziel und Kosten einen belegten Vorsprung,** auch nicht mit weiteren Stops.
+2. **Eine Spur:** Nach über 5 % Minus in drei Tagen erholten sich Aktien fünf Tage lang stärker als sonst. Ob das auf anderen Aktien gilt,
+   wird nachgemessen.
+
 ## Lernt das Labor? (2026-12-29, 613 Aktien, 2003 bis 2026, 669.416 Trades)
 
 Einzelheiten: [forschung/lernen/ERGEBNIS.md](../forschung/lernen/ERGEBNIS.md)
