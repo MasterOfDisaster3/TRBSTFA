@@ -24,13 +24,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import testbetrieb, twelve, universe
+from . import betrieb, testbetrieb, twelve, universe
 from .broker import accounts
 from .config import Config
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
 from .news import fetch_news
 from .paper_runner import _load, _save, run_lab, run_paper_step
-from .paths import account_dir, broker_of
+from .paths import account_dir, broker_of, data_dir
 from .risk_profile import watchlist_for
 
 VIENNA = ZoneInfo("Europe/Vienna")
@@ -299,6 +299,9 @@ def selected(state: Path, base: list[str], level: int) -> tuple[list[str], dict 
 
 def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes: int = 60,
           config: str | None = "config.toml", once: bool = False) -> None:
+    if not once and betrieb.begin(data_dir(state), state) is None:
+        print("Für diesen Ordner läuft schon ein Dauerbetrieb. Ein zweiter würde dasselbe Depot führen, deshalb endet dieser hier.", flush=True)
+        return
     brain = brain_from_config(config)
     from .record import Recorder, RecordingBrain, default_dir
     recorder = None
