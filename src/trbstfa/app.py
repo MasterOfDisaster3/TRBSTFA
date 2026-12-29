@@ -116,7 +116,8 @@ def account(state: Path, now: datetime) -> dict:
         "invested": snap.total - snap.cash, "pnl": snap.pnl, "return_pct": snap.return_pct, "day_change": snap.day_change,
         "drawdown_pct": snap.max_drawdown_pct, "fx": snap.fx_to_eur, "halt": snap.loss_halt, "stale": snap.stale,
         "updated": int(snap.updated.timestamp()) if snap.updated else None, "curve": thin_curve(snap.equity, now),
-        "positions": [{**_position(p), "ratio": latest.get(p.symbol, {}).get("ratio"), "since": latest.get(p.symbol, {}).get("day"), "why": p.why}
+        "positions": [{**_position(p), "ratio": latest.get(p.symbol, {}).get("ratio"), "since": latest.get(p.symbol, {}).get("day"), "why": p.why,
+                       "versuch": latest.get(p.symbol, {}).get("versuch", False)}
                       for p in sorted(snap.positions, key=lambda p: -p.value)],
         "auslauf": winding_down(state),
         "trades": [{k: v for k, v in row.items() if k != "code"} for row in reversed(rows)], "stats": summary(rows),

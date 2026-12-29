@@ -78,9 +78,10 @@ def test_trades_show_stop_and_target_of_their_purchase(tmp_path):
                                  fx_rate_to_eur=0.9, order_reason="aufwaerts: rsi_reversion(5, 20, 70)"))
     (tmp_path / "runner.json").write_text(json.dumps({
         "risk_level": 5, "open": {"AAA": {"cost": 110}},
-        "closed": [{"symbol": "AAA", "day": "2026-12-19", "pnl": 4.3, "cost": 100, "stop": 90, "target": 120}]}))
+        "closed": [{"symbol": "AAA", "day": "2026-12-19", "pnl": 4.3, "cost": 100, "stop": 90, "target": 120, "versuch": True}]}))
     first, sold, held = trade_rows(tmp_path)
     assert (first["stop"], first["target"], first["ratio"], first["assumed"]) == (90, 120, 2.0, False)
+    assert first["versuch"] and sold["versuch"] and "versuch" not in held
     assert sold["entry"] == first["id"] and sold["reached"] == 0.5 and sold["pnl"] == 4.3
     assert held["assumed"] and held["stop"] == pytest.approx(110 * 0.92, rel=1e-3) and held["ratio"] == pytest.approx(3.75, abs=0.05)
     assert summary([first, sold, held]) == {"realized": 4.3, "closed": 1, "wins": 1, "fees": 1.05, "avg_reached": 0.5, "profit_factor": None}
