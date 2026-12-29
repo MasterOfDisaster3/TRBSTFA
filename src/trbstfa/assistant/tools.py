@@ -436,8 +436,8 @@ class Toolbox:
                          ziel={"type": "number", "description": "gewünschter Endbetrag, nicht der Gewinn"},
                          tage={"type": "integer", "description": "Frist in Kalendertagen"},
                          verlustgrenze_pct={"type": "number", "description": "bei diesem Verlust wird aufgehört, z. B. 20"}), self._ziel),
-            Tool("versuchsbuch", "Versuchsbuch lesen", "Alles, was ich schon geprüft habe, mit Ergebnis und Lehre, was aus vorgemerkten Strategien "
-                 "wurde und was aus der Forschung bekannt ist. Vor jeder neuen Idee lesen.",
+            Tool("versuchsbuch", "Versuchsbuch lesen", "Alles, was ich schon geprüft habe, mit Ergebnis und Lehre, wie die Experimente im "
+                 "Paper-Trading laufen, was aus vorgemerkten Strategien wurde und was aus der Forschung bekannt ist. Vor jeder neuen Idee lesen.",
                  _schema(suche={"type": "string", "description": "Stichwort oder Kennung eines Versuchs, dann mit der ganzen Strategie"}),
                  self.forschung.versuchsbuch),
             Tool("bedingung_pruefen", "Vermutung nachmessen", "Der schnellste Test einer Idee: Wie lief der Kurs 5, 10, 20 und 60 Tage nach einer Lage "

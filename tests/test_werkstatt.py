@@ -11,7 +11,7 @@ from unittest import mock
 
 from test_assistant import Script, home_in
 
-from trbstfa import ideas, rules, view, werkstatt
+from trbstfa import ideas, rules, testbetrieb, view, werkstatt
 from trbstfa.assistant import forschung, present, prompt, thinker, versuchsbuch
 from trbstfa.assistant.session import Text, ToolCall
 from trbstfa.assistant.tools import Toolbox
@@ -181,6 +181,24 @@ class ToolTest(unittest.TestCase):
         rows = ideas.chat_ideas(self.home.ideas)
         self.assertEqual([(r["experiment"], r["marktlage"], r["zufall_p"]) for r in rows], [(True, "abwaerts", None), (True, "volatil", None)])
         self.assertEqual(versuchsbuch.pruefungen(self.home.versuche), [])
+
+    def test_the_ai_reads_how_its_experiments_are_doing(self):
+        box, day, book = self.box({}), "2026-12-29", {}
+        self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
+        idee = ideas.chat_ideas(self.home.ideas)[0]
+        spec, other = StrategySpec.of(idee), StrategySpec("rsi_reversion", (2, 10, 60))
+        testbetrieb.add_ideas(book, [(spec, idee["marktlage"])], "denker", day)
+        testbetrieb.add_ideas(book, [(other, "volatil"), (other, "aufwaerts")], "modell", day)
+        seen = {"trades": 31, "laufend": 2, "netto_pct": 0.5, "vorsprung_pct": 0.2, "t": None, "quartale": 1}
+        book["beobachtet"] = {testbetrieb.key_of(spec.label(), "abwaerts"): seen, testbetrieb.key_of(other.label(), "volatil"): {**seen, "vorsprung_pct": -0.4}}
+        testbetrieb.judge(book, day)
+        (self.home.state / "lernbuch.json").write_text(json.dumps(book), encoding="utf-8")
+        got = self.call(box, "versuchsbuch")[0]["experimente"]
+        self.assertEqual(got["laufen_je_marktlage"], {"abwaerts": 1, "aufwaerts": 1})
+        self.assertEqual([(z["meine_vermutung"], z["trades"], z["vorsprung_pct"]) for z in got["von_mir"]], [("Notverkäufe", 31, 0.2)])
+        self.assertEqual([z["stand"] for z in got["zuletzt_verworfen"]], ["verworfen"])
+        hits = self.call(box, "versuchsbuch", suche="notverk")[0]["experimente"]["treffer"]
+        self.assertEqual([z["kennung"] for z in hits], [spec.label()])
 
     def test_missing_prices_are_explained(self):
         box = Toolbox(self.home, view.Bars(self.home.state, mock.Mock(side_effect=OSError("kein Netz"))))

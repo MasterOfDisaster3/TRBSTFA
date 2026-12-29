@@ -7,6 +7,7 @@ import tempfile
 import time
 import unittest
 from datetime import datetime, timedelta, timezone
+from importlib.util import find_spec
 from pathlib import Path
 from unittest import mock
 
@@ -206,6 +207,7 @@ class ProgramTest(Base):
         self.assertEqual((row["zustand"], row["aktuell"], row["aktion"]), ("bereit", False, "aktualisieren"))
 
 
+@unittest.skipUnless(find_spec("mcp"), "braucht mcp")
 class ConversationTest(Base):
     def setUp(self):
         super().setUp()
@@ -360,6 +362,7 @@ class SwitchTest(Base):
         self.program("claude")
         self.assertEqual((self.all.aktuell()[0], thinker.who(self.home)[0]), ("Claude Code", "qwen"))
 
+    @unittest.skipUnless(find_spec("mcp"), "braucht mcp")
     def test_terminal_programs_keep_the_users_plan(self):
         self.program("claude")
         with mock.patch.object(launch.os, "execvp") as start, mock.patch.object(launch.os, "chdir"), \
