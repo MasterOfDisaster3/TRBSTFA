@@ -5,8 +5,9 @@
 Einzelheiten: [forschung/rundschau/ERGEBNIS.md](../forschung/rundschau/ERGEBNIS.md)
 
 1. **Keines von 26 bekannten Mustern bringt mit Stop, Ziel und Kosten einen belegten Vorsprung,** auch nicht mit weiteren Stops.
-2. **Eine Spur:** Nach über 5 % Minus in drei Tagen erholten sich Aktien fünf Tage lang stärker als sonst. Ob das auf anderen Aktien gilt,
-   wird nachgemessen.
+2. **Die einzige Spur hielt nicht.** Nach über 5 % Minus in drei Tagen schienen sich Aktien fünf Tage lang stärker zu erholen als sonst. Auf 585
+   anderen Aktien (2003 bis 2023) lag der Kauf nach Kosten 0,21 % je Trade hinter dem Markt: [forschung/ruecksetzer](../forschung/ruecksetzer/ERGEBNIS.md).
+   → Folge: Der Denker misst seine Ideen jetzt am Markt in denselben Tagen. Vorher hielt er Erholungen des ganzen Markts für ein Muster.
 
 ## Lernt das Labor? (2026-12-29, 613 Aktien, 2003 bis 2026, 669.416 Trades)
 

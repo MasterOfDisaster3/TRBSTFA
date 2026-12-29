@@ -22,7 +22,7 @@ from . import versuchsbuch as buch
 from .home import Home
 
 LESART = ("Entwickelt wird nur mit Kursen vor {jahr}, die Jahre danach bleiben der Schlussprüfung beim Vormerken vorbehalten. vorsprung: was es mehr "
-          "brachte, als dieselbe Aktie im Schnitt in gleich vielen Tagen. zufall_p: Wahrscheinlichkeit, dass so ein Vorsprung ganz ohne Idee "
+          "brachte als der Markt in denselben Tagen, der übliche Abstand der Aktie zum Markt abgezogen. zufall_p: Wahrscheinlichkeit, dass so ein Vorsprung ganz ohne Idee "
           "entsteht. Bei {n} Versuchen überzeugt erst ein Wert unter {grenze:.4f}.")
 OHNE_KAUF = (" signale_ohne_kauf: Das Ziel war nicht doppelt so weit weg wie der Stop, oder der Kurs lag weniger als 1 % über dem Stop unter dem "
              "Tief der letzten zehn Tage.")
@@ -42,7 +42,7 @@ class Forschung:
         laden = lambda symbole: werkstatt.laden(self.home.data / "werkstatt", symbole, self.bars.fetch or fetch_long)
         if symbol:
             kurse, fehlt = laden([symbol])
-            return werkstatt.Werkstatt(kurse, max_stop), fehlt
+            return werkstatt.Werkstatt(kurse, max_stop, umfeld={**self._werkstatt()[0].kurse, **kurse}), fehlt
         symbole = list(dict.fromkeys([*view.snapshot(self.home.state).watchlist, *STUDY_UNIVERSE]))
         key = (datetime.now(timezone.utc).date(), max_stop, *symbole)
         if self._alle is None or self._alle[0] != key:
@@ -50,8 +50,10 @@ class Forschung:
             self._alle = key, time.monotonic(), fehlt, werkstatt.Werkstatt(kurse, max_stop)
         elif self._alle[2] and time.monotonic() - self._alle[1] > NACHLADEN:
             kurse, fehlt = laden(self._alle[2])
-            self._alle[3].kurse.update(kurse)
-            self._alle = key, time.monotonic(), fehlt, self._alle[3]
+            if kurse:
+                self._alle = key, time.monotonic(), fehlt, werkstatt.Werkstatt({**self._alle[3].kurse, **kurse}, max_stop)
+            else:
+                self._alle = key, time.monotonic(), fehlt, self._alle[3]
         return self._alle[3], self._alle[2]
 
     def _lesart(self, versuche: int) -> str:

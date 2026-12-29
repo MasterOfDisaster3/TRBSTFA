@@ -26,8 +26,8 @@ BEKANNT = (
     "Keine getestete Regel schlug einfaches Halten aller Indexaktien (rund 12 % im Jahr).",
     "26 bekannte Lagen (RSI, neue Hochs und Tiefs, Kurslücken, Bollinger, MACD, Ichimoku, Fibonacci, Kreuzungen, Volumen, Panik) mit je vier Stops "
     "auf 35 Aktien, 2017 bis 2023: Mit Ziel im doppelten Abstand des Stops ist keine belegt. Weitere Stops machen es schlechter.",
-    "Einzige Spur daraus: Nach über 5 % Minus in drei Tagen lief der Kurs fünf Tage lang 0,75 % besser als sonst, vor Kosten. Stop und Ziel holen das "
-    "nicht ab, der Rückprall ist zu kurz. Wird gerade auf anderen Aktien nachgemessen.",
+    "Kauf nach über 5 % Minus in drei Tagen, Verkauf nach fünf Tagen: auf 585 Aktien, 2003 bis 2023, nach Kosten 0,21 % je Trade schlechter als der "
+    "Markt. Was wie eine Erholung der Aktie aussieht, ist meist die Erholung des ganzen Markts.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",
 )
 

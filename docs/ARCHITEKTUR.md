@@ -48,7 +48,8 @@ Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_bro
 `bedingung_pruefen` nachmessen, Regel bauen und in Varianten rechnen, vormerken, Lehre festhalten. Damit er sich dabei nicht selbst täuscht, gilt:
 - Er sieht beim Entwickeln nur Kurse vor 2024. Die Jahre danach öffnet jede Strategie genau einmal, in der Schlussprüfung beim Vormerken. Das Datum
   steht fest, eine mitwandernde Grenze würde Prüftage nach und nach verbrauchen.
-- Verglichen wird mit derselben Aktie in gleich vielen Tagen, nicht mit null. Sonst sähe im steigenden Markt jede Regel gut aus.
+- Verglichen wird mit dem Markt in denselben Tagen (alle anderen Aktien im Mittel), dazu dem üblichen Abstand der Aktie zum Markt. Sonst sähe im
+  steigenden Markt jede Regel gut aus und jede Erholung nach einem Einbruch wie ein Fund.
 - Trades desselben Quartals zählen zusammen als ein Fall, weil Aktien gemeinsam fallen und steigen.
 - Alle Versuche stehen privat in `data/versuche.jsonl`. Ihre Zahl verschärft jedes weitere Urteil und geht mit der Idee ans Labor.
 - Was nur einleuchtet, geht als Experiment ins Paper-Trading (`experiment_starten`), auf Wunsch nur in einer Marktlage. Dort zählen Kurse, die

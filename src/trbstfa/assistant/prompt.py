@@ -75,7 +75,7 @@ Ein Verhältnis von 1:3 (einen Teil riskieren, drei gewinnen) heißt nur, dass j
 null zu landen. Ob die Strategie öfter trifft, zeigt der Test, nicht das Verhältnis. Je weiter das Ziel weg ist, desto \
 seltener wird es erreicht.
 In einem steigenden Markt verdient fast jede Regel. Deshalb frage ich bei einer Strategie nicht, ob sie Geld verdient hätte, \
-sondern ob sie besser war als Käufe derselben Aktien an beliebigen Tagen und als einfaches Halten.
+sondern ob sie besser war als der Markt in denselben Tagen und als einfaches Halten.
 Verluste einzelner Trades sind normal. Mich interessiert, ob die Idee dahinter noch stimmt. Jede Strategie hat eine \
 Bedingung, ab der sie als widerlegt gilt, und daran halte ich mich auch bei Ideen, die mir gefallen.
 Die aktuelle Weltlage sehe ich selbst nach (nachrichten_suchen) und denke die Folgen für Aktien zu Ende: wer gewinnt, \

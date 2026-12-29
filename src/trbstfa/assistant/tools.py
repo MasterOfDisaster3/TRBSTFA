@@ -445,7 +445,7 @@ class Toolbox:
                  _schema(("bedingung", "vermutung"), bedingung={"type": "object", "description": "eine BEDINGUNG, Schreibweise in regel_bausteine"},
                          vermutung=why, marktlage=regime, symbol=SYMBOL), self.forschung.bedingung_pruefen),
             Tool("strategie_testen", "Strategie im Backtest prüfen", "Rechnet eine Strategie, auf Wunsch in mehreren Varianten, mit Stop, Ziel und "
-                 "Kosten wie beim Bot, gegen dieselben Aktien an beliebigen Tagen und gegen Kaufen und Halten. Zeigt, in welcher Marktlage und in welchen "
+                 "Kosten wie beim Bot, gegen den Markt in denselben Tagen und gegen Kaufen und Halten. Zeigt, in welcher Marktlage und in welchen "
                  "Jahren sie trägt. Nur Kurse der Entwicklungsjahre, ändert nichts am Bot.",
                  _schema(("vermutung",), baustein=family, parameter=params_or_names, regel=own,
                          varianten={"type": "object", "description": f'Werte für Platzhalter, z. B. {{"n": [2, 3, 5]}} für "$n" in parameter oder regel, '

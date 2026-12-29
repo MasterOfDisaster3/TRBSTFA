@@ -18,7 +18,7 @@ Lies zuerst `docs/ERKENNTNISSE.md` und die Ergebnisse in `forschung/`. Vieles is
    Grenzen in `ideas.LIMITS`, Text in `explain.strategy_text`, Name in `assistant/present.STRATEGY`.
 4. **Rechnen wie der Bot:** Signale immer durch `levels.Planner` (Stop, Ziel, 2:1), Gebühren aus `FeeModel`, Entscheidung mit dem Schluss von
    Tag t, Kauf frühestens danach. Kein Wert aus der Zukunft.
-5. **Fair vergleichen:** Entwickeln nur vor `werkstatt.GRENZE`, gegen dieselbe Aktie in gleich vielen Tagen und gegen Kaufen und Halten, über
+5. **Fair vergleichen:** Entwickeln nur vor `werkstatt.GRENZE`, gegen den Markt in denselben Tagen und gegen Kaufen und Halten, über
    viele Aktien. Die Zahl der Versuche mitschreiben. Wer hundert Varianten probiert, findet zufällig eine gute.
 6. **Ergebnis festhalten,** auch wenn es schlecht ist: Ordner in `forschung/` mit Skript und `ERGEBNIS.md` (Datum, Daten, Zahl der Versuche,
    Netto-Ergebnis, was es nicht beweist). Kursdaten nicht einchecken.
