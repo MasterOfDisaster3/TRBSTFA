@@ -450,7 +450,7 @@ class Toolbox:
                  "Mit kontrolle auch: Liegt es an dem Grund, den ich vermute? Reichen Schlusskurse, Kalender und Markt, auch auf Branchen von 1946 bis 2002.",
                  _schema(("bedingung", "vermutung"), bedingung={"type": "object", "description": "eine BEDINGUNG, Schreibweise in regel_bausteine"},
                          kontrolle={"type": "object", "description": "eine zweite BEDINGUNG: dieselbe Lage, nur ohne den vermuteten Grund, etwa derselbe Verlust an "
-                                                                     "anderen Tagen. Zählt nicht als eigene Vermutung"},
+                                                                     "anderen Tagen. Zählt nicht als eigene Vermutung, eine andere Kontrolle zur selben Bedingung schon"},
                          vermutung=why, marktlage=regime, symbol=SYMBOL), self.forschung.bedingung_pruefen),
             Tool("strategie_testen", "Strategie im Backtest prüfen", "Rechnet eine Strategie, auf Wunsch in mehreren Varianten, mit Stop, Ziel und "
                  "Kosten wie beim Bot, gegen den Markt in denselben Tagen und gegen Kaufen und Halten. Zeigt, in welcher Marktlage und in welchen "

@@ -65,14 +65,16 @@ CUTS = [0, 1, 2, 3, 9, 14, 15, 26, 27, 52, 77, 78, 79, 120, 199, 251, 333]
 GEMELDET = [b.time.date() for i, b in enumerate(make_bars(350)) if i % 23 == 0]
 
 
-ANDRANG = {b.time.date(): i * 7 % 31 for i, b in enumerate(make_bars(350))}
+TAGE = [b.time.date() for b in make_bars(350)]
+ANDRANG = {tag: i * 7 % 31 for i, tag in enumerate(TAGE)}
 
 
 def with_market(bars):
     """Kerzen samt einem Gesamtmarkt, der täglich ein halbes Promille steigt, einer Marktbreite ab dem Tag n und Meldungen alle 23 Tage."""
     return rules.Reihen(bars, [1.0005 ** i for i in range(len(bars))], lambda n: {b.time.date(): 40.0 + i % 7 for i, b in enumerate(bars) if i >= n - 1},
                         {"bericht": GEMELDET[::3], "meldung": GEMELDET, "vorstand": [(tag, i % 4) for i, tag in enumerate(GEMELDET)],
-                         "inhalt": {name: GEMELDET[i % 3::3] for i, name in enumerate(rules.INHALTE)}, "andrang": ANDRANG})
+                         "inhalt": {name: GEMELDET[i % 3::3] for i, name in enumerate(rules.INHALTE)}, "andrang": ANDRANG},
+                        lambda: {"stand": [1.0003 ** i for i in range(len(bars))], "berichte": [(tag, i % 5 - 2.0) for i, tag in enumerate(TAGE)]})
 
 
 @pytest.mark.parametrize("name,params", list(variants()))
@@ -115,10 +117,10 @@ def test_random_rules_never_use_later_bars():
     rng, bars, active = random.Random(11), make_bars(400, seed=3), 0
     for _ in range(150):
         r = rule(random_condition(rng), random_condition(rng))
-        full = rules.signal(r, bars)
+        full = rules.signal(r, bars, with_market(bars))
         active += 0 < sum(full) < len(full)
         for k in [*CUTS, *(rng.randrange(len(bars)) for _ in range(8))]:
-            assert rules.signal(r, bars[:k]) == full[:k], (rules.text(r), k)
+            assert rules.signal(r, bars[:k], with_market(bars[:k])) == full[:k], (rules.text(r), k)
     assert active > 50  # sonst prüft der Test nichts
 
 
@@ -442,6 +444,18 @@ def test_filings_and_insider_purchases():
     plunge = V(W("tage_seit_meldung"), "<=", 1)
     assert set(rules.trifft_zu(rules.bedingung({"nicht": plunge}), rules.Reihen(bars))) == {None}  # unbekannt ist nicht „keine Meldung“
     assert rules.braucht_markt(rule(plunge, GOOD)) and rules.felder(rules.bedingung(plunge)) == {"meldungen"}
+
+
+def test_competitors():
+    bars = make_bars(60)
+    tage, stand = [b.time.date() for b in bars], [None] * 5 + [1.01 ** i for i in range(55)]
+    r = rules.Reihen(bars, branche=lambda: {"stand": stand, "berichte": [(tage[20], 4.0), (tage[22], -2.0)]})
+    branche, gegen, eigen = (r.wert(name, n=10) for name in ("branche_veraenderung_pct", "gegen_branche_pct", "veraenderung_pct"))
+    assert branche[14] is None and branche[15] == pytest.approx((1.01 ** 10 - 1) * 100) and gegen[30] == pytest.approx(eigen[30] - branche[30])
+    assert r.wert("branchenberichte_pct", n=5)[19:28] == [None, 4, 4, 1, 1, 1, -2, -2, None]
+    fiel = V(W("gegen_branche_pct", n=5), "<", -3)
+    assert set(rules.Reihen(bars).wert("gegen_branche_pct")) == {None} and rules.braucht_markt(rule(fiel, GOOD))
+    assert "branche" in rules.felder(rules.bedingung(fiel))
 
 
 def test_busy_reporting_days():

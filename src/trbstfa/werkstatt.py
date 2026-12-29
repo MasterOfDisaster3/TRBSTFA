@@ -17,6 +17,7 @@ import math
 import os
 import re
 import time
+from bisect import bisect_left
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
@@ -43,6 +44,7 @@ MIN_PRUEFTRADES = 10
 MAX_VARIANTEN = 30
 HORIZONTE = (5, 10, 20, 60)
 FENSTER = 4
+MIN_WETTBEWERBER = 3
 MIN_BREITE = 20      # so viele Aktien braucht ein Tag, damit ihr Anteil etwas über den Markt sagt
 ABSTAND = 120        # Tage vor einem Signal, die nicht in seinen Vergleich eingehen, siehe _Schnitt
 SIGNIFIKANT = 0.05
@@ -96,6 +98,7 @@ class Markt:
         self.tage = sorted(self.zahl)
         self.kurse, self._breite = kurse, {}
         self.meldungen: dict[str, dict[str, list]] = {}  # je Aktie, siehe meldungen()
+        self.branchen: Branchen | None = None
 
     def breite(self, n: int) -> dict[date, float]:
         """Je Tag der Anteil der Aktien über ihrem Durchschnitt der letzten n Tage, in Prozent. Tage mit wenigen Aktien fehlen."""
@@ -128,6 +131,39 @@ class Markt:
                 i += 1
             out.append(stand)
         return out
+
+
+class Branchen:
+    """Die Wettbewerber einer Aktie: andere Firmen derselben Gruppe, soweit Kurse da sind.
+    gruppen: Aktie zu Branche, Stand von heute. kurse: alle Aktien, die als Wettbewerber zählen, geholt beim ersten Bedarf."""
+
+    def __init__(self, gruppen: dict[str, str], kurse: Callable[[], dict[str, list[Bar]]], meldungen: dict[str, dict[str, list]]):
+        self.gruppen, self._holen, self.meldungen, self._pool = gruppen, kurse, meldungen, None
+        self._berichte: dict[str, list[tuple[date, float]]] = {}
+
+    def fuer(self, symbol: str, bars: list[Bar]) -> dict | None:
+        """Stand der Wettbewerber je Kerze (None an Tagen mit zu wenigen) und deren Berichte: (Tag, an dem die Reaktion feststand, Reaktion in %)."""
+        if self._pool is None:
+            self._pool = self._holen()
+            self._markt = Markt(self._pool)
+        gruppe = self.gruppen.get(symbol)
+        andere = {s: k for s, k in self._pool.items() if s != symbol and gruppe and self.gruppen.get(s) == gruppe}
+        if len(andere) < MIN_WETTBEWERBER:
+            return None
+        m = Markt(andere)
+        stand = [x if m.zahl.get(b.time.date(), 0) >= MIN_WETTBEWERBER else None for b, x in zip(bars, m.verlauf(bars, []))]
+        return {"stand": stand, "berichte": sorted(x for s in andere for x in self._reaktionen(s))}
+
+    def _reaktionen(self, symbol: str) -> list[tuple[date, float]]:
+        if symbol not in self._berichte:
+            bars, out = self._pool[symbol], []
+            tage, markt = [b.time.date() for b in bars], self._markt.verlauf(bars, bars)
+            for tag in self.meldungen.get(symbol, {}).get("bericht", []):
+                i = bisect_left(tage, tag)
+                if 1 <= i < len(bars) - 1:
+                    out.append((tage[i + 1], (bars[i + 1].close / bars[i - 1].close - markt[i + 1] / markt[i - 1]) * 100))
+            self._berichte[symbol] = out
+        return self._berichte[symbol]
 
 
 def _renditen(bars: list[Bar]) -> list[tuple[date, float]]:
@@ -238,7 +274,10 @@ class Abschnitt:
         self.closes = [b.close for b in bars]
         self.lagen = classify(self.closes)
         self.planer = Planner.of(bars, max_stop)
-        self.reihen = rules.Reihen(bars, umfeld.seit_beginn(bars, markt), umfeld.breite, umfeld.meldungen.get(symbol)) if umfeld else rules.Reihen(bars)
+        self.reihen = rules.Reihen(bars)
+        if umfeld:
+            branche = (lambda: umfeld.branchen.fuer(symbol, bars)) if umfeld.branchen else None
+            self.reihen = rules.Reihen(bars, umfeld.seit_beginn(bars, markt), umfeld.breite, umfeld.meldungen.get(symbol), branche)
         tage = range(start, len(bars))
         taeglich = [self.gegen_markt(t - 1, t) if t >= start else None for t in range(len(bars))]
         self.schnitt = _Schnitt(taeglich)

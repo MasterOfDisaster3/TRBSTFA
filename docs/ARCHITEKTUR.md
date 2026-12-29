@@ -57,9 +57,11 @@ Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_bro
 - Vermutungen, die mit Schlusskursen auskommen, werden zusätzlich auf 49 Branchen von 1946 bis 2002 gerechnet (`data/frueher`): andere Jahre statt nur
   anderer Aktien. Das steht im Urteil, sperrt aber nichts.
 - Neben dem Kurs kann er messen, wann eine Firma etwas gemeldet hat und ob Vorstände kaufen (`data/meldungen.json`, angelegt mit
-  `forschung/meldungen`). Der Bot selbst bekommt das beim Handeln noch nicht, solche Regeln lehnt er deshalb ab.
+  `forschung/meldungen`), und die Aktie mit ihren Wettbewerbern vergleichen (`data/branchen.json`, `forschung/branchen`). Der Bot selbst bekommt das beim
+  Handeln noch nicht, solche Regeln lehnt er deshalb ab.
 - Zu einer Vermutung gehört eine Kontrolle: dieselbe Lage ohne den vermuteten Grund, etwa derselbe Kursverlust an anderen Tagen. Ist der Abstand
-  zwischen beiden nicht größer als Zufall, trägt der Grund nichts bei. Hier zählt jedes Jahr einmal.
+  zwischen beiden nicht größer als Zufall, trägt der Grund nichts bei. Hier zählt jedes Jahr einmal. Eine zweite Kontrolle zur selben Bedingung zählt als
+  neuer Versuch, sonst ließe sich eine passende suchen.
 - Trades desselben Quartals zählen zusammen als ein Fall, weil Aktien gemeinsam fallen und steigen.
 - Alle Versuche stehen privat in `data/versuche.jsonl`. Ihre Zahl verschärft jedes weitere Urteil und geht mit der Idee ans Labor.
 - Was nur einleuchtet, geht als Experiment ins Paper-Trading (`experiment_starten`), auf Wunsch nur in einer Marktlage. Dort zählen Kurse, die

@@ -52,7 +52,7 @@ class Markt(werkstatt.Markt):
                 self.summe[tag] += r
                 self.zahl[tag] += 1
         self.tage = sorted(self.zahl)
-        self.kurse, self._breite, self.meldungen, self.offen = kurse, {}, {}, offen
+        self.kurse, self._breite, self.meldungen, self.branchen, self.offen = kurse, {}, {}, None, offen
 
     @staticmethod
     def _zaehlt(bars: list[Bar], offen: set[date]) -> list[tuple[date, float]]:
