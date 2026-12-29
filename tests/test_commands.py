@@ -12,7 +12,7 @@ from test_assistant import Script, home_in
 from test_lab import synthetic
 
 from trbstfa import cli, ideas, settings
-from trbstfa.assistant import anbieter, commands, present
+from trbstfa.assistant import anbieter, commands, forschung, present
 from trbstfa.assistant.session import Text, ToolCall
 from trbstfa.assistant.tools import load_pending
 from trbstfa.paper_runner import run_lab
@@ -73,8 +73,9 @@ class CommandTest(unittest.TestCase):
 
     def test_idea_from_the_talk_is_tested_and_reported_once(self):
         data = {"AAA": synthetic(1300, 5)}
-        self.assertEqual(self.call("tool", "strategie_vormerken", json.dumps({
-            "baustein": "rsi_reversion", "parameter": [3, 12, 65], "warum": "kurze Panik", "widerlegt_nach_verlusten": 4}))[0], 0)
+        with mock.patch.object(forschung, "fetch_long", lambda s: data["AAA"]), mock.patch.object(forschung, "STUDY_UNIVERSE", ["AAA"]):
+            self.assertEqual(self.call("tool", "strategie_vormerken", json.dumps({
+                "baustein": "rsi_reversion", "parameter": [3, 12, 65], "warum": "kurze Panik", "widerlegt_nach_verlusten": 4, "trotzdem": True}))[0], 0)
         path = Path(self.home.ideas)
         self.assertIsNone(ideas.chat_ideas(path)[0]["result"])
         for _ in range(2):

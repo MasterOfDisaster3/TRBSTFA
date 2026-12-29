@@ -1,8 +1,9 @@
 """Werkstatt: Hier misst die KI ihre Vermutungen nach und entwickelt Strategien, ohne sich selbst zu täuschen.
 
 - Entwickelt wird nur auf Tagen vor GRENZE. Die Jahre danach sieht eine Strategie genau einmal, in der Schlussprüfung.
-- Maßstab ist der Zufallskauf: dieselbe Aktie, derselbe Stop, dasselbe Ziel, dieselben Kosten, aber an irgendeinem Tag. Nur was darüber
-  liegt, kommt von der Idee. Der Rest ist Markt.
+- Maßstab ist dieselbe Aktie: Was hätte sie im Schnitt in gleich vielen Tagen gebracht? Nur was ein Trade nach Kosten darüber hinaus
+  bringt, kommt von der Idee. Der Rest ist Markt. Ohne Idee ist dieser Vorsprung im Mittel genau minus die Kosten, egal wie weit Stop und
+  Ziel weg sind. Mit reinen Zufallskursen nachgeprüft: tests/test_werkstatt.py.
 - Trades aus demselben Quartal gelten zusammen als ein Fall, denn Aktien fallen und steigen gemeinsam. Sonst sähe ein einziger Einbruch,
   der 30 Aktien trifft, wie 30 Belege aus.
 - Gerechnet wird mit denselben Bausteinen wie im Labor und beim Bot (levels.py, fees.py, regime.py).
@@ -41,6 +42,7 @@ MIN_PRUEFTRADES = 10
 MAX_VARIANTEN = 30
 HORIZONTE = (5, 10, 20, 60)
 FENSTER = 4
+ABSTAND = 120        # Tage vor einem Signal, die nicht in seinen Vergleich eingehen, siehe _Schnitt
 SIGNIFIKANT = 0.05
 
 
@@ -71,13 +73,16 @@ def laden(ordner: Path, symbole: Iterable[str], holen: Callable[[str], list[Bar]
 
 # Statistik
 
-def beleg(punkte: list[tuple[object, float]]) -> tuple[float, float | None]:
+def beleg(punkte: list[tuple[object, float]], vergleich: dict[object, float] | None = None) -> tuple[float, float | None]:
     """(Mittel, Wahrscheinlichkeit, dass so ein Vorsprung nur Zufall ist). punkte: (Quartal, Vorsprung).
+    vergleich: Abweichung des Maßstabs je Quartal. War ein Quartal für alle gut, zählt es nicht als Verdienst der Idee.
     None, wenn die Fälle in weniger als fünf Quartalen liegen."""
     mittel, gruppen = fmean(x for _, x in punkte), defaultdict(float)
+    for quartal, x in (vergleich or {}).items():
+        gruppen[quartal] -= x
     for quartal, x in punkte:
         gruppen[quartal] += x - mittel
-    g = len(gruppen)
+    g = len({q for q, _ in punkte})
     streuung = math.sqrt(sum(u * u for u in gruppen.values()) * g / (g - 1)) / len(punkte) if g > 1 else 0.0
     if g < 5 or streuung == 0:
         return mittel, None
@@ -91,14 +96,30 @@ def urteil(netto: float, vorsprung: float, p: float | None, trades: int, versuch
     if trades < mindestens or p is None:
         return "zu wenige Trades für ein Urteil"
     if vorsprung <= 0:
-        return "kein Vorsprung gegenüber Zufallskäufen derselben Aktien"
+        return "nach Kosten nicht besser, als dieselben Aktien an beliebigen Tagen zu halten"
     if netto <= 0:
-        return "besser als Zufallskäufe, verliert aber nach Kosten Geld"
+        return "besser als dieselben Aktien an beliebigen Tagen, verliert aber Geld"
     if p > SIGNIFIKANT:
         return "leichter Vorsprung, der gut Zufall sein kann"
     if p > SIGNIFIKANT / max(versuche, 1):
         return f"auffälliger Vorsprung, bei {versuche} Versuchen aber nicht belegt"
     return "deutlicher Vorsprung, auch gemessen an der Zahl der Versuche"
+
+
+class _Schnitt:
+    """Mittel einer Reihe ohne die Umgebung eines Tages. Nach einem Einbruch läge der Schnitt sonst zu tief, weil er den Einbruch
+    enthält, und jeder Kauf danach sähe klug aus."""
+
+    def __init__(self, werte: list[float | None]):
+        self.summe, self.zahl = [0.0], [0]
+        for x in werte:
+            self.summe.append(self.summe[-1] + (x or 0.0))
+            self.zahl.append(self.zahl[-1] + (x is not None))
+
+    def ohne(self, von: int, bis: int) -> float:
+        a, b = max(von, 0), min(max(bis, 0), len(self.summe) - 1)
+        zahl = self.zahl[-1] - (self.zahl[b] - self.zahl[a])
+        return (self.summe[-1] - (self.summe[b] - self.summe[a])) / zahl if zahl else 0.0
 
 
 def _r(x: float | None, stellen: int = 2) -> float | None:
@@ -117,13 +138,9 @@ class Trade:
     tag: datetime
     lage: str | None
     netto: float      # % nach Kosten
-    zufall: float     # % nach Kosten, Mittel aller erlaubten Käufe dieser Aktie im selben Abschnitt
+    vorsprung: float  # % nach Kosten über dem, was die Aktie im Schnitt in gleich vielen Tagen brachte
     ausgang: str
     dauer: int        # Handelstage
-
-    @property
-    def vorsprung(self) -> float:
-        return self.netto - self.zufall
 
 
 class Abschnitt:
@@ -134,7 +151,13 @@ class Abschnitt:
         self.closes = [b.close for b in bars]
         self.lagen = classify(self.closes)
         self.planer, self.reihen = Planner.of(bars, max_stop), rules.Reihen(bars)
-        self._zufall: dict[str | None, float] = {}
+        tage = range(start, len(bars))
+        taeglich = [self.closes[t] / self.closes[t - 1] - 1 if t >= start else None for t in range(len(bars))]
+        self.schnitt = _Schnitt(taeglich)
+        je_tag = self.schnitt.ohne(0, 0)
+        self.quartale: dict[tuple[int, int], float] = defaultdict(float)  # wie viel ein Quartal zu diesem Schnitt beitrug, in %
+        for t in tage:
+            self.quartale[_quartal(bars[t].time)] += (taeglich[t] - je_tag) * 100 / len(tage)
 
     def signal(self, spec: StrategySpec, lage: str | None = None) -> list[int]:
         roh = rules.signal(spec._rule(), self.bars, self.reihen) if spec.family == RULE else spec.on(self.bars)
@@ -156,22 +179,21 @@ class Abschnitt:
         erhalten = kurs * (1 - reibung) - self.fees.commission(stueck, kurs) / stueck
         return (erhalten / bezahlt - 1) * 100, tag, ausgang
 
-    def zufall(self, lage: str | None = None) -> float:
-        if lage not in self._zufall:
-            alle = [k[0] for t in range(self.start, len(self.closes) - 1) if lage in (None, self.lagen[t]) and (k := self.kauf(t))]
-            self._zufall[lage] = fmean(alle) if alle else 0.0
-        return self._zufall[lage]
-
     def trades(self, spec: StrategySpec, lage: str | None = None) -> list[Trade]:
         """Dieselbe Abfolge wie Planner.positions: nur neue Signale, immer nur eine Position."""
         signal, out, t = self.signal(spec, lage), [], max(self.start, 1)
+        self.abgelehnt = 0  # Signale, aus denen wegen Stop oder Ziel kein Kauf wurde
         while t < len(signal) - 1:
-            k = self.kauf(t) if signal[t] == 1 and signal[t - 1] != 1 else None
+            neu = signal[t] == 1 and signal[t - 1] != 1
+            k = self.kauf(t) if neu else None
+            self.abgelehnt += neu and k is None
             if k is None:
                 t += 1
                 continue
             netto, verkauft, ausgang = k
-            out.append(Trade(self.symbol, self.bars[t].time, self.lagen[t], netto, self.zufall(lage), ausgang, verkauft - t - 1))
+            dauer = verkauft - t - 1
+            vorsprung = ((1 + netto / 100) / (1 + self.schnitt.ohne(t - ABSTAND, verkauft + 1)) ** dauer - 1) * 100
+            out.append(Trade(self.symbol, self.bars[t].time, self.lagen[t], netto, vorsprung, ausgang, dauer))
             t = max(verkauft, t + 1)
         return out
 
@@ -230,10 +252,12 @@ def ohne_teile(spec: StrategySpec) -> list[tuple[str, StrategySpec]]:
 class Ergebnis:
     spec: StrategySpec
     trades: list[Trade]
+    vergleich: dict[object, float]
+    abgelehnt: int = 0
 
     def __post_init__(self):
         self.netto = fmean(t.netto for t in self.trades) if self.trades else 0.0
-        self.vorsprung, self.p = beleg([(_quartal(t.tag), t.vorsprung) for t in self.trades]) if self.trades else (0.0, None)
+        self.vorsprung, self.p = beleg([(_quartal(t.tag), t.vorsprung) for t in self.trades], self.vergleich) if self.trades else (0.0, None)
 
     def zeile(self) -> dict:
         if not self.trades:
@@ -259,11 +283,11 @@ class Werkstatt:
             self._abschnitte[key] = teil
         return self._abschnitte[key]
 
-    def abschnitte(self, nur: str | None = None, pruefen: bool = False) -> list[Abschnitt]:
-        out = [a for s in ([nur] if nur else self.kurse) if s in self.kurse and (a := self._abschnitt(s, pruefen))]
+    def abschnitte(self, pruefen: bool = False) -> list[Abschnitt]:
+        out = [a for s in self.kurse if (a := self._abschnitt(s, pruefen))]
         if not out:
-            raise ValueError(f"Für {nur or 'die Aktien'} gibt es {'nach' if pruefen else 'vor'} {GRENZE.year} zu wenige Kurse. "
-                             "Ohne Netz hilft ein zweiter Versuch, junge Aktien lassen sich hier nicht prüfen")
+            raise ValueError(f"{'Ab' if pruefen else 'Vor'} {GRENZE.year} gibt es dafür zu wenige Kurse. Ohne Netz hilft ein zweiter Versuch, "
+                             "junge Aktien lassen sich hier nicht prüfen")
         return out
 
     @staticmethod
@@ -271,32 +295,45 @@ class Werkstatt:
         return (f"{min(a.bars[a.start].time for a in teile):%m/%Y} bis {max(a.bars[-1].time for a in teile):%m/%Y}, "
                 f"{len(teile)} Aktie{'n' if len(teile) > 1 else ''}")
 
-    def vermutung(self, bedingung: dict, lage: str | None = None, nur: str | None = None) -> dict:
+    def vermutung(self, node: rules.Vergleich | rules.Gruppe, lage: str | None = None) -> dict:
         """Was der Kurs in den Tagen nach einer neu eingetretenen Bedingung tat, gegen den üblichen Verlauf derselben Aktie."""
-        node, teile = rules.bedingung(bedingung), self.abschnitte(nur)
-        punkte: dict[int, list[tuple[datetime, float, float]]] = {h: [] for h in HORIZONTE}
+        teile = self.abschnitte()
+        faelle = {h: [] for h in HORIZONTE}  # je Fall: Quartal, Kursänderung, Vorsprung
+        vergleich = {h: defaultdict(float) for h in HORIZONTE}
         for a in teile:
             wahr, c = rules.trifft_zu(node, a.reihen), a.closes
             tage = [t for t in range(a.start, len(c)) if lage in (None, a.lagen[t])]
+            neu = {t for t in tage if wahr[t] is True and wahr[t - 1] is not True}
             for h in HORIZONTE:
                 danach = {t: (c[t + 1 + h] / c[t + 1] - 1) * 100 for t in tage if t + 1 + h < len(c)}
-                if danach:
-                    normal = fmean(danach.values())
-                    punkte[h] += [(a.bars[t].time, x, normal) for t, x in danach.items() if wahr[t] is True and wahr[t - 1] is not True]
+                treffer = [t for t in danach if t in neu]
+                if not treffer:
+                    continue
+                schnitt, sonst = _Schnitt([danach.get(t) for t in range(len(c))]), fmean(danach.values())
+                faelle[h] += [(_quartal(a.bars[t].time), danach[t], danach[t] - schnitt.ohne(t - ABSTAND - h, t + h + 2)) for t in treffer]
+                for t, x in danach.items():
+                    vergleich[h][_quartal(a.bars[t].time)] += (x - sonst) * len(treffer) / len(danach)
         zeilen = []
-        for h, faelle in punkte.items():
-            if faelle:
-                vorsprung, p = beleg([(_quartal(tag), x - normal) for tag, x, normal in faelle])
-                zeilen.append({"tage": h, "faelle": len(faelle), "danach_pct": _r(fmean(x for _, x, _ in faelle)),
-                               "sonst_pct": _r(fmean(n for _, _, n in faelle)), "vorsprung_pct": _r(vorsprung), "zufall_p": _r(p, 3)})
-        return {"bedingung": rules.bedingung_text(node), "zeitraum": self.zeitraum(teile), "danach": zeilen}
+        for h in HORIZONTE:
+            if faelle[h]:
+                vorsprung, p = beleg([(q, v) for q, _, v in faelle[h]], vergleich[h])
+                kurs = fmean(x for _, x, _ in faelle[h])
+                zeilen.append({"tage": h, "faelle": len(faelle[h]), "danach_pct": _r(kurs), "sonst_pct": _r(kurs - vorsprung),
+                               "vorsprung_pct": _r(vorsprung), "zufall_p": _r(p, 3)})
+        return {"zeitraum": self.zeitraum(teile), "danach": zeilen}
 
-    def bewerten(self, spec: StrategySpec, lage: str | None = None, nur: str | None = None, pruefen: bool = False) -> Ergebnis:
-        return Ergebnis(spec, [t for a in self.abschnitte(nur, pruefen) for t in a.trades(spec, lage)])
+    def bewerten(self, spec: StrategySpec, lage: str | None = None, pruefen: bool = False) -> Ergebnis:
+        alle, vergleich, abgelehnt = [], defaultdict(float), 0
+        for a in self.abschnitte(pruefen):
+            trades = a.trades(spec, lage)
+            alle, abgelehnt = alle + trades, abgelehnt + a.abgelehnt
+            for quartal, x in a.quartale.items():
+                vergleich[quartal] += x * sum(t.dauer for t in trades)
+        return Ergebnis(spec, alle, vergleich, abgelehnt)
 
-    def genauer(self, e: Ergebnis, lage: str | None = None, nur: str | None = None, pruefen: bool = False) -> dict:
+    def genauer(self, e: Ergebnis, lage: str | None = None, pruefen: bool = False) -> dict:
         """Woran es liegt: nach Marktlage, Jahr, Zeitfenster und Ausgang, dazu der Vergleich mit Kaufen und Halten."""
-        teile = self.abschnitte(nur, pruefen)
+        teile = self.abschnitte(pruefen)
         if not e.trades:
             return {}
         gruppe = lambda key: {k: [t for t in e.trades if key(t) == k] for k in sorted({key(t) for t in e.trades}, key=str)}
@@ -305,7 +342,7 @@ class Werkstatt:
         jahre = [a.pro_jahr(e.spec, lage) for a in teile]
         je_aktie = [fmean(t.vorsprung for t in ts) for ts in gruppe(lambda t: t.symbol).values()]
         return {
-            "zufallskauf_je_trade_pct": _r(fmean(t.zufall for t in e.trades)),
+            "signale_ohne_kauf": e.abgelehnt,
             "ausgang": {k: len(v) for k, v in gruppe(lambda t: t.ausgang).items()},
             "haltedauer_tage": round(median(t.dauer for t in e.trades)),
             "vorsprung_je_zeitfenster_pct": [_r(fmean(t.vorsprung for t in v)) for v in gruppe(fenster).values()],

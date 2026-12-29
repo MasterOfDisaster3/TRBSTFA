@@ -35,6 +35,10 @@ class Home:
         return self.data / "ideen.jsonl"
 
     @property
+    def versuche(self) -> Path:
+        return self.data / "versuche.jsonl"
+
+    @property
     def memory(self) -> Path:
         return self.data / "gedaechtnis.jsonl"
 

@@ -38,6 +38,7 @@ def add_parsers(sub) -> None:
     ask.add_argument("text", nargs="?", help="Frage oder Auftrag. Fehlt er, wird von der Standardeingabe gelesen")
     ask.add_argument("--json", action="store_true", help="Antwort und benutzte Werkzeuge als JSON")
     think = add("think", "Den Denker jetzt auf einen Rundgang schicken: ansehen, testen, einstellen, berichten")
+    think.add_argument("auftrag", nargs="?", default="rundgang", choices=["rundgang", "forschen"], help="forschen: eine Strategie entwickeln")
     think.add_argument("--json", action="store_true", help="Bericht als JSON")
     tool = add("tool", "Ein Werkzeug direkt aufrufen. Ohne Namen: alle Werkzeuge mit Schema als JSON")
     tool.add_argument("name", nargs="?")
@@ -143,7 +144,7 @@ def _ask(args) -> int:
 def _think(args) -> int:
     from . import thinker
     home = _home(args)
-    report = thinker.run(home, show=_progress)
+    report = thinker.run(home, show=_progress, auftrag=args.auftrag)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 1 if "fehler" in report else 0

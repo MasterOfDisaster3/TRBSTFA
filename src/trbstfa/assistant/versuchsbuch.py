@@ -1,0 +1,77 @@
+"""Versuchsbuch des Denkers: jede geprüfte Vermutung und Strategie mit Ergebnis und Lehre, auch die gescheiterten.
+
+Damit probiert er nichts zweimal, und jedes neue Ergebnis wird an der Zahl der Versuche gemessen: Wer hundert Varianten rechnet, findet
+zufällig eine gute. Liegt privat neben dem state-Ordner und wird nur angehängt.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import uuid
+from collections.abc import Iterable
+from pathlib import Path
+
+from . import memory
+
+BEDINGUNG, STRATEGIE, PRUEFUNG = "bedingung", "strategie", "schlusspruefung"
+MAX_LEHRE = 400
+# Stand der eigenen Forschung (docs/ERKENNTNISSE.md und forschung/), damit niemand dieselben Sackgassen noch einmal abläuft.
+BEKANNT = (
+    "Käufe auf 5-Minuten-, 15-Minuten- und Stundenkerzen: 1.668 Varianten, keine verdient nach Kosten Geld.",
+    "Boden und Bruch von Trendkanälen auf Tageskerzen: nicht besser als beliebige Tage.",
+    "Ein Ziel vom Doppelten des Stops macht allein keinen Gewinn, die Trefferquote sinkt auf das Niveau von Zufallskäufen.",
+    "Ausbrüche auf neue Hochs waren auf Tageskerzen in allen Marktlagen am schwächsten, Trendfolge mit Durchschnitten seitwärts klar negativ.",
+    "Rücksetzer mit kurzem RSI (2 bis 5 Tage) schnitten noch am besten ab, vor allem im Aufwärtstrend. Belegt ist der Vorteil nicht.",
+    "Keine getestete Regel schlug einfaches Halten aller Indexaktien (rund 12 % im Jahr).",
+    "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",
+)
+
+
+def kennung(*teile: object) -> str:
+    return hashlib.sha256("|".join(str(t) for t in teile).encode()).hexdigest()[:10]
+
+
+def eintragen(path: Path, art: str, vermutung: str, was: str, kennungen: Iterable[str], urteil: str, zahlen: dict, lage: str | None = None) -> dict:
+    return memory.append(path, {"id": uuid.uuid4().hex[:6], "art": art, "vermutung": " ".join(str(vermutung).split())[:300], "was": was,
+                                "kennungen": sorted(set(kennungen)), "urteil": urteil, "zahlen": zahlen, **({"marktlage": lage} if lage else {})})
+
+
+def lehre(path: Path, versuch: str, text: str) -> dict:
+    text = " ".join(str(text).split())
+    if not text or len(text) > MAX_LEHRE:
+        raise ValueError(f"Die Lehre braucht 1 bis {MAX_LEHRE} Zeichen, das sind {len(text)}")
+    if not any(v["id"] == versuch for v in alle(path)):
+        raise ValueError(f"Den Versuch {versuch} gibt es nicht. Die Kennungen stehen in versuchsbuch")
+    return memory.append(path, {"lehre_zu": versuch, "text": text})
+
+
+def alle(path: Path) -> list[dict]:
+    """Alle Versuche, älteste zuerst, je mit der zuletzt festgehaltenen Lehre."""
+    versuche: dict[str, dict] = {}
+    for row in memory.rows(path):
+        if "art" in row and "id" in row:
+            versuche[row["id"]] = {**row, "lehre": ""}
+        elif row.get("lehre_zu") in versuche:
+            versuche[row["lehre_zu"]]["lehre"] = row["text"]
+    return list(versuche.values())
+
+
+def anzahl(path: Path, neu: Iterable[str] = ()) -> int:
+    """Wie viele verschiedene Vermutungen und Varianten schon gerechnet wurden, samt den neuen."""
+    return len({k for v in alle(path) if v["art"] != PRUEFUNG for k in v["kennungen"]} | set(neu))
+
+
+def pruefungen(path: Path) -> list[dict]:
+    return [v for v in alle(path) if v["art"] == PRUEFUNG]
+
+
+def kurz(path: Path, lehren: int = 6) -> str:
+    """Für den Anfang jedes Gesprächs und Rundgangs."""
+    eintraege = alle(path)
+    if not eintraege:
+        return ""
+    bestanden = sum(bool(v["zahlen"].get("bestanden")) for v in eintraege if v["art"] == PRUEFUNG)
+    kopf = (f"Mein Versuchsbuch: {anzahl(path)} Vermutungen und Varianten gerechnet, {len(pruefungen(path))} Schlussprüfungen, "
+            f"{bestanden} bestanden (versuchsbuch).")
+    letzte = [f"- {v['time'][:10]}: {v['lehre']}" for v in eintraege if v["lehre"]][-lehren:]
+    return "\n".join([kopf, *(["Zuletzt gelernt:"] + letzte if letzte else [])])
