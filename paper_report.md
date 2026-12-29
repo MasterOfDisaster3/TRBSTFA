@@ -14,22 +14,22 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9409 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
-- MSFT (aufwaerts): hold – Kurs 461.84; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Mögliche Schwachstellen im Business von Microsoft, insbesondere bei KI und Cloud-Dienstleistungen, sowie Konkurrenz und Risiken wie Hackerangriffe und stärkere Konkurrenz in Cloud-Dienstleistungen. Die Tatsache, dass Azure's Anführung gegenüber Google Cloud verkleinert wurde, deutet auf wettbewerbsr)
-- NVDA (volatil): hold – Kurs 140.11; 3 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- MSFT (aufwaerts): hold – Kurs 461.84
+- NVDA (volatil): hold – Kurs 140.11
 - AMZN (aufwaerts): hold – Kurs 273.99
-- GOOGL (abwaerts): hold – Kurs 285.55; 5 neue Meldung(en), Sprachmodell: neu_pruefen (Firmenereignis: Hacker attack on Google Gemini AI code, raising risks in the AI race. This could fundamentally change the competitive landscape and strategy for Google and its competitors.)
+- GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
 - JPM (seitwaerts): hold – Kurs 311.19
 - XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
-- SPY (seitwaerts): hold – Kurs 736.27; 1 neue Meldung(en), Sprachmodell: unveraendert (Der S&P 500 Curse ist allgemein und betraf neue Mitglieder im Index. Dies hat keinen direkten Einfluss auf SPY.)
+- SPY (seitwaerts): hold – Kurs 736.27
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24; 3 neue Meldung(en), Sprachmodell: unveraendert (keine direkten Firmenereignisse, nur allgemeine Nachrichten und Aktivitäten von Elon Musk und Ford)
-- PLTR (aufwaerts): hold – Kurs 208.53; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (Unsicherheit durch nuebliche Short-Position von Michael Burry und potentieller AI-B bubble burst.)
-- COIN (abwaerts): hold – Kurs 96.40; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf andere Firmen (Coinbase, Kalshi) und haben keinen direkten Einfluss auf COIN. Die makroökonomischen Indikatoren weisen ein gemischtes Bild auf, aber der COIN-Business sollte direkt nicht betroffen sein. Die Ereignisse sind weder Firmenereignisse noch haben si)
-- AMD (aufwaerts): hold – Kurs 476.95; 3 neue Meldung(en), Sprachmodell: unveraendert (neue Nachrichten beziehen sich auf zukünftige Entwicklungen und haben keinen direkten Einfluss auf AMD.)
+- TSLA (seitwaerts): hold – Kurs 384.24
+- PLTR (aufwaerts): hold – Kurs 208.53
+- COIN (abwaerts): hold – Kurs 96.40
+- AMD (aufwaerts): hold – Kurs 476.95
 - SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
