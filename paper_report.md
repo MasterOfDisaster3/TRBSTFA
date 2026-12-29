@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,439.07 |
 | **Depotwert gesamt** | **10,037.29** | **9,439.07** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.06 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.14 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9404 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.21
-- MSFT (aufwaerts): hold – Kurs 460.64; 1 neue Meldung(en), Sprachmodell: unveraendert (Das Ereignis bezieht sich auf einen historischen Leistungsfortschritt von Microsoft und hat keinen direkten Einfluss auf die laufende Strategie. Es ist weder eine offizielle Ankündigung noch ein Firmenereignis, das die laufende Analyse beeinflusst.)
-- NVDA (volatil): hold – Kurs 139.67
-- AMZN (aufwaerts): hold – Kurs 273.10
-- GOOGL (abwaerts): hold – Kurs 285.18
-- META (aufwaerts): hold – Kurs 721.79
-- JPM (seitwaerts): hold – Kurs 310.84
-- XOM (aufwaerts): hold – Kurs 162.96
-- KO (aufwaerts): hold – Kurs 94.62
-- SPY (seitwaerts): hold – Kurs 735.16
-- SH (abwaerts): hold – Kurs 33.38
+- AAPL (aufwaerts): hold – Kurs 343.56
+- MSFT (aufwaerts): hold – Kurs 461.14
+- NVDA (volatil): hold – Kurs 139.85; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AMZN (aufwaerts): hold – Kurs 273.61
+- GOOGL (abwaerts): hold – Kurs 285.55
+- META (aufwaerts): hold – Kurs 722.48
+- JPM (seitwaerts): hold – Kurs 311.29
+- XOM (aufwaerts): hold – Kurs 163.11
+- KO (aufwaerts): hold – Kurs 94.67
+- SPY (seitwaerts): hold – Kurs 735.68
+- SH (abwaerts): hold – Kurs 33.36
 - PSQ (abwaerts): hold – Kurs 26.55
-- ANT (ipo): hold – IPO: abwarten – Kurs 153.01 außerhalb der Kaufzone 145.67–151.00, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 384.21
-- PLTR (aufwaerts): hold – Kurs 208.17
-- COIN (abwaerts): hold – Kurs 95.80
-- AMD (aufwaerts): hold – Kurs 477.04
-- SMCI (abwaerts): hold – Kurs 26.48
+- ANT (ipo): hold – IPO: abwarten – Kurs 151.65 außerhalb der Kaufzone 145.53–150.72, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 384.09; 2 neue Meldung(en), Sprachmodell: unveraendert (neutrale Schlagzeilen und gemischte Makroindikatoren, ohne offensiv klingende Ereignisse)
+- PLTR (aufwaerts): hold – Kurs 207.90; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf Nvidia und geben keine direkten Informationen über PLTR. Die aktuelle Lage und Makroindikatoren weisen keinen dringenden Grund zur Änderung der Strategie auf.)
+- COIN (abwaerts): hold – Kurs 95.66
+- AMD (aufwaerts): hold – Kurs 476.61
+- SMCI (abwaerts): hold – Kurs 26.42
 
 ## Portfolio (gehaltene Wertpapiere)
 
