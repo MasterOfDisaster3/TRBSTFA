@@ -4940,5 +4940,96 @@
       "AAPL: Positive Schlagzeile, aber in Routine-Zeitrahne, ohne direktes Kursveränderungspotenzial."
     ],
     "time": "2026-12-28T21:34:20+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [
+        {
+          "symbol": "GOOGL",
+          "decision": "unveraendert",
+          "reason": "Die neuen Schlagzeilen beziehen sich auf technische Entwicklungen und Potenziale von Google, die bisherige Strategie jedoch nicht beeinflussen. Die makroökonomischen Indikatoren weisen auf eine stabilisierte Volatilität hin, was den Handel beruhigt. Da es sich um ein Ereignis für andere Firmen hande"
+        },
+        {
+          "symbol": "PLTR",
+          "decision": "unveraendert",
+          "reason": "Das Ereignis betrifft einen anderen Firmenkonzern und ist eine Meinung eines Kommentators, kein direkter Einfluss auf PLTR."
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "keine klaren Kursrelevanten Ereignisse oder Prognosen in den Schlagzeilen"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "unveraendert",
+          "reason": "Firmenereignis betrifft nicht ANT, Markteinträge sind gemischt und die próxima Kerze ist noch nicht abgelaufen."
+        },
+        {
+          "symbol": "TSLA",
+          "decision": "unveraendert",
+          "reason": "Die Schlagzeilen beziehen sich auf vergleichbare Projekte und Anmerkungen von Elon Musk bezüglich seiner Firmen. Es handelt sich um Vergleiche und Beta-Tests, die weder ein direktes Risiko noch einen offiziellen Antrag an Tesla besagen. Die Makroindikatoren weisen gemischte Trends auf, aber das Unte"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "unveraendert",
+          "reason": "Die Schlagzeile deutet nur auf die aktuelle Bewertung der Aktie hin und gibt keine kursrelevanten Neuigkeiten über Amazon an. Die Makrodaten sind gemischt, was eine vorsichtige Haltung nahelegt, aber kein dringender Grund zur Aktionierung. Die Strategie rechnet auf Tageskerzen und wartet auf die näc"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel"
+        },
+        {
+          "symbol": "MSFT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel"
+        },
+        {
+          "symbol": "META",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel"
+        },
+        {
+          "symbol": "TSLA",
+          "decision": "unveraendert",
+          "reason": "ein Satz auf Deutsch"
+        },
+        {
+          "symbol": "COIN",
+          "decision": "neu_pruefen",
+          "reason": ""
+        }
+      ],
+      "falsified": []
+    },
+    "fees_paid": 0.35,
+    "by": "Regel",
+    "lessons": [],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-29T21:33:30+00:00"
   }
 ]

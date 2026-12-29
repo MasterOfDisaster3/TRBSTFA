@@ -3302,5 +3302,59 @@
         }
       }
     ]
+  },
+  {
+    "time": "2026-12-29T21:37:38+00:00",
+    "comment": "Basierend auf den Ergebnissen und den gegebenen Bausteinen, wird vorgeschlagen, neue Strategie-Varianten zu entwickeln, die die aktuellen Tendenzen und das RSI-Verhalten berücksichtigen. Diese Varianten zielen darauf ab, die bisherigen Schwächen, wie die fehlende Aktivierungsregelung und die Ignorierung relevanter Nachrichten, zu verbessern.",
+    "ideas": [
+      {
+        "strategy": "rsi_reversion(2, 10, 60)",
+        "why": "Erweiterung des Verkaufs-Parameters um 5 Punkte, um eine höhere Sicherheit bei Verkaufs-decisionen zu gewährleisten.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "sma_cross(15, 100)",
+        "why": "Kürzere Zeitreihen für Schnell-SMA und längere Zeitreihen für Langsam-SMA, um rasche Trends schneller zu identifizieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(4, 25, 75, 150)",
+        "why": "Erhöhung der Periode für die Trend-Identifikation, um langfristige Tendenzen besser zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "rsi_reversion(5, 20, 55)",
+        "why": "Erhöhung der RSI-Periode, um langfristigere Kursbewegungen zu berücksichtigen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -25.0
+        }
+      },
+      {
+        "strategy": "sma_cross(10, 100)",
+        "why": "Kürzere Zeitreihen für Schnell-SMA und längere Zeitreihen für Langsam-SMA, um schnelle Trends besser zu identifizieren.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 3,
+          "verlust_pct": -20.0
+        }
+      },
+      {
+        "strategy": "trend_rsi(3, 30, 80, 120)",
+        "why": "Erhöhung der Periode für die Trend-Identifikation, um langfristige Tendenzen besser zu erkennen.",
+        "widerlegt_wenn": {
+          "verluste_in_folge": 2,
+          "verlust_pct": -25.0
+        }
+      }
+    ]
   }
 ]

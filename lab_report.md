@@ -1,18 +1,18 @@
-# Laborbericht 2026-12-28 21:38 UTC
+# Laborbericht 2026-12-29 21:37 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
 | Aktie | Marktlage | Ergebnis | Strategie | Test netto % | Kaufen-und-Halten % | Sharpe Strategie / K&H | Gegenprobe früher | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AAPL | aufwaerts | verbessert | rsi_reversion(2, 10, 50) | 18.2 | 9.1 | 1.98 / 0.43 | 1/2 im Plus (+13.0, –, -1.9, –) | Ersetzt trend_rsi(5, 20, 50, 80) |
+| AAPL | aufwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 9 355 Trades seit 2003, -0,40 % je Trade gegen den Markt |
 | AAPL | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| AAPL | seitwaerts | behalten | rsi_reversion(5, 30, 50) | 9.6 | 0.5 | 1.17 / 0.74 | 1/1 im Plus (–, +2.4, –, –) | Bestehende Strategie bleibt besser |
+| AAPL | seitwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 4 881 Trades seit 2003, -0,27 % je Trade gegen den Markt |
 | AAPL | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| MSFT | aufwaerts | neu | rsi_reversion(2, 20, 65) | 1.5 | -18.8 | 0.31 / -0.97 | 2/4 im Plus (+17.9, -0.6, -8.1, +19.5) | Neu ins Repertoire aufgenommen |
+| MSFT | aufwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 104 088 Trades seit 2003, -0,41 % je Trade gegen den Markt (Schnitt des Bausteins) |
 | MSFT | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| MSFT | seitwaerts | behalten | rsi_reversion(2, 10, 56) | 3.3 | -10.4 | 1.18 / -0.61 | 1/2 im Plus (–, –, +3.1, -1.4) | Bestehende Strategie bleibt besser |
+| MSFT | seitwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 65 098 Trades seit 2003, -0,37 % je Trade gegen den Markt (Schnitt des Bausteins) |
 | MSFT | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| NVDA | aufwaerts | behalten | sma_cross(20, 50) | 35.9 | -8.5 | 1.09 / -0.04 | 3/3 im Plus (+19.0, +12.5, +12.5, –) | Weiterhin bester Kandidat |
+| NVDA | aufwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 2 820 Trades seit 2003, -0,55 % je Trade gegen den Markt |
 | NVDA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | NVDA | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | NVDA | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
@@ -20,15 +20,15 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | AMZN | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | AMZN | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | AMZN | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| GOOGL | aufwaerts | neu | trend_rsi(5, 30, 70, 100) | 8.5 | 29.5 | 1.83 / 0.90 | 1/2 im Plus (–, –, +7.9, -2.4) | Neu ins Repertoire aufgenommen |
+| GOOGL | aufwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 4 675 Trades seit 2003, -0,35 % je Trade gegen den Markt |
 | GOOGL | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| GOOGL | seitwaerts | behalten | sma_cross(12, 200) | 22.3 | -7.8 | 1.78 / -0.45 | 1/1 im Plus (–, +5.2, –, –) | Bestehende Strategie bleibt besser |
+| GOOGL | seitwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 30 168 Trades seit 2003, -0,53 % je Trade gegen den Markt (Schnitt des Bausteins) |
 | GOOGL | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | META | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | META | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | META | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | META | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| JPM | aufwaerts | behalten | rsi_reversion(2, 8, 70) | 2.9 | -11.8 | 1.23 / -0.42 | 0/1 im Plus (–, -7.2, –, –) | Bestehende Strategie bleibt besser |
+| JPM | aufwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 104 088 Trades seit 2003, -0,41 % je Trade gegen den Markt (Schnitt des Bausteins) |
 | JPM | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | JPM | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | JPM | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
@@ -36,16 +36,16 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | XOM | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | XOM | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | XOM | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| KO | aufwaerts | behalten | sma_cross(20, 50) | 16.6 | 15.2 | 0.99 / 0.81 | 1/2 im Plus (–, –, +7.2, -2.0) | Weiterhin bester Kandidat |
+| KO | aufwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 2 820 Trades seit 2003, -0,55 % je Trade gegen den Markt |
 | KO | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| KO | seitwaerts | behalten | rsi_reversion(2, 10, 70) | 6.5 | 8.1 | 1.38 / 1.04 | 0/2 im Plus (–, –, -1.6, -1.9) | Bestehende Strategie bleibt besser |
-| KO | volatil | behalten | trend_rsi(2, 25, 70, 100) | 13.8 | 7.1 | 1.35 / 0.77 | 0/0 im Plus (–, –, –, –) | Kein besserer Kandidat gefunden |
+| KO | seitwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 5 262 Trades seit 2003, -0,30 % je Trade gegen den Markt |
+| KO | volatil | verworfen | – | – | – | – | – | Verworfen: besteht den Test nicht mehr |
 | SPY | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SPY | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SPY | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SPY | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SH | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| SH | abwaerts | verbessert | rsi_reversion(2, 16, 50) | 4.8 | -3.6 | 1.17 / -0.18 | 2/3 im Plus (+2.6, -2.0, +6.5, –) | Ersetzt rsi_reversion(2, 30, 88) |
+| SH | abwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 79 345 Trades seit 2003, -0,31 % je Trade gegen den Markt (Schnitt des Bausteins) |
 | SH | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SH | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | PSQ | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
@@ -55,61 +55,44 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 | ANT | alle | keine | – | – | – | – | – | Zu wenig Kursdaten |
 | TSLA | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | TSLA | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| TSLA | seitwaerts | neu | rsi_reversion(5, 30, 50) | 21.0 | -17.7 | 1.55 / -0.55 | 1/2 im Plus (–, -1.5, –, +42.0) | Neu ins Repertoire aufgenommen |
+| TSLA | seitwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 4 881 Trades seit 2003, -0,27 % je Trade gegen den Markt |
 | TSLA | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | PLTR | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | PLTR | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | PLTR | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | PLTR | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | COIN | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| COIN | abwaerts | neu | rsi_reversion(2, 20, 50) | 30.7 | -37.9 | 1.25 / -0.38 | 1/2 im Plus (-11.5, –, –, +31.0) | Neu ins Repertoire aufgenommen |
+| COIN | abwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 9 590 Trades seit 2003, -0,33 % je Trade gegen den Markt |
 | COIN | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | COIN | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| AMD | aufwaerts | neu | trend_rsi(4, 20, 70, 200) | 18.7 | 67.2 | 1.42 / 0.96 | 2/4 im Plus (-2.3, +15.7, -2.9, +5.1) | Neu ins Repertoire aufgenommen |
+| AMD | aufwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 188 198 Trades seit 2003, -0,41 % je Trade gegen den Markt (Schnitt des Bausteins) |
 | AMD | abwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| AMD | seitwaerts | neu | rsi_reversion(2, 30, 70) | 16.1 | 25.7 | 1.15 / 1.08 | 1/2 im Plus (–, –, -8.0, +19.0) | Neu ins Repertoire aufgenommen |
+| AMD | seitwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 7 516 Trades seit 2003, -0,48 % je Trade gegen den Markt |
 | AMD | volatil | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
 | SMCI | aufwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| SMCI | abwaerts | neu | rsi_reversion(2, 16, 50) | 41.6 | 31.7 | 1.39 / 0.67 | 1/2 im Plus (–, –, -1.9, +11.6) | Neu ins Repertoire aufgenommen |
+| SMCI | abwaerts | verworfen | – | – | – | – | – | Verworfen: schlechter als der Markt, 79 345 Trades seit 2003, -0,31 % je Trade gegen den Markt (Schnitt des Bausteins) |
 | SMCI | seitwaerts | keine | – | – | – | – | – | Kein Kandidat besteht den Test, Bot bleibt in Cash |
-| SMCI | volatil | neu | rsi_reversion(2, 10, 50) | 48.0 | 13.4 | 1.35 / 0.49 | 0/2 im Plus (–, -6.8, –, -9.7) | Neu ins Repertoire aufgenommen |
+| SMCI | volatil | verworfen | – | – | – | – | – | Verworfen: besteht den Test nicht mehr |
 
-## Nachbetrachtung (Sprachmodell)
+## Nachbetrachtung (Regel)
 
-Geschlossene Trades seit 2026-12-25: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
-
-**Lehren:**
-- Der Bot ignoriert Aktien mit der aktuellen Schlagzeilenanalyse, was zu einer fehlenden Handelsaktivität führt.
-- Es fehlen Kriterien, um Schlagzeilen zu priorisieren, die relevante Kursinformationen enthalten.
-
-**Fehlende Informationen:**
-- Kursrelevanten Schlagzeilen oder Nachrichten, die die Handelsstrategie beeinflussen könnten.
-
-**Verpasste oder falsch gehandelte Bewegungen:**
-- META: Schlagzeilenanalyse konnte keine relevante Neuigkeit für die Kursentwicklung identifizieren.
-- TSLA: Keine relevante Nachricht gefunden.
-- NVDA: Keine relevante Nachricht gefunden.
-- AMZN: Keine relevante Nachricht gefunden.
-- MSFT: Keine relevante Nachricht gefunden.
-- GOOGL: Keine relevante Nachricht gefunden.
-- ANT: Keine relevante Nachricht gefunden.
-- AAPL: Positive Schlagzeile, aber in Routine-Zeitrahne, ohne direktes Kursveränderungspotenzial.
+Neu abgeschlossene Trades: 0, Ergebnis +0.00 USD, Gebühren 0.35 USD.
 
 ## IPO-Analyse ANT
 
-Seit Börsengang 2026-11-19 (26 Handelstage): Kurs 154.16 USD, Ausgabepreis 83.0 USD (+85.7 %).
-Schwankung (annualisiert) 98 %, durchschnittliche Tagesspanne (ATR) 11.32 USD.
+Seit Börsengang 2026-11-19 (27 Handelstage): Kurs 150.34 USD, Ausgabepreis 83.0 USD (+81.1 %).
+Schwankung (annualisiert) 97 %, durchschnittliche Tagesspanne (ATR) 11.35 USD.
 
 | Marke | USD |
 | --- | --- |
 | Allzeithoch | 161.87 |
-| 5-Tage-Schnitt | 150.09 |
-| 10-Tage-Schnitt | 142.69 |
-| Anker (VWAP seit IPO) | 114.47 |
-| Kaufzone | 142.69–150.09 |
-| Stop-Abstand (2 x ATR) | 22.64 |
+| 5-Tage-Schnitt | 150.46 |
+| 10-Tage-Schnitt | 145.40 |
+| Anker (VWAP seit IPO) | 115.21 |
+| Kaufzone | 145.40–150.46 |
+| Stop-Abstand (2 x ATR) | 22.70 |
 
-**Entscheidung jetzt:** abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
+**Entscheidung jetzt:** kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 115.21)
 
 **Termine:**
 - 2026-12-21: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung)
@@ -119,67 +102,67 @@ Schwankung (annualisiert) 98 %, durchschnittliche Tagesspanne (ATR) 11.32 USD.
 
 | Strategie | Training % | Test % | Trades Test | max. Rückgang Test % | Kaufen und Halten Test % |
 | --- | --- | --- | --- | --- | --- |
-| sma_cross(5, 20) | +31.5 | +0.6 | 3 | 12.2 | +12.1 |
-| sma_cross(8, 35) | +30.2 | +10.9 | 3 | 12.2 | +12.1 |
-| rsi_reversion(2, 10, 60) | +1.5 | +10.8 | 3 | 0.2 | +12.1 |
-| rsi_reversion(5, 25, 70) | +4.9 | +0.0 | 0 | 0.0 | +12.1 |
-| breakout(20, 10) | +19.9 | -4.2 | 4 | 15.1 | +12.1 |
-| breakout(35, 14) | +22.6 | -4.7 | 3 | 15.6 | +12.1 |
+| sma_cross(5, 20) | +37.2 | -8.0 | 4 | 13.1 | +2.6 |
+| sma_cross(8, 35) | +35.8 | +1.5 | 3 | 12.3 | +2.6 |
+| rsi_reversion(2, 10, 60) | +1.5 | +11.5 | 5 | 1.4 | +2.6 |
+| rsi_reversion(5, 25, 70) | +4.9 | -0.2 | 1 | 0.2 | +2.6 |
+| breakout(20, 10) | +25.0 | -8.3 | 4 | 15.1 | +2.6 |
+| breakout(35, 14) | +27.9 | -12.7 | 4 | 17.5 | +2.6 |
 
 Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker oder zwei Verlusttrades in Folge.
 
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) -1.3 %, Rohöl Brent (BZ=F) -2.1 %, Weizen (ZW=F) -2.4 %, Gold (GC=F) -1.9 %, Erdgas (NG=F) -23.1 %, Volatilitätsindex VIX (^VIX) -11.3 %, US-Zinsen 10 Jahre (^TNX) +1.1 %, Euro in Dollar (EURUSD=X) -0.5 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) -3.9 %, Rohöl Brent (BZ=F) -4.2 %, Weizen (ZW=F) -1.7 %, Gold (GC=F) -2.3 %, Erdgas (NG=F) -20.3 %, Volatilitätsindex VIX (^VIX) -8.5 %, US-Zinsen 10 Jahre (^TNX) +1.1 %, Euro in Dollar (EURUSD=X) -0.5 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| AAPL | neutral | Die Makroökonomischen Indikatoren zeigen gemischte Trends, wobei der Erdgaspreis stark abgetaucht ist, während andere Rohstoffe und Zinssätze eher stabil sind. Die Schlagzeilen sind positiv, da sie Apple und seine Konkurrenten positiv betonen. Allerdings gibt es auch negative Indikatoren, wie der Sinken von Rohölpreisen und die Rückgang von Einnahmen in der Energiebranche, was einen neutralen Standpunkt rechtfertigt. | TSLA, MSFT, GOOGL, CL=F, Tesla, Semiconductor Index, Technology Sector, Oil Prices |
-| MSFT | neutral | Die Schlagzeilen sind gemischt und weisen weder klare positive noch negative Trends hin. Das Makroenvironment zeigts einige negative Trends, wie bei Erdgas, aber auch einige positive, wie bei der Abkühlung von AI-Spending-Sorgen. Die 5-Tage-Performance von MSFT ist positiv, was zumindest kurzfristig eine positive Dynamik bietet. | INTC, AMZN, GOOGL, FB, CL=F, Semiconductor Market, Cloud Services Competitiveness, Advertising Revenues, Global Economic Conditions |
-| NVDA | neutral | Die aktuelle Makroenvironement zeigt Mischsignale, wobei die meisten Werte nur geringfügig verändert sind. In den Schlagzeilen wird keine klare positive oder negative Richtung deutlich, lediglich einige zentrale Themen wie den Mikrochipmangel und die Zinssatzentwicklung werden erwähnt. | AMD, MSFT, INTC, CL=F, UNG, Semiconductor Industry, Tech Market Trends, Chip Shortages, Interest Rates |
-| AMZN | neutral | Die Makrodaten weisen einige variierte Trends auf, mit einem gemischten Einfluss auf Amazon. Die negative Entwicklung des Erdgases könnte auf die Energiekosten Einfluss nehmen, während der VIX-Index abgefallen ist, was eine allgemeinere Stabilität im Markt suggeriert. Die positiven Bewertungen der Amazon-Aktie in den letzten fünf Tagen deuten auf aktuelle Stabilität hin, obwohl es auch negative Schlagzeilen gibt, die eine vorsichtige Haltung nahelegen. | AMZN, AMZN.DE, ADS.DE, CL=F, FB, Krypto-Markt, E-Commerce, Digitalisierung |
-| GOOGL | neutral | Die Schlagzeilen zeigen eine Mischung aus positiven und negativen Nachrichten, wobei es sich um technische und marktliche Entwicklungen handelt, die sowohl für Google als auch für die anderen genannten Unternehmen relevant sind. | GOOGL, AMZN, FB, NFLX, INTC, AWS, E-Commerce, Social Media, Streaming |
-| META | neutral | Die Makroindikatoren weisen ein gemischtes Bild auf, mit einem starken Fall im Erdgaspreis, was möglicherweise positive Auswirkungen auf Kosten hat, aber auch starker Volatilität. Die Aktie selbst hat sich in den letzten fünf Tagen positiv entwickelt, was ein optimistisches Signal darstellt. Allerdings gibt es einige Risiken, die die Aktie beeinflussen können, insbesondere im Hinblick auf ihre Abhängigkeiten und Konkurrenz. | FB, AMZN, NFLX, INTC, AAPL, Zulieferer, Großkunden, Konkurrenten, Technologie-Index |
-| JPM | neutral | Die makroökonomischen Indikatoren deuten auf eine allgemeine Stabilisierung hin, während der Aktienmarkt kurzfristig positiv reagiert. Die Schlagzeilen betreffen hauptsächlich präzisionsmedizinische Konferenzen, was für JPM in diesem Bereich positiv ist. Allerdings gibt es einige negative Aspekte, wie die fallenden Rohstoffe und die Börsenbelastungen durch politische Ereignisse. | JPM, US-Ersteiger, Börsen, Zinssatzpolitik |
-| XOM | neutral | Die Makroökonomische Daten sind gemischt, mit gemischten Trends in Rohöl, Erdgas und Gold. Die Aktie XOM hat kurzfristig einen positiven Trend, aber es gibt einige geopolitische Risiken und Volatilität im Energie-Sektor. | CL=F, SLB, CVX, BP, Kohlenhydrate-Straßengarantie, OPEC+, Erdölpreise, Energiepolitik |
-| KO | neutral | Die aktuellen Entwicklungstrends zeigen gemischte Indikatoren. Eine positive Richtung zeigt der Börsenkurs von Coca-Cola KO, der angetrieben wird durch ein geringeres VIX und eine stärkere US-Zinsenraten, was zu einem allgemeinen Anstieg von Aktien führen kann. Allerdings gibt es auch einige negative Indikatoren, darunter die herabgesetzten Prognosen für PepsiCo und die erhöhten Energiepreise, die durch das Erdgas-Preisanstieg von -23.13% und die zunehmende Unbeständigkeit in der US-Elektrizitätserzeugung verursacht werden. Die Getränke-Industrie, die eine wichtige Rolle in KO spielt, zeigt au | KKCO, PEP, TM, MMM, CL=F, US-Elektrizitätserzeugung, Getränke-Industrie, Energiepreise, Konsumgüter |
-| SPY | neutral | Der Makro-Markt signalisiert eine gemischte Entwicklung, wobei die VIX und US-Zinsen leicht steigen, während Rohstoffe abfallen. Geopolitische und technologische Schlagzeilen dehnen das Risiko, aber es gibt auch positive Aspekte wie eine gesteigerte Diversifikation. Die Aktien selbst zeigten eine mäßig positive Entwicklung in den letzten Tagen. | GOOG, AMZN, MSFT, QCOM, CL=F, Technologie, Wirtschaftswachstum, FED-Rate, Geopolitik |
-| SH | neutral | Die makroökonomischen Indikatoren zeigen eher positive Trends, da Rohstoffe und der Volatilitätsindex abklingen. Allerdings hat die Aktie selbst in den letzten fünf Tagen einen negativen Trend. Die Schlagzeilen deuten auf zukünftige Strategien hin, die aber im Moment noch unklar sind. Die verbundenen Aktien HNQ und HBM haben ebenfalls negative Trends, was ein weiteres Negativsignal ist. | HNQ, HBM, E-Mobilität, Hydrogen Economy, Batterietechnologie |
-| PSQ | negativ | Die schlagzeilen deuten auf ein bearischer Marktzustand hin, insbesondere im Tech-Sektor. Zusätzlich liegt ein Fall des Rohölpreises vor, was den PSQ als Rohölproduzenten potenziell negativ beeinflussen könnte. Das Makro-Klima zeigt eine allgemeine Stärkung des US-Dollars und erhöhte Zinsen, was Aktien allgemein unter Druck setzt. | SHW, VWO, BBD, Trade Krieg, Globaler Wirtschaftswachstum, Bauwirtschaft |
-| ANT | neutral | Die Makrolage zeigt eine gemischte Entwicklung, wobei einige Rohstoffe und Aktien steigen, während andere fallen. Die Schlagzeilen weisen auf wachsende geopolitische Spannungen hin, die sich möglicherweise negativ auf die Technologiebranche auswirken können. Allerdings gibt es auch positive Aspekte wie die Steigerung der 5G-Infrastruktur und die wachsende Bedeutung von KI. | ANTG, AVGO, AMD, NVDA, CL=F, OIH, Semiconductor Industry Trends, Chip Shortage, 5G Infrastructure, Geopolitical Tensions in Semiconductor Supply |
-| TSLA | neutral | Die Makroindikatoren weisen gemischte Trends auf, mit negativen und positiven Elementen. Im Vergleich zu den 5-Tage-Performance der Tesla-Aktie ist sie eher neutral, da der Kurs abgenommen hat. Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern berichten über unterschiedliche Themen, die unterschiedliche Auswirkungen auf das Unternehmen haben können. | CAT, AMD, GOOGL, NIO, CL=F, Semikondensatoren, Autofirmen, Cloud-Computing, Elektrofahrzeuge |
-| PLTR | neutral | Die Makroindikatoren weisen keine starke Trends auf, die PLTR direkt beeinflussen. Die aktuellen Schlagzeilen sind gemischt, wobei einige positiv, andere neutral oder sogar negativ sind. Die abhängigen Aktien in den thematischen Bereichen sind in verschiedenen Richtungen bewegt, was das Gesamtrisiko für PLTR balanciert. | VRTX, AMZN, SHOP, NFLX, SQ, Remote Work Trends, Healthcare Tech, Subscription Services, SaaS Market |
-| COIN | negativ | Die kryptoverwandelt COIN hat Schwierigkeiten mit starker Volatilität und negativen Schlagzeilen. Obwohl es kurzfristig gestiegen ist, sind die allgemeinen Trends und die negativen Nachrichten besorgniserregend. | NFLX, AMZN, AAPL, BTC-USD, Streaming-Dienste, E-Commerce, Kryptowährungen, Börsenentwicklung |
-| AMD | negativ | Die aktuelle Makrolage zeigt allgemeine Schwächen, insbesondere in der Energiebranche, wobei der Erdgaspreis deutlich gefallen ist. Die Schlagzeilen deuten darauf hin, dass AMD und der Chipmärkte insgesamt Schwierigkeiten haben, was auch den Markt für andere Technologieunternehmen beeinträchtigt. Dies deutet auf negative Trends hin, insbesondere wenn die KI-Blase weiter einbricht. | INTC, NVDA, MSFT, CL=F, Semikonduktortechnologie, Chipmärkte, Technologie-Markt, Energiepreise |
-| SMCI | neutral | Die Makro-Marktindikatoren sind gemischt, mit negativen Trends bei Erdgas und Super Micro selbst, während andere Rohstoffe leichte Verluste zeigen. Schlagzeilen deuten auf verschiedene Entwicklungen hin, die sowohl positive als auch negative Auswirkungen haben könnten. | VRTX, GILD, AMGN, CL=F, OIH, Biotech, Pharmazeutische Industrie, Genetische Therapien, Crude Oil |
+| AAPL | neutral | Die Schlagzeilen beziehen sich hauptsächlich auf Konkurrenz und allgemeine Trends in der Technologiebranche, die für Apple keine direkten Risiken darstellen. Der 5-tage-Performance-Wechsel von 0,41% ist im aktuellen Kontext keinerlei Anlass für einen deutlichen Optimismus oder Pessimismus. | TSLA, MSFT, GOOGL, FB, CL=F, Semikondensatoren, Smartphone-Markt, Cloud-Dienste, Sozialmedien |
+| MSFT | negativ | Die Schlagzeilen weisen auf mögliche Schwachstellen im Business von Microsoft hin, insbesondere bei KI und Cloud-Dienstleistungen. Neben dem Hackerangriff auf Google gibt es auch Konkurrenz in diesem Bereich, was das Wettbewerbsfeld schwieriger gestaltet. | INTC, AMZN, GOOGL, FB, CL=F, Semikonductoren-Markt, Cloud-Dienstleistungen, Wettbewerbslage im Tech-Sektor, Digitalisierung |
+| NVDA | negativ | Jensen Huang, CEO von Nvidia, wurde als möglicher Nachfolger genannt, was Unsicherheit in der Führungskraft hervorrufen könnte. Zudem zeigen die technischen Kursentwicklungen von AMD und Microsoft, dass die Branche insgesamt Unsicherheiten trägt. | AMD, MSFT, GOOGL, CL=F, 半导体行业, 科技股表现, 经济增长, 地缘政治 |
+| AMZN | positiv | Die Schlagzeilen deuten auf eine wachsende Wertschätzung durch Anleger hin, die Amazon aufgrund seiner stark wachsenden Cloud-Dienste ansehen. Zudem gibt es keine konkreten negativen Faktoren, die den Geschäftszugang beeinträchtigen würden. | AMZN, GOOGL, NFLX, BABA, CL=F, Cloud-Dienste, E-Commerce, Streaming, Geopolitische Spannungen |
+| GOOGL | negativ | Die aktuellen Schlagzeilen weisen auf einen angemeldeten Hack bei Google hin, der das Risiko in der AI-Rennschwemme erhöht und den Börsenpreis negativ beeinflusst. | GOOGL, AMZN, MSFT, NFLX, FB, CL=F, Digitalisierung, Wolke, Werbung, Streaming |
+| META | neutral | Die Makrolage zeigt gemischte Trends, aber keine deutlichen negativen Einflüsse auf Meta. Die Schlagzeilen deuten an, dass das Unternehmen einige Herausforderungen hat, insbesondere in Bezug auf Rechtsstreitigkeiten und mögliche Werteinbußen. Allerdings sind positive Trends in der AI-Branche vorhanden, die Potenziale für die Zukunft der Firma schmücken. Die verbundenen Aktien zeigen ebenfalls gemischte Trends, was Indikator für eine stabile, aber nicht explosive Entwicklung der Branche ist. | FB, NFLX, AMZN, AAPL, GOOGL, Social Media Trends, Advertising Industry, Cloud Computing, Telecommunication Services |
+| JPM | neutral | Derzeit sind keine spezifischen negativen Faktoren erkennbar, die das Geschäft von JPM direkt beeinflussen. Die Schlagzeilen beziehen sich auf Veranstaltungen des J.P. Morgan Healthcare Conferences und weisen keine negativen Auswirkungen auf JPM selbst hin. | JPMC, AAPL, MSFT, CL=F, OIL, US-Wirtschaft, Banks-F融hre, Technologie, Erdgas-Preise |
+| XOM | neutral | Die makroökonomischen Indikatoren weisen gemischte Trends auf, mit erheblicher Abwertung des Erdgases, während andere Rohstoffpreise stabil sind. Die Aktie von ExxonMobil hat sich im letzten Tag gut entwickelt. Die Schlagzeilen deuten auf positive Aufmerksamkeit hin, was den Markt positiv beeinflussen könnte. Allerdings gibt es keine spezifischen negativen Faktoren, die die aktuelle Situation beeinträchtigen. | CL=F, PTR, CVX, SLB, OIL, Kreuzung OPEP+, Erdölpreise, Erdölproduzenten, Erdölzirkel |
+| KO | neutral | Die aktuellen Makroindikatoren weisen variierende Trends hin, ohne einen klaren negativen oder positiven Einfluss zu bieten. Die Schlagzeilen zeigen, dass Coca-Cola sowohl positive als auch negative Entwicklungsmeldungen hat, was den Kurs stabilisieren könnte. Die verbundenen Aktien und Themen zeigen keine klaren Risiken oder Chancen, die das Geschäft von Coca-Cola direkt betreffen würden. | AAPL, PEP, GNW.DE, CL=F, OIL, Technologie Marktbearbeitung, Konkurrenten, Zulieferer, Energiepreise |
+| SPY | neutral | Der Kurs von SPY hat sich in den letzten fünf Tagen stabil gehalten, mit einem Plus von 0.65%. Obwohl einige ETFs negativ beeinflusst wurden, liegt die Aktivität im großen Ganzen im Bereich des Normals. Die geopolitischen Risiken, wie sie im Text erwähnt werden, haben keinen direkten Einfluss auf SPY. Die makroökonomischen Indikatoren sind variabel, aber nicht überwältigend negativ oder positiv. | TLT, EEM, AGG, DBC, TLH, USA-Libor, Zinsen, Globaler Konflikte, Inflation |
+| SH | neutral | Die Schlagzeilen weisen keine klaren Indikatoren auf, dass der S&P 500 in der Nähe steigen wird. Die Rohstoffpreisbewegungen und die Abkühlung der Marktangst (VIX) dehnen das neutrale Feld aus. Die verbundenen Aktien weisen verschiedene Trends auf, die für SH irrelevant sind, da SH den S&P 500 direkt abbildet. | SHS, BMW.DE, RWE.DE, E.ON.DE, COF1.DE, Europäische Automobilsektor, Energiewende, Klimapolitik, Naturkatastrophen |
+| PSQ | positiv | Die aktuellen Schlagzeilen deuten auf steigende Zinsraten und negativeren Outlooks für Technologiefirmen hin. Da PSQ den Gegenteil des Nasdaq-100 abbildet, sprechen diese Faktoren positiv für die Aktie. | TSLA, GM, F, CL=F, Elektromobilität, Globaler Ölmarkt, Automobilemärkte, US-China-Konflikte |
+| ANT | neutral | Die aktuellen Entwicklungshinweise und Schlagzeilen deuten weder auf klare positive noch negative Trends hin. Obwohl der Kurs gestiegen ist, gibt es keine offensichtlichen positiven oder negativen Faktoren, die die aktuelle Situation beeinflussen. Die abhängigkeiten zu Amazon, Netflix und Google sind eher neutral, da die Trends variieren. Das Erdgas-Preisaufkommen könnte auf den Energiesektor einen Einfluss haben, jedoch ist der direkte Einfluss auf COIN gering. | AMZN, NFLX, GOOGL, CL=F, OIH, AWS, Streaming, Ad Tech, Energiepreise |
+| TSLA | neutral | Die Schlagzeilen beziehen sich hauptsächlich auf Elon Musks Aktivitäten und AI-Chips, was keinen direkten Einfluss auf Tesla hat. Die technischen Daten sind gemischt, aber keines dieser Faktoren dehnt sich negativ aus, ohne einen konkreten, aktuellen Grund. | CAT, GM, AAPL, INTC, CL=F, Semiconductor shortages, EV market trends, chip shortages, auto industry regulations |
+| PLTR | negativ | Michael Burry, ein bekannter Investmentguru, shorten die Aktie von Palantir erneut. Dies deutet auf negative Prognosen hin, insbesondere in Bezug auf den AI-B bubble. Diese Aktivität könnte die Marktteilnehmer abhalten, weitere Investitionen in die Firma zu tätigen. | VRTX, AMZN, ZIOP, CSCO, CL=F, digitale Gesundheitswirtschaft, remoter Arbeiten, Investitionen in AI und ML, Technologie-Zusammenarbeit |
+| COIN | neutral | Die makroökonomischen Indikatoren weisen ein gemischtes Bild auf, mit einem signifikanten Fall des Erdgaspreises, der aber den COIN-aktien nicht direkt beeinflussen sollte. Die Schlagzeilen beziehen sich hauptsächlich auf das Unternehmen Coinbase und andere Firmen, die keine direkten Verbindungen zum COIN-Business haben. Die Technologietrends und Themen, die genannt sind, könnten sich im langfristigen Auswirkungen auf das Unternehmen, aber in den nächsten Wochen keine direkten Einflüsse sein. | SQ, XLNX, AMD, NVDA, OCTO, Semikondensator-Markt, FPGA-Technologie, Kryptowährung, Blockchain |
+| AMD | neutral | Die Schlagzeilen beziehen sich größtenteils auf zukünftige Entwicklungen oder allgemeine Marktberichte. Die technischen und fundamentalen Indikatoren des Unternehmens AMD sind flach, und es gibt keine konkreten negativen Faktoren, die die Aktie in den nächsten Wochen direkt beeinträchtigen. | INTC, NVDA, TXN, CL=F, Semikonduktor-Markt, Memory-Markt, Energiemarkt, Kostenstauungen |
+| SMCI | neutral | Die Schlagzeilen weisen sowohl auf positive als auch negative Aspekte hin. Es gibt jedoch keinen konkreten, aktuellen Grund, der die Lage der Aktie negativ beeinflusst, ohne dass das auf spezifische Faktoren basiert, die die Firma direkt treffen. | CO, VRTX, GILD, CL=F, OIL, Corporation Acquisition, Biotech Sector Trends, Pharmaceuticals Industry, Crude Oil Prices |
 
 ## Vorgemerkte Neuprüfungen erledigt
 
-- MSFT: 14 Meldung(en) seit 2026-12-25T07:06, zuletzt: positive Nachricht über Azure, die Potenzial für das Unternehmen offenbart und den Markt zum Wachstum motiviert. Dieses Ereignis könnte die strategische Grundlage für Microsoft ändern.
-- AMZN: 5 Meldung(en) seit 2026-12-25T07:23, zuletzt: 
-- NVDA: 28 Meldung(en) seit 2026-12-25T10:57, zuletzt: firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft)
-- GOOGL: 11 Meldung(en) seit 2026-12-25T10:57, zuletzt: 
-- KO: 4 Meldung(en) seit 2026-12-25T20:22, zuletzt: 
-- ANT: 14 Meldung(en) seit 2026-12-26T04:29, zuletzt: 
-- AAPL: 4 Meldung(en) seit 2026-12-27T15:08, zuletzt: 
-- META: 3 Meldung(en) seit 2026-12-27T16:33, zuletzt: 
-- JPM: 4 Meldung(en) seit 2026-12-27T20:03, zuletzt: 
-- SMCI: 3 Meldung(en) seit 2026-12-28T11:29, zuletzt: 
-- AMD: 7 Meldung(en) seit 2026-12-28T11:54, zuletzt: 
-- SPY: 1 Meldung(en) seit 2026-12-28T13:34, zuletzt: nebenbei vorkommende positive Entwicklung der Dividendenszene, aber Unsicherheit im Markt
-- COIN: 4 Meldung(en) seit 2026-12-28T14:04, zuletzt: 
-- TSLA: 4 Meldung(en) seit 2026-12-28T15:54, zuletzt: 
+- AMD: 14 Meldung(en) seit 2026-12-28T22:04, zuletzt: 
+- JPM: 2 Meldung(en) seit 2026-12-28T22:34, zuletzt: 
+- TSLA: 9 Meldung(en) seit 2026-12-28T22:34, zuletzt: 
+- AMZN: 4 Meldung(en) seit 2026-12-28T23:04, zuletzt: 
+- AAPL: 4 Meldung(en) seit 2026-12-28T23:34, zuletzt: 
+- COIN: 7 Meldung(en) seit 2026-12-29T01:04, zuletzt: 
+- NVDA: 13 Meldung(en) seit 2026-12-29T01:34, zuletzt: 
+- ANT: 14 Meldung(en) seit 2026-12-29T01:34, zuletzt: Das Schlagzeilenthema betrifft Anthropic, eine Firma, die sich auf KI-Forschung spezialisiert hat. Obwohl Anthropic keine direkte Tochtergesellschaft oder direkte Abhängigkeit von ANT ist, könnte eine mögliche Partnerschaft oder Konkurrenzpotenzial auf das Geschäft von ANT einwirken. Dieses Ereignis
+- MSFT: 5 Meldung(en) seit 2026-12-29T04:34, zuletzt: firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze).
+- META: 5 Meldung(en) seit 2026-12-29T12:34, zuletzt: Meta faces a $45.8 billion legal tally, which is a firm-specific event with significant financial implications, requiring further scrutiny.
+- SMCI: 3 Meldung(en) seit 2026-12-29T12:52, zuletzt: 
+- XOM: 1 Meldung(en) seit 2026-12-29T13:42, zuletzt: firmenspezifisches Ereignis, das die Grundlage ändert. Die Schlagzeile deutet auf eine relevante Zukunftsvision für ExxonMobil hin, die die Strategie betreffen könnte.
+- GOOGL: 5 Meldung(en) seit 2026-12-29T14:31, zuletzt: Firmenereignis: Cyber Breach bei Google Cloud, potentiell negative Auswirkungen auf Geschäft und Reputation
+- KO: 2 Meldung(en) seit 2026-12-29T14:36, zuletzt: 
 
 ## Ideen des Sprachmodells
 
-Basierend auf den Ergebnissen und der Nachbetrachtung, sind einige Schwachstellen sichtbar, insbesondere im Hinblick auf die fehlende Aktivierung aufgrund Firmen- oder Schlagzeilen-Spezifizität. Vorschläge zur Verbesserung der Strategie umfassen neue Parametervarianten und die Integration von Nachrichtenanalyse in die Regeln.
+Basierend auf den Ergebnissen und den gegebenen Bausteinen, wird vorgeschlagen, neue Strategie-Varianten zu entwickeln, die die aktuellen Tendenzen und das RSI-Verhalten berücksichtigen. Diese Varianten zielen darauf ab, die bisherigen Schwächen, wie die fehlende Aktivierungsregelung und die Ignorierung relevanter Nachrichten, zu verbessern.
 
-- trend_rsi(5, 20, 50, 120): Erhöhung des Trend-Tagen um 25 Tage könnte die Reaktion auf langfristige Trends verbessern.
-- rsi_reversion(2, 25, 70): Kürzere RSI-Perioden könnten schnellerer Reaktion auf Umschwünge ermöglichen.
-- sma_cross(20, 50): Geringere Schnell-SMA-Perioden könnten höhere Handelsaktivität generieren.
-- trend_rsi(5, 20, 70, 200): Erhöhung des Trend-Tagen um 150 Tage könnte langfristige Trends besser berücksichtigen.
-- rsi_reversion(2, 20, 65): Verkürzung der RSI-Perioden könnte schnellerer Reaktion auf Umschwünge ermöglichen.
-- sma_cross(10, 50): Kürzere Schnell-SMA-Perioden könnten höhere Handelsaktivität generieren.
+- rsi_reversion(2, 10, 60): Erweiterung des Verkaufs-Parameters um 5 Punkte, um eine höhere Sicherheit bei Verkaufs-decisionen zu gewährleisten.
+- sma_cross(15, 100): Kürzere Zeitreihen für Schnell-SMA und längere Zeitreihen für Langsam-SMA, um rasche Trends schneller zu identifizieren.
+- trend_rsi(4, 25, 75, 150): Erhöhung der Periode für die Trend-Identifikation, um langfristige Tendenzen besser zu erkennen.
+- rsi_reversion(5, 20, 55): Erhöhung der RSI-Periode, um langfristigere Kursbewegungen zu berücksichtigen.
+- sma_cross(10, 100): Kürzere Zeitreihen für Schnell-SMA und längere Zeitreihen für Langsam-SMA, um schnelle Trends besser zu identifizieren.
+- trend_rsi(3, 30, 80, 120): Erhöhung der Periode für die Trend-Identifikation, um langfristige Tendenzen besser zu erkennen.
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

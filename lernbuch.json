@@ -1,0 +1,2196 @@
+{
+  "trades": [
+    {
+      "id": "AAPL:trade-2",
+      "symbol": "AAPL",
+      "kauf": "2026-12-18",
+      "verkauf": "2026-12-21",
+      "netto_pct": 1.05,
+      "markt_pct": 0.56,
+      "gebuehren": 0.7,
+      "pnl": 7.12
+    },
+    {
+      "id": "SH:trade-2",
+      "symbol": "SH",
+      "kauf": "2026-12-18",
+      "verkauf": "2026-12-22",
+      "netto_pct": -0.13,
+      "markt_pct": 0.18,
+      "gebuehren": 0.7,
+      "pnl": -1.25
+    },
+    {
+      "id": "PSQ:trade-2",
+      "symbol": "PSQ",
+      "kauf": "2026-12-18",
+      "verkauf": "2026-12-22",
+      "netto_pct": 1.32,
+      "markt_pct": 0.18,
+      "gebuehren": 0.7,
+      "pnl": 13.1
+    },
+    {
+      "id": "KO:trade-2",
+      "symbol": "KO",
+      "kauf": "2026-12-18",
+      "verkauf": "2026-12-23",
+      "netto_pct": 0.03,
+      "markt_pct": 0.97,
+      "gebuehren": 0.7,
+      "pnl": 0.27
+    },
+    {
+      "id": "JPM:trade-2",
+      "symbol": "JPM",
+      "kauf": "2026-12-18",
+      "verkauf": "2026-12-24",
+      "netto_pct": 1.98,
+      "markt_pct": 1.77,
+      "gebuehren": 0.7,
+      "pnl": 18.06
+    }
+  ],
+  "ideen": {
+    "rsi_reversion(2, 10, 60)": {
+      "family": "rsi_reversion",
+      "params": [
+        2,
+        10,
+        60
+      ],
+      "seit": "2026-12-29"
+    },
+    "sma_cross(15, 100)": {
+      "family": "sma_cross",
+      "params": [
+        15,
+        100
+      ],
+      "seit": "2026-12-29"
+    },
+    "trend_rsi(4, 25, 75, 150)": {
+      "family": "trend_rsi",
+      "params": [
+        4,
+        25,
+        75,
+        150
+      ],
+      "seit": "2026-12-29"
+    },
+    "rsi_reversion(5, 20, 55)": {
+      "family": "rsi_reversion",
+      "params": [
+        5,
+        20,
+        55
+      ],
+      "seit": "2026-12-29"
+    },
+    "trend_rsi(3, 30, 80, 120)": {
+      "family": "trend_rsi",
+      "params": [
+        3,
+        30,
+        80,
+        120
+      ],
+      "seit": "2026-12-29"
+    },
+    "rsi_reversion(2, 10, 56)": {
+      "family": "rsi_reversion",
+      "params": [
+        2,
+        10,
+        56
+      ],
+      "seit": "2026-12-29"
+    },
+    "rsi_reversion(2, 20, 65)": {
+      "family": "rsi_reversion",
+      "params": [
+        2,
+        20,
+        65
+      ],
+      "seit": "2026-12-29"
+    },
+    "sma_cross(12, 200)": {
+      "family": "sma_cross",
+      "params": [
+        12,
+        200
+      ],
+      "seit": "2026-12-29"
+    },
+    "rsi_reversion(2, 8, 70)": {
+      "family": "rsi_reversion",
+      "params": [
+        2,
+        8,
+        70
+      ],
+      "seit": "2026-12-29"
+    },
+    "trend_rsi(2, 25, 70, 100)": {
+      "family": "trend_rsi",
+      "params": [
+        2,
+        25,
+        70,
+        100
+      ],
+      "seit": "2026-12-29"
+    },
+    "rsi_reversion(2, 16, 50)": {
+      "family": "rsi_reversion",
+      "params": [
+        2,
+        16,
+        50
+      ],
+      "seit": "2026-12-29"
+    },
+    "trend_rsi(4, 20, 70, 200)": {
+      "family": "trend_rsi",
+      "params": [
+        4,
+        20,
+        70,
+        200
+      ],
+      "seit": "2026-12-29"
+    }
+  },
+  "seit": "2026-12-20",
+  "beobachtet": {
+    "breakout(20, 10)|aufwaerts": {
+      "trades": 2,
+      "laufend": 2,
+      "netto_pct": -0.68,
+      "vorsprung_pct": -0.15,
+      "t": null,
+      "quartale": 1
+    },
+    "breakout(55, 10)|aufwaerts": {
+      "trades": 2,
+      "laufend": 2,
+      "netto_pct": -0.68,
+      "vorsprung_pct": -0.15,
+      "t": null,
+      "quartale": 1
+    },
+    "breakout(100, 10)|aufwaerts": {
+      "trades": 2,
+      "laufend": 2,
+      "netto_pct": -0.68,
+      "vorsprung_pct": -0.15,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(5, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(5, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(5, 200)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(5, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(10, 50)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(10, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(10, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(10, 200)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(10, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(20, 30)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(20, 30)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(20, 50)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(20, 50)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(20, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(20, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(20, 200)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(20, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(50, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(50, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(50, 200)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "sma_cross(50, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(2, 10, 70)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(2, 10, 70)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(2, 20, 70)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(2, 20, 70)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(2, 30, 50)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(2, 30, 70)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(2, 30, 70)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(5, 20, 50)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(5, 20, 50)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(5, 20, 70)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(5, 20, 70)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(5, 30, 50)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(5, 30, 50)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(5, 30, 70)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(5, 30, 70)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "breakout(55, 50)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "breakout(55, 50)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "breakout(100, 50)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "breakout(100, 50)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(2, 10, 70, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(2, 10, 70, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(2, 10, 70, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(2, 20, 70, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(2, 20, 70, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(2, 20, 70, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(2, 30, 50, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(2, 30, 70, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(2, 30, 70, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(2, 30, 70, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 20, 50, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 20, 50, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 20, 50, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 20, 70, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 20, 70, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 20, 70, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 30, 50, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 30, 50, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 30, 50, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 30, 70, 100)|abwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 30, 70, 100)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    },
+    "trend_rsi(5, 30, 70, 200)|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91,
+      "t": null,
+      "quartale": 1
+    }
+  },
+  "aenderungen": [
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "rsi_reversion(2, 10, 50)|aufwaerts",
+      "stand": "pausiert",
+      "beleg": "9 355 Trades seit 2003, -0,40 % je Trade gegen den Markt",
+      "anzahl": 9355,
+      "symbole": [
+        "AAPL"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "rsi_reversion(5, 30, 50)|seitwaerts",
+      "stand": "pausiert",
+      "beleg": "4 881 Trades seit 2003, -0,27 % je Trade gegen den Markt",
+      "anzahl": 4881,
+      "symbole": [
+        "AAPL",
+        "TSLA"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "rsi_reversion(2, 10, 56)|seitwaerts",
+      "stand": "pausiert",
+      "beleg": "65 098 Trades seit 2003, -0,37 % je Trade gegen den Markt (Schnitt des Bausteins)",
+      "anzahl": 65098,
+      "symbole": [
+        "MSFT"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "rsi_reversion(2, 20, 65)|aufwaerts",
+      "stand": "pausiert",
+      "beleg": "104 088 Trades seit 2003, -0,41 % je Trade gegen den Markt (Schnitt des Bausteins)",
+      "anzahl": 104088,
+      "symbole": [
+        "MSFT"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "sma_cross(20, 50)|aufwaerts",
+      "stand": "pausiert",
+      "beleg": "2 820 Trades seit 2003, -0,55 % je Trade gegen den Markt",
+      "anzahl": 2820,
+      "symbole": [
+        "NVDA",
+        "KO"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "sma_cross(12, 200)|seitwaerts",
+      "stand": "pausiert",
+      "beleg": "30 168 Trades seit 2003, -0,53 % je Trade gegen den Markt (Schnitt des Bausteins)",
+      "anzahl": 30168,
+      "symbole": [
+        "GOOGL"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "trend_rsi(5, 30, 70, 100)|aufwaerts",
+      "stand": "pausiert",
+      "beleg": "4 675 Trades seit 2003, -0,35 % je Trade gegen den Markt",
+      "anzahl": 4675,
+      "symbole": [
+        "GOOGL"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "rsi_reversion(2, 8, 70)|aufwaerts",
+      "stand": "pausiert",
+      "beleg": "104 088 Trades seit 2003, -0,41 % je Trade gegen den Markt (Schnitt des Bausteins)",
+      "anzahl": 104088,
+      "symbole": [
+        "JPM"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "rsi_reversion(2, 10, 70)|seitwaerts",
+      "stand": "pausiert",
+      "beleg": "5 262 Trades seit 2003, -0,30 % je Trade gegen den Markt",
+      "anzahl": 5262,
+      "symbole": [
+        "KO"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "rsi_reversion(2, 16, 50)|abwaerts",
+      "stand": "pausiert",
+      "beleg": "79 345 Trades seit 2003, -0,31 % je Trade gegen den Markt (Schnitt des Bausteins)",
+      "anzahl": 79345,
+      "symbole": [
+        "SH",
+        "SMCI"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "rsi_reversion(2, 20, 50)|abwaerts",
+      "stand": "pausiert",
+      "beleg": "9 590 Trades seit 2003, -0,33 % je Trade gegen den Markt",
+      "anzahl": 9590,
+      "symbole": [
+        "COIN"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "trend_rsi(4, 20, 70, 200)|aufwaerts",
+      "stand": "pausiert",
+      "beleg": "188 198 Trades seit 2003, -0,41 % je Trade gegen den Markt (Schnitt des Bausteins)",
+      "anzahl": 188198,
+      "symbole": [
+        "AMD"
+      ]
+    },
+    {
+      "zeit": "2026-12-29T21:33:30+00:00",
+      "strategie": "rsi_reversion(2, 30, 70)|seitwaerts",
+      "stand": "pausiert",
+      "beleg": "7 516 Trades seit 2003, -0,48 % je Trade gegen den Markt",
+      "anzahl": 7516,
+      "symbole": [
+        "AMD"
+      ]
+    }
+  ],
+  "stand": {},
+  "versuche": {
+    "rsi_reversion(2, 10, 60)|abwaerts": {
+      "family": "rsi_reversion",
+      "params": [
+        2,
+        10,
+        60
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.111
+    },
+    "rsi_reversion(2, 10, 60)|volatil": {
+      "family": "rsi_reversion",
+      "params": [
+        2,
+        10,
+        60
+      ],
+      "marktlage": "volatil",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.087
+    },
+    "sma_cross(15, 100)|volatil": {
+      "family": "sma_cross",
+      "params": [
+        15,
+        100
+      ],
+      "marktlage": "volatil",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.221
+    },
+    "rsi_reversion(5, 20, 55)|aufwaerts": {
+      "family": "rsi_reversion",
+      "params": [
+        5,
+        20,
+        55
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.059
+    },
+    "rsi_reversion(5, 20, 55)|seitwaerts": {
+      "family": "rsi_reversion",
+      "params": [
+        5,
+        20,
+        55
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.239
+    },
+    "rsi_reversion(5, 20, 55)|volatil": {
+      "family": "rsi_reversion",
+      "params": [
+        5,
+        20,
+        55
+      ],
+      "marktlage": "volatil",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.182
+    },
+    "sma_cross(10, 100)|volatil": {
+      "family": "sma_cross",
+      "params": [
+        10,
+        100
+      ],
+      "marktlage": "volatil",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.212
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 16, \"feld\": \"close\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 16, \"feld\": \"close\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "breakout(100, 20)",
+      "zufall_p": 0.121
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 40}}, {\"links\": {\"groesse\": \"abstand_hoch_pct\"}, \"vergleich\": \">\", \"rechts\": -5}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 10}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 40}}, {\"links\": {\"groesse\": \"abstand_hoch_pct\"}, \"vergleich\": \">\", \"rechts\": -5}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 10}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.027
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 125, \"feld\": \"close\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50, \"feld\": \"close\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 125, \"feld\": \"close\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50, \"feld\": \"close\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "breakout(100, 50)",
+      "zufall_p": 0.177
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\"}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"linie\": \"kijun\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"ichimoku\", \"linie\": \"senkou_b\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"linie\": \"kijun\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\"}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"linie\": \"kijun\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"ichimoku\", \"linie\": \"senkou_b\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"linie\": \"kijun\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.105
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 125}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 50}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 125}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(5, 20, 50, 100)",
+      "zufall_p": 0.035
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 34, \"linie\": \"kijun\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"fibonacci\", \"n\": 120, \"x\": 0.5}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 34, \"linie\": \"kijun\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 34, \"linie\": \"kijun\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"fibonacci\", \"n\": 120, \"x\": 0.5}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 34, \"linie\": \"kijun\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.136
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 55, \"feld\": \"close\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"feld\": \"close\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 55, \"feld\": \"close\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"feld\": \"close\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "breakout(55, 20)",
+      "zufall_p": 0.131
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10, \"linie\": \"oben\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10, \"linie\": \"oben\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.078
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50, \"feld\": \"close\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50, \"feld\": \"close\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "breakout(100, 50)",
+      "zufall_p": 0.168
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34, \"linie\": \"kijun\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34, \"linie\": \"kijun\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34, \"linie\": \"kijun\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34, \"linie\": \"kijun\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.206
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 55, \"feld\": \"close\"}}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"feld\": \"close\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 55, \"feld\": \"close\"}}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"feld\": \"close\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "breakout(55, 20)",
+      "zufall_p": 0.129
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"macd\", \"linie\": \"histogramm\"}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 10}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"macd\", \"linie\": \"histogramm\"}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 10}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.135
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50, \"feld\": \"close\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50, \"feld\": \"close\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "breakout(100, 50)",
+      "zufall_p": 0.137
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": 50}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 45}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": 50}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 45}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.229
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 25, \"feld\": \"close\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 25, \"feld\": \"close\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "breakout(100, 20)",
+      "zufall_p": 0.082
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 120}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 30}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 120}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 30}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.185
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 40, \"feld\": \"close\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 40, \"feld\": \"close\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "breakout(100, 50)",
+      "zufall_p": 0.12
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 60}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"fibonacci\", \"x\": 0.5}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"fibonacci\", \"x\": 0.5}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 60}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"fibonacci\", \"x\": 0.5}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"fibonacci\", \"x\": 0.5}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.117
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 6}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 6}, \"vergleich\": \">\", \"rechts\": 55}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 6}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 6}, \"vergleich\": \">\", \"rechts\": 55}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(5, 20, 55)",
+      "zufall_p": 0.089
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34, \"linie\": \"kijun\"}}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1.3}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34, \"linie\": \"kijun\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34, \"linie\": \"kijun\"}}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1.3}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34, \"linie\": \"kijun\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.012
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 10, \"feld\": \"close\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 100, \"feld\": \"close\"}}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 10, \"feld\": \"close\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "breakout(100, 10)",
+      "zufall_p": 0.1
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 22}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 22, \"linie\": \"kijun\"}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 60}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 22}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 22, \"linie\": \"kijun\"}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 22}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 22, \"linie\": \"kijun\"}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 60}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 22}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 22, \"linie\": \"kijun\"}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.21
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 250}, \"vergleich\": \">\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 50}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 250}, \"vergleich\": \">\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(5, 20, 50, 100)",
+      "zufall_p": 0.027
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30, \"linie\": \"oben\"}}, {\"links\": {\"groesse\": \"abstand_hoch_pct\"}, \"vergleich\": \">\", \"rechts\": -20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"ichimoku\", \"linie\": \"senkou_a\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30}}})|aufwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30, \"linie\": \"oben\"}}, {\"links\": {\"groesse\": \"abstand_hoch_pct\"}, \"vergleich\": \">\", \"rechts\": -20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"ichimoku\", \"linie\": \"senkou_a\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30}}}"
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.058
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 70}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 70}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(2, 10, 70, 100)",
+      "zufall_p": 0.099
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 65}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 65}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.117
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 60}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 60}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(2, 10, 60)",
+      "zufall_p": 0.111
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 65}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 65}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.126
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(2, 10, 50, 100)",
+      "zufall_p": 0.196
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 7}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"abstand_hoch_pct\"}, \"vergleich\": \"<\", \"rechts\": -10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 7}, \"vergleich\": \">\", \"rechts\": 55}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 7}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"abstand_hoch_pct\"}, \"vergleich\": \"<\", \"rechts\": -10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 7}, \"vergleich\": \">\", \"rechts\": 55}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.229
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 60}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 60}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(2, 10, 60)",
+      "zufall_p": 0.131
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.093
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 60}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 60}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(2, 10, 60)",
+      "zufall_p": 0.127
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"fibonacci\", \"n\": 120, \"x\": 0.5}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 75}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"fibonacci\", \"n\": 120, \"x\": 0.5}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 75}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.21
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 50}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(5, 20, 50, 200)",
+      "zufall_p": 0.146
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30, \"k\": 1.5, \"linie\": \"unten\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30, \"k\": 1.5}}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30, \"k\": 1.5, \"linie\": \"unten\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30, \"k\": 1.5}}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.244
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 250}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 70}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 250}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 70}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(5, 20, 70, 200)",
+      "zufall_p": 0.051
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 250}, \"vergleich\": \">\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 55}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 250}, \"vergleich\": \">\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 55}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.095
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 69}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 69}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(5, 20, 55)",
+      "zufall_p": 0.233
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10, \"k\": 1.5, \"linie\": \"unten\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10, \"k\": 1.5}}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10, \"k\": 1.5, \"linie\": \"unten\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10, \"k\": 1.5}}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.226
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 70}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 70}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(5, 20, 70, 100)",
+      "zufall_p": 0.217
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": -5}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 2.5}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": -5}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 2.5}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.027
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(14, 30, 50)",
+      "zufall_p": 0.09
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30, \"linie\": \"unten\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30}}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30, \"linie\": \"unten\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 30}}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.173
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 8}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 8}, \"vergleich\": \">\", \"rechts\": 55}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 8}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 8}, \"vergleich\": \">\", \"rechts\": 55}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(5, 20, 55)",
+      "zufall_p": 0.203
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": 50}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"ichimoku\", \"linie\": \"senkou_a\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 45}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": 50}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"ichimoku\", \"linie\": \"senkou_a\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 45}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.23
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1.3}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1.3}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(14, 30, 50)",
+      "zufall_p": 0.057
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 45}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 45}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.145
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 18}, \"vergleich\": \"<\", \"rechts\": 30}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 18}, \"vergleich\": \">\", \"rechts\": 50}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 18}, \"vergleich\": \"<\", \"rechts\": 30}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 18}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(14, 30, 50)",
+      "zufall_p": 0.234
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 50, \"k\": 1.5, \"linie\": \"unten\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 50, \"k\": 1.5}}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 50, \"k\": 1.5, \"linie\": \"unten\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 50, \"k\": 1.5}}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.053
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(5, 20, 50, 200)",
+      "zufall_p": 0.024
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 7}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1.6}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 7}, \"vergleich\": \">\", \"rechts\": 65}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 7}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1.6}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 7}, \"vergleich\": \">\", \"rechts\": 65}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.157
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(5, 30, 50, 100)",
+      "zufall_p": 0.091
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -8}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 4}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -8}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 4}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.096
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(5, 20, 50, 100)",
+      "zufall_p": 0.058
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.213
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"volumen_verhaeltnis\"}, \"vergleich\": \">\", \"rechts\": 1}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(14, 30, 50)",
+      "zufall_p": 0.061
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 30}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 65}})|seitwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 30}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 65}}"
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.028
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 33, \"feld\": \"close\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50, \"feld\": \"close\"}}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 33, \"feld\": \"close\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50, \"feld\": \"close\"}}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "breakout(55, 50)",
+      "zufall_p": 0.216
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"volumen_verhaeltnis\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 3}]}, \"ausstieg\": {\"links\": {\"groesse\": \"volumen_verhaeltnis\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": 1}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"volumen_verhaeltnis\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 3}]}, \"ausstieg\": {\"links\": {\"groesse\": \"volumen_verhaeltnis\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": 1}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.23
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"sma\", \"n\": 12}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 30}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"sma\", \"n\": 12}, \"vergleich\": \"<=\", \"rechts\": {\"groesse\": \"sma\", \"n\": 30}}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"sma\", \"n\": 12}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 30}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"sma\", \"n\": 12}, \"vergleich\": \"<=\", \"rechts\": {\"groesse\": \"sma\", \"n\": 30}}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "sma_cross(20, 30)",
+      "zufall_p": 0.056
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 34, \"linie\": \"kijun\"}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 60}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 34, \"linie\": \"kijun\"}}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 34, \"linie\": \"kijun\"}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 60}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 34, \"linie\": \"kijun\"}}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.066
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 70}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 70}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(2, 10, 70, 200)",
+      "zufall_p": 0.126
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 30}}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 30}}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.234
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 80}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 80}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(2, 20, 50, 100)",
+      "zufall_p": 0.046
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50}}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50}}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.174
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 60}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 60}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(2, 20, 50)",
+      "zufall_p": 0.154
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"fibonacci\", \"n\": 120, \"x\": 0.5}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"fibonacci\", \"n\": 120, \"x\": 0.5}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.086
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 4}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 4}, \"vergleich\": \">\", \"rechts\": 55}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 4}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 4}, \"vergleich\": \">\", \"rechts\": 55}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(5, 20, 55)",
+      "zufall_p": 0.123
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 75}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 30}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 75}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.206
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 80}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 80}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(2, 10, 50, 200)",
+      "zufall_p": 0.211
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 75}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 75}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.208
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"abstand_hoch_pct\", \"n\": 120}, \"vergleich\": \"<\", \"rechts\": -10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"abstand_hoch_pct\", \"n\": 120}, \"vergleich\": \"<\", \"rechts\": -10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(2, 10, 50)",
+      "zufall_p": 0.151
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10, \"linie\": \"unten\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10}}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10, \"linie\": \"unten\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"bollinger\", \"n\": 10}}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.026
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"sma\", \"n\": 15}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"sma\", \"n\": 15}, \"vergleich\": \"<=\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"sma\", \"n\": 15}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"sma\", \"n\": 15}, \"vergleich\": \"<=\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "sma_cross(15, 100)",
+      "zufall_p": 0.208
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 55}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 55}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.182
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "trend_rsi(2, 10, 50, 200)",
+      "zufall_p": 0.131
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 22}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 22, \"linie\": \"kijun\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 22}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 22, \"linie\": \"kijun\"}}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 22}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 22, \"linie\": \"kijun\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"kijun\": 22}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"kijun\": 22, \"linie\": \"kijun\"}}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.211
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 30}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 40}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 30}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 40}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "rsi_reversion(5, 30, 50)",
+      "zufall_p": 0.146
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"stochastik\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 80}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.106
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"sma\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 80}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"sma\", \"n\": 10}, \"vergleich\": \"<=\", \"rechts\": {\"groesse\": \"sma\", \"n\": 80}}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"sma\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"sma\", \"n\": 80}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"sma\", \"n\": 10}, \"vergleich\": \"<=\", \"rechts\": {\"groesse\": \"sma\", \"n\": 80}}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "aus": "sma_cross(10, 100)",
+      "zufall_p": 0.235
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34, \"linie\": \"kijun\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34, \"linie\": \"kijun\"}}})|volatil": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34, \"linie\": \"kijun\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 12, \"kijun\": 34, \"linie\": \"kijun\"}}}"
+      ],
+      "marktlage": "volatil",
+      "herkunft": "neu",
+      "seit": "2026-12-29",
+      "stand": "laeuft",
+      "zufall_p": 0.083
+    }
+  },
+  "verworfen": [
+    {
+      "family": "rsi_reversion",
+      "params": [
+        2,
+        10,
+        60
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.916,
+      "grund": "Früheres Ergebnis zu 92 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "rsi_reversion",
+      "params": [
+        2,
+        10,
+        60
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.418,
+      "grund": "Früheres Ergebnis zu 42 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "sma_cross",
+      "params": [
+        15,
+        100
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.304,
+      "grund": "Früheres Ergebnis zu 30 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "sma_cross",
+      "params": [
+        15,
+        100
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": null,
+      "grund": "Früher zu selten gekauft, um Können von Glück zu unterscheiden",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "sma_cross",
+      "params": [
+        15,
+        100
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.866,
+      "grund": "Früheres Ergebnis zu 87 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "trend_rsi",
+      "params": [
+        4,
+        25,
+        75,
+        150
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.908,
+      "grund": "Früheres Ergebnis zu 91 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "trend_rsi",
+      "params": [
+        4,
+        25,
+        75,
+        150
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": null,
+      "grund": "Früher zu selten gekauft, um Können von Glück zu unterscheiden",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "trend_rsi",
+      "params": [
+        4,
+        25,
+        75,
+        150
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": null,
+      "grund": "Früher zu selten gekauft, um Können von Glück zu unterscheiden",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "trend_rsi",
+      "params": [
+        4,
+        25,
+        75,
+        150
+      ],
+      "marktlage": "volatil",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.261,
+      "grund": "Früheres Ergebnis zu 26 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "rsi_reversion",
+      "params": [
+        5,
+        20,
+        55
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.588,
+      "grund": "Früheres Ergebnis zu 59 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "sma_cross",
+      "params": [
+        10,
+        100
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.298,
+      "grund": "Früheres Ergebnis zu 30 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "sma_cross",
+      "params": [
+        10,
+        100
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": null,
+      "grund": "Früher zu selten gekauft, um Können von Glück zu unterscheiden",
+      "bis": "2026-12-29",
+      "trades": 1,
+      "netto_pct": -0.36,
+      "vorsprung_pct": -1.4
+    },
+    {
+      "family": "sma_cross",
+      "params": [
+        10,
+        100
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.78,
+      "grund": "Früheres Ergebnis zu 78 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": 1,
+      "netto_pct": -0.66,
+      "vorsprung_pct": -0.91
+    },
+    {
+      "family": "trend_rsi",
+      "params": [
+        3,
+        30,
+        80,
+        120
+      ],
+      "marktlage": "aufwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.718,
+      "grund": "Früheres Ergebnis zu 72 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "trend_rsi",
+      "params": [
+        3,
+        30,
+        80,
+        120
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": null,
+      "grund": "Früher zu selten gekauft, um Können von Glück zu unterscheiden",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "trend_rsi",
+      "params": [
+        3,
+        30,
+        80,
+        120
+      ],
+      "marktlage": "seitwaerts",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.713,
+      "grund": "Früheres Ergebnis zu 71 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    },
+    {
+      "family": "trend_rsi",
+      "params": [
+        3,
+        30,
+        80,
+        120
+      ],
+      "marktlage": "volatil",
+      "herkunft": "modell",
+      "seit": "2026-12-29",
+      "stand": "verworfen",
+      "zufall_p": 0.381,
+      "grund": "Früheres Ergebnis zu 38 % auch durch Glück möglich, erlaubt sind höchstens 25 %",
+      "bis": "2026-12-29",
+      "trades": null,
+      "netto_pct": null,
+      "vorsprung_pct": null
+    }
+  ],
+  "entwuerfe": {
+    "aufwaerts": {
+      "geprueft": 56,
+      "aufgenommen": 24
+    },
+    "abwaerts": {
+      "geprueft": 417,
+      "aufgenommen": 10
+    },
+    "seitwaerts": {
+      "geprueft": 162,
+      "aufgenommen": 24
+    },
+    "volatil": {
+      "geprueft": 220,
+      "aufgenommen": 24
+    }
+  },
+  "vorgemerkt": [],
+  "ueberblick": {
+    "zeit": "2026-12-29T21:33:30+00:00",
+    "text": "Von 228 geprüften Kombinationen aus Strategie und Marktlage war keine nachweislich besser als der Markt, 140 waren nachweislich schlechter.",
+    "anzahl": 669416,
+    "folge": "Die schlechteren kommen nicht mehr ins Repertoire.",
+    "beleg": "669 416 nachgerechnete Trades auf 613 Aktien seit 2003, nach Kosten"
+  },
+  "zeit": "2026-12-29T21:33:30+00:00"
+}

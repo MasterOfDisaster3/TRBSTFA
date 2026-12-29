@@ -1,25 +1,36 @@
 {
   "processed": {
-    "AAPL": "2026-12-28",
-    "MSFT": "2026-12-28",
-    "NVDA": "2026-12-28",
-    "AMZN": "2026-12-28",
-    "GOOGL": "2026-12-28",
-    "META": "2026-12-28",
-    "JPM": "2026-12-28",
-    "XOM": "2026-12-28",
-    "KO": "2026-12-28",
-    "SPY": "2026-12-28",
-    "SH": "2026-12-28",
-    "PSQ": "2026-12-28",
-    "ANT": "2026-12-28",
-    "TSLA": "2026-12-28",
-    "PLTR": "2026-12-28",
-    "COIN": "2026-12-28",
-    "AMD": "2026-12-28",
-    "SMCI": "2026-12-28"
+    "AAPL": "2026-12-29",
+    "MSFT": "2026-12-29",
+    "NVDA": "2026-12-29",
+    "AMZN": "2026-12-29",
+    "GOOGL": "2026-12-29",
+    "META": "2026-12-29",
+    "JPM": "2026-12-29",
+    "XOM": "2026-12-29",
+    "KO": "2026-12-29",
+    "SPY": "2026-12-29",
+    "SH": "2026-12-29",
+    "PSQ": "2026-12-29",
+    "ANT": "2026-12-29",
+    "TSLA": "2026-12-29",
+    "PLTR": "2026-12-29",
+    "COIN": "2026-12-29",
+    "AMD": "2026-12-29",
+    "SMCI": "2026-12-29"
   },
-  "open": {},
+  "open": {
+    "ANT": {
+      "regime": "ipo",
+      "strategy": "IPO-Regeln",
+      "direction": "long",
+      "cost": 602.0106653442383,
+      "price": 150.4152,
+      "stop": 127.6443,
+      "target": 195.7313,
+      "ratio": 1.99
+    }
+  },
   "regime_stats": {
     "AAPL": {
       "aufwaerts": {
@@ -101,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9408000617285197,
-  "last_equity": 10037.2891699028,
+  "fx_rate_to_eur": 0.9408999928775847,
+  "last_equity": 10036.638489910125,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -3887,6 +3898,10 @@
     {
       "time": "2026-12-29T21:04:12+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T21:33:24+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -8724,14 +8739,14 @@
     "ANT": {
       "losses_in_row": 0,
       "last": 150.34,
-      "anchor": 114.48,
+      "anchor": 115.21,
       "zone": [
         145.4,
         150.46
       ],
       "action": "kaufen",
-      "why": "Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)",
-      "time": "2026-12-29T21:00:00+00:00"
+      "why": "Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 115.21)",
+      "time": "2026-12-29T14:30:00+00:00"
     }
   },
   "news_block": {
@@ -8743,7 +8758,7 @@
     "META": "2026-12-26",
     "MSFT": "2026-12-31"
   },
-  "daily_done": "2026-12-28",
+  "daily_done": "2026-12-29",
   "dip_buys": {},
   "sold_on": {
     "AAPL": "2026-12-21",
@@ -8752,97 +8767,13 @@
     "KO": "2026-12-23",
     "JPM": "2026-12-24"
   },
-  "relab_pending": {
-    "AMD": {
-      "since": "2026-12-28T22:04:37+00:00",
-      "timeframe": "1d",
-      "count": 14,
-      "reason": ""
-    },
-    "JPM": {
-      "since": "2026-12-28T22:34:12+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": ""
-    },
-    "TSLA": {
-      "since": "2026-12-28T22:34:22+00:00",
-      "timeframe": "1d",
-      "count": 9,
-      "reason": ""
-    },
-    "AMZN": {
-      "since": "2026-12-28T23:04:09+00:00",
-      "timeframe": "1d",
-      "count": 4,
-      "reason": ""
-    },
-    "AAPL": {
-      "since": "2026-12-28T23:34:02+00:00",
-      "timeframe": "1d",
-      "count": 4,
-      "reason": ""
-    },
-    "COIN": {
-      "since": "2026-12-29T01:04:27+00:00",
-      "timeframe": "1d",
-      "count": 7,
-      "reason": ""
-    },
-    "NVDA": {
-      "since": "2026-12-29T01:34:07+00:00",
-      "timeframe": "1d",
-      "count": 13,
-      "reason": ""
-    },
-    "ANT": {
-      "since": "2026-12-29T01:34:20+00:00",
-      "timeframe": "1d",
-      "count": 14,
-      "reason": "Das Schlagzeilenthema betrifft Anthropic, eine Firma, die sich auf KI-Forschung spezialisiert hat. Obwohl Anthropic keine direkte Tochtergesellschaft oder direkte Abhängigkeit von ANT ist, könnte eine mögliche Partnerschaft oder Konkurrenzpotenzial auf das Geschäft von ANT einwirken. Dieses Ereignis"
-    },
-    "MSFT": {
-      "since": "2026-12-29T04:34:04+00:00",
-      "timeframe": "1d",
-      "count": 5,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze)."
-    },
-    "META": {
-      "since": "2026-12-29T12:34:50+00:00",
-      "timeframe": "1d",
-      "count": 5,
-      "reason": "Meta faces a $45.8 billion legal tally, which is a firm-specific event with significant financial implications, requiring further scrutiny."
-    },
-    "SMCI": {
-      "since": "2026-12-29T12:52:43+00:00",
-      "timeframe": "1d",
-      "count": 3,
-      "reason": ""
-    },
-    "XOM": {
-      "since": "2026-12-29T13:42:18+00:00",
-      "timeframe": "1d",
-      "count": 1,
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert. Die Schlagzeile deutet auf eine relevante Zukunftsvision für ExxonMobil hin, die die Strategie betreffen könnte."
-    },
-    "GOOGL": {
-      "since": "2026-12-29T14:31:01+00:00",
-      "timeframe": "1d",
-      "count": 5,
-      "reason": "Firmenereignis: Cyber Breach bei Google Cloud, potentiell negative Auswirkungen auf Geschäft und Reputation"
-    },
-    "KO": {
-      "since": "2026-12-29T14:36:03+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": ""
-    }
-  },
+  "relab_pending": {},
   "checked": {
     "time": "2026-12-29T21:04:12+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
   "horizon_end": "2027-03-28",
-  "spruenge": {}
+  "spruenge": {},
+  "relab": []
 }
