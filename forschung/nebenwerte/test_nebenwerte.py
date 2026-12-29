@@ -141,7 +141,7 @@ def test_teil_a_und_teil_b_laufen_durch(tmp_path):
         d = daily(5900)
         d[["high", "low", "close", "adj"]] = rate
         write(tmp_path / "europa" / "kurse" / f"EUR{cur}=X.csv.gz", d)
-    (tmp_path / "europa" / "aktien.json").write_text(json.dumps(info))
+    (tmp_path / "europa" / "aktien-mit-kursen.json").write_text(json.dumps(info))
     x, country, months, notes = nw.load(tmp_path)
     assert 1 < np.nanmedian(x["price"][:, 2]) < 100  # Pence richtig umgerechnet
     assert any("klein: zulässig 2006: 4" in l for l in nw.coverage(nw.Panel(x, country, months)))

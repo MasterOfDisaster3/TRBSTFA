@@ -265,8 +265,8 @@ def read(path: Path) -> pd.DataFrame:
 
 
 def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodIndex, list[str]]:
-    """europa/aktien.json: Kürzel -> {land, waehrung}. europa/kurse/KÜRZEL.csv.gz. Währungen als EURSEK=X und so weiter in derselben Ablage."""
-    info = json.loads((folder / "europa" / "aktien.json").read_text())
+    """europa/aktien-mit-kursen.json: Kürzel -> {land, waehrung}. europa/kurse/KÜRZEL.csv.gz. Währungen als EURSEK=X und so weiter in derselben Ablage."""
+    info = json.loads((folder / "europa" / "aktien-mit-kursen.json").read_text())
     months = pd.period_range("2004-01", "2026-11", freq="M")
     days = pd.date_range("2003-01-01", "2026-12-31")
     rate = lambda cur: 1 / read(folder / "europa" / "kurse" / f"EUR{cur}=X.csv.gz")["close"].reindex(days, method="ffill").bfill()
