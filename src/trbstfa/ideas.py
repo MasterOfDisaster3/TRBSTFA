@@ -122,22 +122,14 @@ def choose(family: str | None = None, params: list | None = None, rule: dict | N
     return spec
 
 
-def count_try(path: Path, spec: StrategySpec) -> int:
-    """Zählt, wie viele verschiedene Strategien im Gespräch schon getestet wurden: Je mehr, desto eher ist eine nur Glück."""
-    seen = set()
-    if Path(path).exists():
-        seen = {row.get("strategie") for row in _rows(path) if row.get("type") == "versuch"}
-    if spec.label() not in seen:
-        _append(Path(path), {"type": "versuch", "time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "strategie": spec.label()})
-    return len(seen | {spec.label()})
-
-
-def queue_idea(path: Path, spec: StrategySpec, why: str, rule: dict | None = None, name: str = "") -> dict:
-    """Merkt eine Strategie für den nächsten vollen Laborlauf vor. Ins Repertoire kommt sie nur, wenn sie dort besteht."""
+def queue_idea(path: Path, spec: StrategySpec, why: str, rule: dict | None = None, name: str = "", versuche: int = 1,
+               zufall_p: float | None = None) -> dict:
+    """Merkt eine Strategie für den nächsten vollen Laborlauf vor. Ins Repertoire kommt sie nur, wenn sie dort besteht.
+    versuche: wie viel vorher ausprobiert wurde. zufall_p: wie leicht das Ergebnis der Schlussprüfung auch Zufall sein kann."""
     if any(StrategySpec.of(i) == spec for i in chat_ideas(path) if i["result"] is None):
         raise ValueError("Genau diese Idee ist schon vorgemerkt")
     row = {"type": "idee", "id": uuid.uuid4().hex[:12], "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "family": spec.family, "params": list(spec.params), "name": name[:80], "why": str(why)[:500], "widerlegt_wenn": validate_falsification(rule)}
+           "family": spec.family, "params": list(spec.params), "name": name[:80], "why": str(why)[:500], "widerlegt_wenn": validate_falsification(rule), "versuche": versuche, "zufall_p": zufall_p}
     _append(Path(path), row)
     return row
 

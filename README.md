@@ -84,7 +84,10 @@ Alle Befehle gehen mit `trading-bot` und mit `trbstfa`.
 Verlustgrenzen, Risikostufe und Konto kann keine KI ändern. Sie kann es vorschlagen, bestätigen muss ein Mensch.
 
 Mit `trbstfa think` schickst du den Denker auf einen Rundgang: Er sieht sich alles an, testet Ideen, stellt nach und
-berichtet. Soll er das täglich nach dem Tagesabschluss von selbst tun, setze in `config.toml`:
+berichtet. Mit `trbstfa think forschen` (in der App „Strategie entwickeln“) entwickelt er eine Strategie: Er stellt eine Vermutung auf, misst sie
+an zehn Jahren Kursen vieler Aktien nach, baut eine Regel daraus und hält jede Lehre in seinem Versuchsbuch fest. Neue Regeln müssen einmal auf den
+Jahren ab 2024 bestehen, die beim Entwickeln verdeckt sind, und danach im Labor. Soll beides täglich nach dem Tagesabschluss von selbst laufen,
+setze in `config.toml`:
 
 ```toml
 [thinker]

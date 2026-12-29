@@ -30,7 +30,7 @@ URL = "https://api.twelvedata.com"
 PER_DAY, PER_MINUTE, SPARE = 790, 7, 550
 RECENT, IDLE = 240, 65 * 60  # Sekunden; der Takt des Bots ist 300 s, entschieden wird alle 60 Min.
 NEW_YORK = ZoneInfo("America/New_York")
-FRAMES = {"1d": ("1day", 1250), "60m": ("1h", 3500), "15m": ("15min", 1600), "5m": ("5min", 4700), "1m": ("1min", 1950)}
+FRAMES = {"1d": ("1day", 1250), "1d-lang": ("1day", 2520), "60m": ("1h", 3500), "15m": ("15min", 1600), "5m": ("5min", 4700), "1m": ("1min", 1950)}
 _US = re.compile(r"[A-Z]{1,5}(-[A-Z])?")
 _OTHER = {"EURUSD=X": "EUR/USD"}
 
@@ -127,7 +127,7 @@ def _download(symbol: str, interval: str) -> list[Bar]:
     bars = []
     for v in data["values"]:
         when = datetime.fromisoformat(v["datetime"]).replace(tzinfo=timezone.utc)
-        if interval == "1d":
+        if frame == "1day":
             when = when.replace(hour=14, minute=30)  # wie bei Yahoo: mitten am Tag, damit das Datum in jeder Zeitzone stimmt
         bars.append(Bar(when, *(float(v[k]) for k in ("open", "high", "low", "close")), float(v.get("volume") or 0)))
     return bars

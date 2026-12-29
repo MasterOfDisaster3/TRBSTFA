@@ -1,0 +1,198 @@
+"""Werkstatt der KI: erkennt sie Zufall als Zufall, findet sie einen echten Vorteil, bleiben die Prüfjahre verdeckt?"""
+
+import json
+import math
+import random
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+from test_assistant import Script, home_in
+
+from trbstfa import ideas, rules, view, werkstatt
+from trbstfa.assistant import forschung, present, prompt, thinker, versuchsbuch
+from trbstfa.assistant.session import Text, ToolCall
+from trbstfa.assistant.tools import Toolbox
+from trbstfa.backtest import run
+from trbstfa.fees import FeeModel
+from trbstfa.models import Bar
+from trbstfa.strategies import StrategySpec
+
+GEFALLEN = {"links": {"groesse": "veraenderung_pct", "n": 3}, "vergleich": "<", "rechts": -4}
+
+
+def markt(seed: int, vorteil: float = 0.0, aktien: int = 12, bis: datetime | None = None, tage: int = 2515) -> dict[str, list[Bar]]:
+    """Zufallskurse mit gemeinsamem Markt. vorteil: So viel steigt eine Aktie am Tag nach drei schwachen Tagen zusätzlich (nur bis `bis`)."""
+    r, day, days = random.Random(seed), datetime(2016, 12, 29, 14, 30, tzinfo=timezone.utc), []
+    while len(days) < tage:
+        if day.weekday() < 5:
+            days.append(day)
+        day += timedelta(days=1)
+    gemeinsam = [r.gauss(0.0003, 0.009) for _ in days]
+    out = {}
+    for i in range(aktien):
+        c, schluss, bars, eigen = 100.0, [], [], r.uniform(0.01, 0.018)
+        for t, tag in enumerate(days):
+            schub = vorteil if t > 8 and (bis is None or tag < bis) and any(schluss[k] / schluss[k - 3] - 1 < -0.04 for k in range(t - 5, t)) else 0.0
+            o, c = c, c * math.exp(gemeinsam[t] + r.gauss(0, eigen) + schub)
+            bars.append(Bar(tag, o, max(o, c) * 1.003, min(o, c) * 0.997, c, 1e6))
+            schluss.append(c)
+        out[f"S{i}"] = bars
+    return out
+
+
+def regel(schwelle=-4, extra=None) -> dict:
+    kauf = {"links": {"groesse": "veraenderung_pct", "n": 3}, "vergleich": "<", "rechts": schwelle}
+    return {"name": "Drei schwache Tage", "einstieg": {"alle": [kauf, extra]} if extra else kauf,
+            "ausstieg": {"links": {"groesse": "veraenderung_pct", "n": 3}, "vergleich": ">", "rechts": 0}}
+
+
+class MeasureTest(unittest.TestCase):
+    def test_pure_chance_does_not_look_like_skill(self):
+        """Ohne Muster darf „p unter 5 %“ nur in etwa jedem zwanzigsten Fall vorkommen, sonst lernt die KI Unsinn."""
+        ps = []
+        for seed in range(12):
+            w = werkstatt.Werkstatt(markt(seed, aktien=8), 0.08)
+            for grenze in (-6, -4, -2):
+                node = rules.bedingung({**GEFALLEN, "rechts": grenze})
+                ps += [z["zufall_p"] for z in w.vermutung(node)["danach"]]
+        self.assertGreater(len(ps), 100)
+        self.assertLess(sum(p < 0.05 for p in ps) / len(ps), 0.12)
+        self.assertTrue(0.3 < sum(p < 0.5 for p in ps) / len(ps) < 0.7)
+
+    def test_a_real_edge_is_found(self):
+        w = werkstatt.Werkstatt(markt(1, vorteil=0.004), 0.08)
+        nach_fuenf = w.vermutung(rules.bedingung(GEFALLEN))["danach"][0]
+        self.assertGreater(nach_fuenf["vorsprung_pct"], 1)
+        self.assertLess(nach_fuenf["zufall_p"], 0.001)
+        e = w.bewerten(ideas.choose(rule=regel()))
+        self.assertGreater(e.vorsprung, 0.5)
+        self.assertLess(e.p, 0.05)
+
+    def test_trades_are_the_ones_of_the_backtest(self):
+        a = werkstatt.Werkstatt(markt(5, aktien=1), 0.08).abschnitte()[0]
+        spec = StrategySpec("rsi_reversion", (2, 30, 50))
+        trades = a.trades(spec)
+        wert = math.prod(1 + t.netto / 100 for t in trades)
+        positionen, fills = a.planer.positions([s if i >= a.start else 0 for i, s in enumerate(a.signal(spec))])
+        r = run(a.closes, positionen, a.start, len(a.closes), FeeModel(), fills=fills, fractional=True)
+        self.assertGreater(len(trades), 10)
+        self.assertAlmostEqual((wert - 1) * 100, r.net_return_pct, delta=0.3)
+
+    def test_development_never_sees_the_sealed_years(self):
+        kurse = markt(4, aktien=3)
+        anders = {s: [b if b.time < werkstatt.GRENZE else Bar(b.time, 1, 1, 1, 1, 1) for b in bars] for s, bars in kurse.items()}
+        for spec in (StrategySpec("sma_cross", (10, 50)), ideas.choose(rule=regel())):
+            a, b = (werkstatt.Werkstatt(k, 0.08).bewerten(spec) for k in (kurse, anders))
+            self.assertEqual(a.trades, b.trades)
+            self.assertTrue(all(t.tag < werkstatt.GRENZE for t in a.trades))
+            self.assertTrue(all(t.tag >= werkstatt.GRENZE for t in werkstatt.Werkstatt(kurse, 0.08).bewerten(spec, pruefen=True).trades))
+
+    def test_variants_fill_the_placeholders(self):
+        got = werkstatt.varianten({"parameter": ["$n", 20, "$hoch"]}, {"n": [2, 3], "hoch": [60, 70]})
+        self.assertEqual([v["parameter"] for _, v in got], [[2, 20, 60], [2, 20, 70], [3, 20, 60], [3, 20, 70]])
+        for vorlage, werte in (({"a": "$n"}, {}), ({"a": 1}, {"n": [1]}), ({"a": "$n"}, {"n": []}), ({"a": "$n"}, {"n": list(range(31))})):
+            with self.assertRaises(ValueError):
+                werkstatt.varianten(vorlage, werte)
+
+    def test_prices_are_kept_and_survive_an_outage(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bars, calls = markt(1, aktien=1, tage=5)["S0"], []
+            holen = lambda s: calls.append(s) or bars
+            self.assertEqual(werkstatt.laden(Path(folder), ["A", "A"], holen), ({"A": bars}, []))
+            aus = mock.Mock(side_effect=OSError("kein Netz"))
+            self.assertEqual(werkstatt.laden(Path(folder), ["A", "B"], aus, tage=0), ({"A": bars}, ["B"]))
+            self.assertEqual(werkstatt.laden(Path(folder), ["C"], holen, sekunden=0), ({}, ["C"]))
+            self.assertEqual(calls, ["A"])
+
+
+class ToolTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.home = home_in(folder.name)
+
+    def box(self, kurse):
+        patch = mock.patch.object(forschung, "STUDY_UNIVERSE", list(kurse))
+        patch.start()
+        self.addCleanup(patch.stop)
+        return Toolbox(self.home, view.Bars(self.home.state, lambda s: kurse[s]))
+
+    def call(self, box, name, **args):
+        text, ok = box.call(name, args)
+        return (json.loads(text) if ok and text.startswith("{") else text), ok
+
+    def test_from_the_idea_to_the_lab_with_a_lesson(self):
+        box = self.box(markt(1, vorteil=0.008))
+        got, ok = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, vermutung="Notverkäufe werden aufgeholt")
+        self.assertTrue(ok, got)
+        self.assertIn("deutlicher Vorsprung", got["urteil"])
+        platz = regel("$s")
+        got, ok = self.call(box, "strategie_testen", regel=platz, varianten={"s": [-3, -4, -5]}, vermutung="Notverkäufe werden aufgeholt")
+        self.assertTrue(ok, got)
+        self.assertEqual([v["s"] for v in got["varianten"]], [-3, -4, -5])
+        self.assertTrue(got["varianten_mit_vorsprung"].startswith("3 von 3"))
+        self.assertEqual(versuchsbuch.anzahl(self.home.versuche), 4)
+        nutzlos = {"links": {"groesse": "rsi", "n": 14}, "vergleich": "<", "rechts": 100}
+        got, _ = self.call(box, "strategie_testen", regel=regel(extra=nutzlos), vermutung="mit RSI besser?")
+        self.assertEqual(len(got["ohne_diese_bedingung"]), 2)
+        self.assertEqual(got["ohne_diese_bedingung"]["RSI 14 liegt unter 100"]["trades"], got["ergebnis"]["trades"])
+        got, ok = self.call(box, "strategie_vormerken", regel=regel(), warum="Notverkäufe")
+        self.assertTrue(ok, got)
+        self.assertTrue(got["schlusspruefung"]["bestanden"])
+        idee = ideas.chat_ideas(self.home.ideas)[0]
+        self.assertEqual(idee["versuche"], versuchsbuch.anzahl(self.home.versuche))
+        self.assertLess(idee["zufall_p"], 0.05)
+        self.assertFalse(self.call(box, "strategie_vormerken", regel=regel(), warum="noch einmal")[1])
+        self.assertTrue(self.call(box, "lehre_festhalten", versuch=got["schlusspruefung"]["versuch"], lehre="Panik wird aufgeholt")[1])
+        self.assertFalse(self.call(box, "lehre_festhalten", versuch="gibtsnicht", lehre="x")[1])
+        self.assertIn("Panik wird aufgeholt", prompt.situation(self.home))
+        log, _ = self.call(box, "versuchsbuch")
+        self.assertEqual((log["eintraege"][0]["lehre"], log["eintraege"][0]["art"]), ("Panik wird aufgeholt", "schlusspruefung"))
+        self.assertEqual(log["vorgemerkte_strategien"][0]["ergebnis"], "wartet auf den nächsten Laborlauf")
+        self.assertIn("regel(", self.call(box, "versuchsbuch", suche="Notverkäufe")[0]["eintraege"][0]["zahlen"]["strategie"])
+        self.assertEqual(list(self.home.state.iterdir()), [])  # state ist öffentlich, dort landet davon nichts
+
+    def test_an_edge_that_ended_fails_the_final_check_once(self):
+        box = self.box(markt(1, vorteil=0.004, bis=werkstatt.GRENZE))
+        text, ok = self.call(box, "strategie_vormerken", regel=regel(), warum="hielt nur früher")
+        self.assertFalse(ok)
+        self.assertIn("Schlussprüfung nicht bestanden", text)
+        self.assertEqual(ideas.chat_ideas(self.home.ideas), [])
+        self.call(box, "strategie_vormerken", regel=regel(), warum="noch einmal")
+        self.assertEqual(len(versuchsbuch.pruefungen(self.home.versuche)), 1)  # dieselbe Strategie bekommt keinen zweiten Blick
+        self.assertTrue(self.call(box, "strategie_vormerken", regel=regel(), warum="Fabians Wunsch", trotzdem=True)[1])
+
+    def test_a_weak_strategy_does_not_open_the_sealed_years(self):
+        box = self.box(markt(2, aktien=6))
+        text, ok = self.call(box, "strategie_vormerken", baustein="breakout", parameter=[20, 10], warum="Ausbruch")
+        self.assertFalse(ok)
+        self.assertIn("Schlussprüfung bleibt dafür zu", text)
+        self.assertEqual(versuchsbuch.pruefungen(self.home.versuche), [])
+
+    def test_missing_prices_are_explained(self):
+        box = Toolbox(self.home, view.Bars(self.home.state, mock.Mock(side_effect=OSError("kein Netz"))))
+        text, ok = self.call(box, "strategie_testen", baustein="sma_cross", parameter=[5, 20], vermutung="x")
+        self.assertEqual((ok, "zu wenige Kurse" in text), (False, True))
+
+
+class ResearchRoundTest(unittest.TestCase):
+    def test_round_reads_the_log_and_continues_where_it_stopped(self):
+        with tempfile.TemporaryDirectory() as folder:
+            home = home_in(folder)
+            for _ in range(2):
+                provider = Script([ToolCall("1", "versuchsbuch", {})], [Text("Nichts bestanden. Als Nächstes Volumen.")])
+                report = thinker.run(home, provider, auftrag="forschen")
+                self.assertNotIn("fehler", report)
+            erste = next(text for kind, text in provider.history if kind == "user")
+            self.assertIn("Zeit zum Forschen", erste)
+            self.assertIn("Als Nächstes Volumen.", erste)
+            self.assertNotIn("Als Nächstes Volumen.", thinker._task(home))
+            self.assertEqual(present.interventions(home)[0]["title"], "Forschung")
+            self.assertIn("forschen", present.JOBS)
+
+
+if __name__ == "__main__":
+    unittest.main()
