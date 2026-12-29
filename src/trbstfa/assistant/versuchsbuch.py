@@ -30,6 +30,12 @@ BEKANNT = (
     "auf 35 Aktien, 2017 bis 2023: Mit Ziel im doppelten Abstand des Stops ist keine belegt. Weitere Stops machen es schlechter.",
     "Kauf nach über 5 % Minus in drei Tagen, Verkauf nach fünf Tagen: auf 585 Aktien, 2003 bis 2023, nach Kosten 0,21 % je Trade schlechter als der "
     "Markt. Was wie eine Erholung der Aktie aussieht, ist meist die Erholung des ganzen Markts.",
+    "Länger halten nach Kursverlusten (20 oder 60 Tage, mit und ohne Stop, vier Lagen): auf 301 neuen Aktien nichts belegt, gegen den Markt nach Kosten "
+    "höchstens 0,15 %. Der späte Vorteil kommt von Aktien, die heute noch im Index sind. Stop, Ziel und Haltedauer sind nicht das Problem.",
+    "Firmendaten bei großen US-Aktien: Ranglisten und Körbe aus Quartalszahlen, Käufe von Vorständen, Pflichtmeldungen (8-K), geänderte Berichtstexte, "
+    "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
+    "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
+    "als geplant, sonst 7 %.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",
 )
 

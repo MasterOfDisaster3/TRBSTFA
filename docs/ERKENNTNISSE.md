@@ -7,6 +7,7 @@ Einzelheiten: [forschung/rundschau/ERGEBNIS.md](../forschung/rundschau/ERGEBNIS.
 1. **Keines von 26 bekannten Mustern bringt mit Stop, Ziel und Kosten einen belegten Vorsprung,** auch nicht mit weiteren Stops.
 2. **Die einzige Spur hielt nicht.** Nach über 5 % Minus in drei Tagen schienen sich Aktien fünf Tage lang stärker zu erholen als sonst. Auf 585
    anderen Aktien (2003 bis 2023) lag der Kauf nach Kosten 0,21 % je Trade hinter dem Markt: [forschung/ruecksetzer](../forschung/ruecksetzer/ERGEBNIS.md).
+   Auch 20 oder 60 Tage zu halten hilft nicht belegbar (301 weitere Aktien): [forschung/haltedauer](../forschung/haltedauer/ERGEBNIS.md).
    → Folge: Der Denker misst seine Ideen jetzt am Markt in denselben Tagen. Vorher hielt er Erholungen des ganzen Markts für ein Muster. Außerdem
    rechnet er jede Idee sofort auf 200 anderen Aktien nach ([forschung/gegenprobe](../forschung/gegenprobe/README.md)).
 

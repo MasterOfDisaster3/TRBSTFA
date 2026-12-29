@@ -1,0 +1,15 @@
+{
+ "schneller_fall_wende": {"alle": [
+  {"links": {"groesse": "abstand_hoch_pct", "n": 60}, "vergleich": "<", "rechts": -20},
+  {"links": {"groesse": "kurs"}, "vergleich": ">", "rechts": {"groesse": "hoch", "n": 1}},
+  {"links": {"groesse": "veraenderung_pct", "n": 10, "vor": 1}, "vergleich": "<", "rechts": -12}]},
+ "langsamer_fall_wende": {"alle": [
+  {"links": {"groesse": "abstand_hoch_pct", "n": 60}, "vergleich": "<", "rechts": -20},
+  {"links": {"groesse": "kurs"}, "vergleich": ">", "rechts": {"groesse": "hoch", "n": 1}},
+  {"links": {"groesse": "veraenderung_pct", "n": 10, "vor": 1}, "vergleich": ">=", "rechts": -12}]},
+ "sitzungsverlust": {"links": {"groesse": "sma", "n": 5, "feld": "close"}, "vergleich": "<",
+  "rechts": {"groesse": "sma", "n": 5, "feld": "open", "mal": 0.99}},
+ "wochenverlust_nach_halbjahresgewinn": {"alle": [
+  {"links": {"groesse": "veraenderung_pct", "n": 126, "vor": 5}, "vergleich": ">", "rechts": 30},
+  {"links": {"groesse": "veraenderung_pct", "n": 5}, "vergleich": "<", "rechts": -5}]}
+}
