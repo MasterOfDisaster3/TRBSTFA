@@ -252,6 +252,8 @@ class Forschung:
         spec, lage = choose(a.get("baustein"), a.get("parameter"), a.get("regel")), a.get("marktlage")
         if waiting(self.home.ideas, spec, lage, experiment=True):
             raise ValueError("Genau dieses Experiment wartet schon auf den Start")
+        if (alt := self._schon(buch.kennung(buch.STRATEGIE, spec.label(), lage, None))) and (n := alt["nachpruefung"]) and not n["bestanden"]:
+            raise ValueError(f"Nicht gestartet: Sie wurde später nach festem Plan nachgeprüft und fiel durch. {n['text']} Im Versuchsbuch steht sie als {alt['id']}")
         hier, e = self._nachgerechnet(spec, lage, a)
         erwartet = self._erwartet(self._werkstatt()[0], e) if e else None
         neu, dort = self._neu_gerechnet(spec, lage, buch.anzahl(self.home.versuche))
@@ -472,14 +474,15 @@ def zeile(v: dict) -> str:
                                                              + (f" (p {settings.number(e['zufall_p'], 2)})" if e.get("zufall_p") is not None else ""))
     zahlen = " Alter Maßstab, Zahlen nicht vergleichbar." if buch.veraltet(v) else ",".join(filter(None, (messung("hier", z), messung("neue Aktien", neu))))
     lage = f", nur {v['marktlage']}" if v.get("marktlage") else ""
-    return f"{v['id']} {textwrap.shorten(v['was'], 220, placeholder=' …')}{lage}:{zahlen or ' keine Zahlen'}. {v['urteil']}"
+    nach = "" if not v["nachpruefung"] else f". Später nach festem Plan {'bestätigt' if v['nachpruefung']['bestanden'] else 'durchgefallen'}"
+    return f"{v['id']} {textwrap.shorten(v['was'], 220, placeholder=' …')}{lage}:{zahlen or ' keine Zahlen'}. {v['urteil']}{nach}"
 
 
 def _ganz(v: dict) -> dict:
     return {"versuch": v["id"], "tag": v["time"][:10], "art": v["art"], "vermutung": v["vermutung"], "was": v["was"],
             **({"marktlage": v["marktlage"]} if v.get("marktlage") else {}), "urteil": v["urteil"],
             **({"achtung": "nach dem alten, zu milden Maßstab gerechnet, Zahlen nicht vergleichbar"} if buch.veraltet(v) else {}),
-            "zahlen": v["zahlen"], "lehre": v["lehre"] or "noch keine festgehalten"}
+            **({"nachpruefung": v["nachpruefung"]} if v["nachpruefung"] else {}), "zahlen": v["zahlen"], "lehre": v["lehre"] or "noch keine festgehalten"}
 
 
 def _experiment(z: dict) -> str:

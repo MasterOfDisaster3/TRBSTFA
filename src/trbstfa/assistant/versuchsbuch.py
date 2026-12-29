@@ -42,7 +42,7 @@ BEKANNT = (
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
     "Kurssturz ohne Pflichtmeldung und Rücksetzer nach gut aufgenommenen Quartalszahlen: auf 200 Aktien auffällig, auf 532 anderen Firmen nach festem Plan nicht "
     "bestätigt. Aktien erholen sich nach einem Sturz mit und ohne Meldung ähnlich. Nicht mit anderen Schwellen oder Haltedauern wiederholen. Auch der Inhalt "
-    "der Meldung und volle Berichtstage brachten in 18 Vermutungen nichts. Offen ist der Vergleich mit den Wettbewerbern.",
+    "der Meldung und volle Berichtstage brachten in 18 Vermutungen nichts, der Vergleich mit den Wettbewerbern in 17 auch nicht. Was dort nach 10 oder 60 Tagen auffiel, war bei den geplanten 20 weg.",
     "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen über 5 Tage bis 12 Monate, Schwankung, Beta, größter Tagesgewinn, Marktbreite, VIX): "
     "kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
@@ -72,9 +72,22 @@ def lehre(path: Path, versuch: str, text: str = "", einfach: str = "") -> dict:
         raise ValueError(f"Die Lehre zu {versuch} braucht 1 bis {MAX_LEHRE} Zeichen, das sind {len(text)}")
     if len(einfach) > MAX_EINFACH:
         raise ValueError(f"Der einfache Satz zu {versuch} darf höchstens {MAX_EINFACH} Zeichen haben, das sind {len(einfach)}")
-    if wort := FACHWORT.search(einfach):
-        raise ValueError(f"Der einfache Satz zu {versuch} soll ohne Vorwissen verständlich sein, also ohne „{wort[0]}“")
+    _verstaendlich(versuch, einfach)
     return memory.append(path, {"lehre_zu": versuch, "text": text, "einfach": einfach})
+
+
+def _verstaendlich(versuch: str, satz: str) -> None:
+    if wort := FACHWORT.search(satz):
+        raise ValueError(f"Der einfache Satz zu {versuch} soll ohne Vorwissen verständlich sein, also ohne „{wort[0]}“")
+
+
+def nachpruefen(path: Path, versuch: str, bestanden: bool, text: str) -> dict:
+    """Ergebnis einer späteren Prüfung mit festem Plan (forschung/), an Aktien oder Jahren, die der Versuch nicht kannte. text: ein einfacher Satz.
+    Absichtlich kein Werkzeug der KI: Wer eine Idee hatte, stellt ihr nicht selbst das Zeugnis aus."""
+    if not any(v["id"] == versuch for v in alle(path)):
+        raise ValueError(f"Den Versuch {versuch} gibt es nicht")
+    _verstaendlich(versuch, text)
+    return memory.append(path, {"nachpruefung_zu": versuch, "bestanden": bool(bestanden), "text": " ".join(text.split())})
 
 
 def ohne_lehre(path: Path) -> list[dict]:
@@ -83,13 +96,15 @@ def ohne_lehre(path: Path) -> list[dict]:
 
 
 def alle(path: Path) -> list[dict]:
-    """Alle Versuche, älteste zuerst, je mit der zuletzt festgehaltenen Lehre."""
+    """Alle Versuche, älteste zuerst, je mit der zuletzt festgehaltenen Lehre und Nachprüfung."""
     versuche: dict[str, dict] = {}
     for row in memory.rows(path):
         if "art" in row and "id" in row:
-            versuche[row["id"]] = {**row, "lehre": "", "einfach": ""}
+            versuche[row["id"]] = {**row, "lehre": "", "einfach": "", "nachpruefung": None}
         elif row.get("lehre_zu") in versuche:
             versuche[row["lehre_zu"]] |= {"lehre": row["text"], "einfach": row.get("einfach", "")}
+        elif row.get("nachpruefung_zu") in versuche:
+            versuche[row["nachpruefung_zu"]]["nachpruefung"] = {"bestanden": row["bestanden"], "text": row["text"]}
     return list(versuche.values())
 
 
