@@ -36,7 +36,7 @@ und ich lese es beim nächsten Rundgang."""
 
 FORSCHEN = """\
 Zeit zum Forschen. Gerade sitzt niemand davor, Rückfragen beantwortet mir also keiner.
-Ich suche eine Strategie, die besser ist als Käufe derselben Aktien an beliebigen Tagen, oder verbessere eine, die es schon gibt. \
+Ich suche eine Strategie, die besser ist als der Markt in denselben Tagen, oder verbessere eine, die es schon gibt. \
 Zuerst lese ich mein Versuchsbuch und das Lernprotokoll: Was habe ich schon versucht, was hat das Paper-Trading gezeigt, wo ist das \
 Repertoire schwach oder leer?
 Dann nehme ich mir eine Vermutung vor, die einen Grund hat: Wer kauft oder verkauft in dieser Lage aus Not, Gewohnheit oder \

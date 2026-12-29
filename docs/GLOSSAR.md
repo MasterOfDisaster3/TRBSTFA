@@ -41,7 +41,7 @@
 | Versuchsbuch | Alles, was der Denker je geprüft hat, mit Ergebnis und Lehre, auch das Gescheiterte |
 | Schlussprüfung | Einmaliger Test einer neuen Strategie auf den Jahren ab 2024, die beim Entwickeln verdeckt sind |
 | Experiment | Unbewiesene Strategie, die der Bot im Paper-Trading ausprobiert, solange keine bewährte dran ist |
-| Vorsprung | Was ein Trade nach Kosten mehr brachte als dieselbe Aktie im Schnitt in gleich vielen Tagen |
+| Vorsprung | Was ein Trade nach Kosten mehr brachte als der Markt in denselben Tagen |
 | Entscheider | Schnelles, günstiges Modell für das Tagesgeschäft |
 | Stellschraube | Wert oder Anweisung, die der Denker selbst ändern darf, für alle Aktien oder für eine |
 | Einstellungen | Risikostufe, Horizont, Verlustgrenze, Ziel. Ändern sich nur mit Bestätigung durch einen Menschen |

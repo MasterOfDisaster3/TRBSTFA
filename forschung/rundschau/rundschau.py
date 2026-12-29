@@ -97,10 +97,9 @@ def trades(teile: list[w.Abschnitt], node, faktor: float | None) -> dict:
                 t += 1
                 continue
             ergebnis, verkauft, _ = k
-            dauer = verkauft - t - 1
-            tage += dauer
+            tage += verkauft - t - 1
             netto.append(ergebnis)
-            punkte.append((w._quartal(a.bars[t].time), ((1 + ergebnis / 100) / (1 + a.schnitt.ohne(t - w.ABSTAND, verkauft + 1)) ** dauer - 1) * 100))
+            punkte.append((w._quartal(a.bars[t].time), a.vorsprung(t, ergebnis, verkauft)))
             t = max(verkauft, t + 1)
         for q, x in a.quartale.items():
             vergleich[q] += x * tage
