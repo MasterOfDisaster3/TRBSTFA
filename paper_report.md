@@ -15,7 +15,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85
+- NVDA (volatil): hold – Kurs 141.85; 2 neue Meldung(en), Sprachmodell: unveraendert (nichts Kursrelevantes)
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern betreffen Themen, die langfristig relevant sein könnten, aber im Moment keine sichtbaren Kursbewegungen auslösen.)
+- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern berichten über unterschiedliche Themen, die unterschiedliche Auswirkungen auf das Unternehmen haben können. Das Risiko geografischer Abhängigkeiten und die potenziellen Einschränkungen in der Elektrofahrzeugbranche und der C)
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)

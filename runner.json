@@ -3171,6 +3171,10 @@
     {
       "time": "2026-12-29T05:04:26+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T05:34:29+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3721,7 +3725,8 @@
       "005ac9be-705f-3c47-ae8a-5f9e0d316619"
     ],
     "NVDA": [
-      "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
+      "ab892191-a3b3-388c-b685-0320556bc931",
+      "66d2fc17-6832-375c-ae03-afb5a2731281",
       "de0fdf26-c40a-30cc-8916-5af35fdf7ace",
       "ee1bdaea-6c27-3e24-b406-49aec394baf7",
       "ba9c0ada-b03c-3db1-af0c-4526ac14ce8e",
@@ -3739,6 +3744,7 @@
       "b4a5ab0b-ddc5-356c-9dc1-09eefd57a221",
       "20ad3196-6c11-3c04-870c-a6e50f423223",
       "4f3e6052-469f-31f9-a683-7c6c2e6a44ed",
+      "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
       "247ba9f2-3e20-3614-92f9-0da149a6f109",
       "9d450578-77f2-3a24-a889-329622d2d703",
       "1b074c9e-d97e-3349-8089-9d5b44824d6e",
@@ -4018,9 +4024,7 @@
       "78d88b79-1757-3124-bb74-00d391ff043a",
       "bc2b7657-c558-398a-bf5a-785fa4aa4bea",
       "589a817a-dbd7-346b-b404-83c6f2c092ae",
-      "eff562ac-4e08-306b-ae96-924d247ad26c",
-      "c81d54d5-04c9-33b8-a93c-97111f8b311c",
-      "3f51a49c-c8e5-348c-907d-3ac42f5a5472"
+      "eff562ac-4e08-306b-ae96-924d247ad26c"
     ],
     "AMZN": [
       "174a641b-7e13-39fa-8fa8-75caba0fdbb7",
@@ -5339,8 +5343,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5646,6 +5650,7 @@
       "eb92b582-2998-318e-bd69-04af10e8fc87"
     ],
     "TSLA": [
+      "63472938-fdca-33a6-9ba3-5a2123eb7615",
       "2787ec8a-2a2b-3b7b-af56-3f486740fe10",
       "d4412062-12f0-3bad-8953-baf259b150e5",
       "2d7d1d6f-1fe8-3f99-b23d-6b39ecd6d250",
@@ -5658,7 +5663,6 @@
       "dad073f0-812c-3946-9943-dcc0977a0c0c",
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
       "6e56a2e0-7e20-30e3-b772-cbfa10085db8",
-      "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "33daac76-3898-3869-8036-7329cf2b93f3",
       "3f0918ad-6491-3cfb-912a-1477218e1abf",
       "0e7f9f8c-d43d-325b-99e0-f6b9b028315c",
@@ -5666,6 +5670,7 @@
       "10a637f4-d6ce-3645-b3e5-61522c40dbdf",
       "f0483e17-fa18-3a3a-b280-e7da8a611391",
       "12b00251-a9a8-358d-b944-6e9f2d1f4f1b",
+      "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "a52050df-7dcb-31bc-a988-7cb3f68a0327",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
       "f6171c96-71ae-3d39-99ee-9c158f3dfd12",
@@ -5891,25 +5896,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T16:49:11+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T16:49:21+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Der Bericht bezieht sich auf das allgemeine Crypto-Bereich und macht keine spezifischen Aussagen zu COIN. Die Volatilität und Zinsen sind in den Makrodaten ruhig, was die Strategie nicht beeinflusst.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T16:54:00+00:00",
       "symbol": "NVDA",
@@ -7807,6 +7793,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T05:34:05+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "nichts Kursrelevantes",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T05:34:21+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern berichten über unterschiedliche Themen, die unterschiedliche Auswirkungen auf das Unternehmen haben können. Das Risiko geografischer Abhängigkeiten und die potenziellen Einschränkungen in der Elektrofahrzeugbranche und der C",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7900,7 +7906,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T05:04:26+00:00",
+    "time": "2026-12-29T05:34:29+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
