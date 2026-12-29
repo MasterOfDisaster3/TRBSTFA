@@ -2,6 +2,7 @@
 
 import json
 import random
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -198,7 +199,7 @@ class ToolTest(unittest.TestCase):
     def test_mostly_chance_is_no_experiment(self):
         """Der Anwender will höchstens 25 % Zufall, auf den eigenen und auf den neuen Aktien."""
         gut = dict(vorteil=0.008, gleichlauf=0.003)
-        for hier, neu, erlaubt in ((markt(6), markt(9), False), (markt(2, **gut), markt(9), False), (markt(6), markt(9, **gut), False),
+        for hier, neu, erlaubt in ((markt(6), markt(6), False), (markt(2, **gut), markt(6), False), (markt(6), markt(9, **gut), False),
                                    (markt(2, **gut), markt(9, **gut), True)):
             box = self.box(hier, neu)
             got, ok = self.call(box, "experiment_starten", regel=regel(), vermutung="Notverkäufe")
@@ -209,6 +210,7 @@ class ToolTest(unittest.TestCase):
                 if ok:
                     self.assertLessEqual(ideas.chat_ideas(self.home.ideas)[0]["zufall_p"], 0.25)
                 datei.unlink(missing_ok=True)
+            shutil.rmtree(self.home.data / "werkstatt")  # sonst gälten im nächsten Durchgang die alten Kurse
 
     def test_a_rare_strategy_is_no_experiment(self):
         """Ein Versuch, der in seiner Frist kaum kauft, belegt nur einen Platz."""
