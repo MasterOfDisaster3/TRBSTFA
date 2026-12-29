@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,371.00 |
+| Startkapital | 10,000.00 | 9,368.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,405.94 |
-| **Depotwert gesamt** | **10,037.29** | **9,405.94** |
+| Liquidität (Cash) | 10,037.29 | 9,402.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,402.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.47 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.37 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 344.00
-- MSFT (aufwaerts): hold – Kurs 461.13
-- NVDA (volatil): hold – Kurs 141.59
-- AMZN (aufwaerts): hold – Kurs 273.59
-- GOOGL (abwaerts): hold – Kurs 288.34
-- META (aufwaerts): hold – Kurs 727.19
-- JPM (seitwaerts): hold – Kurs 312.25
-- XOM (aufwaerts): hold – Kurs 163.42
-- KO (aufwaerts): hold – Kurs 94.25
-- SPY (aufwaerts): hold – Kurs 737.97
-- SH (abwaerts): hold – Kurs 33.26
-- PSQ (abwaerts): hold – Kurs 26.42
-- ANT (ipo): hold – IPO: abwarten – Kurs 156.79 außerhalb der Kaufzone 146.04–151.75, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 388.86
-- PLTR (aufwaerts): hold – Kurs 207.94
-- COIN (abwaerts): hold – Kurs 98.04
-- AMD (aufwaerts): hold – Kurs 480.48
-- SMCI (abwaerts): hold – Kurs 26.81
+- AAPL (aufwaerts): hold – Kurs 343.80
+- MSFT (aufwaerts): hold – Kurs 461.29; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf eine Vergleichsanalyse zwischen MSFT und GOOGL und weisen keine klaren Kursrelevanten Informationen oder Risiken für MSFT hin. Das Makroenvironment weist gemischte Trends auf, aber die 5-Tage-Performance von MSFT ist positiv, was zumindest kurzfristig positive Dyna)
+- NVDA (volatil): hold – Kurs 141.49
+- AMZN (aufwaerts): hold – Kurs 273.40
+- GOOGL (abwaerts): hold – Kurs 287.87; 1 neue Meldung(en), Sprachmodell: unveraendert (Mischung aus positiven und negativen Nachrichten, die sowohl für Google als auch für die anderen Unternehmen relevant sind, sowie technische Entwicklungen, die erst mit der nächsten Kerze sichtbar werden. Die makroökonomischen Indikatoren weisen ein neutral bis positives Trendbild auf, was die Strat)
+- META (aufwaerts): hold – Kurs 727.18
+- JPM (seitwaerts): hold – Kurs 311.60
+- XOM (aufwaerts): hold – Kurs 163.54
+- KO (aufwaerts): hold – Kurs 94.21; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- SPY (seitwaerts): hold – Kurs 737.56
+- SH (abwaerts): hold – Kurs 33.27
+- PSQ (abwaerts): hold – Kurs 26.43
+- ANT (ipo): hold – IPO: abwarten – Kurs 156.98 außerhalb der Kaufzone 146.06–151.79, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 386.80; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern beziehen sich auf allgemeine Marktbedingungen und potenzielle zukünftige Risiken. Das Aktien-Importverbot in Argentinien und die Parkregelungen betreffen Tesla geringfügiger, da diese Themen eher regional als global relevant)
+- PLTR (aufwaerts): hold – Kurs 208.45; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf zukünftige AI-Ausgaben und hat keine direkte Einflussfähigkeit auf die aktuellen Kursbewegungen von PLTR. Die strategische Positionierung beruht auf Tageskursdynamiken, die noch nicht sichtbar sind. Die gemischten Schlagzeilen und die stabilen Makroindikatoren sorgen f)
+- COIN (abwaerts): hold – Kurs 97.17
+- AMD (aufwaerts): hold – Kurs 480.04
+- SMCI (abwaerts): hold – Kurs 26.68
 
 ## Portfolio (gehaltene Wertpapiere)
 
