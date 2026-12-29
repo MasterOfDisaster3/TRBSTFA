@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,373.00 |
+| Startkapital | 10,000.00 | 9,372.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,407.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,407.95** |
+| Liquidität (Cash) | 10,037.29 | 9,406.95 |
+| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (aufwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
-- PSQ (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 343.76
+- MSFT (aufwaerts): hold – Kurs 463.73
+- NVDA (volatil): hold – Kurs 141.85; 3 neue Meldung(en), Sprachmodell: unveraendert (Mischsignale im Makroenvironement und vage Schlagzeilen, die keine klare positive oder negative Auswirkung auf NVDA verursachen.)
+- AMZN (aufwaerts): hold – Kurs 274.04
+- GOOGL (abwaerts): hold – Kurs 290.16
+- META (aufwaerts): hold – Kurs 729.11
+- JPM (seitwaerts): hold – Kurs 311.42
+- XOM (aufwaerts): hold – Kurs 161.40
+- KO (aufwaerts): hold – Kurs 94.86
+- SPY (aufwaerts): hold – Kurs 738.58
+- SH (abwaerts): hold – Kurs 33.21
+- PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur Hinweis, kein Nachkauf (nicht im Portfolio): COIN hat bereits Schwierigkeiten und eine negative Trendlinie, und die aktuelle Schlagzeile deutet auf eine weiter sinkende Quote hin. Allerdings ist die Aktie nicht im Portfolio, was das Risiko mindert. Es könnte sinnvoll sein, bei einem späten Tagesabschluss zu überlegen, ob man nachkaufen sollte,)
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- TSLA (seitwaerts): hold – Kurs 385.83
+- PLTR (aufwaerts): hold – Kurs 206.82
+- COIN (abwaerts): hold – Kurs 98.08
+- AMD (aufwaerts): hold – Kurs 484.13
+- SMCI (abwaerts): hold – Kurs 26.73; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze).)
 
 ## Portfolio (gehaltene Wertpapiere)
 
