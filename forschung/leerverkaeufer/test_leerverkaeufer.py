@@ -5,6 +5,7 @@ import gzip
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 import numpy as np
@@ -74,6 +75,12 @@ class Leerverkaeufer(unittest.TestCase):
         self.assertEqual({v["urteil"] for p in none.values() for v in p.values()}, {"nein"})
         self.assertIn("| F | mit Leerverkäufern |", lv.report(none, ["Test"]))
 
+    def test_laender_werden_herausgerechnet(self):
+        r = np.array([[0.10, 0.12, -0.10, -0.08]] * 3)
+        with unittest.mock.patch.object(lv, "MIN_STOCKS", 1):
+            out = lv.without_country(r, np.ones((3, 4), bool), np.array(["se", "se", "nl", "nl"]))
+        np.testing.assert_allclose(out[0], [0.0, 0.02, 0.0, 0.02], atol=1e-12)
+
     def test_datenfehler_faellt_heraus(self):
         _, adj, turnover = world(0.0, n=3)
         adj.iloc[1000:1005, 0] *= 10
@@ -100,14 +107,23 @@ class Leerverkaeufer(unittest.TestCase):
                     w = csv.writer(fh)
                     w.writerow(lv.ke.HEAD)
                     w.writerows([t.date().isoformat(), p, p, p, p, 20000] for t, p in adj[i].items())
-            found, _, notes = lv.load(folder, "Frankreich")
+            found, _, _, notes = lv.load(folder, "Frankreich")
             self.assertIn("1 unsinnige", notes[0])
             self.assertNotIn("X000.PA", set(found["isin"]))
-            lv.main(folder, False)
+            lv.main(folder, False, "Frankreich")
             text = (folder / "leerverkaeufer.md").read_text()
             self.assertIn("| Frankreich | mit Leerverkäufern |", text)
             line = next(l for l in text.splitlines() if "mit Leerverkäufern" in l)
             self.assertLess(float(line.split("|")[6].replace(",", ".")), -3.3)
+            # Wiederholung mit zwei Ländern, deren Märkte verschieden laufen
+            code = {i: "se" if k % 2 else "nl" for k, i in enumerate(adj)}
+            for c in ("se", "nl"):
+                (folder / "short" / f"kuerzel_{c}.csv").write_text("isin,kuerzel\n" + "\n".join(f"{i},{i}.PA" for i in adj if code[i] == c))
+            rows.assign(land=rows["isin"].map(code), anteil=rows["anteil"].where(rows["anteil"] >= 0.5, 0)).to_csv(folder / "short" / "nord.csv.gz", index=False)
+            lv.main(folder, False)
+            text = (folder / "leerverkaeufer.md").read_text()
+            self.assertIn("| Schweden und Niederlande | mit Leerverkäufern |", text)
+            self.assertRegex(text, r"Beide zusammen.*mit Leerverkäufern -1\d,\d % \(t -\d+,\d+, belegt\)")
 
 
 if __name__ == "__main__":

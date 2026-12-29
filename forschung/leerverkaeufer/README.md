@@ -53,3 +53,15 @@ Kosten, denn etwas nicht zu kaufen, kostet nichts.
   Umrechnung nicht verändert.
 - Vier falsch umgerechnete Stellen zählen nicht: Atos (Wochen ab 08.11. bis 29.11.2024), Emeis (10.11. bis 24.11.2023), Neovacs (28.01.2022) und Vivendi
   (06.12.2024, der Wert der Abspaltungen fehlt). Festgelegt, bevor eine Gruppenrendite berechnet war.
+
+## Wiederholung: Schweden und die Niederlande (festgelegt nach Frankreich, vor der ersten Rendite von dort)
+
+- Beide Aufsichten erlauben die Nutzung mit Quellenangabe: [Finansinspektionen](https://www.fi.se/sv/om-fi/om-webbplatsen/oppen-data/) und
+  [AFM](https://www.afm.nl/nl-nl/over-de-afm/over-deze-website), Stand 28.12.2026. Norwegen gibt nur die letzten zwei Jahre heraus und fällt weg.
+- Schweden: 40.238 Meldungen zu 424 ISIN, 90 % davon mit Kursen, anfangs 72 bis 79 %. Niederlande: 22.394 Meldungen zu 88 ISIN, 99,5 % mit Kursen.
+- Der Tag der Veröffentlichung fehlt. Gemeldet wird bis zum nächsten Handelstag, deshalb zählt eine Position erst ab dem zweiten Handelstag danach.
+- In Schweden haben 134 alte Positionen nie eine Schlussmeldung. Jede Meldung verfällt nach zwei Jahren.
+- Beide Länder werden zusammen gerechnet. Vorher wird je Woche der Unterschied der Länder abgezogen, sonst würde man Schweden gegen die Niederlande messen.
+- Falsch verrechnete Ausschüttungen werden wie bei den kleinen Firmen berichtigt.
+- Zusätzlich werden beide Schätzungen nach Genauigkeit zusammengefasst. **Belegt** ist eine Aussage auch, wenn sie dort t = -3,5 erreicht und in beiden
+  Ländern beide Hälften negativ sind.

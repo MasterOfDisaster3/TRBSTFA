@@ -2,7 +2,7 @@
 
 Aufruf: python leerverkaeufer.py ORDNER laden            Kurse nach ORDNER/short/roh/kurse, langsam
         python leerverkaeufer.py ORDNER nur-abdeckung    zählt nur
-        python leerverkaeufer.py ORDNER
+        python leerverkaeufer.py ORDNER                  Nordeuropa, übernimmt Frankreich aus leerverkaeufer.json
 Liest ORDNER/short: die Meldungen, kuerzel_LAND.csv (isin, kuerzel) und die Kurse.
 """
 
@@ -21,11 +21,13 @@ import pandas as pd
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / k) for k in ("landkarte", "nebenwerte")]
 import kurse_europa as ke  # noqa: E402
+import nebenwerte as nw  # noqa: E402
 from landkarte import alpha, num, pct  # noqa: E402
 
 LEAST, STRONG, WAIT, MIN_STOCKS = 0.5, 3.0, 12, 10
 SPLIT, NONSENSE = 2020, 25.0  # Meldungen über 25 % sind Tippfehler
-LEAST_TURNOVER = {"EUR": 1e6, "KR": 1e7}  # je Woche
+LEAST_TURNOVER = {"fr": 1e6, "nl": 1e6, "se": 1e7}  # Euro und Kronen je Woche
+FORGOTTEN = 730  # Tage, nach denen eine nie geschlossene Meldung nicht mehr zählt
 WRONG_WEEKS = [("ATO.PA", "2024-11-08", "2024-12-06"), ("EMEIS.PA", "2023-11-10", "2023-12-01"), ("ALNEV.PA", "2022-01-28", "2022-02-04"),
                ("VIV.PA", "2024-12-06", "2024-12-13")]  # falsch umgerechnet, bei VIV fehlt der Wert der Abspaltungen; festgelegt vor der ersten Rendite
 PROVEN, TRACE, LAG = 3.5, 2.0, 8
@@ -62,7 +64,7 @@ def groups(total: np.ndarray, seen: np.ndarray, usable: np.ndarray) -> dict[str,
     return {"leer": ok & busy, "stark": ok & (total >= STRONG), "beendet": ok & ~busy & lately, "frei": ok & ~busy & ~lately}
 
 
-def weekly(adj: pd.DataFrame, turnover: pd.DataFrame, money: str = "EUR") -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
+def weekly(adj: pd.DataFrame, turnover: pd.DataFrame, least: float | np.ndarray = 1e6) -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
     """(Wochen, Rendite bis zum nächsten Wochenschluss, handelbar)"""
     days = adj.index
     number = days.isocalendar().week.to_numpy()
@@ -78,7 +80,27 @@ def weekly(adj: pd.DataFrame, turnover: pd.DataFrame, money: str = "EUR") -> tup
         if symbol in adj:
             r[(days[ends] >= a) & (days[ends] < b), adj.columns.get_loc(symbol)] = np.nan
     per_week = turnover.rolling(5, min_periods=3).sum().rolling(126, min_periods=60).median().to_numpy()[ends]
-    return days[ends], r, (per_week >= LEAST_TURNOVER[money]) & np.isfinite(last)
+    return days[ends], r, (per_week >= least) & np.isfinite(last)
+
+
+def without_country(r: np.ndarray, member: np.ndarray, land: np.ndarray) -> np.ndarray:
+    """Zieht je Woche den Durchschnitt des eigenen Landes ab und den aller Länder wieder dazu. Sonst misst man Länder statt Leerverkäufer."""
+    out, own = r.copy(), {c: land == c for c in np.unique(land)}
+    whole = means(r, member)
+    for k in own.values():
+        out[:, k] += (whole - means(r[:, k], member[:, k]))[:, None]
+    return out
+
+
+def together(per: dict[str, dict]) -> dict[str, dict]:
+    """Beide Schätzungen nach ihrer Genauigkeit gewichtet."""
+    out = {}
+    for kind in KINDS:
+        v = [p[kind] for p in per.values()]
+        w = np.array([(x["t"] / x["alpha"]) ** 2 for x in v])
+        a = float(w @ [x["alpha"] for x in v] / w.sum())
+        out[kind] = {"alpha": a, "t": float(a * np.sqrt(w.sum())), "einig": all(max(x["haelften"]) < 0 for x in v)}
+    return out
 
 
 def means(r: np.ndarray, member: np.ndarray) -> np.ndarray:
@@ -130,7 +152,8 @@ def france(path: Path) -> pd.DataFrame:
     day = lambda c: pd.to_datetime(d[c], errors="coerce", dayfirst="/" in str(d[c].dropna().iloc[0]))
     return pd.DataFrame({"halter": d[find("detenteur")].str.strip(), "isin": d[find("isin")].str.strip(),
                          "anteil": pd.to_numeric(d[find("ratio|quote")].str.replace(",", "."), errors="coerce"),
-                         "position": day(find("debut (de )?position")), "von": day(find("debut.*publication")), "bis": day(find("fin.*publication"))}).dropna(subset=["isin", "anteil", "position", "von"])
+                         "position": day(find("debut (de )?position")), "von": day(find("debut.*publication")),
+                         "bis": day(find("fin.*publication"))}).dropna(subset=["isin", "anteil", "position", "von"])
 
 
 def _utf8(raw: bytes) -> bool:
@@ -141,7 +164,16 @@ def _utf8(raw: bytes) -> bool:
     return True
 
 
-COUNTRIES = {"Frankreich": ("fr", "frankreich.csv", france, "EUR")}
+def north(path: Path) -> pd.DataFrame:
+    """Schweden und Niederlande: land, halter, isin, position, anteil. Der Tag der Veröffentlichung fehlt, gemeldet wird bis zum nächsten Handelstag."""
+    d = pd.read_csv(path, dtype=str)
+    d = d[d["land"].isin(["se", "nl"])]
+    position = pd.to_datetime(d["position"])
+    return pd.DataFrame({"halter": d["halter"], "isin": d["isin"], "anteil": pd.to_numeric(d["anteil"], errors="coerce").fillna(0.0), "position": position,
+                         "von": position + pd.offsets.BDay(1), "bis": position + pd.Timedelta(days=FORGOTTEN)}).dropna(subset=["isin", "position"])
+
+
+COUNTRIES = {"Frankreich": (("fr",), "frankreich.csv", france), "Schweden und Niederlande": (("se", "nl"), "nord.csv.gz", north)}
 
 
 def prices(folder: Path, symbols: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -155,51 +187,64 @@ def prices(folder: Path, symbols: list[str]) -> tuple[pd.DataFrame, pd.DataFrame
             d = pd.DataFrame(list(csv.DictReader(fh)))
         d = d.set_index(pd.DatetimeIndex(d.pop("date"))).astype(float)
         d = d[~d.index.duplicated(keep="last")]
-        parts["adj"][s], parts["umsatz"][s] = d["adj"], d["close"] * d["volume"]
+        parts["adj"][s] = pd.Series(nw.dividends(d["close"].to_numpy(), d["adj"].to_numpy())[0], d.index)
+        parts["umsatz"][s] = d["close"] * d["volume"]
     adj, turnover = (pd.DataFrame(parts[k]).sort_index() for k in ("adj", "umsatz"))
     busy = adj.notna().sum(axis=1) >= 0.3 * adj.notna().sum(axis=1).rolling(20, min_periods=1).max()  # Feiertage mit einzelnen Kursen
     return adj[busy], turnover[busy]
 
 
-def load(folder: Path, country: str) -> tuple[pd.DataFrame, tuple, list[str]]:
-    """(Meldungen mit Kürzel statt ISIN, Kurse, Hinweise). Alte und neue ISIN einer Firma laufen so unter einem Kürzel."""
-    code, name, parse, _ = COUNTRIES[country]
-    rows = parse(folder / "short" / name)
+def names(folder: Path, codes: tuple[str, ...]) -> pd.DataFrame:
+    """isin -> kuerzel, land"""
+    parts = [pd.read_csv(folder / "short" / f"kuerzel_{c}.csv", dtype=str).dropna(subset=["isin", "kuerzel"]).assign(land=c) for c in codes]
+    return pd.concat(parts).drop_duplicates("isin").set_index("isin")
+
+
+def load(folder: Path, country: str) -> tuple[pd.DataFrame, tuple, np.ndarray, list[str]]:
+    """(Meldungen mit Kürzel statt ISIN, Kurse, Land je Aktie, Hinweise). Alte und neue ISIN einer Firma laufen so unter einem Kürzel."""
+    codes, file, parse = COUNTRIES[country]
+    rows, symbol = parse(folder / "short" / file), names(folder, codes)
     wrong = rows["anteil"] > NONSENSE
-    symbol = pd.read_csv(folder / "short" / f"kuerzel_{code}.csv", dtype=str).dropna(subset=["isin", "kuerzel"]).set_index("isin")["kuerzel"]
-    p = prices(folder / "short" / "roh" / "kurse", sorted(set(symbol)))
-    known = rows["isin"].map(symbol).where(lambda x: x.isin(p[0].columns))
+    p = prices(folder / "short" / "roh" / "kurse", sorted(set(symbol["kuerzel"])))
+    known = rows["isin"].map(symbol["kuerzel"]).where(lambda x: x.isin(p[0].columns))
+    land = symbol.drop_duplicates("kuerzel").set_index("kuerzel")["land"].reindex(p[0].columns).to_numpy()
     notes = [f"{country}: {len(rows)} Meldungen zu {rows['isin'].nunique()} ISIN, {known.notna().mean():.0%} davon mit Kursen ({p[0].shape[1]} Aktien), "
              f"{int(wrong.sum())} unsinnige Meldungen weggelassen."]
-    return rows.assign(isin=known)[~wrong & known.notna()], p, notes
+    return rows.assign(isin=known)[~wrong & known.notna()], p, land, notes
 
 
-def symbols(folder: Path) -> list[str]:
-    lists = [pd.read_csv(folder / "short" / f"kuerzel_{code}.csv", dtype=str)["kuerzel"].dropna() for code, *_ in COUNTRIES.values()]
-    return sorted(set(pd.concat(lists)))
+def study(folder: Path, country: str) -> tuple[pd.DatetimeIndex, np.ndarray, dict[str, np.ndarray], list[str]]:
+    rows, (adj, turnover), land, notes = load(folder, country)
+    weeks, r, usable = weekly(adj, turnover, np.array([LEAST_TURNOVER[c] for c in land]))
+    total, seen = open_positions(rows, weeks, list(adj.columns))
+    if len(set(land)) > 1:
+        r = without_country(r, seen & usable, land)
+    g = groups(total, seen, usable)
+    counts = pd.DataFrame({k: g[k].sum(axis=1) for k in (*KINDS, "frei")}, weeks)["2012":].groupby(lambda x: x.year).mean().round().astype(int)
+    notes += ["", f"Aktien je Woche im Schnitt, bis {weeks[-1]:%d.%m.%Y}:", "", "| Jahr | " + " | ".join(counts.columns) + " |", "| --- " * 5 + "|",
+              *(f"| {y} | " + " | ".join(map(str, c)) + " |" for y, c in zip(counts.index, counts.to_numpy())), ""]
+    return weeks, r, g, notes
 
 
-def main(folder: Path, only_count: bool) -> None:
-    per, notes = {}, []
-    for country, (*_, money) in COUNTRIES.items():
-        rows, (adj, turnover), n = load(folder, country)
-        weeks, r, usable = weekly(adj, turnover, money)
-        g = groups(*open_positions(rows, weeks, list(adj.columns)), usable)
-        counts = pd.DataFrame({k: g[k].sum(axis=1) for k in (*KINDS, "frei")}, weeks).groupby(weeks.year).mean().round().astype(int)
-        notes += [*n, "", f"Von {weeks[0]:%d.%m.%Y} bis {weeks[-1]:%d.%m.%Y}. Aktien je Woche im Schnitt:", "", "| Jahr | " + " | ".join(counts.columns) + " |",
-                  "| --- " * 5 + "|", *(f"| {y} | " + " | ".join(map(str, c)) + " |" for y, c in zip(counts.index, counts.to_numpy())), ""]
-        if not only_count:
-            per[country] = judge(weeks, r, g)
-    text = "\n".join(notes) if only_count else report(verdicts(per), notes)
-    if not only_count:
-        (folder / "leerverkaeufer.md").write_text(text)
-        (folder / "leerverkaeufer.json").write_text(json.dumps(per))
+def main(folder: Path, only_count: bool, country: str = "Schweden und Niederlande") -> None:
+    weeks, r, g, notes = study(folder, country)
+    if only_count:
+        print("\n".join(notes))
+        return
+    store = folder / "leerverkaeufer.json"
+    per = (json.loads(store.read_text()) if store.exists() else {}) | {country: judge(weeks, r, g)}
+    text = report(verdicts(per), notes)
+    if len(per) > 1:
+        text += "\nBeide zusammen, nach Genauigkeit gewichtet: " + ", ".join(
+            f"{KINDS[k]} {pct(v['alpha'])} (t {num(v['t'])}{', belegt' if v['einig'] and v['t'] <= -PROVEN else ''})" for k, v in together(per).items()) + ".\n"
+    (folder / "leerverkaeufer.md").write_text(text)
+    store.write_text(json.dumps(per))
     print(text)
 
 
 if __name__ == "__main__":
     where = Path(sys.argv[1]).expanduser()
     if "laden" in sys.argv:
-        ke.load_all(where / "short" / "roh", symbols(where))
+        ke.load_all(where / "short" / "roh", sorted({s for codes, *_ in COUNTRIES.values() for s in names(where, codes)["kuerzel"]}))
     else:
         main(where, "nur-abdeckung" in sys.argv)
