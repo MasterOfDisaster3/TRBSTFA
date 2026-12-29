@@ -39,18 +39,21 @@ def french(ordner: Path, seed: int, effekt: float = 0.0, von: int = 1926, bis: i
     (ordner / "F-F_Research_Data_Factors_daily.csv").write_text("\n".join(["Text", "", ",Mkt-RF,SMB,HML,RF", *faktoren, "", "Copyright"]), encoding="latin-1")
 
 
-def jahre(seed: int, effekt: float = 0.0) -> dict:
+def daten(seed: int, effekt: float = 0.0) -> tuple[dict, dict]:
     with tempfile.TemporaryDirectory() as name:
         french(Path(name), seed, effekt)
-        _, gruppen = j.tabelle(Path(name) / "25_Portfolios_ME_Prior_12_2_Daily.csv", "Value Weight")
-        _, faktoren = j.tabelle(Path(name) / "F-F_Research_Data_Factors_daily.csv")
+        gruppen, faktoren = j.french(Path(name))
     assert len(gruppen) == len(faktoren) + 1 and gruppen[date(1925, 12, 31)] == [None] * 25  # nur die erste Tabelle, Lücken erkannt
-    return j.jahre_rechnen(gruppen, faktoren)
+    return gruppen, faktoren
 
 
-def aktien(seed: int, effekt: float = 0.0, zahl: int = 60) -> list:
+def jahre(seed: int, effekt: float = 0.0) -> dict:
+    return j.jahre_rechnen(*daten(seed, effekt))
+
+
+def aktien(seed: int, effekt: float = 0.0, zahl: int = 60, bis: int = 2022) -> list:
     """effekt: zusätzlicher Anstieg je Tag um Neujahr, wenn die Aktie Weihnachten über 30 % unter ihrem Hoch stand."""
-    r, tage, out = random.Random(seed), handelstage(2003, 2022), {}
+    r, tage, out = random.Random(seed), handelstage(2003, bis), {}
     markt = [r.gauss(0.0003, 0.01) for _ in tage]
     for i in range(zahl):
         breite, c, bars, tief = r.uniform(0.012, 0.025), 100.0, [], False
@@ -80,3 +83,13 @@ if __name__ == "__main__":
     echt = j.aktien_rechnen(aktien(99, effekt=0.006), proben=1)
     print("Aktien, eingebaut:", echt["information"], echt["handelbar"], echt["gegen_andere_monatsenden"]["10 Tage"], echt["regel"]["10 Tage mit Stop"])
     assert "10 Tage" in echt["information"]
+    gruppen, faktoren = daten(99, effekt=0.12)
+    um_neujahr = j.verlauf(gruppen, faktoren, 1983, 2002)
+    print("Verlauf:", um_neujahr)
+    assert min(um_neujahr[d] for d in range(1, 8)) > 0 > min(um_neujahr[d] for d in range(-15, -4))
+    schluss = j.schluss_jahre(gruppen, faktoren)
+    assert set(schluss["5 Tage"]) == {2023, 2024}  # der Januar 2026 fehlt den erfundenen Dateien
+    j.oeffnen()
+    schluss = j.schluss_aktien(aktien(99, effekt=0.006, bis=2025))
+    print("Schlussprüfung, eingebaut:", schluss["20 Tage mit Stop"])
+    assert set(schluss["5 Tage"]) <= {2023, 2024, 2025} and all(z["markt_pct"] > 0 for z in schluss["5 Tage"].values())

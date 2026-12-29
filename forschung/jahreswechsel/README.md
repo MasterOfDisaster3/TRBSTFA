@@ -36,11 +36,27 @@ Kenneth French, 1927 bis 2002, alle US-Aktien samt den verschwundenen.
 **Was daraus folgt.** Bestehen A und Frage 1 bei derselben Haltedauer, gilt der Effekt als belegt, und der Bot probiert ihn im Paper-Trading aus, auch wenn
 Frage 2 offen bleibt. Besteht nur eins von beiden, erfährt die KI das als Spur, gehandelt wird es nicht. Besteht keins, ist die Idee erledigt.
 
+## Nachtrag, festgelegt nach Teil A und B und vor seiner eigenen Rechnung
+
+Teil A und Frage 1 sind beide bei 5 Tagen bestanden (Zahlen in ERGEBNIS.md, sobald alles gerechnet ist). Zwei Fragen bleiben, bevor der Bot danach handelt.
+
+- **Schlussprüfung.** Die Jahre ab 2024 öffnet jede Strategie einmal, hier die Jahreswechsel 2023/24 bis 2025/26. Bestanden, wenn im Mittel dieser drei der
+  Abstand der großen Verlierer nach 5 Tagen (Teil A) positiv ist und die unveränderte Regel auf allen Indexaktien nach Kosten vor dem Markt liegt, mit 10 und
+  mit 20 Tagen Haltedauer samt Stop. Drei Jahre können nichts belegen, nur widersprechen: Fällt sie durch, handelt der Bot nicht danach.
+- **Später Einstieg.** Für dieses Jahr begann das Signal am 24.12., der Bot kauft aber nur frische Signale. Geht es auch mit höchstens zwei statt fünf
+  verbleibenden Wochentagen, also mit Kauf am vorletzten oder letzten Handelstag? Das ist eine Abwandlung und braucht einen eigenen Beleg, nur nach 5 Tagen:
+  Teil A 1927 bis 2002 mit p höchstens 0,05 und 1983 bis 2002 über 0,34 %, Frage 1 auf den 301 Aktien mit p höchstens 0,05.
+- **Nur zur Ansicht:** der Verlauf Tag für Tag um Neujahr.
+
+Sind beide bestanden, probiert der Bot die späte Regel noch diesen Jahreswechsel im Paper-Trading aus. Ob der Effekt 2026/27 eintrat, zeigt im Frühjahr 2027
+die neue Fassung der Datei aus Teil A, ohne jede Auswahl von Aktien.
+
 ## Laufen lassen
 
 ```bash
 python forschung/jahreswechsel/jahreswechsel.py jahre FRENCH ergebnis-jahre.json
 python forschung/jahreswechsel/jahreswechsel.py aktien QUELLE data/gegenprobe ergebnis-aktien.json
+python forschung/jahreswechsel/jahreswechsel.py nachtrag FRENCH QUELLE data/gegenprobe ergebnis-nachtrag.json
 ```
 
 FRENCH ist ein Ordner mit den ausgepackten Dateien „25 Portfolios Formed on Size and Momentum [Daily]“ und „Fama/French 3 Factors [Daily]“. Die Daten bleiben
