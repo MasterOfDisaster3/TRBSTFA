@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9362999433997033,
+  "fx_rate_to_eur": 0.9365000101033748,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3351,6 +3351,10 @@
     {
       "time": "2026-12-29T10:29:41+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T10:34:27+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3913,6 +3917,7 @@
       "ab892191-a3b3-388c-b685-0320556bc931",
       "66d2fc17-6832-375c-ae03-afb5a2731281",
       "5edf9654-5d2d-3efe-93a6-7b858dec0c4c",
+      "6e6a82c8-81d6-3735-89e8-8b05da1ff7a6",
       "2f4e7293-01d5-3f71-a66e-a5de849c75cc",
       "439e406c-efbd-3a4a-99d3-e282158942bb",
       "48b9d141-81f5-3ff0-bfe6-0c43a47ff2a6",
@@ -4200,8 +4205,7 @@
       "d1ed574c-4403-3f99-9d71-19d618d733b7",
       "481b178a-4806-32e9-8193-3bfc507b96c6",
       "7bb0d4a4-5e1a-3c46-882f-cff740d6fc31",
-      "18fd2760-5d8e-3179-b3b0-38b497752ad7",
-      "eebb9f35-35ba-3bc5-abaa-b1eb1e53c491"
+      "18fd2760-5d8e-3179-b3b0-38b497752ad7"
     ],
     "AMZN": [
       "a04c3d9c-f841-3274-b6a4-4a2f620cbbd2",
@@ -5523,8 +5527,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5985,11 +5989,12 @@
       "2dada888-0262-3b81-a23a-f033e18f15d0",
       "16031dfc-33ce-3c7b-9d6c-75e3237c2c6b",
       "d2e92ec7-d3c9-3be7-b714-5685897484ac",
-      "15ec883f-bf8e-3b64-9cc3-a383824e71ab",
+      "3b1cdcf0-d0aa-334b-9042-dba51cba71e5",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
       "bf8f559e-21d8-30da-881d-ce1b732cc2b0",
       "74a01fa7-24c3-34dd-b4a4-07817847d5ef",
       "557b198e-91d3-3883-83f4-e15dc748f861",
+      "15ec883f-bf8e-3b64-9cc3-a383824e71ab",
       "535b6b1e-c4b7-3d0b-8aba-4113e970ab7a",
       "2b5e2fa4-ab3a-465c-9847-81c587d4c270",
       "ead74b93-9c3a-39eb-8909-3440147cc235",
@@ -6082,26 +6087,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:49:02+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "…",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T17:49:04+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "META's Advertising Growth Accelerates ist nicht direkt relevant für GOOGL. Die Strategie rechnet auf dem Tageskerzen-zeitrahmen und der Einfluss von META auf GOOGL ist indirekt und zu früh zu bewerten.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:49:09+00:00",
       "symbol": "META",
@@ -8005,6 +7990,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T10:34:08+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T10:34:24+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "aktuelle Schlagzeilen deuten nur auf allgemeine Marktunsetzungen hin und bieten keine spezifischen Risiken für AMD. Das negative Makrolage-Bild und die Schwierigkeiten im Chipmarkt sind bereits eingepreist und treten erst in der nächsten Kerze sichtbar.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8098,7 +8102,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T10:29:41+00:00",
+    "time": "2026-12-29T10:34:27+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

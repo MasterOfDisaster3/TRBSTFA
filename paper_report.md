@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,363.00 |
+| Startkapital | 10,000.00 | 9,365.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,397.91 |
-| **Depotwert gesamt** | **10,037.29** | **9,397.91** |
+| Liquidität (Cash) | 10,037.29 | 9,399.92 |
+| **Depotwert gesamt** | **10,037.29** | **9,399.92** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet nur an, dass der Gewinnwachstum des S&P 500 stark von Semiconductorkompanien abhängt und Nvidia eine bedeutende Rolle spielt, ohne einen klaren Einfluss auf die Aktie NVDA zu verursachen. Da die Strategie auf Tageskerzen reagiert, gibt es keine dringenden Anhaltspunkte für ein)
+- NVDA (volatil): hold – Kurs 141.85
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeilen deuten auf potenzielle technische Probleme hin, die für das Unternehmen ein neues Risiko darstellen könnten. Dieser Fall betrifft TSLA direkt und könnte die Geschäftsgrundlage beeinflussen.)
+- TSLA (seitwaerts): hold – Kurs 385.83
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Sprachmodell: unveraendert (Die aktuellen Schlagzeilen deuten auf zukünftige positive Entwicklung des S&P 500 im Zusammenhang mit der Halbleiterindustrie hin, was für AMD im Allgemeinen neutral ist. Die Marktdaten zeigen allgemeine Unsicherheit, insbesondere im Energy-Sektor, ohne direkte Betroffenheit AMDs.)
+- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen deuten nur auf allgemeine Marktunsetzungen hin und bieten keine spezifischen Risiken für AMD. Das negative Makrolage-Bild und die Schwierigkeiten im Chipmarkt sind bereits eingepreist und treten erst in der nächsten Kerze sichtbar.)
 - SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
