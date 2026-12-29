@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,383.00 |
+| Startkapital | 10,000.00 | 9,384.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,417.99 |
-| **Depotwert gesamt** | **10,037.29** | **9,417.99** |
+| Liquidität (Cash) | 10,037.29 | 9,418.99 |
+| **Depotwert gesamt** | **10,037.29** | **9,418.99** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.25 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.26 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9383 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9384 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.45
-- MSFT (aufwaerts): hold – Kurs 461.70
-- NVDA (volatil): hold – Kurs 141.11
-- AMZN (aufwaerts): hold – Kurs 272.95
-- GOOGL (abwaerts): hold – Kurs 286.21
-- META (aufwaerts): hold – Kurs 725.91
-- JPM (seitwaerts): hold – Kurs 311.11
-- XOM (aufwaerts): hold – Kurs 162.81
-- KO (aufwaerts): hold – Kurs 94.51
-- SPY (seitwaerts): hold – Kurs 736.49
-- SH (abwaerts): hold – Kurs 33.32
+- AAPL (aufwaerts): hold – Kurs 343.87
+- MSFT (aufwaerts): hold – Kurs 461.71
+- NVDA (volatil): hold – Kurs 141.10; 1 neue Meldung(en), Sprachmodell: neu_pruefen (S&P Global stellt NVIDIAs finanzielle Aussichten neu in den Schatten, was ein nehmendes firmenspezifisches Ereignis ist.)
+- AMZN (aufwaerts): hold – Kurs 273.00
+- GOOGL (abwaerts): hold – Kurs 286.32; 1 neue Meldung(en), Sprachmodell: unveraendert (Gemischte Schlagzeilen beziehen sich auf technische Entwicklungen und haben keinen direkten Einfluss auf Google, da die CDS Costs Hit Record Highs eine spezifische Marktreaktion ist.)
+- META (aufwaerts): hold – Kurs 726.38
+- JPM (seitwaerts): hold – Kurs 310.97
+- XOM (aufwaerts): hold – Kurs 162.89
+- KO (aufwaerts): hold – Kurs 94.52
+- SPY (seitwaerts): hold – Kurs 736.57
+- SH (abwaerts): hold – Kurs 33.31
 - PSQ (abwaerts): hold – Kurs 26.44
-- ANT (ipo): hold – IPO: abwarten – Kurs 156.87 außerhalb der Kaufzone 146.05–151.77, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.63
-- PLTR (aufwaerts): hold – Kurs 209.22; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Nachricht, aber nicht kursrelevant; strategie-relevante Informationen erst bei der nächsten Tageskerze sichtbar)
-- COIN (abwaerts): hold – Kurs 96.39
-- AMD (aufwaerts): hold – Kurs 479.99
-- SMCI (abwaerts): hold – Kurs 26.60
+- ANT (ipo): hold – IPO: abwarten – Kurs 156.42 außerhalb der Kaufzone 146.01–151.68, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.58
+- PLTR (aufwaerts): hold – Kurs 209.01
+- COIN (abwaerts): hold – Kurs 96.35
+- AMD (aufwaerts): hold – Kurs 479.77; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Schwierigkeiten im Chipmärkte und neue Exportregelungen könnten AMDs Umsatz beeinträchtigen.)
+- SMCI (abwaerts): hold – Kurs 26.59
 
 ## Portfolio (gehaltene Wertpapiere)
 
