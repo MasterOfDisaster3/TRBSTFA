@@ -12,7 +12,7 @@ from trbstfa.fees import FeeModel
 from trbstfa.ideas import validate
 from trbstfa.lab import robust_ok, robustness
 from trbstfa.models import Bar
-from trbstfa.news import model_review, rule_review
+from trbstfa.news import german, model_review, rule_review
 from trbstfa.paper_runner import run_lab, run_paper_step
 from trbstfa.regime import classify
 from trbstfa.strategies import StrategySpec
@@ -61,10 +61,20 @@ class NewsAndIdeasTests(unittest.TestCase):
         self.assertEqual(len(ask(full)[1]), 1)
         self.assertEqual(ask(OSError("HTTP Error 500"), full)[0]["by"], "Sprachmodell")
         for answers in ((bare, OSError("HTTP Error 500")), (bare, bare), ("kein JSON", bare)):  # die Einschätzung zählt auch ohne Begründung
-            self.assertEqual((ask(*answers)[0]["decision"], ask(*answers)[0]["reason"]), ("neu_pruefen", "Das Sprachmodell nannte keinen Grund"))
+            self.assertEqual((ask(*answers)[0]["decision"], ask(*answers)[0]["reason"]), ("neu_pruefen", "Das Sprachmodell nannte keinen verständlichen Grund"))
+        chinese = json.dumps({"decision": "neu_pruefen", "reason": "谷歌已修复漏洞，无风险。"})
+        self.assertEqual(ask(chinese, full)[0]["reason"], "Die Behörde ermittelt.")
+        self.assertEqual(ask(chinese, chinese)[0]["reason"], "Das Sprachmodell nannte keinen verständlichen Grund")
         with mock.patch("trbstfa.news.time.monotonic", side_effect=[0.0, 170.0]):  # wer so lange brauchte, wird nicht noch einmal gefragt
             r, seen = ask(OSError("timed out"), full)
         self.assertEqual((r["by"], len(seen)), ("Regel", 1))
+
+    def test_it_tells_german_from_other_languages(self):
+        for text in ("Hackerangriff auf Google beeinträchtigt AI-Sicherheit", "Fremde Millionenfahrzeug-Rückrufe", "The Trade Desk meldet starke Zahlen",
+                     "Bank of America erhöht die Prognose für das Jahr", "Nvidia profitiert von der Nachfrage nach KI-Chips", ""):
+            self.assertTrue(german(text), text)
+        for text in ("Hacker attack on Google Gemini AI code", "Recall of vehicles could hurt the margin", "谷歌已修复漏洞", "Google устранил уязвимость"):
+            self.assertFalse(german(text), text)
 
     def test_model_review_falls_back_on_garbage(self):
         class Bad:
