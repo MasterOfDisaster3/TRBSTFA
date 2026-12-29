@@ -1,12 +1,18 @@
 """Laufen Aktien mit großen Leerverkaufspositionen schlechter? (Prüfplan: README.md)
 
-Aufruf: python leerverkaeufer.py ORDNER     (liest ORDNER/short)
+Aufruf: python leerverkaeufer.py ORDNER [nur-abdeckung]
+Liest ORDNER/short: die Meldungen, kuerzel_LAND.csv (isin, kuerzel) und kurse/KÜRZEL.csv.gz. Mit nur-abdeckung zählt es nur.
 """
 
 from __future__ import annotations
 
+import csv
+import gzip
+import io
 import json
+import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 import numpy as np
@@ -16,8 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "landkarte"))
 from landkarte import alpha, num, pct  # noqa: E402
 
 LEAST, STRONG, WAIT, MIN_STOCKS = 0.5, 3.0, 12, 10
-MIN_PRICE, MIN_TURNOVER, SPLIT = 1.0, 1e6, 2020
-PROVEN, TRACE, LAG = 3.3, 2.0, 8
+SPLIT, NONSENSE = 2020, 25.0  # Meldungen über 25 % sind Tippfehler
+LIMITS = {"EUR": (1.0, 1e6), "KR": (10.0, 1e7)}  # kleinster Kurs, kleinster Umsatz je Woche
+PROVEN, TRACE, LAG = 3.5, 2.0, 8
 KINDS = {"leer": "mit Leerverkäufern", "stark": "Summe ab 3 %", "beendet": "gerade beendet"}
 
 
@@ -47,7 +54,7 @@ def groups(total: np.ndarray, seen: np.ndarray, usable: np.ndarray) -> dict[str,
     return {"leer": ok & busy, "stark": ok & (total >= STRONG), "beendet": ok & ~busy & lately, "frei": ok & ~busy & ~lately}
 
 
-def weekly(close: pd.DataFrame, adj: pd.DataFrame, turnover: pd.DataFrame) -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
+def weekly(close: pd.DataFrame, adj: pd.DataFrame, turnover: pd.DataFrame, money: str = "EUR") -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
     """(Wochen, Rendite bis zum nächsten Wochenschluss, handelbar)"""
     days = adj.index
     number = days.isocalendar().week.to_numpy()
@@ -60,7 +67,8 @@ def weekly(close: pd.DataFrame, adj: pd.DataFrame, turnover: pd.DataFrame) -> tu
     r[:-1][back] = np.nan
     r[1:][back] = np.nan
     per_week = turnover.rolling(5, min_periods=3).sum().rolling(126, min_periods=60).median().to_numpy()[ends]
-    usable = (close.ffill(limit=5).to_numpy()[ends] >= MIN_PRICE) & (per_week >= MIN_TURNOVER) & np.isfinite(last)
+    price, volume = LIMITS[money]
+    usable = (close.ffill(limit=5).to_numpy()[ends] >= price) & (per_week >= volume) & np.isfinite(last)
     return days[ends], r, usable
 
 
@@ -80,7 +88,8 @@ def judge(weeks: pd.DatetimeIndex, r: np.ndarray, g: dict[str, np.ndarray]) -> d
         a, t, beta = alpha(mine, free, LAG)
         count = lambda k: float(g[k][both].sum(axis=1).mean()) if both.any() else 0.0
         out[kind] = {"alpha": a * per_year, "t": t, "beta": beta, "haelften": [alpha(mine[k], free[k], LAG)[0] * per_year for k in (early, ~early)],
-                     "abstand": float((mine - free)[both].mean() * 52) if both.any() else np.nan, "aktien": count(kind), "frei": count("frei"), "wochen": int(both.sum())}
+                     "abstand": float((mine - free)[both].mean() * 52) if both.any() else np.nan,
+                     "aktien": count(kind), "frei": count("frei"), "wochen": int(both.sum())}
     return out
 
 
@@ -94,8 +103,84 @@ def verdicts(per: dict[str, dict]) -> dict[str, dict]:
 
 
 def report(per: dict[str, dict], notes: list[str]) -> str:
-    out = ["# Leerverkäufer in Europa", "", *notes, "", "| Land | Aktien | im Schnitt je Woche | Alpha pro Jahr gegen freie | t | bis 2019 und ab 2020 | Abstand pro Jahr | Beta | Urteil |",
-           "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    head = ["Land", "Aktien", "im Schnitt je Woche", "Alpha pro Jahr gegen freie", "t", "bis 2019 und ab 2020", "Abstand pro Jahr", "Beta", "Urteil"]
+    out = ["# Leerverkäufer in Europa", "", *notes, "", "| " + " | ".join(head) + " |", "| --- " * len(head) + "|"]
     out += [f"| {c} | {KINDS[k]} | {v['aktien']:.0f} neben {v['frei']:.0f} freien | {pct(v['alpha'])} | {num(v['t'])} | "
-            f"{pct(v['haelften'][0])} und {pct(v['haelften'][1])} | {pct(v['abstand'])} | {num(v['beta'])} | {v['urteil']} |" for c, kinds in per.items() for k, v in kinds.items()]
+            f"{pct(v['haelften'][0])} und {pct(v['haelften'][1])} | {pct(v['abstand'])} | {num(v['beta'])} | {v['urteil']} |"
+            for c, kinds in per.items() for k, v in kinds.items()]
     return "\n".join(out) + "\n"
+
+
+def france(path: Path) -> pd.DataFrame:
+    """Meldungen der französischen Aufsicht. Das Ende steht dort bei allen Zeilen einer Kette, darum gilt immer die nächste Meldung zuerst."""
+    raw = path.read_bytes()
+    text = raw.decode("utf-8-sig") if b"\xef\xbb\xbf" in raw[:3] or _utf8(raw) else raw.decode("latin-1")
+    head = text.split("\n", 1)[0]
+    d = pd.read_csv(io.StringIO(text), sep=";" if head.count(";") > head.count(",") else ",", dtype=str)
+    find = lambda pattern: next(c for c in d if re.search(pattern, c.lower().replace("é", "e")))
+    day = lambda c: pd.to_datetime(d[c], errors="coerce", dayfirst="/" in str(d[c].dropna().iloc[0]))
+    return pd.DataFrame({"halter": d[find("detenteur")].str.strip(), "isin": d[find("isin")].str.strip(),
+                         "anteil": pd.to_numeric(d[find("ratio|quote")].str.replace(",", "."), errors="coerce"),
+                         "von": day(find("debut.*publication")), "bis": day(find("fin.*publication"))}).dropna(subset=["isin", "anteil", "von"])
+
+
+def _utf8(raw: bytes) -> bool:
+    try:
+        raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
+COUNTRIES = {"Frankreich": ("fr", "frankreich.csv", france, "EUR")}
+
+
+def prices(folder: Path, symbols: list[str]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    parts = {"close": {}, "adj": {}, "umsatz": {}}
+    for s in symbols:
+        path = next((p for p in (folder / f"{s}.csv.gz", folder / f"{urllib.parse.quote(s)}.csv.gz") if p.exists()), None)
+        if path is None:
+            continue
+        with gzip.open(path, "rt", newline="") as fh:
+            d = pd.DataFrame(list(csv.DictReader(fh)))
+        d = d.set_index(pd.DatetimeIndex(d.pop("date"))).astype(float)
+        d = d[~d.index.duplicated(keep="last")]
+        parts["close"][s], parts["adj"][s], parts["umsatz"][s] = d["close"], d["adj"], d["close"] * d["volume"]
+    close, adj, turnover = (pd.DataFrame(parts[k]).sort_index() for k in ("close", "adj", "umsatz"))
+    busy = adj.notna().sum(axis=1) >= 0.3 * adj.notna().sum(axis=1).rolling(20, min_periods=1).max()  # Feiertage mit einzelnen Kursen
+    return close[busy], adj[busy], turnover[busy]
+
+
+def load(folder: Path, country: str) -> tuple[pd.DataFrame, tuple, list[str]]:
+    """(Meldungen mit Kürzel statt ISIN, Kurse, Hinweise). Alte und neue ISIN einer Firma laufen so unter einem Kürzel."""
+    code, name, parse, _ = COUNTRIES[country]
+    rows = parse(folder / "short" / name)
+    wrong = rows["anteil"] > NONSENSE
+    symbol = pd.read_csv(folder / "short" / f"kuerzel_{code}.csv", dtype=str).dropna(subset=["isin", "kuerzel"]).set_index("isin")["kuerzel"]
+    p = prices(folder / "short" / "kurse", sorted(set(symbol)))
+    known = rows["isin"].map(symbol).where(lambda x: x.isin(p[0].columns))
+    notes = [f"{country}: {len(rows)} Meldungen zu {rows['isin'].nunique()} ISIN, {known.notna().mean():.0%} davon mit Kursen ({p[0].shape[1]} Aktien), "
+             f"{int(wrong.sum())} unsinnige Meldungen weggelassen."]
+    return rows.assign(isin=known)[~wrong & known.notna()], p, notes
+
+
+def main(folder: Path, only_count: bool) -> None:
+    per, notes = {}, []
+    for country, (*_, money) in COUNTRIES.items():
+        rows, (close, adj, turnover), n = load(folder, country)
+        weeks, r, usable = weekly(close, adj, turnover, money)
+        g = groups(*open_positions(rows, weeks, list(adj.columns)), usable)
+        counts = pd.DataFrame({k: g[k].sum(axis=1) for k in (*KINDS, "frei")}, weeks).groupby(weeks.year).mean().round().astype(int)
+        notes += [*n, "", f"Von {weeks[0]:%d.%m.%Y} bis {weeks[-1]:%d.%m.%Y}. Aktien je Woche im Schnitt:", "", "| Jahr | " + " | ".join(counts.columns) + " |",
+                  "| --- " * 5 + "|", *(f"| {y} | " + " | ".join(map(str, c)) + " |" for y, c in zip(counts.index, counts.to_numpy())), ""]
+        if not only_count:
+            per[country] = judge(weeks, r, g)
+    text = "\n".join(notes) if only_count else report(verdicts(per), notes)
+    if not only_count:
+        (folder / "leerverkaeufer.md").write_text(text)
+        (folder / "leerverkaeufer.json").write_text(json.dumps(per))
+    print(text)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]).expanduser(), "nur-abdeckung" in sys.argv)

@@ -4,7 +4,7 @@ Gerechnet nach dem Prüfplan in `README.md`, Stand `6619b18`, ein Lauf. 01.2006 
 Kaufseite an neun Beispielen nachgerechnet, Aufbau aller Dateien, keine Lücken im Markt. Danach drei Werte mit eigenem Code aus den Rohdaten bestätigt.
 
 **Das Mittel aller bekannten Signale bringt nach Kosten in keiner Region etwas.** Vor Kosten sind es überall rund 0,8 bis 1,1 % pro Jahr (t 3,1 bis 4,8), die
-Kosten zehren das auf. Zwei Spuren lohnen einen eigenen Test:
+Kosten zehren das auf. Zwei Muster fallen auf, einen eigenen Test lohnt nur das zweite:
 
 1. **Ertragskraft** (Firmen, die viel verdienen, gemessen an Vermögen oder Eigenkapital): rund 1 % pro Jahr in den USA, in Europa und in den übrigen Ländern,
    in Japan nicht. In den übrigen Ländern ist es mit t = 3,34 knapp belegt. In Europa ist seit 2016 wenig übrig.

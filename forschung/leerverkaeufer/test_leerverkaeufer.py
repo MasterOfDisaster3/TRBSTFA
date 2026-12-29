@@ -1,6 +1,9 @@
 """Selbsttests mit erfundenen Positionen und Kursen: python test_leerverkaeufer.py"""
 
+import csv
+import gzip
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -69,6 +72,32 @@ class Leerverkaeufer(unittest.TestCase):
         adj.iloc[1000:1005, 0] *= 10
         _, r, _ = lv.weekly(adj, adj, turnover)
         self.assertLess(np.nanmax(np.abs(r)), 0.5)
+
+    def test_ganzer_lauf_mit_franzoesischer_datei(self):
+        rows, adj, _ = world(-0.12, -0.12, seed=5, n=60)
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            (folder / "short" / "kurse").mkdir(parents=True)
+            last = rows.groupby("isin")["bis"].transform("max")  # wie im Original: das Ende der Kette steht bei jeder Zeile
+            head = ("Detenteur de la position courte nette;Legal Entity Identifier detenteur;Emetteur / issuer;Ratio;code ISIN;Date de debut position;"
+                    "Date de debut de publication position;Date de fin de publication position")
+            lines = [f"{h};LEI;Firma;{a:.2f};{i};{v.date()};{v.date()};{e.date()}" for h, i, a, v, e in zip(rows["halter"], rows["isin"], rows["anteil"], rows["von"], last)]
+            lines.append("B;LEI;Firma;89.17;X001;2020-01-02;2020-01-03;")
+            (folder / "short" / "frankreich.csv").write_text("\n".join([head, *lines]), encoding="utf-8")
+            (folder / "short" / "kuerzel_fr.csv").write_text("isin,kuerzel,art\n" + "\n".join(f"{i},{i}.PA,isin" for i in adj if i != "X000"))
+            for i in adj:
+                with gzip.open(folder / "short" / "kurse" / f"{i}.PA.csv.gz", "wt", newline="") as fh:
+                    w = csv.writer(fh)
+                    w.writerow(["date", "open", "high", "low", "close", "adj", "volume"])
+                    w.writerows([t.date().isoformat(), p, p, p, p, p, 20000] for t, p in adj[i].items())
+            found, _, notes = lv.load(folder, "Frankreich")
+            self.assertIn("1 unsinnige", notes[0])
+            self.assertNotIn("X000.PA", set(found["isin"]))
+            lv.main(folder, False)
+            text = (folder / "leerverkaeufer.md").read_text()
+            self.assertIn("| Frankreich | mit Leerverkäufern |", text)
+            line = next(l for l in text.splitlines() if "mit Leerverkäufern" in l)
+            self.assertLess(float(line.split("|")[5].replace(",", ".")), -3.3)
 
 
 if __name__ == "__main__":

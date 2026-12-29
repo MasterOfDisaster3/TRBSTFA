@@ -32,6 +32,17 @@ danach. Der Bot verkauft nicht leer. Nützlich wäre das Ergebnis als Warnung: d
 3. Aktien, bei denen der letzte Leerverkäufer gerade ausgestiegen ist, laufen weiter schlechter. In den USA war das so ([Blocher und andere
    2022](https://alphaarchitect.com/2023/03/short-covering/)).
 
-**Belegt** ab t = -3,3 in beiden Hälften mit demselben Vorzeichen (rund 111 Aussagen samt den bisherigen). **Spur** ab t = -2,0, beide Hälften und beide
+**Belegt** ab t = -3,5 in beiden Hälften mit demselben Vorzeichen (rund 200 Aussagen samt allen bisherigen). **Spur** ab t = -2,0, beide Hälften und beide
 Länder mit demselben Vorzeichen. Ein Ergebnis in die Gegenrichtung ist keine Kaufregel, sondern höchstens Anlass für einen neuen Plan. Gemessen wird ohne
 Kosten, denn etwas nicht zu kaufen, kostet nichts.
+
+## Nach dem Laden ergänzt, vor der ersten Rendite
+
+- Frankreich: 42.319 Meldungen zu 275 ISIN. Für 87 % der Meldungen gibt es Kurse (187 Aktien). Es fehlen vor allem Firmen, die es nicht mehr gibt: Von den
+  2013 bis 2016 gemeldeten haben 77 bis 79 % Kurse, ab 2023 93 bis 99 %. Unter den fehlenden sind mehrere Pleiten, ein Nachteil wird also eher zu klein
+  gemessen als zu groß.
+- Das Ende der Veröffentlichung steht in der Datei bei jeder Zeile einer Kette, auch bei den älteren. Damit kein Wissen aus der Zukunft einfließt, gilt eine
+  Position nur bis zur nächsten Meldung desselben Halters.
+- Alte und neue ISIN einer Firma laufen unter einem Kürzel. Meldungen über 25 % sind Tippfehler und fallen weg.
+- Die Hürde für „belegt“ steigt von 3,3 auf 3,5, weil die Landkarte viele Aussagen dazugebracht hat.
+- Frankreich wird einmal gerechnet, Nordeuropa später einmal für sich.
