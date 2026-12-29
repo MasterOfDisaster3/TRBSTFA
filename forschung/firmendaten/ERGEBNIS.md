@@ -1,0 +1,67 @@
+# Ergebnis vom 29.12.2026
+
+Gerechnet nach dem Prüfplan in `README.md`, Teil 1 bis 3 mit Stand `6f7ee2d`, jedes Programm genau einmal. Vorab geprüft: Zuordnung von Firmen und
+Aktien (581 von 606 über die Firmennummer), alle 457 Fälle der Vorstandskäufe aus den Rohdaten nachgerechnet, gemeldete Preise gegen Kurse verglichen
+(99,4 % passen).
+
+**Keine der Regeln ist belegt, und keine erreicht die niedrigere Stufe für einen Versuch im Paper-Trading.**
+
+## Teil 1: Körbe aus Firmenzahlen (29.03.2012 bis 21.12.2026, 50 Aktien, nach Kosten)
+
+| Korb | Alpha pro Jahr | t | Hälften | Jahre vorn | bei doppelten Kosten | Rangkorrelation (t) | Urteil |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Ertragskraft | +1,2 % | 0,99 | +1,0 % und +1,5 % | 8 von 15 | +1,1 % | 0,010 (0,90) | nein |
+| Auszahlung | +0,8 % | 0,56 | +0,5 % und +1,2 % | 9 von 15 | +0,6 % | 0,023 (1,63) | nein |
+| Ruhig und zahlend | +2,2 % | 1,47 | +3,9 % und +0,5 % | 9 von 15 | +1,9 % | 0,006 (0,31) | nein |
+| Gewinndynamik | -0,8 % | -0,70 | -0,2 % und -1,6 % | 6 von 15 | -1,7 % | -0,007 (-0,83) | nein |
+| Alle vier | +2,2 % | 1,74 | +3,8 % und +0,6 % | 9 von 15 | +1,8 % | 0,015 (1,30) | nein |
+
+| Korb | Rendite pro Jahr | dieselben Aktien | SPY | Sharpe Ratio (Korb, Aktien, SPY) | Größter Rückgang | Umschlag pro Jahr |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ertragskraft | +14,2 % | +13,4 % | +13,8 % | 0,86, 0,82, 0,86 | -34,0 % | 0,4 |
+| Auszahlung | +14,3 % | +12,9 % | +13,8 % | 0,80, 0,79, 0,86 | -43,6 % | 0,6 |
+| Ruhig und zahlend | +12,9 % | +12,9 % | +13,8 % | 0,88, 0,79, 0,86 | -37,7 % | 0,7 |
+| Gewinndynamik | +11,4 % | +12,9 % | +13,8 % | 0,71, 0,79, 0,86 | -38,1 % | 2,4 |
+| Alle vier | +13,5 % | +12,8 % | +13,8 % | 0,89, 0,79, 0,86 | -37,6 % | 1,0 |
+
+Vier von fünf Körben liegen leicht vorn, wie es die Forschung für solche Merkmale erwarten lässt (0 bis 1 % pro Jahr, hier etwas mehr). Mit 15 Jahren und
+50 Aktien lässt sich das nicht vom Zufall trennen. Der Vorsprung der besten beiden stammt fast ganz aus den Jahren bis 2018, danach bleibt etwa ein
+halbes Prozent. Gegen den SPY bleibt bei der Rendite nichts übrig, nur die Schwankung ist bei „Ruhig und zahlend“ und „Alle vier“ etwas kleiner.
+
+## Teil 2: Käufe von Vorständen und Aufsichtsräten
+
+| Fälle | Anzahl | Vorsprung je Fall vor Kosten | Alpha pro Jahr | t |
+| --- | --- | --- | --- | --- |
+| alle | 457 | +1,7 % | -2,6 % | -1,43 |
+| bis 2015 | 216 | +3,0 % | -1,4 % | -0,43 |
+| ab 2016 | 241 | +0,5 % | -2,8 % | -1,32 |
+
+Urteil: nein. Je Fall steht vor Kosten ein Plus, im Alpha ein Minus. Das Alpha zieht Kosten und Marktrisiko ab und zählt Tage statt Fälle. Viele Fälle
+liegen in Krisen (55 allein 2008), danach erholten sich solche Aktien mit dem Markt.
+
+## Teil 3: Pflichtmeldungen nach Art, Suche 2005 bis 2014, vor Kosten
+
+| Art | Anzahl | Vorsprung je Fall | Alpha pro Jahr | t |
+| --- | --- | --- | --- | --- |
+| 7.01 freiwillige Mitteilung | 3.046 | -0,2 % | -1,6 % | -1,77 |
+| 5.02 Wechsel im Vorstand | 4.260 | -0,2 % | -1,0 % | -1,40 |
+| 5.07 Hauptversammlung | 1.441 | +0,2 % | +1,8 % | 0,98 |
+| 2.03 neue Schulden | 1.355 | +0,1 % | +1,1 % | 0,77 |
+| 5.03 Satzung geändert | 1.425 | -0,3 % | -1,2 % | -0,74 |
+| 1.01 wichtiger Vertrag | 2.832 | -0,0 % | -1,1 % | -0,70 |
+| 1.02 Vertrag beendet | 494 | +0,4 % | +1,2 % | 0,47 |
+| 2.05 Umbau, Stellenabbau | 233 | +0,6 % | +0,9 % | 0,42 |
+| 8.01 sonstiges Ereignis | 4.446 | -0,0 % | -0,2 % | -0,35 |
+| 2.01 Kauf oder Verkauf von Firmenteilen | 376 | +0,2 % | +0,6 % | 0,29 |
+| 3.03 Rechte der Aktionäre geändert | 266 | -0,0 % | -1,6 % | -0,29 |
+
+Keine Art erreichte t = 2,0, deshalb gab es ab 2015 nichts zu bestätigen. Diese Jahre sind für diese Frage unbenutzt. Bei elf Arten wäre schon durch
+Zufall ein Wert um 1,7 zu erwarten.
+
+## Was daraus folgt
+
+- Bei großen US-Aktien steckt in frei verfügbaren Firmendaten kein Vorteil, der sich mit dieser Datenmenge belegen lässt. Das deckt sich mit den
+  Tests aus Kursen (`../timeframes`, `../rangliste`, `../lernen`).
+- Die Art der Meldung allein sagt nichts über die Richtung. Was drinsteht, wurde nicht geprüft.
+- Bekannte Grenzen: 82 von 7.967 Indexjahren ohne Meldungen (vor allem Zweitaktien wie GOOG und NWS), Kurse verschwundener Firmen fehlen zum Teil.
+- Versuche in diesem Ordner bisher: fünf Körbe, eine Regel zu Käufen, elf Arten von Meldungen.
