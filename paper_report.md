@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,367.00 |
+| Startkapital | 10,000.00 | 9,368.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,401.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,401.93** |
+| Liquidität (Cash) | 10,037.29 | 9,402.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,402.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.40 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.32 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile vergleicht Microsoft mit Amazon und ist weder eindeutig positiv noch negativ für MSFT. Das Makroenvironment weist gemischte Trends auf, was keinen dringenden Handlungsbedarf erzeugt. Die 5-Tage-Performance von MSFT ist positiv, was kurzfristig eine positive Dynamik bietet. Die riskan)
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile vergleicht Microsoft- und Amazon-Aktien und präsentiert keine firmenspezifischen Risiken oder Änderungen, die die laufende Strategie betreffen würden. Der Markt und die Rohstoffentwicklungen weisen gemischte, aber insgesamt stabilisierte Tendenzen auf.)
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
-- PSQ (abwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Kurs 157.34 außerhalb der Kaufzone 146.10–151.86, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf und betreffen die Strategie nicht direkt. Sie beziehen sich auf das Unternehmen SpaceX, das nicht im Fokus der Aktienstrategie von Tesla ist. Der Makroindikator VIX weist eine geringe Volatilität hin, was aktuell keinen Druck auf Tes)
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 343.55
+- MSFT (aufwaerts): hold – Kurs 462.17
+- NVDA (volatil): hold – Kurs 141.95
+- AMZN (aufwaerts): hold – Kurs 273.34
+- GOOGL (abwaerts): hold – Kurs 287.72
+- META (aufwaerts): hold – Kurs 727.04
+- JPM (seitwaerts): hold – Kurs 311.18
+- XOM (aufwaerts): hold – Kurs 163.27
+- KO (aufwaerts): hold – Kurs 94.03
+- SPY (seitwaerts): hold – Kurs 737.02
+- SH (abwaerts): hold – Kurs 33.29
+- PSQ (abwaerts): hold – Kurs 26.43
+- ANT (ipo): hold – IPO: abwarten – Kurs 156.74 außerhalb der Kaufzone 146.04–151.74, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 386.76
+- PLTR (aufwaerts): hold – Kurs 208.65
+- COIN (abwaerts): hold – Kurs 97.04
+- AMD (aufwaerts): hold – Kurs 481.08
+- SMCI (abwaerts): hold – Kurs 26.82
 
 ## Portfolio (gehaltene Wertpapiere)
 
