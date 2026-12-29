@@ -222,6 +222,9 @@ jede **erst nach ihrem Erscheinen** auf dem ganzen US-Aktienmarkt (Tagesdaten vo
 - **Grenze:** Der Wahlzyklus hat seit 1973 nur 13 Fälle, die Weihnachtsrallye 53. Solche Regeln trafen immer alle Aktien zugleich, zusätzliche Aktien machen den Beweis nicht stärker.
 - **Nutzen für den Bot:** Er könnte Käufe auf gute Tage legen, die Aktienauswahl ersetzt das nicht.
 
+**Nach einer Prüfung der Tage geändert, vor dem ersten Ergebnis:** Tage vor Schließungen, die kein Feiertag waren, zählen nicht (Staatstrauer 1973, 1994, 2004, 2018 und 2025, Stromausfall, Stürme, Anschläge, die freien
+Mittwoche von 1968). Ab 1991 sind das vier von 318 Tagen. Alle 30 Feiertage der Jahre 2023 bis 2025 trifft die Regel richtig.
+
 ## Abweichungen von den Vorlagen
 
 - **Kein Kredit, keine fallenden Kurse.** Die Turtles handelten Terminkontrakte in beide Richtungen und mit Hebel, hier zählt nur die Kaufseite mit Aktien.

@@ -20,7 +20,10 @@ import modell as md  # noqa: E402
 import trader as tr  # noqa: E402
 
 KOSTEN = (0.0005, 0.0)                        # je Kauf und je Verkauf: entscheidet, zur Ansicht
-UNGEPLANT = ("2001-09-10", "2012-10-26")      # danach blieb die Börse geschlossen, ohne dass es ein Feiertag war
+# Tage, nach denen die Börse geschlossen blieb, ohne dass es ein Feiertag war: Trauertage, Stromausfall, Stürme, Anschläge und die Mittwoche von 1968
+KEIN_FEIERTAG = ("1973-01-24 1977-07-13 1985-09-26 1994-04-26 2001-09-10 2004-06-10 2012-10-26 2018-12-04 2025-01-08 "
+                 "1968-06-11 1968-06-18 1968-06-25 1968-07-09 1968-07-16 1968-07-23 1968-07-30 1968-08-06 1968-08-13 1968-08-20 1968-08-27 1968-09-10 "
+                 "1968-09-17 1968-09-24 1968-10-01 1968-10-08 1968-10-15 1968-10-22 1968-10-29 1968-11-19 1968-12-03 1968-12-10 1968-12-17").split()
 
 
 def lies(folder: Path) -> pd.DataFrame:
@@ -68,7 +71,7 @@ def vor_feiertag(d):
     """Bis zum nächsten Handelstag fällt mindestens ein Werktag aus. In der Praxis steht das im Börsenkalender. Bis 1952 war auch samstags Handel."""
     tag = d.index.values.astype("datetime64[D]")
     frei = np.r_[np.busday_count(tag[:-1] + 1, tag[1:]) > 0, False]
-    return frei & ~d.index.isin(pd.to_datetime(UNGEPLANT))
+    return frei & ~d.index.isin(pd.to_datetime(KEIN_FEIERTAG))
 
 
 def ohne_montag(d):
