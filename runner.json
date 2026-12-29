@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9370999907503272,
+  "fx_rate_to_eur": 0.9371999750187499,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3495,6 +3495,10 @@
     {
       "time": "2026-12-29T13:33:41+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T13:39:00+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3762,6 +3766,7 @@
       "dfab07a2-deed-3590-8390-b11dc6561141",
       "0581aa0a-7faa-3ed8-b7ea-6136f2a5d129",
       "f13bbef5-457b-349c-9c1b-615c76088435",
+      "4f8c3f9a-383d-34e1-bb81-fca8769edf2f",
       "a8ed5f49-a065-394b-8d76-0db15ece396a",
       "8234e0f7-7a0b-334a-995b-cbf5e54ade6c",
       "2ed5be43-76fa-37a8-ba57-797bb7d16292",
@@ -3769,8 +3774,8 @@
       "7c77c39b-9c20-30df-b78d-bacfe95cd21a",
       "0e16c32b-1cff-3604-ab62-b88491b03e18",
       "5edf9654-5d2d-3efe-93a6-7b858dec0c4c",
-      "20ad3196-6c11-3c04-870c-a6e50f423223",
       "3e45e3b8-d09c-3da9-ad94-61a0d2069518",
+      "20ad3196-6c11-3c04-870c-a6e50f423223",
       "552cdeca-fecf-369b-bf7b-fcf7398e0374",
       "ffa549d9-9726-3434-8f9c-1aea15aa7e59",
       "d76fc6fb-8898-3271-a691-96a63cf3b886",
@@ -4050,8 +4055,7 @@
       "bb2c2534-87cc-3268-8d39-6a532d5891bd",
       "e09198fb-4029-3538-bc30-258add0d6521",
       "a50602f0-4bc1-36ca-a599-098847190ff3",
-      "d598f257-391f-3a91-8fbf-f38fd8b962c1",
-      "3552bcbf-a399-3831-bdba-439044ec5d85"
+      "d598f257-391f-3a91-8fbf-f38fd8b962c1"
     ],
     "NVDA": [
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
@@ -5262,6 +5266,7 @@
       "f1d799f6-373b-3cc8-9115-5b76513d2d73"
     ],
     "JPM": [
+      "bd87be02-871f-33c2-a330-8b6f8833596a",
       "7638f58f-11f7-34e7-8c9d-db41df0993c8",
       "cdbb1e54-cfd1-33c6-a125-461a4aba2dbe",
       "e64eac8c-f0bb-3f9c-a842-f52f3a9fcdcb",
@@ -5275,13 +5280,13 @@
       "baf14580-ff8f-3a55-9ab8-b7307d41b253",
       "58f3637e-38e1-3b70-9da8-6318cad816e0",
       "67d62042-c955-3edc-b979-6087ac271aa6",
-      "84dbb624-790b-37ab-b1c0-ef087eeeb139",
       "c4703353-0796-411a-90fe-4dfabf643f99",
       "0b39160e-fbfa-3066-9941-5e5b1d98d816",
       "38f76d1c-9fef-384d-bc02-839a03e3b948",
       "c59f7f12-1ada-3c11-945d-0abc99ae2ce1",
       "64d21f22-8d86-3e22-8cf1-f1395cc6336e",
       "d47a2b79-97d3-40d5-af05-e3a8e5484c39",
+      "84dbb624-790b-37ab-b1c0-ef087eeeb139",
       "6756b182-0b25-3e24-972a-c1aaa4a22d9f",
       "f9615f0a-c3b5-355b-a1b5-e9533c7a042f",
       "e4727627-3b36-35f3-9dae-5c2c1b48e7a8",
@@ -6006,6 +6011,7 @@
     "TSLA": [
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
       "0b4c0167-9735-4c4d-bf3b-67a2e6a5d38e",
+      "b8db5a25-6d6f-38b6-96df-5855ec60c470",
       "6480f83b-5ca5-32c3-91b2-b090af0bfef3",
       "90311655-53ba-35a9-aba4-5341a74e7ec0",
       "4b849bcf-3d19-3285-8aef-b3cc1a8fd64e",
@@ -6016,7 +6022,6 @@
       "d4412062-12f0-3bad-8953-baf259b150e5",
       "2d7d1d6f-1fe8-3f99-b23d-6b39ecd6d250",
       "85e01721-59fb-3c04-9460-9f6a8c276908",
-      "f446c75a-f5d6-30ba-b0e8-eea1248027b6",
       "bdf3399c-12b1-4746-a552-c9133b99f438",
       "016c4ae0-bf7d-3f58-87be-bdf558efdf79",
       "33daac76-3898-3869-8036-7329cf2b93f3",
@@ -6024,6 +6029,7 @@
       "b7015cbe-ec41-36b4-a6cb-82496760da32",
       "8685f28a-14e8-3b72-972c-0470c4781700",
       "12b00251-a9a8-358d-b944-6e9f2d1f4f1b",
+      "f446c75a-f5d6-30ba-b0e8-eea1248027b6",
       "ec1166c4-61d6-3f16-b22b-4db256c6a3d3",
       "b6521b55-28bc-32cc-ba4b-62910df5b3c2",
       "3f0918ad-6491-3cfb-912a-1477218e1abf",
@@ -6283,34 +6289,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T22:04:12+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T22:04:14+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T22:04:16+00:00",
-      "symbol": "JPM",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf präzisionsmedizinische Konferenzen, was für JPM in diesem Bereich positiv ist. Allerdings sind die makroökonomischen Indikatoren neutral und stabil, und es gibt keine direkten Risiken für JPM. Die Aktie ist nicht im Portfolio, und es ist keine aktive Strategi",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T22:04:21+00:00",
       "symbol": "SPY",
@@ -8201,6 +8179,35 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:38:27+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:38:36+00:00",
+      "symbol": "JPM",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen betreffen eine Teilnahme an einer Konferenz, was für JPM in ihrem Bereich positiv ist, jedoch keine direkte Veränderung der Strategie bedingt. Die aktuelle makroökonomische Stabilisierung und die negative Auswirkung der fallenden Rohstoffpreise auf JPM's Finanzierungsabteilung trage",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:38:52+00:00",
+      "symbol": "TSLA",
+      "decision": "neu_pruefen",
+      "reason": "Tesla könnte mögliche USA-Rückrufe bei fünf Modellen erwartet werden, was ein firmenspezifisches Ereignis ist, das die Grundlage für die Strategie ändern könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8253,8 +8260,8 @@
     "TSLA": {
       "since": "2026-12-28T22:34:22+00:00",
       "timeframe": "1d",
-      "count": 5,
-      "reason": "neue rechtliche Ermittlungen und eine NHTSA-Untersuchung beeinträchtigen die Firmenstruktur und könnten langfristige Auswirkungen haben."
+      "count": 6,
+      "reason": "Tesla könnte mögliche USA-Rückrufe bei fünf Modellen erwartet werden, was ein firmenspezifisches Ereignis ist, das die Grundlage für die Strategie ändern könnte."
     },
     "AMZN": {
       "since": "2026-12-28T23:04:09+00:00",
@@ -8306,7 +8313,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T13:33:41+00:00",
+    "time": "2026-12-29T13:39:00+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
