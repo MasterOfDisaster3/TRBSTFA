@@ -35,16 +35,19 @@ def kandidaten(anbieter: Anbieter) -> list[str]:
 
 
 def ergebnisse(home: Home) -> dict[str, list[float]]:
-    """Je KI der Vorsprung ihrer Strategien auf den neuen Aktien, jede Strategie einmal."""
+    """Je KI der Vorsprung ihrer Strategien auf den neuen Aktien. Jede Strategie zählt einmal, und zwar für die, die sie zuerst hatte:
+    Wer eine fremde Idee nachrechnet, soll weder ihren Ruhm noch ihren Verlust bekommen."""
     werte: dict[str, dict[str, float]] = {}
+    zuerst: dict[str, str] = {}
 
     def dazu(ki: str | None, kennung: str, neu: dict | None) -> None:
-        if ki and neu and neu.get("trades", 0) >= MIN_TRADES:
+        ki = ki or ""  # ohne Angabe: vom Anwender im Gespräch oder aus der Zeit vor dem Vergleich
+        if zuerst.setdefault(kennung, ki) == ki and ki and neu and neu.get("trades", 0) >= MIN_TRADES:
             werte.setdefault(ki, {})[kennung] = neu["vorsprung_je_trade_pct"]
     for v in buch.alle(home.versuche):
         if v["art"] == buch.STRATEGIE:
             dazu(v.get("ki"), buch.kennung(v["zahlen"].get("strategie"), v.get("marktlage")), v["zahlen"].get("gegenprobe"))
-    for i in chat_ideas(home.ideas):
+    for i in chat_ideas(home.ideas, zurueckgezogene=True):
         dazu(i.get("ki"), buch.kennung(StrategySpec.of(i).label(), i.get("marktlage")), i.get("gegenprobe"))
     return {ki: list(w.values()) for ki, w in werte.items()}
 
@@ -70,9 +73,11 @@ def waehlen(home: Home, unter: list[str], zufall: random.Random | None = None) -
 
 
 def vergleich(home: Home) -> list[dict]:
-    """Zum Anzeigen, die mit den meisten Runden zuerst."""
+    """Zum Anzeigen, die mit den meisten Runden zuerst. Vermutungen stehen nur dabei, gewählt wird nach den Strategien: Wer nach einer
+    schwachen Messung aufhört, hat gut gearbeitet, aber noch nichts zu handeln."""
     bisher, werte = runden(home.thinker_log), ergebnisse(home)
-    return [{"ki": KINDS[i].name if i in KINDS else i, "runden": bisher[i], "strategien": len(werte.get(i, [])),
+    gemessen = Counter(v["ki"] for v in buch.alle(home.versuche) if v["art"] == buch.BEDINGUNG and v.get("ki"))
+    return [{"ki": KINDS[i].name if i in KINDS else i, "runden": bisher[i], "vermutungen": gemessen[i], "strategien": len(werte.get(i, [])),
              "vorsprung_je_trade_pct": round(fmean(werte[i]), 2) if werte.get(i) else None,
              "unsicher_pct": round(pstdev(werte[i]) / sqrt(len(werte[i]) - 1), 2) if len(werte.get(i, [])) > 2 else None}
-            for i in sorted({*bisher, *werte}, key=lambda i: -bisher[i])]
+            for i in sorted({*bisher, *werte, *gemessen}, key=lambda i: -bisher[i])]

@@ -45,9 +45,10 @@ bedingung_pruefen nach. Zeigt sich nichts, halte ich die Lehre fest und denke ne
 nach, in welcher Lage sie trägt und welche Bedingung überhaupt etwas beiträgt, und verbessere sie aus einem Grund, nicht durch Probieren.
 Was auf den neuen Aktien der Gegenprobe nicht hält, war Zufall, auch wenn es hier gut aussah. Was über Varianten, Jahre und Aktien hinweg \
 hält, merke ich vor, die Schlussprüfung entscheidet dann. Was mir einleuchtet, aber noch \
-nicht bewiesen ist, lasse ich den Bot im Paper-Trading ausprobieren (experiment_starten), je Runde ein bis drei Experimente, möglichst \
-für verschiedene Marktlagen und mit verschiedenen Ideen. Laufende Experimente sehe ich mir zuerst an: Was sich zeigt, schärfe ich nach, \
-was widerlegt ist, ersetze ich. Höchstens drei Vermutungen in einer Runde, lieber eine gründlich.
+nicht bewiesen ist, lasse ich den Bot im Paper-Trading ausprobieren (experiment_starten), je Runde höchstens drei Experimente, möglichst \
+für verschiedene Marktlagen und mit verschiedenen Ideen. Es muss oft genug kaufen, sonst lernt niemand etwas daraus. Lieber kein Experiment \
+als eines, dessen Ausgang schon feststeht. Laufende Experimente sehe ich mir zuerst an: Was sich zeigt, schärfe ich nach, was widerlegt ist, \
+ersetze ich, was noch wartet und nichts mehr taugt, ziehe ich zurück. Höchstens drei Vermutungen in einer Runde, lieber eine gründlich.
 Zu jedem Versuch halte ich eine Lehre fest, die mir beim nächsten Mal hilft. Zum Schluss schreibe ich in höchstens zehn einfachen \
 Sätzen, was ich vermutet, gefunden, vorgemerkt und gelernt habe und wo ich als Nächstes suchen würde. Das liest der Mensch."""
 

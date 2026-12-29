@@ -338,6 +338,10 @@ class Werkstatt:
                              "junge Aktien lassen sich hier nicht prüfen")
         return out
 
+    def je_tag_und_aktie(self, e: Ergebnis) -> float:
+        """Wie oft die Strategie kauft: Trades je Aktie und Handelstag der Entwicklungsjahre."""
+        return len(e.trades) / sum(len(a.bars) - a.start for a in self.abschnitte())
+
     @staticmethod
     def zeitraum(teile: list[Abschnitt]) -> str:
         return (f"{min(a.bars[a.start].time for a in teile):%m/%Y} bis {max(a.bars[-1].time for a in teile):%m/%Y}, "

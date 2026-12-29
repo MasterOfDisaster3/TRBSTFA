@@ -53,11 +53,13 @@ Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_bro
 - Verglichen wird mit dem Markt in denselben Tagen (alle anderen Aktien im Mittel), dazu dem üblichen Abstand der Aktie zum Markt. Sonst sähe im
   steigenden Markt jede Regel gut aus und jede Erholung nach einem Einbruch wie ein Fund.
 - Jeder Versuch wird sofort auf 200 Aktien nachgerechnet, auf denen niemand entwickelt (`gegenprobe.py`). Was dort nicht hält, war Zufall und kommt
-  nicht in die Schlussprüfung. Was dort klar verliert, wird auch kein Experiment.
+  nicht in die Schlussprüfung. Was dort nach Kosten belegt hinter dem Markt liegt, wird auch kein Experiment.
 - Trades desselben Quartals zählen zusammen als ein Fall, weil Aktien gemeinsam fallen und steigen.
 - Alle Versuche stehen privat in `data/versuche.jsonl`. Ihre Zahl verschärft jedes weitere Urteil und geht mit der Idee ans Labor.
 - Was nur einleuchtet, geht als Experiment ins Paper-Trading (`experiment_starten`), auf Wunsch nur in einer Marktlage. Dort zählen Kurse, die
-  noch niemand kennt. Die Schlussprüfung bleibt dafür zu, ein Experiment verbraucht sie nicht.
+  noch niemand kennt. Die Schlussprüfung bleibt dafür zu, ein Experiment verbraucht sie nicht. Es muss oft genug kaufen, sonst endet es ohne
+  Ergebnis. Bis zum Start am Abend kann der Denker es zurückziehen (`idee_zurueckziehen`).
+- Das Versuchsbuch zeigt jeden Versuch in einer Zeile und passt immer ganz in eine Antwort (`PLATZ`). Einzelheiten holt `suche`.
 
 Welche KI forscht, entscheidet `assistant/forscher.py`: Jeder Versuch merkt sich, von wem er stammt. Zuerst bekommen alle Abos gleich viele Runden,
 danach forscht meist die KI, deren Strategien auf den neuen Aktien mehr taugten. Der Anwender kann mit `--mit` selbst wählen.

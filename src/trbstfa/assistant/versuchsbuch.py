@@ -16,6 +16,7 @@ from . import memory
 
 BEDINGUNG, STRATEGIE, PRUEFUNG = "bedingung", "strategie", "schlusspruefung"
 MAX_LEHRE = 400
+LEHREN = 6  # so viele der neuesten stehen am Anfang jedes Gesprächs
 MASSSTAB = "markt"  # Vorsprung gegen den Markt in denselben Tagen. Einträge ohne diese Angabe (bis 29.12.2026) verglichen mit der Aktie selbst.
 # Stand der eigenen Forschung (docs/ERKENNTNISSE.md und forschung/), damit niemand dieselben Sackgassen noch einmal abläuft.
 BEKANNT = (
@@ -77,7 +78,7 @@ def pruefungen(path: Path) -> list[dict]:
     return [v for v in alle(path) if v["art"] == PRUEFUNG]
 
 
-def kurz(path: Path, lehren: int = 6) -> str:
+def kurz(path: Path, lehren: int = LEHREN) -> str:
     """Für den Anfang jedes Gesprächs und Rundgangs."""
     eintraege = alle(path)
     if not eintraege:
