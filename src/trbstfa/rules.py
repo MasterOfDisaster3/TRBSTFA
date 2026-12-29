@@ -16,7 +16,7 @@ import json
 import math
 from collections import deque
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Callable
 
 from .models import Bar
@@ -723,6 +723,13 @@ def bedingung(data: dict) -> Vergleich | Gruppe:
 
 def trifft_zu(node: Vergleich | Gruppe, r: Reihen) -> list[bool | None]:
     return _auswerten(node, r)
+
+
+def felder(node: Vergleich | Gruppe) -> set[str]:
+    """Welche Kursfelder eine Bedingung liest, damit sie nicht dort gemessen wird, wo es nur Schlusskurse gibt."""
+    r = Reihen([Bar(datetime(2020, 1, tag, tzinfo=timezone.utc), 1.0, 1.0, 1.0, 1.0, 1.0) for tag in (1, 2, 3)])
+    _auswerten(node, r)
+    return {key[1] for key in r._cache if key[0] == "feld"}
 
 
 def bedingung_text(node: Vergleich | Gruppe) -> str:

@@ -6,6 +6,9 @@ gerechnet mit demselben Maßstab. Auch hier bleiben die Jahre ab GRENZE verdeckt
 Die Kurse liegen privat in data/gegenprobe, je Aktie eine CSV wie in der Werkstatt. ab.json nennt je Aktie den ersten Tag, der zählt, etwa seit
 sie im Index ist. Alles davor ist nur Vorlauf, sonst steckten im Maßstab die späteren Gewinner. Fehlt der Ordner, entfällt die Gegenprobe.
 Anlegen: forschung/gegenprobe/bauen.py.
+
+Was alle Aktien zugleich trifft, etwa ein Kalendertag, wiederholt sich auf anderen Aktien fast von selbst. Dafür liegen in data/frueher 49 Branchen von 1946
+bis 2002, nur Schlusskurse. Sie werden gerechnet wie Aktien. Anlegen: forschung/frueher/bauen.py.
 """
 
 from __future__ import annotations
@@ -23,6 +26,8 @@ from .werkstatt import GRENZE, MIN_TAGE, MIN_TRADES, SIGNIFIKANT, Abschnitt, Erg
 
 ORDNER, AB = "gegenprobe", "ab.json"
 MIN_AKTIEN = 50
+FRUEHER, MIN_BRANCHEN = "frueher", 30
+SCHLUSSKURSE = {"close", "high", "low"}  # Hoch und Tief sind dort die der Schlusskurse. Umsatz und Eröffnung fehlen
 
 
 class Gegenprobe(Werkstatt):
@@ -49,7 +54,7 @@ class Gegenprobe(Werkstatt):
         return len(e.trades) >= MIN_TRADES and e.p is not None and e.vorsprung < 0 and e.p >= 1 - SIGNIFIKANT
 
 
-def laden(ordner: Path, ausser: Iterable[str], max_stop: float | None = None) -> Gegenprobe | None:
+def laden(ordner: Path, ausser: Iterable[str], max_stop: float | None = None, mindestens: int | None = None) -> Gegenprobe | None:
     """None, wenn zu wenige Kurse da sind. ausser: Aktien, auf denen entwickelt wird."""
     if not ordner.is_dir():
         return None
@@ -59,7 +64,7 @@ def laden(ordner: Path, ausser: Iterable[str], max_stop: float | None = None) ->
             kurse[datei.stem] = load_csv(datei)
     ab = json.loads((ordner / AB).read_text(encoding="utf-8")) if (ordner / AB).exists() else {}
     g = Gegenprobe(kurse, ab, max_stop)
-    return g if len(g) >= MIN_AKTIEN else None
+    return g if len(g) >= (mindestens or MIN_AKTIEN) else None
 
 
 def urteil(hier: str, vorsprung: float, p: float | None, neu: float, neu_p: float | None, aktien: int, versuche: int, mindestens: float = 0.0) -> str:

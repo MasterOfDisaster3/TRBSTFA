@@ -47,3 +47,5 @@ bei +0,04 %. Wer eng filtert, bekommt stärker streuende Ergebnisse und läge da
 
 Für rund 350 frühere Indexfirmen fehlen Kurse, vor allem für ausgeschiedene. Käufe nach Abstürzen sehen dadurch auch hier etwas zu gut aus. Je mehr
 Versuche gegen dieselben 200 Aktien laufen, desto eher besteht einer durch Glück. Deshalb bleiben die Jahre ab 2024 als letzte Prüfung zu.
+
+Was alle Aktien zugleich trifft, wiederholt sich auf anderen Aktien fast von selbst. Dafür gibt es [frühere Jahre](../frueher/README.md).

@@ -123,6 +123,34 @@ class ToolTest(unittest.TestCase):
                            kontrolle=GEFALLEN, vermutung="Notverkäufe bei Kursen über null")
         self.assertTrue(got["urteil"].endswith("nicht belegt besser als die Kontrolle"), got["urteil"])
 
+    def test_other_years_are_part_of_the_verdict(self):
+        frueher = markt(5, vorteil=0.008, gleichlauf=0.003)
+        for name, kurse, satz in (("mit Vorteil", frueher, "auch"), ("ohne", markt(6, gleichlauf=0.003), "nicht")):
+            with self.subTest(name), mock.patch.object(gegenprobe, "MIN_BRANCHEN", 5):
+                for s, bars in kurse.items():
+                    save_csv([Bar(b.time, b.close, b.close, b.close, b.close, 0) for b in bars], self.home.data / gegenprobe.FRUEHER / f"{s}.csv")
+                box = self.box(markt(2, vorteil=0.008, gleichlauf=0.003), markt(9, vorteil=0.008, gleichlauf=0.003))
+                got, ok = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, kontrolle={"nicht": GEFALLEN}, vermutung="Notverkäufe")
+                self.assertTrue(ok, got)
+                self.assertTrue(got["urteil"].endswith(f"in Branchen vor 2003 {satz} zu sehen"), got["urteil"])
+                self.assertEqual((got["fruehere_jahre"]["branchen"], len(got["fruehere_jahre"]["gegen_kontrolle"])), (12, 4))
+        eintrag = versuchsbuch.alle(self.home.versuche)[0]
+        self.assertIn("vorsprung_pct", eintrag["zahlen"]["frueher"])
+        self.assertIn("In Branchen vor 2003", [name for name, _ in strategien.experiments(self.home.versuche)["zeilen"][0]["zahlen"]])
+
+    def test_only_what_closing_prices_can_answer_is_asked_of_other_years(self):
+        with mock.patch.object(gegenprobe, "MIN_BRANCHEN", 5):
+            for s, bars in markt(5).items():
+                save_csv(bars, self.home.data / gegenprobe.FRUEHER / f"{s}.csv")
+            box = self.box(markt(2), markt(9))
+            umsatz = {"links": {"groesse": "volumen_verhaeltnis"}, "vergleich": ">=", "rechts": 1}
+            got, ok = self.call(box, "bedingung_pruefen", bedingung={"alle": [GEFALLEN, umsatz]}, vermutung="Notverkäufe mit Umsatz")
+            self.assertTrue(ok, got)
+            self.assertEqual(got["fruehere_jahre"], forschung.NICHT_MESSBAR)
+            self.assertNotIn("Branchen", got["urteil"])
+            got, _ = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, kontrolle={"alle": [GEFALLEN, umsatz]}, vermutung="Notverkäufe")
+            self.assertEqual(got["fruehere_jahre"], forschung.NICHT_MESSBAR)
+
     def test_a_known_loser_is_no_experiment(self):
         box = self.box(markt(2), gespiegelt(markt(9, vorteil=0.008, gleichlauf=0.003)))
         text, ok = self.call(box, "experiment_starten", regel=GESTIEGEN, vermutung="Schwung")
