@@ -3459,6 +3459,10 @@
     {
       "time": "2026-12-29T13:02:47+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T13:03:47+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -5427,11 +5431,12 @@
       "884e0714-ae99-3154-92db-ef1f9b638add",
       "cf003799-93f0-326d-91fe-e56d5ed2a418",
       "5fc3ec60-0154-3362-ab08-029e3810016d",
-      "d47bdf99-0435-388c-8c6b-38be5497ca9a",
+      "2922cff4-5d2d-4763-8c7a-400b8e1bc389",
       "4d7436cc-f632-3dae-9428-38b64047243f",
       "8e52c305-699e-37d3-b8ed-44acba7418ec",
       "bec8dcaf-0256-3d5a-bfb4-37fd61377164",
       "d0d44665-4abd-35cd-856b-728008204817",
+      "d47bdf99-0435-388c-8c6b-38be5497ca9a",
       "03be7bb1-9ca0-37d3-9764-512858d46924",
       "f04deaff-70f8-3efb-9b8b-febf13201553",
       "d705202a-3e02-3585-aee3-493050d859ed",
@@ -5655,8 +5660,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6128,13 +6133,13 @@
       "5c8348ce-0b02-3ed7-ac8d-e88fa5077347",
       "2dada888-0262-3b81-a23a-f033e18f15d0",
       "16031dfc-33ce-3c7b-9d6c-75e3237c2c6b",
-      "8c2ac28f-0b17-33d8-8be6-d3ae41ff4092",
+      "5c33d0c8-43ba-3097-95a7-1097e0872e03",
       "b9a0cecc-1776-3edc-8157-f0eeb757fd00",
       "1f3e07e9-710b-3fff-9491-3644f0a1458f",
       "3b1cdcf0-d0aa-334b-9042-dba51cba71e5",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
       "557b198e-91d3-3883-83f4-e15dc748f861",
-      "5c33d0c8-43ba-3097-95a7-1097e0872e03",
+      "8c2ac28f-0b17-33d8-8be6-d3ae41ff4092",
       "25d3cd68-77d9-3c95-9718-b1077f692e02",
       "6902d474-2ada-3940-ad7e-41ce4b7badc2",
       "9ad5a86e-12f4-345e-bcdf-f572116b596a",
@@ -6238,15 +6243,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T20:34:07+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T20:39:08+00:00",
       "symbol": "AMZN",
@@ -8153,6 +8149,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:03:37+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8258,7 +8263,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T13:02:47+00:00",
+    "time": "2026-12-29T13:03:47+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
