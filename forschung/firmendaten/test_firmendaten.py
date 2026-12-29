@@ -17,6 +17,7 @@ import ereignisse as ev  # noqa: E402
 import koerbe as kb  # noqa: E402
 import modell as md  # noqa: E402
 import nachlauf as nl  # noqa: E402
+import textwandel as tw  # noqa: E402
 import vorbericht as vb  # noqa: E402
 from test_rangliste import world  # noqa: E402
 
@@ -312,6 +313,62 @@ class Nachlauf(unittest.TestCase):
             got = sorted(nl.releases(Path(tmp), m, {7: 0}, {})["p"])
         # 7:00 und 15:30 Uhr zählen am selben Tag, 16:30 am nächsten, Freitag 17 Uhr am Montag
         self.assertEqual([f"{days[p]:%d.%m.}" for p in got], ["05.06.", "12.06.", "20.06.", "25.06."])
+
+
+class Textwandel(unittest.TestCase):
+    def test_vergleich_mit_dem_bericht_ein_jahr_davor(self):
+        import duckdb
+        rng, words = np.random.default_rng(1), ["wort" + a + b for a in "abcdefghij" for b in "abcdefghij"]
+        base = list(rng.choice(words, 2000))
+        rows = []
+        for year in (2010, 2011, 2012):
+            text = base if year < 2012 else list(rng.choice(words[:20], 2000))
+            rows.append((year, "10-K", f"{year}-12-31", f"{year + 1}-02-20", " ".join(text)))
+            rows.append((year + 50, "10-Q", f"{year}-03-31", f"{year}-05-01", " ".join(base) + f" Umsatz {year}"))
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "texte").mkdir()
+            db = duckdb.connect()
+            db.execute("CREATE TABLE t (accession VARCHAR, cik VARCHAR, form VARCHAR, period_of_report DATE, file_date DATE, text VARCHAR)")
+            db.executemany("INSERT INTO t VALUES (?, '7', ?, ?, ?, ?)", [*rows, rows[0]])
+            db.execute(f"COPY t TO '{tmp}/texte/a.parquet' (FORMAT parquet)")
+            d = tw.similarities(Path(tmp), [7])
+        got = {(f, f"{t:%Y}"): round(v, 2) for f, t, v in d[["form", "tag", "aehnlich"]].itertuples(index=False)}
+        self.assertEqual({k: v for k, v in got.items() if k[1] != "2013"}, {("10-K", "2012"): 1.0, ("10-Q", "2011"): 1.0, ("10-Q", "2012"): 1.0})
+        self.assertLess(got["10-K", "2013"], 0.6)
+
+    def rows(self, panel, seed=0):
+        rng = np.random.default_rng(seed)
+        return pd.DataFrame([(j, d + pd.Timedelta(days=int(rng.integers(0, 30))), "10-Q", rng.random()) for j in range(160) for d in pd.date_range("2005-01-10", "2015-10-01", freq="91D")],
+                            columns=["aktie", "tag", "form", "aehnlich"])
+
+    def test_rang_kennt_nur_fruehere_berichte(self):
+        d = self.rows(None)
+        a = tw.ranks(d)
+        later = d.copy()
+        later.loc[later["tag"] > "2010-01-01", "aehnlich"] = 0.0
+        b = tw.ranks(later)
+        cut = lambda x: x[x["tag"] <= "2010-01-01"]["rang"].to_numpy()
+        np.testing.assert_array_equal(cut(a), cut(b))
+        self.assertAlmostEqual(a["rang"].mean(), 0.5, delta=0.02)
+
+    def test_findet_vorteil_und_erfindet_keinen(self):
+        saved = md.HORIZON
+        md.HORIZON = 60
+        try:
+            for drift, wanted in ((0.0012, True), (0.0, False)):
+                wide, adj, member = world(160, (2004, 2015), seed=3)
+                d, extra = tw.ranks(self.rows(None)), np.zeros(wide["close"].shape)
+                for j, t, r in d[["aktie", "tag", "rang"]].itertuples(index=False):
+                    p = member.index.searchsorted(t)
+                    extra[p + 2:p + 62, j] += drift * (r - 0.5) * 2
+                factor = np.exp(np.cumsum(extra, axis=0))
+                panel = md.Panel({k: v * factor if k != "volume" else v for k, v in wide.items()}, adj, member, 2005)
+                tw.SPLIT = 2011
+                r = tw.judge(panel, d)
+                self.assertEqual((r["kaufen"]["belegt"], r["meiden"]["urteil"] == "belegt"), (wanted, wanted), r)
+                self.assertIn("Urteil: kaufen " + ("belegt" if wanted else "nein"), tw.report(r, len(d)))
+        finally:
+            md.HORIZON, tw.SPLIT = saved, 2016
 
 
 if __name__ == "__main__":
