@@ -23,8 +23,7 @@ LEHREN = 6  # so viele der neuesten stehen am Anfang jedes Gesprächs
 MASSSTAB = "markt"  # Vorsprung gegen den Markt in denselben Tagen. Einträge ohne diese Angabe (bis 29.12.2026) verglichen mit der Aktie selbst.
 # Stand der eigenen Forschung (docs/ERKENNTNISSE.md und forschung/), damit niemand dieselben Sackgassen noch einmal abläuft.
 BEKANNT = (
-    "Käufe auf 5-Minuten-, 15-Minuten- und Stundenkerzen: 1.668 Varianten, keine verdient nach Kosten Geld. Drei bekannte "
-    "Daytrading-Strategien (Beat the Market, Ausbruch der ersten fünf Minuten, VWAP) auch nicht.",
+    "Käufe auf 5-Minuten-, 15-Minuten- und Stundenkerzen: 1.668 Varianten, keine verdient nach Kosten Geld.",
     "Boden und Bruch von Trendkanälen auf Tageskerzen: nicht besser als beliebige Tage.",
     "Ein Ziel vom Doppelten des Stops macht allein keinen Gewinn, die Trefferquote sinkt auf das Niveau von Zufallskäufen.",
     "Ausbrüche auf neue Hochs waren auf Tageskerzen in allen Marktlagen am schwächsten, Trendfolge mit Durchschnitten seitwärts klar negativ.",
@@ -46,10 +45,7 @@ BEKANNT = (
     "oder Haltedauern wiederholen.",
     "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen über 5 Tage bis 12 Monate, Schwankung, Beta, größter Tagesgewinn, Marktbreite, VIX): "
     "kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
-    "Bekannte Trader mit ihrem eigenen Ausstieg: Turtles, Raschke, Connors, Kullamägi verlieren belegt, Clenow, Minervini, O'Neil, Weinstein und Wilcox lagen "
-    "nur bis 2014 leicht vorn. Käufe von Buffett, Ackman und anderen oder der zuletzt besten von 3.497 Verwaltern nachzumachen bringt nichts.",
-    "13 bekannte Fondsdepots (All Weather, Permanent Portfolio, Faber, Antonacci, Keller), erst ab ihrem Erscheinen gerechnet: kein Vorteil.",
-    "Kalenderregeln für US-Aktien (Sell in May, Monatswechsel, Feiertage, Montag, Januar-Barometer, Weihnachtsrallye): seit dem Erscheinen nicht belegt.",
+    "Bekannte Strategien (Turtles, O'Neil, Minervini, Connors, Buffetts Käufe, Fondsdepots, Kalenderregeln, Daytrading): bei US-Aktien nach Kosten nichts belegt.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
     "als geplant, sonst 7 %.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",
