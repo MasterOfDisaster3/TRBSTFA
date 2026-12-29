@@ -2,11 +2,11 @@ import random, time, json
 from collections import Counter, defaultdict
 from multiprocessing import Pool
 from statistics import fmean
-from trbstfa import data, testbetrieb as tb, paper_runner as pr, rules, risk
+from trbstfa import data, testbetrieb as tb, paper_runner as pr, rules
 from trbstfa.regime import REGIMES
 from trbstfa.strategies import candidate_grid
 from trbstfa.werkstatt import Werkstatt, beleg
-SKIP = set(pr.INVERSE_ETFS) | {pr.BENCHMARK}
+SKIP = {"SPY", "SH", "PSQ", "SDS", "DOG", "RWM", "QQQ"}
 names = [s for s in dict.fromkeys([*tb.AKTIEN, *pr.DEFAULT_WATCHLIST]) if s not in SKIP]
 kurse = {}
 for s in names:
