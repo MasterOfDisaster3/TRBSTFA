@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9363999660652172,
+  "fx_rate_to_eur": 0.9362000465834021,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3283,6 +3283,10 @@
     {
       "time": "2026-12-29T09:04:25+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T09:09:38+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4453,9 +4457,9 @@
       "7d4d2a5b-ddf8-3984-a553-dcf945282119",
       "32ebce95-bb36-4a3d-8926-58c9b4cb6e8d",
       "5424f330-eca6-3ceb-981f-1f3c98469e72",
-      "5b7525f0-9951-348c-a3a6-387531f3d821",
-      "553696e9-0055-37e7-8e65-dfa093363dae",
       "ae5c5b7e-a0d7-36f8-8168-3b219e654ee1",
+      "553696e9-0055-37e7-8e65-dfa093363dae",
+      "5b7525f0-9951-348c-a3a6-387531f3d821",
       "4d085174-9b89-33a9-b085-4a3070fc279b",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "c699680a-a861-3ad5-8d4b-725acbf5a857",
@@ -5822,6 +5826,7 @@
       "e67e9550-324f-3ca3-9588-232b5cae85f2"
     ],
     "PLTR": [
+      "ed4cc0ef-210f-3911-962d-1d4ce17516dd",
       "fa48afff-93b6-3544-a782-0b17fdf2b910",
       "4ae38e7a-316f-3b74-9e08-3588224d3f7a",
       "dd7bd418-bb53-3865-8ed1-eecf3155e1ae",
@@ -5833,7 +5838,6 @@
       "dc1be3f0-39b3-3030-a3b2-26ca121906fe",
       "49a6d912-707b-3336-b0e0-e32d75a6bbe2",
       "df8d2881-0137-32cc-b82a-d372b7e393af",
-      "c1453f48-5879-3de9-9a76-952a628f4f39",
       "4c6671a3-648a-375d-8dde-6a3e48a690cd",
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
       "e5a348a0-ef5f-3175-aa20-41f4bf730fc5",
@@ -5841,6 +5845,7 @@
       "ba01b86e-4876-4b60-866f-e35b3ec4399c",
       "00490afe-3f5f-39f5-ba93-e236004c8f53",
       "2a637c35-ff1b-324d-975b-12886671bf9b",
+      "c1453f48-5879-3de9-9a76-952a628f4f39",
       "24a0e781-d20b-30bf-b6a0-3927c5135265",
       "caea3ab9-e242-356a-a3f7-d30802072ae0",
       "394eb63e-06d7-390a-908e-322379532436",
@@ -6008,15 +6013,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:28:54+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:28:57+00:00",
       "symbol": "MSFT",
@@ -7924,6 +7920,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T09:09:29+00:00",
+      "symbol": "PLTR",
+      "decision": "unveraendert",
+      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
+      "by": "Regel",
+      "asked": false,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8017,7 +8023,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T09:04:25+00:00",
+    "time": "2026-12-29T09:09:38+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
