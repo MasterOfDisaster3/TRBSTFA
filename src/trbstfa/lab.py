@@ -191,7 +191,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
                     ranking: dict[str, list[StrategySpec]] | None = None,
                     extra: list[StrategySpec] | None = None, trials: list[dict] | None = None,
                     planner: Planner | None = None, reject=None) -> SymbolReport:
-    """reject(Strategie, Marktlage): Grund, warum sie nachweislich nichts taugt, sonst None (lernen.rejects).
+    """reject(Strategie, Marktlage): Grund, warum sie nachweislich nichts taugt, sonst None (lernen.rejects, glueck.grund).
     trials: Falls übergeben, kommt jede getestete Strategie hinein, auch die verworfenen. Ohne die Zahl
     der Versuche lässt sich später nicht beurteilen, ob ein gutes Ergebnis nur ein Glückstreffer war."""
     planner = planner or Planner(closes)  # ein Planer für alle Strategien: jeder Trade wird nur einmal gerechnet
@@ -263,7 +263,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
             note_trial(regime, StrategySpec.of(old), "bestand", old_ev)
             paper, weak = paper_stats.get(regime, {}), reject(StrategySpec.of(old), regime)
             if weak:
-                old_ev, note_old = None, f"schlechter als der Markt, {weak}"
+                old_ev, note_old = None, weak
             elif paper.get("return_pct", 0.0) <= MAX_PAPER_LOSS_PCT:
                 old_ev = None
                 note_old = f"Paper-Verlust {paper['return_pct']:.1f} %"
