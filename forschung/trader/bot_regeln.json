@@ -1,0 +1,262 @@
+[
+ {
+  "name": "Wilcox und Crittenden: Hoch der letzten 500 Tage",
+  "vermutung": "Wer über dem höchsten Schluss der letzten 500 Tage steht, läuft oft lange weiter. Verkauft wird erst 20 % unter dem Jahreshoch.",
+  "abweichung": "500 Tage statt aller Kurse, 20 % Abstand statt zehn Tagesspannen",
+  "regel": {
+   "einstieg": {
+    "links": {
+     "groesse": "kurs"
+    },
+    "vergleich": ">",
+    "rechts": {
+     "groesse": "hoch",
+     "n": 500,
+     "feld": "close"
+    }
+   },
+   "ausstieg": {
+    "links": {
+     "groesse": "kurs"
+    },
+    "vergleich": "<",
+    "rechts": {
+     "groesse": "hoch",
+     "n": 250,
+     "feld": "close",
+     "mal": 0.8
+    }
+   }
+  }
+ },
+ {
+  "name": "Minervini: Trendvorlage",
+  "vermutung": "Aktien, deren Durchschnitte über 50, 150 und 200 Tage sauber gestaffelt steigen und die nahe am Jahreshoch stehen, bleiben im Aufwärtstrend.",
+  "abweichung": "mindestens 25 % Anstieg in 250 Tagen statt eines Rangs der relativen Stärke ab 70, denn den Gesamtmarkt sieht der Bot beim Handeln nicht",
+  "regel": {
+   "einstieg": {
+    "alle": [
+     {
+      "links": {
+       "groesse": "kurs"
+      },
+      "vergleich": ">",
+      "rechts": {
+       "groesse": "sma",
+       "n": 50
+      }
+     },
+     {
+      "links": {
+       "groesse": "sma",
+       "n": 50
+      },
+      "vergleich": ">",
+      "rechts": {
+       "groesse": "sma",
+       "n": 150
+      }
+     },
+     {
+      "links": {
+       "groesse": "sma",
+       "n": 150
+      },
+      "vergleich": ">",
+      "rechts": {
+       "groesse": "sma",
+       "n": 200
+      }
+     },
+     {
+      "links": {
+       "groesse": "sma",
+       "n": 200
+      },
+      "vergleich": ">",
+      "rechts": {
+       "groesse": "sma",
+       "n": 200,
+       "vor": 21
+      }
+     },
+     {
+      "links": {
+       "groesse": "kurs"
+      },
+      "vergleich": ">",
+      "rechts": {
+       "groesse": "tief",
+       "n": 250,
+       "mal": 1.3
+      }
+     },
+     {
+      "links": {
+       "groesse": "abstand_hoch_pct",
+       "n": 250
+      },
+      "vergleich": ">",
+      "rechts": -25
+     },
+     {
+      "links": {
+       "groesse": "veraenderung_pct",
+       "n": 250
+      },
+      "vergleich": ">",
+      "rechts": 25
+     }
+    ]
+   },
+   "ausstieg": {
+    "links": {
+     "groesse": "kurs"
+    },
+    "vergleich": "<",
+    "rechts": {
+     "groesse": "sma",
+     "n": 200
+    }
+   }
+  }
+ },
+ {
+  "name": "Weinstein: Beginn von Phase 2",
+  "vermutung": "Bricht eine Aktie nach langer Seitwärtsphase mit viel Umsatz nach oben aus und der 30-Wochen-Schnitt fällt nicht mehr, beginnt ein längerer Anstieg.",
+  "abweichung": "Tageskerzen: 150 Tage statt 30 Wochen, Umsatz doppelt so hoch wie im Schnitt von 50 Tagen",
+  "regel": {
+   "einstieg": {
+    "alle": [
+     {
+      "links": {
+       "groesse": "kurs"
+      },
+      "vergleich": ">",
+      "rechts": {
+       "groesse": "hoch",
+       "n": 100,
+       "feld": "close"
+      }
+     },
+     {
+      "links": {
+       "groesse": "sma",
+       "n": 150
+      },
+      "vergleich": ">=",
+      "rechts": {
+       "groesse": "sma",
+       "n": 150,
+       "vor": 20
+      }
+     },
+     {
+      "links": {
+       "groesse": "veraenderung_pct",
+       "n": 150,
+       "vor": 1
+      },
+      "vergleich": "<",
+      "rechts": 20
+     },
+     {
+      "links": {
+       "groesse": "volumen_verhaeltnis",
+       "n": 50
+      },
+      "vergleich": ">",
+      "rechts": 2
+     }
+    ]
+   },
+   "ausstieg": {
+    "links": {
+     "groesse": "kurs"
+    },
+    "vergleich": "<",
+    "rechts": {
+     "groesse": "sma",
+     "n": 150
+    }
+   }
+  }
+ },
+ {
+  "name": "O'Neil: Ausbruch aus der Basis",
+  "vermutung": "Starke Aktien, die nach mindestens sieben Wochen Pause mit viel Umsatz auf ein neues Hoch steigen, laufen weiter.",
+  "abweichung": "mindestens 20 % Anstieg in 250 Tagen statt eines Rangs der relativen Stärke ab 80, keine Gewinnzahlen",
+  "regel": {
+   "einstieg": {
+    "alle": [
+     {
+      "links": {
+       "groesse": "kurs"
+      },
+      "vergleich": ">",
+      "rechts": {
+       "groesse": "hoch",
+       "n": 35
+      }
+     },
+     {
+      "links": {
+       "groesse": "tief",
+       "n": 35
+      },
+      "vergleich": ">",
+      "rechts": {
+       "groesse": "hoch",
+       "n": 35,
+       "mal": 0.67
+      }
+     },
+     {
+      "links": {
+       "groesse": "volumen_verhaeltnis",
+       "n": 50
+      },
+      "vergleich": ">",
+      "rechts": 1.4
+     },
+     {
+      "links": {
+       "groesse": "kurs"
+      },
+      "vergleich": ">",
+      "rechts": {
+       "groesse": "sma",
+       "n": 200
+      }
+     },
+     {
+      "links": {
+       "groesse": "abstand_hoch_pct",
+       "n": 250
+      },
+      "vergleich": ">",
+      "rechts": -15
+     },
+     {
+      "links": {
+       "groesse": "veraenderung_pct",
+       "n": 250
+      },
+      "vergleich": ">",
+      "rechts": 20
+     }
+    ]
+   },
+   "ausstieg": {
+    "links": {
+     "groesse": "kurs"
+    },
+    "vergleich": "<",
+    "rechts": {
+     "groesse": "sma",
+     "n": 50
+    }
+   }
+  }
+ }
+]

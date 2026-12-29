@@ -108,6 +108,12 @@ Verwalters über. Zur Ansicht läuft dieselbe Rechnung mit SPY an ihrer Stelle.
 - **Allzeithoch** heißt bei `wilcox`: höchster Schluss seit Beginn der Kurse 2003.
 - **Ermessen fällt weg.** Alle nennen ihr eigenes Urteil als Teil der Methode. Das kann ein Test nicht prüfen, ein Bot aber auch nicht nachmachen.
 
+## Versuche fürs Paper-Trading
+
+`bot_regeln.json` enthält die vier nicht widerlegten Regeln, die sich in der Regelsprache des Bots ausdrücken lassen (Wilcox, Minervini, Weinstein, O'Neil). Sie sind nicht belegt. Der Bot
+darf sie mit Spielgeld ausprobieren, solange nichts bewiesen ist, wenn seine eigene Gegenprobe nichts dagegen hat. Er steigt mit Stop und Ziel nach der Grundregel 2:1
+aus, nicht wie der Trader. Clenows Rangliste vergleicht alle Aktien miteinander, das kann die Regelsprache nicht.
+
 ## Grenzen
 
 Rund ein Drittel der früheren Indexaktien fehlt, vor allem Pleiten und Übernahmen. Deshalb der Vergleich mit denselben Aktien. Käufe nach Kursverlusten sehen
