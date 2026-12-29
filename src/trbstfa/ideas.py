@@ -156,8 +156,8 @@ def _rows(path: Path) -> list[dict]:
 
 
 def chat_ideas(path: Path, zurueckgezogene: bool = False) -> list[dict]:
-    """Alle Ideen aus Gesprächen. result ist None, solange das Labor sie noch nicht geprüft hat."""
-    ideas, results, weg = {}, {}, set()
+    """Alle Ideen aus Gesprächen. result ist None, solange das Labor sie noch nicht geprüft hat. Bei zurückgezogenen steht der Grund dabei."""
+    ideas, results, weg = {}, {}, {}
     if Path(path).exists():
         for row in _rows(path):
             if row.get("type") == "idee":
@@ -165,8 +165,9 @@ def chat_ideas(path: Path, zurueckgezogene: bool = False) -> list[dict]:
             elif row.get("type") == "geprueft":
                 results[row["id"]] = row
             elif row.get("type") == "zurueckgezogen" and row["id"] not in results:
-                weg.add(row["id"])
-    return [{**row, "result": results.get(i)} for i, row in ideas.items() if zurueckgezogene or i not in weg]
+                weg[row["id"]] = row.get("grund", "")
+    return [{**row, "result": results.get(i), **({"zurueckgezogen": weg[i]} if i in weg else {})} for i, row in ideas.items()
+            if zurueckgezogene or i not in weg]
 
 
 def withdraw_idea(path: Path, idea_id: str, grund: str) -> dict:
