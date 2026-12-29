@@ -154,6 +154,33 @@ Carlo Zarattini und Andrew Aziz haben zwei Regeln veröffentlicht, die im Intern
 - **Urteil** wie in Nachtrag 1: „hält nicht“, „offen“ oder „Kandidat“ (t ab 2,0, beide Hälften über null).
 - Treffen Stop und Ziel in dieselbe Kerze, zählt der Stop.
 
+## Nachtrag 5: bekannte Fondsdepots, festgelegt am 29.12.2026, bevor eine Rendite gerechnet war
+
+Im Internet kursieren feste Regeln, nach denen man einmal im Monat zwischen Indexfonds wechselt. Ihre Rückrechnungen sehen fast immer glänzend aus. Das beweist wenig, weil die Regel an denselben Jahren
+gebaut wurde. `fondsdepots.py` rechnet deshalb jede Regel **erst ab dem Monat nach ihrem Erscheinen**, bis heute.
+
+| Regel | Quelle | geprüft ab |
+| --- | --- | --- |
+| **Permanent Portfolio:** je 25 % Aktien, lange Staatsanleihen, kurze Staatsanleihen, Gold, einmal im Jahr angeglichen | [Harry Browne](https://en.wikipedia.org/wiki/Fail-Safe_Investing), 1999 | 01/2005, erst seit Ende 2004 gibt es den Goldfonds |
+| **GTAA 5:** je 20 % US-Aktien, Aktien Ausland, Anleihen, Immobilien, Rohstoffe, aber nur über dem Schnitt der letzten zehn Monate | [Meb Faber](https://edgetools.pages.dev/portfolio-models/gtaa5-live), Frühjahr 2007 | 07/2007 |
+| **Drei stärkste Branchen**, nur wenn der S&P 500 über seinem Zehnmonatsschnitt liegt | [Meb Faber](https://the7circles.uk/?p=35490), 2010 | 01/2011 |
+| **Global Equities Momentum:** S&P 500 oder Aktien Ausland, was in zwölf Monaten besser lief. Lag der S&P 500 hinter dem Geldzins, Anleihen | [Gary Antonacci](https://indexswingtrader.blogspot.com/2016/10/prospecting-dual-momentum-with-gem.html), Buch 2014 | 01/2015 |
+| **All Weather:** 30 % Aktien, 40 % lange, 15 % mittlere Staatsanleihen, je 7,5 % Gold und Rohstoffe | [Ray Dalio bei Tony Robbins](https://awealthofcommonsense.com/2014/11/back-testing-tony-robbins-weather-portfolio/), 11/2014 | 01/2015 |
+| **Doppelter S&P 500** über dem 200-Tage-Schnitt, sonst Geld | [Gayed und Bilello](https://the7circles.uk/?p=36245), „Leverage for the Long Run“, 03/2016 | 04/2016 |
+| **VAA-G4:** stärkster von vier Fonds, sobald einer davon fällt, die stärkste Anleihe | [Keller und Keuning](https://de.tradingview.com/script/AGViqeuJ-Vigilant-Asset-Allocation-VAA/), 07/2017 | 08/2017 |
+| **Accelerating Dual Momentum:** S&P 500 oder kleine Firmen im Ausland, fallen beide, lange Staatsanleihen | [Engineered Portfolio](https://turingtrader-com.web.app/portfolios/ep-accelerating-dual-momentum), 05/2018 | 06/2018 |
+| **DAA-G12:** sechs stärkste von zwölf Fonds. Schwellenländer und Anleihen warnen: Fällt eines, die Hälfte in Sicherheit, fallen beide, alles | [Keller und Keuning](https://indexswingtrader.blogspot.com/2018/07/announcing-defensive-asset-allocation.html), 07/2018 | 08/2018 |
+| **55 % dreifacher S&P 500, 45 % dreifache lange Staatsanleihen**, vierteljährlich angeglichen | [„Hedgefundie“ im Bogleheads-Forum](https://www.optimizedportfolio.com/hedgefundie-adventure/), 08/2019 | 09/2019 |
+| **BAA-G12 und BAA-G4:** wie DAA, aber vier Warnfonds, und schon einer reicht für den Rückzug | [Wouter Keller](https://thechartist.com.au/wp-content/uploads/2024/12/5369/SSRN-id4166845.pdf), 07/2022 | 08/2022 |
+| **HAA:** vier stärkste von acht Fonds, inflationsgeschützte Anleihen warnen | [Keller und Keuning](https://indexswingtrader.blogspot.com/2023/02/introducing-hybrid-asset-allocation-haa.html), 02/2023 | 03/2023 |
+
+- **Rechnung:** entschieden zum Monatsende, gehandelt zum Schluss des nächsten Tages. 0,05 % je Kauf und je Verkauf entscheiden, 0,17 % zur Ansicht. Kurse mit Ausschüttungen, freies Geld bringt den Geldzins.
+- **Maßstab:** der S&P 500 und eine schlichte Mischung aus 60 % S&P 500 und 40 % mittleren Staatsanleihen. Die Mischung ist wichtig, weil fast alle Regeln weniger schwanken als der S&P 500.
+- **Urteil:** Alpha gegen beide Maßstäbe über null, dazu gegen den S&P 500 in beiden Hälften. „Kandidat“ ab t 2,0, „belegt“ ab t 3,0, es zählt der kleinere t-Wert.
+- **Alle zusammen:** Aus einer Regel über wenige Jahre lässt sich kaum etwas schließen. Deshalb zusätzlich das gleich gewichtete Mittel aller Regeln, die es zum jeweiligen Zeitpunkt schon gab, ab 2015.
+- **Schon bekannt:** 2022 fielen Aktien und Anleihen zugleich. Das traf alle Regeln mit festen Anleihen, das weiß ich vor der Rechnung. Eine eigene Trendregel für Fonds bestand schon nicht (`../fondstrend`).
+- **Festgelegt, wo die Quelle offen ist:** Faber nennt mehrere Zeiträume und Zahlen von Branchen, hier zählen drei Branchen und die Summe aus 1, 3, 6, 9 und 12 Monaten.
+
 ## Abweichungen von den Vorlagen
 
 - **Kein Kredit, keine fallenden Kurse.** Die Turtles handelten Terminkontrakte in beide Richtungen und mit Hebel, hier zählt nur die Kaufseite mit Aktien.
@@ -182,6 +209,7 @@ python -m pytest forschung/trader                   # Selbsttests mit künstlich
 python forschung/trader/trader.py aktien ORDNER     # ebenso: indexfonds, fonds, neu
 python forschung/trader/intraday.py KERZENORDNER     # ebenso: tagehandel.py
 python forschung/trader/nachkaufen.py ORDNER
+python forschung/trader/fondsdepots.py laden ORDNER  # dann pruefen, dann rechnen
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```
 
