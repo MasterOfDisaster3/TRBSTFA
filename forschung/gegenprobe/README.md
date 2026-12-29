@@ -1,0 +1,37 @@
+# Gegenprobe: neue Aktien für die Ideen der KI
+
+Die KI entwickelt Strategien auf 35 bekannten Aktien ab 2017. Wer dort lange genug sucht, findet immer etwas, das nur dort stimmt. Deshalb rechnet
+der Bot jede Vermutung und jede Strategie sofort auf 200 anderen Aktien des S&P 500 nach, von 2003 bis 2023 (`src/trbstfa/gegenprobe.py`).
+
+## Anlegen
+
+```bash
+python forschung/gegenprobe/bauen.py QUELLE ZIEL
+```
+
+`QUELLE` ist der Ordner von `laden.py` mit `kurse/` und `mitglieder.json`, `ZIEL` der private Ordner `data/gegenprobe` des Bots. Kurse gehören nicht ins
+Repo. Gebraucht wird numpy. Ohne den Ordner forscht die KI wie bisher, nur ohne Gegenprobe.
+
+Gezogen wird zufällig mit festem Startwert. Eine Aktie zählt nur, solange sie im Index war. Der Anstieg vor der Aufnahme ist bloß Vorlauf.
+
+## Regeln
+
+- **Hält auch auf neuen Aktien:** Vorsprung nach Kosten über null und p höchstens 0,05, in der Werkstatt und hier.
+- **Nicht bestätigt:** in der Werkstatt auffällig, hier nicht. Dann bleibt auch die Schlussprüfung zu, wenn der Vorsprung hier nicht über null liegt.
+- **Deutlich schlechter als ein beliebiger Kauf:** wird kein Experiment im Paper-Trading, das Ergebnis steht ja schon fest.
+
+## Welche KI forscht besser?
+
+Festgelegt am 29.12.2026, vor der ersten Runde:
+
+- **Maß:** Vorsprung je Trade der Strategien einer KI auf den neuen Aktien, nach Kosten, jede Strategie einmal, ab 30 Trades. Was die KI selbst über
+  ihre Arbeit schreibt, zählt nicht.
+- **Ablauf:** Claude Code und Codex forschen abwechselnd, jede mindestens drei Runden, im selben Versuchsbuch und mit denselben Werkzeugen.
+- **Danach** wählt der Bot selbst (`assistant/forscher.py`): meist die bessere, je nach Unsicherheit auch wieder die andere.
+- **Ein Unterschied gilt erst als belegt,** wenn er größer ist als das Doppelte seines Standardfehlers. Sonst steht im Ergebnis „kein Unterschied
+  nachweisbar“.
+
+## Grenzen
+
+Für rund 350 frühere Indexfirmen fehlen Kurse, vor allem für ausgeschiedene. Käufe nach Abstürzen sehen dadurch auch hier etwas zu gut aus. Je mehr
+Versuche gegen dieselben 200 Aktien laufen, desto eher besteht einer durch Glück. Deshalb bleiben die Jahre ab 2024 als letzte Prüfung zu.

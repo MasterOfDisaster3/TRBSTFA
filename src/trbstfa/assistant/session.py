@@ -77,6 +77,7 @@ class Provider(ABC):
 
     label = ""       # z. B. "qwen2.5:7b (lokal)"
     billing = ""     # wer bezahlt, z. B. "ChatGPT-Abo"
+    ki = ""          # Kennung des Anbieters, z. B. "codex"
 
     def __init__(self) -> None:
         self.history: list = []
@@ -151,7 +152,7 @@ class Session:
                     tool = self.toolbox.tools.get(call.name)
                     label = tool.label if tool else call.name
                     yield ToolStarted(call, label)
-                    self.toolbox.proposal = None
+                    self.toolbox.proposal, self.toolbox.forschung.ki = None, provider.ki
                     result, ok = self.toolbox.call(call.name, call.args)
                     results.append((call, result, ok))
                     used.append(label)

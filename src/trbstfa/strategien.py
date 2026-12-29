@@ -171,8 +171,9 @@ def _trial(label: str, regime: str | None, title: str, idea: dict) -> dict:
 
 def experiments(path: Path) -> dict:
     """Versuchsbuch der KI, neuester Versuch zuerst. Je Versuch Vermutung, Urteil und Lehre, die Zahlen als fertige Zeilen."""
+    old = ". Gerechnet nach dem alten Maßstab, der zu gut aussah"
     rows = [{"id": v["id"], "t": _seconds(v["time"]), "art": v["art"], "vermutung": v["vermutung"], "was": v["was"], "marktlage": v.get("marktlage"),
-             "urteil": v["urteil"][:1].upper() + v["urteil"][1:], "lehre": v["lehre"], "bestanden": v["zahlen"].get("bestanden"),
+             "urteil": v["urteil"][:1].upper() + v["urteil"][1:] + (old if versuchsbuch.veraltet(v) else ""), "lehre": v["lehre"], "bestanden": v["zahlen"].get("bestanden"),
              "zahlen": _figures(v["zahlen"])} for v in reversed(versuchsbuch.alle(path))]
     return {"anzahl": versuchsbuch.anzahl(path), "bestanden": sum(r["bestanden"] is True for r in rows), "zeilen": rows}
 
@@ -185,6 +186,9 @@ def _figures(z: dict) -> list[list[str]]:
     out += [[name, percent(z[key])] for key, name in (("netto_je_trade_pct", "Nach Kosten je Kauf"), ("danach_pct", f"Kurs nach {z.get('tage')} Tagen"),
                                                       ("vorsprung_je_trade_pct", "Vorsprung je Kauf"), ("vorsprung_pct", "Vorsprung je Fall"))
             if z.get(key) is not None]
+    new = z.get("gegenprobe") or {}
+    edge = next((new[k] for k in ("vorsprung_je_trade_pct", "vorsprung_pct") if new.get(k) is not None), None)
+    out += [[f"Auf {new['aktien']} neuen Aktien", percent(edge)]] if edge is not None else []
     return out + ([["So gut auch per Zufall", chance(z["zufall_p"])]] if z.get("zufall_p") is not None else [])
 
 

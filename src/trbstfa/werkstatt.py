@@ -83,9 +83,9 @@ class Markt:
                 self.zahl[tag] += 1
         self.tage = sorted(self.zahl)
 
-    def verlauf(self, bars: list[Bar], dabei: bool) -> list[float]:
-        """Marktstand je Kerze. dabei: Die Aktie steckt selbst im Mittel. Steht sie allein, bleibt der Markt bei 1."""
-        eigen = dict(_renditen(bars)) if dabei else {}
+    def verlauf(self, bars: list[Bar], eigene: list[Bar]) -> list[float]:
+        """Marktstand je Kerze. eigene: die Kerzen, mit denen die Aktie selbst im Mittel steckt. Steht sie allein, bleibt der Markt bei 1."""
+        eigen = dict(_renditen(eigene))
         stand, out, i = 1.0, [], 0
         for b in bars:
             tag = b.time.date()
@@ -157,6 +157,12 @@ def _r(x: float | None, stellen: int = 2) -> float | None:
     return None if x is None else round(x, stellen)
 
 
+def kosten(fees: FeeModel) -> float:
+    """Kauf und Verkauf zusammen, in % eines Trades über 10.000 $ zu 100 $ je Aktie. Mit dem Kurs von damals ginge es schief: Er ist um spätere
+    Splits bereinigt, und die Gebühr je Stück fräße einen Kauf von 2005 auf, der in Wahrheit fast nichts kostete."""
+    return fees.round_trip_cost(100, 100) / 100
+
+
 def _quartal(tag: datetime) -> tuple[int, int]:
     return tag.year, (tag.month - 1) // 3
 
@@ -179,6 +185,7 @@ class Abschnitt:
 
     def __init__(self, symbol: str, bars: list[Bar], start: int, max_stop: float | None, fees: FeeModel, markt: list[float]):
         self.symbol, self.bars, self.start, self.fees, self.markt = symbol, bars, start, fees, markt
+        self.reibung = kosten(fees) / 200  # je Kauf und je Verkauf
         self.closes = [b.close for b in bars]
         self.lagen = classify(self.closes)
         self.planer, self.reihen = Planner.of(bars, max_stop), rules.Reihen(bars)
@@ -214,10 +221,7 @@ class Abschnitt:
             tag, kurs, ausgang = len(self.closes) - 1, self.closes[-1], "läuft noch"
         elif kurs <= einstand:
             ausgang = "Stop"
-        stueck, reibung = 10_000 / einstand, (self.fees.spread_bps + self.fees.slippage_bps) / 10_000
-        bezahlt = einstand * (1 + reibung) + self.fees.commission(stueck, einstand) / stueck
-        erhalten = kurs * (1 - reibung) - self.fees.commission(stueck, kurs) / stueck
-        return (erhalten / bezahlt - 1) * 100, tag, ausgang
+        return (kurs * (1 - self.reibung) / (einstand * (1 + self.reibung)) - 1) * 100, tag, ausgang
 
     def trades(self, spec: StrategySpec, lage: str | None = None) -> list[Trade]:
         """Dieselbe Abfolge wie Planner.positions: nur neue Signale, immer nur eine Position."""
@@ -313,6 +317,9 @@ class Werkstatt:
         self.markt = Markt(self.umfeld)
         self._abschnitte: dict[tuple[str, bool], Abschnitt | None] = {}
 
+    def kosten(self) -> float:
+        return kosten(self.fees)
+
     def _abschnitt(self, symbol: str, pruefen: bool) -> Abschnitt | None:
         key = (symbol, pruefen)
         if key not in self._abschnitte:
@@ -321,7 +328,7 @@ class Werkstatt:
             start, reicht = (davor, davor >= WARMUP and len(bars) - davor > 60) if pruefen else (WARMUP, davor >= WARMUP + MIN_TAGE)
             bars = bars if pruefen else bars[:davor]  # abgeschnitten, damit auch offene Trades nichts aus den Prüfjahren erfahren
             self._abschnitte[key] = Abschnitt(symbol, bars, start, self.max_stop, self.fees,
-                                              self.markt.verlauf(bars, symbol in self.umfeld)) if reicht else None
+                                              self.markt.verlauf(bars, self.umfeld.get(symbol, []))) if reicht else None
         return self._abschnitte[key]
 
     def abschnitte(self, pruefen: bool = False) -> list[Abschnitt]:
@@ -373,21 +380,28 @@ class Werkstatt:
                 vergleich[quartal] += x * sum(t.dauer for t in trades)
         return Ergebnis(spec, alle, vergleich, abgelehnt)
 
+    @staticmethod
+    def je_zeitfenster(e: Ergebnis, teile: list[Abschnitt]) -> list[float | None]:
+        """Vorsprung in vier gleich langen Abschnitten der Zeit, damit ein einzelnes gutes Jahr nicht für alle spricht."""
+        anfang, ende = min(a.bars[a.start].time for a in teile), max(a.bars[-1].time for a in teile)
+        fenster = [[] for _ in range(FENSTER)]
+        for t in e.trades:
+            fenster[min(int((t.tag - anfang) / (ende - anfang) * FENSTER), FENSTER - 1)].append(t.vorsprung)
+        return [_r(fmean(f)) if f else None for f in fenster]
+
     def genauer(self, e: Ergebnis, lage: str | None = None, pruefen: bool = False) -> dict:
         """Woran es liegt: nach Marktlage, Jahr, Zeitfenster und Ausgang, dazu der Vergleich mit Kaufen und Halten."""
         teile = self.abschnitte(pruefen)
         if not e.trades:
             return {}
         gruppe = lambda key: {k: [t for t in e.trades if key(t) == k] for k in sorted({key(t) for t in e.trades}, key=str)}
-        anfang, ende = min(a.bars[a.start].time for a in teile), max(a.bars[-1].time for a in teile)
-        fenster = lambda t: min(int((t.tag - anfang) / (ende - anfang) * FENSTER), FENSTER - 1)
         jahre = [a.pro_jahr(e.spec, lage) for a in teile]
         je_aktie = [fmean(t.vorsprung for t in ts) for ts in gruppe(lambda t: t.symbol).values()]
         return {
             "signale_ohne_kauf": e.abgelehnt,
             "ausgang": {k: len(v) for k, v in gruppe(lambda t: t.ausgang).items()},
             "haltedauer_tage": round(median(t.dauer for t in e.trades)),
-            "vorsprung_je_zeitfenster_pct": [_r(fmean(t.vorsprung for t in v)) for v in gruppe(fenster).values()],
+            "vorsprung_je_zeitfenster_pct": self.je_zeitfenster(e, teile),
             "aktien_mit_vorsprung": f"{sum(x > 0 for x in je_aktie)} von {len(je_aktie)}",
             "nach_marktlage": {k: {"trades": len(v), "vorsprung_pct": _r(fmean(t.vorsprung for t in v))}
                                for k, v in gruppe(lambda t: t.lage).items() if k in REGIMES},

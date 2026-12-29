@@ -85,7 +85,8 @@ Verlustgrenzen, Risikostufe und Konto kann keine KI ändern. Sie kann es vorschl
 
 Mit `trbstfa think` schickst du den Denker auf einen Rundgang: Er sieht sich alles an, testet Ideen, stellt nach und
 berichtet. Mit `trbstfa think forschen` (in der App „Strategie entwickeln“) entwickelt er eine Strategie: Er stellt eine Vermutung auf, misst sie
-an zehn Jahren Kursen vieler Aktien nach, baut eine Regel daraus und hält jede Lehre in seinem Versuchsbuch fest. Neue Regeln müssen einmal auf den
+an Kursen vieler Aktien nach, rechnet sie auf Aktien gegen, die er beim Entwickeln nie sieht, und hält jede Lehre in seinem Versuchsbuch fest.
+Welche KI dabei forscht, wählt der Bot nach ihren bisherigen Ergebnissen, oder du mit `--mit claude` oder `--mit codex`. Neue Regeln müssen einmal auf den
 Jahren ab 2024 bestehen, die beim Entwickeln verdeckt sind, und danach im Labor. Soll beides täglich nach dem Tagesabschluss von selbst laufen,
 setze in `config.toml`:
 

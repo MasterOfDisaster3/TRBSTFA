@@ -16,7 +16,7 @@ import tomllib
 from pathlib import Path
 
 from .. import view
-from . import memory
+from . import forscher, memory
 from .home import Home
 from .anbieter import Anbieter
 from .providers import ChatConfig, create
@@ -43,7 +43,8 @@ Dann nehme ich mir eine Vermutung vor, die einen Grund hat: Wer kauft oder verka
 Übertreibung, und warum sollte der Kurs danach weiterlaufen oder umkehren? Ein Muster ohne Grund ist meist Zufall. Ich messe sie mit \
 bedingung_pruefen nach. Zeigt sich nichts, halte ich die Lehre fest und denke neu. Zeigt sich etwas, baue ich eine Regel daraus, sehe \
 nach, in welcher Lage sie trägt und welche Bedingung überhaupt etwas beiträgt, und verbessere sie aus einem Grund, nicht durch Probieren.
-Was über Varianten, Jahre und Aktien hinweg hält, merke ich vor, die Schlussprüfung entscheidet dann. Was mir einleuchtet, aber noch \
+Was auf den neuen Aktien der Gegenprobe nicht hält, war Zufall, auch wenn es hier gut aussah. Was über Varianten, Jahre und Aktien hinweg \
+hält, merke ich vor, die Schlussprüfung entscheidet dann. Was mir einleuchtet, aber noch \
 nicht bewiesen ist, lasse ich den Bot im Paper-Trading ausprobieren (experiment_starten), je Runde ein bis drei Experimente, möglichst \
 für verschiedene Marktlagen und mit verschiedenen Ideen. Laufende Experimente sehe ich mir zuerst an: Was sich zeigt, schärfe ich nach, \
 was widerlegt ist, ersetze ich. Höchstens drei Vermutungen in einer Runde, lieber eine gründlich.
@@ -82,14 +83,23 @@ def _task(home: Home, auftrag: str = "rundgang") -> str:
     return TASK + world + "".join(f"\n\nMein Rundgang vom {r['time'][:10]}:\n{r['bericht'] or r.get('fehler')}" for r in earlier)
 
 
+def _verbinden(home: Home, automatic: bool, auftrag: str, mit: str) -> Provider:
+    """Wer es macht. Beim Forschen entscheidet, wessen Strategien bisher mehr taugten, außer der Anwender nennt jemanden (`mit`)."""
+    own, alle = _own(home), Anbieter(home)
+    if own and not mit:
+        return create(own, home)
+    if auftrag != "forschen":
+        return alle.verbinden(automatic, mit)
+    return alle.verbinden(zuerst=mit or forscher.waehlen(home, forscher.kandidaten(alle)))
+
+
 def run(home: Home, provider: Provider | None = None, bars: view.Bars | None = None, show=lambda event: None, automatic: bool = False,
-        auftrag: str = "rundgang") -> dict:
+        auftrag: str = "rundgang", mit: str = "") -> dict:
     """Ein Rundgang oder eine Forschungsrunde. Gibt den gespeicherten Bericht zurück; Fehler des Sprachmodells stehen darin unter „fehler“."""
     text, done, error = "", [], ""
     label = billing = ""
     try:
-        own = _own(home)
-        provider = provider or (create(own, home) if own else Anbieter(home).verbinden(automatic))
+        provider = provider or _verbinden(home, automatic, auftrag, mit)
         label, billing = provider.label, provider.billing
         for event in Session(provider, Toolbox(home, bars)).send(_task(home, auftrag)):
             show(event)
@@ -107,6 +117,7 @@ def run(home: Home, provider: Provider | None = None, bars: view.Bars | None = N
     except ProviderError as exc:
         error = f"{exc}. {exc.hint}".strip()
     return memory.append(home.thinker_log, {"auftrag": auftrag, "modell": label, "abrechnung": billing, "bericht": text.strip(), "getan": done,
+                                            **({"ki": provider.ki} if provider and provider.ki else {}),
                                             **({"fehler": error} if error else {})})
 
 

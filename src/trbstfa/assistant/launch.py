@@ -13,6 +13,7 @@ import sys
 from importlib.util import find_spec
 
 from . import programs
+from .forschung import KI
 from .home import Home
 from .mcp_server import IN_APP, NAME
 from .prompt import system_prompt
@@ -30,7 +31,7 @@ def command(program: str, home: Home, prompt_file: str, extra: list[str], sub: t
     """`sub` ist ein Unterbefehl wie exec. Mit `in_app` weiß unser Werkzeugserver, dass der Anwender in der App sitzt."""
     run, *args = server_command(home)
     path = str(programs.find(program) or program)
-    env = {IN_APP: "1"} if in_app else {}
+    env = {IN_APP: "1", KI: program} if in_app else {KI: program}
     if program == "claude":
         config = {"mcpServers": {NAME: {"type": "stdio", "command": run, "args": args, "env": env}}}
         return [path, *sub, "--system-prompt-file", prompt_file, "--tools", "", "--strict-mcp-config", "--mcp-config", json.dumps(config),
