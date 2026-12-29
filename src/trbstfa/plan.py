@@ -137,7 +137,8 @@ def next_actions(state: Path | str, symbol: str, bars: list[Bar], now: datetime 
         _ipo_actions(entry, runner.get("ipo", {}).get(symbol) or {}, held, price, ipo_cfg, blocked, now)
     else:
         _strategy_actions(entry, symbol, _finished(symbol, bars, now), price, held, repertoire, runner, blocked, now,
-                          tuned_profile(profile(runner.get("risk_level", 5)), default_path(state), symbol))
+                          tuned_profile(profile(runner.get("risk_level", 5)), default_path(state), symbol),
+                          [e["marktlage"] for e in _load(state / "lernbuch.json", {}).get("versuche", {}).values()])
     if held > 0 and pos.get("stop_loss"):
         trail = f"{pos['trail_pct'] * 100:.0f} % unter dem Höchstkurs seit dem Kauf, zieht nach oben nach" if pos.get("trail_pct") else "fester Stop-Loss"
         entry("verkaufen", "order", pos["stop_loss"], "unter", f"Stehende Stop-Order: {trail}", next_check="sofort, alle 5 Minuten geprüft")
@@ -147,7 +148,7 @@ def next_actions(state: Path | str, symbol: str, bars: list[Bar], now: datetime 
     return sorted(out, key=lambda e: (not e["now"], abs(e["distance_pct"])))
 
 
-def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, blocked, now, prof) -> None:
+def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, blocked, now, prof, attempts: list[str]) -> None:
     brain = RepertoireBrain(repertoire, {symbol: held} if held else {})
     brain.profile, brain.opened = prof, runner.get("open", {})
     highs, lows = [b.high for b in done], [b.low for b in done]
@@ -187,6 +188,8 @@ def _strategy_actions(entry, symbol, done, price, held, repertoire, runner, bloc
         rule = {"family": spec.family, "params": spec.params} if spec else None
         place = REGIME_TEXT.get(regime, "Marktlage unbekannt")
         if not rule:
+            if side != "sell" and (n := attempts.count(regime)):
+                return f"{place}: keine bewährte Strategie. Testbetrieb: Der Bot kauft, sobald einer von {n} Versuchen anschlägt und das Ziel mindestens 2:1 bringt."
             return f"{place}: keine geprüfte Strategie für diese Marktlage" + (", daher Verkauf" if side == "sell" else ", der Bot bleibt in Cash")
         buy, sell = strategy_text(rule["family"], rule["params"])
         note = indicator_now(rule["family"], rule["params"], [b.close for b in done])

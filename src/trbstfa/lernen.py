@@ -66,8 +66,9 @@ def shadow_trades(spec: StrategySpec, planner: Planner, regimes: list, since: st
     return out
 
 
-def observe(series: dict[str, list[Bar]], market: list[Bar], since: dict[StrategySpec, str], max_stop: float) -> dict[str, dict]:
-    """Vorsprung jeder Strategie je Marktlage, über alle Aktien zusammen."""
+def observe(series: dict[str, list[Bar]], market: list[Bar], since: dict[StrategySpec, str], max_stop: float,
+            later: dict[str, str] | None = None) -> dict[str, dict]:
+    """Vorsprung jeder Strategie je Marktlage, über alle Aktien zusammen. later: Kennung mit Marktlage, die erst ab diesem Tag zählt."""
     days, closes = [b.time.date().isoformat() for b in market], [b.close for b in market]
 
     def level(day: str) -> float:
@@ -78,7 +79,9 @@ def observe(series: dict[str, list[Bar]], market: list[Bar], since: dict[Strateg
         planner, regimes = Planner.of(bars, max_stop), classify([b.close for b in bars])
         for spec, start in since.items():
             for regime, bought, _, net, sold, running in shadow_trades(spec, planner, regimes, start):
-                rows[f"{spec.label()}|{regime}"].append((bought, net, net - (level(sold) / level(bought) - 1) * 100, running))
+                key = f"{spec.label()}|{regime}"
+                if bought > (later or {}).get(key, ""):
+                    rows[key].append((bought, net, net - (level(sold) / level(bought) - 1) * 100, running))
     return {key: summary(found) for key, found in rows.items()}
 
 
@@ -119,10 +122,9 @@ def pct(value: float) -> str:
 
 
 def spec_title(key: str) -> str:
-    """Lesbarer Name zu "rsi_reversion(5, 20, 70)|aufwaerts"."""
-    label = key.rpartition("|")[0]
-    spec = StrategySpec.parse(label)
-    return spec.title() if spec else label
+    """„Rücksetzer 5/20/70“ zu "rsi_reversion(5, 20, 70)|aufwaerts"."""
+    from .assistant.present import strategy_name
+    return strategy_name(key.rpartition("|")[0])
 
 
 def _count(n: int) -> str:
@@ -149,11 +151,17 @@ def remember(book: dict, specs: list[StrategySpec], today: str) -> None:
         del ideas[label]
 
 
-def watch(book: dict, series: dict[str, list[Bar]], market: list[Bar], start: str, max_stop: float) -> None:
+def watch(book: dict, series: dict[str, list[Bar]], market: list[Bar], start: str, max_stop: float,
+          also: dict[tuple[StrategySpec, str], str] | None = None) -> None:
     since = {spec: start for spec in candidate_grid()}
     for idea in book.get("ideen", {}).values():
         since.setdefault(StrategySpec.of(idea), idea["seit"])
-    book |= {"seit": start, "beobachtet": observe(series, market, since, max_stop)}
+    grid, later = set(since), {}
+    for (spec, regime), begin in (also or {}).items():
+        since[spec] = min(since.get(spec, begin), begin)
+        if spec not in grid:
+            later[f"{spec.label()}|{regime}"] = begin
+    book |= {"seit": start, "beobachtet": observe(series, market, since, max_stop, later)}
 
 
 def grade(book: dict, repertoire: dict, now: str) -> None:

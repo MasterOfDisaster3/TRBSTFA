@@ -158,11 +158,12 @@ class StrategySpec:
             raise ValueError("Eigene Regeln rechnen mit ganzen Kerzen, nicht nur mit Schlusskursen")
         return FAMILIES[self.family](*self.params)
 
-    def on(self, bars: list[Bar]) -> list[int]:
-        """Signal je Kerze. So rechnen Labor, Bot und Werkzeuge, auch mit eigenen Regeln."""
+    def on(self, bars: list[Bar], reihen=None) -> list[int]:
+        """Signal je Kerze. So rechnen Labor, Bot und Werkzeuge, auch mit eigenen Regeln.
+        reihen: gemeinsamer Zwischenspeicher (rules.Reihen), wenn viele eigene Regeln dieselben Kerzen lesen."""
         if self.family == RULE:
             from .rules import signal
-            return signal(self._rule(), bars)
+            return signal(self._rule(), bars, reihen)
         return self.build()([b.close for b in bars])
 
     def label(self) -> str:

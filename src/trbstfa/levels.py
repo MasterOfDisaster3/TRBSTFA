@@ -49,7 +49,7 @@ class Planner:
         self.o = opens
         self.c, self.h, self.l, self.max_stop_pct = closes, highs or closes, lows or closes, max_stop_pct
         self._trades: dict[int, tuple[int, float] | None] = {}
-        self.bars, self._signals = None, {}
+        self.bars, self._signals, self._reihen = None, {}, None
 
     @classmethod
     def of(cls, bars: list, max_stop_pct: float | None = None) -> "Planner":
@@ -60,8 +60,15 @@ class Planner:
     def signal(self, spec) -> list[int]:
         """Signale einer Strategie, je Strategie nur einmal gerechnet. Eigene Regeln brauchen die ganzen Kerzen (of)."""
         if spec not in self._signals:
-            self._signals[spec] = spec.on(self.bars) if self.bars else spec.build()(self.c)
+            if self.bars and self._reihen is None:
+                from .rules import Reihen
+                self._reihen = Reihen(self.bars)
+            self._signals[spec] = spec.on(self.bars, self._reihen) if self.bars else spec.build()(self.c)
         return self._signals[spec]
+
+    def forget(self, spec) -> None:
+        """Für Entwürfe, die nur einmal gerechnet werden: Hunderte Signalreihen je Aktie brauchen sonst viel Speicher."""
+        self._signals.pop(spec, None)
 
     def _trade(self, t: int) -> tuple[int, float] | None:
         """Signal am Tag t, Kauf zum Schluss von t+1. Gibt Verkaufstag und Verkaufskurs zurück."""

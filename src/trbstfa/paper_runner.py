@@ -103,12 +103,42 @@ class RepertoireBrain(Brain):
 
     def __init__(self, repertoire: dict, holdings: dict[str, float]):
         self.repertoire, self.holdings = repertoire, holdings
+        self.tests = None  # testbetrieb.Choice, nur im Handel mit Spielgeld
+        self.trying: set[str] = set()  # Aktien, bei denen dieser Lauf nach einem Versuch kauft
         self.last_regime: dict[str, str | None] = {}
         self.last_strategy: dict[str, str | None] = {}
         self.last_signal: dict[str, int] = {}
         self.last_why: dict[str, str] = {}  # warum gehandelt oder nicht gehandelt wurde (für die Trainingsdaten)
 
     def propose(self, snapshot: MarketSnapshot, mode: Mode):  # type: ignore[override]
+        """Zuerst das Repertoire. Hat es für diese Aktie nichts Bewährtes und gerade kein Kaufsignal, ist ein Versuch dran."""
+        self.trying.discard(snapshot.symbol)
+        proposal, symbol = self._from_repertoire(snapshot, mode), snapshot.symbol
+        if (proposal or not self.tests or self.holdings.get(symbol, 0) or symbol in getattr(self, "blocked", set())
+                or self.last_why[symbol] not in ("kein_signal", "keine_strategie", "signal_zu_alt", "pausiert")):
+            return proposal
+        entry = self.repertoire.get(symbol, {}).get(self.last_regime[symbol]) or {}
+        return None if entry.get("stand") == "bewaehrt" else self._attempt(snapshot)
+
+    def _attempt(self, snapshot: MarketSnapshot):
+        """Kauf nach einem Versuch aus dem Testbetrieb, mit denselben Grenzen wie jeder andere Kauf."""
+        from .risk_profile import allowed_for_horizon, annual_volatility
+        bars, symbol, prof = snapshot.bars["1d"], snapshot.symbol, getattr(self, "profile", None)
+        closes, days_left = [b.close for b in bars], getattr(self, "days_left", None)
+        if days_left is not None and days_left <= 2 or prof and prof.max_volatility is not None and annual_volatility(closes) > prof.max_volatility:
+            return None
+        plan = plan_trade([b.high for b in bars], [b.low for b in bars], snapshot.price, prof.stop_pct if prof else STOP_PCT)
+        if plan is None or plan.refusal:  # hängt nur am Kurs, gilt also für jeden Versuch
+            return None
+        spec = self.tests.pick(bars, classify(closes))
+        if spec is None or not allowed_for_horizon(spec.family, spec.params, days_left):
+            return None
+        regime = self.last_regime[symbol]
+        self.trying.add(symbol)
+        self.last_strategy[symbol], self.last_signal[symbol], self.last_why[symbol] = spec.label(), 1, "versuch"
+        return Proposal(symbol, Side.BUY, 0.8, snapshot.price, plan.stop, plan.target, f"{regime}: {spec.label()}")
+
+    def _from_repertoire(self, snapshot: MarketSnapshot, mode: Mode):
         closes = [b.close for b in snapshot.bars["1d"]]
         regimes = classify(closes)
         regime = regimes[-1]
@@ -618,6 +648,8 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     chat_path = data_dir(state_dir) / "ideen.jsonl"  # im Gespräch entstandene Ideen, privat
     waiting = [i for i in chat_ideas(chat_path) if i["result"] is None]
     for idea in waiting:
+        if idea.get("experiment"):
+            continue  # kommt ohne Laborprüfung in den Testbetrieb
         spec = StrategySpec.of(idea)
         extra.append(spec)
         if validate_falsification(idea.get("widerlegt_wenn")):
@@ -639,13 +671,15 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         planners[symbol] = Planner.of(bars, max_stop)
         days[symbol] = [b.time.date().isoformat() for b in bars]
         last_bar[symbol] = bars[-1].time.date().isoformat() if bars else ""
+    from . import testbetrieb
+    market: list[Bar] = []
     before = {s: {r: StrategySpec.of(e) for r, e in entries.items()} for s, entries in repertoire.items() if not s.startswith("_")}
     lernen.remember(book, llm_ideas + [spec for entries in before.values() for spec in entries.values()], now[:10])
     if clear_pending:  # voller Lauf: alle Strategien seit dem Start gegen den Markt beobachten (Fonds auf fallende Kurse messen anderes)
         try:
             market = bars_of.get(BENCHMARK) or fetch(BENCHMARK)
             stocks = {s: b for s, b in bars_of.items() if b and s not in (BENCHMARK, *INVERSE_ETFS)}
-            lernen.watch(book, stocks, market, runner.get("start_date") or now[:10], max_stop)
+            lernen.watch(book, stocks, market, runner.get("start_date") or now[:10], max_stop, testbetrieb.watched(book))
         except Exception as exc:
             learn_lines.append(f"\nBeobachtung der Strategien ausgefallen: {exc}")
     ranking = pooled_ranking(series, fees, planners=planners)
@@ -664,6 +698,8 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
                 lines.append(f"| {symbol} | {o.regime} | {o.action} | – | – | – | – | – | {o.note} |")
     if clear_pending and series:  # voller Lauf: Ergebnis der Ideen festhalten, damit der Agent davon berichten kann
         for idea in waiting:
+            if idea.get("experiment") and not market:
+                continue  # heute keine Beobachtung möglich, morgen noch einmal
             spec = StrategySpec.of(idea)
             adopted = [f"{sym} {regime}" for sym in series for regime, e in repertoire.get(sym, {}).items()
                        if e["family"] == spec.family and tuple(e["params"]) == spec.params]
@@ -682,7 +718,12 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
                 entry["widerlegt_wenn_bar"] = bar
     lernen.note_dropped(book, {s: e for s, e in before.items() if s in series}, repertoire, now)
     lernen.grade(book, repertoire, now)
+    if clear_pending and market:
+        testbetrieb.add_ideas(book, [(StrategySpec.of(i), i.get("marktlage")) for i in waiting], "denker", now[:10])
+        testbetrieb.add_ideas(book, [(spec, None) for spec in llm_ideas], "modell", now[:10])
+        testbetrieb.evolve(book, stocks, market, max_stop, now[:10])
     lernen.overview(book, now)
+    book["zeit"] = now
     _save(state_dir / "lernbuch.json", book)
     _save(rep_path, repertoire)
     if clear_pending:
@@ -784,6 +825,9 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
     runner["fx_rate_to_eur"] = broker.fx_rate_to_eur
 
     brain = RepertoireBrain(repertoire, broker.open_positions())
+    if broker.spielgeld:
+        from .testbetrieb import Choice
+        brain.tests = Choice(_load(state_dir / "lernbuch.json", {}), runner)
     ipo_cfg = _load(state_dir / "ipo.json", DEFAULT_IPOS)
     today_iso = datetime.now(timezone.utc).date().isoformat()
     blocked = {sym for sym, until in runner.get("news_block", {}).items() if until >= today_iso}
@@ -939,6 +983,8 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
                 runner["open"][symbol] = {"regime": regime, "strategy": brain.last_strategy.get(symbol),
                                           "direction": "long" if signed > 0 else "short",
                                           "cost": value + fill.fees if signed > 0 else -(value - fill.fees)}
+                if symbol in brain.trying:
+                    runner["open"][symbol]["versuch"] = True
                 pos = broker.positions[symbol]
                 if signed > 0 and pos.stop_loss and pos.take_profit and pos.stop_loss < fill.price:
                     runner["open"][symbol].update({
