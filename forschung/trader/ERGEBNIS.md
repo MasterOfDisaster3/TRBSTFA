@@ -162,6 +162,25 @@ Was die Bausteine im Mittel über dem Geldzins brachten, pro Jahr:
 **Der Unterschied ist vor allem das Gold.** Seit 2005 stieg es fast so stark wie Aktien, davor verlor es 17 Jahre lang gegen den Geldzins. Der Vorteil aus Abschnitt 7 ist also keine Regel, auf die man bauen kann. Was
 in jedem Zeitraum blieb, ist der kleinere Rückgang. Den bezahlt man mit weniger Rendite.
 
+## 9. Bekannte Kalenderregeln, jede erst ab ihrem Erscheinen (Nachtrag 7 des Prüfplans)
+
+US-Aktienmarkt bis 30.10.2026, Stand `4a35713`, ein Lauf, Selbsttests 5 von 5 bestanden. Monatswechsel und Sell in May wurden mit eigenem Code nachgerechnet und stimmen überein. Nach 0,05 % je Kauf und je Verkauf.
+
+| Regel | geprüft ab | Zeit im Markt | pro Jahr | Markt | Alpha (t) | Hälften | Alpha vor dem Erscheinen (t) | Alpha ohne Kosten (t) | Urteil |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Weihnachtsrallye | 1973 | 3 % | +5,5 % | +11,1 % | +0,9 % (2,60) | +1,4 % und +0,4 % | +1,3 % (3,80) | +1,0 % (2,85) | **Kandidat** |
+| Januar-Barometer | 1973 | 66 % | +10,5 % | +11,1 % | +2,1 % (1,70) | +2,2 % und +1,4 % | +0,8 % (0,59) | +2,1 % (1,73) | nein |
+| nur im Jahr vor der US-Präsidentenwahl | 1973 | 24 % | +8,0 % | +11,1 % | +2,0 % (1,93) | +1,9 % und +1,9 % | +1,2 % (1,05) | +2,1 % (1,95) | nein |
+| ohne Montag | 1981 | 81 % | +7,2 % | +11,7 % | -2,4 % (-2,09) | -1,4 % und -3,4 % | +4,9 % (5,47) | +2,3 % (2,02) | nein |
+| Monatswechsel | 1989 | 19 % | +5,4 % | +11,4 % | +1,0 % (0,85) | +2,6 % und -0,7 % | +4,7 % (6,28) | +2,2 % (1,92) | nein |
+| nur am Tag vor Feiertagen | 1991 | 3 % | +2,8 % | +11,5 % | -0,0 % (-0,02) | -0,5 % und +0,5 % | +1,9 % (6,46) | +0,9 % (2,05) | nein |
+| Sell in May (nur November bis April) | 2003 | 49 % | +7,5 % | +11,8 % | +0,4 % (0,19) | +2,3 % und -1,8 % | +2,3 % (2,22) | +0,5 % (0,24) | nein |
+
+- **Nach dem Erscheinen blieb meist wenig übrig.** Fünf der sieben Regeln waren vorher stärker als danach. Monatswechsel, Montag und Feiertage hatten vorher t-Werte von 5 bis 6, danach bleibt nach Kosten nichts Belegbares.
+- **Sell in May kostet Rendite:** +7,5 % statt +11,8 % pro Jahr, das Alpha ist nicht von null zu unterscheiden.
+- **Weihnachtsrallye:** An den sieben Tagen stieg der Markt im Mittel um 0,17 % je Tag, sonst um 0,03 %. Das sind rund 1 % im Jahr, zuletzt eher die Hälfte. Bei sieben Regeln und 53 Jahreswechseln ist das ein Hinweis, kein
+  Beleg. Deshalb folgt die Wiederholung in anderen Ländern (Nachtrag 8).
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.

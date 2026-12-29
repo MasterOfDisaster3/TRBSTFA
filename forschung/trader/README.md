@@ -203,7 +203,7 @@ liegen also nach dem Erscheinen und vor dem Test mit Indexfonds. Sie entscheiden
 ## Nachtrag 7: bekannte Kalenderregeln, festgelegt am 29.12.2026, bevor eine Rendite gerechnet war
 
 „Sell in May“, Weihnachtsrallye, Januar-Barometer: Kaum etwas wird im Internet öfter empfohlen. Viele dieser Regeln stammen aus dem Stock Trader's Almanac von Yale Hirsch, andere aus der Forschung. Geprüft wird
-jede **erst nach ihrem Erscheinen** auf dem ganzen US-Aktienmarkt (Tagesdaten von Kenneth French, `kalender.py`).
+jede **erst nach ihrem Erscheinen** auf dem ganzen US-Aktienmarkt (Tagesdaten von Kenneth French, `kalender.py usa`).
 
 | Regel: Geld nur an diesen Tagen im Markt, sonst Geldzins | Quelle | geprüft ab |
 | --- | --- | --- |
@@ -224,6 +224,17 @@ jede **erst nach ihrem Erscheinen** auf dem ganzen US-Aktienmarkt (Tagesdaten vo
 
 **Nach einer Prüfung der Tage geändert, vor dem ersten Ergebnis:** Tage vor Schließungen, die kein Feiertag waren, zählen nicht (Staatstrauer 1973, 1994, 2004, 2018 und 2025, Stromausfall, Stürme, Anschläge, die freien
 Mittwoche von 1968). Ab 1991 sind das vier von 318 Tagen. Alle 30 Feiertage der Jahre 2023 bis 2025 trifft die Regel richtig.
+
+## Nachtrag 8: Weihnachtsrallye außerhalb der USA, festgelegt am 29.12.2026 nach Nachtrag 7
+
+Von sieben Kalenderregeln kam nur die Weihnachtsrallye auf „Kandidat“ (t = 2,60). Yale Hirsch hat sie auf US-Kursen gefunden. **Europa, Japan und Asien-Pazifik** seit Juli 1990 sind andere Märkte und liegen nach dem
+Erscheinen (Tagesdaten von Kenneth French, in Dollar, `kalender.py regionen`).
+
+- **Tage:** dieselben Kalendertage wie in den USA, vom fünftletzten US-Handelstag des Jahres bis zum zweiten des neuen. So entscheidet kein fremder Feiertagskalender.
+- **Entscheidend:** das gleich gewichtete Mittel der drei Regionen, Alpha nach 0,05 % je Kauf und je Verkauf. „Bestätigt“ ab t 2,0 mit beiden Hälften über null und mindestens zwei Regionen über null. „Offen“, wenn nur die
+  Vorzeichen stimmen, sonst „nicht bestätigt“.
+- **Zur Ansicht:** Ist Weihnachten besser als die elf anderen Monatswechsel, oder ist es nur einer davon?
+- **Grenze:** Börsen steigen und fallen weltweit gemeinsam. Ein Bestehen wäre deshalb kein unabhängiger zweiter Beweis, ein Scheitern spräche aber klar gegen die Regel. Es sind nur 36 Jahreswechsel.
 
 ## Abweichungen von den Vorlagen
 
@@ -255,7 +266,7 @@ python forschung/trader/intraday.py KERZENORDNER     # ebenso: tagehandel.py
 python forschung/trader/nachkaufen.py ORDNER
 python forschung/trader/fondsdepots.py laden ORDNER  # dann pruefen, dann rechnen
 python forschung/trader/dauerdepot.py eichen ORDNER   # dann rechnen
-python forschung/trader/kalender.py ORDNER
+python forschung/trader/kalender.py usa ORDNER       # ebenso: regionen
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```
 

@@ -1,8 +1,10 @@
 """Bekannte Kalenderregeln (Stock Trader's Almanac und Forschung), geprüft erst nach ihrem Erscheinen. Prüfplan: README.md, Nachtrag 7.
 
-    python kalender.py ORDNER [ERGEBNIS.md]
+    python kalender.py usa ORDNER [ERGEBNIS.md]
+    python kalender.py regionen ORDNER [ERGEBNIS.md]    # Weihnachtsrallye außerhalb der USA, Nachtrag 8
 
-ORDNER/french-taeglich enthält die Tagesfaktoren von Kenneth French (alle US-Aktien seit 1926). Schreibt Ergebnisse, keine Kurse.
+ORDNER/french-taeglich enthält die Tagesfaktoren von Kenneth French (alle US-Aktien seit 1926), ORDNER/trader/kalender dieselben für Europa, Japan und
+Asien-Pazifik (seit 1990). Schreibt Ergebnisse, keine Kurse.
 """
 
 from __future__ import annotations
@@ -26,9 +28,13 @@ KEIN_FEIERTAG = ("1973-01-24 1977-07-13 1985-09-26 1994-04-26 2001-09-10 2004-06
                  "1968-09-17 1968-09-24 1968-10-01 1968-10-08 1968-10-15 1968-10-22 1968-10-29 1968-11-19 1968-12-03 1968-12-10 1968-12-17").split()
 
 
-def lies(folder: Path) -> pd.DataFrame:
-    """Aktienmarkt und Geldzins je Handelstag."""
-    datei, = [f for f in (folder / "french-taeglich").rglob("*") if re.fullmatch(r"F-F_Research_Data(_3)?_Factors_daily\.csv", f.name, re.IGNORECASE)]
+USA = r"F-F_Research_Data(_3)?_Factors_daily\.csv"
+REGIONEN = {"Europa": r"Europe_3_Factors_Daily\.csv", "Japan": r"Japan_3_Factors_Daily\.csv", "Asien-Pazifik ohne Japan": r"Asia_Pacific_ex_Japan_3_Factors_Daily\.csv"}
+
+
+def lies(ordner: Path, name: str = USA) -> pd.DataFrame:
+    """Aktienmarkt und Geldzins je Handelstag, in Dollar."""
+    datei, = [f for f in ordner.rglob("*") if re.fullmatch(name, f.name, re.IGNORECASE)]
     zeilen = [z.split(",") for z in datei.read_text(encoding="latin-1").splitlines() if re.match(r"\s*\d{8}\s*,", z)]
     return pd.DataFrame({"ueber": [float(z[1]) / 100 for z in zeilen], "geld": [float(z[-1]) / 100 for z in zeilen]}, pd.to_datetime([z[0].strip() for z in zeilen]))
 
@@ -70,12 +76,12 @@ def vorwahljahr(d):
 def vor_feiertag(d):
     """Bis zum nächsten Handelstag fällt mindestens ein Werktag aus. In der Praxis steht das im Börsenkalender. Bis 1952 war auch samstags Handel."""
     tag = d.index.values.astype("datetime64[D]")
-    frei = np.r_[np.busday_count(tag[:-1] + 1, tag[1:]) > 0, False]
+    frei = np.r_[np.busday_count(tag[:-1] + np.timedelta64(1, "D"), tag[1:]) > 0, False]
     return frei & ~d.index.isin(pd.to_datetime(KEIN_FEIERTAG))
 
 
 def ohne_montag(d):
-    return np.asarray(d.index.dayofweek != 0)
+    return np.asarray(d.index.day_of_week != 0)
 
 
 # Name, Quelle, Regel, geprüft ab
@@ -132,11 +138,60 @@ def bericht(d: pd.DataFrame) -> str:
     return "\n".join(out) + "\n\nPunkte je Tag: hundertstel Prozent über dem Geldzins, ohne Kosten.\n"
 
 
+# ---------- Nachtrag 8: Weihnachtsrallye außerhalb der USA ----------
+
+def monatsfenster(usa: pd.DatetimeIndex, tage: pd.DatetimeIndex) -> np.ndarray:
+    """0 außerhalb, sonst der Monat, der gerade endet: vom fünftletzten US-Handelstag bis zum zweiten des neuen Monats, überall dieselben Kalendertage."""
+    out, monate = np.zeros(len(tage), int), pd.Series(usa, usa).groupby(usa.to_period("M"))
+    paare = list(monate)
+    for (m, alt), (danach, neu) in zip(paare, paare[1:]):
+        if m + 1 == danach and len(alt) >= 5 and len(neu) >= 2:
+            out[(tage >= alt.iloc[-5]) & (tage <= neu.iloc[1])] = m.month
+    return out
+
+
+def regionen(usa: pd.DatetimeIndex, daten: dict[str, pd.DataFrame], kosten: float = KOSTEN[0]) -> list[dict]:
+    """Je Region und im gleich gewichteten Mittel: Weihnachtsrallye gegen den eigenen Markt und gegen die elf anderen Monatswechsel."""
+    gemeinsam = pd.concat({k: d["ueber"] for k, d in daten.items()}, axis=1).dropna()
+    alle = {**{k: d.loc[gemeinsam.index] for k, d in daten.items()},
+            "alle drei": pd.DataFrame({"ueber": gemeinsam.mean(axis=1), "geld": next(iter(daten.values()))["geld"].reindex(gemeinsam.index)})}
+    fenster, out = monatsfenster(usa, gemeinsam.index), []
+    for name, d in alle.items():
+        x = d["ueber"].to_numpy()
+        x_w, x_a = x[fenster == 12], x[(fenster > 0) & (fenster != 12)]
+        t = (x_w.mean() - x_a.mean()) / np.sqrt(x_w.var(ddof=1) / len(x_w) + x_a.var(ddof=1) / len(x_a))
+        wann = d.index[fenster == 12]
+        out.append({"name": name, "von": d.index[0], "bis": d.index[-1], **messen(d, fenster == 12, kosten), "andere": x_a.mean() * 1e4, "mehr_t": float(t),
+                    "gewonnen": pd.Series(x_w).groupby((wann - pd.Timedelta(days=15)).year).sum()})
+    return out
+
+
+def urteil_regionen(zeilen: list[dict]) -> str:
+    e, einzeln = zeilen[-1], [z["alpha"] for z in zeilen[:-1]]
+    if min(e["alpha"], *e["haelften"]) <= 0 or sum(a > 0 for a in einzeln) < 2:
+        return "nicht bestätigt"
+    return "bestätigt" if e["t"] >= 2 else "offen"
+
+
+def bericht_regionen(zeilen: list[dict]) -> str:
+    p, z = md.pct, md.num
+    out = [f"## Weihnachtsrallye außerhalb der USA, {zeilen[-1]['von']:%d.%m.%Y} bis {zeilen[-1]['bis']:%d.%m.%Y}", "",
+           "| Region | Jahreswechsel | davon im Plus | Punkte je Tag: Weihnachten | andere Monatswechsel | t des Unterschieds | übrige Tage | Alpha nach Kosten (t) | Hälften |", "| --- |" + " --- |" * 8]
+    for e in zeilen:
+        g = e["gewonnen"]
+        out.append(f"| {e['name']} | {len(g)} | {int((g > 0).sum())} | {z(e['je_tag'][0], 1)} | {z(e['andere'], 1)} | {z(e['mehr_t'])} | {z(e['je_tag'][1], 1)} | {p(e['alpha'])} ({z(e['t'])}) | "
+                   f"{p(e['haelften'][0])} und {p(e['haelften'][1])} |")
+    return "\n".join(out) + f"\n\nUrteil: **{urteil_regionen(zeilen)}**. Punkte je Tag: hundertstel Prozent über dem Geldzins, ohne Kosten, in Dollar.\n"
+
+
 def main() -> None:
-    text = bericht(lies(Path(sys.argv[1]).expanduser()))
+    was, folder, *ziel = sys.argv[1:]
+    folder = Path(folder).expanduser()
+    usa = lies(folder / "french-taeglich")
+    text = bericht(usa) if was == "usa" else bericht_regionen(regionen(usa.index, {k: lies(folder / "trader" / "kalender", v) for k, v in REGIONEN.items()}))
     print(text)
-    if len(sys.argv) > 2:
-        Path(sys.argv[2]).write_text(text)
+    if ziel:
+        Path(ziel[0]).write_text(text)
 
 
 if __name__ == "__main__":

@@ -70,9 +70,26 @@ class Kalender(unittest.TestCase):
             d = markt()
             (Path(o) / "french-taeglich" / "F-F_Research_Data_Factors_daily.csv").write_text(
                 "Kopf\n\n,Mkt-RF,SMB,HML,RF\n" + "\n".join(f"{t:%Y%m%d}, {r.ueber * 100:.2f}, 0, 0, 0.01" for t, r in zip(d.index, d.itertuples())) + "\n\nCopyright\n")
-            text = k.bericht(k.lies(Path(o)))
+            text = k.bericht(k.lies(Path(o) / "french-taeglich"))
             self.assertNotIn("nan", text)
             self.assertIn("Sell in May", text)
+
+    def test_regionen(self):
+        usa, anders = markt(), {n: markt(i + 5, "1990-07-02") for i, n in enumerate(k.REGIONEN)}
+        f = pd.Series(k.monatsfenster(usa.index, usa.index), usa.index)
+        self.assertEqual([f"{t:%d.%m.}" for t in f["2024-12-10":"2025-01-20"].loc[lambda x: x == 12].index], ["24.12.", "26.12.", "27.12.", "30.12.", "31.12.", "02.01.", "03.01."])
+        self.assertTrue((f[k.weihnachten(usa)][:"2026-01-31"] == 12).mean() > 0.99)
+        self.assertEqual(int((f["2024"] == 6).sum()), 7)
+        urteile = []
+        for s in range(30):
+            urteile.append(k.urteil_regionen(k.regionen(usa.index, {n: markt(100 + 3 * s + i, "1990-07-02") for i, n in enumerate(k.REGIONEN)})))
+        self.assertLessEqual(urteile.count("bestätigt"), 4)
+        for d in anders.values():
+            d.loc[k.weihnachten(d), "ueber"] += 0.003
+        z = k.regionen(usa.index, anders)
+        self.assertEqual((k.urteil_regionen(z), z[-1]["name"], len(z[-1]["gewonnen"])), ("bestätigt", "alle drei", 36))
+        self.assertGreater(z[-1]["mehr_t"], 3)
+        self.assertNotIn("nan", k.bericht_regionen(z))
 
 
 if __name__ == "__main__":
