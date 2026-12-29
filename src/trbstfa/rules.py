@@ -375,21 +375,23 @@ def _marktbreite(r, n):
 
 
 def _tage_seit(r, art):
-    """0 am Tag der Veröffentlichung, am Wochenende Gemeldetes zählt ab dem nächsten Handelstag. Vor der ersten bekannten Meldung unbekannt."""
+    """0 am Tag der Veröffentlichung, am Wochenende Gemeldetes zählt ab dem nächsten Handelstag. Vor der ersten bekannten Meldung unbekannt,
+    ebenso nach langer Stille: Dann hat die Firma meist eine neue Nummer bei der Börsenaufsicht, und ihre Meldungen fehlen hier."""
     tage, out, k, letzte = r.gemeldet(art) or [], [], 0, None
     for i, b in enumerate(r.bars):
         heute = b.time.date()
         while k < len(tage) and tage[k] <= heute:
             letzte = i if i or tage[k] == heute else None  # was vor der ersten Kerze lag, ist unbekannt lange her
             k += 1
-        out.append(None if letzte is None else float(i - letzte))
+        out.append(None if letzte is None or i - letzte > STILLE else float(i - letzte))
     return out
 
 
 def _vorstand_kaeufe(r, n):
-    kaeufe = r.gemeldet("vorstand")
-    if kaeufe is None:
+    kaeufe, meldungen = r.gemeldet("vorstand") or [], r.gemeldet("meldung")
+    if not meldungen:  # ohne Zuordnung bei der Börsenaufsicht fehlen auch die Käufe
         return [None] * len(r)
+    ab = max(VORSTAND_AB, meldungen[0])
     tage, out, k, fenster = [b.time.date() for b in r.bars], [], 0, deque()
     for i, heute in enumerate(tage):
         while k < len(kaeufe) and kaeufe[k][0] <= heute:
@@ -397,13 +399,14 @@ def _vorstand_kaeufe(r, n):
             k += 1
         while fenster and fenster[0][0] <= i - n:
             fenster.popleft()
-        out.append(float(len({wer for _, wer in fenster})) if i >= n and tage[i - n] >= VORSTAND_AB else None)
+        out.append(float(len({wer for _, wer in fenster})) if i >= n and tage[i - n] >= ab else None)
     return out
 
 
 # Namen und Texte
 
 VORSTAND_AB = date(2006, 1, 1)  # so weit reichen die Meldungen über Käufe zurück
+STILLE = 130  # Handelstage. Quartalszahlen kommen alle 60 bis 65
 def _de(value: float) -> str:
     return (str(int(value)) if value == int(value) and abs(value) < 1e15 else repr(float(value))).replace(".", ",")
 

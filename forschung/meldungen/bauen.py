@@ -1,9 +1,9 @@
 """Legt an, wann Firmen etwas gemeldet haben: Quartalszahlen, Pflichtmeldungen, Käufe von Vorständen und Aufsichtsräten.
 
-    python bauen.py ORDNER ZIEL.json
+    python bauen.py ORDNER ZIEL.json [kurse-neu]
 
 ORDNER: wie in forschung/firmendaten, mit kurse/, berichte.json.gz, meldungen/ und vorstand/. ZIEL: data/meldungen.json des Bots, privat.
-Braucht pandas und duckdb. Namen von Personen stehen nicht darin, jeder Käufer einer Firma bekommt eine laufende Nummer.
+Mit kurse-neu geht es um die Firmen aus forschung/firmendaten/vorbericht.py. Braucht pandas und duckdb. Namen von Personen stehen nicht darin, jeder Käufer einer Firma bekommt eine laufende Nummer.
 """
 
 from __future__ import annotations
@@ -22,10 +22,14 @@ SELECT DISTINCT cik, CASE WHEN ticker_confidence = 'as_of' THEN ticker END, CAST
 """
 
 
-def bauen(ordner: Path) -> dict[str, dict[str, list]]:
+def bauen(ordner: Path, kurse: str = "kurse") -> dict[str, dict[str, list]]:
     import duckdb
-    symbole = sorted(unquote(p.name.removesuffix(".csv.gz")) for p in (ordner / "kurse").glob("*.csv.gz"))
-    by_cik, by_ticker = ev.owners(ordner, symbole)
+    symbole = sorted(unquote(p.name.removesuffix(".csv.gz")) for p in (ordner / kurse).glob("*.csv.gz"))
+    if kurse == "kurse":
+        by_cik, by_ticker = ev.owners(ordner, symbole)
+    else:
+        nummern = json.loads((ordner / "neu.json").read_text())
+        by_cik, by_ticker = {int(nummern[s]): j for j, s in enumerate(symbole) if s in nummern}, {}
     zeilen = duckdb.connect().execute(MELDUNGEN, [sorted(str(p) for p in (ordner / "meldungen").rglob("*.parquet"))]).fetchall()
     out = {}
     fach = lambda j: out.setdefault(symbole[j], {"bericht": set(), "meldung": set(), "vorstand": []})
@@ -44,7 +48,7 @@ def bauen(ordner: Path) -> dict[str, dict[str, list]]:
 
 def main() -> None:
     ordner, ziel = (Path(x).expanduser() for x in sys.argv[1:3])
-    m = bauen(ordner)
+    m = bauen(ordner, *sys.argv[3:])
     ziel.parent.mkdir(parents=True, exist_ok=True)
     ziel.write_text(json.dumps(m, separators=(",", ":")), encoding="utf-8")
     zahl = lambda art: sum(len(x[art]) for x in m.values())
