@@ -99,6 +99,10 @@ class Markt:
             self._breite[n] = {tag: 100 * drueber[tag] / z for tag, z in zahl.items() if z >= MIN_BREITE}
         return self._breite[n]
 
+    def seit_beginn(self, bars: list[Bar], verlauf: list[float]) -> list[float | None]:
+        """Der Verlauf ohne die Kerzen vor dem ersten Markttag. Dort steht er still, das ist kein ruhiger Markt, sondern unbekannt."""
+        return [x if self.tage and b.time.date() >= self.tage[0] else None for b, x in zip(bars, verlauf)]
+
     def verlauf(self, bars: list[Bar], eigene: list[Bar]) -> list[float]:
         """Marktstand je Kerze. eigene: die Kerzen, mit denen die Aktie selbst im Mittel steckt. Steht sie allein, bleibt der Markt bei 1."""
         eigen = dict(_renditen(eigene))
@@ -200,12 +204,13 @@ class Abschnitt:
     """Kerzen einer Aktie. Gehandelt wird ab start, alles davor ist Vorlauf für Durchschnitte."""
 
     def __init__(self, symbol: str, bars: list[Bar], start: int, max_stop: float | None, fees: FeeModel, markt: list[float],
-                 breite: Callable[[int], dict[date, float]] | None = None):
+                 umfeld: Markt | None = None):
         self.symbol, self.bars, self.start, self.fees, self.markt = symbol, bars, start, fees, markt
         self.reibung = kosten(fees) / 200  # je Kauf und je Verkauf
         self.closes = [b.close for b in bars]
         self.lagen = classify(self.closes)
-        self.planer, self.reihen = Planner.of(bars, max_stop), rules.Reihen(bars, markt, breite)
+        self.planer = Planner.of(bars, max_stop)
+        self.reihen = rules.Reihen(bars, umfeld.seit_beginn(bars, markt), umfeld.breite) if umfeld else rules.Reihen(bars)
         tage = range(start, len(bars))
         taeglich = [self.gegen_markt(t - 1, t) if t >= start else None for t in range(len(bars))]
         self.schnitt = _Schnitt(taeglich)
@@ -345,7 +350,7 @@ class Werkstatt:
             start, reicht = (davor, davor >= WARMUP and len(bars) - davor > 60) if pruefen else (WARMUP, davor >= WARMUP + MIN_TAGE)
             bars = bars if pruefen else bars[:davor]  # abgeschnitten, damit auch offene Trades nichts aus den Prüfjahren erfahren
             self._abschnitte[key] = Abschnitt(symbol, bars, start, self.max_stop, self.fees,
-                                              self.markt.verlauf(bars, self.umfeld.get(symbol, [])), self.markt.breite) if reicht else None
+                                              self.markt.verlauf(bars, self.umfeld.get(symbol, [])), self.markt) if reicht else None
         return self._abschnitte[key]
 
     def abschnitte(self, pruefen: bool = False) -> list[Abschnitt]:
