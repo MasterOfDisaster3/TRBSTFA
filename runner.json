@@ -3215,6 +3215,10 @@
     {
       "time": "2026-12-29T07:39:24+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T07:44:24+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4676,7 +4680,7 @@
       "e168172c-41d3-335f-9fbc-2d80fc97ba78",
       "adaae88c-923c-3069-9898-1c2c450bb49e",
       "dbbcb34f-7d2d-37ec-89a9-89a5a1c75c9d",
-      "31519225-8ef0-35dc-99f5-6a196099f572",
+      "9a4ff704-0dc3-3f0e-b20b-b39dcf15de31",
       "5f3b2ef4-16ad-3ca8-ac73-eb1ae1a5e848",
       "39e9a49c-3fe9-32e2-b408-9ed66b4af973",
       "9a2fa408-9764-3b20-ac39-fe3bd4eca26e",
@@ -4690,6 +4694,7 @@
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
       "bdd0ca8a-1e26-3852-88a1-629201a96e10",
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
+      "31519225-8ef0-35dc-99f5-6a196099f572",
       "6c5e3c3c-2617-3816-8055-0e51d5bd10cd",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
       "0ef8ffac-0b3c-3b57-9112-37a81effec29",
@@ -5938,15 +5943,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:14:13+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:14:14+00:00",
       "symbol": "NVDA",
@@ -7854,6 +7850,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T07:44:10+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7947,7 +7952,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T07:39:24+00:00",
+    "time": "2026-12-29T07:44:24+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
