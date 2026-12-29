@@ -109,6 +109,16 @@ class ToolTest(unittest.TestCase):
             self.assertEqual(got["urteil"], "hält auch auf 12 neuen Aktien")
         self.assertTrue(self.call(box, "strategie_vormerken", regel=regel(), warum="Notverkäufe")[1])
 
+    def test_an_old_pass_does_not_skip_the_new_stocks(self):
+        """Bestanden, bevor es die Gegenprobe gab: Sie zählt trotzdem, und die Prüfjahre bleiben danach zu."""
+        kurse = markt(2, vorteil=0.008, gleichlauf=0.003)
+        with mock.patch.object(gegenprobe, "MIN_AKTIEN", 99):
+            self.assertTrue(self.call(self.box(kurse, {}), "strategie_vormerken", regel=regel(), warum="Notverkäufe")[1])
+        self.home.ideas.unlink()
+        text, ok = self.call(self.box(kurse, markt(10, aktien=8)), "strategie_vormerken", regel=regel(), warum="Notverkäufe")
+        self.assertEqual((ok, "trägt sie nicht" in text), (False, True), text)
+        self.assertEqual(len(versuchsbuch.pruefungen(self.home.versuche)), 1)
+
     def test_the_control_is_part_of_the_verdict(self):
         box = self.box(markt(2, vorteil=0.008, gleichlauf=0.003), markt(9, vorteil=0.008, gleichlauf=0.003))
         got, ok = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, kontrolle={"nicht": GEFALLEN}, vermutung="Notverkäufe")

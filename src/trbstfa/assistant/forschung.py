@@ -269,7 +269,8 @@ class Forschung:
     def _schlusspruefung(self, spec: StrategySpec, lage: str | None, a: dict) -> dict:
         kennung = buch.kennung(buch.PRUEFUNG, spec.label(), lage)
         frueher = buch.pruefungen(self.home.versuche)
-        if schon := next((v for v in frueher if kennung in v["kennungen"]), None):
+        schon = next((v for v in frueher if kennung in v["kennungen"]), None)
+        if schon and not schon["zahlen"]["bestanden"]:
             return schon
         w, _ = self._werkstatt()
         if self._gerechnet(spec, lage):
@@ -283,6 +284,8 @@ class Forschung:
         if dort and dort.trades and dort.vorsprung <= 0 and not a.get("trotzdem"):
             raise ValueError(f"Nicht vorgemerkt: Auf {neu['aktien']} neuen Aktien ({neu['zeitraum']}) trägt sie nicht ({_zahlen(neu)}). "
                              "Die Schlussprüfung bleibt dafür zu")
+        if schon:  # bestanden, vielleicht noch bevor es die Gegenprobe gab. Die Prüfjahre öffnet jede Strategie nur einmal
+            return schon
         e = w.bewerten(spec, lage, pruefen=True)
         bestanden = len(e.trades) >= werkstatt.MIN_PRUEFTRADES and e.netto > 0 and e.vorsprung > 0
         urteil = werkstatt.urteil(e.netto, e.vorsprung, e.p, len(e.trades), len(frueher) + 1, werkstatt.MIN_PRUEFTRADES)
