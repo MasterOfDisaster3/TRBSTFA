@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,364.00 |
+| Startkapital | 10,000.00 | 9,363.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,398.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,398.92** |
+| Liquidität (Cash) | 10,037.29 | 9,397.91 |
+| **Depotwert gesamt** | **10,037.29** | **9,397.91** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
-- MSFT (aufwaerts): hold – Kurs 463.73
+- MSFT (aufwaerts): hold – Kurs 463.73; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf einen Vergleich von Alphabet und Microsoft in Bezug auf AI, was nicht spezifisch auf MSFT einwirkt. Das Makroenvironment zeigt gemischte Trends, aber die 5-Tage-Performance von MSFT ist positiv. Keine klaren Anhaltspunkte für eine Änderung der Strategie.)
 - NVDA (volatil): hold – Kurs 141.85
-- AMZN (aufwaerts): hold – Kurs 274.04
-- GOOGL (abwaerts): hold – Kurs 290.16
-- META (aufwaerts): hold – Kurs 729.11
+- AMZN (aufwaerts): hold – Kurs 274.04; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf zukünftige Technologieentwicklungen und hat keinen sichtbaren Einfluss auf die aktuelle Tageskerze. Die makroökonomischen Indikatoren weisen auf eine allgemeine Stabilität hin, und es gibt keine direkten Risiken für Amazon.)
+- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Mischung aus positiven und negativen Nachrichten, die sowohl für Google als auch für andere Unternehmen relevant sind, und niedriger Rohölpreis könnten auf Dauer die Wachstumsprospects beeinträchtigen. Die nächste Kerze bleibt noch aus.)
+- META (aufwaerts): hold – Kurs 729.11; 1 neue Meldung(en), Sprachmodell: unveraendert ()
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
