@@ -59,6 +59,7 @@ class CrossCheckTest(unittest.TestCase):
         self.assertEqual(u(0.1, 0.4, -0.2, 0.9), "hier")
         self.assertIn("deutlich besser", u(0.1, 0.4, 0.4, 0.001))
         self.assertEqual(u(0.5, 0.01, 0.4, None), "hier")
+        self.assertEqual(gegenprobe.urteil("zu wenige Fälle", 0, None, 0.4, 0.2, 200, 1), "hier zu wenige Fälle, auf 200 neuen Aktien kein belegter Vorsprung")
 
     def test_costs_do_not_explode_for_old_split_prices(self):
         """Nach vielen Splits steht ein Kurs von 2005 bei Centbeträgen. Die Gebühr je Stück darf das nicht zu Prozenten machen."""
@@ -142,11 +143,24 @@ class ToolTest(unittest.TestCase):
                 box = self.box(markt(2, vorteil=0.008, gleichlauf=0.003), markt(9, vorteil=0.008, gleichlauf=0.003))
                 got, ok = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, kontrolle={"nicht": GEFALLEN}, vermutung="Notverkäufe")
                 self.assertTrue(ok, got)
-                self.assertTrue(got["urteil"].endswith(f"in Branchen vor 2003 {satz} zu sehen"), got["urteil"])
+                self.assertTrue(got["urteil"].endswith(f"{satz} zu sehen"), got["urteil"])
+                self.assertIn("in Branchen vor 2003 nach", got["urteil"])
                 self.assertEqual((got["fruehere_jahre"]["branchen"], len(got["fruehere_jahre"]["gegen_kontrolle"])), (12, 4))
         eintrag = versuchsbuch.alle(self.home.versuche)[0]
         self.assertIn("vorsprung_pct", eintrag["zahlen"]["frueher"])
         self.assertIn("In Branchen vor 2003", [name for name, _ in strategien.experiments(self.home.versuche)["zeilen"][0]["zahlen"]])
+
+    def test_a_rare_case_is_measured_where_there_are_enough(self):
+        """Hier nur drei Aktien und kaum Fälle: Früher brach die Rechnung dann ab, ohne die vielen neuen Aktien zu fragen."""
+        box = self.box(markt(2, aktien=3, tage=700), markt(9, vorteil=0.008, gleichlauf=0.003))
+        selten = {"links": {"groesse": "veraenderung_pct", "n": 3}, "vergleich": "<", "rechts": -7}
+        got, ok = self.call(box, "bedingung_pruefen", bedingung=selten, vermutung="Notverkäufe")
+        self.assertTrue(ok, got)
+        self.assertTrue(all(z["faelle"] < werkstatt.MIN_TRADES for z in got["danach"]), got["danach"])
+        self.assertIn("auf 12 neuen Aktien", got["urteil"])
+        eintrag = versuchsbuch.alle(self.home.versuche)[0]
+        self.assertEqual(eintrag["zahlen"]["gegenprobe"]["aktien"], 12)
+        self.assertIn("Auf 12 neuen Aktien", [name for name, _ in strategien.experiments(self.home.versuche)["zeilen"][0]["zahlen"]])
 
     def test_only_what_closing_prices_can_answer_is_asked_of_other_years(self):
         with mock.patch.object(gegenprobe, "MIN_BRANCHEN", 5):

@@ -116,30 +116,30 @@ class Forschung:
         ergebnis = w.vermutung(node, lage, kontrolle)
         kennung = buch.kennung(buch.BEDINGUNG, rules.bedingung_json(node), lage, a.get("symbol"))
         n = buch.anzahl(self.home.versuche, [kennung])
-        beste = min((z for z in ergebnis["danach"] if z["zufall_p"] is not None), key=lambda z: z["zufall_p"], default=None)
+        beste = _auffaelligste(ergebnis)
         urteil = "zu wenige Fälle für ein Urteil" if beste is None else (  # hier vor Kosten gerechnet, die muss der Vorsprung erst verdienen
             "Vorsprung kleiner als die Kosten" if 0 < beste["vorsprung_pct"] <= _kosten(w) else
             werkstatt.urteil(beste["danach_pct"], beste["vorsprung_pct"], beste["zufall_p"], beste["faelle"], n * len(werkstatt.HORIZONTE)))
-        neu = {}
-        if beste and not a.get("symbol") and (g := self._gegenprobe()):
+        neu, dort = {}, {}
+        if not a.get("symbol") and (g := self._gegenprobe()):
             neu = {"aktien": len(g), **g.vermutung(node, lage, kontrolle)}
-            dort = next((z for z in neu["danach"] if z["tage"] == beste["tage"]), None)
-            if dort:
-                urteil = gegenprobe.urteil(urteil, beste["vorsprung_pct"], beste["zufall_p"], dort["vorsprung_pct"], dort["zufall_p"], len(g),
-                                           n * len(werkstatt.HORIZONTE), _kosten(w))
-        abstand = next((z for z in (neu or ergebnis).get("gegen_kontrolle", []) if beste and z["tage"] == beste["tage"]), None)
-        if abstand:
+        tage = (beste or _auffaelligste(neu) or {}).get("tage")  # seltene Lagen gibt es hier zu wenige, auf den vielen neuen Aktien aber genug
+        if dort := _bei(neu, "danach", tage):
+            urteil = gegenprobe.urteil(urteil, beste["vorsprung_pct"] if beste else 0.0, beste and beste["zufall_p"], dort["vorsprung_pct"], dort["zufall_p"],
+                                       len(g), n * len(werkstatt.HORIZONTE), _kosten(w))
+        if abstand := _bei(neu or ergebnis, "gegen_kontrolle", tage):
             urteil += ", Abstand zur Kontrolle größer als Zufall" if _belegt(abstand, "abstand_je_jahr_pct") else ", nicht belegt besser als die Kontrolle"
-        frueher = self._frueher_gerechnet(lage, node, kontrolle) if beste and not a.get("symbol") else None
-        damals = _bei(frueher, "danach", beste["tage"]) if isinstance(frueher, dict) else {}
+        frueher = None if a.get("symbol") else self._frueher_gerechnet(lage, node, kontrolle)
+        tage = tage or (_auffaelligste(frueher) or {}).get("tage") if isinstance(frueher, dict) else tage
+        damals = _bei(frueher, "danach", tage) if isinstance(frueher, dict) else {}
         if damals:
-            dagegen = _bei(frueher, "gegen_kontrolle", beste["tage"])
+            dagegen = _bei(frueher, "gegen_kontrolle", tage)
             zu_sehen = _belegt(damals, "vorsprung_pct") and (not kontrolle or _belegt(dagegen, "abstand_je_jahr_pct"))
             damals |= {"abstand_je_jahr_pct": dagegen["abstand_je_jahr_pct"]} if dagegen else {}
-            urteil += f", in Branchen vor 2003 {'auch' if zu_sehen else 'nicht'} zu sehen"
+            urteil += f", in Branchen vor 2003 nach {tage} Tagen {'auch' if zu_sehen else 'nicht'} zu sehen"
         schon = self._schon(kennung)
         row = schon or self._eintragen(buch.BEDINGUNG, a["vermutung"], rules.bedingung_text(node), [kennung], urteil,
-                                       {**(beste or {}), **({"gegenprobe": {"aktien": len(g), **dort}} if neu and dort else {}),
+                                       {**(beste or {}), **({"gegenprobe": {"aktien": len(g), **dort}} if dort else {}),
                                         **({"kontrolle": {"was": rules.bedingung_text(kontrolle), **abstand}} if abstand else {}),
                                         **({"frueher": damals} if damals else {})}, lage)
         return {"versuch": row["id"], **_hinweis(schon), "bedingung": row["was"], **({"kontrolle": rules.bedingung_text(kontrolle)} if kontrolle else {}),
@@ -447,7 +447,12 @@ def _name(a: dict) -> str:
     return str(regel.get("name", "")) if isinstance(regel, dict) else ""
 
 
-def _bei(ergebnis: dict, teil: str, tage: int) -> dict:
+def _auffaelligste(ergebnis: dict) -> dict | None:
+    """Die Haltedauer, bei der Zufall am unwahrscheinlichsten ist. None, wenn es für ein Urteil zu wenige Fälle gibt."""
+    return min((z for z in ergebnis.get("danach", []) if z["zufall_p"] is not None and z["faelle"] >= werkstatt.MIN_TRADES), key=lambda z: z["zufall_p"], default=None)
+
+
+def _bei(ergebnis: dict, teil: str, tage: int | None) -> dict:
     """Eine Kopie der Zeile zu dieser Haltedauer, leer, wenn es dort keine Fälle gab."""
     return dict(next((z for z in ergebnis.get(teil, []) if z["tage"] == tage), {}))
 
