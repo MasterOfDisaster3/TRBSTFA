@@ -245,7 +245,7 @@ def laden(fonds: Path) -> None:
 
 def kurse(fonds: Path) -> pd.DataFrame:
     tage = tr.lies(fonds / "SPY.csv.gz").index
-    tage = tage[tage < pd.Timestamp.now().normalize()]  # der laufende Handelstag ist noch nicht fertig
+    tage = tage[tage <= tr.FONDS_BIS]
     return pd.DataFrame({n: tr.lies(fonds / f"{n}.csv.gz", tage)["close"] for n in NAMEN})
 
 

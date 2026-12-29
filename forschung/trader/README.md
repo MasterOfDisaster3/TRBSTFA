@@ -181,6 +181,10 @@ gebaut wurde. `fondsdepots.py` rechnet deshalb jede Regel **erst ab dem Monat na
 - **Schon bekannt:** 2022 fielen Aktien und Anleihen zugleich. Das traf alle Regeln mit festen Anleihen, das weiß ich vor der Rechnung. Eine eigene Trendregel für Fonds bestand schon nicht (`../fondstrend`).
 - **Festgelegt, wo die Quelle offen ist:** Faber nennt mehrere Zeiträume und Zahlen von Branchen, hier zählen drei Branchen und die Summe aus 1, 3, 6, 9 und 12 Monaten.
 
+**Nach einer Datenprüfung geändert, vor dem ersten Ergebnis:** Gerechnet wird bis 30.11.2026 statt bis heute. Bei mindestens fünf Fonds (VEA, VEU, VGK, VWO, DBC) hatte Yahoo am 29.12.2026 die Ausschüttungen vom
+Dezember noch nicht eingetragen. Sie sähen wie ein Verlust von 1 bis 3 % aus. Der Vergleich der Fonds mit echtem Geld (ERGEBNIS.md, Abschnitt 3) lief bis 28.12.2026 und wird deshalb mit demselben Enddatum
+noch einmal gerechnet.
+
 ## Abweichungen von den Vorlagen
 
 - **Kein Kredit, keine fallenden Kurse.** Die Turtles handelten Terminkontrakte in beide Richtungen und mit Hebel, hier zählt nur die Kaufseite mit Aktien.

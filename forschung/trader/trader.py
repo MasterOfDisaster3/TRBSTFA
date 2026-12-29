@@ -427,11 +427,14 @@ def wochen_alpha(x: pd.Series, s: pd.Series, zins: pd.Series) -> tuple[float, fl
     return a * 52 / 252, t, beta
 
 
+FONDS_BIS = "2026-11-30"  # für Dezember 2026 fehlten bei Yahoo am 29.12. noch Ausschüttungen, sie sähen wie Verluste aus
+
+
 def main_fonds(folder: Path) -> str:
-    """Alle Fonds der Liste, ab ihrem ersten Tag bis heute, gegen den SPY mit Ausschüttungen."""
+    """Alle Fonds der Liste, ab ihrem ersten Tag bis FONDS_BIS, gegen den SPY mit Ausschüttungen."""
     liste = json.loads((HERE / "fonds.json").read_text())
     ordner = folder / "trader" / "fonds"
-    spy = lies(ordner / "SPY.csv.gz")["close"].pct_change()
+    spy = lies(ordner / "SPY.csv.gz")["close"].loc[:FONDS_BIS].pct_change()
     zins = pd.Series(zins_je_tag(ordner / "%5EIRX.csv.gz", spy.index), spy.index)
     p, z, zeilen, reihen, fehlt = md.pct, md.num, [], {}, []
     for f in liste:
