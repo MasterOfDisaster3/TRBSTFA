@@ -20,6 +20,8 @@ Beides bleibt auf dem Rechner, hierher kommen nur Auswertungen.
 - **Nur kaufen.** Je Signal zählt die Gruppe, die laut Forschung besser laufen soll. Leerverkauf gibt es nicht.
 - **Regionen:** USA. Europa (Großbritannien, Frankreich, Deutschland, Schweiz, Schweden, Italien, Spanien, Niederlande, je gleich gewichtet). Japan. Übrige
   (Kanada, Australien, Hongkong, Singapur, je gleich gewichtet).
+- **Erst nach der Veröffentlichung:** Ein Signal zählt ab dem Jahr nach dem Erscheinen der Studie, die es bekannt gemacht hat. Fehlt das Jahr (11 Signale),
+  gilt das Ende ihrer Daten plus fünf Jahre. Gruppen mit weniger als 10 Aktien fallen aus.
 - **Zeitraum:** 2006 bis zum Ende der Daten, Hälften bis 2015 und ab 2016. Ältere Jahre dienen nur der Auswahl in Frage 2.
 - **Maßstab:** der Markt derselben Länder mit derselben Gewichtung. Gemessen wird das Alpha pro Jahr, also ohne den Teil, der nur aus mehr Marktrisiko stammt
   (Regression, Fehler nach Newey-West mit 12 Monaten).
@@ -31,7 +33,7 @@ Beides bleibt auf dem Rechner, hierher kommen nur Auswertungen.
 
 ## Fragen
 
-1. **Alle Signale zusammen** (4 Aussagen, je Region eine): Schlägt das Mittel aller Kaufseiten den Markt?
+1. **Alle Signale zusammen** (4 Aussagen, je Region eine): Schlägt das Mittel aller schon veröffentlichten Kaufseiten den Markt?
 2. **Hilft Auswählen?** (4 Aussagen) Jedes Jahr die zehn Signale mit dem höchsten t-Wert des Alphas nach Kosten aus den zehn Jahren davor, gehalten im
    nächsten Jahr.
 3. **Welche Themen?** (13 Themen in 4 Regionen, 52 Aussagen) Mittel der Signale je Thema, etwa Kursanstieg, Ertragskraft, Bewertung, geringes Risiko.
@@ -48,8 +50,12 @@ Beides bleibt auf dem Rechner, hierher kommen nur Auswertungen.
 
 ## Was der Test nicht kann
 
-- Die 153 Signale sind bekannt, weil sie in der Vergangenheit funktionierten, meist in den USA. Die Jahre vor der Veröffentlichung sind dort geschönt, die
-  zweite Hälfte ab 2016 ist deshalb die strengere. In anderen Ländern ist dieser Fehler kleiner.
+- Die 153 Signale sind bekannt, weil sie in der Vergangenheit funktionierten. Deshalb zählen sie erst nach der Veröffentlichung.
+- In den US-Daten vom 04.08.2026 sind Verluste bei Börsenabgängen vermutlich doppelt gezählt, die Autoren haben das am 02.09.2026 behoben. Signale, die
+  schwache Firmen meiden, sehen in den USA dadurch etwas zu gut aus. Frage 4 rechnet mit anderen Daten und ist davon nicht betroffen.
 - Kosten und Umschlag sind Annahmen. Der Bericht zeigt auch, was vor Kosten übrig wäre.
 - Die Gruppen enthalten Hunderte Aktien. Ein Depot mit 20 oder 50 davon schwankt stärker um dasselbe Ergebnis.
 - Gerechnet wird in US-Dollar. Für das Alpha gegen den Markt derselben Länder spielt die Währung kaum eine Rolle.
+
+Der erste Plan (Commit e8a8ae8) ließ alle Signale ab 2006 zählen. Mit den Daten kam eine Liste der Erscheinungsjahre, damit geht es strenger. Geändert, bevor
+eine Rendite angesehen oder berechnet war.

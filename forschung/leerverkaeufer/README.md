@@ -11,14 +11,15 @@ danach. Der Bot verkauft nicht leer. Nützlich wäre das Ergebnis als Warnung: d
 
 - **Frankreich:** alle seit November 2012 veröffentlichten Positionen, [data.gouv.fr](https://www.data.gouv.fr/datasets/62738e33f1be79935d3e5553), Licence
   Ouverte 2.0.
-- **Großbritannien:** Archiv der Börsenaufsicht FCA bis Juli 2026, wenn deren Bedingungen es zulassen. Seitdem erscheinen dort nur noch Summen ohne Namen.
+- **Nordeuropa als Wiederholung:** Schweden, Norwegen und die Niederlande zusammen, soweit deren Aufsicht das Laden durch Programme erlaubt. Großbritannien
+  fällt weg, die FCA verbietet es.
 - Tageskurse von Yahoo. Pleiten und Übernahmen fehlen dort zum Teil. Das lässt Aktien mit Leerverkäufern besser aussehen, als sie waren.
 
 ## Regeln
 
 - **Wann bekannt:** Eine Position zählt ab dem Tag nach ihrer Veröffentlichung. Gemessen wird von Wochenschluss zu Wochenschluss.
 - **Auswahl:** nur Firmen, für die bis dahin schon einmal eine Position veröffentlicht war. Wer erst später dazukommt, zählt vorher nicht, sonst flösse Wissen
-  aus der Zukunft ein. Kurs ab 1 Euro oder 1 Pfund, üblicher Umsatz ab 1 Million je Woche.
+  aus der Zukunft ein. Kurs ab 1 Euro (10 Kronen), üblicher Umsatz ab 1 Million Euro (10 Millionen Kronen) je Woche.
 - **Gruppen, jede Woche neu, gleich gewichtet, ab 10 Aktien:** *leer* (Summe der Positionen über null), *stark leer* (Summe ab 3 %), *gerade beendet* (die
   letzte Position ist in den vergangenen 12 Wochen weggefallen), *frei* (alle übrigen).
 - **Messung:** Alpha pro Jahr gegen die Gruppe *frei*, Wochenrenditen, Fehler nach Newey-West mit 8 Wochen. Hälften bis 2019 und ab 2020.

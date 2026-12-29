@@ -1,7 +1,11 @@
 """Selbsttests mit erfundenen Renditen: python test_landkarte.py"""
 
+import contextlib
+import io
 import sys
+import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +16,7 @@ import landkarte as lk  # noqa: E402
 
 MONTHS = pd.date_range("1990-01-31", "2026-06-30", freq="ME")
 NAMES = [f"wert_{i}" for i in range(30)] + [f"ret_12_1_{i}" for i in range(10)]
+OLD = dict.fromkeys(NAMES, 1999)
 THEMES = {n: "Wert" if n.startswith("wert") else "Kursanstieg" for n in NAMES}
 
 
@@ -29,7 +34,7 @@ def world(edge: dict[str, float], seed=0, until="2100"):
 class Landkarte(unittest.TestCase):
     def test_ohne_vorteil_ist_nichts_belegt(self):
         sides, market = world({})
-        r = lk.signals(sides, market, THEMES)
+        r = lk.signals(sides, market, THEMES, OLD)
         words = [v["urteil"] for part in (r["alle"], r["auswahl"], *r["themen"].values()) for v in part.values()]
         self.assertEqual(set(words), {"nein"})
         self.assertLess(r["vor_kosten"]["Europa"]["alpha"], 0.01)
@@ -38,7 +43,7 @@ class Landkarte(unittest.TestCase):
     def test_findet_ein_gutes_thema_und_die_guten_signale(self):
         good = [f"ret_12_1_{i}" for i in range(10)]
         sides, market = world({n: 0.05 for n in good})
-        r = lk.signals(sides, market, THEMES)
+        r = lk.signals(sides, market, THEMES, OLD)
         for name in lk.REGIONS:
             self.assertEqual(r["themen"][name]["Kursanstieg"]["urteil"], "belegt", name)
             self.assertEqual(r["themen"][name]["Wert"]["urteil"], "nein")
@@ -52,12 +57,12 @@ class Landkarte(unittest.TestCase):
         net, m = lk.region(sides, market, ["usa"])
         later = net.copy()
         later.loc["2016":] += np.random.default_rng(1).normal(0, 0.05, later.loc["2016":].shape)
-        a, b = lk.chosen(net, m), lk.chosen(later, m)
+        a, b = lk.chosen(net, m, OLD), lk.chosen(later, m, OLD)
         pd.testing.assert_series_equal(a[:"2015"], b[:"2015"])
 
     def test_vorteil_der_verschwindet_faellt_durch(self):
         sides, market = world({n: 0.06 for n in NAMES}, until="2014")
-        r = lk.signals(sides, market, THEMES)
+        r = lk.signals(sides, market, THEMES, OLD)
         self.assertEqual({v["urteil"] for v in r["alle"].values()}, {"nein"})
 
     def test_fehlendes_land_verschiebt_nichts(self):
@@ -84,6 +89,46 @@ class Landkarte(unittest.TestCase):
             self.assertEqual(r[area, "Investitionen", "groß"]["urteil"], "nein")
             self.assertEqual(r[area, "Investitionen", "winzig"]["urteil"], "nur gezeigt")
             self.assertEqual(r[area, "Bewertung", "klein"]["urteil"], "nein")
+
+    def test_signal_zaehlt_erst_nach_der_veroeffentlichung(self):
+        sides, market = world({n: 0.08 for n in NAMES}, until="2012")
+        r = lk.signals(sides, market, THEMES, dict.fromkeys(NAMES, 2012))
+        self.assertEqual(r["alle"]["USA"]["von"], "01.2013")
+        self.assertLess(r["alle"]["USA"]["alpha"], 0.01)
+        self.assertEqual(r["auswahl"]["USA"]["von"], "01.2013")
+
+    def test_ganzer_lauf_mit_dateien(self):
+        sides, market = world({"wert_0": 0.03})
+        pack = lambda path, name, text: zipfile.ZipFile(path, "w").writestr(name, text)
+        with tempfile.TemporaryDirectory() as tmp:
+            jkp, fr = Path(tmp) / "jkp", Path(tmp) / "french"
+            jkp.mkdir(), fr.mkdir()
+            sign = {n: 1 if i % 2 else -1 for i, n in enumerate(NAMES)}
+            for land, d in sides.items():
+                long = d.stack().rename("ret").reset_index().set_axis(["date", "name", "ret"], axis=1)
+                good = long.assign(pf=[3 if sign[n] > 0 else 1 for n in long["name"]], n=50)
+                bad = good.assign(pf=4 - good["pf"], ret=-0.5)
+                pack(jkp / f"portfolios_{land}.zip", "a.csv", pd.concat([good, bad]).to_csv(index=False))
+                pack(jkp / f"faktoren_{land}.zip", "a.csv", pd.DataFrame({"name": NAMES, "direction": [sign[n] for n in NAMES]}).to_csv(index=False))
+                pack(jkp / f"markt_{land}.zip", "a.csv", pd.DataFrame({"date": MONTHS, "ret": market[land].to_numpy()}).to_csv(index=False))
+            pd.DataFrame({"name": NAMES, "jahr": [1999] * 39 + [None], "daten_bis": 1994, "thema": [THEMES[n] for n in NAMES]}).to_csv(jkp / "signale.csv", index=False)
+            rng = np.random.default_rng(0)
+            for stem in ("25_Portfolios_5x5", "25_Portfolios_ME_OP_5x5", "25_Portfolios_ME_INV_5x5", "25_Portfolios_ME_Prior_12_2"):
+                body = "\n".join(f"{m:%Y%m}," + ",".join(f"{x:8.4f}" for x in rng.normal(1, 5, 25)) for m in MONTHS)
+                text = f"Kopf\n\n  Average Value Weighted Returns -- Monthly\n,{','.join(['x'] * 25)}\n{body}\n\n  Average Equal Weighted\n,x\n{body}\n"
+                (fr / f"{stem}.csv").write_text(text)
+                pack(fr / f"Europe_{stem}.zip", "b.csv", text.replace("199001,", "199001, -99.99,", 1).replace("199001, -99.99,", "199001,", 1))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                lk.main(Path(tmp), only_coverage=True)
+            self.assertIn("40 Signale", out.getvalue())
+            self.assertFalse((Path(tmp) / "landkarte.md").exists())
+            with contextlib.redirect_stdout(out):
+                lk.main(Path(tmp))
+            got = lk.load_signals(jkp)
+            pd.testing.assert_frame_equal(got[0]["usa"][NAMES], sides["usa"], check_names=False, check_freq=False)
+            self.assertEqual(got[3][NAMES[-1]], 1999)
+            self.assertIn("Kursanstieg, klein", (Path(tmp) / "landkarte.md").read_text())
 
     def test_tempo(self):
         self.assertEqual([lk.speed(n) for n in ("ret_1_0", "seas_1_1an", "rvol_21d", "ret_12_1", "niq_su", "prc_highprc_252d", "be_me", "ret_60_12", "gp_at")],
