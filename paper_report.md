@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,368.00 |
+| Startkapital | 10,000.00 | 9,366.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,402.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,402.93** |
+| Liquidität (Cash) | 10,037.29 | 9,400.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,400.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.76
-- MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet auf eine positive Entwicklung hin, indem Nvidia eine wichtige Rolle im AI-Bereich einnimmt. Allerdings gibt es keine klare Kursrelevanz für die laufende Strategie, da diese auf Tageskerzen basiert, die noch nicht abgeschlossen sind. Die aktuelle Makroenvironement zeigt Mischsi)
+- AAPL (aufwaerts): hold – Kurs 343.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen betreffen positive Entwicklung für Apple, aber die Makroökonomischen Indikatoren sind gemischt und weisen auf keine klaren Kursbewegungen hin. Die nächste Tageskerze wird die definitive Richtung zeigen.)
+- MSFT (aufwaerts): hold – Kurs 463.73; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf Analysten-Aufsätze, die positive Assoziationen mit MSFT signalisieren, aber ohne spezifische Kursbewegungen zu verursachen. Das Makroenvironment ist gemischt, mit weder klaren positiven noch negativen Trends, und die kurzfristige Performance von MSFT ist positiv. D)
+- NVDA (volatil): hold – Kurs 141.85; 2 neue Meldung(en), Sprachmodell: unveraendert (keine klaren positiven oder negativen Nachrichten, die die laufende Strategie beeinflussen.)
 - AMZN (aufwaerts): hold – Kurs 274.04
-- GOOGL (abwaerts): hold – Kurs 290.16
-- META (aufwaerts): hold – Kurs 729.11
+- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen enthalten technische und marktliche Entwicklungen, die sowohl für Google als auch andere Unternehmen relevant sind. Es gibt keine klaren negative Nachrichten, die die Strategie beeinflussen würden. Die gemischten Nachrichten und die stabilen Makro-Zahlen deuten auf kurzfristige Fluk)
+- META (aufwaerts): hold – Kurs 729.11; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
@@ -27,7 +27,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9368 EUR.
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
 - TSLA (seitwaerts): hold – Kurs 385.83
-- PLTR (aufwaerts): hold – Kurs 206.82
+- PLTR (aufwaerts): hold – Kurs 206.82; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten betreffen andere Unternehmen und sind gemischt, was kein klares Signal für PLTR liefert. Die Makroindikatoren weisen keine starken Trends auf, die PLTR direkt beeinflussen.)
 - COIN (abwaerts): hold – Kurs 98.08
 - AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
