@@ -1,10 +1,11 @@
 """Strategien zum Anzeigen: im Einsatz, in Prüfung, verworfen."""
 
 import json
+import random
 
 import pytest
 
-from trbstfa import ideas, strategien
+from trbstfa import ideas, strategien, testbetrieb
 from trbstfa.app import AppData, app_payload, feed
 from trbstfa.assistant import versuchsbuch
 from trbstfa.strategies import StrategySpec
@@ -129,3 +130,54 @@ def test_an_idea_shows_how_many_variants_came_before(state, tmp_path):
     ideas.queue_idea(path, StrategySpec("rsi_reversion", (4, 18, 70)), "Rücksetzer mit Volumen", versuche=12, zufall_p=0.03)
     idea = strategien.overview(state(), path)["pruefung"][0]
     assert (idea["versuche"], idea["zufall"]) == (12, "in 3 % der Fälle")
+
+
+def attempts(folder, *rows, gone=(), seen=None, runner=None):
+    """lernbuch.json mit Versuchen aus dem Testbetrieb: (Strategie, Marktlage, Herkunft)."""
+    make = lambda spec, regime, origin, **more: {"family": spec.family, "params": list(spec.params), "marktlage": regime, "herkunft": origin,
+                                                 "seit": "2026-12-29", "stand": "laeuft", **more}
+    pool = {f"{r[0].label()}|{r[1]}": make(*r) for r in rows}
+    (folder / "lernbuch.json").write_text(json.dumps({"versuche": pool, "verworfen": [make(*r, **more) for r, more in gone], "beobachtet": seen or {}}))
+    (folder / "runner.json").write_text(json.dumps(runner or {}))
+
+
+PULLBACK, SLOW = StrategySpec("rsi_reversion", (4, 18, 70)), StrategySpec("sma_cross", (15, 60))
+
+
+def test_attempts_show_names_and_reasons_only_on_the_own_machine(state, tmp_path):
+    folder, path = state(), tmp_path / "data" / "ideen.jsonl"
+    attempts(folder, (PULLBACK, "aufwaerts", "denker"), gone=[((SLOW, "abwaerts", "neu"), {"stand": "verworfen", "bis": "2026-12-30", "trades": 40,
+             "netto_pct": -0.5, "vorsprung_pct": -0.71, "grund": "40 Trades auf dem Papier, je Trade -0.71 % gegen den Markt"})],
+             seen={f"{PULLBACK.label()}|aufwaerts": {"trades": 3, "laufend": 1, "netto_pct": 0.5, "vorsprung_pct": 0.4}},
+             runner={"open": {"AAA": {"strategy": PULLBACK.label(), "regime": "aufwaerts", "versuch": True}}})
+    ideas.queue_idea(path, PULLBACK, "privater Grund", name="Rücksetzer mit Volumen", experiment=True)
+    ideas.finish_idea(path, ideas.chat_ideas(path)[0]["id"], [], 0)
+    ideas.queue_idea(path, SLOW, "noch ein Grund", name="Ruhiger Trend", experiment=True, marktlage="volatil")
+    got = strategien.overview(folder, path)
+    running, dropped, waiting = got["testbetrieb"]
+    assert (running["titel"], running["warum"], running["trades"], running["laufend"], running["kaeufe"]) == ("Rücksetzer mit Volumen", "privater Grund", 3, 1, 1)
+    assert running["kaufen"] == "RSI über 4 Tage fällt unter 18 (überverkauft)" and running["herkunft"] == "Idee der KI" and running["seit"]
+    assert (dropped["stand"], dropped["grund"]) == ("verworfen", "40 Trades auf dem Papier, je Trade -0,71 % gegen den Markt")
+    assert (waiting["titel"], waiting["marktlage"], waiting["stand"]) == ("Ruhiger Trend", "volatil", "wartet")
+    assert len({t["id"] for t in got["testbetrieb"]}) == 3
+    assert got["pruefung"] == []  # Versuche laufen ohne Laborprüfung
+    payload = app_payload(AppData(folder, [], lambda s: []))
+    assert [t["titel"] for t in payload["strategien"]["testbetrieb"]] == ["Rücksetzer 4/18/70", "Trendfolge 15/60"]
+    assert not any(word in json.dumps(payload, ensure_ascii=False) for word in ("privater Grund", "noch ein Grund", "Ruhiger Trend"))
+
+
+def test_a_sharpened_rule_names_where_it_comes_from(state):
+    folder, rule = state(), testbetrieb.sharpen(PULLBACK, random.Random(3))
+    attempts(folder, (rule, "volatil", "geschaerft"))
+    book = json.loads((folder / "lernbuch.json").read_text())
+    next(iter(book["versuche"].values()))["aus"] = PULLBACK.label()
+    (folder / "lernbuch.json").write_text(json.dumps(book))
+    row = strategien.overview(folder)["testbetrieb"][0]
+    assert row["herkunft"] == "Geschärft aus Rücksetzer 4/18/70" and "Eigene Regel" not in row["titel"] + row["kaufen"]
+
+
+def test_only_the_latest_discarded_attempts_are_listed(state):
+    folder = state()
+    attempts(folder, gone=[((StrategySpec("sma_cross", (5, n)), "volatil", "neu"), {"stand": "verworfen", "bis": "2026-12-30", "trades": 0, "grund": ""})
+                           for n in range(20, 20 + strategien.MAX_GONE + 5)])
+    assert len(strategien.overview(folder)["testbetrieb"]) == strategien.MAX_GONE
