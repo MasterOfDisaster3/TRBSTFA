@@ -77,3 +77,25 @@ Bestehen mehrere, zählt die mit den wenigsten Umschichtungen. Besteht keine, wi
 
 Die Einbrüche 2000, 2008, 2020 und 2022 sind bekannt, und beide Regeln wurden an ihnen beschrieben. Ein Bestehen am SPY allein beweist deshalb
 wenig. Die Länderfonds hat hier noch niemand gerechnet, sie hängen aber mit dem US-Markt zusammen.
+
+# Zweite Frage: Was kostet das Geld, das nur herumliegt?
+
+Festgelegt am 29.12.2026 nach dem Ergebnis der ersten Frage und bevor zu dieser etwas berechnet wurde. Es ist keine Vorhersage, sondern eine
+Rechnung: Der Bot kauft selten. Was zwischen den Trades auf dem Konto liegt, verdient nichts.
+
+**Depot des Bots, nachgespielt 2010 bis 2025:** Zu Beginn jedes Jahres wählt das heutige Labor Strategien nur mit Kursen davor, danach laufen sie
+ein Jahr (`forschung/lernen/auswahl.py`). Je Jahr 13 zufällige Indexaktien, so viele wie die feste Liste des Bots, 20 Ziehungen. Höchstens
+10 % je Aktie, 10 % bleiben frei (Risikostufe 5), Kosten 0,17 % je Order, Kurse einschließlich Ausschüttungen.
+
+| Depot | Freies Geld |
+| --- | --- |
+| heute | liegt auf dem Konto, ohne Zinsen |
+| mit Grundbestand | liegt bis auf die 10 % Reserve im SPY. Für jeden Kauf wird SPY verkauft, nach jedem Verkauf wieder gekauft, je 0,17 % |
+| nur Grundbestand | 90 % SPY, keine Trades |
+
+Ausgegeben werden der investierte Anteil, Trades je Jahr, Rendite pro Jahr und größter Rückgang, im Mittel und als Spanne der 20 Ziehungen,
+für beide Hälften getrennt.
+
+**Urteil, vorher festgelegt:** Ein Grundbestand wird empfohlen, wenn er in beiden Hälften und in mindestens 19 von 20 Ziehungen mehr bringt als das
+Depot von heute und der größte Rückgang nicht über dem von 90 % SPY plus 5 Prozentpunkten liegt. Die Trades selbst lohnen sich nur, wenn das Depot mit
+Grundbestand in mindestens 19 von 20 Ziehungen mehr bringt als der Grundbestand allein.
