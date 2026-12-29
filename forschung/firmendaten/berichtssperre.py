@@ -38,7 +38,8 @@ def expected(days: pd.DatetimeIndex, past: list[pd.Timestamp], signals: np.ndarr
 
 
 def trades(args) -> list[tuple]:
-    """Trades einer Aktie nach den Regeln des Bots: (Aktie, Kauftag, Tage bis zum erwarteten Bericht, netto, geplanter Verlust, Verlust am Stop)."""
+    """Trades einer Aktie nach den Regeln des Bots: (Aktie, Kauftag, Verkaufstag, Tage bis zum erwarteten Bericht, netto, geplanter Verlust,
+    Verlust am Stop)."""
     j, o, h, l, c, signals, due = args
     planner, out = Planner(c, h, l, MAX_STOP, o), []
     for t, report in zip(signals.tolist(), due.tolist()):
@@ -47,7 +48,7 @@ def trades(args) -> list[tuple]:
             continue  # Grundregel verbietet den Kauf, oder der Trade läuft am Ende der Daten noch
         buy, plan = c[t + 1], plan_trade(h[max(0, t - LOOKBACK + 1):t + 1], l[max(0, t - LOW_DAYS + 1):t + 1], c[t + 1], MAX_STOP)
         risk, move = (buy - plan.stop) / buy, sold[1] / buy - 1
-        out.append((j, t + 1, report - (t + 1), move - 2 * COST, risk, -move / risk if sold[1] <= plan.stop else np.nan))
+        out.append((j, t + 1, sold[0], report - (t + 1), move - 2 * COST, risk, -move / risk if sold[1] <= plan.stop else np.nan))
     return out
 
 
@@ -66,8 +67,9 @@ def collect(panel: md.Panel, reports: dict[int, list[pd.Timestamp]], workers: in
             jobs.append((j, *(f[a:b, j].tolist() for f in frames), signals - a, np.where(due >= 0, due - a, -10 ** 6), a))
     md.say(f"{len(jobs)} Aktien mit lückenlosen Kursen und Berichtstagen")
     with ProcessPoolExecutor(workers) as pool:
-        found = [(j, d + job[-1], *rest) for job, rows in zip(jobs, pool.map(trades, [job[:-1] for job in jobs], chunksize=4)) for j, d, *rest in rows]
-    t = pd.DataFrame(found, columns=["aktie", "kauf", "bis_bericht", "netto", "risiko", "verlust_am_stop"])
+        done = pool.map(trades, [job[:-1] for job in jobs], chunksize=4)
+        found = [(j, buy + job[-1], sell + job[-1], *rest) for job, rows in zip(jobs, done) for j, buy, sell, *rest in rows]
+    t = pd.DataFrame(found, columns=["aktie", "kauf", "verkauf", "bis_bericht", "netto", "risiko", "verlust_am_stop"])
     return t[t["bis_bericht"].between(1, 70)]
 
 

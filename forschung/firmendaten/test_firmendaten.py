@@ -1,4 +1,6 @@
 """python -m pytest forschung/firmendaten"""
+import gzip
+import json
 import sys
 import tempfile
 import unittest
@@ -13,6 +15,7 @@ import berichtssperre as bs  # noqa: E402
 import ereignisse as ev  # noqa: E402
 import koerbe as kb  # noqa: E402
 import modell as md  # noqa: E402
+import vorbericht as vb  # noqa: E402
 from test_rangliste import world  # noqa: E402
 
 
@@ -186,7 +189,7 @@ class Ereignisse(unittest.TestCase):
 
 
 class Berichtssperre(unittest.TestCase):
-    def world(self, size, drop):
+    def world(self, size, drop, after=0):
         """Berichte alle 91 Tage mit Sprung der angegebenen Größe, im Mittel um drop nach unten."""
         wide, adj, member = world(200, (2004, 2020), seed=2)
         rng, reports = np.random.default_rng(3), {}
@@ -194,7 +197,7 @@ class Berichtssperre(unittest.TestCase):
         for j in range(200):
             days = [pd.Timestamp("2004-02-02") + pd.Timedelta(days=int(j % 45) + 91 * i) for i in range(67)]
             reports[j] = [d for d in days if d < member.index[-5]]
-            jump[member.index.searchsorted(pd.DatetimeIndex(reports[j])), j] = rng.normal(-drop, size, len(reports[j]))
+            jump[member.index.searchsorted(pd.DatetimeIndex(reports[j])) + after, j] = rng.normal(-drop, size, len(reports[j]))
         factor = np.exp(np.cumsum(jump, axis=0))
         wide = {k: v * factor if k != "volume" else v for k, v in wide.items()}
         wide["open"] = (wide["close"].shift(1) * np.exp(jump)).fillna(wide["close"])
@@ -218,6 +221,51 @@ class Berichtssperre(unittest.TestCase):
         p, reports = self.world(0.0, 0.0)
         r = bs.judge(bs.collect(p, reports, 2), p.days)
         self.assertEqual((r["sperre"]["urteil"], r["stop"]["urteil"]), ("nein", "nein"), r)
+
+    def test_gute_berichte_schlagen_auch_das_halten(self):
+        for gain, wanted in ((0.04, "belegt"), (0.0, "nein")):
+            p, reports = self.world(0.02, -gain)
+            r = vb.judge(bs.collect(p, reports, 2), p)
+            self.assertEqual(r["urteil"], wanted, r)
+        self.assertIn("Urteil: nein", vb.report(r, r))
+
+    def test_halten_zaehlt_dieselben_tage(self):
+        p, _ = self.world(0.0, 0.0)
+        mean = ev.Market(p).mean
+        t = pd.DataFrame({"kauf": [600] * 5, "verkauf": [610] * 5, "bis_bericht": [3] * 5, "netto": [0.05] * 5})
+        r = vb.against_holding(t, p)
+        self.assertAlmostEqual(r["halten"], np.prod(1 + mean[601:611]) - 1)
+        self.assertAlmostEqual(r["unterschied"], 0.05 - r["halten"])
+
+    def test_neue_aktien_ziehen_und_lesen(self):
+        import duckdb
+        days = pd.bdate_range("2004-01-01", "2020-12-31")
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name in ("meldungen", "kurse", "kurse-neu"):
+                (folder / name).mkdir()
+            (folder / "mitglieder.json").write_text(json.dumps([["2010-01-01", ["OLD"]]]))
+            with gzip.open(folder / "berichte.json.gz", "wt") as fh:
+                json.dump({"XX": {"cik": 2}}, fh)
+            rows = [(cik, t, d.date()) for cik, t in ((1, "NEW"), (2, "KNOWN"), (3, "OLD"), (4, "FEW"), (5, "BRK.B"))
+                    for d in pd.date_range("2006-01-15", "2026-04-15", periods=10 if cik == 4 else 82)]
+            db = duckdb.connect()
+            db.execute("CREATE TABLE e (cik VARCHAR, ticker VARCHAR, ticker_confidence VARCHAR, filed_date DATE, item VARCHAR)")
+            db.executemany("INSERT INTO e VALUES (?, ?, 'as_of', ?, '2.02')", [(f"{c:010d}", t, d) for c, t, d in rows])
+            db.execute(f"COPY e TO '{folder}/meldungen/events.parquet' (FORMAT parquet)")
+            names = vb.draw(folder)
+            self.assertEqual(names, {"NEW": 1, "BRK-B": 5})
+            (folder / "neu.json").write_text(json.dumps(names))
+            for path, volume in (("kurse/SPY", 1e6), ("kurse-neu/NEW", 1e6), ("kurse-neu/BRK-B", 1e3)):
+                c = 50 * np.exp(np.cumsum(np.random.default_rng(1).normal(0, 0.01, len(days))))
+                pd.DataFrame({"open": c, "high": c * 1.01, "low": c * 0.99, "close": c, "adj": c / 2, "volume": volume}, days).rename_axis("date").to_csv(folder / f"{path}.csv.gz")
+            p, by_cik = vb.new_panel(folder)
+            self.assertEqual(list(p.member.iloc[-1]), [False, True])  # BRK-B hat hier zu wenig Umsatz
+            self.assertEqual(p.member["NEW"].iloc[:49].sum(), 0)
+            np.testing.assert_allclose(p.close["NEW"].iloc[-1], c[-1] / 2)
+            got = vb.reports_of(folder, p, by_cik, {})
+            self.assertGreater(len(got[by_cik[1]]), 55)
+            vb.look(folder)
 
 
 if __name__ == "__main__":

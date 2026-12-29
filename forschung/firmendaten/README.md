@@ -81,6 +81,28 @@ Soll der Bot kurz davor nicht kaufen? Geprüft wird das an seinen eigenen Trades
 
 Damit sind es höchstens 20 Aussagen. Die Hürde läge genau gerechnet bei 3,02, es bleibt bei 3,0.
 
+### Teil 5: Kauf kurz vor dem Bericht als Strategie (festgelegt am 29.12.2026 nach Teil 4, vor dem ersten Blick auf die neuen Aktien)
+
+Teil 4 suchte einen Nachteil und fand eher das Gegenteil: Käufe ein bis fünf Handelstage vor dem erwarteten Bericht brachten 0,48 % je Trade mehr als
+andere Käufe desselben Tages (t = 2,40). Diese Richtung war nicht vorhergesagt, deshalb zählt sie nicht als Beleg. Sie passt aber zu einem bekannten
+Befund, der Berichtsprämie: Wer das Risiko rund um den Bericht trägt, wird dafür im Mittel etwas besser bezahlt. Bei großen Aktien gilt sie nach
+Marktwert gewichtet als verschwunden (`../marktanteil`).
+
+**Bestätigung an Aktien, die hier noch niemand gerechnet hat:** 1.000 zufällig gezogene US-Firmen, die nie im verwendeten S&P-500-Bestand waren, seit
+2005 mindestens 40 Quartalsergebnisse gemeldet haben und heute noch ein Kürzel haben. Eine Aktie zählt an Tagen, vor denen im Mittel der letzten 60 Tage
+mindestens 10 Mio. Dollar am Tag umgesetzt wurden (Median).
+
+Gerechnet wird wie in Teil 4, mit denselben Trades des Bots und denselben Kosten. Zwei Fragen:
+- **Besser als andere Käufe desselben Tages?** Netto je Trade, Hälften bis 2015 und ab 2016.
+- **Besser als einfaches Halten?** Netto je Trade minus Rendite des gleich gewichteten Durchschnitts aller zugelassenen Aktien in genau denselben Tagen. Das
+  ist der Maßstab, nach dem auch der Bot seine Strategien beurteilt.
+
+Belegt, wenn beide Unterschiede über null liegen, je t ≥ 3,0 und in beiden Hälften. Kandidat, wenn beide je t ≥ 2,0 erreichen und in beiden Hälften über
+null liegen. Zum Vergleich wird die zweite Frage auch für die S&P-500-Aktien ausgegeben, das entscheidet nichts.
+
+Es fehlen Firmen, die es nicht mehr gibt. Das hebt alle Renditen, beim Vergleich am selben Tag gleicht sich das meiste aus. Ganz weg ist es nicht: Auch die
+schlechten Berichte späterer Pleitefirmen fehlen, das kann den Vorteil etwas schönen.
+
 ## Was der Test nicht kann
 
 - **Kleine Vorteile bleiben unsichtbar.** Ein Korb aus 50 Aktien weicht im Jahr um etwa 4 bis 5 % vom Durchschnitt ab. Über 15 Jahre fällt erst ein
@@ -105,4 +127,6 @@ python koerbe.py ORDNER                         # Teil 1, ORDNER/koerbe.md
 python ereignisse.py ORDNER vorstand            # Teil 2, ORDNER/vorstand.md
 python ereignisse.py ORDNER meldungen           # Teil 3, ORDNER/meldungen.md
 python berichtssperre.py ORDNER                 # Teil 4, ORDNER/berichtssperre.md
+python vorbericht.py ORDNER laden               # Teil 5, neue Aktien nach ORDNER/kurse-neu
+python vorbericht.py ORDNER                     # Teil 5, ORDNER/vorbericht.md
 ```

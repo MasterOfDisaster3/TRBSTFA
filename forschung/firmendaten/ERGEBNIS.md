@@ -58,10 +58,29 @@ liegen in Krisen (55 allein 2008), danach erholten sich solche Aktien mit dem Ma
 Keine Art erreichte t = 2,0, deshalb gab es ab 2015 nichts zu bestätigen. Diese Jahre sind für diese Frage unbenutzt. Bei elf Arten wäre schon durch
 Zufall ein Wert um 1,9 zu erwarten.
 
+## Teil 4: Kauf kurz vor einem Bericht (Stand `959e15d`, ein Lauf, 602 Aktien, 2006 bis 2026)
+
+| Aussage | kurz davor | andere Käufe am selben Tag | Unterschied | t | Hälften | Urteil |
+| --- | --- | --- | --- | --- | --- | --- |
+| Netto je Trade | +0,91 % | +0,44 % | +0,48 % | 2,40 | +0,45 % und +0,50 % | keine Sperre nötig |
+| Verlust am Stop, geplant = 1 | 1,14 | 1,07 | 0,07 | 5,28 | 0,05 und 0,09 | belegt |
+
+| Handelstage bis zum erwarteten Bericht | Trades | Netto je Trade | Gewinner | Verlust am Stop | Stop um mehr als ein Viertel übersprungen |
+| --- | --- | --- | --- | --- | --- |
+| 1 bis 5 | 5.966 | +0,67 % | 36 % | 1,17 | 12 % |
+| 6 bis 10 | 6.239 | +0,68 % | 35 % | 1,10 | 8 % |
+| 11 bis 20 | 12.474 | +0,77 % | 35 % | 1,07 | 7 % |
+| 21 bis 40 | 25.132 | +0,59 % | 34 % | 1,07 | 6 % |
+| 41 bis 70 | 24.769 | +0,41 % | 32 % | 1,04 | 5 % |
+
+Käufe kurz vor einem Bericht gehen nicht schlechter aus. Wird der Stop ausgelöst, ist der Verlust dort aber im Schnitt 14 % größer als geplant statt 7 %. Wer
+das Risiko je Trade festlegt, sollte das einrechnen. Dass solche Käufe sogar besser liefen, war nicht vorhergesagt und wird in Teil 5 an anderen Aktien geprüft.
+Der erwartete Termin lag bei 90 % der Signaltage höchstens fünf Handelstage daneben.
+
 ## Was daraus folgt
 
 - Bei großen US-Aktien steckt in frei verfügbaren Firmendaten kein Vorteil, der sich mit dieser Datenmenge belegen lässt. Das deckt sich mit den
   Tests aus Kursen (`../timeframes`, `../rangliste`, `../lernen`).
 - Die Art der Meldung allein sagt nichts über die Richtung. Was drinsteht, wurde nicht geprüft.
 - Bekannte Grenzen: 82 von 7.967 Indexjahren ohne Meldungen (vor allem Zweitaktien wie GOOG und NWS), Kurse verschwundener Firmen fehlen zum Teil.
-- Versuche in diesem Ordner bisher: fünf Körbe, eine Regel zu Käufen, elf Arten von Meldungen.
+- Versuche in diesem Ordner bisher: fünf Körbe, eine Regel zu Käufen, elf Arten von Meldungen, zwei Aussagen zu Käufen vor Berichten.
