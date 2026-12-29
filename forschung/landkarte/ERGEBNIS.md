@@ -61,5 +61,9 @@ Der Kursanstieg bei kleinen Firmen in Europa heißt nicht „Spur“, weil der P
 - Von 76 Aussagen haben zehn t über 2, durch Zufall wären etwa zwei zu erwarten. Welche der zehn echt sind, sagt dieser Test nicht.
 - In Frage 4 steckt der Zins in den Renditen, dadurch ist das Alpha bei einem Beta unter 1 etwas zu hoch. Bei Ertragskraft und großen US-Firmen wären es +3,4
   % und t = 2,92. Der einfache Abstand dort beträgt nur +1,9 % pro Jahr, der Rest kommt vom geringeren Risiko.
-- Der Umschlag ist angenommen. Beim Kursanstieg entscheidet er mit den Kosten darüber, ob etwas übrig bleibt.
+- Der Umschlag ist angenommen. In Frage 4 steht der Kursanstieg mit 200 % im Jahr, die Gruppen werden dort aber jeden Monat neu gebildet und tauschen eher 300
+  bis 400 % aus. Die Kosten sind dort also zu niedrig angesetzt. Vor Kosten liegen die kleinsten Firmen Europas bei rund +8,5 % pro Jahr. Der neue Test
+  rechnet mit dem echten Umschlag.
+- Die Ertragskraft großer US-Firmen wurde schon an einzelnen Aktien geprüft ([firmendaten](../firmendaten/ERGEBNIS.md)): ebenfalls +1,2 % pro Jahr, dort t =
+  0,99. Die Größe passt, für einen Beleg an einzelnen Aktien ist sie zu klein. Ein weiterer Test dazu lohnt sich nicht.
 - US-Daten: Verluste bei Börsenabgängen sind vermutlich doppelt gezählt (siehe Plan).

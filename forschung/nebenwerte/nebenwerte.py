@@ -1,0 +1,376 @@
+"""Kauft die stärksten unter den kleinen europäischen Firmen. (Prüfplan: README.md)
+
+Aufruf: python nebenwerte.py ORDNER anderswo      Teil A, liest ORDNER/french
+        python nebenwerte.py ORDNER abdeckung     Teil B, zählt nur, zeigt keine Rendite
+        python nebenwerte.py ORDNER aktien        Teil B, liest ORDNER/europa und ORDNER/french
+"""
+
+from __future__ import annotations
+
+import csv
+import gzip
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "landkarte"))
+from landkarte import alpha, num, pct  # noqa: E402
+
+GROUPS = {"deutschsprachig": ["DE", "AT", "CH"], "Norden": ["SE", "NO", "DK", "FI"], "Großbritannien und Irland": ["GB", "IE"],
+          "Süden und Westen": ["FR", "NL", "BE", "IT", "ES", "PT"]}
+SIZES = {"klein": (5e4, 1e6, 0.010), "mittel": (1e6, 1e7, 0.004), "groß": (1e7, np.inf, 0.002)}  # Tagesumsatz von, bis, Kosten je Order
+STAMP = 0.005  # Steuer beim Kauf in Großbritannien
+FIRST, SPLIT, FEWEST = "2006-01", 2016, 40
+PROVEN, TRACE = 3.5, 2.0
+WINDOW, TRADED, MIN_PRICE = 126, 0.9, 1.0
+
+
+# Teil A
+
+def tables(text: str) -> dict[str, pd.DataFrame]:
+    """Alle Monatstabellen einer French-Datei nach Überschrift, 25 Spalten (Größe 1 bis 5, Kursanstieg 1 bis 5)."""
+    out, title, rows = {}, "", []
+    for l in [*text.splitlines(), ""]:
+        cells = [c.strip() for c in l.split(",")]
+        if re.fullmatch(r"\d{6}", cells[0]) and len(cells) == 26:
+            rows.append(cells)
+            continue
+        if rows:
+            d = pd.DataFrame(rows).astype(float)
+            days = pd.to_datetime(d[0].astype(int).astype(str), format="%Y%m") + pd.offsets.MonthEnd(0)
+            v = d.drop(columns=0).to_numpy()
+            columns = pd.MultiIndex.from_product([range(1, 6), range(1, 6)])
+            out.setdefault(title, pd.DataFrame(np.where(v <= -99, np.nan, v), pd.DatetimeIndex(days), columns))
+            rows = []
+        if l.strip() and cells[0]:
+            title = l.strip().strip(",")
+    return out
+
+
+def elsewhere(files: dict[str, dict[str, pd.DataFrame]], free: pd.Series) -> list[dict]:
+    """Käufe der stärksten 20 % gegen den Durchschnitt gleich großer Firmen, vor Kosten."""
+    out = []
+    for area, until in (("Europa", "2005-12"), ("Japan", None), ("Asien-Pazifik ohne Japan", None)):
+        t = files[area]
+        d = next(v for k, v in t.items() if "value weighted" in k.lower() and "return" in k.lower())[:until] / 100
+        rf = free.reindex(d.index).fillna(0.0)
+        for size, label in ((1, "kleinste"), (2, "klein")):
+            row = d[[(size, k) for k in range(1, 6)]]
+            r, m = row[(size, 5)] - rf, row.mean(axis=1) - rf
+            half = np.arange(len(r)) < len(r) // 2
+            a, tt, beta = alpha(r.to_numpy(), m.to_numpy())
+            parts = [alpha(r[k].to_numpy(), m[k].to_numpy())[0] for k in (half, ~half)]
+            steady = min(parts) > 0
+            out.append({"region": area, "firmen": label, "von": f"{d.index[0]:%m.%Y}", "bis": f"{d.index[-1]:%m.%Y}", "alpha": a, "t": tt, "beta": beta, "haelften": parts,
+                        "grenze": a / 8,  # vierfacher Umschlag im Jahr, Kauf und Verkauf
+                        "urteil": "belegt" if steady and tt >= PROVEN else "Spur" if steady and tt >= TRACE else "nein"})
+    return out
+
+
+def firm_sizes(t: dict[str, pd.DataFrame]) -> list[str]:
+    n = next(v for k, v in t.items() if "number of firms" in k.lower())
+    cap = next(v for k, v in t.items() if "market cap" in k.lower() or "firm size" in k.lower())
+    out = []
+    for year in ("2006", "2016", "2026"):
+        for size, label in ((1, "kleinste"), (2, "klein")):
+            count, value = (x.loc[year, [(size, k) for k in range(1, 6)]].iloc[-1] for x in (n, cap))
+            out.append(f"{year} {label}: {count.sum():.0f} Firmen, im Schnitt {(count * value).sum() / count.sum():.0f} Mio. Dollar")
+    return out
+
+
+# Teil B: ein Datensatz je Aktie und Monat
+
+def clean(close: np.ndarray, adj: np.ndarray) -> tuple[np.ndarray, int, int]:
+    """(brauchbare Tage, entfernte Ausreißer, Tag, ab dem die Reihe zählt)."""
+    ok, start = np.ones(len(adj), bool), 0
+    move = adj[1:] / adj[:-1]
+    for i in np.flatnonzero((move > 2.5) | (move < 0.25)) + 1:
+        if not ok[i]:
+            continue
+        before = adj[:i][ok[:i]][-1] if ok[:i].any() else np.nan
+        back = np.flatnonzero(np.abs(adj[i:i + 6] / before - 1) < 0.3)
+        if len(back) and back[0] > 0:
+            ok[i:i + back[0]] = False
+        elif adj[i] / before > 4:
+            start = i
+    return ok, int((~ok).sum()), start
+
+
+def half_spread(high: np.ndarray, low: np.ndarray, close: np.ndarray) -> np.ndarray:
+    """Halbe Spanne je Tag nach Abdi und Ranaldo (2017), aus Schluss und Tagesmitte."""
+    c, mid = np.log(close), (np.log(high) + np.log(low)) / 2
+    return np.concatenate((np.sqrt(np.maximum(4 * (c[:-1] - mid[:-1]) * (c[:-1] - mid[1:]), 0)) / 2, [np.nan]))
+
+
+def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[dict[str, np.ndarray], int, int]:
+    """Je Monat, was am Monatsende bekannt war, und die Kurse der Ausführung danach. d: date, high, low, close, adj, volume."""
+    ok, spikes, start = clean(d["close"].to_numpy(), d["adj"].to_numpy())
+    d = d[ok & (np.arange(len(d)) >= start)]
+    rate = fx.reindex(d.index, method="ffill").to_numpy()
+    price, adj, vol = d["close"].to_numpy() * rate, d["adj"].to_numpy() * rate, d["volume"].to_numpy()
+    turnover, traded = pd.Series(price * vol), pd.Series((vol > 0).astype(float))
+    median, share = turnover.rolling(WINDOW).median().to_numpy(), traded.rolling(WINDOW).mean().to_numpy()
+    spread = pd.Series(half_spread(d["high"].to_numpy(), d["low"].to_numpy(), d["close"].to_numpy())).shift(1).rolling(WINDOW, min_periods=60).mean().to_numpy()
+    day = d.index.to_numpy()
+    starts = (months + 1).to_timestamp().to_numpy()  # erster Tag des Folgemonats
+    out = {k: np.full(len(months), np.nan) for k in ("adj", "price", "turnover", "share", "spread", "exec", "late", "alive")}
+    live = np.flatnonzero(vol > 0)
+    for i, s in enumerate(starts):
+        last = np.searchsorted(day, s) - 1
+        if last < 0:
+            continue
+        fresh = s - day[last] <= np.timedelta64(10, "D")
+        if fresh:
+            out["adj"][i], out["price"][i], out["turnover"][i], out["share"][i], out["spread"][i] = adj[last], price[last], median[last], share[last], spread[last]
+        for key, shift in (("exec", 0), ("late", 7)):
+            a = s + np.timedelta64(shift, "D")
+            hit = live[np.searchsorted(day[live], a):][:1]
+            bought = len(hit) and day[hit[0]] < a + np.timedelta64(7, "D")
+            out[key][i] = adj[hit[0]] if bought else adj[np.searchsorted(day, a) - 1]
+            if key == "exec":
+                out["alive"][i] = 1.0 if bought else 0.0
+    return out, spikes, start
+
+
+def simulate(score: np.ndarray, buy: np.ndarray, keep: np.ndarray, can: np.ndarray, r: np.ndarray, cost: np.ndarray, extra: np.ndarray,
+             limit: int | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """(Rendite, gehandelter Anteil) je Monat. Kauft neue Aktien in Durchschnittsgröße, lässt Bestehendes laufen, kürzt über dem Dreifachen."""
+    n = r.shape[1]
+    w, out, traded = np.zeros(n), np.zeros(len(r)), np.zeros(len(r))
+    for i in range(len(r)):
+        held = (w > 0) & keep[i]
+        new = buy[i] & (w == 0) & can[i]
+        if limit:
+            order = np.flatnonzero(new)[np.argsort(-score[i][new])][:max(0, limit - held.sum())]
+            new = np.isin(np.arange(n), order)
+        count = held.sum() + new.sum()
+        if not count:
+            out[i], traded[i], w = 0.0, w.sum(), np.zeros(n)
+            continue
+        target = np.where(held, np.minimum(w, 3 / count), 0.0)
+        cash = 1 - target.sum()
+        if new.any():
+            size = min(1 / count, cash / new.sum())
+            target[new] = size
+            cash -= size * new.sum()
+        if cash > 1e-12:
+            target += cash * (target / target.sum() if target.sum() else 0)
+        change = target - w
+        fee = np.abs(change) @ np.broadcast_to(cost, n) + np.maximum(change, 0) @ extra
+        traded[i] = np.abs(change).sum()
+        ret = np.nan_to_num(r[i])
+        grown = target * (1 + ret)
+        out[i] = (1 - fee) * grown.sum() - 1
+        w = grown / grown.sum()
+    return out, traded
+
+
+def judge(net: np.ndarray, gross: np.ndarray, base: np.ndarray, free: np.ndarray, traded: np.ndarray, years: np.ndarray) -> dict:
+    a, t, beta = alpha(net - free, base - free)
+    halves = [alpha((net - free)[k], (base - free)[k])[0] for k in (years < SPLIT, years >= SPLIT)]
+    before = alpha(gross - free, base - free)[0]
+    turn = traded[1:].mean() * 12
+    grow = lambda x: float(np.prod(1 + x) ** (12 / len(x)) - 1)
+    curve = np.cumprod(1 + net)
+    return {"alpha": a, "t": t, "beta": beta, "haelften": halves, "vor_kosten": before, "handel": turn, "grenze": before / turn if turn else np.nan,
+            "rendite": grow(net), "vergleich": grow(base), "rueckgang": float((curve / np.maximum.accumulate(curve) - 1).min())}
+
+
+class Panel:
+    """Monate mal Aktien. x: Felder aus features()."""
+
+    def __init__(self, x: dict[str, np.ndarray], country: np.ndarray, months: pd.PeriodIndex, loss: float = 0.0, late: bool = False):
+        self.x, self.country, self.months = x, country, months
+        p = x["late" if late else "exec"]
+        with np.errstate(invalid="ignore", divide="ignore"):
+            self.r = p[1:] / p[:-1] - 1
+            past = np.full_like(p, np.nan)
+            past[12:] = x["adj"][11:-1] / x["adj"][:-12] - 1
+        self.score = past
+        gone = ~np.isfinite(x["adj"]) & np.isfinite(p)  # letzter Kurs ist alt, Aktie verschwunden
+        if loss:
+            first = gone[1:] & ~gone[:-1]
+            self.r = np.where(first, (1 + np.nan_to_num(self.r)) * (1 - loss) - 1, self.r)
+        self.can = x["alive"] == 1
+        self.stamp = np.where(country == "GB", STAMP, 0.0)
+
+    def eligible(self, size: str) -> np.ndarray:
+        x, (low, high, _) = self.x, SIZES[size]
+        with np.errstate(invalid="ignore"):
+            return (x["turnover"] >= low) & (x["turnover"] < high) & (x["share"] >= TRADED) & (x["price"] >= MIN_PRICE) & np.isfinite(self.score)
+
+    def run(self, size: str, free: pd.Series, countries: list[str] | None = None, limit: int | None = None) -> dict | None:
+        member = self.eligible(size)
+        if countries:
+            member &= np.isin(self.country, countries)
+        rows = np.flatnonzero((self.months[:-1] >= pd.Period(FIRST) - 1) & (member[:-1].sum(axis=1) >= FEWEST))
+        if len(rows) < 60 or (np.diff(rows) > 1).any():
+            breaks = np.flatnonzero(np.diff(rows) > 1)
+            rows = rows[breaks[-1] + 1 if len(breaks) else 0:]  # letzter durchgehender Abschnitt
+        if len(rows) < 60:
+            return None
+        s = np.where(member, self.score, np.nan)
+        top, half = (np.nanquantile(s[rows], q, axis=1)[:, None] for q in (0.8, 0.5))
+        m, score = member[rows], self.score[rows]
+        with np.errstate(invalid="ignore"):
+            buy, keep = m & (score >= top), (score >= half) & (self.x["turnover"][rows] >= SIZES["klein"][0] / 2)
+        r, can, cost, none = self.r[rows], self.can[rows], np.array(SIZES[size][2]), np.zeros(self.r.shape[1])
+        net, traded = simulate(score, buy, keep, can, r, cost, self.stamp, limit)
+        gross, _ = simulate(score, buy, keep, can, r, np.array(0.0), none, limit)
+        base, _ = simulate(score, m, m, can, r, np.array(0.0), none)
+        when = self.months[rows] + 1  # Monat, in dem gehalten wird
+        rf = free.reindex(when.to_timestamp("M").normalize()).ffill().fillna(0.0).to_numpy()
+        out = judge(net, gross, base, rf, traded, when.year.to_numpy())
+        with np.errstate(invalid="ignore"):
+            spread = float(np.nanmedian(np.where(buy, self.x["spread"][rows], np.nan)))
+        return out | {"spanne": spread, "aktien": float(m.sum(axis=1).mean()), "von": str(when[0]), "bis": str(when[-1]),
+                      "netto": net.tolist(), "basis": base.tolist()}
+
+
+def words(main: dict[str, dict], areas: dict[str, dict | None], twenty: dict) -> dict[str, str]:
+    out = {}
+    ahead = sum(1 for v in areas.values() if v and v["alpha"] > 0) >= 3
+    for size, v in main.items():
+        if v is None:
+            out[size] = ""
+            continue
+        steady = min(v["haelften"]) > 0
+        out[size] = "belegt" if steady and v["t"] >= PROVEN else "nein"
+        if size == "klein" and steady and v["t"] >= TRACE and ahead and twenty and twenty["alpha"] > 0:
+            out[size] = "belegt und reif für einen Versuch" if out[size] == "belegt" else "reif für einen Versuch"
+    return out
+
+
+def row(name: str, v: dict | None, word: str = "") -> str:
+    if v is None:
+        return f"| {name} | zu wenige Aktien |" + " |" * 9
+    return (f"| {name} | {pct(v['alpha'])} | {num(v['t'])} | {pct(v['haelften'][0])} und {pct(v['haelften'][1])} | {pct(v['vor_kosten'])} | {num(v['handel'])} | "
+            f"{pct(v['grenze'])} | {pct(v['rendite'])} | {pct(v['vergleich'])} | {pct(v['rueckgang'])} | {word} |")
+
+
+HEAD = ["| | Alpha pro Jahr | t | bis 2015 und ab 2016 | vor Kosten | Handel im Jahr | Kosten je Order, die alles aufzehren | Rendite | Vergleich | größter Rückgang | Urteil |",
+        "| --- " * 11 + "|"]
+
+
+def read(path: Path) -> pd.DataFrame:
+    with gzip.open(path, "rt", newline="") as fh:
+        d = pd.DataFrame(list(csv.DictReader(fh)))
+    d = d.set_index(pd.DatetimeIndex(d.pop("date"))).astype(float)
+    return d[~d.index.duplicated(keep="last")].sort_index()
+
+
+def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodIndex, list[str]]:
+    """europa/aktien.json: Kürzel -> {land, waehrung}. europa/kurse/KÜRZEL.csv.gz. Währungen als EURSEK=X und so weiter in derselben Ablage."""
+    info = json.loads((folder / "europa" / "aktien.json").read_text())
+    months = pd.period_range("2004-01", "2026-11", freq="M")
+    days = pd.date_range("2003-01-01", "2026-12-31")
+    rate = lambda cur: 1 / read(folder / "europa" / "kurse" / f"EUR{cur}=X.csv.gz")["close"].reindex(days, method="ffill").bfill()
+    fx = {"EUR": pd.Series(1.0, days)}
+    for cur in {v["waehrung"] for v in info.values()} - {"EUR", "GBp"}:
+        fx[cur] = rate(cur)
+    if "GBp" in {v["waehrung"] for v in info.values()}:
+        fx["GBp"] = rate("GBP") / 100
+    parts, country, spikes, cut, short = [], [], 0, 0, 0
+    for s, v in info.items():
+        path = folder / "europa" / "kurse" / f"{s}.csv.gz"
+        d = read(path) if path.exists() else pd.DataFrame()
+        if len(d) < WINDOW + 60:
+            short += 1
+            continue
+        f, a, b = features(d, fx[v["waehrung"]], months)
+        parts.append(f)
+        country.append(v["land"])
+        spikes, cut = spikes + a, cut + (b > 0)
+    x = {k: np.column_stack([p[k] for p in parts]) for k in parts[0]}
+    return x, np.array(country), months, [f"{len(parts)} Aktien mit Kursen, {short} ohne oder mit zu kurzer Reihe",
+                                          f"{spikes} Tage als Ausreißer entfernt, {cut} Aktien zählen erst nach einem Sprung"]
+
+
+def coverage(p: Panel) -> list[str]:
+    out = []
+    for size in SIZES:
+        m = p.eligible(size)
+        out.append(f"{size}: zulässig " + ", ".join(f"{y}: {m[p.months.year == y].sum(axis=1).mean():.0f}" for y in (2006, 2011, 2016, 2021, 2026)))
+    m = p.eligible("klein")
+    for name, c in GROUPS.items():
+        out.append(f"klein, {name}: " + ", ".join(f"{y}: {m[p.months.year == y][:, np.isin(p.country, c)].sum(axis=1).mean():.0f}" for y in (2006, 2011, 2016, 2021, 2026)))
+    gone = ~np.isfinite(p.x["adj"][-1]) & np.isfinite(p.x["adj"]).any(axis=0)
+    return out + [f"{gone.sum()} Aktien enden vor November 2026"]
+
+
+def riskless(folder: Path) -> pd.Series:
+    """Geldmarktzins je Monat aus der Faktorendatei von French für Europa."""
+    path = french_file(folder, r"europe_[35]_factors")
+    rows = [[c.strip() for c in l.split(",")] for l in text_of(path).splitlines()]
+    rows = [c for c in rows if re.fullmatch(r"\d{6}", c[0])]
+    return pd.Series([float(c[-1]) / 100 for c in rows], pd.to_datetime([c[0] for c in rows], format="%Y%m") + pd.offsets.MonthEnd(0))
+
+
+def french_file(folder: Path, name: str) -> Path:
+    """Der Name muss so anfangen, sonst passt Asia_Pacific_ex_Japan auch auf Japan."""
+    return next(p for p in sorted(folder.glob("french*/**/*")) if re.match(name, p.name.lower()) and "daily" not in p.name.lower() and p.is_file())
+
+
+def text_of(path: Path) -> str:
+    if path.suffix.lower() == ".zip":
+        with zipfile.ZipFile(path) as z:
+            return z.read(z.namelist()[0]).decode("latin-1")
+    return path.read_text(encoding="latin-1")
+
+
+def part_a(folder: Path) -> str:
+    files = {}
+    for area, key in (("Europa", "europe_25"), ("Japan", "japan_25"), ("Asien-Pazifik ohne Japan", "asia_pacific_ex_japan_25")):
+        files[area] = tables(text_of(french_file(folder, key + r".*prior_12_2")))
+    found = elsewhere(files, riskless(folder))
+    out = ["# Kursanstieg bei kleinen Firmen: anderswo und früher (vor Kosten)", "",
+           "| Region | Firmen | Zeitraum | Alpha pro Jahr | t | erste und zweite Hälfte | Beta | Kosten je Order, die alles aufzehren | Urteil |", "| --- " * 9 + "|"]
+    out += [f"| {v['region']} | {v['firmen']} | {v['von']} bis {v['bis']} | {pct(v['alpha'])} | {num(v['t'])} | {pct(v['haelften'][0])} und "
+            f"{pct(v['haelften'][1])} | "
+            f"{num(v['beta'])} | {pct(v['grenze'])} | {v['urteil']} |" for v in found]
+    return "\n".join([*out, "", "Größe in Europa:", "", *(f"- {l}" for l in firm_sizes(files["Europa"]))]) + "\n"
+
+
+def part_b(folder: Path) -> tuple[str, dict]:
+    x, country, months, notes = load(folder)
+    p, free = Panel(x, country, months), riskless(folder)
+    main = {s: p.run(s, free) for s in SIZES}
+    areas = {g: p.run("klein", free, c) for g, c in GROUPS.items()}
+    more = {"Depot aus 20 Aktien": p.run("klein", free, limit=20),
+            "Kauf eine Woche später": Panel(x, country, months, late=True).run("klein", free),
+            "30 % Abschlag auf Verschwundene": Panel(x, country, months, loss=0.3).run("klein", free)}
+    word = words(main, areas, more["Depot aus 20 Aktien"])
+    out = ["# Kleine europäische Firmen, einzelne Aktien, nach Kosten", "", f"{main['klein']['von']} bis {main['klein']['bis']}", "", *HEAD]
+    out += [row(s, v, word[s]) for s, v in main.items()] + ["", "## Kleine Firmen, nur gezeigt", "", *HEAD]
+    out += [row(k, v) for k, v in {**areas, **more}.items()]
+    out += ["", "Geschätzte Kosten je Order aus der Spanne, ohne Gebühren: " + ", ".join(f"{s} {pct(v['spanne'])}" for s, v in main.items() if v) + ".",
+            "Aktien im Schnitt je Monat: " + ", ".join(f"{s} {v['aktien']:.0f}" for s, v in main.items() if v) + "."]
+    fund = folder / "europa" / "kurse" / "EXSA.DE.csv.gz"
+    if fund.exists():
+        c = read(fund)["adj"].resample("ME").last()[FIRST:"2026-11"]
+        yearly = (c.iloc[-1] / c.iloc[0]) ** (12 / (len(c) - 1)) - 1
+        out.append(f"Fonds auf die 600 größten Firmen Europas, {c.index[0]:%m.%Y} bis {c.index[-1]:%m.%Y}: {pct(yearly)} pro Jahr.")
+    return "\n".join([*out, "", *(f"- {n}" for n in [*notes, *coverage(p)])]) + "\n", {"groessen": main, "laender": areas, "weitere": more}
+
+
+def main(folder: Path, what: str) -> None:
+    if what == "anderswo":
+        text = part_a(folder)
+        (folder / "nebenwerte-anderswo.md").write_text(text)
+    elif what == "abdeckung":
+        x, country, months, notes = load(folder)
+        text = "\n".join([*notes, *coverage(Panel(x, country, months))])
+    else:
+        text, raw = part_b(folder)
+        (folder / "nebenwerte.md").write_text(text)
+        (folder / "nebenwerte.json").write_text(json.dumps(raw))
+    print(text)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]).expanduser(), sys.argv[2])
