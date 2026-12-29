@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9367999566700002,
+  "fx_rate_to_eur": 0.9365000101033748,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3359,6 +3359,10 @@
     {
       "time": "2026-12-29T10:39:31+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T10:44:30+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3922,12 +3926,13 @@
       "66d2fc17-6832-375c-ae03-afb5a2731281",
       "5edf9654-5d2d-3efe-93a6-7b858dec0c4c",
       "0f14227e-9aab-39a6-866b-f126c3fa92d2",
+      "23e16283-4d13-38b4-aeab-a48c1942fe6d",
       "6e6a82c8-81d6-3735-89e8-8b05da1ff7a6",
       "2f4e7293-01d5-3f71-a66e-a5de849c75cc",
       "439e406c-efbd-3a4a-99d3-e282158942bb",
-      "48b9d141-81f5-3ff0-bfe6-0c43a47ff2a6",
       "016c4ae0-bf7d-3f58-87be-bdf558efdf79",
       "d5adca96-c8e6-36dc-ba41-de9fa7181d44",
+      "48b9d141-81f5-3ff0-bfe6-0c43a47ff2a6",
       "1f34df9a-a7e7-3bae-8822-d45dc3fc7684",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
       "de0fdf26-c40a-30cc-8916-5af35fdf7ace",
@@ -4208,8 +4213,7 @@
       "4339e4cc-afbe-3098-b8ae-0d18ea391d3f",
       "0e7a2b08-00e1-35dd-bc8b-6b3530fd81aa",
       "a40638d5-e953-3922-b960-d034389ec155",
-      "d1ed574c-4403-3f99-9d71-19d618d733b7",
-      "481b178a-4806-32e9-8193-3bfc507b96c6"
+      "d1ed574c-4403-3f99-9d71-19d618d733b7"
     ],
     "AMZN": [
       "a04c3d9c-f841-3274-b6a4-4a2f620cbbd2",
@@ -6038,6 +6042,7 @@
       "6539cfaa-3bec-3738-b7b1-ebadd423cc84"
     ],
     "SMCI": [
+      "23e16283-4d13-38b4-aeab-a48c1942fe6d",
       "5440dd83-76fa-3c79-9135-a7b110ed9a99",
       "1a37ad9e-c634-3286-950e-2d42a7cb0498",
       "32a90b9f-2f1f-3642-9ba7-e749af0f3616",
@@ -6050,7 +6055,6 @@
       "be87bfbe-abc4-3f0c-a302-f38d4ce3f527",
       "46e7ed5f-547e-33bb-b993-e5a2fb389fb8",
       "254905b9-6719-3bcb-9318-a8369dd7bcc4",
-      "690abbfa-d4c6-34d2-8849-e4e2506502a3",
       "eff562ac-4e08-306b-ae96-924d247ad26c",
       "0ecb598b-1f05-38d8-b2eb-c26b40e76c71",
       "c51f1007-d4ba-3565-b8c9-fb4d78208c66",
@@ -6058,6 +6062,7 @@
       "ce9fe7e2-cc6b-382d-8a57-07dba1b6c23e",
       "93ac6044-aa90-3859-b3e8-ed25b0849707",
       "c81d54d5-04c9-33b8-a93c-97111f8b311c",
+      "690abbfa-d4c6-34d2-8849-e4e2506502a3",
       "70a14c01-e912-3fbf-9843-bb03019c5058",
       "23a19437-6cd2-393e-8a8f-3d8d1330c8ba",
       "3cb213ab-0993-3e9f-a9eb-11d036838431",
@@ -6092,25 +6097,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:58:56+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T17:59:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile weist darauf hin, dass Wall Street den Aktien von Alphabet (GOOGL) positive Bewertungen gibt, jedoch gibt sie keinen neuen Kursbewegungsgrund. Die strategische Reaktion auf die nächste Kerze bleibt unverändert, da keine dringende Handlung notwendig scheint.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:59:03+00:00",
       "symbol": "META",
@@ -8012,6 +7998,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T10:44:10+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T10:44:27+00:00",
+      "symbol": "SMCI",
+      "decision": "unveraendert",
+      "reason": "keine spezifischen Ereignisse erwähnt",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8105,7 +8110,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T10:39:31+00:00",
+    "time": "2026-12-29T10:44:30+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
