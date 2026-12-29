@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9360000035705567,
+  "fx_rate_to_eur": 0.9362999433997033,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3543,6 +3543,10 @@
     {
       "time": "2026-12-29T14:21:11+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T14:26:14+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -5012,6 +5016,7 @@
       "53b58e08-6b1c-37cb-b159-708132e1f365"
     ],
     "META": [
+      "65234a1a-0f4e-3bf8-b8c9-0f50e2625e51",
       "3232e91e-8999-3366-a94b-96ac9ef36a7f",
       "a54424df-c61b-3427-b01f-36b6471922d4",
       "6a9f9621-a396-31d3-a0ce-46a269564dd7",
@@ -5310,8 +5315,7 @@
       "2be02fe0-9679-49ed-9ed2-c19b28a20a82",
       "0bed8390-fbe7-3aee-8160-6b66d2ac6160",
       "a280e04c-8d5e-3e7f-91cf-2652330d9389",
-      "90a06bfc-005a-3881-97d4-80da92dff861",
-      "89aa833f-10a2-3870-9b1f-9ce36b3bf6a8"
+      "90a06bfc-005a-3881-97d4-80da92dff861"
     ],
     "JPM": [
       "bd87be02-871f-33c2-a330-8b6f8833596a",
@@ -6063,6 +6067,7 @@
     "TSLA": [
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
       "0b4c0167-9735-4c4d-bf3b-67a2e6a5d38e",
+      "deeeb218-6ebb-3549-8db5-edc261356e47",
       "33da28ae-821c-32e1-935f-96e6afcd2c8b",
       "b8db5a25-6d6f-38b6-96df-5855ec60c470",
       "6480f83b-5ca5-32c3-91b2-b090af0bfef3",
@@ -6076,11 +6081,11 @@
       "2d7d1d6f-1fe8-3f99-b23d-6b39ecd6d250",
       "bdf3399c-12b1-4746-a552-c9133b99f438",
       "016c4ae0-bf7d-3f58-87be-bdf558efdf79",
-      "33daac76-3898-3869-8036-7329cf2b93f3",
       "231d0a2b-59f3-3483-aa02-cc52c9a6ce6a",
       "9665edd1-abff-4d8e-950e-86c574b10551",
       "b7015cbe-ec41-36b4-a6cb-82496760da32",
       "8685f28a-14e8-3b72-972c-0470c4781700",
+      "33daac76-3898-3869-8036-7329cf2b93f3",
       "85e01721-59fb-3c04-9460-9f6a8c276908",
       "12b00251-a9a8-358d-b944-6e9f2d1f4f1b",
       "f446c75a-f5d6-30ba-b0e8-eea1248027b6",
@@ -6351,26 +6356,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T01:34:03+00:00",
-      "symbol": "MSFT",
-      "decision": "kauf_pausieren",
-      "reason": "Unsicherheit durch CEO-Kommentar über Wall Street’s biggest bet",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T01:34:06+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T01:34:09+00:00",
       "symbol": "AMZN",
@@ -8272,6 +8257,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T14:25:56+00:00",
+      "symbol": "META",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T14:26:06+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern berichten über unterschiedliche Themen, die unterschiedliche Auswirkungen auf das Unternehmen haben können. Da die Strategie auf Tageskerzen basiert und die aktuelle Situation neutral ist, lohnt es sich nicht, die Position z",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8366,7 +8371,7 @@
     "META": {
       "since": "2026-12-29T12:34:50+00:00",
       "timeframe": "1d",
-      "count": 2,
+      "count": 3,
       "reason": ""
     },
     "SMCI": {
@@ -8383,7 +8388,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T14:21:11+00:00",
+    "time": "2026-12-29T14:26:14+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
