@@ -117,7 +117,7 @@ class Forschung:
         kennung = buch.kennung(buch.BEDINGUNG, rules.bedingung_json(node), lage, a.get("symbol"))
         n = buch.anzahl(self.home.versuche, [kennung])
         beste = _auffaelligste(ergebnis)
-        urteil = "zu wenige Fälle für ein Urteil" if beste is None else (  # hier vor Kosten gerechnet, die muss der Vorsprung erst verdienen
+        urteil = "zu wenige Fälle oder zu wenige Quartale für ein Urteil" if beste is None else (  # hier vor Kosten gerechnet, die muss der Vorsprung erst verdienen
             "Vorsprung kleiner als die Kosten" if 0 < beste["vorsprung_pct"] <= _kosten(w) else
             werkstatt.urteil(beste["danach_pct"], beste["vorsprung_pct"], beste["zufall_p"], beste["faelle"], n * len(werkstatt.HORIZONTE)))
         neu, dort = {}, {}
@@ -136,7 +136,7 @@ class Forschung:
             dagegen = _bei(frueher, "gegen_kontrolle", tage)
             zu_sehen = _belegt(damals, "vorsprung_pct") and (not kontrolle or _belegt(dagegen, "abstand_je_jahr_pct"))
             damals |= {"abstand_je_jahr_pct": dagegen["abstand_je_jahr_pct"]} if dagegen else {}
-            urteil += f", in Branchen vor 2003 nach {tage} Tagen {'auch' if zu_sehen else 'nicht'} zu sehen"
+            urteil += f", in Branchen vor 2003 nach {tage} Tagen {'' if zu_sehen else 'nicht '}zu sehen"
         schon = self._schon(kennung)
         row = schon or self._eintragen(buch.BEDINGUNG, a["vermutung"], rules.bedingung_text(node), [kennung], urteil,
                                        {**(beste or {}), **({"gegenprobe": {"aktien": len(g), **dort}} if dort else {}),
