@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,442.08 |
 | **Depotwert gesamt** | **10,037.29** | **9,442.08** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.08 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.03 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9407 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.39
-- MSFT (aufwaerts): hold – Kurs 460.92
-- NVDA (volatil): hold – Kurs 139.69; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten nicht darauf hin, dass Nvidia direkt betroffen ist. Es handelt sich um eine Meinung über die potenzielle Auswirkung von chinesischen Maßnahmen auf Boeing, was Nvidia nicht betreffen sollte. Das aktuelle Lagebild bleibt neutral, mit nur geringfügigen Makro-Werteänderungen und )
-- AMZN (aufwaerts): hold – Kurs 273.45
-- GOOGL (abwaerts): hold – Kurs 285.20
-- META (aufwaerts): hold – Kurs 721.55; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht deutet auf potenzielle Unsicherheit hin, basierend auf Meinungen und Prognosen, ohne einen direkten, offiziellen Einfluss auf Meta. Die Strategie rechnet auf Tageskerzen, und es gibt derzeit keine klaren negative Indikatoren, die eine Veränderung des Handelns rechtfertigen.)
-- JPM (seitwaerts): hold – Kurs 311.04
-- XOM (aufwaerts): hold – Kurs 163.11
-- KO (aufwaerts): hold – Kurs 94.71
-- SPY (seitwaerts): hold – Kurs 735.25
-- SH (abwaerts): hold – Kurs 33.38
-- PSQ (abwaerts): hold – Kurs 26.58
-- ANT (ipo): hold – IPO: abwarten – Kurs 150.67 außerhalb der Kaufzone 145.43–150.53, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 383.64
-- PLTR (aufwaerts): hold – Kurs 207.25
-- COIN (abwaerts): hold – Kurs 95.19
-- AMD (aufwaerts): hold – Kurs 476.28
-- SMCI (abwaerts): hold – Kurs 26.36
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kein Signal
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 151.04 außerhalb der Kaufzone 145.47–150.60, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
