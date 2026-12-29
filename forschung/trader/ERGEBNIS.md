@@ -79,7 +79,28 @@ Berkshire -4,4 %, ARK -5,8 %, Paulson -9,6 %. Kein Wert ist belegt, auch die sch
 - Berkshires Meldung zum 30.09.2023 fällt weg, weil im Datensatz der Tag der Nachmeldung steht.
 - Nachgekauft ist nicht nachgemacht: Der Verwalter kaufte bis zu viereinhalb Monate früher, dazu fehlen Leerverkäufe, Geldbestand und ganze Firmen, wie sie Berkshire besitzt.
 
-## 5. Vier Regeln als Versuch fürs Paper-Trading eingereicht, alle abgelehnt
+## 5. Den zuletzt besten Verwaltern folgen (Nachtrag 3 des Prüfplans)
+
+3.497 US-Verwalter mit Auswahl, 23.744 Wertpapiere, bis Ende 2023, Stand `c9fb8e3`, ein Lauf, Selbsttests 6 von 6 bestanden. Kosten 0,17 % je Kauf und je Verkauf, alles ohne Dividenden, auch der S&P 500.
+
+| Regel | seit | pro Jahr | S&P 500 | Durchschnitt ohne Auswahl | Alpha gegen S&P 500 (t) | Hälften | Alpha gegen Durchschnitt (t) | Urteil |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| den 20 zuletzt besten Verwaltern folgen | 12/2015 | +9,8 % | +11,6 % | +9,9 % | -1,6 % (-0,64) | -2,9 % und -1,9 % | +1,0 % (0,48) | nein |
+| 50 Aktien, von denen ihre Halter am meisten überzeugt sind | 03/2014 | +7,2 % | +9,9 % | +6,3 % | -3,3 % (-1,17) | -2,3 % und -3,9 % | +1,1 % (0,60) | nein |
+| 50 Aktien, die am meisten Verwalter neu gekauft haben | 03/2014 | +7,6 % | +9,9 % | +6,4 % | -2,8 % (-1,38) | -2,9 % und -3,3 % | +1,8 % (1,11) | nein |
+
+**Die Guten bleiben nicht gut.** Vorsprung vor dem S&P 500 im nächsten Quartal, aufs Jahr gerechnet, ohne Kosten:
+
+| bestes Fünftel der letzten zwei Jahre | zweites | drittes | viertes | schlechtestes | bestes minus schlechtestes (t) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| -1,4 % | -1,0 % | -1,7 % | -1,3 % | +0,0 % | -1,4 % (-0,42) |
+
+- Das gilt für das Nachkaufen aus Meldungen, gekauft drei Monate nach dem Stichtag. Was die Verwalter selbst verdienen, mit früheren Käufen und Verkäufen, zeigt es nicht.
+- Vor dem Lauf fielen zwei Datenfehler auf (tausendfach falsche Kurse, übersehene Zusammenlegungen). Sie wurden behoben, bevor ein Ergebnis zu sehen war.
+- Einzelne Fehler blieben: Fusionen unter alter Nummer und ein übersehener Split. Überschlagen wäre die zweite Regel damit 0,4 Punkte pro Jahr besser und die dritte 0,2 schlechter.
+  Abspaltungen zählen als Verlust, das kostet Aktienkörbe grob 0,2 Punkte pro Jahr. Für ein anderes Urteil ist alles zu klein.
+
+## 6. Vier Regeln als Versuch fürs Paper-Trading eingereicht, alle abgelehnt
 
 Der Bot prüft jeden Versuch vorher auf 200 anderen Aktien (2003 bis 2023) mit seinem eigenen Ausstieg: Stop und Ziel 2:1. „Vorsprung“ ist gegen den Markt in denselben Tagen, nach Kosten.
 
@@ -100,7 +121,7 @@ Langsame Trendregeln kaufen auf den Aktien des Bots so selten, dass ein Versuch 
    hält, verliert auf Aktien nachweislich.
 3. **Der Vorsprung ist verschwunden, falls es ihn gab.** Alle fünf lagen bis Mitte 2014 vorn und danach nicht mehr.
 4. **Viele Gewinner heißt nicht Gewinn.** Connors' Regeln gewinnen bis zu 71 % der Trades, verlieren aber beim Verlust mehr als sie sonst gewinnen.
-5. **Nachmachen, was Berühmte kaufen, bringt höchstens den Markt.** Das zeigen die Fonds, die es mit echtem Geld tun, und die Nachrechnung mit den Meldungen selbst.
+5. **Nachmachen, was Berühmte kaufen, bringt höchstens den Markt.** Das zeigen die Fonds, die es mit echtem Geld tun, und die Nachrechnung mit den Meldungen selbst. Auch wer zuletzt vorn lag, ist kein besserer Wegweiser.
 
 ## Was es nicht beweist
 

@@ -150,7 +150,7 @@ dahinter. (3) Bei „Breite“ muss es die Aktie schon im Quartal davor gegeben 
 ## Versuche fürs Paper-Trading
 
 `bot_regeln.json` enthält die vier nicht widerlegten Regeln, die sich in der Regelsprache des Bots ausdrücken lassen (Wilcox, Minervini, Weinstein, O'Neil). Sie sind nicht belegt. Am 29.12.2026
-lehnte die Gegenprobe des Bots alle vier als Versuch ab (ERGEBNIS.md, Abschnitt 5). Er steigt mit Stop und Ziel nach der Grundregel 2:1
+lehnte die Gegenprobe des Bots alle vier als Versuch ab (ERGEBNIS.md, Abschnitt 6). Er steigt mit Stop und Ziel nach der Grundregel 2:1
 aus, nicht wie der Trader. Clenows Rangliste vergleicht alle Aktien miteinander, das kann die Regelsprache nicht.
 
 ## Grenzen
