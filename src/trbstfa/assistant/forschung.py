@@ -21,8 +21,9 @@ from .home import Home
 
 LESART = ("Entwickelt wird nur mit Kursen vor {jahr}, die Jahre danach bleiben der Schlussprüfung beim Vormerken vorbehalten. vorsprung: was es mehr "
           "brachte, als dieselbe Aktie im Schnitt in gleich vielen Tagen. zufall_p: Wahrscheinlichkeit, dass so ein Vorsprung ganz ohne Idee "
-          "entsteht. Bei {n} Versuchen überzeugt erst ein Wert unter {grenze:.4f}. signale_ohne_kauf: Das Ziel war nicht doppelt so weit weg wie der "
-          "Stop, oder der Kurs lag weniger als 1 % über dem Stop unter dem Tief der letzten zehn Tage.")
+          "entsteht. Bei {n} Versuchen überzeugt erst ein Wert unter {grenze:.4f}.")
+OHNE_KAUF = (" signale_ohne_kauf: Das Ziel war nicht doppelt so weit weg wie der Stop, oder der Kurs lag weniger als 1 % über dem Stop unter dem "
+             "Tief der letzten zehn Tage.")
 NACHLADEN = 300  # Sekunden, bis fehlende Kurse noch einmal versucht werden
 
 
@@ -107,7 +108,7 @@ class Forschung:
             out["ohne_diese_bedingung"] = {text: w.bewerten(spec, lage).zeile() for text, spec in teile}
         if a.get("symbol"):
             out["achtung"] = "Eine einzelne Aktie beweist nichts. Ohne symbol rechne ich über alle Aktien."
-        return {**out, "lesart": self._lesart(n), **({"ohne_kurse": fehlt} if fehlt else {})}
+        return {**out, "lesart": self._lesart(n) + OHNE_KAUF, **({"ohne_kurse": fehlt} if fehlt else {})}
 
     def vormerken(self, a: dict) -> object:
         """Erst die Entwicklungsjahre, dann einmal die Prüfjahre, dann das Labor. Durchgefallenes geht nur auf Wunsch des Anwenders weiter."""
@@ -122,7 +123,8 @@ class Forschung:
         rule = {"verluste_in_folge": a.get("widerlegt_nach_verlusten", 3), "verlust_pct": a.get("widerlegt_ab_verlust_pct", -5)}
         row = queue_idea(self.home.ideas, spec, a["warum"], rule, (a.get("regel") or {}).get("name", ""), buch.anzahl(self.home.versuche),
                          ergebnis["zahlen"].get("zufall_p"))
-        return {"vorgemerkt": row["name"] or spec.title(), "schlusspruefung": {"versuch": ergebnis["id"], "urteil": ergebnis["urteil"], **ergebnis["zahlen"]},
+        return {"vorgemerkt": row["name"] or spec.title(), "schlusspruefung": {"versuch": ergebnis["id"], "urteil": ergebnis["urteil"],
+                                                                              **{k: v for k, v in ergebnis["zahlen"].items() if k != "strategie"}},
                 "gilt_als_widerlegt": row["widerlegt_wenn"],
                 "was_jetzt_passiert": f"Das Labor testet sie beim nächsten Tagesabschluss ({evaluation_text(datetime.now(timezone.utc))}) an allen "
                                       "beobachteten Aktien und Marktlagen. Besteht sie, handelt der Bot sie ab dann im Paper-Trading. Sonst nicht."}
@@ -133,7 +135,10 @@ class Forschung:
         if schon := next((v for v in frueher if kennung in v["kennungen"]), None):
             return schon
         w, _ = self._werkstatt()
-        davor, _, _, _ = self._messen(w, {**a, "symbol": None}, [({}, spec)])
+        if any(buch.kennung(buch.STRATEGIE, spec.label(), lage, None) in v["kennungen"] for v in buch.alle(self.home.versuche)):
+            davor = w.bewerten(spec, lage)
+        else:
+            davor, *_ = self._messen(w, {**a, "symbol": None}, [({}, spec)])
         if (davor.netto <= 0 or davor.vorsprung <= 0) and not a.get("trotzdem"):
             raise ValueError(f"Nicht vorgemerkt: Schon in den Entwicklungsjahren {werkstatt.urteil(davor.netto, davor.vorsprung, 1.0, werkstatt.MIN_TRADES, 1)} "
                              f"({_zahlen(davor.zeile())}). Die Schlussprüfung bleibt dafür zu")

@@ -71,7 +71,7 @@ def kurz(path: Path, lehren: int = 6) -> str:
     if not eintraege:
         return ""
     bestanden = sum(bool(v["zahlen"].get("bestanden")) for v in eintraege if v["art"] == PRUEFUNG)
-    kopf = (f"Mein Versuchsbuch: {anzahl(path)} Vermutungen und Varianten gerechnet, {len(pruefungen(path))} Schlussprüfungen, "
-            f"{bestanden} bestanden (versuchsbuch).")
+    kopf = (f"Mein Versuchsbuch: {anzahl(path)} Vermutungen und Varianten gerechnet, Schlussprüfung bei {len(pruefungen(path))}, "
+            f"bestanden {bestanden} (Einzelheiten: versuchsbuch).")
     letzte = [f"- {v['time'][:10]}: {v['lehre']}" for v in eintraege if v["lehre"]][-lehren:]
     return "\n".join([kopf, *(["Zuletzt gelernt:"] + letzte if letzte else [])])
