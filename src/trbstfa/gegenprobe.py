@@ -73,6 +73,9 @@ def urteil(hier: str, vorsprung: float, p: float | None, neu: float, neu_p: floa
         return hier
     if vorsprung > mindestens and p is not None and p <= SIGNIFIKANT:
         return f"hält auch auf {aktien} neuen Aktien" if neu > mindestens and neu_p <= SIGNIFIKANT else f"auf {aktien} neuen Aktien nicht bestätigt"
+    if p is None:
+        besser = neu > mindestens and neu_p <= SIGNIFIKANT / max(versuche, 1)
+        return f"hier {hier}, auf {aktien} neuen Aktien {'deutlich besser als der Markt' if besser else 'kein belegter Vorsprung'}"
     if neu > mindestens and neu_p <= SIGNIFIKANT / max(versuche, 1):
         return f"{hier}, auf {aktien} neuen Aktien aber deutlich besser als der Markt"
     return hier
