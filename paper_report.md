@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,408.00 |
-| Marktwert Portfolio | 601.36 | 565.76 |
-| Liquidität (Cash) | 9,435.28 | 8,876.71 |
-| **Depotwert gesamt** | **10,036.64** | **9,442.47** |
+| Startkapital | 10,000.00 | 9,406.00 |
+| Marktwert Portfolio | 601.36 | 565.64 |
+| Liquidität (Cash) | 9,435.28 | 8,874.82 |
+| **Depotwert gesamt** | **10,036.64** | **9,440.46** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9408 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9406 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.40
+- AAPL (aufwaerts): hold – Kurs 343.40; 1 neue Meldung(en), Sprachmodell: unveraendert (Privatkeime, keine direkten Geschäftsrisiken für Apple.)
 - MSFT (aufwaerts): hold – Kurs 461.84
-- NVDA (volatil): hold – Kurs 140.11
+- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Meinung des Analysten, keine direkte Firmeneinflusslage.)
 - AMZN (aufwaerts): hold – Kurs 273.99
 - GOOGL (abwaerts): hold – Kurs 285.55
-- META (aufwaerts): hold – Kurs 722.07
+- META (aufwaerts): hold – Kurs 722.07; 1 neue Meldung(en), Sprachmodell: unveraendert (Makrolage stabil, keine direkten negativen Einflüsse auf Meta.)
 - JPM (seitwaerts): hold – Kurs 311.19
 - XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
@@ -26,11 +26,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9408 EUR.
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24
+- TSLA (seitwaerts): hold – Kurs 384.24; 2 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt betreffenden Firmenereignisse oder Kursrelevantes.)
 - PLTR (aufwaerts): hold – Kurs 208.53
-- COIN (abwaerts): hold – Kurs 96.40
+- COIN (abwaerts): hold – Kurs 96.40; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur ein allgemeiner Preisbewegungsverlauf und keine spezifische Firmenebene-Ereignis.)
 - AMD (aufwaerts): hold – Kurs 476.95
-- SMCI (abwaerts): hold – Kurs 26.34
+- SMCI (abwaerts): hold – Kurs 26.34; 1 neue Meldung(en), Sprachmodell: unveraendert (kein direkter Einfluss des genannten Ereignisses auf SMCI)
 
 ## Portfolio (gehaltene Wertpapiere)
 
