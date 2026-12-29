@@ -3443,6 +3443,10 @@
     {
       "time": "2026-12-29T12:44:53+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T12:47:50+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4017,8 +4021,8 @@
       "852f4822-2ff2-305a-bf4e-1e5d5cd7be0a",
       "a1461024-a3d9-3131-b5f8-15e25a37e1fb",
       "f755126e-bac6-3e61-8ecb-751996559309",
-      "35b48db9-d724-3a83-8bf5-27c0fab13baf",
       "3e45e3b8-d09c-3da9-ad94-61a0d2069518",
+      "35b48db9-d724-3a83-8bf5-27c0fab13baf",
       "42d5cb89-8964-31d8-98d6-4a6adbcdf8a8",
       "3b614c9f-f572-3ad2-b086-10da31236b0d",
       "0f14227e-9aab-39a6-866b-f126c3fa92d2",
@@ -6052,6 +6056,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "79e2bacf-adf6-3051-b4fa-2c7d9bf1cdff",
       "f8fa0d35-c34f-3193-ba6e-a2e52d17366a",
       "d2967541-d755-3074-9d0f-a27a941fb912",
       "af642669-abfb-3141-8357-ac52ae17893e",
@@ -6067,10 +6072,10 @@
       "5980293c-0117-34e4-8012-ce010291a43e",
       "668668a0-93f4-3055-8afe-ff5e38da0570",
       "809365a9-8aaa-35cc-9751-76bf387011fc",
-      "538b6d21-32d6-374a-ab28-ff4c535bd947",
       "d39b86ff-4643-4507-b7e4-888b4f88eb62",
       "c4f4c872-b75e-4c8f-902c-ae15b136bb9c",
       "1064d4b6-3da2-3c1f-9c77-a60736383680",
+      "538b6d21-32d6-374a-ab28-ff4c535bd947",
       "c3f1fecc-7e37-3504-90ba-273ed806963b",
       "d1446c6a-a286-3366-a143-64a186f36cda",
       "919b0e51-34ce-34fb-b54b-6c0983c700c4",
@@ -6107,14 +6112,14 @@
       "5c8348ce-0b02-3ed7-ac8d-e88fa5077347",
       "2dada888-0262-3b81-a23a-f033e18f15d0",
       "16031dfc-33ce-3c7b-9d6c-75e3237c2c6b",
-      "5c33d0c8-43ba-3097-95a7-1097e0872e03",
+      "8c2ac28f-0b17-33d8-8be6-d3ae41ff4092",
       "b9a0cecc-1776-3edc-8157-f0eeb757fd00",
       "1f3e07e9-710b-3fff-9491-3644f0a1458f",
       "3b1cdcf0-d0aa-334b-9042-dba51cba71e5",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
       "557b198e-91d3-3883-83f4-e15dc748f861",
+      "5c33d0c8-43ba-3097-95a7-1097e0872e03",
       "25d3cd68-77d9-3c95-9718-b1077f692e02",
-      "8c2ac28f-0b17-33d8-8be6-d3ae41ff4092",
       "6902d474-2ada-3940-ad7e-41ce4b7badc2",
       "9ad5a86e-12f4-345e-bcdf-f572116b596a",
       "c7e8a59f-1eb5-3c79-97d9-85883ba3e6de",
@@ -6216,16 +6221,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T19:48:59+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "positive Nachricht über Azure, die Potenzial für das Unternehmen offenbart und den Markt zum Wachstum motiviert. Dieses Ereignis könnte die strategische Grundlage für Microsoft ändern.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T19:49:09+00:00",
       "symbol": "AMZN",
@@ -8134,6 +8129,16 @@
       "asked": false,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T12:47:43+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Nur Hinweis, kein Nachkauf (nicht im Portfolio): COIN hat bereits Schwierigkeiten und eine negative Trendlinie, und die aktuelle Schlagzeile deutet auf eine weiter sinkende Quote hin. Allerdings ist die Aktie nicht im Portfolio, was das Risiko mindert. Es könnte sinnvoll sein, bei einem späten Tagesabschluss zu überlegen, ob man nachkaufen sollte,",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8233,7 +8238,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T12:44:53+00:00",
+    "time": "2026-12-29T12:47:50+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
