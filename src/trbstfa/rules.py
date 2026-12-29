@@ -68,7 +68,7 @@ class Groesse:
     vorlauf: Callable[[dict], int]  # Kerzen bis zum ersten Wert
     text: Callable[[dict], str] | None = None
     pruefen: Callable[[dict], str | None] | None = None  # Bedingung zwischen Parametern, Meldung oder None
-    markt: bool = False  # braucht neben den Kerzen der Aktie den Gesamtmarkt
+    markt: bool = False  # braucht mehr als die Kerzen der Aktie, den Gesamtmarkt oder Meldungen. Das sieht der Bot beim Handeln noch nicht
 
 
 REGISTRY: dict[str, Groesse] = {}
@@ -91,10 +91,12 @@ def catalog() -> list[dict]:
 class Reihen:
     """Kerzen eines Aufrufs mit Zwischenspeicher für alles, was schon berechnet ist.
     markt: Stand des Gesamtmarkts je Kerze, None vor seinem ersten Tag. breite(n): je Tag der Anteil der Aktien über ihrem Durchschnitt n.
-    Ohne sie bleiben die Größen des Markts unbekannt."""
+    meldungen: je Art die Tage, an denen etwas öffentlich wurde, aufsteigend: „bericht“, „meldung“ und „vorstand“ (dort mit einer Nummer je Käufer).
+    Ohne sie bleiben die Größen unbekannt, die sie brauchen."""
 
-    def __init__(self, bars: list[Bar], markt: Reihe | None = None, breite: Callable[[int], dict[date, float]] | None = None):
-        self.bars, self.markt, self.breite = bars, markt, breite
+    def __init__(self, bars: list[Bar], markt: Reihe | None = None, breite: Callable[[int], dict[date, float]] | None = None,
+                 meldungen: dict[str, list] | None = None):
+        self.bars, self.markt, self.breite, self.meldungen = bars, markt, breite, meldungen
         self._cache: dict[tuple, Reihe] = {}
 
     def __len__(self) -> int:
@@ -107,6 +109,10 @@ class Reihen:
 
     def feld(self, name: str) -> Reihe:
         return self.merken(("feld", name), lambda: [float(getattr(b, name)) for b in self.bars])
+
+    def gemeldet(self, art: str) -> list | None:
+        """Vermerkt wie feld(), dass eine Bedingung Meldungen braucht."""
+        return self.merken(("feld", "meldungen"), lambda: self.meldungen or {}).get(art)
 
     def wert(self, groesse: str, **params) -> Reihe:
         g = REGISTRY[groesse]
@@ -368,8 +374,36 @@ def _marktbreite(r, n):
     return [je_tag.get(b.time.date()) for b in r.bars]
 
 
+def _tage_seit(r, art):
+    """0 am Tag der Veröffentlichung, am Wochenende Gemeldetes zählt ab dem nächsten Handelstag. Vor der ersten bekannten Meldung unbekannt."""
+    tage, out, k, letzte = r.gemeldet(art) or [], [], 0, None
+    for i, b in enumerate(r.bars):
+        heute = b.time.date()
+        while k < len(tage) and tage[k] <= heute:
+            letzte = i if i or tage[k] == heute else None  # was vor der ersten Kerze lag, ist unbekannt lange her
+            k += 1
+        out.append(None if letzte is None else float(i - letzte))
+    return out
+
+
+def _vorstand_kaeufe(r, n):
+    kaeufe = r.gemeldet("vorstand")
+    if kaeufe is None:
+        return [None] * len(r)
+    tage, out, k, fenster = [b.time.date() for b in r.bars], [], 0, deque()
+    for i, heute in enumerate(tage):
+        while k < len(kaeufe) and kaeufe[k][0] <= heute:
+            fenster.append((i, kaeufe[k][1]))
+            k += 1
+        while fenster and fenster[0][0] <= i - n:
+            fenster.popleft()
+        out.append(float(len({wer for _, wer in fenster})) if i >= n and tage[i - n] >= VORSTAND_AB else None)
+    return out
+
+
 # Namen und Texte
 
+VORSTAND_AB = date(2006, 1, 1)  # so weit reichen die Meldungen über Käufe zurück
 def _de(value: float) -> str:
     return (str(int(value)) if value == int(value) and abs(value) < 1e15 else repr(float(value))).replace(".", ",")
 
@@ -417,6 +451,8 @@ def _feld(standard: str = "close") -> Param:
 
 
 KALENDER = ". Trifft alle Aktien zugleich und hilft deshalb nur zusammen mit etwas, das diese Aktie von anderen unterscheidet"
+MELDUNGEN = (". Zum Messen und Testen, der Bot bekommt Meldungen beim Handeln noch nicht. Oft wird nach Börsenschluss gemeldet, dann wirkt es erst am nächsten Tag. "
+             "Allein bringen Meldungen nichts, offen ist das Zusammenspiel mit dem Kurs")
 NUR_MESSEN = ". Zum Messen und Testen, der Bot sieht den Gesamtmarkt beim Handeln noch nicht"
 
 for _g in (
@@ -487,6 +523,14 @@ for _g in (
             _gegen_markt, lambda p: p["n"] + 1, lambda p: f"Vorsprung vor dem Markt über {p['n']} Kerzen in %", markt=True),
     Groesse("marktbreite_pct", f"Anteil aller Aktien über ihrem Durchschnitt n, 0 bis 100{KALENDER}{NUR_MESSEN}", (_n(50),), _marktbreite,
             lambda p: p["n"], lambda p: f"Anteil der Aktien über ihrem Durchschnitt {p['n']} in %", markt=True),
+    Groesse("tage_seit_bericht", f"Handelstage, seit die Firma zuletzt Quartalszahlen gemeldet hat, 0 am Tag selbst{MELDUNGEN}", (),
+            lambda r: _tage_seit(r, "bericht"), lambda p: 1, lambda p: "Handelstage seit den letzten Quartalszahlen", markt=True),
+    Groesse("tage_seit_meldung", "Handelstage seit der letzten Pflichtmeldung der Firma an die Börsenaufsicht (8-K: Quartalszahlen, Übernahme, Vertrag, "
+            f"Wechsel an der Spitze, Abschreibung und mehr), 0 am Tag selbst{MELDUNGEN}", (),
+            lambda r: _tage_seit(r, "meldung"), lambda p: 1, lambda p: "Handelstage seit der letzten Pflichtmeldung", markt=True),
+    Groesse("vorstand_kaeufe", "Wie viele verschiedene Vorstände und Aufsichtsräte in den letzten n Kerzen gemeldet haben, dass sie an der Börse eigene Aktien für "
+            f"mindestens 10.000 $ gekauft haben{MELDUNGEN}", (_n(20),), _vorstand_kaeufe, lambda p: p["n"] + 1,
+            lambda p: f"Vorstände mit gemeldeten Käufen in {p['n']} Kerzen", markt=True),
 ):
     register(_g)
 

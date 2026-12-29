@@ -230,6 +230,34 @@ class ToolTest(unittest.TestCase):
         self.assertIn("regel(", self.call(box, "versuchsbuch", suche="Notverkäufe")[0]["eintraege"][0]["zahlen"]["strategie"])
         self.assertEqual(list(self.home.state.iterdir()), [])  # state ist öffentlich, dort landet davon nichts
 
+    def test_a_reason_the_price_does_not_show(self):
+        """Nach einem Sturz geht es ohne Meldung aufwärts, mit Meldung nicht. Ohne die Meldungen fände das niemand."""
+        r, kurse, gemeldet = random.Random(5), markt(5, tage=1700), {}
+        for s, bars in kurse.items():
+            gemeldet[s], mal, schub = [bars[0].time.date().isoformat()], 1.0, {}
+            for t, b in enumerate(bars):
+                if t % 41 == 30:
+                    mal *= 0.9
+                    if r.random() < 0.5:
+                        gemeldet[s].append(b.time.date().isoformat())
+                    else:
+                        schub |= dict.fromkeys(range(t + 2, t + 12), 1.004)
+                mal *= schub.get(t, 1.0)
+                bars[t] = Bar(b.time, *(x * mal for x in (b.open, b.high, b.low, b.close)), b.volume)
+        sturz = {"links": {"groesse": "veraenderung_pct", "n": 1}, "vergleich": "<", "rechts": -7}
+        neu = {"links": {"groesse": "tage_seit_meldung"}, "vergleich": "<=", "rechts": 1}
+        frage = dict(bedingung={"alle": [sturz, {"nicht": neu}]}, kontrolle={"alle": [sturz, neu]}, vermutung="Ohne Grund gefallen, also Not eines Verkäufers")
+        text, ok = self.call(self.box(kurse), "bedingung_pruefen", **frage)
+        self.assertFalse(ok)
+        self.assertIn("keine Meldungen", text)
+        (self.home.data / "meldungen.json").write_text(json.dumps({s: {"bericht": [], "meldung": m, "vorstand": []} for s, m in gemeldet.items()}))
+        out, ok = self.call(self.box(kurse), "bedingung_pruefen", **frage)
+        self.assertTrue(ok, out)
+        zehn = next(z for z in out["danach"] if z["tage"] == 10)
+        self.assertGreater(zehn["vorsprung_pct"], 1)
+        self.assertLess(zehn["zufall_p"], 0.01)
+        self.assertGreater(next(z for z in out["gegen_kontrolle"] if z["tage"] == 10)["abstand_je_jahr_pct"], 1)
+
     def test_an_edge_that_ended_fails_the_final_check_once(self):
         box = self.box(markt(3, vorteil=0.006, bis=werkstatt.GRENZE, gleichlauf=0.003))
         text, ok = self.call(box, "strategie_vormerken", regel=regel(), warum="hielt nur früher")

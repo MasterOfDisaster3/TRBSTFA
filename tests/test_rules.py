@@ -4,7 +4,7 @@ import math
 import random
 import statistics
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 import pytest
 
@@ -62,9 +62,13 @@ def close_to(got, want):
 CUTS = [0, 1, 2, 3, 9, 14, 15, 26, 27, 52, 77, 78, 79, 120, 199, 251, 333]
 
 
+GEMELDET = [b.time.date() for i, b in enumerate(make_bars(350)) if i % 23 == 0]
+
+
 def with_market(bars):
-    """Kerzen samt einem Gesamtmarkt, der täglich ein halbes Promille steigt, und einer Marktbreite ab dem Tag n."""
-    return rules.Reihen(bars, [1.0005 ** i for i in range(len(bars))], lambda n: {b.time.date(): 40.0 + i % 7 for i, b in enumerate(bars) if i >= n - 1})
+    """Kerzen samt einem Gesamtmarkt, der täglich ein halbes Promille steigt, einer Marktbreite ab dem Tag n und Meldungen alle 23 Tage."""
+    return rules.Reihen(bars, [1.0005 ** i for i in range(len(bars))], lambda n: {b.time.date(): 40.0 + i % 7 for i, b in enumerate(bars) if i >= n - 1},
+                        {"bericht": GEMELDET[::3], "meldung": GEMELDET, "vorstand": [(tag, i % 4) for i, tag in enumerate(GEMELDET)]})
 
 
 @pytest.mark.parametrize("name,params", list(variants()))
@@ -410,6 +414,22 @@ def test_market_values_need_the_market():
     assert market == pytest.approx((1.0005 ** 10 - 1) * 100)
     assert rules.braucht_markt(rule({"nicht": bedingung}, GOOD)) and rules.braucht_markt(rule(GOOD, {"alle": [GOOD, bedingung]}))
     assert not rules.braucht_markt(rule(GOOD, GOOD))
+
+
+def test_filings_and_insider_purchases():
+    """Zählt ab dem Tag der Veröffentlichung, am Wochenende ab dem nächsten Handelstag. Was niemand weiß, bleibt offen."""
+    days = [d for d in (datetime(2024, 1, 1) + timedelta(i) for i in range(28)) if d.weekday() < 5]
+    bars, tag = [Bar(d, 10, 11, 9, 10, 1.0) for d in days], lambda t: date(2024, 1, t)
+    r = rules.Reihen(bars, meldungen={"bericht": [tag(10)], "meldung": [date(2023, 12, 20), tag(4), tag(13), tag(14)],
+                                      "vorstand": [(date(2023, 12, 1), 0), (tag(9), 1), (tag(11), 1), (tag(13), 2)]})
+    at = {d.day: i for i, d in enumerate(days)}
+    value = lambda name, day, **kw: r.wert(name, **kw)[at[day]]
+    assert [value("tage_seit_bericht", d) for d in (9, 10, 11, 15)] == [None, 0, 1, 3]
+    assert [value("tage_seit_meldung", d) for d in (1, 3, 4, 12, 15, 16)] == [None, None, 0, 6, 0, 1]  # vom 20. Dezember an zu zählen wäre geraten
+    assert [value("vorstand_kaeufe", d, n=5) for d in (5, 8, 9, 12, 15, 17, 18, 19, 22)] == [None, 0, 1, 1, 2, 2, 1, 1, 0]
+    plunge = V(W("tage_seit_meldung"), "<=", 1)
+    assert set(rules.trifft_zu(rules.bedingung({"nicht": plunge}), rules.Reihen(bars))) == {None}  # unbekannt ist nicht „keine Meldung“
+    assert rules.braucht_markt(rule(plunge, GOOD)) and rules.felder(rules.bedingung(plunge)) == {"meldungen"}
 
 
 def test_exactly_equal():

@@ -7,6 +7,8 @@ Auf 49 US-Branchen von 1946 bis 2002 war das der auffälligste von 22 messbaren 
 0,001). Auf 200 einzelnen Aktien von 2003 bis 2023 zeigte sich nichts (-0,04 %). Wer 22-mal sucht, findet auch einmal etwas durch Zufall. Deshalb hier die
 Prüfung auf Jahren, in denen diese Regel auf Branchen noch nicht gerechnet wurde.
 
+Ergebnis: [ERGEBNIS.md](ERGEBNIS.md).
+
 ## Prüfplan, eingecheckt vor der Rechnung
 
 **Daten:** dieselben 49 Branchen ([Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), nach Firmenwert gewichtet), 2003 bis

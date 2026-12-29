@@ -136,14 +136,14 @@ class ToolTest(unittest.TestCase):
 
     def test_other_years_are_part_of_the_verdict(self):
         frueher = markt(5, vorteil=0.008, gleichlauf=0.003)
-        for name, kurse, satz in (("mit Vorteil", frueher, "auch"), ("ohne", markt(6, gleichlauf=0.003), "nicht")):
+        for name, kurse, satz in (("mit Vorteil", frueher, "Tagen zu sehen"), ("ohne", markt(6, gleichlauf=0.003), "Tagen nicht zu sehen")):
             with self.subTest(name), mock.patch.object(gegenprobe, "MIN_BRANCHEN", 5):
                 for s, bars in kurse.items():
                     save_csv([Bar(b.time, b.close, b.close, b.close, b.close, 0) for b in bars], self.home.data / gegenprobe.FRUEHER / f"{s}.csv")
                 box = self.box(markt(2, vorteil=0.008, gleichlauf=0.003), markt(9, vorteil=0.008, gleichlauf=0.003))
                 got, ok = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, kontrolle={"nicht": GEFALLEN}, vermutung="Notverkäufe")
                 self.assertTrue(ok, got)
-                self.assertTrue(got["urteil"].endswith(f"{satz} zu sehen"), got["urteil"])
+                self.assertTrue(got["urteil"].endswith(satz), got["urteil"])
                 self.assertIn("in Branchen vor 2003 nach", got["urteil"])
                 self.assertEqual((got["fruehere_jahre"]["branchen"], len(got["fruehere_jahre"]["gegen_kontrolle"])), (12, 4))
         eintrag = versuchsbuch.alle(self.home.versuche)[0]
