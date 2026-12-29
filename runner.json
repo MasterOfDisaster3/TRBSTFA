@@ -3687,6 +3687,10 @@
     {
       "time": "2026-12-29T17:11:39+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T17:16:39+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3957,12 +3961,12 @@
     ],
     "MSFT": [
       "12b33d10-e9e8-4ee1-9e9e-b8ba9921d058",
+      "a87e1e99-0152-3b04-af46-341775232744",
       "b19831a5-093f-312b-ae14-426aeb9aae25",
       "8b54b7fb-829b-3aad-af5a-27d6d8b91e03",
       "a20e4861-4812-35e3-83ba-57caebae1d00",
       "cea56437-bbf6-3801-8993-c76b94c7c81e",
       "8451c1c4-9a44-3cc0-b3f2-2e8e197ee758",
-      "f676d756-8a1e-3ce6-8cd7-a0f7c1608989",
       "a49c7ada-c1c8-38a0-9de2-95e309504d76",
       "df88fd05-291a-3d40-93b3-fcd4446e6f8a",
       "289db476-f13a-386e-9238-00dbbf3ae8f9",
@@ -3975,6 +3979,7 @@
       "4557159d-9845-371b-822b-00162a18f682",
       "7327542c-e857-3e5e-b236-1b72f26f60fd",
       "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
+      "f676d756-8a1e-3ce6-8cd7-a0f7c1608989",
       "4b889776-e6fd-3e35-8f08-cc9a9a55d851",
       "4f8c3f9a-383d-34e1-bb81-fca8769edf2f",
       "4726900a-6062-31ff-86aa-1d677c8ac45d",
@@ -4254,8 +4259,7 @@
       "57e87ad2-6f87-3d5b-a108-09270993f566",
       "10dc95ca-ecbd-38f2-9748-a4e4dbb9cef3",
       "140693fd-6c38-33d1-a58d-208b47d44496",
-      "2cf6ec1e-a30f-3f22-9c16-9772cc72f91d",
-      "86405da7-be57-327c-a21f-42fac8bfe617"
+      "2cf6ec1e-a30f-3f22-9c16-9772cc72f91d"
     ],
     "NVDA": [
       "3617cc2e-e81a-346a-8da2-4c0d63a2de66",
@@ -4265,7 +4269,7 @@
       "09f33d45-961e-3095-aefb-4e09d849b323",
       "d11359d2-562e-3d06-9fa3-81f66875ba11",
       "94ffe0c3-ada3-30c4-b2c2-245fc11f82fe",
-      "cde6db55-e8af-3728-b902-2407a351c9fe",
+      "a90359a0-e896-3a14-8bfd-e8daecd6b98e",
       "bc0d733c-2ad6-343f-ae2e-7708455c7ba5",
       "beab1f39-3a63-3ccb-a582-0c9181f900e3",
       "721ab5d2-8398-32eb-8b2e-e2126c2ae939",
@@ -4276,6 +4280,7 @@
       "161db970-aeb2-3a3c-95e4-d461d2a1e6dc",
       "da3eeb7d-c154-3c9a-9cbe-3782c34c1246",
       "2889b8eb-1f4c-35e9-aa85-8a04825d5a1b",
+      "cde6db55-e8af-3728-b902-2407a351c9fe",
       "f26194a6-cf70-3654-9ba2-cc317626079f",
       "f14295df-b02c-31d5-8862-3ad315609dd2",
       "0bc30d7c-8b2c-3b8d-87dd-fd7eb73f7333",
@@ -4556,8 +4561,7 @@
       "8d25f6b6-95b9-385e-af43-2a4a70a59103",
       "011c2563-7976-3506-ad38-2556fe539e38",
       "7efd313a-9d01-3f41-a221-20b142e1d8bc",
-      "3c374908-c753-3df3-911b-3eb1d428f5f9",
-      "f22648c0-e01b-36fb-8a81-703afe88d075"
+      "3c374908-c753-3df3-911b-3eb1d428f5f9"
     ],
     "AMZN": [
       "fb855e62-d9b9-3a92-abb0-1e58ffef8dc3",
@@ -5922,8 +5926,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6534,46 +6538,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T17:11:15+00:00",
-    "MSFT": "2026-12-29T17:11:16+00:00",
-    "NVDA": "2026-12-29T17:11:19+00:00",
-    "AMZN": "2026-12-29T17:11:20+00:00",
-    "GOOGL": "2026-12-29T17:11:23+00:00",
-    "META": "2026-12-29T17:11:22+00:00",
-    "JPM": "2026-12-29T17:11:19+00:00",
-    "XOM": "2026-12-29T17:11:23+00:00",
-    "KO": "2026-12-29T17:11:24+00:00",
-    "SPY": "2026-12-29T17:11:26+00:00",
-    "SH": "2026-12-29T17:11:04+00:00",
-    "PSQ": "2026-12-29T17:11:25+00:00",
-    "ANT": "2026-12-29T17:11:31+00:00",
-    "TSLA": "2026-12-29T17:11:31+00:00",
-    "PLTR": "2026-12-29T17:11:31+00:00",
-    "COIN": "2026-12-29T17:11:36+00:00",
-    "AMD": "2026-12-29T17:11:36+00:00",
-    "SMCI": "2026-12-29T17:11:33+00:00"
+    "AAPL": "2026-12-29T17:16:16+00:00",
+    "MSFT": "2026-12-29T17:16:15+00:00",
+    "NVDA": "2026-12-29T17:16:21+00:00",
+    "AMZN": "2026-12-29T17:16:20+00:00",
+    "GOOGL": "2026-12-29T17:16:23+00:00",
+    "META": "2026-12-29T17:16:18+00:00",
+    "JPM": "2026-12-29T17:16:20+00:00",
+    "XOM": "2026-12-29T17:16:13+00:00",
+    "KO": "2026-12-29T17:16:24+00:00",
+    "SPY": "2026-12-29T17:16:28+00:00",
+    "SH": "2026-12-29T17:15:54+00:00",
+    "PSQ": "2026-12-29T17:16:21+00:00",
+    "ANT": "2026-12-29T17:16:30+00:00",
+    "TSLA": "2026-12-29T17:16:32+00:00",
+    "PLTR": "2026-12-29T17:16:32+00:00",
+    "COIN": "2026-12-29T17:16:08+00:00",
+    "AMD": "2026-12-29T17:16:35+00:00",
+    "SMCI": "2026-12-29T17:16:27+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T13:03:37+00:00",
-      "symbol": "KO",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T13:05:10+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen weisen neutral positive Indikationen auf und geben keinen Grund zur Eile, die laufende Strategie zu ändern. Die technische Analyse zeigt neutralen Momentumbereich, der erst mit der nächsten Kerze sichtbar wird.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T13:05:14+00:00",
       "symbol": "NVDA",
@@ -8479,6 +8464,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T17:16:20+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "der Text weist weder klare positive noch negative Trends hin und bezieht sich auf zukünftige Entwicklungen, keine offiziell angekündigten Firmenereignisse.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T17:16:22+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8486,15 +8490,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 155.08,
+      "last": 155.52,
       "anchor": 114.48,
       "zone": [
-        145.87,
-        151.41
+        145.92,
+        151.5
       ],
       "action": "abwarten",
-      "why": "Kurs 155.08 außerhalb der Kaufzone 145.87–151.41, kein Ausbruch",
-      "time": "2026-12-29T17:11:31+00:00"
+      "why": "Kurs 155.52 außerhalb der Kaufzone 145.92–151.50, kein Ausbruch",
+      "time": "2026-12-29T17:16:30+00:00"
     }
   },
   "news_block": {
@@ -8602,7 +8606,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T17:11:39+00:00",
+    "time": "2026-12-29T17:16:39+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
