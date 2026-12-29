@@ -595,8 +595,8 @@ def _attempt_stocks(state: Path, runner: dict, known: dict, fetch) -> dict[str, 
 
 def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
             brain: Brain | None = None, clear_pending: bool = True, recorder=None, luck=None) -> str:
-    """Strategielabor. luck: Glücksgrenze (glueck.py), sonst aus den langen Kursen gerechnet. clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie
-    eine Kerze ab dem Vormerk-Tag enthalten (Tagesabschluss). Läufe nach einer Widerlegung räumen nichts ab."""
+    """Strategielabor. luck: Glücksgrenze (glueck.py), sonst aus den langen Kursen gerechnet.
+    clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie eine Kerze ab dem Vormerk-Tag enthalten (Tagesabschluss). Läufe nach einer Widerlegung räumen nichts ab."""
     fees = fees or FeeModel()
     state_dir.mkdir(parents=True, exist_ok=True)
     rep_path = state_dir / "repertoire.json"
@@ -738,6 +738,10 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
             if label in rules and bar and bar > entry.get("widerlegt_wenn_bar", ""):
                 entry["widerlegt_wenn"], entry["quelle"] = rules[label], "Sprachmodell"
                 entry["widerlegt_wenn_bar"] = bar
+    for symbol, entries in before.items():  # gerade nicht überwachte Aktien kommen später vielleicht wieder dran, die Glücksgrenze gilt auch dort
+        for regime, spec in entries.items() if symbol not in series else ():
+            if luck.grund(spec, regime):
+                del repertoire[symbol][regime]
     lernen.note_dropped(book, {s: e for s, e in before.items() if s in series}, repertoire, now)
     lernen.grade(book, repertoire, now)
     if clear_pending and market:

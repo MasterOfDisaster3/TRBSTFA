@@ -52,12 +52,16 @@ class LuckTest(unittest.TestCase):
 
     def test_lab_takes_nothing_beyond_the_limit(self):
         data = {**self.data, "SPY": synthetic(1300, 9)}
+        old = next(s for s in candidate_grid() if glueck.Glueck(self.state, self.data.__getitem__, 0.08).grund(s, "aufwaerts"))
+        self.state.mkdir(exist_ok=True)
+        (self.state / "repertoire.json").write_text(json.dumps({"FREMD": {"aufwaerts": {"family": old.family, "params": list(old.params)}}}))
         run_lab(self.state, list(data), fetch=data.__getitem__)
         zahlen = json.loads((data_dir(self.state) / "glueck.json").read_text())["zahlen"]
         self.assertTrue(zahlen)
         book = json.loads((self.state / "lernbuch.json").read_text())
         self.assertTrue(all(e["zufall_p"] <= 0.25 for e in book["versuche"].values()))
         rep = json.loads((self.state / "repertoire.json").read_text())
+        self.assertEqual(rep["FREMD"], {})  # auch bei Aktien, die gerade nicht überwacht werden
         for symbol, entries in rep.items():
             for regime, e in entries.items() if symbol != "_history" else ():
                 p = zahlen[f"{glueck.StrategySpec.of(e).label()}|{regime}"]
