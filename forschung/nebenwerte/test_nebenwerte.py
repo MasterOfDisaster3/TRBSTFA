@@ -30,6 +30,14 @@ def test_ausreisser_fallen_weg_und_bleibende_spruenge_werden_ueberbrueckt():
     assert np.allclose(nw.clean(half)[0], half)
 
 
+def test_falsch_verrechnete_dividende_zaehlt_nicht_eine_echte_schon():
+    close = np.array([100.0, 101, 102, 80, 81, 82])
+    adj = close * np.array([0.3, 0.6, 0.6, 0.8, 0.8, 1.0])  # Tag 1: verdoppelt ohne Kursrückgang, Tag 3: echte Sonderdividende, Tag 5: +25 % erfunden
+    fixed, wrong = nw.dividends(close, adj)
+    r = fixed[1:] / fixed[:-1] - 1
+    assert wrong == 2 and r == pytest.approx([0.01, 1 / 101, 80 / 102 * 4 / 3 - 1, 1 / 80, 1 / 81])
+
+
 def test_merkmale_kennen_nur_die_vergangenheit():
     d = daily()
     fx = pd.Series(1.0, pd.date_range("2003-01-01", "2026-12-31"))

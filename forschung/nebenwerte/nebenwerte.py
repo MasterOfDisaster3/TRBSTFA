@@ -85,6 +85,16 @@ def firm_sizes(t: dict[str, pd.DataFrame]) -> list[str]:
 
 # Teil B: ein Datensatz je Aktie und Monat
 
+def dividends(close: np.ndarray, adj: np.ndarray) -> tuple[np.ndarray, int]:
+    """(Kurse, falsche Ausschüttungen). Nach Abspaltungen rechnet Yahoo alte Kurse herunter, alte Dividenden aber nicht.
+
+    Fällt der Kurs bei einer Ausschüttung über 8 % nicht einmal halb so stark wie nötig, zählt an dem Tag nur die Bewegung des Kurses."""
+    paid = (adj[1:] / close[1:]) / (adj[:-1] / close[:-1])
+    wrong = (paid > 1.08) & (close[1:] / close[:-1] - 1 > (1 / paid - 1) / 2)
+    lift = np.where(wrong, paid, 1.0)
+    return adj * np.append(np.cumprod(lift[::-1])[::-1], 1.0), int(wrong.sum())
+
+
 def clean(adj: np.ndarray) -> tuple[np.ndarray, np.ndarray, int, int]:
     """(Kurse, brauchbare Tage, entfernte Ausreißer, überbrückte Sprünge).
 
@@ -110,9 +120,10 @@ def half_spread(high: np.ndarray, low: np.ndarray, close: np.ndarray) -> np.ndar
     return np.concatenate((np.sqrt(np.maximum(4 * (c[:-1] - mid[:-1]) * (c[:-1] - mid[1:]), 0)) / 2, [np.nan]))
 
 
-def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[dict[str, np.ndarray], int, int]:
+def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[dict[str, np.ndarray], tuple[int, int, int]]:
     """Je Monat, was am Monatsende bekannt war, und die Kurse der Ausführung danach. d: high, low, close, adj, volume."""
-    fixed, ok, spikes, bridged = clean(d["adj"].to_numpy())
+    paid, wrong = dividends(d["close"].to_numpy(), d["adj"].to_numpy())
+    fixed, ok, spikes, bridged = clean(paid)
     d = d.assign(adj=fixed)[ok]
     rate = fx.reindex(d.index, method="ffill").to_numpy()
     close, adj, vol = d["close"].to_numpy(), d["adj"].to_numpy() * rate, d["volume"].to_numpy()
@@ -138,7 +149,7 @@ def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[di
             out[key][i] = adj[hit[0]] if bought else adj[np.searchsorted(day, a) - 1]
             if key == "exec":
                 out["alive"][i] = 1.0 if bought else 0.0
-    return out, spikes, bridged
+    return out, (spikes, bridged, wrong)
 
 
 def simulate(score: np.ndarray, buy: np.ndarray, keep: np.ndarray, can: np.ndarray, r: np.ndarray, cost: np.ndarray, extra: np.ndarray,
@@ -290,20 +301,21 @@ def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodInde
         fx[cur] = rate(cur)
     if "GBp" in {v["waehrung"] for v in info.values()}:
         fx["GBp"] = rate("GBP") / 100
-    parts, country, spikes, bridged, short = [], [], 0, 0, 0
+    parts, country, errors, short = [], [], np.zeros(3, int), 0
     for s, v in info.items():
         path = folder / "europa" / "kurse" / f"{s}.csv.gz"
         d = read(path) if path.exists() else pd.DataFrame()
         if len(d) < WINDOW + 60:
             short += 1
             continue
-        f, a, b = features(d, fx[v["waehrung"]], months)
+        f, found = features(d, fx[v["waehrung"]], months)
         parts.append(f)
         country.append(v["land"])
-        spikes, bridged = spikes + a, bridged + b
+        errors += found
     x = {k: np.column_stack([p[k] for p in parts]) for k in parts[0]}
     return x, np.array(country), months, [f"{len(parts)} Aktien mit Kursen, {short} ohne oder mit zu kurzer Reihe",
-                                          f"{spikes} Tage als Ausreißer entfernt, {bridged} bleibende Sprünge überbrückt"]
+                                          f"{errors[0]} Tage als Ausreißer entfernt, {errors[1]} bleibende Sprünge überbrückt, "
+                                          f"{errors[2]} falsch verrechnete Ausschüttungen berichtigt"]
 
 
 def coverage(p: Panel) -> list[str]:

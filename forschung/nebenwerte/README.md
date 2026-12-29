@@ -68,4 +68,6 @@ Woche später, und ein Abschlag von 30 % auf jede Aktie, die von der Börse vers
   Praktiker oder Imtech fehlen ganz). Sie fehlen in der Regel und im Vergleich. Trotzdem gilt die Zeit bis 2018 als unsicher, deshalb muss auch die Zeit ab
   2019 für sich im Plus liegen.
 - Kurse kleiner Firmen enthalten Fehler. Sprünge über 150 % oder unter -75 %, die binnen fünf Tagen zurückgehen, werden entfernt. Ein bleibender Tagessprung
-  über 300 % oder unter -95 % ist fast immer eine vergessene Umrechnung und zählt als Rendite null. Beides wird gezählt.
+  über 300 % oder unter -95 % ist fast immer eine vergessene Umrechnung und zählt als Rendite null. Nach Abspaltungen verrechnet Yahoo alte Dividenden falsch
+  und erfindet Gewinne. Fällt der Kurs bei einer Ausschüttung über 8 % nicht einmal halb so stark wie nötig, zählt nur die Bewegung des Kurses. Alles drei
+  wird gezählt.
