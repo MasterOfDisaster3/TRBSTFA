@@ -107,7 +107,10 @@ def trades(teile: list[w.Abschnitt], node, faktor: float | None) -> dict:
     if not punkte:
         return {"signale": signale, "trades": 0}
     mittel, p = w.beleg(punkte, vergleich)
-    return {"signale": signale, "trades": len(punkte), "netto_pct": round(sum(netto) / len(netto), 2), "vorsprung_pct": round(mittel, 2), "zufall_p": p and round(p, 4)}
+    mitte = sorted(q for q, _ in punkte)[len(punkte) // 2]
+    haelfte = lambda ts: round(sum(ts) / len(ts), 2) if ts else None
+    return {"erste_haelfte_pct": haelfte([x for q, x in punkte if q < mitte]), "zweite_haelfte_pct": haelfte([x for q, x in punkte if q >= mitte]), "ab": f"{mitte[0]} Q{mitte[1] + 1}",
+            "signale": signale, "trades": len(punkte), "netto_pct": round(sum(netto) / len(netto), 2), "vorsprung_pct": round(mittel, 2), "zufall_p": p and round(p, 4)}
 
 
 def main() -> None:
@@ -123,7 +126,7 @@ def main() -> None:
     for name, r in out.items():
         beste = min(r["danach"], key=lambda z: z["zufall_p"] if z["zufall_p"] is not None else 1, default={})
         print(f"{name:52} {beste.get('faelle', 0):5} Fälle, nach {beste.get('tage')} Tagen {beste.get('vorsprung_pct')} % (p {beste.get('zufall_p')}) | "
-              + " | ".join(f"{s}: {x.get('trades')} von {x['signale']}, {x.get('vorsprung_pct')} % (p {x.get('zufall_p')})" for s, x in r["trades"].items()))
+              + " | ".join(f"{s}: {x.get('trades')} von {x['signale']}, {x.get('vorsprung_pct')} % (p {x.get('zufall_p')}, {x.get('erste_haelfte_pct')}/{x.get('zweite_haelfte_pct')})" for s, x in r["trades"].items()))
 
 
 if __name__ == "__main__":
