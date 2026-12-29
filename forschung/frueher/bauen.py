@@ -49,13 +49,13 @@ def kerzen(tage: list[tuple[str, float | None]]) -> list[Bar]:
     return out
 
 
-def bauen(quelle: Path, ziel: Path) -> dict[str, str]:
+def bauen(quelle: Path, ziel: Path, von: str = VON, bis: str = BIS) -> dict[str, str]:
     """{Branche: erster Tag mit Kurs}."""
     if quelle.is_dir():
         quelle = next(p for p in sorted(quelle.rglob("*")) if p.suffix.lower() == ".csv" and p.name.lower().startswith("49_industry"))
     namen, tage = tabelle(quelle.read_text(encoding="latin-1"))
-    start = next(i for i, (tag, _) in enumerate(tage) if tag >= VON)
-    tage = [t for t in tage[max(0, start - WARMUP):] if t[0] < BIS]
+    start = next(i for i, (tag, _) in enumerate(tage) if tag >= von)
+    tage = [t for t in tage[max(0, start - WARMUP):] if t[0] < bis]
     ziel.mkdir(parents=True, exist_ok=True)
     beginn = {}
     for nr, name in enumerate(namen):
@@ -65,7 +65,7 @@ def bauen(quelle: Path, ziel: Path) -> dict[str, str]:
             beginn[name] = bars[0].time.date().isoformat()
     if len(beginn) < MIN_BRANCHEN:
         raise ValueError(f"Nur {len(beginn)} Branchen mit Kursen, gebraucht werden {MIN_BRANCHEN}")
-    (ziel / AB).write_text(json.dumps(dict.fromkeys(beginn, VON)), encoding="utf-8")
+    (ziel / AB).write_text(json.dumps(dict.fromkeys(beginn, von)), encoding="utf-8")
     return beginn
 
 

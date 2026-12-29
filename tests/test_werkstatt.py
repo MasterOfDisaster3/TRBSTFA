@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from statistics import fmean
 from unittest import mock
 
 from test_assistant import Script, home_in
@@ -90,6 +91,43 @@ class MeasureTest(unittest.TestCase):
         self.assertAlmostEqual(breite[tag], 100 * sum(drueber) / 22)
         self.assertNotIn(kurse["S0"][48].time.date(), breite)
         self.assertEqual(werkstatt.Markt(dict(list(kurse.items())[:5])).breite(50), {})  # fünf Aktien sind kein Markt
+
+    def test_competitors_are_the_other_firms_of_the_group(self):
+        kurse = markt(8, tage=600)
+        namen = list(kurse)
+        gruppen = {s: "A" if i < 5 else "B" for i, s in enumerate(namen[:-1])} | {namen[-2]: "C"}
+        bericht = kurse[namen[1]][300].time.date()
+        b = werkstatt.Branchen(gruppen, lambda: kurse, {namen[1]: {"bericht": [bericht]}, namen[7]: {"bericht": [bericht]}})
+        eigene = kurse[namen[0]]
+        branche, tage = b.fuer(namen[0], eigene), [k.time.date() for k in eigene]
+        renditen = [fmean(kurse[s][t].close / kurse[s][t - 1].close - 1 for s in namen[1:5]) for t in range(1, 600)]
+        self.assertAlmostEqual(branche["stand"][-1], math.prod(1 + x for x in renditen))
+        self.assertIsNone(branche["stand"][0])  # am ersten Tag gibt es noch keine Rendite
+        (tag, reaktion), = branche["berichte"]  # die eigene Branche, nicht die andere
+        self.assertEqual(tag, tage[301])  # bekannt erst, wenn der Tag danach vorbei ist
+        k, gesamt = kurse[namen[1]], werkstatt.Markt({s: kurse[s] for s in gruppen}).verlauf(kurse[namen[1]], kurse[namen[1]])
+        self.assertAlmostEqual(reaktion, (k[301].close / k[299].close - gesamt[301] / gesamt[299]) * 100)
+        self.assertEqual(b.fuer(namen[1], eigene)["berichte"], [])  # der eigene Bericht zählt nicht
+        self.assertIsNone(b.fuer(namen[-1], eigene))  # Branche unbekannt
+        self.assertIsNone(b.fuer(namen[-2], eigene))  # zu wenige Wettbewerber
+
+    def test_who_joins_later_does_not_change_the_past(self):
+        """Werte eines Tages bleiben gleich, wenn alle Kurse danach fehlen, auch wenn später weitere Wettbewerber dazukommen."""
+        kurse = markt(9, tage=700, aktien=8)
+        gruppen, eigene, schnitt = dict.fromkeys(list(kurse)[:-1], "A") | {"S7": "C"}, kurse["S0"], kurse["S0"][400].time
+        for s, ab in (("S4", 250), ("S5", 450), ("S6", 450)):
+            kurse[s] = kurse[s][ab:]
+        gemeldet = {s: {"bericht": [b.time.date() for b in bars[20::40]]} for s, bars in kurse.items()}
+
+        def werte(bis):
+            pool = {s: k for s, bars in kurse.items() if (k := [b for b in bars if b.time <= bis])}
+            b = werkstatt.Branchen(gruppen, lambda: pool, gemeldet)
+            r = rules.Reihen(pool["S0"], branche=lambda: b.fuer("S0", pool["S0"]))
+            return [r.wert(name, n=20)[:380] for name in ("branche_veraenderung_pct", "gegen_branche_pct", "branchenberichte_pct")]
+        voll, gekuerzt = werte(eigene[-1].time), werte(schnitt)
+        for a, b in zip(voll, gekuerzt):
+            self.assertTrue(any(x is not None for x in a))
+            self.assertEqual(a, b)
 
     def test_before_its_first_day_the_market_is_unknown(self):
         """Sonst sähe es aus, als hätte der Markt sich dort nicht bewegt."""
@@ -219,8 +257,8 @@ class ToolTest(unittest.TestCase):
         self.assertEqual(idee["versuche"], versuchsbuch.anzahl(self.home.versuche))
         self.assertLess(idee["zufall_p"], 0.05)
         self.assertFalse(self.call(box, "strategie_vormerken", regel=regel(), warum="noch einmal")[1])
-        self.assertTrue(self.call(box, "lehre_festhalten", versuch=got["schlusspruefung"]["versuch"], lehre="Panik wird aufgeholt")[1])
-        self.assertFalse(self.call(box, "lehre_festhalten", versuch="gibtsnicht", lehre="x")[1])
+        self.assertTrue(self.call(box, "lehre_festhalten", lehren=[{"versuch": got["schlusspruefung"]["versuch"], "lehre": "Panik wird aufgeholt", "einfach": "Nach Panik geht es hinauf."}])[1])
+        self.assertFalse(self.call(box, "lehre_festhalten", lehren=[{"versuch": "gibtsnicht", "lehre": "x", "einfach": "x"}])[1])
         self.assertIn("Panik wird aufgeholt", prompt.situation(self.home))
         log, _ = self.call(box, "versuchsbuch")
         self.assertIn("Vorsprung", log["eintraege"][0])
@@ -229,6 +267,43 @@ class ToolTest(unittest.TestCase):
         self.assertIn("fürs Labor", log["warten_auf_den_start"][0])
         self.assertIn("regel(", self.call(box, "versuchsbuch", suche="Notverkäufe")[0]["eintraege"][0]["zahlen"]["strategie"])
         self.assertEqual(list(self.home.state.iterdir()), [])  # state ist öffentlich, dort landet davon nichts
+
+    def test_a_reason_the_price_does_not_show(self):
+        """Nach einem Sturz geht es ohne Meldung aufwärts, mit Meldung nicht. Ohne die Meldungen fände das niemand."""
+        r, kurse, gemeldet = random.Random(5), markt(5, tage=1700), {}
+        for s, bars in kurse.items():
+            gemeldet[s], mal, schub = [bars[0].time.date().isoformat()], 1.0, {}
+            for t, b in enumerate(bars):
+                if t % 41 == 30:
+                    mal *= 0.9
+                    if r.random() < 0.5:
+                        gemeldet[s].append(b.time.date().isoformat())
+                    else:
+                        schub |= dict.fromkeys(range(t + 2, t + 12), 1.004)
+                mal *= schub.get(t, 1.0)
+                bars[t] = Bar(b.time, *(x * mal for x in (b.open, b.high, b.low, b.close)), b.volume)
+        sturz = {"links": {"groesse": "veraenderung_pct", "n": 1}, "vergleich": "<", "rechts": -7}
+        neu = {"links": {"groesse": "tage_seit_meldung"}, "vergleich": "<=", "rechts": 1}
+        frage = dict(bedingung={"alle": [sturz, {"nicht": neu}]}, kontrolle={"alle": [sturz, neu]}, vermutung="Ohne Grund gefallen, also Not eines Verkäufers")
+        text, ok = self.call(self.box(kurse), "bedingung_pruefen", **frage)
+        self.assertFalse(ok)
+        self.assertIn("keine Meldungen", text)
+        (self.home.data / "meldungen.json").write_text(json.dumps({s: {"bericht": [], "meldung": m, "vorstand": []} for s, m in gemeldet.items()}))
+        out, ok = self.call(self.box(kurse), "bedingung_pruefen", **frage)
+        self.assertTrue(ok, out)
+        zehn = next(z for z in out["danach"] if z["tage"] == 10)
+        self.assertGreater(zehn["vorsprung_pct"], 1)
+        self.assertLess(zehn["zufall_p"], 0.01)
+        self.assertGreater(next(z for z in out["gegen_kontrolle"] if z["tage"] == 10)["abstand_je_jahr_pct"], 1)
+
+    def test_another_control_counts_as_another_try(self):
+        box, frage = self.box(markt(4, tage=1300)), dict(bedingung=GEFALLEN, vermutung="Drei schwache Tage")
+        kontrolle = lambda tag: {"alle": [GEFALLEN, {"links": {"groesse": "wochentag"}, "vergleich": "=", "rechts": tag}]}
+        versuch = lambda tag: self.call(box, "bedingung_pruefen", **frage, kontrolle=kontrolle(tag))[0]["versuch"]
+        erster, zweiter = versuch(1), versuch(2)
+        self.assertNotEqual(erster, zweiter)
+        self.assertEqual([versuch(1), versuch(2)], [erster, zweiter])
+        self.assertEqual(versuchsbuch.anzahl(self.home.versuche), 2)
 
     def test_an_edge_that_ended_fails_the_final_check_once(self):
         box = self.box(markt(3, vorteil=0.006, bis=werkstatt.GRENZE, gleichlauf=0.003))
@@ -249,18 +324,22 @@ class ToolTest(unittest.TestCase):
 
     def test_an_experiment_needs_no_proof_and_leaves_the_sealed_years_closed(self):
         box = self.box({})
-        got, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
+        text, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
+        self.assertEqual((ok, "lässt sich nicht sagen" in text), (False, True), text)  # ohne Kurse weiß niemand, ob es bloß Zufall wäre
+        self.enterContext(mock.patch.object(forschung.Forschung, "_hoechstens_ein_viertel", return_value=None))
+        got, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe", trotzdem=True)
         self.assertTrue(ok, got)
         self.assertIn(f"nach {testbetrieb.WEAK_TRADES} Trades", got["gilt_als_widerlegt"])  # genau das, was der Testbetrieb auch tut
-        self.assertTrue(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe")[1])
-        self.assertFalse(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe")[1])
+        self.assertTrue(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe", trotzdem=True)[1])
+        self.assertFalse(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe", trotzdem=True)[1])
         rows = ideas.chat_ideas(self.home.ideas)
         self.assertEqual([(r["experiment"], r["marktlage"], r["zufall_p"]) for r in rows], [(True, "abwaerts", None), (True, "volatil", None)])
         self.assertEqual(versuchsbuch.pruefungen(self.home.versuche), [])
 
     def test_the_ai_reads_how_its_experiments_are_doing(self):
+        self.enterContext(mock.patch.object(forschung.Forschung, "_hoechstens_ein_viertel", return_value=None))
         box, day, book = self.box({}), "2026-12-29", {}
-        self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
+        self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe", trotzdem=True)
         idee = ideas.chat_ideas(self.home.ideas)[0]
         spec, other = StrategySpec.of(idee), StrategySpec("rsi_reversion", (2, 10, 60))
         testbetrieb.add_ideas(book, [(spec, idee["marktlage"])], "denker", day)

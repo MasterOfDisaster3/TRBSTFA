@@ -8,6 +8,7 @@ Ein Versuch ist eine Strategie für eine Marktlage. Vier Quellen:
 
 Alle laufen jeden Tag auf dem Papier auf jeder überwachten Aktie mit, gemessen am Markt in denselben Tagen (lernen.py). Kauft der Bot, nimmt
 er den Versuch, mit dem er am seltensten gekauft hat. Grundregel 2:1, Positionsgröße, Cash-Reserve und Verlustgrenze gelten wie sonst.
+Hinein kommt nur, was in den Jahren vor 2024 bei höchstens einem Viertel auch Glück gewesen sein kann (glueck.py).
 Schwache Versuche fallen heraus, dafür kommen andere nach. Ein Versuch, der gut liegt, ist noch lange nicht bewiesen: Unter Hunderten
 sieht immer einer gut aus. „Bewährt“ wird er erst nach den strengen Regeln in lernen.py.
 """
@@ -28,10 +29,9 @@ from .regime import REGIMES, classify
 from .strategies import MAX_SIGNAL_AGE, RULE, StrategySpec, candidate_grid, signal_age
 
 SLOTS = 24             # Versuche je Marktlage aus geschärften und neuen Regeln
-TRIES = 12             # so viele Entwürfe je freiem Platz, bis einer handelt
+MAX_DRAFTS = 500       # so viele Entwürfe je Marktlage und Tag. An der Glücksgrenze scheitern je nach Marktlage 50 bis 93 von 100
 MAX_IDEAS = 40         # Ideen der KI zusätzlich, je Quelle
-MIN_PAST_TRADES = 20   # so oft soll ein Entwurf früher gekauft haben, sonst liefert er auch künftig nichts
-RARE_PAST_TRADES = 3   # in seltenen Marktlagen genügt der Entwurf, der noch am öftesten gekauft hat
+MIN_PAST_TRADES = 3    # so oft muss ein Entwurf auf den überwachten Aktien gekauft haben, sonst liefert er auch künftig nichts
 WEAK_TRADES = 30       # ab hier fällt ein Versuch, der schlechter liegt als der Markt
 STALE_DAYS = 60        # ohne Ergebnis Platz machen
 FEW_TRADES = 5         # weniger sind in dieser Zeit kein Ergebnis
@@ -175,21 +175,22 @@ def watched(book: dict) -> dict[tuple[StrategySpec, str], str]:
     return {(StrategySpec.of(e), e["marktlage"]): e["seit"] for e in book.get("versuche", {}).values()}
 
 
-def add_ideas(book: dict, ideas: list[tuple[StrategySpec, str | None]], origin: str, today: str) -> None:
-    """Ideen der KI laufen in ihrer Marktlage mit, ohne Angabe in allen. Die ältesten machen Platz. Kein Name und kein Grund: Der Ordner ist öffentlich."""
+def add_ideas(book: dict, ideas: list[tuple], origin: str, today: str) -> None:
+    """Ideen der KI, (Strategie, Marktlage) und falls schon gerechnet die Glückszahl. Sie laufen in ihrer Marktlage mit, ohne Angabe in allen.
+    Die ältesten machen Platz. Kein Name und kein Grund: Der Ordner ist öffentlich."""
     pool, known = book.setdefault("versuche", {}), _known(book)
-    for spec, only in ideas:
+    for spec, only, *p in ideas:
         for regime in [only] if only in REGIMES else REGIMES:
             if key_of(spec.label(), regime) not in known:
-                pool[key_of(spec.label(), regime)] = _entry(spec, regime, origin, today)
+                pool[key_of(spec.label(), regime)] = _entry(spec, regime, origin, today, p=p[0] if p else None)
     mine = [k for k, e in pool.items() if e["herkunft"] == origin and e["stand"] == "laeuft"]
     for key in mine[:-MAX_IDEAS * len(REGIMES)]:
         _drop(book, key, "Platz für neuere Ideen", today)
 
 
-def _entry(spec: StrategySpec, regime: str, origin: str, today: str, parent: str | None = None) -> dict:
+def _entry(spec: StrategySpec, regime: str, origin: str, today: str, parent: str | None = None, p: float | None = None) -> dict:
     return {"family": spec.family, "params": list(spec.params), "marktlage": regime, "herkunft": origin, "seit": today, "stand": "laeuft",
-            **({"aus": parent} if parent else {})}
+            **({"aus": parent} if parent else {}), **({"zufall_p": p} if p is not None else {})}
 
 
 def _known(book: dict) -> set[str]:
@@ -252,38 +253,54 @@ class Past:
         return len(rows) if t is None or t > REFUTED_T else 0
 
 
-def refill(book: dict, past: Past, today: str, seed: str) -> None:
+def gate(book: dict, luck, today: str) -> None:
+    """Wirft hinaus, was die Glücksgrenze reißt. Bewährtes hat seinen Beweis schon nach dem Start erbracht."""
+    from .glueck import erlaubt, text
+    for key, e in list(book.get("versuche", {}).items()):
+        if e["stand"] == "bewaehrt":
+            continue
+        if "zufall_p" not in e:
+            if not luck.bereit():
+                continue  # ungeprüft wird nicht gekauft (Choice), geprüft wird morgen
+            e["zufall_p"] = luck.p(StrategySpec.of(e), e["marktlage"])
+        if not erlaubt(e["zufall_p"]):
+            _drop(book, key, text(e["zufall_p"]), today)
+
+
+def refill(book: dict, past: Past, luck, today: str, seed: str) -> None:
     """Füllt freie Plätze, abwechselnd geschärft und neu. Gleicher Tag und Stand ergeben dieselben Entwürfe, auf dem Mac wie in der Vertretung."""
+    from .glueck import erlaubt
+    if not luck.bereit():
+        return
     pool, known, rng = book.setdefault("versuche", {}), _known(book), random.Random(seed)
+    count = book["entwuerfe"] = {}
     for regime in REGIMES:
         free = SLOTS - sum(e["marktlage"] == regime and e["herkunft"] not in AI for e in pool.values())
-        parents = _parents(book, regime)
-        for i in range(free):
-            best = (RARE_PAST_TRADES - 1, None, None)
-            for _ in range(TRIES):
-                parent = rng.choice(parents) if i % 2 == 0 else None
-                try:
-                    spec = sharpen(parent, rng) if parent else fresh(rng)
-                except rules.RuleError:
-                    continue  # verstellter Wert liegt außerhalb der Grenzen
-                if key_of(spec.label(), regime) in known:
-                    continue
-                count = past.trades(spec, regime)
-                if count > best[0]:
-                    best = (count, spec, parent)
-                if count >= MIN_PAST_TRADES:
-                    break
-            _, spec, parent = best
-            if spec:
-                key = key_of(spec.label(), regime)
-                known.add(key)
-                pool[key] = _entry(spec, regime, "geschaerft" if parent else "neu", today, parent.label() if parent else None)
+        parents, drafts = _parents(book, regime), 0
+        taken, tested = 0, 0
+        while taken < free and drafts < MAX_DRAFTS:
+            drafts += 1
+            parent = rng.choice(parents) if taken % 2 == 0 else None
+            try:
+                spec = sharpen(parent, rng) if parent else fresh(rng)
+            except rules.RuleError:
+                continue  # verstellter Wert liegt außerhalb der Grenzen
+            key = key_of(spec.label(), regime)
+            if key in known:
+                continue
+            known.add(key)
+            tested, p = tested + 1, luck.p(spec, regime)
+            if erlaubt(p) and past.trades(spec, regime) >= MIN_PAST_TRADES:
+                pool[key] = _entry(spec, regime, "geschaerft" if parent else "neu", today, parent.label() if parent else None, p)
+                taken += 1
+        count[regime] = {"geprueft": tested, "aufgenommen": taken}
 
 
-def evolve(book: dict, series: dict[str, list[Bar]], market: list[Bar], max_stop: float, today: str) -> None:
+def evolve(book: dict, series: dict[str, list[Bar]], market: list[Bar], max_stop: float, today: str, luck) -> None:
     """Einmal je Tag nach der Beobachtung."""
     judge(book, today)
-    refill(book, Past(series, market, max_stop), today, f"{today}:{len(book.get('verworfen', []))}")
+    gate(book, luck, today)
+    refill(book, Past(series, market, max_stop), luck, today, f"{today}:{len(book.get('verworfen', []))}")
 
 
 # Kaufen
@@ -296,8 +313,10 @@ class Choice:
         self.bought = purchases(runner)
 
     def candidates(self, regime: str | None) -> list[StrategySpec]:
-        """Gibt es für die Marktlage Bewährtes, gilt nur das. Sonst zuerst, was am seltensten gekauft wurde, danach der bessere Vorsprung."""
-        mine = [(k, e) for k, e in self.pool.items() if e["marktlage"] == regime]
+        """Gibt es für die Marktlage Bewährtes, gilt nur das. Sonst zuerst, was am seltensten gekauft wurde, danach der bessere Vorsprung.
+        Was die Glücksgrenze reißt oder noch nicht daran gemessen wurde, bleibt außen vor."""
+        from .glueck import erlaubt
+        mine = [(k, e) for k, e in self.pool.items() if e["marktlage"] == regime and (e["stand"] == "bewaehrt" or erlaubt(e.get("zufall_p")))]
         proven = [(k, e) for k, e in mine if e["stand"] == "bewaehrt"]
 
         def rank(item):
@@ -357,7 +376,7 @@ def uebersicht(state: Path | str) -> list[dict]:
         spec = StrategySpec.of(e)
         return {"label": spec.label(), "titel": spec_title(key), "marktlage": e["marktlage"], "herkunft": e["herkunft"], "aus": e.get("aus"),
                 "seit": e["seit"], "trades": seen.get("trades") or 0, "laufend": seen.get("laufend") or 0, "netto_pct": seen.get("netto_pct"),
-                "vorsprung_pct": seen.get("vorsprung_pct"), "kaeufe": bought[key], "stand": e["stand"], "grund": e.get("grund")}
+                "vorsprung_pct": seen.get("vorsprung_pct"), "kaeufe": bought[key], "zufall_p": e.get("zufall_p"), "stand": e["stand"], "grund": e.get("grund")}
     active = [row(k, e, book.get("beobachtet", {}).get(k) or {}) for k, e in book.get("versuche", {}).items()]
     active.sort(key=lambda r: (r["stand"] != "bewaehrt", r["trades"] == 0, -(r["vorsprung_pct"] or 0.0)))
     return active + [row(key_of(StrategySpec.of(e).label(), e["marktlage"]), e, e) for e in reversed(book.get("verworfen", []))]

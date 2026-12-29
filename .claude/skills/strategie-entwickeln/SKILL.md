@@ -21,5 +21,6 @@ Lies zuerst `docs/ERKENNTNISSE.md` und die Ergebnisse in `forschung/`. Vieles is
 5. **Fair vergleichen:** Entwickeln nur vor `werkstatt.GRENZE`, gegen den Markt in denselben Tagen und gegen Kaufen und Halten, über
    viele Aktien. Die Zahl der Versuche mitschreiben. Wer hundert Varianten probiert, findet zufällig eine gute.
 6. **Ergebnis festhalten,** auch wenn es schlecht ist: Ordner in `forschung/` mit Skript und `ERGEBNIS.md` (Datum, Daten, Zahl der Versuche,
-   Netto-Ergebnis, was es nicht beweist). Kursdaten nicht einchecken.
+   Netto-Ergebnis, was es nicht beweist). Kursdaten nicht einchecken. War es eine Prüfung mit festem Plan zu einer Idee aus dem Versuchsbuch, kommt das Ergebnis
+   dort dazu: `versuchsbuch.nachpruefen(home.versuche, kennung, bestanden, "ein einfacher Satz")`. Sonst bleibt sie in der App offen.
 7. **Paper-Trading entscheidet.** Erst wer dort hält, was der Test versprach, bleibt.

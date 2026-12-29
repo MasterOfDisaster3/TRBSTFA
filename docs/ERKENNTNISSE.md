@@ -43,6 +43,7 @@ Einzelheiten: [forschung/rundschau/ERGEBNIS.md](../forschung/rundschau/ERGEBNIS.
    anderen Aktien (2003 bis 2023) lag der Kauf nach Kosten 0,21 % je Trade hinter dem Markt: [forschung/ruecksetzer](../forschung/ruecksetzer/ERGEBNIS.md).
    Auch 20 oder 60 Tage zu halten hilft nicht belegbar (301 weitere Aktien): [forschung/haltedauer](../forschung/haltedauer/ERGEBNIS.md).
    Hoher Umsatz beim Ausverkauf, die stärkste Spur der KI, macht es nicht belegbar besser: [forschung/umsatz](../forschung/umsatz/ERGEBNIS.md).
+   Auch ein Verlust am Freitag erholt sich nicht belegbar besser als an anderen Tagen: [forschung/freitag](../forschung/freitag/ERGEBNIS.md).
    → Folge: Der Denker misst seine Ideen jetzt am Markt in denselben Tagen. Vorher hielt er Erholungen des ganzen Markts für ein Muster. Außerdem
    rechnet er jede Idee sofort auf 200 anderen Aktien nach ([forschung/gegenprobe](../forschung/gegenprobe/README.md)).
 

@@ -137,7 +137,7 @@ def rejects(book: dict):
 
     def reason(spec: StrategySpec, regime: str) -> str | None:
         stand, proof, _ = verdict(spec, regime, seen.get(f"{spec.label()}|{regime}"))
-        return proof if stand == "pausiert" else None
+        return f"schlechter als der Markt, {proof}" if stand == "pausiert" else None
     return reason
 
 

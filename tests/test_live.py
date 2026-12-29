@@ -35,6 +35,14 @@ class NewsAndIdeasTests(unittest.TestCase):
         self.assertEqual(rule_review([{"title": "X agrees to acquire Y"}])["decision"], "neu_pruefen")
         self.assertEqual(rule_review([{"title": "Shares edge higher"}])["decision"], "unveraendert")
 
+    def test_a_long_reason_ends_with_a_whole_sentence(self):
+        class Chatty:
+            def _complete(self, system, user):
+                return json.dumps({"decision": "neu_pruefen", "reason": "Die Behörde prüft z. B. Verträge mit Kunden in Europa. " * 5 + "Offen bleibt, wie die Aufsichtsbehörde entscheidet"})
+        r = model_review(Chatty(), "AAA", "x", [{"title": "Probe widens", "time": ""}])
+        self.assertTrue(r["reason"].endswith("in Europa."))
+        self.assertLessEqual(len(r["reason"]), 300)
+
     def test_model_review_falls_back_on_garbage(self):
         class Bad:
             def _complete(self, s, u):

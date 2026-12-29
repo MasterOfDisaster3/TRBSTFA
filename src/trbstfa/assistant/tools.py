@@ -450,7 +450,7 @@ class Toolbox:
                  "Mit kontrolle auch: Liegt es an dem Grund, den ich vermute? Reichen Schlusskurse, Kalender und Markt, auch auf Branchen von 1946 bis 2002.",
                  _schema(("bedingung", "vermutung"), bedingung={"type": "object", "description": "eine BEDINGUNG, Schreibweise in regel_bausteine"},
                          kontrolle={"type": "object", "description": "eine zweite BEDINGUNG: dieselbe Lage, nur ohne den vermuteten Grund, etwa derselbe Verlust an "
-                                                                     "anderen Tagen. Zählt nicht als eigene Vermutung"},
+                                                                     "anderen Tagen. Zählt nicht als eigene Vermutung, eine andere Kontrolle zur selben Bedingung schon"},
                          vermutung=why, marktlage=regime, symbol=SYMBOL), self.forschung.bedingung_pruefen),
             Tool("strategie_testen", "Strategie im Backtest prüfen", "Rechnet eine Strategie, auf Wunsch in mehreren Varianten, mit Stop, Ziel und "
                  "Kosten wie beim Bot, gegen den Markt in denselben Tagen und gegen Kaufen und Halten. Zeigt, in welcher Marktlage und in welchen "
@@ -459,9 +459,11 @@ class Toolbox:
                          varianten={"type": "object", "description": f'Werte für Platzhalter, z. B. {{"n": [2, 3, 5]}} für "$n" in parameter oder regel, '
                                                                      f"höchstens {MAX_VARIANTEN} Kombinationen"},
                          vermutung=why, symbol=SYMBOL, marktlage=regime), self.forschung.testen),
-            Tool("lehre_festhalten", "Lehre festhalten", "Schreibt zu einem Versuch, was ich daraus für die nächsten Ideen lerne, auch und gerade wenn "
-                 "er gescheitert ist.", _schema(("versuch", "lehre"), versuch={"type": "string", "description": "Kennung des Versuchs"},
-                                                lehre={"type": "string", "description": "höchstens 400 Zeichen, allgemeiner als das Ergebnis selbst"}),
+            Tool("lehre_festhalten", "Lehre festhalten", "Schreibt zu Versuchen, was ich daraus lerne, auch und gerade wenn sie gescheitert sind. Gehört zu jedem Versuch, "
+                 "auch mehrere auf einmal.", _schema(("lehren",), lehren={"type": "array", "items": _schema(
+                     ("versuch", "einfach"), versuch={"type": "string", "description": "Kennung des Versuchs"},
+                     lehre={"type": "string", "description": "für meine nächsten Ideen, höchstens 400 Zeichen, allgemeiner als das Ergebnis. Nur weglassen, wenn schon eine dasteht"},
+                     einfach={"type": "string", "description": "dasselbe für den Anwender: ein Satz in Alltagssprache, höchstens 200 Zeichen, ohne Fachwörter und Kennzahlen"})}),
                  self.forschung.lehre_festhalten),
             Tool("regel_bausteine", "Größen für eigene Regeln ansehen", "Alle Größen, aus denen ich eigene Regeln zusammensetzen kann "
                  "(Durchschnitte, RSI, Ichimoku, Fibonacci, Volumen, Schwankung, Nacht gegen Sitzung, Kalender, Vergleich mit dem Markt …), "
@@ -477,10 +479,10 @@ class Toolbox:
                  self.forschung.vormerken),
             Tool("experiment_starten", "Experiment fürs Paper-Trading", "Lässt den Bot eine Strategie mit Spielgeld ausprobieren, auch wenn nichts bewiesen "
                  "ist, auf Wunsch nur in einer Marktlage. Dafür ist das Paper-Trading da: Diese Kurse kennt noch niemand. Je verschiedener die "
-                 "Experimente, desto mehr lerne ich. Braucht keine Schlussprüfung, aber genug Trades, und auf den neuen Aktien darf sie nicht schon "
-                 "widerlegt sein.",
+                 "Experimente, desto mehr lerne ich. Braucht keine Schlussprüfung, aber genug Trades, und der Zufallswert (zufall_p) darf auf den "
+                 "eigenen und auf den neuen Aktien höchstens 0,25 sein.",
                  _schema(("vermutung",), baustein=family, parameter=params, regel=own, marktlage=regime, vermutung=why,
-                         trotzdem={"type": "boolean", "description": "true nur, wenn der Anwender den Einwand kennt und es trotzdem will"}),
+                         trotzdem={"type": "boolean", "description": "true nur, wenn der Anwender den Einwand kennt und es trotzdem will. Hebt die Grenze von 25 % Zufall nicht auf"}),
                  self.forschung.experiment_starten),
             Tool("idee_zurueckziehen", "Idee zurückziehen", "Nimmt ein Experiment oder eine vorgemerkte Strategie zurück, solange der Bot noch nicht "
                  "damit begonnen hat, etwa weil neue Zahlen dagegen sprechen. Was sich der Anwender gewünscht hat, nur mit seinem Einverständnis.",

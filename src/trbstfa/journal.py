@@ -34,6 +34,12 @@ CREATE TABLE IF NOT EXISTS dividends (
     currency TEXT NOT NULL,
     fx_rate_to_eur REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS splits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    time TEXT NOT NULL,
+    symbol TEXT NOT NULL,
+    factor REAL NOT NULL CHECK (factor > 0)
+);
 """
 
 
@@ -70,6 +76,19 @@ class Journal:
                 " VALUES (?, ?, ?, ?, ?, ?)",
                 (time.isoformat(), symbol, gross, withholding_tax, currency, fx_rate_to_eur),
             )
+
+    def record_split(self, time: datetime, symbol: str, factor: float) -> None:
+        """factor: neue Stücke je alter Aktie"""
+        with self.conn:
+            self.conn.execute("INSERT INTO splits (time, symbol, factor) VALUES (?, ?, ?)", (time.isoformat(), symbol, factor))
+
+    def split_factor(self, symbol: str, after: datetime, until: datetime | None = None) -> float:
+        """Neue Stücke je alter Aktie aus allen Splits zwischen zwei Zeitpunkten."""
+        out = 1.0
+        for time, factor in self.conn.execute("SELECT time, factor FROM splits WHERE symbol = ?", (symbol,)):
+            if after < datetime.fromisoformat(time) and (until is None or datetime.fromisoformat(time) <= until):
+                out *= factor
+        return out
 
     def fills(self, year: int | None = None) -> list[Fill]:
         query = "SELECT time, symbol, side, quantity, price, currency, fees, fx_rate_to_eur, order_reason FROM fills"
