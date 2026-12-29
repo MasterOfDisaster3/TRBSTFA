@@ -32,6 +32,7 @@ from .chart import ASSETS, DECISION_TEXT, ChartData, _parse, assets, embed, fill
 from .paths import account_dir, broker_of
 from .plan import next_check
 from .regime import classify
+from .strategies import readable
 from .trades import MIN_RATIO, TOLERANCE, summary, trade_rows
 
 AREAS = ("home", "portfolio", "chart", "history", "plan", "chat", "profile")
@@ -67,10 +68,10 @@ def feed(state: Path, runner: dict) -> list[dict]:
            for n in runner.get("news_log", []) if n.get("time") and n.get("decision") != "nicht_gefragt"]
     out += [{"t": seconds(n["time"]), "kind": "meldung", "symbol": None, "title": n["title"], "text": n["body"], "acted": True}
             for n in runner.get("notifications", []) if n.get("time")]
-    out += [{"t": seconds(f["time"]), "kind": "widerlegung", "symbol": f.get("symbol"), "text": f.get("reason", ""), "code": f.get("strategy"),
+    out += [{"t": seconds(f["time"]), "kind": "widerlegung", "symbol": f.get("symbol"), "text": f.get("reason", ""), "code": readable(f.get("strategy")),
              "title": "Strategie widerlegt" if f.get("widerlegt") else "Strategie bestätigt", "acted": bool(f.get("widerlegt"))}
             for f in runner.get("falsify_log", []) if f.get("time")]
-    out += [{"t": seconds(h["time"]), "kind": "labor", "symbol": h.get("symbol"), "regime": h.get("regime"), "code": h.get("strategy"),
+    out += [{"t": seconds(h["time"]), "kind": "labor", "symbol": h.get("symbol"), "regime": h.get("regime"), "code": readable(h.get("strategy")),
              "title": {"neu": "Neue Strategie", "verbessert": "Strategie verbessert", "verworfen": "Strategie verworfen"}[h["action"]],
              "text": h.get("note", ""), "acted": True}
             for h in view.load(state / "repertoire.json", {}).get("_history", []) if h.get("action") in ("neu", "verbessert", "verworfen")]
@@ -118,7 +119,7 @@ def account(state: Path, now: datetime) -> dict:
         "rule": {"min": MIN_RATIO, "tolerance": TOLERANCE}, "feed": feed(state, runner),
         "settings": {"level": snap.risk_level, "position_pct": prof.max_position_pct, "stop_pct": prof.stop_pct * 100, "reserve_pct": prof.cash_reserve_pct,
                      "horizon_end": snap.horizon_end, "dip_buy": prof.dip_buy},
-        "next_check": next_check(now), "names": {s: name_of(s) for s in {*snap.watchlist, *(t["symbol"] for t in rows)}},
+        "pruefung": view.pruefung(state, now), "next_check": next_check(now), "names": {s: name_of(s) for s in {*snap.watchlist, *(t["symbol"] for t in rows)}},
         "lessons": [*lessons[-1].get("lessons", []), *lessons[-1].get("missed", [])] if lessons else [],
     }
 
@@ -211,7 +212,8 @@ def page(data: str = "", start: str = "TRBApp.mount(document.getElementById('app
 
 def app_payload(data: AppData, frames=("1d",)) -> dict:
     """Alle Daten für eine Seite ohne Server. Fällt der Chart aus, bleiben Konto und Verlauf trotzdem sichtbar."""
-    out = {"account": account(data.state, data.now()), "generated": int(data.now().timestamp())}
+    # Ohne Server wäre die Warnung nach kurzer Zeit falsch
+    out = {"account": {**account(data.state, data.now()), "pruefung": None}, "generated": int(data.now().timestamp())}
     try:
         out |= {"market": data.market(), "charts": static_payload(data, frames)}
     except Exception as exc:

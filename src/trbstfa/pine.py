@@ -9,6 +9,7 @@ Ergebnisse weichen daher leicht ab.
 from __future__ import annotations
 
 from .regime import REGIMES
+from .strategies import RULE, StrategySpec
 
 
 def _signal(var: str, family: str, params: list) -> list[str]:
@@ -74,7 +75,10 @@ def to_pine(symbol: str, entries: dict) -> str:
         if not entry:
             continue
         var = f"s{i}"
-        lines.append(f"// {regime}: {entry['family']}{tuple(entry['params'])}")
+        lines.append(f"// {regime}: {StrategySpec.of(entry).title()}")
+        if entry["family"] == RULE:
+            lines.append("// Eigene Regeln übersetzt der Bot nicht nach Pine, hier fehlen ihre Signale")
+            continue
         lines += _signal(var, entry["family"], entry["params"])
         (shorts if entry["family"].startswith("short_") else conds).append(f'(regime == "{regime}" and {var})')
     lines += [

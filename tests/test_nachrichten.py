@@ -54,7 +54,7 @@ class SearchTest(unittest.TestCase):
                     item("Ohne Datum", "Blatt E", date=""), item("Kaputtes Datum", "Blatt F", date="gestern"))
         out, ok = self.search(feed, thema="  Waffenruhe   Ukraine ")
         self.assertTrue(ok, out)
-        self.assertEqual([x["titel"] for x in out["treffer"]], ["Waffenruhe  VEREINBART", "Gespräche laufen"])
+        self.assertEqual([x["titel"] for x in out["treffer"]], ["Waffenruhe VEREINBART", "Gespräche laufen"])
         first = out["treffer"][0]
         self.assertEqual((first["quelle"], first["auch_bei"]), ("Blatt C", ["Blatt B"]))
         self.assertIsNotNone(datetime.fromisoformat(first["zeit"]).tzinfo)

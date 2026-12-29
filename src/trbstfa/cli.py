@@ -69,6 +69,10 @@ def main(argv: list[str] | None = None) -> int:
     watch.add_argument("--config", default="config.toml", help="für das Sprachmodell (optional)")
     watch.add_argument("--once", action="store_true", help="nur einen Durchlauf")
 
+    vt = sub.add_parser("vertretung", help="Auf GitHub: weiterhandeln, solange der Rechner schweigt")
+    vt.add_argument("--state", default="state")
+    vt.add_argument("--minutes", type=int, default=320)
+
     tfs = sub.add_parser("tf-study", help="Timeframe-Studie: bestes Zeitraster und Prüfintervall")
     tfs.add_argument("--state", default="state")
     tfs.add_argument("--symbols", default=",".join(DEFAULT_WATCHLIST))
@@ -180,6 +184,10 @@ def main(argv: list[str] | None = None) -> int:
         from .monitor import brain_from_config, broker_options
         fees = broker_options(Path(args.state), accounts.config(args.config))["fees"]
         print(run_lab(Path(args.state), _symbols(args), fees=fees, brain=brain_from_config(args.config)))
+        return 0
+    if args.command == "vertretung":
+        from .monitor import stand_in
+        print("weiter" if stand_in(Path(args.state), DEFAULT_WATCHLIST, args.minutes) else "fertig")
         return 0
     if args.command == "paper-step":
         from .broker import accounts

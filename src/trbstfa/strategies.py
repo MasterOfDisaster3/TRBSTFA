@@ -11,6 +11,9 @@ from dataclasses import dataclass
 from itertools import accumulate, product
 from typing import Callable
 
+from .models import Bar
+
+RULE = "regel"  # frei zusammengesetzte Regel aus rules.py, ihr einziger Parameter ist das JSON
 Signal = Callable[[list[float]], list[int]]
 
 
@@ -138,21 +141,63 @@ class StrategySpec:
     family: str
     params: tuple
 
+    @staticmethod
+    def of(entry: dict) -> "StrategySpec":
+        """Aus einem Eintrag im Repertoire oder einer vorgemerkten Idee."""
+        return StrategySpec(entry["family"], tuple(entry["params"]))
+
+    def _rule(self):
+        from .rules import from_compact
+        return from_compact(self.params[0])
+
+    def known(self) -> bool:
+        return self.family in FAMILIES or self.family == RULE
+
     def build(self) -> Signal:
+        if self.family == RULE:
+            raise ValueError("Eigene Regeln rechnen mit ganzen Kerzen, nicht nur mit Schlusskursen")
         return FAMILIES[self.family](*self.params)
 
+    def on(self, bars: list[Bar]) -> list[int]:
+        """Signal je Kerze. So rechnen Labor, Bot und Werkzeuge, auch mit eigenen Regeln."""
+        if self.family == RULE:
+            from .rules import signal
+            return signal(self._rule(), bars)
+        return self.build()([b.close for b in bars])
+
     def label(self) -> str:
-        return f"{self.family}{self.params}"
+        """Eindeutige Kennung, auch in Trades und Repertoire. parse() macht daraus wieder die Strategie."""
+        return f"{RULE}({self.params[0]})" if self.family == RULE else f"{self.family}{self.params}"
+
+    def title(self) -> str:
+        """Dasselbe zum Lesen. Eigene Regeln sind als Kennung zu lang."""
+        if self.family != RULE:
+            return self.label()
+        from .rules import title
+        return title(self._rule())
 
     @staticmethod
     def parse(label: str | None) -> "StrategySpec | None":
         """Umkehrung von label(). None bei allem, was keine bekannte Strategie ist (z. B. "IPO-Regeln")."""
         family, _, params = (label or "").partition("(")
+        if family == RULE:
+            spec = StrategySpec(RULE, (params.removesuffix(")"),))
+            try:
+                spec._rule()
+            except ValueError:  # auch unlesbares JSON
+                return None
+            return spec
         try:
             numbers = tuple(float(p) if "." in p else int(p) for p in params.rstrip(")").split(",") if p.strip())
         except ValueError:
             return None
         return StrategySpec(family, numbers) if family in FAMILIES and numbers else None
+
+
+def readable(label: str | None) -> str | None:
+    """Kennung zum Lesen: Nur eigene Regeln bekommen einen kurzen Namen, alles andere bleibt."""
+    spec = StrategySpec.parse(label) if label and label.startswith(f"{RULE}(") else None
+    return spec.title() if spec else label
 
 
 FAMILIES: dict[str, Callable[..., Signal]] = {

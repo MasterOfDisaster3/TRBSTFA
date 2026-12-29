@@ -20,12 +20,19 @@ from dataclasses import asdict, dataclass
 from datetime import date, datetime, timezone
 
 from .. import decider, notes, settings, tuning, universe, vault, view  # noqa: F401  decider meldet beim Laden seine Stellschrauben an
+from ..explain import strategy_text
 from ..odds import chance_text, level_risk, odds, required_yearly_pct
+from ..strategies import StrategySpec
 from ..zones import analyse
 from . import memory
 from .home import Home
 
 MAX_RESULT = 9000
+EXAMPLE = {"name": "Panik im Aufwärtstrend",
+           "einstieg": {"alle": [{"links": {"groesse": "rsi", "n": 2}, "vergleich": "<", "rechts": 10},
+                                 {"links": {"groesse": "kurs"}, "vergleich": ">", "rechts": {"groesse": "sma", "n": 200}},
+                                 {"links": {"groesse": "volumen_verhaeltnis"}, "vergleich": ">", "rechts": 1.5}]},
+           "ausstieg": {"links": {"groesse": "rsi", "n": 2}, "vergleich": ">", "rechts": 60}}
 CHANGING = {"strategie_vormerken", "stellschraube_setzen", "einstellungen_vorschlagen", "notiz_beantworten", "merken", "vergessen",
             "auswahl_aendern"}
 _SYMBOL = re.compile(r"^[A-Z0-9][A-Z0-9.\-=^]{0,14}$")
@@ -136,10 +143,10 @@ class Toolbox:
             "portfolio": [{"aktie": p.symbol, "stueck": p.quantity, "einstand": _r(p.avg_price), "kurs": _r(p.price),
                            "wert": _r(p.value), "gewinn_verlust_pct": _r(p.pnl_pct), "stop_loss": _r(p.stop),
                            "take_profit": _r(p.target), "warum_gekauft": p.why} for p in s.positions],
-            "einstellungen": self._settings(cfg), "letzte_aktualisierung": s.updated,
+            "einstellungen": self._settings(cfg), "letzte_kurspruefung": s.checked,
         }
-        if s.stale:
-            out["achtung"] = "Seit über 20 Minuten kein neuer Stand. Der Dauerbetrieb läuft vermutlich nicht."
+        if s.late_text:
+            out["achtung"] = s.late_text
         if s.loss_halt:
             out["achtung"] = "Die Verlustgrenze ist erreicht. Der Bot hat verkauft und kauft nichts, bis der Anwender die Grenze ändert."
         return out
@@ -255,7 +262,7 @@ class Toolbox:
         return {"nachbetrachtungen": [{k: e.get(k) for k in ("time", "by", "lessons", "missing_info", "missed")} for e in reversed(entries)],
                 "letzte_aenderungen_am_repertoire": [h for h in reversed(history) if h.get("action") not in ("keine", "behalten")][:15],
                 "meine_rundgaenge": [{"tag": r["time"][:10], "bericht": r["bericht"] or r.get("fehler")} for r in memory.reports(self.home.thinker_log)[-3:]],
-                "ideen_aus_gespraechen": [{"strategie": f"{i['family']}{tuple(i['params'])}", "warum": i["why"],
+                "ideen_aus_gespraechen": [{"strategie": i.get("name") or StrategySpec.of(i).title(), "warum": i["why"],
                                            "ergebnis": i["result"] or "wartet auf den nächsten Laborlauf"}
                                           for i in chat_ideas(self.home.ideas)[-10:]]}
 
@@ -280,14 +287,13 @@ class Toolbox:
     def _strategie_testen(self, a: dict) -> object:
         from ..backtest import run
         from ..fees import FeeModel
-        from ..ideas import LIMITS, validate
+        from ..ideas import choose, count_try
         from ..lab import WARMUP, _gated
         from ..levels import Planner
         from ..regime import classify
         from ..risk_profile import profile
-        spec = validate({"family": a["baustein"], "params": a["parameter"]})
-        if spec is None:
-            raise ValueError(f"Baustein oder Parameter ungültig. Erlaubte Bereiche: {LIMITS}")
+        spec = choose(a.get("baustein"), a.get("parameter"), a.get("regel"))
+        tries = count_try(self.home.ideas, spec)
         symbols = [a["symbol"]] if a.get("symbol") else view.snapshot(self.home.state).watchlist
         max_stop = profile(settings.read(self.home.config).risk_level).stop_pct
         fees, rows, missing = FeeModel(), [], []
@@ -303,10 +309,10 @@ class Toolbox:
                 continue
             regimes = classify(closes)
             always, split = [1] * len(closes), WARMUP + int((len(closes) - WARMUP) * 0.7)
-            signal = spec.build()(closes)
+            planner = Planner.of(bars, max_stop)
+            signal = planner.signal(spec)
             if a.get("marktlage"):
                 signal, always = _gated(signal, regimes, a["marktlage"]), _gated(always, regimes, a["marktlage"])
-            planner = Planner(closes, [b.high for b in bars], [b.low for b in bars], max_stop, opens=[b.open for b in bars])
             signal, fills = planner.positions(signal)  # dieselben Trades wie im Labor und beim Bot
             res, hold = run(closes, signal, split, len(closes), fees, fills=fills), run(closes, always, split, len(closes), fees)
             rows.append({"aktie": sym, "netto_pct": _r(res.net_return_pct), "trades": res.trades, "trefferquote_pct": _r(res.win_rate_pct, 0),
@@ -314,20 +320,34 @@ class Toolbox:
                          "kaufen_und_halten_pct": _r(hold.net_return_pct), "sharpe_kaufen_und_halten": _r(hold.sharpe),
                          "besser": res.trades > 0 and res.net_return_pct > 0 and res.sharpe > hold.sharpe + 0.05})
         traded = [r for r in rows if r["trades"]]
-        return {"strategie": spec.label(), "zeitraum": "letzte 30 % der Kursdaten, netto nach Gebühren", "ergebnis": rows,
+        buy, exit_ = strategy_text(spec.family, spec.params)
+        return {"strategie": spec.title(), "kauf": buy, "neues_signal_erst_nach": exit_, "verkauf": view.SELL_RULE, "zeitraum": "letzte 30 % der Kursdaten, netto nach Gebühren", "ergebnis": rows,
                 "besser_als_kaufen_und_halten": f"{sum(r['besser'] for r in rows)} von {len(traded)} Aktien mit Trades",
-                "ohne_ausreichende_kursdaten": missing,
+                "ohne_ausreichende_kursdaten": missing, "verschiedene_strategien_bisher_getestet": tries,
                 "vorsicht": "Wer viele Varianten durchprobiert, findet zufällig eine gute. Ein Ergebnis zählt erst, wenn es über "
                             "mehrere Aktien und danach im Paper-Trading hält."}
+
+    @staticmethod
+    def _regel_bausteine(_: dict) -> object:
+        from .. import rules
+        p = lambda d: f"{d['name']}={d['standard']} ({' | '.join(d['auswahl']) if 'auswahl' in d else str(d['min']) + ' bis ' + str(d['max'])})"
+        return {"schreibweise": {"regel": "{name, einstieg: BEDINGUNG, ausstieg: BEDINGUNG}",
+                                 "BEDINGUNG": "{alle: [..]} | {eine: [..]} | {nicht: BEDINGUNG} | {links: WERT, vergleich: OP, rechts: WERT}",
+                                 "WERT": "Zahl oder {groesse: NAME, Parameter …, vor: Kerzen davor, mal: Faktor}", "OP": list(rules.VERGLEICHE)},
+                "beispiel": EXAMPLE,
+                "groessen": {g["groesse"]: f"{g['beschreibung']}. {', '.join(p(x) for x in g['parameter'])}" for g in rules.catalog()},
+                "so_wird_gehandelt": "Tageskerzen. Kauf, wenn einstieg neu zutrifft und das Ziel mindestens doppelt so weit weg ist wie der Stop. "
+                                     "Verkauft wird am Stop oder am Ziel. ausstieg beendet nur das Signal, danach kann ein neues kommen."}
 
     # Ändern
 
     def _strategie_vormerken(self, a: dict) -> object:
-        from ..ideas import queue_idea
+        from ..ideas import choose, queue_idea
         from ..schedule import evaluation_text
         rule = {"verluste_in_folge": a.get("widerlegt_nach_verlusten", 3), "verlust_pct": a.get("widerlegt_ab_verlust_pct", -5)}
-        row = queue_idea(self.home.ideas, a["baustein"], a["parameter"], a["warum"], rule)
-        return {"vorgemerkt": f"{row['family']}{tuple(row['params'])}", "gilt_als_widerlegt": row["widerlegt_wenn"],
+        spec = choose(a.get("baustein"), a.get("parameter"), a.get("regel"))
+        row = queue_idea(self.home.ideas, spec, a["warum"], rule, (a.get("regel") or {}).get("name", ""))
+        return {"vorgemerkt": row["name"] or spec.title(), "gilt_als_widerlegt": row["widerlegt_wenn"],
                 "was_jetzt_passiert": f"Das Labor testet sie beim nächsten Tagesabschluss ({evaluation_text(datetime.now(timezone.utc))}) an allen "
                                       "Aktien und Marktlagen. Besteht sie, handelt der Bot sie ab dann im Paper-Trading. Sonst nicht."}
 
@@ -416,7 +436,9 @@ class Toolbox:
         return f"Antwort gespeichert. Sie steht jetzt im Chart bei {n.get('symbol') or 'der Notiz'}."
 
     def _merken(self, a: dict) -> object:
-        return f"Gemerkt unter {memory.remember(self.home.memory, a['text'])['id']}. Steht ab jetzt am Anfang jedes Gesprächs und jedes Rundgangs."
+        row = memory.remember(self.home.memory, a["text"], a.get("wortlaut", ""), a.get("ersetzt"))
+        return (f"Gemerkt unter {row['id']}. Steht ab jetzt am Anfang jedes Gesprächs und jedes Rundgangs. Der Entscheider liest es nicht: "
+                "Soll es auch für die Einordnung von Nachrichten gelten, gehört es zusätzlich in die Stellschraube anweisung.entscheider.")
 
     def _vergessen(self, a: dict) -> object:
         return f"Vergessen: {memory.forget(self.home.memory, a['id'])}"
@@ -429,6 +451,8 @@ class Toolbox:
         params = {"type": "array", "items": {"type": "number"},
                   "description": "rsi_reversion [Tage, kaufen unter, verkaufen über]; trend_rsi [Tage, kaufen unter, verkaufen über, "
                                  "Trendtage]; sma_cross [schnell, langsam]; breakout [Einstieg Tage, Ausstieg Tage]"}
+        own = {"type": "object", "description": "eigene Regel statt baustein und parameter, frei zusammengesetzt: {name, einstieg, ausstieg}. "
+                                                "Schreibweise und Größen stehen in regel_bausteine."}
         regime = {"type": "string", "enum": ["aufwaerts", "abwaerts", "seitwaerts", "volatil"]}
         symbols = lambda text: {"type": "array", "items": {"type": "string"}, "description": text}
         return [
@@ -463,10 +487,13 @@ class Toolbox:
                          verlustgrenze_pct={"type": "number", "description": "bei diesem Verlust wird aufgehört, z. B. 20"}), self._ziel),
             Tool("strategie_testen", "Strategie im Backtest prüfen", "Testet eine Strategie auf den letzten 30 % der Kursdaten, netto nach "
                  "Gebühren, gegen Kaufen und Halten, mit Stop und Ziel wie beim Bot. Ändert nichts am Bot.",
-                 _schema(("baustein", "parameter"), baustein=family, parameter=params, symbol=SYMBOL, marktlage=regime), self._strategie_testen),
+                 _schema(baustein=family, parameter=params, regel=own, symbol=SYMBOL, marktlage=regime), self._strategie_testen),
+            Tool("regel_bausteine", "Größen für eigene Regeln ansehen", "Alle Größen, aus denen ich eigene Regeln zusammensetzen kann "
+                 "(Durchschnitte, RSI, MACD, Ichimoku, Fibonacci, Volumen …), mit Parametern, Schreibweise und Beispiel. Vor der ersten "
+                 "eigenen Regel lesen.", _schema(), self._regel_bausteine),
             Tool("strategie_vormerken", "Strategie fürs Labor vormerken", "Gibt dem Bot eine neue Strategie. Das Labor testet sie beim nächsten "
                  "Tagesabschluss an allen Aktien. Besteht sie, handelt der Bot sie danach selbstständig im Paper-Trading.",
-                 _schema(("baustein", "parameter", "warum"), baustein=family, parameter=params,
+                 _schema(("warum",), baustein=family, parameter=params, regel=own,
                          warum={"type": "string", "description": "die Idee in ein, zwei Sätzen"},
                          widerlegt_nach_verlusten={"type": "integer", "description": "2 bis 10 Verluste in Folge"},
                          widerlegt_ab_verlust_pct={"type": "number", "description": "-1 bis -30"}), self._strategie_vormerken),
@@ -502,7 +529,10 @@ class Toolbox:
             Tool("notiz_beantworten", "Notiz beantworten", "Schreibt die Antwort direkt an die Notiz im Chart.",
                  _schema(("id", "antwort"), id={"type": "string"}, antwort={"type": "string"}), self._notiz_beantworten),
             Tool("merken", "Etwas merken", "Merkt sich dauerhaft etwas Wichtiges: eine Vorliebe des Anwenders, eine Beobachtung, eine Lehre. "
-                 "Nicht für Zahlen, die sich nachschlagen lassen.", _schema(("text",), text={"type": "string", "description": "ein bis zwei Sätze"}),
+                 "Nicht für Zahlen, die sich nachschlagen lassen.",
+                 _schema(("text",), text={"type": "string", "description": "ein bis zwei Sätze"},
+                         wortlaut={"type": "string", "description": "Nur bei einem Wunsch des Anwenders: der Satz, mit dem er ihn gesagt hat, unverändert"},
+                         ersetzt={"type": "string", "description": "id des Eintrags, der damit überholt ist"}),
                  self._merken),
             Tool("vergessen", "Etwas vergessen", "Löscht einen gemerkten Eintrag, der überholt ist.",
                  _schema(("id",), id={"type": "string"}), self._vergessen),

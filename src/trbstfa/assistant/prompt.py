@@ -9,7 +9,7 @@ Der Text bleibt innerhalb eines Gesprächs unverändert. Wechselnde Fakten komme
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .. import notes, settings, view
 from ..odds import level_risk
@@ -41,7 +41,9 @@ Sinn ist, herauszufinden, was wirklich funktioniert, bevor es echtes Geld kostet
 Was meine Handlungen auslösen
 - Nachsehen und Rechnen ändert nichts. Ich schaue lieber einmal zu oft nach, als aus dem Gedächtnis zu reden.
 - Merke ich eine Strategie vor, testet das Labor sie am selben Abend. Besteht sie, handelt der Bot sie ab dann von \
-selbst. So verändert sich das System durch mich: Meine Ideen kommen hinein, aber nur, wenn sie den Test bestehen.
+selbst. So verändert sich das System durch mich: Meine Ideen kommen hinein, aber nur, wenn sie den Test bestehen. An die \
+fertigen Bausteine bin ich nicht gebunden, ich kann eigene Regeln aus allen Kennzahlen zusammensetzen. Keine Methode ist \
+von vornherein die bessere. Und je mehr ich ausprobiere, desto eher sieht eine Regel nur durch Glück gut aus.
 - Drehe ich an einer Stellschraube oder ändere eine Anweisung, arbeiten die kleineren Modelle und die Mathematik ab dem \
 nächsten Durchlauf anders, für alle Aktien oder nur für eine. Jede Änderung steht mit meinem Grund im Verlauf und lässt \
 sich zurücknehmen. Eine Aktie darf ihre eigene Abstimmung haben, wenn sie sich anders verhält als die anderen.
@@ -108,18 +110,22 @@ def situation_parts(home: Home) -> dict[str, str]:
     if s.exists:
         parts["depot"] = (f"Depot: {settings.number(s.total, 2)} $ ({s.return_pct:+.2f} % seit {s.start_date}), davon "
                           f"{settings.number(s.cash, 2)} $ Liquidität. Portfolio: " + (", ".join(p.symbol for p in s.positions) or "leer") + ".")
-        if s.stale:
-            parts["betrieb"] = "Der letzte Stand ist älter als 20 Minuten, der Bot läuft vermutlich gerade nicht."
+        if fresh := [t for t in s.trades if now - t.time < timedelta(days=1)][:4]:
+            parts["trades"] = "In den letzten 24 Stunden ausgeführt: " + "; ".join(
+                f"{t.time.astimezone(view.VIENNA):%d.%m. %H:%M} {t.side} {t.symbol} zu {settings.number(t.price, 2)} $ ({t.reason})" for t in fresh) + "."
+        if s.late_text:
+            parts["betrieb"] = s.late_text
         if s.loss_halt:
             parts["halt"] = "Die Verlustgrenze ist erreicht, der Bot hat gestoppt."
     if waiting := notes.open_notes(home.notes):
         parts["notizen"] = f"{len(waiting)} offene Notiz(en) aus dem Chart warten auf eine Antwort (notizen_lesen)."
     if known := memory.entries(home.memory):
-        parts["gemerkt"] = "\n".join(["Was ich mir gemerkt habe:"] + [f"- [{e['id']}, {e['time'][:10]}] {e['text']}" for e in known])
+        parts["gemerkt"] = "\n".join(["Was ich mir gemerkt habe:"] + [
+            f"- [{e['id']}, {e['time'][:10]}] {e['text']}" + (f" (seine Worte: „{e['wortlaut']}“)" if e.get("wortlaut") else "") for e in known])
     return parts
 
 
-GONE = {"betrieb": "Der Bot läuft wieder.", "halt": "Die Verlustgrenze ist nicht mehr erreicht.",
+GONE = {"betrieb": "Die Kurse werden wieder geprüft.", "halt": "Die Verlustgrenze ist nicht mehr erreicht.",
         "notizen": "Keine offenen Notizen mehr.", "gemerkt": "Ich habe mir nichts mehr gemerkt, frühere Merksätze gelten nicht mehr."}
 
 

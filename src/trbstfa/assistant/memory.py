@@ -50,15 +50,18 @@ def entries(path: Path) -> list[dict]:
     return list(kept.values())
 
 
-def remember(path: Path, text: str) -> dict:
-    text = " ".join(str(text).split())
+def remember(path: Path, text: str, said: str = "", replaces: str | None = None) -> dict:
+    """said: die eigenen Worte des Anwenders zu einem Wunsch. replaces: überholter Eintrag, der dafür wegfällt."""
+    text, said = " ".join(str(text).split()), " ".join(str(said).split())
     if not text:
         raise ValueError("Es fehlt der Text")
     if len(text) > MAX_TEXT:
         raise ValueError(f"Höchstens {MAX_TEXT} Zeichen, das sind {len(text)}")
-    if len(entries(path)) >= MAX_ENTRIES:
+    if replaces:
+        forget(path, replaces)
+    elif len(entries(path)) >= MAX_ENTRIES:
         raise ValueError(f"Es sind schon {MAX_ENTRIES} Einträge. Erst etwas Überholtes vergessen")
-    return append(path, {"id": uuid.uuid4().hex[:6], "text": text})
+    return append(path, {"id": uuid.uuid4().hex[:6], "text": text, **({"wortlaut": said[:MAX_TEXT]} if said else {})})
 
 
 def forget(path: Path, entry_id: str) -> str:

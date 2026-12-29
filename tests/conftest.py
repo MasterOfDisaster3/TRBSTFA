@@ -8,7 +8,8 @@ FIND = programs.find
 
 
 @pytest.fixture(autouse=True)
-def no_real_programs(monkeypatch):
+def no_real_programs(monkeypatch, tmp_path_factory):
+    monkeypatch.setenv("HOME", str(tmp_path_factory.mktemp("home")))  # was hier installiert ist, darf kein Ergebnis ändern
     monkeypatch.setattr(programs, "find", lambda program: None)
     monkeypatch.setattr(chatgpt_login.webbrowser, "open", lambda *_: pytest.fail("Ein Test wollte den Browser öffnen"))
     for memory in (programs._known, programs._jobs, programs._failed, programs._asking, anbieter._unreachable, anbieter._sign_in):

@@ -85,6 +85,37 @@ class LiveTests(unittest.TestCase):
             self.assertIn("AAA: kein aktueller Kurs (noch keine Minutenkerzen)", report)
             self.assertIn("BBB", json.loads((Path(tmp) / "runner.json").read_text())["last_check"])
 
+    def after_a_break(self, minutes):
+        """AAA liegt im Portfolio (Kauf 100, Stop 90, Ziel 120). Letzte Prüfung an Tag 0, der Bot wacht an Tag 2 wieder auf."""
+        first = datetime(2026, 12, 21, 15, tzinfo=timezone.utc)
+        bars = [Bar(first + timedelta(days=d, minutes=m), o, h, l, c, 1) for d, m, o, h, l, c in minutes]
+        daily = [Bar(first - timedelta(days=300 - i), 100, 101, 99, 100, 1) for i in range(300)]
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp)
+            (state / "broker.json").write_text(json.dumps({"cash": 9000.0, "last_prices": {"AAA": 100.0}, "positions": {"AAA": {
+                "quantity": 10.0, "avg_price": 100.0, "stop_loss": 90.0, "take_profit": 120.0, "trail_pct": None, "high_water": None}}}))
+            (state / "runner.json").write_text(json.dumps({
+                "processed": {}, "regime_stats": {}, "closed": [], "last_check": {"AAA": first.isoformat()}, "open": {
+                "AAA": {"regime": "seitwaerts", "strategy": "rsi_reversion(2, 10, 70)", "direction": "long", "cost": 1000.0}}}))
+            run_paper_step(state, ["AAA"], fetch=lambda s: daily, live_price=lambda s: bars, fees=FeeModel(), decide=False)
+            return json.loads((state / "runner.json").read_text()), json.loads((state / "broker.json").read_text())
+
+    def test_stop_on_a_missed_day_is_found(self):
+        runner, broker = self.after_a_break([(0, 0, 100, 100, 80, 100), (1, 0, 95, 96, 89, 95), (2, 0, 101, 102, 100, 101)])
+        self.assertEqual(broker["positions"], {})
+        self.assertEqual(runner["open"], {})
+        self.assertEqual(runner["closed"][-1]["day"], "2026-12-22")
+        self.assertLess(runner["closed"][-1]["pnl"], -95)
+        self.assertGreater(runner["closed"][-1]["pnl"], -115)
+
+    def test_gap_over_night_counts_the_opening_price(self):
+        runner, _ = self.after_a_break([(1, 0, 95, 96, 94, 95), (2, 0, 80, 82, 79, 81)])
+        self.assertLess(runner["closed"][-1]["pnl"], -195)
+
+    def test_low_before_the_last_check_does_not_count(self):
+        runner, broker = self.after_a_break([(0, -5, 100, 100, 80, 100), (0, 0, 100, 100, 80, 100), (2, 0, 101, 102, 100, 101)])
+        self.assertIn("AAA", broker["positions"])
+
     def test_live_step_with_news(self):
         data = {"AAA": synthetic(1300, 2), "EURUSD=X": synthetic(10, 4)}
         rep = {"AAA": {r: {"family": "sma_cross", "params": [2, 3], "test": {"net_return_pct": 1, "sharpe": 1},

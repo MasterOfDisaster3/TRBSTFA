@@ -23,7 +23,7 @@ from .backtest import Result, run
 from .fees import FeeModel
 from .levels import Planner
 from .regime import REGIMES, classify
-from .strategies import FAMILIES, StrategySpec, candidate_grid
+from .strategies import FAMILIES, RULE, StrategySpec, candidate_grid
 
 WARMUP = 220
 MIN_TRAIN_TRADES = 3
@@ -76,11 +76,12 @@ def _gated(signal: list[int], regimes: list[str | None], regime: str) -> list[in
 
 
 def _evaluate(spec: StrategySpec, closes, regimes, regime, split, fees, planner: Planner | None = None) -> Evaluation | None:
+    planner = planner or Planner(closes)
     try:
-        raw = spec.build()(closes)
+        raw = planner.signal(spec)
     except (ValueError, ZeroDivisionError):
         return None
-    pos, fills = (planner or Planner(closes)).positions(_gated(raw, regimes, regime))
+    pos, fills = planner.positions(_gated(raw, regimes, regime))
     bh = _gated([1] * len(closes), regimes, regime)
     return Evaluation(
         spec,
@@ -95,7 +96,8 @@ def robustness(spec: StrategySpec, closes, regimes, regime, split, fees, windows
     """Gegenprobe in der Vergangenheit: Netto-Ergebnis in mehreren früheren Zeitfenstern.
 
     "Hätte die Strategie auch früher funktioniert?" None = in diesem Fenster kein Trade."""
-    raw, fills = (planner or Planner(closes)).positions(_gated(spec.build()(closes), regimes, regime))
+    planner = planner or Planner(closes)
+    raw, fills = planner.positions(_gated(planner.signal(spec), regimes, regime))
     size = (split - WARMUP) // windows
     out: list[float | None] = []
     for w in range(windows):
@@ -122,6 +124,8 @@ def falsification(ev: Evaluation) -> dict:
 
 def mutate(spec: StrategySpec) -> list[StrategySpec]:
     """Varianten: jeder Parameter einzeln etwas kleiner und etwas größer."""
+    if spec.family == RULE:
+        return []  # eine eigene Regel gilt so, wie sie gedacht war
     variants = []
     for i, p in enumerate(spec.params):
         for factor in (0.8, 1.25):
@@ -164,7 +168,7 @@ def pooled_ranking(series: dict[str, list[float]], fees: FeeModel, train_share: 
         split = WARMUP + int((len(closes) - WARMUP) * train_share)
         planner = (planners or {}).get(symbol) or Planner(closes)
         for spec in candidate_grid():
-            raw = spec.build()(closes)
+            raw = planner.signal(spec)
             for regime in REGIMES:
                 if spec.family in EXCLUDED.get(regime, set()):
                     continue
@@ -196,7 +200,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
 
     regimes = classify(closes)
     split = WARMUP + int((len(closes) - WARMUP) * train_share)
-    extra = [e for e in (extra or []) if e.family in FAMILIES]
+    extra = [e for e in (extra or []) if e.known()]
     grid = candidate_grid() + [e for e in extra if e not in candidate_grid()]
 
     def note_trial(regime, spec, origin, ev):
@@ -230,7 +234,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         passing = [e for e in shortlist if e.passes]
         best = next((e for e in passing
                      if robust_ok(robustness(e.spec, closes, regimes, regime, split, fees, planner=planner))), None) \
-            or (passing[0] if passing else None)
+            or next((e for e in passing if e.spec.family != RULE), None)  # eigene Regeln nur mit bestandener Gegenprobe, sonst siegt das Glück
 
         # 3. Verbessern
         variants_tested = 0
@@ -252,8 +256,8 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         old = existing.get(regime)
         old_ev = None
         if old:
-            old_ev = _evaluate(StrategySpec(old["family"], tuple(old["params"])), closes, regimes, regime, split, fees, planner=planner)
-            note_trial(regime, StrategySpec(old["family"], tuple(old["params"])), "bestand", old_ev)
+            old_ev = _evaluate(StrategySpec.of(old), closes, regimes, regime, split, fees, planner=planner)
+            note_trial(regime, StrategySpec.of(old), "bestand", old_ev)
             paper = paper_stats.get(regime, {})
             if paper.get("return_pct", 0.0) <= MAX_PAPER_LOSS_PCT:
                 old_ev = None
@@ -269,7 +273,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         elif best and old_ev and score(old_ev.test) >= score(best.test):
             outcome = RegimeOutcome(regime, old_ev, "behalten", "Bestehende Strategie bleibt besser")
         elif best and old:
-            outcome = RegimeOutcome(regime, best, "verbessert", f"Ersetzt {old['family']}{tuple(old['params'])}")
+            outcome = RegimeOutcome(regime, best, "verbessert", f"Ersetzt {StrategySpec.of(old).title()}")
         elif best:
             outcome = RegimeOutcome(regime, best, "neu", "Neu ins Repertoire aufgenommen")
         elif old_ev:

@@ -1,14 +1,20 @@
 # Paper-Trading auf GitHub-Servern: Sicherung für den Dauerbetrieb auf dem Laptop (`trbstfa watch`).
 # Läuft der Laptop (Commit von trbstfa-laptop in den letzten 30 Minuten), setzt GitHub aus.
+# GitHub lässt die meisten geplanten Starts aus. Deshalb viele Startversuche abseits der vollen Stunde, und ein Lauf, der den
+# Laptop vermisst, bleibt da und prüft alle 15 Minuten, bis der Laptop eine Stunde durchgehend arbeitet oder die Börse schließt (`trbstfa vertretung`).
 # Spielgeld, keine Broker-Verbindung, keine echten Orders.
 name: Paper-Trading
 
 on:
   schedule:
-    - cron: "30 22 * * 1-5"         # Tageslauf: Mo-Fr 22:30 UTC, nach US-Börsenschluss
-    - cron: "*/15 7-21 * * 1-5"     # Kursabfrage alle 15 Min.: Xetra (ab 08:00 MEZ) bis US-Schluss (22:00 MEZ)
+    - cron: "37 22 * * 1-5"         # Tageslauf: Mo-Fr 22:37 UTC, nach US-Börsenschluss
+    - cron: "8-58/10 6-20 * * 1-5"  # Startversuche für die Vertretung, gehandelt wird 8 bis 22 Uhr Wien
   workflow_dispatch:   # manueller Start: Labor + Paper-Tag, optional Studie
     inputs:
+      live:
+        description: "Vertretung starten, wenn der Rechner schläft"
+        type: boolean
+        default: false
       studie:
         description: "Zusätzlich Backtest-Studie über ~30 Werte ausführen"
         type: boolean
@@ -24,15 +30,19 @@ on:
 
 permissions:
   contents: write
+  actions: write   # die Vertretung startet nach fünf Stunden ihren Nachfolger
 
 concurrency:
   group: paper-trading
   cancel-in-progress: false
 
+env:
+  LIVE: ${{ (github.event.schedule == '8-58/10 6-20 * * 1-5' || inputs.live) && '1' || '0' }}
+
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
     steps:
       # Das Repository nutzt SHA-256-Objekte; actions/checkout unterstützt das nicht,
       # daher ein direkter git clone.
@@ -51,7 +61,7 @@ jobs:
         working-directory: repo
         run: |
           if git ls-remote --exit-code --heads origin paper-state >/dev/null; then
-            git fetch --depth 1 origin paper-state:refs/remotes/origin/paper-state
+            git fetch --depth 30 origin paper-state:refs/remotes/origin/paper-state
             git worktree add --detach state origin/paper-state
           else
             git worktree add --detach state
@@ -62,13 +72,21 @@ jobs:
       - name: Laptop aktiv?
         working-directory: repo
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -d state ] && \
+          if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.live }}" = "true" ]; } && [ -d state ] && \
              [ "$(git -C state log -1 --format=%cn 2>/dev/null)" = "trbstfa-laptop" ]; then
             age=$(( $(date +%s) - $(git -C state log -1 --format=%ct) ))
-            if [ "$age" -lt 1800 ]; then
+            # Im Handel zählt erst ein durchgehend arbeitender Laptop, ein zugeklappter wacht nur für einzelne Läufe auf
+            runs=$(git -C state log --since="1 hour ago" --format=%cn | grep -c trbstfa-laptop || true)
+            if [ "$age" -lt 1800 ] && { [ "$LIVE" != "1" ] || [ "$runs" -ge 6 ]; }; then
               echo "Laptop hat vor $((age / 60)) Minuten gearbeitet, GitHub setzt aus." | tee -a "$GITHUB_STEP_SUMMARY"
               echo "SKIP=1" >> "$GITHUB_ENV"
             fi
+          fi
+          # Hat die Vertretung den Tag schon abgeschlossen, entfällt der Tageslauf. Er startet oft Stunden zu spät, daher der Abzug.
+          if [ "${{ github.event.schedule }}" = "37 22 * * 1-5" ] && \
+             grep -qs "\"daily_stand_in\": \"$(date -u -d '6 hours ago' +%F)\"" state/runner.json; then
+            echo "Tagesabschluss ist schon erledigt." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "SKIP=1" >> "$GITHUB_ENV"
           fi
 
       - name: Installieren
@@ -78,7 +96,7 @@ jobs:
 
       - name: Strategie-Labor (bei manuellem Start)
         working-directory: repo
-        if: ${{ github.event_name == 'workflow_dispatch' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.live }}
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
         run: |
@@ -86,7 +104,7 @@ jobs:
 
       - name: Strategie-Labor (täglich, Backtest-Gegenprüfung des Repertoires)
         working-directory: repo
-        if: ${{ github.event.schedule == '30 22 * * 1-5' && env.SKIP != '1' }}
+        if: ${{ github.event.schedule == '37 22 * * 1-5' && env.SKIP != '1' }}
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
         run: trbstfa lab --state state | tee -a "$GITHUB_STEP_SUMMARY"
@@ -106,28 +124,36 @@ jobs:
         if: ${{ inputs.studie }}
         run: trbstfa study --out state/study_report.md | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Paper-Trading
-        if: ${{ env.SKIP != '1' }}
+      - name: Vertretung
+        if: ${{ env.SKIP != '1' && env.LIVE == '1' }}
         working-directory: repo
         env:
           TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event.schedule }}" = "*/15 7-21 * * 1-5" ]; then
-            trbstfa paper-step --state state --live | tee -a "$GITHUB_STEP_SUMMARY"
-          else
-            trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
+          trbstfa vertretung --state state | tee vertretung.log
+          tail -20 vertretung.log >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(tail -1 vertretung.log)" = "weiter" ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/paper-trading.yml/dispatches" -f ref="${GITHUB_REF_NAME}" -F "inputs[live]=true"
           fi
 
+      - name: Paper-Trading
+        if: ${{ env.SKIP != '1' && env.LIVE != '1' }}
+        working-directory: repo
+        env:
+          TRBSTFA_TWELVEDATA_KEY: ${{ secrets.TRBSTFA_TWELVEDATA_KEY }}
+        run: trbstfa paper-step --state state | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Zustand speichern
-        if: ${{ env.SKIP != '1' }}
+        if: ${{ env.SKIP != '1' && env.LIVE != '1' }}
         working-directory: repo
         run: |
           python - <<'PY'  # Schlagzeilen gehören den Medien, der Branch ist öffentlich
-          import json, pathlib
-          from trbstfa.monitor import without_headlines
-          path = pathlib.Path("state/runner.json")
-          if path.exists():
-              path.write_text(json.dumps(without_headlines(json.loads(path.read_text(encoding="utf-8"))), ensure_ascii=False, indent=1), encoding="utf-8")
+          import pathlib
+          from trbstfa.monitor import public_texts
+          state = pathlib.Path("state")
+          for name, text in public_texts(state).items():
+              (state / name).write_text(text, encoding="utf-8")
           PY
           cd state
           git config user.name "trbstfa-bot"

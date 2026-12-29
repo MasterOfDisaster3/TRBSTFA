@@ -101,12 +101,12 @@ def fetch_intraday(symbol: str, interval: str = "15m") -> list[Bar]:
 
 
 def fetch_live(symbol: str, max_age: int = twelve.RECENT, urgent: bool = False) -> list[Bar]:
-    """Minutenkerzen des laufenden Handelstags (US-Werte nahezu in Echtzeit, europäische Börsen meist
-    15 Min. verzögert). Der Bot wertet Hoch und Tief seit der letzten Prüfung aus.
+    """Minutenkerzen der letzten fünf Handelstage (US-Werte nahezu in Echtzeit, europäische Börsen meist
+    15 Min. verzögert). Der Bot wertet Hoch und Tief seit der letzten Prüfung aus, auch wenn der Rechner Tage aus war.
     max_age (Sekunden) und urgent teilen bei Twelve Data das Kontingent ein, Yahoo liefert immer frisch."""
     if twelve.key():
         return twelve.live(symbol, max_age, urgent)
-    return fetch_yahoo(symbol, "1d", "1m")
+    return fetch_yahoo(symbol, "5d", "1m")
 
 
 def save_csv(bars: list[Bar], path: str | Path) -> None:

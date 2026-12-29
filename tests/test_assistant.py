@@ -13,6 +13,7 @@ from unittest import mock
 from trbstfa import notes, settings, tuning, view
 from trbstfa.assistant import launch, memory, present, providers, thinker, tools
 from trbstfa.assistant.home import Home
+from trbstfa.assistant.prompt import situation
 from trbstfa.assistant.session import Done, Failure, ProposalReady, Provider, ProviderError, Session, Text, ToolCall, ToolFinished
 from trbstfa.assistant.tools import Toolbox, confirm, load_pending
 from trbstfa.models import Bar
@@ -136,6 +137,31 @@ class SessionTest(unittest.TestCase):
         self.assertIn("keine Waffenaktien", second)
         self.assertNotIn("keine Waffenaktien", third)
         self.assertIn("gelten nicht mehr", fourth)
+
+    def test_a_wish_is_kept_in_the_users_words_and_replaces_the_old_one(self):
+        old = memory.remember(self.home.memory, "keine Waffenaktien")
+        text, ok = self.box.call("merken", {"text": "Rüstung ist jetzt erlaubt", "wortlaut": "Rüstung darfst du\n ruhig kaufen", "ersetzt": old["id"]})
+        self.assertTrue(ok and "anweisung.entscheider" in text, text)
+        self.assertIn("Rüstung ist jetzt erlaubt (seine Worte: „Rüstung darfst du ruhig kaufen“)", situation(self.home))
+        self.assertNotIn("keine Waffenaktien", situation(self.home))
+        self.assertFalse(self.box.call("merken", {"text": "x", "ersetzt": "gibtsnicht"})[1])
+        self.assertEqual(len(memory.entries(self.home.memory)), 1)
+
+    def test_a_trade_during_the_talk_is_reported_with_the_next_message(self):
+        now = datetime.now(timezone.utc)
+        provider, session = Script(*[[Text("ok")]] * 3), None
+        session = Session(provider, self.box)
+        shown = view.Snapshot(True, updated=now)
+        with mock.patch.object(view, "snapshot", lambda state: shown):
+            list(session.send("a"))
+            shown.trades = [view.Trade(now, "KO", "Verkauf", 3, 93.28, 1.0, "Stop-Loss erreicht"),
+                            view.Trade(now - timedelta(days=3), "JPM", "Kauf", 1, 300, 1.0, "alt")]
+            list(session.send("b"))
+            list(session.send("c"))
+        first, second, third = [text for kind, text in provider.history if kind == "user"]
+        self.assertIn("Verkauf KO zu 93,28 $ (Stop-Loss erreicht).", second)
+        self.assertNotIn("JPM", second)
+        self.assertNotIn("Verkauf KO", first + third)
 
     def test_tool_errors_tell_the_model_what_is_allowed(self):
         text, ok = self.box.call("kurse", {"symbol": "AAPL", "tag": 3})

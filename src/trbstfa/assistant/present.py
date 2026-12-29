@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from .. import net, settings, tuning, vault, view
 from ..odds import chance_text, odds
 from ..settings import money, number
+from ..strategies import readable
 from . import memory
 from .home import Home
 
@@ -22,6 +23,7 @@ JOBS = {
 }
 SPOKEN = ("Der Anwender spricht mit mir und hört meine Antwort vorgelesen. Ich antworte wie im Gespräch: ein bis drei kurze Sätze, gerundete "
           "Zahlen, keine Listen, Tabellen, Links oder Sonderzeichen. Braucht es mehr, sage ich zuerst das Wichtigste und biete den Rest an. "
+          "Muss ich erst nachsehen, sage ich das sofort in einem kurzen Satz, damit es nicht still bleibt. "
           "Die Spracherkennung kann sich verhören, bei Unklarem frage ich nach. Einen Vorschlag bestätigt er auf dem Bildschirm, nie mit einem "
           "gesprochenen Ja.")
 LOCAL_URL = "http://127.0.0.1:11434/v1"
@@ -32,6 +34,8 @@ def strategy_name(label: str | None) -> str:
     """trend_rsi(5, 20, 50, 80) -> Rücksetzer im Trend 5/20/50/80"""
     if not label or "(" not in label:
         return label or "keine Strategie"
+    if label.startswith(("regel(", "Eigene Regel")):
+        return readable(label)
     family, _, rest = label.partition("(")
     return f"{STRATEGY.get(family, family)} {'/'.join(x.strip() for x in rest.rstrip(')').split(',') if x.strip())}"
 
@@ -69,6 +73,8 @@ def tool_summary(name: str, args: object) -> str:
     if name == "stellschraube_setzen":
         return f"{args.get('name', '')}{' für ' + args['symbol'] if args.get('symbol') else ''}"
     if name in ("strategie_testen", "strategie_vormerken"):
+        if args.get("regel"):
+            return str(args["regel"].get("name", "Eigene Regel") if isinstance(args["regel"], dict) else "Eigene Regel")[:80]
         return strategy_name(f"{args.get('baustein', '')}({', '.join(f'{x:g}' if isinstance(x, (int, float)) else str(x) for x in args.get('parameter', []) or [])})")
     return str(args.get("symbol") or "")
 

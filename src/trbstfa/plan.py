@@ -24,7 +24,7 @@ from .models import Bar, MarketSnapshot, Mode, Side
 from .paper_runner import DEFAULT_IPOS, WHY_TEXT, RepertoireBrain
 from .risk_profile import annual_volatility, profile
 from .schedule import VIENNA, WEEKDAYS, next_evaluation
-from .strategies import MAX_SIGNAL_AGE, StrategySpec, _rsi, _sma
+from .strategies import MAX_SIGNAL_AGE, StrategySpec, _rsi, _sma, readable
 from .tuning import default_path, tuned_profile
 
 SPAN = 0.15   # so weit nach oben und unten wird gesucht (Anteil vom Kurs)
@@ -130,6 +130,7 @@ def next_actions(state: Path | str, symbol: str, bars: list[Bar], now: datetime 
                     "direction": direction, "until_price": None, "strategy": None, "regime": None,
                     "distance_pct": round((trigger / price - 1) * 100, 2) if trigger else 0.0,
                     "now": False, "stop": None, "target": None, "ratio": None, "reason": reason, **extra})
+        out[-1]["strategy"] = readable(out[-1]["strategy"])
 
     ipo_cfg = _load(state / "ipo.json", DEFAULT_IPOS).get(symbol)
     if ipo_cfg:

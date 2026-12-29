@@ -20,6 +20,7 @@ from pathlib import Path
 from . import net
 from .data import fetch_bars
 from .decider import COMPANY, Situation, connect, decide, settings_for, _words
+from .news import visible
 from .paths import data_dir
 from .tuning import default_path, value_of
 
@@ -44,8 +45,8 @@ def find_reports(symbol: str, headlines: list[dict], timeout: float = 15.0) -> l
 def parse_reports(xml: bytes, limit: int = 8) -> list[dict]:
     found = []
     for it in ET.fromstring(xml).iter("item"):
-        source = (it.findtext("source") or "").strip()
-        title = (it.findtext("title") or "").strip().removesuffix(f" - {source}")
+        source = visible(it.findtext("source"))
+        title = visible(it.findtext("title")).removesuffix(f" - {source}")
         if title and source:
             found.append({"title": title[:300], "source": source[:80]})
     return found[:limit]

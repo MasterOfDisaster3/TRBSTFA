@@ -21,7 +21,7 @@ from .backtest import buy_hold_sharpe, run
 from .fees import FeeModel
 from .models import Bar
 from .regime import classify
-from .strategies import StrategySpec, candidate_grid
+from .strategies import FAMILIES, StrategySpec, candidate_grid
 
 PERIODS = {"1d": 252, "60m": 252 * 7, "15m": 252 * 26, "5m": 252 * 78}
 WARMUP = 220
@@ -113,7 +113,7 @@ def check_intervals(data: dict[str, dict[str, list[Bar]]], repertoire: dict, fee
     results: dict[str, list[dict]] = {v[0]: [] for v in variants}
     used = []
     for sym, by_tf in data.items():
-        specs = {r: StrategySpec(e["family"], tuple(e["params"])) for r, e in repertoire.get(sym, {}).items()}
+        specs = {r: StrategySpec.of(e) for r, e in repertoire.get(sym, {}).items() if e["family"] in FAMILIES}
         if not specs or not by_tf.get("1d") or not by_tf.get("5m"):
             continue
         start = by_tf["5m"][0].time  # gleicher Zeitraum für alle Varianten

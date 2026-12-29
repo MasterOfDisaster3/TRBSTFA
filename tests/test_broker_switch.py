@@ -198,6 +198,30 @@ class MonitorTests(Base):
             monitor.cycle(self.ibkr, ["AAPL"], None, True, noon, cfg=Config(broker="ibkr"))
             self.assertTrue(step.call_args.kwargs["decide"])
 
+    def test_no_buy_at_the_close_before_everything_is_computed(self):
+        """Außerhalb der Handelszeit holt ein neues Konto zuerst den Tagesabschluss nach. Auch der darf nichts kaufen."""
+        self.put(self.state, "runner.json", accounts.empty_runner() | {"relab": ["AAPL", "MSFT"]})
+        night = datetime(2026, 12, 24, 1, tzinfo=timezone.utc)
+        with mock.patch.object(monitor, "run_paper_step") as step, mock.patch.object(monitor, "run_lab") as lab, \
+                mock.patch("trbstfa.dashboard.build_dashboard"):
+            self.assertEqual(monitor.cycle(self.state, ["AAPL"], None, True, night), "tagesabschluss+labor")
+        self.assertEqual(step.call_args.kwargs["no_buy"], {"AAPL", "MSFT"})
+        self.assertEqual([c.args[1] for c in lab.call_args_list], [["AAPL"], ["MSFT"]])  # nichts doppelt
+        self.assertFalse(self.get(self.state).get("relab"))
+
+    def test_github_stops_once_the_paper_account_is_empty(self):
+        self.put(self.state, "runner.json", accounts.empty_runner() | {"auslauf": {"verkaufen": False}})
+        noon = datetime(2026, 12, 23, 15, tzinfo=timezone.utc)
+        clock = mock.Mock(now=lambda tz=None: noon.astimezone(tz))
+        with mock.patch.object(monitor, "sync_down"), mock.patch.object(monitor, "sync_up"), mock.patch.object(monitor, "datetime", clock), \
+                mock.patch.object(monitor, "laptop_active", return_value=False), mock.patch.object(monitor.time, "sleep"), \
+                mock.patch.object(monitor, "cycle", return_value="handel") as cycle, redirect_stdout(io.StringIO()):
+            self.assertFalse(monitor.stand_in(self.state, ["AAPL"], 60))
+            cycle.assert_not_called()
+            self.put(self.state, "broker.json", {"positions": {"AAPL": {"quantity": 5}}})  # Stop und Ziel gelten weiter
+            monitor.stand_in(self.state, ["AAPL"], 0.0001)
+            cycle.assert_called()
+
     def test_watch_trades_the_selected_account_and_winds_down_the_old_one(self):
         self.hold(self.state)
         accounts.switch(self.config, self.state, "ibkr")

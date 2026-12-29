@@ -164,6 +164,9 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
   (die Backtest-Studie zeigte, dass Einzelsieger im Test kaum besser als Zufall sind). Übernommen wird nur, was dort netto
   im Plus ist und ein spürbar besseres Rendite-Risiko-Verhältnis als
   Kaufen-und-Halten hat (Gleichstand reicht nicht).
+- **Eigene Regeln der KI:** Im Gespräch kann die KI Kurse, Durchschnitte, RSI, Ichimoku, Fibonacci und mehr frei
+  verknüpfen (`rules.py`). Solche Regeln übernimmt das Labor nur, wenn sie auch auf älteren Jahren bestehen, weil bei
+  vielen Versuchen sonst irgendwann eine zufällig gut aussieht. Danach handelt der Bot sie wie jede andere.
 - **Verbessern:** Vom Gewinner werden Varianten getestet. Eine Variante ersetzt
   ihn nur, wenn sie im Training und im Test besser ist.
 - **Verwerfen:** Jede Strategie wird bei jedem Laborlauf neu geprüft und fliegt
@@ -256,7 +259,7 @@ trbstfa watch --state state --config config.toml --interval 300 --decide-minutes
 - Ab 22:15 Tagesabschluss mit offiziellem Schlusskurs, danach Strategie-Labor mit Backtest-Gegenprüfung und, falls ein Sprachmodell angebunden ist, dessen Strategie-Ideen.
 - Nachrichten: Der Bot fragt das Sprachmodell nur, wenn eine neue Schlagzeile die Firma im Titel nennt, und gibt Strategie, Zeitrahmen (Tageskerzen) und Bestand mit. „Neu prüfen“ wird nur vorgemerkt; das Labor rechnet die Aktie mit der nächsten Tageskerze zum Tagesabschluss neu. Sofort wirken nur Kaufsperre und Verkauf sowie ein Neustart nach einer Widerlegung. Widerlegungsschwellen ändern sich höchstens einmal je neuer Kerze, „Nachkaufen“ gilt nur für Aktien im Portfolio. Das Dashboard zeigt je Strategie die nächste Prüfung.
 - Sprachmodell optional und kostenlos lokal, z. B. Ollama (`provider = "openai_compatible"`, `base_url = "http://localhost:11434/v1"`). Ohne Modell entscheidet eine Stichwortregel über Nachrichten.
-- Liegt `state` in einem Git-Worktree des Branches `paper-state`, wird jeder Durchlauf gepusht. GitHub Actions springt nur ein, wenn der Rechner länger als 30 Minuten schweigt.
+- Liegt `state` in einem Git-Worktree des Branches `paper-state`, wird jeder Durchlauf gepusht. GitHub Actions springt nur ein, wenn der Rechner länger als 30 Minuten schweigt. Ein solcher Lauf prüft dann alle 15 Minuten, bis der Rechner eine Stunde durchgehend arbeitet oder die Börse schließt. Pünktlich ist GitHub nicht: Viele geplante Starts fallen aus, es kann Stunden dauern. Von Hand startet die Vertretung über den Workflow mit der Option `live`. Nach einer Pause von bis zu fünf Handelstagen holt der Bot die Prüfung von Stop und Ziel nach.
 
 ## Chart mit Trades, Zonen und KI-Modus
 
