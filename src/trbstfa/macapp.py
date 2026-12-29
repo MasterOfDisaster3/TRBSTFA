@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import platform
 import plistlib
 import shutil
 import subprocess
@@ -49,26 +50,24 @@ def zustaendig(daten: Path) -> Path | None:
     return app if app and Path(_angaben(app).get("TRBDaten", "")) == daten.resolve() else None
 
 
-def _bau(home: Home) -> str:
-    """Ändert sich, sobald die App neu gebaut werden muss."""
-    quelle = b"".join((QUELLE / f).read_bytes() for f in ("Fenster.swift", "symbol.icns"))
-    return hashlib.sha256(quelle + json.dumps([sys.executable, str(home.config), Path(__file__).read_text(encoding="utf-8")]).encode()).hexdigest()[:12]
-
-
 def veraltet(home: Home) -> bool:
     app = zustaendig(home.data)
-    return app is not None and _angaben(app).get("TRBBau") != _bau(home)
+    return app is not None and _angaben(app).get("TRBBau") != _info(home)["TRBBau"]
 
 
 def _info(home: Home) -> dict:
-    return {"CFBundleName": NAME, "CFBundleDisplayName": NAME, "CFBundleIdentifier": KENNUNG, "CFBundleExecutable": NAME, "CFBundleIconFile": "symbol",
-            "CFBundlePackageType": "APPL", "CFBundleShortVersionString": "1.0", "CFBundleVersion": str(int(time.time())),
+    """TRBBau ändert sich nur, wenn die App neu gebaut werden muss. Nach jedem Neubau fragt macOS womöglich wieder nach dem Mikrofon."""
+    info = {"CFBundleName": NAME, "CFBundleDisplayName": NAME, "CFBundleIdentifier": KENNUNG, "CFBundleExecutable": NAME, "CFBundleIconFile": "symbol",
+            "CFBundlePackageType": "APPL", "CFBundleShortVersionString": "1.0",
             "CFBundleDevelopmentRegion": "de", "LSMinimumSystemVersion": "13.0", "NSHighResolutionCapable": True,
             "LSApplicationCategoryType": "public.app-category.finance",
             "NSMicrophoneUsageDescription": "Damit du mit der KI sprechen kannst. Die Aufnahme wird auf diesem Rechner in Text umgewandelt.",
             "NSAppTransportSecurity": {"NSAllowsLocalNetworking": True, "NSExceptionDomains": {"127.0.0.1": {"NSExceptionAllowsInsecureHTTPLoads": True}}},
             "CFBundleURLTypes": [{"CFBundleURLName": KENNUNG, "CFBundleURLSchemes": [SCHEMA]}],
-            "TRBPython": sys.executable, "TRBOrdner": str(home.config.parent.resolve()), "TRBDaten": str(home.data.resolve()), "TRBBau": _bau(home)}
+            "TRBPython": sys.executable, "TRBOrdner": str(home.config.parent.resolve()), "TRBDaten": str(home.data.resolve())}
+    quelle = b"".join((QUELLE / f).read_bytes() for f in ("Fenster.swift", "symbol.icns"))
+    bau = hashlib.sha256(quelle + json.dumps(info, sort_keys=True).encode()).hexdigest()[:12]
+    return {**info, "TRBBau": bau, "CFBundleVersion": str(int(time.time()))}
 
 
 def _tun(*befehl: str) -> None:
@@ -88,7 +87,7 @@ def einrichten(home: Home) -> Path:
         inhalt = app / "Contents"
         for ordner in ("MacOS", "Resources"):
             (inhalt / ordner).mkdir(parents=True)
-        _tun("xcrun", "swiftc", "-O", "-swift-version", "5", str(QUELLE / "Fenster.swift"), "-o", str(inhalt / "MacOS" / NAME))
+        _tun("xcrun", "swiftc", "-O", "-swift-version", "5", "-target", f"{platform.machine()}-apple-macos13.0", str(QUELLE / "Fenster.swift"), "-o", str(inhalt / "MacOS" / NAME))
         shutil.copy(QUELLE / "symbol.icns", inhalt / "Resources")
         (inhalt / "Info.plist").write_bytes(plistlib.dumps(_info(home)))
         _tun("codesign", "--force", "--sign", "-", str(app))
