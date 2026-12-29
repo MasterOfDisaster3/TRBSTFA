@@ -101,10 +101,10 @@ Verwalters über. Zur Ansicht läuft dieselbe Rechnung mit SPY an ihrer Stelle.
 ## Nachtrag 3: den zuletzt besten Verwaltern folgen, festgelegt am 29.12.2026, bevor eine Rendite gerechnet war
 
 Berühmten Investoren nachzukaufen brachte nichts. Berühmt wird man aber erst nach dem Erfolg. Die neue Vermutung: Wer in den letzten zwei Jahren mit dem, was er meldet, vorn lag, wählt auch
-weiter besser aus. Für Hedgefonds stimmte das früher deutlich, seit 2003 noch halb so stark ([Bollen, Joenväärä und Kauppila 2024](https://cfr.ivo-welch.org/forthcoming/papers/bollen2024decreasing.pdf)).
+weiter besser aus. Für Hedgefonds stimmte das früher deutlich, seit 2003 nicht einmal mehr halb so stark ([Bollen, Joenväärä und Kauppila 2024](https://cfr.ivo-welch.org/forthcoming/papers/bollen2024decreasing.pdf)).
 Zwei weitere Vermutungen nutzen dieselben Daten: Die Aktien, von denen ihre Halter am meisten überzeugt sind, laufen besser ([Cohen, Polk und Silli](https://personal.lse.ac.uk/polk/research/BestIdeas.pdf)),
-und ebenso die, die immer mehr Verwalter halten ([Chen, Hong und Stein](https://www.nber.org/papers/w8151)). Beide Studien rechnen ab dem Quartalsende, als die Meldung noch niemand kannte. Hier zählt nur, was ein Anleger
-wissen konnte.
+und ebenso die, die immer mehr Verwalter halten ([Chen, Hong und Stein](https://www.nber.org/papers/w8151)). Die Studie zur Überzeugung rechnet ab dem Quartalsende, als die Meldung noch niemand kannte. Hier zählt nur,
+was ein Anleger wissen konnte.
 
 **Daten:** alle 13F-Meldungen seit Mitte 2013 ([Hugging Face](https://huggingface.co/datasets/austin-starks/sec-ownership-disclosures), Aufbereitung MIT). Auch die Kurse kommen daraus: Wert geteilt durch Stückzahl, im Median
 über mindestens fünf Verwalter. So fehlen auch Firmen nicht, die übernommen wurden oder pleitegingen. Splits erkennt man daran, dass sich die Stückzahl bei allen Haltern zugleich ändert
