@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,445.09 |
 | **Depotwert gesamt** | **10,037.29** | **9,445.09** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.19 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.21 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9410 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.17
-- MSFT (aufwaerts): hold – Kurs 461.49
-- NVDA (volatil): hold – Kurs 139.80
-- AMZN (aufwaerts): hold – Kurs 273.58
-- GOOGL (abwaerts): hold – Kurs 285.69
-- META (aufwaerts): hold – Kurs 721.98; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Meta faces a $45.8 billion legal tally, which is a firm-specific event with significant financial implications, requiring further scrutiny.)
-- JPM (seitwaerts): hold – Kurs 311.32
-- XOM (aufwaerts): hold – Kurs 163.08
-- KO (aufwaerts): hold – Kurs 94.78
-- SPY (seitwaerts): hold – Kurs 736.06
-- SH (abwaerts): hold – Kurs 33.34
+- AAPL (aufwaerts): hold – Kurs 343.24
+- MSFT (aufwaerts): hold – Kurs 461.78
+- NVDA (volatil): hold – Kurs 139.88
+- AMZN (aufwaerts): hold – Kurs 273.66
+- GOOGL (abwaerts): hold – Kurs 285.73
+- META (aufwaerts): hold – Kurs 722.29
+- JPM (seitwaerts): hold – Kurs 311.42
+- XOM (aufwaerts): hold – Kurs 163.09
+- KO (aufwaerts): hold – Kurs 94.76
+- SPY (seitwaerts): hold – Kurs 736.17
+- SH (abwaerts): hold – Kurs 33.33
 - PSQ (abwaerts): hold – Kurs 26.57
-- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.41–150.49 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 383.58
-- PLTR (aufwaerts): hold – Kurs 207.47
-- COIN (abwaerts): hold – Kurs 96.53; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine vermeintliche Einzelperson und ist nicht von makroökonomischem Einfluss. Der negative Trend der Aktie ist eher auf den Allgemeintrends und der Volatilität im Marktsegment zurückzuführen, das die Firma repräsentiert.)
+- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.38–150.43 bei intaktem IPO-Trend (Anker 114.48)
+- TSLA (seitwaerts): hold – Kurs 383.81
+- PLTR (aufwaerts): hold – Kurs 207.76
+- COIN (abwaerts): hold – Kurs 96.48; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - AMD (aufwaerts): hold – Kurs 477.36
-- SMCI (abwaerts): hold – Kurs 26.36
+- SMCI (abwaerts): hold – Kurs 26.35
 
 ## Portfolio (gehaltene Wertpapiere)
 
