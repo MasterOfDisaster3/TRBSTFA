@@ -17,8 +17,9 @@ Geprüft werden große und mittlere Aktien. Bei kleinen fräßen die Kosten den 
 
 **Kauf und Verkauf**
 - Erwarteter Termin: Tag des letztjährigen Dividendenabschlags plus 364 Tage. Der Abschlag wird aus den Kursen erkannt (bereinigter gegen echten Kurs), es
-  zählen Ausschüttungen von 0,2 bis 8 % des Kurses.
-- Kauf zum Schlusskurs 21 Handelstage vor dem erwarteten Termin. Keiner, wenn die Aktie in den 30 Handelstagen davor schon einen Abschlag hatte.
+  zählen Ausschüttungen von 0,05 bis 8 % des Kurses. Gekauft wird nur, wenn die letztjährige mindestens 0,2 % ausmachte.
+- Kauf ab 2005 zum Schlusskurs 21 Handelstage vor dem erwarteten Termin, oder am nächsten Tag mit Handel, höchstens vier Tage später. Keiner, wenn die Aktie
+  in den 30 Handelstagen davor schon einen Abschlag hatte.
 - Verkauf zum letzten Schlusskurs vor dem wirklichen Abschlag, spätestens 10 Handelstage nach dem erwarteten Termin. Der wirkliche Termin wird Wochen vorher
   bekannt gegeben, am Vortag kennt ihn jeder.
 
@@ -26,15 +27,18 @@ Geprüft werden große und mittlere Aktien. Bei kleinen fräßen die Kosten den 
 
 | Aktien | Kosten je Order |
 | --- | --- |
-| Europa, große (über 10 Mio. Euro Umsatz am Tag, 15 Länder, Kurse wie in `../nebenwerte`) | 0,2 %, beim Kauf in Großbritannien 0,5 % Steuer dazu |
-| Europa, mittlere (1 bis 10 Mio. Euro) | 0,4 %, ebenso |
+| Europa, große (über 10 Mio. Euro Umsatz am Tag, 15 Länder, Kurse wie in `../nebenwerte`) | 0,2 %, beim Kauf Steuer dazu |
+| Europa, mittlere (1 bis 10 Mio. Euro) | 0,4 %, beim Kauf Steuer in Großbritannien und Irland dazu |
 | USA, S&P 500 (Mitglieder am jeweiligen Tag, Kurse wie in `../rangliste`) | 0,17 % |
 | USA, andere Firmen (Auswahl aus `../firmendaten`, Teil 5, über 10 Mio. Dollar Umsatz am Tag) | 0,17 % |
 
+Maßgeblich ist überall der Median des Tagesumsatzes der letzten 126 Handelstage. Steuern beim Kauf: Großbritannien 0,5 %, Irland 1 %, und nur bei großen
+Aktien Frankreich 0,2 % ab August 2012, 0,3 % ab 2017, 0,4 % ab April 2025, Italien 0,1 % ab März 2013, 0,2 % ab 2026, Spanien 0,2 % ab 16.01.2021.
+
 **Vergleich:** alle Aktien derselben Gruppe, die in den letzten 370 Tagen ebenfalls eine Dividende zahlten, über genau dieselben Tage und ohne Kosten, in
 Europa in Euro gerechnet. Auch solche, die selbst gerade kurz vor dem Abschlag stehen. Das macht den Abstand etwas kleiner, misst aber ehrlich, ob der Aufwand
-gegenüber einfachem Halten lohnt. Je Woche zählt der Durchschnitt aller laufenden Käufe gegen den Durchschnitt ihrer Vergleiche, ab zehn laufenden Käufen,
-daraus das Alpha pro Jahr (Newey-West, 8 Wochen).
+gegenüber einfachem Halten lohnt. Je Woche zählt der Durchschnitt aller laufenden Käufe gegen den Durchschnitt ihrer Vergleiche, ab zehn laufenden Käufen und
+mit mindestens zehn Vergleichsaktien je Kauf, daraus das Alpha pro Jahr (Newey-West, 8 Wochen).
 
 | Urteil | nach Kosten |
 | --- | --- |
@@ -48,6 +52,12 @@ daraus das Alpha pro Jahr (Newey-West, 8 Wochen).
 - einen Tag länger halten, also mit Dividende (vor Steuern)
 - Vergleich nur innerhalb der eigenen Ländergruppe, denn in Deutschland oder Skandinavien zahlen fast alle im Frühjahr
 - Dividenden über und unter dem Median der letztjährigen Höhe
+
+Der Verlauf nutzt eine Auswahl, die erst am Kauftag feststeht, er taugt nur zur Anschauung. Angebrochene Wochen zählen wie ganze, dadurch fällt das Alpha pro
+Jahr etwa ein Sechstel zu klein aus, der t-Wert bleibt brauchbar.
+
+Schwelle, Steuern und die Kursberichtigung (krumme Kurse werden nur in Europa gedeutet) wurden am 29.12.2026 nach einer Prüfung der Termine und vor jeder
+Rendite so festgelegt.
 
 Gerechnet wird einmal. Danach rechnet ein zweites, unabhängig geschriebenes Programm nach. Jede spätere Variante zählt als weiterer Versuch.
 

@@ -24,7 +24,10 @@ from landkarte import alpha, num, pct  # noqa: E402
 GROUPS = {"deutschsprachig": ["DE", "AT", "CH"], "Norden": ["SE", "NO", "DK", "FI"], "Großbritannien und Irland": ["GB", "IE"],
           "Süden und Westen": ["FR", "NL", "BE", "IT", "ES", "PT"]}
 SIZES = {"klein": (5e4, 1e6, 0.010), "mittel": (1e6, 1e7, 0.004), "groß": (1e7, np.inf, 0.002)}  # Tagesumsatz von, bis, Kosten je Order
-STAMP = 0.005  # Steuer beim Kauf in Großbritannien
+TAXES = {"GB": [("2000-01-01", 0.005)], "IE": [("2000-01-01", 0.010)],  # Steuer beim Kauf, die übrigen drei nur für Firmen ab 0,5 bis 1 Mrd. Euro
+         "FR": [("2012-08-01", 0.002), ("2017-01-01", 0.003), ("2025-04-01", 0.004)], "IT": [("2013-03-01", 0.001), ("2026-01-01", 0.002)],
+         "ES": [("2021-01-16", 0.002)]}
+ALWAYS = ("GB", "IE")
 FIRST, SPLIT, LISTED, FEWEST = "2006-01", 2016, 2019, 40  # erst ab 2019 kennt die Aktienliste auch die meisten Pleiten
 PROVEN, TRACE = 3.5, 2.0
 WINDOW, TRADED = 126, 0.9
@@ -237,7 +240,7 @@ class Panel:
             first = gone[1:] & ~gone[:-1]
             self.r = np.where(first, (1 + np.nan_to_num(self.r)) * (1 - loss) - 1, self.r)
         self.can = x["alive"] == 1
-        self.stamp = np.where(country == "GB", STAMP, 0.0)
+        self.stamp = np.array([TAXES[c][0][1] if c in ALWAYS else 0.0 for c in country])
 
     def eligible(self, size: str) -> np.ndarray:
         x, (low, high, _) = self.x, SIZES[size]

@@ -34,8 +34,8 @@ Dazu gezeigt: wie groß diese Firmen in Europa sind und welche Kosten je Order d
   Halten, bis es nicht mehr zur besseren Hälfte gehört. Bestehendes wird nicht umgeschichtet, nur eine Position über dem Dreifachen des Durchschnitts wird
   gekürzt.
 - **Ausführung:** Schlusskurs des ersten Handelstags im neuen Monat. Wer in den ersten sieben Tagen nicht gehandelt wird, kann nicht gekauft werden.
-- **Kosten je Order:** klein 1,0 %, mittel 0,4 %, groß 0,2 %, in Großbritannien beim Kauf zusätzlich 0,5 % Steuer. Zum Einordnen: Die französische Aufsicht
-  nennt für kleine Firmen eine Spanne von [rund 0,8
+- **Kosten je Order:** klein 1,0 %, mittel 0,4 %, groß 0,2 %, beim Kauf zusätzlich Steuer in Großbritannien (0,5 %) und Irland (1 %, ergänzt am 29.12.2026 vor
+  der ersten Rendite). Zum Einordnen: Die französische Aufsicht nennt für kleine Firmen eine Spanne von [rund 0,8
   %](https://www.amf-france.org/sites/institutionnel/files/contenu_simple/lettre_ou_cahier/risques_tendances/MiFID%20II%20Impact%20of%20the%20new%20tick%20size%20regime%20after%20several%20months%20of%20implementation.pdf)
   zwischen Kauf- und Verkaufskurs, also 0,4 % je Order, dazu kommen Gebühren. Die Spanne wird außerdem aus Hoch, Tief und Schluss geschätzt (Abdi und Ranaldo)
   und gezeigt.

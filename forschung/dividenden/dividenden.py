@@ -21,7 +21,7 @@ import nebenwerte as nw  # noqa: E402
 from landkarte import num, pct  # noqa: E402
 
 BEFORE, LATEST, QUIET, YEAR = 21, 10, 30, 370
-LEAST, MOST = 0.002, 0.08
+SEEN, LEAST, MOST = 0.0005, 0.002, 0.08  # ab wann ein Abschlag zählt, ab wann er einen Kauf lohnt, darüber ist es eine Abspaltung
 SPLIT, PROVEN, TRACE, NEW = 2019, 3.5, 2.0, 1.65
 US_COST = 0.0017
 MIDDLE, LARGE = 1, 2  # Klassen in nw.SIZES
@@ -34,7 +34,7 @@ class Area:
     m: base.Market
     paid: np.ndarray
     cost: np.ndarray   # je Order nach Klasse
-    stamp: np.ndarray  # zusätzlich je Kauf und Aktie
+    stamp: np.ndarray  # Steuer je Kauf, Tage mal Aktien
     group: np.ndarray  # Ländergruppe
 
     def __post_init__(self):
@@ -47,7 +47,7 @@ class Area:
 def payouts(close: np.ndarray, adj: np.ndarray) -> np.ndarray:
     """Dividende je Tag als Anteil des Kurses davor. Yahoo rechnet nur Ausschüttungen in adj ein, Splits stecken in beiden Reihen."""
     part = np.append(0.0, 1 - (adj[:-1] / close[:-1]) / (adj[1:] / close[1:]))
-    return np.where((part >= LEAST) & (part <= MOST), part, 0.0)
+    return np.where((part >= SEEN) & (part <= MOST), part, 0.0)
 
 
 def windows(a: Area, before: int = BEFORE, collect: bool = False) -> pd.DataFrame:
@@ -58,7 +58,7 @@ def windows(a: Area, before: int = BEFORE, collect: bool = False) -> pd.DataFram
         free = 0
         for e in ex:
             k = expected(m, e)
-            if k is None or m.days[k] < FIRST:
+            if a.paid[e, j] < LEAST or k is None or m.days[k] < FIRST:
                 continue
             live = np.flatnonzero(m.live[max(0, k - before):k - before + 5, j]) if k >= before else []
             if not len(live):
@@ -84,7 +84,18 @@ def expected(m: base.Market, e: int) -> int | None:
 
 def fees(a: Area, buys: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     c = a.cost[buys["klasse"].to_numpy()]
-    return c + a.stamp[buys["aktie"].to_numpy()], c
+    return c + a.stamp[buys["von"].to_numpy(), buys["aktie"].to_numpy()], c
+
+
+def stamps(days: pd.DatetimeIndex, size: np.ndarray, country: list[str]) -> np.ndarray:
+    """Steuer beim Kauf je Tag und Aktie. In Frankreich, Italien und Spanien trifft sie nur Firmen mit hohem Börsenwert, hier die großen."""
+    out = np.zeros(size.shape, np.float32)
+    for j, c in enumerate(country):
+        for start, rate in nw.TAXES.get(c, []):
+            out[days >= start, j] = rate
+        if c not in nw.ALWAYS:
+            out[size[:, j] != LARGE, j] = 0
+    return out
 
 
 def measure(a: Area, buys: pd.DataFrame, label: np.ndarray | None = None) -> dict | None:
@@ -120,18 +131,20 @@ def only(a: Area, size: int) -> Area:
 
 # Daten
 
-def column(d: pd.DataFrame) -> tuple[pd.DataFrame, np.ndarray]:
-    """(Kurs, Umsatz, gehandelt, Dividende je Tag; Zahl der Berichtigungen wie in nw.clean)"""
+def column(d: pd.DataFrame, odd: bool = True) -> tuple[pd.DataFrame, np.ndarray]:
+    """(Kurs, Umsatz, gehandelt, Dividende je Tag; Zahl der Berichtigungen). odd: krumme Kurse deuten, das geht nur mit europäischen Handelsstufen."""
     close, raw = d["close"].to_numpy(), d["adj"].to_numpy()
     paid, wrong = nw.dividends(close, raw)
-    paid, early = nw.too_early(d.index.to_numpy(), d["high"].to_numpy(), d["low"].to_numpy(), close, paid)
+    early = 0
+    if odd:
+        paid, early = nw.too_early(d.index.to_numpy(), d["high"].to_numpy(), d["low"].to_numpy(), close, paid)
     fixed, ok, spikes, bridged = nw.clean(paid)
     moved = np.append(False, close[1:] != close[:-1]) | (d["high"] > d["low"]).to_numpy() | (d["volume"] > 0).to_numpy()
     out = pd.DataFrame({"adj": fixed, "umsatz": close * d["volume"].to_numpy(), "gehandelt": moved.astype(float), "dividende": payouts(close, raw)}, d.index)
     return out[ok], np.array([spikes, bridged, wrong, early])
 
 
-def assemble(parts: dict[str, pd.DataFrame], cost: np.ndarray, stamp: dict[str, float], group: dict[str, str],
+def assemble(parts: dict[str, pd.DataFrame], cost: np.ndarray, land: dict[str, str] | None = None,
              member: pd.DataFrame | None = None, days: pd.DatetimeIndex | None = None) -> Area:
     wide = {k: pd.DataFrame({s: p[k] for s, p in parts.items()}).sort_index() for k in ("adj", "umsatz", "gehandelt", "dividende")}
     if days is None:
@@ -141,8 +154,9 @@ def assemble(parts: dict[str, pd.DataFrame], cost: np.ndarray, stamp: dict[str, 
     m = base.build(wide["adj"], wide["umsatz"], wide["gehandelt"], pd.Series(1.0, days))
     if member is not None:
         m.size = np.where(member.reindex(index=days, columns=m.symbols).fillna(False).to_numpy(bool), LARGE, -1)
-    names = m.symbols
-    return Area(m, wide["dividende"].fillna(0.0).to_numpy(), cost, np.array([stamp.get(s, 0.0) for s in names]), np.array([group.get(s, "") for s in names]))
+    country = [(land or {}).get(s, "") for s in m.symbols]
+    where = {c: g for g, countries in nw.GROUPS.items() for c in countries}
+    return Area(m, wide["dividende"].fillna(0.0).to_numpy(), cost, stamps(days, m.size, country), np.array([where.get(c, "") for c in country]))
 
 
 def europe(folder: Path) -> tuple[Area, list[str]]:
@@ -152,7 +166,6 @@ def europe(folder: Path) -> tuple[Area, list[str]]:
     for cur in {"GBP" if v["waehrung"] == "GBp" else v["waehrung"] for v in info.values()} - {"EUR"}:
         rate[cur] = 1 / nw.read(folder / "europa" / "kurse" / f"EUR{cur}=X.csv.gz")["close"].reindex(days, method="ffill").bfill()
     rate["GBp"] = rate.get("GBP", rate["EUR"]) / 100
-    where = {c: g for g, countries in nw.GROUPS.items() for c in countries}
     parts, errors = {}, np.zeros(4, int)
     for s, v in info.items():
         path = folder / "europa" / "kurse" / f"{s}.csv.gz"
@@ -166,8 +179,7 @@ def europe(folder: Path) -> tuple[Area, list[str]]:
             continue  # war nie groß genug
         parts[s] = p.astype(np.float32).astype({"adj": float})
         errors += found
-    land = {s: info[s]["land"] for s in parts}
-    a = assemble(parts, base.COSTS, {s: nw.STAMP for s, c in land.items() if c == "GB"}, {s: where.get(c, "") for s, c in land.items()})
+    a = assemble(parts, base.COSTS, {s: info[s]["land"] for s in parts})
     return a, [f"Europa: {len(parts)} Aktien waren zeitweise mittel oder groß. {errors[0]} Tage als Ausreißer entfernt, {errors[1]} Sprünge überbrückt, "
                f"{errors[2]} falsche Ausschüttungen und {errors[3]} zu früh umgerechnete Tage berichtigt"]
 
@@ -188,7 +200,7 @@ def america(folder: Path, name: str) -> tuple[Area, list[str]]:
         d = plain(path) if s not in skip else pd.DataFrame()
         if len(d) < 260:
             continue
-        parts[s], found = column(d)
+        parts[s], found = column(d, odd=False)
         errors += found
     days = plain(folder / "kurse" / "SPY.csv.gz").index
     member = None
@@ -197,9 +209,8 @@ def america(folder: Path, name: str) -> tuple[Area, list[str]]:
         close = pd.DataFrame({s: p["adj"] for s, p in parts.items()}).reindex(days)
         table, _ = modell.member_table(json.loads((folder / "mitglieder.json").read_text()), days, list(close))
         member = modell.trusted(table, close)
-    a = assemble(parts, np.full(3, US_COST), {}, {}, member, days)
-    return a, [f"{name}: {len(parts)} Aktien. {errors[0]} Tage als Ausreißer entfernt, {errors[1]} Sprünge überbrückt, {errors[2]} falsche Ausschüttungen und "
-               f"{errors[3]} zu früh umgerechnete Tage berichtigt"]
+    a = assemble(parts, np.full(3, US_COST), None, member, days)
+    return a, [f"{name}: {len(parts)} Aktien. {errors[0]} Tage als Ausreißer entfernt, {errors[1]} Sprünge überbrückt, {errors[2]} falsche Ausschüttungen berichtigt"]
 
 
 def areas(folder: Path) -> tuple[dict[str, Area], list[str]]:

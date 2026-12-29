@@ -34,7 +34,7 @@ def stocks(n=80, seed=1, lift=0.0, every=1, rise=1.0):
 
 def area(**more):
     parts = {s: d.column(x)[0] for s, x in stocks(**more).items()}
-    return d.assemble(parts, np.full(3, 0.002), {"A0": 0.005}, {s: "Nord" if int(s[1:]) % 2 else "Süd" for s in parts})
+    return d.assemble(parts, np.full(3, 0.002), {s: "GB" if s == "A0" else "SE" if int(s[1:]) % 2 else "DE" for s in parts})
 
 
 def test_payout_is_read_from_the_two_price_series():
@@ -74,7 +74,7 @@ def test_no_buy_right_after_a_payout():
 
 def test_decisions_use_only_the_past():
     x, cut = stocks(12), 3000
-    whole, short = (d.assemble({s: d.column(v.iloc[:n])[0] for s, v in x.items()}, np.full(3, 0.002), {}, {}) for n in (len(DAYS), cut))
+    whole, short = (d.assemble({s: d.column(v.iloc[:n])[0] for s, v in x.items()}, np.full(3, 0.002)) for n in (len(DAYS), cut))
     a, b = d.windows(whole), d.windows(short)
     done = lambda w: w[(w["bis"] < cut - 30)][["aktie", "von", "bis", "klasse"]].reset_index(drop=True)
     assert len(done(b)) > 50 and done(a).equals(done(b))
@@ -107,7 +107,25 @@ def test_stamp_tax_counts_on_the_buy_only():
     a = area(n=20)
     b = d.windows(a)
     buy, sell = d.fees(a, b)
-    assert set(buy[b["aktie"] == 0]) == {0.007} and set(sell) == {0.002} and set(buy[b["aktie"] > 0]) == {0.002}
+    assert set(buy[b["aktie"] == 0].round(6)) == {0.007} and set(sell) == {0.002} and set(buy[b["aktie"] > 0]) == {0.002}
+
+
+def test_french_tax_starts_later_and_spares_middle_sized_firms():
+    days = pd.DatetimeIndex(["2012-07-31", "2012-08-01", "2018-01-02", "2025-04-01"])
+    size = np.array([[d.LARGE, d.MIDDLE, d.MIDDLE]] * 4)
+    got = d.stamps(days, size, ["FR", "FR", "IE"]).round(6)
+    assert got[:, 0].tolist() == pytest.approx([0, 0.002, 0.003, 0.004]) and not got[:, 1].any() and got[:, 2] == pytest.approx(0.01)
+
+
+def test_tiny_payout_ends_a_trade_but_does_not_start_one():
+    a = area(n=20)
+    x = d.windows(a).query("aktie == 3").iloc[5]
+    a.paid = a.paid.copy()
+    a.paid[int(x["von"]) + 8, 3] = 0.001
+    b = d.windows(a).query("aktie == 3")
+    assert b[b["von"] == x["von"]]["bis"].iloc[0] == x["von"] + 7
+    year_later = d.expected(a.m, int(x["von"]) + 8)
+    assert year_later not in b["termin"].to_numpy()
 
 
 def test_new_years_must_hold_on_their_own():
