@@ -13,24 +13,24 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9384 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.87
-- MSFT (aufwaerts): hold – Kurs 461.71
-- NVDA (volatil): hold – Kurs 141.10; 1 neue Meldung(en), Sprachmodell: neu_pruefen (S&P Global stellt NVIDIAs finanzielle Aussichten neu in den Schatten, was ein nehmendes firmenspezifisches Ereignis ist.)
-- AMZN (aufwaerts): hold – Kurs 273.00
-- GOOGL (abwaerts): hold – Kurs 286.32; 1 neue Meldung(en), Sprachmodell: unveraendert (Gemischte Schlagzeilen beziehen sich auf technische Entwicklungen und haben keinen direkten Einfluss auf Google, da die CDS Costs Hit Record Highs eine spezifische Marktreaktion ist.)
-- META (aufwaerts): hold – Kurs 726.38
-- JPM (seitwaerts): hold – Kurs 310.97
-- XOM (aufwaerts): hold – Kurs 162.89
-- KO (aufwaerts): hold – Kurs 94.52
-- SPY (seitwaerts): hold – Kurs 736.57
+- AAPL (aufwaerts): hold – Kurs 344.05; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Kundenerfordernis und Geschäftsleistung von Apple wurden positiv berichtet, was die strategische Grundlage ändern könnte.)
+- MSFT (aufwaerts): hold – Kurs 461.52
+- NVDA (volatil): hold – Kurs 141.13
+- AMZN (aufwaerts): hold – Kurs 273.02; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Marktbeurteilung, aber keine direkten Kurswirkungen im short-term; keine Aktie im Portfolio.)
+- GOOGL (abwaerts): hold – Kurs 286.29
+- META (aufwaerts): hold – Kurs 725.74
+- JPM (seitwaerts): hold – Kurs 311.14
+- XOM (aufwaerts): hold – Kurs 162.81
+- KO (aufwaerts): hold – Kurs 94.53
+- SPY (seitwaerts): hold – Kurs 736.58
 - SH (abwaerts): hold – Kurs 33.31
-- PSQ (abwaerts): hold – Kurs 26.44
-- ANT (ipo): hold – IPO: abwarten – Kurs 156.42 außerhalb der Kaufzone 146.01–151.68, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.58
-- PLTR (aufwaerts): hold – Kurs 209.01
-- COIN (abwaerts): hold – Kurs 96.35
-- AMD (aufwaerts): hold – Kurs 479.77; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Schwierigkeiten im Chipmärkte und neue Exportregelungen könnten AMDs Umsatz beeinträchtigen.)
-- SMCI (abwaerts): hold – Kurs 26.59
+- PSQ (abwaerts): hold – Kurs 26.45
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.87 außerhalb der Kaufzone 145.95–151.57, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.38; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen deuten weder entschieden positiv noch negativ auf Tesla ein. Sie betreffen andere Unternehmen und weisen keine direkten Auswirkungen auf das Geschäft von Tesla auf. Die Makroindikatoren weisen gemischte Trends auf, aber es gibt keinen klaren Einfluss auf Tesla. Da die Strategi)
+- PLTR (aufwaerts): hold – Kurs 209.08
+- COIN (abwaerts): hold – Kurs 96.31
+- AMD (aufwaerts): hold – Kurs 479.93
+- SMCI (abwaerts): hold – Kurs 26.58
 
 ## Portfolio (gehaltene Wertpapiere)
 
