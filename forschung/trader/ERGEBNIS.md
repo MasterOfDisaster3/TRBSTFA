@@ -1,0 +1,76 @@
+# Ergebnis: Strategien erfolgreicher Trader
+
+Gerechnet am 29.12.2026 nach dem Prüfplan in [README.md](README.md), Stand `dfe2b09`, jedes Programm genau einmal, Selbsttests 11 von 11 bestanden.
+
+**Keine der 22 Regeln ist belegt, keine erreicht die Vorstufe „Kandidat“.** Von 44 Fonds, die bekannte Strategien mit echtem Geld umsetzen, schlugen 7 den S&P 500.
+Die Wiederholung auf anderen Aktien und die Jahre ab 2024 blieben deshalb zu.
+
+## 1. Regeln auf Aktien des S&P 500, 2005 bis 2023
+
+586 Aktien, Kosten 0,17 % je Kauf und je Verkauf. Alpha gegen den Durchschnitt derselben Aktien. „Depot“: höchstens 20 Aktien zu je 5 %.
+
+| Regel | Käufe | Gewinner | Gewinn zu Verlust | Alpha pro Jahr (t) | bis und ab Mitte 2014 | Depot pro Jahr | größter Rückgang |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clenow, Rangliste nach Trend | 1.824 | | | +2,5 % (0,94) | +5,3 % und -0,6 % | +8,2 % | -31,3 % |
+| Minervini, Trendvorlage | 4.233 | 43 % | 2,9 : 1 | +1,1 % (0,55) | +2,4 % und -0,5 % | +10,3 % | -41,8 % |
+| O'Neil, Ausbruch aus der Basis | 413 | 39 % | 2,2 : 1 | +0,6 % (0,53) | +2,3 % und -1,3 % | +3,3 % | -12,4 % |
+| Weinstein, Phase 2 | 597 | 45 % | 2,2 : 1 | +0,8 % (0,44) | +1,4 % und -0,1 % | +4,4 % | -24,6 % |
+| Wilcox und Crittenden, Allzeithoch | 2.307 | 53 % | 2,8 : 1 | +0,4 % (0,20) | +0,5 % und -0,0 % | +7,0 % | -45,2 % |
+| George und Hwang, Nähe zum Jahreshoch | 3.668 | | | -1,5 % (-0,89) | -1,7 % und -1,5 % | +6,4 % | -46,4 % |
+| Minervini, enge Pause und Ausbruch | 1.865 | 34 % | 1,9 : 1 | -2,6 % (-1,46) | +0,3 % und -5,7 % | +1,1 % | -22,6 % |
+| Darvas, Boxen | 6.403 | 37 % | 1,7 : 1 | -3,1 % (-1,59) | +0,0 % und -6,5 % | +1,5 % | -31,5 % |
+| Kullamägi, Ausbruch | 1.077 | 40 % | 1,1 : 1 | -2,3 % (-3,03) | -1,7 % und -2,8 % | -0,5 % | -24,0 % |
+| Connors, RSI(2) | 23.064 | 61 % | 0,7 : 1 | -5,9 % (-3,17) | -1,2 % und -10,9 % | +0,9 % | -30,5 % |
+| Turtles, 55 Tage | 25.793 | 22 % | 2,3 : 1 | -8,7 % (-4,06) | -10,3 % und -7,0 % | +1,3 % | -42,6 % |
+| Raschke, „Holy Grail“ | 4.993 | 50 % | 0,9 : 1 | -4,9 % (-4,54) | -4,0 % und -6,0 % | -1,8 % | -37,5 % |
+| Turtles, 20 Tage | 40.625 | 26 % | 1,7 : 1 | -15,0 % (-6,90) | -17,5 % und -12,4 % | -1,1 % | -56,0 % |
+| Raschke und Connors, „Turtle Soup“ | 16.884 | 28 % | 2,0 : 1 | -18,8 % (-8,65) | -18,3 % und -19,5 % | -8,5 % | -82,8 % |
+
+Zum Vergleich: alle Aktien gleich gewichtet halten +11,6 % pro Jahr (größter Rückgang -56,1 %), SPY +9,6 % (-55,2 %).
+
+## 2. Kurzfristige Regeln auf SPY, QQQ, IWM, DIA und MDY, 2010 bis 2023
+
+Kosten 0,05 % je Kauf und je Verkauf, in Klammern das Alpha bei 0,17 %.
+
+| Regel | Käufe | Gewinner | Gewinn zu Verlust | Alpha pro Jahr | t | Branchen, Alpha (t) | Länder, Alpha (t) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Connors, kumulierter RSI | 577 | 70 % | 0,7 : 1 | +0,7 % (-1,3 %) | 0,49 | +0,4 % (0,48) | +0,5 % (0,65) |
+| Connors, R3 | 229 | 68 % | 0,9 : 1 | +0,5 % (-0,3 %) | 0,43 | +0,2 % (0,25) | +0,3 % (0,70) |
+| Connors, RSI(2) | 300 | 67 % | 0,7 : 1 | -0,5 % (-1,5 %) | -0,38 | -0,4 % (-0,50) | +0,2 % (0,47) |
+| Connors, mehrere Tage runter | 581 | 66 % | 0,7 : 1 | -0,5 % (-2,5 %) | -0,38 | -0,1 % (-0,14) | -0,2 % (-0,34) |
+| Connors, drei tiefere Hochs und Tiefs | 398 | 65 % | 0,7 : 1 | -0,6 % (-2,0 %) | -0,47 | -0,6 % (-0,58) | -0,3 % (-0,48) |
+| Connors, Double 7 | 717 | 71 % | 0,6 : 1 | -1,1 % (-3,6 %) | -0,66 | -0,8 % (-0,66) | -1,1 % (-0,73) |
+| Williams, „Oops“ | 1.740 | 61 % | 0,6 : 1 | -4,0 % (-10,1 %) | -2,88 | -1,1 % (-1,07) | -2,0 % (-2,56) |
+| Williams, Ausbruch nach Spanne | 5.082 | 63 % | 0,5 : 1 | -7,3 % (-24,6 %) | -4,06 | -5,9 % (-4,10) | -5,8 % (-4,01) |
+
+## 3. Fonds mit echtem Geld, vom ersten Tag bis 28.12.2026
+
+| Gruppe | Fonds | vor dem S&P 500 | alle zusammen pro Jahr | S&P 500 | Alpha (t) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Regeln bekannter Trader und Autoren, seit 2005 | 23 | 2 | +8,3 % | +10,6 % | -1,1 % (-1,18) |
+| Terminmarkt-Trendfolge, Erben der Turtles, seit 2010 | 7 | 0 | +3,3 % | +13,7 % | +1,5 % (0,70) |
+| Käufe anderer nachmachen, seit 2006 | 5 | 2 | +10,2 % | +10,6 % | -0,3 % (-0,25) |
+| Bekannte Investoren selbst, seit 2005 | 9 | 3 | +10,4 % | +10,6 % | +0,5 % (0,24) |
+
+Vorn lagen SPMO (Momentum im S&P 500, +2,9 Punkte pro Jahr), MTUM (+0,3), NANC (Käufe demokratischer Abgeordneter, +0,8), GVIP (Hedgefonds, +0,1), TMFC (Motley
+Fool, +3,5), Fairholme (+1,4) und Berkshire Hathaway (+1,0). Bei keinem ist das Alpha belegt, das höchste t ist 1,65 und gehört Harry Brownes Permanent Portfolio, das
+weniger brachte, aber viel ruhiger lief. O'Neils Methode als Fonds (FFTY) brachte seit 2015 +1,9 % pro Jahr gegen +13,3 %, mit t = -2,39.
+
+## Was das heißt
+
+1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.
+   Was bleibt, ist Ermessen, Firmenwahl, Hebel oder Glück. Welches davon, zeigt der Test nicht.
+2. **Lange laufen lassen ist weniger schlecht als schnell handeln.** Die fünf Regeln mit einem Alpha über null halten Wochen bis Monate. Jede Regel, die nur wenige Tage
+   hält, verliert auf Aktien nachweislich.
+3. **Der Vorsprung ist verschwunden, falls es ihn gab.** Alle fünf lagen bis Mitte 2014 vorn und danach nicht mehr.
+4. **Viele Gewinner heißt nicht Gewinn.** Connors' Regeln gewinnen bis zu 71 % der Trades, verlieren aber beim Verlust mehr als sie sonst gewinnen.
+5. **Nachmachen, was Berühmte kaufen, bringt ungefähr den Markt.**
+
+## Was es nicht beweist
+
+- Bei kleineren, wilderen Firmen kann es anders sein. Minervini und Kullamägi handeln dort. Der Maßstab dafür fehlt: Pleitegegangene kleine Firmen haben wir nicht.
+- Die Turtles handelten Rohstoffe, Zinsen und Währungen in beide Richtungen. Auf Aktien zahlen ihre vielen kleinen Käufe vor allem Gebühren.
+- O'Neil und Minervini verlangen dazu wachsende Gewinne. Das fehlt im Nachbau, nicht aber bei FFTY.
+- Drei der sechs Fonds ohne Kurse enden bei Yahoo 2021, 2024 und Anfang 2026 und sind vermutlich geschlossen. Das Bild der Fonds ist damit eher zu gut.
+- GMOM beginnt bei Yahoo erst Ende 2018. GLRE springt am 30.09.2008 um 28 % und am nächsten Tag zurück, auf den ganzen Zeitraum hebt sich das auf.
+- „Netto je Kauf“ der Turtles in der Ausgabe des Programms wiegt Käufe, die gleich ausgestoppt wurden, zu stark. Entscheidend ist das Alpha.
