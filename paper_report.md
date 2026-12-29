@@ -4,32 +4,32 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,367.00 |
+| Startkapital | 10,000.00 | 9,365.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,401.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,401.93** |
+| Liquidität (Cash) | 10,037.29 | 9,399.92 |
+| **Depotwert gesamt** | **10,037.29** | **9,399.92** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.33 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.37 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.33
-- MSFT (aufwaerts): hold – Kurs 462.55
-- NVDA (volatil): hold – Kurs 142.07; 1 neue Meldung(en), Sprachmodell: unveraendert (nicht genügend Kursrelevante Informationen zur Verfügbarkeit und Wirkung des neuen Chips von OpenAI.)
-- AMZN (aufwaerts): hold – Kurs 273.05
-- GOOGL (abwaerts): hold – Kurs 287.75
-- META (aufwaerts): hold – Kurs 727.71
-- JPM (seitwaerts): hold – Kurs 311.17
-- XOM (aufwaerts): hold – Kurs 163.10
-- KO (aufwaerts): hold – Kurs 94.06
-- SPY (seitwaerts): hold – Kurs 737.04
-- SH (abwaerts): hold – Kurs 33.29
-- PSQ (abwaerts): hold – Kurs 26.42
-- ANT (ipo): hold – IPO: abwarten – Kurs 157.13 außerhalb der Kaufzone 146.08–151.82, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 386.39
-- PLTR (aufwaerts): hold – Kurs 209.07; 1 neue Meldung(en), Sprachmodell: unveraendert (Gemischt-negative Schlagzeilen, aber nicht spezifisch für PLTR. Makroindikatoren weisen keine starke Trends auf, die PLTR beeinflussen.)
-- COIN (abwaerts): hold – Kurs 96.75
-- AMD (aufwaerts): hold – Kurs 481.34
+- AAPL (aufwaerts): hold – Kurs 343.63
+- MSFT (aufwaerts): hold – Kurs 462.47
+- NVDA (volatil): hold – Kurs 142.13; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf potenzielle Zuwächse bei NVDA im Cloud-Business und weist keine klare positive oder negative Richtung auf. Da die Strategie auf Tageskerzen basiert und die nächste Kerze erst am Schluss des Tages eingehen wird, ist es zu früh, eine handlungsrelevante Entscheidung zu )
+- AMZN (aufwaerts): hold – Kurs 272.95
+- GOOGL (abwaerts): hold – Kurs 287.51
+- META (aufwaerts): hold – Kurs 726.94
+- JPM (seitwaerts): hold – Kurs 311.12
+- XOM (aufwaerts): hold – Kurs 163.06
+- KO (aufwaerts): hold – Kurs 94.11
+- SPY (seitwaerts): hold – Kurs 737.29
+- SH (abwaerts): hold – Kurs 33.28
+- PSQ (abwaerts): hold – Kurs 26.41
+- ANT (ipo): hold – IPO: abwarten – Kurs 157.43 außerhalb der Kaufzone 146.11–151.88, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 386.47
+- PLTR (aufwaerts): hold – Kurs 209.23
+- COIN (abwaerts): hold – Kurs 97.18; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf allgemeine Trends in der Kryptowelt und weist keine direkten negativen Auswirkungen auf COIN hin. Es wird lediglich von möglichen zukünftigen Entwicklungen gesprochen, die jedoch erst in einem späteren Zeitraum relevant werden könnten.)
+- AMD (aufwaerts): hold – Kurs 482.48
 - SMCI (abwaerts): hold – Kurs 26.76
 
 ## Portfolio (gehaltene Wertpapiere)
