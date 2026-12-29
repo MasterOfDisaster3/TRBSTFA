@@ -1,8 +1,9 @@
 """Werkzeuge des Agenten.
 
-Lesen darf er alles, was der Anwender auch sieht. Ändern kann er sechserlei, und bei jedem ist klar, was es auslöst:
+Lesen darf er alles, was der Anwender auch sieht. Ändern kann er siebenerlei, und bei jedem ist klar, was es auslöst:
 - sich etwas merken, es vergessen oder eine Lehre ins Versuchsbuch schreiben,
 - eine Notiz beantworten,
+- den Bot im Paper-Trading eine Strategie ausprobieren lassen (Experiment),
 - eine Strategie fürs Labor vormerken (ins Repertoire kommt sie nur, wenn sie Schlussprüfung und Labor besteht),
 - bestimmen, welche Aktien der Bot beobachtet und handelt (Aktie für Aktie, mit Grund),
 - Stellschrauben und Anweisungen der kleineren Modelle ändern (nur im erlaubten Bereich, jede Änderung mit Grund),
@@ -34,8 +35,8 @@ EXAMPLE = {"name": "Panik im Aufwärtstrend",
                                  {"links": {"groesse": "kurs"}, "vergleich": ">", "rechts": {"groesse": "sma", "n": 200}},
                                  {"links": {"groesse": "volumen_verhaeltnis"}, "vergleich": ">", "rechts": 1.5}]},
            "ausstieg": {"links": {"groesse": "rsi", "n": 2}, "vergleich": ">", "rechts": 60}}
-CHANGING = {"strategie_vormerken", "lehre_festhalten", "stellschraube_setzen", "einstellungen_vorschlagen", "notiz_beantworten", "merken", "vergessen",
-            "auswahl_aendern"}
+CHANGING = {"strategie_vormerken", "experiment_starten", "lehre_festhalten", "stellschraube_setzen", "einstellungen_vorschlagen",
+            "notiz_beantworten", "merken", "vergessen", "auswahl_aendern"}
 _SYMBOL = re.compile(r"^[A-Z0-9][A-Z0-9.\-=^]{0,14}$")
 
 
@@ -435,8 +436,8 @@ class Toolbox:
                          ziel={"type": "number", "description": "gewünschter Endbetrag, nicht der Gewinn"},
                          tage={"type": "integer", "description": "Frist in Kalendertagen"},
                          verlustgrenze_pct={"type": "number", "description": "bei diesem Verlust wird aufgehört, z. B. 20"}), self._ziel),
-            Tool("versuchsbuch", "Versuchsbuch lesen", "Alles, was ich schon geprüft habe, mit Ergebnis und Lehre, was aus vorgemerkten Strategien "
-                 "wurde und was aus der Forschung bekannt ist. Vor jeder neuen Idee lesen.",
+            Tool("versuchsbuch", "Versuchsbuch lesen", "Alles, was ich schon geprüft habe, mit Ergebnis und Lehre, wie die Experimente im "
+                 "Paper-Trading laufen, was aus vorgemerkten Strategien wurde und was aus der Forschung bekannt ist. Vor jeder neuen Idee lesen.",
                  _schema(suche={"type": "string", "description": "Stichwort oder Kennung eines Versuchs, dann mit der ganzen Strategie"}),
                  self.forschung.versuchsbuch),
             Tool("bedingung_pruefen", "Vermutung nachmessen", "Der schnellste Test einer Idee: Wie lief der Kurs 5, 10, 20 und 60 Tage nach einer Lage "
@@ -444,7 +445,7 @@ class Toolbox:
                  _schema(("bedingung", "vermutung"), bedingung={"type": "object", "description": "eine BEDINGUNG, Schreibweise in regel_bausteine"},
                          vermutung=why, marktlage=regime, symbol=SYMBOL), self.forschung.bedingung_pruefen),
             Tool("strategie_testen", "Strategie im Backtest prüfen", "Rechnet eine Strategie, auf Wunsch in mehreren Varianten, mit Stop, Ziel und "
-                 "Kosten wie beim Bot, gegen dieselben Aktien an beliebigen Tagen und gegen Kaufen und Halten. Zeigt, in welcher Marktlage und in welchen "
+                 "Kosten wie beim Bot, gegen den Markt in denselben Tagen und gegen Kaufen und Halten. Zeigt, in welcher Marktlage und in welchen "
                  "Jahren sie trägt. Nur Kurse der Entwicklungsjahre, ändert nichts am Bot.",
                  _schema(("vermutung",), baustein=family, parameter=params_or_names, regel=own,
                          varianten={"type": "object", "description": f'Werte für Platzhalter, z. B. {{"n": [2, 3, 5]}} für "$n" in parameter oder regel, '
@@ -466,6 +467,11 @@ class Toolbox:
                          widerlegt_ab_verlust_pct={"type": "number", "description": "-1 bis -30"},
                          trotzdem={"type": "boolean", "description": "true nur, wenn der Anwender das Ergebnis der Prüfung kennt und sie trotzdem will"}),
                  self.forschung.vormerken),
+            Tool("experiment_starten", "Experiment fürs Paper-Trading", "Lässt den Bot eine Strategie mit Spielgeld ausprobieren, auch wenn nichts bewiesen "
+                 "ist, auf Wunsch nur in einer Marktlage. Dafür ist das Paper-Trading da: Diese Kurse kennt noch niemand. Je verschiedener die "
+                 "Experimente, desto mehr lerne ich. Braucht keine Schlussprüfung.",
+                 _schema(("vermutung",), baustein=family, parameter=params, regel=own, marktlage=regime, vermutung=why),
+                 self.forschung.experiment_starten),
             Tool("stellschrauben", "Stellschrauben ansehen", "Alle Werte und Anweisungen, mit denen ich die Mathematik und die kleineren "
                  "Modelle einstelle: Bereich, Standard, was heute gilt, letzte Änderungen.", _schema(), self._stellschrauben),
             Tool("stellschraube_setzen", "Stellschraube drehen", "Ändert einen Wert oder die Anweisung an ein kleineres Modell, für alle Aktien "

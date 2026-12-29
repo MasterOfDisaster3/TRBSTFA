@@ -11,7 +11,7 @@ from unittest import mock
 
 from test_assistant import Script, home_in
 
-from trbstfa import ideas, rules, view, werkstatt
+from trbstfa import ideas, rules, testbetrieb, view, werkstatt
 from trbstfa.assistant import forschung, present, prompt, thinker, versuchsbuch
 from trbstfa.assistant.session import Text, ToolCall
 from trbstfa.assistant.tools import Toolbox
@@ -23,14 +23,18 @@ from trbstfa.strategies import StrategySpec
 GEFALLEN = {"links": {"groesse": "veraenderung_pct", "n": 3}, "vergleich": "<", "rechts": -4}
 
 
-def markt(seed: int, vorteil: float = 0.0, aktien: int = 12, bis: datetime | None = None, tage: int = 2515) -> dict[str, list[Bar]]:
-    """Zufallskurse mit gemeinsamem Markt. vorteil: So viel steigt eine Aktie am Tag nach drei schwachen Tagen zusätzlich (nur bis `bis`)."""
+def markt(seed: int, vorteil: float = 0.0, aktien: int = 12, bis: datetime | None = None, tage: int = 2515, gleichlauf: float = 0.009,
+          erholung: float = 0.0) -> dict[str, list[Bar]]:
+    """Zufallskurse mit gemeinsamem Markt. vorteil: So viel steigt eine Aktie am Tag nach drei schwachen Tagen zusätzlich (nur bis `bis`).
+    erholung: So viel steigen alle zusammen, wenn der Markt drei schwache Tage hatte."""
     r, day, days = random.Random(seed), datetime(2016, 12, 29, 14, 30, tzinfo=timezone.utc), []
     while len(days) < tage:
         if day.weekday() < 5:
             days.append(day)
         day += timedelta(days=1)
-    gemeinsam = [r.gauss(0.0003, 0.009) for _ in days]
+    gemeinsam = [r.gauss(0.0003, gleichlauf) for _ in days]
+    for t in range(8, len(days)):
+        gemeinsam[t] += erholung if any(sum(gemeinsam[k - 3:k]) < -0.02 for k in range(t - 4, t + 1)) else 0.0
     out = {}
     for i in range(aktien):
         c, schluss, bars, eigen = 100.0, [], [], r.uniform(0.01, 0.018)
@@ -63,13 +67,27 @@ class MeasureTest(unittest.TestCase):
         self.assertTrue(0.3 < sum(p < 0.5 for p in ps) / len(ps) < 0.7)
 
     def test_a_real_edge_is_found(self):
-        w = werkstatt.Werkstatt(markt(1, vorteil=0.004), 0.08)
+        w = werkstatt.Werkstatt(markt(1, vorteil=0.004, gleichlauf=0.003), 0.08)
         nach_fuenf = w.vermutung(rules.bedingung(GEFALLEN))["danach"][0]
         self.assertGreater(nach_fuenf["vorsprung_pct"], 1)
         self.assertLess(nach_fuenf["zufall_p"], 0.001)
         e = w.bewerten(ideas.choose(rule=regel()))
         self.assertGreater(e.vorsprung, 0.5)
         self.assertLess(e.p, 0.05)
+
+    def test_a_rebound_of_the_whole_market_is_no_find(self):
+        """Nach einem Einbruch erholen sich alle. Wer dann irgendeine Aktie kauft, hat den Markt gekauft und kein Muster entdeckt."""
+        w = werkstatt.Werkstatt(markt(3, erholung=0.004), 0.08)
+        nach_fuenf = w.vermutung(rules.bedingung(GEFALLEN))["danach"][0]
+        self.assertGreater(nach_fuenf["danach_pct"], 1)
+        self.assertLess(abs(nach_fuenf["vorsprung_pct"]), 0.3)
+        self.assertGreater(nach_fuenf["zufall_p"], 0.05)
+
+    def test_a_single_stock_is_measured_against_the_others(self):
+        kurse = markt(3)
+        allein, alle = werkstatt.Werkstatt({"S0": kurse["S0"]}, 0.08, umfeld=kurse), werkstatt.Werkstatt(kurse, 0.08)
+        self.assertEqual(allein.abschnitte()[0].markt, alle.abschnitte()[0].markt)
+        self.assertEqual(set(werkstatt.Werkstatt({"S0": kurse["S0"]}, 0.08).abschnitte()[0].markt), {1.0})
 
     def test_trades_are_the_ones_of_the_backtest(self):
         a = werkstatt.Werkstatt(markt(5, aktien=1), 0.08).abschnitte()[0]
@@ -125,7 +143,7 @@ class ToolTest(unittest.TestCase):
         return (json.loads(text) if ok and text.startswith("{") else text), ok
 
     def test_from_the_idea_to_the_lab_with_a_lesson(self):
-        box = self.box(markt(1, vorteil=0.008))
+        box = self.box(markt(2, vorteil=0.008, gleichlauf=0.003))
         got, ok = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, vermutung="Notverkäufe werden aufgeholt")
         self.assertTrue(ok, got)
         self.assertIn("deutlicher Vorsprung", got["urteil"])
@@ -156,7 +174,7 @@ class ToolTest(unittest.TestCase):
         self.assertEqual(list(self.home.state.iterdir()), [])  # state ist öffentlich, dort landet davon nichts
 
     def test_an_edge_that_ended_fails_the_final_check_once(self):
-        box = self.box(markt(1, vorteil=0.004, bis=werkstatt.GRENZE))
+        box = self.box(markt(3, vorteil=0.006, bis=werkstatt.GRENZE, gleichlauf=0.003))
         text, ok = self.call(box, "strategie_vormerken", regel=regel(), warum="hielt nur früher")
         self.assertFalse(ok)
         self.assertIn("Schlussprüfung nicht bestanden", text)
@@ -171,6 +189,35 @@ class ToolTest(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("Schlussprüfung bleibt dafür zu", text)
         self.assertEqual(versuchsbuch.pruefungen(self.home.versuche), [])
+
+    def test_an_experiment_needs_no_proof_and_leaves_the_sealed_years_closed(self):
+        box = self.box({})
+        got, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
+        self.assertTrue(ok, got)
+        self.assertIn(f"nach {testbetrieb.WEAK_TRADES} Trades", got["gilt_als_widerlegt"])  # genau das, was der Testbetrieb auch tut
+        self.assertTrue(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe")[1])
+        self.assertFalse(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe")[1])
+        rows = ideas.chat_ideas(self.home.ideas)
+        self.assertEqual([(r["experiment"], r["marktlage"], r["zufall_p"]) for r in rows], [(True, "abwaerts", None), (True, "volatil", None)])
+        self.assertEqual(versuchsbuch.pruefungen(self.home.versuche), [])
+
+    def test_the_ai_reads_how_its_experiments_are_doing(self):
+        box, day, book = self.box({}), "2026-12-29", {}
+        self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
+        idee = ideas.chat_ideas(self.home.ideas)[0]
+        spec, other = StrategySpec.of(idee), StrategySpec("rsi_reversion", (2, 10, 60))
+        testbetrieb.add_ideas(book, [(spec, idee["marktlage"])], "denker", day)
+        testbetrieb.add_ideas(book, [(other, "volatil"), (other, "aufwaerts")], "modell", day)
+        seen = {"trades": 31, "laufend": 2, "netto_pct": 0.5, "vorsprung_pct": 0.2, "t": None, "quartale": 1}
+        book["beobachtet"] = {testbetrieb.key_of(spec.label(), "abwaerts"): seen, testbetrieb.key_of(other.label(), "volatil"): {**seen, "vorsprung_pct": -0.4}}
+        testbetrieb.judge(book, day)
+        (self.home.state / "lernbuch.json").write_text(json.dumps(book), encoding="utf-8")
+        got = self.call(box, "versuchsbuch")[0]["experimente"]
+        self.assertEqual(got["laufen_je_marktlage"], {"abwaerts": 1, "aufwaerts": 1})
+        self.assertEqual([(z["meine_vermutung"], z["trades"], z["vorsprung_pct"]) for z in got["von_mir"]], [("Notverkäufe", 31, 0.2)])
+        self.assertEqual([z["stand"] for z in got["zuletzt_verworfen"]], ["verworfen"])
+        hits = self.call(box, "versuchsbuch", suche="notverk")[0]["experimente"]["treffer"]
+        self.assertEqual([z["kennung"] for z in hits], [spec.label()])
 
     def test_missing_prices_are_explained(self):
         box = Toolbox(self.home, view.Bars(self.home.state, mock.Mock(side_effect=OSError("kein Netz"))))

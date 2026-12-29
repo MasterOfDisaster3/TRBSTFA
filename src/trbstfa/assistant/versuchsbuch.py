@@ -7,6 +7,7 @@ zufällig eine gute. Liegt privat neben dem state-Ordner und wird nur angehängt
 from __future__ import annotations
 
 import hashlib
+import textwrap
 import uuid
 from collections.abc import Iterable
 from pathlib import Path
@@ -23,6 +24,10 @@ BEKANNT = (
     "Ausbrüche auf neue Hochs waren auf Tageskerzen in allen Marktlagen am schwächsten, Trendfolge mit Durchschnitten seitwärts klar negativ.",
     "Rücksetzer mit kurzem RSI (2 bis 5 Tage) schnitten noch am besten ab, vor allem im Aufwärtstrend. Belegt ist der Vorteil nicht.",
     "Keine getestete Regel schlug einfaches Halten aller Indexaktien (rund 12 % im Jahr).",
+    "26 bekannte Lagen (RSI, neue Hochs und Tiefs, Kurslücken, Bollinger, MACD, Ichimoku, Fibonacci, Kreuzungen, Volumen, Panik) mit je vier Stops "
+    "auf 35 Aktien, 2017 bis 2023: Mit Ziel im doppelten Abstand des Stops ist keine belegt. Weitere Stops machen es schlechter.",
+    "Kauf nach über 5 % Minus in drei Tagen, Verkauf nach fünf Tagen: auf 585 Aktien, 2003 bis 2023, nach Kosten 0,21 % je Trade schlechter als der "
+    "Markt. Was wie eine Erholung der Aktie aussieht, ist meist die Erholung des ganzen Markts.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",
 )
 
@@ -32,7 +37,7 @@ def kennung(*teile: object) -> str:
 
 
 def eintragen(path: Path, art: str, vermutung: str, was: str, kennungen: Iterable[str], urteil: str, zahlen: dict, lage: str | None = None) -> dict:
-    return memory.append(path, {"id": uuid.uuid4().hex[:6], "art": art, "vermutung": " ".join(str(vermutung).split())[:300], "was": was,
+    return memory.append(path, {"id": uuid.uuid4().hex[:6], "art": art, "vermutung": textwrap.shorten(str(vermutung), 500, placeholder=" …"), "was": was,
                                 "kennungen": sorted(set(kennungen)), "urteil": urteil, "zahlen": zahlen, **({"marktlage": lage} if lage else {})})
 
 

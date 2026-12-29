@@ -10,7 +10,9 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-from . import learn, view
+from . import learn, testbetrieb, view
+from .assistant import versuchsbuch
+from .assistant.present import strategy_name
 from .explain import strategy_text
 from .ideas import chat_ideas
 from .regime import REGIMES
@@ -121,9 +123,9 @@ def testing(runner: dict, repertoire: dict, ideas: list[dict]) -> list[dict]:
     """Was beim nächsten Laborlauf an der Reihe ist: Aktien nach einem Ereignis und Ideen aus dem Gespräch."""
     urgent = {s: {"since": None, "reason": "Strategie widerlegt, das Labor sucht sofort eine neue"} for s in runner.get("relab", [])}
     rows = [{"was": "aktie", "symbol": symbol, "titel": "", "grund": p.get("reason") or "Neue Meldungen zur Firma", "seit": _seconds(p.get("since")),
-             "strategien": len(repertoire.get(symbol, {}))} for symbol, p in {**runner.get("relab_pending", {}), **urgent}.items()]
+             "strategien": sum(e.get("stand") != "pausiert" for e in repertoire.get(symbol, {}).values())} for symbol, p in {**runner.get("relab_pending", {}), **urgent}.items()]
     rows += [{"was": "idee", "symbol": None, "titel": i.get("name") or kind(StrategySpec.of(i)), "grund": i.get("why", ""), "seit": _seconds(i["time"]),
-              "strategien": 0} for i in ideas if i["result"] is None]
+              "strategien": 0, "versuche": i.get("versuche"), "zufall": chance(i["zufall_p"]) if i.get("zufall_p") is not None else None} for i in ideas if i["result"] is None and not i.get("experiment")]
     return sorted(rows, key=lambda r: r["seit"] or 0, reverse=True)
 
 
@@ -135,17 +137,82 @@ def idea_score(state: Path, repertoire: dict) -> dict:
     return {"geprueft": len(tried), "uebernommen": len(tried & used)}
 
 
-def overview(state: Path, ideas: Path | None = None) -> dict:
-    """Alles für die Teile „Strategien“ und „Gelernt“. ideas: private Ideen aus Gesprächen, nur für die App am eigenen Rechner."""
+ORIGIN = {"denker": "Idee der KI", "modell": "Idee des kleinen Modells", "geschaerft": "Geschärft", "neu": "Neue Regel"}
+MAX_GONE = 100  # verworfene Versuche, mehr liest niemand
+
+
+def trials(state: Path, ideas: list[dict]) -> list[dict]:
+    """Versuche aus dem Testbetrieb im Paper-Trading, dazu Ideen der KI, die auf ihren Start warten. Name und Begründung einer Idee
+    sind privat und kommen nur aus ideas dazu, im öffentlichen Zustand steht allein die Regel."""
+    own = {(spec.label(), i.get("marktlage")): i for i in ideas if i.get("experiment") and (spec := StrategySpec.of(i))}
+    rows, gone = [], 0
+    for t in testbetrieb.uebersicht(state):
+        gone += t["stand"] == "verworfen"
+        if gone > MAX_GONE:
+            break
+        idea = own.get((t["label"], t["marktlage"])) or own.get((t["label"], None)) or {}
+        parent = StrategySpec.parse(t["aus"]) if t.get("aus") else None
+        rows.append({**_trial(t["label"], t["marktlage"], t["titel"], idea), "seit": _seconds(t["seit"]), "stand": t["stand"], "grund": _comma(t["grund"] or ""),
+                     "herkunft": ORIGIN.get(t["herkunft"], t["herkunft"]) + (f" aus {strategy_name(parent.label())}" if parent else ""),
+                     "ki": t["herkunft"] in testbetrieb.AI, **{k: t[k] for k in ("trades", "laufend", "netto_pct", "vorsprung_pct", "kaeufe")}})
+    waiting = [_trial(label, regime, strategy_name(label), idea) | {"seit": _seconds(idea["time"]), "stand": "wartet", "grund": "", "herkunft": ORIGIN["denker"],
+               "ki": True, "trades": 0, "laufend": 0, "netto_pct": None, "vorsprung_pct": None, "kaeufe": 0}
+               for (label, regime), idea in own.items() if idea["result"] is None]
+    return rows + waiting
+
+
+def _trial(label: str, regime: str | None, title: str, idea: dict) -> dict:
+    spec = StrategySpec.parse(label)
+    buy = strategy_text(spec.family, spec.params)[0] if spec else label
+    title = title.removeprefix("Eigene Regel (").removesuffix(")") if title.startswith("Eigene Regel (") else title
+    return {"id": versuchsbuch.kennung(label, regime), "titel": idea.get("name") or title[:1].upper() + title[1:], "marktlage": regime, "warum": idea.get("why", ""),
+            "kaufen": buy.partition(": ")[2] or buy, "verkaufen": view.SELL_RULE}
+
+
+def experiments(path: Path) -> dict:
+    """Versuchsbuch der KI, neuester Versuch zuerst. Je Versuch Vermutung, Urteil und Lehre, die Zahlen als fertige Zeilen."""
+    rows = [{"id": v["id"], "t": _seconds(v["time"]), "art": v["art"], "vermutung": v["vermutung"], "was": v["was"], "marktlage": v.get("marktlage"),
+             "urteil": v["urteil"][:1].upper() + v["urteil"][1:], "lehre": v["lehre"], "bestanden": v["zahlen"].get("bestanden"),
+             "zahlen": _figures(v["zahlen"])} for v in reversed(versuchsbuch.alle(path))]
+    return {"anzahl": versuchsbuch.anzahl(path), "bestanden": sum(r["bestanden"] is True for r in rows), "zeilen": rows}
+
+
+def _figures(z: dict) -> list[list[str]]:
+    percent = lambda x: f"{x:+.2f} %".replace(".", ",")
+    out = [["Geprüfte Käufe", str(z["trades"])]] if z.get("trades") is not None else []
+    if z.get("faelle"):
+        out.append(["Geprüfte Fälle", str(z["faelle"])])
+    out += [[name, percent(z[key])] for key, name in (("netto_je_trade_pct", "Nach Kosten je Kauf"), ("danach_pct", f"Kurs nach {z.get('tage')} Tagen"),
+                                                      ("vorsprung_je_trade_pct", "Vorsprung je Kauf"), ("vorsprung_pct", "Vorsprung je Fall"))
+            if z.get(key) is not None]
+    return out + ([["So gut auch per Zufall", chance(z["zufall_p"])]] if z.get("zufall_p") is not None else [])
+
+
+def chance(p: float) -> str:
+    return "in unter 1 % der Fälle" if p < 0.01 else f"in {p * 100:.0f} % der Fälle"
+
+
+def overview(state: Path, ideas: Path | None = None, versuche: Path | None = None) -> dict:
+    """Alles für die Teile „Strategien“ und „Gelernt“. ideas und versuche sind privat und nur für die App am eigenen Rechner."""
     repertoire, runner = view.load(state / "repertoire.json", {}), view.load(state / "runner.json", {})
-    rows, log = active(state, repertoire), repertoire.get("_history", [])
+    private = chat_ideas(ideas) if ideas else []
+    rows, log, lessons = active(state, repertoire), repertoire.get("_history", []), learn.gelernt(state)
+    for row in rows:  # Warum der Bot mit einer pausierten Strategie nicht kauft, obwohl ihr Test an dieser Aktie gut aussieht
+        row["pausiert_weil"] = _proof(lessons, row) if row["stand"] == "pausiert" else None
     own_rules = view.load(state / "ipo.json", {})  # Börsenneulinge handelt der Bot nach eigenen Regeln, nicht nach dem Repertoire
     return {
         "aktiv": rows, "verworfen": discarded(repertoire), "seit": _seconds(log[0]["time"]) if log else None,
-        "pruefung": testing(runner, repertoire, chat_ideas(ideas) if ideas else []), "ideen": idea_score(state, repertoire),
+        "pruefung": testing(runner, repertoire, private), "ideen": idea_score(state, repertoire),
         "ohne": {s: [r for r in REGIMES if r not in entries] for s, entries in repertoire.items() if not s.startswith("_") and s not in own_rules and len(entries) < len(REGIMES)},
-        "zuletzt": _lab_time(state / "lab_report.md"), "gelernt": getattr(learn, "gelernt", lambda _: [])(state),
+        "zuletzt": _lab_time(state / "lab_report.md"), "gelernt": lessons,
+        "eigene_regeln": [s for s in own_rules if s in repertoire], "versuche": experiments(versuche) if versuche else None,
+        "testbetrieb": trials(state, private),
     }
+
+
+def _proof(lessons: list[dict], row: dict) -> str:
+    key = f"stand:{row['kennung']}|{row['marktlage']}:"
+    return next((_comma(g["beleg"]) for g in lessons if g["id"].startswith(key)), "")
 
 
 def _lab_time(report: Path) -> int | None:

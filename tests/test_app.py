@@ -168,6 +168,7 @@ def test_strategies_need_the_token_and_arrive_complete(server):
     assert call(server, "/api/strategien")[0] == 403
     status, body, *_ = call(server, "/api/strategien", **{"X-TRB-Token": server.token})
     assert status == 200 and {"aktiv", "pruefung", "verworfen", "ohne", "gelernt"} <= set(json.loads(body))
+    assert json.loads(body)["versuche"] == {"anzahl": 0, "bestanden": 0, "zeilen": []}
 
 
 def test_news_do_not_push_the_lab_out_of_the_history(state):  # noqa: F811

@@ -5,13 +5,15 @@ Gerechnet wird in werkstatt.py, festgehalten im Versuchsbuch. Die Prüfjahre bek
 
 from __future__ import annotations
 
+import json
 import time
+from collections import Counter
 from datetime import datetime, timezone
 
-from .. import rules, settings, view, werkstatt
+from .. import rules, settings, testbetrieb, view, werkstatt
 from ..data import fetch_long
 from ..explain import strategy_text
-from ..ideas import chat_ideas, choose, queue_idea
+from ..ideas import chat_ideas, choose, queue_idea, waiting
 from ..risk_profile import profile
 from ..schedule import evaluation_text
 from ..strategies import RULE, StrategySpec
@@ -20,7 +22,7 @@ from . import versuchsbuch as buch
 from .home import Home
 
 LESART = ("Entwickelt wird nur mit Kursen vor {jahr}, die Jahre danach bleiben der Schlussprüfung beim Vormerken vorbehalten. vorsprung: was es mehr "
-          "brachte, als dieselbe Aktie im Schnitt in gleich vielen Tagen. zufall_p: Wahrscheinlichkeit, dass so ein Vorsprung ganz ohne Idee "
+          "brachte als der Markt in denselben Tagen, der übliche Abstand der Aktie zum Markt abgezogen. zufall_p: Wahrscheinlichkeit, dass so ein Vorsprung ganz ohne Idee "
           "entsteht. Bei {n} Versuchen überzeugt erst ein Wert unter {grenze:.4f}.")
 OHNE_KAUF = (" signale_ohne_kauf: Das Ziel war nicht doppelt so weit weg wie der Stop, oder der Kurs lag weniger als 1 % über dem Stop unter dem "
              "Tief der letzten zehn Tage.")
@@ -40,7 +42,7 @@ class Forschung:
         laden = lambda symbole: werkstatt.laden(self.home.data / "werkstatt", symbole, self.bars.fetch or fetch_long)
         if symbol:
             kurse, fehlt = laden([symbol])
-            return werkstatt.Werkstatt(kurse, max_stop), fehlt
+            return werkstatt.Werkstatt(kurse, max_stop, umfeld={**self._werkstatt()[0].kurse, **kurse}), fehlt
         symbole = list(dict.fromkeys([*view.snapshot(self.home.state).watchlist, *STUDY_UNIVERSE]))
         key = (datetime.now(timezone.utc).date(), max_stop, *symbole)
         if self._alle is None or self._alle[0] != key:
@@ -48,8 +50,10 @@ class Forschung:
             self._alle = key, time.monotonic(), fehlt, werkstatt.Werkstatt(kurse, max_stop)
         elif self._alle[2] and time.monotonic() - self._alle[1] > NACHLADEN:
             kurse, fehlt = laden(self._alle[2])
-            self._alle[3].kurse.update(kurse)
-            self._alle = key, time.monotonic(), fehlt, self._alle[3]
+            if kurse:
+                self._alle = key, time.monotonic(), fehlt, werkstatt.Werkstatt({**self._alle[3].kurse, **kurse}, max_stop)
+            else:
+                self._alle = key, time.monotonic(), fehlt, self._alle[3]
         return self._alle[3], self._alle[2]
 
     def _lesart(self, versuche: int) -> str:
@@ -113,21 +117,29 @@ class Forschung:
     def vormerken(self, a: dict) -> object:
         """Erst die Entwicklungsjahre, dann einmal die Prüfjahre, dann das Labor. Durchgefallenes geht nur auf Wunsch des Anwenders weiter."""
         spec, lage = choose(a.get("baustein"), a.get("parameter"), a.get("regel")), a.get("marktlage")
-        if any(StrategySpec.of(i) == spec for i in chat_ideas(self.home.ideas) if i["result"] is None):
+        if waiting(self.home.ideas, spec):
             raise ValueError("Genau diese Idee ist schon vorgemerkt")
         ergebnis = self._schlusspruefung(spec, lage, a)
         if not ergebnis["zahlen"]["bestanden"] and not a.get("trotzdem"):
             raise ValueError(f"Nicht vorgemerkt, Schlussprüfung nicht bestanden: {ergebnis['urteil']} ({_zahlen(ergebnis['zahlen'])}). Halte die Lehre mit "
-                             f"lehre_festhalten fest (Versuch {ergebnis['id']}). Dieselbe Regel leicht zu verbiegen, bis sie besteht, wäre Selbstbetrug: Jede "
-                             "Abwandlung ist eine neue Prüfung und muss mehr leisten")
-        rule = {"verluste_in_folge": a.get("widerlegt_nach_verlusten", 3), "verlust_pct": a.get("widerlegt_ab_verlust_pct", -5)}
-        row = queue_idea(self.home.ideas, spec, a["warum"], rule, (a.get("regel") or {}).get("name", ""), buch.anzahl(self.home.versuche),
+                             f"lehre_festhalten fest (Versuch {ergebnis['id']}). Im Paper-Trading ausprobieren geht trotzdem, mit "
+                             "experiment_starten. Dieselbe Regel leicht zu verbiegen, bis sie besteht, wäre Selbstbetrug: Jede Abwandlung ist eine neue "
+                             "Prüfung und muss mehr leisten")
+        row = queue_idea(self.home.ideas, spec, a["warum"], _widerlegt(a), _name(a), buch.anzahl(self.home.versuche),
                          ergebnis["zahlen"].get("zufall_p"))
         return {"vorgemerkt": row["name"] or spec.title(), "schlusspruefung": {"versuch": ergebnis["id"], "urteil": ergebnis["urteil"],
                                                                               **{k: v for k, v in ergebnis["zahlen"].items() if k != "strategie"}},
                 "gilt_als_widerlegt": row["widerlegt_wenn"],
                 "was_jetzt_passiert": f"Das Labor testet sie beim nächsten Tagesabschluss ({evaluation_text(datetime.now(timezone.utc))}) an allen "
                                       "beobachteten Aktien und Marktlagen. Besteht sie, handelt der Bot sie ab dann im Paper-Trading. Sonst nicht."}
+
+    def experiment_starten(self, a: dict) -> object:
+        """Ohne Beweis ausprobieren. Die verdeckten Jahre bleiben dabei zu: Was zählt, sind Kurse, die noch niemand kennt."""
+        spec, lage = choose(a.get("baustein"), a.get("parameter"), a.get("regel")), a.get("marktlage")
+        row = queue_idea(self.home.ideas, spec, a["vermutung"], None, _name(a), buch.anzahl(self.home.versuche), experiment=True, marktlage=lage)
+        return {"experiment": row["name"] or spec.title(), "marktlage": lage or "alle", "gilt_als_widerlegt": testbetrieb.WIDERLEGT,
+                "was_jetzt_passiert": f"Der Bot nimmt es beim nächsten Tagesabschluss auf ({evaluation_text(datetime.now(timezone.utc))}) und probiert es "
+                                      "im Paper-Trading aus, solange dort keine bewährte Strategie dran ist. Wie es läuft, steht im Versuchsbuch."}
 
     def _schlusspruefung(self, spec: StrategySpec, lage: str | None, a: dict) -> dict:
         kennung = buch.kennung(buch.PRUEFUNG, spec.label(), lage)
@@ -157,8 +169,30 @@ class Forschung:
                     heute.setdefault(StrategySpec.of(e), []).append({"aktie": symbol, "marktlage": lage, "seit": e.get("since", "")[:10],
                                                                      **{k: e[k] for k in ("stand", "beobachtet") if e.get(k)}})
         return [{"strategie": i.get("name") or StrategySpec.of(i).title(), "warum": i["why"],
-                 "ergebnis": {"uebernommen_fuer": i["result"]["uebernommen_fuer"]} if i["result"] else "wartet auf den nächsten Laborlauf",
+                 **({"experiment": True, "marktlage": i.get("marktlage", "alle")} if i.get("experiment") else {}),
+                 "ergebnis": "wartet auf den nächsten Laborlauf" if not i["result"] else "läuft im Testbetrieb, siehe experimente" if i.get("experiment")
+                 else {"uebernommen_fuer": i["result"]["uebernommen_fuer"]},
                  "heute_im_einsatz": heute.get(StrategySpec.of(i), [])} for i in chat_ideas(self.home.ideas)[-10:]]
+
+    def experimente(self, suche: str = "") -> dict:
+        """Was der Bot im Paper-Trading gerade ausprobiert, mit meinen eigenen Ideen unter ihrem Namen."""
+        namen = {StrategySpec.of(i).label(): (i.get("name"), i["why"]) for i in chat_ideas(self.home.ideas)}
+        zeilen = []
+        for v in testbetrieb.uebersicht(self.home.state):
+            name, warum = namen.get(v["label"], (None, None))
+            zeilen.append({"versuch": name or v["titel"], **({"meine_vermutung": warum} if warum else {}), "kennung": v["label"],
+                           **{k: v[k] for k in ("marktlage", "herkunft", "stand", "seit", "trades", "laufend", "netto_pct", "vorsprung_pct", "kaeufe", "grund")
+                              if v[k] not in (None, 0)}})
+        if suche:
+            return {"treffer": [z for z in zeilen if suche in json.dumps(z, ensure_ascii=False).casefold()][:12]}
+        kurz = lambda zz: [{k: x for k, x in z.items() if k != "kennung"} for z in zz]
+        laufend, weg = [z for z in zeilen if z["stand"] != "verworfen"], [z for z in zeilen if z["stand"] == "verworfen"]
+        mit_trades = [z for z in laufend if z.get("trades")]
+        return {"laufen_je_marktlage": dict(Counter(z["marktlage"] for z in laufend)), "verworfen": len(weg),
+                "von_mir": kurz(z for z in laufend if z["herkunft"] == "denker")[:12], "liegen_vorn": mit_trades[:6],
+                "liegen_hinten": kurz(mit_trades[6:])[-4:], "zuletzt_verworfen": kurz(weg[:6]),
+                "lesehilfe": "trades und vorsprung_pct zählen auf dem Papier über alle beobachteten Aktien, kaeufe im Paper-Depot. Unter so vielen "
+                             "Versuchen liegt immer einer durch Glück vorn. Unter 30 Trades sagt ein Vorsprung fast nichts. kennung ist die ganze Regel, mit suche für jeden Versuch."}
 
     def versuchsbuch(self, a: dict) -> object:
         eintraege, n = buch.alle(self.home.versuche)[::-1], buch.anzahl(self.home.versuche)
@@ -170,7 +204,7 @@ class Forschung:
                             "zahlen": {k: x for k, x in v["zahlen"].items() if suche or k != "strategie"}, "lehre": v["lehre"] or "noch keine festgehalten"}
         return {"versuche_bisher": n, "eintraege": [zeigen(v) for v in eintraege[:12]],
                 "aeltere_lehren": [v["lehre"] for v in eintraege[12:] if v["lehre"]][:15],
-                **({} if suche else {"vorgemerkte_strategien": self.ideen(), "aus_der_forschung": list(buch.BEKANNT)})}
+                "experimente": self.experimente(suche), **({} if suche else {"vorgemerkte_strategien": self.ideen(), "aus_der_forschung": list(buch.BEKANNT)})}
 
     def lehre_festhalten(self, a: dict) -> object:
         buch.lehre(self.home.versuche, a["versuch"], a["lehre"])
@@ -179,6 +213,15 @@ class Forschung:
 
 def _kaufregel(spec: StrategySpec) -> str:
     return rules.conditions(rules.from_compact(spec.params[0]))[0] if spec.family == RULE else spec.title()
+
+
+def _widerlegt(a: dict) -> dict:
+    return {"verluste_in_folge": a.get("widerlegt_nach_verlusten", 3), "verlust_pct": a.get("widerlegt_ab_verlust_pct", -5)}
+
+
+def _name(a: dict) -> str:
+    regel = a.get("regel")
+    return str(regel.get("name", "")) if isinstance(regel, dict) else ""
 
 
 def _kosten(w: werkstatt.Werkstatt) -> float:
