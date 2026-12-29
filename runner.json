@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9358999619106952,
+  "fx_rate_to_eur": 0.9358000460280298,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3395,6 +3395,10 @@
     {
       "time": "2026-12-29T11:24:43+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T11:29:43+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3415,11 +3419,12 @@
       "5edf9654-5d2d-3efe-93a6-7b858dec0c4c",
       "bc4d8799-5d8a-3a7e-82a0-3f20c137926f",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
+      "c01249ed-1e4a-3961-8111-979c7376e74a",
       "2f977b6f-702b-3357-8849-dc9028d28e43",
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
       "a62fe250-1343-345b-8928-3dc097dc4b2b",
-      "adaae88c-923c-3069-9898-1c2c450bb49e",
       "5d041d6d-a983-34db-9440-1defabaa45d4",
+      "adaae88c-923c-3069-9898-1c2c450bb49e",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
       "2da8f92a-5393-45e8-9cdc-d0bc030e1015",
       "0ef8ffac-0b3c-3b57-9112-37a81effec29",
@@ -3960,11 +3965,11 @@
       "6e6a82c8-81d6-3735-89e8-8b05da1ff7a6",
       "2f4e7293-01d5-3f71-a66e-a5de849c75cc",
       "439e406c-efbd-3a4a-99d3-e282158942bb",
-      "df5e3e70-37c3-35d7-974e-a1ce142ac418",
       "35b48db9-d724-3a83-8bf5-27c0fab13baf",
       "05391f7b-8340-3be7-b552-84fcebee53db",
       "016c4ae0-bf7d-3f58-87be-bdf558efdf79",
       "d5adca96-c8e6-36dc-ba41-de9fa7181d44",
+      "df5e3e70-37c3-35d7-974e-a1ce142ac418",
       "2dada888-0262-3b81-a23a-f033e18f15d0",
       "214371e7-6ca9-3bd1-a081-eba4a1111a1b",
       "ab892191-a3b3-388c-b685-0320556bc931",
@@ -6132,15 +6137,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-28T18:19:16+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 3 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2026-12-28T18:19:19+00:00",
       "symbol": "TSLA",
       "decision": "unveraendert",
@@ -8049,6 +8045,15 @@
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T11:29:19+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8142,7 +8147,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T11:24:43+00:00",
+    "time": "2026-12-29T11:29:43+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
