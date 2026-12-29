@@ -200,6 +200,28 @@ liegen also nach dem Erscheinen und vor dem Test mit Indexfonds. Sie entscheiden
   7,7 % Schwankung, fast so viel wie eine 60/20/20-Mischung mit 11,3 %.
 - **Grenze:** Der Goldpreis ist ein Monatsmittel, kein Schlusskurs. Das glättet ihn deutlich: seit 2005 schwankt er mit 13,6 % statt 17,4 % pro Jahr, Rückgang und Sharpe-Zahl des Nachbaus sehen dadurch zu gut aus.
 
+## Nachtrag 7: bekannte Kalenderregeln, festgelegt am 29.12.2026, bevor eine Rendite gerechnet war
+
+„Sell in May“, Weihnachtsrallye, Januar-Barometer: Kaum etwas wird im Internet öfter empfohlen. Viele dieser Regeln stammen aus dem Stock Trader's Almanac von Yale Hirsch, andere aus der Forschung. Geprüft wird
+jede **erst nach ihrem Erscheinen** auf dem ganzen US-Aktienmarkt (Tagesdaten von Kenneth French, `kalender.py`).
+
+| Regel: Geld nur an diesen Tagen im Markt, sonst Geldzins | Quelle | geprüft ab |
+| --- | --- | --- |
+| **Weihnachtsrallye:** letzte fünf Handelstage des Jahres und erste zwei des neuen | [Hirsch 1972](https://en.wikipedia.org/wiki/Santa_Claus_rally) | 1973 |
+| **Januar-Barometer:** Februar bis Dezember nur nach einem Januar im Plus | [Hirsch 1972](https://en.wikipedia.org/wiki/January_barometer) | 1973 |
+| **Wahlzyklus:** nur im Jahr vor der US-Präsidentenwahl | Hirsch, um 1970 | 1973 |
+| **Ohne Montag** | Kenneth French, „Stock returns and the weekend effect“, 1980 | 1981 |
+| **Monatswechsel:** letzter Handelstag und die ersten drei | [Lakonishok und Smidt 1988](https://doi.org/10.1093/rfs/1.4.403) | 1989 |
+| **Vor Feiertagen:** nur am letzten Handelstag davor | [Ariel 1990](https://ideas.repec.org/a/bla/jfinan/v45y1990i5p1611-26.html) | 1991 |
+| **Sell in May:** nur November bis April | [Bouman und Jacobsen 2002](https://ideas.repec.org/a/aea/aecrev/v92y2002i5p1618-1635.html) | 2003 |
+
+- **Entscheidend:** Alpha gegen den Markt nach 0,05 % je Kauf und je Verkauf, bis zum Ende der Daten im Oktober 2026. „Kandidat“ ab t 2,0, „belegt“ ab t 3,0, jeweils mit beiden Hälften über null. Zur Ansicht ohne Kosten
+  und die Jahre vor dem Erscheinen.
+- **Schon bekannt:** `../marktanteil` hielt Monatswechsel und Feiertage nach Lage der Literatur für verschwunden oder zu klein für die Kosten, gerechnet hatte es niemand. Der Anstieg vor Zinsentscheiden der US-Notenbank fehlt
+  hier, weil [die Forschung](https://papers.ssrn.com/author=3571041) sein Ende schon beschreibt.
+- **Grenze:** Der Wahlzyklus hat seit 1973 nur 13 Fälle, die Weihnachtsrallye 53. Solche Regeln trafen immer alle Aktien zugleich, zusätzliche Aktien machen den Beweis nicht stärker.
+- **Nutzen für den Bot:** Er könnte Käufe auf gute Tage legen, die Aktienauswahl ersetzt das nicht.
+
 ## Abweichungen von den Vorlagen
 
 - **Kein Kredit, keine fallenden Kurse.** Die Turtles handelten Terminkontrakte in beide Richtungen und mit Hebel, hier zählt nur die Kaufseite mit Aktien.
@@ -230,6 +252,7 @@ python forschung/trader/intraday.py KERZENORDNER     # ebenso: tagehandel.py
 python forschung/trader/nachkaufen.py ORDNER
 python forschung/trader/fondsdepots.py laden ORDNER  # dann pruefen, dann rechnen
 python forschung/trader/dauerdepot.py eichen ORDNER   # dann rechnen
+python forschung/trader/kalender.py ORDNER
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```
 
