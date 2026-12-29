@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,362.00 |
+| Startkapital | 10,000.00 | 9,358.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,396.91 |
-| **Depotwert gesamt** | **10,037.29** | **9,396.91** |
+| Liquidität (Cash) | 10,037.29 | 9,392.90 |
+| **Depotwert gesamt** | **10,037.29** | **9,392.90** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.48 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.53 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9362 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9358 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 345.06
-- MSFT (aufwaerts): hold – Kurs 464.55; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet auf allgemeine Unsicherheit in der AI-Stock-Marktsegmentierung hin und bet trifft Nvidia spezifisch nicht direkt. Die Strategie rechnet auf dem genannten Zeitrahmen, was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile. Der aktuelle Lagebild-Bericht deutet au)
-- AMZN (aufwaerts): hold – Kurs 273.68
-- GOOGL (abwaerts): hold – Kurs 288.91; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Google Cloud könnte eine wichtige Marktentwicklung für Microsoft H股民不应根据传言或猜测做出交易决策。在处理类似的信息时，应保持冷静，依据可靠的信息源和自身的投资策略作出决定。建议立即查看官方公告或等待更多验证信息。在当前情况下，维持原有策略为宜。)
-- META (aufwaerts): hold – Kurs 723.36; 2 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, etc.). Die Erhöhung der legalen Kosten könnte einen nachhaltigen Einfluss auf das Unternehmen haben und verändert die Strategie-Grundlage.)
-- JPM (seitwaerts): hold – Kurs 311.30
-- XOM (aufwaerts): hold – Kurs 161.40
-- KO (aufwaerts): hold – Kurs 94.61
-- SPY (aufwaerts): hold – Kurs 738.14
-- SH (abwaerts): hold – Kurs 33.25
-- PSQ (abwaerts): hold – Kurs 26.43
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.72 außerhalb der Kaufzone 145.84–151.34, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 387.97
-- PLTR (aufwaerts): hold – Kurs 208.34
-- COIN (abwaerts): hold – Kurs 97.63
-- AMD (aufwaerts): hold – Kurs 479.20; 1 neue Meldung(en), Sprachmodell: unveraendert (keine Kursrelevanten Nachrichten in der Schlagzeile, die die laufende Strategie betreffen.)
-- SMCI (abwaerts): hold – Kurs 26.77
+- AAPL (aufwaerts): hold – Kurs 344.86
+- MSFT (aufwaerts): hold – Kurs 462.26
+- NVDA (volatil): hold – Kurs 142.47
+- AMZN (aufwaerts): hold – Kurs 273.76
+- GOOGL (abwaerts): hold – Kurs 288.95
+- META (aufwaerts): hold – Kurs 724.06; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachrichten beziehen sich auf allgemeine Unternehmen und stellen keine spezifischen Risiken oder Chancen für Meta dar. Die aktive Strategie rechnet auf dem genannten Zeitrahmen, und es besteht kein Grund zur Eile, die Position zu ändern.)
+- JPM (seitwaerts): hold – Kurs 311.61
+- XOM (aufwaerts): hold – Kurs 162.38
+- KO (aufwaerts): hold – Kurs 94.31; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeile bezieht sich auf potenzielle Entwicklungen in Coca-Cola's Geschäftsfeld, insbesondere in der Richtung von sugar-free Drinks, was eine firmenspezifische Änderung im Unternehmensprofil bedeuten könnte.)
+- SPY (aufwaerts): hold – Kurs 738.31
+- SH (abwaerts): hold – Kurs 33.24
+- PSQ (abwaerts): hold – Kurs 26.42
+- ANT (ipo): hold – IPO: abwarten – Kurs 156.70 außerhalb der Kaufzone 146.04–151.73, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 386.63
+- PLTR (aufwaerts): hold – Kurs 207.24
+- COIN (abwaerts): hold – Kurs 98.70
+- AMD (aufwaerts): hold – Kurs 482.95
+- SMCI (abwaerts): hold – Kurs 27.11
 
 ## Portfolio (gehaltene Wertpapiere)
 
