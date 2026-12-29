@@ -173,7 +173,7 @@ def withdraw_idea(path: Path, idea_id: str, grund: str) -> dict:
     """Nimmt eine Idee zurück, solange das Labor sie noch nicht hat. Danach entscheidet nur noch ihr Ergebnis."""
     idea = next((i for i in chat_ideas(path) if i["id"] == idea_id), None)
     if idea is None:
-        raise ValueError(f"Die Idee {idea_id} gibt es nicht. Die Kennungen stehen im Versuchsbuch unter vorgemerkte_strategien")
+        raise ValueError(f"Die Idee {idea_id} gibt es nicht. Die Kennungen stehen im Versuchsbuch unter warten_auf_den_start")
     if idea["result"]:
         raise ValueError("Sie läuft schon. Jetzt entscheidet, was sie im Paper-Trading zeigt")
     _append(Path(path), {"type": "zurueckgezogen", "id": idea_id, "time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "grund": str(grund)[:500]})

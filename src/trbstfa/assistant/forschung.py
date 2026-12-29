@@ -255,19 +255,30 @@ class Forschung:
         return self._eintragen(buch.PRUEFUNG, a["warum"], _kaufregel(spec), [kennung], urteil,
                                {**e.zeile(), "bestanden": bestanden, "strategie": spec.label()}, lage)
 
+    def wartende(self, suche: str = "") -> list[str]:
+        """Was heute Abend beginnt, neueste zuerst, je eine kurze Zeile: Nur was die KI hier sieht, kann sie zurückziehen."""
+        zeilen = []
+        for i in reversed([i for i in chat_ideas(self.home.ideas) if not i["result"]]):
+            spec, neu = StrategySpec.of(i), i.get("gegenprobe") or {}
+            if _trifft(suche, f"{i['id']} {i.get('name')} {spec.label()} {spec.title()} {i['why']}"):
+                zeilen.append(f"{i['id']} {textwrap.shorten(i.get('name') or spec.title(), 80, placeholder=' …')}, "
+                              f"{'Experiment' if i.get('experiment') else 'fürs Labor'}, {i.get('marktlage') or 'alle Lagen'}"
+                              + (f": neue Aktien {settings.number(neu['vorsprung_je_trade_pct'], 2)} % Vorsprung aus {neu['trades']} Trades" if neu.get("trades") else ""))
+        return zeilen
+
     def ideen(self) -> list[dict]:
-        """Was aus den vorgemerkten Strategien geworden ist, bis hin zum Paper-Trading."""
+        """Was aus den Ideen geworden ist, die das Labor schon hatte, bis hin zum Paper-Trading."""
         heute: dict[StrategySpec, list] = {}
         for symbol, lagen in view.load(self.home.state / "repertoire.json", {}).items():
             if not symbol.startswith("_"):
                 for lage, e in lagen.items():
                     heute.setdefault(StrategySpec.of(e), []).append({"aktie": symbol, "marktlage": lage, "seit": e.get("since", "")[:10],
                                                                      **{k: e[k] for k in ("stand", "beobachtet") if e.get(k)}})
-        return [{"strategie": i.get("name") or StrategySpec.of(i).title(), **({} if i["result"] else {"kennung": i["id"]}), "warum": i["why"],
+        return [{"strategie": i.get("name") or StrategySpec.of(i).title(), "warum": textwrap.shorten(i["why"], 160, placeholder=" …"),
                  **({"experiment": True, "marktlage": i.get("marktlage", "alle")} if i.get("experiment") else {}),
-                 "ergebnis": "wartet auf den nächsten Laborlauf" if not i["result"] else "läuft im Testbetrieb, siehe experimente" if i.get("experiment")
+                 "ergebnis": "läuft im Testbetrieb, siehe experimente" if i.get("experiment")
                  else {"uebernommen_fuer": i["result"]["uebernommen_fuer"]},
-                 "heute_im_einsatz": heute.get(StrategySpec.of(i), [])} for i in chat_ideas(self.home.ideas)[-10:]]
+                 "heute_im_einsatz": heute.get(StrategySpec.of(i), [])} for i in [i for i in chat_ideas(self.home.ideas) if i["result"]][:-11:-1]]
 
     def experimente(self, suche: str = "") -> dict:
         """Was der Bot im Paper-Trading gerade ausprobiert, mit meinen eigenen Ideen unter ihrem Namen."""
@@ -297,10 +308,12 @@ class Forschung:
         out: dict = {"versuche_bisher": n}
         if suche:
             treffer = [v for v in eintraege if _trifft(suche, f"{v['id']} {v['vermutung']} {v['was']} {v['urteil']} {v['lehre']}")]
-            out |= {"treffer": len(treffer), "experimente": self.experimente(suche)}
-            return {**out, "eintraege": passend([_ganz(v) for v in treffer], PLATZ - _laenge(out))}
+            out |= {"treffer": len(treffer), "warten_auf_den_start": passend(self.wartende(suche), 1500), "experimente": self.experimente(suche)}
+            gezeigt = passend([_ganz(v) for v in treffer], PLATZ - _laenge(out) - 150)
+            return {**out, "eintraege": gezeigt, **({"nicht_gezeigt": f"{len(treffer) - len(gezeigt)} ältere Treffer, mit mehr Stichwörtern enger suchen"}
+                                                    if len(gezeigt) < len(treffer) else {})}
         lehren = [v["lehre"] for v in eintraege if v["lehre"]][buch.LEHREN:]  # die neuesten stehen schon am Anfang jedes Gesprächs
-        out |= {"wer_forscht": forscher.vergleich(self.home), "vorgemerkte_strategien": passend(self.ideen()[::-1], 1200),
+        out |= {"wer_forscht": forscher.vergleich(self.home), "warten_auf_den_start": passend(self.wartende(), 2500), "vorgemerkte_strategien": passend(self.ideen(), 800),
                 "experimente": self.experimente(), "aus_der_forschung": list(buch.BEKANNT)}
         out["aeltere_lehren"] = passend(lehren, 1000)
         zeilen = passend([_zeile(v) for v in eintraege], PLATZ - _laenge(out) - 150)

@@ -266,7 +266,7 @@ class Toolbox:
                 "nachbetrachtungen": [{k: e.get(k) for k in ("time", "by", "lessons", "missing_info", "missed")} for e in reversed(entries)],
                 "letzte_aenderungen_am_repertoire": passend([{k: readable(v) if k in ("strategy", "weg") else v for k, v in h.items() if v} for h in changes], 2000),
                 "meine_rundgaenge": [{"tag": r["time"][:10], "bericht": r["bericht"] or r.get("fehler")} for r in memory.reports(self.home.thinker_log)[-3:]],
-                "meine_vorgemerkten_strategien": passend(self.forschung.ideen()[::-1], 1000)}
+                "warten_auf_den_start": passend(self.forschung.wartende(), 1000), "meine_vorgemerkten_strategien": passend(self.forschung.ideen(), 800)}
 
     # Rechnen
 
@@ -480,7 +480,7 @@ class Toolbox:
                  self.forschung.experiment_starten),
             Tool("idee_zurueckziehen", "Idee zurückziehen", "Nimmt ein Experiment oder eine vorgemerkte Strategie zurück, solange der Bot noch nicht "
                  "damit begonnen hat, etwa weil neue Zahlen dagegen sprechen. Was sich der Anwender gewünscht hat, nur mit seinem Einverständnis.",
-                 _schema(("kennung", "grund"), kennung={"type": "string", "description": "aus versuchsbuch, vorgemerkte_strategien"},
+                 _schema(("kennung", "grund"), kennung={"type": "string", "description": "aus versuchsbuch, warten_auf_den_start"},
                          grund={"type": "string", "description": "warum, für den Verlauf"}), self.forschung.zurueckziehen),
             Tool("stellschrauben", "Stellschrauben ansehen", "Alle Werte und Anweisungen, mit denen ich die Mathematik und die kleineren "
                  "Modelle einstelle: Bereich, Standard, was heute gilt, letzte Änderungen.", _schema(), self._stellschrauben),
