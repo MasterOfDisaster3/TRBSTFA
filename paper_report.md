@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,365.00 |
+| Startkapital | 10,000.00 | 9,366.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,399.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,399.92** |
+| Liquidität (Cash) | 10,037.29 | 9,400.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,400.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.76
-- MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85
-- AMZN (aufwaerts): hold – Kurs 274.04
-- GOOGL (abwaerts): hold – Kurs 290.16
-- META (aufwaerts): hold – Kurs 729.11
-- JPM (seitwaerts): hold – Kurs 311.42
-- XOM (aufwaerts): hold – Kurs 161.40
-- KO (aufwaerts): hold – Kurs 94.86
-- SPY (aufwaerts): hold – Kurs 738.58
-- SH (abwaerts): hold – Kurs 33.21
-- PSQ (abwaerts): hold – Kurs 26.38
+- AAPL (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine mögliche Erleichterung für Apple in Bezug auf Komponentenlieferungen aus China und bezieht sich nicht direkt auf Apple. Das Ereignis ist eher firmenintern und hat keinen direkten Einfluss auf den Kurs. Die Makroökonomischen Indikatoren zeigten gemischte Trends, )
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (aufwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
+- PSQ (abwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83
-- PLTR (aufwaerts): hold – Kurs 206.82
-- COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13
-- SMCI (abwaerts): hold – Kurs 26.73
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betraf den Konkurrenten Coinbase und beleuchtete einen technologischen Aspekt, der nicht direkt COIN betreffen sollte. Die volatilitätsbezogenen Indikatoren deuten auf eine allgemeine Beruhigung hin, was COIN unwahrscheinlich beeinflussen würde.)
+- AMD (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Nachrichten deuten auf schwierige Marktdinge hin, insbesondere im Chipmärkte und in der KI-Blase. Allerdings gibt es keine spezifischen Informationen über AMD, die die laufende Strategie beeinflussen würden. Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze)
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
