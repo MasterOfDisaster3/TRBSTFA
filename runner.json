@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.940700046313896,
+  "fx_rate_to_eur": 0.9408000617285197,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3811,6 +3811,10 @@
     {
       "time": "2026-12-29T19:28:35+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T19:33:36+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4085,6 +4089,7 @@
     "MSFT": [
       "d73d4d2e-37c1-4edb-9a78-d7faf51a019c",
       "12b33d10-e9e8-4ee1-9e9e-b8ba9921d058",
+      "d6dac9f1-d4ca-3c6f-9164-571178f14c85",
       "f6073caa-b32e-3163-b6b9-7328b9c86e19",
       "f4c4fa63-966a-371c-876d-2dd8e713c621",
       "dd77637b-6c7b-30c8-a529-7d8d880a4fc1",
@@ -4100,8 +4105,8 @@
       "da3eeb7d-c154-3c9a-9cbe-3782c34c1246",
       "19b0f764-1126-304d-8356-60b9fd728ad8",
       "5f9a0e35-a201-30f8-8754-7af507ab05e1",
-      "3d997d5d-d80c-3b3d-b3fc-0b287970b4cb",
       "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
+      "3d997d5d-d80c-3b3d-b3fc-0b287970b4cb",
       "cea56437-bbf6-3801-8993-c76b94c7c81e",
       "691b2875-9f50-3154-8c85-08e326e89569",
       "4557159d-9845-371b-822b-00162a18f682",
@@ -4381,8 +4386,7 @@
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "1c82b4fb-8700-3d75-b78f-7d48eb2dacb8",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
-      "44c86085-6361-3d44-8345-903306925a3f",
-      "50266684-1727-3e90-bb26-77e5eec0df52"
+      "44c86085-6361-3d44-8345-903306925a3f"
     ],
     "NVDA": [
       "224cd42a-9d3b-45ca-83df-0246b6bae282",
@@ -5888,6 +5892,7 @@
     "SPY": [
       "4fa6b11e-90f7-3ec6-8081-8004a558e559",
       "74bbf0af-4df6-39f5-8c31-f2360b2022b0",
+      "b2a23729-4096-371e-8783-39a2501cbab9",
       "f6073caa-b32e-3163-b6b9-7328b9c86e19",
       "16b2a3e3-1d7e-3d41-bf4e-239599a05c95",
       "9ec91997-0630-3879-94ff-d98b41234928",
@@ -6577,8 +6582,8 @@
       "232f1dd0-8113-3b99-97a8-3329e85a5ac9",
       "80a66b3b-f777-34fe-9432-07f88b06b472",
       "e3829b2b-6a71-39a6-b9cd-bdd697fae20f",
-      "8c2ac28f-0b17-33d8-8be6-d3ae41ff4092",
       "5c33d0c8-43ba-3097-95a7-1097e0872e03",
+      "8c2ac28f-0b17-33d8-8be6-d3ae41ff4092",
       "b9a0cecc-1776-3edc-8157-f0eeb757fd00",
       "1f3e07e9-710b-3fff-9491-3644f0a1458f",
       "30e8dfd1-12fe-34e5-abc3-ba979fd59bd3",
@@ -6681,47 +6686,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T19:28:11+00:00",
-    "MSFT": "2026-12-29T19:28:12+00:00",
-    "NVDA": "2026-12-29T19:28:14+00:00",
-    "AMZN": "2026-12-29T19:28:14+00:00",
-    "GOOGL": "2026-12-29T19:28:15+00:00",
-    "META": "2026-12-29T19:28:18+00:00",
-    "JPM": "2026-12-29T19:28:17+00:00",
-    "XOM": "2026-12-29T19:28:07+00:00",
-    "KO": "2026-12-29T19:28:22+00:00",
-    "SPY": "2026-12-29T19:28:22+00:00",
-    "SH": "2026-12-29T19:28:20+00:00",
-    "PSQ": "2026-12-29T19:28:16+00:00",
-    "ANT": "2026-12-29T19:28:27+00:00",
-    "TSLA": "2026-12-29T19:28:28+00:00",
-    "PLTR": "2026-12-29T19:28:28+00:00",
-    "COIN": "2026-12-29T19:28:28+00:00",
-    "AMD": "2026-12-29T19:28:27+00:00",
-    "SMCI": "2026-12-29T19:28:29+00:00"
+    "AAPL": "2026-12-29T19:33:12+00:00",
+    "MSFT": "2026-12-29T19:33:12+00:00",
+    "NVDA": "2026-12-29T19:33:16+00:00",
+    "AMZN": "2026-12-29T19:33:18+00:00",
+    "GOOGL": "2026-12-29T19:33:19+00:00",
+    "META": "2026-12-29T19:33:04+00:00",
+    "JPM": "2026-12-29T19:33:19+00:00",
+    "XOM": "2026-12-29T19:33:20+00:00",
+    "KO": "2026-12-29T19:33:22+00:00",
+    "SPY": "2026-12-29T19:33:24+00:00",
+    "SH": "2026-12-29T19:33:06+00:00",
+    "PSQ": "2026-12-29T19:33:29+00:00",
+    "ANT": "2026-12-29T19:33:28+00:00",
+    "TSLA": "2026-12-29T19:33:30+00:00",
+    "PLTR": "2026-12-29T19:33:29+00:00",
+    "COIN": "2026-12-29T19:33:29+00:00",
+    "AMD": "2026-12-29T19:33:29+00:00",
+    "SMCI": "2026-12-29T19:33:35+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T14:31:02+00:00",
-      "symbol": "META",
-      "decision": "neu_pruefen",
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, etc.). Die Erhöhung der legalen Kosten könnte einen nachhaltigen Einfluss auf das Unternehmen haben und verändert die Strategie-Grundlage.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T14:31:11+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Der Satz bezieht sich auf spezifische Technologieunternehmen und Marktreactions, die nicht direkt auf die Aktie ANT einwirken. Die geopolitischen Spannungen und die wachsende Bedeutung von KI sind allgemein geprägt und werden in der Strategie berücksichtigt, aber das Ereignis ist zu spezifisch und h",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T14:31:18+00:00",
       "symbol": "AMD",
@@ -8619,6 +8604,25 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T19:33:14+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Mischung von positiven und negativen Schlagzeilen, aber kein offizielles Firmenergebnis oder offiziell angekündigtes Ereignis. Das Makroenvironment zeigt gemischte Trends, wobei die 5-Tage-Performance von MSFT positiv ist. Die Schlagzeile vermutet potenzielle negative Trends, aber das ist keine konk",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T19:33:26+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8626,15 +8630,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 151.04,
+      "last": 150.41,
       "anchor": 114.48,
       "zone": [
-        145.47,
-        150.6
+        145.41,
+        150.48
       ],
-      "action": "abwarten",
-      "why": "Kurs 151.04 außerhalb der Kaufzone 145.47–150.60, kein Ausbruch",
-      "time": "2026-12-29T19:28:27+00:00"
+      "action": "kaufen",
+      "why": "Rücksetzer in die Kaufzone 145.41–150.48 bei intaktem IPO-Trend (Anker 114.48)",
+      "time": "2026-12-29T19:33:28+00:00"
     }
   },
   "news_block": {
@@ -8742,7 +8746,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T19:28:35+00:00",
+    "time": "2026-12-29T19:33:36+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
