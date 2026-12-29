@@ -8,7 +8,7 @@ from unittest import mock
 from test_assistant import home_in
 from test_lab import synthetic
 
-from trbstfa import explain, ideas, pine, view
+from trbstfa import explain, ideas, lab, pine, view
 from trbstfa.assistant import forschung, present, versuchsbuch
 from trbstfa.assistant.tools import EXAMPLE, Toolbox
 from trbstfa.fees import FeeModel
@@ -83,7 +83,8 @@ class OwnRulesTest(unittest.TestCase):
     def test_lab_adopts_it_and_the_bot_trades_it(self):
         spec = ideas.choose(rule=rule())
         ideas.queue_idea(self.home.ideas, spec, "privater Grund", {"verluste_in_folge": 4, "verlust_pct": -7}, "Geheimer Name")
-        run_lab(self.home.state, ["AAA"], fetch=lambda s: self.bars)
+        with mock.patch.object(lab, "MIN_TEST_TRADES", 1), mock.patch.object(lab, "MIN_TRAIN_TRADES", 3):  # kurze Testreihe
+            run_lab(self.home.state, ["AAA"], fetch=lambda s: self.bars)
         repertoire = json.loads((self.home.state / "repertoire.json").read_text())
         regime, entry = next((r, e) for r, e in repertoire["AAA"].items() if e["family"] == RULE)
         self.assertEqual((StrategySpec.of(entry), entry["widerlegt_wenn"]), (spec, {"verluste_in_folge": 4, "verlust_pct": -7.0}))
@@ -111,7 +112,6 @@ class OwnRulesTest(unittest.TestCase):
         self.assertIn("nicht nach Pine", pine.to_pine("AAA", repertoire["AAA"]))
 
     def test_a_lucky_rule_without_the_check_on_earlier_years_stays_out(self):
-        from trbstfa import lab
         with mock.patch.object(lab, "robust_ok", lambda windows: False):
             rep = update_repertoire({}, research_symbol("AAA", [b.close for b in self.bars], FeeModel(), extra=[ideas.choose(rule=rule())],
                                                         planner=Planner.of(self.bars, 0.08)))
