@@ -56,6 +56,48 @@ heute, mit Ausschüttungen und nach allen Gebühren, gegen den SPY im selben Zei
 Fonds einzelne vorn liegen, ist zu erwarten und kein Beleg. Geschlossene Fonds fehlen meist, das Bild ist also eher zu gut. Für CANGX, EQCHX, WAVIX, SEQUX, GFGF
 und TPOU.L liefert Yahoo keine Kurse. Statt PSH.AS steht PSHZF in der Liste.
 
+## Nachtrag 1: Intraday-Strategie von 2024, festgelegt am 29.12.2026, bevor Kurse geladen waren
+
+Carlo Zarattini, Andrew Aziz und Andrea Barbon veröffentlichten im Mai 2024 „Beat the Market“ ([Studie](https://www.sfi.ch/de/publications/n-24-97-beat-the-market-an-effective-intraday-momentum-strategy-for-s-p500-etf-spy)):
+im S&P-500-Fonds SPY von 2007 bis Anfang 2024 ohne Kredit +9,7 % pro Jahr nach Kosten, Sharpe 1,24. Zarattini handelt selbst, Aziz führt eine bekannte Handelsschule.
+
+**Regel** (`intraday.py`): Aus den letzten 14 Tagen ergibt sich, wie weit sich der Kurs bis zu jeder Uhrzeit üblicherweise von der Eröffnung entfernt. Geprüft wird zu
+jeder vollen und halben Stunde von 10:00 bis 15:30. Liegt der Kurs über diesem Bereich und über dem volumengewichteten Durchschnittskurs des Tages, wird gekauft,
+darunter auf fallende Kurse gesetzt, dazwischen nichts gehalten. Kurslücken zum Vortag verschieben den Bereich. Zum Börsenschluss ist alles verkauft. Ohne Kredit.
+
+- **Zeitraum:** nur ab 01.06.2024, also nach dem Erscheinen. Die Jahre davor dienen allein als Kontrolle, ob der Nachbau stimmt: Dort muss er im Plus liegen.
+- **Entscheidend:** SPY mit 0,02 % je Kauf und je Verkauf, das ist bei einer Order von 10.000 $ rund das Doppelte von Mindestgebühr und Spanne. Daneben die Kosten der Studie
+  (0,001 %) und die der anderen Indexfonds (0,05 %). QQQ, IWM und DIA nur zur Ansicht, ebenso die Fassung ohne fallende Kurse, denn der Bot darf nur kaufen.
+- **Urteil:** Alpha gegen SPY null oder darunter: „hält nicht“. t ab 2,0 und beide Hälften über null: „Kandidat“ für das Paper-Trading. Sonst „offen“. Belegen lässt sich
+  in zweieinhalb Jahren nichts: Selbst wenn die Strategie so gut bleibt wie in der Studie, liegt t im Mittel nur bei 2,0.
+- **Abweichungen:** 30-Minuten-Kerzen statt Minuten, auch für den Durchschnittskurs. Gehandelt wird zur Eröffnung der nächsten Kerze. Dividenden verschieben die Kurslücke
+  viermal im Jahr geringfügig.
+
+## Nachtrag 2: Nachkaufen, was bekannte Investoren melden, festgelegt am 29.12.2026, bevor eine Rendite gerechnet war
+
+Große US-Verwalter melden ihre Aktien 45 Tage nach jedem Quartal (Formular 13F). Wer Berkshires Käufe bis 2006 nach der Meldung nachkaufte, lag laut einer
+[Studie](https://www.gurufocus.com/news/17637/imitation-is-the-sincerest-form-of-flattery-warren-buffett-and-berkshire-hathaway) deutlich vor dem Markt. Gilt das noch?
+
+**Daten:** Meldungen von neun Verwaltern seit Mitte 2013 ([Hugging Face](https://huggingface.co/datasets/eagle0504/sec-13f-holdings), CC0). Bekannt waren vor der Festlegung nur
+Zeilenzahlen, Meldetage und für wie viele Positionen es Kurse gibt.
+
+**Entscheidend** sind die sechs, die einzelne Aktien auswählen und 2013 schon berühmt waren: Berkshire Hathaway (Buffett), Greenlight (Einhorn), Lone Pine (Mandel), Paulson, Pershing Square
+(Ackman) und Third Point (Loeb). ARK wurde erst 2020 berühmt, AQR und Bridgewater streuen über Hunderte Aktien. Diese drei stehen nur zur Ansicht da.
+
+**Regeln** (`nachkaufen.py`), jede genau einmal, 2013 bis 2023, Kosten 0,17 % je Kauf und je Verkauf, gekauft zum Schluss des Handelstags nach der Meldung:
+
+1. die zehn größten Positionen je Verwalter, gleich gewichtet, bis zur nächsten Meldung
+2. nur die größte Position je Verwalter
+3. jede neue Position ab 2 % des Depots, ein Jahr gehalten, bei weniger als 20 der Rest als Geld
+
+Optionen zählen nicht. Bei Nachmeldungen gilt der spätere Tag, damit nichts zu früh bekannt ist. Kommt sie erst nach dem nächsten Quartalsbericht, entfällt sie.
+
+**Maßstab:** Alpha gegen den SPY mit Ausschüttungen, über dem Geldzins. Dieselben Stufen wie oben, Hälften bis und ab 2019. Ein Kandidat wird an zehn anderen Verwaltern
+wiederholt, die 2013 ebenfalls bekannt waren (Duquesne, Soros, Icahn, Tiger Global, Baupost, Viking, Coatue, ValueAct, Trian, Appaloosa), danach folgen die Jahre ab 2024.
+
+**Grenze:** Für etwa jede zehnte große Position fehlen Kurse, vor allem nach Übernahmen und Pleiten, bei Paulson für jede dritte. Ihr Anteil geht auf die übrigen Aktien des
+Verwalters über. Zur Ansicht läuft dieselbe Rechnung mit SPY an ihrer Stelle.
+
 ## Abweichungen von den Vorlagen
 
 - **Kein Kredit, keine fallenden Kurse.** Die Turtles handelten Terminkontrakte in beide Richtungen und mit Hebel, hier zählt nur die Kaufseite mit Aktien.
@@ -76,6 +118,8 @@ trotzdem etwas zu gut aus.
 ```bash
 python -m pytest forschung/trader                   # Selbsttests mit künstlichen Kursen
 python forschung/trader/trader.py aktien ORDNER     # ebenso: indexfonds, fonds, neu
+python forschung/trader/intraday.py KERZENORDNER
+python forschung/trader/nachkaufen.py ORDNER
 ```
 
 Die Selbsttests prüfen auch, dass aus reinem Zufall kein Gewinn wird. Beim Bauen fiel damit ein Fehler auf: Waren die künstlichen Tageshochs zu klein, fehlten
