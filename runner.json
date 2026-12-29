@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9358000460280298,
+  "fx_rate_to_eur": 0.9355999652019513,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3399,6 +3399,10 @@
     {
       "time": "2026-12-29T11:29:43+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T11:34:41+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -5427,6 +5431,7 @@
     "SPY": [
       "28b4e777-6643-3137-824d-3d9a1a67d087",
       "2c07d40d-3605-3270-beac-f99d95e08c79",
+      "a9ac5372-5cef-349f-8350-4727d56019e0",
       "54354c46-89d6-3854-a426-a9513b407099",
       "fbbc7a72-ef21-30e7-939b-81d8f96a89db",
       "72b07caf-77f5-3d21-80ab-627e27e3b317",
@@ -6136,16 +6141,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T18:19:19+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "… - Der Artikel diskutiert Meinungen zum Tesla-Aktienpreis und bietet mögliche Entscheidungskriterien. Dies ist spezifisch für Tesla und könnte die Strategie beeinflussen, wenn sie aktiv wäre, ist aber momentan noch nicht kurs",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T18:24:19+00:00",
       "symbol": "AMD",
@@ -8054,6 +8049,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T11:34:30+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "mögliche zukünftige Steigerung des S&P 500, keine aktuellen Kursrelevanz",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8147,7 +8152,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T11:29:43+00:00",
+    "time": "2026-12-29T11:34:41+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
