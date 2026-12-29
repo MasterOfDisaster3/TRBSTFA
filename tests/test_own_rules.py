@@ -75,7 +75,7 @@ class OwnRulesTest(unittest.TestCase):
         self.assertEqual(versuchsbuch.anzahl(self.home.versuche), 2)
         with mock.patch.object(forschung, "STUDY_UNIVERSE", ["KO"]):
             self.assertEqual(self.call("strategie_vormerken", regel=rule(), warum="Test", trotzdem=True)[0]["vorgemerkt"], "Geheimer Name")
-        self.assertEqual(self.call("lernprotokoll")[0]["meine_vorgemerkten_strategien"][0]["strategie"], "Geheimer Name")
+        self.assertEqual(len([z for z in self.call("lernprotokoll")[0]["warten_auf_den_start"] if "Geheimer Name" in z]), 1)
         for bad in ({"regel": rule()}, {"regel": {"name": "x"}}, {"regel": rule(), "baustein": "sma_cross", "parameter": [5, 20]}, {}):
             self.assertFalse(self.call("strategie_vormerken", warum="x", **bad)[1], bad)  # doppelt, unvollständig, beides, nichts
         self.assertEqual(present.tool_summary("strategie_testen", {"regel": rule()}), "Geheimer Name")

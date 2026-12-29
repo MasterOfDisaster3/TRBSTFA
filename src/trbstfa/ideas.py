@@ -123,16 +123,17 @@ def choose(family: str | None = None, params: list | None = None, rule: dict | N
 
 
 def queue_idea(path: Path, spec: StrategySpec, why: str, rule: dict | None = None, name: str = "", versuche: int = 1,
-               zufall_p: float | None = None, experiment: bool = False, marktlage: str | None = None) -> dict:
+               zufall_p: float | None = None, experiment: bool = False, marktlage: str | None = None, mehr: dict | None = None) -> dict:
     """Merkt eine Strategie für den nächsten vollen Laborlauf vor. Ins Repertoire kommt sie nur, wenn sie dort besteht.
     versuche: wie viel vorher ausprobiert wurde. zufall_p: wie leicht das Ergebnis der Schlussprüfung auch Zufall sein kann.
-    experiment: Sie soll ohne Beweis im Paper-Trading laufen, auf Wunsch nur in einer Marktlage."""
+    experiment: Sie soll ohne Beweis im Paper-Trading laufen, auf Wunsch nur in einer Marktlage.
+    mehr: weitere Angaben für die Auswertung, etwa welche KI die Idee hatte."""
     if waiting(path, spec, marktlage, experiment):
         raise ValueError("Genau diese Idee ist schon vorgemerkt")
     row = {"type": "idee", "id": uuid.uuid4().hex[:12], "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "family": spec.family, "params": list(spec.params), "name": name[:80], "why": str(why)[:500],
            "widerlegt_wenn": validate_falsification(rule), "versuche": versuche, "zufall_p": zufall_p,
-           **({"experiment": True} if experiment else {}), **({"marktlage": marktlage} if marktlage else {})}
+           **({"experiment": True} if experiment else {}), **({"marktlage": marktlage} if marktlage else {}), **(mehr or {})}
     _append(Path(path), row)
     return row
 
@@ -154,16 +155,29 @@ def _rows(path: Path) -> list[dict]:
     return rows
 
 
-def chat_ideas(path: Path) -> list[dict]:
+def chat_ideas(path: Path, zurueckgezogene: bool = False) -> list[dict]:
     """Alle Ideen aus Gesprächen. result ist None, solange das Labor sie noch nicht geprüft hat."""
-    ideas, results = {}, {}
+    ideas, results, weg = {}, {}, set()
     if Path(path).exists():
         for row in _rows(path):
             if row.get("type") == "idee":
                 ideas[row["id"]] = row
             elif row.get("type") == "geprueft":
                 results[row["id"]] = row
-    return [{**row, "result": results.get(i)} for i, row in ideas.items()]
+            elif row.get("type") == "zurueckgezogen" and row["id"] not in results:
+                weg.add(row["id"])
+    return [{**row, "result": results.get(i)} for i, row in ideas.items() if zurueckgezogene or i not in weg]
+
+
+def withdraw_idea(path: Path, idea_id: str, grund: str) -> dict:
+    """Nimmt eine Idee zurück, solange das Labor sie noch nicht hat. Danach entscheidet nur noch ihr Ergebnis."""
+    idea = next((i for i in chat_ideas(path) if i["id"] == idea_id), None)
+    if idea is None:
+        raise ValueError(f"Die Idee {idea_id} gibt es nicht. Die Kennungen stehen im Versuchsbuch unter warten_auf_den_start")
+    if idea["result"]:
+        raise ValueError("Sie läuft schon. Jetzt entscheidet, was sie im Paper-Trading zeigt")
+    _append(Path(path), {"type": "zurueckgezogen", "id": idea_id, "time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "grund": str(grund)[:500]})
+    return idea
 
 
 def finish_idea(path: Path, idea_id: str, adopted: list[str], tested: int) -> None:

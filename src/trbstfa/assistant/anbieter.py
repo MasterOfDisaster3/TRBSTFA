@@ -265,8 +265,8 @@ class Anbieter:
         return {"rollen": [{"id": r, "name": n, "reihenfolge": self._order(r)} for r, n in ROLES.items()], "anbieter": rows}
 
     def bereit(self, automatic: bool = False) -> list[tuple[str, ChatConfig]]:
-        """Wer das Gespräch gerade führen kann, in der Reihenfolge des Anwenders. Läufe, bei denen niemand davorsitzt
-        (`automatic`), gehen nie über das Claude-Abo."""
+        """Wer das Gespräch gerade führen kann, in der Reihenfolge des Anwenders. Der tägliche Rundgang (`automatic`) geht nie über das
+        Claude-Abo, das bleibt dem Gespräch und der Forschung."""
         ids = [i for i in self._order("gespraech") if self._on(i) and not (automatic and i == "claude")]
         return [(i, self.config(i)) for i in ids if self._state(i)[0] == "bereit" and _unreachable.get(i, _now()) <= _now()]
 
@@ -430,8 +430,8 @@ class Anbieter:
                 self._remember("geprueft", id, _now())
                 programs.start(id, "aktualisieren")
 
-    def verbinden(self, automatic: bool = False) -> "Kette":
-        return Kette(self, automatic)
+    def verbinden(self, automatic: bool = False, zuerst: str = "") -> "Kette":
+        return Kette(self, automatic, zuerst)
 
 
 class Kette(Provider):
@@ -440,14 +440,21 @@ class Kette(Provider):
 
     `history` ist deshalb neutral: Einträge {"von": "mensch" | "ki" | "werkzeug", "text": …}."""
 
-    def __init__(self, anbieter: Anbieter, automatic: bool = False):
+    def __init__(self, anbieter: Anbieter, automatic: bool = False, zuerst: str = ""):
         super().__init__()
-        self._all, self._automatic = anbieter, automatic
+        self._all, self._automatic, self._zuerst = anbieter, automatic, zuerst
         self._inner: Provider | None = None
         self._id, self._cfg, self._stamp = "", None, anbieter.stamp()
         self._mark, self._open = 0, False
         self._notes: list[str] = []
-        self._connect(anbieter.bereit(automatic))
+        self._connect(self._bereit())
+
+    def _bereit(self) -> list[tuple[str, ChatConfig]]:
+        return sorted(self._all.bereit(self._automatic), key=lambda r: r[0] != self._zuerst)
+
+    @property
+    def ki(self) -> str:
+        return self._id
 
     @property
     def label(self) -> str:
@@ -496,7 +503,7 @@ class Kette(Provider):
             del self._inner.history[self._mark:]
         self.history.append({"von": "mensch", "text": text})
         self._notes, self._open = [], True
-        ready = self._all.bereit(self._automatic)
+        ready = self._bereit()
         if ready and self._changed(ready):
             self._connect(ready)
         self._hand_in()
@@ -532,7 +539,7 @@ class Kette(Provider):
                     raise
                 before = self._inner.label
                 self._all.melden(self._id, exc)
-                ready = [r for r in self._all.bereit(self._automatic) if r[0] != self._id]
+                ready = [r for r in self._bereit() if r[0] != self._id]
                 if not ready:
                     raise
                 if text.strip():

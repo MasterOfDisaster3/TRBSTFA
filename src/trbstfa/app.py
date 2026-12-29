@@ -24,7 +24,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
 from zoneinfo import ZoneInfo
 
-from . import notes, strategien, view
+from . import betrieb, mitteilungen, notes, strategien, view
 from .account import Account
 from .assistant.home import Home, broker_name
 from .broker import accounts, profiles
@@ -62,14 +62,12 @@ def thin_curve(points: list[tuple[datetime, float]], now: datetime) -> list[list
 
 
 def feed(state: Path, runner: dict) -> list[dict]:
-    """Was außer den Trades passiert ist, neueste zuerst: Nachrichten, Meldungen, Widerlegungen, Änderungen des Labors."""
+    """Was außer den Trades passiert ist, neueste zuerst: Nachrichten, Widerlegungen, Änderungen des Labors."""
     seconds = lambda text: int(_parse(text).timestamp())
     out = [{"t": seconds(n["time"]), "kind": "nachricht", "symbol": n.get("symbol"), "title": DECISION_TEXT.get(n["decision"], n["decision"]),
             "text": n.get("reason", ""), "by": n.get("by", ""), "source": (n.get("headlines") or [{}])[0].get("title", ""),
             "acted": n["decision"] not in ("unveraendert", "nicht_gefragt")}
            for n in runner.get("news_log", []) if n.get("time") and n.get("decision") != "nicht_gefragt"]
-    out += [{"t": seconds(n["time"]), "kind": "meldung", "symbol": None, "title": n["title"], "text": n["body"], "acted": True}
-            for n in runner.get("notifications", []) if n.get("time")]
     out += [{"t": seconds(f["time"]), "kind": "widerlegung", "symbol": f.get("symbol"), "text": f.get("reason", ""), "code": readable(f.get("strategy")),
              "title": "Strategie widerlegt" if f.get("widerlegt") else "Strategie bestätigt", "acted": bool(f.get("widerlegt"))}
             for f in runner.get("falsify_log", []) if f.get("time")]
@@ -78,7 +76,7 @@ def feed(state: Path, runner: dict) -> list[dict]:
              "text": h.get("note", ""), "acted": True}
             for h in strategien.history(view.load(state / "repertoire.json", {})) if h.get("action") in ("neu", "verbessert", "verworfen")]
     out.sort(key=lambda e: e["t"], reverse=True)
-    news = [e for e in out if e["kind"] in ("nachricht", "meldung")]
+    news = [e for e in out if e["kind"] == "nachricht"]
     lab = [e for e in out if e["kind"] in ("labor", "widerlegung")]
     return sorted(news[:FEED_ROWS] + lab[:FEED_ROWS], key=lambda e: e["t"], reverse=True)  # getrennt gekürzt, sonst verdrängen Nachrichten das Labor
 
@@ -121,7 +119,7 @@ def account(state: Path, now: datetime) -> dict:
                       for p in sorted(snap.positions, key=lambda p: -p.value)],
         "auslauf": winding_down(state),
         "trades": [{k: v for k, v in row.items() if k != "code"} for row in reversed(rows)], "stats": summary(rows),
-        "rule": {"min": MIN_RATIO, "tolerance": TOLERANCE}, "feed": feed(state, runner),
+        "rule": {"min": MIN_RATIO, "tolerance": TOLERANCE}, "feed": feed(state, runner), "mitteilungen": mitteilungen.overview(state),
         "settings": {"level": snap.risk_level, "position_pct": prof.max_position_pct, "stop_pct": prof.stop_pct * 100, "reserve_pct": prof.cash_reserve_pct,
                      "horizon_end": snap.horizon_end, "dip_buy": prof.dip_buy},
         "pruefung": view.pruefung(state, now), "next_check": next_check(now), "names": {s: name_of(s) for s in {*snap.watchlist, *(t["symbol"] for t in rows)}},
@@ -261,6 +259,7 @@ class AppServer:
 
     def __init__(self, home: Home, data: AppData | None = None, port: int = PORT, chat=None):
         self._broker, self._switching = broker_name(home.config), threading.Lock()
+        self.version, self.newest = betrieb.version(), betrieb.Newest(home.data)
         self._show(home, data or live_data(home.state), chat if chat is not None else _chat(home))
         self.token, self.last_seen = secrets.token_urlsafe(24), time.monotonic()
         handler = type("Handler", (_Handler,), {"app": self})
@@ -377,6 +376,7 @@ class _Handler(BaseHTTPRequestHandler):
         if path == "/api/account":
             now = account(data.state, data.now())
             now["feed"] += thinker_feed(self.app.home)
+            now["betrieb"] = betrieb.overview(data.state, self.app.home.data, data.now(), self.app.version, self.app.newest.commit)
             return self._json({**now, "chat": chat is not None, "ki": self.app.engines is not None, "transcribe": _transcriber() is not None})
         if path == "/api/market":
             return self._json(data.market())

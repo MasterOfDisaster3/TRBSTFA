@@ -19,6 +19,8 @@ Stand: 2026-12-20, entschieden von Fabian und Stanislaus.
    Anweisungen selbst ändern. Risikostufe, Verlustgrenze und Konto bleiben beim Menschen.
 10. **Eine App, und darin das Gespräch:** Der Befehl `trading-bot` öffnet Übersicht, Portfolio, Chart, Verlauf, Strategie, Einstellungen und Chat in
     einem Fenster. Wünsche des Anwenders laufen über das Gespräch, nicht über immer mehr Schalter. Terminal und App nutzen dieselben Daten.
+    Auf dem Mac ist das Fenster eine eigene kleine App (`macapp.py`, `mac/Fenster.swift`), die nur anzeigt und meldet. Sie gehört zu genau einem
+    Ordner des Bots, damit Kopien und Probeläufe den Anwender nicht mit erfundenen Zahlen erschrecken.
 11. **Grundregel 2:1** (23.12.2026): Kein Kauf, dessen Ziel weniger als das Doppelte des möglichen Verlusts bringt.
 12. **Schlüssel** liegen im Schlüsselbund des Macs, sonst in einer Datei, die nur der eigene Benutzer lesen kann. Die KI kommt nicht heran.
 13. **Broker wechselbar** (23.12.2026): Jeder Broker steckt hinter derselben Schnittstelle und hat sein eigenes Konto. Welcher gilt, steht nur in
@@ -44,16 +46,23 @@ schreibt alles mit.
 Broker nicht erreichbar, fällt nur der Durchlauf aus. Ein neuer Broker braucht ein Profil (`profiles.py`: Gebühren, Steuer, was er nicht darf), eine
 Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_broker`.
 
-**Wie der Denker Strategien entwickelt** (`werkstatt.py`, `assistant/forschung.py`, `assistant/versuchsbuch.py`): Vermutung aufschreiben, mit
+**Wie der Denker Strategien entwickelt** (`werkstatt.py`, `gegenprobe.py`, `assistant/forschung.py`, `assistant/versuchsbuch.py`): Vermutung aufschreiben, mit
 `bedingung_pruefen` nachmessen, Regel bauen und in Varianten rechnen, vormerken, Lehre festhalten. Damit er sich dabei nicht selbst täuscht, gilt:
 - Er sieht beim Entwickeln nur Kurse vor 2024. Die Jahre danach öffnet jede Strategie genau einmal, in der Schlussprüfung beim Vormerken. Das Datum
   steht fest, eine mitwandernde Grenze würde Prüftage nach und nach verbrauchen.
 - Verglichen wird mit dem Markt in denselben Tagen (alle anderen Aktien im Mittel), dazu dem üblichen Abstand der Aktie zum Markt. Sonst sähe im
   steigenden Markt jede Regel gut aus und jede Erholung nach einem Einbruch wie ein Fund.
+- Jeder Versuch wird sofort auf 200 Aktien nachgerechnet, auf denen niemand entwickelt (`gegenprobe.py`). Was dort nicht hält, war Zufall und kommt
+  nicht in die Schlussprüfung. Was dort nach Kosten belegt hinter dem Markt liegt, wird auch kein Experiment.
 - Trades desselben Quartals zählen zusammen als ein Fall, weil Aktien gemeinsam fallen und steigen.
 - Alle Versuche stehen privat in `data/versuche.jsonl`. Ihre Zahl verschärft jedes weitere Urteil und geht mit der Idee ans Labor.
 - Was nur einleuchtet, geht als Experiment ins Paper-Trading (`experiment_starten`), auf Wunsch nur in einer Marktlage. Dort zählen Kurse, die
-  noch niemand kennt. Die Schlussprüfung bleibt dafür zu, ein Experiment verbraucht sie nicht.
+  noch niemand kennt. Die Schlussprüfung bleibt dafür zu, ein Experiment verbraucht sie nicht. Es muss oft genug kaufen, sonst endet es ohne
+  Ergebnis. Bis zum Start am Abend kann der Denker es zurückziehen (`idee_zurueckziehen`).
+- Das Versuchsbuch zeigt jeden Versuch in einer Zeile und passt immer ganz in eine Antwort (`PLATZ`). Einzelheiten holt `suche`.
+
+Welche KI forscht, entscheidet `assistant/forscher.py`: Jeder Versuch merkt sich, von wem er stammt. Zuerst bekommen alle Abos gleich viele Runden,
+danach forscht meist die KI, deren Strategien auf den neuen Aktien mehr taugten. Der Anwender kann mit `--mit` selbst wählen.
 
 An 100 Märkten aus reinen Zufallskursen schlug die 5-%-Schwelle bei Bedingungen in 5,2 % der Fälle an, bei
 Strategien samt Kosten in 2 %. `tests/test_werkstatt.py` prüft das in klein mit.
@@ -74,7 +83,7 @@ Der Bot lernt nicht aus einzelnen eigenen Trades, dafür sind es zu wenige. Jede
 allen überwachten Aktien nach und vergleicht jeden Trade mit dem S&P 500 in denselben Tagen. `wissen.json` bringt dasselbe für 2003 bis 2026 als
 Vorwissen mit. Daraus folgt je Strategie und Marktlage der Stand: `erprobung` (unbewiesen), `bewaehrt` oder `pausiert` (nachweislich schlechter).
 Das Labor nimmt keine pausierten auf, der Bot kauft damit nicht. Beobachtet werden sie weiter, damit sie das Gegenteil beweisen können.
-Solange nichts bewährt ist, läuft der Testbetrieb (`testbetrieb.py`): Er entwirft je Marktlage Versuche, schärft die, die vorn liegen, und wirft
+Solange nichts bewährt ist, läuft der Testbetrieb (`testbetrieb.py`): Er entwirft je Marktlage Versuche, wandelt vorhandene ab und wirft
 schwache hinaus. Der Bot kauft im Paper-Trading reihum danach, immer mit Grundregel 2:1 und Risikoprüfung, nie mit Echtgeld (`Broker.spielgeld`).
 Weil unter Hunderten Versuchen immer einer gut aussieht, zählt für „bewährt“ nur, was nach dem Start eines Versuchs geschah.
 `learn.gelernt` macht daraus Sätze mit Beleg für App, Terminal und KI. In `state/lernbuch.json` stehen nur Mittelwerte und Prozentwerte, keine Kurse.

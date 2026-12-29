@@ -61,6 +61,10 @@ trading-bot
 Terminal kann danach zu, die App läuft im Hintergrund weiter. `trading-bot stop` beendet sie, der Handel läuft in seinem
 eigenen Dienst weiter. Sie ist nur auf diesem Rechner erreichbar.
 
+**Auf dem Mac ohne Terminal:** `trading-bot einrichten` legt TRB-STFA einmalig als richtige App in die Programme, mit eigenem Fenster und Symbol.
+Danach genügt ein Klick. Auch die Mitteilungen des Bots kommen dann von ihr, und ein Klick darauf öffnet sie in der App. Gebaut wird sie auf deinem
+Rechner, dafür braucht es die Entwicklerwerkzeuge von Apple (`xcode-select --install`).
+
 Im Gespräch sagst du in eigenen Worten, was du vorhast: Betrag, Ziel, Zeit, wie viel Verlust du verkraftest. Der Denker
 rechnet nach, was realistisch ist, und legt dir passende Einstellungen vor. Wirksam werden sie erst, wenn du zustimmst,
 ab Stufe 7 mit einer zweiten Bestätigung. Notizen aus dem Chart beantwortet er, solange die App läuft.
@@ -85,7 +89,8 @@ Verlustgrenzen, Risikostufe und Konto kann keine KI ändern. Sie kann es vorschl
 
 Mit `trbstfa think` schickst du den Denker auf einen Rundgang: Er sieht sich alles an, testet Ideen, stellt nach und
 berichtet. Mit `trbstfa think forschen` (in der App „Strategie entwickeln“) entwickelt er eine Strategie: Er stellt eine Vermutung auf, misst sie
-an zehn Jahren Kursen vieler Aktien nach, baut eine Regel daraus und hält jede Lehre in seinem Versuchsbuch fest. Neue Regeln müssen einmal auf den
+an Kursen vieler Aktien nach, rechnet sie auf Aktien gegen, die er beim Entwickeln nie sieht, und hält jede Lehre in seinem Versuchsbuch fest.
+Welche KI dabei forscht, wählt der Bot nach ihren bisherigen Ergebnissen, oder du mit `--mit claude` oder `--mit codex`. Neue Regeln müssen einmal auf den
 Jahren ab 2024 bestehen, die beim Entwickeln verdeckt sind, und danach im Labor. Soll beides täglich nach dem Tagesabschluss von selbst laufen,
 setze in `config.toml`:
 
@@ -180,6 +185,8 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
   Strategie nachweislich besser (`forschung/lernen/ERGEBNIS.md`).
 - **Testbetrieb:** Solange nichts bewährt ist, probiert der Bot im Paper-Trading Versuche aus (`testbetrieb.py`), je Marktlage bis zu 24:
   vorhandene Strategien mit einer Zusatzbedingung und ganz neue Regeln, dazu die Ideen der KI. Schwache fallen heraus, neue rücken nach.
+  Damit genug Gelegenheiten zusammenkommen, prüft er nach Börsenschluss 26 weitere große Aktien. Wer dort ein Kaufsignal hat, wird am nächsten
+  Tag live mit überwacht. Dass ein Versuch vorn liegt, sagt nichts über das nächste Jahr (`forschung/testbetrieb/ERGEBNIS.md`).
 - **Dauerbetrieb:** `.github/workflows/paper-trading.yml` läuft Mo–Fr nach
   US-Börsenschluss auf GitHub-Servern, das Labor montags. Der Zustand (Repertoire,
   Paper-Konto, Journal, Berichte) liegt im Branch `paper-state`. Er ist öffentlich und enthält weder Schlagzeilen noch Kursreihen; das Dashboard liegt deshalb in `data/`.
@@ -254,7 +261,7 @@ In `config.toml` legt jeder Anwender `risk_level` fest. 1 ist sehr defensiv („
 
 ## Meldungen
 
-Der Bot meldet Meilensteine (+5 %, +10 %, +15 % …) und ehrlich auch Verlustschwellen (−3 %, −5 %, −10 % …): als Mitteilung auf dem Mac und optional als Push aufs Handy über die kostenlose App ntfy (ein langer, zufälliger Themenname, eingetragen wie ein [Schlüssel](#schlüssel)).
+Der Bot meldet Meilensteine (+5 %, +10 %, +15 % …) und ehrlich auch Verlustschwellen (−3 %, −5 %, −10 % …): als Mitteilung auf dem Mac, nachzulesen in der App, und optional als Push aufs Handy über die kostenlose App ntfy (ein langer, zufälliger Themenname, eingetragen wie ein [Schlüssel](#schlüssel)).
 
 ## Dauerbetrieb auf dem eigenen Rechner
 

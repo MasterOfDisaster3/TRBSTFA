@@ -16,6 +16,8 @@ from . import memory
 
 BEDINGUNG, STRATEGIE, PRUEFUNG = "bedingung", "strategie", "schlusspruefung"
 MAX_LEHRE = 400
+LEHREN = 6  # so viele der neuesten stehen am Anfang jedes Gesprächs
+MASSSTAB = "markt"  # Vorsprung gegen den Markt in denselben Tagen. Einträge ohne diese Angabe (bis 29.12.2026) verglichen mit der Aktie selbst.
 # Stand der eigenen Forschung (docs/ERKENNTNISSE.md und forschung/), damit niemand dieselben Sackgassen noch einmal abläuft.
 BEKANNT = (
     "Käufe auf 5-Minuten-, 15-Minuten- und Stundenkerzen: 1.668 Varianten, keine verdient nach Kosten Geld.",
@@ -36,9 +38,11 @@ def kennung(*teile: object) -> str:
     return hashlib.sha256("|".join(str(t) for t in teile).encode()).hexdigest()[:10]
 
 
-def eintragen(path: Path, art: str, vermutung: str, was: str, kennungen: Iterable[str], urteil: str, zahlen: dict, lage: str | None = None) -> dict:
+def eintragen(path: Path, art: str, vermutung: str, was: str, kennungen: Iterable[str], urteil: str, zahlen: dict, lage: str | None = None,
+              ki: str = "") -> dict:
     return memory.append(path, {"id": uuid.uuid4().hex[:6], "art": art, "vermutung": textwrap.shorten(str(vermutung), 500, placeholder=" …"), "was": was,
-                                "kennungen": sorted(set(kennungen)), "urteil": urteil, "zahlen": zahlen, **({"marktlage": lage} if lage else {})})
+                                "massstab": MASSSTAB,
+                                "kennungen": sorted(set(kennungen)), "urteil": urteil, "zahlen": zahlen, **({"marktlage": lage} if lage else {}), **({"ki": ki} if ki else {})})
 
 
 def lehre(path: Path, versuch: str, text: str) -> dict:
@@ -61,6 +65,10 @@ def alle(path: Path) -> list[dict]:
     return list(versuche.values())
 
 
+def veraltet(versuch: dict) -> bool:
+    return versuch.get("massstab") != MASSSTAB
+
+
 def anzahl(path: Path, neu: Iterable[str] = ()) -> int:
     """Wie viele verschiedene Vermutungen und Varianten schon gerechnet wurden, samt den neuen."""
     return len({k for v in alle(path) if v["art"] != PRUEFUNG for k in v["kennungen"]} | set(neu))
@@ -70,7 +78,7 @@ def pruefungen(path: Path) -> list[dict]:
     return [v for v in alle(path) if v["art"] == PRUEFUNG]
 
 
-def kurz(path: Path, lehren: int = 6) -> str:
+def kurz(path: Path, lehren: int = LEHREN) -> str:
     """Für den Anfang jedes Gesprächs und Rundgangs."""
     eintraege = alle(path)
     if not eintraege:

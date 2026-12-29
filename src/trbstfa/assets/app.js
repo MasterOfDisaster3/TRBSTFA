@@ -7,6 +7,7 @@ const TRBApp = (() => {
 'use strict';
 const LC = window.LightweightCharts, {num, signed, clamp, el, svg, store, clock, dayText, REGIMES} = TRBChart.util;
 const AREAS = [['home', 'Übersicht'], ['portfolio', 'Portfolio'], ['chart', 'Chart'], ['history', 'Verlauf'], ['plan', 'Strategie'], ['chat', 'KI'], ['profile', 'Profil']];
+const VIEWS = [...AREAS, ['meldungen', 'Mitteilungen']]; // ohne Platz in der Navigation, erreichbar über die Glocke
 const ICONS = {
   home: 'M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z', portfolio: 'M11 4a8.5 8.5 0 1 0 9 9h-9zM15 3.6A8.5 8.5 0 0 1 20.4 9H15z',
   chart: 'M7 3v4M7 15v5M4.5 7h5v8h-5zM17 4v5M17 17v4M14.5 9h5v8h-5z', history: 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4.2l3 1.8',
@@ -22,6 +23,12 @@ const ICONS = {
   profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20c.7-3.8 3.7-5.5 7.5-5.5s6.8 1.7 7.5 5.5', key: 'M8 11a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM11.3 12.4L19.5 4M15.5 8l3 3M8 15.4v.2', link: 'M9.5 14.5l5-5M11 7l2.5-2.5a4.2 4.2 0 0 1 6 6L17 13M13 17l-2.5 2.5a4.2 4.2 0 0 1-6-6L7 11', trash: 'M5 7h14M9.5 7V4.5h5V7M7 7l.8 13h8.4L17 7M10.3 10.5v6M13.7 10.5v6', pen: 'M4.5 19.5l1-4L16 5l3 3L8.5 18.5z', out: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5', note: 'M6 4h12v16l-6-4-6 4z',
   bulb: 'M9 17.5c0-2-3-3.3-3-7.3a6 6 0 0 1 12 0c0 4-3 5.3-3 7.3zM9.5 20.5h5', spark: 'M12 4l1.9 5.6L19.5 11.5l-5.6 1.9L12 19l-1.9-5.6L4.5 11.5l5.6-1.9z', warn: 'M12 4.5l8.5 15h-17zM12 10v4.5M12 17v.1', eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'};
 const REGIME_CODE = {aufwaerts: 'a', abwaerts: 'b', seitwaerts: 's', volatil: 'v'};
+
+/* Merkt sich etwas nur für dieses Fenster: Es übersteht das Neuladen, etwa nach einem Update, aber nicht das Schließen. */
+const tab = {
+  get(k) { try { return JSON.parse(sessionStorage.getItem('trbstfa.' + k)); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem('trbstfa.' + k, JSON.stringify(v)); } catch { /* ohne Speicher geht es auch */ } },
+};
 
 /* ---------------------------------------------------------------- Bausteine */
 const real = kids => kids.flat(2).filter(k => k !== null && k !== undefined && k !== false && k !== ''); // Bedingte Teile dürfen fehlen
@@ -63,7 +70,7 @@ class Shell {
     root.replaceChildren(); this.nav = h('nav', 'nav'); this.nav.setAttribute('aria-label', 'Bereiche'); this.links = {};
     for (const [id, name] of AREAS) { const b = btn(id === 'profile' ? 'last' : '', '', () => this.go(id), icon(id), el('span', '', name)); this.links[id] = b; this.nav.append(b); }
     this.top = h('header', 'top'); this.main = el('main'); this.views = {}; this.alert = h('div', 'alert'); this.alert.hidden = true; this.alert.setAttribute('role', 'status'); this.main.append(this.alert);
-    for (const [id, name] of AREAS) { const s = h('section', `view v-${id}`); s.setAttribute('aria-label', name); s.hidden = true; this.views[id] = s; this.main.append(s); }
+    for (const [id, name] of VIEWS) { const s = h('section', `view v-${id}`); s.setAttribute('aria-label', name); s.hidden = true; this.views[id] = s; this.main.append(s); }
     root.append(this.nav, this.top, this.main);
     addEventListener('popstate', e => { this.depth = Math.max(0, this.depth - 1); this.show(e.state?.trb || {area: 'home'}); });
     addEventListener('keydown', e => { if (e.key === 'Escape') this.pop?.remove(); });
@@ -72,13 +79,14 @@ class Shell {
     this.start();
   }
   async start() {
-    try { const said = sessionStorage.getItem('trbstfa.said'); if (said) { sessionStorage.removeItem('trbstfa.said'); this.toast(JSON.parse(said)); } } catch { /* Meldung vor dem Neuladen, nicht wichtig */ }
-    const want = this.source.want || {}; this.route = {area: AREAS.some(([id]) => id === want.area) ? want.area : 'home', symbol: want.symbol || store.get('symbol', null), focus: want.focus, part: want.part};
+    const said = tab.get('said'); if (said) { tab.set('said', null); this.toast(said); }
+    const asked = this.source.want || {}, want = !asked.area && this.source.live && tab.get('ort') || asked; // eine Stelle in der Adresse geht vor
+    this.route = {area: VIEWS.some(([id]) => id === want.area) ? want.area : 'home', symbol: want.symbol || store.get('symbol', null), focus: want.focus, part: want.part, t: want.t};
     try { history.replaceState({trb: this.route}, '', this.source.live ? this.hash(this.route) : undefined); } catch { /* eingebettet ohne Verlauf */ }
     await this.loadAccount(); this.show(this.route); this.loadMarket();
     if (this.source.live) { setInterval(() => document.hidden || this.loadAccount(true), 20000); setInterval(() => document.hidden || this.loadMarket(), 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { this.loadAccount(true); this.loadMarket(); } }); }
   }
-  hash(r) { return '#' + new URLSearchParams(Object.entries({area: r.area, symbol: r.area === 'chart' ? r.symbol : '', part: r.part || ''}).filter(([, v]) => v)); }
+  hash(r) { return '#' + new URLSearchParams(Object.entries({area: r.area, symbol: r.area === 'chart' ? r.symbol : '', part: r.part || '', t: r.area === 'meldungen' && r.t || ''}).filter(([, v]) => v)); }
   /* Hinweise über jedem Bereich. Je Anlass (topic) einer, damit eine Meldung keine andere verdrängt. */
   note(topic, text, urgent) {
     const now = JSON.stringify([text, urgent]); this.notes ??= {}; if (this.notes[topic]?.now === now || (!text && !this.notes[topic])) return; if (text) this.notes[topic] = {now, text, urgent}; else delete this.notes[topic];
@@ -87,7 +95,7 @@ class Shell {
   async loadAccount(quiet) {
     try {
       const a = await this.source.account(), check = this.source.live && a.pruefung, sig = JSON.stringify({...a, pruefung: check?.warnung && check.zuletzt}); this.note('app', ''); if (this.lost) this.lost = this.accountSig = null; // die Minuten allein sollen nicht alles neu zeichnen
-      this.note('halt', a.halt ? `Verlustgrenze erreicht. Der Bot kauft nichts mehr${a.halt.limit_pct ? ` (Grenze ${num(a.halt.limit_pct, 0)} %)` : ''}.` : ''); this.note('check', check?.warnung ? check.text : '', true); this.account = a; if (sig === this.accountSig) return; this.accountSig = sig; this.renderTop(); if (quiet) this.render(); if (quiet && this.route.area === 'plan' && this.route.part) this.loadStrategies();
+      this.note('halt', a.halt ? `Verlustgrenze erreicht. Der Bot kauft nichts mehr${a.halt.limit_pct ? ` (Grenze ${num(a.halt.limit_pct, 0)} %)` : ''}.` : ''); this.note('check', check?.warnung ? check.text : '', true); this.note('bots', a.betrieb?.bots ? 'Hier läuft mehr als ein Bot. Welche, steht oben rechts unter „Bot läuft“.' : ''); this.account = a; if (a.betrieb?.fassung && a.betrieb.aktuell === null && !this.asked) { this.asked = true; setTimeout(() => this.loadAccount(true), 3000); } /* die neueste Fassung wird beim ersten Mal erst geholt */ if (sig === this.accountSig) return; this.accountSig = sig; this.renderTop(); if (quiet) this.render(); if (quiet && this.route.area === 'plan' && this.route.part) this.loadStrategies();
     } catch (e) { this.note('app', e.message, true); this.note('check', ''); if (this.account && !this.lost) { this.lost = true; this.renderTop(); } }
   }
   async loadMarket() {
@@ -97,26 +105,29 @@ class Shell {
   name(s) { return this.bySymbol?.[s]?.name || this.account?.names[s] || s; }
 
   go(area, more = {}) {
-    const r = {area, symbol: more.symbol || this.route.symbol, focus: more.focus, tf: more.tf, t: more.t, part: more.part}; if (r.area === this.route.area && r.symbol === this.route.symbol && r.part === this.route.part && !r.focus) { scrollTo({top: 0, behavior: 'smooth'}); return; }
+    const r = {area, symbol: more.symbol || this.route.symbol, focus: more.focus, tf: more.tf, t: more.t, part: more.part}; if (r.area === this.route.area && r.symbol === this.route.symbol && r.part === this.route.part && !r.focus && !r.t) { scrollTo({top: 0, behavior: 'smooth'}); return; }
     this.depth++; try { history.pushState({trb: r}, '', this.source.live ? this.hash(r) : undefined); } catch { /* eingebettet ohne Verlauf */ } this.show(r);
   }
   back() { if (this.depth > 0) history.back(); else this.go('home'); }
   show(r) {
-    this.route = r; this.root.dataset.area = r.area; this.pop?.remove(); if (r.symbol) store.set('symbol', r.symbol);
-    for (const [id] of AREAS) { this.views[id].hidden = id !== r.area; id === r.area ? this.links[id].setAttribute('aria-current', 'page') : this.links[id].removeAttribute('aria-current'); }
+    this.route = r; this.root.dataset.area = r.area; this.pop?.remove(); if (r.symbol) store.set('symbol', r.symbol); if (this.source.live) tab.set('ort', {area: r.area, symbol: r.symbol, part: r.part});
+    for (const [id] of VIEWS) { const on = id === r.area, link = id === 'meldungen' ? this.bell : this.links[id]; this.views[id].hidden = !on; on ? link?.setAttribute('aria-current', 'page') : link?.removeAttribute('aria-current'); }
     scrollTo(0, 0); this.render(true);
   }
   render(fresh) {
     if (!this.account) return; const v = this.views[this.route.area];
-    if (!this.account.exists && !['chat', 'profile'].includes(this.route.area)) { fill(v, h('div', 'empty', icon('clock'), el('p', '', 'Der Bot hat noch keinen Lauf gemacht. Sobald er startet, stehen hier Depotwert, Trades und Charts.')), ['home', 'portfolio'].includes(this.route.area) && this.winding()); return; }
-    ({home: () => this.home(v), portfolio: () => this.portfolio(v), chart: () => this.chartView(v, fresh), history: () => this.history(v), plan: () => this.strategy(v, fresh), chat: () => this.chat(v, fresh), profile: () => this.profile(v, fresh)})[this.route.area]();
+    if (!this.account.exists && !['chat', 'profile', 'meldungen'].includes(this.route.area)) { fill(v, h('div', 'empty', icon('clock'), el('p', '', 'Der Bot hat noch keinen Lauf gemacht. Sobald er startet, stehen hier Depotwert, Trades und Charts.')), ['home', 'portfolio'].includes(this.route.area) && this.winding()); return; }
+    ({home: () => this.home(v), portfolio: () => this.portfolio(v), chart: () => this.chartView(v, fresh), history: () => this.history(v), plan: () => this.strategy(v, fresh), chat: () => this.chat(v, fresh), profile: () => this.profile(v, fresh), meldungen: () => this.notices(v, fresh)})[this.route.area]();
   }
 
   renderTop() {
-    const a = this.account, m = (label, ico, area, value, cls, more) => btn('metric', '', () => this.go(area), h('small', '', icon(ico), label), h('b', cls, value, more && el('i', '', more)));
-    const late = this.source.live && a.pruefung?.warnung, live = this.source.live && !a.stale && !late, at = this.checked(); this.status = btn(late || this.lost ? 'status late' : 'status', 'Zustand des Bots', () => this.settings(), h('i', live && !this.lost ? 'dot on' : 'dot'), el('span', '', this.lost ? 'Keine Verbindung' : late ? `Steht${at ? ` seit ${at}` : ''}` : live ? 'Bot läuft' : a.updated ? `Stand ${clock(a.updated, {day: '2-digit', month: '2-digit'})} ${hm(a.updated)}` : 'Kein Lauf'), icon('sliders'));
-    fill(this.top, ...(a.exists ? [m('Depotwert', 'layers', 'home', money(a.total)), m('Rendite', 'a', 'home', `${gain(a.return_pct)} %`, tone(a.pnl), `${gain(a.pnl)} $`), m('Frei', 'wallet', 'portfolio', money(a.cash))] : []), el('div', 'space'), this.talk?.voice?.pill, this.status);
+    const a = this.account, open = this.pop?.isConnected, m = (label, ico, area, value, cls, more) => btn('metric', '', () => this.go(area), h('small', '', icon(ico), label), h('b', cls, value, more && el('i', '', more)));
+    const late = this.source.live && a.pruefung?.warnung, live = this.source.live && !late && (a.betrieb?.ort || !a.stale), at = this.checked(); this.status = btn(late || this.lost ? 'status late' : 'status', 'Zustand des Bots', () => this.settings(), h('i', live && !this.lost ? 'dot on' : 'dot'), el('span', '', this.lost ? 'Keine Verbindung' : late ? `Steht${at ? ` seit ${at}` : ''}` : live ? ['Bot läuft', a.betrieb?.ort].filter(Boolean).join(' · ') : a.updated ? `Stand ${clock(a.updated, {day: '2-digit', month: '2-digit'})} ${hm(a.updated)}` : 'Kein Lauf'), icon('sliders'));
+    this.bell = btn('round bell', 'Mitteilungen', () => this.go('meldungen'), icon('bell')); if (this.route.area === 'meldungen') this.bell.setAttribute('aria-current', 'page'); this.unread();
+    fill(this.top, ...(a.exists ? [m('Depotwert', 'layers', 'home', money(a.total)), m('Rendite', 'a', 'home', `${gain(a.return_pct)} %`, tone(a.pnl), `${gain(a.pnl)} $`), m('Frei', 'wallet', 'portfolio', money(a.cash))] : []), el('div', 'space'), this.talk?.voice?.pill, this.bell, this.status); if (open) this.openPop(); // bleibt offen und zeigt den neuen Stand
   }
+  /* Punkt an der Glocke, solange es eine Mitteilung gibt, die hier noch niemand gesehen hat */
+  unread() { this.bell.classList.toggle('new', (this.account.mitteilungen?.liste[0]?.t || 0) > store.get('gelesen', 0)); }
   /* Wann zuletzt jemand die Kurse geprüft hat, mit Datum, wenn es nicht heute war */
   checked() { const t = Date.parse(this.account.pruefung?.zuletzt) / 1000; return t ? `${viennaDay(t) === viennaDay(Date.now() / 1000) ? '' : clock(t, {day: '2-digit', month: '2-digit'}) + ' '}${hm(t)}` : ''; }
   rules() {
@@ -124,9 +135,17 @@ class Shell {
     return [row('sliders', 'Risikostufe', `${s.level} von 10`), row('scale', 'Gewinn zu Verlust', `mind. ${num(a.rule.min, 0)} : 1`), row('stop', 'Stop unter Kurs', `höchstens ${num(s.stop_pct, 0)} %`), row('portfolio', 'Je Aktie', `höchstens ${num(s.position_pct, 0)} %`), row('wallet', 'Reserve', `${num(s.reserve_pct, 0)} %`),
       row('flag', 'Anlage bis', s.horizon_end ? dayText(s.horizon_end) : 'unbefristet'), at && row('eye', 'Kurse geprüft', [at, a.pruefung.wer].filter(Boolean).join(' · ')), row('clock', 'Nächste Prüfung', a.next_check), row('coins', 'Konto', 'Paper-Trading')];
   }
+  /* Wo der Bot läuft, seit wann, in welcher Fassung und ob es nur einer ist. Weiß nur die App am eigenen Rechner. */
+  running() {
+    const b = this.account.betrieb, row = (ico, k, v) => h('div', 'kv', icon(ico), el('span', '', k), el('b', '', v)), at = iso => { const t = Date.parse(iso) / 1000; return `${viennaDay(t) === viennaDay(Date.now() / 1000) ? 'heute' : clock(t, {day: '2-digit', month: '2-digit'})}, ${hm(t)}`; }; if (!b) return null;
+    return h('div', 'running', row('home', 'Bot läuft auf', b.wo || 'niemand meldet sich'), b.seit && row('clock', 'Läuft seit', at(b.seit)), b.fassung && row('layers', 'Fassung', [at(b.fassung.zeit), b.aktuell === true ? 'aktuell' : b.aktuell === false && 'neuere verfügbar'].filter(Boolean).join(' · ')),
+      b.bots !== null && row(b.bots ? 'warn' : 'check', 'Weitere Bots', b.bots ? String(b.bots) : 'keine'), b.hinweise.map(t => el('p', 'quiet', t)));
+  }
   settings() {
-    if (this.pop?.isConnected) { this.pop.remove(); return; }
-    this.pop = h('div', 'pop', this.rules(), btn('ghost', '', () => this.go('profile'), icon('sliders'), 'Einstellungen')); this.top.append(this.pop);
+    if (this.pop?.isConnected) this.pop.remove(); else this.openPop();
+  }
+  openPop() {
+    this.pop = h('div', 'pop', this.running(), this.rules(), btn('ghost', '', () => this.go('profile'), icon('sliders'), 'Einstellungen')); this.top.append(this.pop);
   }
   /* Jede Änderung antwortet mit {ok, text, hinweis}. Die Meldung steht unten im Bild, bis die nächste kommt oder zehn Sekunden um sind. */
   toast(r) {
@@ -228,12 +247,27 @@ class Shell {
   history(v) {
     const a = this.account, tabs = [['trades', 'Trades', 'trades'], ['nachricht', 'Nachrichten', 'news'], ['labor', 'Labor', 'labor'], ...(a.feed.some(f => f.kind === 'ki') ? [['ki', 'KI', 'spark']] : [])], s = a.stats, stat = (ico, k, val, cls) => h('div', 'fact', h('small', '', icon(ico), k), el('b', cls || '', val));
     const seg = h('div', 'segs big', tabs.map(([id, name, ico]) => { const b = btn('', '', () => { this.tab = id; this.history(v); }, icon(ico), name); b.setAttribute('aria-pressed', this.tab === id); return b; })), days = new Map(), put = (t, node) => { const d = viennaDay(t); (days.get(d) ?? days.set(d, []).get(d)).push(node); };
-    if (this.tab === 'trades') a.trades.forEach(t => put(t.at_close ? Date.parse(t.day + 'T12:00:00Z') / 1000 : t.t, this.tradeRow(t))); else a.feed.filter(f => ({labor: ['labor', 'widerlegung'], ki: ['ki']}[this.tab] || ['nachricht', 'meldung']).includes(f.kind)).forEach(f => put(f.t, this.feedRow(f)));
+    if (this.tab === 'trades') a.trades.forEach(t => put(t.at_close ? Date.parse(t.day + 'T12:00:00Z') / 1000 : t.t, this.tradeRow(t))); else a.feed.filter(f => ({labor: ['labor', 'widerlegung'], ki: ['ki']}[this.tab] || ['nachricht']).includes(f.kind)).forEach(f => put(f.t, this.feedRow(f)));
     const top = this.tab === 'trades' && s.closed > 0 && h('div', 'facts', stat('coins', 'Realisiert', `${gain(s.realized)} $`, tone(s.realized)), stat('trophy', 'Gewinner', `${s.wins} von ${s.closed}`), s.avg_reached !== null && stat('scale', 'Im Schnitt erreicht', ratioText(s.avg_reached)), stat('wallet', 'Gebühren', money(s.fees)));
     fill(v, seg, ...(top ? [top] : []), ...(days.size ? [...days].map(([d, rows]) => h('section', 'card', el('h3', 'day', dayHead(d)), rows)) : [el('p', 'quiet', 'Hier ist noch nichts passiert.')]));
   }
+  /* Alles, was der Bot verschickt hat. t kommt vom Klick auf eine Mitteilung am Mac und führt genau dorthin. */
+  notices(v, fresh) {
+    const {liste, regel} = this.account.mitteilungen, want = +this.route.t || 0, hit = want && liste.find(n => Math.abs(n.t - want) < 5), days = new Map(); liste.forEach(n => { const d = viennaDay(n.t); (days.get(d) ?? days.set(d, []).get(d)).push(n); });
+    if (liste.length) { store.set('gelesen', liste[0].t); this.unread(); }
+    if (want && !hit && fresh) this.loadAccount(true); // gerade erst verschickt
+    fill(v, want > 0 && !hit && Date.now() / 1000 - want < 900 && el('p', 'quiet', 'Diese Mitteilung ist noch nicht eingetragen. Sie steht hier, sobald der Bot seinen Lauf beendet hat.'),
+      ...[...days].map(([d, list]) => h('section', 'card', el('h3', 'day', dayHead(d)), list.map(n => this.noticeRow(n, n === hit)))),
+      h('section', 'card about', this.head(liste.length ? 'Wann sich der Bot meldet' : 'Noch keine Mitteilung', 'bell'), el('p', 'quiet', regel), el('p', 'quiet', 'Jede Mitteilung bleibt hier stehen. Was hier fehlt, kam nicht von diesem Bot.')));
+    if (hit && fresh) v.querySelector('.notice.hit').scrollIntoView({block: 'center'});
+  }
+  noticeRow(n, hit) {
+    const look = {gewinn: ['trophy', 'pos'], verlust: ['drop', 'neg'], broker: ['link', '']}[n.art] || ['bell', ''];
+    return h('div', `notice${hit ? ' hit' : ''}`, h('span', `side ${look[1]}`, icon(look[0])), h('div', 'who', h('div', 'notice-head', el('b', '', n.titel), el('small', 'time', [hm(n.t), n.wohin].filter(Boolean).join(' · '))), el('p', '', n.text),
+      n.wert !== null && h('div', 'notice-value', icon('layers'), el('span', '', 'Depotwert damals'), el('b', '', money(n.wert)), n.rendite_pct !== null && el('b', tone(n.rendite_pct), `${gain(n.rendite_pct)} %`))));
+  }
   feedRow(f) {
-    const id = `${f.kind}${f.t}${f.symbol}`, box = h('details', 'item feed'), ico = {nachricht: 'news', meldung: 'bell', widerlegung: 'warn', labor: 'labor', ki: 'spark'}[f.kind], code = REGIME_CODE[f.regime]; box.open = this.opened.has(id); box.ontoggle = () => box.open ? this.opened.add(id) : this.opened.delete(id);
+    const id = `${f.kind}${f.t}${f.symbol}`, box = h('details', 'item feed'), ico = {nachricht: 'news', widerlegung: 'warn', labor: 'labor', ki: 'spark'}[f.kind], code = REGIME_CODE[f.regime]; box.open = this.opened.has(id); box.ontoggle = () => box.open ? this.opened.add(id) : this.opened.delete(id);
     box.append(h('summary', 'row', h('span', 'side' + (f.acted ? ' on' : ''), icon(ico)), h('span', 'who', h('b', '', f.symbol ? this.name(f.symbol) : f.kind === 'ki' ? 'KI' : 'Bot'), h('small', '', f.title, code && [' · ', REGIMES[code][0]])), el('span', 'mid line', f.source || f.text), el('small', 'time', hm(f.t))), h('div', 'detail', f.source && el('p', 'src', f.source), f.text && el('p', '', f.text), h('div', 'acts', f.code && el('code', '', f.code), f.by && el('small', '', f.by), f.symbol && this.bySymbol?.[f.symbol] && btn('ghost', '', () => this.go('chart', {symbol: f.symbol}), icon('chart'), 'Chart')))); return box;
   }
 
@@ -392,7 +426,7 @@ class Shell {
   openAccess(id) { this.go('profile'); this.person?.show(id); }
   /* ------------------------------------------------ Profil und Einstellungen */
   profile(v, fresh) {
-    if (!this.source.profile) { fill(v, h('section', 'card', this.head('Einstellungen', 'sliders'), this.rules()), h('div', 'empty', icon('profile'), el('p', '', 'Ändern kannst du alles in der App auf deinem Mac. Gib dafür im Terminal ein:'), el('code', 'cmd', 'trading-bot'))); return; }
+    if (!this.source.profile) { fill(v, h('section', 'card', this.head('Einstellungen', 'sliders'), this.rules()), h('div', 'empty', icon('profile'), el('p', '', 'Ändern kannst du alles in der App TRB-STFA auf deinem Mac.'))); return; }
     if (!this.person) this.person = new Profile(v, this); if (fresh) this.person.load();
   }
   /* Was der Mensch zuletzt offen hatte, damit die KI Fragen wie „warum hier?“ versteht */
@@ -405,7 +439,7 @@ class Talk {
     Object.assign(this, {root, app, src: app.source.chat, busy: false}); this.bar = h('div', 'talk-bar'); this.log = h('div', 'talk-log'); this.log.setAttribute('role', 'log'); this.log.setAttribute('aria-live', 'polite'); this.card = el('div'); this.jobs = h('div', 'chips');
     this.input = el('textarea'); this.input.id = 'talk-text'; this.input.rows = 1; this.input.placeholder = 'Frage oder Auftrag an die KI'; this.input.setAttribute('aria-label', 'Nachricht an die KI'); this.input.oninput = () => this.grow(); this.input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); this.say(this.input.value); } };
     this.sendBtn = btn('go', 'Senden', () => this.busy ? this.src.stop() : this.say(this.input.value), icon('send')); this.ctx = h('div', 'ctx');
-    this.form = h('div', 'talk-form', this.jobs, this.ctx, h('div', 'talk-input', this.input, app.account?.transcribe && navigator.mediaDevices && window.MediaRecorder ? this.mic() : null, this.voiceBtn = h('span'), this.sendBtn)); fill(root, h('div', 'talk', this.bar, this.log, this.card, this.form));
+    this.form = h('div', 'talk-form', this.jobs, this.ctx, h('div', 'talk-input', this.input, app.account?.transcribe && navigator.mediaDevices && window.MediaRecorder ? this.mic() : null, this.voiceBtn = h('span'), this.sendBtn)); fill(root, h('div', 'talk', this.bar, this.log, this.card, this.form)); this.input.value = tab.get('entwurf') || ''; this.grow();
     setInterval(() => { if (!this.busy && !document.hidden && app.route.area === 'chat') this.load(true); }, 8000); this.offerVoice();
   }
   /* Sprechen geht nur, wenn der Rechner zuhören kann. Fehlt etwas, sagt der Knopf, was. */
@@ -416,7 +450,7 @@ class Talk {
   async toggleVoice() {
     if (this.voice) { this.voice.stop(); return; } this.voice = new Voice(this); try { await this.voice.start(); } catch (e) { this.voice?.stop(); this.app.toast({ok: false, text: 'Das Mikrofon ist nicht verfügbar.', hinweis: e.name === 'NotAllowedError' ? 'Erlaube es im Browser und in den Systemeinstellungen unter Datenschutz.' : e.message}); }
   }
-  grow() { this.input.style.height = 'auto'; this.input.style.height = Math.min(180, this.input.scrollHeight) + 'px'; }
+  grow() { this.input.style.height = 'auto'; this.input.style.height = Math.min(180, this.input.scrollHeight) + 'px'; tab.set('entwurf', this.input.value); }
   async load(quiet) {
     try { const s = await this.src.state(), sig = JSON.stringify(s); if (quiet && sig === this.sig) return; this.sig = sig; this.state = s; } catch (e) { this.fail(e.message); return; } if (this.busy) return;
     const s = this.state; this.renderBar(); fill(this.jobs, ...(s.verbunden ? s.befehle.map(b => btn('pill', '', () => this.say(b.id, b.name), b.id === 'notizen' && s.notizen_offen > 0 ? `${b.name} (${s.notizen_offen})` : b.name)) : [])); const seen = this.app.seen(); fill(this.ctx, ...(seen && s.verbunden ? [icon('eye'), el('span', '', seen)] : []));
@@ -449,7 +483,10 @@ class Talk {
         else if (e.art === 'schritt') { if (full && e.ok === null && !/\n$/.test(full)) full += '\n\n'; const n = this.step(e); open[e.id] ? open[e.id].replaceWith(n) : steps.append(n); open[e.id] = n; wait.hidden = e.ok === null; }
         else if (e.art === 'vorschlag') { this.proposal(e); if (spoken) this.voice?.tell('Das bestätigst du bitte am Bildschirm.'); } else if (e.art === 'fehler') { if (spoken) this.voice?.tell(e.text); box.append(h('p', 'fail', icon('warn'), `${e.text} ${e.hinweis || ''}`.trim())); } else if (e.art === 'fertig') done = e.hinweis; this.bottom();
       }
-    } catch (e) { box.append(h('p', 'fail', icon('warn'), `Verbindung unterbrochen: ${e.message}`)); }
+    } catch (e) {
+      box.append(h('p', 'fail', icon('warn'), `Verbindung unterbrochen: ${e.message}`));
+      if (!shown && !spoken && !steps.firstChild && !full && !this.input.value) { this.input.value = text; this.grow(); } // kam nicht an, also nicht verlieren
+    }
     wait.remove(); if (spoken) this.voice?.read(full, true); if (done) box.append(el('p', 'quiet', done)); this.setBusy(false); this.sig = ''; this.bottom(); if (this.state) this.state.verlauf.push({}); this.app.loadAccount(true); try { this.state = await this.src.state(); this.renderBar(); } catch { /* beim nächsten Abgleich */ }
   }
   /* Vorschlag der KI: nichts gilt, bevor der Mensch bestätigt. Hohe Risikostufen brauchen ein zweites Ja. */
@@ -651,13 +688,14 @@ class Profile {
 function serverSource() {
   const q = new URLSearchParams(location.hash.slice(1)); let token = q.get('token'); // steht nur beim Öffnen in der Adresse, danach im Speicher dieses Fensters
   try { if (token) sessionStorage.setItem('trbstfa.token', token); else token = sessionStorage.getItem('trbstfa.token'); } catch { /* ohne Speicher gilt das Token bis zum Neuladen */ }
+  const renew = () => window.webkit?.messageHandlers?.trbstfa?.postMessage('neu'); // das Fenster der Mac-App holt sich dann selbst den neuen Server
   const headers = {'X-TRB-Token': token || ''}, request = async (path, init = {}) => {
-    let r; try { r = await fetch(path, {...init, headers: {...headers, ...init.headers}}); } catch { throw new Error('Die App läuft nicht mehr. Gib im Terminal trading-bot ein.'); }
-    if (r.status === 403) throw new Error('Die App wurde neu gestartet. Gib im Terminal trading-bot ein.'); return r;
+    let r; try { r = await fetch(path, {...init, headers: {...headers, ...init.headers}}); } catch { renew(); throw new Error('Die App läuft nicht mehr. Schließ das Fenster und öffne TRB-STFA neu.'); }
+    if (r.status === 403) { renew(); throw new Error('Die App wurde neu gestartet. Schließ das Fenster und öffne TRB-STFA neu.'); } return r;
   };
   const call = async (path, init) => { const r = await request(path, init), body = await r.json().catch(() => ({})); if (!r.ok) throw new Error(body.error || `Fehler ${r.status}`); return body; };
-  const restart = said => { try { sessionStorage.setItem('trbstfa.said', JSON.stringify(said)); } catch { /* dann ohne Meldung */ } location.hash = new URLSearchParams({token, area: 'profile'}); location.reload(); };
-  const post = (path, body) => call(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}), source = {live: true, want: {area: q.get('area') || undefined, symbol: q.get('symbol') || undefined, focus: q.get('focus') || undefined, part: q.get('part') || undefined}};
+  const restart = said => { tab.set('said', said); location.hash = new URLSearchParams({token, area: 'profile'}); location.reload(); };
+  const post = (path, body) => call(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}), source = {live: true, want: {area: q.get('area') || undefined, symbol: q.get('symbol') || undefined, focus: q.get('focus') || undefined, part: q.get('part') || undefined, t: q.get('t') || undefined}};
   return Object.assign(source, {
     account: async () => { const a = await call('/api/account'); source.chart.transcribes = a.transcribe; if (!a.chat) source.chat = null; if (!a.ki) source.engines = null; return a; }, market: () => call('/api/market'), plans: () => call('/api/plans'), strategies: () => call('/api/strategien'), symbols: app => app.market?.watch.filter(w => w.price !== null).map(w => w.symbol) ?? null, chart: TRBChart.serverSource(call),
     engines: {load: () => call('/api/ki'), change: (action, body) => post(`/api/ki/${action}`, body)}, profile: {load: () => call('/api/profile'), change: (action, body) => post(`/api/profile/${action}`, body), restart},
@@ -670,5 +708,7 @@ function staticSource(data) {
   const {charts} = data, preview = async () => ({ok: false, text: 'Das hier ist nur eine Vorschau.', hinweis: 'Ändern geht in der App auf deinem Mac.'}); return {live: false, account: async () => data.account, market: async () => { if (data.error) throw new Error(data.error); return data.market; }, strategies: data.strategien ? async () => data.strategien : null, plans: async () => Object.fromEntries(Object.entries(charts.symbols).map(([s, d]) => [s, d.plan])), symbols: () => charts.overview.map(r => r.symbol), chart: TRBChart.staticSource(charts), chat: null,
     profile: data.profile ? {load: async () => data.profile, change: preview} : null, engines: data.ki ? {load: async () => data.ki, change: preview} : null};
 }
-return {mount: (root, source) => new Shell(root, source), serverSource, staticSource};
+/* Für das Fenster der Mac-App: springt an eine Stelle, ohne die Seite neu zu laden, damit nichts Angefangenes verloren geht. */
+const mount = (root, source) => { const app = new Shell(root, source); window.trbstfaZeigen = (area, mehr = {}) => { if (!VIEWS.some(([id]) => id === area)) return false; app.go(area, mehr); return true; }; return app; };
+return {mount, serverSource, staticSource};
 })();

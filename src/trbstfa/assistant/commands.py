@@ -15,7 +15,7 @@ import sys
 from .home import Home, find_home
 from .session import Done, Failure, ProposalReady, ProviderError, Session, Text, ToolFinished, ToolStarted
 
-NAMES = ("app", "stop", "chat", "ask", "think", "tool", "confirm", "agent", "mcp", "login", "logout")
+NAMES = ("app", "einrichten", "stop", "chat", "ask", "think", "tool", "confirm", "agent", "mcp", "login", "logout")
 AREAS = ("home", "portfolio", "chart", "history", "plan", "chat")
 INSTALL = 'pip install -e ".[cli]"'
 
@@ -32,6 +32,8 @@ def add_parsers(sub) -> None:
     app.add_argument("--symbol", type=str.upper, help="Aktie, die zuerst gezeigt wird")
     app.add_argument("--browser", action="store_true", help="im Standardbrowser statt im eigenen Fenster")
     app.add_argument("--serve", action="store_true", help=argparse.SUPPRESS)
+    app.add_argument("--adresse", action="store_true", help=argparse.SUPPRESS)  # fragt das Fenster der Mac-App
+    add("einrichten", "TRB-STFA als App in die Programme legen, mit eigenem Fenster und eigenen Mitteilungen (Mac)")
     add("stop", "Die App im Hintergrund beenden. Der Handel läuft weiter")
     add("chat", "Dieselben Bereiche direkt im Terminal")
     ask = add("ask", "Dem Denker eine Frage stellen und die Antwort ausgeben")
@@ -39,6 +41,8 @@ def add_parsers(sub) -> None:
     ask.add_argument("--json", action="store_true", help="Antwort und benutzte Werkzeuge als JSON")
     think = add("think", "Den Denker jetzt auf einen Rundgang schicken: ansehen, testen, einstellen, berichten")
     think.add_argument("auftrag", nargs="?", default="rundgang", choices=["rundgang", "forschen"], help="forschen: eine Strategie entwickeln")
+    think.add_argument("--mit", default="", choices=["claude", "codex", "chatgpt", "lokal", "anthropic", "openai"],
+                       help="welche KI. Ohne Angabe forscht die, deren Strategien bisher mehr taugten")
     think.add_argument("--json", action="store_true", help="Bericht als JSON")
     tool = add("tool", "Ein Werkzeug direkt aufrufen. Ohne Namen: alle Werkzeuge mit Schema als JSON")
     tool.add_argument("name", nargs="?")
@@ -70,7 +74,16 @@ def _home(args) -> Home:
 def _app(args) -> int:
     from .. import launcher
     home = _home(args)
+    if args.adresse:
+        print(launcher.ensure(home, patient=True))
+        return 0
     return launcher.serve(home) if args.serve else launcher.run(home, args.area, args.symbol, args.browser)
+
+
+def _einrichten(args) -> int:
+    from .. import macapp
+    print(f"Fertig: {macapp.einrichten(_home(args))}. Du findest TRB-STFA in den Programmen.")
+    return 0
 
 
 def _stop(args) -> int:
@@ -142,9 +155,10 @@ def _ask(args) -> int:
 
 
 def _think(args) -> int:
-    from . import thinker
+    from ..settings import number
+    from . import forscher, thinker
     home = _home(args)
-    report = thinker.run(home, show=_progress, auftrag=args.auftrag)
+    report = thinker.run(home, show=_progress, auftrag=args.auftrag, mit=args.mit)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 1 if "fehler" in report else 0
@@ -152,6 +166,10 @@ def _think(args) -> int:
         print(report["bericht"])
     for step in report["getan"]:
         print(f"→ {step['was']}: {json.dumps(step['angaben'], ensure_ascii=False)}")
+    if args.auftrag == "forschen":
+        for z in forscher.vergleich(home):
+            wert = "noch nichts gemessen" if z["vorsprung_je_trade_pct"] is None else f"{number(z['vorsprung_je_trade_pct'], 2)} % je Trade auf neuen Aktien"
+            print(f"{z['ki']}: {z['runden']} Runden, {z['strategien']} Strategien, {wert}")
     if home.pending.exists():
         print("Ein Vorschlag wartet auf dich: trbstfa confirm")
     if "fehler" in report:

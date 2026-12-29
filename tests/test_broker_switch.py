@@ -242,7 +242,7 @@ class MonitorTests(Base):
 class ProblemTests(Base):
     def test_outage_is_reported_once_after_ten_minutes(self):
         sent = []
-        notify = lambda title, text: sent.append(title) or True
+        notify = lambda title, text, t: sent.append(title) or ["Mac"]
         _broker_problem(self.ibkr.parent.parent.parent / "state", "weg", notify)
         self.assertEqual(sent, [])
         runner = self.get(self.state)

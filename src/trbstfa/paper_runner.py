@@ -575,6 +575,24 @@ def _review(state_dir: Path, runner: dict, brain, bars_of: dict, book: dict, now
     return learnings, learned
 
 
+def _attempt_stocks(state: Path, runner: dict, known: dict, fetch) -> dict[str, list[Bar]]:
+    """Tageskerzen der Versuchsaktien, ohne die vom Anwender ausgeschlossenen. Der Sicherungslauf kennt die Ausschlüsse nicht und lässt sie
+    weg, sobald es welche geben könnte."""
+    from . import testbetrieb, universe
+    path = universe.default_path(state)
+    if runner.get("auswahl") and not path.exists():
+        return {}
+    excluded, out = universe.current(path)["ausgeschlossen"], {}
+    for symbol in testbetrieb.AKTIEN:
+        if symbol in known or symbol in excluded:
+            continue
+        try:
+            out[symbol] = fetch(symbol)
+        except Exception as exc:
+            print(f"Versuchsaktie {symbol} heute ohne Kurse: {type(exc).__name__}", flush=True)
+    return {s: b for s, b in out.items() if b}
+
+
 def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
             brain: Brain | None = None, clear_pending: bool = True, recorder=None) -> str:
     """Strategielabor. clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie
@@ -678,7 +696,8 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     if clear_pending:  # voller Lauf: alle Strategien seit dem Start gegen den Markt beobachten (Fonds auf fallende Kurse messen anderes)
         try:
             market = bars_of.get(BENCHMARK) or fetch(BENCHMARK)
-            stocks = {s: b for s, b in bars_of.items() if b and s not in (BENCHMARK, *INVERSE_ETFS)}
+            more = _attempt_stocks(state_dir, runner, bars_of, fetch)
+            stocks = {s: b for s, b in (bars_of | more).items() if b and s not in (BENCHMARK, *INVERSE_ETFS)}
             lernen.watch(book, stocks, market, runner.get("start_date") or now[:10], max_stop, testbetrieb.watched(book))
         except Exception as exc:
             learn_lines.append(f"\nBeobachtung der Strategien ausgefallen: {exc}")
@@ -722,6 +741,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         testbetrieb.add_ideas(book, [(StrategySpec.of(i), i.get("marktlage")) for i in waiting], "denker", now[:10])
         testbetrieb.add_ideas(book, [(spec, None) for spec in llm_ideas], "modell", now[:10])
         testbetrieb.evolve(book, stocks, market, max_stop, now[:10])
+        testbetrieb.mark(book, runner, more, max_stop)
     lernen.overview(book, now)
     book["zeit"] = now
     _save(state_dir / "lernbuch.json", book)
@@ -769,15 +789,24 @@ def _is_fresh(price_time: datetime) -> bool:
 OFFLINE_NOTICE = timedelta(minutes=10)  # der tägliche Neustart von IB Gateway dauert kürzer
 
 
+def _tell(runner: dict, notify, title: str, body: str, kind: str, **figures) -> bool:
+    """Schickt eine Mitteilung und merkt sie sich für die App. Ohne notify (Test, Probelauf) erfährt sie niemand."""
+    now = datetime.now(timezone.utc)
+    channels = notify(title, body, int(now.timestamp())) if notify else []
+    if channels:
+        runner.setdefault("notifications", []).append({"time": now.isoformat(timespec="seconds"), "title": title, "body": body, "channels": channels,
+                                                       "art": kind, **figures})
+    return bool(channels)
+
+
 def _broker_problem(state_dir: Path, problem: str, notify=None) -> None:
     """Merkt sich, seit wann der Broker nicht erreichbar ist, und meldet es dem Anwender einmal."""
-    from .notify import send
     now = datetime.now(timezone.utc)
     runner = _load(state_dir / "runner.json", empty_runner())
     entry = runner.setdefault("broker_problem", {"seit": now.isoformat(timespec="seconds"), "gemeldet": False})
     entry["text"] = problem
     if not entry["gemeldet"] and now - datetime.fromisoformat(entry["seit"]) >= OFFLINE_NOTICE:
-        entry["gemeldet"] = bool((notify or send)(f"TRBSTFA: {profiles.get(broker_of(state_dir)).name}", problem))
+        entry["gemeldet"] = _tell(runner, notify, f"{profiles.get(broker_of(state_dir)).name} nicht erreichbar", problem, "broker")
     _save(state_dir / "runner.json", runner)
 
 
@@ -1044,18 +1073,15 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
     runner.setdefault("equity_curve", []).append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                                   "equity": round(equity, 2)})
     del runner["equity_curve"][:-5000]
-    from .notify import message, milestones, send
+    from .notify import message, milestones
     ret_pct = (equity / runner["start_capital"] - 1) * 100
     reached = runner.setdefault("milestones", [])
-    for step in milestones(ret_pct, reached):
-        title, body = message(step, ret_pct, equity, runner["start_capital"])
-        channels = (notify or send)(title, body)
-        if not channels:
-            continue  # kein Kanal erreichbar (z. B. GitHub-Server): später erneut melden
-        reached.append(step)
-        runner.setdefault("notifications", []).append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                                       "title": title, "body": body, "channels": channels})
-        log.append(f"- Meldung: {title}")
+    if steps := milestones(ret_pct, reached):
+        step = max(steps, key=abs)  # springt der Wert über mehrere Schwellen, reicht eine Mitteilung
+        title, body = message(step, ret_pct, equity, runner["start_capital"], broker_of(state_dir) == "paper")
+        if _tell(runner, notify, title, body, "gewinn" if step > 0 else "verlust", wert=round(equity, 2), rendite_pct=round(ret_pct, 2)):
+            reached += steps  # sonst war kein Kanal erreichbar (z. B. GitHub-Server): später erneut melden
+            log.append(f"- Meldung: {title}")
     benchmark = None
     try:
         spy = fetch(BENCHMARK)[-1].close

@@ -24,13 +24,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import twelve, universe
+from . import betrieb, notify, testbetrieb, twelve, universe
 from .broker import accounts
 from .config import Config
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
 from .news import fetch_news
 from .paper_runner import _load, _save, run_lab, run_paper_step
-from .paths import account_dir, broker_of
+from .paths import account_dir, broker_of, data_dir
 from .risk_profile import watchlist_for
 
 VIENNA = ZoneInfo("Europe/Vienna")
@@ -159,7 +159,7 @@ def stand_in(state: Path, base: list[str], minutes: int = 320, every: int = 900,
         settings = settings_from_config("config.toml")
         settings = replace(settings, risk_level=runner.get("risk_level", settings.risk_level))  # config.toml liegt nur auf dem Rechner
         saved = universe.stored(state)
-        symbols = with_holdings(state, saved["aktien"] or base)
+        symbols = with_holdings(state, with_marked(state, saved["aktien"] or base, saved["gesperrt"]))
         decide = started - last_decision >= decide_minutes * 60 - 5
         try:
             kind = cycle(state, symbols, None, decide, now, settings, auswahl={"ausgeschlossen": saved["gesperrt"], "aussteigen": []}
@@ -195,6 +195,11 @@ def _held(state: Path) -> list[str]:
     return list(dict.fromkeys([*book.get("positions", {}), *(o["symbol"] for o in book.get("auftraege", []))]))
 
 
+def with_marked(state: Path, watchlist: list[str], excluded=()) -> list[str]:
+    """Dazu die Versuchsaktien, die beim letzten Tagesabschluss ein Kaufsignal hatten."""
+    return watchlist + [s for s in testbetrieb.marked(state) if s not in watchlist and s not in excluded]
+
+
 def with_holdings(state: Path, watchlist: list[str]) -> list[str]:
     """Gehaltene Titel bleiben unter Beobachtung, auch wenn die neue Risikostufe sie nicht mehr vorsieht."""
     return watchlist + [s for s in _held(state) if s not in watchlist]
@@ -211,7 +216,7 @@ def wind_down(state: Path, active: str, brain, decide: bool, settings, cfg: Conf
     for folder in accounts.winding_down(state, active):
         held = _held(folder)
         run_paper_step(folder, held, live_price=_live(folder, decide), news_fetch=fetch_news, news_brain=brain, decide=decide, no_buy=held,
-                       **step_options(settings), **broker_options(folder, cfg))
+                       notify=notify.fuer(folder), **step_options(settings), **broker_options(folder, cfg))
 
 
 def _live(state: Path, decide: bool):
@@ -229,7 +234,7 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
           recorder=None, think=None, auswahl: dict | None = None, cfg: Config | None = None) -> str:
     """Ein Durchlauf; gibt die Art des Laufs zurück. `think` läuft einmal am Tag vor dem Labor (Rundgang des Denkers).
     `auswahl`: was der Denker an der Aktienliste geändert hat (universe.current), None ohne Änderungen."""
-    options = step_options(settings or settings_from_config(None)) | broker_options(state, cfg)
+    options = step_options(settings or settings_from_config(None)) | broker_options(state, cfg) | {"notify": notify.fuer(state)}
     runner = _load(state / "runner.json", {})
     waiting = set(runner.get("relab", []))  # widerlegt oder neuer Broker: erst neu rechnen, dann entscheiden
     options["no_buy"] = waiting | set(auswahl["ausgeschlossen"] if auswahl else ())
@@ -288,11 +293,15 @@ def selected(state: Path, base: list[str], level: int) -> tuple[list[str], dict 
     path = universe.default_path(state)
     auswahl = universe.current(path) if universe.history(path) else None
     symbols = universe.watched(base, level, auswahl) if auswahl else watchlist_for(base, level)
+    symbols = with_marked(state, symbols, auswahl["ausgeschlossen"] if auswahl else ())
     return with_holdings(state, symbols), auswahl
 
 
 def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes: int = 60,
           config: str | None = "config.toml", once: bool = False) -> None:
+    if not once and betrieb.begin(data_dir(state), state) is None:
+        print("Für diesen Ordner läuft schon ein Dauerbetrieb. Ein zweiter würde dasselbe Depot führen, deshalb endet dieser hier.", flush=True)
+        return
     brain = brain_from_config(config)
     from .record import Recorder, RecordingBrain, default_dir
     recorder = None
