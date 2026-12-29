@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.940199971912609,
+  "fx_rate_to_eur": 0.9402999864143898,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3719,6 +3719,10 @@
     {
       "time": "2026-12-29T17:48:13+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T17:53:27+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -5708,13 +5712,14 @@
       "83a15ab0-9567-3c09-aece-2378647bd70e",
       "d4965934-089d-3c62-8def-2a570a44af1b",
       "d2665672-ff3a-3c68-9d10-0b6ec3ffd299",
-      "946d7db0-3670-3784-8f60-652a60c69efe",
       "2922cff4-5d2d-4763-8c7a-400b8e1bc389",
       "068e94c1-bf38-3d6a-9b10-4590cd978eca",
+      "4102e3c6-e0f6-3f3c-afb5-23fc072cc118",
       "ea58585c-d7a5-3d65-aafa-2d076c302802",
       "4d7436cc-f632-3dae-9428-38b64047243f",
       "8e52c305-699e-37d3-b8ed-44acba7418ec",
       "bec8dcaf-0256-3d5a-bfb4-37fd61377164",
+      "946d7db0-3670-3784-8f60-652a60c69efe",
       "f020367a-9f10-3692-b80c-b6da7b697906",
       "bca12971-667d-36d1-9efa-d1990aae744f",
       "884e0714-ae99-3154-92db-ef1f9b638add",
@@ -5963,6 +5968,7 @@
     "ANT": [
       "7fe717c7-1804-4ecf-8f49-e696569ddf03",
       "ebb1ed6e-6a28-45a8-b628-1434e373222f",
+      "6a10c7dc-dbd2-3945-acb7-a1b16eafcb1f",
       "942f4eed-38ae-39d2-bb93-7eec7071e47e",
       "7adb6387-d283-39bf-b946-0ec39afa7bc3",
       "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
@@ -5971,7 +5977,6 @@
       "2e93310e-2fa2-3ed4-88b0-1e0abb82fedf",
       "a352dd3e-d038-318d-9a79-d84cf84e9eb0",
       "4557159d-9845-371b-822b-00162a18f682",
-      "8451c1c4-9a44-3cc0-b3f2-2e8e197ee758",
       "74d2c794-dd57-3a45-ab87-03510454be8b",
       "fd8f3296-8d7b-3922-86ea-cca34ba785ca",
       "8d05ae72-8e3d-39ee-ba55-e55017224f8d",
@@ -5980,6 +5985,7 @@
       "3e28a956-6db1-4248-8202-6d73a19c4c07",
       "cfe26d1d-8218-318f-b024-fde226a745a2",
       "f14295df-b02c-31d5-8862-3ad315609dd2",
+      "8451c1c4-9a44-3cc0-b3f2-2e8e197ee758",
       "4c1ca96d-0f2f-3c4b-8815-306416afb014",
       "35851d5a-4476-374c-be27-99eeb3143413",
       "48dc70de-c86f-323c-8aa1-15ada030086f",
@@ -6259,8 +6265,7 @@
       "9b62f705-083a-3f46-8cf2-fe3481ef2cde",
       "eb08aec8-edcb-3cf6-9417-74854e9895e5",
       "06de5cff-b908-3397-a20f-06f90d264610",
-      "1fd87d63-7384-3f98-93c1-534a07fdb925",
-      "4ecfcf59-b351-3a50-b02c-963668c3384c"
+      "1fd87d63-7384-3f98-93c1-534a07fdb925"
     ],
     "TSLA": [
       "515eed3e-822c-35cd-8e02-b0d9e4347eef",
@@ -6403,6 +6408,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "4e54c7ed-21a4-3a21-a6af-c090d8b03f7d",
       "08b0d9ce-02e0-37c2-8e68-2c813a8b4df5",
       "dfbd0e62-5a5f-3e9b-bcc8-b717d09e8d30",
       "5bb752b9-796c-3055-8b6d-cd3c6913810d",
@@ -6571,55 +6577,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T17:47:45+00:00",
+    "AAPL": "2026-12-29T17:52:46+00:00",
     "MSFT": "2026-12-29T17:47:43+00:00",
-    "NVDA": "2026-12-29T17:47:48+00:00",
-    "AMZN": "2026-12-29T17:47:49+00:00",
-    "GOOGL": "2026-12-29T17:47:53+00:00",
-    "META": "2026-12-29T17:47:42+00:00",
-    "JPM": "2026-12-29T17:47:47+00:00",
-    "XOM": "2026-12-29T17:47:47+00:00",
-    "KO": "2026-12-29T17:47:26+00:00",
-    "SPY": "2026-12-29T17:47:59+00:00",
-    "SH": "2026-12-29T17:46:25+00:00",
-    "PSQ": "2026-12-29T17:47:59+00:00",
-    "ANT": "2026-12-29T17:48:04+00:00",
-    "TSLA": "2026-12-29T17:48:03+00:00",
-    "PLTR": "2026-12-29T17:48:05+00:00",
-    "COIN": "2026-12-29T17:48:07+00:00",
-    "AMD": "2026-12-29T17:48:11+00:00",
-    "SMCI": "2026-12-29T17:48:12+00:00"
+    "NVDA": "2026-12-29T17:52:58+00:00",
+    "AMZN": "2026-12-29T17:52:00+00:00",
+    "GOOGL": "2026-12-29T17:52:58+00:00",
+    "META": "2026-12-29T17:52:59+00:00",
+    "JPM": "2026-12-29T17:53:04+00:00",
+    "XOM": "2026-12-29T17:53:06+00:00",
+    "KO": "2026-12-29T17:53:03+00:00",
+    "SPY": "2026-12-29T17:53:07+00:00",
+    "SH": "2026-12-29T17:52:55+00:00",
+    "PSQ": "2026-12-29T17:53:04+00:00",
+    "ANT": "2026-12-29T17:53:14+00:00",
+    "TSLA": "2026-12-29T17:53:19+00:00",
+    "PLTR": "2026-12-29T17:53:12+00:00",
+    "COIN": "2026-12-29T17:53:20+00:00",
+    "AMD": "2026-12-29T17:53:23+00:00",
+    "SMCI": "2026-12-29T17:53:19+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T13:17:33+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf Dividenden ETFs im Allgemeinen und weist keine direkte Kursrelevanz für die SPY-Aktie aus. Die aktuelle strategische Position bleibt unverändert.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T13:22:19+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T13:22:25+00:00",
-      "symbol": "KO",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T13:22:30+00:00",
       "symbol": "TSLA",
@@ -8515,6 +8493,35 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T17:53:09+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T17:53:18+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "nicht firmenspezifische schlechte Nachrichten, Makrolage gemischtes Signal",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T17:53:23+00:00",
+      "symbol": "COIN",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8522,15 +8529,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 154.46,
+      "last": 154.23,
       "anchor": 114.48,
       "zone": [
-        145.81,
-        151.29
+        145.79,
+        151.24
       ],
       "action": "abwarten",
-      "why": "Kurs 154.46 außerhalb der Kaufzone 145.81–151.29, kein Ausbruch",
-      "time": "2026-12-29T17:48:04+00:00"
+      "why": "Kurs 154.23 außerhalb der Kaufzone 145.79–151.24, kein Ausbruch",
+      "time": "2026-12-29T17:53:14+00:00"
     }
   },
   "news_block": {
@@ -8585,8 +8592,8 @@
     "COIN": {
       "since": "2026-12-29T01:04:27+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": "COIN ist stark abhängig von dem Kryptobereich und die Schlagzeile erwähnt eine Sicherheitsteilnahme bei anderen Exchanges. Dies könnte eine weite Auswirkung auf COIN haben, insbesondere wenn es sich um eine ernsthafte Sicherheitslücke handelt."
+      "count": 3,
+      "reason": ""
     },
     "NVDA": {
       "since": "2026-12-29T01:34:07+00:00",
@@ -8638,7 +8645,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T17:48:13+00:00",
+    "time": "2026-12-29T17:53:27+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

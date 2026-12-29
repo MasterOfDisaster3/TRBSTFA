@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,402.00 |
+| Startkapital | 10,000.00 | 9,403.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,437.06 |
-| **Depotwert gesamt** | **10,037.29** | **9,437.06** |
+| Liquidität (Cash) | 10,037.29 | 9,438.06 |
+| **Depotwert gesamt** | **10,037.29** | **9,438.06** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.16 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.20 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9402 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9403 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.28
-- MSFT (aufwaerts): hold – Kurs 459.81
-- NVDA (volatil): hold – Kurs 140.34; 1 neue Meldung(en), Sprachmodell: unveraendert (keine klaren negative oder positive Ereignisse, die die laufende Strategie beeinflussen.)
-- AMZN (aufwaerts): hold – Kurs 273.08
-- GOOGL (abwaerts): hold – Kurs 286.61
-- META (aufwaerts): hold – Kurs 724.56
-- JPM (seitwaerts): hold – Kurs 311.19
-- XOM (aufwaerts): hold – Kurs 162.94
-- KO (aufwaerts): hold – Kurs 94.52
-- SPY (seitwaerts): hold – Kurs 735.88
-- SH (abwaerts): hold – Kurs 33.35
+- AAPL (aufwaerts): hold – Kurs 342.47
+- MSFT: kein aktueller Kurs (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>)
+- NVDA (volatil): hold – Kurs 140.53
+- AMZN (aufwaerts): hold – Kurs 273.13
+- GOOGL (abwaerts): hold – Kurs 286.64
+- META (aufwaerts): hold – Kurs 724.96
+- JPM (seitwaerts): hold – Kurs 311.30
+- XOM (aufwaerts): hold – Kurs 163.08
+- KO (aufwaerts): hold – Kurs 94.60
+- SPY (seitwaerts): hold – Kurs 736.09
+- SH (abwaerts): hold – Kurs 33.33
 - PSQ (abwaerts): hold – Kurs 26.49
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.46 außerhalb der Kaufzone 145.81–151.29, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.63
-- PLTR (aufwaerts): hold – Kurs 208.10; 1 neue Meldung(en), Sprachmodell: unveraendert (Einige Schlagzeilen sind gemischt und weisen keine direkten, kursrelevanten Ereignisse auf. Die Strategie rechnet auf dem Tageskerzen-Rahmen und die nächste Kerze ist noch nicht abgelaufen. Geheimdienst-Aufträge und KI-Trends könnten unvorhersehbar fluktuieren, was das Unternehmen beeinflussen könnt)
-- COIN (abwaerts): hold – Kurs 96.47
-- AMD (aufwaerts): hold – Kurs 480.11
-- SMCI (abwaerts): hold – Kurs 26.54
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.23 außerhalb der Kaufzone 145.79–151.24, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.51
+- PLTR (aufwaerts): hold – Kurs 208.46
+- COIN (abwaerts): hold – Kurs 96.52; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- AMD (aufwaerts): hold – Kurs 480.06
+- SMCI (abwaerts): hold – Kurs 26.53
 
 ## Portfolio (gehaltene Wertpapiere)
 
