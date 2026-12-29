@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,365.00 |
+| Startkapital | 10,000.00 | 9,369.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,399.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,399.92** |
+| Liquidität (Cash) | 10,037.29 | 9,403.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,403.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.38 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.36 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.87
-- MSFT (aufwaerts): hold – Kurs 462.18
-- NVDA (volatil): hold – Kurs 141.86; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- AMZN (aufwaerts): hold – Kurs 273.04
-- GOOGL (abwaerts): hold – Kurs 287.37
-- META (aufwaerts): hold – Kurs 726.99
-- JPM (seitwaerts): hold – Kurs 311.27
-- XOM (aufwaerts): hold – Kurs 162.81
-- KO (aufwaerts): hold – Kurs 94.14
-- SPY (seitwaerts): hold – Kurs 737.42
+- AAPL (aufwaerts): hold – Kurs 343.78
+- MSFT (aufwaerts): hold – Kurs 462.21
+- NVDA (volatil): hold – Kurs 141.84
+- AMZN (aufwaerts): hold – Kurs 273.22
+- GOOGL (abwaerts): hold – Kurs 287.42; 3 neue Meldung(en), Sprachmodell: neu_pruefen (neue technische Herausforderung durch Cyberattacke und vergleichende AI-Marktberichte könnten die Geschäftsprozesse und -modelle von Google beeinflussen.)
+- META (aufwaerts): hold – Kurs 727.44
+- JPM (seitwaerts): hold – Kurs 311.38
+- XOM (aufwaerts): hold – Kurs 162.88
+- KO (aufwaerts): hold – Kurs 94.09
+- SPY (seitwaerts): hold – Kurs 737.31
 - SH (abwaerts): hold – Kurs 33.28
-- PSQ (abwaerts): hold – Kurs 26.40
-- ANT (ipo): hold – IPO: abwarten – Kurs 158.23 außerhalb der Kaufzone 146.19–152.04, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 386.33
-- PLTR (aufwaerts): hold – Kurs 209.38
-- COIN (abwaerts): hold – Kurs 96.99
-- AMD (aufwaerts): hold – Kurs 481.87
-- SMCI (abwaerts): hold – Kurs 26.76
+- PSQ (abwaerts): hold – Kurs 26.39
+- ANT (ipo): hold – IPO: abwarten – Kurs 158.48 außerhalb der Kaufzone 146.21–152.09, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 386.65; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen deuten auf eine nominelle Verlustbilanz für Tesla und SpaceX hin, was zwar relevant ist, aber nicht unmittelbar die Kursentwicklung von Tesla beeinflusst. Die strategische Position bleibt unverändert, da es sich um eine Bilanzveröffentlichung handelt, die zum Ende des Geschäft)
+- PLTR (aufwaerts): hold – Kurs 209.66; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine allgemeine Anmerkung und eine Warnung von einem Investor bezüglich Palantirs AI-Position. Dieses Ereignis tritt im Kontext gemischt positiver und negativer Nachrichten in einem neutralen Makroumfeld auf. Da die Strategie auf Tageskerzen basiert und die nächste Ker)
+- COIN (abwaerts): hold – Kurs 97.28; 1 neue Meldung(en), Sprachmodell: unveraendert (Die berichteten Diebstähle bei Coinbase haben nur einen geringen Einfluss und bestätigen die allgemeine negativerne Lage. Da die Strategie auf Tageskerzen basiert, wird sie noch warten, bis die nächste Kerze abgeschlossen ist.)
+- AMD (aufwaerts): hold – Kurs 482.25
+- SMCI (abwaerts): hold – Kurs 26.69
 
 ## Portfolio (gehaltene Wertpapiere)
 
