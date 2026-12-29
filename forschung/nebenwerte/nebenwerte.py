@@ -143,7 +143,7 @@ def clean(adj: np.ndarray, volume: np.ndarray | None = None) -> tuple[np.ndarray
 
 def lively(volume: np.ndarray, i: int) -> bool:
     usual = np.median(volume[max(0, i - 60):i])
-    return bool(volume[i] > 0 and volume[i] >= 10 * usual)
+    return bool(usual > 0 and volume[i] >= 10 * usual)  # ohne üblichen Handel sagt ein einzelner Tag nichts
 
 
 def half_spread(high: np.ndarray, low: np.ndarray, close: np.ndarray) -> np.ndarray:

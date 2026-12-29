@@ -196,3 +196,4 @@ def test_real_jump_with_heavy_trading_stays():
     kept, _, _, bridged = nw.clean(price, busy)
     assert bridged == 0 and kept[80] / kept[79] == 5
     assert nw.clean(price[::-1] / 60, busy)[3] == 0 and nw.clean(np.where(price > 10, 0.2, price), busy)[3] == 1  # nach unten gilt die Ausnahme nicht
+    assert nw.clean(price, np.where(np.arange(160) == 80, 500.0, 0.0))[3] == 1  # vorher gar kein Handel
