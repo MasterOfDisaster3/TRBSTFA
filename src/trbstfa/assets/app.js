@@ -88,7 +88,7 @@ class Shell {
   async loadAccount(quiet) {
     try {
       const a = await this.source.account(), check = this.source.live && a.pruefung, sig = JSON.stringify({...a, pruefung: check?.warnung && check.zuletzt}); this.note('app', ''); if (this.lost) this.lost = this.accountSig = null; // die Minuten allein sollen nicht alles neu zeichnen
-      this.note('halt', a.halt ? `Verlustgrenze erreicht. Der Bot kauft nichts mehr${a.halt.limit_pct ? ` (Grenze ${num(a.halt.limit_pct, 0)} %)` : ''}.` : ''); this.note('check', check?.warnung ? check.text : '', true); this.note('bots', a.betrieb?.bots ? 'Hier läuft mehr als ein Bot. Welche, steht oben rechts unter „Bot läuft“.' : ''); this.account = a; if (sig === this.accountSig) return; this.accountSig = sig; this.renderTop(); if (quiet) this.render(); if (quiet && this.route.area === 'plan' && this.route.part) this.loadStrategies();
+      this.note('halt', a.halt ? `Verlustgrenze erreicht. Der Bot kauft nichts mehr${a.halt.limit_pct ? ` (Grenze ${num(a.halt.limit_pct, 0)} %)` : ''}.` : ''); this.note('check', check?.warnung ? check.text : '', true); this.note('bots', a.betrieb?.bots ? 'Hier läuft mehr als ein Bot. Welche, steht oben rechts unter „Bot läuft“.' : ''); this.account = a; if (a.betrieb?.fassung && a.betrieb.aktuell === null && !this.asked) { this.asked = true; setTimeout(() => this.loadAccount(true), 3000); } /* die neueste Fassung wird beim ersten Mal erst geholt */ if (sig === this.accountSig) return; this.accountSig = sig; this.renderTop(); if (quiet) this.render(); if (quiet && this.route.area === 'plan' && this.route.part) this.loadStrategies();
     } catch (e) { this.note('app', e.message, true); this.note('check', ''); if (this.account && !this.lost) { this.lost = true; this.renderTop(); } }
   }
   async loadMarket() {
@@ -114,10 +114,10 @@ class Shell {
   }
 
   renderTop() {
-    const a = this.account, m = (label, ico, area, value, cls, more) => btn('metric', '', () => this.go(area), h('small', '', icon(ico), label), h('b', cls, value, more && el('i', '', more)));
+    const a = this.account, open = this.pop?.isConnected, m = (label, ico, area, value, cls, more) => btn('metric', '', () => this.go(area), h('small', '', icon(ico), label), h('b', cls, value, more && el('i', '', more)));
     const late = this.source.live && a.pruefung?.warnung, live = this.source.live && !late && (a.betrieb?.ort || !a.stale), at = this.checked(); this.status = btn(late || this.lost ? 'status late' : 'status', 'Zustand des Bots', () => this.settings(), h('i', live && !this.lost ? 'dot on' : 'dot'), el('span', '', this.lost ? 'Keine Verbindung' : late ? `Steht${at ? ` seit ${at}` : ''}` : live ? ['Bot läuft', a.betrieb?.ort].filter(Boolean).join(' · ') : a.updated ? `Stand ${clock(a.updated, {day: '2-digit', month: '2-digit'})} ${hm(a.updated)}` : 'Kein Lauf'), icon('sliders'));
     this.bell = btn('round bell', 'Mitteilungen', () => this.go('meldungen'), icon('bell')); if (this.route.area === 'meldungen') this.bell.setAttribute('aria-current', 'page'); this.unread();
-    fill(this.top, ...(a.exists ? [m('Depotwert', 'layers', 'home', money(a.total)), m('Rendite', 'a', 'home', `${gain(a.return_pct)} %`, tone(a.pnl), `${gain(a.pnl)} $`), m('Frei', 'wallet', 'portfolio', money(a.cash))] : []), el('div', 'space'), this.talk?.voice?.pill, this.bell, this.status);
+    fill(this.top, ...(a.exists ? [m('Depotwert', 'layers', 'home', money(a.total)), m('Rendite', 'a', 'home', `${gain(a.return_pct)} %`, tone(a.pnl), `${gain(a.pnl)} $`), m('Frei', 'wallet', 'portfolio', money(a.cash))] : []), el('div', 'space'), this.talk?.voice?.pill, this.bell, this.status); if (open) this.openPop(); // bleibt offen und zeigt den neuen Stand
   }
   /* Punkt an der Glocke, solange es eine Mitteilung gibt, die hier noch niemand gesehen hat */
   unread() { this.bell.classList.toggle('new', (this.account.mitteilungen?.liste[0]?.t || 0) > store.get('gelesen', 0)); }
@@ -135,7 +135,9 @@ class Shell {
       b.bots !== null && row(b.bots ? 'warn' : 'check', 'Weitere Bots', b.bots ? String(b.bots) : 'keine'), b.hinweise.map(t => el('p', 'quiet', t)));
   }
   settings() {
-    if (this.pop?.isConnected) { this.pop.remove(); return; }
+    if (this.pop?.isConnected) this.pop.remove(); else this.openPop();
+  }
+  openPop() {
     this.pop = h('div', 'pop', this.running(), this.rules(), btn('ghost', '', () => this.go('profile'), icon('sliders'), 'Einstellungen')); this.top.append(this.pop);
   }
   /* Jede Änderung antwortet mit {ok, text, hinweis}. Die Meldung steht unten im Bild, bis die nächste kommt oder zehn Sekunden um sind. */
