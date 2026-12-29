@@ -3163,6 +3163,10 @@
     {
       "time": "2026-12-29T04:04:33+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T04:34:19+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3182,11 +3186,12 @@
       "bc4d8799-5d8a-3a7e-82a0-3f20c137926f",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
+      "2f977b6f-702b-3357-8849-dc9028d28e43",
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
       "a62fe250-1343-345b-8928-3dc097dc4b2b",
       "adaae88c-923c-3069-9898-1c2c450bb49e",
-      "2da8f92a-5393-45e8-9cdc-d0bc030e1015",
       "5d041d6d-a983-34db-9440-1defabaa45d4",
+      "2da8f92a-5393-45e8-9cdc-d0bc030e1015",
       "0ef8ffac-0b3c-3b57-9112-37a81effec29",
       "bec8dcaf-0256-3d5a-bfb4-37fd61377164",
       "0d3fceb5-fa0b-3696-97e6-cfe0648bc539",
@@ -3410,12 +3415,12 @@
     ],
     "MSFT": [
       "23cf9c71-b9d7-3e57-b872-8ca1e6bebf26",
+      "552cdeca-fecf-369b-bf7b-fcf7398e0374",
       "ffa549d9-9726-3434-8f9c-1aea15aa7e59",
       "c1574df7-92d1-37a1-9c88-9a8e38f07f58",
       "65eada86-c91e-3fb2-a1ee-deec6da45593",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "21f6413c-60a2-37eb-ae14-f258ae7c58d0",
-      "078017a3-28b3-344c-9a15-be8173676053",
       "f13bbef5-457b-349c-9c1b-615c76088435",
       "8504d49b-cdc2-4468-adae-9cb172a06055",
       "15d314cc-e354-34ac-93cf-10703f7d976b",
@@ -3429,6 +3434,7 @@
       "627a0b29-9590-34c0-b55e-ddfdf9c534e6",
       "bdd0ca8a-1e26-3852-88a1-629201a96e10",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
+      "078017a3-28b3-344c-9a15-be8173676053",
       "d90831c2-ae84-39e7-b731-268928830030",
       "535b6b1e-c4b7-3d0b-8aba-4113e970ab7a",
       "1aa336d0-f282-3819-b5ab-415427f81675",
@@ -3707,8 +3713,7 @@
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
-      "005ac9be-705f-3c47-ae8a-5f9e0d316619",
-      "9c6b257e-009a-304d-9330-67585681898a"
+      "005ac9be-705f-3c47-ae8a-5f9e0d316619"
     ],
     "NVDA": [
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
@@ -4025,6 +4030,7 @@
       "5b7525f0-9951-348c-a3a6-387531f3d821",
       "98c2b5f7-b4c7-3415-b801-0b8d84756301",
       "51a5c031-a958-3880-8e4e-7fb7b3195380",
+      "2f977b6f-702b-3357-8849-dc9028d28e43",
       "4bc461a9-c1ee-3c95-87ec-e98c1f9cb5dd",
       "d76fc6fb-8898-3271-a691-96a63cf3b886",
       "9a442886-1691-3b00-81bc-5a9a285506e6",
@@ -4311,8 +4317,7 @@
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "2c2e6c57-89ef-3789-9f20-a11f806956f8",
       "5610f27f-44a1-3fbc-977c-e33b689e6b21",
-      "d9b81adc-5fd8-46d3-a547-144d6cce580c",
-      "51bdf34d-ce43-311e-bc62-88d1dbe35beb"
+      "d9b81adc-5fd8-46d3-a547-144d6cce580c"
     ],
     "GOOGL": [
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
@@ -5349,6 +5354,7 @@
       "0ee9153d-e6c1-3122-a4cf-0f4489472976",
       "e69007fb-3e11-3ffd-aff5-9966505d92cd",
       "fee70bf8-08ef-40c3-9ef5-9de6e0bbfd92",
+      "2f977b6f-702b-3357-8849-dc9028d28e43",
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
       "9a2fa408-9764-3b20-ac39-fe3bd4eca26e",
       "e168172c-41d3-335f-9fbc-2d80fc97ba78",
@@ -5632,8 +5638,7 @@
       "b9190b52-7c44-3e55-9753-723f509d2da4",
       "1cb7a444-4b3a-4b1f-a1fe-54d24fc5eb0a",
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
-      "eb92b582-2998-318e-bd69-04af10e8fc87",
-      "b17788f8-b99b-37d8-8b5a-6854c6be559c"
+      "eb92b582-2998-318e-bd69-04af10e8fc87"
     ],
     "TSLA": [
       "2787ec8a-2a2b-3b7b-af56-3f486740fe10",
@@ -5879,42 +5884,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T16:44:22+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T16:44:23+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T16:44:23+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T16:44:25+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T16:44:35+00:00",
       "symbol": "TSLA",
@@ -7795,6 +7764,43 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T04:34:01+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T04:34:02+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "neue positive Entwicklung im Bereich AI, potenzielle Investitionen durch Microsoft und Nvidia könnten die Strategie betreffen",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T04:34:06+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T04:34:15+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7879,10 +7885,16 @@
       "timeframe": "1d",
       "count": 1,
       "reason": ""
+    },
+    "MSFT": {
+      "since": "2026-12-29T04:34:04+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "neue positive Entwicklung im Bereich AI, potenzielle Investitionen durch Microsoft und Nvidia könnten die Strategie betreffen"
     }
   },
   "checked": {
-    "time": "2026-12-29T04:04:33+00:00",
+    "time": "2026-12-29T04:34:19+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

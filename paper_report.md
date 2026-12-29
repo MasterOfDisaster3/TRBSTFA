@@ -14,9 +14,9 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
-- MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen keinen klaren negativen oder positiven Einfluss auf NVDA auf. Die Meldung bezieht sich eher auf Vergleiche mit anderen Unternehmen und potenziellen zukünftigen Wertschlüssen, die noch nicht direkt auf die Aktie Einwirkung haben.)
-- AMZN (aufwaerts): hold – Kurs 274.04; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- MSFT (aufwaerts): hold – Kurs 463.73; 1 neue Meldung(en), Sprachmodell: neu_pruefen (neue positive Entwicklung im Bereich AI, potenzielle Investitionen durch Microsoft und Nvidia könnten die Strategie betreffen)
+- NVDA (volatil): hold – Kurs 141.85
+- AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
 - JPM (seitwaerts): hold – Kurs 311.42
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 - TSLA (seitwaerts): hold – Kurs 385.83
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen auf mögliche Preisaufschläge bei TSMC hin, was für AMD im direkten Wettbewerbsbereich relevant sein könnte. Allerdings handelt es sich um ein berichteter Fall und die Auswirkungen sind noch nicht sichtbar. Die negativen Trends im Chipmärkte und den KI-Blase-Beeinträchtigungen)
+- AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
