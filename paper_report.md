@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,358.00 |
+| Startkapital | 10,000.00 | 9,357.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,392.90 |
-| **Depotwert gesamt** | **10,037.29** | **9,392.90** |
+| Liquidität (Cash) | 10,037.29 | 9,391.89 |
+| **Depotwert gesamt** | **10,037.29** | **9,391.89** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9358 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9357 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
 - NVDA (volatil): hold – Kurs 141.85
-- AMZN (aufwaerts): hold – Kurs 274.04
-- GOOGL (abwaerts): hold – Kurs 290.16
+- AMZN (aufwaerts): hold – Kurs 274.04; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen diskutieren die langfristige Strategie beider Unternehmen und weisen keinen direkten Kurseinfluss auf Amazon hin.)
+- GOOGL (abwaerts): hold – Kurs 290.16; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachrichten sind zumeist technisch und marktbezogen und weisen keinen klaren negativen Einfluss auf Google aus. Zudem gibt es kein konkretes Ereignis, das die Unternehmensgrundlage beeinflussen würde. Die Mischung von positiven und negativen Nachrichten in Kombination mit einem neutralen Lagebil)
 - META (aufwaerts): hold – Kurs 729.11
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
