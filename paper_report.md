@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,366.00 |
+| Startkapital | 10,000.00 | 9,371.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,400.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,400.93** |
+| Liquidität (Cash) | 10,037.29 | 9,405.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,405.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9371 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.76; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf spezifische Konkurrenten von Apple und weisen eine gemischte Auswirkung auf die Marktteilnehmer hin. Der Marktzustand bleibt neutral, da keine direkte Beeinträchtigung von Apple selbst erwähnt wird. Da keine neuen Käufe geplant sind und die Strategie auf Tageskerze)
+- AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85
+- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf ein anderes Unternehmen (Megaspeed) und gibt keine klare negative oder positive Richtung für NVDA an. Die aktuelle Lage ist neutral, und es gibt keine spezifischen Risiken oder Vorzüge, die die Strategie betreffen.)
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: neu_pruefen (neues Produkt (Cybercab) mit möglichen strategischen Implikationen und öffentlicher Aufmerksamkeit durch Marques Brownlee)
+- TSLA (seitwaerts): hold – Kurs 385.83
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Sprachmodell: unveraendert (nichts Kursrelevantes)
+- AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)

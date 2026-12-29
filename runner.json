@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.936600075521027,
+  "fx_rate_to_eur": 0.9370999907503272,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3151,6 +3151,10 @@
     {
       "time": "2026-12-29T02:34:29+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T03:04:26+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3699,6 +3703,7 @@
     ],
     "NVDA": [
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
+      "ba9c0ada-b03c-3db1-af0c-4526ac14ce8e",
       "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "174a641b-7e13-39fa-8fa8-75caba0fdbb7",
       "54354c46-89d6-3854-a426-a9513b407099",
@@ -3708,7 +3713,6 @@
       "4f173d4b-85f8-33a0-899c-0b18f5e80070",
       "96639f2a-1fae-3302-a6c9-16c16cb52530",
       "518326ca-9493-3ef6-99d8-34c1ebd994a4",
-      "f4c3618a-4ccb-3ff5-a7b4-7dfecc0a39fb",
       "8e823e65-c210-34e5-be89-87c000bd74a4",
       "c91e424b-4119-356c-bb3f-699f917be347",
       "1b074c9e-d97e-3349-8089-9d5b44824d6e",
@@ -3718,6 +3722,7 @@
       "4f3e6052-469f-31f9-a683-7c6c2e6a44ed",
       "247ba9f2-3e20-3614-92f9-0da149a6f109",
       "a62fe250-1343-345b-8928-3dc097dc4b2b",
+      "f4c3618a-4ccb-3ff5-a7b4-7dfecc0a39fb",
       "431f9bc4-2321-3687-83a4-ff840cc20e08",
       "4949d8ea-76c6-3d87-a7fe-3476d2c2f334",
       "b3912c08-8217-36cc-bb33-0ef4003b21c7",
@@ -3996,8 +4001,7 @@
       "813bbb21-0fe5-34da-b8e0-21b48b3b50fb",
       "67ebd2a0-aebe-329f-8c92-b9e21b187440",
       "150d4d28-a62f-3f09-8d0d-f991b3b3fcc7",
-      "de1a9870-9f55-3dc6-ae6e-bc116aada78c",
-      "14616dc0-2598-3f75-9ede-2640410ae5c8"
+      "de1a9870-9f55-3dc6-ae6e-bc116aada78c"
     ],
     "AMZN": [
       "174a641b-7e13-39fa-8fa8-75caba0fdbb7",
@@ -5864,16 +5868,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T16:28:55+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "nebenbei menitioniert, nicht direkt relevant",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T16:29:05+00:00",
       "symbol": "SPY",
@@ -7780,6 +7774,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T03:04:04+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf ein anderes Unternehmen (Megaspeed) und gibt keine klare negative oder positive Richtung für NVDA an. Die aktuelle Lage ist neutral, und es gibt keine spezifischen Risiken oder Vorzüge, die die Strategie betreffen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7867,7 +7871,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T02:34:29+00:00",
+    "time": "2026-12-29T03:04:26+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
