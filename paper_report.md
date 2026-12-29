@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,373.00 |
+| Startkapital | 10,000.00 | 9,376.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,407.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,407.95** |
+| Liquidität (Cash) | 10,037.29 | 9,410.96 |
+| **Depotwert gesamt** | **10,037.29** | **9,410.96** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9376 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
-- MSFT (aufwaerts): hold – Kurs 463.73; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf einen Capex-Slowdown hin, der Microsoft und Meta potenziell vorteilhaft sein könnte. Dieses Ereignis hat weder klare positive noch negative Folgen und ist nicht spezifisch genug, um die laufende Strategie zu ändern. Derzeitige Trends und Risiken blieben erhalten.)
+- MSFT (aufwaerts): hold – Kurs 463.73
 - NVDA (volatil): hold – Kurs 141.85
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
-- META (aufwaerts): hold – Kurs 729.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine Meinung, die ein Capex-Slowdown positiv für Microsoft und Meta betrachtet. Dies ist ein spezifischeres Thema und hat keine direkten, kürzfristigen Auswirkungen auf die Meta-Aktie, da die Strategie auf Tageskerzen basiert, und die Lage ist bereits neutral. Die zu)
+- META (aufwaerts): hold – Kurs 729.11
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
