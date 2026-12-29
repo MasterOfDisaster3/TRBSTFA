@@ -799,6 +799,33 @@ def _tell(runner: dict, notify, title: str, body: str, kind: str, **figures) -> 
     return bool(channels)
 
 
+def _believable(symbol: str, bars: list[Bar], price: float, now: datetime, seen: str | None, broker: Broker, journal: Journal, runner: dict,
+                log: list[str], notify) -> float:
+    """Neue Stücke je alter Aktie, ohne Split 1. 0: Der Kurssprung ist ungeklärt, die Aktie bleibt in diesem Lauf unangetastet. Ein Split wird im Papierdepot umgerechnet."""
+    from .spruenge import check
+    open_jumps = runner.setdefault("spruenge", {})
+    jump = open_jumps.get(symbol) or {"seit": now.date().isoformat(), "tag": (seen or "")[:10] or None}
+    verdict, factor = check(bars, price, broker.last_prices.get(symbol), jump["tag"], jump["seit"], now.date().isoformat())
+    held = symbol in broker.positions
+    if verdict == "warten":
+        if held and symbol not in open_jumps:
+            _tell(runner, notify, f"{symbol}: Kurs unklar",
+                  f"Der gemeldete Kurs {price:,.2f} passt nicht zum letzten von {broker.last_prices.get(symbol, 0):,.2f}. Vielleicht ein Split oder "
+                  "ein Fehler der Kursquelle. Bis das klar ist, verkauft der Bot die Aktie nicht.", "kurs")
+        open_jumps[symbol] = jump
+        log.append(f"- {symbol}: Kurs {price:,.2f} nicht glaubhaft, kein Kauf und kein Verkauf, bis das geklärt ist")
+        return 0.0
+    open_jumps.pop(symbol, None)
+    if verdict == "split" and held and broker.id == "paper":
+        broker.split(symbol, factor)
+        journal.record_split(now, symbol, factor)
+        for name in ("price", "stop", "target"):
+            if value := runner["open"].get(symbol, {}).get(name):
+                runner["open"][symbol][name] = round(value / factor, 4)
+        log.append(f"- **{symbol}**: Aktiensplit, aus einer Aktie werden {factor:g}. Stop und Ziel sind umgerechnet")
+    return factor
+
+
 def _broker_problem(state_dir: Path, problem: str, notify=None) -> None:
     """Merkt sich, seit wann der Broker nicht erreichbar ist, und meldet es dem Anwender einmal."""
     now = datetime.now(timezone.utc)
@@ -928,7 +955,13 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
                 log.append(f"- {symbol}: kein aktueller Kurs ({exc})")
                 return
             price, t = new[-1].close, new[-1].time
+            seen = runner["last_check"].get(symbol) or runner["processed"].get(symbol)
             runner["last_check"][symbol] = t.isoformat()
+            split = _believable(symbol, bars, price, t, seen, broker, journal, runner, log, notify)
+            if not split:
+                return
+            if split != 1:  # Minuten vor dem Split können noch auf dem alten Kurs stehen
+                new = [m for m in new if 0.8 < m.close / price < 1.25]
             checked.add(symbol)
             bars = [b for b in bars if b.time.date() < t.date()] + [Bar(t, price, price, price, price, 0.0)]
             # Stehende Orders gegen Hoch und Tief seit der letzten Prüfung. Nach einer Pause Tag für Tag, sonst fiele ein
@@ -943,6 +976,9 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
             news_note = _unusual_move(symbol, bars, runner, news_brain, brain, t, broker, journal, prof)
             if news_fetch is not None:
                 news_note += _check_news(symbol, runner, news_fetch, news_brain, brain, broker, journal, engine, t)
+        elif not _believable(symbol, bars, bars[-1].close, bars[-1].time, runner.get("last_check", {}).get(symbol) or runner["processed"].get(symbol),
+                             broker, journal, runner, log, notify):
+            return
         last_day = bars[-1].time.date().isoformat()
         if symbol in ipo_cfg:  # frischer Börsengang: eigene, feste IPO-Regeln statt Repertoire
             if live_price is None and not intraday and runner["processed"].get(symbol) == last_day:
