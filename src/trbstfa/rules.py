@@ -24,7 +24,7 @@ from .strategies import _rsi
 
 MAX_VERGLEICHE = 12
 MAX_TIEFE = 4
-MAX_VOR = 250
+MAX_VOR = 260  # ein Börsenjahr und etwas Luft
 MAX_KERZEN = 500
 VERGLEICHE = (">", "<", ">=", "<=", "=", "kreuzt_ueber", "kreuzt_unter")
 FELDER = ("open", "high", "low", "close", "volume")

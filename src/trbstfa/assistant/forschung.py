@@ -31,6 +31,9 @@ OHNE_KAUF = (" signale_ohne_kauf: Das Ziel war nicht doppelt so weit weg wie der
              "Tief der letzten zehn Tage.")
 NEUE = (" gegenprobe: dieselbe Rechnung auf Aktien, die ich beim Entwickeln nie einzeln zu sehen bekomme, über viel mehr Jahre. Sie wiegt schwerer. "
         "Hält etwas nur hier und dort nicht, war es Zufall.")
+GEGEN_KONTROLLE = (" gegen_kontrolle: Abstand zwischen meiner Lage und der Kontrolle, jedes Jahr zählt einmal. Ist er nicht mehr als Zufall, war es nicht der "
+                   "Grund, den ich vermutet habe. Nach Kursverlusten liegen auf den neuen Aktien auch Kontrollen nach 60 Tagen oft vorn, weil dort "
+                   "viele Firmen fehlen, die sich nie erholt haben.")
 NACHLADEN = 300  # Sekunden, bis fehlende Kurse noch einmal versucht werden
 PLATZ = 8500  # Zeichen fürs Versuchsbuch. Darüber schnitte tools.py mitten heraus, und die KI suchte zweimal am selben Ort
 
@@ -93,8 +96,9 @@ class Forschung:
 
     def bedingung_pruefen(self, a: dict) -> object:
         node, lage = rules.bedingung(a["bedingung"]), a.get("marktlage")
+        kontrolle = rules.bedingung(a["kontrolle"]) if a.get("kontrolle") else None
         w, fehlt = self._werkstatt(a.get("symbol"))
-        ergebnis = w.vermutung(node, lage)
+        ergebnis = w.vermutung(node, lage, kontrolle)
         kennung = buch.kennung(buch.BEDINGUNG, rules.bedingung_json(node), lage, a.get("symbol"))
         n = buch.anzahl(self.home.versuche, [kennung])
         beste = min((z for z in ergebnis["danach"] if z["zufall_p"] is not None), key=lambda z: z["zufall_p"], default=None)
@@ -103,17 +107,23 @@ class Forschung:
             werkstatt.urteil(beste["danach_pct"], beste["vorsprung_pct"], beste["zufall_p"], beste["faelle"], n * len(werkstatt.HORIZONTE)))
         neu = {}
         if beste and not a.get("symbol") and (g := self._gegenprobe()):
-            neu = {"aktien": len(g), **g.vermutung(node, lage)}
+            neu = {"aktien": len(g), **g.vermutung(node, lage, kontrolle)}
             dort = next((z for z in neu["danach"] if z["tage"] == beste["tage"]), None)
             if dort:
                 urteil = gegenprobe.urteil(urteil, beste["vorsprung_pct"], beste["zufall_p"], dort["vorsprung_pct"], dort["zufall_p"], len(g),
                                            n * len(werkstatt.HORIZONTE), _kosten(w))
+        abstand = next((z for z in (neu or ergebnis).get("gegen_kontrolle", []) if beste and z["tage"] == beste["tage"]), None)
+        if abstand:
+            belegt = abstand["zufall_p"] is not None and abstand["abstand_je_jahr_pct"] > 0 and abstand["zufall_p"] <= werkstatt.SIGNIFIKANT
+            urteil += ", Abstand zur Kontrolle größer als Zufall" if belegt else ", nicht belegt besser als die Kontrolle"
         schon = self._schon(kennung)
         row = schon or self._eintragen(buch.BEDINGUNG, a["vermutung"], rules.bedingung_text(node), [kennung], urteil,
-                                       {**(beste or {}), **({"gegenprobe": {"aktien": len(g), **dort}} if neu and dort else {})}, lage)
-        return {"versuch": row["id"], **_hinweis(schon), "bedingung": row["was"], **ergebnis, **({"gegenprobe": neu} if neu else {}), "urteil": urteil,
-                "kosten_je_trade_pct": _kosten(w),
-                "lesart": f"danach_pct: Kursänderung ab dem Schluss des Folgetags, ohne Stop, Ziel und Kosten. {self._lesart(n)}{NEUE if neu else ''}",
+                                       {**(beste or {}), **({"gegenprobe": {"aktien": len(g), **dort}} if neu and dort else {}),
+                                        **({"kontrolle": {"was": rules.bedingung_text(kontrolle), **abstand}} if abstand else {})}, lage)
+        return {"versuch": row["id"], **_hinweis(schon), "bedingung": row["was"], **({"kontrolle": rules.bedingung_text(kontrolle)} if kontrolle else {}),
+                **ergebnis, **({"gegenprobe": neu} if neu else {}), "urteil": urteil, "kosten_je_trade_pct": _kosten(w),
+                "lesart": f"danach_pct: Kursänderung ab dem Schluss des Folgetags, ohne Stop, Ziel und Kosten. {self._lesart(n)}{NEUE if neu else ''}"
+                          f"{GEGEN_KONTROLLE if kontrolle else ''}",
                 **({"ohne_kurse": fehlt} if fehlt else {})}
 
     def _schon(self, kennung: str) -> dict | None:

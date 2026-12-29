@@ -109,6 +109,20 @@ class ToolTest(unittest.TestCase):
             self.assertEqual(got["urteil"], "hält auch auf 12 neuen Aktien")
         self.assertTrue(self.call(box, "strategie_vormerken", regel=regel(), warum="Notverkäufe")[1])
 
+    def test_the_control_is_part_of_the_verdict(self):
+        box = self.box(markt(2, vorteil=0.008, gleichlauf=0.003), markt(9, vorteil=0.008, gleichlauf=0.003))
+        got, ok = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, kontrolle={"nicht": GEFALLEN}, vermutung="Notverkäufe")
+        self.assertTrue(ok, got)
+        self.assertTrue(got["urteil"].endswith("Abstand zur Kontrolle größer als Zufall"), got["urteil"])
+        self.assertEqual(got["gegenprobe"]["gegen_kontrolle"][0]["tage"], 5)
+        eintrag = versuchsbuch.alle(self.home.versuche)[0]
+        self.assertGreater(eintrag["zahlen"]["kontrolle"]["abstand_je_jahr_pct"], 1)
+        self.assertEqual(versuchsbuch.anzahl(self.home.versuche), 1)  # die Kontrolle ist keine eigene Vermutung
+        self.assertIn("Abstand zur Kontrolle", [name for name, _ in strategien.experiments(self.home.versuche)["zeilen"][0]["zahlen"]])
+        got, _ = self.call(box, "bedingung_pruefen", bedingung={"alle": [GEFALLEN, {"links": {"groesse": "kurs"}, "vergleich": ">", "rechts": 0}]},
+                           kontrolle=GEFALLEN, vermutung="Notverkäufe bei Kursen über null")
+        self.assertTrue(got["urteil"].endswith("nicht belegt besser als die Kontrolle"), got["urteil"])
+
     def test_a_known_loser_is_no_experiment(self):
         box = self.box(markt(2), gespiegelt(markt(9, vorteil=0.008, gleichlauf=0.003)))
         text, ok = self.call(box, "experiment_starten", regel=GESTIEGEN, vermutung="Schwung")

@@ -189,6 +189,7 @@ def _figures(z: dict) -> list[list[str]]:
     new = z.get("gegenprobe") or {}
     edge = next((new[k] for k in ("vorsprung_je_trade_pct", "vorsprung_pct") if new.get(k) is not None), None)
     out += [[f"Auf {new['aktien']} neuen Aktien", percent(edge)]] if edge is not None else []
+    out += [["Abstand zur Kontrolle", percent(z["kontrolle"]["abstand_je_jahr_pct"])]] if z.get("kontrolle") else []
     return out + ([["So gut auch per Zufall", chance(z["zufall_p"])]] if z.get("zufall_p") is not None else [])
 
 
