@@ -40,7 +40,8 @@ def add_parsers(sub) -> None:
     ask.add_argument("text", nargs="?", help="Frage oder Auftrag. Fehlt er, wird von der Standardeingabe gelesen")
     ask.add_argument("--json", action="store_true", help="Antwort und benutzte Werkzeuge als JSON")
     think = add("think", "Den Denker jetzt auf einen Rundgang schicken: ansehen, testen, einstellen, berichten")
-    think.add_argument("auftrag", nargs="?", default="rundgang", choices=["rundgang", "forschen"], help="forschen: eine Strategie entwickeln")
+    think.add_argument("auftrag", nargs="?", default="rundgang", choices=["rundgang", "forschen", "lehren"],
+                       help="forschen: eine Strategie entwickeln. lehren: zu älteren Versuchen nachtragen, was sie gelehrt haben")
     think.add_argument("--mit", default="", choices=["claude", "codex", "chatgpt", "lokal", "anthropic", "openai"],
                        help="welche KI. Ohne Angabe forscht die, deren Strategien bisher mehr taugten")
     think.add_argument("--json", action="store_true", help="Bericht als JSON")
@@ -158,7 +159,7 @@ def _think(args) -> int:
     from ..settings import number
     from . import forscher, thinker
     home = _home(args)
-    report = thinker.run(home, show=_progress, auftrag=args.auftrag, mit=args.mit)
+    report = thinker.lehren(home, show=_progress, mit=args.mit) if args.auftrag == "lehren" else thinker.run(home, show=_progress, auftrag=args.auftrag, mit=args.mit)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 1 if "fehler" in report else 0
