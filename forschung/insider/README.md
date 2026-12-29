@@ -31,13 +31,14 @@ Aktienprogrammen, mit Preis und Menge über null. Der Fall gilt ab der Veröffen
 **Handel**
 - Kauf zum Schlusskurs des ersten Handelstags nach dem Tag der Veröffentlichung, Verkauf nach 126 Handelstagen (rund ein halbes Jahr). Liegt eine Aktie wegen
   eines Falls derselben Art schon im Depot, zählt ein weiterer nicht. Verschwindet sie, wird zum letzten Kurs verkauft.
-- Größenklassen und Kosten je Order wie in `../nebenwerte`, nach dem mittleren Tagesumsatz der letzten 126 Handelstage: klein 50.000 bis 1 Mio. Euro (1,0 %),
-  mittel 1 bis 10 Mio. (0,4 %), groß darüber (0,2 %). Weniger gehandelte Aktien scheiden aus, ebenso Firmen, die noch kein halbes Jahr an der Börse sind. Auch
-  die Berichtigung der Kurse kommt von dort.
+- Wird die Aktie am Tag des Kaufs nicht gehandelt, gilt der nächste Tag mit Handel, höchstens vier Tage später. Sonst kein Kauf.
+- Größenklassen und Kosten je Order wie in `../nebenwerte`, nach dem Median des Tagesumsatzes der letzten 126 Handelstage: klein 50.000 bis 1 Mio. Euro (1,0
+  %), mittel 1 bis 10 Mio. (0,4 %), groß darüber (0,2 %). Weniger gehandelte Aktien scheiden aus, ebenso solche, die an über 10 % der Tage nicht gehandelt
+  wurden, und Firmen, die noch kein halbes Jahr (126 Handelstage) an der Börse sind. Auch die Berichtigung der Kurse kommt von dort.
 
 **Vergleich:** Für jeden Fall alle schwedisch notierten Aktien, die am Tag des Kaufs in derselben Größenklasse lagen, solange sie nicht selbst in einem Fall
 derselben Art stecken, über genau dieselben Tage und ohne Kosten. Gemessen wird je Woche der Durchschnitt aller laufenden Fälle gegen den Durchschnitt ihrer
-Vergleiche, ab zehn laufenden Fällen, daraus das Alpha pro Jahr (Newey-West, 8 Wochen).
+Vergleiche, ab zehn laufenden Fällen und mit mindestens zehn Vergleichsaktien je Fall, daraus das Alpha pro Jahr (Newey-West, 8 Wochen).
 
 **Vier Aussagen:** jeder der zwei Fälle, einmal über alle Größen und einmal nur bei kleinen Firmen. Die zwei Fälle überschneiden sich, sie sind also nicht
 unabhängig.
@@ -48,8 +49,10 @@ unabhängig.
 | reif für einen Versuch | t ≥ 2,0, beide Zeiträume über null, Puffer mindestens 15 % |
 | nein | sonst |
 
-**Puffer für fehlende Firmen:** Für etwa jeden zehnten Fall gibt es keine Kurse, oft weil die Firma verschwunden ist. Der Puffer sagt, um wie viel diese Fälle
-im halben Jahr im Schnitt schlechter als der Vergleich hätten laufen müssen, damit vom Vorteil nichts bleibt.
+**Puffer für fehlende Firmen:** Für etwa jeden sechsten Fall gibt es keine Kurse, an Wachstumsmärkten für mehr als jeden vierten, oft weil die Firma
+verschwunden ist. Der Puffer sagt, um wie viel diese Fälle im halben Jahr im Schnitt schlechter als der Vergleich hätten laufen müssen, damit vom Vorteil
+nichts bleibt. Bei den Aussagen zu kleinen Firmen gilt der Anteil an Wachstumsmärkten, wenn er höher ist (ergänzt am 29.12.2026 nach der Zählung und vor jeder
+Rendite).
 
 **Was der Test erkennen kann:** Bei rund 70 laufenden Fällen schwankt der Abstand zum Vergleich um etwa 7 % pro Jahr. In zehn Jahren fällt ein Vorteil erst ab
 etwa 4,5 % pro Jahr nach Kosten auf (t 2,0), bei kleinen Firmen also ab etwa 8,5 % vor Kosten. Kleinere Vorteile blieben unentdeckt.

@@ -265,7 +265,8 @@ def coverage(m: Market, cases: dict[str, pd.DataFrame]) -> list[str]:
     names = list(nw.SIZES)
     for kind, c in cases.items():
         buys, lost = entries(m, c)
-        out += [f"{KINDS[kind]}: {len(buys)} Käufe. " + ", ".join(f"{k} {v}" for k, v in lost.items()) + f". Anteil ohne Kurse {100 * lacking(m, c):.0f} %",
+        out += [f"{KINDS[kind]}: {len(buys)} Käufe. " + ", ".join(f"{k} {v}" for k, v in lost.items()) + f". Anteil ohne Kurse {100 * lacking(m, c):.0f} %, "
+                f"an Wachstumsmärkten {100 * lacking(m, c[c['markt'] == 'wachstum']):.0f} %",
                 "  je Jahr " + ", ".join(f"{y}: {n}" for y, n in buys["jahr"].value_counts().sort_index().items()),
                 "  je Klasse " + ", ".join(f"{names[k]} {n}" for k, n in buys["klasse"].value_counts().sort_index().items())
                 + ", je Markt " + ", ".join(f"{k} {n}" for k, n in buys["markt"].value_counts().items())]
@@ -279,20 +280,21 @@ def report(m: Market, cases: dict[str, pd.DataFrame], notes: list[str]) -> tuple
     main, shown, raw = [], [], {}
     for kind, name in KINDS.items():
         missing, (buys, _) = lacking(m, cases[kind]), entries(m, cases[kind])
+        young = max(missing, lacking(m, cases[kind][cases[kind]["markt"] == "wachstum"]))  # dort fehlen mehr Firmen, für die Kleinen zählt das
         held = follow(m, buys)
         part = lambda keep, h=held, b=buys: judge(m, b, h[np.asarray(keep)[h["kauf"].to_numpy()]])
         small = (buys["klasse"] == SMALL).to_numpy()
-        for label, v in ((f"{name}, alle Größen", part(np.ones(len(buys), bool))), (f"{name}, kleine Firmen", part(small))):
-            word = verdict(v, missing)
-            main.append(row(label, v, missing, word))
-            raw[label] = v and v | {"puffer": buffer(v, missing), "urteil": word}
+        for label, v, gap in ((f"{name}, alle Größen", part(np.ones(len(buys), bool)), missing), (f"{name}, kleine Firmen", part(small), young)):
+            word = verdict(v, gap)
+            main.append(row(label, v, gap, word))
+            raw[label] = v and v | {"puffer": buffer(v, gap), "fehlend": gap, "urteil": word}
         late, few = entries(m, cases[kind], later=5)[0], entries(m, cases[kind], most=20)[0]
         bought = m.days[buys["von"]]
         crash = (bought >= "2020-02-01") & (bought < "2020-05-01")
         more = {"ähnlicher Lauf davor": judge(m, buys, follow(m, buys, alike=True)), "eine Woche später": judge(m, late, follow(m, late)),
                 "Depot aus 20 Fällen": judge(m, few, follow(m, few)), "ohne Februar bis April 2020": part(~crash),
                 "Wachstumsmärkte": part((buys["markt"] == "wachstum").to_numpy()), "Hauptmarkt": part((buys["markt"] == "haupt").to_numpy())}
-        shown += [row(f"{name}, {k}", v, missing) for k, v in more.items()]
+        shown += [row(f"{name}, {k}", v, young if k == "Wachstumsmärkte" else missing) for k, v in more.items()]
         raw |= {f"{name}, {k}": v for k, v in more.items()}
         raw[f"{name}, Verlauf"] = way = path(m, buys)
         notes = [*notes, f"{name}, Vorsprung vor Kosten nach " + ", ".join(f"{k} {pct(v)}" for k, v in way.items())]

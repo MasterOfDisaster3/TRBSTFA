@@ -150,3 +150,13 @@ def test_load_reads_prices_and_cases(tmp_path):
     c, more = i.cases_of(tmp_path)
     assert got.symbols == m.symbols and got.size[500, 0] == 0 and len(c["drei"]) == 1 and c["gross"].empty
     assert len(i.entries(got, c["drei"])[0]) == 1
+
+
+def test_small_firms_use_the_share_missing_on_growth_markets():
+    m = market(80)
+    c = many(80, 14)
+    lost = cases([(200 + k, np.nan, f"20{18 + k % 8}-03-05") for k in range(200)]).assign(markt="wachstum")
+    c = pd.concat([c.assign(markt=np.where(c["firma"] % 4 == 0, "wachstum", "haupt")), lost], ignore_index=True)
+    _, raw = i.report(m, {"drei": c, "gross": c}, [])
+    whole, small = raw["drei kaufen, alle Größen"], raw["drei kaufen, kleine Firmen"]
+    assert small["fehlend"] > whole["fehlend"] > 0.1
