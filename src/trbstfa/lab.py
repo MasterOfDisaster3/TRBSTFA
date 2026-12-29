@@ -278,7 +278,7 @@ def research_symbol(symbol: str, closes: list[float], fees: FeeModel, existing: 
         elif best and old_ev and score(old_ev.test) >= score(best.test):
             outcome = RegimeOutcome(regime, old_ev, "behalten", "Bestehende Strategie bleibt besser")
         elif best and old:
-            outcome = RegimeOutcome(regime, best, "verbessert", f"Ersetzt {StrategySpec.of(old).title()}" + (f": {note_old}" if note_old else ""))
+            outcome = RegimeOutcome(regime, best, "verbessert", f"Ersetzt {StrategySpec.of(old).title()}")
         elif best:
             outcome = RegimeOutcome(regime, best, "neu", "Neu ins Repertoire aufgenommen")
         elif old_ev:

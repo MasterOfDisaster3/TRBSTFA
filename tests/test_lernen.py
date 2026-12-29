@@ -34,7 +34,7 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(lernen.verdict(RSI, "aufwaerts", None)[0], "pausiert")
         stand, proof, n = lernen.verdict(StrategySpec("rsi_reversion", (2, 10, 50)), "volatil", None)
         self.assertEqual((stand, n), ("erprobung", 4026))
-        self.assertIn("4.026 Trades seit 2003, +0,02 % je Trade gegen den Markt", proof)
+        self.assertIn("4\u202f026 Trades seit 2003, +0,02 % je Trade gegen den Markt", proof)
         self.assertIn("Schnitt des Bausteins", lernen.verdict(StrategySpec("rsi_reversion", (3, 11, 52)), "aufwaerts", None)[1])
 
     def test_new_kind_of_rule_gets_its_chance(self):

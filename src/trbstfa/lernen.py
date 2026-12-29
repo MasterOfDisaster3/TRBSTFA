@@ -126,7 +126,7 @@ def spec_title(key: str) -> str:
 
 
 def _count(n: int) -> str:
-    return f"{n:,}".replace(",", ".")
+    return f"{n:,}".replace(",", "\u202f")  # schmales Leerzeichen, ein Punkt sähe aus wie ein Komma
 
 
 def rejects(book: dict):

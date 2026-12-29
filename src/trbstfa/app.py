@@ -1,4 +1,4 @@
-"""Die App: eine Oberfläche mit Übersicht, Portfolio, Chart, Verlauf, Plan, KI-Chat und Profil.
+"""Die App: eine Oberfläche mit Übersicht, Portfolio, Chart, Verlauf, Strategie, KI-Chat und Profil.
 
 Zwei Wege führen in dieselbe Oberfläche (assets/app.js):
 - `AppServer` läuft auf dem eigenen Rechner (127.0.0.1, zufälliges Token) und liefert laufend frische Daten.
@@ -24,10 +24,12 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
 from zoneinfo import ZoneInfo
 
-from . import notes, view
+from . import notes, strategien, view
 from .account import Account
-from .assistant.home import Home
+from .assistant.home import Home, broker_name
+from .broker import accounts, profiles
 from .chart import ASSETS, DECISION_TEXT, ChartData, _parse, assets, embed, fills_for, static_payload
+from .paths import account_dir, broker_of
 from .plan import next_check
 from .regime import classify
 from .strategies import readable
@@ -37,7 +39,9 @@ AREAS = ("home", "portfolio", "chart", "history", "plan", "chat", "profile")
 PORT = 47823  # fester Port, damit sich der Browser Einstellungen merkt; ist er belegt, nimmt das System einen freien
 MAX_BODY = 25_000_000  # Sprachaufnahme
 NEW_YORK = ZoneInfo("America/New_York")
-NAMES = {"SPY": "S&P 500", "SH": "S&P 500 Short", "PSQ": "Nasdaq 100 Short"}
+FEED_ROWS = 100  # je Reiter im Verlauf
+NAMES = {"SPY": "S&P 500", "SH": "S&P 500 Short", "PSQ": "Nasdaq 100 Short", "TSLA": "Tesla", "PLTR": "Palantir", "COIN": "Coinbase",
+         "SMCI": "Super Micro"}
 
 
 def name_of(symbol: str) -> str:
@@ -69,11 +73,14 @@ def feed(state: Path, runner: dict) -> list[dict]:
     out += [{"t": seconds(f["time"]), "kind": "widerlegung", "symbol": f.get("symbol"), "text": f.get("reason", ""), "code": readable(f.get("strategy")),
              "title": "Strategie widerlegt" if f.get("widerlegt") else "Strategie bestätigt", "acted": bool(f.get("widerlegt"))}
             for f in runner.get("falsify_log", []) if f.get("time")]
-    out += [{"t": seconds(h["time"]), "kind": "labor", "symbol": h.get("symbol"), "regime": h.get("regime"), "code": readable(h.get("strategy")),
+    out += [{"t": seconds(h["time"]), "kind": "labor", "symbol": h.get("symbol"), "regime": h.get("regime"), "code": readable(h.get("weg") if h["action"] == "verworfen" else h.get("strategy")),
              "title": {"neu": "Neue Strategie", "verbessert": "Strategie verbessert", "verworfen": "Strategie verworfen"}[h["action"]],
              "text": h.get("note", ""), "acted": True}
-            for h in view.load(state / "repertoire.json", {}).get("_history", []) if h.get("action") in ("neu", "verbessert", "verworfen")]
-    return sorted(out, key=lambda e: e["t"], reverse=True)[:120]
+            for h in strategien.history(view.load(state / "repertoire.json", {})) if h.get("action") in ("neu", "verbessert", "verworfen")]
+    out.sort(key=lambda e: e["t"], reverse=True)
+    news = [e for e in out if e["kind"] in ("nachricht", "meldung")]
+    lab = [e for e in out if e["kind"] in ("labor", "widerlegung")]
+    return sorted(news[:FEED_ROWS] + lab[:FEED_ROWS], key=lambda e: e["t"], reverse=True)  # getrennt gekürzt, sonst verdrängen Nachrichten das Labor
 
 
 def thinker_feed(home: Home) -> list[dict]:
@@ -84,6 +91,18 @@ def thinker_feed(home: Home) -> list[dict]:
             for e in interventions(home)[:60]]
 
 
+def _position(p: view.Position) -> dict:
+    return {"symbol": p.symbol, "name": name_of(p.symbol), "qty": p.quantity, "avg": p.avg_price, "price": p.price, "value": p.value,
+            "pnl": p.pnl, "pnl_pct": p.pnl_pct, "stop": p.stop, "target": p.target, "trail_pct": p.trailing_pct}
+
+
+def winding_down(state: Path) -> list[dict]:
+    """Was nach einem Brokerwechsel noch im früheren Konto liegt."""
+    folders = accounts.winding_down(state, broker_of(state))
+    return [{"broker": profiles.get(broker_of(f)).name, "verkaufen": bool((view.load(f / "runner.json", {}).get("auslauf") or {}).get("verkaufen")),
+             "positionen": [_position(p) for p in view.snapshot(f).positions]} for f in folders]
+
+
 def account(state: Path, now: datetime) -> dict:
     """Alles, was ohne Kursabruf feststeht: Konto, Portfolio, Trades, Ereignisse, Einstellungen."""
     from .risk_profile import profile
@@ -92,22 +111,19 @@ def account(state: Path, now: datetime) -> dict:
     for row in rows:
         if row["side"] == "kauf":
             latest[row["symbol"]] = row
-    lessons = view.load(state / "learnings.json", [])
     return {
         "exists": snap.exists, "start": snap.start, "start_date": snap.start_date, "cash": snap.cash, "total": snap.total,
         "invested": snap.total - snap.cash, "pnl": snap.pnl, "return_pct": snap.return_pct, "day_change": snap.day_change,
         "drawdown_pct": snap.max_drawdown_pct, "fx": snap.fx_to_eur, "halt": snap.loss_halt, "stale": snap.stale,
         "updated": int(snap.updated.timestamp()) if snap.updated else None, "curve": thin_curve(snap.equity, now),
-        "positions": [{"symbol": p.symbol, "name": name_of(p.symbol), "qty": p.quantity, "avg": p.avg_price, "price": p.price, "value": p.value,
-                       "pnl": p.pnl, "pnl_pct": p.pnl_pct, "stop": p.stop, "target": p.target, "trail_pct": p.trailing_pct,
-                       "ratio": latest.get(p.symbol, {}).get("ratio"), "since": latest.get(p.symbol, {}).get("day"), "why": p.why}
+        "positions": [{**_position(p), "ratio": latest.get(p.symbol, {}).get("ratio"), "since": latest.get(p.symbol, {}).get("day"), "why": p.why}
                       for p in sorted(snap.positions, key=lambda p: -p.value)],
+        "auslauf": winding_down(state),
         "trades": [{k: v for k, v in row.items() if k != "code"} for row in reversed(rows)], "stats": summary(rows),
         "rule": {"min": MIN_RATIO, "tolerance": TOLERANCE}, "feed": feed(state, runner),
         "settings": {"level": snap.risk_level, "position_pct": prof.max_position_pct, "stop_pct": prof.stop_pct * 100, "reserve_pct": prof.cash_reserve_pct,
                      "horizon_end": snap.horizon_end, "dip_buy": prof.dip_buy},
         "pruefung": view.pruefung(state, now), "next_check": next_check(now), "names": {s: name_of(s) for s in {*snap.watchlist, *(t["symbol"] for t in rows)}},
-        "lessons": [*lessons[-1].get("lessons", []), *lessons[-1].get("missed", [])] if lessons else [],
     }
 
 
@@ -200,7 +216,7 @@ def page(data: str = "", start: str = "TRBApp.mount(document.getElementById('app
 def app_payload(data: AppData, frames=("1d",)) -> dict:
     """Alle Daten für eine Seite ohne Server. Fällt der Chart aus, bleiben Konto und Verlauf trotzdem sichtbar."""
     # Ohne Server wäre die Warnung nach kurzer Zeit falsch
-    out = {"account": {**account(data.state, data.now()), "pruefung": None}, "generated": int(data.now().timestamp())}
+    out = {"account": {**account(data.state, data.now()), "pruefung": None}, "strategien": strategien.overview(data.state), "generated": int(data.now().timestamp())}
     try:
         out |= {"market": data.market(), "charts": static_payload(data, frames)}
     except Exception as exc:
@@ -243,10 +259,8 @@ class AppServer:
     """Server der App. `last_seen` ist der Zeitpunkt (time.monotonic) der letzten Anfrage."""
 
     def __init__(self, home: Home, data: AppData | None = None, port: int = PORT, chat=None):
-        self.home, self.data = home, data or live_data(home.state)
-        self.chat = chat if chat is not None else _chat(home)
-        self.person = Account(home)  # Profil, Einstellungen, Zugänge
-        self.engines = _engines(home)  # KI-Anbieter je Aufgabe
+        self._broker, self._switching = broker_name(home.config), threading.Lock()
+        self._show(home, data or live_data(home.state), chat if chat is not None else _chat(home))
         self.token, self.last_seen = secrets.token_urlsafe(24), time.monotonic()
         handler = type("Handler", (_Handler,), {"app": self})
         try:
@@ -255,6 +269,28 @@ class AppServer:
             self.http = _Http(("127.0.0.1", 0), handler)
         self.port = self.http.server_address[1]
         self.page = page().encode()
+
+    def _show(self, home: Home, data: AppData, chat) -> None:
+        self.home, self.data, self.chat = home, data, chat
+        self.person, self.engines = Account(home), _engines(home)  # Profil, Einstellungen, Zugänge und KI-Anbieter je Aufgabe
+
+    def follow(self) -> None:
+        """Zeigt nach einem Brokerwechsel das neue Konto, egal ob in der App oder am Terminal gewechselt wurde."""
+        with self._switching:
+            broker = broker_name(self.home.config, self._broker)
+            if broker == self._broker:
+                return
+            home, before, self._broker = Home(self.home.config, account_dir(self.home.state, broker)), self.chat, broker
+            self._show(home, live_data(home.state), _chat(home))
+        if before is not None:
+            before.stop_all()
+        if self.chat is not None:
+            self.chat.start()
+
+    def switch(self, broker: str, sell: bool, confirmed: bool) -> dict:
+        answer = self.person.broker_wechseln(broker, sell, confirmed)
+        self.follow()
+        return answer
 
     def url(self, area: str | None = None, symbol: str | None = None, focus: str | None = None) -> str:
         """Token hinter #: Der Teil bleibt im Browser und taucht in keiner Anfrage und keinem Protokoll auf."""
@@ -343,6 +379,8 @@ class _Handler(BaseHTTPRequestHandler):
             return self._json({**now, "chat": chat is not None, "ki": self.app.engines is not None, "transcribe": _transcriber() is not None})
         if path == "/api/market":
             return self._json(data.market())
+        if path == "/api/strategien":
+            return self._json(strategien.overview(data.state, self.app.home.ideas))
         if path == "/api/plans":
             return self._json(data.plans())
         if path == "/api/chat" and chat is not None:
@@ -410,6 +448,8 @@ class _Handler(BaseHTTPRequestHandler):
         person = self.app.person
         actions = {"name": lambda: person.profil_aendern({"name": row["name"]}),
                    "handel": lambda: person.handel_aendern(dict(row["werte"]), risiko_bestaetigt=row.get("risiko") is True),
+                   "broker": lambda: self.app.switch(str(row["id"]), row.get("verkaufen") is True, row.get("bestaetigt") is True),
+                   "broker-paket": lambda: person.broker_paket(str(row["id"])),
                    "denker": lambda: person.denker_aendern({"taeglich": row["taeglich"]}),
                    "merken": lambda: person.merken(str(row["text"])), "vergessen": lambda: person.vergessen(str(row["id"])),
                    "schluessel": lambda: person.schluessel_setzen(str(row["id"]), str(row["wert"])),
