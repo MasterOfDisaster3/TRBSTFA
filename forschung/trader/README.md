@@ -137,6 +137,23 @@ Faktor, den fast alle Halter zugleich zeigen. Sonst haben sie bloß dazugekauft.
 seiner Nähe bestimmen den Kurs. (2) Quartalsrenditen über +200 % oder unter -60 % zählen nur bei mindestens 20 gemeinsamen Haltern, sonst wie der S&P 500. Meist steckt eine Zusammenlegung mit neuer Nummer
 dahinter. (3) Bei „Breite“ muss es die Aktie schon im Quartal davor gegeben haben. Ein Börsengang ist kein Meinungswechsel. (4) Gezählt wird ab dem 30.06.2013, davor meldeten nur einzelne.
 
+## Nachtrag 4: zwei Daytrading-Strategien, festgelegt am 29.12.2026, bevor Kurse geladen waren
+
+Carlo Zarattini und Andrew Aziz haben zwei Regeln veröffentlicht, die im Internet oft als Beweis dienen, dass sich Daytrading lohnt. Geprüft wird nur mit Kursen, die ihre Studien noch nicht kannten
+(`tagehandel.py`).
+
+| Regel | Studie | geprüft ab |
+| --- | --- | --- |
+| **Ausbruch der ersten fünf Minuten:** Steigt QQQ in der ersten Kerze, zur Eröffnung der zweiten kaufen, sonst auf fallende Kurse setzen. Stop am anderen Ende der ersten Kerze, Ziel beim Zehnfachen des Risikos, sonst Verkauf zum Börsenschluss. Höchstens 1 % des Depots am Stop | [Can Day Trading Really Be Profitable?](https://papers.ssrn.com/abstract=4416622), Kurse bis 17.02.2023 | 01.03.2023 |
+| **Durchschnittskurs:** QQQ halten, solange der Kurs über dem volumengewichteten Durchschnitt des Tages (VWAP) liegt, darunter auf fallende Kurse setzen. Minutenkerzen, zum Börsenschluss alles verkauft | [VWAP, The Holy Grail](https://concretumgroup.com/volume-weighted-average-price-vwap-the-holy-grail-for-day-trading-systems/): +671 % von 2018 bis 28.09.2023 | 01.10.2023 |
+
+- **Schon bekannt:** Ein [Nachbau](https://www.mql5.com/en/blogs/post/776235) des Ausbruchs auf fünf Indizes fand den Vorteil vor Kosten wieder, nach Kosten blieb nichts. Beim Durchschnittskurs berichten
+  [andere](https://www.quantconnect.com/forum/discussion/16706/bear-bull-traders-039-paper-on-quot-the-holy-grail-quot-not-so-fast/) von viel schlechteren Ergebnissen als in der Studie.
+- **Entscheidend:** QQQ mit 0,02 % je Order, ohne Kredit. Beide Studien rechnen fast ohne Kosten, die erste dazu mit bis zu vierfachem Kredit. Zur Ansicht ohne Kosten und mit 0,05 %, der Ausbruch auf
+  SPY, beides nur mit Käufen und die Kosten je Order, ab denen nichts übrig bleibt.
+- **Urteil** wie in Nachtrag 1: „hält nicht“, „offen“ oder „Kandidat“ (t ab 2,0, beide Hälften über null).
+- Treffen Stop und Ziel in dieselbe Kerze, zählt der Stop.
+
 ## Abweichungen von den Vorlagen
 
 - **Kein Kredit, keine fallenden Kurse.** Die Turtles handelten Terminkontrakte in beide Richtungen und mit Hebel, hier zählt nur die Kaufseite mit Aktien.
@@ -163,7 +180,7 @@ trotzdem etwas zu gut aus.
 ```bash
 python -m pytest forschung/trader                   # Selbsttests mit künstlichen Kursen
 python forschung/trader/trader.py aktien ORDNER     # ebenso: indexfonds, fonds, neu
-python forschung/trader/intraday.py KERZENORDNER
+python forschung/trader/intraday.py KERZENORDNER     # ebenso: tagehandel.py
 python forschung/trader/nachkaufen.py ORDNER
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```
