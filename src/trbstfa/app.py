@@ -380,7 +380,7 @@ class _Handler(BaseHTTPRequestHandler):
         if path == "/api/market":
             return self._json(data.market())
         if path == "/api/strategien":
-            return self._json(strategien.overview(data.state, self.app.home.ideas))
+            return self._json(strategien.overview(data.state, self.app.home.ideas, self.app.home.versuche))
         if path == "/api/plans":
             return self._json(data.plans())
         if path == "/api/chat" and chat is not None:
