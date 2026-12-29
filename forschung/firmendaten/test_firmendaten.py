@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -15,6 +16,7 @@ import berichtssperre as bs  # noqa: E402
 import ereignisse as ev  # noqa: E402
 import koerbe as kb  # noqa: E402
 import modell as md  # noqa: E402
+import nachlauf as nl  # noqa: E402
 import vorbericht as vb  # noqa: E402
 from test_rangliste import world  # noqa: E402
 
@@ -266,6 +268,50 @@ class Berichtssperre(unittest.TestCase):
             got = vb.reports_of(folder, p, by_cik, {})
             self.assertGreater(len(got[by_cik[1]]), 55)
             vb.look(folder)
+
+
+class Nachlauf(unittest.TestCase):
+    def panel(self, per_unit):
+        """Jeder Bericht bewegt die Aktie, danach läuft sie 60 Tage lang je Einheit Reaktion weiter."""
+        wide, adj, member = world(120, (2004, 2020), seed=6)
+        rng, found = np.random.default_rng(7), random_cases(np.random.default_rng(8), len(member), 120, 63)
+        extra = np.zeros(wide["close"].shape)
+        for j, p in found:
+            size = rng.normal(0, 4) * 0.02
+            extra[p, j] += size
+            extra[p + 2:p + 62, j] += per_unit * size
+        factor = np.exp(np.cumsum(extra, axis=0))
+        p = md.Panel({k: v * factor if k != "volume" else v for k, v in wide.items()}, adj, member, 2006)
+        return p, pd.DataFrame(found, columns=["aktie", "p"])
+
+    def test_nachlauf_in_beide_richtungen(self):
+        for unit, wanted in ((0.008, "belegt"), (0.0, "nein")):
+            p, rows = self.panel(unit)
+            r = nl.judge(p, rows)
+            self.assertEqual((r["kaufen"]["urteil"], r["meiden"]["urteil"]), (wanted, wanted), r)
+        self.assertIn("| unter bis -4 |", nl.report(r, r))
+
+    def test_reaktion_endet_vor_dem_kauf(self):
+        p, rows = self.panel(0.0)
+        a = nl.reaction(p, ev.Market(p), rows.iloc[[5]])
+        q = int(rows["p"].iloc[5])
+        p.close = p.close.copy()
+        p.close.iloc[q + 1:] *= 3
+        self.assertAlmostEqual(nl.reaction(p, ev.Market(p), rows.iloc[[5]])["z"].iloc[0], a["z"].iloc[0])
+
+    def test_uhrzeit_entscheidet_ueber_den_tag(self):
+        import duckdb
+        days = pd.bdate_range("2012-01-02", periods=300)
+        m = ev.Market(SimpleNamespace(days=days, member=pd.DataFrame(True, days, ["A"]), close=pd.DataFrame(1.0, days, ["A"])))
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "meldungen").mkdir()
+            times = ("2012-06-05 11:00:00+00", "2012-06-12 19:30:00+00", "2012-06-19 20:30:00+00", "2012-06-22 21:00:00+00")
+            rows = ", ".join(f"('0000000007', 'A', 'as_of', DATE '2012-06-05', '2.02', TIMESTAMPTZ '{t}', false)" for t in times)
+            duckdb.connect().execute(f"""COPY (SELECT * FROM (VALUES {rows}) t(cik, ticker, ticker_confidence, filed_date, item, knowledge_date, knowledge_estimated))
+                TO '{tmp}/meldungen/events.parquet' (FORMAT parquet)""")
+            got = sorted(nl.releases(Path(tmp), m, {7: 0}, {})["p"])
+        # 7:00 und 15:30 Uhr zählen am selben Tag, 16:30 am nächsten, Freitag 17 Uhr am Montag
+        self.assertEqual([f"{days[p]:%d.%m.}" for p in got], ["05.06.", "12.06.", "20.06.", "25.06."])
 
 
 if __name__ == "__main__":
