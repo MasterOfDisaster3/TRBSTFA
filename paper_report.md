@@ -15,7 +15,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85
+- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf ein Payoff-Verhalten von Nvidias Zahlungsstrategie und weist keine klaren Kursbewegungen oder strategischen Änderungen auf. Die aktuelle Makroenvironement zeigt Mischsignale, wobei keine neuen Kursrelevante Informationen für NVDA verlinkt sind.)
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
