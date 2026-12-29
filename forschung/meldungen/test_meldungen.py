@@ -9,7 +9,7 @@ from pathlib import Path
 import bauen
 import duckdb
 
-from trbstfa import werkstatt
+from trbstfa import rules, werkstatt
 
 
 def main() -> None:
@@ -40,8 +40,10 @@ def main() -> None:
         neu = bauen.bauen(ordner, "kurse-neu")
         assert "101" not in ziel.read_text()  # keine Nummern von Personen
     # Zwei Käufe einer Meldung zählen zusammen (10.500 $), 5.000 $ sind zu wenig, dieselbe Person behält ihre Nummer
-    assert m == {"AA": {"bericht": [date(2012, 5, 2)], "meldung": [date(2012, 5, 2), date(2012, 6, 2)], "vorstand": []},
-                 "BRK-B": {"bericht": [], "meldung": [], "vorstand": [(date(2020, 3, 4), 0), (date(2020, 3, 6), 0)]}}
+    leer, andrang = {name: [] for name in rules.INHALTE}, {date(2012, 5, 2): 1}
+    assert m == {"AA": {"bericht": [date(2012, 5, 2)], "meldung": [date(2012, 5, 2), date(2012, 6, 2)], "vorstand": [], "andrang": andrang,
+                        "inhalt": {**leer, "spitze": [date(2012, 6, 2)]}},
+                 "BRK-B": {"bericht": [], "meldung": [], "vorstand": [(date(2020, 3, 4), 0), (date(2020, 3, 6), 0)], "andrang": andrang, "inhalt": leer}}
     assert list(neu) == ["ZZ"] and neu["ZZ"]["bericht"] == ["2012-05-02"] and len(neu["ZZ"]["vorstand"]) == 2
     print("Selbsttest bestanden")
 

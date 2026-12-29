@@ -17,7 +17,7 @@ import math
 import os
 import re
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
@@ -78,9 +78,10 @@ def meldungen(datei: Path) -> dict[str, dict[str, list]]:
     Anlegen: forschung/meldungen/bauen.py."""
     if not datei.exists():
         return {}
-    tag = date.fromisoformat
-    return {s: {**{art: [tag(t) for t in m[art]] for art in ("bericht", "meldung")}, "vorstand": [(tag(t), wer) for t, wer in m["vorstand"]]}
-            for s, m in json.loads(datei.read_text(encoding="utf-8")).items()}
+    roh, tage = json.loads(datei.read_text(encoding="utf-8")), lambda liste: [date.fromisoformat(t) for t in liste]
+    andrang = Counter(tag for m in roh.values() for tag in tage(m["bericht"]))
+    return {s: {"bericht": tage(m["bericht"]), "meldung": tage(m["meldung"]), "inhalt": {k: tage(x) for k, x in m.get("inhalt", {}).items()},
+                "vorstand": [(date.fromisoformat(t), wer) for t, wer in m["vorstand"]], "andrang": andrang} for s, m in roh.items()}
 
 
 class Markt:

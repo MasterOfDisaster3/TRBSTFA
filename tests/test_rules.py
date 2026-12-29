@@ -65,10 +65,14 @@ CUTS = [0, 1, 2, 3, 9, 14, 15, 26, 27, 52, 77, 78, 79, 120, 199, 251, 333]
 GEMELDET = [b.time.date() for i, b in enumerate(make_bars(350)) if i % 23 == 0]
 
 
+ANDRANG = {b.time.date(): i * 7 % 31 for i, b in enumerate(make_bars(350))}
+
+
 def with_market(bars):
     """Kerzen samt einem Gesamtmarkt, der täglich ein halbes Promille steigt, einer Marktbreite ab dem Tag n und Meldungen alle 23 Tage."""
     return rules.Reihen(bars, [1.0005 ** i for i in range(len(bars))], lambda n: {b.time.date(): 40.0 + i % 7 for i, b in enumerate(bars) if i >= n - 1},
-                        {"bericht": GEMELDET[::3], "meldung": GEMELDET, "vorstand": [(tag, i % 4) for i, tag in enumerate(GEMELDET)]})
+                        {"bericht": GEMELDET[::3], "meldung": GEMELDET, "vorstand": [(tag, i % 4) for i, tag in enumerate(GEMELDET)],
+                         "inhalt": {name: GEMELDET[i % 3::3] for i, name in enumerate(rules.INHALTE)}, "andrang": ANDRANG})
 
 
 @pytest.mark.parametrize("name,params", list(variants()))
@@ -427,6 +431,10 @@ def test_filings_and_insider_purchases():
     assert [value("tage_seit_bericht", d) for d in (9, 10, 11, 15)] == [None, 0, 1, 3]
     assert [value("tage_seit_meldung", d) for d in (1, 3, 4, 12, 15, 16)] == [None, None, 0, 6, 0, 1]  # vom 20. Dezember an zu zählen wäre geraten
     assert [value("vorstand_kaeufe", d, n=5) for d in (5, 8, 9, 12, 15, 17, 18, 19, 22)] == [None, 0, 1, 1, 2, 2, 1, 1, 0]
+    kinds = rules.Reihen(bars, meldungen={"meldung": [tag(2), tag(9)], "inhalt": {"spitze": [tag(9)], "umbau": []}})
+    assert [kinds.wert("tage_seit_meldung", inhalt=k)[at[10]] for k in ("alle", "spitze", "umbau")] == [1, 1, rules.NIE]
+    assert [kinds.wert("tage_seit_meldung", inhalt="spitze")[at[d]] for d in (1, 8, 9)] == [None, rules.NIE, 0]
+    assert set(rules.Reihen(bars, meldungen={"meldung": [tag(2)]}).wert("tage_seit_meldung", inhalt="spitze")) == {None}
     ohne = rules.Reihen(make_bars(300), meldungen={"bericht": [], "meldung": [], "vorstand": []})
     assert set(ohne.wert("vorstand_kaeufe")) == {None}
     still = rules.Reihen(make_bars(300), meldungen={"meldung": GEMELDET[:1]}).wert("tage_seit_meldung")
@@ -434,6 +442,15 @@ def test_filings_and_insider_purchases():
     plunge = V(W("tage_seit_meldung"), "<=", 1)
     assert set(rules.trifft_zu(rules.bedingung({"nicht": plunge}), rules.Reihen(bars))) == {None}  # unbekannt ist nicht „keine Meldung“
     assert rules.braucht_markt(rule(plunge, GOOD)) and rules.felder(rules.bedingung(plunge)) == {"meldungen"}
+
+
+def test_busy_reporting_days():
+    """Rang unter den 250 Tagen davor, ohne den Tag selbst. Bevor die Daten beginnen, ist der Andrang unbekannt und nicht null."""
+    bars = make_bars(330)
+    tage = [b.time.date() for b in bars]
+    zahl = {tage[i]: i % 10 for i in range(20, 330)}
+    rang = rules.Reihen(bars, meldungen={"andrang": zahl}).wert("berichtsandrang_pct")
+    assert set(rang[:270]) == {None} and rang[270:280] == [100 * sum(i % 10 < k for i in range(20 + k, 270 + k)) / 250 for k in range(10)]
 
 
 def test_exactly_equal():

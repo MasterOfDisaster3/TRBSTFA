@@ -16,6 +16,9 @@ from urllib.parse import unquote
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "firmendaten")]
 import ereignisse as ev  # noqa: E402
 
+from trbstfa.rules import INHALTE  # noqa: E402
+
+INHALT = {punkt: name for name, (_, punkte) in INHALTE.items() for punkt in punkte}
 BETRAG = 10_000  # Dollar je Käufer und Tag der Meldung
 MELDUNGEN = """
 SELECT DISTINCT cik, CASE WHEN ticker_confidence = 'as_of' THEN ticker END, CAST(filed_date AS DATE), item FROM read_parquet(?) WHERE item LIKE '%.%'
@@ -32,18 +35,21 @@ def bauen(ordner: Path, kurse: str = "kurse") -> dict[str, dict[str, list]]:
         by_cik, by_ticker = {int(nummern[s]): j for j, s in enumerate(symbole) if s in nummern}, {}
     zeilen = duckdb.connect().execute(MELDUNGEN, [sorted(str(p) for p in (ordner / "meldungen").rglob("*.parquet"))]).fetchall()
     out = {}
-    fach = lambda j: out.setdefault(symbole[j], {"bericht": set(), "meldung": set(), "vorstand": []})
+    fach = lambda j: out.setdefault(symbole[j], {"bericht": set(), "meldung": set(), "vorstand": [], "inhalt": {name: set() for name in INHALTE}})
     for j, (_, _, tag, art) in zip(ev.columns_of([z[0] for z in zeilen], [z[1] for z in zeilen], by_cik, by_ticker), zeilen):
         if j >= 0:
             fach(j)["meldung"].add(tag.isoformat())
             if art == "2.02":
                 fach(j)["bericht"].add(tag.isoformat())
+            if art in INHALT:
+                fach(j)["inhalt"][INHALT[art]].add(tag.isoformat())
     kaeufe = ev.read_buys(ordner, by_cik, by_ticker)
     for j, g in kaeufe.groupby(["aktie", "bekannt", "person"], as_index=False)["betrag"].sum().sort_values("bekannt", kind="stable").groupby("aktie"):
         nummer = {}
         for zeile in g[g["betrag"] >= BETRAG].itertuples():
             fach(j)["vorstand"].append([zeile.bekannt.date().isoformat(), nummer.setdefault(zeile.person, len(nummer))])
-    return {s: {**m, "bericht": sorted(m["bericht"]), "meldung": sorted(m["meldung"])} for s, m in sorted(out.items())}
+    return {s: {**m, "bericht": sorted(m["bericht"]), "meldung": sorted(m["meldung"]), "inhalt": {k: sorted(x) for k, x in m["inhalt"].items()}}
+            for s, m in sorted(out.items())}
 
 
 def main() -> None:
