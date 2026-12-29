@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9398999507114901,
+  "fx_rate_to_eur": 0.9398000212862496,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3679,6 +3679,10 @@
     {
       "time": "2026-12-29T17:01:40+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T17:06:36+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4854,6 +4858,7 @@
       "8211763d-b1c9-44a2-ac6b-14fafafbadf4"
     ],
     "GOOGL": [
+      "50d52eb6-2c26-3a54-8980-f707a584ea65",
       "74d2c794-dd57-3a45-ab87-03510454be8b",
       "fd8f3296-8d7b-3922-86ea-cca34ba785ca",
       "7fe717c7-1804-4ecf-8f49-e696569ddf03",
@@ -5152,8 +5157,7 @@
       "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5",
       "f31d748e-83d3-322b-b3ea-9dad1b945e06",
       "a5809e0a-b0d0-3b9f-9dcf-0a0546f2088c",
-      "45794fa8-fa30-3a1a-a189-ee3c9307a5e3",
-      "ff8e56b4-c013-36e7-bc4f-286a59c673d1"
+      "45794fa8-fa30-3a1a-a189-ee3c9307a5e3"
     ],
     "META": [
       "10eeec2d-698e-3281-858b-57bcd3d26edb",
@@ -6526,37 +6530,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T17:01:16+00:00",
-    "MSFT": "2026-12-29T17:01:17+00:00",
-    "NVDA": "2026-12-29T17:01:18+00:00",
-    "AMZN": "2026-12-29T17:01:18+00:00",
-    "GOOGL": "2026-12-29T17:01:20+00:00",
-    "META": "2026-12-29T17:01:20+00:00",
-    "JPM": "2026-12-29T17:01:22+00:00",
-    "XOM": "2026-12-29T17:01:24+00:00",
-    "KO": "2026-12-29T17:01:12+00:00",
-    "SPY": "2026-12-29T17:01:25+00:00",
-    "SH": "2026-12-29T17:01:18+00:00",
-    "PSQ": "2026-12-29T17:01:03+00:00",
-    "ANT": "2026-12-29T17:01:28+00:00",
-    "TSLA": "2026-12-29T17:01:31+00:00",
-    "PLTR": "2026-12-29T17:01:25+00:00",
-    "COIN": "2026-12-29T17:01:30+00:00",
-    "AMD": "2026-12-29T17:01:33+00:00",
-    "SMCI": "2026-12-29T17:01:38+00:00"
+    "AAPL": "2026-12-29T17:06:15+00:00",
+    "MSFT": "2026-12-29T17:06:13+00:00",
+    "NVDA": "2026-12-29T17:06:19+00:00",
+    "AMZN": "2026-12-29T17:06:19+00:00",
+    "GOOGL": "2026-12-29T17:06:20+00:00",
+    "META": "2026-12-29T17:06:16+00:00",
+    "JPM": "2026-12-29T17:06:19+00:00",
+    "XOM": "2026-12-29T17:06:15+00:00",
+    "KO": "2026-12-29T17:06:25+00:00",
+    "SPY": "2026-12-29T17:06:26+00:00",
+    "SH": "2026-12-29T17:03:52+00:00",
+    "PSQ": "2026-12-29T17:05:49+00:00",
+    "ANT": "2026-12-29T17:06:30+00:00",
+    "TSLA": "2026-12-29T17:06:31+00:00",
+    "PLTR": "2026-12-29T17:06:29+00:00",
+    "COIN": "2026-12-29T17:06:32+00:00",
+    "AMD": "2026-12-29T17:06:33+00:00",
+    "SMCI": "2026-12-29T17:06:32+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T13:02:38+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten weder auf ein klarsichtigen positiven noch negativen Einfluss auf Tesla hin. Sie berichten über allgemeine Aussagen von Tech-CEOs und eine soziale Media-Strategie von Marc Benioff, was keinen direkten Einfluss auf die Geschäftsentwicklung von Tesla hat. Die makroökonomischen ",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T13:02:42+00:00",
       "symbol": "PLTR",
@@ -8471,6 +8465,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T17:06:22+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8478,15 +8482,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 155.29,
+      "last": 155.27,
       "anchor": 114.48,
       "zone": [
-        145.9,
+        145.89,
         151.45
       ],
       "action": "abwarten",
-      "why": "Kurs 155.29 außerhalb der Kaufzone 145.90–151.45, kein Ausbruch",
-      "time": "2026-12-29T17:01:28+00:00"
+      "why": "Kurs 155.27 außerhalb der Kaufzone 145.89–151.45, kein Ausbruch",
+      "time": "2026-12-29T17:06:30+00:00"
     }
   },
   "news_block": {
@@ -8583,8 +8587,8 @@
     "GOOGL": {
       "since": "2026-12-29T14:31:01+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": "neue technische Herausforderung durch Cyberattacke und vergleichende AI-Marktberichte könnten die Geschäftsprozesse und -modelle von Google beeinflussen."
+      "count": 4,
+      "reason": ""
     },
     "KO": {
       "since": "2026-12-29T14:36:03+00:00",
@@ -8594,7 +8598,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T17:01:40+00:00",
+    "time": "2026-12-29T17:06:36+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
