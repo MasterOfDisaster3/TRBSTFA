@@ -66,12 +66,14 @@ class Koerbe(unittest.TestCase):
         p, new = self.panel()
         new["reaktion"][:, :40] = np.nan
         new["bruttogewinn_zu_vermoegen"][:, :40] = np.nan
+        new["aktien_veraenderung"][:, 41], new["aktien_veraenderung"][:, 42] = 999.0, -0.999
         b = kb.baskets(p, new, p.close.to_numpy())
+        self.assertTrue(np.isnan(b["Auszahlung"][-1, 41:43]).all())  # falsche Einheit
         last = b["Ruhig und zahlend"][-1]
         risk = p.close.pct_change().rolling(756, min_periods=500).std().to_numpy()[-1]
         self.assertTrue(np.nanmax(risk[last > -5]) <= np.nanmin(risk[last < -5]))
         self.assertTrue(np.isnan(b["Alle vier"][-1, :40]).all())  # nur zwei Ränge
-        self.assertTrue(np.isfinite(b["Alle vier"][-1, 40:]).all())
+        self.assertTrue(np.isfinite(b["Alle vier"][-1, 43:]).all())
         self.assertTrue(np.isnan(b["Auszahlung"][p.days[p.weeks].year < kb.START]).all())
 
     def test_bericht(self):

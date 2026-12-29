@@ -41,7 +41,8 @@ def baskets(panel: md.Panel, new: dict[str, np.ndarray], raw: np.ndarray) -> dic
     """Je Korb eine Wertung je Woche und Aktie. Leer heißt: steht nicht zur Wahl."""
     member = panel.member.to_numpy()[panel.weeks]
     pick = lambda a: np.where(member, a, np.nan)
-    shares = pick(np.where(new["aktien_veraenderung"] > -0.5, new["aktien_veraenderung"], np.nan))
+    change = new["aktien_veraenderung"]  # manche Firmen melden die Aktienzahl um den Faktor 1.000 oder 1 Million daneben
+    shares = pick(np.where((change > -0.5) & (change < 2), change, np.nan))
     payout = pick(dividend_yield(panel, raw)) - shares
     risk = panel.on_weeks(panel.close.pct_change(fill_method=None).rolling(756, min_periods=500).std())
     trend = panel.on_weeks(panel.raw["rendite_12m_ohne_1m"])

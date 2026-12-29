@@ -29,7 +29,8 @@ Ohne Training, nur Ränge. Gekauft werden die 50 besten Aktien. Wer gehalten wir
 | Alle vier | Mittel der vier Ränge, mindestens drei müssen vorliegen |
 
 Fehlt eine Angabe, steht die Aktie im betreffenden Korb nicht zur Wahl. Dividendenrenditen über 15 % gelten als Abspaltung und zählen nicht.
-Eine Aktienzahl, die sich in einem Jahr mehr als halbiert, gilt als Datenfehler.
+Eine Aktienzahl, die sich in einem Jahr mehr als halbiert oder verdreifacht, gilt als Datenfehler. (Die obere Grenze kam am 29.12.2026 dazu, nach dem
+Lauf der Rangliste und vor dem ersten Lauf der Körbe, weil einige Firmen die Aktienzahl in falscher Einheit melden.)
 
 Belegt, wenn alle Punkte erfüllt sind:
 1. Alpha gegen den Durchschnitt derselben Aktien nach Kosten über null, t ≥ 3,0
