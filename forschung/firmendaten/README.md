@@ -1,0 +1,73 @@
+# Strategien aus Firmendaten
+
+Kurse allein haben keine Regel ergeben, die mehr bringt als sie kostet (`../timeframes`, `../rangliste`, `../lernen`). Hier kommt neue Information
+dazu: Zahlen aus den Berichten, Käufe von Vorständen und Aufsichtsräten, Pflichtmeldungen. Gehalten wird etwa drei Monate. Getrennt vom laufenden Bot.
+
+## Prüfplan (festgelegt am 29.12.2026, bevor eine Rendite mit diesen Regeln gerechnet war)
+
+**Gemeinsame Regeln**
+- Aktien, die am jeweiligen Tag im S&P 500 waren, Tageskurse und Firmenzahlen aus `../rangliste`.
+- Eine Information zählt erst am Handelstag nach ihrer Veröffentlichung, gekauft wird zum Schlusskurs dieses Tages oder später.
+- Haltedauer 60 Handelstage, Kosten 0,17 % je Kauf und je Verkauf.
+- Maßstab ist immer der gleich gewichtete Durchschnitt der Aktien, die zur Wahl standen, dazu der SPY.
+- Die Einstellungen stehen fest und werden nicht an den Ergebnissen gedreht. Jede spätere Variante zählt als weiterer Versuch.
+
+**Zwei Stufen**
+- **Belegt:** hält auch dann, wenn man alle Versuche mitzählt. Mit den acht Aussagen der Rangliste sind es höchstens 18, deshalb gilt t ≥ 3,0.
+- **Kandidat:** t ≥ 2,0 und in beiden Hälften nach Kosten im Plus. Das ist kein Beweis, reicht aber für einen Versuch im Paper-Trading.
+
+### Teil 1: Fünf Körbe aus Firmenzahlen (2012 bis 2026, Hälften 2012 bis 2018 und 2019 bis 2026)
+
+Ohne Training, nur Ränge. Gekauft werden die 50 besten Aktien. Wer gehalten wird, bleibt, solange er unter den besten 100 ist.
+
+| Korb | Rang aus |
+| --- | --- |
+| Ertragskraft | Bruttogewinn zu Vermögen, und wenig neue Aktien im letzten Jahr |
+| Auszahlung | Dividendenrendite der letzten zwölf Monate plus Rückgang der Aktienzahl |
+| Ruhig und zahlend | nur die ruhigere Hälfte nach Schwankung über 36 Monate, darin Kursanstieg (12 Monate ohne den letzten) und Auszahlung |
+| Gewinndynamik | Gewinnüberraschung gegen die eigene Vergangenheit und Kursreaktion auf den letzten Bericht |
+| Alle vier | Mittel der vier Ränge, mindestens drei müssen vorliegen |
+
+Fehlt eine Angabe, steht die Aktie im betreffenden Korb nicht zur Wahl. Dividendenrenditen über 15 % gelten als Abspaltung und zählen nicht.
+
+Belegt, wenn alle Punkte erfüllt sind:
+1. Alpha gegen den Durchschnitt derselben Aktien nach Kosten über null, t ≥ 3,0
+2. Alpha in beiden Hälften über null, und in mindestens 60 % der Jahre vor dem Durchschnitt
+3. Alpha auch bei doppelten Kosten über null
+4. Sharpe Ratio höher als beim SPY
+
+Kandidat, wenn die Rangkorrelation mit der Rendite nach 60 Tagen t ≥ 2,0 hat und das Alpha nach Kosten in beiden Hälften über null liegt.
+
+### Teil 2: Käufe von Vorständen und Aufsichtsräten (2006 bis 2026, Hälften bis 2015 und ab 2016)
+
+Eine einzige Regel: Innerhalb von 30 Kalendertagen kaufen mindestens drei verschiedene Vorstände oder Aufsichtsräte Aktien der eigenen Firma an
+der Börse, jeder für mindestens 10.000 Dollar und nicht nach einem vorab festgelegten Plan. Gekauft wird am Handelstag, nachdem die dritte Meldung
+öffentlich war.
+
+Erwartung: eher nein. Zwei Auswertungen finden bei großen US-Aktien seit 2010 keinen Vorteil
+([Quanterlab](https://quanterlab.com/research/insider-buying-strategy-tested-apart-investment-manipulation-protection),
+[Arkanum Data](https://arkanumdata.com/research/framework)).
+
+### Teil 3: Pflichtmeldungen nach Art (8-K)
+
+Zwischen 2005 und 2014 wird gesucht, ab 2015 bestätigt.
+- Geprüft wird jede Art von Meldung mit mindestens 200 Fällen, etwa Wechsel im Vorstand, Übernahme, neuer Vertrag, Abschreibung, Wechsel des Prüfers.
+- Meldungen rund um Quartalszahlen (Punkt 2.02 am selben Tag oder höchstens zwei Handelstage daneben) zählen nicht, ebenso reine Anhänge (9.01).
+- In die Bestätigung kommen höchstens vier Arten: die mit den größten t-Werten, positiv oder negativ, ab 2,0.
+- Eine positive Art muss nach Kosten bestehen. Eine negative dient nur als Warnung, solche Aktien nicht zu kaufen, dafür zählen keine Kosten.
+
+### Messung in Teil 2 und 3
+
+Alle laufenden Fälle liegen gleich gewichtet in einem Depot. Sind es weniger als zehn, steckt der Rest im Durchschnitt aller Indexaktien. Gemessen wird
+das Alpha der täglichen Rendite gegen diesen Durchschnitt, der t-Wert berücksichtigt Überlappungen über 60 Tage. Läuft eine Aktie schon, zählt ein
+weiterer Fall derselben Art nicht. Belegt heißt t ≥ 3,0 und beide Hälften über null, in Teil 3 t ≥ 3,0 ab 2015 mit demselben Vorzeichen wie davor.
+Kandidat heißt dasselbe mit t ≥ 2,0.
+
+## Was der Test nicht kann
+
+- **Kleine Vorteile bleiben unsichtbar.** Ein Korb aus 50 Aktien weicht im Jahr um etwa 4 bis 5 % vom Durchschnitt ab. Über 15 Jahre fällt erst ein
+  Vorteil von rund 3 bis 4 % pro Jahr mit t = 3 auf. Aus der Forschung zu erwarten sind höchstens 1 %. „Nicht belegt“ heißt also nicht „wirkungslos“.
+- **Verschwundene Firmen fehlen zum Teil.** Yahoo hat für viele übernommene oder pleitegegangene Firmen keine Kurse mehr. Das hebt Körbe und Maßstab
+  ähnlich stark, schlechte Nachrichten wirken dadurch aber harmloser, als sie waren.
+- **Kein Stop.** Die Körbe haben kein Kursziel und keinen Stop. Der Bot kauft nur mit mindestens 2:1 Gewinnziel zu möglichem Verlust. Was hier
+  besteht, wäre deshalb eine Vorauswahl von Aktien für ihn, keine fertige Strategie.
