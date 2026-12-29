@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import leerverkaeufer as lv  # noqa: E402
 
 DAY = pd.Timestamp
+COLUMNS = ["halter", "isin", "position", "anteil", "von", "bis"]
 
 
 def world(drift: float, after: float = 0.0, seed=0, n=120):
@@ -24,15 +25,14 @@ def world(drift: float, after: float = 0.0, seed=0, n=120):
         p = int(rng.integers(200, 500))
         while p < len(days) - 200:
             stay, share = int(rng.integers(40, 200)), float(rng.uniform(0.6, 5))
-            rows.append(("A", s, share, days[p], days[p + stay // 2]))
-            rows.append(("A", s, share + 0.2, days[p + stay // 2], days[p + stay]))
-            rows.append(("A", s, 0.4, days[p + stay], days[p + stay]))
+            for amount, a, b in ((share, p, p + stay // 2), (share + 0.2, p + stay // 2, p + stay), (0.4, p + stay, p + stay)):
+                rows.append(("A", s, days[a - 1], amount, days[a], days[b]))
             extra[p + 1:p + stay + 1, j] += drift / 252
             extra[p + stay + 1:p + stay + 61, j] += after / 252
             p += stay + int(rng.integers(60, 400))
     r = rng.normal(0.0003, 0.009, len(days))[:, None] + rng.normal(0, 0.015, (len(days), n)) + extra
     adj = pd.DataFrame(50 * np.exp(np.cumsum(r, axis=0)), days, isins)
-    return pd.DataFrame(rows, columns=["halter", "isin", "anteil", "von", "bis"]), adj, adj * 0 + 1e6
+    return pd.DataFrame(rows, columns=COLUMNS), adj, adj * 0 + 1e6
 
 
 def run(rows, adj, turnover):
@@ -43,13 +43,20 @@ def run(rows, adj, turnover):
 class Leerverkaeufer(unittest.TestCase):
     def test_position_zaehlt_erst_nach_der_veroeffentlichung(self):
         weeks = pd.DatetimeIndex(["2020-01-03", "2020-01-10", "2020-01-17", "2020-01-24", "2020-01-31"])
-        rows = pd.DataFrame([("A", "X", 1.0, DAY("2020-01-10"), pd.NaT), ("A", "X", 2.0, DAY("2020-01-20"), DAY("2020-01-28")),
-                             ("B", "X", 0.7, DAY("2020-01-02"), DAY("2020-01-06")), ("C", "X", 0.4, DAY("2020-01-02"), pd.NaT)],
-                            columns=["halter", "isin", "anteil", "von", "bis"])
+        rows = pd.DataFrame([("A", "X", DAY("2020-01-09"), 1.0, DAY("2020-01-10"), pd.NaT), ("A", "X", DAY("2020-01-17"), 2.0, DAY("2020-01-20"), DAY("2020-01-28")),
+                             ("B", "X", DAY("2020-01-01"), 0.7, DAY("2020-01-02"), DAY("2020-01-06")), ("C", "X", DAY("2020-01-01"), 0.4, DAY("2020-01-02"), pd.NaT)],
+                            columns=COLUMNS)
         total, seen = lv.open_positions(rows, weeks, ["X", "Y"])
         np.testing.assert_allclose(total[:, 0], [0.7, 0, 1, 2, 0])
         self.assertTrue(seen[:, 0].all())
         self.assertFalse(seen[:, 1].any())
+
+    def test_am_selben_tag_gilt_die_juengste_position_und_nachzuegler_zaehlen_nicht(self):
+        weeks = pd.DatetimeIndex(["2020-03-06", "2020-03-13", "2020-03-20", "2020-03-27"])
+        rows = pd.DataFrame([("A", "X", DAY("2020-03-10"), 1.5, DAY("2020-03-11"), pd.NaT), ("A", "X", DAY("2019-09-10"), 3.0, DAY("2020-03-11"), pd.NaT),
+                             ("A", "X", DAY("2019-12-10"), 0.6, DAY("2020-03-17"), pd.NaT)], columns=COLUMNS)
+        total, _ = lv.open_positions(rows, weeks, ["X"])
+        np.testing.assert_allclose(total[:, 0], [0, 1.5, 1.5, 1.5])
 
     def test_gruppen_schliessen_einander_aus(self):
         total = np.zeros((40, 1))
@@ -77,19 +84,20 @@ class Leerverkaeufer(unittest.TestCase):
         rows, adj, _ = world(-0.12, -0.12, seed=5, n=60)
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)
-            (folder / "short" / "kurse").mkdir(parents=True)
+            (folder / "short" / "roh" / "kurse").mkdir(parents=True)
             last = rows.groupby("isin")["bis"].transform("max")  # wie im Original: das Ende der Kette steht bei jeder Zeile
             head = ("Detenteur de la position courte nette;Legal Entity Identifier detenteur;Emetteur / issuer;Ratio;code ISIN;Date de debut position;"
                     "Date de debut de publication position;Date de fin de publication position")
-            lines = [f"{h};LEI;Firma;{a:.2f};{i};{v.date()};{v.date()};{e.date()}" for h, i, a, v, e in zip(rows["halter"], rows["isin"], rows["anteil"], rows["von"], last)]
+            lines = [f"{h};LEI;Firma;{a:.2f};{i};{q.date()};{v.date()};{e.date()}"
+                     for h, i, q, a, v, e in zip(*(rows[k] for k in COLUMNS[:5]), last)]
             lines.append("B;LEI;Firma;89.17;X001;2020-01-02;2020-01-03;")
             (folder / "short" / "frankreich.csv").write_text("\n".join([head, *lines]), encoding="utf-8")
             (folder / "short" / "kuerzel_fr.csv").write_text("isin,kuerzel,art\n" + "\n".join(f"{i},{i}.PA,isin" for i in adj if i != "X000"))
             for i in adj:
-                with gzip.open(folder / "short" / "kurse" / f"{i}.PA.csv.gz", "wt", newline="") as fh:
+                with gzip.open(folder / "short" / "roh" / "kurse" / f"{i}.PA.csv.gz", "wt", newline="") as fh:
                     w = csv.writer(fh)
-                    w.writerow(["date", "open", "high", "low", "close", "adj", "volume"])
-                    w.writerows([t.date().isoformat(), p, p, p, p, p, 20000] for t, p in adj[i].items())
+                    w.writerow(lv.ke.HEAD)
+                    w.writerows([t.date().isoformat(), p, p, p, p, 20000, p] for t, p in adj[i].items())
             found, _, notes = lv.load(folder, "Frankreich")
             self.assertIn("1 unsinnige", notes[0])
             self.assertNotIn("X000.PA", set(found["isin"]))
@@ -97,7 +105,7 @@ class Leerverkaeufer(unittest.TestCase):
             text = (folder / "leerverkaeufer.md").read_text()
             self.assertIn("| Frankreich | mit Leerverkäufern |", text)
             line = next(l for l in text.splitlines() if "mit Leerverkäufern" in l)
-            self.assertLess(float(line.split("|")[5].replace(",", ".")), -3.3)
+            self.assertLess(float(line.split("|")[6].replace(",", ".")), -3.3)
 
 
 if __name__ == "__main__":

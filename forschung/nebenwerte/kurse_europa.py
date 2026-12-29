@@ -52,9 +52,26 @@ def choose(d: pd.DataFrame) -> tuple[dict[str, dict], list[str]]:
     return {s: {"land": PLACES[e][0], "firma": f} for s, e, f in zip(d["symbol"], d["endung"], d["firma"])}, [f"{int(fund.sum())} Fonds und Ähnliches weggelassen", *counts]
 
 
+HEAD = ["date", "high", "low", "close", "adj", "volume", "roh"]
+
+
+def as_traded(stamps: list[int], splits: dict) -> list[float]:
+    """Faktor je Tag, der aus dem rückwirkend geteilten Kurs wieder den damaligen macht. Sonst wüsste ein Mindestkurs von späteren Zusammenlegungen."""
+    known = [(int(v["date"]), float(v["numerator"]) / float(v["denominator"])) for v in splits.values()
+             if float(v.get("denominator") or 0) and float(v.get("numerator") or 0)]
+    out = []
+    for ts in stamps:
+        factor = 1.0
+        for day, ratio in known:
+            factor *= ratio if day // 86400 > ts // 86400 else 1.0
+        out.append(factor)
+    return out
+
+
 def fetch(symbol: str) -> tuple[list[list], str]:
-    """(Tageskurse, Währung)"""
-    q = urllib.parse.urlencode({"period1": int(START.timestamp()), "period2": int(time.time()), "interval": "1d", "events": "div,splits", "includeAdjustedClose": "true"})
+    """(Tageskurse wie in HEAD, Währung)"""
+    q = urllib.parse.urlencode({"period1": int(START.timestamp()), "period2": int(time.time()), "interval": "1d",
+                                "events": "div,splits", "includeAdjustedClose": "true"})
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?{q}"
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": net.BOT}), timeout=30) as r:
@@ -65,27 +82,28 @@ def fetch(symbol: str) -> tuple[list[list], str]:
         raise
     quote, off = res["indicators"]["quote"][0], res["meta"].get("gmtoffset", 0)
     adj = (res["indicators"].get("adjclose") or [{}])[0].get("adjclose") or quote.get("close") or []
-    out = []
-    for i, ts in enumerate(res.get("timestamp") or []):
+    stamps = res.get("timestamp") or []
+    factors, out = as_traded(stamps, (res.get("events") or {}).get("splits") or {}), []
+    for i, ts in enumerate(stamps):
         row = [quote[k][i] for k in ("high", "low", "close")] + [adj[i]]
         if None not in row and min(row) > 0:
-            out.append([datetime.fromtimestamp(ts + off, timezone.utc).date().isoformat(), *row, quote["volume"][i] or 0])
+            out.append([datetime.fromtimestamp(ts + off, timezone.utc).date().isoformat(), *row, quote["volume"][i] or 0, row[2] * factors[i]])
     return out, res["meta"].get("currency") or ""
 
 
-def load_all(folder: Path) -> None:
-    info = json.loads((folder / "aktien.json").read_text())
+def load_all(folder: Path, symbols: list[str]) -> None:
+    """Lädt nach folder/kurse und merkt sich den Stand in folder/stand.json."""
     target, state = folder / "kurse", folder / "stand.json"
-    target.mkdir(exist_ok=True)
+    target.mkdir(parents=True, exist_ok=True)
     done = json.loads(state.read_text()) if state.exists() else {}  # Kürzel -> Währung oder Grund, warum es keine Kurse gibt
-    todo = [s for s in [*EXTRA, *info] if s not in done]
+    todo = [s for s in symbols if s not in done]
     for n, s in enumerate(todo, 1):
         try:
             rows, currency = fetch(s)
             if len(rows) < 30:
                 raise ValueError("zu wenig Kurse")
             with gzip.open(target / f"{s}.csv.gz", "wt", newline="") as fh:
-                csv.writer(fh).writerows([["date", "high", "low", "close", "adj", "volume"], *rows])
+                csv.writer(fh).writerows([HEAD, *rows])
             done[s] = currency
         except Refused as exc:
             print(f"Abgebrochen nach {n - 1} von {len(todo)}: {exc}")
@@ -114,7 +132,8 @@ def finish(folder: Path) -> list[str]:
     keep = {s: {"land": info[s]["land"], "waehrung": done[s]} for s in best.values() if done[s] in ("EUR", "GBp", "GBP", "SEK", "NOK", "DKK", "CHF", "USD")}
     (folder / "aktien-mit-kursen.json").write_text(json.dumps(keep))
     firms = {(v["land"], v["firma"]) for v in info.values()}
-    return [f"{land}: {sum(k[0] == land for k in firms)} Firmen auf der Liste, {sum(v['land'] == land for v in keep.values())} mit Kursen" for land in sorted({k[0] for k in firms})]
+    return [f"{land}: {sum(k[0] == land for k in firms)} Firmen auf der Liste, {sum(v['land'] == land for v in keep.values())} mit Kursen"
+            for land in sorted({k[0] for k in firms})]
 
 
 def main(folder: Path, what: str) -> None:
@@ -125,7 +144,7 @@ def main(folder: Path, what: str) -> None:
         (base / "aktien.json").write_text(json.dumps(info))
         print("\n".join([f"{len(info)} Aktien", *notes]))
     else:
-        load_all(base)
+        load_all(base, [*EXTRA, *json.loads((base / "aktien.json").read_text())])
         print("\n".join(finish(base)))
 
 

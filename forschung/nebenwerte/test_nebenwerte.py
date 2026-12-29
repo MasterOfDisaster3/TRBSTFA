@@ -15,7 +15,7 @@ def daily(n=600, seed=0, start="2004-01-01"):
     rng = np.random.default_rng(seed)
     p = 10 * np.exp(np.cumsum(rng.normal(0, 0.01, n)))
     day = pd.bdate_range(start, periods=n)
-    return pd.DataFrame({"high": p * 1.005, "low": p * 0.995, "close": p, "adj": p, "volume": 20000.0}, day)
+    return pd.DataFrame({"high": p * 1.005, "low": p * 0.995, "close": p, "adj": p, "volume": 20000.0, "roh": p}, day)
 
 
 def test_ausreisser_fallen_weg_und_dauerhafte_spruenge_kuerzen_die_reihe():
@@ -33,7 +33,7 @@ def test_merkmale_kennen_nur_die_vergangenheit():
     fx = pd.Series(1.0, pd.date_range("2003-01-01", "2026-12-31"))
     a, *_ = nw.features(d, fx, MONTHS)
     changed = d.copy()
-    changed.loc["2005-07-01":, ["high", "low", "close", "adj"]] *= 1.3
+    changed.loc["2005-07-01":, ["high", "low", "close", "adj", "roh"]] *= 1.3
     b, *_ = nw.features(changed, fx, MONTHS)
     i = MONTHS.get_loc(pd.Period("2005-06"))
     for k in ("adj", "price", "turnover", "share", "spread"):
@@ -42,8 +42,17 @@ def test_merkmale_kennen_nur_die_vergangenheit():
     assert a["exec"][i] == d["adj"]["2005-07-01"] and a["late"][i] == d["adj"]["2005-07-08"]
 
 
+def test_mindestkurs_nimmt_den_damaligen_kurs():
+    d = daily()
+    d["roh"] = d["close"] / 100  # später 100 zu 1 zusammengelegt
+    f, *_ = nw.features(d, pd.Series(1.0, pd.date_range("2003-01-01", "2026-12-31")), MONTHS)
+    assert np.nanmax(f["price"]) < 1 < np.nanmin(f["adj"]) and np.nanmedian(f["turnover"]) > 1e5
+
+
 def test_nicht_gehandelt_heisst_nicht_kaufbar():
     d = daily()
+    still = d.loc["2005-06-30", "close"]
+    d.loc["2005-07-01":"2005-07-12", ["high", "low", "close", "adj", "roh"]] = still
     d.loc["2005-07-01":"2005-07-12", "volume"] = 0
     f, *_ = nw.features(d, pd.Series(1.0, pd.date_range("2003-01-01", "2026-12-31")), MONTHS)
     assert f["alive"][MONTHS.get_loc(pd.Period("2005-06"))] == 0 and f["alive"][MONTHS.get_loc(pd.Period("2005-05"))] == 1
@@ -134,12 +143,12 @@ def test_teil_a_und_teil_b_laufen_durch(tmp_path):
     for i in range(48):
         land, cur = [("DE", "EUR"), ("SE", "SEK"), ("GB", "GBp"), ("FR", "EUR")][i % 4]
         d = daily(5900, seed=i, start="2004-01-02")
-        d[["high", "low", "close", "adj"]] *= {"EUR": 1, "SEK": 10, "GBp": 85}[cur]
+        d[["high", "low", "close", "adj", "roh"]] *= {"EUR": 1, "SEK": 10, "GBp": 85}[cur]
         info[f"A{i}"] = {"land": land, "waehrung": cur}
         write(tmp_path / "europa" / "kurse" / f"A{i}.csv.gz", d)
     for cur, rate in (("SEK", 10.0), ("GBP", 0.85)):
         d = daily(5900)
-        d[["high", "low", "close", "adj"]] = rate
+        d[["high", "low", "close", "adj", "roh"]] = rate
         write(tmp_path / "europa" / "kurse" / f"EUR{cur}=X.csv.gz", d)
     (tmp_path / "europa" / "aktien-mit-kursen.json").write_text(json.dumps(info))
     x, country, months, notes = nw.load(tmp_path)
@@ -152,5 +161,5 @@ def test_teil_a_und_teil_b_laufen_durch(tmp_path):
 def write(path, d):
     with gzip.open(path, "wt", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["date", "high", "low", "close", "adj", "volume"])
+        w.writerow(["date", *d.columns])
         w.writerows([day.date().isoformat(), *row] for day, row in zip(d.index, d.to_numpy().tolist()))

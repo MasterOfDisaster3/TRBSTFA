@@ -46,3 +46,7 @@ Kosten, denn etwas nicht zu kaufen, kostet nichts.
 - Alte und neue ISIN einer Firma laufen unter einem Kürzel. Meldungen über 25 % sind Tippfehler und fallen weg.
 - Die Hürde für „belegt“ steigt von 3,3 auf 3,5, weil die Landkarte viele Aussagen dazugebracht hat.
 - Frankreich wird einmal gerechnet, Nordeuropa später einmal für sich.
+- Veröffentlicht ein Halter am selben Tag mehrere Meldungen, gilt die mit der jüngsten Position. Was nachgereicht wird, obwohl schon eine jüngere Position
+  bekannt ist, zählt nicht.
+- Der Mindestkurs gilt für den damaligen Kurs. Yahoo rechnet alte Kurse nach einer Zusammenlegung hoch (Atos stünde dann bei 10.000 Euro). Ein Filter auf
+  diese Kurse wüsste, wer später abgestürzt ist. Die Teilungen werden deshalb mitgeladen und herausgerechnet.

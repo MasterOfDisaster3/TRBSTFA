@@ -28,7 +28,8 @@ Dazu gezeigt: wie groß diese Firmen in Europa sind und welche Kosten je Order d
   Börse, ohne Fonds und Investment-Trusts. Kurse von Yahoo, alles in Euro.
 - **Größe:** nach dem üblichen Tagesumsatz der letzten sechs Monate (Median). *Klein* 50.000 bis 1 Million Euro, *mittel* bis 10 Millionen, *groß* darüber.
   Das ist zu jedem Zeitpunkt bekannt und sagt zugleich, was handelbar ist.
-- **Zulässig:** an mindestens 90 % der Tage gehandelt, Kurs ab 1 Euro, zwölf Monate Vorgeschichte.
+- **Zulässig:** an mindestens 90 % der Tage gehandelt, damaliger Kurs ab 1 Euro (spätere Teilungen und Zusammenlegungen herausgerechnet), zwölf Monate
+  Vorgeschichte.
 - **Regel:** Am Monatsende nach dem Kursanstieg der letzten zwölf Monate ohne den jüngsten Monat ordnen. Kaufen, was unter den besten 20 % seiner Größe liegt.
   Halten, bis es nicht mehr zur besseren Hälfte gehört. Bestehendes wird nicht umgeschichtet, nur eine Position über dem Dreifachen des Durchschnitts wird
   gekürzt.

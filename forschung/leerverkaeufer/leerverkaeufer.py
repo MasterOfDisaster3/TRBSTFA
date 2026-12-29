@@ -1,7 +1,9 @@
 """Laufen Aktien mit großen Leerverkaufspositionen schlechter? (Prüfplan: README.md)
 
-Aufruf: python leerverkaeufer.py ORDNER [nur-abdeckung]
-Liest ORDNER/short: die Meldungen, kuerzel_LAND.csv (isin, kuerzel) und kurse/KÜRZEL.csv.gz. Mit nur-abdeckung zählt es nur.
+Aufruf: python leerverkaeufer.py ORDNER laden            Kurse nach ORDNER/short/roh/kurse, langsam
+        python leerverkaeufer.py ORDNER nur-abdeckung    zählt nur
+        python leerverkaeufer.py ORDNER
+Liest ORDNER/short: die Meldungen, kuerzel_LAND.csv (isin, kuerzel) und die Kurse samt damaligem Kurs.
 """
 
 from __future__ import annotations
@@ -12,13 +14,13 @@ import io
 import json
 import re
 import sys
-import urllib.parse
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "landkarte"))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / k) for k in ("landkarte", "nebenwerte")]
+import kurse_europa as ke  # noqa: E402
 from landkarte import alpha, num, pct  # noqa: E402
 
 LEAST, STRONG, WAIT, MIN_STOCKS = 0.5, 3.0, 12, 10
@@ -29,9 +31,13 @@ KINDS = {"leer": "mit Leerverkäufern", "stark": "Summe ab 3 %", "beendet": "ger
 
 
 def open_positions(rows: pd.DataFrame, weeks: pd.DatetimeIndex, isins: list[str]) -> tuple[np.ndarray, np.ndarray]:
-    """(Summe der offenen Positionen in Prozent, je zuvor veröffentlicht) je Woche und Aktie. rows: halter, isin, anteil, von, bis."""
-    rows = rows[rows["isin"].isin(isins)].sort_values(["halter", "isin", "von"], kind="stable").reset_index(drop=True)
-    following = rows.groupby(["halter", "isin"])["von"].shift(-1)  # eine neue Meldung ersetzt die alte
+    """(Summe der offenen Positionen in Prozent, je zuvor veröffentlicht) je Woche und Aktie. rows: halter, isin, position, anteil, von, bis.
+
+    Am selben Tag zählt die Meldung mit der jüngsten Position. Was nachgereicht wird, obwohl schon eine jüngere bekannt ist, zählt nicht."""
+    who = ["halter", "isin"]
+    rows = rows[rows["isin"].isin(isins)].sort_values([*who, "von", "position"], kind="stable")
+    rows = rows[rows["position"] >= rows.groupby(who)["position"].cummax()].reset_index(drop=True)
+    following = rows.groupby(who)["von"].shift(-1)  # eine neue Meldung ersetzt die alte
     end = pd.concat([rows["bis"], following], axis=1).min(axis=1)
     col = {s: j for j, s in enumerate(isins)}
     total, seen = np.zeros((len(weeks), len(isins))), np.zeros((len(weeks), len(isins)), bool)
@@ -103,9 +109,9 @@ def verdicts(per: dict[str, dict]) -> dict[str, dict]:
 
 
 def report(per: dict[str, dict], notes: list[str]) -> str:
-    head = ["Land", "Aktien", "im Schnitt je Woche", "Alpha pro Jahr gegen freie", "t", "bis 2019 und ab 2020", "Abstand pro Jahr", "Beta", "Urteil"]
+    head = ["Land", "Aktien", "im Schnitt je Woche", "Wochen", "Alpha pro Jahr gegen freie", "t", "bis 2019 und ab 2020", "Abstand pro Jahr", "Beta", "Urteil"]
     out = ["# Leerverkäufer in Europa", "", *notes, "", "| " + " | ".join(head) + " |", "| --- " * len(head) + "|"]
-    out += [f"| {c} | {KINDS[k]} | {v['aktien']:.0f} neben {v['frei']:.0f} freien | {pct(v['alpha'])} | {num(v['t'])} | "
+    out += [f"| {c} | {KINDS[k]} | {v['aktien']:.0f} neben {v['frei']:.0f} freien | {v['wochen']} | {pct(v['alpha'])} | {num(v['t'])} | "
             f"{pct(v['haelften'][0])} und {pct(v['haelften'][1])} | {pct(v['abstand'])} | {num(v['beta'])} | {v['urteil']} |"
             for c, kinds in per.items() for k, v in kinds.items()]
     return "\n".join(out) + "\n"
@@ -121,7 +127,7 @@ def france(path: Path) -> pd.DataFrame:
     day = lambda c: pd.to_datetime(d[c], errors="coerce", dayfirst="/" in str(d[c].dropna().iloc[0]))
     return pd.DataFrame({"halter": d[find("detenteur")].str.strip(), "isin": d[find("isin")].str.strip(),
                          "anteil": pd.to_numeric(d[find("ratio|quote")].str.replace(",", "."), errors="coerce"),
-                         "von": day(find("debut.*publication")), "bis": day(find("fin.*publication"))}).dropna(subset=["isin", "anteil", "von"])
+                         "position": day(find("debut (de )?position")), "von": day(find("debut.*publication")), "bis": day(find("fin.*publication"))}).dropna(subset=["isin", "anteil", "position", "von"])
 
 
 def _utf8(raw: bytes) -> bool:
@@ -136,17 +142,18 @@ COUNTRIES = {"Frankreich": ("fr", "frankreich.csv", france, "EUR")}
 
 
 def prices(folder: Path, symbols: list[str]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    parts = {"close": {}, "adj": {}, "umsatz": {}}
+    """(damaliger Kurs, bereinigter Kurs, Umsatz)"""
+    parts = {"roh": {}, "adj": {}, "umsatz": {}}
     for s in symbols:
-        path = next((p for p in (folder / f"{s}.csv.gz", folder / f"{urllib.parse.quote(s)}.csv.gz") if p.exists()), None)
-        if path is None:
+        path = folder / f"{s}.csv.gz"
+        if not path.exists():
             continue
         with gzip.open(path, "rt", newline="") as fh:
             d = pd.DataFrame(list(csv.DictReader(fh)))
         d = d.set_index(pd.DatetimeIndex(d.pop("date"))).astype(float)
         d = d[~d.index.duplicated(keep="last")]
-        parts["close"][s], parts["adj"][s], parts["umsatz"][s] = d["close"], d["adj"], d["close"] * d["volume"]
-    close, adj, turnover = (pd.DataFrame(parts[k]).sort_index() for k in ("close", "adj", "umsatz"))
+        parts["roh"][s], parts["adj"][s], parts["umsatz"][s] = d["roh"], d["adj"], d["close"] * d["volume"]
+    close, adj, turnover = (pd.DataFrame(parts[k]).sort_index() for k in ("roh", "adj", "umsatz"))
     busy = adj.notna().sum(axis=1) >= 0.3 * adj.notna().sum(axis=1).rolling(20, min_periods=1).max()  # Feiertage mit einzelnen Kursen
     return close[busy], adj[busy], turnover[busy]
 
@@ -157,11 +164,16 @@ def load(folder: Path, country: str) -> tuple[pd.DataFrame, tuple, list[str]]:
     rows = parse(folder / "short" / name)
     wrong = rows["anteil"] > NONSENSE
     symbol = pd.read_csv(folder / "short" / f"kuerzel_{code}.csv", dtype=str).dropna(subset=["isin", "kuerzel"]).set_index("isin")["kuerzel"]
-    p = prices(folder / "short" / "kurse", sorted(set(symbol)))
+    p = prices(folder / "short" / "roh" / "kurse", sorted(set(symbol)))
     known = rows["isin"].map(symbol).where(lambda x: x.isin(p[0].columns))
     notes = [f"{country}: {len(rows)} Meldungen zu {rows['isin'].nunique()} ISIN, {known.notna().mean():.0%} davon mit Kursen ({p[0].shape[1]} Aktien), "
              f"{int(wrong.sum())} unsinnige Meldungen weggelassen."]
     return rows.assign(isin=known)[~wrong & known.notna()], p, notes
+
+
+def symbols(folder: Path) -> list[str]:
+    lists = [pd.read_csv(folder / "short" / f"kuerzel_{code}.csv", dtype=str)["kuerzel"].dropna() for code, *_ in COUNTRIES.values()]
+    return sorted(set(pd.concat(lists)))
 
 
 def main(folder: Path, only_count: bool) -> None:
@@ -183,4 +195,8 @@ def main(folder: Path, only_count: bool) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).expanduser(), "nur-abdeckung" in sys.argv)
+    where = Path(sys.argv[1]).expanduser()
+    if "laden" in sys.argv:
+        ke.load_all(where / "short" / "roh", symbols(where))
+    else:
+        main(where, "nur-abdeckung" in sys.argv)

@@ -108,18 +108,19 @@ def half_spread(high: np.ndarray, low: np.ndarray, close: np.ndarray) -> np.ndar
 
 
 def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[dict[str, np.ndarray], int, int]:
-    """Je Monat, was am Monatsende bekannt war, und die Kurse der Ausführung danach. d: date, high, low, close, adj, volume."""
+    """Je Monat, was am Monatsende bekannt war, und die Kurse der Ausführung danach. d: high, low, close, adj, volume, roh (damaliger Kurs)."""
     ok, spikes, start = clean(d["close"].to_numpy(), d["adj"].to_numpy())
     d = d[ok & (np.arange(len(d)) >= start)]
     rate = fx.reindex(d.index, method="ffill").to_numpy()
-    price, adj, vol = d["close"].to_numpy() * rate, d["adj"].to_numpy() * rate, d["volume"].to_numpy()
-    turnover, traded = pd.Series(price * vol), pd.Series((vol > 0).astype(float))
+    close, price, adj, vol = d["close"].to_numpy(), d["roh"].to_numpy() * rate, d["adj"].to_numpy() * rate, d["volume"].to_numpy()
+    moved = np.concatenate(([False], close[1:] != close[:-1])) | (d["high"].to_numpy() > d["low"].to_numpy())  # Yahoo rundet kleine Umsätze auf null
+    turnover, traded = pd.Series(close * rate * vol), pd.Series(((vol > 0) | moved).astype(float))
     median, share = turnover.rolling(WINDOW).median().to_numpy(), traded.rolling(WINDOW).mean().to_numpy()
     spread = pd.Series(half_spread(d["high"].to_numpy(), d["low"].to_numpy(), d["close"].to_numpy())).shift(1).rolling(WINDOW, min_periods=60).mean().to_numpy()
     day = d.index.to_numpy()
     starts = (months + 1).to_timestamp().to_numpy()  # erster Tag des Folgemonats
     out = {k: np.full(len(months), np.nan) for k in ("adj", "price", "turnover", "share", "spread", "exec", "late", "alive")}
-    live = np.flatnonzero(vol > 0)
+    live = np.flatnonzero((vol > 0) | moved)
     for i, s in enumerate(starts):
         last = np.searchsorted(day, s) - 1
         if last < 0:
