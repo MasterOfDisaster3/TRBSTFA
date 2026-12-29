@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,367.00 |
+| Startkapital | 10,000.00 | 9,369.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,401.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,401.93** |
+| Liquidität (Cash) | 10,037.29 | 9,403.94 |
+| **Depotwert gesamt** | **10,037.29** | **9,403.94** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.46 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.48 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9369 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.94
-- MSFT (aufwaerts): hold – Kurs 462.14
-- NVDA (volatil): hold – Kurs 141.35
-- AMZN (aufwaerts): hold – Kurs 274.13
-- GOOGL (abwaerts): hold – Kurs 288.24
-- META (aufwaerts): hold – Kurs 726.05
-- JPM (seitwaerts): hold – Kurs 311.67
-- XOM (aufwaerts): hold – Kurs 163.10
-- KO (aufwaerts): hold – Kurs 94.25
+- AAPL (aufwaerts): hold – Kurs 344.12
+- MSFT (aufwaerts): hold – Kurs 461.60
+- NVDA (volatil): hold – Kurs 141.45; 1 neue Meldung(en), Sprachmodell: unveraendert (keine klaren Kursrelevanten Informationen in den Schlagzeilen)
+- AMZN (aufwaerts): hold – Kurs 273.98
+- GOOGL (abwaerts): hold – Kurs 288.44; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile behandelte technische und marktliche Entwicklungen, die sowohl für Google als auch für andere Unternehmen relevant sind. Der Fokus liegt auf der stabilen Finanzierung des Unternehmens im Kontext steigender Investitionen in AI. Dies ist kein kürzfristiges Kursbewegungsmotiv, da die St)
+- META (aufwaerts): hold – Kurs 726.01
+- JPM (seitwaerts): hold – Kurs 311.78
+- XOM (aufwaerts): hold – Kurs 163.06; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet nur auf einen positiven Leistungsbericht für den Jahrzehntsbereich hin und weist keine kürzfristigen Kursbewegungen oder Risiken auf. Die strategische Routine bleibt unverändert, da die Strategie auf Tageskerzen basiert und die nächste Kerze erst am Tagesabschluss sichtbar wir)
+- KO (aufwaerts): hold – Kurs 94.27
 - SPY (aufwaerts): hold – Kurs 737.99
-- SH (abwaerts): hold – Kurs 33.26
-- PSQ (abwaerts): hold – Kurs 26.44
-- ANT (ipo): hold – IPO: abwarten – Kurs 157.12 außerhalb der Kaufzone 146.08–151.82, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 387.57
-- PLTR (aufwaerts): hold – Kurs 207.28
-- COIN (abwaerts): hold – Kurs 98.30
-- AMD (aufwaerts): hold – Kurs 479.67
-- SMCI (abwaerts): hold – Kurs 26.86
+- SH (abwaerts): hold – Kurs 33.24
+- PSQ (abwaerts): hold – Kurs 26.43
+- ANT (ipo): hold – IPO: abwarten – Kurs 157.07 außerhalb der Kaufzone 146.07–151.81, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 388.61; 3 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen berichten über verschiedene Themen, die für Tesla nicht unbedingt Kursrelevant sind. Das SEC-Settlement und die Kommentare von Brett Winton haben ein negatives Signal für Tesla, aber es ist noch zu früh, um eine Entscheidung zu treffen. Die Meldung von Jim Cramer bezieht sich )
+- PLTR (aufwaerts): hold – Kurs 207.73
+- COIN (abwaerts): hold – Kurs 98.05
+- AMD (aufwaerts): hold – Kurs 480.03
+- SMCI (abwaerts): hold – Kurs 26.76
 
 ## Portfolio (gehaltene Wertpapiere)
 
