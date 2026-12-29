@@ -61,6 +61,10 @@ trading-bot
 Terminal kann danach zu, die App läuft im Hintergrund weiter. `trading-bot stop` beendet sie, der Handel läuft in seinem
 eigenen Dienst weiter. Sie ist nur auf diesem Rechner erreichbar.
 
+**Auf dem Mac ohne Terminal:** `trading-bot einrichten` legt TRB-STFA einmalig als richtige App in die Programme, mit eigenem Fenster und Symbol.
+Danach genügt ein Klick. Auch die Mitteilungen des Bots kommen dann von ihr, und ein Klick darauf öffnet sie in der App. Gebaut wird sie auf deinem
+Rechner, dafür braucht es die Entwicklerwerkzeuge von Apple (`xcode-select --install`).
+
 Im Gespräch sagst du in eigenen Worten, was du vorhast: Betrag, Ziel, Zeit, wie viel Verlust du verkraftest. Der Denker
 rechnet nach, was realistisch ist, und legt dir passende Einstellungen vor. Wirksam werden sie erst, wenn du zustimmst,
 ab Stufe 7 mit einer zweiten Bestätigung. Notizen aus dem Chart beantwortet er, solange die App läuft.
@@ -257,7 +261,7 @@ In `config.toml` legt jeder Anwender `risk_level` fest. 1 ist sehr defensiv („
 
 ## Meldungen
 
-Der Bot meldet Meilensteine (+5 %, +10 %, +15 % …) und ehrlich auch Verlustschwellen (−3 %, −5 %, −10 % …): als Mitteilung auf dem Mac und optional als Push aufs Handy über die kostenlose App ntfy (ein langer, zufälliger Themenname, eingetragen wie ein [Schlüssel](#schlüssel)).
+Der Bot meldet Meilensteine (+5 %, +10 %, +15 % …) und ehrlich auch Verlustschwellen (−3 %, −5 %, −10 % …): als Mitteilung auf dem Mac, nachzulesen in der App, und optional als Push aufs Handy über die kostenlose App ntfy (ein langer, zufälliger Themenname, eingetragen wie ein [Schlüssel](#schlüssel)).
 
 ## Dauerbetrieb auf dem eigenen Rechner
 

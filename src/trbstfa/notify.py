@@ -1,7 +1,7 @@
 """Meldungen an den Anwender: Meilensteine und Verlustschwellen, ehrlich in beide Richtungen.
 
 Kanäle (alles optional):
-- macOS-Mitteilung (läuft der Bot auf einem Mac, automatisch)
+- macOS-Mitteilung (läuft der Bot auf einem Mac, automatisch), am besten über die eigene App (macapp.py): Ein Klick öffnet sie dort
 - ntfy (kostenlose Push-App fürs Handy, ohne Konto): unter Einstellungen (oder als Umgebungsvariable TRBSTFA_NTFY_TOPIC)
   einen langen, zufälligen Themennamen eintragen und in der ntfy-App abonnieren. Der Text geht über ntfy.sh.
 """
@@ -11,8 +11,11 @@ from __future__ import annotations
 import platform
 import subprocess
 import urllib.request
+from pathlib import Path
 
 from . import vault
+from .paths import data_dir
+from .settings import number
 
 GAIN_STEPS = [5, 10, 15, 20, 25, 30, 40, 50, 75, 100]
 LOSS_STEPS = [-3, -5, -10, -15, -20, -30]
@@ -24,28 +27,39 @@ def milestones(ret_pct: float, reached: list[int]) -> list[int]:
     return hits
 
 
-def message(step: int, ret_pct: float, total: float, start: float) -> tuple[str, str]:
+def message(step: int, ret_pct: float, total: float, start: float, paper: bool = True) -> tuple[str, str]:
+    depot = "Paper Trading mit Spielgeld" if paper else "Dein Depot"
+    stand = f"{depot}: {number(total, 2)} statt {number(start, 2)} zum Start, das sind {'+' if ret_pct >= 0 else '−'}{number(abs(ret_pct))} %."
     if step > 0:
-        return (f"TRBSTFA: +{step} % erreicht",
-                f"Glückwunsch! Dein Depot steht bei {ret_pct:+.1f} %: {total:,.2f} statt {start:,.2f} Startkapital. "
-                "Dein Geld hat etwas Cooles gemacht.")
-    return (f"TRBSTFA: {step} % Verlust",
-            f"Achtung: Dein Depot steht bei {ret_pct:+.1f} %: {total:,.2f} statt {start:,.2f} Startkapital. "
-            "Der Bot begrenzt Verluste mit Stops und prüft seine Strategien; ein Blick ins Dashboard lohnt sich.")
+        return f"Glückwunsch, {step} % im Plus", stand
+    return f"Depot {-step} % im Minus", f"{stand} Die Stops laufen weiter."
 
 
-def send(title: str, body: str) -> list[str]:
+def fuer(state: Path):
+    """Der Versand für das Depot in diesem Ordner. Nur der Dauerbetrieb gibt ihn weiter: Ein Test oder Probelauf, der ein erfundenes Depot
+    rechnet, darf den Anwender nicht erschrecken."""
+    return lambda title, body, t: send(title, body, data_dir(state), t)
+
+
+def send(title: str, body: str, daten: Path, t: int) -> list[str]:
+    """Gibt die Kanäle zurück, die es angenommen haben."""
     sent = []
-    if platform.system() == "Darwin":
-        script = f'display notification {body!r} with title {title!r}'.replace("'", '"')
-        try:
-            subprocess.run(["osascript", "-e", script], timeout=10, capture_output=True)
-            sent.append("Mac")
-        except Exception:
-            pass
+    if platform.system() == "Darwin" and _mac(title, body, daten, t):
+        sent.append("Mac")
     if push(title, body):
         sent.append("ntfy")
     return sent
+
+
+def _mac(title: str, body: str, daten: Path, t: int) -> bool:
+    from . import macapp
+    try:
+        if macapp.installiert():  # gehört sie zu einem anderen Ordner, ist das hier eine Kopie und schweigt
+            return (app := macapp.zustaendig(daten)) is not None and macapp.melden(app, daten, title, body, t)
+        script = ("on run a", "display notification (item 2 of a) with title (item 1 of a)", "end run")
+        return subprocess.run(["osascript", *(x for line in script for x in ("-e", line)), title, body], timeout=10, capture_output=True).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def push(title: str, body: str) -> bool:

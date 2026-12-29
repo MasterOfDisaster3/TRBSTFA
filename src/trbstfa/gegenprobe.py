@@ -19,7 +19,7 @@ from .data import load_csv
 from .fees import FeeModel
 from .lab import WARMUP
 from .models import Bar
-from .werkstatt import GRENZE, MIN_TAGE, MIN_TRADES, SIGNIFIKANT, Abschnitt, Ergebnis, Markt, Werkstatt, _quartal, beleg
+from .werkstatt import GRENZE, MIN_TAGE, MIN_TRADES, SIGNIFIKANT, Abschnitt, Ergebnis, Werkstatt, _quartal, beleg
 
 ORDNER, AB = "gegenprobe", "ab.json"
 MIN_AKTIEN = 50
