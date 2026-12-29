@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,408.00 |
+| Startkapital | 10,000.00 | 9,412.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,443.08 |
-| **Depotwert gesamt** | **10,037.29** | **9,443.08** |
+| Liquidität (Cash) | 10,037.29 | 9,447.10 |
+| **Depotwert gesamt** | **10,037.29** | **9,447.10** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.10 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.12 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9408 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9412 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.12
-- MSFT (aufwaerts): hold – Kurs 460.79
-- NVDA (volatil): hold – Kurs 139.74
-- AMZN (aufwaerts): hold – Kurs 273.45
-- GOOGL (abwaerts): hold – Kurs 285.58
-- META (aufwaerts): hold – Kurs 721.66
-- JPM (seitwaerts): hold – Kurs 310.92
-- XOM (aufwaerts): hold – Kurs 163.09
-- KO (aufwaerts): hold – Kurs 94.75
-- SPY (seitwaerts): hold – Kurs 735.35
+- AAPL (aufwaerts): hold – Kurs 343.16
+- MSFT (aufwaerts): hold – Kurs 460.71
+- NVDA (volatil): hold – Kurs 139.71
+- AMZN (aufwaerts): hold – Kurs 273.42
+- GOOGL (abwaerts): hold – Kurs 285.65; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf die Wettbewerbslage in der AI-Industrie und haben keinen direkten Einfluss auf Google. Sie betreffen mehrere Unternehmen und sind eher technische und marktliche Entwicklungen. Die negativen Makro-Indikatoren wie der fallende Erdgaspreis könnten indirekt relev)
+- META (aufwaerts): hold – Kurs 721.67
+- JPM (seitwaerts): hold – Kurs 310.98
+- XOM (aufwaerts): hold – Kurs 163.21
+- KO (aufwaerts): hold – Kurs 94.74
+- SPY (seitwaerts): hold – Kurs 735.52
 - SH (abwaerts): hold – Kurs 33.37
 - PSQ (abwaerts): hold – Kurs 26.59
-- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.33–150.32 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 383.16; 1 neue Meldung(en), Sprachmodell: unveraendert (neue Schlagzeilen deuten weder entschieden positiv noch negativ auf TSLA ein. Sie berichten über andere Firmen und potenzielle Trends, aber nicht über TSLA selbst.)
-- PLTR (aufwaerts): hold – Kurs 207.20
-- COIN (abwaerts): hold – Kurs 95.21; 1 neue Meldung(en), Regel: unveraendert (Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig))
-- AMD (aufwaerts): hold – Kurs 476.61; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- SMCI (abwaerts): hold – Kurs 26.31
+- ANT (ipo): hold – IPO: abwarten – Kurs 150.93 außerhalb der Kaufzone 145.46–150.58, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 383.42
+- PLTR (aufwaerts): hold – Kurs 207.26
+- COIN (abwaerts): hold – Kurs 95.17
+- AMD (aufwaerts): hold – Kurs 476.74
+- SMCI (abwaerts): hold – Kurs 26.33
 
 ## Portfolio (gehaltene Wertpapiere)
 
