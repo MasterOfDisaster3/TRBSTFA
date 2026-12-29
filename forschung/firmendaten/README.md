@@ -116,18 +116,26 @@ neuen Aktien aus Teil 5, die S&P-500-Aktien stehen nur zum Vergleich daneben.
 Belegt ab t = 3,1 (inzwischen höchstens 27 Aussagen) mit gleicher Richtung in beiden Hälften (bis 2015 und ab 2016), Kandidat ab t = 2,0. Fehlende Firmen, die es
 heute nicht mehr gibt, machen vor allem „Meiden“ harmloser, als es war.
 
-### Teil 7: Was hat sich am Text geändert? (festgelegt am 29.12.2026, bevor die Texte geladen waren)
+### Teil 7: Was hat sich am Text geändert? (festgelegt am 29.12.2026)
 
-Firmen schreiben ihre Quartals- und Jahresberichte meist fast wortgleich fort. Ändern sie den Text stark, stecken dahinter oft schlechte Nachrichten, die der Markt erst
-spät bemerkt ([Cohen, Malloy, Nguyen 2020](https://doi.org/10.1111/jofi.12885), US-Aktien 1995 bis 2014). Geprüft wird, ob das bei S&P-500-Aktien noch gilt.
-- **Ähnlichkeit:** Kosinus der Worthäufigkeiten zwischen einem Bericht und dem der gleichen Art ein Jahr davor (10-K mit 10-K, 10-Q mit dem 10-Q desselben
-  Quartals, 330 bis 400 Tage Abstand). Gezählt werden Wörter ab drei Buchstaben, keine Zahlen.
-- **Wertung:** Rang der Ähnlichkeit unter allen Berichten derselben Art aus den zwölf Monaten davor. Sie zählt ab dem Handelstag nach der Einreichung, höchstens 200 Tage.
+Firmen schreiben ihre Quartals- und Jahresberichte meist fast wortgleich fort. Ändern sie den Text stark, stecken dahinter oft schlechte Nachrichten, die der
+Markt erst spät bemerkt ([Cohen, Malloy, Nguyen 2020](https://doi.org/10.1111/jofi.12885), US-Aktien 1995 bis 2014). Geprüft wird, ob das bei S&P-500-Aktien
+noch gilt.
+- **Text:** nur Lagebericht (Management's Discussion) und Risikofaktoren aus 10-K und 10-Q. Ohne auffindbaren Lagebericht zählt ein Bericht nicht.
+- **Ähnlichkeit:** Kosinus der Worthäufigkeiten zwischen einem Bericht und dem der gleichen Art, der 330 bis 400 Tage davor eingereicht wurde, gemittelt über
+  die Abschnitte, die es in beiden gibt. Gezählt werden Wörter ab drei Buchstaben, keine Zahlen.
+- **Wertung:** Rang der Ähnlichkeit unter allen Berichten derselben Art aus den zwölf Monaten davor. Sie zählt ab dem Handelstag nach der Einreichung,
+  höchstens 200 Tage. Wochen mit weniger als 100 bewerteten Aktien fallen aus.
 - **Kaufen:** die 50 Aktien mit den am wenigsten geänderten Berichten, gerechnet wie die Körbe in Teil 1, 2006 bis 2026, Hälften bis 2015 und ab 2016.
 - **Meiden:** das am stärksten geänderte Fünftel der Berichte, gemessen wie in Teil 3 ohne Kosten. Das wäre nur eine Warnung.
 
-Belegt ab t = 3,1 (höchstens 29 Aussagen), sonst dieselben Bedingungen wie in Teil 1 und 3. Kandidat ab t = 2,0. Die Texte gibt es nur für Firmen, die heute noch groß sind. Das
-hebt alle Renditen und kann „Meiden“ harmloser erscheinen lassen, als es war.
+Belegt ab t = 3,1 (höchstens 29 Aussagen), sonst dieselben Bedingungen wie in Teil 1 und 3. Kandidat ab t = 2,0.
+
+Der erste Plan (Commit 81e94f1) nahm den ganzen Text. Nach dem Laden, aber vor jeder Rechnung mit Kursen, zeigte sich: Seit 2019 fehlen in dieser Sammlung
+Bilanz und Anhang, weil beim Umwandeln alle markierten Datenfelder verloren gingen. Ein Vergleich des ganzen Textes hätte diese Umstellung gemessen. Außerdem
+fehlen alle Berichte vom 13.07. bis 31.12.2019 und vom 14.07. bis 31.12.2022, also auch die Vergleiche ein Jahr danach. Vor dem Test wird ohne Renditen
+geprüft, ob die Abschnitte gefunden werden und ob die Ähnlichkeit um 2019 einen Sprung macht. Die Texte gibt es nur für Firmen, die heute noch groß sind (494
+unserer Aktien, 84 % der Indextage bis 2015). Das hebt alle Renditen und kann „Meiden“ harmloser erscheinen lassen, als es war.
 
 ## Was der Test nicht kann
 

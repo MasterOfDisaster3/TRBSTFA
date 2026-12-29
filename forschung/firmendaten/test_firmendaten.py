@@ -316,25 +316,40 @@ class Nachlauf(unittest.TestCase):
 
 
 class Textwandel(unittest.TestCase):
+    def test_abschnitte_auch_mit_inhaltsverzeichnis_und_kopfzeilen(self):
+        lage, risk = "umsatz stieg kräftig " * 400, "wettbewerb und zinsen " * 200
+        k = ("Item 1A.\nRisk Factors\n12\nItem 1B. Unresolved Staff Comments\nItem 7. Management\u2019s Discussion\n30\nItem 7A. Quantitative and\nItem 8. Financial Statements\n"
+             f"ITEM 1A. RISK FACTORS\n{risk}\nITEM 1B. UNRESOLVED STAFF COMMENTS\nNone, see Item 7. Management's Discussion\nPART II\nItem\u00a07.\n \nMANAGEMENT&#8217;S DISCUSSION AND ANALYSIS\n"
+             f"{lage}\nItem 7. Management's Discussion (continued)\n{lage}\nItem 7A. Quantitative and Qualitative Disclosures\nzinsrisiko\nItem 8. Financial Statements\nbilanz")
+        got = tw.sections("10-K", k)
+        self.assertEqual((got["lage"]["umsatz"], got["risiko"]["wettbewerb"]), (800, 200))
+        self.assertNotIn("zinsrisiko", got["lage"])
+        q = f"Item 2. Management's Discussion\n{lage}\nItem 3. Quantitative and\nPART II\nItem 1A. Risk Factors\nkeine Änderung\nItem 2. Unregistered Sales\nItem 6. Exhibits"
+        self.assertEqual(list(tw.sections("10-Q", q)), ["lage"])
+        self.assertEqual(tw.sections("10-K", "Der Lagebericht steht in Anlage 13. " * 500), {})
+
     def test_vergleich_mit_dem_bericht_ein_jahr_davor(self):
         import duckdb
         rng, words = np.random.default_rng(1), ["wort" + a + b for a in "abcdefghij" for b in "abcdefghij"]
         base = list(rng.choice(words, 2000))
+        wrap = {"10-K": "Item 7. Management's Discussion\n{}\nItem 8. Financial Statements\n", "10-Q": "Item 2. Management's Discussion\n{}\nItem 4. Controls\n"}
         rows = []
         for year in (2010, 2011, 2012):
             text = base if year < 2012 else list(rng.choice(words[:20], 2000))
-            rows.append((year, "10-K", f"{year}-12-31", f"{year + 1}-02-20", " ".join(text)))
-            rows.append((year + 50, "10-Q", f"{year}-03-31", f"{year}-05-01", " ".join(base) + f" Umsatz {year}"))
+            rows.append((year, "10-K", f"{year + 1}-02-20", wrap["10-K"].format(" ".join(text)) + f"Bilanz{year} " * 900))
+            rows.append((year + 50, "10-Q", f"{year}-05-01", wrap["10-Q"].format(" ".join(base) + f" 1.{year}")))
+            rows.append((year + 90, "10-Q", f"{year}-08-01", wrap["10-Q"].format("anderes quartal " * 500)))
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "texte").mkdir()
             db = duckdb.connect()
-            db.execute("CREATE TABLE t (accession VARCHAR, cik VARCHAR, form VARCHAR, period_of_report DATE, file_date DATE, text VARCHAR)")
-            db.executemany("INSERT INTO t VALUES (?, '7', ?, ?, ?, ?)", [*rows, rows[0]])
+            db.execute("CREATE TABLE t (accession VARCHAR, cik VARCHAR, form VARCHAR, file_date DATE, text VARCHAR)")
+            db.executemany("INSERT INTO t VALUES (?, '7', ?, ?, ?)", [*rows, rows[0]])
             db.execute(f"COPY t TO '{tmp}/texte/a.parquet' (FORMAT parquet)")
             d = tw.similarities(Path(tmp), [7])
-        got = {(f, f"{t:%Y}"): round(v, 2) for f, t, v in d[["form", "tag", "aehnlich"]].itertuples(index=False)}
-        self.assertEqual({k: v for k, v in got.items() if k[1] != "2013"}, {("10-K", "2012"): 1.0, ("10-Q", "2011"): 1.0, ("10-Q", "2012"): 1.0})
-        self.assertLess(got["10-K", "2013"], 0.6)
+        got = {(f, f"{t:%Y-%m}"): round(v, 2) for f, t, v in d[["form", "tag", "aehnlich"]].itertuples(index=False)}
+        self.assertLess(got.pop(("10-K", "2013-02")), 0.6)
+        self.assertEqual(got, {("10-K", "2012-02"): 1.0, **{("10-Q", f"{y}-{m}"): 1.0 for y in (2011, 2012) for m in ("05", "08")}})
+        self.assertIn("2012", tw.coverage(d))
 
     def rows(self, panel, seed=0):
         rng = np.random.default_rng(seed)
