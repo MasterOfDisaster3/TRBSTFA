@@ -175,7 +175,7 @@ class Circle(unittest.TestCase):
             (Path(tmp) / "lernbuch.json").write_text(json.dumps({"zeit": f"{DAY}T21:20:00+00:00", "versuche": {ka: entry(a)},
                                                                  "beobachtet": {ka: seen(20, 0.8)}, "verworfen": [gone]}))
             rows = learn.gelernt(tmp)
-        self.assertEqual([r["text"] for r in rows], [f"Von 1 laufenden Versuchen liegt {a.title()} vorn (im Aufwärtstrend).", "1 Versuch aussortiert."])
+        self.assertEqual([r["text"] for r in rows], ["Von 1 laufenden Versuchen liegt Trendfolge 5/30 vorn (im Aufwärtstrend).", "1 Versuch aussortiert."])
         self.assertEqual(rows[0]["sicher"], "zu_wenig")
 
 

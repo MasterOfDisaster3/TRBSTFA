@@ -142,20 +142,20 @@ def gelernt(state: Path | str) -> list[dict]:
 
 def _attempts(book: dict, add) -> None:
     """Der Testbetrieb in Sätzen: wer vorn liegt und was herausgefallen ist, je Tag einmal."""
-    from .lernen import pct
+    from .lernen import pct, spec_title
     from .strategies import StrategySpec
     pool, seen, gone = book.get("versuche", {}), book.get("beobachtet", {}), {}
     ahead = max(((seen[k]["vorsprung_pct"], k, e) for k, e in pool.items() if seen.get(k, {}).get("trades", 0) >= 10), default=None, key=lambda x: x[0])
     if ahead and ahead[0] > 0:
         edge, key, e = ahead
-        add("versuche:vorn", book["zeit"], "test", f"Von {len(pool)} laufenden Versuchen liegt {StrategySpec.of(e).title()} vorn "
+        add("versuche:vorn", book["zeit"], "test", f"Von {len(pool)} laufenden Versuchen liegt {spec_title(key)} vorn "
             f"({REGIME_NAMES[e['marktlage']]}).", f"{seen[key]['trades']} Trades auf dem Papier, je Trade {pct(edge)} gegen den Markt", seen[key]["trades"],
             "belegt" if e["stand"] == "bewaehrt" else "zu_wenig", "Neue Versuche entstehen vor allem aus denen, die vorn liegen.")
     for e in book.get("verworfen", []):
         gone.setdefault(e["bis"], []).append(e)
     for day, rows in gone.items():
         add(f"versuche:{day}", f"{day}T21:15:00+00:00", "test", f"{len(rows)} Versuch{'e' if len(rows) > 1 else ''} aussortiert.",
-            f"{StrategySpec.of(rows[-1]).title()}: {rows[-1]['grund']}", sum(e["trades"] or 0 for e in rows), "hinweis", "Neue Versuche nehmen ihren Platz ein.")
+            f"{spec_title(StrategySpec.of(rows[-1]).label() + '|')}: {rows[-1]['grund']}", sum(e["trades"] or 0 for e in rows), "hinweis", "Neue Versuche nehmen ihren Platz ein.")
 
 
 REGIME_NAMES = {"aufwaerts": "im Aufwärtstrend", "abwaerts": "im Abwärtstrend", "seitwaerts": "im Seitwärtsmarkt", "volatil": "bei starken Schwankungen"}

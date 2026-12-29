@@ -21,7 +21,7 @@ from pathlib import Path
 
 from . import rules
 from .lernen import MIN_TRADES as ENOUGH
-from .lernen import REFUTED_T, needed_t, pct, shadow_trades, summary, verdict
+from .lernen import REFUTED_T, needed_t, pct, shadow_trades, spec_title, summary, verdict
 from .levels import Planner
 from .models import Bar
 from .regime import REGIMES, classify
@@ -321,7 +321,7 @@ def uebersicht(state: Path | str) -> list[dict]:
 
     def row(key: str, e: dict, seen: dict) -> dict:
         spec = StrategySpec.of(e)
-        return {"label": spec.label(), "titel": spec.title(), "marktlage": e["marktlage"], "herkunft": e["herkunft"], "aus": e.get("aus"),
+        return {"label": spec.label(), "titel": spec_title(key), "marktlage": e["marktlage"], "herkunft": e["herkunft"], "aus": e.get("aus"),
                 "seit": e["seit"], "trades": seen.get("trades") or 0, "laufend": seen.get("laufend") or 0, "netto_pct": seen.get("netto_pct"),
                 "vorsprung_pct": seen.get("vorsprung_pct"), "kaeufe": bought[key], "stand": e["stand"], "grund": e.get("grund")}
     active = [row(k, e, book.get("beobachtet", {}).get(k) or {}) for k, e in book.get("versuche", {}).items()]

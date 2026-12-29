@@ -122,10 +122,9 @@ def pct(value: float) -> str:
 
 
 def spec_title(key: str) -> str:
-    """Lesbarer Name zu "rsi_reversion(5, 20, 70)|aufwaerts"."""
-    label = key.rpartition("|")[0]
-    spec = StrategySpec.parse(label)
-    return spec.title() if spec else label
+    """„Rücksetzer 5/20/70“ zu "rsi_reversion(5, 20, 70)|aufwaerts"."""
+    from .assistant.present import strategy_name
+    return strategy_name(key.rpartition("|")[0])
 
 
 def _count(n: int) -> str:

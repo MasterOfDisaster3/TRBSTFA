@@ -698,6 +698,8 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
                 lines.append(f"| {symbol} | {o.regime} | {o.action} | – | – | – | – | – | {o.note} |")
     if clear_pending and series:  # voller Lauf: Ergebnis der Ideen festhalten, damit der Agent davon berichten kann
         for idea in waiting:
+            if idea.get("experiment") and not market:
+                continue  # heute keine Beobachtung möglich, morgen noch einmal
             spec = StrategySpec.of(idea)
             adopted = [f"{sym} {regime}" for sym in series for regime, e in repertoire.get(sym, {}).items()
                        if e["family"] == spec.family and tuple(e["params"]) == spec.params]
