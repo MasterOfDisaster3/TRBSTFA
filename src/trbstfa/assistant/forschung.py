@@ -107,12 +107,17 @@ class Forschung:
             if dort:
                 urteil = gegenprobe.urteil(urteil, beste["vorsprung_pct"], beste["zufall_p"], dort["vorsprung_pct"], dort["zufall_p"], len(g),
                                            n * len(werkstatt.HORIZONTE), _kosten(w))
-        row = self._eintragen(buch.BEDINGUNG, a["vermutung"], rules.bedingung_text(node), [kennung], urteil,
-                              {**(beste or {}), **({"gegenprobe": {"aktien": len(g), **dort}} if neu and dort else {})}, lage)
-        return {"versuch": row["id"], "bedingung": row["was"], **ergebnis, **({"gegenprobe": neu} if neu else {}), "urteil": urteil,
+        schon = self._schon(kennung)
+        row = schon or self._eintragen(buch.BEDINGUNG, a["vermutung"], rules.bedingung_text(node), [kennung], urteil,
+                                       {**(beste or {}), **({"gegenprobe": {"aktien": len(g), **dort}} if neu and dort else {})}, lage)
+        return {"versuch": row["id"], **_hinweis(schon), "bedingung": row["was"], **ergebnis, **({"gegenprobe": neu} if neu else {}), "urteil": urteil,
                 "kosten_je_trade_pct": _kosten(w),
                 "lesart": f"danach_pct: Kursänderung ab dem Schluss des Folgetags, ohne Stop, Ziel und Kosten. {self._lesart(n)}{NEUE if neu else ''}",
                 **({"ohne_kurse": fehlt} if fehlt else {})}
+
+    def _schon(self, kennung: str) -> dict | None:
+        """Derselbe Versuch von früher, falls er mit dem heutigen Maßstab gerechnet wurde."""
+        return next((v for v in buch.alle(self.home.versuche) if kennung in v["kennungen"] and not buch.veraltet(v)), None)
 
     def _eintragen(self, *zeile) -> dict:
         return buch.eintragen(self.home.versuche, *zeile, ki=self.ki)
@@ -145,6 +150,7 @@ class Forschung:
         if not specs:
             raise fehler
         w, fehlt = self._werkstatt(a.get("symbol"))
+        schon = next((v for s in specs if (v := self._schon(buch.kennung(buch.STRATEGIE, s.label(), a.get("marktlage"), a.get("symbol"))))), None)
         beste, row, tabelle, n = self._messen(w, a, [(b, s) for s, b in specs.items()])
         lage, kauf = a.get("marktlage"), strategy_text(beste.spec.family, beste.spec.params)
         out = {"versuch": row["id"], "strategie": beste.spec.title(), "kauf": kauf[0], "neues_signal_erst_nach": kauf[1], "verkauf": view.SELL_RULE,
@@ -158,7 +164,7 @@ class Forschung:
             out["ohne_diese_bedingung"] = {text: w.bewerten(spec, lage).zeile() for text, spec in teile}
         if a.get("symbol"):
             out["achtung"] = "Eine einzelne Aktie beweist nichts. Ohne symbol rechne ich über alle Aktien."
-        return {**out, "lesart": self._lesart(n) + OHNE_KAUF + (NEUE if "gegenprobe" in out else ""), **({"ohne_kurse": fehlt} if fehlt else {})}
+        return {**out, **_hinweis(schon), "lesart": self._lesart(n) + OHNE_KAUF + (NEUE if "gegenprobe" in out else ""), **({"ohne_kurse": fehlt} if fehlt else {})}
 
     def vormerken(self, a: dict) -> object:
         """Erst die Entwicklungsjahre, dann einmal die Prüfjahre, dann das Labor. Durchgefallenes geht nur auf Wunsch des Anwenders weiter."""
@@ -224,8 +230,7 @@ class Forschung:
         return {"zurueckgezogen": idee.get("name") or StrategySpec.of(idee).title(), "bleibt": "Gerechnete Zahlen und Lehren stehen weiter im Versuchsbuch."}
 
     def _gerechnet(self, spec: StrategySpec, lage: str | None) -> bool:
-        kennung = buch.kennung(buch.STRATEGIE, spec.label(), lage, None)
-        return any(kennung in v["kennungen"] and not buch.veraltet(v) for v in buch.alle(self.home.versuche))
+        return self._schon(buch.kennung(buch.STRATEGIE, spec.label(), lage, None)) is not None
 
     def _schlusspruefung(self, spec: StrategySpec, lage: str | None, a: dict) -> dict:
         kennung = buch.kennung(buch.PRUEFUNG, spec.label(), lage)
@@ -274,13 +279,13 @@ class Forschung:
                            **{k: v[k] for k in ("marktlage", "herkunft", "stand", "seit", "trades", "laufend", "netto_pct", "vorsprung_pct", "kaeufe", "grund")
                               if v[k] not in (None, 0)}})
         if suche:
-            return {"treffer": _passend([z for z in zeilen if suche in json.dumps(z, ensure_ascii=False).casefold()], PLATZ // 3)}
+            return {"treffer": passend([z for z in zeilen if _trifft(suche, json.dumps(z, ensure_ascii=False))], PLATZ // 3)}
         laufend, weg = [z for z in zeilen if z["stand"] != "verworfen"], [z for z in zeilen if z["stand"] == "verworfen"]
         mit_trades = [z for z in laufend if z.get("trades")]
         teile = {"von_mir": [z for z in laufend if z["herkunft"] == "denker"], "liegen_vorn": mit_trades[:4],
                  "liegen_hinten": mit_trades[4:][-3:], "zuletzt_verworfen": weg}
         return {"laufen_je_marktlage": dict(Counter(z["marktlage"] for z in laufend)), "verworfen": len(weg),
-                **{name: _passend([_experiment(z) for z in zz], 500) for name, zz in teile.items() if zz},
+                **{name: passend([_experiment(z) for z in zz], 500) for name, zz in teile.items() if zz},
                 "lesehilfe": "Trades und Vorsprung zählen auf dem Papier über alle beobachteten Aktien, Käufe im Paper-Depot. Unter so vielen Versuchen "
                              "liegt immer einer durch Glück vorn. Unter 30 Trades sagt ein Vorsprung fast nichts. Die ganze Regel zeigt suche."}
 
@@ -291,14 +296,14 @@ class Forschung:
         suche = str(a.get("suche") or "").casefold()
         out: dict = {"versuche_bisher": n}
         if suche:
-            treffer = [v for v in eintraege if suche in f"{v['id']} {v['vermutung']} {v['was']} {v['urteil']} {v['lehre']}".casefold()]
+            treffer = [v for v in eintraege if _trifft(suche, f"{v['id']} {v['vermutung']} {v['was']} {v['urteil']} {v['lehre']}")]
             out |= {"treffer": len(treffer), "experimente": self.experimente(suche)}
-            return {**out, "eintraege": _passend([_ganz(v) for v in treffer], PLATZ - _laenge(out))}
+            return {**out, "eintraege": passend([_ganz(v) for v in treffer], PLATZ - _laenge(out))}
         lehren = [v["lehre"] for v in eintraege if v["lehre"]][buch.LEHREN:]  # die neuesten stehen schon am Anfang jedes Gesprächs
-        out |= {"wer_forscht": forscher.vergleich(self.home), "vorgemerkte_strategien": _passend(self.ideen()[::-1], 1200),
+        out |= {"wer_forscht": forscher.vergleich(self.home), "vorgemerkte_strategien": passend(self.ideen()[::-1], 1200),
                 "experimente": self.experimente(), "aus_der_forschung": list(buch.BEKANNT)}
-        out["aeltere_lehren"] = _passend(lehren, 1000)
-        zeilen = _passend([_zeile(v) for v in eintraege], PLATZ - _laenge(out) - 150)
+        out["aeltere_lehren"] = passend(lehren, 1000)
+        zeilen = passend([_zeile(v) for v in eintraege], PLATZ - _laenge(out) - 150)
         return {**out, "eintraege": zeilen, **({"nicht_gezeigt": f"{len(eintraege) - len(zeilen)} ältere Versuche, zu finden mit suche"}
                                                if len(zeilen) < len(eintraege) else {})}
 
@@ -307,11 +312,22 @@ class Forschung:
         return "Festgehalten. Die letzten Lehren stehen am Anfang jedes Gesprächs und jedes Rundgangs, alle im Versuchsbuch."
 
 
+def _hinweis(schon: dict | None) -> dict:
+    return {"schon_gerechnet": f"am {schon['time'][:10]} als {schon['id']}: {schon['urteil']}"
+                               + (f". Lehre damals: {schon['lehre']}" if schon["lehre"] else "")} if schon else {}
+
+
+def _trifft(suche: str, text: str) -> bool:
+    """Alle Wörter müssen vorkommen, die Reihenfolge ist egal. Wer sucht, kennt den genauen Wortlaut meist nicht."""
+    text = text.casefold()
+    return all(wort in text for wort in suche.split())
+
+
 def _laenge(x: object) -> int:
     return len(json.dumps(x, ensure_ascii=False, default=str))
 
 
-def _passend(zeilen: list, platz: int) -> list:
+def passend(zeilen: list, platz: int) -> list:
     """So viele Zeilen von vorn, wie in den Platz passen."""
     out = []
     for z in zeilen:

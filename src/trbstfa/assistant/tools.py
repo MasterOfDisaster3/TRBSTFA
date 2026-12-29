@@ -26,7 +26,7 @@ from ..strategies import readable
 from ..werkstatt import MAX_VARIANTEN
 from ..zones import analyse
 from . import memory
-from .forschung import Forschung
+from .forschung import Forschung, passend
 from .home import Home
 
 MAX_RESULT = 9000
@@ -264,9 +264,9 @@ class Toolbox:
         entries = view.load(self.home.state / "learnings.json", [])[-3:]
         return {"gelernt": getattr(learn, "gelernt", lambda _: [])(self.home.state)[:20],
                 "nachbetrachtungen": [{k: e.get(k) for k in ("time", "by", "lessons", "missing_info", "missed")} for e in reversed(entries)],
-                "letzte_aenderungen_am_repertoire": [{k: readable(v) if k in ("strategy", "weg") else v for k, v in h.items() if v} for h in changes],
+                "letzte_aenderungen_am_repertoire": passend([{k: readable(v) if k in ("strategy", "weg") else v for k, v in h.items() if v} for h in changes], 2000),
                 "meine_rundgaenge": [{"tag": r["time"][:10], "bericht": r["bericht"] or r.get("fehler")} for r in memory.reports(self.home.thinker_log)[-3:]],
-                "meine_vorgemerkten_strategien": self.forschung.ideen()}
+                "meine_vorgemerkten_strategien": passend(self.forschung.ideen()[::-1], 1000)}
 
     # Rechnen
 
@@ -442,7 +442,7 @@ class Toolbox:
                          verlustgrenze_pct={"type": "number", "description": "bei diesem Verlust wird aufgehört, z. B. 20"}), self._ziel),
             Tool("versuchsbuch", "Versuchsbuch lesen", "Alles, was ich schon geprüft habe, mit Ergebnis und Lehre, wie die Experimente im "
                  "Paper-Trading laufen, was aus vorgemerkten Strategien wurde und was aus der Forschung bekannt ist. Vor jeder neuen Idee lesen.",
-                 _schema(suche={"type": "string", "description": "Stichwort oder Kennung eines Versuchs, dann mit der ganzen Strategie"}),
+                 _schema(suche={"type": "string", "description": "Stichwörter oder Kennung eines Versuchs, dann mit der ganzen Strategie"}),
                  self.forschung.versuchsbuch),
             Tool("bedingung_pruefen", "Vermutung nachmessen", "Der schnellste Test einer Idee: Wie lief der Kurs 5, 10, 20 und 60 Tage nach einer Lage "
                  "(etwa „drei Tage gefallen bei hohem Volumen“) im Vergleich zu sonst? Über viele Aktien, nur mit Kursen der Entwicklungsjahre.",

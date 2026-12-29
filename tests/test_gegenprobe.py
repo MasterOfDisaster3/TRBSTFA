@@ -118,6 +118,17 @@ class ToolTest(unittest.TestCase):
         self.assertEqual((idee["ki"], idee["gegenprobe"]["aktien"]), ("codex", 12))
         self.assertEqual(len(versuchsbuch.alle(self.home.versuche)), 1)  # gerechnet wird vor jedem Start, aber nur einmal
 
+    def test_a_repeated_question_is_answered_from_the_book(self):
+        box = self.box(markt(2), markt(9))
+        got, _ = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, vermutung="Notverkäufe")
+        self.call(box, "lehre_festhalten", versuch=got["versuch"], lehre="Nichts zu holen")
+        noch, _ = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, vermutung="anders begründet")
+        self.assertEqual((noch["versuch"], "Nichts zu holen" in noch["schon_gerechnet"]), (got["versuch"], True))
+        self.assertEqual(len(versuchsbuch.alle(self.home.versuche)), 1)
+        self.assertEqual(len(self.call(box, "versuchsbuch", suche="holen notverkäufe")[0]["eintraege"]), 1)
+        self.assertNotIn("schon_gerechnet", self.call(box, "strategie_testen", regel=regel(), vermutung="x")[0])
+        self.assertIn("schon_gerechnet", self.call(box, "strategie_testen", regel=regel(), vermutung="x")[0])
+
     def test_a_rare_strategy_is_no_experiment(self):
         """Ein Versuch, der in seiner Frist kaum kauft, belegt nur einen Platz."""
         box = self.box(markt(2), markt(9))
