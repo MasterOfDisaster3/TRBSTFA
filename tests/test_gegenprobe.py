@@ -229,6 +229,20 @@ class ToolTest(unittest.TestCase):
         versuchsbuch.eintragen(self.home.versuche, "bedingung", "noch eine", "x", ["z"], "zu wenige Fälle", {})
         self.assertIn("nichts festgehalten", thinker.lehren(self.home, Script([Text("Keine Lust.")]))["fehler"])  # und hört auf
 
+    def test_a_later_failure_stays_with_the_trial(self):
+        """Was nach festem Plan durchfiel, sieht die KI im Versuchsbuch, und ausprobieren lässt es sich nicht mehr."""
+        gut = {"vorteil": 0.008, "gleichlauf": 0.003}
+        box = self.box(markt(2, **gut), markt(9, **gut))
+        got, _ = self.call(box, "strategie_testen", regel=regel(), vermutung="Notverkäufe")
+        self.assertIsNone(versuchsbuch.alle(self.home.versuche)[0]["nachpruefung"])
+        with self.assertRaises(ValueError):
+            versuchsbuch.nachpruefen(self.home.versuche, got["versuch"], False, "Auf 532 Firmen p 0,40.")
+        versuchsbuch.nachpruefen(self.home.versuche, got["versuch"], False, "Bei 532 anderen Firmen war nichts davon übrig.")
+        text, ok = self.call(box, "experiment_starten", regel=regel(), vermutung="Notverkäufe")
+        self.assertEqual((ok, "nichts davon übrig" in text), (False, True), text)
+        self.assertIn("durchgefallen", self.call(box, "versuchsbuch")[0]["eintraege"][0])
+        self.assertFalse(self.call(box, "versuchsbuch", suche=got["versuch"])[0]["eintraege"][0]["nachpruefung"]["bestanden"])
+
     def test_the_plain_lesson_has_no_jargon(self):
         v = versuchsbuch.eintragen(self.home.versuche, "bedingung", "x", "x", ["x"], "nicht besser als Zufall", {})["id"]
         for satz in ("Mit RSI unter 10 passiert nichts.", "Kein Beleg, p 0,41.", "Die Kontrolle war besser.", "", "lang " * 50):
