@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,372.00 |
+| Startkapital | 10,000.00 | 9,376.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,406.95 |
-| **Depotwert gesamt** | **10,037.29** | **9,406.95** |
+| Liquidität (Cash) | 10,037.29 | 9,410.96 |
+| **Depotwert gesamt** | **10,037.29** | **9,410.96** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9376 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85; 3 neue Meldung(en), Sprachmodell: unveraendert (Mischsignale im Makroenvironement und vage Schlagzeilen, die keine klare positive oder negative Auswirkung auf NVDA verursachen.)
+- NVDA (volatil): hold – Kurs 141.85
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
@@ -30,7 +30,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9372 EUR.
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
 - AMD (aufwaerts): hold – Kurs 484.13
-- SMCI (abwaerts): hold – Kurs 26.73; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft, Wechsel an der Spitze).)
+- SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
 
