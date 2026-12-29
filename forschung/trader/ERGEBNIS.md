@@ -79,6 +79,19 @@ Berkshire -4,4 %, ARK -5,8 %, Paulson -9,6 %. Kein Wert ist belegt, auch die sch
 - Berkshires Meldung zum 30.09.2023 fällt weg, weil im Datensatz der Tag der Nachmeldung steht.
 - Nachgekauft ist nicht nachgemacht: Der Verwalter kaufte bis zu viereinhalb Monate früher, dazu fehlen Leerverkäufe, Geldbestand und ganze Firmen, wie sie Berkshire besitzt.
 
+## 5. Vier Regeln als Versuch fürs Paper-Trading eingereicht, alle abgelehnt
+
+Der Bot prüft jeden Versuch vorher auf 200 anderen Aktien (2003 bis 2023) mit seinem eigenen Ausstieg: Stop und Ziel 2:1. „Vorsprung“ ist gegen den Markt in denselben Tagen, nach Kosten.
+
+| Regel aus `bot_regeln.json` | Trades | Vorsprung je Trade | erwartete Trades in 60 Tagen | abgelehnt, weil |
+| --- | ---: | ---: | ---: | --- |
+| Wilcox und Crittenden | 447 | +0,02 % | 1,5 | zu selten |
+| Weinstein | 531 | -0,35 % | 1,3 | zu selten |
+| Minervini | 529 | -0,42 % | 1,8 | zu selten |
+| O'Neil | 1.023 | -0,77 % | | belegt hinter dem Markt (p = 0,979) |
+
+Langsame Trendregeln kaufen auf den Aktien des Bots so selten, dass ein Versuch nichts zeigen könnte. Verlangt sind mindestens fünf Trades in 60 Tagen.
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.

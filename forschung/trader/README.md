@@ -145,8 +145,8 @@ Faktor, den fast alle Halter zugleich zeigen. Sonst haben sie bloß dazugekauft.
 
 ## Versuche fürs Paper-Trading
 
-`bot_regeln.json` enthält die vier nicht widerlegten Regeln, die sich in der Regelsprache des Bots ausdrücken lassen (Wilcox, Minervini, Weinstein, O'Neil). Sie sind nicht belegt. Der Bot
-darf sie mit Spielgeld ausprobieren, solange nichts bewiesen ist, wenn seine eigene Gegenprobe nichts dagegen hat. Er steigt mit Stop und Ziel nach der Grundregel 2:1
+`bot_regeln.json` enthält die vier nicht widerlegten Regeln, die sich in der Regelsprache des Bots ausdrücken lassen (Wilcox, Minervini, Weinstein, O'Neil). Sie sind nicht belegt. Am 29.12.2026
+lehnte die Gegenprobe des Bots alle vier als Versuch ab (ERGEBNIS.md, Abschnitt 5). Er steigt mit Stop und Ziel nach der Grundregel 2:1
 aus, nicht wie der Trader. Clenows Rangliste vergleicht alle Aktien miteinander, das kann die Regelsprache nicht.
 
 ## Grenzen
