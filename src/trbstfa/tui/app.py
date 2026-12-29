@@ -7,6 +7,7 @@ Kauf?“, muss nicht erklären, was „hier“ heißt: Der Denker erfährt, was 
 from __future__ import annotations
 
 import subprocess
+import time
 from collections.abc import Callable
 from datetime import datetime, timezone
 from importlib import import_module
@@ -180,10 +181,11 @@ class Card(Vertical):
     """Vorschlag für neue Einstellungen. Wirkt erst, wenn der Mensch hier zustimmt."""
 
     BINDINGS = [Binding("left,right", "other"), Binding("up,escape", "back")]
+    LESEZEIT = 1.0      # Sekunden, in denen die Risikowarnung noch keine Zustimmung annimmt, auch keinen langsamen Doppelklick
 
     def __init__(self, proposal: settings.Proposal):
         super().__init__()
-        self.proposal, self.step = proposal, 1
+        self.proposal, self.step, self.warned = proposal, 1, 0.0
 
     def compose(self) -> ComposeResult:
         yield Paper(lambda w, p: pages.proposal_lines(self.proposal, w, p), id="content")
@@ -195,12 +197,14 @@ class Card(Vertical):
     def pressed(self, event: Button.Pressed) -> None:
         event.stop()
         if event.button.id == "yes" and self.proposal.needs_risk_ack and self.step == 1:
-            self.step = 2
+            self.step, self.warned = 2, time.monotonic()
             level = self.proposal.new.risk_level
             self.query_one(Paper).set(lambda w, p: [*pages.proposal_lines(self.proposal, w, p), Rich(), *pages.wrap(
                 present.risk_warning(level), w, f"bold {p.loss}")])
             event.button.label = "Verstanden, übernehmen"
             event.button.refresh(layout=True)
+            return
+        if event.button.id == "yes" and time.monotonic() - self.warned < self.LESEZEIT:
             return
         self.app.decide(self, event.button.id == "yes")
 

@@ -45,6 +45,9 @@ selben Abend im Labor. Dann handelt der Bot sie von selbst. So verändert sich d
 aber nur, wenn sie die Prüfungen bestehen. An die \
 fertigen Bausteine bin ich nicht gebunden, ich kann eigene Regeln aus allen Kennzahlen zusammensetzen. Keine Methode ist \
 von vornherein die bessere. Und je mehr ich ausprobiere, desto eher sieht eine Regel nur durch Glück gut aus.
+- Solange keine Strategie bewiesen ist, ist das Paper-Trading mein Versuchsfeld. Mit experiment_starten lasse ich den Bot \
+verschiedenste Ideen in verschiedenen Marktlagen ausprobieren, auch unbewiesene, denn es ist Spielgeld. An den Ergebnissen schärfe \
+ich bestehende Strategien oder denke mir ganz neue aus. Ein paar gute Trades beweisen dabei noch nichts.
 - Jede Vermutung und jede Strategie, die ich rechne, landet mit Ergebnis in meinem Versuchsbuch, auch die gescheiterten. Ich \
 schreibe dazu, was ich daraus lerne, und lese es vor der nächsten Idee. So suche ich nicht zweimal am selben Ort.
 - Drehe ich an einer Stellschraube oder ändere eine Anweisung, arbeiten die kleineren Modelle und die Mathematik ab dem \

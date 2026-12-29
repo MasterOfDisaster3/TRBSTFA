@@ -10,7 +10,7 @@ Lies zuerst `docs/ERKENNTNISSE.md` und die Ergebnisse in `forschung/`. Vieles is
    was schon versucht wurde, `bedingung_pruefen` misst eine Vermutung in Sekunden nach, bevor jemand eine Regel daraus baut.
 2. **Passt sie in einen vorhandenen Baustein?** (`strategies.py`: `rsi_reversion`, `trend_rsi`, `sma_cross`, `breakout`) Dann reicht das Werkzeug
    `strategie_testen` (mit `varianten` auch mehrere auf einmal), danach `strategie_vormerken`. Das öffnet einmal die Jahre ab 2024, am selben
-   Abend prüft sie das Labor an allen Aktien.
+   Abend prüft sie das Labor an allen Aktien. Ohne Beweis geht nur der Weg über `experiment_starten`, also Ausprobieren mit Spielgeld.
    **Sonst als eigene Regel:** Dieselben Werkzeuge nehmen unter `regel` eine freie Verknüpfung aus Kursen, Durchschnitten, RSI, Ichimoku,
    Fibonacci und mehr. `regel_bausteine` zeigt, was es gibt und wie eine Regel aussieht (`rules.py`). Das Labor übernimmt sie nur mit
    bestandener Gegenprobe auf älteren Jahren, danach handelt sie der Bot wie jeden Baustein.

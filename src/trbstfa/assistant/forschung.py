@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from .. import rules, settings, view, werkstatt
 from ..data import fetch_long
 from ..explain import strategy_text
-from ..ideas import chat_ideas, choose, queue_idea
+from ..ideas import chat_ideas, choose, queue_idea, waiting
 from ..risk_profile import profile
 from ..schedule import evaluation_text
 from ..strategies import RULE, StrategySpec
@@ -113,21 +113,30 @@ class Forschung:
     def vormerken(self, a: dict) -> object:
         """Erst die Entwicklungsjahre, dann einmal die Prüfjahre, dann das Labor. Durchgefallenes geht nur auf Wunsch des Anwenders weiter."""
         spec, lage = choose(a.get("baustein"), a.get("parameter"), a.get("regel")), a.get("marktlage")
-        if any(StrategySpec.of(i) == spec for i in chat_ideas(self.home.ideas) if i["result"] is None):
+        if waiting(self.home.ideas, spec):
             raise ValueError("Genau diese Idee ist schon vorgemerkt")
         ergebnis = self._schlusspruefung(spec, lage, a)
         if not ergebnis["zahlen"]["bestanden"] and not a.get("trotzdem"):
             raise ValueError(f"Nicht vorgemerkt, Schlussprüfung nicht bestanden: {ergebnis['urteil']} ({_zahlen(ergebnis['zahlen'])}). Halte die Lehre mit "
-                             f"lehre_festhalten fest (Versuch {ergebnis['id']}). Dieselbe Regel leicht zu verbiegen, bis sie besteht, wäre Selbstbetrug: Jede "
-                             "Abwandlung ist eine neue Prüfung und muss mehr leisten")
-        rule = {"verluste_in_folge": a.get("widerlegt_nach_verlusten", 3), "verlust_pct": a.get("widerlegt_ab_verlust_pct", -5)}
-        row = queue_idea(self.home.ideas, spec, a["warum"], rule, (a.get("regel") or {}).get("name", ""), buch.anzahl(self.home.versuche),
+                             f"lehre_festhalten fest (Versuch {ergebnis['id']}). Im Paper-Trading ausprobieren geht trotzdem, mit "
+                             "experiment_starten. Dieselbe Regel leicht zu verbiegen, bis sie besteht, wäre Selbstbetrug: Jede Abwandlung ist eine neue "
+                             "Prüfung und muss mehr leisten")
+        row = queue_idea(self.home.ideas, spec, a["warum"], _widerlegt(a), _name(a), buch.anzahl(self.home.versuche),
                          ergebnis["zahlen"].get("zufall_p"))
         return {"vorgemerkt": row["name"] or spec.title(), "schlusspruefung": {"versuch": ergebnis["id"], "urteil": ergebnis["urteil"],
                                                                               **{k: v for k, v in ergebnis["zahlen"].items() if k != "strategie"}},
                 "gilt_als_widerlegt": row["widerlegt_wenn"],
                 "was_jetzt_passiert": f"Das Labor testet sie beim nächsten Tagesabschluss ({evaluation_text(datetime.now(timezone.utc))}) an allen "
                                       "beobachteten Aktien und Marktlagen. Besteht sie, handelt der Bot sie ab dann im Paper-Trading. Sonst nicht."}
+
+    def experiment_starten(self, a: dict) -> object:
+        """Ohne Beweis ausprobieren. Die verdeckten Jahre bleiben dabei zu: Was zählt, sind Kurse, die noch niemand kennt."""
+        spec, lage = choose(a.get("baustein"), a.get("parameter"), a.get("regel")), a.get("marktlage")
+        row = queue_idea(self.home.ideas, spec, a["vermutung"], _widerlegt(a), _name(a), buch.anzahl(self.home.versuche),
+                         experiment=True, marktlage=lage)
+        return {"experiment": row["name"] or spec.title(), "marktlage": lage or "alle", "gilt_als_widerlegt": row["widerlegt_wenn"],
+                "was_jetzt_passiert": f"Der Bot nimmt es beim nächsten Tagesabschluss auf ({evaluation_text(datetime.now(timezone.utc))}) und probiert es "
+                                      "im Paper-Trading aus, solange dort keine bewährte Strategie dran ist. Wie es läuft, steht im Versuchsbuch."}
 
     def _schlusspruefung(self, spec: StrategySpec, lage: str | None, a: dict) -> dict:
         kennung = buch.kennung(buch.PRUEFUNG, spec.label(), lage)
@@ -157,6 +166,7 @@ class Forschung:
                     heute.setdefault(StrategySpec.of(e), []).append({"aktie": symbol, "marktlage": lage, "seit": e.get("since", "")[:10],
                                                                      **{k: e[k] for k in ("stand", "beobachtet") if e.get(k)}})
         return [{"strategie": i.get("name") or StrategySpec.of(i).title(), "warum": i["why"],
+                 **({"experiment": True, "marktlage": i.get("marktlage", "alle")} if i.get("experiment") else {}),
                  "ergebnis": {"uebernommen_fuer": i["result"]["uebernommen_fuer"]} if i["result"] else "wartet auf den nächsten Laborlauf",
                  "heute_im_einsatz": heute.get(StrategySpec.of(i), [])} for i in chat_ideas(self.home.ideas)[-10:]]
 
@@ -179,6 +189,15 @@ class Forschung:
 
 def _kaufregel(spec: StrategySpec) -> str:
     return rules.conditions(rules.from_compact(spec.params[0]))[0] if spec.family == RULE else spec.title()
+
+
+def _widerlegt(a: dict) -> dict:
+    return {"verluste_in_folge": a.get("widerlegt_nach_verlusten", 3), "verlust_pct": a.get("widerlegt_ab_verlust_pct", -5)}
+
+
+def _name(a: dict) -> str:
+    regel = a.get("regel")
+    return str(regel.get("name", "")) if isinstance(regel, dict) else ""
 
 
 def _kosten(w: werkstatt.Werkstatt) -> float:
