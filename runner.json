@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9362000465834021,
+  "fx_rate_to_eur": 0.9360999621592168,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3535,6 +3535,10 @@
     {
       "time": "2026-12-29T14:15:26+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T14:16:15+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -6211,6 +6215,7 @@
       "e2faa2f5-5ffb-30d4-8251-bd172a5e0d5f"
     ],
     "AMD": [
+      "3a2d9507-4bbd-4dc2-8ef6-d231dae37a26",
       "691b2875-9f50-3154-8c85-08e326e89569",
       "5f8b66a6-1eb7-32c4-9d39-65495296aea2",
       "3db81760-cf55-3e06-9418-2d5656e20951",
@@ -6339,15 +6344,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T01:04:01+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T01:04:06+00:00",
       "symbol": "GOOGL",
@@ -8261,6 +8257,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T14:16:12+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Nichts Kursrelevantes in den Schlagzeilen. Die negativen Trends und Schwierigkeiten im Chipmärkte bleiben bestehen, aber es gibt keine spezifischen Ereignisse, die die laufende Strategie beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8372,7 +8378,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T14:15:26+00:00",
+    "time": "2026-12-29T14:16:15+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
