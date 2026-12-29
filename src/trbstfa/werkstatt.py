@@ -157,6 +157,22 @@ def urteil(netto: float, vorsprung: float, p: float | None, trades: int, versuch
     return "deutlicher Vorsprung, auch gemessen an der Zahl der Versuche"
 
 
+def _abstaende(faelle: dict, kontrolle: dict) -> list[dict]:
+    """Je Horizont der Abstand zur Kontrolle. Jedes Jahr zählt einmal: Fälle eines Jahres hängen zusammen, und nicht jede Lage kommt in jedem Quartal vor."""
+    out = []
+    for h in HORIZONTE:
+        lage, ohne = defaultdict(list), defaultdict(list)
+        for ziel, quelle in ((lage, faelle), (ohne, kontrolle)):
+            for (jahr, _), _, vorsprung in quelle[h]:
+                ziel[jahr].append(vorsprung)
+        jahre = [(j, fmean(lage[j]) - fmean(ohne[j])) for j in sorted(lage.keys() & ohne.keys())]
+        if jahre:
+            abstand, p = beleg(jahre)
+            out.append({"tage": h, "jahre": len(jahre), "faelle_kontrolle": len(kontrolle[h]), "vorsprung_kontrolle_pct": _r(fmean(v for *_, v in kontrolle[h])),
+                        "abstand_je_jahr_pct": _r(abstand), "jahre_im_plus": sum(x > 0 for _, x in jahre), "zufall_p": _r(p, 3)})
+    return out
+
+
 class _Schnitt:
     """Mittel einer Reihe ohne die Umgebung eines Tages. Nach einem Einbruch läge der Schnitt sonst zu tief, weil er den Einbruch
     enthält, und jeder Kauf danach sähe klug aus."""
@@ -369,12 +385,11 @@ class Werkstatt:
         return (f"{min(a.bars[a.start].time for a in teile):%m/%Y} bis {max(a.bars[-1].time for a in teile):%m/%Y}, "
                 f"{len(teile)} Aktie{'n' if len(teile) > 1 else ''}")
 
-    def vermutung(self, node: rules.Vergleich | rules.Gruppe, lage: str | None = None) -> dict:
-        """Was der Kurs in den Tagen nach einer neu eingetretenen Bedingung tat, gegen den Markt in denselben Tagen."""
-        teile = self.abschnitte()
-        faelle = {h: [] for h in HORIZONTE}  # je Fall: Quartal, Kursänderung, Vorsprung
+    def _faelle(self, node: rules.Vergleich | rules.Gruppe, lage: str | None) -> tuple[dict, dict]:
+        """Je Horizont alle Fälle (Quartal, Kursänderung, Vorsprung) und die Abweichung des Maßstabs je Quartal."""
+        faelle = {h: [] for h in HORIZONTE}
         vergleich = {h: defaultdict(float) for h in HORIZONTE}
-        for a in teile:
+        for a in self.abschnitte():
             wahr, c = rules.trifft_zu(node, a.reihen), a.closes
             tage = [t for t in range(a.start, len(c)) if lage in (None, a.lagen[t])]
             neu = {t for t in tage if wahr[t] is True and wahr[t - 1] is not True}
@@ -388,14 +403,20 @@ class Werkstatt:
                               for t in treffer]
                 for t, x in danach.items():
                     vergleich[h][_quartal(a.bars[t].time)] += (x - sonst) * len(treffer) / len(danach)
-        zeilen = []
+        return faelle, vergleich
+
+    def vermutung(self, node: rules.Vergleich | rules.Gruppe, lage: str | None = None, kontrolle: rules.Vergleich | rules.Gruppe | None = None) -> dict:
+        """Was der Kurs in den Tagen nach einer neu eingetretenen Bedingung tat, gegen den Markt in denselben Tagen.
+        kontrolle: dieselbe Lage ohne den vermuteten Grund. Dann zählt auch, ob der Abstand zwischen beiden mehr als Zufall ist."""
+        (faelle, vergleich), zeilen = self._faelle(node, lage), []
         for h in HORIZONTE:
             if faelle[h]:
                 vorsprung, p = beleg([(q, v) for q, _, v in faelle[h]], vergleich[h])
                 kurs = fmean(x for _, x, _ in faelle[h])
                 zeilen.append({"tage": h, "faelle": len(faelle[h]), "danach_pct": _r(kurs), "sonst_pct": _r(kurs - vorsprung),
                                "vorsprung_pct": _r(vorsprung), "zufall_p": _r(p, 3)})
-        return {"zeitraum": self.zeitraum(teile), "danach": zeilen}
+        return {"zeitraum": self.zeitraum(self.abschnitte()), "danach": zeilen,
+                **({"gegen_kontrolle": _abstaende(faelle, self._faelle(kontrolle, lage)[0])} if kontrolle else {})}
 
     def bewerten(self, spec: StrategySpec, lage: str | None = None, pruefen: bool = False) -> Ergebnis:
         alle, vergleich, abgelehnt = [], defaultdict(float), 0
