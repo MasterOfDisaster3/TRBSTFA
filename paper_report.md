@@ -4,17 +4,17 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,376.00 |
+| Startkapital | 10,000.00 | 9,375.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,410.96 |
-| **Depotwert gesamt** | **10,037.29** | **9,410.96** |
+| Liquidität (Cash) | 10,037.29 | 9,409.96 |
+| **Depotwert gesamt** | **10,037.29** | **9,409.96** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9376 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9375 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
-- MSFT (aufwaerts): hold – Kurs 463.73
+- MSFT (aufwaerts): hold – Kurs 463.73; 1 neue Meldung(en), Sprachmodell: neu_pruefen (OpenAI als Potenzial für Microsoft hat positive Auswirkungen, da dies die Wertigkeit von Microsoft-Holdern stärken könnte. Allerdings bleiben weitere Faktoren wie die Mikroelektronik-Sektor-Risiko und die Wirtschaftsunsicherheit zu berücksichtigen.)
 - NVDA (volatil): hold – Kurs 141.85
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
@@ -26,8 +26,8 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9376 EUR.
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83
-- PLTR (aufwaerts): hold – Kurs 206.82
+- TSLA (seitwaerts): hold – Kurs 385.83; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder auf ein klarsichtigen positiven noch negativen Einfluss auf Tesla hin. Sie berichten über allgemeine Aussagen von Tech-CEOs und eine soziale Media-Strategie von Marc Benioff, was keinen direkten Einfluss auf die Geschäftsentwicklung von Tesla hat. Die makroökonomischen )
+- PLTR (aufwaerts): hold – Kurs 206.82; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf allgemeine Aussagen von CEO's und sind nicht spezifisch auf PLTR gerichtet. Die aktuelle Lage ist neutral, und es gibt keine klaren Indikationen, die die Strategie ändern würden. Die Makroindikatoren sind gemischt, aber die Bewegungen sind eher unidirekt.)
 - COIN (abwaerts): hold – Kurs 98.08
 - AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
