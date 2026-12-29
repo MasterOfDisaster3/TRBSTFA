@@ -21,6 +21,8 @@ Stand: 2026-12-20, entschieden von Fabian und Stanislaus.
     einem Fenster. Wünsche des Anwenders laufen über das Gespräch, nicht über immer mehr Schalter. Terminal und App nutzen dieselben Daten.
 11. **Grundregel 2:1** (23.12.2026): Kein Kauf, dessen Ziel weniger als das Doppelte des möglichen Verlusts bringt.
 12. **Schlüssel** liegen im Schlüsselbund des Macs, sonst in einer Datei, die nur der eigene Benutzer lesen kann. Die KI kommt nicht heran.
+13. **Broker wechselbar** (23.12.2026): Jeder Broker steckt hinter derselben Schnittstelle und hat sein eigenes Konto. Welcher gilt, steht nur in
+    `config.toml`, wechseln kann nur der Mensch.
 
 Ausführliche Recherche: https://claude.ai/artifact/4Rx6tEn6jNUFxkvyY7CPr3 (Claude Doc der Projektmitglieder)
 
@@ -35,6 +37,12 @@ Ausführliche Recherche: https://claude.ai/artifact/4Rx6tEn6jNUFxkvyY7CPr3 (Clau
 
 Darunter führt der Bot aus (`engine.py`, `risk.py`, `broker/`): Er hält sich stur an die Regeln, prüft jede Order auf Risiko und Kosten und
 schreibt alles mit.
+
+**Broker** (`broker/`): Alle führen dasselbe Buch (`base.py`), nur die Herkunft der Ausführungen unterscheidet sich. `paper.py` rechnet sie aus,
+`ibkr.py` übernimmt sie von Interactive Brokers. Der Broker ergibt sich aus dem Ordner des Kontos (`paths.py`): `state` ist Paper Trading und
+öffentlich, `data/konten/<Broker>` ist privat. Getrennte Journale passen auch zur Steuer, der gleitende Durchschnittspreis gilt je Depot. Ist ein
+Broker nicht erreichbar, fällt nur der Durchlauf aus. Ein neuer Broker braucht ein Profil (`profiles.py`: Gebühren, Steuer, was er nicht darf), eine
+Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_broker`.
 
 Eine Nachricht nimmt diesen Weg: neue Schlagzeile, Vorfilter nach Firmenname, Entscheider mit Terminen und Rat des Beraters, bei Bedarf
 Suche nach weiteren Meldungen, feste Schranken, Mitschrift. **Der Entscheider läuft zuerst im Schatten:** Seine Antwort wird neben die der heutigen

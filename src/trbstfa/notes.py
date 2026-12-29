@@ -19,6 +19,8 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .paths import data_dir
+
 MAX_TEXT = 4000
 MAX_CONTEXT = 20000
 
@@ -26,7 +28,7 @@ MAX_CONTEXT = 20000
 def default_path(state: Path | str) -> Path:
     """data/notizen.jsonl neben dem state-Ordner. TRBSTFA_NOTES überschreibt."""
     override = os.environ.get("TRBSTFA_NOTES")
-    return Path(override) if override else Path(state).resolve().parent / "data" / "notizen.jsonl"
+    return Path(override) if override else data_dir(state) / "notizen.jsonl"
 
 
 def _now() -> str:

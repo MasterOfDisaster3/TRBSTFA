@@ -3,6 +3,8 @@
 | Begriff | Bedeutung im Bot |
 | --- | --- |
 | Depot | Das Konto beim Broker: Portfolio plus Liquidität |
+| Papierkonto | Übungskonto mit Spielgeld bei einem echten Broker. Paper Trading braucht dagegen gar keinen Broker |
+| Auslauf | Früheres Konto nach einem Brokerwechsel: keine Käufe mehr, Stop und Ziel gelten weiter |
 | Portfolio | Die gehaltenen Wertpapiere (aus ausgeführten Kauforders) |
 | Liquidität (Cash) | Nicht investiertes Guthaben auf dem Verrechnungskonto |
 | Depotwert gesamt | Marktwert Portfolio + Liquidität |
