@@ -34,7 +34,8 @@ wird in allen Rechnungen erst zum Schlusskurs des Tages danach, bis dahin war si
 nächsten Tag, eine Bedingung für „Sprung wegen einer Meldung“ muss deshalb 0 oder 1 Handelstag zulassen.
 
 Unbekannt ist nicht dasselbe wie „keine Meldung“: Vor der ersten Meldung einer Aktie, vor 2006 (Käufe) und bei Firmen ohne Zuordnung bleibt die Größe
-leer, und die Bedingung trifft nicht zu, auch nicht verneint. Die Daten zu 8-K mit Punkten beginnen im August 2004.
+leer, und die Bedingung trifft nicht zu, auch nicht verneint. Ebenso nach mehr als 130 Handelstagen Stille: Dann hat die Firma meist eine neue Nummer bei
+der Börsenaufsicht (Nachtrag vom 29.12.2026 nach der Prüfung der Daten, vor jedem Ergebnis; für die achte Reihe noch ohne, betrifft 0,4 % der Aktientage). Die Daten zu 8-K mit Punkten beginnen im August 2004.
 
 ## Was schon geprüft ist
 

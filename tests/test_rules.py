@@ -427,6 +427,10 @@ def test_filings_and_insider_purchases():
     assert [value("tage_seit_bericht", d) for d in (9, 10, 11, 15)] == [None, 0, 1, 3]
     assert [value("tage_seit_meldung", d) for d in (1, 3, 4, 12, 15, 16)] == [None, None, 0, 6, 0, 1]  # vom 20. Dezember an zu zählen wäre geraten
     assert [value("vorstand_kaeufe", d, n=5) for d in (5, 8, 9, 12, 15, 17, 18, 19, 22)] == [None, 0, 1, 1, 2, 2, 1, 1, 0]
+    ohne = rules.Reihen(make_bars(300), meldungen={"bericht": [], "meldung": [], "vorstand": []})
+    assert set(ohne.wert("vorstand_kaeufe")) == {None}
+    still = rules.Reihen(make_bars(300), meldungen={"meldung": GEMELDET[:1]}).wert("tage_seit_meldung")
+    assert (still[130], still[131]) == (130, None)
     plunge = V(W("tage_seit_meldung"), "<=", 1)
     assert set(rules.trifft_zu(rules.bedingung({"nicht": plunge}), rules.Reihen(bars))) == {None}  # unbekannt ist nicht „keine Meldung“
     assert rules.braucht_markt(rule(plunge, GOOD)) and rules.felder(rules.bedingung(plunge)) == {"meldungen"}
