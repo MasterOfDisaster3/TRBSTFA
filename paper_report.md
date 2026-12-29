@@ -13,9 +13,9 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9375 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen weisen neutral positive Indikationen auf und geben keinen Grund zur Eile, die laufende Strategie zu ändern. Die technische Analyse zeigt neutralen Momentumbereich, der erst mit der nächsten Kerze sichtbar wird.)
 - MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf einen zukünftigen Wettbewerbsaspekt und hat keinen sichtbaren Einfluss auf die laufende Tageskerze von NVDA.)
 - AMZN (aufwaerts): hold – Kein Signal
 - GOOGL (abwaerts): hold – Kein Signal
 - META (aufwaerts): hold – Kein Signal
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9375 EUR.
 - TSLA (seitwaerts): hold – Kein Signal
 - PLTR (aufwaerts): hold – Kein Signal
 - COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (aktuelle Schlagzeilen beziehen sich auf Cerebras und bieten keinen direkten Einblick in AMDs Entwicklung. Die Makrolage zeigt Schwierigkeiten im Chipmärkte und negative Trends, die allgemein relevant sind, aber nicht genügend um eine schnelle Reaktion zu erzwingen, insbesondere da die Strategie auf )
 - SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
