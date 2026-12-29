@@ -20,7 +20,7 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import date
 
-from .. import decider, learn, notes, settings, strategien, tuning, universe, vault, view  # noqa: F401  decider meldet beim Laden seine Stellschrauben an
+from .. import decider, learn, notes, settings, strategien, testbetrieb, tuning, universe, vault, view  # noqa: F401  decider meldet beim Laden seine Stellschrauben an
 from ..odds import chance_text, level_risk, odds, required_yearly_pct
 from ..strategies import readable
 from ..werkstatt import MAX_VARIANTEN
@@ -308,6 +308,10 @@ class Toolbox:
         held = [p.symbol for p in view.snapshot(self.home.state).positions]
         row = lambda s, r: {"aktie": s, "name": r.get("name", ""), "grund": r.get("grund", ""), "seit": r.get("time", "")[:10]}
         return {"beobachtet": with_holdings(self.home.state, seen), "hoechstens": universe.MAX_SYMBOLS,
+                "versuchsaktien": {"aktien": [s for s in testbetrieb.AKTIEN if s not in now["ausgeschlossen"]],
+                                   "heute_mit_kaufsignal": testbetrieb.marked(self.home.state),
+                                   "hinweis": "Mit ihnen probiert der Testbetrieb Versuche aus, mit Spielgeld. Passt eine nicht zu den Wünschen "
+                                              "des Anwenders, schließe sie aus wie jede andere."},
                 "aufgenommen": [{**row(s, r), **({} if s in seen else {"achtung": "bei dieser Risikostufe nicht beobachtet"})}
                                 for s, r in now["aufgenommen"].items()],
                 "ausgeschlossen": [{**row(s, r), "aussteigen": s in now["aussteigen"], "noch_im_portfolio": s in held}
