@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9408999928775847,
+  "fx_rate_to_eur": 0.9409999452581438,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3835,6 +3835,10 @@
     {
       "time": "2026-12-29T19:58:34+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T20:03:39+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -6083,8 +6087,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6402,14 +6406,15 @@
       "4cd1f9bc-cf8a-336b-b3ca-690cceb15395",
       "820b4c4a-5907-3028-956e-1f0a6b257b23",
       "b10ce724-a477-3518-8333-4a7f3952d65f",
-      "6ae115ec-6d3c-3e6d-ba99-6fe6515f290a",
       "78645e64-f04b-3df0-b842-0fe154d5e023",
       "09f33d45-961e-3095-aefb-4e09d849b323",
       "c104d2f7-cfa6-3f03-8fb2-e88e2808812e",
       "3e9f7dde-a35c-4fcc-a25f-6a314a3b39a3",
+      "e9908c4a-ca20-33e0-9694-37c5a9d474b1",
       "1a69048c-4e3e-3769-a71b-9b476f220c85",
       "73604a15-b101-4e59-8322-9469defd8b6a",
       "8f5575e6-d1fe-422f-b7d7-3c93c7d7eb09",
+      "6ae115ec-6d3c-3e6d-ba99-6fe6515f290a",
       "0fcdefbf-3c30-38e3-bbd1-16b4632dd8fe",
       "deeeb218-6ebb-3549-8db5-edc261356e47",
       "33da28ae-821c-32e1-935f-96e6afcd2c8b",
@@ -6716,36 +6721,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T19:58:10+00:00",
-    "MSFT": "2026-12-29T19:58:10+00:00",
-    "NVDA": "2026-12-29T19:58:14+00:00",
-    "AMZN": "2026-12-29T19:58:15+00:00",
-    "GOOGL": "2026-12-29T19:58:12+00:00",
-    "META": "2026-12-29T19:58:13+00:00",
-    "JPM": "2026-12-29T19:58:12+00:00",
-    "XOM": "2026-12-29T19:58:19+00:00",
-    "KO": "2026-12-29T19:58:08+00:00",
-    "SPY": "2026-12-29T19:58:22+00:00",
-    "SH": "2026-12-29T19:57:16+00:00",
-    "PSQ": "2026-12-29T19:58:23+00:00",
-    "ANT": "2026-12-29T19:58:26+00:00",
-    "TSLA": "2026-12-29T19:58:27+00:00",
-    "PLTR": "2026-12-29T19:58:20+00:00",
-    "COIN": "2026-12-29T19:58:29+00:00",
-    "AMD": "2026-12-29T19:58:29+00:00",
-    "SMCI": "2026-12-29T19:58:32+00:00"
+    "AAPL": "2026-12-29T20:03:13+00:00",
+    "MSFT": "2026-12-29T20:03:12+00:00",
+    "NVDA": "2026-12-29T20:03:14+00:00",
+    "AMZN": "2026-12-29T20:03:15+00:00",
+    "GOOGL": "2026-12-29T20:03:17+00:00",
+    "META": "2026-12-29T20:03:18+00:00",
+    "JPM": "2026-12-29T20:03:13+00:00",
+    "XOM": "2026-12-29T20:03:02+00:00",
+    "KO": "2026-12-29T20:03:20+00:00",
+    "SPY": "2026-12-29T20:03:22+00:00",
+    "SH": "2026-12-29T20:02:12+00:00",
+    "PSQ": "2026-12-29T20:03:17+00:00",
+    "ANT": "2026-12-29T20:03:26+00:00",
+    "TSLA": "2026-12-29T20:03:28+00:00",
+    "PLTR": "2026-12-29T20:03:31+00:00",
+    "COIN": "2026-12-29T20:03:30+00:00",
+    "AMD": "2026-12-29T20:03:36+00:00",
+    "SMCI": "2026-12-29T20:03:37+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T14:50:56+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T14:50:57+00:00",
       "symbol": "META",
@@ -8650,6 +8646,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T20:03:30+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern berichten über unterschiedliche Themen, die unterschiedliche Auswirkungen auf das Unternehmen haben können. Die Makroindikatoren weisen gemischte Trends auf, und der Kurs der Tesla-Aktie ist eher neutral. Ein Ereignis für Te",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8657,15 +8663,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 151.3,
+      "last": 150.47,
       "anchor": 114.48,
       "zone": [
-        145.5,
-        150.66
+        145.41,
+        150.49
       ],
-      "action": "abwarten",
-      "why": "Kurs 151.30 außerhalb der Kaufzone 145.50–150.66, kein Ausbruch",
-      "time": "2026-12-29T19:58:26+00:00"
+      "action": "kaufen",
+      "why": "Rücksetzer in die Kaufzone 145.41–150.49 bei intaktem IPO-Trend (Anker 114.48)",
+      "time": "2026-12-29T20:03:26+00:00"
     }
   },
   "news_block": {
@@ -8773,7 +8779,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T19:58:34+00:00",
+    "time": "2026-12-29T20:03:39+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

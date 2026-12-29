@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,409.00 |
+| Startkapital | 10,000.00 | 9,410.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,444.09 |
-| **Depotwert gesamt** | **10,037.29** | **9,444.09** |
+| Liquidität (Cash) | 10,037.29 | 9,445.09 |
+| **Depotwert gesamt** | **10,037.29** | **9,445.09** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.16 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9409 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9410 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.16
-- MSFT (aufwaerts): hold – Kurs 461.06
-- NVDA (volatil): hold – Kurs 139.82
-- AMZN (aufwaerts): hold – Kurs 273.51
-- GOOGL (abwaerts): hold – Kurs 285.46
-- META (aufwaerts): hold – Kurs 721.86
-- JPM (seitwaerts): hold – Kurs 311.33
-- XOM (aufwaerts): hold – Kurs 163.24
-- KO (aufwaerts): hold – Kurs 94.80
-- SPY (seitwaerts): hold – Kurs 735.81
+- AAPL (aufwaerts): hold – Kurs 343.05
+- MSFT (aufwaerts): hold – Kurs 461.10
+- NVDA (volatil): hold – Kurs 139.76
+- AMZN (aufwaerts): hold – Kurs 273.48
+- GOOGL (abwaerts): hold – Kurs 285.53
+- META (aufwaerts): hold – Kurs 721.88
+- JPM (seitwaerts): hold – Kurs 311.30
+- XOM (aufwaerts): hold – Kurs 163.22
+- KO (aufwaerts): hold – Kurs 94.79
+- SPY (seitwaerts): hold – Kurs 735.78
 - SH (abwaerts): hold – Kurs 33.35
 - PSQ (abwaerts): hold – Kurs 26.58
-- ANT (ipo): hold – IPO: abwarten – Kurs 151.30 außerhalb der Kaufzone 145.50–150.66, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 383.63
-- PLTR (aufwaerts): hold – Kurs 207.27
-- COIN (abwaerts): hold – Kurs 95.86
-- AMD (aufwaerts): hold – Kurs 476.81
-- SMCI (abwaerts): hold – Kurs 26.35
+- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.41–150.49 bei intaktem IPO-Trend (Anker 114.48)
+- TSLA (seitwaerts): hold – Kurs 383.64; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern berichten über unterschiedliche Themen, die unterschiedliche Auswirkungen auf das Unternehmen haben können. Die Makroindikatoren weisen gemischte Trends auf, und der Kurs der Tesla-Aktie ist eher neutral. Ein Ereignis für Te)
+- PLTR (aufwaerts): hold – Kurs 207.33
+- COIN (abwaerts): hold – Kurs 95.93
+- AMD (aufwaerts): hold – Kurs 476.68
+- SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
 
