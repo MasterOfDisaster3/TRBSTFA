@@ -19,6 +19,8 @@ Stand: 2026-12-20, entschieden von Fabian und Stanislaus.
    Anweisungen selbst ändern. Risikostufe, Verlustgrenze und Konto bleiben beim Menschen.
 10. **Eine App, und darin das Gespräch:** Der Befehl `trading-bot` öffnet Übersicht, Portfolio, Chart, Verlauf, Strategie, Einstellungen und Chat in
     einem Fenster. Wünsche des Anwenders laufen über das Gespräch, nicht über immer mehr Schalter. Terminal und App nutzen dieselben Daten.
+    Auf dem Mac ist das Fenster eine eigene kleine App (`macapp.py`, `mac/Fenster.swift`), die nur anzeigt und meldet. Sie gehört zu genau einem
+    Ordner des Bots, damit Kopien und Probeläufe den Anwender nicht mit erfundenen Zahlen erschrecken.
 11. **Grundregel 2:1** (23.12.2026): Kein Kauf, dessen Ziel weniger als das Doppelte des möglichen Verlusts bringt.
 12. **Schlüssel** liegen im Schlüsselbund des Macs, sonst in einer Datei, die nur der eigene Benutzer lesen kann. Die KI kommt nicht heran.
 13. **Broker wechselbar** (23.12.2026): Jeder Broker steckt hinter derselben Schnittstelle und hat sein eigenes Konto. Welcher gilt, steht nur in
