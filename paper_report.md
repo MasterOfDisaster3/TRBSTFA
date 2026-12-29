@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,410.00 |
-| Marktwert Portfolio | 601.36 | 565.88 |
-| Liquidität (Cash) | 9,435.28 | 8,878.60 |
-| **Depotwert gesamt** | **10,036.64** | **9,444.48** |
+| Startkapital | 10,000.00 | 9,413.00 |
+| Marktwert Portfolio | 601.36 | 566.06 |
+| Liquidität (Cash) | 9,435.28 | 8,881.43 |
+| **Depotwert gesamt** | **10,036.64** | **9,447.49** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9410 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9413 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
 - MSFT (aufwaerts): hold – Kurs 461.84
-- NVDA (volatil): hold – Kurs 140.11; 5 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 140.11
 - AMZN (aufwaerts): hold – Kurs 273.99
-- GOOGL (abwaerts): hold – Kurs 285.55; 3 neue Meldung(en), Sprachmodell: neu_pruefen (Firmenspezifisches Ereignis mit negativer Auswirkung (Hack bei Google) und erhöhter Marktunsicherheit.)
+- GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
 - JPM (seitwaerts): hold – Kurs 311.19
 - XOM (aufwaerts): hold – Kurs 162.84
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9410 EUR.
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse oder negative Ereignisse mit großer Tragweite. Die Schlagzeile bezieht sich auf Cathie Wood und ihre private Finanzplanung und hat keinen direkten Einfluss auf Tesla.)
+- TSLA (seitwaerts): hold – Kurs 384.24
 - PLTR (aufwaerts): hold – Kurs 208.53
 - COIN (abwaerts): hold – Kurs 96.40
-- AMD (aufwaerts): hold – Kurs 476.95; 2 neue Meldung(en), Sprachmodell: unveraendert (keine direkt relevanten Firmenereignisse oder Kursrelevantes in den Nachrichten.)
+- AMD (aufwaerts): hold – Kurs 476.95
 - SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
