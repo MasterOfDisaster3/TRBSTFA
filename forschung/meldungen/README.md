@@ -28,7 +28,7 @@ Festgelegt am 29.12.2026, bevor die KI damit zum ersten Mal gerechnet hat:
 - Was so auffällt, ist noch kein Beleg. Es folgt eine Prüfung mit vorher eingechecktem Plan auf Aktien, die bis dahin niemand dafür benutzt hat.
 - Der Bot bekommt Meldungen beim Handeln noch nicht. Eine Regel, die sie braucht, lehnt er ab. Gebaut wird das erst, wenn sich etwas belegen lässt.
 
-Zwei Spuren aus der ersten Reihe werden so geprüft: [PRUEFPLAN.md](PRUEFPLAN.md).
+Zwei Spuren aus der ersten Reihe wurden so geprüft ([PRUEFPLAN.md](PRUEFPLAN.md)) und nicht bestätigt ([ERGEBNIS.md](ERGEBNIS.md)).
 
 ## Kein Blick in die Zukunft
 
