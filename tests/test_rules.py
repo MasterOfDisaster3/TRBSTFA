@@ -412,6 +412,14 @@ def test_market_values_need_the_market():
     assert not rules.braucht_markt(rule(GOOD, GOOD))
 
 
+def test_exactly_equal():
+    """„Im Februar“ schreibt jeder als monat = 2."""
+    bars = make_bars(300)
+    im_februar = rules.trifft_zu(rules.bedingung(V(W("monat"), "=", 2)), rules.Reihen(bars))
+    assert im_februar == [b.time.month == 2 for b in bars] and any(im_februar)
+    assert "genau bei 2" in rules.text(rule(V(W("monat"), "=", 2), GOOD))
+
+
 def test_catalog_and_register():
     names = {c["groesse"] for c in rules.catalog()}
     assert {"kurs", "sma", "ema", "rsi", "atr", "macd", "bollinger", "hoch", "tief", "veraenderung_pct",
