@@ -5,7 +5,7 @@ Aktien (581 von 606 über die Firmennummer), alle 457 Fälle der Vorstandskäufe
 (99,4 % passen).
 
 **Keine der Regeln für Käufe ist belegt, und keine erreicht die niedrigere Stufe für einen Versuch im Paper-Trading.** Belegt ist eine Aussage zum Risiko: Kurz vor
-Quartalszahlen fällt der Verlust am Stop größer aus als geplant (Teil 4). Teil 4 bis 6 kamen am selben Tag dazu, jeder Plan stand vor seinem Ergebnis fest.
+Quartalszahlen fällt der Verlust am Stop größer aus als geplant (Teil 4). Teil 4 bis 7 kamen am selben Tag dazu, jeder Plan stand vor seinem Ergebnis fest.
 
 ## Teil 1: Körbe aus Firmenzahlen (29.03.2012 bis 21.12.2026, 50 Aktien, nach Kosten)
 
@@ -116,10 +116,28 @@ oder unter -70 % wurden vor dem Lauf angesehen, offensichtliche Datenfehler ware
 trotzdem nicht: Seit 2016 ist fast nichts davon übrig (t = -0,55), nach den schwächsten Berichten liefen die Aktien sogar etwas besser als der Durchschnitt, beim S&P 500
 zeigt sich nichts, und bei 27 Aussagen ist ein t-Wert um 2 schon durch Zufall zu erwarten.
 
+## Teil 7: Änderungen am Text der Berichte (Stand `4552531`, ein Lauf, 31.03.2006 bis 21.12.2026)
+
+| Regel | Alpha pro Jahr | t | bis 2015 und ab 2016 | Rangkorrelation (t) | Urteil |
+| --- | --- | --- | --- | --- | --- |
+| kaufen: 50 Aktien mit kaum geändertem Text, nach Kosten | -0,1 % | -0,15 | -0,1 % und -0,2 % | 0,009 (1,21) | nein |
+| meiden: stark geändertes Fünftel, 3.562 Fälle | +2,4 % | 2,73 | +2,4 % und +2,5 % | | nein |
+
+Der Korb brachte +12,7 % pro Jahr, dieselben Aktien im Schnitt +12,6 %, der SPY +10,7 %. Der Abstand zum SPY sagt nichts, weil es Texte nur für Firmen gibt, die
+heute noch groß sind. Bei „meiden“ zeigt das Vorzeichen in die falsche Richtung: Diese Aktien liefen besser als der Durchschnitt, nicht schlechter. **Daraus folgt
+keine Kaufregel, denn der Maßstab passt hier nicht:** Verglichen wird mit allen Indexaktien, auch den später abgestiegenen. Nachgerechnet nach dem Test brachten die
+484 Aktien mit Texten 13,25 % pro Jahr, alle Indexaktien 11,65 %. Allein das erklärt 1,6 der 2,4 Prozentpunkte. Diesen Vergleich hätte schon der Plan richtig festlegen
+müssen. Am Urteil ändert es nichts, denn auch gegen den passenden Maßstab liefen diese Aktien nicht schlechter.
+
+Vorab ohne Renditen geprüft: Ein Lagebericht fand sich in 91 % von 34.134 Berichten, 17 von 20 Stichproben waren richtig abgegrenzt (genau die verlangte Zahl). In
+3,5 % der Lageberichte steckt eine Bilanz mit, vor allem bei Banken. Der Median der Ähnlichkeit macht 2020 keinen Sprung (0,993 nach 0,995). Die Berichte sind insgesamt
+fast wortgleich, der Rang trennt also oft winzige Unterschiede.
+
 ## Was daraus folgt
 
 - Bei großen US-Aktien steckt in frei verfügbaren Firmendaten kein Vorteil, der sich mit dieser Datenmenge belegen lässt. Das deckt sich mit den
   Tests aus Kursen (`../timeframes`, `../rangliste`, `../lernen`).
-- Die Art der Meldung allein sagt nichts über die Richtung. Was drinsteht, wurde nicht geprüft.
+- Die Art der Meldung allein sagt nichts über die Richtung, und wie stark sich ein Bericht ändert, auch nicht. Nicht geprüft ist, was inhaltlich drinsteht.
 - Bekannte Grenzen: 82 von 7.967 Indexjahren ohne Meldungen (vor allem Zweitaktien wie GOOG und NWS), Kurse verschwundener Firmen fehlen zum Teil.
-- Versuche in diesem Ordner bisher: fünf Körbe, eine Regel zu Käufen, elf Arten von Meldungen, vier Aussagen zu Käufen vor Berichten, zwei zum Nachlauf.
+- Versuche in diesem Ordner bisher: fünf Körbe, eine Regel zu Käufen, elf Arten von Meldungen, vier Aussagen zu Käufen vor Berichten, zwei zum Nachlauf,
+  zwei zu Textänderungen.
