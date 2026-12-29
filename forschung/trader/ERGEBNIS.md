@@ -7,6 +7,8 @@ Die Wiederholung auf anderen Aktien und die Jahre ab 2024 blieben deshalb zu.
 
 **Von 13 Fondsdepots und 7 Kalenderregeln hielt eine:** Die Weihnachtsrallye ist in Japan und Asien-Pazifik belegt, auch in Euro. Bei US-Aktien ist sie seit 1999 nicht mehr zu erkennen, dem Bot nützt sie also nicht.
 
+**Drei bekannte Daytrading-Strategien verlieren seit ihrem Erscheinen**, sobald man 0,02 % je Order rechnet.
+
 ## 1. Regeln auf Aktien des S&P 500, 2005 bis 2023
 
 586 Aktien, Kosten 0,17 % je Kauf und je Verkauf. Alpha gegen den Durchschnitt derselben Aktien. „Depot“: höchstens 20 Aktien zu je 5 %.
@@ -219,6 +221,27 @@ Punkte je Tag sind hundertstel Prozent über dem Geldzins, ohne Kosten.
 - **Europa allein ist wackelig:** Ohne die drei besten Jahre bleibt mit einem Wert je Jahreswechsel t = 1,03.
 - **Noch nicht handelbar geprüft:** Gerechnet ist mit US-Handelstagen. In Japan und Teilen Asiens sind die Börsen um Neujahr zu, und passende Fonds kosten mehr als 0,05 % je Order. Es geht um rund 1 % einmal im Jahr.
 
+## 12. Drei bekannte Daytrading-Strategien nach dem Ende ihrer Studien (Nachträge 1, 4 und 10 des Prüfplans)
+
+Bis 29.12.2026, Stand `6cbdd28`, ein Lauf, Selbsttests 9 von 9 bestanden. Ein Trade beginnt und endet am selben Tag, ohne Kredit. Alpha gegen das Halten desselben Fonds.
+
+| Strategie | ab | Tage | 0,02 % je Order (entscheidet): pro Jahr | Alpha (t) | Hälften | fast ohne Kosten: pro Jahr | Alpha (t) | Urteil |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| „Beat the Market“ auf SPY (Zarattini, Aziz, Barbon) | 06/2024 | 646 | -7,0 % | -6,5 % (-1,75) | -3,7 % und -9,5 % | +1,3 % | +2,1 % (0,57) | **hält nicht** |
+| Ausbruch der ersten fünf Minuten auf QQQ (Zarattini, Aziz) | 03/2023 | 962 | -5,1 % | -4,8 % (-1,11) | -1,6 % und -7,1 % | +4,9 % | +5,2 % (1,19) | **hält nicht** |
+| Durchschnittskurs (VWAP) auf QQQ (Zarattini, Aziz) | 10/2023 | 814 | -77,1 % | -144,7 % (-14,74) | -148,5 % und -141,3 % | +9,1 % | +10,4 % (1,39) | **hält nicht** |
+
+„Fast ohne Kosten“ heißt 0,001 % je Order wie in der Studie bei „Beat the Market“ und null bei den beiden anderen.
+
+- **Der Nachbau stimmt.** Von Juli 2020 bis Mai 2024, also vor dem Erscheinen, bringt „Beat the Market“ auf SPY +9,5 % pro Jahr bei einer Sharpe von 1,42. Die Studie nennt +9,7 % und 1,24 seit 2007.
+- **Danach blieb wenig übrig.** Selbst fast ohne Kosten sind es seit Juni 2024 nur +1,3 % pro Jahr. Mit 1,8 Orders am Tag kosten 0,02 % rund 9 % im Jahr.
+- **Der Durchschnittskurs dreht rund 15-mal am Tag.** Das sind 31 Orders. Schon bei 0,001 % je Order bleibt nichts übrig. Der Ausbruch verträgt 0,010 % je Order.
+- **Nur Käufe,** wie sie der Bot darf, ändern nichts: SPY -6,1 % Alpha (t = -3,33), Ausbruch -5,3 % (t = -2,21), Durchschnittskurs -77,0 %.
+- **QQQ fällt bei „Beat the Market“ auf, zählt aber nicht:** +4,0 % Alpha (t = 0,79) bei 0,02 %, +11,9 % (t = 2,40) fast ohne Kosten. Vorher war SPY als entscheidend festgelegt. IWM (-11,3 %) und DIA (-6,7 %)
+  verlieren wie SPY, und nur mit Käufen bleibt auch bei QQQ nichts (-1,4 %).
+- **Nachgerechnet:** Ein zweites, unabhängiges Programm trifft den Durchschnittskurs genau und den Ausbruch auf jeden Tag genau, wenn beide die zwei gestutzten Fehlkurse gleich behandeln (ohne Stutzen -5,9 % statt
+  -5,1 %). Bei „Beat the Market“ kommt es auf -6,2 % statt -6,5 % Alpha, weil es nach halben Handelstagen anders zählt. Mit den Rohdaten ohne jede Bereinigung bleiben alle Urteile gleich.
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.
@@ -231,12 +254,15 @@ Punkte je Tag sind hundertstel Prozent über dem Geldzins, ohne Kosten.
 6. **Rückrechnungen im Internet zählen erst ab dem Tag, an dem sie erschienen.** Von 13 bekannten Fondsdepots brachte danach eines mehr als der S&P 500, mit größerem Rückgang. Das einzige auffällige hielt auf anderen Jahren nicht.
 7. **Eine Regel hat gehalten, aber nicht dort, wo der Bot handelt.** Die Weihnachtsrallye besteht in Japan und Asien-Pazifik, bei US-Aktien seit 1999 nicht. Sell in May, Monatswechsel, Feiertage und Montag brachten nach
    ihrem Erscheinen und nach Kosten nichts Belegbares.
+8. **Daytrading scheitert an den Kosten.** Vor Kosten bewegen sich alle drei Strategien leicht im Plus, keine davon belegbar. Wer mehrmals am Tag handelt, zahlt mehr, als dort zu holen ist.
 
 ## Was es nicht beweist
 
 - **Nicht mit den Zahlen des Bots vergleichen.** Hier steigt jede Regel so aus, wie es der Trader beschreibt. Im Paper-Trading und in der Gegenprobe des Bots gelten immer Stop und Ziel
   im Verhältnis 2:1, der Ausstieg der Regel kommt nur dazu. Trendfolge, die Gewinne lange laufen lässt, ist dort eine andere Strategie.
 - Bei kleineren, wilderen Firmen kann es anders sein. Minervini und Kullamägi handeln dort. Der Maßstab dafür fehlt: Pleitegegangene kleine Firmen haben wir nicht.
+- Ganz tot sind die Daytrading-Strategien damit nicht. In zwei bis vier Jahren lässt sich vor Kosten weder belegen, dass der Vorteil weg ist, noch, dass es ihn noch gibt. Wer viel größere Orders fast ohne
+  Gebühr ausführt, rechnet anders. Beim Ausbruch nutzten die Autoren außerdem bis zu vierfachen Kredit.
 - Die Turtles handelten Rohstoffe, Zinsen und Währungen in beide Richtungen. Auf Aktien zahlen ihre vielen kleinen Käufe vor allem Gebühren.
 - O'Neil und Minervini verlangen dazu wachsende Gewinne. Das fehlt im Nachbau, nicht aber bei FFTY.
 - Drei der sechs Fonds ohne Kurse enden bei Yahoo 2021, 2024 und Anfang 2026 und sind vermutlich geschlossen. Das Bild der Fonds ist damit eher zu gut.

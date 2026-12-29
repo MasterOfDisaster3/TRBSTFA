@@ -20,7 +20,8 @@ LEHREN = 6  # so viele der neuesten stehen am Anfang jedes Gesprächs
 MASSSTAB = "markt"  # Vorsprung gegen den Markt in denselben Tagen. Einträge ohne diese Angabe (bis 29.12.2026) verglichen mit der Aktie selbst.
 # Stand der eigenen Forschung (docs/ERKENNTNISSE.md und forschung/), damit niemand dieselben Sackgassen noch einmal abläuft.
 BEKANNT = (
-    "Käufe auf 5-Minuten-, 15-Minuten- und Stundenkerzen: 1.668 Varianten, keine verdient nach Kosten Geld.",
+    "Käufe auf 5-Minuten-, 15-Minuten- und Stundenkerzen: 1.668 Varianten, keine verdient nach Kosten Geld. Drei bekannte "
+    "Daytrading-Strategien (Beat the Market, Ausbruch der ersten fünf Minuten, VWAP) auch nicht.",
     "Boden und Bruch von Trendkanälen auf Tageskerzen: nicht besser als beliebige Tage.",
     "Ein Ziel vom Doppelten des Stops macht allein keinen Gewinn, die Trefferquote sinkt auf das Niveau von Zufallskäufen.",
     "Ausbrüche auf neue Hochs waren auf Tageskerzen in allen Marktlagen am schwächsten, Trendfolge mit Durchschnitten seitwärts klar negativ.",
