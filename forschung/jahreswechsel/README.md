@@ -8,6 +8,8 @@ Monatsenden waren es 0,23, 0,50 und 0,37 %.
 Der Haken: Das sind nur 18 Jahreswechsel, und es war die beste von 39 Vermutungen. Andere Aktien allein helfen da wenig, denn sie erleben dieselben
 Jahreswechsel. Es braucht andere Jahre.
 
+Ergebnis: [ERGEBNIS.md](ERGEBNIS.md).
+
 ## Prüfplan, festgelegt vor dem ersten Lauf
 
 **Teil A, andere Jahre (entscheidend).** Tägliche Renditen der 25 Gruppen nach Größe und Kursverlauf der letzten zwölf Monate aus der Datenbibliothek von
@@ -38,7 +40,7 @@ Frage 2 offen bleibt. Besteht nur eins von beiden, erfährt die KI das als Spur,
 
 ## Nachtrag, festgelegt nach Teil A und B und vor seiner eigenen Rechnung
 
-Teil A und Frage 1 sind beide bei 5 Tagen bestanden (Zahlen in ERGEBNIS.md, sobald alles gerechnet ist). Zwei Fragen bleiben, bevor der Bot danach handelt.
+Teil A und Frage 1 sind beide bei 5 Tagen bestanden. Zwei Fragen bleiben, bevor der Bot danach handelt.
 
 - **Schlussprüfung.** Die Jahre ab 2024 öffnet jede Strategie einmal, hier die Jahreswechsel 2023/24 bis 2025/26. Bestanden, wenn im Mittel dieser drei der
   Abstand der großen Verlierer nach 5 Tagen (Teil A) positiv ist und die unveränderte Regel auf allen Indexaktien nach Kosten vor dem Markt liegt, mit 10 und
