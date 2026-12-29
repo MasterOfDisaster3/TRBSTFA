@@ -32,7 +32,7 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 | Stellschrauben, die der Denker drehen darf | `tuning.py` |
 | Aktienauswahl, die der Denker ändern darf | `universe.py` |
 | Einstellungen, Profil, Zugänge | `settings.py`, `account.py`, `vault.py` |
-| Daten zum Anzeigen, für jede Oberfläche gleich | `view.py`, `plan.py`, `strategien.py`, `trades.py`, `mitteilungen.py`, `assistant/present.py` |
+| Daten zum Anzeigen, für jede Oberfläche gleich | `view.py`, `plan.py`, `strategien.py`, `klartext.py` (Strategien in einem Satz ohne Fachwörter), `trades.py`, `mitteilungen.py`, `assistant/present.py` |
 | App im Browser | `app.py`, `chart.py`, `assets/`, gestartet von `launcher.py` |
 | Eigenes Fenster und Mitteilungen auf dem Mac | `macapp.py`, `mac/Fenster.swift`, `notify.py` |
 | Oberfläche im Terminal | `tui/` |

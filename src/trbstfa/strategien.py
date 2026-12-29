@@ -12,7 +12,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from . import learn, testbetrieb, view
+from . import klartext, learn, testbetrieb, view
 from .assistant import versuchsbuch
 from .assistant.present import strategy_name
 from .explain import strategy_text
@@ -70,8 +70,8 @@ def _reason(row: dict) -> str:
 
 
 def _comma(text: str) -> str:
-    """Dezimalkomma. Das Labor schreibt Zahlen in Sätzen mit Punkt."""
-    return re.sub(r"(\d)\.(\d)", r"\1,\2", text)
+    """Dezimalkomma. Das Labor schreibt Zahlen in Sätzen mit Punkt. Ein Datum wie 18.12. bleibt."""
+    return re.sub(r"(?<![\d.])(\d+)\.(\d+)(?![\d.])", r"\1,\2", text)
 
 
 # Die KI braucht in ihren Notizen die genauen Fachwörter. Wer sie in der App liest, soll sie ohne Vorwissen verstehen.
@@ -107,6 +107,14 @@ def luck(p: float, confirmed: bool = False) -> tuple[str, str]:
             f"ein gutes Zeichen, über {MAX_GLUECK * 100:.0f} ist die Idee durchgefallen.")
 
 
+def _whole(text: str) -> str:
+    """Begründungen des Sprachmodells sind auf 300 Zeichen gekürzt, oft mitten im Wort. Dann endet der Text mit dem letzten ganzen Satz."""
+    if len(text) < 300 or text[-1] in ".!?":
+        return text
+    end = max(text.rfind(mark) for mark in (". ", "! ", "? "))
+    return text[:end + 1] if end > 80 else text.rpartition(" ")[0].rstrip(",;:") + " …"
+
+
 def discarded(repertoire: dict) -> list[dict]:
     """Verworfene und ersetzte Strategien, neueste zuerst."""
     out = []
@@ -114,9 +122,9 @@ def discarded(repertoire: dict) -> list[dict]:
         if row.get("action") not in ("verworfen", "verbessert") or not row.get("weg"):
             continue
         spec, after = StrategySpec.parse(row["weg"]), StrategySpec.parse(row.get("strategy")) if row["action"] == "verbessert" else None
-        t, since = _seconds(row["time"]), _seconds(row["lief_seit"])
+        t, since, (buy, exact) = _seconds(row["time"]), _seconds(row["lief_seit"]), klartext.condition(spec)
         out.append({"t": t, "symbol": row["symbol"], "marktlage": row["regime"], "art": kind(spec), "kennung": readable(row["weg"]),
-                    "kaufen": strategy_text(spec.family, spec.params)[0] if spec else "", "grund": _reason(row),
+                    "kaufen": buy, "genau": exact, "grund": _reason(row),
                     "ersetzt": {"art": kind(after), "kennung": after.title()} if after else None,
                     "tage": round((t - since) / 86400, 1) if since else None})
     return out
@@ -141,10 +149,10 @@ def active(state: Path, repertoire: dict) -> list[dict]:
         entry = repertoire[s.symbol][s.regime]
         windows = [w for w in entry.get("robust_windows") or [] if w is not None]
         stand = entry.get("stand") if entry.get("stand") in STAND else "erprobung"
-        test, hold = s.test, s.test_buy_hold
+        test, hold, (buy, exact) = s.test, s.test_buy_hold, klartext.condition(StrategySpec.of(entry))
         out.append({
             "symbol": s.symbol, "marktlage": s.regime, "art": kind(StrategySpec.of(entry)), "kennung": s.label,
-            "kaufen": s.buy_when, "verkaufen": s.sell_when, "seit": _seconds(entry.get("since")), "von": SOURCES.get(s.source, s.source),
+            "kaufen": buy, "genau": exact, "verkaufen": s.sell_when, "seit": _seconds(entry.get("since")), "von": SOURCES.get(s.source, s.source),
             "stand": stand, "stand_text": STAND[stand], "widerlegt_wenn": _comma(s.refuted_when.partition(" (")[0]),
             "test": {"netto_pct": test["net_return_pct"], "halten_pct": hold["net_return_pct"], "durchgehend_pct": test["buy_hold_pct"],
                      "trades": test["trades"], "treffer_pct": test["win_rate_pct"], "rueckgang_pct": test["max_drawdown_pct"],
@@ -158,9 +166,9 @@ def active(state: Path, repertoire: dict) -> list[dict]:
 def testing(runner: dict, repertoire: dict, ideas: list[dict]) -> list[dict]:
     """Was beim nächsten Laborlauf an der Reihe ist: Aktien nach einem Ereignis und Ideen aus dem Gespräch."""
     urgent = {s: {"since": None, "reason": "Strategie widerlegt, das Labor sucht sofort eine neue"} for s in runner.get("relab", [])}
-    rows = [{"was": "aktie", "symbol": symbol, "titel": "", "grund": p.get("reason") or "Neue Meldungen zur Firma", "seit": _seconds(p.get("since")),
+    rows = [{"was": "aktie", "symbol": symbol, "titel": "", "grund": _whole(p.get("reason") or "Neue Meldungen zur Firma"), "seit": _seconds(p.get("since")),
              "strategien": sum(e.get("stand") != "pausiert" for e in repertoire.get(symbol, {}).values())} for symbol, p in {**runner.get("relab_pending", {}), **urgent}.items()]
-    rows += [{"was": "idee", "symbol": None, "titel": i.get("name") or kind(StrategySpec.of(i)), "grund": i.get("why", ""), "seit": _seconds(i["time"]),
+    rows += [{"was": "idee", "symbol": None, "titel": i.get("name") or klartext.sentence(StrategySpec.of(i)) or kind(StrategySpec.of(i)), "grund": i.get("why", ""), "seit": _seconds(i["time"]),
               "strategien": 0, "versuche": i.get("versuche"), "glueck": luck(i["zufall_p"]) if i.get("zufall_p") is not None else None} for i in ideas if i["result"] is None and not i.get("experiment")]
     return sorted(rows, key=lambda r: r["seit"] or 0, reverse=True)
 
@@ -173,7 +181,7 @@ def idea_score(state: Path, repertoire: dict) -> dict:
     return {"geprueft": len(tried), "uebernommen": len(tried & used)}
 
 
-ORIGIN = {"denker": "Idee der KI", "modell": "Idee des kleinen Modells", "geschaerft": "Geschärft", "neu": "Neue Regel"}
+ORIGIN = {"denker": "Idee der KI", "modell": "Idee des kleinen Modells", "geschaerft": "Abwandlung", "neu": "Neue Regel"}
 MAX_GONE = 100  # verworfene Versuche, mehr liest niemand
 
 
@@ -187,22 +195,33 @@ def trials(state: Path, ideas: list[dict]) -> list[dict]:
         if gone > MAX_GONE:
             break
         idea = own.get((t["label"], t["marktlage"])) or own.get((t["label"], None)) or {}
-        parent = StrategySpec.parse(t["aus"]) if t.get("aus") else None
         rows.append({**_trial(t["label"], t["marktlage"], t["titel"], idea), "seit": _seconds(t["seit"]), "stand": t["stand"], "grund": _plain(t["grund"] or ""),
-                     "herkunft": ORIGIN.get(t["herkunft"], t["herkunft"]) + (f" aus {strategy_name(parent.label())}" if parent else ""),
+                     "herkunft": ORIGIN.get(t["herkunft"], t["herkunft"]), "aus": strategy_name(t["aus"]) if t.get("aus") else "",
                      "ki": t["herkunft"] in testbetrieb.AI, **{k: t[k] for k in ("trades", "laufend", "netto_pct", "vorsprung_pct", "kaeufe")}})
-    waiting = [_trial(label, regime, strategy_name(label), idea) | {"seit": _seconds(idea["time"]), "stand": "wartet", "grund": "", "herkunft": ORIGIN["denker"],
+    waiting = [_trial(label, regime, strategy_name(label), idea) | {"seit": _seconds(idea["time"]), "stand": "wartet", "grund": "", "herkunft": ORIGIN["denker"], "aus": "",
                "ki": True, "trades": 0, "laufend": 0, "netto_pct": None, "vorsprung_pct": None, "kaeufe": 0}
                for (label, regime), idea in own.items() if idea["result"] is None]
-    return rows + waiting
+    return _numbered(rows + waiting)
+
+
+def _numbered(rows: list[dict]) -> list[dict]:
+    """Versuche mit demselben Satz unterscheiden sich nur in den genauen Werten. Dann sagt eine Nummer, dass es verschiedene sind."""
+    same = defaultdict(list)
+    for r in rows:
+        same[r["titel"], r["marktlage"], r["stand"] == "verworfen"].append(r)
+    for group in same.values():
+        for n, r in enumerate(group, 1):
+            r["variante"] = f"Variante {n} von {len(group)}" if len(group) > 1 else ""
+    return rows
 
 
 def _trial(label: str, regime: str | None, title: str, idea: dict) -> dict:
     spec = StrategySpec.parse(label)
-    buy = strategy_text(spec.family, spec.params)[0] if spec else label
+    (buy, exact), said = klartext.condition(spec), klartext.sentence(spec)
     title = title.removeprefix("Eigene Regel (").removesuffix(")") if title.startswith("Eigene Regel (") else title
-    return {"id": versuchsbuch.kennung(label, regime), "titel": idea.get("name") or title[:1].upper() + title[1:], "marktlage": regime, "warum": idea.get("why", ""),
-            "kaufen": buy.partition(": ")[2] or buy, "verkaufen": view.SELL_RULE}
+    return {"id": versuchsbuch.kennung(label, regime), "titel": idea.get("name") or said or title[:1].upper() + title[1:], "marktlage": regime,
+            "warum": idea.get("why", ""), "kaufen": buy if idea.get("name") or not said else "", "genau": exact, "verkaufen": view.SELL_RULE,
+            "wieder": strategy_text(spec.family, spec.params)[1] if spec else ""}
 
 
 TRIED, OPEN, FAILED = "probiert", "offen", "durchgefallen"
@@ -280,7 +299,7 @@ def _verdict(v: dict) -> tuple[str, str]:
     if later and not later["bestanden"]:
         return FAILED, later["text"]
     if versuchsbuch.veraltet(v):
-        return FAILED, "Das Ergebnis zählt nicht mehr. Es wurde mit einem alten Maßstab gerechnet, der zu gut aussah."
+        return OPEN, "Muss neu geprüft werden. Der alte Test rechnete zu gut und zählt nicht mehr."
     if exam is False and z.get("trades", 0) < MIN_PRUEFTRADES:
         return FAILED, "In der Schlussprüfung durchgefallen, weil es dort zu wenige Trades gab."
     if p is None and exam is None:
@@ -338,11 +357,39 @@ def _use(lesson: dict) -> str | None:
     return DROPPED if dropped else USE.get(lesson["folge"])
 
 
+RESULT = {learn.EFFECT["bewaehrt"]: "hat sich bewährt", learn.EFFECT["pausiert"]: "lohnt sich nicht", learn.EFFECT["erprobung"]: "wird neu erprobt"}
+
+
+def _lesson(lesson: dict) -> dict:
+    """Eine Erkenntnis zum Lesen: Statt „Rücksetzer 2/10/50“ steht da, wann diese Strategie kauft."""
+    out = {**lesson, "beleg": _plain(lesson["beleg"]), "einsatz": _use(lesson)}
+    label, _, regime = (lesson["strategie"] or "").rpartition("|")
+    if not (when := klartext.when(StrategySpec.parse(label))):
+        return out
+    if lesson["id"].startswith("stand:"):
+        place = learn.REGIME_NAMES.get(regime, regime)
+        return {**out, "text": f"{place[:1].upper()}{place[1:]} zu kaufen, wenn die Aktie {when}, {RESULT[lesson['folge']]}."}
+    name, said = strategy_name(label), f"„{klartext.sentence(StrategySpec.parse(label))}“"
+    return {**out, "text": lesson["text"].replace(name, said), "beleg": out["beleg"].replace(name, said)}
+
+
+def _merged(lessons: list[dict]) -> list[dict]:
+    """Strategien, die sich nur in genauen Werten unterscheiden, ergeben denselben Satz. Er steht einmal da."""
+    out: dict[str, dict] = {}
+    for g in lessons:
+        if first := out.get(g["text"]) if g["strategie"] else None:
+            first["symbole"] = list(dict.fromkeys([*first["symbole"], *g["symbole"]]))
+            first["varianten"] += 1
+        else:
+            out[g["text"] if g["strategie"] else g["id"]] = {**g, "varianten": 1}
+    return list(out.values())
+
+
 def overview(state: Path, ideas: Path | None = None, versuche: Path | None = None) -> dict:
     """Alles für die Teile „Strategien“ und „Gelernt“. ideas und versuche sind privat und nur für die App am eigenen Rechner."""
     repertoire, runner = view.load(state / "repertoire.json", {}), view.load(state / "runner.json", {})
     private = chat_ideas(ideas) if ideas else []
-    rows, log, lessons = active(state, repertoire), repertoire.get("_history", []), [{**g, "beleg": _plain(g["beleg"]), "einsatz": _use(g)} for g in learn.gelernt(state)]
+    rows, log, lessons = active(state, repertoire), repertoire.get("_history", []), [_lesson(g) for g in learn.gelernt(state)]
     for row in rows:  # Warum der Bot mit einer pausierten Strategie nicht kauft, obwohl ihr Test an dieser Aktie gut aussieht
         row["pausiert_weil"] = _proof(lessons, row) if row["stand"] == "pausiert" else None
     own_rules = view.load(state / "ipo.json", {})  # Börsenneulinge handelt der Bot nach eigenen Regeln, nicht nach dem Repertoire
@@ -350,7 +397,7 @@ def overview(state: Path, ideas: Path | None = None, versuche: Path | None = Non
         "aktiv": rows, "verworfen": discarded(repertoire), "seit": _seconds(log[0]["time"]) if log else None,
         "pruefung": testing(runner, repertoire, private), "ideen": idea_score(state, repertoire),
         "ohne": {s: [r for r in REGIMES if r not in entries] for s, entries in repertoire.items() if not s.startswith("_") and s not in own_rules and len(entries) < len(REGIMES)},
-        "zuletzt": _lab_time(state / "lab_report.md"), "gelernt": lessons,
+        "zuletzt": _lab_time(state / "lab_report.md"), "gelernt": _merged(lessons),
         "eigene_regeln": [s for s in own_rules if s in repertoire], "versuche": experiments(versuche, in_use(state, repertoire, private)) if versuche else None,
         "testbetrieb": trials(state, private),
     }

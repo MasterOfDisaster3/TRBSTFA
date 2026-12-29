@@ -354,7 +354,8 @@ class ToolTest(unittest.TestCase):
                                                   "kennungen": ["k"], "urteil": "gut", "zahlen": {}}) + "\n", encoding="utf-8")
         got, _ = self.call(self.box({}, {}), "versuchsbuch")
         self.assertIn("Alter Maßstab", got["eintraege"][0])
-        self.assertIn("alten Maßstab", strategien.experiments(self.home.versuche)["gruppen"][0]["zeilen"][0]["fazit"])
+        offen = strategien.experiments(self.home.versuche)["gruppen"][0]  # ein ungültiger Test widerlegt nichts
+        self.assertEqual((offen["stand"], offen["zeilen"][0]["fazit"].partition(".")[0]), (strategien.OPEN, "Muss neu geprüft werden"))
 
 
 class ResearcherTest(unittest.TestCase):

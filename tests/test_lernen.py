@@ -142,7 +142,7 @@ class Circle(unittest.TestCase):
                 self.assertIn(e["stand"], ("erprobung", "bewaehrt"))
                 self.assertEqual(set(e["beobachtet"]), {"trades", "netto_pct", "vorsprung_pct", "seit"})
         rows = learn.gelernt(self.state)
-        self.assertEqual({frozenset(r) for r in rows}, {frozenset(("id", "zeit", "art", "text", "beleg", "anzahl", "sicher", "folge", "symbole", "von"))})
+        self.assertEqual({frozenset(r) for r in rows}, {frozenset(("id", "zeit", "art", "text", "beleg", "anzahl", "sicher", "folge", "symbole", "von", "strategie"))})
         texts = " ".join(r["text"] for r in rows)
         self.assertIn("Von 228 geprüften Kombinationen aus Strategie und Marktlage war keine nachweislich besser als der Markt, 140 waren", texts)
         self.assertIn("Rücksetzer 5/20/70 ist aussortiert (im Aufwärtstrend).", texts)

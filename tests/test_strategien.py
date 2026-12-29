@@ -246,13 +246,14 @@ def test_attempts_show_names_and_reasons_only_on_the_own_machine(state, tmp_path
     got = strategien.overview(folder, path)
     running, dropped, waiting = got["testbetrieb"]
     assert (running["titel"], running["warum"], running["trades"], running["laufend"], running["kaeufe"]) == ("Rücksetzer mit Volumen", "privater Grund", 3, 1, 1)
-    assert running["kaufen"] == "RSI über 4 Tage fällt unter 18 (überverkauft)" and running["herkunft"] == "Idee der KI" and running["seit"]
+    assert running["kaufen"] == "wenn die Aktie in den letzten Tagen stark verloren hat" and running["genau"] == "RSI über 4 Tage fällt unter 18 (überverkauft)" and running["herkunft"] == "Idee der KI" and running["seit"]
     assert (dropped["stand"], dropped["grund"]) == ("verworfen", "40 Trades auf dem Papier, je Trade 0,71 % schlechter als der Markt")
     assert (waiting["titel"], waiting["marktlage"], waiting["stand"]) == ("Ruhiger Trend", "volatil", "wartet")
     assert len({t["id"] for t in got["testbetrieb"]}) == 3
     assert got["pruefung"] == []  # Versuche laufen ohne Laborprüfung
     payload = app_payload(AppData(folder, [], lambda s: []))
-    assert [t["titel"] for t in payload["strategien"]["testbetrieb"]] == ["Rücksetzer 4/18/70", "Trendfolge 15/60"]
+    assert [t["titel"] for t in payload["strategien"]["testbetrieb"]] == [
+        "Kauft, wenn die Aktie in den letzten Tagen stark verloren hat", "Kauft, wenn die Aktie in den letzten 3 Wochen höher stand als im Schnitt der letzten 3 Monate"]
     assert not any(word in json.dumps(payload, ensure_ascii=False) for word in ("privater Grund", "noch ein Grund", "Ruhiger Trend"))
 
 
@@ -263,7 +264,33 @@ def test_a_sharpened_rule_names_where_it_comes_from(state):
     next(iter(book["versuche"].values()))["aus"] = PULLBACK.label()
     (folder / "lernbuch.json").write_text(json.dumps(book))
     row = strategien.overview(folder)["testbetrieb"][0]
-    assert row["herkunft"] == "Geschärft aus Rücksetzer 4/18/70" and "Eigene Regel" not in row["titel"] + row["kaufen"]
+    assert (row["herkunft"], row["aus"]) == ("Abwandlung", "Rücksetzer 4/18/70") and row["titel"].startswith("Kauft, wenn die Aktie")
+    assert "Eigene Regel" not in row["titel"] + row["kaufen"] + row["genau"]
+
+
+def test_attempts_that_read_the_same_are_numbered(state):
+    folder = state()
+    attempts(folder, *[(StrategySpec("rsi_reversion", (2, 10, out)), regime, "neu") for out, regime in ((60, "volatil"), (70, "volatil"), (60, "abwaerts"))])
+    assert sorted(t["variante"] for t in strategien.overview(folder)["testbetrieb"]) == ["", "Variante 1 von 2", "Variante 2 von 2"]
+
+
+def test_lessons_say_when_a_strategy_buys(state):
+    change = lambda exit_, symbol: {"zeit": "2026-12-28T21:00:00+00:00", "strategie": f"rsi_reversion(2, 10, {exit_})|aufwaerts", "stand": "pausiert",
+                                    "beleg": "9355 Trades seit 2003", "anzahl": 9355, "symbole": [symbol]}
+    trade = {"id": "AAA:1", "symbol": "AAA", "kauf": "2026-12-18", "verkauf": "2026-12-24", "netto_pct": 1.98, "markt_pct": None, "gebuehren": 1.0, "pnl": 9.0}
+    got = strategien.overview(state(lernbuch={"aenderungen": [change(50, "AAA"), change(70, "BBB")], "trades": [trade]}))["gelernt"]
+    lesson = next(g for g in got if g["strategie"])
+    assert lesson["text"] == "Im Aufwärtstrend zu kaufen, wenn die Aktie in den letzten zwei, drei Tagen fast nur verloren hat, lohnt sich nicht."
+    assert (lesson["varianten"], lesson["symbole"]) == (2, ["AAA", "BBB"]) and len(got) == 3  # derselbe Satz steht einmal da
+    assert any(g["beleg"].startswith("Gekauft 18.12., verkauft 24.12.") for g in got)  # Daten behalten ihren Punkt
+
+
+def test_a_reason_cut_off_by_the_model_ends_with_a_whole_sentence(state):
+    cut = "Azure wächst langsamer als erwartet und verliert Kunden an Google. " * 4 + "Die Tatsache, dass der Abstand kleiner wurde, deutet auf wettbewerbsr"
+    reasons = {"AAA": cut[:300].ljust(300, "x"), "BBB": "Kurz und ohne Punkt", "CCC": "lang " * 60 + "abgebr"}
+    got = strategien.overview(state(runner={"relab_pending": {s: {"since": "2026-12-28T21:00:00+00:00", "reason": r} for s, r in reasons.items()}}))["pruefung"]
+    said = {p["symbol"]: p["grund"] for p in got}
+    assert said["AAA"].endswith("Kunden an Google.") and said["BBB"] == "Kurz und ohne Punkt" and said["CCC"].endswith("lang …")
 
 
 def test_only_the_latest_discarded_attempts_are_listed(state):
