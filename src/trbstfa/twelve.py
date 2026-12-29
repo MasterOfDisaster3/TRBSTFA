@@ -154,9 +154,8 @@ def fetch(symbol: str, interval: str = "1d", max_age: int | None = None, urgent:
 
 
 def live(symbol: str, max_age: int = RECENT, urgent: bool = False) -> list[Bar]:
-    """Minutenkerzen des letzten Handelstags."""
-    bars = fetch(symbol, "1m", max_age, urgent)
-    return [b for b in bars if b.time.date() == bars[-1].time.date()]
+    """Minutenkerzen der letzten fünf Handelstage."""
+    return fetch(symbol, "1m", max_age, urgent)
 
 
 def meta(symbol: str) -> dict:

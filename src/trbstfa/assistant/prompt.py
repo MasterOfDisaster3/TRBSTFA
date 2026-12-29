@@ -113,8 +113,8 @@ def situation_parts(home: Home) -> dict[str, str]:
         if fresh := [t for t in s.trades if now - t.time < timedelta(days=1)][:4]:
             parts["trades"] = "In den letzten 24 Stunden ausgeführt: " + "; ".join(
                 f"{t.time.astimezone(view.VIENNA):%d.%m. %H:%M} {t.side} {t.symbol} zu {settings.number(t.price, 2)} $ ({t.reason})" for t in fresh) + "."
-        if s.stale:
-            parts["betrieb"] = "Der letzte Stand ist älter als 20 Minuten, der Bot läuft vermutlich gerade nicht."
+        if s.late_text:
+            parts["betrieb"] = s.late_text
         if s.loss_halt:
             parts["halt"] = "Die Verlustgrenze ist erreicht, der Bot hat gestoppt."
     if waiting := notes.open_notes(home.notes):
@@ -125,7 +125,7 @@ def situation_parts(home: Home) -> dict[str, str]:
     return parts
 
 
-GONE = {"betrieb": "Der Bot läuft wieder.", "halt": "Die Verlustgrenze ist nicht mehr erreicht.",
+GONE = {"betrieb": "Die Kurse werden wieder geprüft.", "halt": "Die Verlustgrenze ist nicht mehr erreicht.",
         "notizen": "Keine offenen Notizen mehr.", "gemerkt": "Ich habe mir nichts mehr gemerkt, frühere Merksätze gelten nicht mehr."}
 
 

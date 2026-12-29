@@ -14,11 +14,12 @@ committet und gepusht. GitHub Actions springt nur ein, wenn der Rechner länger 
 
 from __future__ import annotations
 
+import json
 import subprocess
 import tempfile
 import time
 import traceback
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -29,6 +30,7 @@ from .paper_runner import _load, _save, run_lab, run_paper_step
 from .risk_profile import watchlist_for
 
 VIENNA = ZoneInfo("Europe/Vienna")
+LAPTOP, LAPTOP_SILENT = "trbstfa-laptop", 1800
 
 
 def brain_from_config(path: str | Path | None):
@@ -61,28 +63,110 @@ def without_headlines(runner: dict) -> dict:
     return {**runner, "news_log": [{**n, "headlines": []} for n in runner.get("news_log", [])]}
 
 
+def public_texts(state: Path) -> dict[str, str]:
+    """Dateien, die anders hochgeladen werden, als sie auf dem Rechner liegen. Das Sprachmodell zitiert Schlagzeilen manchmal in
+    seiner Begründung, und die steht auch in Berichten. Deshalb fallen bekannte Titel überall weg."""
+    runner = _load(state / "runner.json", {})
+    titles = {h.get("title", "") for n in runner.get("news_log", []) for h in n.get("headlines", [])}
+    titles = sorted((t for t in titles if len(t) >= 15), key=len, reverse=True)  # kurze Titel könnten gewöhnliche Wörter sein
+    out = {}
+    for path in sorted([*state.glob("*.json"), *state.glob("*.md")]):
+        before = path.read_text(encoding="utf-8")
+        after = json.dumps(without_headlines(runner), indent=2, ensure_ascii=False) if path.name == "runner.json" else before
+        for title in titles:
+            for written in (title, json.dumps(title, ensure_ascii=False)[1:-1], json.dumps(title)[1:-1]):
+                after = after.replace(written, "…")
+        if after != before:
+            out[path.name] = after
+    return out
+
+
 def _stage(state: Path) -> bool:
-    """Merkt alles zum Hochladen vor, runner.json ohne Schlagzeilen. Auf dem Rechner behält die Datei sie."""
+    """Merkt alles zum Hochladen vor, ohne Schlagzeilen. Auf dem Rechner bleiben die Dateien vollständig."""
     _git(state, "add", "-A")
-    if not (state / "runner.json").exists():
-        return True
     with tempfile.TemporaryDirectory() as tmp:
-        public = Path(tmp) / "runner.json"
-        _save(public, without_headlines(_load(state / "runner.json", {})))
-        blob = _git(state, "hash-object", "-w", str(public)).stdout.strip()
-    return bool(blob) and _git(state, "update-index", "--cacheinfo", f"100644,{blob},runner.json").returncode == 0
+        for name, text in public_texts(state).items():
+            public = Path(tmp) / name
+            public.write_text(text, encoding="utf-8")
+            blob = _git(state, "hash-object", "-w", str(public)).stdout.strip()
+            if not blob or _git(state, "update-index", "--cacheinfo", f"100644,{blob},{name}").returncode != 0:
+                return False
+    return True
 
 
-def sync_up(state: Path, label: str) -> None:
+def sync_up(state: Path, label: str, who: str = LAPTOP) -> None:
     if not (state / ".git").exists():
         return
     if not _stage(state):
         print("Zustand nicht hochgeladen: Schlagzeilen ließen sich nicht entfernen", flush=True)
         return
     stamp = datetime.now(VIENNA).strftime("%Y-%m-%d %H:%M")
-    if _git(state, "-c", "user.name=trbstfa-laptop", "-c", "user.email=trbstfa-laptop@users.noreply.github.com",
-            "commit", "--quiet", "-m", f"Laptop {label} {stamp}").returncode == 0:
-        _git(state, "push", "--quiet", "origin", "HEAD:paper-state")
+    if _git(state, "-c", f"user.name={who}", "-c", f"user.email={who}@users.noreply.github.com", "commit", "--quiet", "-m",
+            f"{'Laptop' if who == LAPTOP else 'GitHub'} {label} {stamp}").returncode == 0:
+        _git(state, "push", "--quiet", "origin", "HEAD:paper-state")  # abgelehnt, wenn der andere schneller war: dessen Stand gilt
+
+
+def trading(now: datetime) -> bool:
+    local = now.astimezone(VIENNA)
+    return local.weekday() < 5 and 8 <= local.hour < 22
+
+
+def last_close(now: datetime) -> str:
+    """Der letzte Börsentag, dessen Tagesabschluss (ab 22:15 Wien) fällig ist. So holt ein Rechner, der abends schlief, ihn nach."""
+    day = now.astimezone(VIENNA) - timedelta(hours=22, minutes=15)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day.date().isoformat()
+
+
+def laptop_active(state: Path) -> bool:
+    who, _, when = _git(state, "log", "-1", "--format=%cn|%ct", "refs/remotes/origin/paper-state").stdout.strip().partition("|")
+    return who == LAPTOP and time.time() - int(when) < LAPTOP_SILENT
+
+
+def stand_in(state: Path, base: list[str], minutes: int = 320, every: int = 900, decide_minutes: int = 60) -> bool:
+    """Vertretung auf GitHub, solange der Rechner schweigt. Meldet er sich, pausiert sie. Sie endet erst, wenn er eine Stunde lang
+    durchgehend arbeitet: Ein zugeklappter Laptop wacht zwischendurch für einen einzelnen Lauf auf. Sie endet auch bei
+    Handelsschluss oder wenn die Zeit um ist. True: Es wird noch vertreten, ein neuer Lauf soll übernehmen."""
+    from dataclasses import replace
+    ends, last_decision, back_since = time.time() + minutes * 60, 0.0, None
+    while True:
+        started, now = time.time(), datetime.now(timezone.utc)
+        sync_down(state)
+        active = laptop_active(state)
+        back_since = (back_since or started) if active else None
+        local = now.astimezone(VIENNA)
+        closing = local.weekday() < 5 and local.hour >= 22 and not active  # Tagesabschluss gehört noch zur Vertretung
+        if closing and local.minute < 15 and local.hour == 22:
+            time.sleep((15 - local.minute) * 60)
+            continue
+        if not (trading(now) or closing) or (active and started - back_since >= 3600):
+            print("Vertretung beendet: " + ("Der Rechner arbeitet wieder" if trading(now) else "Handelsschluss"), flush=True)
+            return False
+        if started >= ends:
+            return True
+        if active:
+            time.sleep(300)
+            continue
+        runner = _load(state / "runner.json", {})
+        settings = settings_from_config("config.toml")
+        settings = replace(settings, risk_level=runner.get("risk_level", settings.risk_level))  # config.toml liegt nur auf dem Rechner
+        saved = universe.stored(state)
+        symbols = with_holdings(state, saved["aktien"] or base)
+        decide = started - last_decision >= decide_minutes * 60 - 5
+        try:
+            kind = cycle(state, symbols, None, decide, now, settings, auswahl={"ausgeschlossen": saved["gesperrt"], "aussteigen": []}
+                         if saved["aktien"] else None)
+            if decide:
+                last_decision = started
+            sync_up(state, kind, "trbstfa-bot")
+            print(f"{now:%H:%M} UTC {kind}", flush=True)
+        except Exception:
+            traceback.print_exc()
+        if closing:
+            print("Vertretung beendet: Handelsschluss", flush=True)
+            return False
+        time.sleep(max(10, every - (time.time() - started)))
 
 
 def settings_from_config(path: str | Path | None):
@@ -122,21 +206,20 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
     options = step_options(settings or settings_from_config(None))
     if auswahl:
         options["no_buy"] = set(auswahl["ausgeschlossen"])
-    local = now.astimezone(VIENNA)
-    weekday = local.weekday() < 5
     runner = _load(state / "runner.json", {})
-    kind = "ruhe"
-    if weekday and 8 <= local.hour < 22:
+    # Die Vertretung merkt sich ihren Abschluss getrennt: Nur der Rechner schreibt Trainingsdaten und lässt den Denker laufen.
+    done = "daily_done" if recorder is not None else "daily_stand_in"
+    if trading(now):
         run_paper_step(state, watchlist, live_price=_live(state, decide), news_fetch=fetch_news, news_brain=brain, decide=decide,
                        **options, recorder=recorder, sell_excluded=auswahl["aussteigen"] if auswahl else ())
         kind = "handel"
-    elif weekday and (local.hour, local.minute) >= (22, 15) and runner.get("daily_done") != local.date().isoformat():
+    elif runner.get(done, "") < last_close(now):
         run_paper_step(state, watchlist, **options, recorder=recorder)
         if think is not None:
             think()
         run_lab(state, watchlist, brain=brain, recorder=recorder)
         runner = _load(state / "runner.json", {})
-        runner["daily_done"] = local.date().isoformat()
+        runner[done] = last_close(now)
         _save(state / "runner.json", runner)
         if recorder is not None:
             recorder.end_of_day(watchlist, fetch_bars, lambda s: fetch_intraday(s, "1m"), fetch_events)

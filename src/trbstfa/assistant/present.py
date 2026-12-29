@@ -23,6 +23,7 @@ JOBS = {
 }
 SPOKEN = ("Der Anwender spricht mit mir und hört meine Antwort vorgelesen. Ich antworte wie im Gespräch: ein bis drei kurze Sätze, gerundete "
           "Zahlen, keine Listen, Tabellen, Links oder Sonderzeichen. Braucht es mehr, sage ich zuerst das Wichtigste und biete den Rest an. "
+          "Muss ich erst nachsehen, sage ich das sofort in einem kurzen Satz, damit es nicht still bleibt. "
           "Die Spracherkennung kann sich verhören, bei Unklarem frage ich nach. Einen Vorschlag bestätigt er auf dem Bildschirm, nie mit einem "
           "gesprochenen Ja.")
 LOCAL_URL = "http://127.0.0.1:11434/v1"

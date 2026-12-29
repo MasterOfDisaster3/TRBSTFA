@@ -106,7 +106,7 @@ def account(state: Path, now: datetime) -> dict:
         "rule": {"min": MIN_RATIO, "tolerance": TOLERANCE}, "feed": feed(state, runner),
         "settings": {"level": snap.risk_level, "position_pct": prof.max_position_pct, "stop_pct": prof.stop_pct * 100, "reserve_pct": prof.cash_reserve_pct,
                      "horizon_end": snap.horizon_end, "dip_buy": prof.dip_buy},
-        "next_check": next_check(now), "names": {s: name_of(s) for s in {*snap.watchlist, *(t["symbol"] for t in rows)}},
+        "pruefung": view.pruefung(state, now), "next_check": next_check(now), "names": {s: name_of(s) for s in {*snap.watchlist, *(t["symbol"] for t in rows)}},
         "lessons": [*lessons[-1].get("lessons", []), *lessons[-1].get("missed", [])] if lessons else [],
     }
 
@@ -199,7 +199,8 @@ def page(data: str = "", start: str = "TRBApp.mount(document.getElementById('app
 
 def app_payload(data: AppData, frames=("1d",)) -> dict:
     """Alle Daten für eine Seite ohne Server. Fällt der Chart aus, bleiben Konto und Verlauf trotzdem sichtbar."""
-    out = {"account": account(data.state, data.now()), "generated": int(data.now().timestamp())}
+    # Ohne Server wäre die Warnung nach kurzer Zeit falsch
+    out = {"account": {**account(data.state, data.now()), "pruefung": None}, "generated": int(data.now().timestamp())}
     try:
         out |= {"market": data.market(), "charts": static_payload(data, frames)}
     except Exception as exc:
