@@ -3879,6 +3879,10 @@
     {
       "time": "2026-12-29T20:53:45+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T20:58:38+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4758,6 +4762,7 @@
     ],
     "AMZN": [
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
+      "ca9f3b25-1e92-3815-861a-198b3da1018c",
       "5896eade-87a3-3af3-82ae-7cc10353ebdf",
       "d5504822-098f-3733-8af5-9a548b180ad0",
       "fb855e62-d9b9-3a92-abb0-1e58ffef8dc3",
@@ -4765,7 +4770,6 @@
       "92fcf021-f49f-3f48-81f2-ae609c30e1c9",
       "edec5a5b-aa09-3558-a91a-e0cd94ac05cd",
       "a20e4861-4812-35e3-83ba-57caebae1d00",
-      "a352dd3e-d038-318d-9a79-d84cf84e9eb0",
       "dd77637b-6c7b-30c8-a529-7d8d880a4fc1",
       "d6dac9f1-d4ca-3c6f-9164-571178f14c85",
       "d73d4d2e-37c1-4edb-9a78-d7faf51a019c",
@@ -4775,6 +4779,7 @@
       "944be3e9-72b2-3708-82ca-4a2cd56d9899",
       "11bb720d-5639-367f-8f2f-b6e1524b9126",
       "4ba15bd0-71e1-4070-bbd9-7c1f4800a412",
+      "a352dd3e-d038-318d-9a79-d84cf84e9eb0",
       "4557159d-9845-371b-822b-00162a18f682",
       "8451c1c4-9a44-3cc0-b3f2-2e8e197ee758",
       "f676d756-8a1e-3ce6-8cd7-a0f7c1608989",
@@ -5055,11 +5060,11 @@
       "c2dbd63e-b26a-35fc-a234-8364cb49585d",
       "6845f157-4b33-3709-8c92-10983bc4a568",
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
-      "af14ed49-edfe-3659-8b81-46373aa4d3d4",
-      "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf"
+      "af14ed49-edfe-3659-8b81-46373aa4d3d4"
     ],
     "GOOGL": [
       "9b3f631d-4b65-3596-8e32-e6a58d02f683",
+      "ca9f3b25-1e92-3815-861a-198b3da1018c",
       "69c0eab9-d703-3716-84ef-4050ade9eec3",
       "a5da6c2f-10cf-396c-ad4a-1157e5cc4882",
       "51cd42ee-6693-3c9e-9613-bc79e3f298a4",
@@ -5357,8 +5362,7 @@
       "9424f6e6-200b-3d0d-9078-582316317e1a",
       "54006675-800c-3e2b-a4e6-75f6e40af89a",
       "451425f6-c7ff-3462-a969-bdcc812ca26e",
-      "f88c3b52-df16-3055-82a7-bbce2b1c711d",
-      "701b1cbb-ad99-349d-9b7a-c73b5291398f"
+      "f88c3b52-df16-3055-82a7-bbce2b1c711d"
     ],
     "META": [
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
@@ -6772,46 +6776,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T20:53:15+00:00",
-    "MSFT": "2026-12-29T20:53:17+00:00",
-    "NVDA": "2026-12-29T20:53:19+00:00",
-    "AMZN": "2026-12-29T20:53:20+00:00",
-    "GOOGL": "2026-12-29T20:53:22+00:00",
-    "META": "2026-12-29T20:53:23+00:00",
-    "JPM": "2026-12-29T20:53:23+00:00",
-    "XOM": "2026-12-29T20:53:26+00:00",
-    "KO": "2026-12-29T20:53:29+00:00",
-    "SPY": "2026-12-29T20:53:30+00:00",
-    "SH": "2026-12-29T20:53:22+00:00",
-    "PSQ": "2026-12-29T20:53:30+00:00",
-    "ANT": "2026-12-29T20:53:34+00:00",
-    "TSLA": "2026-12-29T20:53:36+00:00",
-    "PLTR": "2026-12-29T20:53:40+00:00",
-    "COIN": "2026-12-29T20:53:42+00:00",
-    "AMD": "2026-12-29T20:53:42+00:00",
-    "SMCI": "2026-12-29T20:53:44+00:00"
+    "AAPL": "2026-12-29T20:58:14+00:00",
+    "MSFT": "2026-12-29T20:58:16+00:00",
+    "NVDA": "2026-12-29T20:58:17+00:00",
+    "AMZN": "2026-12-29T20:58:17+00:00",
+    "GOOGL": "2026-12-29T20:58:21+00:00",
+    "META": "2026-12-29T20:58:22+00:00",
+    "JPM": "2026-12-29T20:58:23+00:00",
+    "XOM": "2026-12-29T20:58:25+00:00",
+    "KO": "2026-12-29T20:58:25+00:00",
+    "SPY": "2026-12-29T20:58:27+00:00",
+    "SH": "2026-12-29T20:58:24+00:00",
+    "PSQ": "2026-12-29T20:58:29+00:00",
+    "ANT": "2026-12-29T20:58:31+00:00",
+    "TSLA": "2026-12-29T20:58:31+00:00",
+    "PLTR": "2026-12-29T20:58:33+00:00",
+    "COIN": "2026-12-29T20:58:34+00:00",
+    "AMD": "2026-12-29T20:58:34+00:00",
+    "SMCI": "2026-12-29T20:58:36+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T15:25:58+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T15:26:11+00:00",
-      "symbol": "PLTR",
-      "decision": "unveraendert",
-      "reason": "Gemischt-negative Schlagzeilen, aber nicht spezifisch für PLTR. Makroindikatoren weisen keine starke Trends auf, die PLTR beeinflussen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T15:30:55+00:00",
       "symbol": "NVDA",
@@ -8708,6 +8693,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T20:58:19+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet nur auf die aktuelle Bewertung der Aktie hin und gibt keine kursrelevanten Neuigkeiten über Amazon an. Die Makrodaten sind gemischt, was eine vorsichtige Haltung nahelegt, aber kein dringender Grund zur Aktionierung. Die Strategie rechnet auf Tageskerzen und wartet auf die näc",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T20:58:23+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8715,15 +8719,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 150.25,
+      "last": 150.37,
       "anchor": 114.48,
       "zone": [
-        145.39,
-        150.44
+        145.4,
+        150.47
       ],
       "action": "kaufen",
-      "why": "Rücksetzer in die Kaufzone 145.39–150.44 bei intaktem IPO-Trend (Anker 114.48)",
-      "time": "2026-12-29T20:53:34+00:00"
+      "why": "Rücksetzer in die Kaufzone 145.40–150.47 bei intaktem IPO-Trend (Anker 114.48)",
+      "time": "2026-12-29T20:58:31+00:00"
     }
   },
   "news_block": {
@@ -8831,7 +8835,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T20:53:45+00:00",
+    "time": "2026-12-29T20:58:38+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
