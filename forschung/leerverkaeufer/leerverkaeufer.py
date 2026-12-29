@@ -191,7 +191,8 @@ def prices(folder: Path, symbols: list[str]) -> tuple[pd.DataFrame, pd.DataFrame
         d = d.set_index(pd.DatetimeIndex(d.pop("date"))).astype(float)
         d = d[~d.index.duplicated(keep="last")]
         close = d["close"].to_numpy()
-        parts["adj"][s] = pd.Series(nw.too_early(d.index.to_numpy(), close, nw.dividends(close, d["adj"].to_numpy())[0])[0], d.index)
+        paid, _ = nw.dividends(close, d["adj"].to_numpy())
+        parts["adj"][s] = pd.Series(nw.too_early(d.index.to_numpy(), d["high"].to_numpy(), d["low"].to_numpy(), close, paid)[0], d.index)
         parts["umsatz"][s] = d["close"] * d["volume"]
     adj, turnover = (pd.DataFrame(parts[k]).sort_index() for k in ("adj", "umsatz"))
     busy = adj.notna().sum(axis=1) >= 0.3 * adj.notna().sum(axis=1).rolling(20, min_periods=1).max()  # Feiertage mit einzelnen Kursen

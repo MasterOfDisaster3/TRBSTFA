@@ -102,13 +102,17 @@ def exact(close: np.ndarray) -> np.ndarray:
     return np.abs(scaled - np.rint(scaled)) <= np.maximum(2e-7 * scaled, 1e-6)
 
 
-def too_early(day: np.ndarray, close: np.ndarray, adj: np.ndarray) -> tuple[np.ndarray, int]:
+def too_early(day: np.ndarray, high: np.ndarray, low: np.ndarray, close: np.ndarray, adj: np.ndarray) -> tuple[np.ndarray, int]:
     """(Kurse, überbrückte Tage). Seit 2024 rechnet Yahoo Kapitalerhöhungen und Abspaltungen einige Tage zu früh ein und lässt die Kurse davor stehen.
 
-    So entsteht ein Sturz, den es nie gab. Zu erkennen am Wechsel von echten zu krummen Kursen, richtig wäre nur der umgekehrte. Der Tag zählt null."""
-    adj, real, found = adj.copy(), exact(close), 0
-    for t in np.flatnonzero(real[4:-2] & ~real[5:-1] & ~real[6:] & (day[5:-1] >= np.datetime64("2024-01-01"))) + 5:
-        if real[t - 5:t].sum() >= 4:
+    So entsteht ein Sturz, den es nie gab. Zu erkennen an 20 Tagen mit echten Kursen, dann 2 bis 12 mit krummen. Nach einer Zusammenlegung sind alte
+    Kurse mal rund, mal krumm, deshalb zählen Hoch, Tief und Schluss gemeinsam. Der falsche Tag zählt null."""
+    exacts = np.column_stack([exact(v) for v in (high, low, close)])
+    real, odd = exacts.all(axis=1), exacts.sum(axis=1) <= 1
+    adj, found = adj.copy(), 0
+    for t in np.flatnonzero(odd[1:] & real[:-1] & (day[1:] >= np.datetime64("2024-01-01"))) + 1:
+        length = int(np.argmin(np.append(odd[t:], False)))
+        if t >= 20 and real[t - 20:t].sum() >= 18 and 2 <= length <= 12:
             adj[:t] *= adj[t] / adj[t - 1]
             found += 1
     return adj, found
@@ -142,7 +146,7 @@ def half_spread(high: np.ndarray, low: np.ndarray, close: np.ndarray) -> np.ndar
 def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[dict[str, np.ndarray], tuple[int, int, int, int]]:
     """Je Monat, was am Monatsende bekannt war, und die Kurse der Ausführung danach. d: high, low, close, adj, volume."""
     paid, wrong = dividends(d["close"].to_numpy(), d["adj"].to_numpy())
-    paid, early = too_early(d.index.to_numpy(), d["close"].to_numpy(), paid)
+    paid, early = too_early(d.index.to_numpy(), *(d[k].to_numpy() for k in ("high", "low", "close")), paid)
     fixed, ok, spikes, bridged = clean(paid)
     d = d.assign(adj=fixed)[ok]
     rate = fx.reindex(d.index, method="ffill").to_numpy()

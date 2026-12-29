@@ -45,11 +45,13 @@ def test_zu_frueh_umgerechnete_kapitalerhoehung():
     shown = real.copy()
     shown[30:36] *= 0.61803  # ab Tag 30 schon umgerechnet, Stichtag erst Tag 36
     shown[36:] = np.round(real[36:] * 0.61803, 2)
-    fixed, n = nw.too_early(day, np.float32(shown).astype(float), shown)
+    fixed, n = nw.too_early(day, *[np.float32(shown).astype(float)] * 3, shown)
     r = fixed[1:] / fixed[:-1] - 1
     assert n == 1 and r[29] == 0 and np.abs(r).max() < 0.03 and np.allclose(np.delete(r, 29), np.delete(shown[1:] / shown[:-1] - 1, 29))
     right = np.concatenate((real[:36] * 0.61803, np.round(real[36:] * 0.61803, 2)))  # richtig umgerechnet: alles vor dem Stichtag
-    assert nw.too_early(day, right, right)[1] == 0 and nw.too_early(day, real, real)[1] == 0
+    assert nw.too_early(day, *[right] * 4)[1] == 0 and nw.too_early(day, *[real] * 4)[1] == 0
+    merged = np.random.default_rng(3).integers(500, 900, (3, 400)) / 1000 * 125  # später zusammengelegt
+    assert nw.too_early(np.datetime64("2024-01-01") + np.arange(400), *merged, merged[2])[1] == 0
     assert nw.exact(np.float32([0.1234, 7.045, 45.2, 512.5, 1890.0]).astype(float)).all()
 
 

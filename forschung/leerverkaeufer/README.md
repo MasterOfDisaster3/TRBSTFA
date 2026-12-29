@@ -67,8 +67,8 @@ Kosten, denn etwas nicht zu kaufen, kostet nichts.
   Ländern beide Hälften negativ sind.
 - **Zu früh umgerechnet:** Seit 2024 rechnet Yahoo Kapitalerhöhungen und Abspaltungen drei bis acht Handelstage zu früh ein und lässt die Kurse davor stehen.
   So entsteht ein Sturz, den es nie gab, bei Bonava -40 % statt +6 % in einer Woche. Das trifft oft Firmen mit Leerverkäufern und würde die These künstlich
-  stützen. Eine feste Regel erkennt solche Tage am Wechsel von echten zu krummen Kursen, sie zählen als null. Keine Einzelliste, damit niemand unbewusst
-  auswählt.
+  stützen. Eine feste Regel erkennt solche Tage am Wechsel von echten zu krummen Kursen (20 Tage echt, dann 2 bis 12 krumm), sie zählen als null. Sie findet
+  alle 22 bekannten Fälle ohne Fehlalarm. Keine Einzelliste, damit niemand unbewusst auswählt.
 - Vier Wochen mit fehlenden großen Ausschüttungen zählen nicht: Kinnevik (November 2019, Juni 2024), MTG (Juni 2022), Tele2 (Mai 2013).
 - Drei Wochen nach Kapitalerhöhungen mit riesigen Kursgewinnen, die so kaum jemand erzielen konnte (Intrum, Viaplay, Xbrane), bleiben drin. Sie sprechen gegen
   die These, und sie zu streichen, würde ihr helfen.
