@@ -127,7 +127,7 @@ Der Korb brachte +12,7 % pro Jahr, dieselben Aktien im Schnitt +12,6 %, der SPY 
 heute noch groß sind. Bei „meiden“ zeigt das Vorzeichen in die falsche Richtung: Diese Aktien liefen besser als der Durchschnitt, nicht schlechter. **Daraus folgt
 keine Kaufregel, denn der Maßstab passt hier nicht:** Verglichen wird mit allen Indexaktien, auch den später abgestiegenen. Nachgerechnet nach dem Test brachten die
 484 Aktien mit Texten 13,25 % pro Jahr, alle Indexaktien 11,65 %. Allein das erklärt 1,6 der 2,4 Prozentpunkte. Diesen Vergleich hätte schon der Plan richtig festlegen
-müssen. Am Urteil ändert es nichts, denn auch gegen den passenden Maßstab liefen diese Aktien nicht schlechter.
+müssen. Am Urteil ändert es nichts, denn auch abzüglich dieses Unterschieds bleibt kein Minus.
 
 Vorab ohne Renditen geprüft: Ein Lagebericht fand sich in 91 % von 34.134 Berichten, 17 von 20 Stichproben waren richtig abgegrenzt (genau die verlangte Zahl). In
 3,5 % der Lageberichte steckt eine Bilanz mit, vor allem bei Banken. Der Median der Ähnlichkeit macht 2020 keinen Sprung (0,993 nach 0,995). Die Berichte sind insgesamt

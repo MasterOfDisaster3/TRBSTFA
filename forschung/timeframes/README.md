@@ -4,7 +4,7 @@ Eigenständige Forschung. Der laufende Bot verwendet nichts aus diesem Ordner. T
 `forschung/gewinnziel` (Zweig `claude/entscheider`), hier geht es um kleine Timeframes.
 
 **Anlass:** Beim Apple-Trade kaufte der Bot weit über dem Boden des Trendkanals und verkaufte nach zwei Tagen, obwohl der Kurs
-weiter stieg. Fabians Regeln: Gewinnziel mindestens 2:1 zum Risiko (unterste Toleranz 1,5:1), Kauf am Boden des Trendkanals,
+weiter stieg. Vorgaben: Gewinnziel mindestens 2:1 zum Risiko (unterste Toleranz 1,5:1), Kauf am Boden des Trendkanals,
 kein früher Ausstieg, Test an vielen Aktien und auf mehreren Timeframes.
 
 ## Prüfplan (festgelegt am 23.12.2026, vor dem ersten Ergebnis)

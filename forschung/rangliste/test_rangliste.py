@@ -286,7 +286,7 @@ class Quartalszahlen(unittest.TestCase):
     def test_volumen_verraet_den_berichtstag_ohne_blick_in_die_zukunft(self):
         wide, adj, member = world(40, (2009, 2013))
         ends = pd.date_range("2010-03-31", "2013-06-30", freq="QE")
-        reports, real = {}, {}
+        reports = {}
         for j, s in enumerate(member.columns):
             days = [e + pd.Timedelta(days=12 + j % 20) for e in ends]
             for d in days:

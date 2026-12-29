@@ -1,5 +1,32 @@
 # Erkenntnisse aus Backtests
 
+## Vorteile aus Firmendaten, Fondstrends und eigenem Modell (23. bis 29.12.2026, große US-Aktien, Tageskurse, netto)
+
+**Keine Kaufregel ist belegt.** Jeder Plan stand vor seinem Ergebnis fest, jedes Programm lief genau einmal. Verglichen wird mit dem Durchschnitt derselben Aktien.
+
+| Idee | Ergebnis | Einzelheiten |
+| --- | --- | --- |
+| Rangliste aus 43 Kennzahlen des Kurses (Modell) | -5,8 % pro Jahr | [rangliste](../forschung/rangliste/ERGEBNIS.md) |
+| Rangliste aus Quartalszahlen (Modell) | -1,3 % pro Jahr, t = -0,37 | ebenso |
+| Fünf Körbe: Ertragskraft, Auszahlung, ruhige Zahler, Gewinndynamik, alles zusammen | höchstens +2,2 % pro Jahr, t = 1,74, seit 2019 noch +0,6 % | [firmendaten](../forschung/firmendaten/ERGEBNIS.md) |
+| Käufe von Vorständen nachmachen | -2,6 % pro Jahr | ebenso |
+| Elf Arten von Pflichtmeldungen (8-K) | keine auffällig | ebenso |
+| Kauf 1 bis 5 Tage vor dem Quartalsbericht | beim S&P 500 +0,48 % je Trade, an 648 anderen Aktien nichts davon übrig | ebenso |
+| Kauf nach starken Quartalszahlen | -1,8 % pro Jahr | ebenso |
+| Kaum geänderter Text in Jahres- und Quartalsberichten | -0,1 % pro Jahr | ebenso |
+| Trendregeln für Fonds (Anlageklassen, Länder, Branchen) | größter Rückgang nur ein Drittel bis die Hälfte, aber weniger Rendite | [fondstrend](../forschung/fondstrend/ERGEBNIS.md) |
+| Investierten Anteil nach Schwankung oder Trend des Markts steuern | Trend hilft in 10 von 20 Ländern und schadet seit 2012, Schwankung bringt seit 2012 nichts | [marktanteil](../forschung/marktanteil/ERGEBNIS.md) |
+| Boden und Bruch von Trendkanälen, Käufe auf 5 Minuten bis 1 Stunde | nicht besser als zufällige Tage, verliert nach Kosten | [timeframes](../forschung/timeframes/ERGEBNIS.md) |
+
+Belegt sind nur Aussagen über Unruhe, nicht über die Richtung:
+
+1. **Die Schwankung der nächsten 20 Handelstage** lässt sich mit einer Formel aus sechs Zahlen besser schätzen als durch Fortschreiben (`advisor.py`).
+2. **Der nächste Berichtstag** ist der vom Vorjahr plus 364 Tage, in 84 % der Fälle auf fünf Handelstage genau. Rund um den Bericht bewegt sich der Kurs 3,2-mal
+   so stark wie sonst.
+3. **Kurz vor dem Bericht ist der Verlust am Stop größer:** im Schnitt 14 % mehr als geplant, sonst 7 %. Eine Kaufsperre ist trotzdem nicht nötig.
+
+Für neue Versuche heißt das: Ein auffälliges Ergebnis zählt erst, wenn es sich an anderen Aktien wiederholt. Und der Maßstab muss dieselben Aktien enthalten wie die Regel.
+
 ## Bekannte Kursmuster (2026-12-29, 35 Aktien, 2017 bis 2023)
 
 Einzelheiten: [forschung/rundschau/ERGEBNIS.md](../forschung/rundschau/ERGEBNIS.md)

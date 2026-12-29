@@ -2,22 +2,18 @@
 
 Aufruf: python berichte_laden.py ORDNER
 
-Die beiden Sammeldateien (zusammen einige GB) liegen in ORDNER/sec. Fehlen sie, gibt es zwei Wege:
-- im Browser von den Adressen in BULK herunterladen und dort ablegen
-- vom Programm laden lassen. Die SEC verlangt dafür eine Kontaktangabe. Sie kommt aus der Umgebungsvariable SEC_KONTAKT und steht nie im Code.
+Die beiden Sammeldateien (zusammen einige GB) liegen in ORDNER/sec, im Browser geladen von den Adressen in BULK. Ein Programm darf sie nur mit
+Kontaktangabe abrufen, und die gibt dieses Projekt nicht heraus. Ohne die Dateien geht es mit freien Kopien: berichte_kopie.py.
 """
 
 from __future__ import annotations
 
 import gzip
 import json
-import os
-import shutil
 import sys
 import time
 import urllib.error
 import urllib.parse
-import urllib.request
 import zipfile
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -150,23 +146,12 @@ def fetch_splits(symbol: str) -> list[list]:
                   for s in (res.get("events") or {}).get("splits", {}).values() if s.get("denominator"))
 
 
-def download(target: Path, url: str) -> None:
-    contact = os.environ.get("SEC_KONTAKT")
-    if not contact:
-        raise SystemExit(f"{target} fehlt. Entweder im Browser laden: {url}\noder die Umgebungsvariable SEC_KONTAKT setzen (Kontaktangabe für die SEC).")
-    part = target.with_suffix(".teil")
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": contact}), timeout=120) as r, part.open("wb") as fh:
-        shutil.copyfileobj(r, fh, 1 << 20)
-    part.rename(target)
-
-
 def main(folder: Path) -> None:
     sec = folder / "sec"
     sec.mkdir(parents=True, exist_ok=True)
     for name, url in BULK.items():
         if not (sec / name).exists():
-            print(f"Lade {name}", flush=True)
-            download(sec / name, url)
+            raise SystemExit(f"{sec / name} fehlt. Im Browser laden: {url}\noder berichte_kopie.py mit freien Kopien verwenden.")
     symbols = {urllib.parse.unquote(p.name[:-7]) for p in (folder / "kurse").glob("*.csv.gz")}
     with zipfile.ZipFile(sec / "companyfacts.zip") as facts, zipfile.ZipFile(sec / "submissions.zip") as subs:
         names = set(subs.namelist())

@@ -19,12 +19,15 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from trbstfa import net  # noqa: E402
+
 START = datetime(2003, 1, 1, tzinfo=timezone.utc)
 MEMBERS_FROM = "2005-01-01"
 SECTOR_ETFS = ["XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLU", "XLV", "XLY"]
 EXTRA = ["SPY", "RSP", "^VIX", *SECTOR_ETFS]
 REPO = "https://api.github.com/repos/fja05680/sp500/contents/"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; paper-trading bot)"}  # wie trbstfa/net.py: als Bot erkennbar, ohne Namen
+UA = {"User-Agent": net.BOT}
 PAUSE = 0.35
 
 

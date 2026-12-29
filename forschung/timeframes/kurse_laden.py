@@ -1,7 +1,7 @@
 """Lädt Kurse von Alpaca (Gratistarif): 30-Minuten-Kerzen aller Aktien, 5-Minuten-Kerzen der umsatzstärksten. Alles bleibt lokal.
 
-Aufruf: python kurse_laden.py ORDNER TAGESORDNER SCHLUESSELDATEI
-TAGESORDNER enthält mitglieder.json von forschung/rangliste/laden.py. Die Schlüsseldatei hat zwei Zeilen: Schlüssel, Geheimnis.
+Aufruf: python kurse_laden.py ORDNER TAGESORDNER
+TAGESORDNER enthält mitglieder.json von forschung/rangliste/laden.py. Schlüssel und Geheimnis kommen über vault.py (APCA_API_KEY_ID, APCA_API_SECRET_KEY).
 Unterbrochene Läufe setzen fort: Vorhandene Dateien werden nicht noch einmal geladen.
 """
 
@@ -22,6 +22,9 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from trbstfa import net, vault  # noqa: E402
+
 URL = "https://data.alpaca.markets/v2/stocks/bars"
 START = "2016-01-04"  # Aktienliste und Namen von diesem Tag, damit spätere Gewinner nicht bevorzugt sind
 LIQUID = 100  # so viele Aktien bekommen 5-Minuten-Kerzen
@@ -32,7 +35,7 @@ NEW_YORK = ZoneInfo("America/New_York")
 
 class Client:
     def __init__(self, key: str, secret: str):
-        self.headers = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret, "User-Agent": "python-research-client/1.0"}
+        self.headers = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret, "User-Agent": net.API}
         self.lock, self.next, self.calls = threading.Lock(), 0.0, 0
 
     def get(self, params: dict) -> dict:
@@ -134,8 +137,10 @@ def load_all(client: Client, folder: Path, symbols: list[str], frame: str, feed:
 
 
 def main() -> None:
-    folder, daily, key_file = (Path(a).expanduser() for a in sys.argv[1:4])
-    key, secret = [x.split("=", 1)[-1].strip() for x in key_file.read_text().splitlines() if x.strip() and not x.startswith("#")][:2]
+    folder, daily = (Path(a).expanduser() for a in sys.argv[1:3])
+    key, secret = vault.lookup("APCA_API_KEY_ID"), vault.lookup("APCA_API_SECRET_KEY")
+    if not (key and secret):
+        raise SystemExit("Zugang zu Alpaca fehlt: APCA_API_KEY_ID und APCA_API_SECRET_KEY")
     client = Client(key, secret)
     feed = "sip"
     try:  # reine Übungskonten bekommen womöglich nur die Kurse der Börse IEX
