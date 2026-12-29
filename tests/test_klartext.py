@@ -34,6 +34,7 @@ def size(name, **params) -> dict:
     (own((size("bollinger", n=10, linie="unten"), ">", CLOSE)), "ungewöhnlich weit unter ihrem Durchschnitt der letzten 10 Tage steht"),
     (own((CLOSE, ">", size("fibonacci", n=120, x=0.5)), (CLOSE, ">", size("fibonacci", n=120, x=0.5))), "in der oberen Hälfte ihrer Kursspanne der letzten 6 Monate steht"),
     (own((size("macd", linie="signal"), "<", size("macd"))), "an Schwung gewinnt"),
+    (own((size("rsi", n=14), "kreuzt_ueber", 30)), "nach schwachen Tagen wieder zulegt"),
     (own((CLOSE, ">", size("kurs", feld="open"))), "an diesem Tag gestiegen ist"),
 ])
 def test_the_sentence_says_what_the_rule_does(spec, said):
@@ -41,7 +42,8 @@ def test_the_sentence_says_what_the_rule_does(spec, said):
 
 
 @pytest.mark.parametrize("spec", [
-    None, StrategySpec("short_rsi", (2, 90, 50)), own((size("rsi", n=14), "<", 80)), own((size("wochentag"), "=", 5)),
+    None, StrategySpec("short_rsi", (2, 90, 50)), own((size("rsi", n=14), "<", 80)), own((size("rsi", n=14), "kreuzt_ueber", 70)), own((size("rsi", n=14), "kreuzt_unter", 30)),
+    own((size("wochentag"), "=", 5)),
     own(({**CLOSE, "vor": 3}, ">", size("sma", n=20))), own((CLOSE, "<", size("hoch", n=20)))])
 def test_what_it_cannot_say_it_leaves_to_the_exact_rule(spec):
     assert klartext.sentence(spec) is None

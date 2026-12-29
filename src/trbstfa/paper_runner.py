@@ -21,7 +21,7 @@ from .broker import Broker, BrokerError, BrokerOffline, profiles
 from .broker.accounts import empty_runner, open_broker
 from .data import fetch_bars, fetch_long
 from .engine import Engine, StepResult
-from .explain import reason_text
+from .explain import reason_text, whole
 from .fees import FeeModel
 from .journal import Journal
 from .lab import pooled_ranking, research_symbol, update_repertoire
@@ -400,7 +400,7 @@ def _check_falsification(symbol, opened, runner, repertoire, brain, starting_cas
             raw = brain._complete(FALSIFY_PROMPT, user)
             import re
             data = json.loads(re.search(r"\{.*\}", raw, re.DOTALL).group(0))
-            verdict = {"widerlegt": bool(data["widerlegt"]), "reason": str(data.get("reason", ""))[:300], "by": "Sprachmodell"}
+            verdict = {"widerlegt": bool(data["widerlegt"]), "reason": whole(str(data.get("reason", ""))), "by": "Sprachmodell"}
         except Exception:
             pass
     runner.setdefault("falsify_log", []).append({"time": now.isoformat(timespec="seconds"), "symbol": symbol,

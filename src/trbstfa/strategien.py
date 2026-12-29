@@ -15,7 +15,7 @@ from pathlib import Path
 from . import klartext, learn, testbetrieb, view
 from .assistant import versuchsbuch
 from .assistant.present import strategy_name
-from .explain import strategy_text
+from .explain import strategy_text, whole
 from .ideas import chat_ideas
 from .regime import REGIMES
 from .strategies import StrategySpec, readable
@@ -107,14 +107,6 @@ def luck(p: float, confirmed: bool = False) -> tuple[str, str]:
             f"ein gutes Zeichen, über {MAX_GLUECK * 100:.0f} ist die Idee durchgefallen.")
 
 
-def _whole(text: str) -> str:
-    """Begründungen des Sprachmodells sind auf 300 Zeichen gekürzt, oft mitten im Wort. Dann endet der Text mit dem letzten ganzen Satz."""
-    if len(text) < 300 or text[-1] in ".!?":
-        return text
-    end = max(text.rfind(mark) for mark in (". ", "! ", "? "))
-    return text[:end + 1] if end > 80 else text.rpartition(" ")[0].rstrip(",;:") + " …"
-
-
 def discarded(repertoire: dict) -> list[dict]:
     """Verworfene und ersetzte Strategien, neueste zuerst."""
     out = []
@@ -166,7 +158,7 @@ def active(state: Path, repertoire: dict) -> list[dict]:
 def testing(runner: dict, repertoire: dict, ideas: list[dict]) -> list[dict]:
     """Was beim nächsten Laborlauf an der Reihe ist: Aktien nach einem Ereignis und Ideen aus dem Gespräch."""
     urgent = {s: {"since": None, "reason": "Strategie widerlegt, das Labor sucht sofort eine neue"} for s in runner.get("relab", [])}
-    rows = [{"was": "aktie", "symbol": symbol, "titel": "", "grund": _whole(p.get("reason") or "Neue Meldungen zur Firma"), "seit": _seconds(p.get("since")),
+    rows = [{"was": "aktie", "symbol": symbol, "titel": "", "grund": whole(p.get("reason") or "Neue Meldungen zur Firma"), "seit": _seconds(p.get("since")),
              "strategien": sum(e.get("stand") != "pausiert" for e in repertoire.get(symbol, {}).values())} for symbol, p in {**runner.get("relab_pending", {}), **urgent}.items()]
     rows += [{"was": "idee", "symbol": None, "titel": i.get("name") or klartext.sentence(StrategySpec.of(i)) or kind(StrategySpec.of(i)), "grund": i.get("why", ""), "seit": _seconds(i["time"]),
               "strategien": 0, "versuche": i.get("versuche"), "glueck": luck(i["zufall_p"]) if i.get("zufall_p") is not None else None} for i in ideas if i["result"] is None and not i.get("experiment")]

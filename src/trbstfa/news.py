@@ -29,6 +29,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 from . import net
+from .explain import whole
 
 DECISIONS = ("unveraendert", "kauf_pausieren", "verkaufen", "neu_pruefen", "nachkaufen")
 
@@ -46,7 +47,8 @@ Antworte ausschließlich mit JSON:
   Unternehmen selbst aber nicht nachhaltig getroffen ist.
 Die Strategie rechnet auf dem genannten Zeitrahmen; was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile.
 Beziehe Geopolitik, Makrolage und Abhängigkeiten (Zulieferer, Abnehmer, Rohstoffe) ein, wenn sie im Lagebild stehen.
-Im Zweifel: unveraendert."""
+Im Zweifel: unveraendert.
+reason ist immer ein kurzer deutscher Satz, auch wenn die Schlagzeilen englisch sind."""
 
 _NEG_STRONG = re.compile(r"\b(fraud|bankruptcy|chapter 11|insolvency|accounting irregularit|delist|sec charges)\b", re.I)
 _NEG = re.compile(r"\b(investigation|probe|lawsuit|recall|guidance cut|cuts? (its )?guidance|profit warning|downgrade[sd]?|halts?)\b", re.I)
@@ -130,7 +132,7 @@ def model_review(brain, symbol: str, strategy: str, items: list[dict], context: 
         decision = str(data.get("decision", "")).strip()
         if decision not in DECISIONS:
             raise ValueError(decision)
-        return {"decision": decision, "reason": str(data.get("reason", ""))[:300], "by": "Sprachmodell"}
+        return {"decision": decision, "reason": whole(str(data.get("reason", ""))), "by": "Sprachmodell"}
     except Exception:
         result = rule_review(items)
         result["reason"] += " (Sprachmodell nicht erreichbar oder Antwort ungültig)"

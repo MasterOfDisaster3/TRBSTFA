@@ -95,6 +95,8 @@ def _strength(n: int) -> str:
 
 def _rsi(p: dict, x: float, up: bool, crosses: bool) -> str:
     if crosses:
+        if (x > 50) == up and x != 50:  # über 70 oder unter 30 kommt sie nicht aus der Gegenrichtung
+            raise _Unknown
         return f"nach {'schwachen' if up else 'starken'} Tagen wieder {'zulegt' if up else 'nachgibt'}"
     far = min(x, 100 - x)
     if (x > 50 and not up) or (x < 50 and up):  # nur das Extrem ausgeschlossen

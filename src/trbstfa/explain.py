@@ -12,6 +12,19 @@ REGIME_TEXT = {
 }
 
 
+_END = re.compile(r"[^\s.]{3,}[.!?](?= +[A-ZÄÖÜ„]|$)")  # nicht hinter „z. B.“
+
+
+def whole(text: str, limit: int = 300) -> str:
+    """Kürzt, ohne mitten im Wort aufzuhören: nach dem letzten ganzen Satz, sonst nach dem letzten ganzen Wort. Texte, die früher genau
+    an der Grenze abgeschnitten wurden, enden danach ebenso sauber."""
+    if len(text) < limit or len(text) == limit and text[-1] in ".!?…":
+        return text
+    text = text[:limit]
+    ends = [m.end() for m in _END.finditer(text)]
+    return text[:ends[-1]] if ends and ends[-1] > 80 else text[:limit - 2].rpartition(" ")[0].rstrip(",;:") + " …"
+
+
 def _tf(tf: str) -> str:
     return {"1d": "Tage", "1h": "Stunden", "60m": "Stunden", "15m": "15-Minuten-Kerzen", "5m": "5-Minuten-Kerzen"}.get(tf, "Kerzen")
 
