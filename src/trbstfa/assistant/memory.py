@@ -14,8 +14,8 @@ from pathlib import Path
 MAX_ENTRIES, MAX_TEXT = 40, 400
 
 
-def _rows(path: Path) -> list[dict]:
-    rows = []
+def rows(path: Path) -> list[dict]:
+    out = []
     if path.exists():
         for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
             try:
@@ -23,8 +23,8 @@ def _rows(path: Path) -> list[dict]:
             except ValueError:
                 continue
             if isinstance(row, dict):
-                rows.append(row)
-    return rows
+                out.append(row)
+    return out
 
 
 def append(path: Path, row: dict) -> dict:
@@ -42,7 +42,7 @@ def append(path: Path, row: dict) -> dict:
 def entries(path: Path) -> list[dict]:
     """Alles, was gerade gilt, älteste zuerst."""
     kept: dict[str, dict] = {}
-    for row in _rows(path):
+    for row in rows(path):
         if row.get("text") and row.get("id"):
             kept[row["id"]] = row
         else:
@@ -74,4 +74,4 @@ def forget(path: Path, entry_id: str) -> str:
 
 def reports(path: Path) -> list[dict]:
     """Berichte der Rundgänge, älteste zuerst."""
-    return [r for r in _rows(path) if "bericht" in r]
+    return [r for r in rows(path) if "bericht" in r]

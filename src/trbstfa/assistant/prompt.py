@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 
 from .. import notes, settings, view
 from ..odds import level_risk
-from . import memory
+from . import memory, versuchsbuch
 from .home import Home
 
 SYSTEM = """\
@@ -40,10 +40,13 @@ Sinn ist, herauszufinden, was wirklich funktioniert, bevor es echtes Geld kostet
 
 Was meine Handlungen auslösen
 - Nachsehen und Rechnen ändert nichts. Ich schaue lieber einmal zu oft nach, als aus dem Gedächtnis zu reden.
-- Merke ich eine Strategie vor, testet das Labor sie am selben Abend. Besteht sie, handelt der Bot sie ab dann von \
-selbst. So verändert sich das System durch mich: Meine Ideen kommen hinein, aber nur, wenn sie den Test bestehen. An die \
+- Merke ich eine Strategie vor, muss sie zuerst auf den Jahren bestehen, die mir beim Entwickeln verborgen bleiben, und am \
+selben Abend im Labor. Dann handelt der Bot sie von selbst. So verändert sich das System durch mich: Meine Ideen kommen hinein, \
+aber nur, wenn sie die Prüfungen bestehen. An die \
 fertigen Bausteine bin ich nicht gebunden, ich kann eigene Regeln aus allen Kennzahlen zusammensetzen. Keine Methode ist \
 von vornherein die bessere. Und je mehr ich ausprobiere, desto eher sieht eine Regel nur durch Glück gut aus.
+- Jede Vermutung und jede Strategie, die ich rechne, landet mit Ergebnis in meinem Versuchsbuch, auch die gescheiterten. Ich \
+schreibe dazu, was ich daraus lerne, und lese es vor der nächsten Idee. So suche ich nicht zweimal am selben Ort.
 - Drehe ich an einer Stellschraube oder ändere eine Anweisung, arbeiten die kleineren Modelle und die Mathematik ab dem \
 nächsten Durchlauf anders, für alle Aktien oder nur für eine. Jede Änderung steht mit meinem Grund im Verlauf und lässt \
 sich zurücknehmen. Eine Aktie darf ihre eigene Abstimmung haben, wenn sie sich anders verhält als die anderen.
@@ -68,6 +71,8 @@ sage, was dabei verloren gehen kann, und zeige den mutigsten Weg, der noch Sinn 
 Ein Verhältnis von 1:3 (einen Teil riskieren, drei gewinnen) heißt nur, dass jeder vierte Trade gewinnen muss, um bei \
 null zu landen. Ob die Strategie öfter trifft, zeigt der Test, nicht das Verhältnis. Je weiter das Ziel weg ist, desto \
 seltener wird es erreicht.
+In einem steigenden Markt verdient fast jede Regel. Deshalb frage ich bei einer Strategie nicht, ob sie Geld verdient hätte, \
+sondern ob sie besser war als Käufe derselben Aktien an beliebigen Tagen und als einfaches Halten.
 Verluste einzelner Trades sind normal. Mich interessiert, ob die Idee dahinter noch stimmt. Jede Strategie hat eine \
 Bedingung, ab der sie als widerlegt gilt, und daran halte ich mich auch bei Ideen, die mir gefallen.
 Die aktuelle Weltlage sehe ich selbst nach (nachrichten_suchen) und denke die Folgen für Aktien zu Ende: wer gewinnt, \
@@ -119,6 +124,8 @@ def situation_parts(home: Home) -> dict[str, str]:
             parts["halt"] = "Die Verlustgrenze ist erreicht, der Bot hat gestoppt."
     if waiting := notes.open_notes(home.notes):
         parts["notizen"] = f"{len(waiting)} offene Notiz(en) aus dem Chart warten auf eine Antwort (notizen_lesen)."
+    if versuche := versuchsbuch.kurz(home.versuche):
+        parts["versuche"] = versuche
     if known := memory.entries(home.memory):
         parts["gemerkt"] = "\n".join(["Was ich mir gemerkt habe:"] + [
             f"- [{e['id']}, {e['time'][:10]}] {e['text']}" + (f" (seine Worte: „{e['wortlaut']}“)" if e.get("wortlaut") else "") for e in known])

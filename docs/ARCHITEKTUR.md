@@ -44,6 +44,17 @@ schreibt alles mit.
 Broker nicht erreichbar, fällt nur der Durchlauf aus. Ein neuer Broker braucht ein Profil (`profiles.py`: Gebühren, Steuer, was er nicht darf), eine
 Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_broker`.
 
+**Wie der Denker Strategien entwickelt** (`werkstatt.py`, `assistant/forschung.py`, `assistant/versuchsbuch.py`): Vermutung aufschreiben, mit
+`bedingung_pruefen` nachmessen, Regel bauen und in Varianten rechnen, vormerken, Lehre festhalten. Damit er sich dabei nicht selbst täuscht, gilt:
+- Er sieht beim Entwickeln nur Kurse vor 2024. Die Jahre danach öffnet jede Strategie genau einmal, in der Schlussprüfung beim Vormerken. Das Datum
+  steht fest, eine mitwandernde Grenze würde Prüftage nach und nach verbrauchen.
+- Verglichen wird mit derselben Aktie in gleich vielen Tagen, nicht mit null. Sonst sähe im steigenden Markt jede Regel gut aus.
+- Trades desselben Quartals zählen zusammen als ein Fall, weil Aktien gemeinsam fallen und steigen.
+- Alle Versuche stehen privat in `data/versuche.jsonl`. Ihre Zahl verschärft jedes weitere Urteil und geht mit der Idee ans Labor.
+
+An 100 Märkten aus reinen Zufallskursen schlug die 5-%-Schwelle bei Bedingungen in 5,2 % der Fälle an, bei
+Strategien samt Kosten in 2 %. `tests/test_werkstatt.py` prüft das in klein mit.
+
 Eine Nachricht nimmt diesen Weg: neue Schlagzeile, Vorfilter nach Firmenname, Entscheider mit Terminen und Rat des Beraters, bei Bedarf
 Suche nach weiteren Meldungen, feste Schranken, Mitschrift. **Der Entscheider läuft zuerst im Schatten:** Seine Antwort wird neben die der heutigen
 Nachrichtenprüfung geschrieben, ausgeführt wird sie nicht. Nach 1, 5 und 20 Handelstagen trägt der Bot nach, was der Kurs machte.

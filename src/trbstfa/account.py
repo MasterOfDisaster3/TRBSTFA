@@ -71,7 +71,7 @@ class Account:
         name, billing = thinker.who(self.home)
         last = next(iter(memory.reports(self.home.thinker_log)[::-1]), None)
         return {"taeglich": thinker.enabled(self.home), "modell": name,
-                "hinweis": f"Läuft einmal am Tag nach Börsenschluss mit {name}. {billing}".strip() if name else "Schalte zuerst eine KI ein.",
+                "hinweis": f"Prüft das System und entwickelt Strategien, einmal am Tag nach Börsenschluss mit {name}. {billing}".strip() if name else "Schalte zuerst eine KI ein.",
                 "letzter": {"zeit": last["time"], "bericht": last["bericht"] or last.get("fehler", "")} if last else None}
 
     def _access(self, a: vault.Access) -> dict:

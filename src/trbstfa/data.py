@@ -90,6 +90,11 @@ def fetch_bars(symbol: str) -> list[Bar]:
     return twelve.fetch(symbol) if twelve.key() else fetch_yahoo(symbol)
 
 
+def fetch_long(symbol: str) -> list[Bar]:
+    """Tageskerzen der letzten zehn Jahre, zum Entwickeln von Strategien (werkstatt.py)."""
+    return twelve.fetch(symbol, "1d-lang") if twelve.key() else fetch_yahoo(symbol, "10y")
+
+
 INTRADAY_RANGE = {"1m": "5d", "5m": "60d", "15m": "60d", "60m": "730d"}
 
 

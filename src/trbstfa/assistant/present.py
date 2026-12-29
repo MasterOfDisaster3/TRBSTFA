@@ -19,6 +19,9 @@ STRATEGY = {"rsi_reversion": "Rücksetzer", "trend_rsi": "Rücksetzer im Trend",
 JOBS = {
     "rundgang": ("Rundgang", "Mach jetzt einen Rundgang: Sieh dir das ganze System an, prüfe, was funktioniert und was nicht, teste Ideen und "
                  "stell um, was sich lohnt. Sag mir am Ende kurz, was du gesehen, getan und bewusst gelassen hast."),
+    "forschen": ("Strategie entwickeln", "Entwickle jetzt eine Strategie. Lies zuerst dein Versuchsbuch und das Lernprotokoll, nimm dir eine Vermutung "
+                 "mit gutem Grund vor und miss sie nach. Trägt sie, bau eine Regel daraus und gib sie zur Prüfung. Halte zu jedem Versuch die Lehre "
+                 "fest. Sag mir am Ende in einfachen Worten, was du vermutet, gefunden und gelernt hast."),
     "notizen": ("Notizen beantworten", "Lies meine offenen Notizen aus dem Chart, beantworte sie dort und fass mir hier kurz zusammen, was wichtig ist."),
 }
 SPOKEN = ("Der Anwender spricht mit mir und hört meine Antwort vorgelesen. Ich antworte wie im Gespräch: ein bis drei kurze Sätze, gerundete "
@@ -56,7 +59,7 @@ def interventions(home: Home) -> list[dict]:
     """Was der Denker selbst geändert hat, samt Grund: Stellschrauben, Aktienauswahl, Rundgänge. Privat, nie in den state-Ordner."""
     out = [{"time": _when(r["time"]), "title": KNOB.get(r["key"], r["key"]), "symbol": r.get("symbol") or "", "text": f"{_knob_text(r)}\n{r.get('reason', '')}"}
            for r in tuning.history(tuning.default_path(home.state))]
-    out += [{"time": _when(r["time"]), "title": "Rundgang", "symbol": "", "text": r["bericht"] or r.get("fehler", "")}
+    out += [{"time": _when(r["time"]), "title": "Forschung" if r.get("auftrag") == "forschen" else "Rundgang", "symbol": "", "text": r["bericht"] or r.get("fehler", "")}
             for r in memory.reports(home.thinker_log)]
     return sorted(out + view.selection_history(home.state), key=lambda e: e["time"], reverse=True)
 
@@ -76,6 +79,8 @@ def tool_summary(name: str, args: object) -> str:
         if args.get("regel"):
             return str(args["regel"].get("name", "Eigene Regel") if isinstance(args["regel"], dict) else "Eigene Regel")[:80]
         return strategy_name(f"{args.get('baustein', '')}({', '.join(f'{x:g}' if isinstance(x, (int, float)) else str(x) for x in args.get('parameter', []) or [])})")
+    if name == "bedingung_pruefen":
+        return str(args.get("vermutung") or "")[:120]
     return str(args.get("symbol") or "")
 
 

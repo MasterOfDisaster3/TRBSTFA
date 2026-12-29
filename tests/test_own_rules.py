@@ -9,7 +9,7 @@ from test_assistant import home_in
 from test_lab import synthetic
 
 from trbstfa import explain, ideas, lab, pine, view
-from trbstfa.assistant import present
+from trbstfa.assistant import forschung, present, versuchsbuch
 from trbstfa.assistant.tools import EXAMPLE, Toolbox
 from trbstfa.fees import FeeModel
 from trbstfa.lab import mutate, research_symbol, update_repertoire
@@ -66,13 +66,16 @@ class OwnRulesTest(unittest.TestCase):
         found, _ = self.call("regel_bausteine")
         self.assertEqual(found["beispiel"], EXAMPLE)
         self.assertIn("ichimoku", found["groessen"])
-        first, ok = self.call("strategie_testen", regel=rule(), symbol="KO")
+        first, ok = self.call("strategie_testen", regel=rule(), symbol="KO", vermutung="Test")
         self.assertTrue(ok, first)
-        self.assertEqual((first["ergebnis"][0]["aktie"], first["verschiedene_strategien_bisher_getestet"]), ("KO", 1))
-        self.call("strategie_testen", regel=rule(name="egal"), symbol="KO")
-        self.assertEqual(self.call("strategie_testen", baustein="sma_cross", parameter=[5, 20], symbol="KO")[0]["verschiedene_strategien_bisher_getestet"], 2)
-        self.assertEqual(self.call("strategie_vormerken", regel=rule(), warum="Test")[0]["vorgemerkt"], "Geheimer Name")
-        self.assertEqual(self.call("lernprotokoll")[0]["ideen_aus_gespraechen"][0]["strategie"], "Geheimer Name")
+        self.assertIn("Eine einzelne Aktie beweist nichts", first["achtung"])
+        self.call("strategie_testen", regel=rule(name="egal"), symbol="KO", vermutung="dieselbe Regel zählt nicht doppelt")
+        self.assertEqual(versuchsbuch.anzahl(self.home.versuche), 1)
+        self.call("strategie_testen", baustein="sma_cross", parameter=[5, 20], symbol="KO", vermutung="Trend")
+        self.assertEqual(versuchsbuch.anzahl(self.home.versuche), 2)
+        with mock.patch.object(forschung, "STUDY_UNIVERSE", ["KO"]):
+            self.assertEqual(self.call("strategie_vormerken", regel=rule(), warum="Test", trotzdem=True)[0]["vorgemerkt"], "Geheimer Name")
+        self.assertEqual(self.call("lernprotokoll")[0]["meine_vorgemerkten_strategien"][0]["strategie"], "Geheimer Name")
         for bad in ({"regel": rule()}, {"regel": {"name": "x"}}, {"regel": rule(), "baustein": "sma_cross", "parameter": [5, 20]}, {}):
             self.assertFalse(self.call("strategie_vormerken", warum="x", **bad)[1], bad)  # doppelt, unvollständig, beides, nichts
         self.assertEqual(present.tool_summary("strategie_testen", {"regel": rule()}), "Geheimer Name")
