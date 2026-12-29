@@ -24,6 +24,12 @@ const ICONS = {
   bulb: 'M9 17.5c0-2-3-3.3-3-7.3a6 6 0 0 1 12 0c0 4-3 5.3-3 7.3zM9.5 20.5h5', spark: 'M12 4l1.9 5.6L19.5 11.5l-5.6 1.9L12 19l-1.9-5.6L4.5 11.5l5.6-1.9z', warn: 'M12 4.5l8.5 15h-17zM12 10v4.5M12 17v.1', eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'};
 const REGIME_CODE = {aufwaerts: 'a', abwaerts: 'b', seitwaerts: 's', volatil: 'v'};
 
+/* Merkt sich etwas nur für dieses Fenster: Es übersteht das Neuladen, etwa nach einem Update, aber nicht das Schließen. */
+const tab = {
+  get(k) { try { return JSON.parse(sessionStorage.getItem('trbstfa.' + k)); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem('trbstfa.' + k, JSON.stringify(v)); } catch { /* ohne Speicher geht es auch */ } },
+};
+
 /* ---------------------------------------------------------------- Bausteine */
 const real = kids => kids.flat(2).filter(k => k !== null && k !== undefined && k !== false && k !== ''); // Bedingte Teile dürfen fehlen
 const h = (tag, cls, ...kids) => { const e = el(tag, cls); e.append(...real(kids)); return e; };
@@ -73,8 +79,9 @@ class Shell {
     this.start();
   }
   async start() {
-    try { const said = sessionStorage.getItem('trbstfa.said'); if (said) { sessionStorage.removeItem('trbstfa.said'); this.toast(JSON.parse(said)); } } catch { /* Meldung vor dem Neuladen, nicht wichtig */ }
-    const want = this.source.want || {}; this.route = {area: VIEWS.some(([id]) => id === want.area) ? want.area : 'home', symbol: want.symbol || store.get('symbol', null), focus: want.focus, part: want.part, t: want.t};
+    const said = tab.get('said'); if (said) { tab.set('said', null); this.toast(said); }
+    const asked = this.source.want || {}, want = !asked.area && this.source.live && tab.get('ort') || asked; // eine Stelle in der Adresse geht vor
+    this.route = {area: VIEWS.some(([id]) => id === want.area) ? want.area : 'home', symbol: want.symbol || store.get('symbol', null), focus: want.focus, part: want.part, t: want.t};
     try { history.replaceState({trb: this.route}, '', this.source.live ? this.hash(this.route) : undefined); } catch { /* eingebettet ohne Verlauf */ }
     await this.loadAccount(); this.show(this.route); this.loadMarket();
     if (this.source.live) { setInterval(() => document.hidden || this.loadAccount(true), 20000); setInterval(() => document.hidden || this.loadMarket(), 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { this.loadAccount(true); this.loadMarket(); } }); }
@@ -103,7 +110,7 @@ class Shell {
   }
   back() { if (this.depth > 0) history.back(); else this.go('home'); }
   show(r) {
-    this.route = r; this.root.dataset.area = r.area; this.pop?.remove(); if (r.symbol) store.set('symbol', r.symbol);
+    this.route = r; this.root.dataset.area = r.area; this.pop?.remove(); if (r.symbol) store.set('symbol', r.symbol); if (this.source.live) tab.set('ort', {area: r.area, symbol: r.symbol, part: r.part});
     for (const [id] of VIEWS) { const on = id === r.area, link = id === 'meldungen' ? this.bell : this.links[id]; this.views[id].hidden = !on; on ? link?.setAttribute('aria-current', 'page') : link?.removeAttribute('aria-current'); }
     scrollTo(0, 0); this.render(true);
   }
@@ -432,7 +439,7 @@ class Talk {
     Object.assign(this, {root, app, src: app.source.chat, busy: false}); this.bar = h('div', 'talk-bar'); this.log = h('div', 'talk-log'); this.log.setAttribute('role', 'log'); this.log.setAttribute('aria-live', 'polite'); this.card = el('div'); this.jobs = h('div', 'chips');
     this.input = el('textarea'); this.input.id = 'talk-text'; this.input.rows = 1; this.input.placeholder = 'Frage oder Auftrag an die KI'; this.input.setAttribute('aria-label', 'Nachricht an die KI'); this.input.oninput = () => this.grow(); this.input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); this.say(this.input.value); } };
     this.sendBtn = btn('go', 'Senden', () => this.busy ? this.src.stop() : this.say(this.input.value), icon('send')); this.ctx = h('div', 'ctx');
-    this.form = h('div', 'talk-form', this.jobs, this.ctx, h('div', 'talk-input', this.input, app.account?.transcribe && navigator.mediaDevices && window.MediaRecorder ? this.mic() : null, this.voiceBtn = h('span'), this.sendBtn)); fill(root, h('div', 'talk', this.bar, this.log, this.card, this.form));
+    this.form = h('div', 'talk-form', this.jobs, this.ctx, h('div', 'talk-input', this.input, app.account?.transcribe && navigator.mediaDevices && window.MediaRecorder ? this.mic() : null, this.voiceBtn = h('span'), this.sendBtn)); fill(root, h('div', 'talk', this.bar, this.log, this.card, this.form)); this.input.value = tab.get('entwurf') || ''; this.grow();
     setInterval(() => { if (!this.busy && !document.hidden && app.route.area === 'chat') this.load(true); }, 8000); this.offerVoice();
   }
   /* Sprechen geht nur, wenn der Rechner zuhören kann. Fehlt etwas, sagt der Knopf, was. */
@@ -443,7 +450,7 @@ class Talk {
   async toggleVoice() {
     if (this.voice) { this.voice.stop(); return; } this.voice = new Voice(this); try { await this.voice.start(); } catch (e) { this.voice?.stop(); this.app.toast({ok: false, text: 'Das Mikrofon ist nicht verfügbar.', hinweis: e.name === 'NotAllowedError' ? 'Erlaube es im Browser und in den Systemeinstellungen unter Datenschutz.' : e.message}); }
   }
-  grow() { this.input.style.height = 'auto'; this.input.style.height = Math.min(180, this.input.scrollHeight) + 'px'; }
+  grow() { this.input.style.height = 'auto'; this.input.style.height = Math.min(180, this.input.scrollHeight) + 'px'; tab.set('entwurf', this.input.value); }
   async load(quiet) {
     try { const s = await this.src.state(), sig = JSON.stringify(s); if (quiet && sig === this.sig) return; this.sig = sig; this.state = s; } catch (e) { this.fail(e.message); return; } if (this.busy) return;
     const s = this.state; this.renderBar(); fill(this.jobs, ...(s.verbunden ? s.befehle.map(b => btn('pill', '', () => this.say(b.id, b.name), b.id === 'notizen' && s.notizen_offen > 0 ? `${b.name} (${s.notizen_offen})` : b.name)) : [])); const seen = this.app.seen(); fill(this.ctx, ...(seen && s.verbunden ? [icon('eye'), el('span', '', seen)] : []));
@@ -476,7 +483,10 @@ class Talk {
         else if (e.art === 'schritt') { if (full && e.ok === null && !/\n$/.test(full)) full += '\n\n'; const n = this.step(e); open[e.id] ? open[e.id].replaceWith(n) : steps.append(n); open[e.id] = n; wait.hidden = e.ok === null; }
         else if (e.art === 'vorschlag') { this.proposal(e); if (spoken) this.voice?.tell('Das bestätigst du bitte am Bildschirm.'); } else if (e.art === 'fehler') { if (spoken) this.voice?.tell(e.text); box.append(h('p', 'fail', icon('warn'), `${e.text} ${e.hinweis || ''}`.trim())); } else if (e.art === 'fertig') done = e.hinweis; this.bottom();
       }
-    } catch (e) { box.append(h('p', 'fail', icon('warn'), `Verbindung unterbrochen: ${e.message}`)); }
+    } catch (e) {
+      box.append(h('p', 'fail', icon('warn'), `Verbindung unterbrochen: ${e.message}`));
+      if (!shown && !spoken && !steps.firstChild && !full && !this.input.value) { this.input.value = text; this.grow(); } // kam nicht an, also nicht verlieren
+    }
     wait.remove(); if (spoken) this.voice?.read(full, true); if (done) box.append(el('p', 'quiet', done)); this.setBusy(false); this.sig = ''; this.bottom(); if (this.state) this.state.verlauf.push({}); this.app.loadAccount(true); try { this.state = await this.src.state(); this.renderBar(); } catch { /* beim nächsten Abgleich */ }
   }
   /* Vorschlag der KI: nichts gilt, bevor der Mensch bestätigt. Hohe Risikostufen brauchen ein zweites Ja. */
@@ -684,7 +694,7 @@ function serverSource() {
     if (r.status === 403) { renew(); throw new Error('Die App wurde neu gestartet. Schließ das Fenster und öffne TRB-STFA neu.'); } return r;
   };
   const call = async (path, init) => { const r = await request(path, init), body = await r.json().catch(() => ({})); if (!r.ok) throw new Error(body.error || `Fehler ${r.status}`); return body; };
-  const restart = said => { try { sessionStorage.setItem('trbstfa.said', JSON.stringify(said)); } catch { /* dann ohne Meldung */ } location.hash = new URLSearchParams({token, area: 'profile'}); location.reload(); };
+  const restart = said => { tab.set('said', said); location.hash = new URLSearchParams({token, area: 'profile'}); location.reload(); };
   const post = (path, body) => call(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}), source = {live: true, want: {area: q.get('area') || undefined, symbol: q.get('symbol') || undefined, focus: q.get('focus') || undefined, part: q.get('part') || undefined, t: q.get('t') || undefined}};
   return Object.assign(source, {
     account: async () => { const a = await call('/api/account'); source.chart.transcribes = a.transcribe; if (!a.chat) source.chat = null; if (!a.ki) source.engines = null; return a; }, market: () => call('/api/market'), plans: () => call('/api/plans'), strategies: () => call('/api/strategien'), symbols: app => app.market?.watch.filter(w => w.price !== null).map(w => w.symbol) ?? null, chart: TRBChart.serverSource(call),
