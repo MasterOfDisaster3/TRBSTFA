@@ -3755,6 +3755,10 @@
     {
       "time": "2026-12-29T18:28:56+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T18:34:06+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -5994,13 +5998,14 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "9050b9c9-51f0-4ad9-946b-69d29cb8028e",
       "7fe717c7-1804-4ecf-8f49-e696569ddf03",
+      "13281cf2-3e56-360d-bf90-cb0dd4c5ddec",
       "141ffc38-93fd-3207-bb04-1302e4d136b5",
       "6a324e7b-9984-3260-a65a-14360504dc4c",
       "6a10c7dc-dbd2-3945-acb7-a1b16eafcb1f",
@@ -6009,16 +6014,17 @@
       "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
       "6b74ed5e-2a17-3fab-b1c3-bdf49b63b81b",
       "2609bc6a-0d81-334b-ab0a-072cfdc1831a",
-      "2e93310e-2fa2-3ed4-88b0-1e0abb82fedf",
+      "8022047a-cc49-4789-be21-266f4fcc72df",
       "61ddd33a-f3e0-3d0e-82a4-e1e65ea7fb22",
       "74d2c794-dd57-3a45-ab87-03510454be8b",
       "fd8f3296-8d7b-3922-86ea-cca34ba785ca",
       "8d05ae72-8e3d-39ee-ba55-e55017224f8d",
       "0fcdefbf-3c30-38e3-bbd1-16b4632dd8fe",
-      "dcc4d07b-35b2-3487-89ee-29be0918edf7",
       "8942e3ba-7442-3eb2-851f-6a8c5cc08f96",
       "3e28a956-6db1-4248-8202-6d73a19c4c07",
       "f14295df-b02c-31d5-8862-3ad315609dd2",
+      "2e93310e-2fa2-3ed4-88b0-1e0abb82fedf",
+      "dcc4d07b-35b2-3487-89ee-29be0918edf7",
       "ebb1ed6e-6a28-45a8-b628-1434e373222f",
       "a352dd3e-d038-318d-9a79-d84cf84e9eb0",
       "4557159d-9845-371b-822b-00162a18f682",
@@ -6296,9 +6302,7 @@
       "1f707adb-0630-38a4-b6bc-bb5457346e42",
       "43abbf44-7d1e-3237-a4f8-84a8c4907d37",
       "c5d2431c-3d2d-341d-89e1-6e4884072cd2",
-      "a6e48621-4872-3c51-80c2-5167457eeb6a",
-      "0ae0ce2c-e5cd-3405-abe6-c2f559bff61d",
-      "0dde9b67-939c-3515-b7a2-fc5a8c633981"
+      "a6e48621-4872-3c51-80c2-5167457eeb6a"
     ],
     "TSLA": [
       "d77544b5-9871-39fc-8699-e7db24258712",
@@ -6443,6 +6447,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "f9b38b08-8246-3c2b-9c6b-629216766240",
       "4e54c7ed-21a4-3a21-a6af-c090d8b03f7d",
       "08b0d9ce-02e0-37c2-8e68-2c813a8b4df5",
       "dfbd0e62-5a5f-3e9b-bcc8-b717d09e8d30",
@@ -6454,7 +6459,6 @@
       "af642669-abfb-3141-8357-ac52ae17893e",
       "d4e21ae5-a067-30c5-8a91-c7a2d0cc33dd",
       "745ea4a2-c1ea-3326-b0bb-0c26af0a74bd",
-      "2df9738f-a96d-4349-9251-91d754398286",
       "643b6afc-d4c9-420b-b4fe-76f4f8f8b8c4",
       "2502de9b-32f5-46c3-a03a-b7a5bfadf4d6",
       "da5944bc-cdf7-3bf1-8619-3fb4484a4113",
@@ -6462,6 +6466,7 @@
       "1a183ed6-c269-34ef-838e-9119797c75f2",
       "292bd91c-8ea7-3fef-a84a-be27da5f6ff1",
       "5980293c-0117-34e4-8012-ce010291a43e",
+      "2df9738f-a96d-4349-9251-91d754398286",
       "668668a0-93f4-3055-8afe-ff5e38da0570",
       "d39b86ff-4643-4507-b7e4-888b4f88eb62",
       "04021ba0-9d02-3dec-9a17-8a8e3a12fa45",
@@ -6615,47 +6620,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-29T18:28:38+00:00",
-    "MSFT": "2026-12-29T18:28:36+00:00",
-    "NVDA": "2026-12-29T18:28:39+00:00",
-    "AMZN": "2026-12-29T18:28:40+00:00",
-    "GOOGL": "2026-12-29T18:28:42+00:00",
-    "META": "2026-12-29T18:28:42+00:00",
-    "JPM": "2026-12-29T18:28:39+00:00",
-    "XOM": "2026-12-29T18:28:44+00:00",
-    "KO": "2026-12-29T18:28:32+00:00",
-    "SPY": "2026-12-29T18:28:46+00:00",
-    "SH": "2026-12-29T18:28:36+00:00",
-    "PSQ": "2026-12-29T18:28:39+00:00",
-    "ANT": "2026-12-29T18:28:50+00:00",
-    "TSLA": "2026-12-29T18:28:51+00:00",
-    "PLTR": "2026-12-29T18:28:52+00:00",
-    "COIN": "2026-12-29T18:28:46+00:00",
-    "AMD": "2026-12-29T18:28:54+00:00",
-    "SMCI": "2026-12-29T18:28:50+00:00"
+    "AAPL": "2026-12-29T18:33:37+00:00",
+    "MSFT": "2026-12-29T18:33:38+00:00",
+    "NVDA": "2026-12-29T18:33:40+00:00",
+    "AMZN": "2026-12-29T18:33:41+00:00",
+    "GOOGL": "2026-12-29T18:33:41+00:00",
+    "META": "2026-12-29T18:33:41+00:00",
+    "JPM": "2026-12-29T18:33:37+00:00",
+    "XOM": "2026-12-29T18:33:45+00:00",
+    "KO": "2026-12-29T18:33:37+00:00",
+    "SPY": "2026-12-29T18:33:48+00:00",
+    "SH": "2026-12-29T18:33:29+00:00",
+    "PSQ": "2026-12-29T18:33:31+00:00",
+    "ANT": "2026-12-29T18:33:52+00:00",
+    "TSLA": "2026-12-29T18:33:58+00:00",
+    "PLTR": "2026-12-29T18:33:59+00:00",
+    "COIN": "2026-12-29T18:33:59+00:00",
+    "AMD": "2026-12-29T18:34:01+00:00",
+    "SMCI": "2026-12-29T18:34:03+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T13:58:49+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile deutet auf eine positive Entwicklung hin, indem Nvidia eine wichtige Rolle im AI-Bereich einnimmt. Allerdings gibt es keine klare Kursrelevanz für die laufende Strategie, da diese auf Tageskerzen basiert, die noch nicht abgeschlossen sind. Die aktuelle Makroenvironement zeigt Mischsi",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T14:03:46+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen betreffen positive Entwicklung für Apple, aber die Makroökonomischen Indikatoren sind gemischt und weisen auf keine klaren Kursbewegungen hin. Die nächste Tageskerze wird die definitive Richtung zeigen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T14:03:50+00:00",
       "symbol": "MSFT",
@@ -8558,6 +8543,26 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T18:33:54+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "die Schlagzeile bezieht sich auf eine zukünftige Prognose und betrifft keine aktuelle Entwicklung der Firma ANT. Das Marktgespräch ist eher ziemlich irrelevant für die aktuelle Strategie, die auf Tageskerzen basiert.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T18:34:01+00:00",
+      "symbol": "COIN",
+      "decision": "neu_pruefen",
+      "reason": "COIN (Coinbase) wurde vor der Tagesabschlusskerze mit einem wichtigen Firmenereignis betroffen, da das Gericht die Single-Stock Perp Trading auf Kalshi und Coinbase für den Augenblick verboten hat. Dies betrifft die Firma selbst und könnte ihre Marktposition stark beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8565,15 +8570,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 153.01,
+      "last": 152.81,
       "anchor": 114.48,
       "zone": [
-        145.67,
-        151.0
+        145.65,
+        150.96
       ],
       "action": "abwarten",
-      "why": "Kurs 153.01 außerhalb der Kaufzone 145.67–151.00, kein Ausbruch",
-      "time": "2026-12-29T18:28:50+00:00"
+      "why": "Kurs 152.81 außerhalb der Kaufzone 145.65–150.96, kein Ausbruch",
+      "time": "2026-12-29T18:33:52+00:00"
     }
   },
   "news_block": {
@@ -8628,8 +8633,8 @@
     "COIN": {
       "since": "2026-12-29T01:04:27+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": ""
+      "count": 4,
+      "reason": "COIN (Coinbase) wurde vor der Tagesabschlusskerze mit einem wichtigen Firmenereignis betroffen, da das Gericht die Single-Stock Perp Trading auf Kalshi und Coinbase für den Augenblick verboten hat. Dies betrifft die Firma selbst und könnte ihre Marktposition stark beeinflussen."
     },
     "NVDA": {
       "since": "2026-12-29T01:34:07+00:00",
@@ -8681,7 +8686,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T18:28:56+00:00",
+    "time": "2026-12-29T18:34:06+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
