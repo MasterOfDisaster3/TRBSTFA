@@ -142,7 +142,8 @@ class ToolTest(unittest.TestCase):
     def test_an_idea_can_be_withdrawn_until_it_starts(self):
         box = self.box({}, {})
         got, _ = self.call(box, "experiment_starten", regel=regel(), vermutung="Notverkäufe")
-        self.assertEqual(self.call(box, "versuchsbuch")[0]["vorgemerkte_strategien"][0]["kennung"], got["kennung"])
+        self.assertEqual(self.call(box, "versuchsbuch")[0]["warten_auf_den_start"][0].split()[0], got["kennung"])
+        self.assertEqual(len(self.call(box, "versuchsbuch", suche="schwache notverkäufe")[0]["warten_auf_den_start"]), 1)
         self.assertTrue(self.call(box, "idee_zurueckziehen", kennung=got["kennung"], grund="widerlegt")[1])
         self.assertEqual(ideas.chat_ideas(self.home.ideas), [])  # das Labor sieht sie nicht mehr
         self.assertFalse(self.call(box, "idee_zurueckziehen", kennung=got["kennung"], grund="noch einmal")[1])
@@ -174,7 +175,8 @@ class ToolTest(unittest.TestCase):
             json.loads(text)
         got, _ = self.call(box, "versuchsbuch")
         self.assertGreaterEqual(len(got["eintraege"]), 5)
-        self.assertTrue(got["eintraege"][0].split()[2] == "59" and got["experimente"]["von_mir"] and got["vorgemerkte_strategien"] and got["aeltere_lehren"])
+        self.assertTrue(got["eintraege"][0].split()[2] == "59" and got["experimente"]["von_mir"] and got["aeltere_lehren"])
+        self.assertEqual(len(got["warten_auf_den_start"]), 12)  # alle, sonst kann die KI sie nicht zurückziehen
         self.assertIn("ältere Versuche", got["nicht_gezeigt"])
 
     def test_old_entries_are_marked(self):

@@ -171,7 +171,7 @@ class ToolTest(unittest.TestCase):
         self.assertIn("Vorsprung", log["eintraege"][0])
         eintrag = self.call(box, "versuchsbuch", suche="Panik wird")[0]["eintraege"][0]
         self.assertEqual((eintrag["lehre"], eintrag["art"]), ("Panik wird aufgeholt", "schlusspruefung"))
-        self.assertEqual(log["vorgemerkte_strategien"][0]["ergebnis"], "wartet auf den nächsten Laborlauf")
+        self.assertIn("fürs Labor", log["warten_auf_den_start"][0])
         self.assertIn("regel(", self.call(box, "versuchsbuch", suche="Notverkäufe")[0]["eintraege"][0]["zahlen"]["strategie"])
         self.assertEqual(list(self.home.state.iterdir()), [])  # state ist öffentlich, dort landet davon nichts
 
