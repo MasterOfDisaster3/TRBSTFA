@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import textwrap
 import time
 from collections import Counter
@@ -350,7 +351,7 @@ def _hinweis(schon: dict | None, strategie: str = "") -> dict:
 def _trifft(suche: str, text: str) -> bool:
     """Alle Wörter müssen vorkommen, die Reihenfolge ist egal. Wer sucht, kennt den genauen Wortlaut meist nicht."""
     text = _einfach(text)
-    return all(wort in text for wort in _einfach(suche).split())
+    return all(re.search(rf"\b{wort}\b", text) if wort.isdigit() else wort in text for wort in _einfach(suche).split())  # 4 meint nicht 0f4e40
 
 
 def _einfach(text: str) -> str:

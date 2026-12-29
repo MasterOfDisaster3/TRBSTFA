@@ -168,6 +168,7 @@ class ToolTest(unittest.TestCase):
         self.assertEqual((got["warten_auf_den_start"], len(got["eintraege"])), ([], 1))
         self.assertIn("Zurückgezogen: trägt nicht", got["zurueckgezogen"][0])
         self.assertIn("364 Tage", suche("364 Tage")["aus_der_forschung"][0])
+        self.assertEqual(suche("36 Tage")["aus_der_forschung"], [])  # Zahlen nur ganz
 
     def test_a_side_variant_does_not_borrow_the_verdict_of_the_best(self):
         box = self.box(markt(2), markt(9))
@@ -243,7 +244,15 @@ class ResearcherTest(unittest.TestCase):
         for ki in ("claude", "codex"):
             versuchsbuch.eintragen(self.home.versuche, versuchsbuch.STRATEGIE, "v", "w", ["k"], "u",
                                    {"strategie": "gleich", "gegenprobe": {"trades": 500, "vorsprung_je_trade_pct": -0.7}}, ki=ki)
-        self.assertEqual(forscher.ergebnisse(self.home), {"claude": [-0.7]})
+        self.assertEqual(forscher.ergebnisse(self.home), {"claude": [(-0.7, 500)]})
+
+    def test_a_rare_rule_does_not_decide(self):
+        """Ein Glückstreffer aus wenigen Trades wiegt weniger als eine gründlich gemessene Strategie."""
+        viele, selten = [(0.0, 2000)] * 3, (1.7, 40)
+        self.assertAlmostEqual(forscher.schaetzen(viele, anfang=False)[0], 0)
+        self.assertLess(forscher.schaetzen([*viele, selten], anfang=False)[0], 0.1)  # einfach gemittelt wären es 0,43
+        self.assertGreater(forscher.schaetzen([])[1], forscher.schaetzen(viele)[1])
+        self.assertEqual(forscher.schaetzen([])[0], forscher.ANFANG)
 
     def test_then_mostly_the_better_one_but_not_only(self):
         for a, b in ((-0.3, 0.1), (-0.2, -0.1), (-0.5, 0.2)):
