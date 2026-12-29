@@ -31,3 +31,37 @@ einen kleineren Anteil, das ist billiger und verlässlicher. Die Risikostufe sol
 **Grenzen:** Kurse ohne Ausschüttungen, Bargeld ohne Zinsen, drei Tage mit vermuteter Sonderausschüttung bereinigt. EWA, EWC und DBC beginnen
 erst 2008. Die Branchen- und Anlagefonds dienten nur zur Ansicht: Bei neun US-Branchen lag die Trendregel im Median bei 0,71, bei Anleihen, Gold,
 Rohstoffen und Immobilien bei 1,27.
+
+# Frage 2: Was kostet das Geld, das nur herumliegt? Fast den ganzen Ertrag
+
+Nachgespielt 2010 bis 2025 mit dem Labor vom 29.12.2026 (Stand 7e99b36), 20 Ziehungen zu je 13 Aktien. Nach Kosten, mit Ausschüttungen, freies Geld
+ohne Zinsen, vor Steuern.
+
+| Depot | Rendite pro Jahr | Spanne | größter Rückgang | bis 2017 | ab 2018 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| heute, freies Geld auf dem Konto | +0,1 % | -0,3 bis +0,5 % | 4,4 % | -0,1 % | +0,4 % |
+| mit Grundbestand im SPY | +12,9 % | +12,4 bis +13,3 % | 32,6 % | +12,2 % | +13,1 % |
+| nur Grundbestand, keine Trades | +13,3 % | – | 32,7 % | +12,7 % | +13,2 % |
+| 100 % SPY | +13,9 % | – | 33,7 % | +13,6 % | +14,2 % |
+
+**Was das heißt**
+
+1. **Der Bot ist fast nie investiert.** Im Mittel stecken 2,2 % des Depots in Aktien, bei rund drei Käufen im Jahr. Das strengere Labor lässt wenig
+   durch, und das ist nach `forschung/lernen` richtig so.
+2. **Grundbestand empfohlen.** Er war in 20 von 20 Ziehungen und in beiden Hälften besser, der größte Rückgang liegt nicht über dem von 90 % SPY.
+3. **Die Trades lohnen sich nicht.** Nur in 1 von 20 Ziehungen schnitt das Depot mit Trades besser ab als der Grundbestand allein, ab 2018 in 8 von 20.
+   Der Ertrag kommt vom Markt.
+
+**Wie groß der Grundbestand sein soll,** ist keine Rechen-, sondern eine Risikofrage. SPY mit festem Anteil, monatlich zurückgesetzt, nur Kurse ohne
+Ausschüttungen:
+
+| Anteil | 2010 bis 2025 pro Jahr | größter Rückgang | ab 2000 pro Jahr | größter Rückgang |
+| --- | ---: | ---: | ---: | ---: |
+| 30 % | +3,7 % | 11 % | +2,1 % | 21 % |
+| 50 % | +6,1 % | 18 % | +3,4 % | 33 % |
+| 70 % | +8,5 % | 25 % | +4,6 % | 44 % |
+| 90 % | +10,9 % | 31 % | +5,7 % | 53 % |
+
+**Grenzen:** 2010 bis 2025 war eine sehr gute Zeit für US-Aktien, die Spalte ab 2000 zeigt die schlechtere Seite. Nachgespielt ist nur das Labor, nicht
+die Ideen der KI, Börsengänge oder inverse Fonds. Ein Grundbestand hat weder Stop noch Kursziel, er wäre also eine Ausnahme von der Grundregel 2:1.
+Für echten Handel aus der EU braucht es statt SPY einen Fonds mit EU-Zulassung (UCITS).
