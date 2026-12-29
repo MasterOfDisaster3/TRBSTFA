@@ -108,6 +108,19 @@ class MeasureTest(unittest.TestCase):
             ideas.queue_idea(Path(folder) / "i.jsonl", ideas.choose(rule=braucht), "Schwäche", experiment=True)
         self.assertGreater(len(werkstatt.Werkstatt(markt(1, aktien=6), 0.08).bewerten(ideas.choose(rule=braucht)).trades), 30)
 
+    def test_the_control_tells_whether_the_reason_matters(self):
+        """Der eingebaute Vorteil folgt auf jeden Kursverlust. Gegen „nicht gefallen“ fällt er auf, der Freitag trägt nichts dazu bei."""
+        w = werkstatt.Werkstatt(markt(1, vorteil=0.004, gleichlauf=0.003), 0.08)
+        freitag = lambda op: rules.bedingung({"alle": [GEFALLEN, {"links": {"groesse": "wochentag"}, "vergleich": op, "rechts": 5}]})
+        echt = w.vermutung(rules.bedingung(GEFALLEN), kontrolle=rules.bedingung({"nicht": GEFALLEN}))["gegen_kontrolle"][0]
+        self.assertGreater(echt["abstand_je_jahr_pct"], 0.5)  # die Kontrolle beginnt oft kurz nach einem Verlust und bekommt etwas davon ab
+        self.assertLess(echt["zufall_p"], 0.01)
+        self.assertEqual(echt["jahre"], echt["jahre_im_plus"])
+        scheinbar = w.vermutung(freitag("="), kontrolle=freitag("<"))
+        self.assertLess(scheinbar["danach"][0]["zufall_p"], 0.05)
+        self.assertGreater(scheinbar["gegen_kontrolle"][0]["zufall_p"], 0.05)
+        self.assertNotIn("gegen_kontrolle", w.vermutung(rules.bedingung(GEFALLEN)))
+
     def test_a_real_edge_is_found(self):
         w = werkstatt.Werkstatt(markt(1, vorteil=0.004, gleichlauf=0.003), 0.08)
         nach_fuenf = w.vermutung(rules.bedingung(GEFALLEN))["danach"][0]
