@@ -39,6 +39,10 @@ Nachtrag vom 29.12.2026, nach vier von sechs Runden. Am Maß ändert sich nichts
 - Das Versuchsbuch passte nicht mehr in eine Antwort, ältere Versuche fehlten darin. Die ersten sechs Runden liefen für beide unter denselben
   Bedingungen zu Ende. Runden danach nutzen das neue Werkzeug und werden im Bericht getrennt genannt.
 
+Nachtrag vom 29.12.2026, nach 18 Runden: Jede Strategie zählt jetzt nach ihrer Genauigkeit statt gleich viel. Anlass war eine seltene Regel von Codex mit
++1,71 % aus 184 Trades, die im einfachen Mittel so viel wog wie eine mit 3.000 Trades. Mit ihr lag Codex bei +0,16 % und Claude bei -0,05 %, ohne sie Codex
+bei +0,04 %. Wer eng filtert, bekommt stärker streuende Ergebnisse und läge damit öfter durch Glück vorn. Belegt war und ist kein Unterschied.
+
 ## Grenzen
 
 Für rund 350 frühere Indexfirmen fehlen Kurse, vor allem für ausgeschiedene. Käufe nach Abstürzen sehen dadurch auch hier etwas zu gut aus. Je mehr

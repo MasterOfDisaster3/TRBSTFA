@@ -28,8 +28,8 @@ BEKANNT = (
     "Keine getestete Regel schlug einfaches Halten aller Indexaktien (rund 12 % im Jahr).",
     "26 bekannte Lagen (RSI, neue Hochs und Tiefs, Kurslücken, Bollinger, MACD, Ichimoku, Fibonacci, Kreuzungen, Volumen, Panik) mit je vier Stops "
     "auf 35 Aktien, 2017 bis 2023: Mit Ziel im doppelten Abstand des Stops ist keine belegt. Weitere Stops machen es schlechter.",
-    "Kauf nach Kursverlusten (5 % Minus in drei Tagen, RSI 2 unter 10 mit und ohne hohen Umsatz, 20 % unter dem Hoch mit Wende, Wochenverlust nach starkem "
-    "Halbjahr): auf 301 bis 585 neuen Aktien nicht belegt, nach Kosten -0,7 bis +0,4 % gegen den Markt. Auch 20 oder 60 Tage zu halten hilft nicht. Was wie "
+    "Kauf nach Kursverlusten (5 % Minus in drei Tagen, RSI 2 unter 10 in volatiler Lage mit und ohne hohen Umsatz, 20 % unter dem Hoch mit Wende, "
+    "Wochenverlust nach starkem Halbjahr): auf 301 bis 585 neuen Aktien nicht belegt, nach Kosten -0,7 bis +0,4 % gegen den Markt. Auch 20 oder 60 Tage zu halten hilft nicht. Was wie "
     "eine Erholung der Aktie aussieht, ist meist die des ganzen Markts, kommt aus den Krisen 2008/09 und 2020 oder von Aktien, die heute noch im Index sind.",
     "Firmendaten bei großen US-Aktien: Ranglisten und Körbe aus Quartalszahlen, Käufe von Vorständen, Pflichtmeldungen (8-K), geänderte Berichtstexte, "
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
