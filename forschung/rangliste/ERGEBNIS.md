@@ -89,6 +89,53 @@ Beide Stops begrenzen große Verluste und kosten viel Ertrag, auch je gehaltenem
 angepasste Stop half beim unruhigsten Drittel (+1,04 % statt +0,36 %) und schadete beim ruhigsten (+0,65 % statt +1,09 %). Bei der Bot-Regel mit knapp
 drei Tagen Haltedauer löst der feste Stop nur in 5 % der 44.402 Trades aus und ändert wenig (-0,16 % mit, -0,10 % ohne Stop je Trade).
 
+## Quartalszahlen (29.12.2026)
+
+Stand `6db30ff`, ein vollständiger Durchlauf auf dem Mac. Ein früherer Start brach durch einen Neustart des Rechners ab, bevor ein Ergebnis da war.
+593 von 630 Aktien sind einer Firma zugeordnet, 36.205 Berichte. Test vom 01.04.2015 bis 21.12.2026 mit 574 Aktien und 60 Handelstagen Haltedauer.
+
+**Frage 1, Rangliste aus Firmenzahlen: nicht bestanden**
+
+| Prüfung | Ergebnis | Bestanden |
+| --- | --- | --- |
+| Alpha nach Kosten über null mit t ≥ 2,7 | -1,3 % pro Jahr, t = -0,37 | nein |
+| Sharpe Ratio höher als SPY und einfache Rangliste | 0,56 gegen 0,79 und 0,58 | nein |
+| Beide Hälften und mindestens 60 % der Jahre positiv | +0,1 % und -3,0 %, 6 von 12 Jahren | nein |
+| Alpha auch bei doppelten Kosten über null | -2,2 % pro Jahr | nein |
+
+| Depot nach Kosten | Rendite pro Jahr | Schwankung | Größter Rückgang |
+| --- | --- | --- | --- |
+| Modell, 20 Aktien | +11,0 % | 23,8 % | -39,0 % |
+| Durchschnitt derselben Aktien | +11,4 % | 18,0 % | -39,0 % |
+| Einfache Rangliste nach Kursanstieg | +13,2 % | 28,9 % | -46,5 % |
+| SPY | +13,3 % | 17,7 % | -33,7 % |
+
+Die Rangkorrelation mit der Rendite nach 60 Tagen beträgt 0,016 (t = 1,31). Mit vermischten Ergebnissen kamen bis zu 0,013 heraus, der Unterschied zum
+Zufall ist also klein. Von 16 einzelnen Kennzahlen hat nur eine einen t-Wert über 2: Firmen mit wenig Eigenkapital liefen etwas besser (t = -2,24). Bei
+16 Versuchen ist ein solcher Wert zu erwarten.
+
+**Frage 2, Berichtstage: alle drei Aussagen bestanden** (21.433 Berichte seit 2015)
+
+| Aussage | Ergebnis |
+| --- | --- |
+| Termin aus dem Vorjahr plus 364 Tage | 84 % auf fünf Handelstage genau, in der Mitte 1 Tag daneben |
+| Unruhe rund um den Bericht | 3,21-fache Bewegung zweier gewöhnlicher Tage, t = 34,0 |
+| Sprunggröße je Aktie | wer bisher stark sprang, springt wieder stärker: Zusammenhang 0,236, t = 23,8 |
+
+| Sprung bei den letzten acht Berichten | Bewegung beim nächsten Bericht |
+| --- | --- |
+| wenig | 2,40-fach |
+| mittel | 3,17-fach |
+| viel | 4,05-fach |
+
+Über die Richtung sagt das nichts. Es taugt als Warnung: Ein enger Stop über einen Bericht hinweg kann übersprungen werden.
+
+**Bekannte Schwächen**
+- Das Handelsvolumen traf den Berichtstag in 69 % der Fälle, verlangt waren 70 %. Wie vorab festgelegt zählt deshalb der Tag der Einreichung. Nur bei
+  45 % der Berichte liegt er höchstens einen Tag neben dem Geschäftsergebnis, die Kursreaktion ist also oft unscharf gemessen.
+- Bei Google fehlt der Split von 2022, der Börsenwert ist deshalb bis Herbst 2015 falsch. Einzelne Firmen melden die Aktienzahl in falscher Einheit.
+  Bei der Bewertung wird das ausgefiltert, bei der Veränderung der Aktienzahl nicht.
+
 ## Grenzen
 
 - Für 348 von 1.040 Indexaktien seit 2005 hat Yahoo keine oder zu wenige Kurse. 15 weitere haben höchstens 260 Handelstage, 35 fielen wegen
@@ -96,4 +143,4 @@ drei Tagen Haltedauer löst der feste Stop nur in 5 % der 44.402 Trades aus und 
   Indexmitglieder abgedeckt, 2026 97 %. Der Durchschnitt der getesteten Aktien liegt dadurch 1,0 % pro Jahr über dem Fonds RSP.
 - Geprüft sind Tageskurse großer US-Aktien und eine Haltedauer von 20 Handelstagen. Über kürzere Zeiträume, kleine Aktien oder andere Daten sagt
   der Test nichts.
-- Versuche bisher: Rangliste, ähnliche Lagen, Stop-Abstand, Ordergröße. Jeder weitere zählt dazu.
+- Versuche bisher: Rangliste, ähnliche Lagen, Stop-Abstand, Ordergröße, Rangliste aus Firmenzahlen, drei Aussagen zu Berichtstagen. Jeder weitere zählt dazu.
