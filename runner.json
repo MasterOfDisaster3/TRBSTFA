@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9365000101033748,
+  "fx_rate_to_eur": 0.9367999566700002,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3303,6 +3303,10 @@
     {
       "time": "2026-12-29T09:29:34+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T09:34:27+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4166,7 +4170,8 @@
       "dbbcb34f-7d2d-37ec-89a9-89a5a1c75c9d",
       "c79be206-27a9-3b82-bb5c-d006ca20e412",
       "37cec7ab-4aac-3a53-8bd4-633a06ae327c",
-      "5b7525f0-9951-348c-a3a6-387531f3d821",
+      "4753d37f-9f52-3ed8-9145-98d36cbcb774",
+      "7c954d11-dfd8-30b0-b845-f7ac7301c834",
       "98c2b5f7-b4c7-3415-b801-0b8d84756301",
       "51a5c031-a958-3880-8e4e-7fb7b3195380",
       "2f977b6f-702b-3357-8849-dc9028d28e43",
@@ -4174,6 +4179,7 @@
       "d76fc6fb-8898-3271-a691-96a63cf3b886",
       "9a442886-1691-3b00-81bc-5a9a285506e6",
       "3a6375f8-2388-4773-a61b-281f7a9ce6fb",
+      "5b7525f0-9951-348c-a3a6-387531f3d821",
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
       "4d085174-9b89-33a9-b085-4a3070fc279b",
@@ -4453,9 +4459,7 @@
       "2b16012e-633a-4915-bf79-28c7b2699f14",
       "89e0fba4-3fbf-3da0-bf2f-9b68750c75a5",
       "dadc4424-0c06-3175-89b9-521a823f7b70",
-      "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
-      "2c2e6c57-89ef-3789-9f20-a11f806956f8",
-      "5610f27f-44a1-3fbc-977c-e33b689e6b21"
+      "9b1ba242-114b-3cd4-bd59-60b5a86021f0"
     ],
     "GOOGL": [
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
@@ -6030,16 +6034,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:29:15+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf ein allgemeines Thema über aktienpreise und bezieht sich nicht spezifisch auf Tesla (TSLA). Es gibt keine direkten Einflüsse auf die Aktie oder den Markt im Allgemeinen, die die Strategie beeinflussen würden.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:34:15+00:00",
       "symbol": "COIN",
@@ -7949,6 +7943,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T09:34:09+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8042,7 +8045,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T09:29:34+00:00",
+    "time": "2026-12-29T09:34:27+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
