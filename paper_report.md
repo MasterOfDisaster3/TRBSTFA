@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,365.00 |
+| Startkapital | 10,000.00 | 9,367.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,399.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,399.92** |
+| Liquidität (Cash) | 10,037.29 | 9,401.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,401.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9365 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9367 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85
+- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Elon Musks positive Nachricht für Nvidia und SpaceX könnte die strategische Richtung der Firma betreffen und den Unternehmenswert beeinflussen.)
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
