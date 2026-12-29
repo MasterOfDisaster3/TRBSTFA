@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9374000075764323,
+  "fx_rate_to_eur": 0.9371999750187499,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3483,6 +3483,10 @@
     {
       "time": "2026-12-29T13:22:36+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T13:27:34+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4054,12 +4058,13 @@
       "1f3e07e9-710b-3fff-9491-3644f0a1458f",
       "400c836e-9a40-32e7-8c5a-c873da6ecab2",
       "30e8dfd1-12fe-34e5-abc3-ba979fd59bd3",
-      "8cae83f5-3622-30fa-90cd-b0b04de12240",
       "622a81da-fcfc-3cc1-8bd1-7610e973c827",
       "16fd962b-655a-3d61-b779-fcdd0c1768b1",
       "b9a0cecc-1776-3edc-8157-f0eeb757fd00",
       "852f4822-2ff2-305a-bf4e-1e5d5cd7be0a",
       "19e96ca6-35f9-3844-983d-39cbc78ffaf6",
+      "daca6ceb-ce3d-31ae-8407-66240dce9cc0",
+      "8cae83f5-3622-30fa-90cd-b0b04de12240",
       "b2e898fa-3da8-3b1d-b457-7dbc5e048beb",
       "dfab07a2-deed-3590-8390-b11dc6561141",
       "f755126e-bac6-3e61-8ecb-751996559309",
@@ -4340,8 +4345,7 @@
       "7e143cb7-99a5-4206-b964-504637657403",
       "4d1e76d2-8c37-3b9a-9fff-251d4837c685",
       "eb9b8364-5693-363a-a59b-7884aab4db94",
-      "612b3f05-152a-31af-8ba3-d0ee514916cc",
-      "1405abdb-8efa-3260-962a-57e8ccb8ef2c"
+      "612b3f05-152a-31af-8ba3-d0ee514916cc"
     ],
     "AMZN": [
       "69794f0e-a97b-39b2-87df-763303f308b5",
@@ -6272,16 +6276,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-28T22:03:59+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf Analystenberichte für Apple und seine Konkurrenten. Da es sich um Routineanalyse handelt und keine klar negativen oder positiven Ereignisse für Apple sind, die die laufende Strategie betreffen, wird die Strategie unverändert gehalten. Die neutrale Makroökonomie und",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
       "time": "2026-12-28T22:04:06+00:00",
       "symbol": "MSFT",
       "decision": "nicht_gefragt",
@@ -8190,6 +8184,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T13:27:19+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8295,7 +8298,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T13:22:36+00:00",
+    "time": "2026-12-29T13:27:34+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
