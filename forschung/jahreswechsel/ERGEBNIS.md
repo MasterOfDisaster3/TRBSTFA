@@ -13,13 +13,13 @@ Abstand: Jahreswechsel minus die anderen Monatsenden desselben Jahres, in Prozen
 
 | Wo | Jahre | 5 Tage | 10 Tage | 20 Tage |
 | --- | --- | --- | --- | --- |
-| Teil A, große Verlierer | 1927 bis 2002 | **+0,96** (p unter 0,0001, 59 von 76 im Plus) | **+1,88** | **+2,09** |
-| davon nach der Veröffentlichung | 1983 bis 2002 | +1,54 (p 0,0004) | folgt | folgt |
-| nur zur Ansicht | ab 2003 | +1,01 (p 0,012) | folgt | folgt |
-| Teil B, 301 Aktien, unveränderte Regel | 2003 bis 2022 | **+1,22** (p 0,0007, 16 von 20 im Plus) | +1,27 (p 0,035) | +1,36 (p 0,184) |
+| Teil A, große Verlierer | 1927 bis 2002 | **+0,96** (p unter 0,0001, 59 von 76 im Plus) | **+1,88** (p unter 0,0001) | **+2,09** (p unter 0,0001) |
+| davon nach der Veröffentlichung | 1983 bis 2002 | +1,54 (p 0,0004) | +1,84 (p 0,020) | +2,29 (p 0,030) |
+| nur zur Ansicht | 2003/04 bis 2022/23 | +1,01 (p 0,012) | +1,00 (p 0,103) | +1,56 (p 0,090) |
+| Teil B, 301 Aktien, unveränderte Regel | 2003/04 bis 2022/23 | **+1,22** (p 0,0007, 16 von 20 im Plus) | +1,27 (p 0,035) | +1,36 (p 0,184) |
 
-Fett: bestanden nach Plan. „folgt“: Zahl wird gerade mit der Ergebnisdatei abgeglichen. Die Gewinner des Jahres machen das Gegenteil, sie bleiben um Neujahr zurück (1927 bis 2002 nach 5 Tagen -0,69). Bei kleinen
-Firmen war der Effekt bis 2002 drei- bis viermal so groß (+3,42 nach 5 Tagen).
+Fett: bestanden nach Plan. Die Gewinner des Jahres machen das Gegenteil, sie bleiben um Neujahr zurück (1927 bis 2002 nach 5 Tagen -0,69). Bei kleinen
+Firmen war der Effekt bis 2002 drei- bis viermal so groß (+3,42 nach 5 Tagen), seither ist davon ein Drittel übrig (+1,20, p 0,031).
 
 Tag für Tag gesehen steckt das meiste im letzten Handelstag des Jahres und den ersten drei des neuen. Danach ist kein stetiger Vorsprung mehr zu sehen.
 
@@ -39,10 +39,11 @@ Er ändert an der Schlussprüfung nichts.
 
 ## Grenzen
 
-- Bei Firmen, die später aus dem Index fielen, ist wenig zu sehen: mit Stop -0,34 und -0,18 % gegen ähnliche Aktien (85 Käufe). Die Höhe in Teil B ist
-  also vermutlich zu schön. In Teil A sind alle Firmen dabei.
-- 2003 bis 2022 sind in beiden Teilen dieselben Jahre. An den Kursen vor 1983 wurde der Januareffekt beschrieben, sie sind eine Wiederholung.
-- Mit der Grundregel 2:1 des Bots bleibt von den Käufen rund ein Drittel übrig. Am 29.12.2026 lagen 7 seiner 42 Aktien über 30 % unter dem Jahreshoch, bei
+- Bei Firmen, die später aus dem Index fielen, ist nichts zu sehen: mit Stop -0,34 % (10 Tage) und -0,18 % (20 Tage) gegen ähnliche Aktien bei 85 Käufen. Bei
+  heutigen Mitgliedern sind es +2,22 und +3,01 % bei 331 Käufen. Für rund 350 frühere Mitglieder fehlen die Kurse ganz. Die Höhe in Teil B ist also vermutlich
+  zu schön. In Teil A sind die verschwundenen Firmen dabei.
+- Die Jahreswechsel ab 2003/04 sind in beiden Teilen dieselben. An den Kursen vor 1983 wurde der Januareffekt beschrieben, sie sind eine Wiederholung.
+- Mit der Grundregel 2:1 des Bots bleibt von den Käufen rund ein Drittel übrig (188 von 530). Am 29.12.2026 lagen 7 seiner 42 Aktien über 30 % unter dem Jahreshoch, bei
   keiner wäre das Ziel weit genug weg gewesen.
 
 ## Wie es weitergeht
