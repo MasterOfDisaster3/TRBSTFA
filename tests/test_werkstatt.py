@@ -91,6 +91,17 @@ class MeasureTest(unittest.TestCase):
         self.assertNotIn(kurse["S0"][48].time.date(), breite)
         self.assertEqual(werkstatt.Markt(dict(list(kurse.items())[:5])).breite(50), {})  # fünf Aktien sind kein Markt
 
+    def test_before_its_first_day_the_market_is_unknown(self):
+        """Sonst sähe es aus, als hätte der Markt sich dort nicht bewegt."""
+        kurse = markt(5, aktien=3, tage=700)
+        frueh, spaet = kurse["S0"], {s: bars[400:] for s, bars in kurse.items()}
+        m = werkstatt.Markt(spaet)
+        verlauf = m.seit_beginn(frueh, m.verlauf(frueh, []))
+        self.assertEqual({x is None for x in verlauf[:400]}, {True})
+        self.assertNotIn(None, verlauf[401:])
+        veraenderung = rules.Reihen(frueh, verlauf).wert("markt_veraenderung_pct", n=20)
+        self.assertEqual((veraenderung[420], veraenderung[421] is None), (None, False))
+
     def test_the_bot_gets_no_rule_it_cannot_see(self):
         braucht = {**regel(), "einstieg": {"links": {"groesse": "gegen_markt_pct", "n": 5}, "vergleich": "<", "rechts": -5}}
         with tempfile.TemporaryDirectory() as folder, self.assertRaisesRegex(ValueError, "Gesamtmarkt"):

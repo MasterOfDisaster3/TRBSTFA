@@ -26,7 +26,7 @@ MAX_VERGLEICHE = 12
 MAX_TIEFE = 4
 MAX_VOR = 250
 MAX_KERZEN = 500
-VERGLEICHE = (">", "<", ">=", "<=", "kreuzt_ueber", "kreuzt_unter")
+VERGLEICHE = (">", "<", ">=", "<=", "=", "kreuzt_ueber", "kreuzt_unter")
 FELDER = ("open", "high", "low", "close", "volume")
 # Kleinere Unterschiede sind Rechenreste: Sonst „kreuzen“ sich bei stehendem Kurs zwei gleiche Linien.
 TOLERANZ = 1e-12
@@ -90,8 +90,8 @@ def catalog() -> list[dict]:
 
 class Reihen:
     """Kerzen eines Aufrufs mit Zwischenspeicher für alles, was schon berechnet ist.
-    markt: Stand des Gesamtmarkts je Kerze. breite(n): je Tag der Anteil der Aktien über ihrem Durchschnitt n. Ohne sie bleiben die Größen des
-    Markts unbekannt."""
+    markt: Stand des Gesamtmarkts je Kerze, None vor seinem ersten Tag. breite(n): je Tag der Anteil der Aktien über ihrem Durchschnitt n.
+    Ohne sie bleiben die Größen des Markts unbekannt."""
 
     def __init__(self, bars: list[Bar], markt: Reihe | None = None, breite: Callable[[int], dict[date, float]] | None = None):
         self.bars, self.markt, self.breite = bars, markt, breite
@@ -355,8 +355,8 @@ def _bis_monatsende(r):
 
 
 def _markt_veraenderung(r, n):
-    m = r.markt
-    return [None] * len(r) if m is None else [None if i < n else (m[i] / m[i - n] - 1) * 100 for i in range(len(r))]
+    m = r.markt or [None] * len(r)
+    return [None if i < n or m[i - n] is None else (m[i] / m[i - n] - 1) * 100 for i in range(len(r))]
 
 
 def _gegen_markt(r, n):
@@ -673,6 +673,7 @@ OPERATOR = {
     "<": lambda a, b: _groesser(b, a),
     ">=": lambda a, b: not _groesser(b, a),
     "<=": lambda a, b: not _groesser(a, b),
+    "=": _gleich,
 }
 
 
@@ -775,7 +776,7 @@ def _wert_text(wert: Wert | float) -> str:
     return out if wert.mal == 1 else f"{_de(wert.mal)} × {out}"
 
 
-VERGLEICH_TEXT = {">": "über", "<": "unter", ">=": "mindestens bei", "<=": "höchstens bei",
+VERGLEICH_TEXT = {">": "über", "<": "unter", ">=": "mindestens bei", "<=": "höchstens bei", "=": "genau bei",
                   "kreuzt_ueber": "nach oben durch", "kreuzt_unter": "nach unten durch"}
 
 

@@ -41,7 +41,7 @@ class Gegenprobe(Werkstatt):
         if (symbol, False) not in self._abschnitte:
             bars = self.kurse[symbol]
             self._abschnitte[symbol, False] = Abschnitt(symbol, bars, self.start[symbol], self.max_stop, self.fees,
-                                                        self.markt.verlauf(bars, self.umfeld[symbol]), self.markt.breite)
+                                                        self.markt.verlauf(bars, self.umfeld[symbol]), self.markt)
         return self._abschnitte[symbol, False]
 
     def schadet(self, e: Ergebnis) -> bool:
