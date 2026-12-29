@@ -172,6 +172,16 @@ class ToolTest(unittest.TestCase):
         self.assertIn("Schlussprüfung bleibt dafür zu", text)
         self.assertEqual(versuchsbuch.pruefungen(self.home.versuche), [])
 
+    def test_an_experiment_needs_no_proof_and_leaves_the_sealed_years_closed(self):
+        box = self.box({})
+        got, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
+        self.assertTrue(ok, got)
+        self.assertTrue(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe")[1])
+        self.assertFalse(self.call(box, "experiment_starten", regel=regel(), marktlage="volatil", vermutung="Notverkäufe")[1])
+        rows = ideas.chat_ideas(self.home.ideas)
+        self.assertEqual([(r["experiment"], r["marktlage"], r["zufall_p"]) for r in rows], [(True, "abwaerts", None), (True, "volatil", None)])
+        self.assertEqual(versuchsbuch.pruefungen(self.home.versuche), [])
+
     def test_missing_prices_are_explained(self):
         box = Toolbox(self.home, view.Bars(self.home.state, mock.Mock(side_effect=OSError("kein Netz"))))
         text, ok = self.call(box, "strategie_testen", baustein="sma_cross", parameter=[5, 20], vermutung="x")

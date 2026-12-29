@@ -123,15 +123,23 @@ def choose(family: str | None = None, params: list | None = None, rule: dict | N
 
 
 def queue_idea(path: Path, spec: StrategySpec, why: str, rule: dict | None = None, name: str = "", versuche: int = 1,
-               zufall_p: float | None = None) -> dict:
+               zufall_p: float | None = None, experiment: bool = False, marktlage: str | None = None) -> dict:
     """Merkt eine Strategie für den nächsten vollen Laborlauf vor. Ins Repertoire kommt sie nur, wenn sie dort besteht.
-    versuche: wie viel vorher ausprobiert wurde. zufall_p: wie leicht das Ergebnis der Schlussprüfung auch Zufall sein kann."""
-    if any(StrategySpec.of(i) == spec for i in chat_ideas(path) if i["result"] is None):
+    versuche: wie viel vorher ausprobiert wurde. zufall_p: wie leicht das Ergebnis der Schlussprüfung auch Zufall sein kann.
+    experiment: Sie soll ohne Beweis im Paper-Trading laufen, auf Wunsch nur in einer Marktlage."""
+    if waiting(path, spec, marktlage, experiment):
         raise ValueError("Genau diese Idee ist schon vorgemerkt")
     row = {"type": "idee", "id": uuid.uuid4().hex[:12], "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "family": spec.family, "params": list(spec.params), "name": name[:80], "why": str(why)[:500], "widerlegt_wenn": validate_falsification(rule), "versuche": versuche, "zufall_p": zufall_p}
+           "family": spec.family, "params": list(spec.params), "name": name[:80], "why": str(why)[:500],
+           "widerlegt_wenn": validate_falsification(rule), "versuche": versuche, "zufall_p": zufall_p,
+           **({"experiment": True} if experiment else {}), **({"marktlage": marktlage} if marktlage else {})}
     _append(Path(path), row)
     return row
+
+
+def waiting(path: Path, spec: StrategySpec, marktlage: str | None = None, experiment: bool = False) -> bool:
+    return any(StrategySpec.of(i) == spec and i.get("marktlage") == marktlage and bool(i.get("experiment")) == experiment
+               for i in chat_ideas(path) if i["result"] is None)
 
 
 def _rows(path: Path) -> list[dict]:
