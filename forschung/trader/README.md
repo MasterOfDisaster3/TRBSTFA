@@ -98,6 +98,38 @@ wiederholt, die 2013 ebenfalls bekannt waren (Duquesne, Soros, Icahn, Tiger Glob
 **Grenze:** Für etwa jede zehnte große Position fehlen Kurse, vor allem nach Übernahmen und Pleiten, bei Paulson für jede dritte. Ihr Anteil geht auf die übrigen Aktien des
 Verwalters über. Zur Ansicht läuft dieselbe Rechnung mit SPY an ihrer Stelle.
 
+## Nachtrag 3: den zuletzt besten Verwaltern folgen, festgelegt am 29.12.2026, bevor eine Rendite gerechnet war
+
+Berühmten Investoren nachzukaufen brachte nichts. Berühmt wird man aber erst nach dem Erfolg. Die neue Vermutung: Wer in den letzten zwei Jahren mit dem, was er meldet, vorn lag, wählt auch
+weiter besser aus. Für Hedgefonds stimmte das früher deutlich, seit 2003 noch halb so stark ([Bollen, Joenväärä und Kauppila 2024](https://cfr.ivo-welch.org/forthcoming/papers/bollen2024decreasing.pdf)).
+Zwei weitere Vermutungen nutzen dieselben Daten: Die Aktien, von denen ihre Halter am meisten überzeugt sind, laufen besser ([Cohen, Polk und Silli](https://personal.lse.ac.uk/polk/research/BestIdeas.pdf)),
+und ebenso die, die immer mehr Verwalter halten ([Chen, Hong und Stein](https://www.nber.org/papers/w8151)). Beide Studien rechnen ab dem Quartalsende, als die Meldung noch niemand kannte. Hier zählt nur, was ein Anleger
+wissen konnte.
+
+**Daten:** alle 13F-Meldungen seit Mitte 2013 ([Hugging Face](https://huggingface.co/datasets/austin-starks/sec-ownership-disclosures), Aufbereitung MIT). Auch die Kurse kommen daraus: Wert geteilt durch Stückzahl, im Median
+über mindestens fünf Verwalter. So fehlen auch Firmen nicht, die übernommen wurden oder pleitegingen. Splits erkennt man daran, dass sich die Stückzahl bei allen Haltern zugleich ändert
+(`meldungen_bauen.py`). Dividenden fehlen, auch beim Vergleich. Verschwindet eine Aktie, zählt sie in ihrem letzten Quartal wie der S&P 500.
+
+**Wer zählt als Auswähler:** 10 bis 100 einzelne Aktien, mindestens 100 Millionen Dollar, höchstens 10 % in Fonds. Optionen zählen nicht.
+
+**Zeitablauf:** Stand am Ende von Quartal q, gemeldet im Lauf von q+1, gekauft am Ende von q+1, gehalten bis zum Ende von q+2. Kosten 0,17 % je Kauf und je Verkauf.
+
+**Regeln** (`folgen.py`), jede genau einmal, bis Ende 2023:
+
+1. **den Besten folgen:** Jedes Quartal die 20 Verwalter mit dem höchsten t-Wert des Vorsprungs vor dem S&P 500 in den letzten acht Quartalen, gemessen an ihren nachgekauften zehn größten Positionen. Von
+   jedem diese zehn, gleich gewichtet.
+2. **Überzeugung:** die 50 Aktien, die beim größten Anteil ihrer Halter unter den ersten fünf Positionen stehen.
+3. **Breite:** die 50 Aktien, bei denen die Zahl der Halter am stärksten zugenommen hat, unter den Verwaltern, die in beiden Quartalen gemeldet haben.
+
+Bei 2 und 3 zählen Aktien mit mindestens zehn Haltern unter den Auswählern und einem Kurs ab 5 Dollar, wie er damals war.
+
+**Urteil:** Alpha je Quartal nach Kosten gegen den S&P 500 und gegen den Durchschnitt ohne Auswahl (alle bewerteten Verwalter, bei 2 und 3 alle zulässigen Aktien, ohne Kosten). Es zählt der kleinere
+der beiden t-Werte: ab 3,0 belegt, ab 2,0 Kandidat, jeweils nur mit beiden Hälften über null. Ein Kandidat wird auf den Quartalen ab 2024 einmal wiederholt.
+Zur Ansicht: der Vorsprung im nächsten Quartal für alle fünf Fünftel der Verwalter, vom zuletzt besten bis zum schlechtesten.
+
+**Grenze:** Die Regel handelt nur viermal im Jahr und sechs Wochen später, als es ginge, weil es aus den Meldungen nur Quartalskurse gibt. Bei rund 33 Quartalen lässt sich nur ein Vorsprung von mehreren
+Prozentpunkten pro Jahr belegen.
+
 ## Abweichungen von den Vorlagen
 
 - **Kein Kredit, keine fallenden Kurse.** Die Turtles handelten Terminkontrakte in beide Richtungen und mit Hebel, hier zählt nur die Kaufseite mit Aktien.
@@ -126,6 +158,7 @@ python -m pytest forschung/trader                   # Selbsttests mit künstlich
 python forschung/trader/trader.py aktien ORDNER     # ebenso: indexfonds, fonds, neu
 python forschung/trader/intraday.py KERZENORDNER
 python forschung/trader/nachkaufen.py ORDNER
+python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```
 
 Die Selbsttests prüfen auch, dass aus reinem Zufall kein Gewinn wird. Beim Bauen fiel damit ein Fehler auf: Waren die künstlichen Tageshochs zu klein, fehlten
