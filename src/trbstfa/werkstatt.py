@@ -43,6 +43,7 @@ MIN_PRUEFTRADES = 10
 MAX_VARIANTEN = 30
 HORIZONTE = (5, 10, 20, 60)
 FENSTER = 4
+MIN_BREITE = 20      # so viele Aktien braucht ein Tag, damit ihr Anteil etwas über den Markt sagt
 ABSTAND = 120        # Tage vor einem Signal, die nicht in seinen Vergleich eingehen, siehe _Schnitt
 SIGNIFIKANT = 0.05
 
@@ -82,6 +83,21 @@ class Markt:
                 self.summe[tag] += x
                 self.zahl[tag] += 1
         self.tage = sorted(self.zahl)
+        self.kurse, self._breite = kurse, {}
+
+    def breite(self, n: int) -> dict[date, float]:
+        """Je Tag der Anteil der Aktien über ihrem Durchschnitt der letzten n Tage, in Prozent. Tage mit wenigen Aktien fehlen."""
+        if n not in self._breite:
+            zahl, drueber = defaultdict(int), defaultdict(int)
+            for bars in self.kurse.values():
+                summe = 0.0
+                for i, b in enumerate(bars):
+                    summe += b.close - (bars[i - n].close if i >= n else 0.0)
+                    if i >= n - 1:
+                        zahl[b.time.date()] += 1
+                        drueber[b.time.date()] += b.close > summe / n
+            self._breite[n] = {tag: 100 * drueber[tag] / z for tag, z in zahl.items() if z >= MIN_BREITE}
+        return self._breite[n]
 
     def verlauf(self, bars: list[Bar], eigene: list[Bar]) -> list[float]:
         """Marktstand je Kerze. eigene: die Kerzen, mit denen die Aktie selbst im Mittel steckt. Steht sie allein, bleibt der Markt bei 1."""
@@ -183,12 +199,13 @@ class Trade:
 class Abschnitt:
     """Kerzen einer Aktie. Gehandelt wird ab start, alles davor ist Vorlauf für Durchschnitte."""
 
-    def __init__(self, symbol: str, bars: list[Bar], start: int, max_stop: float | None, fees: FeeModel, markt: list[float]):
+    def __init__(self, symbol: str, bars: list[Bar], start: int, max_stop: float | None, fees: FeeModel, markt: list[float],
+                 breite: Callable[[int], dict[date, float]] | None = None):
         self.symbol, self.bars, self.start, self.fees, self.markt = symbol, bars, start, fees, markt
         self.reibung = kosten(fees) / 200  # je Kauf und je Verkauf
         self.closes = [b.close for b in bars]
         self.lagen = classify(self.closes)
-        self.planer, self.reihen = Planner.of(bars, max_stop), rules.Reihen(bars)
+        self.planer, self.reihen = Planner.of(bars, max_stop), rules.Reihen(bars, markt, breite)
         tage = range(start, len(bars))
         taeglich = [self.gegen_markt(t - 1, t) if t >= start else None for t in range(len(bars))]
         self.schnitt = _Schnitt(taeglich)
@@ -328,7 +345,7 @@ class Werkstatt:
             start, reicht = (davor, davor >= WARMUP and len(bars) - davor > 60) if pruefen else (WARMUP, davor >= WARMUP + MIN_TAGE)
             bars = bars if pruefen else bars[:davor]  # abgeschnitten, damit auch offene Trades nichts aus den Prüfjahren erfahren
             self._abschnitte[key] = Abschnitt(symbol, bars, start, self.max_stop, self.fees,
-                                              self.markt.verlauf(bars, self.umfeld.get(symbol, []))) if reicht else None
+                                              self.markt.verlauf(bars, self.umfeld.get(symbol, [])), self.markt.breite) if reicht else None
         return self._abschnitte[key]
 
     def abschnitte(self, pruefen: bool = False) -> list[Abschnitt]:

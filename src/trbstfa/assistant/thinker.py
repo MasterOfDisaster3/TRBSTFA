@@ -38,7 +38,8 @@ FORSCHEN = """\
 Zeit zum Forschen. Gerade sitzt niemand davor, Rückfragen beantwortet mir also keiner.
 Ich suche eine Strategie, die besser ist als der Markt in denselben Tagen, oder verbessere eine, die es schon gibt. \
 Zuerst lese ich mein Versuchsbuch und das Lernprotokoll: Was habe ich schon versucht, was hat das Paper-Trading gezeigt, wo ist das \
-Repertoire schwach oder leer?
+Repertoire schwach oder leer? Was darin noch gar nicht vorkommt, etwa eine Größe aus regel_bausteine, die noch niemand benutzt hat, geht vor \
+Abwandlungen: Eine widerlegte Idee mit anderer Schwelle ist keine neue.
 Dann nehme ich mir eine Vermutung vor, die einen Grund hat: Wer kauft oder verkauft in dieser Lage aus Not, Gewohnheit oder \
 Übertreibung, und warum sollte der Kurs danach weiterlaufen oder umkehren? Ein Muster ohne Grund ist meist Zufall. Ich messe sie mit \
 bedingung_pruefen nach. Zeigt sich nichts, halte ich die Lehre fest und denke neu. Zeigt sich etwas, baue ich eine Regel daraus, sehe \

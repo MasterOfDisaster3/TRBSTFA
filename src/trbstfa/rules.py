@@ -16,6 +16,7 @@ import json
 import math
 from collections import deque
 from dataclasses import dataclass
+from datetime import date, timedelta
 from typing import Callable
 
 from .models import Bar
@@ -67,6 +68,7 @@ class Groesse:
     vorlauf: Callable[[dict], int]  # Kerzen bis zum ersten Wert
     text: Callable[[dict], str] | None = None
     pruefen: Callable[[dict], str | None] | None = None  # Bedingung zwischen Parametern, Meldung oder None
+    markt: bool = False  # braucht neben den Kerzen der Aktie den Gesamtmarkt
 
 
 REGISTRY: dict[str, Groesse] = {}
@@ -87,10 +89,12 @@ def catalog() -> list[dict]:
 
 
 class Reihen:
-    """Kerzen eines Aufrufs mit Zwischenspeicher für alles, was schon berechnet ist."""
+    """Kerzen eines Aufrufs mit Zwischenspeicher für alles, was schon berechnet ist.
+    markt: Stand des Gesamtmarkts je Kerze. breite(n): je Tag der Anteil der Aktien über ihrem Durchschnitt n. Ohne sie bleiben die Größen des
+    Markts unbekannt."""
 
-    def __init__(self, bars: list[Bar]):
-        self.bars = bars
+    def __init__(self, bars: list[Bar], markt: Reihe | None = None, breite: Callable[[int], dict[date, float]] | None = None):
+        self.bars, self.markt, self.breite = bars, markt, breite
         self._cache: dict[tuple, Reihe] = {}
 
     def __len__(self) -> int:
@@ -304,6 +308,66 @@ def _abstand_hoch(r, n, feld):
             for c, h in zip(r.feld("close"), _zuvor(r, feld, n, True))]
 
 
+def _tagesrenditen(r) -> Reihe:
+    close = r.feld("close")
+    return r.merken(("tagesrenditen",), lambda: [None][:len(r)] + [(b / a - 1) * 100 if a else None for a, b in zip(close, close[1:])])
+
+
+def _nacht_und_tag(r, n, teil):
+    auf, zu = r.feld("open"), r.feld("close")
+    if teil == "nacht":
+        return _summe([None][:len(r)] + [(b / a - 1) * 100 if a else None for a, b in zip(zu, auf[1:])], n)
+    return _summe([(b / a - 1) * 100 if a else None for a, b in zip(auf, zu)], n)
+
+
+def _summe(values: Reihe, n: int) -> Reihe:
+    return [None if v is None else v * n for v in _mittel(values, n)]
+
+
+def _sprung(r, n, richtung):
+    return [None][:len(r)] + _extrem([x or 0.0 for x in _tagesrenditen(r)[1:]], n, richtung == "gewinn")[0]
+
+
+def _gewinntage(r, n):
+    return _mittel([None if x is None else 100.0 * (x > 0) for x in _tagesrenditen(r)], n)
+
+
+def _handelstag(r):
+    out, zahl = [], None  # der erste Monat ist angeschnitten, dort ist die Zählung unbekannt
+    for i, b in enumerate(r.bars):
+        if i and (b.time.year, b.time.month) != (r.bars[i - 1].time.year, r.bars[i - 1].time.month):
+            zahl = 0
+        zahl = None if zahl is None else zahl + 1
+        out.append(None if zahl is None else float(zahl))
+    return out
+
+
+def _bis_monatsende(r):
+    """Aus dem Kalender statt aus den Kerzen, denn der Bot kennt die nächsten noch nicht. Ein Feiertag kann einen Tag ausmachen."""
+    out = []
+    for b in r.bars:
+        tag, zahl = b.time.date() + timedelta(days=1), 0
+        while tag.month == b.time.month:
+            zahl += tag.weekday() < 5
+            tag += timedelta(days=1)
+        out.append(float(zahl))
+    return out
+
+
+def _markt_veraenderung(r, n):
+    m = r.markt
+    return [None] * len(r) if m is None else [None if i < n else (m[i] / m[i - n] - 1) * 100 for i in range(len(r))]
+
+
+def _gegen_markt(r, n):
+    return _je_kerze(lambda a, m: a - m, _veraenderung(r, n), _markt_veraenderung(r, n))
+
+
+def _marktbreite(r, n):
+    je_tag = r.breite(n) if r.breite else {}
+    return [je_tag.get(b.time.date()) for b in r.bars]
+
+
 # Namen und Texte
 
 def _de(value: float) -> str:
@@ -352,6 +416,9 @@ def _feld(standard: str = "close") -> Param:
     return _wahl("feld", standard, *(f for f in FELDER if f != standard))
 
 
+KALENDER = ". Trifft alle Aktien zugleich und hilft deshalb nur zusammen mit etwas, das diese Aktie von anderen unterscheidet"
+NUR_MESSEN = ". Zum Messen und Testen, der Bot sieht den Gesamtmarkt beim Handeln noch nicht"
+
 for _g in (
     Groesse("kurs", "Wert der Kerze selbst", (_feld(),), _kurs, lambda p: 1, lambda p: FELD_TEXT[p["feld"]]),
     Groesse("sma", "Gleitender Durchschnitt über n Kerzen", (_n(20), _feld()), _sma, lambda p: p["n"],
@@ -398,6 +465,28 @@ for _g in (
     Groesse("abstand_hoch_pct", "Abstand des Schlusskurses zum Hoch der n Kerzen davor in Prozent (unter dem Hoch: negativ)",
             (_n(250), _feld("high")), _abstand_hoch, lambda p: p["n"] + 1,
             lambda p: f"Abstand zum Hoch der {p['n']} Kerzen davor{_von(p, 'high')} in %"),
+    Groesse("nacht_tag_pct", "Summe der Bewegungen über n Kerzen in Prozent, nur über Nacht (Schluss bis Eröffnung) oder nur während der Sitzung "
+            "(Eröffnung bis Schluss)", (_n(20), _wahl("teil", "nacht", "tag")), _nacht_und_tag, lambda p: p["n"] + (p["teil"] == "nacht"),
+            lambda p: f"{'Bewegung über Nacht' if p['teil'] == 'nacht' else 'Bewegung während der Sitzung'} in {p['n']} Kerzen in %"),
+    Groesse("schwankung_pct", "Streuung der Tagesveränderungen der letzten n Kerzen in Prozent", (_n(20, 2),),
+            lambda r, n: _streuung(_tagesrenditen(r), n), lambda p: p["n"] + 1, lambda p: f"Tagesschwankung {p['n']} in %"),
+    Groesse("sprungtag_pct", "Größter Tagesgewinn oder größter Tagesverlust (negativ) unter den letzten n Kerzen in Prozent",
+            (_n(20), _wahl("richtung", "gewinn", "verlust")), _sprung, lambda p: p["n"] + 1,
+            lambda p: f"größter Tages{p['richtung']} in {p['n']} Kerzen in %"),
+    Groesse("gewinntage_pct", "Anteil der Tage mit Kursgewinn unter den letzten n Kerzen, 0 bis 100. Unterscheidet einen stetigen Weg von wenigen Sprüngen",
+            (_n(60),), _gewinntage, lambda p: p["n"] + 1, lambda p: f"Anteil der Gewinntage in {p['n']} Kerzen in %"),
+    Groesse("monat", f"Monat der Kerze, 1 bis 12{KALENDER}", (), lambda r: [float(b.time.month) for b in r.bars], lambda p: 1, lambda p: "Monat"),
+    Groesse("wochentag", f"Wochentag der Kerze, 1 Montag bis 5 Freitag{KALENDER}", (), lambda r: [float(b.time.isoweekday()) for b in r.bars],
+            lambda p: 1, lambda p: "Wochentag"),
+    Groesse("handelstag_im_monat", f"Der wievielte Handelstag des Monats, ab 1{KALENDER}", (), _handelstag, lambda p: 24, lambda p: "Handelstag im Monat"),
+    Groesse("tage_bis_monatsende", f"Werktage, die im Monat noch kommen, 0 am letzten{KALENDER}", (), _bis_monatsende, lambda p: 1,
+            lambda p: "Werktage bis Monatsende"),
+    Groesse("markt_veraenderung_pct", f"Veränderung des Gesamtmarkts über n Kerzen in Prozent{KALENDER}{NUR_MESSEN}", (_n(20),), _markt_veraenderung,
+            lambda p: p["n"] + 1, lambda p: f"Veränderung des Markts über {p['n']} Kerzen in %", markt=True),
+    Groesse("gegen_markt_pct", f"Veränderung der Aktie minus Veränderung des Gesamtmarkts über n Kerzen, in Prozentpunkten{NUR_MESSEN}", (_n(20),),
+            _gegen_markt, lambda p: p["n"] + 1, lambda p: f"Vorsprung vor dem Markt über {p['n']} Kerzen in %", markt=True),
+    Groesse("marktbreite_pct", f"Anteil aller Aktien über ihrem Durchschnitt n, 0 bis 100{KALENDER}{NUR_MESSEN}", (_n(50),), _marktbreite,
+            lambda p: p["n"], lambda p: f"Anteil der Aktien über ihrem Durchschnitt {p['n']} in %", markt=True),
 ):
     register(_g)
 
@@ -730,6 +819,16 @@ def _vorlauf(node) -> int:
     if isinstance(node, Wert):
         return REGISTRY[node.groesse].vorlauf(dict(node.params)) + node.vor
     return 1
+
+
+def braucht_markt(node) -> bool:
+    if isinstance(node, Rule):
+        return braucht_markt(node.einstieg) or braucht_markt(node.ausstieg)
+    if isinstance(node, Gruppe):
+        return any(braucht_markt(t) for t in node.teile)
+    if isinstance(node, Vergleich):
+        return braucht_markt(node.links) or braucht_markt(node.rechts)
+    return isinstance(node, Wert) and REGISTRY[node.groesse].markt
 
 
 def warmup(rule: Rule) -> int:

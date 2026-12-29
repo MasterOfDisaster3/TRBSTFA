@@ -294,7 +294,7 @@ class Toolbox:
                                  "BEDINGUNG": "{alle: [..]} | {eine: [..]} | {nicht: BEDINGUNG} | {links: WERT, vergleich: OP, rechts: WERT}",
                                  "WERT": "Zahl oder {groesse: NAME, Parameter …, vor: Kerzen davor, mal: Faktor}", "OP": list(rules.VERGLEICHE)},
                 "beispiel": EXAMPLE,
-                "groessen": {g["groesse"]: f"{g['beschreibung']}. {', '.join(p(x) for x in g['parameter'])}" for g in rules.catalog()},
+                "groessen": {g["groesse"]: f"{g['beschreibung']}. {', '.join(p(x) for x in g['parameter'])}".strip() for g in rules.catalog()},
                 "so_wird_gehandelt": "Tageskerzen. Kauf, wenn einstieg neu zutrifft und das Ziel mindestens doppelt so weit weg ist wie der Stop. "
                                      "Verkauft wird am Stop oder am Ziel. ausstieg beendet nur das Signal, danach kann ein neues kommen."}
 
@@ -461,8 +461,8 @@ class Toolbox:
                                                 lehre={"type": "string", "description": "höchstens 400 Zeichen, allgemeiner als das Ergebnis selbst"}),
                  self.forschung.lehre_festhalten),
             Tool("regel_bausteine", "Größen für eigene Regeln ansehen", "Alle Größen, aus denen ich eigene Regeln zusammensetzen kann "
-                 "(Durchschnitte, RSI, MACD, Ichimoku, Fibonacci, Volumen …), mit Parametern, Schreibweise und Beispiel. Vor der ersten "
-                 "eigenen Regel lesen.", _schema(), self._regel_bausteine),
+                 "(Durchschnitte, RSI, Ichimoku, Fibonacci, Volumen, Schwankung, Nacht gegen Sitzung, Kalender, Vergleich mit dem Markt …), "
+                 "mit Parametern, Schreibweise und Beispiel. Vor der ersten eigenen Regel lesen.", _schema(), self._regel_bausteine),
             Tool("strategie_vormerken", "Strategie prüfen und fürs Labor vormerken", "Gibt dem Bot eine neue Strategie. Vorher muss sie einmal auf den Jahren "
                  "bestehen, die beim Entwickeln verdeckt waren (Schlussprüfung). Danach testet sie das Labor beim nächsten Tagesabschluss an allen "
                  "beobachteten Aktien, und besteht sie auch dort, handelt der Bot sie selbstständig im Paper-Trading.",
