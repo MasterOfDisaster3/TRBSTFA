@@ -6,11 +6,12 @@ Gerechnet wird in werkstatt.py, festgehalten im Versuchsbuch. Die Prüfjahre bek
 from __future__ import annotations
 
 import json
+import os
 import time
 from collections import Counter
 from datetime import datetime, timezone
 
-from .. import rules, settings, testbetrieb, view, werkstatt
+from .. import gegenprobe, rules, settings, testbetrieb, view, werkstatt
 from ..data import fetch_long
 from ..explain import strategy_text
 from ..ideas import chat_ideas, choose, queue_idea, waiting
@@ -26,12 +27,19 @@ LESART = ("Entwickelt wird nur mit Kursen vor {jahr}, die Jahre danach bleiben d
           "entsteht. Bei {n} Versuchen überzeugt erst ein Wert unter {grenze:.4f}.")
 OHNE_KAUF = (" signale_ohne_kauf: Das Ziel war nicht doppelt so weit weg wie der Stop, oder der Kurs lag weniger als 1 % über dem Stop unter dem "
              "Tief der letzten zehn Tage.")
+NEUE = (" gegenprobe: dieselbe Rechnung auf Aktien, die ich beim Entwickeln nie einzeln zu sehen bekomme, über viel mehr Jahre. Sie wiegt schwerer. "
+        "Hält etwas nur hier und dort nicht, war es Zufall.")
 NACHLADEN = 300  # Sekunden, bis fehlende Kurse noch einmal versucht werden
+
+
+KI = "TRBSTFA_KI"
 
 
 class Forschung:
     def __init__(self, home: Home, bars: view.Bars):
         self.home, self.bars = home, bars
+        self.ki = os.environ.get(KI, "")  # wer gerade forscht, damit sich die Modelle vergleichen lassen (forscher.py)
+        self._neue: tuple[object, gegenprobe.Gegenprobe | None] | None = None
         self._alle: tuple[object, float, list[str], werkstatt.Werkstatt] | None = None
 
     # Kurse
@@ -56,6 +64,25 @@ class Forschung:
                 self._alle = key, time.monotonic(), fehlt, self._alle[3]
         return self._alle[3], self._alle[2]
 
+    def _gegenprobe(self) -> gegenprobe.Gegenprobe | None:
+        """Neue Aktien zum Nachrechnen, falls auf diesem Rechner welche liegen."""
+        w, _ = self._werkstatt()
+        if self._neue is None or self._neue[0] != w.max_stop:
+            self._neue = w.max_stop, gegenprobe.laden(self.home.data / gegenprobe.ORDNER, w.kurse, w.max_stop)
+        return self._neue[1]
+
+    def _neu_gerechnet(self, spec: StrategySpec, lage: str | None, versuche: int) -> tuple[dict, werkstatt.Ergebnis | None]:
+        """Eine Strategie auf den neuen Aktien, als Zeile für die KI."""
+        g = self._gegenprobe()
+        if g is None:
+            return {}, None
+        e = g.bewerten(spec, lage)
+        zeile = {"aktien": len(g), "zeitraum": g.zeitraum(g.abschnitte()).partition(",")[0], **e.zeile()}
+        if e.trades:
+            zeile |= {"vorsprung_je_zeitfenster_pct": g.je_zeitfenster(e, g.abschnitte()),
+                      "urteil": werkstatt.urteil(e.netto, e.vorsprung, e.p, len(e.trades), versuche)}
+        return zeile, e
+
     def _lesart(self, versuche: int) -> str:
         return LESART.format(jahr=werkstatt.GRENZE.year, n=versuche, grenze=werkstatt.SIGNIFIKANT / versuche)
 
@@ -71,10 +98,22 @@ class Forschung:
         urteil = "zu wenige Fälle für ein Urteil" if beste is None else (  # hier vor Kosten gerechnet, die muss der Vorsprung erst verdienen
             "Vorsprung kleiner als die Kosten" if 0 < beste["vorsprung_pct"] <= _kosten(w) else
             werkstatt.urteil(beste["danach_pct"], beste["vorsprung_pct"], beste["zufall_p"], beste["faelle"], n * len(werkstatt.HORIZONTE)))
-        row = buch.eintragen(self.home.versuche, buch.BEDINGUNG, a["vermutung"], rules.bedingung_text(node), [kennung], urteil, beste or {}, lage)
-        return {"versuch": row["id"], "bedingung": row["was"], **ergebnis, "urteil": urteil, "kosten_je_trade_pct": _kosten(w),
-                "lesart": f"danach_pct: Kursänderung ab dem Schluss des Folgetags, ohne Stop, Ziel und Kosten. {self._lesart(n)}",
+        neu = {}
+        if beste and not a.get("symbol") and (g := self._gegenprobe()):
+            neu = {"aktien": len(g), **g.vermutung(node, lage)}
+            dort = next((z for z in neu["danach"] if z["tage"] == beste["tage"]), None)
+            if dort:
+                urteil = gegenprobe.urteil(urteil, beste["vorsprung_pct"], beste["zufall_p"], dort["vorsprung_pct"], dort["zufall_p"], len(g),
+                                           n * len(werkstatt.HORIZONTE), _kosten(w))
+        row = self._eintragen(buch.BEDINGUNG, a["vermutung"], rules.bedingung_text(node), [kennung], urteil,
+                              {**(beste or {}), **({"gegenprobe": {"aktien": len(g), **dort}} if neu and dort else {})}, lage)
+        return {"versuch": row["id"], "bedingung": row["was"], **ergebnis, **({"gegenprobe": neu} if neu else {}), "urteil": urteil,
+                "kosten_je_trade_pct": _kosten(w),
+                "lesart": f"danach_pct: Kursänderung ab dem Schluss des Folgetags, ohne Stop, Ziel und Kosten. {self._lesart(n)}{NEUE if neu else ''}",
                 **({"ohne_kurse": fehlt} if fehlt else {})}
+
+    def _eintragen(self, *zeile) -> dict:
+        return buch.eintragen(self.home.versuche, *zeile, ki=self.ki)
 
     def _messen(self, w: werkstatt.Werkstatt, a: dict, specs: list[tuple[dict, StrategySpec]]) -> tuple[werkstatt.Ergebnis, dict, list[dict], int]:
         """Rechnet alle Varianten auf den Entwicklungsjahren und trägt sie als einen Versuch ein. Gibt die beste zurück."""
@@ -85,9 +124,12 @@ class Forschung:
         belegt = [e for _, e in ergebnisse if e.p is not None]
         beste = min(belegt, key=lambda e: e.p) if belegt else max((e for _, e in ergebnisse), key=lambda e: len(e.trades))
         urteil = werkstatt.urteil(beste.netto, beste.vorsprung, beste.p, len(beste.trades), n)
+        neu, dort = self._neu_gerechnet(beste.spec, lage, n) if not symbol else ({}, None)
+        if dort and dort.trades:
+            urteil = gegenprobe.urteil(urteil, beste.vorsprung, beste.p, dort.vorsprung, dort.p, neu["aktien"], n)
         was = _kaufregel(beste.spec) + (f" (beste von {len(specs)} Varianten)" if len(specs) > 1 else "") + (f", nur {symbol}" if symbol else "")
-        row = buch.eintragen(self.home.versuche, buch.STRATEGIE, a.get("vermutung") or a.get("warum", ""), was, kennungen, urteil,
-                             {**beste.zeile(), "strategie": beste.spec.label()}, lage)
+        row = self._eintragen(buch.STRATEGIE, a.get("vermutung") or a.get("warum", ""), was, kennungen, urteil,
+                              {**beste.zeile(), "strategie": beste.spec.label(), **({"gegenprobe": neu} if neu else {})}, lage)
         return beste, row, [{**belegung, **e.zeile()} for belegung, e in ergebnisse], n
 
     def testen(self, a: dict) -> object:
@@ -104,7 +146,8 @@ class Forschung:
         beste, row, tabelle, n = self._messen(w, a, [(b, s) for s, b in specs.items()])
         lage, kauf = a.get("marktlage"), strategy_text(beste.spec.family, beste.spec.params)
         out = {"versuch": row["id"], "strategie": beste.spec.title(), "kauf": kauf[0], "neues_signal_erst_nach": kauf[1], "verkauf": view.SELL_RULE,
-               "zeitraum": w.zeitraum(w.abschnitte()), "kosten_je_trade_pct": _kosten(w), "ergebnis": {**beste.zeile(), **w.genauer(beste, lage)}, "urteil": row["urteil"]}
+               "zeitraum": w.zeitraum(w.abschnitte()), "kosten_je_trade_pct": _kosten(w), "ergebnis": {**beste.zeile(), **w.genauer(beste, lage)},
+               **({"gegenprobe": row["zahlen"]["gegenprobe"]} if "gegenprobe" in row["zahlen"] else {}), "urteil": row["urteil"]}
         if len(tabelle) > 1:
             gut = sum(z.get("vorsprung_je_trade_pct", 0) > 0 for z in tabelle)
             out |= {"varianten": tabelle, "varianten_mit_vorsprung": f"{gut} von {len(tabelle)}. Taugt die Idee, tragen auch die Nachbarn der besten Variante."}
@@ -112,7 +155,7 @@ class Forschung:
             out["ohne_diese_bedingung"] = {text: w.bewerten(spec, lage).zeile() for text, spec in teile}
         if a.get("symbol"):
             out["achtung"] = "Eine einzelne Aktie beweist nichts. Ohne symbol rechne ich über alle Aktien."
-        return {**out, "lesart": self._lesart(n) + OHNE_KAUF, **({"ohne_kurse": fehlt} if fehlt else {})}
+        return {**out, "lesart": self._lesart(n) + OHNE_KAUF + (NEUE if "gegenprobe" in out else ""), **({"ohne_kurse": fehlt} if fehlt else {})}
 
     def vormerken(self, a: dict) -> object:
         """Erst die Entwicklungsjahre, dann einmal die Prüfjahre, dann das Labor. Durchgefallenes geht nur auf Wunsch des Anwenders weiter."""
@@ -126,7 +169,7 @@ class Forschung:
                              "experiment_starten. Dieselbe Regel leicht zu verbiegen, bis sie besteht, wäre Selbstbetrug: Jede Abwandlung ist eine neue "
                              "Prüfung und muss mehr leisten")
         row = queue_idea(self.home.ideas, spec, a["warum"], _widerlegt(a), _name(a), buch.anzahl(self.home.versuche),
-                         ergebnis["zahlen"].get("zufall_p"))
+                         ergebnis["zahlen"].get("zufall_p"), mehr={"ki": self.ki} if self.ki else None)
         return {"vorgemerkt": row["name"] or spec.title(), "schlusspruefung": {"versuch": ergebnis["id"], "urteil": ergebnis["urteil"],
                                                                               **{k: v for k, v in ergebnis["zahlen"].items() if k != "strategie"}},
                 "gilt_als_widerlegt": row["widerlegt_wenn"],
@@ -136,8 +179,16 @@ class Forschung:
     def experiment_starten(self, a: dict) -> object:
         """Ohne Beweis ausprobieren. Die verdeckten Jahre bleiben dabei zu: Was zählt, sind Kurse, die noch niemand kennt."""
         spec, lage = choose(a.get("baustein"), a.get("parameter"), a.get("regel")), a.get("marktlage")
-        row = queue_idea(self.home.ideas, spec, a["vermutung"], None, _name(a), buch.anzahl(self.home.versuche), experiment=True, marktlage=lage)
-        return {"experiment": row["name"] or spec.title(), "marktlage": lage or "alle", "gilt_als_widerlegt": testbetrieb.WIDERLEGT,
+        if waiting(self.home.ideas, spec, lage, experiment=True):
+            raise ValueError("Genau dieses Experiment wartet schon auf den Start")
+        neu, dort = self._neu_gerechnet(spec, lage, buch.anzahl(self.home.versuche))
+        if dort and not a.get("trotzdem") and self._gegenprobe().schadet(dort):
+            raise ValueError(f"Nicht gestartet: Auf {neu['aktien']} neuen Aktien ({neu['zeitraum']}) ist sie deutlich schlechter als Kaufen an einem "
+                             f"beliebigen Tag ({_zahlen(neu)}). Das wissen wir also schon. Probier etwas aus, dessen Ausgang offen ist")
+        row = queue_idea(self.home.ideas, spec, a["vermutung"], None, _name(a), buch.anzahl(self.home.versuche), experiment=True, marktlage=lage,
+                         mehr={**({"ki": self.ki} if self.ki else {}), **({"gegenprobe": neu} if neu else {})})
+        return {"experiment": row["name"] or spec.title(), "marktlage": lage or "alle", **({"gegenprobe": neu} if neu else {}),
+                "gilt_als_widerlegt": testbetrieb.WIDERLEGT,
                 "was_jetzt_passiert": f"Der Bot nimmt es beim nächsten Tagesabschluss auf ({evaluation_text(datetime.now(timezone.utc))}) und probiert es "
                                       "im Paper-Trading aus, solange dort keine bewährte Strategie dran ist. Wie es läuft, steht im Versuchsbuch."}
 
@@ -154,11 +205,15 @@ class Forschung:
         if (davor.netto <= 0 or davor.vorsprung <= 0) and not a.get("trotzdem"):
             raise ValueError(f"Nicht vorgemerkt: Schon in den Entwicklungsjahren {werkstatt.urteil(davor.netto, davor.vorsprung, 1.0, werkstatt.MIN_TRADES, 1)} "
                              f"({_zahlen(davor.zeile())}). Die Schlussprüfung bleibt dafür zu")
+        neu, dort = self._neu_gerechnet(spec, lage, buch.anzahl(self.home.versuche))
+        if dort and dort.trades and dort.vorsprung <= 0 and not a.get("trotzdem"):
+            raise ValueError(f"Nicht vorgemerkt: Auf {neu['aktien']} neuen Aktien ({neu['zeitraum']}) trägt sie nicht ({_zahlen(neu)}). "
+                             "Die Schlussprüfung bleibt dafür zu")
         e = w.bewerten(spec, lage, pruefen=True)
         bestanden = len(e.trades) >= werkstatt.MIN_PRUEFTRADES and e.netto > 0 and e.vorsprung > 0
         urteil = werkstatt.urteil(e.netto, e.vorsprung, e.p, len(e.trades), len(frueher) + 1, werkstatt.MIN_PRUEFTRADES)
-        return buch.eintragen(self.home.versuche, buch.PRUEFUNG, a["warum"], _kaufregel(spec), [kennung], urteil,
-                              {**e.zeile(), "bestanden": bestanden, "strategie": spec.label()}, lage)
+        return self._eintragen(buch.PRUEFUNG, a["warum"], _kaufregel(spec), [kennung], urteil,
+                               {**e.zeile(), "bestanden": bestanden, "strategie": spec.label()}, lage)
 
     def ideen(self) -> list[dict]:
         """Was aus den vorgemerkten Strategien geworden ist, bis hin zum Paper-Trading."""
@@ -195,16 +250,19 @@ class Forschung:
                              "Versuchen liegt immer einer durch Glück vorn. Unter 30 Trades sagt ein Vorsprung fast nichts. kennung ist die ganze Regel, mit suche für jeden Versuch."}
 
     def versuchsbuch(self, a: dict) -> object:
+        from . import forscher  # erst hier: Die Anbieter brauchen ihrerseits diese Werkzeuge
         eintraege, n = buch.alle(self.home.versuche)[::-1], buch.anzahl(self.home.versuche)
         suche = str(a.get("suche") or "").casefold()
         if suche:
             eintraege = [v for v in eintraege if suche in f"{v['id']} {v['vermutung']} {v['was']} {v['urteil']} {v['lehre']}".casefold()]
         zeigen = lambda v: {"versuch": v["id"], "tag": v["time"][:10], "art": v["art"], "vermutung": v["vermutung"], "was": v["was"],
                             **({"marktlage": v["marktlage"]} if v.get("marktlage") else {}), "urteil": v["urteil"],
+                            **({"achtung": "nach dem alten, zu milden Maßstab gerechnet, Zahlen nicht vergleichbar"} if buch.veraltet(v) else {}),
                             "zahlen": {k: x for k, x in v["zahlen"].items() if suche or k != "strategie"}, "lehre": v["lehre"] or "noch keine festgehalten"}
         return {"versuche_bisher": n, "eintraege": [zeigen(v) for v in eintraege[:12]],
                 "aeltere_lehren": [v["lehre"] for v in eintraege[12:] if v["lehre"]][:15],
-                "experimente": self.experimente(suche), **({} if suche else {"vorgemerkte_strategien": self.ideen(), "aus_der_forschung": list(buch.BEKANNT)})}
+                "experimente": self.experimente(suche), "wer_forscht": forscher.vergleich(self.home),
+                **({} if suche else {"vorgemerkte_strategien": self.ideen(), "aus_der_forschung": list(buch.BEKANNT)})}
 
     def lehre_festhalten(self, a: dict) -> object:
         buch.lehre(self.home.versuche, a["versuch"], a["lehre"])
@@ -226,7 +284,7 @@ def _name(a: dict) -> str:
 
 def _kosten(w: werkstatt.Werkstatt) -> float:
     """Kauf und Verkauf zusammen, in Prozent eines Trades über 10.000 $."""
-    return round(w.fees.round_trip_cost(100, 100) / 100, 2)
+    return round(w.kosten(), 2)
 
 
 def _zahlen(z: dict) -> str:

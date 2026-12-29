@@ -470,7 +470,8 @@ class Toolbox:
             Tool("experiment_starten", "Experiment fürs Paper-Trading", "Lässt den Bot eine Strategie mit Spielgeld ausprobieren, auch wenn nichts bewiesen "
                  "ist, auf Wunsch nur in einer Marktlage. Dafür ist das Paper-Trading da: Diese Kurse kennt noch niemand. Je verschiedener die "
                  "Experimente, desto mehr lerne ich. Braucht keine Schlussprüfung.",
-                 _schema(("vermutung",), baustein=family, parameter=params, regel=own, marktlage=regime, vermutung=why),
+                 _schema(("vermutung",), baustein=family, parameter=params, regel=own, marktlage=regime, vermutung=why,
+                         trotzdem={"type": "boolean", "description": "true nur, wenn der Anwender die schlechte Gegenprobe kennt und es trotzdem will"}),
                  self.forschung.experiment_starten),
             Tool("stellschrauben", "Stellschrauben ansehen", "Alle Werte und Anweisungen, mit denen ich die Mathematik und die kleineren "
                  "Modelle einstelle: Bereich, Standard, was heute gilt, letzte Änderungen.", _schema(), self._stellschrauben),

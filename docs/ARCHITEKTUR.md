@@ -44,16 +44,21 @@ schreibt alles mit.
 Broker nicht erreichbar, fällt nur der Durchlauf aus. Ein neuer Broker braucht ein Profil (`profiles.py`: Gebühren, Steuer, was er nicht darf), eine
 Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_broker`.
 
-**Wie der Denker Strategien entwickelt** (`werkstatt.py`, `assistant/forschung.py`, `assistant/versuchsbuch.py`): Vermutung aufschreiben, mit
+**Wie der Denker Strategien entwickelt** (`werkstatt.py`, `gegenprobe.py`, `assistant/forschung.py`, `assistant/versuchsbuch.py`): Vermutung aufschreiben, mit
 `bedingung_pruefen` nachmessen, Regel bauen und in Varianten rechnen, vormerken, Lehre festhalten. Damit er sich dabei nicht selbst täuscht, gilt:
 - Er sieht beim Entwickeln nur Kurse vor 2024. Die Jahre danach öffnet jede Strategie genau einmal, in der Schlussprüfung beim Vormerken. Das Datum
   steht fest, eine mitwandernde Grenze würde Prüftage nach und nach verbrauchen.
 - Verglichen wird mit dem Markt in denselben Tagen (alle anderen Aktien im Mittel), dazu dem üblichen Abstand der Aktie zum Markt. Sonst sähe im
   steigenden Markt jede Regel gut aus und jede Erholung nach einem Einbruch wie ein Fund.
+- Jeder Versuch wird sofort auf 200 Aktien nachgerechnet, auf denen niemand entwickelt (`gegenprobe.py`). Was dort nicht hält, war Zufall und kommt
+  nicht in die Schlussprüfung. Was dort klar verliert, wird auch kein Experiment.
 - Trades desselben Quartals zählen zusammen als ein Fall, weil Aktien gemeinsam fallen und steigen.
 - Alle Versuche stehen privat in `data/versuche.jsonl`. Ihre Zahl verschärft jedes weitere Urteil und geht mit der Idee ans Labor.
 - Was nur einleuchtet, geht als Experiment ins Paper-Trading (`experiment_starten`), auf Wunsch nur in einer Marktlage. Dort zählen Kurse, die
   noch niemand kennt. Die Schlussprüfung bleibt dafür zu, ein Experiment verbraucht sie nicht.
+
+Welche KI forscht, entscheidet `assistant/forscher.py`: Jeder Versuch merkt sich, von wem er stammt. Zuerst bekommen alle Abos gleich viele Runden,
+danach forscht meist die KI, deren Strategien auf den neuen Aktien mehr taugten. Der Anwender kann mit `--mit` selbst wählen.
 
 An 100 Märkten aus reinen Zufallskursen schlug die 5-%-Schwelle bei Bedingungen in 5,2 % der Fälle an, bei
 Strategien samt Kosten in 2 %. `tests/test_werkstatt.py` prüft das in klein mit.

@@ -39,6 +39,8 @@ def add_parsers(sub) -> None:
     ask.add_argument("--json", action="store_true", help="Antwort und benutzte Werkzeuge als JSON")
     think = add("think", "Den Denker jetzt auf einen Rundgang schicken: ansehen, testen, einstellen, berichten")
     think.add_argument("auftrag", nargs="?", default="rundgang", choices=["rundgang", "forschen"], help="forschen: eine Strategie entwickeln")
+    think.add_argument("--mit", default="", choices=["claude", "codex", "chatgpt", "lokal", "anthropic", "openai"],
+                       help="welche KI. Ohne Angabe forscht die, deren Strategien bisher mehr taugten")
     think.add_argument("--json", action="store_true", help="Bericht als JSON")
     tool = add("tool", "Ein Werkzeug direkt aufrufen. Ohne Namen: alle Werkzeuge mit Schema als JSON")
     tool.add_argument("name", nargs="?")
@@ -142,9 +144,10 @@ def _ask(args) -> int:
 
 
 def _think(args) -> int:
-    from . import thinker
+    from ..settings import number
+    from . import forscher, thinker
     home = _home(args)
-    report = thinker.run(home, show=_progress, auftrag=args.auftrag)
+    report = thinker.run(home, show=_progress, auftrag=args.auftrag, mit=args.mit)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 1 if "fehler" in report else 0
@@ -152,6 +155,10 @@ def _think(args) -> int:
         print(report["bericht"])
     for step in report["getan"]:
         print(f"→ {step['was']}: {json.dumps(step['angaben'], ensure_ascii=False)}")
+    if args.auftrag == "forschen":
+        for z in forscher.vergleich(home):
+            wert = "noch nichts gemessen" if z["vorsprung_je_trade_pct"] is None else f"{number(z['vorsprung_je_trade_pct'], 2)} % je Trade auf neuen Aktien"
+            print(f"{z['ki']}: {z['runden']} Runden, {z['strategien']} Strategien, {wert}")
     if home.pending.exists():
         print("Ein Vorschlag wartet auf dich: trbstfa confirm")
     if "fehler" in report:
