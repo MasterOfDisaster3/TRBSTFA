@@ -39,6 +39,7 @@ class Position:
 
 class Broker(ABC):
     id: str = ""
+    spielgeld: bool = False  # nur dann darf der Testbetrieb kaufen (testbetrieb.py)
     cash: float  # davon darf der Bot kaufen, in `currency`
     fees: FeeModel
     currency: str

@@ -23,6 +23,7 @@ class PaperBroker(Broker):
     trail_pct: float | None = None  # Standard für neue Positionen (None = fester Stop-Loss)
     allow_short: bool = False       # Leerverkauf (simuliertes Margin-Konto)
     id: str = "paper"
+    spielgeld: bool = True
 
     def update_price(self, symbol: str, price: float, time: datetime | None = None,
                      high: float | None = None, low: float | None = None, open_: float | None = None) -> list[Fill]:
