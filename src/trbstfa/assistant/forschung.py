@@ -136,9 +136,8 @@ class Forschung:
     def experiment_starten(self, a: dict) -> object:
         """Ohne Beweis ausprobieren. Die verdeckten Jahre bleiben dabei zu: Was zählt, sind Kurse, die noch niemand kennt."""
         spec, lage = choose(a.get("baustein"), a.get("parameter"), a.get("regel")), a.get("marktlage")
-        row = queue_idea(self.home.ideas, spec, a["vermutung"], _widerlegt(a), _name(a), buch.anzahl(self.home.versuche),
-                         experiment=True, marktlage=lage)
-        return {"experiment": row["name"] or spec.title(), "marktlage": lage or "alle", "gilt_als_widerlegt": row["widerlegt_wenn"],
+        row = queue_idea(self.home.ideas, spec, a["vermutung"], None, _name(a), buch.anzahl(self.home.versuche), experiment=True, marktlage=lage)
+        return {"experiment": row["name"] or spec.title(), "marktlage": lage or "alle", "gilt_als_widerlegt": testbetrieb.WIDERLEGT,
                 "was_jetzt_passiert": f"Der Bot nimmt es beim nächsten Tagesabschluss auf ({evaluation_text(datetime.now(timezone.utc))}) und probiert es "
                                       "im Paper-Trading aus, solange dort keine bewährte Strategie dran ist. Wie es läuft, steht im Versuchsbuch."}
 
