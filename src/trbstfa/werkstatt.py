@@ -48,6 +48,7 @@ MIN_WETTBEWERBER = 3
 MIN_BREITE = 20      # so viele Aktien braucht ein Tag, damit ihr Anteil etwas über den Markt sagt
 ABSTAND = 120        # Tage vor einem Signal, die nicht in seinen Vergleich eingehen, siehe _Schnitt
 SIGNIFIKANT = 0.05
+MAX_GLUECK = 0.25    # Vorgabe des Anwenders: so hoch darf zufall_p bei einem Experiment höchstens sein, hier und auf den neuen Aktien
 
 
 # Kurse
@@ -144,7 +145,7 @@ class Branchen:
     def fuer(self, symbol: str, bars: list[Bar]) -> dict | None:
         """Stand der Wettbewerber je Kerze (None an Tagen mit zu wenigen) und deren Berichte: (Tag, an dem die Reaktion feststand, Reaktion in %)."""
         if self._pool is None:
-            self._pool = self._holen()
+            self._pool = {s: bars for s, bars in self._holen().items() if s in self.gruppen}  # ohne Fonds
             self._markt = Markt(self._pool)
         gruppe = self.gruppen.get(symbol)
         andere = {s: k for s, k in self._pool.items() if s != symbol and gruppe and self.gruppen.get(s) == gruppe}

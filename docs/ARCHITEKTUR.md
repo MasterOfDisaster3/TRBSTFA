@@ -54,6 +54,8 @@ Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_bro
   steigenden Markt jede Regel gut aus und jede Erholung nach einem Einbruch wie ein Fund.
 - Jeder Versuch wird sofort auf 200 Aktien nachgerechnet, auf denen niemand entwickelt (`gegenprobe.py`). Was dort nicht hält, war Zufall und kommt
   nicht in die Schlussprüfung. Was dort nach Kosten belegt hinter dem Markt liegt, wird auch kein Experiment.
+- Ein Experiment startet nur, wenn reines Glück höchstens in einem von vier Fällen so gut wäre, auf den eigenen und auf den neuen Aktien (`MAX_GLUECK`,
+  Vorgabe des Anwenders). Das ist der Einlass zum Ausprobieren, kein Beleg.
 - Vermutungen, die mit Schlusskursen auskommen, werden zusätzlich auf 49 Branchen von 1946 bis 2002 gerechnet (`data/frueher`): andere Jahre statt nur
   anderer Aktien. Das steht im Urteil, sperrt aber nichts.
 - Neben dem Kurs kann er messen, wann eine Firma etwas gemeldet hat und ob Vorstände kaufen (`data/meldungen.json`, angelegt mit

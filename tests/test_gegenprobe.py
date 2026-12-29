@@ -2,6 +2,7 @@
 
 import json
 import random
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -195,6 +196,22 @@ class ToolTest(unittest.TestCase):
         self.assertNotIn("schon_gerechnet", self.call(box, "strategie_testen", regel=regel(), vermutung="x")[0])
         self.assertIn("schon_gerechnet", self.call(box, "strategie_testen", regel=regel(), vermutung="x")[0])
 
+    def test_mostly_chance_is_no_experiment(self):
+        """Der Anwender will höchstens 25 % Zufall, auf den eigenen und auf den neuen Aktien."""
+        gut = dict(vorteil=0.008, gleichlauf=0.003)
+        for hier, neu, erlaubt in ((markt(6), markt(6), False), (markt(2, **gut), markt(6), False), (markt(6), markt(9, **gut), False),
+                                   (markt(2, **gut), markt(9, **gut), True)):
+            box = self.box(hier, neu)
+            got, ok = self.call(box, "experiment_starten", regel=regel(), vermutung="Notverkäufe")
+            self.assertEqual(ok, erlaubt, got)
+            if not ok:
+                self.assertRegex(got, "höchstens 25 %|belegt hinter dem Markt")
+            for datei in (self.home.versuche, self.home.ideas):
+                if ok:
+                    self.assertLessEqual(ideas.chat_ideas(self.home.ideas)[0]["zufall_p"], 0.25)
+                datei.unlink(missing_ok=True)
+            shutil.rmtree(self.home.data / "werkstatt")  # sonst gälten im nächsten Durchgang die alten Kurse
+
     def test_a_rare_strategy_is_no_experiment(self):
         """Ein Versuch, der in seiner Frist kaum kauft, belegt nur einen Platz."""
         box = self.box(markt(2), markt(9))
@@ -207,13 +224,13 @@ class ToolTest(unittest.TestCase):
 
     def test_an_idea_can_be_withdrawn_until_it_starts(self):
         box = self.box({}, {})
-        got, _ = self.call(box, "experiment_starten", regel=regel(), vermutung="Notverkäufe")
+        got, _ = self.call(box, "experiment_starten", regel=regel(), vermutung="Notverkäufe", trotzdem=True)
         self.assertEqual(self.call(box, "versuchsbuch")[0]["warten_auf_den_start"][0].split()[0], got["kennung"])
         self.assertEqual(len(self.call(box, "versuchsbuch", suche="schwache notverkäufe")[0]["warten_auf_den_start"]), 1)
         self.assertTrue(self.call(box, "idee_zurueckziehen", kennung=got["kennung"], grund="widerlegt")[1])
         self.assertEqual(ideas.chat_ideas(self.home.ideas), [])  # das Labor sieht sie nicht mehr
         self.assertFalse(self.call(box, "idee_zurueckziehen", kennung=got["kennung"], grund="noch einmal")[1])
-        got, ok = self.call(box, "experiment_starten", regel=regel(), vermutung="doch")
+        got, ok = self.call(box, "experiment_starten", regel=regel(), vermutung="doch", trotzdem=True)
         self.assertTrue(ok, got)
         ideas.finish_idea(self.home.ideas, got["kennung"], [], 1)
         text, ok = self.call(box, "idee_zurueckziehen", kennung=got["kennung"], grund="läuft schlecht")
@@ -332,7 +349,7 @@ class ResearcherTest(unittest.TestCase):
         self.assertGreater(zeilen["Codex"]["vorsprung_je_trade_pct"], zeilen["Claude Code"]["vorsprung_je_trade_pct"])
 
     def test_the_round_records_who_did_it(self):
-        provider = Script([ToolCall("1", "experiment_starten", {"regel": regel(), "vermutung": "x"})], [Text("Fertig.")])
+        provider = Script([ToolCall("1", "experiment_starten", {"regel": regel(), "vermutung": "x", "trotzdem": True})], [Text("Fertig.")])
         provider.ki = "claude"
         with mock.patch.object(forschung, "STUDY_UNIVERSE", []):
             report = thinker.run(self.home, provider, bars=view.Bars(self.home.state, mock.Mock(side_effect=OSError)), auftrag="forschen")

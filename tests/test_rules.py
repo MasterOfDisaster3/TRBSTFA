@@ -453,6 +453,8 @@ def test_competitors():
     branche, gegen, eigen = (r.wert(name, n=10) for name in ("branche_veraenderung_pct", "gegen_branche_pct", "veraenderung_pct"))
     assert branche[14] is None and branche[15] == pytest.approx((1.01 ** 10 - 1) * 100) and gegen[30] == pytest.approx(eigen[30] - branche[30])
     assert r.wert("branchenberichte_pct", n=5)[19:28] == [None, 4, 4, 1, 1, 1, -2, -2, None]
+    luecke = rules.Reihen(bars, branche=lambda: {"stand": [None if i == 21 else x for i, x in enumerate(stand)], "berichte": [(tage[20], 4.0)]})
+    assert luecke.wert("branchenberichte_pct", n=5)[20:23] == [4, None, 4]  # an einem Tag mit zu wenigen Wettbewerbern unbekannt
     fiel = V(W("gegen_branche_pct", n=5), "<", -3)
     assert set(rules.Reihen(bars).wert("gegen_branche_pct")) == {None} and rules.braucht_markt(rule(fiel, GOOD))
     assert "branche" in rules.felder(rules.bedingung(fiel))
