@@ -152,10 +152,13 @@ def verdict(kind="strategie", judged="", new=None, **z):
 def test_every_idea_gets_a_verdict_that_says_why():
     good = {"vorsprung_je_trade_pct": 0.2, "zufall_p": 0.2}
     for (group, text), stand, said in (
-            (verdict(), strategien.OPEN, "in 10 von 100 Fällen"), (verdict(new=good), strategien.OPEN, "in 20 von 100 Fällen"),
+            (verdict(), strategien.OPEN, "Nicht bewiesen. Solche Käufe waren etwas besser"), (verdict(new=good), strategien.OPEN, "kann aber auch Glück sein"),
+            (verdict("bedingung", zufall_p=0.01), strategien.OPEN, "Danach stiegen die Kurse etwas stärker"),
+            (verdict(zufall_p=0.01, new={**good, "zufall_p": 0.04}), strategien.OPEN, "Vielversprechend, aber nicht bewiesen. Auch auf 301 neuen Aktien"),
+            (verdict(zufall_p=0.01, new={**good, "zufall_p": 0.04, "trades": 12}), strategien.OPEN, "kann aber auch Glück sein"),
             (verdict(new={**good, "zufall_p": 0.77}), strategien.FAILED, "Wohl nur Glück. Durch reinen Zufall kommt man in 77 von 100"),
             (verdict(zufall_p=0.61, new=good), strategien.FAILED, "in 61 von 100"),  # der schlechtere der beiden Werte zählt
-            (verdict(new={**good, "zufall_p": 0.9, "trades": 12}), strategien.OPEN, "in 10 von 100"),  # zwölf Trades sagen nichts
+            (verdict(new={**good, "zufall_p": 0.9, "trades": 12}), strategien.OPEN, "Nicht bewiesen"),  # zwölf Trades sagen nichts
             (verdict(new={**good, "vorsprung_je_trade_pct": -0.1}), strategien.FAILED, "Auf 301 neuen Aktien war der Vorteil wieder weg"),
             (verdict(vorsprung_je_trade_pct=-0.1), strategien.FAILED, "nicht mehr, als der Markt"), (verdict(netto_je_trade_pct=-0.1), strategien.FAILED, "trotzdem Geld"),
             (verdict("bedingung", "Vorsprung kleiner als die Kosten"), strategien.FAILED, "kleiner als die Kosten"),
@@ -164,6 +167,25 @@ def test_every_idea_gets_a_verdict_that_says_why():
             (verdict("schlusspruefung", bestanden=False, trades=4), strategien.FAILED, "zu wenige Trades"),
             (verdict("schlusspruefung", bestanden=True, zufall_p=0.4), strategien.FAILED, "Wohl nur Glück")):
         assert group == stand and said in text, (group, text)
+
+
+def test_a_later_check_has_the_last_word():
+    row = {"art": "strategie", "massstab": versuchsbuch.MASSSTAB, "urteil": "", "zahlen": {"trades": 400, "vorsprung_je_trade_pct": 0.3, "zufall_p": 0.01}}
+    for passed, stand in ((False, strategien.FAILED), (True, strategien.OPEN)):
+        assert strategien._verdict({**row, "nachpruefung": {"bestanden": passed, "text": "Ab 2024 geprüft."}}) == (stand, "Ab 2024 geprüft.")
+    assert strategien._verdict({**row, "nachpruefung": None})[1].startswith("Nicht bewiesen")
+
+
+def test_an_idea_is_titled_with_what_was_learned(tmp_path):
+    path = tmp_path / "versuche.jsonl"
+    for n, said in enumerate(("", "Nach drei Verlusttagen steigen Aktien nicht stärker als sonst.")):
+        row = versuchsbuch.eintragen(path, "bedingung", f"RSI(2) unter 10, Spiegelbild {n}", "RSI(2) < 10", [str(n)], "", {})
+        versuchsbuch.lehre(path, row["id"], "p 0,41, nicht weiter verfolgen", said)
+    simple, exact = strategien.experiments(path)["gruppen"][0]["zeilen"]
+    versuchsbuch.nachpruefen(path, simple["id"], False, "An anderen Aktien war davon nichts zu sehen.")
+    assert [(g["stand"], g["zeilen"][0]["fazit"]) for g in strategien.experiments(path)["gruppen"]][1] == (strategien.FAILED, "An anderen Aktien war davon nichts zu sehen.")
+    assert (simple["titel"], simple["vermutung"]) == ("Nach drei Verlusttagen steigen Aktien nicht stärker als sonst.", "RSI(2) unter 10, Spiegelbild 1")
+    assert (exact["titel"], exact["vermutung"], exact["lehre"]) == ("RSI(2) unter 10, Spiegelbild 0", "", "p 0,41, nicht weiter verfolgen")
 
 
 def test_an_idea_says_whether_the_bot_uses_it(state, tmp_path):

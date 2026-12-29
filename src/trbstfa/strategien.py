@@ -211,15 +211,16 @@ GROUPS = ((TRIED, "Probiert der Bot aus", "Nur mit Spielgeld im Paper-Trading.")
 
 
 def experiments(path: Path, used: dict | None = None) -> dict:
-    """Versuchsbuch der KI, geordnet nach dem, was daraus wurde, je Gruppe der neueste Versuch zuerst. Zu jedem Versuch ein Fazit, was der Bot damit
-    macht, die Lehre der KI und die Zahlen als fertige Zeilen: Name, Wert und bei Bedarf eine Erklärung. used: siehe in_use."""
+    """Versuchsbuch der KI, geordnet nach dem, was daraus wurde, je Gruppe der neueste Versuch zuerst. Zu jedem Versuch ein Titel (was
+    die KI gelernt hat, in einfachen Worten, sonst ihre Vermutung), ein Fazit, was der Bot damit macht und die Zahlen als fertige Zeilen: Name,
+    Wert und bei Bedarf eine Erklärung. used: siehe in_use."""
     rows = []
     for v in reversed(versuchsbuch.alle(path)):
         (group, result), now = _verdict(v), (used or {}).get((v["zahlen"].get("strategie"), v.get("marktlage")))
         if now:
             group, result = now[0], now[1] if now[0] == FAILED else result
-        rows.append({"id": v["id"], "t": _seconds(v["time"]), "art": v["art"], "vermutung": v["vermutung"], "was": v["was"], "marktlage": v.get("marktlage"),
-                     "urteil": _plain(v["urteil"][:1].upper() + v["urteil"][1:]), "lehre": v["einfach"] or v["lehre"], "stand": group, "fazit": result,
+        rows.append({"id": v["id"], "t": _seconds(v["time"]), "titel": v["einfach"] or v["vermutung"] or v["was"], "vermutung": v["vermutung"] if v["einfach"] else "", "was": v["was"], "marktlage": v.get("marktlage"),
+                     "urteil": _plain(v["urteil"][:1].upper() + v["urteil"][1:]), "lehre": v["lehre"], "stand": group, "fazit": result,
                      "einsatz": now[1] if now and now[0] != FAILED else "", "zahlen": _figures(v["zahlen"])})
     groups = [{"stand": g, "name": name, "folge": text, "zeilen": [r for r in rows if r["stand"] == g]} for g, name, text in GROUPS]
     return {"anzahl": versuchsbuch.anzahl(path), "fazit": _summary(rows), "gruppen": [g for g in groups if g["zeilen"]]}
@@ -265,16 +266,19 @@ def _edge(z: dict) -> float | None:
     return next((z[k] for k in ("vorsprung_je_trade_pct", "vorsprung_pct") if z.get(k) is not None), None)
 
 
-def _chance(z: dict) -> float | None:
-    """Der schlechtere Zufallswert aus Entwicklung und neuen Aktien, gemessen wie beim Start eines Versuchs. Wenige Fälle zählen nicht."""
-    parts = [x for x in (z, z.get("gegenprobe") or {}) if x.get("zufall_p") is not None and (x.get("trades") or x.get("faelle") or 0) >= MIN_TRADES]
-    return max((x["zufall_p"] for x in parts), default=None)
+def _chance(z: dict) -> tuple[float | None, bool]:
+    """Der schlechtere Zufallswert aus Entwicklung und neuen Aktien, gemessen wie beim Start eines Versuchs, und ob beide vorliegen. Wenige Fälle
+    zählen nicht."""
+    parts = [x["zufall_p"] for x in (z, z.get("gegenprobe") or {}) if x.get("zufall_p") is not None and (x.get("trades") or x.get("faelle") or 0) >= MIN_TRADES]
+    return max(parts, default=None), len(parts) == 2
 
 
 def _verdict(v: dict) -> tuple[str, str]:
     """Fazit in einem Satz und in welche Gruppe der Versuch damit gehört."""
     z, new, rule = v["zahlen"], v["zahlen"].get("gegenprobe") or {}, v["art"] != versuchsbuch.BEDINGUNG
-    p, exam, edge = _chance(z), z.get("bestanden"), _edge(z)
+    (p, both), exam, edge, later = _chance(z), z.get("bestanden"), _edge(z), v.get("nachpruefung") or {}  # später an anderen Aktien oder Jahren
+    if later and not later["bestanden"]:
+        return FAILED, later["text"]
     if versuchsbuch.veraltet(v):
         return FAILED, "Das Ergebnis zählt nicht mehr. Es wurde mit einem alten Maßstab gerechnet, der zu gut aussah."
     if exam is False and z.get("trades", 0) < MIN_PRUEFTRADES:
@@ -291,9 +295,16 @@ def _verdict(v: dict) -> tuple[str, str]:
         return FAILED, "Der Vorteil ist kleiner als die Kosten eines Trades."
     if p is not None and p > MAX_GLUECK:
         return FAILED, f"Wohl nur Glück. Durch reinen Zufall kommt man in {_often(p)} von 100 Fällen genauso weit."
+    if later:
+        return OPEN, later["text"]
     if p is None:
         return OPEN, "Schlussprüfung bestanden, aber mit zu wenigen Trades für einen Beweis."
-    return OPEN, f"{'Schlussprüfung bestanden' if exam else 'Vielversprechend'}, aber nicht bewiesen. Durch reinen Zufall kommt man in {_often(p)} von 100 Fällen genauso weit."
+    if exam:
+        return OPEN, f"Schlussprüfung bestanden, aber nicht bewiesen. Durch reinen Zufall kommt man in {_often(p)} von 100 Fällen genauso weit."
+    if both and p <= SIGNIFIKANT:
+        return OPEN, f"Vielversprechend, aber nicht bewiesen. Auch auf {new['aktien']} neuen Aktien besser als der Markt."
+    # Unter Hunderten Ideen liegen viele schon durch Glück unter der Grenze, mehr verspricht das Fazit deshalb nicht
+    return OPEN, f"Nicht bewiesen. {'Solche Käufe waren etwas besser' if rule else 'Danach stiegen die Kurse etwas stärker'} als der Markt, das kann aber auch Glück sein."
 
 
 def _figures(z: dict) -> list[list[str]]:
@@ -303,13 +314,13 @@ def _figures(z: dict) -> list[list[str]]:
         out.append(["Geprüfte Fälle", count(z["faelle"])])
     out += [[name, percent(z[key])] for key, name in (("netto_je_trade_pct", "Ergebnis je Kauf nach Kosten"), ("danach_pct", f"Kursänderung nach {z.get('tage')} Tagen"))
             if z.get(key) is not None]
-    new, control, p = z.get("gegenprobe") or {}, z.get("kontrolle") or {}, _chance(z)
+    new, control, (p, both) = z.get("gegenprobe") or {}, z.get("kontrolle") or {}, _chance(z)
     out += [["Verglichen mit dem Markt", versus(_edge(z))]] if _edge(z) is not None else []
     out += [[f"Auf {new['aktien']} neuen Aktien", versus(_edge(new))]] if _edge(new) is not None else []
     out += [["Vor 2003, ganze Branchen", versus(z["frueher"]["vorsprung_pct"])]] if z.get("frueher") else []
     edges = [e for e in (_edge(z), _edge(new)) if e is not None]
     if p is not None and edges and min(edges) > 0:  # ohne Vorsprung gibt es nichts, was Glück sein könnte
-        out.append(["Könnte es bloß Glück sein?", *luck(p, confirmed=new.get("zufall_p") is not None)])
+        out.append(["Könnte es bloß Glück sein?", *luck(p, confirmed=both)])
     if (gap := control.get("abstand_je_jahr_pct")) is not None:
         sure = gap > 0 and control.get("zufall_p") is not None and control["zufall_p"] <= SIGNIFIKANT
         out.append(["Liegt es am vermuteten Grund?", "Wohl ja" if sure else "Nicht belegt",
