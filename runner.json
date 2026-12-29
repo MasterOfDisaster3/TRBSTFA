@@ -3143,6 +3143,10 @@
     {
       "time": "2026-12-29T01:34:29+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T02:04:25+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -4306,11 +4310,12 @@
       "7d4d2a5b-ddf8-3984-a553-dcf945282119",
       "32ebce95-bb36-4a3d-8926-58c9b4cb6e8d",
       "5424f330-eca6-3ceb-981f-1f3c98469e72",
-      "ae5c5b7e-a0d7-36f8-8168-3b219e654ee1",
+      "5b7525f0-9951-348c-a3a6-387531f3d821",
       "553696e9-0055-37e7-8e65-dfa093363dae",
       "4d085174-9b89-33a9-b085-4a3070fc279b",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "c699680a-a861-3ad5-8d4b-725acbf5a857",
+      "ae5c5b7e-a0d7-36f8-8168-3b219e654ee1",
       "f40378a1-67eb-3c2b-bba4-01da9e3417d0",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
       "15d314cc-e354-34ac-93cf-10703f7d976b",
@@ -4318,7 +4323,6 @@
       "150c9a64-6cb8-3724-9573-e762f9d7c956",
       "6c5e3c3c-2617-3816-8055-0e51d5bd10cd",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
-      "5b7525f0-9951-348c-a3a6-387531f3d821",
       "22a68149-ab21-389d-9fa2-0adb62217a98",
       "4799f803-b1c8-33b4-9b88-2571c9208f5a",
       "0ef8ffac-0b3c-3b57-9112-37a81effec29",
@@ -5305,8 +5309,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -5612,6 +5616,7 @@
       "58e9758f-5f87-464b-af3b-bc1605ce6335"
     ],
     "TSLA": [
+      "2787ec8a-2a2b-3b7b-af56-3f486740fe10",
       "d4412062-12f0-3bad-8953-baf259b150e5",
       "2d7d1d6f-1fe8-3f99-b23d-6b39ecd6d250",
       "85e01721-59fb-3c04-9460-9f6a8c276908",
@@ -5625,13 +5630,13 @@
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "a52050df-7dcb-31bc-a988-7cb3f68a0327",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
-      "f6171c96-71ae-3d39-99ee-9c158f3dfd12",
       "33daac76-3898-3869-8036-7329cf2b93f3",
       "3f0918ad-6491-3cfb-912a-1477218e1abf",
       "0e7f9f8c-d43d-325b-99e0-f6b9b028315c",
       "10a637f4-d6ce-3645-b3e5-61522c40dbdf",
       "f0483e17-fa18-3a3a-b280-e7da8a611391",
       "12b00251-a9a8-358d-b944-6e9f2d1f4f1b",
+      "f6171c96-71ae-3d39-99ee-9c158f3dfd12",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
       "22a68149-ab21-389d-9fa2-0adb62217a98",
       "8c851f29-194f-38b9-8828-ef96d51b7433",
@@ -5851,16 +5856,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T16:19:13+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf NVIDIA und erwähnt nur, dass ein Fund seine Position verkauft hat. Dies hat keinen direkten Einfluss auf AMD und ist eher eine spezifische Fund-aktualität, die ohne direktes Auswirkung auf AMD keine Handlungsempfehlung generiert.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T16:23:55+00:00",
       "symbol": "NVDA",
@@ -7765,6 +7760,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T02:04:17+00:00",
+      "symbol": "TSLA",
+      "decision": "neu_pruefen",
+      "reason": "Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern es gibt einige geopolitische und branchebezogene Risiken. Die Ankündigung von Einnahmenergebnissen kann aber potenziell Kursbewegungen verursachen und die Strategie auf der nächsten Kerze reagieren sollte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7817,8 +7822,8 @@
     "TSLA": {
       "since": "2026-12-28T22:34:22+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "neue Entwicklung bezüglich eines wichtigen Faktors (Elon Musk) und geopolitische Risiken (Tensions mit Cuba, Exportbremse)"
+      "count": 2,
+      "reason": "Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern es gibt einige geopolitische und branchebezogene Risiken. Die Ankündigung von Einnahmenergebnissen kann aber potenziell Kursbewegungen verursachen und die Strategie auf der nächsten Kerze reagieren sollte."
     },
     "AMZN": {
       "since": "2026-12-28T23:04:09+00:00",
@@ -7852,7 +7857,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T01:34:29+00:00",
+    "time": "2026-12-29T02:04:25+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

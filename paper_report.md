@@ -14,8 +14,8 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
-- MSFT (aufwaerts): hold – Kurs 463.73; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (Unsicherheit durch CEO-Kommentar über Wall Street’s biggest bet)
-- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- MSFT (aufwaerts): hold – Kurs 463.73
+- NVDA (volatil): hold – Kurs 141.85
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
@@ -26,8 +26,8 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83
-- PLTR (aufwaerts): hold – Kurs 206.82; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile ist positiv und bezieht sich auf das Potenzial von PLTR, jedoch ohne genaue Kursinformationen. Da die Strategie auf Tageskerzen basiert, sind weitere Kursbewegungen notwendig, bevor eine Änderung der Handelsstrategie sinnvoll wäre.)
+- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern es gibt einige geopolitische und branchebezogene Risiken. Die Ankündigung von Einnahmenergebnissen kann aber potenziell Kursbewegungen verursachen und die Strategie auf der nächsten Kerze reagieren sollte.)
+- PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
 - AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
