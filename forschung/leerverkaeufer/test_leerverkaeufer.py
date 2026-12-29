@@ -1,0 +1,75 @@
+"""Selbsttests mit erfundenen Positionen und Kursen: python test_leerverkaeufer.py"""
+
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leerverkaeufer as lv  # noqa: E402
+
+DAY = pd.Timestamp
+
+
+def world(drift: float, after: float = 0.0, seed=0, n=120):
+    """drift: Vorsprung pro Jahr, solange eine Position offen ist. after: in den 60 Tagen danach."""
+    rng, days = np.random.default_rng(seed), pd.bdate_range("2012-01-02", "2026-12-18")
+    isins, rows, extra = [f"X{i:03d}" for i in range(n)], [], np.zeros((len(days), n))
+    for j, s in enumerate(isins):
+        p = int(rng.integers(200, 500))
+        while p < len(days) - 200:
+            stay, share = int(rng.integers(40, 200)), float(rng.uniform(0.6, 5))
+            rows.append(("A", s, share, days[p], days[p + stay // 2]))
+            rows.append(("A", s, share + 0.2, days[p + stay // 2], days[p + stay]))
+            rows.append(("A", s, 0.4, days[p + stay], days[p + stay]))
+            extra[p + 1:p + stay + 1, j] += drift / 252
+            extra[p + stay + 1:p + stay + 61, j] += after / 252
+            p += stay + int(rng.integers(60, 400))
+    r = rng.normal(0.0003, 0.009, len(days))[:, None] + rng.normal(0, 0.015, (len(days), n)) + extra
+    adj = pd.DataFrame(50 * np.exp(np.cumsum(r, axis=0)), days, isins)
+    return pd.DataFrame(rows, columns=["halter", "isin", "anteil", "von", "bis"]), adj, adj * 0 + 1e6
+
+
+def run(rows, adj, turnover):
+    weeks, r, usable = lv.weekly(adj, adj, turnover)
+    return lv.judge(weeks, r, lv.groups(*lv.open_positions(rows, weeks, list(adj.columns)), usable))
+
+
+class Leerverkaeufer(unittest.TestCase):
+    def test_position_zaehlt_erst_nach_der_veroeffentlichung(self):
+        weeks = pd.DatetimeIndex(["2020-01-03", "2020-01-10", "2020-01-17", "2020-01-24", "2020-01-31"])
+        rows = pd.DataFrame([("A", "X", 1.0, DAY("2020-01-10"), pd.NaT), ("A", "X", 2.0, DAY("2020-01-20"), DAY("2020-01-28")),
+                             ("B", "X", 0.7, DAY("2020-01-02"), DAY("2020-01-06")), ("C", "X", 0.4, DAY("2020-01-02"), pd.NaT)],
+                            columns=["halter", "isin", "anteil", "von", "bis"])
+        total, seen = lv.open_positions(rows, weeks, ["X", "Y"])
+        np.testing.assert_allclose(total[:, 0], [0.7, 0, 1, 2, 0])
+        self.assertTrue(seen[:, 0].all())
+        self.assertFalse(seen[:, 1].any())
+
+    def test_gruppen_schliessen_einander_aus(self):
+        total = np.zeros((40, 1))
+        total[5:10] = 1
+        g = lv.groups(total, np.ones((40, 1), bool), np.ones((40, 1), bool))
+        self.assertEqual([int(g[k].sum()) for k in ("leer", "stark", "beendet", "frei")], [5, 0, 12, 23])
+
+    def test_findet_einen_nachteil_und_erfindet_keinen(self):
+        found = lv.verdicts({c: run(*world(-0.12, -0.12, seed)) for c, seed in (("F", 1), ("G", 2))})
+        for c in found:
+            self.assertEqual(found[c]["leer"]["urteil"], "belegt", found[c])
+            self.assertAlmostEqual(found[c]["leer"]["alpha"], -0.12, delta=0.04)
+            self.assertIn(found[c]["beendet"]["urteil"], ("belegt", "Spur"))
+        none = lv.verdicts({c: run(*world(0.0, 0.0, seed)) for c, seed in (("F", 3), ("G", 4))})
+        self.assertEqual({v["urteil"] for p in none.values() for v in p.values()}, {"nein"})
+        self.assertIn("| F | mit Leerverkäufern |", lv.report(none, ["Test"]))
+
+    def test_datenfehler_faellt_heraus(self):
+        _, adj, turnover = world(0.0, n=3)
+        adj.iloc[1000:1005, 0] *= 10
+        _, r, _ = lv.weekly(adj, adj, turnover)
+        self.assertLess(np.nanmax(np.abs(r)), 0.5)
+
+
+if __name__ == "__main__":
+    unittest.main()

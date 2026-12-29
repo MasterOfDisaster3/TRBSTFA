@@ -1,0 +1,101 @@
+"""Laufen Aktien mit großen Leerverkaufspositionen schlechter? (Prüfplan: README.md)
+
+Aufruf: python leerverkaeufer.py ORDNER     (liest ORDNER/short)
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "landkarte"))
+from landkarte import alpha, num, pct  # noqa: E402
+
+LEAST, STRONG, WAIT, MIN_STOCKS = 0.5, 3.0, 12, 10
+MIN_PRICE, MIN_TURNOVER, SPLIT = 1.0, 1e6, 2020
+PROVEN, TRACE, LAG = 3.3, 2.0, 8
+KINDS = {"leer": "mit Leerverkäufern", "stark": "Summe ab 3 %", "beendet": "gerade beendet"}
+
+
+def open_positions(rows: pd.DataFrame, weeks: pd.DatetimeIndex, isins: list[str]) -> tuple[np.ndarray, np.ndarray]:
+    """(Summe der offenen Positionen in Prozent, je zuvor veröffentlicht) je Woche und Aktie. rows: halter, isin, anteil, von, bis."""
+    rows = rows[rows["isin"].isin(isins)].sort_values(["halter", "isin", "von"], kind="stable").reset_index(drop=True)
+    following = rows.groupby(["halter", "isin"])["von"].shift(-1)  # eine neue Meldung ersetzt die alte
+    end = pd.concat([rows["bis"], following], axis=1).min(axis=1)
+    col = {s: j for j, s in enumerate(isins)}
+    total, seen = np.zeros((len(weeks), len(isins))), np.zeros((len(weeks), len(isins)), bool)
+    first = weeks.searchsorted(pd.DatetimeIndex(rows["von"]), side="right")
+    last = np.where(end.notna(), weeks.searchsorted(pd.DatetimeIndex(end.fillna(weeks[-1])), side="right"), len(weeks))
+    for a, b, isin, share in zip(first, last, rows["isin"], rows["anteil"]):
+        j = col[isin]
+        seen[a:, j] = True
+        if share >= LEAST:
+            total[a:b, j] += share
+    return total, seen
+
+
+def groups(total: np.ndarray, seen: np.ndarray, usable: np.ndarray) -> dict[str, np.ndarray]:
+    busy = total > 0
+    lately = np.zeros_like(busy)
+    for k in range(1, WAIT + 1):
+        lately[k:] |= busy[:-k]
+    ok = seen & usable
+    return {"leer": ok & busy, "stark": ok & (total >= STRONG), "beendet": ok & ~busy & lately, "frei": ok & ~busy & ~lately}
+
+
+def weekly(close: pd.DataFrame, adj: pd.DataFrame, turnover: pd.DataFrame) -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
+    """(Wochen, Rendite bis zum nächsten Wochenschluss, handelbar)"""
+    days = adj.index
+    number = days.isocalendar().week.to_numpy()
+    ends = np.flatnonzero(np.append(number[1:] != number[:-1], False))  # die laufende Woche zählt nicht
+    last = adj.ffill(limit=5).to_numpy()[ends]
+    r = np.full(last.shape, np.nan)
+    r[:-1] = last[1:] / last[:-1] - 1
+    with np.errstate(invalid="ignore"):
+        back = (np.abs(r[:-1]) > 0.5) & (np.abs((1 + r[:-1]) * (1 + r[1:]) - 1) < 0.1)
+    r[:-1][back] = np.nan
+    r[1:][back] = np.nan
+    per_week = turnover.rolling(5, min_periods=3).sum().rolling(126, min_periods=60).median().to_numpy()[ends]
+    usable = (close.ffill(limit=5).to_numpy()[ends] >= MIN_PRICE) & (per_week >= MIN_TURNOVER) & np.isfinite(last)
+    return days[ends], r, usable
+
+
+def means(r: np.ndarray, member: np.ndarray) -> np.ndarray:
+    ok = member & np.isfinite(r)
+    n = ok.sum(axis=1)
+    return np.where(n >= MIN_STOCKS, np.where(ok, r, 0).sum(axis=1) / np.maximum(n, 1), np.nan)
+
+
+def judge(weeks: pd.DatetimeIndex, r: np.ndarray, g: dict[str, np.ndarray]) -> dict:
+    free, out = means(r, g["frei"]), {}
+    per_year = 52 / 12  # alpha rechnet mit zwölf Zeiträumen im Jahr
+    for kind in KINDS:
+        mine = means(r, g[kind])
+        both = np.isfinite(mine) & np.isfinite(free)
+        early = weeks.year < SPLIT
+        a, t, beta = alpha(mine, free, LAG)
+        count = lambda k: float(g[k][both].sum(axis=1).mean()) if both.any() else 0.0
+        out[kind] = {"alpha": a * per_year, "t": t, "beta": beta, "haelften": [alpha(mine[k], free[k], LAG)[0] * per_year for k in (early, ~early)],
+                     "abstand": float((mine - free)[both].mean() * 52) if both.any() else np.nan, "aktien": count(kind), "frei": count("frei"), "wochen": int(both.sum())}
+    return out
+
+
+def verdicts(per: dict[str, dict]) -> dict[str, dict]:
+    for country, kinds in per.items():
+        for kind, v in kinds.items():
+            steady = max(v["haelften"]) < 0 and v["alpha"] < 0
+            everywhere = len(per) > 1 and all(p[kind]["alpha"] < 0 for p in per.values())
+            v["urteil"] = "belegt" if steady and v["t"] <= -PROVEN else "Spur" if steady and v["t"] <= -TRACE and everywhere else "nein"
+    return per
+
+
+def report(per: dict[str, dict], notes: list[str]) -> str:
+    out = ["# Leerverkäufer in Europa", "", *notes, "", "| Land | Aktien | im Schnitt je Woche | Alpha pro Jahr gegen freie | t | bis 2019 und ab 2020 | Abstand pro Jahr | Beta | Urteil |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    out += [f"| {c} | {KINDS[k]} | {v['aktien']:.0f} neben {v['frei']:.0f} freien | {pct(v['alpha'])} | {num(v['t'])} | "
+            f"{pct(v['haelften'][0])} und {pct(v['haelften'][1])} | {pct(v['abstand'])} | {num(v['beta'])} | {v['urteil']} |" for c, kinds in per.items() for k, v in kinds.items()]
+    return "\n".join(out) + "\n"
