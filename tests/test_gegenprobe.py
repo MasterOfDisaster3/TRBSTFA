@@ -10,7 +10,7 @@ from unittest import mock
 from test_assistant import Script, home_in
 from test_werkstatt import GEFALLEN, markt, regel
 
-from trbstfa import gegenprobe, ideas, strategien, view, werkstatt
+from trbstfa import gegenprobe, ideas, strategien, testbetrieb, view, werkstatt
 from trbstfa.assistant import forscher, forschung, thinker, versuchsbuch
 from trbstfa.assistant.session import Text, ToolCall
 from trbstfa.assistant.tools import Toolbox
@@ -112,17 +112,77 @@ class ToolTest(unittest.TestCase):
     def test_a_known_loser_is_no_experiment(self):
         box = self.box(markt(2), gespiegelt(markt(9, vorteil=0.008, gleichlauf=0.003)))
         text, ok = self.call(box, "experiment_starten", regel=GESTIEGEN, vermutung="Schwung")
-        self.assertEqual((ok, "schlechter als Kaufen an einem beliebigen Tag" in text), (False, True))
+        self.assertEqual((ok, "belegt hinter dem Markt" in text), (False, True))
         self.assertTrue(self.call(box, "experiment_starten", regel=GESTIEGEN, vermutung="Schwung", trotzdem=True)[1])
         idee = ideas.chat_ideas(self.home.ideas)[0]
         self.assertEqual((idee["ki"], idee["gegenprobe"]["aktien"]), ("codex", 12))
+        self.assertEqual(len(versuchsbuch.alle(self.home.versuche)), 1)  # gerechnet wird vor jedem Start, aber nur einmal
+
+    def test_a_repeated_question_is_answered_from_the_book(self):
+        box = self.box(markt(2), markt(9))
+        got, _ = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, vermutung="Notverkäufe")
+        self.call(box, "lehre_festhalten", versuch=got["versuch"], lehre="Nichts zu holen")
+        noch, _ = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, vermutung="anders begründet")
+        self.assertEqual((noch["versuch"], "Nichts zu holen" in noch["schon_gerechnet"]), (got["versuch"], True))
+        self.assertEqual(len(versuchsbuch.alle(self.home.versuche)), 1)
+        self.assertEqual(len(self.call(box, "versuchsbuch", suche="holen notverkäufe")[0]["eintraege"]), 1)
+        self.assertNotIn("schon_gerechnet", self.call(box, "strategie_testen", regel=regel(), vermutung="x")[0])
+        self.assertIn("schon_gerechnet", self.call(box, "strategie_testen", regel=regel(), vermutung="x")[0])
+
+    def test_a_rare_strategy_is_no_experiment(self):
+        """Ein Versuch, der in seiner Frist kaum kauft, belegt nur einen Platz."""
+        box = self.box(markt(2), markt(9))
+        selten = regel(-7)
+        got, ok = self.call(box, "strategie_testen", regel=selten, vermutung="Absturz")
+        self.assertTrue(0 < got["erwartete_trades_in_60_tagen"] < 5, got)
+        text, ok = self.call(box, "experiment_starten", regel=selten, vermutung="Absturz")
+        self.assertEqual((ok, "kauft zu selten" in text), (False, True), text)
+        self.assertTrue(self.call(box, "experiment_starten", regel=selten, vermutung="Absturz", trotzdem=True)[1])
+
+    def test_an_idea_can_be_withdrawn_until_it_starts(self):
+        box = self.box({}, {})
+        got, _ = self.call(box, "experiment_starten", regel=regel(), vermutung="Notverkäufe")
+        self.assertEqual(self.call(box, "versuchsbuch")[0]["vorgemerkte_strategien"][0]["kennung"], got["kennung"])
+        self.assertTrue(self.call(box, "idee_zurueckziehen", kennung=got["kennung"], grund="widerlegt")[1])
+        self.assertEqual(ideas.chat_ideas(self.home.ideas), [])  # das Labor sieht sie nicht mehr
+        self.assertFalse(self.call(box, "idee_zurueckziehen", kennung=got["kennung"], grund="noch einmal")[1])
+        got, ok = self.call(box, "experiment_starten", regel=regel(), vermutung="doch")
+        self.assertTrue(ok, got)
+        ideas.finish_idea(self.home.ideas, got["kennung"], [], 1)
+        text, ok = self.call(box, "idee_zurueckziehen", kennung=got["kennung"], grund="läuft schlecht")
+        self.assertEqual((ok, "läuft schon" in text), (False, True))
+
+    def test_the_overview_always_fits(self):
+        """Sonst schneidet der Rahmen mitten heraus, und die KI sucht zweimal am selben Ort."""
+        from trbstfa.assistant.tools import MAX_RESULT
+        box = self.box({}, {})
+        zahlen = {"trades": 842, "vorsprung_je_trade_pct": -0.69, "zufall_p": 0.984, "strategie": "regel(" + "x" * 400 + ")"}
+        for i in range(60):
+            v = versuchsbuch.eintragen(self.home.versuche, versuchsbuch.STRATEGIE, "Warum " * 60, f"Regel {i} " + "wenn dann " * 40, [str(i)], "nicht belegt",
+                                       {**zahlen, "gegenprobe": {**zahlen, "aktien": 200}}, "seitwaerts", ki="codex")
+            versuchsbuch.lehre(self.home.versuche, v["id"], f"Lehre {i} " + "viel Text " * 30)
+            if i < 12:
+                ideas.queue_idea(self.home.ideas, ideas.choose("rsi_reversion", [2 + i, 10, 60]), "Warum " * 80, experiment=True)
+        book: dict = {}
+        testbetrieb.add_ideas(book, [(ideas.choose("rsi_reversion", [p, 10, 60]), None) for p in range(2, 12)], "denker", "2026-12-29")
+        book["beobachtet"] = {k: {"trades": 12, "laufend": 1, "netto_pct": 0.1, "vorsprung_pct": 0.1, "t": 1.0, "quartale": 1} for k in book["versuche"]}
+        self.home.state.mkdir(parents=True, exist_ok=True)
+        (self.home.state / "lernbuch.json").write_text(json.dumps(book), encoding="utf-8")
+        for args in ({}, {"suche": "Regel"}, {"suche": "rsi"}):
+            text, ok = box.call("versuchsbuch", args)
+            self.assertTrue(ok and len(text) <= MAX_RESULT, len(text))
+            json.loads(text)
+        got, _ = self.call(box, "versuchsbuch")
+        self.assertGreaterEqual(len(got["eintraege"]), 5)
+        self.assertTrue(got["eintraege"][0].split()[2] == "59" and got["experimente"]["von_mir"] and got["vorgemerkte_strategien"] and got["aeltere_lehren"])
+        self.assertIn("ältere Versuche", got["nicht_gezeigt"])
 
     def test_old_entries_are_marked(self):
         self.home.versuche.parent.mkdir(parents=True, exist_ok=True)
         self.home.versuche.write_text(json.dumps({"time": "2026-12-29T10:00:00+00:00", "id": "a", "art": "bedingung", "vermutung": "v", "was": "w",
                                                   "kennungen": ["k"], "urteil": "gut", "zahlen": {}}) + "\n", encoding="utf-8")
         got, _ = self.call(self.box({}, {}), "versuchsbuch")
-        self.assertIn("alten", got["eintraege"][0]["achtung"])
+        self.assertIn("Alter Maßstab", got["eintraege"][0])
         self.assertIn("alten Maßstab", strategien.experiments(self.home.versuche)["zeilen"][0]["urteil"])
 
 
@@ -147,6 +207,12 @@ class ResearcherTest(unittest.TestCase):
         self.assertEqual(folge, ["claude", "codex"] * forscher.MIN_RUNDEN)
         self.assertEqual(forscher.waehlen(self.home, ["codex"]), "codex")
         self.assertEqual(forscher.waehlen(self.home, []), "")
+
+    def test_a_strategy_counts_for_whoever_had_it_first(self):
+        for ki in ("claude", "codex"):
+            versuchsbuch.eintragen(self.home.versuche, versuchsbuch.STRATEGIE, "v", "w", ["k"], "u",
+                                   {"strategie": "gleich", "gegenprobe": {"trades": 500, "vorsprung_je_trade_pct": -0.7}}, ki=ki)
+        self.assertEqual(forscher.ergebnisse(self.home), {"claude": [-0.7]})
 
     def test_then_mostly_the_better_one_but_not_only(self):
         for a, b in ((-0.3, 0.1), (-0.2, -0.1), (-0.5, 0.2)):

@@ -19,7 +19,7 @@ from .data import load_csv
 from .fees import FeeModel
 from .lab import WARMUP
 from .models import Bar
-from .werkstatt import GRENZE, MIN_TAGE, MIN_TRADES, SIGNIFIKANT, Abschnitt, Ergebnis, Werkstatt, _quartal, beleg
+from .werkstatt import GRENZE, MIN_TAGE, MIN_TRADES, SIGNIFIKANT, Abschnitt, Ergebnis, Werkstatt
 
 ORDNER, AB = "gegenprobe", "ab.json"
 MIN_AKTIEN = 50
@@ -45,11 +45,8 @@ class Gegenprobe(Werkstatt):
         return self._abschnitte[symbol, False]
 
     def schadet(self, e: Ergebnis) -> bool:
-        """Verliert die Strategie deutlich mehr als die Kosten? Dann ist sie schlechter als ein Kauf an einem beliebigen Tag."""
-        if len(e.trades) < MIN_TRADES:
-            return False
-        vorher, p = beleg([(_quartal(t.tag), t.vorsprung + self.kosten()) for t in e.trades], e.vergleich)
-        return p is not None and vorher < 0 and p > 0.99
+        """Liegt die Strategie nach Kosten belegt hinter dem Markt? Dann zeigt auch das Paper-Trading nichts Neues mehr."""
+        return len(e.trades) >= MIN_TRADES and e.p is not None and e.vorsprung < 0 and e.p >= 1 - SIGNIFIKANT
 
 
 def laden(ordner: Path, ausser: Iterable[str], max_stop: float | None = None) -> Gegenprobe | None:

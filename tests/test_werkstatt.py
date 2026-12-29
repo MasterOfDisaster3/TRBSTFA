@@ -168,7 +168,9 @@ class ToolTest(unittest.TestCase):
         self.assertFalse(self.call(box, "lehre_festhalten", versuch="gibtsnicht", lehre="x")[1])
         self.assertIn("Panik wird aufgeholt", prompt.situation(self.home))
         log, _ = self.call(box, "versuchsbuch")
-        self.assertEqual((log["eintraege"][0]["lehre"], log["eintraege"][0]["art"]), ("Panik wird aufgeholt", "schlusspruefung"))
+        self.assertIn("Vorsprung", log["eintraege"][0])
+        eintrag = self.call(box, "versuchsbuch", suche="Panik wird")[0]["eintraege"][0]
+        self.assertEqual((eintrag["lehre"], eintrag["art"]), ("Panik wird aufgeholt", "schlusspruefung"))
         self.assertEqual(log["vorgemerkte_strategien"][0]["ergebnis"], "wartet auf den nächsten Laborlauf")
         self.assertIn("regel(", self.call(box, "versuchsbuch", suche="Notverkäufe")[0]["eintraege"][0]["zahlen"]["strategie"])
         self.assertEqual(list(self.home.state.iterdir()), [])  # state ist öffentlich, dort landet davon nichts
@@ -214,10 +216,11 @@ class ToolTest(unittest.TestCase):
         (self.home.state / "lernbuch.json").write_text(json.dumps(book), encoding="utf-8")
         got = self.call(box, "versuchsbuch")[0]["experimente"]
         self.assertEqual(got["laufen_je_marktlage"], {"abwaerts": 1, "aufwaerts": 1})
-        self.assertEqual([(z["meine_vermutung"], z["trades"], z["vorsprung_pct"]) for z in got["von_mir"]], [("Notverkäufe", 31, 0.2)])
-        self.assertEqual([z["stand"] for z in got["zuletzt_verworfen"]], ["verworfen"])
+        self.assertEqual(len(got["von_mir"]), 1)
+        self.assertIn("(abwaerts): 31 Trades, 0,20 % gegen den Markt", got["von_mir"][0])
+        self.assertIn("31 Trades auf dem Papier", got["zuletzt_verworfen"][0])
         hits = self.call(box, "versuchsbuch", suche="notverk")[0]["experimente"]["treffer"]
-        self.assertEqual([z["kennung"] for z in hits], [spec.label()])
+        self.assertEqual([(z["kennung"], z["meine_vermutung"], z["trades"]) for z in hits], [(spec.label(), "Notverkäufe", 31)])
 
     def test_missing_prices_are_explained(self):
         box = Toolbox(self.home, view.Bars(self.home.state, mock.Mock(side_effect=OSError("kein Netz"))))

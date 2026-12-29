@@ -26,7 +26,7 @@ from ..strategies import readable
 from ..werkstatt import MAX_VARIANTEN
 from ..zones import analyse
 from . import memory
-from .forschung import Forschung
+from .forschung import Forschung, passend
 from .home import Home
 
 MAX_RESULT = 9000
@@ -35,7 +35,7 @@ EXAMPLE = {"name": "Panik im Aufwärtstrend",
                                  {"links": {"groesse": "kurs"}, "vergleich": ">", "rechts": {"groesse": "sma", "n": 200}},
                                  {"links": {"groesse": "volumen_verhaeltnis"}, "vergleich": ">", "rechts": 1.5}]},
            "ausstieg": {"links": {"groesse": "rsi", "n": 2}, "vergleich": ">", "rechts": 60}}
-CHANGING = {"strategie_vormerken", "experiment_starten", "lehre_festhalten", "stellschraube_setzen", "einstellungen_vorschlagen",
+CHANGING = {"strategie_vormerken", "experiment_starten", "idee_zurueckziehen", "lehre_festhalten", "stellschraube_setzen", "einstellungen_vorschlagen",
             "notiz_beantworten", "merken", "vergessen", "auswahl_aendern"}
 _SYMBOL = re.compile(r"^[A-Z0-9][A-Z0-9.\-=^]{0,14}$")
 
@@ -264,9 +264,9 @@ class Toolbox:
         entries = view.load(self.home.state / "learnings.json", [])[-3:]
         return {"gelernt": getattr(learn, "gelernt", lambda _: [])(self.home.state)[:20],
                 "nachbetrachtungen": [{k: e.get(k) for k in ("time", "by", "lessons", "missing_info", "missed")} for e in reversed(entries)],
-                "letzte_aenderungen_am_repertoire": [{k: readable(v) if k in ("strategy", "weg") else v for k, v in h.items() if v} for h in changes],
+                "letzte_aenderungen_am_repertoire": passend([{k: readable(v) if k in ("strategy", "weg") else v for k, v in h.items() if v} for h in changes], 2000),
                 "meine_rundgaenge": [{"tag": r["time"][:10], "bericht": r["bericht"] or r.get("fehler")} for r in memory.reports(self.home.thinker_log)[-3:]],
-                "meine_vorgemerkten_strategien": self.forschung.ideen()}
+                "meine_vorgemerkten_strategien": passend(self.forschung.ideen()[::-1], 1000)}
 
     # Rechnen
 
@@ -442,7 +442,7 @@ class Toolbox:
                          verlustgrenze_pct={"type": "number", "description": "bei diesem Verlust wird aufgehört, z. B. 20"}), self._ziel),
             Tool("versuchsbuch", "Versuchsbuch lesen", "Alles, was ich schon geprüft habe, mit Ergebnis und Lehre, wie die Experimente im "
                  "Paper-Trading laufen, was aus vorgemerkten Strategien wurde und was aus der Forschung bekannt ist. Vor jeder neuen Idee lesen.",
-                 _schema(suche={"type": "string", "description": "Stichwort oder Kennung eines Versuchs, dann mit der ganzen Strategie"}),
+                 _schema(suche={"type": "string", "description": "Stichwörter oder Kennung eines Versuchs, dann mit der ganzen Strategie"}),
                  self.forschung.versuchsbuch),
             Tool("bedingung_pruefen", "Vermutung nachmessen", "Der schnellste Test einer Idee: Wie lief der Kurs 5, 10, 20 und 60 Tage nach einer Lage "
                  "(etwa „drei Tage gefallen bei hohem Volumen“) im Vergleich zu sonst? Über viele Aktien, nur mit Kursen der Entwicklungsjahre.",
@@ -473,10 +473,15 @@ class Toolbox:
                  self.forschung.vormerken),
             Tool("experiment_starten", "Experiment fürs Paper-Trading", "Lässt den Bot eine Strategie mit Spielgeld ausprobieren, auch wenn nichts bewiesen "
                  "ist, auf Wunsch nur in einer Marktlage. Dafür ist das Paper-Trading da: Diese Kurse kennt noch niemand. Je verschiedener die "
-                 "Experimente, desto mehr lerne ich. Braucht keine Schlussprüfung.",
+                 "Experimente, desto mehr lerne ich. Braucht keine Schlussprüfung, aber genug Trades, und auf den neuen Aktien darf sie nicht schon "
+                 "widerlegt sein.",
                  _schema(("vermutung",), baustein=family, parameter=params, regel=own, marktlage=regime, vermutung=why,
-                         trotzdem={"type": "boolean", "description": "true nur, wenn der Anwender die schlechte Gegenprobe kennt und es trotzdem will"}),
+                         trotzdem={"type": "boolean", "description": "true nur, wenn der Anwender den Einwand kennt und es trotzdem will"}),
                  self.forschung.experiment_starten),
+            Tool("idee_zurueckziehen", "Idee zurückziehen", "Nimmt ein Experiment oder eine vorgemerkte Strategie zurück, solange der Bot noch nicht "
+                 "damit begonnen hat, etwa weil neue Zahlen dagegen sprechen. Was sich der Anwender gewünscht hat, nur mit seinem Einverständnis.",
+                 _schema(("kennung", "grund"), kennung={"type": "string", "description": "aus versuchsbuch, vorgemerkte_strategien"},
+                         grund={"type": "string", "description": "warum, für den Verlauf"}), self.forschung.zurueckziehen),
             Tool("stellschrauben", "Stellschrauben ansehen", "Alle Werte und Anweisungen, mit denen ich die Mathematik und die kleineren "
                  "Modelle einstelle: Bereich, Standard, was heute gilt, letzte Änderungen.", _schema(), self._stellschrauben),
             Tool("stellschraube_setzen", "Stellschraube drehen", "Ändert einen Wert oder die Anweisung an ein kleineres Modell, für alle Aktien "

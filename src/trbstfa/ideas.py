@@ -155,16 +155,29 @@ def _rows(path: Path) -> list[dict]:
     return rows
 
 
-def chat_ideas(path: Path) -> list[dict]:
+def chat_ideas(path: Path, zurueckgezogene: bool = False) -> list[dict]:
     """Alle Ideen aus Gesprächen. result ist None, solange das Labor sie noch nicht geprüft hat."""
-    ideas, results = {}, {}
+    ideas, results, weg = {}, {}, set()
     if Path(path).exists():
         for row in _rows(path):
             if row.get("type") == "idee":
                 ideas[row["id"]] = row
             elif row.get("type") == "geprueft":
                 results[row["id"]] = row
-    return [{**row, "result": results.get(i)} for i, row in ideas.items()]
+            elif row.get("type") == "zurueckgezogen" and row["id"] not in results:
+                weg.add(row["id"])
+    return [{**row, "result": results.get(i)} for i, row in ideas.items() if zurueckgezogene or i not in weg]
+
+
+def withdraw_idea(path: Path, idea_id: str, grund: str) -> dict:
+    """Nimmt eine Idee zurück, solange das Labor sie noch nicht hat. Danach entscheidet nur noch ihr Ergebnis."""
+    idea = next((i for i in chat_ideas(path) if i["id"] == idea_id), None)
+    if idea is None:
+        raise ValueError(f"Die Idee {idea_id} gibt es nicht. Die Kennungen stehen im Versuchsbuch unter vorgemerkte_strategien")
+    if idea["result"]:
+        raise ValueError("Sie läuft schon. Jetzt entscheidet, was sie im Paper-Trading zeigt")
+    _append(Path(path), {"type": "zurueckgezogen", "id": idea_id, "time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "grund": str(grund)[:500]})
+    return idea
 
 
 def finish_idea(path: Path, idea_id: str, adopted: list[str], tested: int) -> None:

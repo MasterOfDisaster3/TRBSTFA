@@ -18,7 +18,8 @@ Gezogen wird zufällig mit festem Startwert. Eine Aktie zählt nur, solange sie 
 
 - **Hält auch auf neuen Aktien:** Vorsprung nach Kosten über null und p höchstens 0,05, in der Werkstatt und hier.
 - **Nicht bestätigt:** in der Werkstatt auffällig, hier nicht. Dann bleibt auch die Schlussprüfung zu, wenn der Vorsprung hier nicht über null liegt.
-- **Deutlich schlechter als ein beliebiger Kauf:** wird kein Experiment im Paper-Trading, das Ergebnis steht ja schon fest.
+- **Nach Kosten belegt hinter dem Markt** (p ab 0,95): wird kein Experiment im Paper-Trading, das Ergebnis steht ja schon fest.
+- **Zu selten:** Ein Experiment, das in 60 Tagen keine 5 Trades erwarten lässt, startet nicht. Der Testbetrieb würfe es ohne Ergebnis hinaus.
 
 ## Welche KI forscht besser?
 
@@ -30,6 +31,13 @@ Festgelegt am 29.12.2026, vor der ersten Runde:
 - **Danach** wählt der Bot selbst (`assistant/forscher.py`): meist die bessere, je nach Unsicherheit auch wieder die andere.
 - **Ein Unterschied gilt erst als belegt,** wenn er größer ist als das Doppelte seines Standardfehlers. Sonst steht im Ergebnis „kein Unterschied
   nachweisbar“.
+
+Nachtrag vom 29.12.2026, nach vier von sechs Runden. Am Maß ändert sich nichts, nur an der Zählung:
+
+- Eine Strategie zählt für die KI, die sie zuerst gerechnet hat. Claude hatte eine Idee nachgerechnet, die Codex am Mittag ohne Vermerk eingetragen
+  hatte, und bekam deren Verlust angeschrieben (-0,18 % statt -0,01 % im Schnitt, bei vier und drei Strategien).
+- Das Versuchsbuch passte nicht mehr in eine Antwort, ältere Versuche fehlten darin. Die ersten sechs Runden liefen für beide unter denselben
+  Bedingungen zu Ende. Runden danach nutzen das neue Werkzeug und werden im Bericht getrennt genannt.
 
 ## Grenzen
 

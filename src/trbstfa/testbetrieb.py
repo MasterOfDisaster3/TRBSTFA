@@ -34,6 +34,7 @@ MIN_PAST_TRADES = 20   # so oft soll ein Entwurf früher gekauft haben, sonst li
 RARE_PAST_TRADES = 3   # in seltenen Marktlagen genügt der Entwurf, der noch am öftesten gekauft hat
 WEAK_TRADES = 30       # ab hier fällt ein Versuch, der schlechter liegt als der Markt
 STALE_DAYS = 60        # ohne Ergebnis Platz machen
+FEW_TRADES = 5         # weniger sind in dieser Zeit kein Ergebnis
 MAX_MARKED = 8         # so viele Versuchsaktien kommen höchstens für einen Tag in die laufende Überwachung
 # Nur an rund jedem fünften Tag erlaubt 2:1 bei einer Aktie überhaupt einen Kauf. Mit neun Aktien probiert der Bot deshalb kaum etwas aus.
 # Diese großen Aktien aus allen Branchen prüft er einmal am Tag nach Börsenschluss, live überwacht werden nur die mit einem Kaufsignal.
@@ -41,7 +42,7 @@ AKTIEN = ("AVGO", "TSLA", "NFLX", "DIS", "HD", "MCD", "WMT", "PG", "COST", "LLY"
           "BA", "LIN", "FCX", "NEE", "DUK", "PLD", "AMT")
 AI = ("denker", "modell")
 WIDERLEGT = (f"Es fliegt heraus, sobald es nach {WEAK_TRADES} Trades auf dem Papier schlechter liegt als der Markt, früher bei klarem Rückstand. "
-             f"Auch wenn es in {STALE_DAYS} Tagen keine 5 Trades bringt.")
+             f"Auch wenn es in {STALE_DAYS} Tagen keine {FEW_TRADES} Trades bringt.")
 
 
 # Entwerfen
@@ -217,7 +218,7 @@ def judge(book: dict, today: str) -> None:
             e["stand"] = "bewaehrt"
         elif seen and (n >= WEAK_TRADES and seen["vorsprung_pct"] < 0 or seen["t"] is not None and seen["t"] <= REFUTED_T):
             _drop(book, key, f"{n} Trades auf dem Papier, je Trade {pct(seen['vorsprung_pct'])} gegen den Markt", today)
-        elif _days(e["seit"], today) >= STALE_DAYS and n < 5:
+        elif _days(e["seit"], today) >= STALE_DAYS and n < FEW_TRADES:
             _drop(book, key, f"In {STALE_DAYS} Tagen nur {n} Trades, daraus lernt man nichts", today)
         else:
             e["stand"] = "laeuft"
