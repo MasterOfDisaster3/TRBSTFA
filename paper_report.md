@@ -4,16 +4,16 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,364.00 |
+| Startkapital | 10,000.00 | 9,366.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,398.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,398.92** |
+| Liquidität (Cash) | 10,037.29 | 9,400.93 |
+| **Depotwert gesamt** | **10,037.29** | **9,400.93** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.76
+- AAPL (aufwaerts): hold – Kurs 343.76; 2 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf spezifische Konkurrenten von Apple und weisen eine gemischte Auswirkung auf die Marktteilnehmer hin. Der Marktzustand bleibt neutral, da keine direkte Beeinträchtigung von Apple selbst erwähnt wird. Da keine neuen Käufe geplant sind und die Strategie auf Tageskerze)
 - MSFT (aufwaerts): hold – Kurs 463.73
 - NVDA (volatil): hold – Kurs 141.85
 - AMZN (aufwaerts): hold – Kurs 274.04
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern es gibt einige geopolitische und branchebezogene Risiken. Die Ankündigung von Einnahmenergebnissen kann aber potenziell Kursbewegungen verursachen und die Strategie auf der nächsten Kerze reagieren sollte.)
+- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: neu_pruefen (neues Produkt (Cybercab) mit möglichen strategischen Implikationen und öffentlicher Aufmerksamkeit durch Marques Brownlee)
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13
+- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Sprachmodell: unveraendert (nichts Kursrelevantes)
 - SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
