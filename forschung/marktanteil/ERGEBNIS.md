@@ -62,6 +62,9 @@ Ausschüttungen:
 | 70 % | +8,5 % | 25 % | +4,6 % | 44 % |
 | 90 % | +10,9 % | 31 % | +5,7 % | 53 % |
 
+**Entscheidung des Anwenders vom 29.12.2026:** kein Grundbestand. Solange keine Strategie bewährt ist, probiert der Bot im Paper-Trading möglichst
+verschiedene Strategien aus. Die Zahlen oben bleiben der Maßstab, an dem sich diese Versuche messen.
+
 **Grenzen:** 2010 bis 2025 war eine sehr gute Zeit für US-Aktien, die Spalte ab 2000 zeigt die schlechtere Seite. Nachgespielt ist nur das Labor, nicht
 die Ideen der KI, Börsengänge oder inverse Fonds. Ein Grundbestand hat weder Stop noch Kursziel, er wäre also eine Ausnahme von der Grundregel 2:1.
 Für echten Handel aus der EU braucht es statt SPY einen Fonds mit EU-Zulassung (UCITS).
