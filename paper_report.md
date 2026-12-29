@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,363.00 |
+| Startkapital | 10,000.00 | 9,364.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,397.91 |
-| **Depotwert gesamt** | **10,037.29** | **9,397.91** |
+| Liquidität (Cash) | 10,037.29 | 9,398.92 |
+| **Depotwert gesamt** | **10,037.29** | **9,398.92** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
-- MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85
+- MSFT (aufwaerts): hold – Kurs 463.73; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (Unsicherheit durch CEO-Kommentar über Wall Street’s biggest bet)
+- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - AMZN (aufwaerts): hold – Kurs 274.04
-- GOOGL (abwaerts): hold – Kurs 290.16; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen zeigen technische und marktliche Entwicklungen, die sowohl für Google als auch für andere Unternehmen relevant sind. Die Mischung aus positiven und negativen Nachrichten, insbesondere die gemischten Prognosen und Optionsbewegungen, erfordert Aufmerksamkeit, aber nichts deutet auf ei)
+- GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
@@ -26,9 +26,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile berichtet über die Erlaubnis für Waymo, Robotaxis in Pennsylvania zu betreiben. Dieses Ereignis hat keinen direkten Einfluss auf Tesla und beeinflusst die Aktie daher nicht kursrelevant.)
-- PLTR (aufwaerts): hold – Kurs 206.82
-- COIN (abwaerts): hold – Kurs 98.08; 1 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert)
+- TSLA (seitwaerts): hold – Kurs 385.83
+- PLTR (aufwaerts): hold – Kurs 206.82; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile ist positiv und bezieht sich auf das Potenzial von PLTR, jedoch ohne genaue Kursinformationen. Da die Strategie auf Tageskerzen basiert, sind weitere Kursbewegungen notwendig, bevor eine Änderung der Handelsstrategie sinnvoll wäre.)
+- COIN (abwaerts): hold – Kurs 98.08
 - AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
 

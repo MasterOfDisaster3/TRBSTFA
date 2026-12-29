@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9362999433997033,
+  "fx_rate_to_eur": 0.9363999660652172,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3139,6 +3139,10 @@
     {
       "time": "2026-12-29T01:04:30+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T01:34:29+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3382,12 +3386,14 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "23cf9c71-b9d7-3e57-b872-8ca1e6bebf26",
       "ffa549d9-9726-3434-8f9c-1aea15aa7e59",
       "c1574df7-92d1-37a1-9c88-9a8e38f07f58",
       "65eada86-c91e-3fb2-a1ee-deec6da45593",
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "21f6413c-60a2-37eb-ae14-f258ae7c58d0",
       "078017a3-28b3-344c-9a15-be8173676053",
+      "f13bbef5-457b-349c-9c1b-615c76088435",
       "8504d49b-cdc2-4468-adae-9cb172a06055",
       "15d314cc-e354-34ac-93cf-10703f7d976b",
       "31519225-8ef0-35dc-99f5-6a196099f572",
@@ -3679,12 +3685,11 @@
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
       "6700319c-07fb-3c89-a0c4-eb9897e340cd",
       "005ac9be-705f-3c47-ae8a-5f9e0d316619",
-      "9c6b257e-009a-304d-9330-67585681898a",
-      "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
-      "a3bd8641-a05e-3bd9-8868-0def59ddf8c6"
+      "9c6b257e-009a-304d-9330-67585681898a"
     ],
     "NVDA": [
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
+      "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "174a641b-7e13-39fa-8fa8-75caba0fdbb7",
       "54354c46-89d6-3854-a426-a9513b407099",
       "079396d3-a25d-3e10-9478-7127cba5dc59",
@@ -3694,16 +3699,18 @@
       "96639f2a-1fae-3302-a6c9-16c16cb52530",
       "518326ca-9493-3ef6-99d8-34c1ebd994a4",
       "f4c3618a-4ccb-3ff5-a7b4-7dfecc0a39fb",
-      "431f9bc4-2321-3687-83a4-ff840cc20e08",
-      "4949d8ea-76c6-3d87-a7fe-3476d2c2f334",
+      "8e823e65-c210-34e5-be89-87c000bd74a4",
       "c91e424b-4119-356c-bb3f-699f917be347",
       "1b074c9e-d97e-3349-8089-9d5b44824d6e",
-      "b3912c08-8217-36cc-bb33-0ef4003b21c7",
+      "f13bbef5-457b-349c-9c1b-615c76088435",
       "b4a5ab0b-ddc5-356c-9dc1-09eefd57a221",
       "20ad3196-6c11-3c04-870c-a6e50f423223",
       "4f3e6052-469f-31f9-a683-7c6c2e6a44ed",
       "247ba9f2-3e20-3614-92f9-0da149a6f109",
       "a62fe250-1343-345b-8928-3dc097dc4b2b",
+      "431f9bc4-2321-3687-83a4-ff840cc20e08",
+      "4949d8ea-76c6-3d87-a7fe-3476d2c2f334",
+      "b3912c08-8217-36cc-bb33-0ef4003b21c7",
       "ee1f1d45-4833-4acf-926f-113598626adc",
       "63d186d3-6326-3b84-9ab5-f49e34533794",
       "2c2ff37f-ac79-3c42-8154-925b3d676109",
@@ -3980,10 +3987,7 @@
       "67ebd2a0-aebe-329f-8c92-b9e21b187440",
       "150d4d28-a62f-3f09-8d0d-f991b3b3fcc7",
       "de1a9870-9f55-3dc6-ae6e-bc116aada78c",
-      "14616dc0-2598-3f75-9ede-2640410ae5c8",
-      "53974aba-b6ce-367f-bb14-da1f7ecb7be3",
-      "9e22a9d4-5ac4-3f0d-9448-ad4c0ef52bcb",
-      "bfed9380-c02c-32bb-a01a-2309b228b0a6"
+      "14616dc0-2598-3f75-9ede-2640410ae5c8"
     ],
     "AMZN": [
       "174a641b-7e13-39fa-8fa8-75caba0fdbb7",
@@ -4000,6 +4004,7 @@
       "51a5c031-a958-3880-8e4e-7fb7b3195380",
       "4d085174-9b89-33a9-b085-4a3070fc279b",
       "d76fc6fb-8898-3271-a691-96a63cf3b886",
+      "9a442886-1691-3b00-81bc-5a9a285506e6",
       "3a6375f8-2388-4773-a61b-281f7a9ce6fb",
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
@@ -4284,11 +4289,11 @@
       "d9b81adc-5fd8-46d3-a547-144d6cce580c",
       "51bdf34d-ce43-311e-bc62-88d1dbe35beb",
       "50266684-1727-3e90-bb26-77e5eec0df52",
-      "57e87ad2-6f87-3d5b-a108-09270993f566",
-      "cb1969f8-ce59-3955-8afa-71f4649b9ffe"
+      "57e87ad2-6f87-3d5b-a108-09270993f566"
     ],
     "GOOGL": [
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
+      "ed0d731f-a224-390d-bf5c-a61a2af370e4",
       "d4412062-12f0-3bad-8953-baf259b150e5",
       "5f3b2ef4-16ad-3ca8-ac73-eb1ae1a5e848",
       "ffa549d9-9726-3434-8f9c-1aea15aa7e59",
@@ -4586,8 +4591,7 @@
       "663322ed-4abd-3d39-b9de-4d714e156b0f",
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7",
       "503cd4ed-d179-3a53-b4d3-82006c51e8fb",
-      "02f07a47-25ba-3dd2-9dc5-ad902b58f232",
-      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307"
+      "02f07a47-25ba-3dd2-9dc5-ad902b58f232"
     ],
     "META": [
       "288ac485-3777-358a-bf0b-4c4f973ffbdd",
@@ -5318,6 +5322,7 @@
       "96ed33e8-6b4a-3f6c-b99f-84282d903b8e",
       "31519225-8ef0-35dc-99f5-6a196099f572",
       "e579d7b4-ca16-3edf-a1ec-b7ae48480630",
+      "edf03076-ed33-3aaa-a45c-5d4716516d0d",
       "0ee9153d-e6c1-3122-a4cf-0f4489472976",
       "fee70bf8-08ef-40c3-9ef5-9de6e0bbfd92",
       "d619bbd8-148d-4606-9ef6-9a91bdc3df37",
@@ -5604,8 +5609,7 @@
       "f84a5d13-af78-32ef-bd0c-42748743cc9a",
       "eb92b582-2998-318e-bd69-04af10e8fc87",
       "b17788f8-b99b-37d8-8b5a-6854c6be559c",
-      "58e9758f-5f87-464b-af3b-bc1605ce6335",
-      "2139987e-95a2-4d2d-92e7-4a7ee888028c"
+      "58e9758f-5f87-464b-af3b-bc1605ce6335"
     ],
     "TSLA": [
       "d4412062-12f0-3bad-8953-baf259b150e5",
@@ -5665,6 +5669,7 @@
       "e67e9550-324f-3ca3-9588-232b5cae85f2"
     ],
     "PLTR": [
+      "fa48afff-93b6-3544-a782-0b17fdf2b910",
       "4ae38e7a-316f-3b74-9e08-3588224d3f7a",
       "dd7bd418-bb53-3865-8ed1-eecf3155e1ae",
       "1ef4371f-1c40-31f2-8ec7-b358507d60e3",
@@ -5846,64 +5851,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T16:13:56+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T16:14:10+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T16:14:18+00:00",
-      "symbol": "SMCI",
-      "decision": "unveraendert",
-      "reason": "Keine kursrelevanten Stichworte (Sprachmodell nicht erreichbar oder Antwort ungültig)",
-      "by": "Regel",
-      "asked": false,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T16:18:56+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, Aufspaltung, Regulierung oder Verbot, das diese Firma direkt trifft).",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T16:19:00+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T16:19:09+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Musk's statements are not Kursrelevant in the short term given the current strategy and lack of active position. The strategy focuses on upcoming candlesticks, and the provided statements do not indicate immediate market impact.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T16:19:13+00:00",
       "symbol": "AMD",
@@ -7760,6 +7707,64 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T01:34:03+00:00",
+      "symbol": "MSFT",
+      "decision": "kauf_pausieren",
+      "reason": "Unsicherheit durch CEO-Kommentar über Wall Street’s biggest bet",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T01:34:06+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T01:34:09+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T01:34:11+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T01:34:20+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T01:34:23+00:00",
+      "symbol": "PLTR",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile ist positiv und bezieht sich auf das Potenzial von PLTR, jedoch ohne genaue Kursinformationen. Da die Strategie auf Tageskerzen basiert, sind weitere Kursbewegungen notwendig, bevor eine Änderung der Handelsstrategie sinnvoll wäre.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7784,7 +7789,8 @@
     "GOOGL": "2026-12-27",
     "AAPL": "2026-12-26",
     "AMZN": "2026-12-26",
-    "META": "2026-12-26"
+    "META": "2026-12-26",
+    "MSFT": "2026-12-31"
   },
   "daily_done": "2026-12-28",
   "dip_buys": {},
@@ -7831,10 +7837,22 @@
       "timeframe": "1d",
       "count": 1,
       "reason": "firmenspezifisches Ereignis, das die Grundlage ändert"
+    },
+    "NVDA": {
+      "since": "2026-12-29T01:34:07+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": ""
+    },
+    "ANT": {
+      "since": "2026-12-29T01:34:20+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": ""
     }
   },
   "checked": {
-    "time": "2026-12-29T01:04:30+00:00",
+    "time": "2026-12-29T01:34:29+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
