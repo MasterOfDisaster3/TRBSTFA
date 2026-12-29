@@ -93,6 +93,7 @@ WHY_TEXT = {
     "stop_zu_weit": "Kaufsignal, aber kein Kauf: Der Stop läge weiter weg, als die Risikostufe erlaubt",
     "kein_stop": "Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich",
     "signal_zu_alt": "Kaufsignal schon älter als eine Tageskerze: warten auf das nächste",
+    "pausiert": "Kaufsignal, aber kein Kauf: Diese Strategie war über viele Aktien schlechter als der Markt",
     "plan_laeuft": "Im Portfolio, Verkauf am Stop oder am Ziel",
 }
 
@@ -144,6 +145,9 @@ class RepertoireBrain(Brain):
             why_not[snapshot.symbol] = ("position_gehalten" if qty != 0 else "gesperrt" if signal != 0
                                         else "kein_signal" if spec else "keine_strategie")
             return None
+        if entry.get("stand") == "pausiert":
+            why_not[snapshot.symbol] = "pausiert"
+            return None  # nachweislich schlechter als der Markt (lernen.py)
         if signal_age(signals, regimes) > MAX_SIGNAL_AGE:
             why_not[snapshot.symbol] = "signal_zu_alt"
             return None  # Einstieg verpasst: auf das nächste neue Signal warten
@@ -512,6 +516,35 @@ def _ipo_step(symbol, bars, info, broker, journal, prof, runner, stamp, decide: 
     return StepResult(symbol, "hold", f"IPO: {action} – {why}")
 
 
+def _review(state_dir: Path, runner: dict, brain, bars_of: dict, book: dict, now: str, full: bool) -> tuple[list, dict]:
+    """Nachbetrachtung: Fakten sammelt der Bot, das Sprachmodell (falls vorhanden) bewertet sie. Eine am Tag, jeder Trade zählt einmal.
+    Gibt alle Nachbetrachtungen und die von heute zurück."""
+    from .learn import collect_facts, finished_trades, review, reviewed
+    learnings = _load(state_dir / "learnings.json", [])
+    last = learnings[-1]["time"] if learnings else ""
+    holdings = {s: p["quantity"] for s, p in _load(state_dir / "broker.json", {}).get("positions", {}).items()}
+    closes = {s: [b.close for b in bars] for s, bars in bars_of.items()}
+    facts = collect_facts(runner, closes, holdings, last[:10] or "0000", reviewed(learnings))
+    if not full or last[:10] == now[:10] and not facts["closed_trades"] and not facts["falsified"]:
+        return learnings, learnings[-1] if learnings else review(None, facts, 0.0)
+    fees_paid = 0.0
+    if (state_dir / "journal.sqlite").exists():
+        fees_paid = sum(f.fees for f in Journal(state_dir / "journal.sqlite").fills()
+                        if not last or f.time > datetime.fromisoformat(last))
+        market = {b.time.date().isoformat(): b.close for b in bars_of.get(BENCHMARK, [])}
+        book["trades"] = finished_trades(state_dir, market)
+    learned = {**review(brain, facts, fees_paid), "time": now}
+    learnings = (learnings + [learned])[-200:]
+    _save(state_dir / "learnings.json", learnings)
+    missed = [{"symbol": m["symbol"], "pct": m["move_pct"]} for m in facts["big_moves"] if m["missed"] and not m["held"]]
+    day = max((bars[-1].time.date().isoformat() for bars in bars_of.values() if bars), default=now[:10])
+    if missed:
+        book.setdefault("verpasst", {})[day] = sorted(missed, key=lambda m: -m["pct"])
+        for old in list(book["verpasst"])[:-60]:
+            del book["verpasst"][old]
+    return learnings, learned
+
+
 def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
             brain: Brain | None = None, clear_pending: bool = True, recorder=None) -> str:
     """Strategielabor. clear_pending: vorgemerkte Neuprüfungen gelten als erledigt, wenn die Daten der Aktie
@@ -522,29 +555,23 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     repertoire = _load(rep_path, {})
     runner = _load(state_dir / "runner.json", {})
     extra: list[StrategySpec] = []
+    llm_ideas: list[StrategySpec] = []
     idea_lines: list[str] = []
-    # Nachbetrachtung: Fakten sammelt der Bot, das Sprachmodell (falls vorhanden) bewertet kritisch
-    from .learn import collect_facts, review
-    learnings = _load(state_dir / "learnings.json", [])
-    since = learnings[-1]["time"][:10] if learnings else "0000"
-    series_for_review = {}
+    bars_of, errors = {}, {}
     for symbol in watchlist:
         try:
-            series_for_review[symbol] = [b.close for b in fetch(symbol)]
-        except Exception:
-            pass
-    broker_state = _load(state_dir / "broker.json", {})
-    holdings = {s: p["quantity"] for s, p in broker_state.get("positions", {}).items()}
-    fees_paid = 0.0
-    if (state_dir / "journal.sqlite").exists():
-        fees_paid = sum(f.fees for f in Journal(state_dir / "journal.sqlite").fills() if f.time.date().isoformat() >= since)
-    learned = review(brain, collect_facts(runner, series_for_review, holdings, since), fees_paid)
-    learned["time"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    learnings.append(learned)
-    _save(state_dir / "learnings.json", learnings[-200:])
+            bars_of[symbol] = fetch(symbol)
+        except Exception as exc:  # Datenquelle ausgefallen: Aktie diesmal überspringen
+            errors[symbol] = exc
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    from . import lernen
+    from .risk_profile import INVERSE_ETFS, profile
+    max_stop = profile(runner.get("risk_level", 5)).stop_pct
+    book = _load(state_dir / "lernbuch.json", {})
+    learnings, learned = _review(state_dir, runner, brain, bars_of, book, now, full=clear_pending)
     lessons = [l for entry in learnings[-10:] for l in entry.get("lessons", []) + entry.get("missing_info", [])]
     learn_lines = ["", f"## Nachbetrachtung ({learned['by']})", "",
-                   f"Geschlossene Trades seit {since}: {len(learned['facts']['closed_trades'])}, Ergebnis "
+                   f"Neu abgeschlossene Trades: {len(learned['facts']['closed_trades'])}, Ergebnis "
                    f"{learned['facts']['pnl_total']:+.2f} USD, Gebühren {learned['fees_paid']:.2f} USD."]
     for title, key in (("Lehren", "lessons"), ("Fehlende Informationen", "missing_info"), ("Verpasste oder falsch gehandelte Bewegungen", "missed")):
         if learned[key]:
@@ -576,6 +603,7 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
         try:
             comment, ideas, rules = ask_ideas(brain, repertoire, runner.get("regime_stats", {}), lessons)
             extra = [spec for spec, _ in ideas]
+            llm_ideas = list(extra)
             log_ideas = _load(state_dir / "ideas.json", [])
             log_ideas.append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "comment": comment,
                               "ideas": [{"strategy": spec.label(), "why": why, "widerlegt_wenn": rules.get(spec.label())}
@@ -601,24 +629,31 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
     series: dict[str, list[float]] = {}
     last_bar: dict[str, str] = {}
     planners: dict[str, Planner] = {}
-    from .risk_profile import profile
-    max_stop = profile(runner.get("risk_level", 5)).stop_pct
     days: dict[str, list[str]] = {}
     for symbol in watchlist:
+        if symbol in errors:
+            lines.append(f"| {symbol} | – | Fehler | – | – | – | – | – | {errors[symbol]} |")
+            continue
+        bars = bars_of[symbol]
+        series[symbol] = [b.close for b in bars]
+        planners[symbol] = Planner.of(bars, max_stop)
+        days[symbol] = [b.time.date().isoformat() for b in bars]
+        last_bar[symbol] = bars[-1].time.date().isoformat() if bars else ""
+    before = {s: {r: StrategySpec.of(e) for r, e in entries.items()} for s, entries in repertoire.items() if not s.startswith("_")}
+    lernen.remember(book, llm_ideas + [spec for entries in before.values() for spec in entries.values()], now[:10])
+    if clear_pending:  # voller Lauf: alle Strategien seit dem Start gegen den Markt beobachten (Fonds auf fallende Kurse messen anderes)
         try:
-            bars = fetch(symbol)
-            series[symbol] = [b.close for b in bars]
-            planners[symbol] = Planner.of(bars, max_stop)
-            days[symbol] = [b.time.date().isoformat() for b in bars]
-            last_bar[symbol] = bars[-1].time.date().isoformat() if bars else ""
-        except Exception as exc:  # Datenquelle ausgefallen: Aktie diesmal überspringen
-            lines.append(f"| {symbol} | – | Fehler | – | – | – | – | – | {exc} |")
+            market = bars_of.get(BENCHMARK) or fetch(BENCHMARK)
+            stocks = {s: b for s, b in bars_of.items() if b and s not in (BENCHMARK, *INVERSE_ETFS)}
+            lernen.watch(book, stocks, market, runner.get("start_date") or now[:10], max_stop)
+        except Exception as exc:
+            learn_lines.append(f"\nBeobachtung der Strategien ausgefallen: {exc}")
     ranking = pooled_ranking(series, fees, planners=planners)
     trials: list[dict] | None = [] if recorder is not None else None
     for symbol, closes in series.items():
         report = research_symbol(symbol, closes, fees, repertoire.get(symbol, {}),
                                  runner.get("regime_stats", {}).get(symbol, {}), ranking=ranking, extra=extra, trials=trials,
-                                 planner=planners[symbol])
+                                 planner=planners[symbol], reject=lernen.rejects(book))
         update_repertoire(repertoire, report)
         for o in report.outcomes:
             ev = o.evaluation
@@ -645,6 +680,10 @@ def run_lab(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeMo
             if label in rules and bar and bar > entry.get("widerlegt_wenn_bar", ""):
                 entry["widerlegt_wenn"], entry["quelle"] = rules[label], "Sprachmodell"
                 entry["widerlegt_wenn_bar"] = bar
+    lernen.note_dropped(book, {s: e for s, e in before.items() if s in series}, repertoire, now)
+    lernen.grade(book, repertoire, now)
+    lernen.overview(book, now)
+    _save(state_dir / "lernbuch.json", book)
     _save(rep_path, repertoire)
     if clear_pending:
         runner = _load(state_dir / "runner.json", {})

@@ -1,5 +1,15 @@
 # Erkenntnisse aus Backtests
 
+## Lernt das Labor? (2026-12-29, 613 Aktien, 2003 bis 2026, 669.416 Trades)
+
+Einzelheiten: [forschung/lernen/ERGEBNIS.md](../forschung/lernen/ERGEBNIS.md)
+
+1. **Keine Regel, nach der man Strategien aussucht, war im Folgejahr besser als der Markt.** Auch das bisherige Labor nicht (-0,45 % je Trade).
+2. **Die besten und die schlechtesten Strategien der Vergangenheit schnitten danach gleich ab.**
+3. **140 von 228 Kombinationen aus Strategie und Marktlage waren nachweislich schlechter als der Markt, keine war nachweislich besser.**
+   → Folge im Bot: Die schlechteren sind aussortiert, alle anderen gelten als unbewiesen und werden ab dem Start gegen den Markt beobachtet
+   (`lernen.py`). Das ersetzt die Punkte 1 und 3 der Studie vom 20.12.: Auch der RSI-Rücksetzer schlägt den Markt nicht.
+
 ## Studie 2026-12-20 (33 Aktien und ETFs, 63 Kandidaten, Tageskerzen, ca. 5 Jahre)
 
 Bericht: Branch `paper-state`, Datei `study_report.md`.
