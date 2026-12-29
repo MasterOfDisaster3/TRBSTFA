@@ -263,23 +263,29 @@ class Forschung:
             raise ValueError(f"Nicht gestartet: Sie kauft zu selten. In {testbetrieb.STALE_DAYS} Tagen kämen etwa {settings.number(erwartet)} Trades zusammen, "
                              f"unter {testbetrieb.FEW_TRADES} fliegt ein Experiment ohne Ergebnis heraus. Nimm eine häufigere Lage: weniger Bedingungen, "
                              "mildere Schwellen oder alle Marktlagen")
-        zufall = {wo: x.p for wo, x in (("auf den eigenen Aktien", e), ("auf den neuen Aktien", dort))
-                  if x and x.p is not None and len(x.trades) >= werkstatt.MIN_TRADES}
-        if (not zufall or max(zufall.values()) > werkstatt.MAX_GLUECK) and not a.get("trotzdem"):
-            grenze, stand = round(werkstatt.MAX_GLUECK * 100), " und ".join(f"{round(p * 100)} % {wo}" for wo, p in zufall.items())
-            raise ValueError(f"Nicht gestartet: {f'So gut wäre auch der Zufall, mit {stand}' if zufall else 'Ob es Zufall ist, lässt sich nicht sagen, dafür fehlen Kurse oder Trades'}. "
-                             f"Der Anwender will höchstens {grenze} % auf beiden. Denk die Idee neu, statt Schwellen zu verschieben, bis es passt"
-                             + (f". Im Versuchsbuch steht sie als {hier['id']}" if hier else ""))
-        row = queue_idea(self.home.ideas, spec, a["vermutung"], None, _name(a), buch.anzahl(self.home.versuche), max(zufall.values(), default=None),
-                         experiment=True, marktlage=lage,
+        zufall = self._hoechstens_ein_viertel(e, dort, hier)
+        row = queue_idea(self.home.ideas, spec, a["vermutung"], None, _name(a), buch.anzahl(self.home.versuche), zufall, experiment=True, marktlage=lage,
                          mehr={**({"ki": self.ki} if self.ki else {}), **({"gegenprobe": neu} if neu else {})})
         return {"experiment": row["name"] or spec.title(), "kennung": row["id"], "marktlage": lage or "alle",
                 **({"versuch": hier["id"], "entwicklungsjahre": _zahlen(hier["zahlen"])} if hier else {}), **({"gegenprobe": neu} if neu else {}),
                 **({f"erwartete_trades_in_{testbetrieb.STALE_DAYS}_tagen": erwartet} if erwartet is not None else {}),
                 "gilt_als_widerlegt": testbetrieb.WIDERLEGT,
-                "was_jetzt_passiert": f"Der Bot nimmt es beim nächsten Tagesabschluss auf ({evaluation_text(datetime.now(timezone.utc))}) und probiert es "
-                                      "im Paper-Trading aus, solange dort keine bewährte Strategie dran ist. Wie es läuft, steht im Versuchsbuch. "
+                "was_jetzt_passiert": f"Beim nächsten Tagesabschluss ({evaluation_text(datetime.now(timezone.utc))}) prüft der Bot die Grenze von "
+                                      f"{werkstatt.MAX_GLUECK * 100:.0f} % noch einmal für jede Marktlage einzeln. Wo es besteht, probiert er es im Paper-Trading "
+                                      "aus, solange dort keine bewährte Strategie dran ist. Wie es läuft, steht im Versuchsbuch. "
                                       "Bis dahin kann ich es mit idee_zurueckziehen zurücknehmen."}
+
+    @staticmethod
+    def _hoechstens_ein_viertel(e: werkstatt.Ergebnis | None, dort: werkstatt.Ergebnis | None, hier: dict) -> float:
+        """Der schlechtere Zufallswert aus eigenen und neuen Aktien. Über der Grenze gibt es keine Ausnahme, auch der Tagesabschluss macht keine."""
+        zufall = {wo: x.p for wo, x in (("auf den eigenen Aktien", e), ("auf den neuen Aktien", dort))
+                  if x and x.p is not None and len(x.trades) >= werkstatt.MIN_TRADES}
+        if zufall and max(zufall.values()) <= werkstatt.MAX_GLUECK:
+            return max(zufall.values())
+        stand = " und ".join(f"{round(p * 100)} % {wo}" for wo, p in zufall.items())
+        raise ValueError(f"Nicht gestartet: {f'So gut wäre auch der Zufall, mit {stand}' if zufall else 'Ob es Zufall ist, lässt sich nicht sagen, dafür fehlen Kurse oder Trades'}. "
+                         f"Der Anwender will höchstens {werkstatt.MAX_GLUECK * 100:.0f} % auf beiden, das gilt auch mit trotzdem. Denk die Idee neu, statt Schwellen "
+                         "zu verschieben, bis es passt" + (f". Im Versuchsbuch steht sie als {hier['id']}" if hier else ""))
 
     def _nachgerechnet(self, spec: StrategySpec, lage: str | None, a: dict) -> tuple[dict, werkstatt.Ergebnis | None]:
         """Der neue Eintrag im Versuchsbuch, falls sie noch nie gerechnet wurde, und das Ergebnis der Entwicklungsjahre. None ohne Kurse."""
@@ -403,13 +409,25 @@ class Forschung:
         out |= {"wer_forscht": forscher.vergleich(self.home), "warten_auf_den_start": passend(self.wartende(), 2500), "vorgemerkte_strategien": passend(self.ideen(), 800),
                 "experimente": self.experimente(), "aus_der_forschung": list(buch.BEKANNT)}
         out["aeltere_lehren"] = passend(lehren, 1000)
-        zeilen = passend([_zeile(v) for v in eintraege], PLATZ - _laenge(out) - 150)
+        zeilen = passend([zeile(v) for v in eintraege], PLATZ - _laenge(out) - 150)
         return {**out, "eintraege": zeilen, **({"nicht_gezeigt": f"{len(eintraege) - len(zeilen)} ältere Versuche, zu finden mit suche"}
                                                if len(zeilen) < len(eintraege) else {})}
 
     def lehre_festhalten(self, a: dict) -> object:
-        buch.lehre(self.home.versuche, a["versuch"], a["lehre"])
-        return "Festgehalten. Die letzten Lehren stehen am Anfang jedes Gesprächs und jedes Rundgangs, alle im Versuchsbuch."
+        """Was stimmt, wird festgehalten. Zu jedem anderen Eintrag sagt das Ergebnis, was fehlt."""
+        fertig, fehler = 0, []
+        for x in a["lehren"]:
+            try:
+                if not str(x.get("einfach") or "").strip():
+                    raise ValueError(f"Zu {x.get('versuch')} fehlt der einfache Satz für den Anwender")
+                buch.lehre(self.home.versuche, x.get("versuch", ""), x.get("lehre", ""), x["einfach"])
+                fertig += 1
+            except ValueError as exc:
+                fehler.append(str(exc))
+        if not fertig:
+            raise ValueError(". ".join(fehler) or "Es fehlt mindestens eine Lehre")
+        return {"festgehalten": fertig, **({"nicht_festgehalten": fehler} if fehler else {}),
+                "lesehilfe": "Die letzten Lehren stehen am Anfang jedes Gesprächs und jedes Rundgangs, alle im Versuchsbuch. Den einfachen Satz liest der Anwender in der App."}
 
 
 def _hinweis(schon: dict | None, strategie: str = "") -> dict:
@@ -446,7 +464,7 @@ def passend(zeilen: list, platz: int) -> list:
     return out
 
 
-def _zeile(v: dict) -> str:
+def zeile(v: dict) -> str:
     """Ein Versuch als Satz: was gerechnet wurde, was herauskam, hier und auf den neuen Aktien."""
     z, neu = v["zahlen"], v["zahlen"].get("gegenprobe") or {}
     vorsprung = lambda e: e.get("vorsprung_je_trade_pct", e.get("vorsprung_pct"))

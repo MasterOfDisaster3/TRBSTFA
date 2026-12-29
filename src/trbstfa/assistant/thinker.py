@@ -16,7 +16,7 @@ import tomllib
 from pathlib import Path
 
 from .. import view
-from . import forscher, memory
+from . import forscher, forschung, memory, versuchsbuch
 from .home import Home
 from .anbieter import Anbieter
 from .providers import ChatConfig, create
@@ -58,7 +58,16 @@ ersetze ich, was noch wartet und nichts mehr taugt, ziehe ich zurück. Höchsten
 Zu jedem Versuch halte ich eine Lehre fest, die mir beim nächsten Mal hilft. Zum Schluss schreibe ich in höchstens zehn einfachen \
 Sätzen, was ich vermutet, gefunden, vorgemerkt und gelernt habe und wo ich als Nächstes suchen würde. Das liest der Mensch."""
 
+LEHREN = """\
+Zu diesen Versuchen fehlt noch, was ich daraus gelernt habe, so gesagt, dass es der Anwender versteht. Er liest in der App nur diesen einen Satz. \
+Ich rechne nichts neu und rufe lehre_festhalten einmal mit allen Versuchen auf.
+einfach: ein Satz in Alltagssprache, höchstens 200 Zeichen, der sagt, was wir jetzt über Aktien oder über solche Käufe wissen. Keine Kennzahlen, keine \
+Fachwörter, kein „Idee verworfen“, denn das steht schon daneben. Zum Beispiel: „Nach einem ruhigen Monat steigen Aktien nicht stärker als sonst.“ \
+Ich behaupte nur, was das Ergebnis hergibt: Nicht belegt heißt nicht, dass das Gegenteil stimmt, und zu selten heißt, dass wir es nicht wissen.
+lehre: für meine eigenen nächsten Ideen, nur wo noch keine steht."""
+
 AUFTRAEGE = {"rundgang": TASK, "forschen": FORSCHEN}
+PAKET = 15  # so viele fehlende Lehren auf einmal
 
 
 def _section(home: Home) -> dict:
@@ -105,27 +114,61 @@ def run(home: Home, provider: Provider | None = None, bars: view.Bars | None = N
     """Ein Rundgang oder eine Forschungsrunde. Gibt den gespeicherten Bericht zurück; Fehler des Sprachmodells stehen darin unter „fehler“."""
     text, done, error = "", [], ""
     label = billing = ""
+    vorher = {v["id"] for v in versuchsbuch.alle(home.versuche)}
     try:
         provider = provider or _verbinden(home, automatic, auftrag, mit)
         label, billing = provider.label, provider.billing
-        for event in Session(provider, Toolbox(home, bars)).send(_task(home, auftrag)):
-            show(event)
-            if isinstance(event, Text):
-                text += event.text
-            elif isinstance(event, ToolFinished):
-                text = ""  # nur was nach dem letzten Werkzeug kommt, ist der Bericht
-                if event.ok and event.call.name in CHANGING:
-                    done.append({"werkzeug": event.call.name, "was": event.label, "angaben": event.call.args})
-            elif isinstance(event, ProposalReady):
-                save_pending(home, event.proposal)
-            elif isinstance(event, Failure):
-                error = f"{event.message}. {event.hint}".strip()
+        session = Session(provider, Toolbox(home, bars))
+        text, done, error = _antwort(session, _task(home, auftrag), show)
+        offen = [v for v in versuchsbuch.ohne_lehre(home.versuche) if v["id"] not in vorher]
+        if auftrag == "forschen" and offen and not error:  # vergisst er es, fehlt dem Menschen, wozu der Versuch gut war
+            done += _antwort(session, _nachfrage(offen), show)[1]
         label = provider.label  # steht bei ChatGPT erst nach der ersten Antwort fest
     except ProviderError as exc:
         error = f"{exc}. {exc.hint}".strip()
     return memory.append(home.thinker_log, {"auftrag": auftrag, "modell": label, "abrechnung": billing, "bericht": text.strip(), "getan": done,
                                             **({"ki": provider.ki} if provider and provider.ki else {}),
                                             **({"fehler": error} if error else {})})
+
+
+def _antwort(session: Session, auftrag: str, show) -> tuple[str, list[dict], str]:
+    """Bericht, was er geändert hat, und der Fehler, falls es einen gab."""
+    text, done, error = "", [], ""
+    for event in session.send(auftrag):
+        show(event)
+        if isinstance(event, Text):
+            text += event.text
+        elif isinstance(event, ToolFinished):
+            text = ""  # nur was nach dem letzten Werkzeug kommt, ist der Bericht
+            if event.ok and event.call.name in CHANGING:
+                done.append({"werkzeug": event.call.name, "was": event.label, "angaben": event.call.args})
+        elif isinstance(event, ProposalReady):
+            save_pending(session.home, event.proposal)
+        elif isinstance(event, Failure):
+            error = f"{event.message}. {event.hint}".strip()
+    return text, done, error
+
+
+def _nachfrage(versuche: list[dict]) -> str:
+    return LEHREN + "".join(f"\n\n{forschung.zeile(v)}\nVermutung: {v['vermutung']}\nLehre bisher: {v['lehre'] or 'keine'}" for v in versuche)
+
+
+def lehren(home: Home, provider: Provider | None = None, show=lambda event: None, mit: str = "") -> dict:
+    """Trägt zu älteren Versuchen nach, was sie gelehrt haben, je Paket in einem neuen Gespräch. Hört auf, wenn nichts mehr dazukommt."""
+    offen, error, label = versuchsbuch.ohne_lehre(home.versuche), "", ""
+    anfang = len(offen)
+    try:
+        while offen and not error:
+            ki = provider or _verbinden(home, False, "lehren", mit)
+            error = _antwort(Session(ki, Toolbox(home)), _nachfrage(offen[:PAKET]), show)[2]
+            label, rest = ki.label, versuchsbuch.ohne_lehre(home.versuche)
+            if len(rest) == len(offen):
+                error = error or "Die KI hat zu diesen Versuchen nichts festgehalten."
+            offen = rest
+    except ProviderError as exc:
+        error = f"{exc}. {exc.hint}".strip()
+    return memory.append(home.thinker_log, {"auftrag": "lehren", "modell": label, "abrechnung": "", "getan": [], **({"fehler": error} if error else {}),
+                                            "bericht": f"Zu {anfang - len(offen)} Versuchen die Lehre in einfachen Worten nachgetragen, {len(offen)} sind noch offen."})
 
 
 def daily(config_path: str | Path | None, state: Path) -> None:

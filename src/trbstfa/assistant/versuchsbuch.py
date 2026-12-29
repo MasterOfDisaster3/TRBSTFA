@@ -7,6 +7,7 @@ zufällig eine gute. Liegt privat neben dem state-Ordner und wird nur angehängt
 from __future__ import annotations
 
 import hashlib
+import re
 import textwrap
 import uuid
 from collections.abc import Iterable
@@ -15,7 +16,9 @@ from pathlib import Path
 from . import memory
 
 BEDINGUNG, STRATEGIE, PRUEFUNG = "bedingung", "strategie", "schlusspruefung"
-MAX_LEHRE = 400
+MAX_LEHRE, MAX_EINFACH = 400, 200
+# Der einfache Satz ist für den Menschen in der App. Was hier vorkommt, versteht er ohne Vorwissen nicht.
+FACHWORT = re.compile(r"\b(zufall_p|p\s*[=<>≤]?\s*0[.,]\d+|gegenprobe|kontroll\w*|rsi|macd|atr|sma|signifikan\w*|volatil\w*)", re.IGNORECASE)
 LEHREN = 6  # so viele der neuesten stehen am Anfang jedes Gesprächs
 MASSSTAB = "markt"  # Vorsprung gegen den Markt in denselben Tagen. Einträge ohne diese Angabe (bis 29.12.2026) verglichen mit der Aktie selbst.
 # Stand der eigenen Forschung (docs/ERKENNTNISSE.md und forschung/), damit niemand dieselben Sackgassen noch einmal abläuft.
@@ -59,13 +62,24 @@ def eintragen(path: Path, art: str, vermutung: str, was: str, kennungen: Iterabl
                                 "kennungen": sorted(set(kennungen)), "urteil": urteil, "zahlen": zahlen, **({"marktlage": lage} if lage else {}), **({"ki": ki} if ki else {})})
 
 
-def lehre(path: Path, versuch: str, text: str) -> dict:
-    text = " ".join(str(text).split())
-    if not text or len(text) > MAX_LEHRE:
-        raise ValueError(f"Die Lehre braucht 1 bis {MAX_LEHRE} Zeichen, das sind {len(text)}")
-    if not any(v["id"] == versuch for v in alle(path)):
+def lehre(path: Path, versuch: str, text: str = "", einfach: str = "") -> dict:
+    """text: für die nächste Idee der KI, einfach: derselbe Gedanke für den Menschen. Was fehlt, bleibt, wie es war."""
+    schon = next((v for v in alle(path) if v["id"] == versuch), None)
+    if not schon:
         raise ValueError(f"Den Versuch {versuch} gibt es nicht. Die Kennungen stehen in versuchsbuch")
-    return memory.append(path, {"lehre_zu": versuch, "text": text})
+    text, einfach = (" ".join(str(neu or alt).split()) for neu, alt in ((text, schon["lehre"]), (einfach, schon["einfach"])))
+    if not text or len(text) > MAX_LEHRE:
+        raise ValueError(f"Die Lehre zu {versuch} braucht 1 bis {MAX_LEHRE} Zeichen, das sind {len(text)}")
+    if len(einfach) > MAX_EINFACH:
+        raise ValueError(f"Der einfache Satz zu {versuch} darf höchstens {MAX_EINFACH} Zeichen haben, das sind {len(einfach)}")
+    if wort := FACHWORT.search(einfach):
+        raise ValueError(f"Der einfache Satz zu {versuch} soll ohne Vorwissen verständlich sein, also ohne „{wort[0]}“")
+    return memory.append(path, {"lehre_zu": versuch, "text": text, "einfach": einfach})
+
+
+def ohne_lehre(path: Path) -> list[dict]:
+    """Versuche, bei denen der Mensch noch nicht lesen kann, was daraus gelernt wurde, neueste zuerst."""
+    return [v for v in reversed(alle(path)) if not v["einfach"]]
 
 
 def alle(path: Path) -> list[dict]:
@@ -73,9 +87,9 @@ def alle(path: Path) -> list[dict]:
     versuche: dict[str, dict] = {}
     for row in memory.rows(path):
         if "art" in row and "id" in row:
-            versuche[row["id"]] = {**row, "lehre": ""}
+            versuche[row["id"]] = {**row, "lehre": "", "einfach": ""}
         elif row.get("lehre_zu") in versuche:
-            versuche[row["lehre_zu"]]["lehre"] = row["text"]
+            versuche[row["lehre_zu"]] |= {"lehre": row["text"], "einfach": row.get("einfach", "")}
     return list(versuche.values())
 
 

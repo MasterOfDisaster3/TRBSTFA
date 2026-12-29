@@ -219,7 +219,7 @@ def experiments(path: Path, used: dict | None = None) -> dict:
         if now:
             group, result = now[0], now[1] if now[0] == FAILED else result
         rows.append({"id": v["id"], "t": _seconds(v["time"]), "art": v["art"], "vermutung": v["vermutung"], "was": v["was"], "marktlage": v.get("marktlage"),
-                     "urteil": _plain(v["urteil"][:1].upper() + v["urteil"][1:]), "lehre": v["lehre"], "stand": group, "fazit": result,
+                     "urteil": _plain(v["urteil"][:1].upper() + v["urteil"][1:]), "lehre": v["einfach"] or v["lehre"], "stand": group, "fazit": result,
                      "einsatz": now[1] if now and now[0] != FAILED else "", "zahlen": _figures(v["zahlen"])})
     groups = [{"stand": g, "name": name, "folge": text, "zeilen": [r for r in rows if r["stand"] == g]} for g, name, text in GROUPS]
     return {"anzahl": versuchsbuch.anzahl(path), "fazit": _summary(rows), "gruppen": [g for g in groups if g["zeilen"]]}

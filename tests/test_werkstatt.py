@@ -257,8 +257,8 @@ class ToolTest(unittest.TestCase):
         self.assertEqual(idee["versuche"], versuchsbuch.anzahl(self.home.versuche))
         self.assertLess(idee["zufall_p"], 0.05)
         self.assertFalse(self.call(box, "strategie_vormerken", regel=regel(), warum="noch einmal")[1])
-        self.assertTrue(self.call(box, "lehre_festhalten", versuch=got["schlusspruefung"]["versuch"], lehre="Panik wird aufgeholt")[1])
-        self.assertFalse(self.call(box, "lehre_festhalten", versuch="gibtsnicht", lehre="x")[1])
+        self.assertTrue(self.call(box, "lehre_festhalten", lehren=[{"versuch": got["schlusspruefung"]["versuch"], "lehre": "Panik wird aufgeholt", "einfach": "Nach Panik geht es hinauf."}])[1])
+        self.assertFalse(self.call(box, "lehre_festhalten", lehren=[{"versuch": "gibtsnicht", "lehre": "x", "einfach": "x"}])[1])
         self.assertIn("Panik wird aufgeholt", prompt.situation(self.home))
         log, _ = self.call(box, "versuchsbuch")
         self.assertIn("Vorsprung", log["eintraege"][0])
@@ -326,6 +326,7 @@ class ToolTest(unittest.TestCase):
         box = self.box({})
         text, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe")
         self.assertEqual((ok, "lässt sich nicht sagen" in text), (False, True), text)  # ohne Kurse weiß niemand, ob es bloß Zufall wäre
+        self.enterContext(mock.patch.object(forschung.Forschung, "_hoechstens_ein_viertel", return_value=None))
         got, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe", trotzdem=True)
         self.assertTrue(ok, got)
         self.assertIn(f"nach {testbetrieb.WEAK_TRADES} Trades", got["gilt_als_widerlegt"])  # genau das, was der Testbetrieb auch tut
@@ -336,6 +337,7 @@ class ToolTest(unittest.TestCase):
         self.assertEqual(versuchsbuch.pruefungen(self.home.versuche), [])
 
     def test_the_ai_reads_how_its_experiments_are_doing(self):
+        self.enterContext(mock.patch.object(forschung.Forschung, "_hoechstens_ein_viertel", return_value=None))
         box, day, book = self.box({}), "2026-12-29", {}
         self.call(box, "experiment_starten", regel=regel(), marktlage="abwaerts", vermutung="Notverkäufe", trotzdem=True)
         idee = ideas.chat_ideas(self.home.ideas)[0]

@@ -70,6 +70,8 @@ Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_bro
   noch niemand kennt. Die Schlussprüfung bleibt dafür zu, ein Experiment verbraucht sie nicht. Es muss oft genug kaufen, sonst endet es ohne
   Ergebnis. Bis zum Start am Abend kann der Denker es zurückziehen (`idee_zurueckziehen`).
 - Das Versuchsbuch zeigt jeden Versuch in einer Zeile und passt immer ganz in eine Antwort (`PLATZ`). Einzelheiten holt `suche`.
+- Zu jedem Versuch gehören zwei Sätze: die Lehre für die nächste Idee der KI und dieselbe in Alltagssprache für den Menschen. Vergisst die KI sie, fragt die
+  Forschungsrunde nach. Ältere trägt `trbstfa think lehren` nach.
 
 Welche KI forscht, entscheidet `assistant/forscher.py`: Jeder Versuch merkt sich, von wem er stammt. Zuerst bekommen alle Abos gleich viele Runden,
 danach forscht meist die KI, deren Strategien auf den neuen Aktien mehr taugten. Der Anwender kann mit `--mit` selbst wählen.

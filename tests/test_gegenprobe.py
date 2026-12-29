@@ -71,6 +71,11 @@ class CrossCheckTest(unittest.TestCase):
         self.assertAlmostEqual(a.netto, b.netto, places=6)
 
 
+def ohne_grenze():
+    """Für Tests, denen es um etwas anderes geht als die 25 %."""
+    return mock.patch.object(forschung.Forschung, "_hoechstens_ein_viertel", return_value=0.1)
+
+
 class ToolTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -180,7 +185,9 @@ class ToolTest(unittest.TestCase):
         box = self.box(markt(2), gespiegelt(markt(9, vorteil=0.008, gleichlauf=0.003)))
         text, ok = self.call(box, "experiment_starten", regel=GESTIEGEN, vermutung="Schwung")
         self.assertEqual((ok, "belegt hinter dem Markt" in text), (False, True))
-        self.assertTrue(self.call(box, "experiment_starten", regel=GESTIEGEN, vermutung="Schwung", trotzdem=True)[1])
+        self.assertIn("auch mit trotzdem", self.call(box, "experiment_starten", regel=GESTIEGEN, vermutung="Schwung", trotzdem=True)[0])
+        with ohne_grenze():
+            self.assertTrue(self.call(box, "experiment_starten", regel=GESTIEGEN, vermutung="Schwung", trotzdem=True)[1])
         idee = ideas.chat_ideas(self.home.ideas)[0]
         self.assertEqual((idee["ki"], idee["gegenprobe"]["aktien"]), ("codex", 12))
         self.assertEqual(len(versuchsbuch.alle(self.home.versuche)), 1)  # gerechnet wird vor jedem Start, aber nur einmal
@@ -188,13 +195,45 @@ class ToolTest(unittest.TestCase):
     def test_a_repeated_question_is_answered_from_the_book(self):
         box = self.box(markt(2), markt(9))
         got, _ = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, vermutung="Notverkäufe")
-        self.call(box, "lehre_festhalten", versuch=got["versuch"], lehre="Nichts zu holen")
+        self.call(box, "lehre_festhalten", lehren=[{"versuch": got["versuch"], "lehre": "Nichts zu holen", "einfach": "Danach steigt nichts."}])
         noch, _ = self.call(box, "bedingung_pruefen", bedingung=GEFALLEN, vermutung="anders begründet")
         self.assertEqual((noch["versuch"], "Nichts zu holen" in noch["schon_gerechnet"]), (got["versuch"], True))
         self.assertEqual(len(versuchsbuch.alle(self.home.versuche)), 1)
         self.assertEqual(len(self.call(box, "versuchsbuch", suche="holen notverkäufe")[0]["eintraege"]), 1)
         self.assertNotIn("schon_gerechnet", self.call(box, "strategie_testen", regel=regel(), vermutung="x")[0])
         self.assertIn("schon_gerechnet", self.call(box, "strategie_testen", regel=regel(), vermutung="x")[0])
+
+    def test_no_round_ends_without_a_plain_lesson(self):
+        """Vergisst die KI die Lehre, wird sie im selben Gespräch noch einmal gefragt. Der Bericht bleibt der erste."""
+        kurse = markt(2)
+        self.box(kurse, markt(9))
+        messen = ToolCall("1", "bedingung_pruefen", {"bedingung": GEFALLEN, "vermutung": "Notverkäufe"})
+        provider = Script([messen], [Text("Fertig.")], [Text("Nichts vergessen.")])
+        report = thinker.run(self.home, provider, bars=view.Bars(self.home.state, lambda s: kurse[s]), auftrag="forschen")
+        versuch, = versuchsbuch.ohne_lehre(self.home.versuche)
+        fragen = [text for role, text in provider.history if role == "user"]
+        self.assertEqual((report["bericht"], len(fragen), versuch["id"] in fragen[1]), ("Fertig.", 2, True))
+
+    def test_older_trials_get_their_plain_lesson_later(self):
+        ids = [versuchsbuch.eintragen(self.home.versuche, "bedingung", f"Vermutung {i}", "x", [str(i)], "nicht besser als Zufall", {})["id"] for i in range(3)]
+        versuchsbuch.lehre(self.home.versuche, ids[0], "genau und mit RSI")
+        satz = lambda i, **mehr: {"versuch": i, "einfach": "Danach steigen Aktien nicht stärker als sonst.", **mehr}
+        halten = lambda *lehren: [ToolCall("1", "lehre_festhalten", {"lehren": list(lehren)})]
+        provider = Script(halten(satz(ids[2], lehre="neu"), satz(ids[1])), [Text("Gut.")], halten(satz(ids[0]), satz(ids[1], lehre="auch neu")), [Text("Gut.")])
+        with mock.patch.object(thinker, "PAKET", 2):
+            report = thinker.lehren(self.home, provider)
+        self.assertNotIn("fehler", report)
+        self.assertEqual([v["lehre"] for v in versuchsbuch.alle(self.home.versuche)], ["genau und mit RSI", "auch neu", "neu"])  # die genaue Lehre bleibt der KI
+        self.assertEqual(versuchsbuch.ohne_lehre(self.home.versuche), [])
+        self.assertIn("Zu 3 Versuchen", report["bericht"])
+        versuchsbuch.eintragen(self.home.versuche, "bedingung", "noch eine", "x", ["z"], "zu wenige Fälle", {})
+        self.assertIn("nichts festgehalten", thinker.lehren(self.home, Script([Text("Keine Lust.")]))["fehler"])  # und hört auf
+
+    def test_the_plain_lesson_has_no_jargon(self):
+        v = versuchsbuch.eintragen(self.home.versuche, "bedingung", "x", "x", ["x"], "nicht besser als Zufall", {})["id"]
+        for satz in ("Mit RSI unter 10 passiert nichts.", "Kein Beleg, p 0,41.", "Die Kontrolle war besser.", "", "lang " * 50):
+            with self.subTest(satz):
+                self.assertFalse(self.call(self.box({}, {}), "lehre_festhalten", lehren=[{"versuch": v, "lehre": "y", "einfach": satz}])[1])
 
     def test_mostly_chance_is_no_experiment(self):
         """Der Anwender will höchstens 25 % Zufall, auf den eigenen und auf den neuen Aktien."""
@@ -220,9 +259,11 @@ class ToolTest(unittest.TestCase):
         self.assertTrue(0 < got["erwartete_trades_in_60_tagen"] < 5, got)
         text, ok = self.call(box, "experiment_starten", regel=selten, vermutung="Absturz")
         self.assertEqual((ok, "kauft zu selten" in text), (False, True), text)
-        self.assertTrue(self.call(box, "experiment_starten", regel=selten, vermutung="Absturz", trotzdem=True)[1])
+        with ohne_grenze():
+            self.assertTrue(self.call(box, "experiment_starten", regel=selten, vermutung="Absturz", trotzdem=True)[1])
 
     def test_an_idea_can_be_withdrawn_until_it_starts(self):
+        self.enterContext(ohne_grenze())
         box = self.box({}, {})
         got, _ = self.call(box, "experiment_starten", regel=regel(), vermutung="Notverkäufe", trotzdem=True)
         self.assertEqual(self.call(box, "versuchsbuch")[0]["warten_auf_den_start"][0].split()[0], got["kennung"])
@@ -238,6 +279,7 @@ class ToolTest(unittest.TestCase):
 
     def test_every_way_of_asking_finds_the_numbers(self):
         """Name, Kennung und Marktlage einer Idee führen zu ihrer Rechnung, auch nachdem sie zurückgezogen wurde."""
+        self.enterContext(ohne_grenze())
         box = self.box(markt(2), markt(9))
         idee, ok = self.call(box, "experiment_starten", regel=regel(), marktlage="aufwaerts", vermutung="Notverkäufe", trotzdem=True)
         self.assertTrue(ok, idee)
@@ -351,7 +393,7 @@ class ResearcherTest(unittest.TestCase):
     def test_the_round_records_who_did_it(self):
         provider = Script([ToolCall("1", "experiment_starten", {"regel": regel(), "vermutung": "x", "trotzdem": True})], [Text("Fertig.")])
         provider.ki = "claude"
-        with mock.patch.object(forschung, "STUDY_UNIVERSE", []):
+        with mock.patch.object(forschung, "STUDY_UNIVERSE", []), ohne_grenze():
             report = thinker.run(self.home, provider, bars=view.Bars(self.home.state, mock.Mock(side_effect=OSError)), auftrag="forschen")
         self.assertEqual((report["ki"], ideas.chat_ideas(self.home.ideas)[0]["ki"]), ("claude", "claude"))
 
