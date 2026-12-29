@@ -43,6 +43,29 @@ class NewsAndIdeasTests(unittest.TestCase):
         self.assertTrue(r["reason"].endswith("in Europa."))
         self.assertLessEqual(len(r["reason"]), 300)
 
+    def test_a_missing_reason_is_asked_for_once(self):
+        def ask(*answers):
+            left, seen = list(answers), []
+
+            class Model:
+                def _complete(self, system, user):
+                    seen.append(user)
+                    if isinstance(got := left.pop(0), Exception):
+                        raise got
+                    return got
+            return model_review(Model(), "AAA", "x", [{"title": "Shares edge higher", "time": ""}]), seen
+        bare, full = '{"decision": "neu_pruefen"}', '{"decision": "kauf_pausieren", "reason": "Die Behörde ermittelt."}'
+        r, seen = ask(bare, full)
+        self.assertEqual((r["decision"], r["reason"], len(seen)), ("kauf_pausieren", "Die Behörde ermittelt.", 2))
+        self.assertIn("reason", seen[1])
+        self.assertEqual(len(ask(full)[1]), 1)
+        self.assertEqual(ask(OSError("HTTP Error 500"), full)[0]["by"], "Sprachmodell")
+        for answers in ((bare, OSError("HTTP Error 500")), (bare, bare), ("kein JSON", bare)):  # die Einschätzung zählt auch ohne Begründung
+            self.assertEqual((ask(*answers)[0]["decision"], ask(*answers)[0]["reason"]), ("neu_pruefen", "Das Sprachmodell nannte keinen Grund"))
+        with mock.patch("trbstfa.news.time.monotonic", side_effect=[0.0, 170.0]):  # wer so lange brauchte, wird nicht noch einmal gefragt
+            r, seen = ask(OSError("timed out"), full)
+        self.assertEqual((r["by"], len(seen)), ("Regel", 1))
+
     def test_model_review_falls_back_on_garbage(self):
         class Bad:
             def _complete(self, s, u):
