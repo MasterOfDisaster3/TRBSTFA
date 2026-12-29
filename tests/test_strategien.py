@@ -6,6 +6,7 @@ import pytest
 
 from trbstfa import ideas, strategien
 from trbstfa.app import AppData, app_payload, feed
+from trbstfa.assistant import versuchsbuch
 from trbstfa.strategies import StrategySpec
 
 RESULT = {"net_return_pct": 4.0, "buy_hold_pct": 30.0, "max_drawdown_pct": 2.5, "trades": 3, "fees_paid": 20.0, "sharpe": 1.0,
@@ -89,3 +90,42 @@ def test_ideas_from_the_conversation_stay_on_the_own_machine(state):
 
 def test_newly_listed_stocks_follow_their_own_rules(state):
     assert strategien.overview(state(repertoire={"ANT": {}}, ipo={"ANT": {}}))["ohne"] == {}
+
+
+def test_paused_strategies_tell_why_and_do_not_count_as_in_use(state):
+    change = {"zeit": "2026-12-28T21:00:00+00:00", "strategie": "rsi_reversion(2, 10, 50)|aufwaerts", "stand": "pausiert",
+              "beleg": "9355 Trades seit 2003, -0,40 % je Trade gegen den Markt", "anzahl": 9355, "symbole": ["AAA"]}
+    got = strategien.overview(state(repertoire={"AAA": {"aufwaerts": entry(stand="pausiert"), "volatil": entry()}}, lernbuch={"aenderungen": [change]},
+                                    runner={"relab_pending": {"AAA": {"since": "2026-12-28T21:00:00+00:00", "reason": "Neue Zahlen"}}}))
+    assert [(s["stand"], s["pausiert_weil"]) for s in got["aktiv"]] == [("pausiert", change["beleg"]), ("erprobung", None)]
+    assert got["pruefung"][0]["strategien"] == 1
+
+
+def test_a_paused_strategy_without_a_written_reason_still_shows(state):
+    assert strategien.overview(state(repertoire={"AAA": {"aufwaerts": entry(stand="pausiert")}}))["aktiv"][0]["pausiert_weil"] == ""
+
+
+def test_experiments_are_private_and_newest_first(state, tmp_path):
+    folder, path = state(repertoire={"AAA": {"aufwaerts": entry()}}), tmp_path / "data" / "versuche.jsonl"
+    first = versuchsbuch.eintragen(path, "bedingung", "Nach drei roten Tagen steigt der Kurs", "RSI(2) < 10", ["a"], "nicht besser als Zufall",
+                                   {"tage": 5, "faelle": 1840, "danach_pct": 0.31, "sonst_pct": 0.28, "vorsprung_pct": 0.03, "zufall_p": 0.41}, "aufwaerts")
+    versuchsbuch.lehre(path, first["id"], "Drei rote Tage allein sagen nichts voraus.")
+    versuchsbuch.eintragen(path, "bedingung", "Zu seltenes Muster", "RSI(2) < 1", ["b"], "zu wenige Fälle", {})
+    versuchsbuch.eintragen(path, "schlusspruefung", "Rücksetzer mit Volumen", "rsi_reversion(4, 18, 70)", ["c"], "bestanden",
+                           {"trades": 311, "netto_je_trade_pct": 0.42, "vorsprung_je_trade_pct": 0.31, "zufall_p": 0.004, "bestanden": True})
+    got = strategien.overview(folder, versuche=path)["versuche"]
+    assert (got["anzahl"], got["bestanden"], [v["art"] for v in got["zeilen"]]) == (2, 1, ["schlusspruefung", "bedingung", "bedingung"])
+    newest, rare, old = got["zeilen"]
+    assert newest["urteil"] == "Bestanden" and newest["zahlen"] == [
+        ["Geprüfte Käufe", "311"], ["Nach Kosten je Kauf", "+0,42 %"], ["Vorsprung je Kauf", "+0,31 %"], ["So gut auch per Zufall", "in unter 1 % der Fälle"]]
+    assert rare["zahlen"] == [] and old["lehre"] == "Drei rote Tage allein sagen nichts voraus."
+    assert ["Kurs nach 5 Tagen", "+0,31 %"] in old["zahlen"] and ["So gut auch per Zufall", "in 41 % der Fälle"] in old["zahlen"]
+    payload = app_payload(AppData(folder, [], lambda s: []))
+    assert payload["strategien"]["versuche"] is None and "drei roten Tagen" not in json.dumps(payload, ensure_ascii=False)
+
+
+def test_an_idea_shows_how_many_variants_came_before(state, tmp_path):
+    path = tmp_path / "data" / "ideen.jsonl"
+    ideas.queue_idea(path, StrategySpec("rsi_reversion", (4, 18, 70)), "Rücksetzer mit Volumen", versuche=12, zufall_p=0.03)
+    idea = strategien.overview(state(), path)["pruefung"][0]
+    assert (idea["versuche"], idea["zufall"]) == (12, "in 3 % der Fälle")
