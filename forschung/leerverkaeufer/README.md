@@ -19,7 +19,7 @@ danach. Der Bot verkauft nicht leer. Nützlich wäre das Ergebnis als Warnung: d
 
 - **Wann bekannt:** Eine Position zählt ab dem Tag nach ihrer Veröffentlichung. Gemessen wird von Wochenschluss zu Wochenschluss.
 - **Auswahl:** nur Firmen, für die bis dahin schon einmal eine Position veröffentlicht war. Wer erst später dazukommt, zählt vorher nicht, sonst flösse Wissen
-  aus der Zukunft ein. üblicher Umsatz ab 1 Million Euro (10 Millionen Kronen) je Woche.
+  aus der Zukunft ein. Üblicher Umsatz ab 1 Million Euro (10 Millionen Kronen) je Woche.
 - **Gruppen, jede Woche neu, gleich gewichtet, ab 10 Aktien:** *leer* (Summe der Positionen über null), *stark leer* (Summe ab 3 %), *gerade beendet* (die
   letzte Position ist in den vergangenen 12 Wochen weggefallen), *frei* (alle übrigen).
 - **Messung:** Alpha pro Jahr gegen die Gruppe *frei*, Wochenrenditen, Fehler nach Newey-West mit 8 Wochen. Hälften bis 2019 und ab 2020.

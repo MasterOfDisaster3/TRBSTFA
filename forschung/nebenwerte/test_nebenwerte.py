@@ -104,10 +104,11 @@ def test_erfundener_vorsprung_wird_gefunden_und_ohne_ihn_kostet_es_nur():
 
 
 def test_urteile():
-    good = {"t": 2.5, "haelften": [0.01, 0.02], "alpha": 0.02}
+    good = {"t": 2.5, "haelften": [0.01, 0.02], "alpha": 0.02, "ab_2019": (0.01, 1.0)}
     areas = {k: {"alpha": a} for k, a in zip(nw.GROUPS, (0.1, 0.1, 0.1, -0.1))}
     assert nw.words({"klein": good, "groß": good}, areas, {"alpha": 0.01}) == {"klein": "reif für einen Versuch", "groß": "nein"}
     assert nw.words({"klein": good}, areas, {"alpha": -0.01}) == {"klein": "nein"}
+    assert nw.words({"klein": good | {"ab_2019": (-0.01, -1.0)}}, areas, {"alpha": 0.01}) == {"klein": "nein"}
     assert nw.words({"klein": good | {"t": 4}}, areas, {"alpha": 0.01}) == {"klein": "belegt und reif für einen Versuch"}
 
 

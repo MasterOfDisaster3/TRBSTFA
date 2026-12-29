@@ -25,7 +25,7 @@ GROUPS = {"deutschsprachig": ["DE", "AT", "CH"], "Norden": ["SE", "NO", "DK", "F
           "Süden und Westen": ["FR", "NL", "BE", "IT", "ES", "PT"]}
 SIZES = {"klein": (5e4, 1e6, 0.010), "mittel": (1e6, 1e7, 0.004), "groß": (1e7, np.inf, 0.002)}  # Tagesumsatz von, bis, Kosten je Order
 STAMP = 0.005  # Steuer beim Kauf in Großbritannien
-FIRST, SPLIT, FEWEST = "2006-01", 2016, 40
+FIRST, SPLIT, LISTED, FEWEST = "2006-01", 2016, 2019, 40  # erst ab 2019 kennt die Aktienliste auch die meisten Pleiten
 PROVEN, TRACE = 3.5, 2.0
 WINDOW, TRADED = 126, 0.9
 
@@ -178,10 +178,11 @@ def judge(net: np.ndarray, gross: np.ndarray, base: np.ndarray, free: np.ndarray
     a, t, beta = alpha(net - free, base - free)
     halves = [alpha((net - free)[k], (base - free)[k])[0] for k in (years < SPLIT, years >= SPLIT)]
     before = alpha(gross - free, base - free)[0]
+    late = alpha((net - free)[years >= LISTED], (base - free)[years >= LISTED])[:2]
     turn = traded[1:].mean() * 12
     grow = lambda x: float(np.prod(1 + x) ** (12 / len(x)) - 1)
     curve = np.cumprod(1 + net)
-    return {"alpha": a, "t": t, "beta": beta, "haelften": halves, "vor_kosten": before, "handel": turn, "grenze": before / turn if turn else np.nan,
+    return {"alpha": a, "t": t, "beta": beta, "haelften": halves, "ab_2019": late, "vor_kosten": before, "handel": turn, "grenze": before / turn if turn else np.nan,
             "rendite": grow(net), "vergleich": grow(base), "rueckgang": float((curve / np.maximum.accumulate(curve) - 1).min())}
 
 
@@ -245,20 +246,21 @@ def words(main: dict[str, dict], areas: dict[str, dict | None], twenty: dict) ->
             continue
         steady = min(v["haelften"]) > 0
         out[size] = "belegt" if steady and v["t"] >= PROVEN else "nein"
-        if size == "klein" and steady and v["t"] >= TRACE and ahead and twenty and twenty["alpha"] > 0:
+        if size == "klein" and steady and v["t"] >= TRACE and v["ab_2019"][0] > 0 and ahead and twenty and twenty["alpha"] > 0:
             out[size] = "belegt und reif für einen Versuch" if out[size] == "belegt" else "reif für einen Versuch"
     return out
 
 
 def row(name: str, v: dict | None, word: str = "") -> str:
     if v is None:
-        return f"| {name} | zu wenige Aktien |" + " |" * 9
-    return (f"| {name} | {pct(v['alpha'])} | {num(v['t'])} | {pct(v['haelften'][0])} und {pct(v['haelften'][1])} | {pct(v['vor_kosten'])} | {num(v['handel'])} | "
+        return f"| {name} | zu wenige Aktien |" + " |" * 10
+    return (f"| {name} | {pct(v['alpha'])} | {num(v['t'])} | {pct(v['haelften'][0])} und {pct(v['haelften'][1])} | "
+            f"{pct(v['ab_2019'][0])} ({num(v['ab_2019'][1])}) | {pct(v['vor_kosten'])} | {num(v['handel'])} | "
             f"{pct(v['grenze'])} | {pct(v['rendite'])} | {pct(v['vergleich'])} | {pct(v['rueckgang'])} | {word} |")
 
 
-HEAD = ["| | Alpha pro Jahr | t | bis 2015 und ab 2016 | vor Kosten | Handel im Jahr | Kosten je Order, die alles aufzehren | Rendite | Vergleich | größter Rückgang | Urteil |",
-        "| --- " * 11 + "|"]
+HEAD = ["| | Alpha pro Jahr | t | bis 2015 und ab 2016 | ab 2019 (t) | vor Kosten | Handel im Jahr | Kosten je Order, die alles aufzehren | Rendite | Vergleich | größter Rückgang | Urteil |",
+        "| --- " * 12 + "|"]
 
 
 def read(path: Path) -> pd.DataFrame:

@@ -25,7 +25,7 @@ Dazu gezeigt: wie groß diese Firmen in Europa sind und welche Kosten je Order d
 
 - **Aktien:** Heimatbörsen in Deutschland, Österreich, der Schweiz, Schweden, Norwegen, Dänemark, Finnland, Großbritannien, Frankreich, den Niederlanden,
   Belgien, Italien, Spanien, Portugal und Irland. Liste: [FinanceDatabase](https://github.com/JerBouma/FinanceDatabase) (MIT), nur Firmen mit Sitz im Land der
-  Börse, ohne Fonds und Investment-Trusts. Kurse von Yahoo, alles in Euro.
+  Börse, je Firma eine Aktie, ohne Fonds, Vorzugsaktien und in London ohne die ganze Branche Kapitalmärkte (fast nur Fonds). Kurse von Yahoo, alles in Euro.
 - **Größe:** nach dem üblichen Tagesumsatz der letzten sechs Monate (Median). *Klein* 50.000 bis 1 Million Euro, *mittel* bis 10 Millionen, *groß* darüber.
   Das ist zu jedem Zeitpunkt bekannt und sagt zugleich, was handelbar ist.
 - **Zulässig:** an mindestens 90 % der Tage gehandelt, zwölf Monate Vorgeschichte. Ein Mindestkurs war geplant und fiel vor dem Laden weg: Yahoo rechnet alte
@@ -51,15 +51,16 @@ Woche später, und ein Abschlag von 30 % auf jede Aktie, die von der Börse vers
 ## Wann es zählt
 
 - **Belegt:** t ab 3,5 (rund 200 Aussagen samt allen bisherigen) und beide Hälften im Plus.
-- **Reif für einen Versuch im Paper-Trading:** kleine Firmen mit t ab 2,0 nach Kosten, beide Hälften und mindestens drei von vier Ländergruppen im Plus, und
-  das Depot aus 20 Aktien vor dem Vergleich.
+- **Reif für einen Versuch im Paper-Trading:** kleine Firmen mit t ab 2,0 nach Kosten, beide Hälften, die Zeit ab 2019 und mindestens drei von vier
+  Ländergruppen im Plus, und das Depot aus 20 Aktien vor dem Vergleich.
 - Alles andere: verworfen.
 
 ## Bekannte Schwächen
 
 - Teil B ist **keine unabhängige Bestätigung.** Er nutzt dieselben Jahre und zum Teil dieselben Firmen wie der Fund. Er prüft, ob davon beim Handeln etwas
   übrig bleibt. Unabhängig ist nur Teil A.
-- Yahoo führt fast nur Firmen, die es noch gibt. Pleiten fehlen in der Regel und im Vergleich. Wie viele fehlen, wird anhand der Liste gezählt, die auch
-  verschwundene Firmen kennt.
+- **Pleiten fehlen.** Yahoo führt fast nur Firmen, die es noch gibt. Die Aktienliste kennt 1.855 verschwundene, aber vor etwa 2019 kaum eine (Carillion,
+  Praktiker oder Imtech fehlen ganz). Sie fehlen in der Regel und im Vergleich. Trotzdem gilt die Zeit bis 2018 als unsicher, deshalb muss auch die Zeit ab
+  2019 für sich im Plus liegen.
 - Kurse kleiner Firmen enthalten Fehler. Sprünge über 150 % oder unter -75 %, die binnen fünf Tagen zurückgehen, werden entfernt. Ein bleibender Tagessprung
   über 300 % oder unter -95 % ist fast immer eine vergessene Umrechnung und zählt als Rendite null. Beides wird gezählt.
