@@ -13,24 +13,24 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9402 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.58; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen vergleichen Apple mit Alphabet im Kontext von AI, was keine direkte Kursrelevanz für Apple hat. Die Makroökonomischen Indikatoren sind gemischt, aber keine der Negativen hat einen direkten Einfluss auf Apple. Die Voraussagen von Kommentatoren sind nicht Kursrelevante Ereignisse.)
-- MSFT (aufwaerts): hold – Kurs 459.89
-- NVDA (volatil): hold – Kurs 140.39; 2 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beinhalten Meinungen und Prognosen, die noch keine offiziellen Ankündigungen sind. Die Makrodaten sind geringfügig und weisen keine klare Tendenz auf. Die Aktie ist nicht im Portfolio und es gibt keine direkten Firmenereignisse, die die Strategie beeinflussen.)
-- AMZN (aufwaerts): hold – Kurs 272.87
-- GOOGL (abwaerts): hold – Kurs 286.56; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf einen Vergleich zwischen Alphabet (GOOGL) und Apple im Kontext der AI-Stocks und stellen keine firmenspezifischen Ereignisse dar, sondern generelle Marktdebatte. Die makroökonomischen Indikatoren zeigen eine gemischte Tendenz ohne eindeutigen negativen Trend, der d)
-- META (aufwaerts): hold – Kurs 724.74
-- JPM (seitwaerts): hold – Kurs 311.33
-- XOM (aufwaerts): hold – Kurs 163.20
-- KO (aufwaerts): hold – Kurs 94.61
-- SPY (seitwaerts): hold – Kurs 735.94
-- SH (abwaerts): hold – Kurs 33.34
-- PSQ (abwaerts): hold – Kurs 26.50
-- ANT (ipo): hold – IPO: abwarten – Kurs 153.35 außerhalb der Kaufzone 145.70–151.06, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.01
-- PLTR (aufwaerts): hold – Kurs 208.12
-- COIN (abwaerts): hold – Kurs 96.20
-- AMD (aufwaerts): hold – Kurs 480.07; 1 neue Meldung(en), Sprachmodell: unveraendert (negatives Lagebild und Marktdepression, keine direkt betreffenden Firmenereignisse)
-- SMCI (abwaerts): hold – Kurs 26.49
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kein Signal
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 153.43 außerhalb der Kaufzone 145.71–151.08, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
