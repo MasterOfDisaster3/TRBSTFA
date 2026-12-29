@@ -180,5 +180,32 @@ def main(folder: Path) -> None:
     line("labor, 60 Aktien", d, n - (level[x] / level[d] - 1), n)
 
 
+def table(folder: Path) -> None:
+    """Was 2005 bis heute je Strategie und Marktlage geschah, für den Bot (src/trbstfa/wissen.json). Nur Mittelwerte, keine Kurse.
+    Der t-Wert rechnet mit Quartalen, weil sich die Haltedauern benachbarter Monate überschneiden."""
+    import json
+
+    from gewinnziel import load
+    calendar, stocks = load(folder)
+    quarter = np.array([int(d[:4]) * 4 + (int(d[5:7]) - 1) // 3 for d in calendar])
+    with ProcessPoolExecutor() as pool:
+        rows = np.array([r for rs in pool.map(stock, [s[1:] for s in stocks], chunksize=4) for r in rs])
+    level = market([s[1:] for s in stocks], len(calendar))
+    spec, regime, day, sold = (rows[:, i].astype(int) for i in range(4))
+    edge = rows[:, 4] - (level[sold] / level[day] - 1)
+    grid = candidate_grid()
+    groups = {f"{g.label()}|{r}": (spec == k) & (regime == i) for k, g in enumerate(grid) for i, r in enumerate(REGIMES)}
+    for family in dict.fromkeys(g.family for g in grid):
+        member = np.isin(spec, [k for k, g in enumerate(grid) if g.family == family])
+        groups |= {f"{family}|{r}": member & (regime == i) for i, r in enumerate(REGIMES)}
+    out = {}
+    for name, m in groups.items():
+        mean, t, n = monthly_t(quarter[day[m]], edge[m])
+        if n >= 30:
+            out[name] = [n, round(rows[m, 4].mean() * 100, 2), round(mean * 100, 2), round(t, 1)]
+    print(json.dumps({"von": calendar[0], "bis": calendar[-1], "aktien": len(stocks), "haltetage": round(float((sold - day).mean()), 1),
+                      "strategien": out}, ensure_ascii=False))
+
+
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    (table if sys.argv[2:] == ["tabelle"] else main)(Path(sys.argv[1]))
