@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from statistics import fmean
 from unittest import mock
 
 from test_assistant import Script, home_in
@@ -90,6 +91,25 @@ class MeasureTest(unittest.TestCase):
         self.assertAlmostEqual(breite[tag], 100 * sum(drueber) / 22)
         self.assertNotIn(kurse["S0"][48].time.date(), breite)
         self.assertEqual(werkstatt.Markt(dict(list(kurse.items())[:5])).breite(50), {})  # fünf Aktien sind kein Markt
+
+    def test_competitors_are_the_other_firms_of_the_group(self):
+        kurse = markt(8, tage=600)
+        namen = list(kurse)
+        gruppen = {s: "A" if i < 5 else "B" for i, s in enumerate(namen[:-1])} | {namen[-2]: "C"}
+        bericht = kurse[namen[1]][300].time.date()
+        b = werkstatt.Branchen(gruppen, lambda: kurse, {namen[1]: {"bericht": [bericht]}, namen[7]: {"bericht": [bericht]}})
+        eigene = kurse[namen[0]]
+        branche, tage = b.fuer(namen[0], eigene), [k.time.date() for k in eigene]
+        renditen = [fmean(kurse[s][t].close / kurse[s][t - 1].close - 1 for s in namen[1:5]) for t in range(1, 600)]
+        self.assertAlmostEqual(branche["stand"][-1], math.prod(1 + x for x in renditen))
+        self.assertIsNone(branche["stand"][0])  # am ersten Tag gibt es noch keine Rendite
+        (tag, reaktion), = branche["berichte"]  # die eigene Branche, nicht die andere
+        self.assertEqual(tag, tage[301])  # bekannt erst, wenn der Tag danach vorbei ist
+        k, gesamt = kurse[namen[1]], werkstatt.Markt(kurse).verlauf(kurse[namen[1]], kurse[namen[1]])
+        self.assertAlmostEqual(reaktion, (k[301].close / k[299].close - gesamt[301] / gesamt[299]) * 100)
+        self.assertEqual(b.fuer(namen[1], eigene)["berichte"], [])  # der eigene Bericht zählt nicht
+        self.assertIsNone(b.fuer(namen[-1], eigene))  # Branche unbekannt
+        self.assertIsNone(b.fuer(namen[-2], eigene))  # zu wenige Wettbewerber
 
     def test_before_its_first_day_the_market_is_unknown(self):
         """Sonst sähe es aus, als hätte der Markt sich dort nicht bewegt."""
@@ -257,6 +277,15 @@ class ToolTest(unittest.TestCase):
         self.assertGreater(zehn["vorsprung_pct"], 1)
         self.assertLess(zehn["zufall_p"], 0.01)
         self.assertGreater(next(z for z in out["gegen_kontrolle"] if z["tage"] == 10)["abstand_je_jahr_pct"], 1)
+
+    def test_another_control_counts_as_another_try(self):
+        box, frage = self.box(markt(4, tage=1300)), dict(bedingung=GEFALLEN, vermutung="Drei schwache Tage")
+        kontrolle = lambda tag: {"alle": [GEFALLEN, {"links": {"groesse": "wochentag"}, "vergleich": "=", "rechts": tag}]}
+        versuch = lambda tag: self.call(box, "bedingung_pruefen", **frage, kontrolle=kontrolle(tag))[0]["versuch"]
+        erster, zweiter = versuch(1), versuch(2)
+        self.assertNotEqual(erster, zweiter)
+        self.assertEqual([versuch(1), versuch(2)], [erster, zweiter])
+        self.assertEqual(versuchsbuch.anzahl(self.home.versuche), 2)
 
     def test_an_edge_that_ended_fails_the_final_check_once(self):
         box = self.box(markt(3, vorteil=0.006, bis=werkstatt.GRENZE, gleichlauf=0.003))

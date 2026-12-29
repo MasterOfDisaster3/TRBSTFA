@@ -52,6 +52,7 @@ class Forschung:
         self._neue: tuple[object, gegenprobe.Gegenprobe | None] | None = None
         self._frueher: gegenprobe.Gegenprobe | None | bool = False  # False: noch nicht geladen
         self._gemeldet: dict | None = None
+        self._gruppen: dict[str, str] = {}
         self._alle: tuple[object, float, list[str], werkstatt.Werkstatt] | None = None
 
     # Kurse
@@ -61,11 +62,14 @@ class Forschung:
         max_stop = profile(settings.read(self.home.config).risk_level).stop_pct
         laden = lambda symbole: werkstatt.laden(self.home.data / "werkstatt", symbole, self.bars.fetch or fetch_long)
         if self._gemeldet is None:
-            self._gemeldet = werkstatt.meldungen(self.home.data / "meldungen.json")
+            self._gemeldet, gruppen = werkstatt.meldungen(self.home.data / "meldungen.json"), self.home.data / "branchen.json"
+            self._gruppen = json.loads(gruppen.read_text(encoding="utf-8")) if gruppen.exists() else {}
 
         def bauen(*a, **k) -> werkstatt.Werkstatt:
             w = werkstatt.Werkstatt(*a, **k)
             w.markt.meldungen = self._gemeldet
+            if self._gruppen:
+                w.markt.branchen = werkstatt.Branchen(self._gruppen, self._wettbewerber, self._gemeldet)
             return w
         if symbol:
             kurse, fehlt = laden([symbol])
@@ -89,8 +93,13 @@ class Forschung:
         if self._neue is None or self._neue[0] != w.max_stop:
             self._neue = w.max_stop, gegenprobe.laden(self.home.data / gegenprobe.ORDNER, w.kurse, w.max_stop)
             if self._neue[1]:
-                self._neue[1].markt.meldungen = self._gemeldet
+                self._neue[1].markt.meldungen, self._neue[1].markt.branchen = self._gemeldet, w.markt.branchen
         return self._neue[1]
+
+    def _wettbewerber(self) -> dict:
+        """Alle Aktien mit Kursen. Die eigenen allein ergäben kaum eine Branche."""
+        g = self._gegenprobe()
+        return {**(g.kurse if g else {}), **self._werkstatt()[0].kurse}
 
     def _frueher_gerechnet(self, lage: str | None, *nodes) -> dict | str | None:
         """Dieselbe Vermutung samt Kontrolle in den Jahren vor der Gegenprobe. None ohne Daten, ein Satz, wenn sie mehr als Schlusskurse braucht."""
@@ -123,10 +132,17 @@ class Forschung:
         node, lage = rules.bedingung(a["bedingung"]), a.get("marktlage")
         kontrolle = rules.bedingung(a["kontrolle"]) if a.get("kontrolle") else None
         w, fehlt = self._werkstatt(a.get("symbol"))
-        if not self._gemeldet and any("meldungen" in rules.felder(n) for n in (node, kontrolle) if n):
-            raise ValueError("Auf diesem Rechner liegen keine Meldungen, diese Größe lässt sich hier nicht messen")
+        gebraucht = {f for n in (node, kontrolle) if n for f in rules.felder(n)}
+        for feld, da, was in (("meldungen", self._gemeldet, "Meldungen"), ("branche", self._gruppen, "Branchen")):
+            if feld in gebraucht and not da:
+                raise ValueError(f"Auf diesem Rechner liegen keine {was}, diese Größe lässt sich hier nicht messen")
         ergebnis = w.vermutung(node, lage, kontrolle)
-        kennung = buch.kennung(buch.BEDINGUNG, rules.bedingung_json(node), lage, a.get("symbol"))
+        teile = buch.BEDINGUNG, rules.bedingung_json(node), lage, a.get("symbol")
+        kennung = buch.kennung(*teile)
+        schon = self._schon(kennung)
+        if schon and kontrolle and schon["zahlen"].get("kontrolle", {}).get("was") != rules.bedingung_text(kontrolle):
+            kennung = buch.kennung(*teile, rules.bedingung_json(kontrolle))  # zählt mit, sonst ließe sich eine passende Kontrolle suchen
+            schon = self._schon(kennung)
         n = buch.anzahl(self.home.versuche, [kennung])
         beste = _auffaelligste(ergebnis)
         urteil = "zu wenige Fälle oder zu wenige Quartale für ein Urteil" if beste is None else (  # hier vor Kosten gerechnet, die muss der Vorsprung erst verdienen
@@ -149,10 +165,9 @@ class Forschung:
             zu_sehen = _belegt(damals, "vorsprung_pct") and (not kontrolle or _belegt(dagegen, "abstand_je_jahr_pct"))
             damals |= {"abstand_je_jahr_pct": dagegen["abstand_je_jahr_pct"]} if dagegen else {}
             urteil += f", in Branchen vor 2003 nach {tage} Tagen {'' if zu_sehen else 'nicht '}zu sehen"
-        schon = self._schon(kennung)
         row = schon or self._eintragen(buch.BEDINGUNG, a["vermutung"], rules.bedingung_text(node), [kennung], urteil,
                                        {**(beste or {}), **({"gegenprobe": {"aktien": len(g), **dort}} if dort else {}),
-                                        **({"kontrolle": {"was": rules.bedingung_text(kontrolle), **abstand}} if abstand else {}),
+                                        **({"kontrolle": {"was": rules.bedingung_text(kontrolle), **abstand}} if kontrolle else {}),
                                         **({"frueher": damals} if damals else {})}, lage)
         return {"versuch": row["id"], **_hinweis(schon), "bedingung": row["was"], **({"kontrolle": rules.bedingung_text(kontrolle)} if kontrolle else {}),
                 **ergebnis, **({"gegenprobe": neu} if neu else {}), **({"fruehere_jahre": frueher} if frueher else {}),

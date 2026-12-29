@@ -132,7 +132,7 @@ def queue_idea(path: Path, spec: StrategySpec, why: str, rule: dict | None = Non
     if waiting(path, spec, marktlage, experiment):
         raise ValueError("Genau diese Idee ist schon vorgemerkt")
     if spec.family == RULE and rules.braucht_markt(rules.from_compact(spec.params[0])):
-        raise ValueError("Diese Regel braucht den Gesamtmarkt oder Meldungen, und das sieht der Bot beim Handeln noch nicht. Halte das Ergebnis mit lehre_festhalten "
+        raise ValueError("Diese Regel braucht den Gesamtmarkt, die Branche oder Meldungen, und das sieht der Bot beim Handeln noch nicht. Halte das Ergebnis mit lehre_festhalten "
                          "fest. Trägt sie auf den neuen Aktien, schreib das in den Bericht, dann lässt es sich einbauen")
     row = {"type": "idee", "id": uuid.uuid4().hex[:12], "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "family": spec.family, "params": list(spec.params), "name": name[:80], "why": str(why)[:500],

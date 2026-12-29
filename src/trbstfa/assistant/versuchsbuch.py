@@ -38,8 +38,8 @@ BEKANNT = (
     "Firmendaten bei großen US-Aktien: Ranglisten und Körbe aus Quartalszahlen, Käufe von Vorständen, Pflichtmeldungen (8-K), geänderte Berichtstexte, "
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
     "Kurssturz ohne Pflichtmeldung und Rücksetzer nach gut aufgenommenen Quartalszahlen: auf 200 Aktien auffällig, auf 532 anderen Firmen nach festem Plan nicht "
-    "bestätigt. Aktien erholen sich nach einem Sturz mit und ohne Meldung ähnlich. Nicht mit anderen Schwellen oder Haltedauern wiederholen. Offen sind der Inhalt "
-    "der Meldung und Berichtstage, an denen viele Firmen zugleich melden.",
+    "bestätigt. Aktien erholen sich nach einem Sturz mit und ohne Meldung ähnlich. Nicht mit anderen Schwellen oder Haltedauern wiederholen. Auch der Inhalt "
+    "der Meldung und volle Berichtstage brachten in 18 Vermutungen nichts. Offen ist der Vergleich mit den Wettbewerbern.",
     "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen über 5 Tage bis 12 Monate, Schwankung, Beta, größter Tagesgewinn, Marktbreite, VIX): "
     "kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "

@@ -93,11 +93,12 @@ class Reihen:
     """Kerzen eines Aufrufs mit Zwischenspeicher für alles, was schon berechnet ist.
     markt: Stand des Gesamtmarkts je Kerze, None vor seinem ersten Tag. breite(n): je Tag der Anteil der Aktien über ihrem Durchschnitt n.
     meldungen: je Art die Tage, an denen etwas öffentlich wurde, aufsteigend: „bericht“, „meldung“ und „vorstand“ (dort mit einer Nummer je Käufer).
+    branche: liefert erst bei Bedarf „stand“ (die Wettbewerber je Kerze) und „berichte“ (wie der Markt auf deren Quartalszahlen reagierte).
     Ohne sie bleiben die Größen unbekannt, die sie brauchen."""
 
     def __init__(self, bars: list[Bar], markt: Reihe | None = None, breite: Callable[[int], dict[date, float]] | None = None,
-                 meldungen: dict[str, list] | None = None):
-        self.bars, self.markt, self.breite, self.meldungen = bars, markt, breite, meldungen
+                 meldungen: dict[str, list] | None = None, branche: Callable[[], dict | None] | None = None):
+        self.bars, self.markt, self.breite, self.meldungen, self.branche = bars, markt, breite, meldungen, branche
         self._cache: dict[tuple, Reihe] = {}
 
     def __len__(self) -> int:
@@ -114,6 +115,9 @@ class Reihen:
     def gemeldet(self, art: str) -> list | None:
         """Vermerkt wie feld(), dass eine Bedingung Meldungen braucht."""
         return self.merken(("feld", "meldungen"), lambda: self.meldungen or {}).get(art)
+
+    def aus_branche(self, art: str) -> list | None:
+        return self.merken(("feld", "branche"), lambda: (self.branche() if self.branche else None) or {}).get(art)
 
     def wert(self, groesse: str, **params) -> Reihe:
         g = REGISTRY[groesse]
@@ -434,6 +438,30 @@ def _vorstand_kaeufe(r, n):
     return out
 
 
+def _branche(r, n):
+    m = r.aus_branche("stand") or [None] * len(r)
+    return [None if i < n or None in (m[i], m[i - n]) else (m[i] / m[i - n] - 1) * 100 for i in range(len(r))]
+
+
+def _gegen_branche(r, n):
+    return _je_kerze(lambda a, b: a - b, _veraenderung(r, n), _branche(r, n))
+
+
+def _branchenberichte(r, n):
+    berichte = r.aus_branche("berichte")
+    if berichte is None:
+        return [None] * len(r)
+    out, k, fenster = [], 0, deque()
+    for i, b in enumerate(r.bars):
+        while k < len(berichte) and berichte[k][0] <= b.time.date():
+            fenster.append((i, berichte[k][1]))
+            k += 1
+        while fenster and fenster[0][0] <= i - n:
+            fenster.popleft()
+        out.append(sum(x for _, x in fenster) / len(fenster) if fenster and i >= n else None)
+    return out
+
+
 # Namen und Texte
 
 VORSTAND_AB = date(2006, 1, 1)  # so weit reichen die Meldungen über Käufe zurück
@@ -499,6 +527,7 @@ def _feld(standard: str = "close") -> Param:
 KALENDER = ". Trifft alle Aktien zugleich und hilft deshalb nur zusammen mit etwas, das diese Aktie von anderen unterscheidet"
 MELDUNGEN = (". Zum Messen und Testen, der Bot bekommt Meldungen beim Handeln noch nicht. Oft wird nach Börsenschluss gemeldet, dann wirkt es erst am nächsten Tag. "
              "Allein bringen Meldungen nichts, offen ist das Zusammenspiel mit dem Kurs")
+BRANCHE = ". Zum Messen und Testen, der Bot sieht die Wettbewerber beim Handeln noch nicht"
 NUR_MESSEN = ". Zum Messen und Testen, der Bot sieht den Gesamtmarkt beim Handeln noch nicht"
 
 for _g in (
@@ -569,6 +598,14 @@ for _g in (
             _gegen_markt, lambda p: p["n"] + 1, lambda p: f"Vorsprung vor dem Markt über {p['n']} Kerzen in %", markt=True),
     Groesse("marktbreite_pct", f"Anteil aller Aktien über ihrem Durchschnitt n, 0 bis 100{KALENDER}{NUR_MESSEN}", (_n(50),), _marktbreite,
             lambda p: p["n"], lambda p: f"Anteil der Aktien über ihrem Durchschnitt {p['n']} in %", markt=True),
+    Groesse("branche_veraenderung_pct", f"Veränderung der Wettbewerber (andere Firmen derselben Branche, im Mittel) über n Kerzen in Prozent{BRANCHE}", (_n(20),),
+            _branche, lambda p: p["n"] + 1, lambda p: f"Veränderung der Wettbewerber über {p['n']} Kerzen in %", markt=True),
+    Groesse("gegen_branche_pct", "Veränderung der Aktie minus Veränderung ihrer Wettbewerber über n Kerzen, in Prozentpunkten. Trennt, ob nur sie fiel oder die "
+            f"ganze Branche{BRANCHE}", (_n(20),), _gegen_branche, lambda p: p["n"] + 1, lambda p: f"Vorsprung vor den Wettbewerbern über {p['n']} Kerzen in %",
+            markt=True),
+    Groesse("branchenberichte_pct", "Wie die Kurse der Wettbewerber auf ihre Quartalszahlen reagierten (gegen den Markt, vom Tag davor bis zum Tag danach), im "
+            f"Mittel aller, deren Reaktion in den letzten n Kerzen feststand. Unbekannt, wenn keiner berichtet hat{BRANCHE}", (_n(5),), _branchenberichte,
+            lambda p: p["n"] + 1, lambda p: f"Reaktion auf die Quartalszahlen der Wettbewerber in {p['n']} Kerzen in %", markt=True),
     Groesse("tage_seit_bericht", f"Handelstage, seit die Firma zuletzt Quartalszahlen gemeldet hat, 0 am Tag selbst{MELDUNGEN}", (),
             lambda r: _tage_seit(r, "bericht"), lambda p: 1, lambda p: "Handelstage seit den letzten Quartalszahlen", markt=True),
     Groesse("tage_seit_meldung", "Handelstage seit der letzten Pflichtmeldung der Firma an die Börsenaufsicht (8-K), 0 am Tag selbst. inhalt: alle, auch "
