@@ -29,6 +29,7 @@ Ohne Training, nur Ränge. Gekauft werden die 50 besten Aktien. Wer gehalten wir
 | Alle vier | Mittel der vier Ränge, mindestens drei müssen vorliegen |
 
 Fehlt eine Angabe, steht die Aktie im betreffenden Korb nicht zur Wahl. Dividendenrenditen über 15 % gelten als Abspaltung und zählen nicht.
+Eine Aktienzahl, die sich in einem Jahr mehr als halbiert, gilt als Datenfehler.
 
 Belegt, wenn alle Punkte erfüllt sind:
 1. Alpha gegen den Durchschnitt derselben Aktien nach Kosten über null, t ≥ 3,0
@@ -43,6 +44,10 @@ Kandidat, wenn die Rangkorrelation mit der Rendite nach 60 Tagen t ≥ 2,0 hat u
 Eine einzige Regel: Innerhalb von 30 Kalendertagen kaufen mindestens drei verschiedene Vorstände oder Aufsichtsräte Aktien der eigenen Firma an
 der Börse, jeder für mindestens 10.000 Dollar und nicht nach einem vorab festgelegten Plan. Gekauft wird am Handelstag, nachdem die dritte Meldung
 öffentlich war.
+
+Gezählt werden Formulare 4 und 5 ohne spätere Korrekturen, Aktien ohne Optionen, zu Preisen von 1 bis 10.000 Dollar. Eine gemeinsame Meldung mehrerer
+Personen gilt als eine Person. Steht derselbe Kauf in mehreren Meldungen, zählt die früheste. Ob ein Kauf einem Plan folgte, ist erst seit 2023
+gekennzeichnet, davor bleibt es offen. Reine Großaktionäre zählen nicht.
 
 Erwartung: eher nein. Zwei Auswertungen finden bei großen US-Aktien seit 2010 keinen Vorteil
 ([Quanterlab](https://quanterlab.com/research/insider-buying-strategy-tested-apart-investment-manipulation-protection),
@@ -71,3 +76,19 @@ Kandidat heißt dasselbe mit t ≥ 2,0.
   ähnlich stark, schlechte Nachrichten wirken dadurch aber harmloser, als sie waren.
 - **Kein Stop.** Die Körbe haben kein Kursziel und keinen Stop. Der Bot kauft nur mit mindestens 2:1 Gewinnziel zu möglichem Verlust. Was hier
   besteht, wäre deshalb eine Vorauswahl von Aktien für ihn, keine fertige Strategie.
+
+## Daten
+
+Alles liegt nur auf dem eigenen Rechner, im Repo stehen weder Kurse noch Meldungen.
+- Kurse, Indexzugehörigkeit und Firmenzahlen: siehe `../rangliste`
+- Käufe: Hugging Face `austin-starks/sec-ownership-disclosures` (MIT), Tabellen `insider_transactions` und `insider_filings`, 2006 bis 2026
+- Pflichtmeldungen: Hugging Face `ZipLime/earnings-calendar` (Apache-2.0), Tabelle `events`. Die Uhrzeit fehlt meist, deshalb gilt der Tag der Einreichung.
+
+## Ablauf
+
+```bash
+python -m pytest forschung/firmendaten          # Selbsttests mit künstlichen Kursen
+python koerbe.py ORDNER                         # Teil 1, ORDNER/koerbe.md
+python ereignisse.py ORDNER vorstand            # Teil 2, ORDNER/vorstand.md
+python ereignisse.py ORDNER meldungen           # Teil 3, ORDNER/meldungen.md
+```

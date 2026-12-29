@@ -1,0 +1,186 @@
+"""python -m pytest forschung/firmendaten"""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "rangliste")]
+import ereignisse as ev  # noqa: E402
+import koerbe as kb  # noqa: E402
+import modell as md  # noqa: E402
+from test_rangliste import world  # noqa: E402
+
+
+def with_drift(wide, starts, per_day, hold=60):
+    """Lässt Aktie j ab dem Schluss von Tag p+1 hold Tage lang zusätzlich steigen."""
+    extra = np.zeros(wide["close"].shape)
+    for j, p in starts:
+        extra[p + 2:p + 2 + hold, j] += per_day
+    factor = np.exp(np.cumsum(extra, axis=0))
+    return {k: v * factor if k != "volume" else v for k, v in wide.items()}
+
+
+def random_cases(rng, n_days, n_stocks, every=130):
+    return [(j, p) for j in range(n_stocks) for p in range(int(rng.integers(300, 300 + every)), n_days - 70, every)]
+
+
+class Koerbe(unittest.TestCase):
+    def setUp(self):
+        self.saved = md.HORIZON, kb.START, kb.SPLIT
+        md.HORIZON, kb.START, kb.SPLIT = 60, 2009, 2012
+
+    def tearDown(self):
+        md.HORIZON, kb.START, kb.SPLIT = self.saved
+
+    def panel(self, quality_drift=0.0, seed=0):
+        wide, adj, member = world(160, (2005, 2015), seed=seed)
+        quality = np.random.default_rng(seed + 50).normal(0, 1, 160)
+        factor = np.exp(np.outer(np.arange(len(member)), quality * quality_drift))
+        wide = {k: v * factor if k != "volume" else v for k, v in wide.items()}
+        p = md.Panel(wide, adj, member, 2008)
+        new = {n: np.tile(np.random.default_rng(seed + i).normal(0, 0.05, 160), (len(p.weeks), 1))
+               for i, n in enumerate(("aktien_veraenderung", "gewinn_ueberraschung", "reaktion"))}
+        new["bruttogewinn_zu_vermoegen"] = np.tile(quality, (len(p.weeks), 1))
+        return p, new
+
+    def test_findet_echten_vorteil_und_erfindet_keinen(self):
+        for drift, wanted in ((0.0004, True), (0.0, False)):
+            p, new = self.panel(drift)
+            score = kb.baskets(p, new, p.close.to_numpy())["Ertragskraft"]
+            r = kb.judge(p, score, p.adj["SPY"].pct_change())
+            self.assertEqual(r["belegt"], wanted, r)
+            self.assertAlmostEqual(r["aktien"], 160, delta=1)
+
+    def test_dividenden_aus_den_kursen(self):
+        p, _ = self.panel()
+        paid = np.exp(-0.03 * np.arange(len(p.days))[::-1] / 252)  # bereinigte Kurse liegen in der Vergangenheit tiefer
+        raw = p.close.to_numpy() / paid[:, None]
+        np.testing.assert_allclose(kb.dividend_yield(p, raw), np.exp(0.03) - 1, atol=1e-6)
+        self.assertTrue(np.isnan(kb.dividend_yield(p, p.close.to_numpy() / paid[:, None] ** 10)).all())  # 30 %: Abspaltung
+
+    def test_ruhige_haelfte_geht_vor_und_luecken_bleiben_leer(self):
+        p, new = self.panel()
+        new["reaktion"][:, :40] = np.nan
+        new["bruttogewinn_zu_vermoegen"][:, :40] = np.nan
+        b = kb.baskets(p, new, p.close.to_numpy())
+        last = b["Ruhig und zahlend"][-1]
+        risk = p.close.pct_change().rolling(756, min_periods=500).std().to_numpy()[-1]
+        self.assertTrue(np.nanmax(risk[last > -5]) <= np.nanmin(risk[last < -5]))
+        self.assertTrue(np.isnan(b["Alle vier"][-1, :40]).all())  # nur zwei Ränge
+        self.assertTrue(np.isfinite(b["Alle vier"][-1, 40:]).all())
+        self.assertTrue(np.isnan(b["Auszahlung"][p.days[p.weeks].year < kb.START]).all())
+
+    def test_bericht(self):
+        p, new = self.panel()
+        spy = p.adj["SPY"].pct_change()
+        text = kb.report({k: kb.judge(p, s, spy) for k, s in kb.baskets(p, new, p.close.to_numpy()).items()}, "Notiz.")
+        self.assertIn("| Alle vier |", text)
+        self.assertNotIn("nan", text)
+
+
+class Ereignisse(unittest.TestCase):
+    def market(self, per_day=0.0, seed=0, years=(2004, 2020)):
+        wide, adj, member = world(120, years, seed=seed)
+        found = random_cases(np.random.default_rng(seed + 9), len(member), 120)
+        p = md.Panel(with_drift(wide, found, per_day), adj, member, 2006)
+        return ev.Market(p), found
+
+    def test_vorteil_nach_der_meldung(self):
+        for drift in (0.0006, 0.0, -0.0006):
+            m, found = self.market(drift)
+            stock, p = (np.array(x) for x in zip(*found))
+            r = ev.measure(m, ev.cases(m, stock, p), 0.0, 2006, 2100)
+            self.assertEqual(int(np.sign(drift)) if abs(r["t"]) >= 3 else 0, int(np.sign(drift)), (drift, r))
+            if drift == 0:
+                self.assertLess(abs(r["t"]), 3)
+
+    def test_kein_gewinn_vor_dem_kauf(self):
+        """Ein Sprung bis einschließlich des Kaufschlusses darf nicht zählen."""
+        m, _ = self.market()
+        m.r[:], m.mean[:] = 0.0, 0.0
+        m.r[:502, 7] = 0.5
+        m.r[502, 7], m.r[561, 7], m.r[562, 7] = 0.01, 0.02, 0.4
+        e, each = ev.excess(m, [(7, 500)], 0.0)
+        self.assertAlmostEqual(each[0], 0.03)
+        self.assertAlmostEqual(e.sum(), 0.003)  # ein Fall belegt einen von zehn Plätzen
+
+    def test_kosten_und_laufende_faelle(self):
+        m, _ = self.market()
+        m.r[:], m.mean[:] = 0.0, 0.0
+        found = ev.cases(m, np.array([7, 7, 7, 8]), np.array([500, 520, 561, 510]))
+        self.assertEqual(found, [(7, 500), (8, 510), (7, 561)])
+        self.assertAlmostEqual(ev.excess(m, found, 0.0017)[0].sum(), -6 * 0.0017 / 10)
+
+    def test_nur_indexaktien(self):
+        m, _ = self.market()
+        m.member[:600, 3] = False
+        self.assertEqual(ev.cases(m, np.array([3, 3, -1]), np.array([500, 700, 700])), [(3, 700)])
+
+    def test_drei_kaeufer_binnen_dreissig_tagen(self):
+        day = lambda s: np.datetime64(s)
+        row = lambda who, done, known, amount=20_000: (4, who, day(done), day(known), amount)
+        frame = lambda *rows: pd.DataFrame(rows, columns=["aktie", "person", "gehandelt", "bekannt", "betrag"])
+        days = lambda *rows: [f"{d:%Y-%m-%d}" for d in ev.clusters(frame(*rows))["tag"]]
+        a, b = row("A", "2020-03-02", "2020-03-04"), row("B", "2020-03-10", "2020-03-12")
+        self.assertEqual(days(a, b, row("C", "2020-03-20", "2020-03-24")), ["2020-03-24"])  # zählt erst mit der dritten Meldung
+        self.assertEqual(days(a, b, row("C", "2020-04-20", "2020-04-22")), [])
+        self.assertEqual(days(a, b, row("B", "2020-03-20", "2020-03-24")), [])
+        self.assertEqual(days(a, b, row("C", "2020-03-20", "2020-03-24", 5_000)), [])
+        self.assertEqual(days(a, b, row("C", "2020-03-20", "2020-03-24", 5_000), row("C", "2020-03-23", "2020-03-25", 6_000)), ["2020-03-25"])
+
+    def test_kaeufe_lesen(self):
+        import duckdb
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "vorstand"
+            (base / "data" / "insider_filings").mkdir(parents=True)
+            db = duckdb.connect()
+            db.execute("""CREATE TABLE f AS SELECT * FROM (VALUES ('a', '0000000101', true, false, false), ('a', '0000000102', false, true, false),
+                ('b', '0000000103', false, false, false), ('c', '0000000104', true, false, true), ('d', '0000000105', false, true, NULL), ('e', '0000000106', true, true, false))
+                t(accession, ownerCik, isDirector, isOfficer, aff10b5One)""")
+            row = lambda acc, form="4", code="P", kind="nonderiv", price=50.0, shares=100.0, after=900.0, known="2020-03-05 04:59:59", cik="0000000007", t="XX": (
+                f"('{acc}', '{cik}', '{t}', NULL, '{form}', '{code}', '{kind}', 'A', TIMESTAMP '{known}', DATE '2020-03-02', {shares}, {price}, {after})")
+            rows = [row("a"), row("b"), row("c"), row("d", known="2020-03-10 04:59:59"), row("a", form="4/A"), row("a", code="S"), row("a", kind="deriv"), row("a", price=0.0),
+                    row("e", cik="0000000099", t="brk.b", shares=300.0), row("e", cik="0000000098", t="ZZ", shares=300.0)]
+            db.execute(f"""CREATE TABLE t AS SELECT * FROM (VALUES {', '.join(rows)}) t(accession, issuerCik, resolvedTicker, issuerTicker, formType, transactionCode, rowKind,
+                acquiredDisposed, availableAt, transactionDate, shares, pricePerShare, sharesOwnedFollowing)""")
+            db.execute(f"COPY f TO '{base}/data/insider_filings/2020.parquet' (FORMAT parquet)")
+            db.execute(f"COPY t TO '{base}/2020.parquet' (FORMAT parquet)")
+            got = ev.read_buys(Path(tmp), {7: 3}, {"BRK-B": 5}).sort_values("aktie")
+        # Kauf aus a (zwei Personen, zählt als eine), dieselbe Buchung in d zählt nicht noch einmal, b ist nur Großaktionär, c folgt einem Plan
+        self.assertEqual(got[["aktie", "person", "betrag"]].values.tolist(), [[3, "0000000101", 5000.0], [5, "0000000106", 15000.0]])
+        self.assertEqual(f"{got['bekannt'].iloc[0]:%Y-%m-%d}", "2020-03-04")  # 04:59:59 UTC ist noch der Vortag in New York
+
+    def test_meldungen_lesen(self):
+        import duckdb
+        m, _ = self.market()
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "meldungen").mkdir()
+            duckdb.connect().execute(f"""COPY (SELECT * FROM (VALUES ('0000000007', 'AA', 'as_of', DATE '2012-06-02', '5.02'), ('0000000007', 'AA', 'as_of', DATE '2012-06-02', '5.02'),
+                ('0000000009', 'BB', 'as_of', DATE '2012-06-04', '8.01'), ('0000000009', 'CC', 'carried_back', DATE '2012-06-04', '8.01'), ('0000000007', 'AA', 'as_of', DATE '2003-06-04', '5'))
+                t(cik, ticker, ticker_confidence, filed_date, item)) TO '{tmp}/meldungen/events.parquet' (FORMAT parquet)""")
+            got = ev.read_filings(Path(tmp), m, {7: 3}, {"BB": 5, "CC": 6}).sort_values("aktie")
+        monday = m.days.searchsorted(pd.Timestamp("2012-06-04"))
+        self.assertEqual(got.values.tolist(), [[3, monday, "5.02"], [5, monday, "8.01"]])  # Samstag zählt am Montag
+
+    def test_quartalszahlen_zaehlen_nicht(self):
+        rows = pd.DataFrame([(1, 100, "2.02"), (1, 102, "5.02"), (1, 103, "5.02"), (2, 100, "5.02"), (2, 100, "9.01")], columns=["aktie", "p", "art"])
+        self.assertEqual(ev.without_results(rows)[["aktie", "p", "art"]].values.tolist(), [[1, 103, "5.02"], [2, 100, "5.02"]])
+
+    def test_suche_und_bestaetigung(self):
+        m, found = self.market(-0.0008)
+        rng, last = np.random.default_rng(5), len(m.days) - 70
+        noise = pd.DataFrame({"aktie": rng.integers(0, 120, 3000), "p": rng.integers(300, last, 3000), "art": rng.choice(["1.01", "8.01"], 3000)})
+        rows = pd.concat([pd.DataFrame(found, columns=["aktie", "p"]).assign(art="4.02"), noise, noise.head(50).assign(art="3.01")])
+        r = ev.judge_kinds(m, rows)
+        self.assertNotIn("3.01", r["suche"])  # zu wenige Fälle
+        self.assertEqual((r["bestaetigung"]["4.02"]["richtung"], r["bestaetigung"]["4.02"]["urteil"]), ("meiden", "belegt"))
+        self.assertIn("4.02 alte Zahlen falsch: meiden, belegt", ev.report_kinds(r))
+        self.assertTrue(all(v["urteil"] != "belegt" for k, v in r["bestaetigung"].items() if k != "4.02"))
+
+
+if __name__ == "__main__":
+    unittest.main()
