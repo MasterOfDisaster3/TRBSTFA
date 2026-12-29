@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,366.00 |
+| Startkapital | 10,000.00 | 9,364.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,400.93 |
-| **Depotwert gesamt** | **10,037.29** | **9,400.93** |
+| Liquidität (Cash) | 10,037.29 | 9,398.92 |
+| **Depotwert gesamt** | **10,037.29** | **9,398.92** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9366 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (aufwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Kein sinnvoller Stop unter dem letzten Tief möglich
-- PSQ (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 343.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf eine vergleichende Analyse von Apple und Meta und weisen keine klaren Anhaltspunkte auf, die die laufende Strategie beeinflussen. Das Makrolagebild bleibt neutral, und die VIX-Index weist eine Abnahme auf, was Indikator für beruhigte Marktstimmung ist. Es gib)
+- MSFT (aufwaerts): hold – Kurs 463.73
+- NVDA (volatil): hold – Kurs 141.85
+- AMZN (aufwaerts): hold – Kurs 274.04
+- GOOGL (abwaerts): hold – Kurs 290.16
+- META (aufwaerts): hold – Kurs 729.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile beschreibt einen Vergleich von Apple und Meta von Analysten und weist auf unterschiedliche Perspektiven hin. Es gibt keinen direkten Einfluss auf Meta, der die laufende Strategie beeinflussen würde. Die Makroindikatoren weisen ein gemischtes Bild auf, und die Aktie hat sich in den le)
+- JPM (seitwaerts): hold – Kurs 311.42
+- XOM (aufwaerts): hold – Kurs 161.40
+- KO (aufwaerts): hold – Kurs 94.86
+- SPY (aufwaerts): hold – Kurs 738.58
+- SH (abwaerts): hold – Kurs 33.21
+- PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- TSLA (seitwaerts): hold – Kurs 385.83
+- PLTR (aufwaerts): hold – Kurs 206.82
+- COIN (abwaerts): hold – Kurs 98.08
+- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Sprachmodell: neu_pruefen (neue Entwicklung im Bereich OpenAI, der eine mögliche Nachfrage nach AMD-aktiven Produkten beeinflussen könnte)
+- SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
 
