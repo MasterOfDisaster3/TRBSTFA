@@ -69,5 +69,6 @@ Woche später, und ein Abschlag von 30 % auf jede Aktie, die von der Börse vers
   2019 für sich im Plus liegen.
 - Kurse kleiner Firmen enthalten Fehler. Sprünge über 150 % oder unter -75 %, die binnen fünf Tagen zurückgehen, werden entfernt. Ein bleibender Tagessprung
   über 300 % oder unter -95 % ist fast immer eine vergessene Umrechnung und zählt als Rendite null. Nach Abspaltungen verrechnet Yahoo alte Dividenden falsch
-  und erfindet Gewinne. Fällt der Kurs bei einer Ausschüttung über 8 % nicht einmal halb so stark wie nötig, zählt nur die Bewegung des Kurses. Alles drei
-  wird gezählt.
+  und erfindet Gewinne. Fällt der Kurs bei einer Ausschüttung über 8 % nicht einmal halb so stark wie nötig, zählt nur die Bewegung des Kurses. Seit 2024
+  rechnet Yahoo Kapitalerhöhungen einige Tage zu früh ein und erfindet einen Sturz. Der Wechsel von echten zu krummen Kursen verrät den Tag, er zählt null.
+  Alles wird gezählt. Kleine falsche Ausschüttungen bleiben und schönen die Renditen aller Aktien um geschätzt 0,2 % pro Jahr.

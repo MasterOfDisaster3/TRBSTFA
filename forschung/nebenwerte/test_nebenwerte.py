@@ -38,6 +38,21 @@ def test_falsch_verrechnete_dividende_zaehlt_nicht_eine_echte_schon():
     assert wrong == 2 and r == pytest.approx([0.01, 1 / 101, 80 / 102 * 4 / 3 - 1, 1 / 80, 1 / 81])
 
 
+def test_zu_frueh_umgerechnete_kapitalerhoehung():
+    rng = np.random.default_rng(1)
+    real = np.round(np.cumsum(rng.normal(0, 0.4, 60)) + 80, 2)
+    day = pd.bdate_range("2025-01-01", periods=60).to_numpy()
+    shown = real.copy()
+    shown[30:36] *= 0.61803  # ab Tag 30 schon umgerechnet, Stichtag erst Tag 36
+    shown[36:] = np.round(real[36:] * 0.61803, 2)
+    fixed, n = nw.too_early(day, np.float32(shown).astype(float), shown)
+    r = fixed[1:] / fixed[:-1] - 1
+    assert n == 1 and r[29] == 0 and np.abs(r).max() < 0.03 and np.allclose(np.delete(r, 29), np.delete(shown[1:] / shown[:-1] - 1, 29))
+    right = np.concatenate((real[:36] * 0.61803, np.round(real[36:] * 0.61803, 2)))  # richtig umgerechnet: alles vor dem Stichtag
+    assert nw.too_early(day, right, right)[1] == 0 and nw.too_early(day, real, real)[1] == 0
+    assert nw.exact(np.float32([0.1234, 7.045, 45.2, 512.5, 1890.0]).astype(float)).all()
+
+
 def test_merkmale_kennen_nur_die_vergangenheit():
     d = daily()
     fx = pd.Series(1.0, pd.date_range("2003-01-01", "2026-12-31"))

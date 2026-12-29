@@ -65,3 +65,12 @@ Kosten, denn etwas nicht zu kaufen, kostet nichts.
 - Falsch verrechnete Ausschüttungen werden wie bei den kleinen Firmen berichtigt.
 - Zusätzlich werden beide Schätzungen nach Genauigkeit zusammengefasst. **Belegt** ist eine Aussage auch, wenn sie dort t = -3,5 erreicht und in beiden
   Ländern beide Hälften negativ sind.
+- **Zu früh umgerechnet:** Seit 2024 rechnet Yahoo Kapitalerhöhungen und Abspaltungen drei bis acht Handelstage zu früh ein und lässt die Kurse davor stehen.
+  So entsteht ein Sturz, den es nie gab, bei Bonava -40 % statt +6 % in einer Woche. Das trifft oft Firmen mit Leerverkäufern und würde die These künstlich
+  stützen. Eine feste Regel erkennt solche Tage am Wechsel von echten zu krummen Kursen, sie zählen als null. Keine Einzelliste, damit niemand unbewusst
+  auswählt.
+- Vier Wochen mit fehlenden großen Ausschüttungen zählen nicht: Kinnevik (November 2019, Juni 2024), MTG (Juni 2022), Tele2 (Mai 2013).
+- Drei Wochen nach Kapitalerhöhungen mit riesigen Kursgewinnen, die so kaum jemand erzielen konnte (Intrum, Viaplay, Xbrane), bleiben drin. Sie sprechen gegen
+  die These, und sie zu streichen, würde ihr helfen.
+- **Frankreich wird mit denselben Berichtigungen noch einmal gerechnet,** weil der Fehler auch dort steckt (Clariane, Eutelsat, Alstom) und das erste Ergebnis
+  zugunsten der These verzerrt. Beide Zahlen werden berichtet, es gilt die berichtigte.

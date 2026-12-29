@@ -2,7 +2,8 @@
 
 Aufruf: python leerverkaeufer.py ORDNER laden            Kurse nach ORDNER/short/roh/kurse, langsam
         python leerverkaeufer.py ORDNER nur-abdeckung    zählt nur
-        python leerverkaeufer.py ORDNER                  Nordeuropa, übernimmt Frankreich aus leerverkaeufer.json
+        python leerverkaeufer.py ORDNER                  Schweden und Niederlande, mit frankreich davor nur Frankreich
+Das jeweils andere Ergebnis kommt aus leerverkaeufer.json.
 Liest ORDNER/short: die Meldungen, kuerzel_LAND.csv (isin, kuerzel) und die Kurse.
 """
 
@@ -29,7 +30,9 @@ SPLIT, NONSENSE = 2020, 25.0  # Meldungen über 25 % sind Tippfehler
 LEAST_TURNOVER = {"fr": 1e6, "nl": 1e6, "se": 1e7}  # Euro und Kronen je Woche
 FORGOTTEN = 730  # Tage, nach denen eine nie geschlossene Meldung nicht mehr zählt
 WRONG_WEEKS = [("ATO.PA", "2024-11-08", "2024-12-06"), ("EMEIS.PA", "2023-11-10", "2023-12-01"), ("ALNEV.PA", "2022-01-28", "2022-02-04"),
-               ("VIV.PA", "2024-12-06", "2024-12-13")]  # falsch umgerechnet, bei VIV fehlt der Wert der Abspaltungen; festgelegt vor der ersten Rendite
+               ("VIV.PA", "2024-12-06", "2024-12-13"), ("KINV-B.ST", "2019-11-08", "2019-11-15"), ("KINV-B.ST", "2024-05-31", "2024-06-07"),
+               ("MTG-B.ST", "2022-06-10", "2022-06-17"), ("TEL2-B.ST", "2013-05-08", "2013-05-17")]
+# Festgelegt vor der ersten Rendite. ATO, EMEIS und ALNEV sind falsch umgerechnet, bei den anderen fehlt eine große Ausschüttung in den Daten.
 PROVEN, TRACE, LAG = 3.5, 2.0, 8
 KINDS = {"leer": "mit Leerverkäufern", "stark": "Summe ab 3 %", "beendet": "gerade beendet"}
 
@@ -187,7 +190,8 @@ def prices(folder: Path, symbols: list[str]) -> tuple[pd.DataFrame, pd.DataFrame
             d = pd.DataFrame(list(csv.DictReader(fh)))
         d = d.set_index(pd.DatetimeIndex(d.pop("date"))).astype(float)
         d = d[~d.index.duplicated(keep="last")]
-        parts["adj"][s] = pd.Series(nw.dividends(d["close"].to_numpy(), d["adj"].to_numpy())[0], d.index)
+        close = d["close"].to_numpy()
+        parts["adj"][s] = pd.Series(nw.too_early(d.index.to_numpy(), close, nw.dividends(close, d["adj"].to_numpy())[0])[0], d.index)
         parts["umsatz"][s] = d["close"] * d["volume"]
     adj, turnover = (pd.DataFrame(parts[k]).sort_index() for k in ("adj", "umsatz"))
     busy = adj.notna().sum(axis=1) >= 0.3 * adj.notna().sum(axis=1).rolling(20, min_periods=1).max()  # Feiertage mit einzelnen Kursen
@@ -247,4 +251,4 @@ if __name__ == "__main__":
     if "laden" in sys.argv:
         ke.load_all(where / "short" / "roh", sorted({s for codes, *_ in COUNTRIES.values() for s in names(where, codes)["kuerzel"]}))
     else:
-        main(where, "nur-abdeckung" in sys.argv)
+        main(where, "nur-abdeckung" in sys.argv, "Frankreich" if "frankreich" in sys.argv else "Schweden und Niederlande")

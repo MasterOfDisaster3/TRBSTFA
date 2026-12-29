@@ -95,6 +95,25 @@ def dividends(close: np.ndarray, adj: np.ndarray) -> tuple[np.ndarray, int]:
     return adj * np.append(np.cumprod(lift[::-1])[::-1], 1.0), int(wrong.sum())
 
 
+def exact(close: np.ndarray) -> np.ndarray:
+    """Wahr, wenn der Kurs auf einer Handelsstufe liegt, also so an der Börse stand. Umgerechnete Kurse sind krumm."""
+    digits = np.select([close < 5, close < 50, close < 500], [4, 3, 2], 1)
+    scaled = close * 10.0 ** digits
+    return np.abs(scaled - np.rint(scaled)) <= np.maximum(2e-7 * scaled, 1e-6)
+
+
+def too_early(day: np.ndarray, close: np.ndarray, adj: np.ndarray) -> tuple[np.ndarray, int]:
+    """(Kurse, überbrückte Tage). Seit 2024 rechnet Yahoo Kapitalerhöhungen und Abspaltungen einige Tage zu früh ein und lässt die Kurse davor stehen.
+
+    So entsteht ein Sturz, den es nie gab. Zu erkennen am Wechsel von echten zu krummen Kursen, richtig wäre nur der umgekehrte. Der Tag zählt null."""
+    adj, real, found = adj.copy(), exact(close), 0
+    for t in np.flatnonzero(real[4:-2] & ~real[5:-1] & ~real[6:] & (day[5:-1] >= np.datetime64("2024-01-01"))) + 5:
+        if real[t - 5:t].sum() >= 4:
+            adj[:t] *= adj[t] / adj[t - 1]
+            found += 1
+    return adj, found
+
+
 def clean(adj: np.ndarray) -> tuple[np.ndarray, np.ndarray, int, int]:
     """(Kurse, brauchbare Tage, entfernte Ausreißer, überbrückte Sprünge).
 
@@ -120,9 +139,10 @@ def half_spread(high: np.ndarray, low: np.ndarray, close: np.ndarray) -> np.ndar
     return np.concatenate((np.sqrt(np.maximum(4 * (c[:-1] - mid[:-1]) * (c[:-1] - mid[1:]), 0)) / 2, [np.nan]))
 
 
-def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[dict[str, np.ndarray], tuple[int, int, int]]:
+def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[dict[str, np.ndarray], tuple[int, int, int, int]]:
     """Je Monat, was am Monatsende bekannt war, und die Kurse der Ausführung danach. d: high, low, close, adj, volume."""
     paid, wrong = dividends(d["close"].to_numpy(), d["adj"].to_numpy())
+    paid, early = too_early(d.index.to_numpy(), d["close"].to_numpy(), paid)
     fixed, ok, spikes, bridged = clean(paid)
     d = d.assign(adj=fixed)[ok]
     rate = fx.reindex(d.index, method="ffill").to_numpy()
@@ -149,7 +169,7 @@ def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[di
             out[key][i] = adj[hit[0]] if bought else adj[np.searchsorted(day, a) - 1]
             if key == "exec":
                 out["alive"][i] = 1.0 if bought else 0.0
-    return out, (spikes, bridged, wrong)
+    return out, (spikes, bridged, wrong, early)
 
 
 def simulate(score: np.ndarray, buy: np.ndarray, keep: np.ndarray, can: np.ndarray, r: np.ndarray, cost: np.ndarray, extra: np.ndarray,
@@ -301,7 +321,7 @@ def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodInde
         fx[cur] = rate(cur)
     if "GBp" in {v["waehrung"] for v in info.values()}:
         fx["GBp"] = rate("GBP") / 100
-    parts, country, errors, short = [], [], np.zeros(3, int), 0
+    parts, country, errors, short = [], [], np.zeros(4, int), 0
     for s, v in info.items():
         path = folder / "europa" / "kurse" / f"{s}.csv.gz"
         d = read(path) if path.exists() else pd.DataFrame()
@@ -315,7 +335,7 @@ def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodInde
     x = {k: np.column_stack([p[k] for p in parts]) for k in parts[0]}
     return x, np.array(country), months, [f"{len(parts)} Aktien mit Kursen, {short} ohne oder mit zu kurzer Reihe",
                                           f"{errors[0]} Tage als Ausreißer entfernt, {errors[1]} bleibende Sprünge überbrückt, "
-                                          f"{errors[2]} falsch verrechnete Ausschüttungen berichtigt"]
+                                          f"{errors[2]} falsch verrechnete Ausschüttungen und {errors[3]} zu früh umgerechnete Tage berichtigt"]
 
 
 def coverage(p: Panel) -> list[str]:
