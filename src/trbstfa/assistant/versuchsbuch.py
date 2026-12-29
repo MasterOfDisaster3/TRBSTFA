@@ -31,9 +31,9 @@ BEKANNT = (
     "Keine getestete Regel schlug einfaches Halten aller Indexaktien (rund 12 % im Jahr).",
     "26 bekannte Lagen (RSI, neue Hochs und Tiefs, Kurslücken, Bollinger, MACD, Ichimoku, Fibonacci, Kreuzungen, Volumen, Panik) mit je vier Stops "
     "auf 35 Aktien, 2017 bis 2023: Mit Ziel im doppelten Abstand des Stops ist keine belegt. Weitere Stops machen es schlechter.",
-    "Kauf nach Kursverlusten (5 % Minus in drei Tagen, RSI 2 unter 10 in volatiler Lage mit und ohne hohen Umsatz, 20 % unter dem Hoch mit Wende, "
-    "Wochenverlust nach starkem Halbjahr): auf 301 bis 585 neuen Aktien nicht belegt, nach Kosten -0,7 bis +0,4 % gegen den Markt. Auch 20 oder 60 Tage zu halten hilft nicht. Was wie "
-    "eine Erholung der Aktie aussieht, ist meist die des ganzen Markts, kommt aus den Krisen 2008/09 und 2020 oder von Aktien, die heute noch im Index sind.",
+    "Kauf nach Kursverlusten (5 % Minus in drei Tagen, RSI 2 unter 10 mit und ohne hohen Umsatz, 20 % unter dem Hoch mit Wende, Wochenverlust nach starkem Halbjahr, "
+    "über 3 % Minus am Freitag): auf 301 bis 585 neuen Aktien nicht belegt, nach Kosten -0,7 bis +0,4 % gegen den Markt. 20 oder 60 Tage zu halten hilft nicht, der "
+    "Freitag ist nicht besser als andere Tage. Was wie eine Erholung aussieht, ist meist die des ganzen Markts, kommt aus 2008/09 und 2020 oder von Aktien, die heute noch im Index sind.",
     "Jahreswechsel: Große Aktien über 30 % unter dem Jahreshoch erholen sich in den ersten fünf Handelstagen um Neujahr rund 1 % besser als an anderen "
     "Monatsenden, belegt ab 1927 und auf 301 anderen Aktien. Als Handelsregel (10 oder 20 Tage mit Stop) ab 2024 durchgefallen, diese Jahre sind verbraucht.",
     "Branchen, die nach einem starken Halbjahr pausieren: von 1946 bis 2002 nach 20 Tagen +0,53 % vor dem Markt, von 2003 bis 2023 nur noch +0,08 % (p 0,40). Was "
@@ -41,10 +41,8 @@ BEKANNT = (
     "Firmendaten bei großen US-Aktien: Ranglisten und Körbe aus Quartalszahlen, Käufe von Vorständen, Pflichtmeldungen (8-K), geänderte Berichtstexte, "
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
     "Kurssturz ohne Pflichtmeldung und Rücksetzer nach gut aufgenommenen Quartalszahlen: auf 200 Aktien auffällig, auf 532 anderen Firmen nach festem Plan nicht "
-    "bestätigt. Aktien erholen sich nach einem Sturz mit und ohne Meldung ähnlich. Nicht mit anderen Schwellen oder Haltedauern wiederholen. Auch der Inhalt "
-    "der Meldung und volle Berichtstage brachten in 18 Vermutungen nichts, der Vergleich mit den Wettbewerbern in 17 auch nicht. Was dort nach 10 oder 60 Tagen auffiel, war bei den geplanten 20 weg.",
-    "Kauf nach einem Tagesverlust über 3 % am Freitag (Verkaufsdruck vor dem Wochenende): auf 532 anderen Firmen nach festem Plan nicht bestätigt. Nach 10 Tagen nur "
-    "+0,08 % mehr als nach demselben Verlust an anderen Tagen (p 0,29), als Strategie hinter dem Markt. Nicht mit anderen Tagen oder Schwellen wiederholen.",
+    "bestätigt. Auch Inhalt der Meldung, volle Berichtstage (18 Vermutungen) und Vergleich mit den Wettbewerbern (17) brachten nichts. Nicht mit anderen Schwellen "
+    "oder Haltedauern wiederholen.",
     "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen über 5 Tage bis 12 Monate, Schwankung, Beta, größter Tagesgewinn, Marktbreite, VIX): "
     "kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
