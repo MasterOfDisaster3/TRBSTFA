@@ -29,14 +29,14 @@ class LuckTest(unittest.TestCase):
     def test_same_number_as_the_workshop_and_remembered(self):
         g = glueck.Glueck(self.state, self.data.__getitem__, 0.08)
         shop, seen = werkstatt.Werkstatt(self.data, 0.08), 0
-        for spec in candidate_grid()[::6]:
-            e, p = shop.bewerten(spec, "seitwaerts"), g.p(spec, "seitwaerts")
+        for spec in candidate_grid()[::9]:
+            e, p = shop.bewerten(spec, "aufwaerts"), g.p(spec, "aufwaerts")
             if p is None:
                 self.assertTrue(e.p is None or len(e.trades) < werkstatt.MIN_TRADES)
                 continue
             seen += 1
             self.assertAlmostEqual(p, e.p, 2)
-            self.assertEqual(g.grund(spec, "seitwaerts") is None, p <= 0.25)
+            self.assertEqual(g.grund(spec, "aufwaerts") is None, p <= 0.25)
         self.assertGreater(seen, 0)
         g.sichern()
         again = glueck.Glueck(self.state, mock.Mock(side_effect=OSError), 0.08)

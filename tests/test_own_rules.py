@@ -84,7 +84,7 @@ class OwnRulesTest(unittest.TestCase):
         spec = ideas.choose(rule=rule())
         ideas.queue_idea(self.home.ideas, spec, "privater Grund", {"verluste_in_folge": 4, "verlust_pct": -7}, "Geheimer Name")
         with mock.patch.object(lab, "MIN_TEST_TRADES", 1), mock.patch.object(lab, "MIN_TRAIN_TRADES", 3):  # kurze Testreihe
-            run_lab(self.home.state, ["AAA"], fetch=lambda s: self.bars)
+            run_lab(self.home.state, ["AAA"], fetch=lambda s: self.bars, luck=mock.Mock(**{"grund.return_value": None, "bereit.return_value": False}))
         repertoire = json.loads((self.home.state / "repertoire.json").read_text())
         regime, entry = next((r, e) for r, e in repertoire["AAA"].items() if e["family"] == RULE)
         self.assertEqual((StrategySpec.of(entry), entry["widerlegt_wenn"]), (spec, {"verluste_in_folge": 4, "verlust_pct": -7.0}))

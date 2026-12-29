@@ -95,5 +95,8 @@ Vorwissen mit. Daraus folgt je Strategie und Marktlage der Stand: `erprobung` (u
 Das Labor nimmt keine pausierten auf, der Bot kauft damit nicht. Beobachtet werden sie weiter, damit sie das Gegenteil beweisen können.
 Solange nichts bewährt ist, läuft der Testbetrieb (`testbetrieb.py`): Er entwirft je Marktlage Versuche, wandelt vorhandene ab und wirft
 schwache hinaus. Der Bot kauft im Paper-Trading reihum danach, immer mit Grundregel 2:1 und Risikoprüfung, nie mit Echtgeld (`Broker.spielgeld`).
+Hinein kommt nur, was die Glücksgrenze hält (`glueck.py`): In den Jahren vor 2024 darf das Ergebnis zu höchstens 25 % auch Zufall sein
+(`werkstatt.MAX_GLUECK`), gemessen wie in der Werkstatt. Dasselbe gilt fürs Repertoire. Die Zahl gilt je Strategie. Da der Bot Hunderte
+Entwürfe durchsieht, sind unter den bestandenen trotzdem viele Glückstreffer, die Grenze ist kein Beweis. Die Zahlen merkt sich `data/glueck.json`.
 Weil unter Hunderten Versuchen immer einer gut aussieht, zählt für „bewährt“ nur, was nach dem Start eines Versuchs geschah.
 `learn.gelernt` macht daraus Sätze mit Beleg für App, Terminal und KI. In `state/lernbuch.json` stehen nur Mittelwerte und Prozentwerte, keine Kurse.

@@ -22,9 +22,9 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 
 | Bereich | Dateien |
 | --- | --- |
-| Bot im Dauerbetrieb | `monitor.py`, `paper_runner.py`, `engine.py`, `risk.py`, `levels.py`, `betrieb.py` (welcher Bot läuft, und nur einer) |
+| Bot im Dauerbetrieb | `monitor.py`, `paper_runner.py`, `engine.py`, `risk.py`, `levels.py`, `spruenge.py` (Splits und falsche Kurssprünge), `betrieb.py` (welcher Bot läuft, und nur einer) |
 | Broker: Schnittstelle, Profile, Konten, Wechsel | `broker/`, `paths.py` (welcher Ordner öffentlich ist und welcher privat) |
-| Labor und Strategien | `lab.py`, `backtest.py`, `strategies.py`, `rules.py` (eigene Regeln der KI), `ideas.py`, `regime.py`, `lernen.py` (was taugt, was wird aussortiert), `testbetrieb.py` (Versuche im Paper-Trading, solange nichts bewährt ist), `learn.py` (Nachbetrachtung, Erkenntnisse in Sätzen) |
+| Labor und Strategien | `lab.py`, `backtest.py`, `strategies.py`, `rules.py` (eigene Regeln der KI), `ideas.py`, `regime.py`, `lernen.py` (was taugt, was wird aussortiert), `testbetrieb.py` (Versuche im Paper-Trading, solange nichts bewährt ist), `glueck.py` (höchstens ein Viertel Glück), `learn.py` (Nachbetrachtung, Erkenntnisse in Sätzen) |
 | Forschung des Denkers: Vermutungen messen, auf neuen Aktien nachrechnen, Versuchsbuch, welche KI forscht | `werkstatt.py`, `gegenprobe.py`, `assistant/forschung.py`, `assistant/versuchsbuch.py`, `assistant/forscher.py` |
 | Denker: Gespräch, Werkzeuge, Modelle | `assistant/` (`tools.py`, `session.py`, `providers.py`, `prompt.py`, `thinker.py`) |
 | KI-Anbieter: an und aus, Reihenfolge, Wechsel, Claude Code und Codex | `assistant/anbieter.py`, `assistant/programs.py`, `assistant/program_provider.py` |
