@@ -177,7 +177,9 @@ trbstfa paper-step --state state   # einen Handelstag mit Spielgeld verarbeiten
   Budgets verliert.
 - **Lernen:** Alle Strategien laufen auf dem Papier mit, auf jeder überwachten Aktie, gemessen am S&P 500 in denselben Tagen
   (`lernen.py`). Was über viele Aktien nachweislich schlechter war als der Markt, kommt nicht ins Repertoire. Bisher ist keine
-  Strategie nachweislich besser (`forschung/lernen/ERGEBNIS.md`), der Bot kauft deshalb selten.
+  Strategie nachweislich besser (`forschung/lernen/ERGEBNIS.md`).
+- **Testbetrieb:** Solange nichts bewährt ist, probiert der Bot im Paper-Trading Versuche aus (`testbetrieb.py`), je Marktlage bis zu 24:
+  vorhandene Strategien mit einer Zusatzbedingung und ganz neue Regeln, dazu die Ideen der KI. Schwache fallen heraus, neue rücken nach.
 - **Dauerbetrieb:** `.github/workflows/paper-trading.yml` läuft Mo–Fr nach
   US-Börsenschluss auf GitHub-Servern, das Labor montags. Der Zustand (Repertoire,
   Paper-Konto, Journal, Berichte) liegt im Branch `paper-state`. Er ist öffentlich und enthält weder Schlagzeilen noch Kursreihen; das Dashboard liegt deshalb in `data/`.

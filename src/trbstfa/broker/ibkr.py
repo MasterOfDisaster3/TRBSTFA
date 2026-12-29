@@ -68,6 +68,7 @@ def _tick(price: float, tick: Decimal, rounding: str) -> float:
 
 class IBKRBroker(Broker):
     id = "ibkr"
+    spielgeld = True  # verbindet sich nur mit einem Papierkonto
 
     def __init__(self, data: dict, fees: FeeModel, budget: float, *, port: int = 4002, client_id: int = 17,
                  refuse: Callable[[str], str | None] = lambda symbol: None, save: Callable[[dict], None] = lambda data: None,

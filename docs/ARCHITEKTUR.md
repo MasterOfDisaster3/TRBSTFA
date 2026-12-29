@@ -73,4 +73,7 @@ Der Bot lernt nicht aus einzelnen eigenen Trades, dafür sind es zu wenige. Jede
 allen überwachten Aktien nach und vergleicht jeden Trade mit dem S&P 500 in denselben Tagen. `wissen.json` bringt dasselbe für 2003 bis 2026 als
 Vorwissen mit. Daraus folgt je Strategie und Marktlage der Stand: `erprobung` (unbewiesen), `bewaehrt` oder `pausiert` (nachweislich schlechter).
 Das Labor nimmt keine pausierten auf, der Bot kauft damit nicht. Beobachtet werden sie weiter, damit sie das Gegenteil beweisen können.
+Solange nichts bewährt ist, läuft der Testbetrieb (`testbetrieb.py`): Er entwirft je Marktlage Versuche, schärft die, die vorn liegen, und wirft
+schwache hinaus. Der Bot kauft im Paper-Trading reihum danach, immer mit Grundregel 2:1 und Risikoprüfung, nie mit Echtgeld (`Broker.spielgeld`).
+Weil unter Hunderten Versuchen immer einer gut aussieht, zählt für „bewährt“ nur, was nach dem Start eines Versuchs geschah.
 `learn.gelernt` macht daraus Sätze mit Beleg für App, Terminal und KI. In `state/lernbuch.json` stehen nur Mittelwerte und Prozentwerte, keine Kurse.
