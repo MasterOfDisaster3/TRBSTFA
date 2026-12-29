@@ -101,7 +101,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9363999660652172,
+  "fx_rate_to_eur": 0.9365000101033748,
   "last_equity": 10037.2891699028,
   "equity_curve": [
     {
@@ -3299,6 +3299,10 @@
     {
       "time": "2026-12-29T09:24:31+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T09:29:34+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3850,6 +3854,7 @@
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97"
     ],
     "NVDA": [
+      "1c83e735-39f1-368c-9ff6-3c0b0968e5b7",
       "768d7af1-50bb-34d1-89c1-c51276463797",
       "29ab2f41-9865-32b4-9352-f57b766428a1",
       "214371e7-6ca9-3bd1-a081-eba4a1111a1b",
@@ -3863,10 +3868,10 @@
       "2f4e7293-01d5-3f71-a66e-a5de849c75cc",
       "439e406c-efbd-3a4a-99d3-e282158942bb",
       "48b9d141-81f5-3ff0-bfe6-0c43a47ff2a6",
-      "8e823e65-c210-34e5-be89-87c000bd74a4",
       "1f34df9a-a7e7-3bae-8822-d45dc3fc7684",
       "a4b17be9-6b1c-30ac-9542-dc00cc7f957a",
       "f13bbef5-457b-349c-9c1b-615c76088435",
+      "8e823e65-c210-34e5-be89-87c000bd74a4",
       "174a641b-7e13-39fa-8fa8-75caba0fdbb7",
       "c91e424b-4119-356c-bb3f-699f917be347",
       "54354c46-89d6-3854-a426-a9513b407099",
@@ -4148,10 +4153,10 @@
       "f32d384f-6ecb-3a19-86e4-cd4cc97a48d7",
       "65c4f74d-2728-366b-973f-54256c112963",
       "4d9dac64-0066-30a1-9a01-bdda83405af1",
-      "09b20f7b-2ec9-3d50-86ba-030d74dbea9f",
-      "a58e0495-f087-35d5-9f31-a5d7f3d84a1d"
+      "09b20f7b-2ec9-3d50-86ba-030d74dbea9f"
     ],
     "AMZN": [
+      "a04c3d9c-f841-3274-b6a4-4a2f620cbbd2",
       "174a641b-7e13-39fa-8fa8-75caba0fdbb7",
       "288ac485-3777-358a-bf0b-4c4f973ffbdd",
       "1b074c9e-d97e-3349-8089-9d5b44824d6e",
@@ -4450,8 +4455,7 @@
       "dadc4424-0c06-3175-89b9-521a823f7b70",
       "9b1ba242-114b-3cd4-bd59-60b5a86021f0",
       "2c2e6c57-89ef-3789-9f20-a11f806956f8",
-      "5610f27f-44a1-3fbc-977c-e33b689e6b21",
-      "d9b81adc-5fd8-46d3-a547-144d6cce580c"
+      "5610f27f-44a1-3fbc-977c-e33b689e6b21"
     ],
     "GOOGL": [
       "d6cfce8c-d3e2-4537-9293-b010d153b444",
@@ -5471,8 +5475,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6026,24 +6030,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:29:03+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T17:29:04+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:29:15+00:00",
       "symbol": "TSLA",
@@ -7944,6 +7930,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T09:29:07+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T09:29:08+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile referenziert zukünftige Vorhersagen und hat keinen direkten Kursbeinfluss. Die Makrodaten weisen gemischte Trends auf, aber sie sind noch nicht sichtbar in der Tageskursentwicklung. Die aktuelle Lage zeigt keine eindeutigen Anzeichen für eine Änderung der Strategie.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8037,7 +8042,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T09:24:31+00:00",
+    "time": "2026-12-29T09:29:34+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
