@@ -4,14 +4,14 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,356.00 |
+| Startkapital | 10,000.00 | 9,361.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,390.89 |
-| **Depotwert gesamt** | **10,037.29** | **9,390.89** |
+| Liquidität (Cash) | 10,037.29 | 9,395.91 |
+| **Depotwert gesamt** | **10,037.29** | **9,395.91** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9356 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9361 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
@@ -19,16 +19,16 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9356 EUR.
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
 - META (aufwaerts): hold – Kurs 729.11
-- JPM (seitwaerts): hold – Kurs 311.42; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
 - SPY (aufwaerts): hold – Kurs 738.58
 - SH (abwaerts): hold – Kurs 33.21
 - PSQ (abwaerts): hold – Kurs 26.38
 - ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83
+- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder auf einen klaren positiven noch negativen Einfluss auf Tesla hin. Die erwähnten Risiken sind spezifisch und könnten langfristig relevant sein, aber sie sind für die laufende Strategie nicht kursrelevant. Der VIX-Index weist eine geringe Volatilität auf, was auch keine E)
 - PLTR (aufwaerts): hold – Kurs 206.82
-- COIN (abwaerts): hold – Kurs 98.08; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Robinhood und weist auf erhöhte Risiken hin, aber es gibt kein direktes Verbindung zu COIN. Die aktive Strategie rechnet auf dem Tageskerzenrahmen und die nächste Kerze ist noch nicht abgeschlossen.)
+- COIN (abwaerts): hold – Kurs 98.08
 - AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
 
