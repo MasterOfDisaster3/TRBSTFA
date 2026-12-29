@@ -74,8 +74,24 @@ Zufall ein Wert um 1,9 zu erwarten.
 | 41 bis 70 | 24.769 | +0,41 % | 32 % | 1,04 | 5 % |
 
 Käufe kurz vor einem Bericht gehen nicht schlechter aus. Wird der Stop ausgelöst, ist der Verlust dort aber im Schnitt 14 % größer als geplant statt 7 %. Wer
-das Risiko je Trade festlegt, sollte das einrechnen. Dass solche Käufe sogar besser liefen, war nicht vorhergesagt und wird in Teil 5 an anderen Aktien geprüft.
+das Risiko je Trade festlegt, sollte das einrechnen. Dass solche Käufe sogar besser liefen, war nicht vorhergesagt und bestätigte sich nicht (Teil 5).
 Der erwartete Termin lag bei 90 % der Signaltage höchstens fünf Handelstage daneben.
+
+## Teil 5: Kauf kurz vor dem Bericht, Bestätigung an neuen Aktien (Stand `22a8d91`, ein Lauf)
+
+| Aktien | Vergleich | Unterschied je Trade | t | Hälften |
+| --- | --- | --- | --- | --- |
+| neue (entscheiden) | andere Käufe desselben Tages | -0,05 % | -0,27 | -0,05 % und -0,05 % |
+| neue (entscheiden) | alle Aktien halten, dieselben Tage | -0,25 % | -1,57 | -0,08 % und -0,33 % |
+| S&P 500 | andere Käufe desselben Tages | +0,48 % | 2,40 | +0,45 % und +0,50 % |
+| S&P 500 | alle Aktien halten, dieselben Tage | +0,01 % | 0,03 | -0,31 % und +0,24 % |
+
+**Urteil: nein.** Der auffällige Wert aus Teil 4 wiederholt sich an 648 neuen Aktien mit 2.815 Käufen nicht. Auch beim S&P 500 waren diese Käufe nur besser als andere
+Käufe nach denselben Regeln, nicht besser als einfaches Halten.
+
+Von 1.000 gezogenen Firmen hatten 946 Kurse, die meisten übrigen wurden 2026 übernommen. Acht gezogene Firmen standen früher unter anderem Kürzel im S&P 500 (VYX, CAR, VAL,
+CVSA, VIAV, BFH, FHI, TNL). Sie hatten in keinem früheren Test Kurse aus ihrer Indexzeit, die Ziehung blieb deshalb unverändert. Alle 24 Tagessprünge über +100 %
+oder unter -70 % wurden vor dem Lauf angesehen, offensichtliche Datenfehler waren nicht dabei.
 
 ## Was daraus folgt
 
@@ -83,4 +99,4 @@ Der erwartete Termin lag bei 90 % der Signaltage höchstens fünf Handelstage da
   Tests aus Kursen (`../timeframes`, `../rangliste`, `../lernen`).
 - Die Art der Meldung allein sagt nichts über die Richtung. Was drinsteht, wurde nicht geprüft.
 - Bekannte Grenzen: 82 von 7.967 Indexjahren ohne Meldungen (vor allem Zweitaktien wie GOOG und NWS), Kurse verschwundener Firmen fehlen zum Teil.
-- Versuche in diesem Ordner bisher: fünf Körbe, eine Regel zu Käufen, elf Arten von Meldungen, zwei Aussagen zu Käufen vor Berichten.
+- Versuche in diesem Ordner bisher: fünf Körbe, eine Regel zu Käufen, elf Arten von Meldungen, vier Aussagen zu Käufen vor Berichten.
