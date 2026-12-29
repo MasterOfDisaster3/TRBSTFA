@@ -14,11 +14,11 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9373 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.76
-- MSFT (aufwaerts): hold – Kurs 463.73
+- MSFT (aufwaerts): hold – Kurs 463.73; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten auf einen Capex-Slowdown hin, der Microsoft und Meta potenziell vorteilhaft sein könnte. Dieses Ereignis hat weder klare positive noch negative Folgen und ist nicht spezifisch genug, um die laufende Strategie zu ändern. Derzeitige Trends und Risiken blieben erhalten.)
 - NVDA (volatil): hold – Kurs 141.85
 - AMZN (aufwaerts): hold – Kurs 274.04
 - GOOGL (abwaerts): hold – Kurs 290.16
-- META (aufwaerts): hold – Kurs 729.11
+- META (aufwaerts): hold – Kurs 729.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf eine Meinung, die ein Capex-Slowdown positiv für Microsoft und Meta betrachtet. Dies ist ein spezifischeres Thema und hat keine direkten, kürzfristigen Auswirkungen auf die Meta-Aktie, da die Strategie auf Tageskerzen basiert, und die Lage ist bereits neutral. Die zu)
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86

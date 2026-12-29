@@ -3223,6 +3223,10 @@
     {
       "time": "2026-12-29T07:49:25+00:00",
       "equity": 10037.29
+    },
+    {
+      "time": "2026-12-29T07:54:33+00:00",
+      "equity": 10037.29
     }
   ],
   "start_capital": 10000.0,
@@ -3471,6 +3475,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "36304d6d-d793-358d-8ee0-7a070894ac2c",
       "23cf9c71-b9d7-3e57-b872-8ca1e6bebf26",
       "552cdeca-fecf-369b-bf7b-fcf7398e0374",
       "ffa549d9-9726-3434-8f9c-1aea15aa7e59",
@@ -3481,7 +3486,6 @@
       "f13bbef5-457b-349c-9c1b-615c76088435",
       "8504d49b-cdc2-4468-adae-9cb172a06055",
       "15d314cc-e354-34ac-93cf-10703f7d976b",
-      "31519225-8ef0-35dc-99f5-6a196099f572",
       "20ad3196-6c11-3c04-870c-a6e50f423223",
       "d76fc6fb-8898-3271-a691-96a63cf3b886",
       "2c0c674c-1e53-33ff-b8b7-e95f10cf1cf8",
@@ -3490,6 +3494,7 @@
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
       "627a0b29-9590-34c0-b55e-ddfdf9c534e6",
       "bdd0ca8a-1e26-3852-88a1-629201a96e10",
+      "31519225-8ef0-35dc-99f5-6a196099f572",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
       "078017a3-28b3-344c-9a15-be8173676053",
       "d90831c2-ae84-39e7-b731-268928830030",
@@ -3769,8 +3774,7 @@
       "dac56efc-bfd0-3033-9e8b-09a03362a72c",
       "683c2eed-2999-3b99-81e5-139a05248b50",
       "5d8a4864-1d8e-36a1-bce0-cb3502eaee97",
-      "6700319c-07fb-3c89-a0c4-eb9897e340cd",
-      "005ac9be-705f-3c47-ae8a-5f9e0d316619"
+      "6700319c-07fb-3c89-a0c4-eb9897e340cd"
     ],
     "NVDA": [
       "214371e7-6ca9-3bd1-a081-eba4a1111a1b",
@@ -4679,6 +4683,7 @@
       "ebd0b4f1-b77c-40fe-9ee0-60d4961285d7"
     ],
     "META": [
+      "36304d6d-d793-358d-8ee0-7a070894ac2c",
       "288ac485-3777-358a-bf0b-4c4f973ffbdd",
       "fc058367-8068-3758-88e5-066fea20aec1",
       "e168172c-41d3-335f-9fbc-2d80fc97ba78",
@@ -4696,8 +4701,8 @@
       "9bb69fd9-9ae8-3254-a914-16d184ad0889",
       "c699680a-a861-3ad5-8d4b-725acbf5a857",
       "49bf5ba1-2aea-3f6b-8970-ceb24c545c50",
-      "bdd0ca8a-1e26-3852-88a1-629201a96e10",
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
+      "bdd0ca8a-1e26-3852-88a1-629201a96e10",
       "31519225-8ef0-35dc-99f5-6a196099f572",
       "6c5e3c3c-2617-3816-8055-0e51d5bd10cd",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
@@ -5947,25 +5952,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-28T17:14:14+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 4 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-28T17:14:30+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "Geopolitische Ereignisse haben keinen direkten Einfluss auf AMD.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-28T17:18:57+00:00",
       "symbol": "MSFT",
@@ -7863,6 +7849,26 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-29T07:54:04+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen deuten auf einen Capex-Slowdown hin, der Microsoft und Meta potenziell vorteilhaft sein könnte. Dieses Ereignis hat weder klare positive noch negative Folgen und ist nicht spezifisch genug, um die laufende Strategie zu ändern. Derzeitige Trends und Risiken blieben erhalten.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-29T07:54:15+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf eine Meinung, die ein Capex-Slowdown positiv für Microsoft und Meta betrachtet. Dies ist ein spezifischeres Thema und hat keine direkten, kürzfristigen Auswirkungen auf die Meta-Aktie, da die Strategie auf Tageskerzen basiert, und die Lage ist bereits neutral. Die zu",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -7956,7 +7962,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-29T07:49:25+00:00",
+    "time": "2026-12-29T07:54:33+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
