@@ -192,13 +192,13 @@ Von 13 Fondsdepots kam nur eines auf „Kandidat“ (t = 2,11). Bei so vielen Ve
 liegen also nach dem Erscheinen und vor dem Test mit Indexfonds. Sie entscheiden (`dauerdepot.py`).
 
 - **Bausteine:** US-Aktienmarkt und Geldzins von Kenneth French, eine 30-jährige und für 60/40 eine 10-jährige US-Staatsanleihe, monatlich aus den Marktrenditen nachgerechnet (Yahoo, `^TYX` und `^TNX`), Gold aus
-  der Preisliste der Weltbank ([datahub](https://datahub.io/core/gold-prices), gemeinfrei). Browne nahm Geld statt kurzer Anleihen.
+  der Preisliste der Weltbank (CC BY 4.0, Zusammenstellung von [datahub](https://datahub.io/core/gold-prices)). Browne nahm Geld statt kurzer Anleihen.
 - **Eichung zuerst:** Für 02/2005 bis 2026 muss der Nachbau die +7,0 % pro Jahr der Indexfonds auf 0,5 Punkte treffen, dazu Alpha gegen Aktien über null. Sonst wird nicht weiter gerechnet.
 - **Urteil:** „bestätigt“, wenn das Alpha gegen Aktien und gegen 60/40 je t ab 2,0 hat und gegen Aktien in beiden Hälften über null liegt. „Offen“, wenn nur die Vorzeichen stimmen, sonst „nicht bestätigt“.
 - **Zur Ansicht:** 1978 bis 1987, die Jahre vor dem Buch mit der großen Goldblase, und was jeder Baustein je Zeitraum über dem Geldzins brachte.
 - **Schon bekannt:** Gold trat von 1988 bis 2004 auf der Stelle, Aktien und Anleihen liefen gut. William Bernstein kam für [1964 bis 2009](https://www.efficientfrontier.com/ef/0adhoc/harry.htm) auf 8,5 % pro Jahr bei
   7,7 % Schwankung, fast so viel wie eine 60/20/20-Mischung mit 11,3 %.
-- **Grenze:** Der Goldpreis ist ein Monatsmittel, kein Schlusskurs. Das glättet ihn etwas.
+- **Grenze:** Der Goldpreis ist ein Monatsmittel, kein Schlusskurs. Das glättet ihn deutlich: seit 2005 schwankt er mit 13,6 % statt 17,4 % pro Jahr, Rückgang und Sharpe-Zahl des Nachbaus sehen dadurch zu gut aus.
 
 ## Abweichungen von den Vorlagen
 

@@ -57,7 +57,7 @@ def french(datei: Path) -> pd.DataFrame:
 
 def lade(folder: Path) -> pd.DataFrame:
     quelle = folder / "trader" / "dauerdepot"
-    faktoren = [f for f in sorted((folder / "french-taeglich").rglob("*")) if f.suffix.lower() == ".csv" and "3_Factors" in f.name]
+    faktoren = [f for f in sorted((folder / "french-taeglich").rglob("*")) if re.fullmatch(r"F-F_Research_Data(_3)?_Factors_daily\.csv", f.name, re.IGNORECASE)]
     r = french(faktoren[0])
     gold = pd.read_csv(quelle / "gold.csv")
     r["gold"] = pd.Series(gold["Price"].to_numpy(), pd.PeriodIndex(gold["Date"].str[:7], freq="M")).pct_change()
@@ -83,7 +83,7 @@ def messen(r: pd.DataFrame, von: str, bis: str) -> dict:
         return s[-1] ** (12 / len(s)) - 1, float((s / np.maximum.accumulate(np.r_[1.0, s])[1:]).min() - 1), float((y - geld).mean() / (y - geld).std() * 12 ** 0.5)
     h = len(x) // 2
     return {"von": x.index[0], "bis": x.index[-1], "monate": len(x), "browne": lauf(b), "aktien": lauf(a), "misch": lauf(m), "gegen_aktien": gegen(a), "gegen_misch": gegen(m),
-            "haelften": [gegen(a, s)[0] for s in (slice(None, h), slice(h, None))], "teile": {c: float((x[c] - x["geld"]).mean() * 12) for c in ("aktien", "lang", "gold")}, "geld": lauf(geld)[0]}
+            "haelften": [gegen(a, s)[0] for s in (slice(None, h), slice(h, None))], "teile": {c: float((x[c] - x["geld"]).mean() * 12) for c in ("aktien", "lang", "gold")}, "geld": float(np.prod(1 + geld) ** (12 / len(geld)) - 1)}
 
 
 def urteil(e: dict) -> str:

@@ -47,7 +47,7 @@ class Dauerdepot(unittest.TestCase):
             (o / "trader" / "dauerdepot").mkdir(parents=True)
             tage = pd.bdate_range("1977-01-03", "2026-11-30")
             rng = np.random.default_rng(1)
-            (o / "french-taeglich" / "F-F_Research_Data_3_Factors_daily.csv").write_text(
+            (o / "french-taeglich" / "F-F_Research_Data_Factors_daily.csv").write_text(
                 "Kopf\n\n,Mkt-RF,SMB,HML,RF\n" + "\n".join(f"{t:%Y%m%d},{rng.normal(0.03, 1):.2f},0,0,0.01" for t in tage) + "\n\nCopyright\n")
             m = pd.period_range("1976-12", "2026-11", freq="M")
             pd.DataFrame({"Date": m.astype(str), "Price": 300 * np.cumprod(1 + rng.normal(0.003, 0.03, len(m)))}).to_csv(o / "trader/dauerdepot/gold.csv", index=False)

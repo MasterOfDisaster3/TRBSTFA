@@ -20,6 +20,7 @@
 | 8 kurzfristige Regeln für Indexfonds (Connors, Williams) | höchstens +0,7 % pro Jahr, t = 0,49 | ebenso |
 | Nachkaufen, was Buffett, Ackman, Einhorn und andere melden | die zehn größten Positionen -3,1 % pro Jahr, t = -1,42 | ebenso |
 | Den zuletzt besten von 3.497 US-Verwaltern folgen, dazu Aktien mit größter Überzeugung oder den meisten neuen Haltern | -1,6 % bis -3,3 % pro Jahr gegen den S&P 500. Wer vorn lag, blieb es nicht | ebenso |
+| 13 bekannte Fondsdepots (All Weather, Permanent Portfolio, Faber, Antonacci, Keller, 3-fach gehebelt), erst ab ihrem Erscheinen | zusammen -0,6 % pro Jahr, t = -0,34. Einziger Kandidat Permanent Portfolio, 1988 bis 2004 nicht bestätigt | ebenso |
 | Boden und Bruch von Trendkanälen, Käufe auf 5 Minuten bis 1 Stunde | nicht besser als zufällige Tage, verliert nach Kosten | [timeframes](../forschung/timeframes/ERGEBNIS.md) |
 
 Belegt sind nur Aussagen über Unruhe, nicht über die Richtung:

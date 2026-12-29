@@ -141,6 +141,27 @@ Bis 30.11.2026, Stand `b94c324`, ein Lauf, Selbsttests bestanden. Kosten 0,05 % 
 - **Permanent Portfolio:** Je Einheit Risiko das beste, aber mit weniger Rendite als beide Maßstäbe. Bei 13 Versuchen kommt ein t von 2,1 leicht durch Zufall zustande. Deshalb folgt die Wiederholung auf anderen
   Jahren (Nachtrag 6).
 
+## 8. Permanent Portfolio auf älteren Jahren: nicht bestätigt (Nachtrag 6 des Prüfplans)
+
+Stand `1139c5d`, ein Lauf, Selbsttests 4 von 4 bestanden, mit eigenem Code nachgerechnet. Die Eichung ab 2005 traf mit +7,4 % pro Jahr die Indexfonds (+7,0 %) innerhalb der erlaubten 0,5 Punkte.
+
+| Zeitraum | pro Jahr | US-Aktien | 60/40 | größter Rückgang | US-Aktien | 60/40 | Alpha gegen Aktien (t) | Hälften | Alpha gegen 60/40 (t) | Urteil |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 1978 bis 1987, zur Ansicht | +12,7 % | +15,3 % | +13,6 % | -11,9 % | -29,8 % | -17,4 % | +1,2 % (0,41) | +2,5 % und -0,0 % | +1,2 % (0,40) | |
+| **1988 bis 2004, entscheidet** | +7,1 % | +12,3 % | +11,1 % | -5,2 % | -44,7 % | -20,4 % | +0,5 % (0,48) | -1,2 % und +1,6 % | -0,4 % (-0,51) | **nicht bestätigt** |
+| 2005 bis 10/2026, Eichung | +7,4 % | +11,2 % | +8,1 % | -15,8 % | -50,2 % | -28,8 % | +3,6 % (2,45) | +4,9 % und +1,9 % | +2,7 % (2,29) | |
+
+Was die Bausteine im Mittel über dem Geldzins brachten, pro Jahr:
+
+| Zeitraum | US-Aktien | lange Staatsanleihen | Gold |
+| --- | ---: | ---: | ---: |
+| 1978 bis 1987 | +7,2 % | +1,6 % | +5,5 % |
+| 1988 bis 2004 | +8,3 % | +5,8 % | -4,4 % |
+| 2005 bis 10/2026 | +10,0 % | +2,0 % | +9,6 % |
+
+**Der Unterschied ist vor allem das Gold.** Seit 2005 stieg es fast so stark wie Aktien, davor verlor es 17 Jahre lang gegen den Geldzins. Der Vorteil aus Abschnitt 7 ist also keine Regel, auf die man bauen kann. Was
+in jedem Zeitraum blieb, ist der kleinere Rückgang. Den bezahlt man mit weniger Rendite.
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.
@@ -150,6 +171,7 @@ Bis 30.11.2026, Stand `b94c324`, ein Lauf, Selbsttests bestanden. Kosten 0,05 % 
 3. **Der Vorsprung ist verschwunden, falls es ihn gab.** Alle fünf lagen bis Mitte 2014 vorn und danach nicht mehr.
 4. **Viele Gewinner heißt nicht Gewinn.** Connors' Regeln gewinnen bis zu 71 % der Trades, verlieren aber beim Verlust mehr als sie sonst gewinnen.
 5. **Nachmachen, was Berühmte kaufen, bringt höchstens den Markt.** Das zeigen die Fonds, die es mit echtem Geld tun, und die Nachrechnung mit den Meldungen selbst. Auch wer zuletzt vorn lag, ist kein besserer Wegweiser.
+6. **Rückrechnungen im Internet zählen erst ab dem Tag, an dem sie erschienen.** Von 13 bekannten Fondsdepots brachte danach eines mehr als der S&P 500, mit größerem Rückgang. Das einzige auffällige hielt auf anderen Jahren nicht.
 
 ## Was es nicht beweist
 

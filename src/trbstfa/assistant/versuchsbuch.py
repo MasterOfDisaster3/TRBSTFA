@@ -39,6 +39,8 @@ BEKANNT = (
     "(Turtles, Raschke, Connors, Kullamägi). Clenow, Minervinis Trendvorlage, O'Neil, Weinstein und Wilcox lagen bis 2014 leicht vorn, danach nicht mehr.",
     "Nachkaufen, was sechs bekannte Investoren (Buffett, Ackman, Einhorn, Loeb, Mandel, Paulson) in Quartalsberichten melden, 2013 bis 2023: kein Vorteil "
     "gegenüber dem S&P 500, auch nicht bei neuen Käufen oder der jeweils größten Position. Ebenso wenig hilft es, den zuletzt besten von 3.497 Verwaltern zu folgen.",
+    "13 bekannte Fondsdepots (All Weather, Permanent Portfolio, Faber, Antonacci, Keller, dreifach gehebelt), jedes erst ab seinem Erscheinen gerechnet: zusammen kein "
+    "Vorteil gegenüber dem S&P 500. Rückrechnungen aus dem Internet zählen erst ab dem Tag, an dem sie erschienen.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
     "als geplant, sonst 7 %.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",
