@@ -33,6 +33,8 @@ BEKANNT = (
     "eine Erholung der Aktie aussieht, ist meist die des ganzen Markts, kommt aus den Krisen 2008/09 und 2020 oder von Aktien, die heute noch im Index sind.",
     "Firmendaten bei großen US-Aktien: Ranglisten und Körbe aus Quartalszahlen, Käufe von Vorständen, Pflichtmeldungen (8-K), geänderte Berichtstexte, "
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
+    "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen über 5 Tage bis 12 Monate, Schwankung, Beta, größter Tagesgewinn, Marktbreite, VIX): "
+    "kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
     "als geplant, sonst 7 %.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",

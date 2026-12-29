@@ -66,6 +66,37 @@ class MeasureTest(unittest.TestCase):
         self.assertLess(sum(p < 0.05 for p in ps) / len(ps), 0.12)
         self.assertTrue(0.3 < sum(p < 0.5 for p in ps) / len(ps) < 0.7)
 
+    def test_calendar_and_market_conditions_are_measured_fairly(self):
+        """Sie treffen viele Aktien am selben Tag. Zählte jede Aktie als eigener Beleg, sähe Zufall wie ein Fund aus."""
+        v = lambda groesse, op, rechts, **p: {"links": {"groesse": groesse, **p}, "vergleich": op, "rechts": rechts}
+        lagen = [v("gegen_markt_pct", "<", -5, n=10), v("gegen_markt_pct", ">", 5, n=20),
+                 {"alle": [v("marktbreite_pct", "<", 40, n=20), v("gegen_markt_pct", ">", 0, n=5)]},
+                 {"alle": [v("tage_bis_monatsende", "<=", 2), v("abstand_hoch_pct", "<", -5, n=60)]},
+                 {"alle": [v("monat", ">=", 11), v("gegen_markt_pct", "<", -8, n=60)]}]
+        ps = []
+        for seed in range(8):
+            w = werkstatt.Werkstatt(markt(seed, aktien=24), 0.08)
+            for lage in lagen:
+                ps += [z["zufall_p"] for z in w.vermutung(rules.bedingung(lage))["danach"] if z["zufall_p"] is not None]
+        self.assertGreater(len(ps), 120)
+        self.assertLess(sum(p < 0.05 for p in ps) / len(ps), 0.12)
+        self.assertTrue(0.3 < sum(p < 0.5 for p in ps) / len(ps) < 0.7, sum(p < 0.5 for p in ps) / len(ps))
+
+    def test_market_breadth(self):
+        kurse = markt(5, aktien=22, tage=700)
+        breite = werkstatt.Markt(kurse).breite(50)
+        tag = kurse["S0"][400].time.date()
+        drueber = [bars[400].close > sum(b.close for b in bars[351:401]) / 50 for bars in kurse.values()]
+        self.assertAlmostEqual(breite[tag], 100 * sum(drueber) / 22)
+        self.assertNotIn(kurse["S0"][48].time.date(), breite)
+        self.assertEqual(werkstatt.Markt(dict(list(kurse.items())[:5])).breite(50), {})  # fünf Aktien sind kein Markt
+
+    def test_the_bot_gets_no_rule_it_cannot_see(self):
+        braucht = {**regel(), "einstieg": {"links": {"groesse": "gegen_markt_pct", "n": 5}, "vergleich": "<", "rechts": -5}}
+        with tempfile.TemporaryDirectory() as folder, self.assertRaisesRegex(ValueError, "Gesamtmarkt"):
+            ideas.queue_idea(Path(folder) / "i.jsonl", ideas.choose(rule=braucht), "Schwäche", experiment=True)
+        self.assertGreater(len(werkstatt.Werkstatt(markt(1, aktien=6), 0.08).bewerten(ideas.choose(rule=braucht)).trades), 30)
+
     def test_a_real_edge_is_found(self):
         w = werkstatt.Werkstatt(markt(1, vorteil=0.004, gleichlauf=0.003), 0.08)
         nach_fuenf = w.vermutung(rules.bedingung(GEFALLEN))["danach"][0]
