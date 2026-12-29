@@ -73,8 +73,8 @@ class Markt(werkstatt.Markt):
 class Neu(gegenprobe.Gegenprobe):
     """Wie die Gegenprobe, aber Fälle, üblicher Abstand und Markt zählen nur an Tagen mit genug Umsatz."""
 
-    def __init__(self, kurse: dict[str, list[Bar]], offen: dict[str, set[date]], meldungen: dict):
-        super().__init__(kurse)
+    def __init__(self, kurse: dict[str, list[Bar]], offen: dict[str, set[date]], meldungen: dict, max_stop: float | None = None):
+        super().__init__(kurse, max_stop=max_stop)
         self.markt = Markt(self.kurse, offen)
         self.markt.meldungen = meldungen
 
@@ -110,7 +110,8 @@ def _bauen(ordner: str):
     return modul
 
 
-def laden(ordner: Path) -> Neu:
+def laden(ordner: Path, max_stop: float | None = None) -> Neu:
+    """max_stop: so weit darf der Stop höchstens entfernt sein (Risikostufe). Nur für Handelsregeln wichtig, ohne Angabe gibt es keine Grenze."""
     b, kurse, offen = _bauen("gegenprobe"), {}, {}
     boersentage = {x.time for x in b.kerzen(ordner / "kurse" / "SPY.csv.gz")}
     for datei in sorted((ordner / "kurse-neu").glob("*.csv.gz")):
@@ -124,7 +125,7 @@ def laden(ordner: Path) -> Neu:
     with tempfile.TemporaryDirectory() as tmp:
         datei = Path(tmp) / "meldungen.json"
         datei.write_text(json.dumps(_bauen("meldungen").bauen(ordner, "kurse-neu")))
-        return Neu(kurse, offen, werkstatt.meldungen(datei))
+        return Neu(kurse, offen, werkstatt.meldungen(datei), max_stop)
 
 
 def rechnen(g: Neu, lagen: dict = LAGEN) -> dict:

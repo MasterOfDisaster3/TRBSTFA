@@ -1,6 +1,6 @@
 # Prüfplan: Kauf nach einem starken Verlust am Freitag
 
-Eingecheckt am 29.12.2026 vor der Rechnung. Das Ergebnis kommt nach ERGEBNIS.md.
+Eingecheckt am 29.12.2026 vor der Rechnung. Ergebnis: [ERGEBNIS.md](ERGEBNIS.md).
 
 ## Woher die Idee kommt
 

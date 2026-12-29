@@ -43,6 +43,8 @@ BEKANNT = (
     "Kurssturz ohne Pflichtmeldung und Rücksetzer nach gut aufgenommenen Quartalszahlen: auf 200 Aktien auffällig, auf 532 anderen Firmen nach festem Plan nicht "
     "bestätigt. Aktien erholen sich nach einem Sturz mit und ohne Meldung ähnlich. Nicht mit anderen Schwellen oder Haltedauern wiederholen. Auch der Inhalt "
     "der Meldung und volle Berichtstage brachten in 18 Vermutungen nichts, der Vergleich mit den Wettbewerbern in 17 auch nicht. Was dort nach 10 oder 60 Tagen auffiel, war bei den geplanten 20 weg.",
+    "Kauf nach einem Tagesverlust über 3 % am Freitag (Verkaufsdruck vor dem Wochenende): auf 532 anderen Firmen nach festem Plan nicht bestätigt. Nach 10 Tagen nur "
+    "+0,08 % mehr als nach demselben Verlust an anderen Tagen (p 0,29), als Strategie hinter dem Markt. Nicht mit anderen Tagen oder Schwellen wiederholen.",
     "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen über 5 Tage bis 12 Monate, Schwankung, Beta, größter Tagesgewinn, Marktbreite, VIX): "
     "kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
