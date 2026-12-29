@@ -37,12 +37,9 @@ BEKANNT = (
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
     "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen über 5 Tage bis 12 Monate, Schwankung, Beta, größter Tagesgewinn, Marktbreite, VIX): "
     "kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
-    "Regeln bekannter Trader mit ihrem eigenen Ausstieg (S&P 500, 2005 bis 2023): Keine schlägt das Halten derselben Aktien. Was nur Tage hält, verliert belegt "
-    "(Turtles, Raschke, Connors, Kullamägi). Clenow, Minervinis Trendvorlage, O'Neil, Weinstein und Wilcox lagen bis 2014 leicht vorn, danach nicht mehr.",
-    "Nachkaufen, was sechs bekannte Investoren (Buffett, Ackman, Einhorn, Loeb, Mandel, Paulson) in Quartalsberichten melden, 2013 bis 2023: kein Vorteil "
-    "gegenüber dem S&P 500, auch nicht bei neuen Käufen oder der jeweils größten Position. Ebenso wenig hilft es, den zuletzt besten von 3.497 Verwaltern zu folgen.",
-    "13 bekannte Fondsdepots (All Weather, Permanent Portfolio, Faber, Antonacci, Keller, dreifach gehebelt), jedes erst ab seinem Erscheinen gerechnet: zusammen kein "
-    "Vorteil gegenüber dem S&P 500. Rückrechnungen aus dem Internet zählen erst ab dem Tag, an dem sie erschienen.",
+    "Bekannte Trader mit ihrem eigenen Ausstieg: Turtles, Raschke, Connors, Kullamägi verlieren belegt, Clenow, Minervini, O'Neil, Weinstein und Wilcox lagen "
+    "nur bis 2014 leicht vorn. Käufe von Buffett, Ackman und anderen oder der zuletzt besten von 3.497 Verwaltern nachzumachen bringt nichts.",
+    "13 bekannte Fondsdepots (All Weather, Permanent Portfolio, Faber, Antonacci, Keller), erst ab ihrem Erscheinen gerechnet: kein Vorteil.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
     "als geplant, sonst 7 %.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",
