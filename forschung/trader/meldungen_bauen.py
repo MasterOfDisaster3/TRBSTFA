@@ -12,7 +12,7 @@ from pathlib import Path
 
 import duckdb
 
-KERNE, SPEICHER = 4, "12GB"
+KERNE, SPEICHER = 4, "26GB"
 MIN_MELDER = 5                                   # so viele Verwalter braucht ein Kurs
 WENIGSTENS, HOECHSTENS, MIN_DEPOT = 10, 100, 1e8  # Aktien im Depot und Wert in Dollar, damit ein Verwalter als Auswähler zählt
 MAX_FONDS = 0.10
@@ -45,8 +45,13 @@ where coalesce(trim(cast(h.putCall as varchar)), '') = '' and upper(h.sharesType
 group by all;
 
 -- value steht im Datensatz durchgehend in Dollar, ältere Werte sind auf Tausend gerundet. Kleine Positionen verraten deshalb keinen genauen Kurs.
+-- Manche Verwalter melden tausendfach zu hohe Werte. Bei Papieren unter einem Dollar wären das die einzigen großen Positionen. Deshalb gilt zuerst der Median
+-- aller Meldungen als Anker, und genau gerechnet wird nur mit Meldungen in seiner Nähe.
+create temp table anker as
+select period, cusip, median(wert / stueck) anker from bestand group by all having count(*) >= {MIN_MELDER};
 create temp table roh as
-select period, cusip, median(wert / stueck) preis, count(*) melder from bestand where wert >= 100000 group by all having count(*) >= {MIN_MELDER};
+select b.period, b.cusip, coalesce(median(b.wert / b.stueck) filter (b.stueck * a.anker >= 100000), median(b.wert / b.stueck)) preis, count(*) melder
+from bestand b join anker a using (period, cusip) where b.wert / b.stueck between a.anker / 2 and a.anker * 2 group by all;
 
 create temp table wechsel as
 select a.period, a.cusip, median(a.stueck / b.stueck) stueck, quantile_cont(a.stueck / b.stueck, 0.75) / quantile_cont(a.stueck / b.stueck, 0.25) streuung, count(*) gemeinsame

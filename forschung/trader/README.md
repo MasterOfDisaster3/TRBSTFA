@@ -133,6 +133,10 @@ Prozentpunkten pro Jahr belegen. Abspaltungen sehen wie Verluste aus, weil die n
 **Vor dem Lauf an den Daten geprüft, ohne Renditen:** Die Kurse aus den Meldungen treffen den Tagesschluss am Quartalsende bei bekannten Split-Tagen in 99,7 % der Fälle auf 1 % genau. Als Split gilt nur ein runder
 Faktor, den fast alle Halter zugleich zeigen. Sonst haben sie bloß dazugekauft.
 
+**Nach einer weiteren Datenprüfung geändert, vor dem ersten Ergebnis:** (1) Einige Verwalter melden ab Ende 2022 tausendfach zu hohe Werte. Deshalb gilt der Median aller Meldungen als Anker, und nur Meldungen in
+seiner Nähe bestimmen den Kurs. (2) Quartalsrenditen über +200 % oder unter -60 % zählen nur bei mindestens 20 gemeinsamen Haltern, sonst wie der S&P 500. Meist steckt eine Zusammenlegung mit neuer Nummer
+dahinter. (3) Bei „Breite“ muss es die Aktie schon im Quartal davor gegeben haben. Ein Börsengang ist kein Meinungswechsel. (4) Gezählt wird ab dem 30.06.2013, davor meldeten nur einzelne.
+
 ## Abweichungen von den Vorlagen
 
 - **Kein Kredit, keine fallenden Kurse.** Die Turtles handelten Terminkontrakte in beide Richtungen und mit Hebel, hier zählt nur die Kaufseite mit Aktien.

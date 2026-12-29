@@ -20,10 +20,11 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "rangliste")]
 import modell as md  # noqa: E402
 import trader as tr  # noqa: E402
 
-BIS, SPY = "2023-12-31", "78462F103"
+SEIT, BIS, SPY = "2013-06-30", "2023-12-31", "78462F103"  # vorher meldeten nur einzelne Verwalter in dieser Form
 KOSTEN = tr.KOSTEN
 OBEN, RUECKBLICK, BESTE = 10, 8, 20      # Positionen je Verwalter, Quartale für die Wertung, Verwalter im Depot
 KORB, HALTER, WICHTIG = 50, 10, 5        # Aktien im Korb, Mindestzahl an Haltern, „wichtig“: unter den ersten fünf
+GLAUBWUERDIG = 20                        # so viele gemeinsame Halter braucht ein Sprung über +200 % oder unter -60 %
 GANZE = np.arange(2, 101)
 SPLITS = np.unique(np.r_[GANZE, 1 / GANZE, 1.25, 4 / 3, 1.5, 2.5])
 
@@ -32,6 +33,7 @@ class Daten:
     """Tafeln Quartal mal Aktie. Zeile q: Stand am Ende des Quartals q. rend[q]: Rendite vom Ende von q-1 bis zum Ende von q."""
 
     def __init__(self, preise: pd.DataFrame, positionen: pd.DataFrame, bis: str | None = BIS):
+        preise, positionen = preise[preise["period"] >= SEIT], positionen[positionen["period"] >= SEIT]
         if bis:
             preise, positionen = preise[preise["period"] <= bis], positionen[positionen["period"] <= bis]
         self.quartale = pd.DatetimeIndex(sorted(preise["period"].unique()))
@@ -59,7 +61,7 @@ def renditen(preis: np.ndarray, stueck: np.ndarray, streuung: np.ndarray, gemein
         rund = np.where(np.abs(x / SPLITS[hoch - 1] - 1) < np.abs(x / SPLITS[hoch] - 1), SPLITS[hoch - 1], SPLITS[hoch])
         split = (gemeinsame[1:] >= 5) & (np.abs(stueck[1:] / rund - 1) <= 0.03) & (streuung[1:] < 1.6)
         geteilt = np.where(split & (np.abs(np.log(roh * rund)) < np.abs(np.log(roh))), roh * rund, roh) - 1
-        geteilt[((geteilt < -0.6) | (geteilt > 2)) & (gemeinsame[1:] < 5)] = np.nan
+        geteilt[((geteilt < -0.6) | (geteilt > 2)) & (gemeinsame[1:] < GLAUBWUERDIG)] = np.nan
     out[1:] = geteilt
     return out
 
@@ -143,6 +145,8 @@ def koerbe(d: Daten) -> dict[str, tuple[dict, dict]]:
         for name, wert, gut in (("ueberzeugung", wichtig[q] / np.maximum(halter[q], 1), halter[q] >= HALTER),
                                 ("breite", (jetzt - vorher) / max(len(beide), 1), np.maximum(jetzt, vorher) >= HALTER)):
             gut = gut & (d.preis[q] >= 5)
+            if name == "breite":  # Börsengänge und neue Nummern alter Firmen hatten vorher keine Halter
+                gut = gut & np.isfinite(d.preis[q - 1])
             if gut.sum() < 2 * KORB:
                 continue
             folge = np.argsort(-np.where(gut, wert, -np.inf), kind="stable")[:KORB]

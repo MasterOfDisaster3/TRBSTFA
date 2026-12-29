@@ -69,7 +69,7 @@ class Folgen(unittest.TestCase):
     def test_splits_und_luecken(self):
         preis = np.array([[100.0] * 7, [26, 30, 25, np.nan, 80, 50, 1010]])
         stueck = np.array([[1.0] * 7, [3.95, 1.0, np.nan, np.nan, 1.32, 2.0, 0.1]])
-        streuung, gemeinsame = np.array([[1.0] * 7, [1.1, 1.1, np.nan, np.nan, 2.5, 3.0, 1.0]]), np.array([[9.0] * 7, [9, 9, 1, 0, 30, 30, 9]])
+        streuung, gemeinsame = np.array([[1.0] * 7, [1.1, 1.1, np.nan, np.nan, 2.5, 3.0, 1.0]]), np.array([[9.0] * 7, [9, 25, 9, 0, 30, 30, 9]])
         r = f.renditen(preis, stueck, streuung, gemeinsame)
         self.assertTrue(np.isnan(r[0]).all())
         self.assertAlmostEqual(r[1, 0], 0.04)   # Split 4:1
@@ -78,6 +78,18 @@ class Folgen(unittest.TestCase):
         self.assertAlmostEqual(r[1, 4], -0.20)  # die Halter kauften nur dazu
         self.assertAlmostEqual(r[1, 5], -0.50)
         self.assertAlmostEqual(r[1, 6], 0.01)   # Zusammenlegung 1:10
+
+    def test_neue_nummer_ist_kein_kauf(self):
+        p, pos = welt(0.0, 2, quartale=6)
+        neu = f"{7:09d}"  # hat erst ab dem vierten Quartal einen Kurs, dann aber viele Halter
+        p = p[(p["cusip"] != neu) | (p["period"] >= sorted(p["period"].unique())[3])]
+        wer = (pos["rang"] == 15)
+        pos.loc[wer & (pos["period"] >= sorted(pos["period"].unique())[3]), "cusip"] = neu
+        d = f.Daten(p, pos, bis=None)
+        koerbe, j = f.koerbe(d), d.aktien.get_loc(neu)
+        self.assertEqual(koerbe["breite"][0][4][j], 0)
+        self.assertEqual(koerbe["breite"][1][4][j], 0)
+        self.assertGreater(koerbe["breite"][1][5][j], 0)
 
     def test_verschwundene_aktie_zaehlt_wie_der_markt(self):
         zeit = pd.date_range("2020-03-31", periods=3, freq="QE")

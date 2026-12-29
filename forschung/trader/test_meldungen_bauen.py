@@ -29,6 +29,8 @@ class Bauen(unittest.TestCase):
                 nummer = [f"A{j:08d}" if j != 5 else "37833100" if v == 4 else "037833100" for j in range(15)]  # manche melden ohne führende Null
                 z = [(nummer[j], f"FIRMA {j}", s * preis[p][j], s, "SH", None) for j, s in enumerate(stueck)]
                 z += [(mb.SPY, "SPDR S&P 500 ETF TR", 5000 * 205, 5000, "SH", None), ("A00000003", "FIRMA 3", 9e9, 1e6, "SH", "Put")]
+                if p > "2015-05":  # Optionsschein für 25 Cent: Zwei melden tausendfach zu viel und wären als einzige über 100.000 Dollar
+                    z.append(("W00000001", "SCHEIN", 40000 * (250.0 if v < 2 else 0.25), 40000, "SH", None))
                 melde(f"{v}-{p}", str(v), p, tag, z)
         # Verwalter 0 ersetzt rechtzeitig alles, 1 reicht eine Aktie nach, 2 ersetzt zu spät, 3 steckt vor allem in Fonds
         gross = [(f"A{j:08d}" if j != 5 else "037833100", f"FIRMA {j}", (50 if j == 7 else 1) * 1e6 * preis["2015-06-30"][j], (50 if j == 7 else 1) * 1e6, "SH", None) for j in range(15)]
@@ -48,7 +50,8 @@ class Bauen(unittest.TestCase):
             reihen = mb.bauen(Path(x), Path(x) / "aus")
             preise = {(c, str(p)): (a, s, g) for c, p, a, s, _, g in con.execute(f"from read_csv('{x}/aus/preise.csv.gz', types = {{'cusip': 'varchar'}})").fetchall()}
             pos = con.execute(f"from read_csv('{x}/aus/positionen.csv.gz', types = {{'cusip': 'varchar', 'cik': 'varchar'}})").fetchall()
-        self.assertEqual([r[1:4] for r in reihen], [(16, 12, 205.0), (16, 11, 205.0)])  # Verwalter 3 hat zu viel in Fonds
+        self.assertAlmostEqual(preise["W00000001", "2015-06-30"][0], 0.25)
+        self.assertEqual([r[1:4] for r in reihen], [(16, 12, 205.0), (17, 11, 205.0)])  # Verwalter 3 hat zu viel in Fonds
         self.assertAlmostEqual(preise["A00000000", "2015-06-30"][0], 5.5)
         self.assertAlmostEqual(preise["A00000000", "2015-06-30"][1], 4.0)
         self.assertAlmostEqual(preise["037833100", "2015-06-30"][1], 1.0, 3)
@@ -58,7 +61,7 @@ class Bauen(unittest.TestCase):
         self.assertEqual(erste["1".zfill(10), "2015-06-30"], "A00000009")
         self.assertEqual(erste["2".zfill(10), "2015-06-30"], "A00000014")
         self.assertNotIn(mb.SPY, {j for _, _, j, _, _ in pos})
-        self.assertEqual({n for *_, n in pos}, {15})
+        self.assertEqual({(str(q), n) for _, q, *_, n in pos}, {("2015-03-31", 15), ("2015-06-30", 15), ("2015-06-30", 16)})
 
 
 if __name__ == "__main__":
