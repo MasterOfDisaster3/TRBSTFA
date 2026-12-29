@@ -33,8 +33,8 @@ Aktienprogrammen, mit Preis und Menge über null. Der Fall gilt ab der Veröffen
   eines Falls derselben Art schon im Depot, zählt ein weiterer nicht. Verschwindet sie, wird zum letzten Kurs verkauft.
 - Wird die Aktie am Tag des Kaufs nicht gehandelt, gilt der nächste Tag mit Handel, höchstens vier Tage später. Sonst kein Kauf.
 - Größenklassen und Kosten je Order wie in `../nebenwerte`, nach dem Median des Tagesumsatzes der letzten 126 Handelstage: klein 50.000 bis 1 Mio. Euro (1,0
-  %), mittel 1 bis 10 Mio. (0,4 %), groß darüber (0,2 %). Weniger gehandelte Aktien scheiden aus, ebenso solche, die an über 10 % der Tage nicht gehandelt
-  wurden, und Firmen, die noch kein halbes Jahr (126 Handelstage) an der Börse sind. Auch die Berichtigung der Kurse kommt von dort.
+  %), mittel 1 bis 10 Mio. (0,4 %), groß darüber (0,2 %). Weniger gehandelte Aktien scheiden aus, ebenso solche, die an weniger als 114 der letzten 126
+  Handelstage gehandelt wurden, also auch frische Börsengänge. Auch die Berichtigung der Kurse kommt von dort.
 
 **Vergleich:** Für jeden Fall alle schwedisch notierten Aktien, die am Tag des Kaufs in derselben Größenklasse lagen, solange sie nicht selbst in einem Fall
 derselben Art stecken, über genau dieselben Tage und ohne Kosten. Gemessen wird je Woche der Durchschnitt aller laufenden Fälle gegen den Durchschnitt ihrer
