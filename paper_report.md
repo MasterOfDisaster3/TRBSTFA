@@ -9,28 +9,28 @@ Depot eröffnet am 2026-12-20.
 | Liquidität (Cash) | 10,037.29 | 9,431.04 |
 | **Depotwert gesamt** | **10,037.29** | **9,431.04** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.27 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.26 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9396 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.71
-- MSFT (aufwaerts): hold – Kurs 461.78
-- NVDA (volatil): hold – Kurs 140.97
-- AMZN (aufwaerts): hold – Kurs 273.03
-- GOOGL (abwaerts): hold – Kurs 286.37; 1 neue Meldung(en), Sprachmodell: unveraendert (nach gemischten technischen und marktlichen Entwicklungen und einem Firmenereignis, das noch offiziell nicht angekündigt ist, besteht keine Notwendigkeit zur Änderung der Strategie.)
-- META (aufwaerts): hold – Kurs 726.02
-- JPM (seitwaerts): hold – Kurs 311.19
-- XOM (aufwaerts): hold – Kurs 162.90
-- KO (aufwaerts): hold – Kurs 94.47
-- SPY (seitwaerts): hold – Kurs 736.60
-- SH (abwaerts): hold – Kurs 33.31
-- PSQ (abwaerts): hold – Kurs 26.45
-- ANT (ipo): hold – IPO: abwarten – Kurs 155.60 außerhalb der Kaufzone 145.93–151.52, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.42; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf und berichten über unterschiedliche Themen, die für Tesla keine direkten Auswirkungen haben. Die Makroindikatoren weisen gemischte Trends auf, aber ohne spezifische negativen Ereignisse, die das Unternehmen direkt betreffen, bleibt d)
-- PLTR (aufwaerts): hold – Kurs 209.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf ein erreichten Marktkapital und eine mögliche Zukunftsentwicklung, was weder ein offizielles Ereignis noch eine direkte Veränderung im Geschäftsmodell von PLTR ist. Die Makroindikatoren weisen keine starken Trends auf, die PLTR beeinflussen würden. Das Lagebi)
-- COIN (abwaerts): hold – Kurs 96.56
-- AMD (aufwaerts): hold – Kurs 479.33
-- SMCI (abwaerts): hold – Kurs 26.59
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beinhalten technische und marktliche Entwicklungen, die sowohl für Google als auch für andere Unternehmen relevant sind. Es handelt sich um Meinungen und Prognosen, die keine direkten Firmenereignisse sind. Die Makroindikatoren weisen auf eine allgemein ruhigere Marktstimmung hin, w)
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kaufsignal, aber kein Kauf: Bis zum nächsten Widerstand ist weniger als das Doppelte des möglichen Verlusts drin
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 155.82 außerhalb der Kaufzone 145.95–151.56, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
