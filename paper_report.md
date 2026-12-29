@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,363.00 |
+| Startkapital | 10,000.00 | 9,362.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,397.91 |
-| **Depotwert gesamt** | **10,037.29** | **9,397.91** |
+| Liquidität (Cash) | 10,037.29 | 9,396.91 |
+| **Depotwert gesamt** | **10,037.29** | **9,396.91** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
+| Vergleich S&P 500 (SPY) seit Start | +1.48 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9363 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9362 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.76
-- MSFT (aufwaerts): hold – Kurs 463.73
-- NVDA (volatil): hold – Kurs 141.85
-- AMZN (aufwaerts): hold – Kurs 274.04
-- GOOGL (abwaerts): hold – Kurs 290.16
-- META (aufwaerts): hold – Kurs 729.11; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- JPM (seitwaerts): hold – Kurs 311.42
+- AAPL (aufwaerts): hold – Kurs 345.06
+- MSFT (aufwaerts): hold – Kurs 464.55; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
+- NVDA (volatil): hold – Kurs 141.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet auf allgemeine Unsicherheit in der AI-Stock-Marktsegmentierung hin und bet trifft Nvidia spezifisch nicht direkt. Die Strategie rechnet auf dem genannten Zeitrahmen, was erst mit der nächsten Kerze sichtbar wird, ist kein Grund zur Eile. Der aktuelle Lagebild-Bericht deutet au)
+- AMZN (aufwaerts): hold – Kurs 273.68
+- GOOGL (abwaerts): hold – Kurs 288.91; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Google Cloud könnte eine wichtige Marktentwicklung für Microsoft H股民不应根据传言或猜测做出交易决策。在处理类似的信息时，应保持冷静，依据可靠的信息源和自身的投资策略作出决定。建议立即查看官方公告或等待更多验证信息。在当前情况下，维持原有策略为宜。)
+- META (aufwaerts): hold – Kurs 723.36; 2 neue Meldung(en), Sprachmodell: neu_pruefen (firmenspezifisches Ereignis, das die Grundlage ändert (Gewinnwarnung, Übernahme, etc.). Die Erhöhung der legalen Kosten könnte einen nachhaltigen Einfluss auf das Unternehmen haben und verändert die Strategie-Grundlage.)
+- JPM (seitwaerts): hold – Kurs 311.30
 - XOM (aufwaerts): hold – Kurs 161.40
-- KO (aufwaerts): hold – Kurs 94.86
-- SPY (aufwaerts): hold – Kurs 738.58
-- SH (abwaerts): hold – Kurs 33.21
-- PSQ (abwaerts): hold – Kurs 26.38
-- ANT (ipo): hold – IPO: abwarten – Kurs 154.16 außerhalb der Kaufzone 142.69–150.09, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern berichten über unterschiedliche Themen, die unterschiedliche Auswirkungen auf das Unternehmen haben können. Da die Strategie auf Tageskerzen basiert und die aktuelle Situation neutral ist, lohnt es sich nicht, die Position z)
-- PLTR (aufwaerts): hold – Kurs 206.82
-- COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13
-- SMCI (abwaerts): hold – Kurs 26.73
+- KO (aufwaerts): hold – Kurs 94.61
+- SPY (aufwaerts): hold – Kurs 738.14
+- SH (abwaerts): hold – Kurs 33.25
+- PSQ (abwaerts): hold – Kurs 26.43
+- ANT (ipo): hold – IPO: abwarten – Kurs 154.72 außerhalb der Kaufzone 145.84–151.34, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 387.97
+- PLTR (aufwaerts): hold – Kurs 208.34
+- COIN (abwaerts): hold – Kurs 97.63
+- AMD (aufwaerts): hold – Kurs 479.20; 1 neue Meldung(en), Sprachmodell: unveraendert (keine Kursrelevanten Nachrichten in der Schlagzeile, die die laufende Strategie betreffen.)
+- SMCI (abwaerts): hold – Kurs 26.77
 
 ## Portfolio (gehaltene Wertpapiere)
 
