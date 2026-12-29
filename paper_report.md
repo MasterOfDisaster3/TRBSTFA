@@ -13,24 +13,24 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9410 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.27
-- MSFT (aufwaerts): hold – Kurs 461.38
-- NVDA (volatil): hold – Kurs 140.00; 1 neue Meldung(en), Sprachmodell: unveraendert (keine klare positive oder negative Richtung in den Schlagzeilen, nur eine Prognose ohne offiziell angekündigtes Ereignis)
-- AMZN (aufwaerts): hold – Kurs 273.85
-- GOOGL (abwaerts): hold – Kurs 285.99
-- META (aufwaerts): hold – Kurs 722.47
-- JPM (seitwaerts): hold – Kurs 311.54
-- XOM (aufwaerts): hold – Kurs 163.08
-- KO (aufwaerts): hold – Kurs 94.76
-- SPY (seitwaerts): hold – Kurs 736.50
-- SH (abwaerts): hold – Kurs 33.32
+- AAPL (aufwaerts): hold – Kurs 343.28
+- MSFT (aufwaerts): hold – Kurs 461.44
+- NVDA (volatil): hold – Kurs 140.03
+- AMZN (aufwaerts): hold – Kurs 273.80
+- GOOGL (abwaerts): hold – Kurs 286.10; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Firmenereignis: Cyber Breach bei Google Cloud, potentiell negative Auswirkungen auf Geschäft und Reputation)
+- META (aufwaerts): hold – Kurs 722.20
+- JPM (seitwaerts): hold – Kurs 311.40
+- XOM (aufwaerts): hold – Kurs 163.09
+- KO (aufwaerts): hold – Kurs 94.74
+- SPY (seitwaerts): hold – Kurs 736.47
+- SH (abwaerts): hold – Kurs 33.33
 - PSQ (abwaerts): hold – Kurs 26.55
-- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.47 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.36; 2 neue Meldung(en), Sprachmodell: neu_pruefen ()
-- PLTR (aufwaerts): hold – Kurs 207.89
-- COIN (abwaerts): hold – Kurs 96.15
-- AMD (aufwaerts): hold – Kurs 478.08
-- SMCI (abwaerts): hold – Kurs 26.36
+- ANT (ipo): hold – IPO: abwarten – Kurs 150.61 außerhalb der Kaufzone 145.43–150.52, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 384.39
+- PLTR (aufwaerts): hold – Kurs 207.91
+- COIN (abwaerts): hold – Kurs 96.02
+- AMD (aufwaerts): hold – Kurs 478.10
+- SMCI (abwaerts): hold – Kurs 26.42
 
 ## Portfolio (gehaltene Wertpapiere)
 
