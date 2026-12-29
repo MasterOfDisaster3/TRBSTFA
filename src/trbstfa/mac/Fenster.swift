@@ -7,7 +7,8 @@ import WebKit
 
 func angabe(_ name: String) -> String { Bundle.main.object(forInfoDictionaryKey: "TRB" + name) as? String ?? "" }
 
-final class Fenster: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, UNUserNotificationCenterDelegate {
+final class Fenster: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler,
+                     UNUserNotificationCenterDelegate {
     private var fenster: NSWindow?
     private var seite: WKWebView!
     private var adresse = ""  // zuletzt geladen, enthält den Zugangsschlüssel des Servers
@@ -72,7 +73,9 @@ final class Fenster: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
     }
 
     private func anlegen() {
-        seite = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
+        let einstellung = WKWebViewConfiguration()
+        einstellung.userContentController.add(self, name: "trbstfa")
+        seite = WKWebView(frame: .zero, configuration: einstellung)
         seite.navigationDelegate = self
         seite.uiDelegate = self
         seite.underPageBackgroundColor = .windowBackgroundColor
@@ -132,6 +135,11 @@ final class Fenster: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUI
                                   arguments: ["ziel": wohin], in: nil, in: .page) { ergebnis in
             if case .success(let ok) = ergebnis, ok as? Bool == true { self.ziel = [:] } else { self.geladen = false; self.laden(self.adresse) }
         }
+    }
+
+    /// Die Seite erreicht ihren Server nicht mehr, etwa nach einem Update. Sie ruft dann window.webkit.messageHandlers.trbstfa.
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        if Date().timeIntervalSince(gefragt) > 5 { holen() }
     }
 
     private func fehler(_ text: String) {
