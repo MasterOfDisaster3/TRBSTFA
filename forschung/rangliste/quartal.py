@@ -21,6 +21,7 @@ from laden import SECTOR_ETFS
 from modell import COST, STEP, num, pct
 
 NEEDED = 2.7  # t-Wert bei acht geprüften Aussagen
+MATCH = 0.7   # so oft muss das Handelsvolumen den Berichtstag treffen, sonst zählt der Tag der Einreichung
 STALE = 200   # Tage, nach denen ein Bericht als veraltet gilt
 FIGURES = ("gewinn_ueberraschung", "umsatz_ueberraschung", "bruttogewinn_zu_vermoegen", "eigenkapitalrendite", "gewinn_ohne_geld",
            "eigenkapitalquote", "wachstum_vermoegen", "wachstum_umsatz", "marge_veraenderung")
@@ -45,17 +46,48 @@ def filing_days(reports: dict) -> dict:
     return {s: {"termine": [r["gemeldet"] for r in v["berichte"]]} for s, v in reports.items()}
 
 
+def busiest_days(panel: md.Panel, reports: dict) -> dict:
+    """Vermuteter Tag des Geschäftsergebnisses: der Tag mit dem ungewöhnlichsten Handelsvolumen zwischen Quartalsende und Einreichung.
+
+    Gemessen am eigenen Median der 60 Tage davor und am Median aller Indexaktien. Bekannt ist er erst am Tag nach der Einreichung („ab“)."""
+    v = panel.volume.where(panel.volume > 0)
+    rel = v / v.shift(1).rolling(60, min_periods=40).median()
+    rel = rel.div(rel.where(panel.member).median(axis=1), axis=0).to_numpy()
+    out = {}
+    for j, s in enumerate(panel.close.columns):
+        found = {}
+        for r in reports.get(s, {}).get("berichte", []):
+            first = int(panel.days.searchsorted(pd.Timestamp(r["ende"]) + pd.Timedelta(days=7)))
+            filed = int(panel.days.searchsorted(pd.Timestamp(r["gemeldet"])))
+            span = rel[first:filed + 2, j]
+            if filed + 1 < len(rel) and np.isfinite(span).any():
+                found.setdefault(first + int(np.nanargmax(span)), filed + 1)
+        out[s] = {"termine": [f"{panel.days[p]:%Y-%m-%d}" for p in found], "ab": list(found.values())}
+    return out
+
+
+def agreement(panel: md.Panel, guessed: dict, reports: dict) -> float:
+    """Anteil der vermuteten Tage, die höchstens einen Handelstag neben einem gemeldeten Berichtstag liegen."""
+    hits = []
+    for s, g in guessed.items():
+        real = np.searchsorted(panel.days, pd.DatetimeIndex(reports.get(s, {}).get("termine", [])))
+        if len(real):
+            hits += [abs(real - p).min() <= 1 for p in panel.days.searchsorted(pd.DatetimeIndex(g["termine"]))]
+    return float(np.mean(hits)) if hits else 0.0
+
+
 def reactions(panel: md.Panel, reports: dict) -> pd.DataFrame:
     """Je Berichtstag die Kursbewegung gegen den Durchschnitt, vom Schluss des Vortags bis zum Schluss des Folgetags."""
     c, mean, usual = panel.close.to_numpy(), market_mean(panel), usual_move(panel)
     member, rows = panel.member.to_numpy(), []
     for j, s in enumerate(panel.close.columns):
         dates = pd.DatetimeIndex(reports.get(s, {}).get("termine", []))
-        for d, p in zip(dates, np.searchsorted(panel.days, dates)):
+        known = reports.get(s, {}).get("ab") or [0] * len(dates)
+        for d, p, ab in zip(dates, np.searchsorted(panel.days, dates), known):
             if 61 < p < len(c) - 1:
                 move = c[p + 1, j] / c[p - 1, j] - 1 - (mean[p] + mean[p + 1])
-                rows.append((j, d, p, move, move / usual[p - 1, j], bool(member[p, j])))
-    return pd.DataFrame(rows, columns=["aktie", "tag", "p", "bewegung", "z", "mitglied"]).dropna()
+                rows.append((j, d, p, move, move / usual[p - 1, j], bool(member[p, j]), max(p + 1, ab)))
+    return pd.DataFrame(rows, columns=["aktie", "tag", "p", "bewegung", "z", "mitglied", "ab"]).dropna()
 
 
 def market_mean(panel: md.Panel) -> np.ndarray:
@@ -94,7 +126,7 @@ def features(panel: md.Panel, reports: dict, splits: dict, raw: np.ndarray, move
             out["aktien_veraenderung"][:, j] = at([a / b - 1 if a and b else None for a, b in zip(shares, before)])
         g = by_stock.get(j)
         if g is not None:
-            k = np.searchsorted(g["p"].to_numpy() + 1, panel.weeks, side="right") - 1  # Folgetag ist vorbei
+            k = np.searchsorted(g["ab"].to_numpy(), panel.weeks, side="right") - 1  # Folgetag ist vorbei
             age = panel.weeks - g["p"].to_numpy()[np.maximum(k, 0)]
             ok = (k >= 0) & (age <= STALE * 252 / 365)
             out["reaktion"][:, j] = np.where(ok, g["z"].to_numpy()[np.maximum(k, 0)], np.nan)
@@ -205,11 +237,16 @@ def main(folder: Path) -> None:
         reports = json.load(fh)
     splits = json.loads((folder / "splits.json").read_text())
     moves = reactions(panel, reports)
-    new = features(panel, reports, splits, raw_closes(folder, panel), reactions(panel, filing_days(reports)))  # siehe README, Datenquelle
+    guessed = busiest_days(panel, reports)
+    hit = agreement(panel, guessed, reports)
+    source, days = ("Tag mit dem ungewöhnlichsten Volumen", guessed) if hit >= MATCH else ("Tag der Einreichung", filing_days(reports))
+    note = f"Kursreaktion auf den letzten Bericht: {source}. Das Volumen trifft den gemeldeten Berichtstag in {num(hit * 100, 0)} % der Fälle."
+    md.say(note)
+    new = features(panel, reports, splits, raw_closes(folder, panel), reactions(panel, days))
     use_reports(panel, new)
     dates, result = check_dates(panel, moves)
     ranking, ok = check_ranking(panel, new)
-    text = "\n".join(["# Quartalszahlen", "", *ranking, "", *dates]) + "\n"
+    text = "\n".join(["# Quartalszahlen", "", note, "", *ranking, "", *dates]) + "\n"
     (folder / "quartal.md").write_text(text)
     (folder / "quartal.json").write_text(json.dumps({"rangliste": bool(ok), **result}, indent=1, default=bool))
     print(text)

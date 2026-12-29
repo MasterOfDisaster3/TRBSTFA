@@ -22,6 +22,9 @@ from pathlib import Path
 
 import berichte_laden as bl
 
+# Nach einem Konzernumbau berichtet dieselbe Firma unter neuer Nummer (CIK). Ohne die alte Nummer fehlten ihre früheren Jahre.
+VORGAENGER = {"APA": [6769], "AVGO": [1441634, 1649338], "BG": [1144519], "BLK": [1364742], "CI": [701221], "DIS": [1001039], "GOOGL": [1288776],
+              "ICE": [1174746], "MDT": [64670], "PRGO": [820096]}
 FACTORS = sorted({f for n in (*range(2, 31), 40, 50) for f in (float(n), 1 / n)} | {3 / 2, 5 / 2, 4 / 3, 5 / 4, 2 / 3, 2 / 5})
 
 
@@ -52,6 +55,8 @@ def splits_from_reports(gaap: dict) -> list[list]:
     for after in sorted(events):
         votes = defaultdict(int)
         for before, ratio in events[after]:
+            if abs(ratio - 1) <= 0.02:
+                continue  # unverändert gemeldet, auch wenn der Split erst später erkannt wurde
             for day, factor in found:
                 if before < day <= after:
                     ratio /= factor
@@ -94,13 +99,27 @@ def fits(filed: list[str], window: tuple[str, str]) -> bool:
     return sum(first <= d <= last for d in filed) >= max(1, 2 * years)
 
 
+def with_old(s: str, cik: int) -> list[int]:
+    return [*VORGAENGER.get(s, []), cik]
+
+
+def merged(parts: list[dict]) -> dict:
+    """Zahlen einer Firma aus mehreren Nummern zusammengelegt."""
+    out: dict = {}
+    for gaap in parts:
+        for tag, t in gaap.items():
+            for unit, items in t["units"].items():
+                out.setdefault(tag, {"units": {}})["units"].setdefault(unit, []).extend(items)
+    return out
+
+
 def choose(symbols: dict, candidates: list[dict], filed: dict[int, list[str]]) -> dict[str, int]:
     """Kürzel -> CIK. Frühere Listen gehen vor, jede Firma gehört höchstens einem Kürzel."""
     out, taken = {}, set()
     for table in candidates:
         for s, window in sorted(symbols.items()):
             cik = table.get(s)
-            if s not in out and cik and cik not in taken and fits(filed.get(cik, []), window):
+            if s not in out and cik and cik not in taken and fits([d for c in with_old(s, cik) for d in filed.get(c, [])], window):
                 out[s] = cik
                 taken.add(cik)
     return out
@@ -121,7 +140,10 @@ def result_days(rows) -> tuple[dict[int, list[str]], dict[str, int]]:
 def as_facts(rows) -> dict[int, dict]:
     """Zeilen (Ordner, Bezeichnung, Einheit, Beginn, Ende, Wert, Meldung, Form, Meldetag) in den Aufbau der SEC-Datei."""
     out: dict[int, dict] = {}
+    at_date = {t for tags in bl.STOCK.values() for t in tags}
     for source, tag, unit, start, end, value, accn, form, filed in rows:
+        if not start and tag not in at_date:
+            continue  # Gewinn oder Umsatz ohne Beginn des Zeitraums ist nicht zuzuordnen
         gaap = out.setdefault(cik_of(source), {})
         item = {"end": end, "val": float(value), "accn": accn, "form": form, "filed": filed, **({"start": start} if start else {})}
         gaap.setdefault(tag, {"units": {}})["units"].setdefault(unit, []).append(item)
@@ -138,11 +160,11 @@ def main(folder: Path) -> None:
     find = lambda name: str(next(copy.rglob(name)))
     db = duckdb.connect()
     with open(find("anuncios.csv"), newline="", encoding="utf-8-sig") as fh:
-        days, old_names = result_days(csv.DictReader(fh))
+        days, old_names = result_days(csv.DictReader(line for line in fh if not line.startswith("#")))
     today = {ticker(t): int(c) for t, c in db.execute(
         "SELECT ticker, cik FROM read_parquet(?) WHERE ticker IS NOT NULL ORDER BY filed_date", [find("key_metrics.parquet")]).fetchall()}
     symbols = windows(folder)
-    wanted = {c for t in (today, old_names) for s in symbols if (c := t.get(s))}
+    wanted = {c for t in (today, old_names) for s in symbols if (cik := t.get(s)) for c in with_old(s, cik)}
     tags = sorted({t for group in (*bl.FLOW.values(), *bl.STOCK.values(), bl.SHARES) for t in group})
     facts = as_facts(db.execute(
         "SELECT source_folder, item, unit_type, start, \"end\", val_dec, accn, form, filed FROM read_parquet(?) WHERE list_contains(?, item) "
@@ -154,15 +176,20 @@ def main(folder: Path) -> None:
           f"{', '.join(sorted(s for s in symbols.keys() - owner.keys() if symbols[s][1] > '2015-01-01'))}", flush=True)
     out, splits = {}, {}
     for s, cik in owner.items():
-        rows = bl.key_figures(bl.reports({"us-gaap": facts[cik]}))
+        gaap = merged([facts[c] for c in with_old(s, cik) if c in facts])
+        rows = bl.key_figures(bl.reports({"us-gaap": gaap}))
         if rows:
-            out[s] = {"cik": cik, "berichte": rows, "termine": days.get(cik, [])}
-            splits[s] = splits_from_reports(facts[cik])
+            out[s] = {"cik": cik, "berichte": rows, "termine": sorted({d for c in with_old(s, cik) for d in days.get(c, [])})}
+            splits[s] = splits_from_reports(gaap)
     with gzip.open(folder / "berichte.json.gz", "wt") as fh:
         json.dump(out, fh)
     (folder / "splits.json").write_text(json.dumps(splits))
     print(f"{len(out)} Firmen, {sum(len(v['berichte']) for v in out.values())} Berichte, {sum(len(v['termine']) for v in out.values())} Berichtstage, "
           f"{sum(map(len, splits.values()))} Splits")
+    names = dict(db.execute("SELECT DISTINCT substr(source_folder, 4, 10), source_folder FROM read_parquet(?) WHERE list_contains(?, substr(source_folder, 1, 13))",
+                            [find("Facts_UsGaap.parquet"), [f"CIK{c:010d}" for old in VORGAENGER.values() for c in old]]).fetchall())
+    for s, old in VORGAENGER.items():
+        print(f"{s} früher: {', '.join(names.get(f'{c:010d}', f'{c} fehlt') for c in old)}, Berichte ab {out[s]['berichte'][0]['gemeldet'] if s in out else 'keine'}")
     for s in ("AAPL", "NVDA", "TSLA", "GOOGL", "AMZN", "WMT", "CMG", "NFLX", "GE", "C", "MSFT", "KO"):
         print(s, [[d, round(f, 3)] for d, f in splits.get(s, [])])
     near = total = 0

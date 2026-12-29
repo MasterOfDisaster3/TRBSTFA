@@ -234,7 +234,7 @@ class Quartalszahlen(unittest.TestCase):
         p = md.Panel(wide, adj, member, 2010)
         rows = bl.key_figures(bl.reports(company_facts({(y, q): 10.0 + y - 2009 for y in range(2009, 2014) for q in range(1, 5)}, shares=1e8, unit=1e8)))
         raw = np.full(p.close.shape, 50.0)
-        moves = pd.DataFrame(columns=["aktie", "tag", "p", "bewegung", "z", "mitglied"])
+        moves = pd.DataFrame(columns=["aktie", "tag", "p", "bewegung", "z", "mitglied", "ab"])
         f = qu.features(p, {"S000": {"berichte": rows}}, {"S000": [["2012-06-01", 2.0]]}, raw, moves)
         value, today = f["gewinn_zu_kurs"][:, 0], p.days[p.weeks]
         by_filed = {pd.Timestamp(r["gemeldet"]): r for r in rows}
@@ -265,6 +265,42 @@ class Quartalszahlen(unittest.TestCase):
                                   "form": "10-K" if q == 4 else "10-Q", "accn": filed})
         gaap = {"WeightedAverageNumberOfDilutedSharesOutstanding": {"units": {"shares": items}}}
         self.assertEqual(bk.splits_from_reports(gaap), [["2012-08-04", 7.0], ["2014-02-04", 0.1]])
+
+    def test_zu_spaet_erkannter_split_erzeugt_keine_gegensplits(self):
+        """Ein Bericht nach dem Split nennt noch die alte Aktienzahl, erst der nächste rechnet um. Danach bleibt sie unverändert."""
+        spans = {"2019-03-31": 1, "2019-06-30": 1, "2019-12-31": 1}
+        filings = [("2019-08-01", 1), ("2020-02-01", 1), ("2020-05-01", 2), ("2020-08-01", 2), ("2021-02-01", 2), ("2021-05-01", 2)]
+        items = [{"start": "2019-01-01", "end": e, "val": 1e8 * k, "filed": f, "form": "10-Q", "accn": f} for f, k in filings for e in spans if e < f]
+        gaap = {"WeightedAverageNumberOfDilutedSharesOutstanding": {"units": {"shares": items}}}
+        self.assertEqual(bk.splits_from_reports(gaap), [["2020-05-01", 2.0]])
+
+    def test_zahlen_ohne_beginn_und_alte_nummern(self):
+        row = ("CIK0000000007_X", "NetIncomeLoss", "USD", None, "2012-03-31", 5, "a", "10-Q", "2012-05-01")
+        assets = ("CIK0000000007_X", "Assets", "USD", None, "2012-03-31", 9, "a", "10-Q", "2012-05-01")
+        facts = bk.as_facts([row, assets, (*row[:3], "2012-01-01", *row[4:])])[7]
+        self.assertEqual([f["val"] for f in facts["NetIncomeLoss"]["units"]["USD"]], [5.0])
+        both = bk.merged([facts, {"Assets": {"units": {"USD": [{"val": 1}]}}}])
+        self.assertEqual([f["val"] for f in both["Assets"]["units"]["USD"]], [9.0, 1])
+        self.assertEqual(len(facts["Assets"]["units"]["USD"]), 1)
+
+    def test_volumen_verraet_den_berichtstag_ohne_blick_in_die_zukunft(self):
+        wide, adj, member = world(40, (2009, 2013))
+        ends = pd.date_range("2010-03-31", "2013-06-30", freq="QE")
+        reports, real = {}, {}
+        for j, s in enumerate(member.columns):
+            days = [e + pd.Timedelta(days=12 + j % 20) for e in ends]
+            for d in days:
+                wide["volume"].iloc[member.index.searchsorted(d), j] = 5e6
+            reports[s] = {"berichte": [{"ende": f"{e:%Y-%m-%d}", "gemeldet": f"{e + pd.Timedelta(days=36):%Y-%m-%d}"} for e in ends],
+                          "termine": [f"{d:%Y-%m-%d}" for d in days]}
+        p = md.Panel(wide, adj, member, 2010)
+        guessed = qu.busiest_days(p, reports)
+        self.assertGreater(qu.agreement(p, guessed, reports), 0.95)
+        moves = qu.reactions(p, guessed)
+        filed = p.days.searchsorted(pd.DatetimeIndex([r["gemeldet"] for r in reports["S000"]["berichte"]]))
+        first = moves[moves["aktie"] == 0]
+        self.assertTrue(set(first["ab"]) <= set(filed + 1))
+        self.assertTrue((first["ab"] > first["p"]).all())
 
     def test_kuerzel_gehoeren_der_firma_die_damals_berichtet_hat(self):
         quarterly = lambda a, b: [f"{y}-{m}-01" for y in range(a, b) for m in ("02", "05", "08", "11")]

@@ -88,11 +88,14 @@ Das gilt für alle t-Werte in diesem Abschnitt.
 **Datenquelle, geändert am 29.12.2026 vor dem ersten Lauf:** Die SEC gibt die Sammeldateien nur mit Kontaktangabe heraus. Stattdessen dienen frei
 zugängliche Kopien derselben Daten (`berichte_kopie.py`). In 300 zufälligen Berichten stimmten Gewinn, Bilanzsumme und Meldetag mit einer zweiten
 Kopie überein. Fragen, Verfahren und Hürden bleiben, drei Einzelheiten ändern sich:
-- **Reaktion auf den letzten Bericht (Frage 1)** zählt rund um den Tag, an dem der Quartalsbericht eingereicht wurde. Die Liste der Berichtstage
-  bittet darum, sie nicht zum Training zu verwenden. Sie dient nur Frage 2, dort wird nichts trainiert.
+- **Reaktion auf den letzten Bericht (Frage 1):** Die Liste der Berichtstage bittet darum, sie nicht zum Training zu verwenden. Sie dient nur Frage 2,
+  dort wird nichts trainiert. Frage 1 erkennt den Tag am Handelsvolumen: der Tag mit dem ungewöhnlichsten Volumen zwischen einer Woche nach Quartalsende
+  und dem Tag nach der Einreichung. Verwendet wird er erst nach diesem Tag. Trifft das in weniger als 70 % der Fälle den gemeldeten Berichtstag (auf
+  einen Handelstag genau), zählt stattdessen der Tag der Einreichung.
 - **Splits** kommen aus den Berichten selbst statt von Yahoo: Nach einem Split melden Firmen auch alte Aktienzahlen im neuen Maßstab.
 - **Zuordnung:** Ein Kürzel gehört nur dann zu einer Firma, wenn sie in ihrer Indexzeit auch berichtet hat. Zweitaktien (GOOG, FOX, NWS) fehlen.
-  Die Zahlen reichen bis zum 02.10.2026.
+  Bei zehn Firmen, die nach einem Konzernumbau unter neuer Nummer berichten (Google, Disney, BlackRock und andere), kommen die Zahlen der alten Nummer
+  dazu. Die Zahlen reichen bis zum 02.10.2026.
 
 ## Weitere Versuche
 
