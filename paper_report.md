@@ -4,21 +4,21 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,364.00 |
+| Startkapital | 10,000.00 | 9,362.00 |
 | Marktwert Portfolio | 0.00 | 0.00 |
-| Liquidität (Cash) | 10,037.29 | 9,398.92 |
-| **Depotwert gesamt** | **10,037.29** | **9,398.92** |
+| Liquidität (Cash) | 10,037.29 | 9,396.91 |
+| **Depotwert gesamt** | **10,037.29** | **9,396.91** |
 | **Performance seit Start** | **+37.29 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.54 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9362 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.76; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Schlagzeilen beziehen sich auf eine vergleichende Analyse von Apple und Meta und weisen keine klaren Anhaltspunkte auf, die die laufende Strategie beeinflussen. Das Makrolagebild bleibt neutral, und die VIX-Index weist eine Abnahme auf, was Indikator für beruhigte Marktstimmung ist. Es gib)
+- AAPL (aufwaerts): hold – Kurs 343.76
 - MSFT (aufwaerts): hold – Kurs 463.73
 - NVDA (volatil): hold – Kurs 141.85
-- AMZN (aufwaerts): hold – Kurs 274.04
+- AMZN (aufwaerts): hold – Kurs 274.04; 1 neue Meldung(en), Sprachmodell: neu_pruefen ()
 - GOOGL (abwaerts): hold – Kurs 290.16
-- META (aufwaerts): hold – Kurs 729.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile beschreibt einen Vergleich von Apple und Meta von Analysten und weist auf unterschiedliche Perspektiven hin. Es gibt keinen direkten Einfluss auf Meta, der die laufende Strategie beeinflussen würde. Die Makroindikatoren weisen ein gemischtes Bild auf, und die Aktie hat sich in den le)
+- META (aufwaerts): hold – Kurs 729.11
 - JPM (seitwaerts): hold – Kurs 311.42
 - XOM (aufwaerts): hold – Kurs 161.40
 - KO (aufwaerts): hold – Kurs 94.86
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9364 EUR.
 - TSLA (seitwaerts): hold – Kurs 385.83
 - PLTR (aufwaerts): hold – Kurs 206.82
 - COIN (abwaerts): hold – Kurs 98.08
-- AMD (aufwaerts): hold – Kurs 484.13; 1 neue Meldung(en), Sprachmodell: neu_pruefen (neue Entwicklung im Bereich OpenAI, der eine mögliche Nachfrage nach AMD-aktiven Produkten beeinflussen könnte)
+- AMD (aufwaerts): hold – Kurs 484.13
 - SMCI (abwaerts): hold – Kurs 26.73
 
 ## Portfolio (gehaltene Wertpapiere)
