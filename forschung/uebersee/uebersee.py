@@ -202,7 +202,7 @@ def stage_one(folder: Path) -> tuple[str, dict]:
 def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodIndex, np.ndarray, dict[str, float], list[str]]:
     """(Felder je Monat und Aktie, Land, Monate, verschwunden, Euro je Landeswährung, Hinweise)"""
     base = folder / "uebersee"
-    info = json.loads((base / "aktien-mit-kursen.json").read_text())
+    info, listed = (json.loads((base / name).read_text()) for name in ("aktien-mit-kursen.json", "aktien.json"))
     months, days = pd.period_range("2004-01", "2026-11", freq="M"), pd.date_range("2003-01-01", "2026-12-31")
     fx = {c: 1 / nw.read(base / "kurse" / f"EUR{c}=X.csv.gz")["close"].reindex(days, method="ffill").bfill() for c, _ in LEAST.values()}
     ends = (months + 1).to_timestamp() - pd.Timedelta(days=1)
@@ -219,7 +219,7 @@ def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodInde
         found["price"] = pd.Series(price, d.index).reindex(ends, method="ffill").to_numpy()
         parts.append(found)
         land.append(v["land"])
-        gone.append(bool(v["weg"]))
+        gone.append(listed[s]["weg"])
         errors += count
     x = {k: np.column_stack([p[k] for p in parts]) for k in parts[0]}
     return x, np.array(land), months, ended(x["adj"]) & np.array(gone), {c: float(f.iloc[-1]) for c, f in fx.items()}, [
