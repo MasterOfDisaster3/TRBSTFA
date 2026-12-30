@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9430999386377399,
+  "fx_rate_to_eur": 0.9429000099363757,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4266,6 +4266,10 @@
     {
       "time": "2026-12-30T13:22:32+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T13:27:31+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -6566,7 +6570,6 @@
       "a69cad95-3d75-384d-aa2c-cb3d7d356055",
       "0b64700d-fb51-3c6c-b7c7-a87bbd55789d",
       "eab0a6f2-fd95-4848-a707-358169a10e50",
-      "9bc66c38-2bcd-302d-8060-2788c04787dc",
       "5bffae3c-33c5-3175-ad2a-db3b5b3539a6",
       "ed9f42d2-f280-3d15-94a5-79b751785392",
       "f6cbc2c2-7eed-331e-b5f1-4045c58ec89b",
@@ -6574,6 +6577,7 @@
       "cd530e6f-3b12-3193-973e-b25d4c18c321",
       "53371eb6-b026-319f-9888-448ed8534170",
       "f86d3076-8dfb-36ea-80e1-57a2f52c525f",
+      "9bc66c38-2bcd-302d-8060-2788c04787dc",
       "b4f0e67c-595d-448b-a2e0-687acc6b58c6",
       "f4cbe3eb-161b-3a7b-83eb-31f441c2e2d6",
       "0bdab518-6a65-3e71-a2f4-54d41f1a147e",
@@ -6987,9 +6991,9 @@
       "4afa0511-359d-3b23-9f98-b9592d1e30ad",
       "22a0c903-904b-3066-9e79-44c4d0442333",
       "33497614-34f9-3e18-861d-cc5e4d90887a",
+      "ed4cc0ef-210f-3911-962d-1d4ce17516dd",
       "4128899c-4cd7-3321-a663-3489fdccadc0",
       "39c7c028-6e4f-3017-b105-1dfe26c89dd6",
-      "c7cf6450-04d4-3d96-aa96-3870f6324e57",
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
       "f6d435b6-4f8c-390c-9522-abd3434a8df3",
       "3a872190-eea5-3e18-b00e-e4147228eaa1",
@@ -6997,7 +7001,7 @@
       "8d05ae72-8e3d-39ee-ba55-e55017224f8d",
       "35fd5b2f-d24f-3f6f-8c38-24c8b327928d",
       "30762818-e7cb-36d8-88a6-0a5e90b477c4",
-      "ed4cc0ef-210f-3911-962d-1d4ce17516dd",
+      "c7cf6450-04d4-3d96-aa96-3870f6324e57",
       "fa48afff-93b6-3544-a782-0b17fdf2b910",
       "9f555c91-5720-3c6e-8372-d7e4b77b4183",
       "4ae38e7a-316f-3b74-9e08-3588224d3f7a",
@@ -7034,6 +7038,7 @@
     ],
     "COIN": [
       "cf99d502-289e-4643-9d47-67d442375835",
+      "9b0235b5-ba3d-384d-96d5-399d0ad7b38c",
       "c8544ede-0df8-3a32-b2ae-a22180afd097",
       "88d6312d-1ac5-3d21-a2de-87bfacf93519",
       "f4fc46e8-1b43-348c-ab12-6df5136a9be8",
@@ -7268,16 +7273,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T23:04:54+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Privatkeime, keine direkten Geschäftsrisiken für Apple.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T23:04:58+00:00",
       "symbol": "MSFT",
@@ -9181,6 +9176,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T13:27:28+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Neue Schlagzeilen beziehen sich nicht direkt auf COIN und haben keine direkten Einflüsse in den nächsten Wochen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9251,7 +9256,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T13:22:32+00:00",
+    "time": "2026-12-30T13:27:31+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
