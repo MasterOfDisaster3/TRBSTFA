@@ -13,24 +13,24 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9425 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.40
-- MSFT (aufwaerts): hold – Kurs 461.84; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Mögliche Schwachstellen im Business und Wettbewerbsbedrohung durch Konkurrenz in KI und Cloud-Dienstleistungen.)
-- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine offiziellen Firmenereignisse oder direkten Einfluss anderer Firmen.)
-- AMZN (aufwaerts): hold – Kurs 273.99; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Amazon faces potential $12.6 billion blow in California trial, was firmenbezogen und neu angemeldet.)
-- GOOGL (abwaerts): hold – Kurs 285.55; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (Sicherheitsvorfall bei Google und negativer Marktstimmung beeinträchtigen Börsenpreis.)
-- META (aufwaerts): hold – Kurs 722.07
-- JPM (seitwaerts): hold – Kurs 311.19; 1 neue Meldung(en), Sprachmodell: unveraendert (Präsentation bei Konferenz, kein direkter Einfluss.)
-- XOM (aufwaerts): hold – Kurs 162.84
-- KO (aufwaerts): hold – Kurs 94.70
-- SPY (seitwaerts): hold – Kurs 736.27
-- SH (abwaerts): hold – Kurs 33.34
-- PSQ (abwaerts): hold – Kurs 26.56
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (volatil): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (Hack bei Google und erhöhte AI-Sicherheitsrisiken beeinträchtigen Börsenpreis.)
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine negativen Faktoren für JPM und positive Kommentare dienen nur der Motivation.)
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (abwaerts): hold – Kein Signal
+- PSQ (abwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24
-- PLTR (aufwaerts): hold – Kurs 208.53; 1 neue Meldung(en), Sprachmodell: unveraendert (Short-Positions von Investmentgurus und AI-B bubble burst potential deuten auf negative Prognosen hin, aber keine direkten Firmenereignisse sind bekannt.)
-- COIN (abwaerts): hold – Kurs 96.40
-- AMD (aufwaerts): hold – Kurs 476.95
-- SMCI (abwaerts): hold – Kurs 26.34
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
