@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9408999928775847,
+  "fx_rate_to_eur": 0.940700046313896,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4030,6 +4030,10 @@
     {
       "time": "2026-12-30T07:50:19+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T07:55:30+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -5522,13 +5526,13 @@
     ],
     "META": [
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
+      "cf1b3ec2-2d39-371f-b216-62a459c50f3f",
       "fd5b6f30-37c7-34fa-91a4-6467b079231a",
       "69e42e62-5186-3021-919b-fc71dd197542",
       "5c7b0f82-0cbf-313a-aa6c-e864b42908b4",
       "837de34b-baee-3fdd-a668-d932b02b1dc8",
       "a3cbead2-19de-38ad-a505-cb358968ccd4",
       "cc231e1f-8324-3c08-ad6f-ad64d7095019",
-      "968ce73d-42aa-3396-88c5-98cbff6540cf",
       "ee3c4efb-3ff9-3421-bd4a-ead64e0d9182",
       "922b532d-4392-3059-9808-33e2a47dea5c",
       "bc2369ba-fdc8-36e5-9254-011116b7fcdd",
@@ -5540,6 +5544,7 @@
       "ac73f80e-a5fc-37a1-9def-e8c1c9e4b213",
       "659a89f9-b562-3b7c-8263-6c87d9751683",
       "46eba8d3-5412-3467-8518-1b9d1cc25c23",
+      "968ce73d-42aa-3396-88c5-98cbff6540cf",
       "f9b0d2d7-c908-33ec-9463-a4bf74aba955",
       "d73d4d2e-37c1-4edb-9a78-d7faf51a019c",
       "12581a16-8633-3b74-b8a5-80e3030e952d",
@@ -5819,8 +5824,7 @@
       "be73331e-82f3-3995-96b6-c8cc1cd0dbcd",
       "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
       "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
-      "55b54d0b-e361-3006-8f8c-4c2523778753",
-      "090aa511-a612-39f7-b880-c5e983026b2f"
+      "55b54d0b-e361-3006-8f8c-4c2523778753"
     ],
     "JPM": [
       "ea072127-f557-3a45-9649-a654a138ff39",
@@ -6297,8 +6301,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6995,15 +6999,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T17:58:08+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T17:58:13+00:00",
       "symbol": "AMD",
@@ -8914,6 +8909,16 @@
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T07:55:08+00:00",
+      "symbol": "META",
+      "decision": "unveraendert",
+      "reason": "Rechtsstreitigkeit ohne klare negative Auswirkungen auf das Geschäft",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8978,7 +8983,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T07:50:19+00:00",
+    "time": "2026-12-30T07:55:30+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
