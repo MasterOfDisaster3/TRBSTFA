@@ -3990,6 +3990,10 @@
     {
       "time": "2026-12-30T06:35:32+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T07:05:18+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -5178,6 +5182,8 @@
       "c6bdf77a-f395-358d-826c-1a2ae4eaf8a1"
     ],
     "GOOGL": [
+      "5a29b238-f24f-3232-9607-83d0f5e10b12",
+      "c7cf6450-04d4-3d96-aa96-3870f6324e57",
       "660976f9-e4a3-3add-853a-ee93b8884d79",
       "3b44040b-8c90-389b-b5ca-aedb38765862",
       "922b532d-4392-3059-9808-33e2a47dea5c",
@@ -5475,9 +5481,7 @@
       "73443330-ea78-32eb-969a-8d377ec132fd",
       "b5a460bc-a952-30a7-9cb0-d0a73cfb7bca",
       "c3f0d6ea-fc85-3a90-a888-84cc9ffa3382",
-      "bba1d831-9623-3c04-9c1f-538c8aab2a73",
-      "27b7c243-90ab-3c78-8a85-117187bba9df",
-      "71074973-93ef-339e-8f24-94945e804f90"
+      "bba1d831-9623-3c04-9c1f-538c8aab2a73"
     ],
     "META": [
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
@@ -6256,8 +6260,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6690,6 +6694,7 @@
       "33497614-34f9-3e18-861d-cc5e4d90887a",
       "ed4cc0ef-210f-3911-962d-1d4ce17516dd",
       "fa48afff-93b6-3544-a782-0b17fdf2b910",
+      "c7cf6450-04d4-3d96-aa96-3870f6324e57",
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
       "f6d435b6-4f8c-390c-9522-abd3434a8df3",
       "3a872190-eea5-3e18-b00e-e4147228eaa1",
@@ -6953,25 +6958,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T17:57:48+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen vergleichen Apple mit Alphabet im Kontext von AI, was keine direkte Kursrelevanz für Apple hat. Die Makroökonomischen Indikatoren sind gemischt, aber keine der Negativen hat einen direkten Einfluss auf Apple. Die Voraussagen von Kommentatoren sind nicht Kursrelevante Ereignisse.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T17:57:51+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T17:57:52+00:00",
       "symbol": "NVDA",
@@ -8872,6 +8858,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T07:04:59+00:00",
+      "symbol": "GOOGL",
+      "decision": "kauf_pausieren",
+      "reason": "Hack bei Google und erhöhter Sicherheitsrisiko in AI-Rennschwemme beeinträchtigen Börsenpreis.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T07:05:13+00:00",
+      "symbol": "PLTR",
+      "decision": "unveraendert",
+      "reason": "Kein direkter Einfluss auf PLTR.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8936,7 +8942,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T06:35:32+00:00",
+    "time": "2026-12-30T07:05:18+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
