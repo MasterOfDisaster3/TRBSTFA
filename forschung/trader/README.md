@@ -368,6 +368,44 @@ US-Aktienmarkt (Tagesdaten von Kenneth French). Draußen liegt das Geld zum Geld
 **Nach der Rechnung genauer beschrieben, am Code nichts geändert:** Bei der Zinskurve zählt das Monatsmittel der täglichen Differenz. Verteilungstage zählen erst seit dem letzten Einstieg. Am Tag des Ausstiegs beginnt noch
 kein neuer Anlauf, ein neues Tief und Tag 1 dürfen auf denselben Tag fallen. Die 1,7 % gelten ab 01.01.2003. „Dreht nach oben“ heißt bei der Coppock-Kurve höher als im Vormonat, der unter null lag.
 
+## Nachtrag 13: Geldregeln berühmter Trader, festgelegt am 30.12.2026, bevor eine Rendite gerechnet war
+
+Fast jeder berühmte Trader sagt, der Einstieg sei weniger wichtig als der Umgang mit der Position danach. Tom Basso kaufte und verkaufte nach Münzwurf, sicherte nur mit einem nachgezogenen Stop, und Van Tharp berichtet, das habe
+in seiner Wiederholung [immer Geld verdient](https://the7circles.uk/?p=32719). Stimmt das für Aktien? Gerechnet mit `geldregeln.py`.
+
+**Käufe ohne jede Meinung:** Zum Schluss des ersten Handelstags jeder Woche wird jede Aktie gekauft, die am Vortag im S&P 500 war, jedes Mal für den gleichen Betrag, von 2005 bis 2023. Alle Regeln bekommen dieselben Käufe.
+Was sie unterscheidet, ist nur der Umgang danach. Jede Position endet spätestens nach 252 Handelstagen zum Schluss, sonst am letzten Tag mit Kurs.
+
+| Regel | was geschieht | Quelle | verglichen mit |
+| --- | --- | --- | --- |
+| `halten` | nichts, Verkauf nach 252 Handelstagen | Kontrolle | |
+| `nachziehen` | Stop 3-mal ATR unter dem höchsten Schluss, nur nach oben (ATR: gleitender Schnitt über 10 Tage) | [Basso und Tharp](https://the7circles.uk/?p=32719), 1998 | `halten` |
+| `oneil` | Verkauf bei 8 % Verlust oder 20 % Gewinn | [O'Neil](https://www.moneycrashers.com/can-slim-sell-rule/), 1988 ([Gewinnziel](https://www.moomoo.com/au/learn/when-to-sell-stock-the-20-25-profit-taking-rule)) | `halten` |
+| `mitnehmen` | Verkauf bei 10 % Gewinn, kein Stop | Baruch: „[I got rich by selling too soon](https://www.irishtimes.com/business/personal-finance/trading-truisms-and-time-tested-investment-adages-1.3039098)“ | `halten` |
+| `verbilligen` | bei -10, -20 und -30 % je noch einmal den gleichen Betrag dazukaufen | verboten bei [Livermore 1940, O'Neil](https://www.oreilly.com/library/view/trade-like-an/9780470616536/9780470616536_averaging_down.html) und [Paul Tudor Jones](https://www.turtletrader.com/losers-average-losers/) | `halten` |
+| `aufstocken` | bei +10, +20 und +30 % je noch einmal den gleichen Betrag dazukaufen | Gegenstück, Grundgedanke der Trendfolger | `halten` |
+| `turtle_voll` | bei jedem halben N über dem Kauf eine Einheit mit gleich vielen Aktien dazu, höchstens vier, Stop für alle 2 N unter dem letzten Zukauf | [Turtles](https://ryanoconnellfinance.com/turtle-trading-rules-and-backtests/), 1983, veröffentlicht 2003 | `turtle` |
+| `turtle` | Stop 2 N unter dem Kauf oder Bruch des Tiefs der letzten 20 Tage | ebenda | zur Ansicht mit `halten` |
+| `zwei_zu_eins` | Stop 8 %, Ziel 16 % | die Grundregel des Bots ohne ihre Auswahl | zur Ansicht mit `halten` |
+
+- **Ausführung:** Regeln gelten ab dem Tag nach dem Kauf, mit Marken aus Kursen bis zum Vortag. Liegt das Tagestief am oder unter dem Stop, wird zum Stop verkauft, bei tieferer Eröffnung zur Eröffnung. Erst danach zählt das Ziel (Tageshoch am
+  oder über dem Ziel, bei höherer Eröffnung zur Eröffnung). Zukäufe genauso zur Marke oder zur schlechteren beziehungsweise besseren Eröffnung, jede Stufe einmal, mehrere am selben Tag sind möglich. Am Tag eines Verkaufs wird nichts
+  dazugekauft, am letzten Tag auch nicht. Bei den Turtles gehen die Stufen vom ersten Kaufkurs aus (halbes, ganzes, anderthalbes N), der Stop liegt 2 N unter der höchsten erreichten Stufe, Stand Vortag, und N bleibt das vom Kauftag (Wilder, 20 Tage).
+- **Messung:** Rendite je Tag auf das eingesetzte Geld: Gewinn aller Positionen des Tages durch ihren Wert am Vortag, Zukäufe des Tages zählen dazu. 0,17 % je Kauf und je Verkauf auf den gehandelten Betrag, die Kosten des ersten Kaufs fallen auf den
+  Tag danach. So zählt nicht, wie oft jemand investiert ist, sondern was jeder eingesetzte Dollar bringt.
+- **Entscheidend:** der Unterschied zur Vergleichsregel, bereinigt um das Marktrisiko (Alpha gegen alle Indexaktien gleich gewichtet, über dem Geldzins, Newey-West über 20 Tage). „Hilft“ ab t 2,0, „belegt“ ab t 3,0, jeweils mit beiden Hälften über null
+  (bis und ab Mitte 2014). „Schadet“ ab t -2,0 mit beiden Hälften unter null. Sonst „kein Unterschied belegt“. Sechs Vergleiche entscheiden. Daneben steht jeder Unterschied ohne Kosten.
+- **Schützen Stops das Depot?** Das ist die eigentliche Behauptung. Wird eine Position ausgestoppt, bleibt ihr Geld bis zum nächsten Kauf liegen. Investierter Anteil je Tag: laufende Positionen geteilt durch die von `halten`, der Rest bekommt den
+  Geldzins. Verglichen wird mit `halten` und einem festen Anteil in derselben durchschnittlichen Höhe. „Schützt“ heißt: größter Rückgang in beiden Hälften um mindestens ein Zehntel kleiner und Rendite pro Jahr nicht schlechter. Das gilt für
+  `nachziehen`, `oneil` und `turtle`, `zwei_zu_eins` zur Ansicht.
+- **Zur Ansicht je Kauf:** Anteil der Gewinner, mittleres Ergebnis nach Kosten, Anteil der Käufe mit mehr als 20 und mehr als 50 % Verlust, Haltedauer.
+- **Schon bekannt:** `../rangliste` fand, dass ein nachgezogener Stop von 8 % bei 60 Tagen Haltedauer große Verluste begrenzt und viel Ertrag kostet (+0,74 statt +2,81 % je Kauf), und dass kleinere Beträge für unruhige Aktien nichts bringen (t 0,55). Die
+  verbreitete Regel „nur 1 % Risiko je Trade“ wird deshalb nicht noch einmal gerechnet. [Kaminski und Lo](https://dspace.mit.edu/handle/1721.1/114876) zeigen, dass Stops bei zufälligen Kursen immer Rendite kosten und nur helfen, wenn Kurse
+  Trends haben.
+- **Grenze:** Von verschwundenen Firmen fehlen viele Kurse, gerade von Pleiten. Das schönt vor allem `verbilligen` und `mitnehmen`, die Verlierer behalten oder dazukaufen. Bestehen sie, heißt das nur „offen“. Fallen sie durch, zählt das.
+- **Abweichung:** O'Neil hält Aktien, die in drei Wochen 20 % steigen, mindestens acht Wochen. Das fehlt hier. Basso handelte in beide Richtungen und auf Terminmärkten, hier zählt nur die Kaufseite mit Aktien.
+- **Nutzen für den Bot:** Er kauft ab Risikostufe 6 bei Panik einmal nach (`paper_runner.py`, `_dip_buy`). Schadet `verbilligen`, gehört das auf den Prüfstand. Hilft eine Regel, bekommt sie vor jedem Einbau einen zweiten Test auf anderen Aktien.
+
 ## Laufen lassen
 
 ```bash
@@ -380,6 +418,7 @@ python forschung/trader/dauerdepot.py eichen ORDNER   # dann rechnen
 python forschung/trader/marktsignale.py laden ORDNER   # dann pruefen, dann rechnen, für Kandidaten regionen
 python forschung/trader/fondsmanager.py laden ORDNER   # dann pruefen, dann preise und fonds
 python forschung/trader/kalender.py usa ORDNER       # ebenso: regionen, euro
+python forschung/trader/geldregeln.py ORDNER
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```
 
