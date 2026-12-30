@@ -4,31 +4,31 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,409.00 |
-| Marktwert Portfolio | 601.36 | 565.82 |
-| Liquidität (Cash) | 9,435.28 | 8,877.65 |
-| **Depotwert gesamt** | **10,036.64** | **9,443.47** |
+| Startkapital | 10,000.00 | 9,408.00 |
+| Marktwert Portfolio | 601.36 | 565.76 |
+| Liquidität (Cash) | 9,435.28 | 8,876.71 |
+| **Depotwert gesamt** | **10,036.64** | **9,442.47** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9409 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9408 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
-- MSFT (aufwaerts): hold – Kurs 461.84; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Negatives Ereignis mit potenziellen negativen Auswirkungen auf Microsofts Geschäft, da Anhänger von KI und Cloud-Dienstleistungen besorgt sind.)
-- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Mögliche negative Entwicklung für Nvidia durch mögliche Ermittlungen, was Unsicherheit in der Führungskraft hervorrufen könnte.)
-- AMZN (aufwaerts): hold – Kurs 273.99
+- MSFT (aufwaerts): hold – Kurs 461.84
+- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmennachrichten, nur Vergleich mit anderen Aktien.)
+- AMZN (aufwaerts): hold – Kurs 273.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen beziehen sich auf SpaceX und haben keinen direkten Einfluss auf Amazon.)
 - GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
-- JPM (seitwaerts): hold – Kurs 311.19
+- JPM (seitwaerts): hold – Kurs 311.19; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Auswirkungen auf JPM.)
 - XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
-- SPY (seitwaerts): hold – Kurs 736.27; 1 neue Meldung(en), Sprachmodell: unveraendert (Das Sprachmodell nannte keinen verständlichen Grund)
+- SPY (seitwaerts): hold – Kurs 736.27
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
 - TSLA (seitwaerts): hold – Kurs 384.24
 - PLTR (aufwaerts): hold – Kurs 208.53
-- COIN (abwaerts): hold – Kurs 96.40
+- COIN (abwaerts): hold – Kurs 96.40; 1 neue Meldung(en), Sprachmodell: unveraendert (Neuigkeiten betreffen eine andere Firma und haben keinen direkten Einfluss auf COIN.)
 - AMD (aufwaerts): hold – Kurs 476.95
 - SMCI (abwaerts): hold – Kurs 26.34
 
