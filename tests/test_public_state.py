@@ -111,6 +111,15 @@ class PublicStateTests(unittest.TestCase):
         for now, due in (((24, 0, 30), "2026-12-23"), ((23, 21, 14), "2026-12-22"), ((23, 21, 15), "2026-12-23"), ((27, 12, 0), "2026-12-25")):
             self.assertEqual(monitor.last_close(datetime(2026, 12, *now, tzinfo=timezone.utc)), due)
 
+    def test_the_close_waits_for_the_internet(self):
+        """Ohne Kurse gälte der Abschluss sonst als erledigt, und die neuen Versuche fehlten einen Tag."""
+        night, before = datetime(2026, 12, 24, 1, tzinfo=timezone.utc), (self.state / "runner.json").read_text()
+        with mock.patch.object(monitor, "run_paper_step") as step, mock.patch.object(monitor, "run_lab") as lab, \
+                mock.patch.object(monitor, "fetch_bars", side_effect=OSError("nodename nor servname provided")):
+            self.assertEqual(monitor.cycle(self.state, ["KO"], None, True, night), monitor.NO_PRICES)
+        self.assertFalse(step.called or lab.called)
+        self.assertEqual((self.state / "runner.json").read_text(), before)
+
     def test_missed_close_is_made_up_at_night_once_and_separately(self):
         steps, archived = [], []
 
@@ -119,7 +128,8 @@ class PublicStateTests(unittest.TestCase):
                 archived.append(args[0])
         night = datetime(2026, 12, 24, 1, tzinfo=timezone.utc)
         with mock.patch.object(monitor, "run_paper_step", lambda *a, **k: steps.append("live_price" in k)), \
-                mock.patch.object(monitor, "run_lab"), mock.patch("trbstfa.dashboard.build_dashboard"):
+                mock.patch.object(monitor, "run_lab"), mock.patch("trbstfa.dashboard.build_dashboard"), \
+                mock.patch.object(monitor, "fetch_bars", return_value=["Kerze"]):
             kinds = [monitor.cycle(self.state, ["KO"], None, True, night, recorder=r) for r in (None, None, Recorder(), Recorder())]
         self.assertEqual(kinds, ["tagesabschluss", "nachrichten"] * 2)
         self.assertEqual((steps, archived), ([False, True] * 2, [["KO"]]))

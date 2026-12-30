@@ -184,7 +184,7 @@ class WatchTests(unittest.TestCase):
                     raise KeyboardInterrupt
                 return "handel"
 
-            with mock.patch.object(monitor, "cycle", fake_cycle), mock.patch.object(monitor.time, "sleep"), \
+            with mock.patch.object(monitor, "cycle", fake_cycle), mock.patch.object(monitor, "_wait"), \
                     mock.patch.object(monitor, "sync_down"), mock.patch.object(monitor, "sync_up"), \
                     mock.patch("builtins.print"):
                 with self.assertRaises(KeyboardInterrupt):

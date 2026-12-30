@@ -942,6 +942,8 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
     def handle(symbol: str) -> None:
         try:
             bars: list[Bar] = fetch(symbol)
+            if not bars and live_price is None:
+                raise ValueError("keine Tageskerzen")
         except Exception as exc:
             log.append(f"- {symbol}: keine Kursdaten ({exc})")
             return

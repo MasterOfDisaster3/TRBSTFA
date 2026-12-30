@@ -18,7 +18,8 @@ from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .view import load
+from .twelve import last_close, session_open
+from .view import ago, load
 
 INFO, LOCK, LATEST = "betrieb.json", "betrieb.sperre", "fassung.json"
 LOOK_AGAIN = 1800    # so oft wird höchstens nach der neuesten Fassung gefragt
@@ -154,6 +155,21 @@ class Newest:
 
 def _hint(other: dict) -> str:
     return f"Auf diesem Rechner läuft {'noch ein Bot' if other['bot'] else 'noch eine App'}{', Ordner ' + other['ordner'] if other['ordner'] else ''}."
+
+
+def explain(check: dict | None, running: dict, held: list[str], now: datetime) -> dict | None:
+    """Ergänzt die Warnung „niemand hat die Kurse geprüft“ um den Grund und darum, ob etwas verpasst wurde. Die Dauer allein beunruhigt nur."""
+    if not check or not check["warnung"]:
+        return check
+    seen, since, computer = datetime.fromisoformat(check["zuletzt"]), running.get("seit"), "Mac" if sys.platform == "darwin" else "Rechner"
+    if since and datetime.fromisoformat(since) > seen:
+        why = f"Der {computer} war aus oder der Bot angehalten. Jetzt läuft er wieder und holt gleich die Kurse."
+    elif since:
+        why = f"Der Bot läuft, hat aber seit {ago(check['minuten'])} keine Kurse bekommen. Meist war der {computer} im Ruhezustand oder ohne Internet."
+    else:
+        why = f"Der Bot läuft nicht. Seit {ago(check['minuten'])} hat niemand die Kurse geprüft."
+    shut = not session_open(now) and seen >= last_close(now) and not any("." in s for s in held)  # mit Punkt: andere Börsen als die der USA
+    return {**check, "text": f"{why} {'Verpasst ist nichts, die US-Börse war seitdem geschlossen.' if shut else 'Stops und Ziele wirken erst beim nächsten Lauf.'}"}
 
 
 def overview(state: Path, data: Path, now: datetime, app: dict | None = None, newest: Callable[[datetime], str] = lambda _: "",
