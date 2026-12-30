@@ -179,7 +179,7 @@ def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[di
     spread = pd.Series(half_spread(d["high"].to_numpy(), d["low"].to_numpy(), d["close"].to_numpy())).shift(1).rolling(WINDOW, min_periods=60).mean().to_numpy()
     day = d.index.to_numpy()
     starts = (months + 1).to_timestamp().to_numpy()  # erster Tag des Folgemonats
-    out = {k: np.full(len(months), np.nan) for k in ("adj", "turnover", "share", "spread", "exec", "late", "alive")}
+    out = {k: np.full(len(months), np.nan) for k in ("adj", "turnover", "share", "spread", "exec", "late", "alive", "alive_late")}
     live = np.flatnonzero((vol > 0) | moved)
     for i, s in enumerate(starts):
         last = np.searchsorted(day, s) - 1
@@ -193,8 +193,7 @@ def features(d: pd.DataFrame, fx: pd.Series, months: pd.PeriodIndex) -> tuple[di
             hit = live[np.searchsorted(day[live], a):][:1]
             bought = len(hit) and day[hit[0]] < a + np.timedelta64(7, "D")
             out[key][i] = adj[hit[0]] if bought else adj[np.searchsorted(day, a) - 1]
-            if key == "exec":
-                out["alive"][i] = 1.0 if bought else 0.0
+            out["alive" if key == "exec" else "alive_late"][i] = 1.0 if bought else 0.0
     return out, (spikes, bridged, wrong, early)
 
 

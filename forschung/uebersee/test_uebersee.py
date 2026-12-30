@@ -90,7 +90,7 @@ def world(edge, n=400, seed=1):
         r[i] += edge * (np.argsort(np.argsort(r[i - 12:i - 1].sum(axis=0))) / n - 0.5)
     p = np.cumprod(1 + np.clip(r, -0.6, 2), axis=0)
     full = lambda v: np.full_like(p, v)
-    x = {"adj": p, "turnover": full(3e5), "share": full(1.0), "spread": full(0.004), "exec": p, "late": np.vstack([p[1:], p[-1:]]), "alive": full(1.0), "price": full(3.0)}
+    x = {"adj": p, "turnover": full(3e5), "share": full(1.0), "spread": full(0.004), "exec": p, "late": np.vstack([p[1:], p[-1:]]), "alive": full(1.0), "alive_late": full(1.0), "price": full(3.0)}
     return x, np.array(["AU", "CA"] * (n // 2)), MONTHS, np.zeros(p.shape, bool), {"AUD": 0.6, "CAD": 0.62}
 
 
@@ -124,10 +124,10 @@ def test_mindestkurs_faellt_wenn_zu_wenige_uebrig_sind():
 
 def test_urteil_und_lohnende_groesse():
     v = lambda alpha=0.03, t=2.5, halves=(0.02, 0.03): {"alpha": alpha, "t": t, "haelften": list(halves), "ab_2019": (0.02, 1.0)}
-    lands, draws = {"Australien": v(), "Kanada": v()}, [v()] * 85 + [v(-0.01)] * 15
+    lands, draws = {"Australien": v(), "Kanada": v()}, [v()] * 97 + [v(-0.01)] * 3
     assert ue.verdict(v(), lands, v(), draws) == "reif für einen Versuch"
-    assert ue.verdict(v(t=1.9), lands, v(), draws) == ue.verdict(v(), lands, v(), draws[30:]) == ue.verdict(v(), lands | {"Kanada": None}, v(), draws) == "nein"
-    assert ue.verdict(v(t=4.0), lands, v(-0.01), draws) == "auffällig"
+    assert ue.verdict(v(), lands, v(), [v(t=1.9)] * 100) == ue.verdict(v(), lands, v(), draws[50:]) == ue.verdict(v(), lands | {"Kanada": None}, v(), draws) == "nein"
+    assert ue.verdict(v(), lands, v(-0.01), [v(t=4.0)] * 100) == "auffällig"
     assert ue.worthwhile({1e4: 0.02, 5e4: 0.005, 1e5: 0.01, 1e6: 0.03}) == 1e5 and ue.worthwhile({1e4: 0.0}) is None
     assert ue.euros(25000.0) == "25.000 Euro"
 

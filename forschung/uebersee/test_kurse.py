@@ -22,16 +22,17 @@ def test_auswahl():
         ("CHE-UN.TO", "Chemtrade Logistics Income Fund", "Canada", "Chemicals", "Basic Materials"), ("AIM-PA.TO", "Aimia Inc.", "Canada"), ("BC-U.TO", "Bespoke", "Canada"),
         ("ACO-X.TO", "ATCO Ltd.", "Canada"), ("AAA-P.V", "First Tidal Acquisition Corp.", "Canada"), ("AAJC.P.V", "Aaj Capital 2 Corp", "Canada"),
         ("A-H.V", "Armor Minerals Inc.", "Canada"), ("DFN.TO", "Dividend 15 Split Corp.", "Canada", "Other", "Other"), ("GFI.CN", "Gravitas", "Canada"),
-        ("XYZ.V", "Ohne Land", None), ("NEU.AX", "Neu", None, None, None, "AU0000000001"))
-    assert sorted(info) == ["A-H.V", "ACO-X.TO", "BWP.AX", "CHE-UN.TO", "NEU.AX", "PNR.AX", "RCT.AX"]
-    assert notes[0].startswith("3 Fonds") and "5 andere" in notes[0] and info["CHE-UN.TO"]["land"] == "CA"
+        ("XYZ.V", "Ohne Land", None), ("LULU.TO", "Lululemon CDR (CAD Hedged)", None), ("US.V", "Fremd", None, None, None, "US0000000001"), ("U-UN.TO", "Sprott Physical Uranium Trust", "Canada", "Uranium", "Energy"),
+        ("NEU.AX", "Neu", None, None, None, "AU0000000001"))
+    assert sorted(info) == ["A-H.V", "ACO-X.TO", "BWP.AX", "CHE-UN.TO", "NEU.AX", "PNR.AX", "RCT.AX", "XYZ.V"]
+    assert notes[0].startswith("5 Fonds") and "5 andere" in notes[0] and info["CHE-UN.TO"]["land"] == "CA"
 
 
 def test_dieselbe_firma_an_zwei_boersen():
     info, _ = pick(("ABC.V", "Alpha Gold Corp.", "Canada"), ("ABC.TO", "Alpha Gold Corporation", "Canada"), ("TECK-A.TO", "Teck Resources Limited Class A", "Canada"),
-                   ("TECK-B.TO", "Teck Resources Limited Class B", "Canada"), ("ABC.AX", "Alpha Gold Ltd", "Australia"))
+                   ("TECK-B.TO", "Teck Resources Limited Class B", "Canada"), ("ABC.AX", "Alpha Gold Ltd", "Australia"), ("CSX.V", "Clean Seed Capital", "Canada"), ("CSX-H.V", "Clean Seed", "Canada"))
     firm = {s: v["firma"] for s, v in info.items()}
-    assert firm["ABC.V"] == firm["ABC.TO"] != firm["ABC.AX"] and firm["TECK-A.TO"] == firm["TECK-B.TO"]
+    assert firm["ABC.V"] == firm["ABC.TO"] != firm["ABC.AX"] and firm["TECK-A.TO"] == firm["TECK-B.TO"] and firm["CSX.V"] == firm["CSX-H.V"]
 
 
 def answer(days, close, splits=()):

@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "nebenwerte"))
 import kurse_europa as ke  # noqa: E402
 
 PLACES = {".AX": ("AU", "Australia"), ".TO": ("CA", "Canada"), ".V": ("CA", "Canada")}
-FUND = re.compile(r"\betf\b|\bsplit (?:banc |share )?corp|\b(?:opportunities|equities|shares) fund\b", re.I)
+FUND = re.compile(r"\betf\b|\bcdr\b|\bphysical (?:uranium|gold|silver|platinum)|\bselect income\b|\bmulti-family\b|\bsplit (?:banc |share )?corp|\b(?:opportunities|equities|shares) fund\b", re.I)
 VEHICLE = re.compile(r"\b(?:funds?|trusts?|split|income)\b", re.I)  # nur zusammen mit einer Finanzbranche oder ohne Angabe
 FINANCE = "Investing, Lending & Payments"
 # Vorzugsaktien, Dollar-Notierungen, Bezugsrechte und Optionsscheine, Mantelfirmen an der Venture. In Australien haben Stammaktien drei Zeichen.
@@ -35,7 +35,8 @@ def choose(d: pd.DataFrame) -> tuple[dict[str, dict], list[str]]:
     d = d.dropna(subset=["symbol"]).copy()
     d["endung"] = d["symbol"].str.extract(r"(\.[A-Z]+)$")[0]
     d = d[d["endung"].isin(PLACES)]
-    home = [c == PLACES[e][1] if isinstance(c, str) and c else isinstance(i, str) and i[:2] == PLACES[e][0] for e, c, i in zip(d["endung"], d["country"], d["isin"])]
+    text = lambda v: v if isinstance(v, str) else ""  # ohne Land und ohne ISIN bleibt eine Aktie drin, das sind fast nur kleine heimische Firmen
+    home = [text(c) == PLACES[e][1] if text(c) else text(i)[:2] in ("", PLACES[e][0]) for e, c, i in zip(d["endung"], d["country"], d["isin"])]
     d = d[home]
     name, group = d["name"].fillna(""), d["industry_group"].fillna("")
     fund = (d["industry"] == "Capital Markets") | name.str.contains(FUND) | (group.isin(["", FINANCE]) & name.str.contains(VEHICLE))
@@ -46,6 +47,8 @@ def choose(d: pd.DataFrame) -> tuple[dict[str, dict], list[str]]:
     d["name"] = d["name"].fillna("").str.lower().str.replace(r"\(.*?\)", " ", regex=True).str.replace(r"[^a-z0-9]+", " ", regex=True).str.replace(
         FORM, " ", regex=True).str.split().str.join(" ")
     d["firma"] = ke.same_firm(d)
+    root = d["symbol"].str.extract(r"^([^.-]+)")[0].where(d["land"] == "CA", d["symbol"])  # Toronto und Venture teilen sich die Kürzel
+    d["firma"] = ke.same_firm(d.assign(isin=root, lei=None, name=d["firma"].astype(str)))
     gone = d["delisted"].astype(str) == "True"
     notes += [f"{e}: {len(g)} Zeilen, {g['firma'].nunique()} Firmen, {int(gone[g.index].sum())} Zeilen verschwunden" for e, g in d.groupby("endung")]
     return {s: {"land": l, "firma": int(f), "weg": bool(w)} for s, l, f, w in zip(d["symbol"], d["land"], d["firma"], gone)}, notes

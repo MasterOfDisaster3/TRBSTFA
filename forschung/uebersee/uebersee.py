@@ -19,13 +19,13 @@ import nebenwerte as nw  # noqa: E402
 from landkarte import num, pct  # noqa: E402
 
 SLOTS, DRAWS, SEED = 100, 100, 20261230
-PICK = None  # "zufall", "staerkste", "schwaechste" oder "umsatz", steht nach Stufe 1 fest
+PICK = "zufall"  # Ergebnis von Stufe 1 am 30.12.2026, sonst "staerkste", "schwaechste" oder "umsatz"
 RULES = {"staerkste": "die stärksten zuerst", "schwaechste": "die am wenigsten gestiegenen zuerst", "umsatz": "die mit dem höchsten Umsatz zuerst"}
 LANDS = {"AU": "Australien", "CA": "Kanada"}
 HALF_SPREAD, FLOORS, ENOUGH = 0.008, (0.5, 0.2), 300
 LEAST = {"AU": ("AUD", 6.0), "CA": ("CAD", 1.0)}  # Mindestgebühr je Order
 DEPOTS, WORTH, HEAVY, DEAD = (5e3, 1e4, 2.5e4, 5e4, 1e5, 2.5e5, 5e5, 1e6), 0.01, 0.1, 12
-READY, ALONG = 2.0, 80
+READY, ALONG = 2.0, 95
 
 
 def step(price: np.ndarray, land: np.ndarray) -> np.ndarray:
@@ -72,7 +72,7 @@ def trade(first: np.ndarray, buy: np.ndarray, keep: np.ndarray, can: np.ndarray,
     """Rendite, gehandelter Anteil, Aktien und Geld je Monat. first: wer zuerst einen Platz bekommt. least: Aufschlag bis zur Mindestgebühr,
     (Mindestgebühr durch Depot, Gebührensatz). turnover: üblicher Tagesumsatz, dann sagt grenze je Order, ab welchem Depot sie zu groß wäre."""
     n = r.shape[1]
-    w, out, limits = np.zeros(n), {k: np.zeros(len(r)) for k in ("rendite", "handel", "aktien", "geld")}, []
+    w, out, limits = np.zeros(n), {k: np.zeros(len(r)) for k in ("rendite", "handel", "aktien", "geld", "weg")}, []
     for i in range(len(r)):
         stuck = (w > 0) & ~sell[i]
         held = ((w > 0) & keep[i]) | stuck
@@ -98,6 +98,7 @@ def trade(first: np.ndarray, buy: np.ndarray, keep: np.ndarray, can: np.ndarray,
         worth, money = target * (1 + np.nan_to_num(r[i])), cash * (1 + free[i])
         total = worth.sum() + money
         out["rendite"][i], out["handel"][i], out["aktien"][i], out["geld"][i] = (1 - fee) * total - 1, size.sum(), (target > 0).sum(), cash
+        out["weg"][i] = ((w > 0) & (target == 0) & ~can[i]).sum()
         w = worth / total
     return out | ({"grenze": np.concatenate(limits)} if turnover is not None else {})
 
@@ -140,7 +141,7 @@ class Field:
         out = nw.judge(net["rendite"] - deduct / 12, gross - deduct / 12, base, self.free[rows], net["handel"], when.year.to_numpy())
         with np.errstate(invalid="ignore"):
             spread = float(np.nanmedian(np.where(buy, p.x["spread"][rows], np.nan)))
-        return out | {"aktien": float(net["aktien"].mean()), "geld": float(net["geld"].mean()), "zulaessig": float(m.sum(axis=1).mean()), "spanne": spread,
+        return out | {"aktien": float(net["aktien"].mean()), "geld": float(net["geld"].mean()), "weg": int(net["weg"].sum()), "zulaessig": float(m.sum(axis=1).mean()), "spanne": spread,
                       "von": str(when[0]), "bis": str(when[-1]), "netto": net["rendite"].tolist(), "basis": base.tolist()} | (
             {"zu_gross_ab": float(np.nanquantile(net["grenze"], 0.1))} if detail else {})
 
@@ -238,6 +239,8 @@ def enough(p: nw.Panel) -> tuple[float, dict[float, float]]:
 
 def overseas(x: dict[str, np.ndarray], land: np.ndarray, months: pd.PeriodIndex, over: np.ndarray, euro: dict[str, float], free: pd.Series, half: float = HALF_SPREAD,
              **panel) -> Field:
+    if panel.get("late"):
+        x = x | {"alive": x["alive_late"]}
     p = nw.Panel(x, land, months, **panel)
     floor, _ = enough(p)
     price = pd.DataFrame(x["price"]).ffill().to_numpy()
@@ -249,11 +252,13 @@ def overseas(x: dict[str, np.ndarray], land: np.ndarray, months: pd.PeriodIndex,
 
 
 def verdict(v: dict, lands: dict[str, dict | None], late: dict, draws: list[dict]) -> str:
+    """Der t-Wert ist der mittlere aller Zufallsdepots, denn schon Depots mit gleichem Alpha unterscheiden sich darin stark."""
+    t = float(np.median([d["t"] for d in draws]))
     steady = min(*v["haelften"], v["ab_2019"][0], late["alpha"], *(l["alpha"] if l else -1.0 for l in lands.values())) > 0
     luck = sum(d["alpha"] > 0 for d in draws) >= ALONG * len(draws) / 100
-    if v["t"] >= nw.PROVEN and min(v["haelften"]) > 0:
+    if t >= nw.PROVEN and min(v["haelften"]) > 0:
         return "auffällig" + (", reif für einen Versuch" if steady and luck else "")
-    return "reif für einen Versuch" if v["t"] >= READY and steady and luck else "nein"
+    return "reif für einen Versuch" if t >= READY and steady and luck else "nein"
 
 
 def worthwhile(by_depot: dict[float, float]) -> float | None:
@@ -289,7 +294,8 @@ def stage_two(folder: Path) -> tuple[str, dict]:
     late = group(field=overseas(*data, free, late=True))
     depots = {d: group(depot=d) for d in DEPOTS}
     more = {"Kauf eine Woche später": late, "50 Aktien": group(slots=50), "200 Aktien": group(slots=200), "alle Aktien der Regel": f.run(slots=None, deduct=deduct),
-            "doppelte Spanne": group(field=overseas(*data, free, half=2 * HALF_SPREAD)), "Monatsgewinne auf 100 % gekappt": group(field=overseas(*data, free, cap=1.0))}
+            "doppelte Spanne": group(field=overseas(*data, free, half=2 * HALF_SPREAD)), "Monatsgewinne auf 100 % gekappt": group(field=overseas(*data, free, cap=1.0)),
+            "30 % Abschlag auf Verschwundene": group(field=overseas(*data, free, loss=0.3))}
     word = verdict(main, lands, late, draws)
     a = [v["alpha"] for v in draws]
     from_size = worthwhile({d: v["alpha"] for d, v in depots.items()})
@@ -298,7 +304,8 @@ def stage_two(folder: Path) -> tuple[str, dict]:
            f"Abschlag, unten überall schon abgezogen: {pct(-deduct)} pro Jahr.", "", *HEAD, row("hundert Aktien", main)]
     out += [row(k, v) for k, v in {**lands, **more}.items()]
     if len(draws) > 1:
-        out += ["", f"Hundert Zufallsdepots: von {pct(min(a))} bis {pct(max(a))}, {sum(v > 0 for v in a)} im Plus."]
+        out += ["", f"Hundert Zufallsdepots: von {pct(min(a))} bis {pct(max(a))}, {sum(v > 0 for v in a)} im Plus. Mittlerer t-Wert {num(np.median([v['t'] for v in draws]))}.",
+                f"Je Depot {np.mean([v['weg'] for v in draws]):.0f} Verkäufe zum letzten Kurs, weil die Aktie verschwand."]
     out += ["", "| Depot | Alpha pro Jahr | t |", "| --- | --- | --- |", *(f"| {euros(d)} | {pct(v['alpha'])} | {num(v['t'])} |" for d, v in depots.items()), "",
             f"Lohnend ab: {euros(from_size)}. Jede zehnte Order ist zu groß ab: {euros(main['zu_gross_ab'])}.",
             f"Geschätzte halbe Spanne: {pct(main['spanne'])}. Zulässige Aktien im Mittel: {main['zulaessig']:.0f}.", "", *(f"- {n}" for n in [*notes, *coverage(f)])]
