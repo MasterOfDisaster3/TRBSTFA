@@ -44,6 +44,7 @@
 | 9 bekannte Marktsignale (Coppock, Zweig, O'Neil, Zinskurve, Notenbank, Shiller-KGV, Sahm-Regel und andere), erst ab ihrem Erscheinen | zusammen -0,1 % pro Jahr, t = -0,16. Am besten Coppock mit +2,2 %, t = 1,99, seit 2010 -0,4 %. Weniger Rückgang nur gegen weniger Rendite | ebenso |
 | Den Fonds des „Fondsmanagers des Jahres“ kaufen (Morningstar, 47 Jahrgänge seit 1987) und 53 weitere Fonds (Optionsprämien, geringe Schwankung, Dividenden, Übernahmen, KI wählt aus und andere) | in den USA vor dem Preis +7,2 % pro Jahr, danach -0,7 %. 3 von 53 Fonds vor dem S&P 500, keine der neun Gruppen mit Vorteil | ebenso |
 | Geldregeln berühmter Trader (Stop nachziehen, verbilligen, Gewinner aufstocken, 8/20 von O'Neil) | keine besser als Halten, eng nachgezogener Stop -4,2 % pro Jahr (t -6,0), vor allem Kosten | ebenso |
+| „Sell in May“ und Monatswechsel in Europa, Japan und Asien-Pazifik, ab ihrem Erscheinen | Sell in May +1,4 % in Euro (t 0,88), offen. Monatswechsel -0,7 % (t -0,45), verschwunden | ebenso |
 | Boden und Bruch von Trendkanälen, Käufe auf 5 Minuten bis 1 Stunde | nicht besser als zufällige Tage, verliert nach Kosten | [timeframes](../forschung/timeframes/ERGEBNIS.md) |
 
 Belegt sind nur Aussagen über Unruhe, nicht über die Richtung:

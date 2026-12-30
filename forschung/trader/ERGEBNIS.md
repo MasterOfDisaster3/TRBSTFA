@@ -366,6 +366,28 @@ Von den Mitgliedern des Index haben 2005 nur 48 % brauchbare Kurse, 2023 93 %. E
 
 **Für den Bot:** Sein Ausstieg mit 2:1 ist nicht schlechter als Halten, solange er nicht zu oft handelt. Den Stop enger nachzuziehen wäre ein Fehler. Der Nachkauf bei Panik ab Risikostufe 6 ist weder als schädlich noch als nützlich belegt.
 
+## 16. Sell in May und Monatswechsel außerhalb der USA (Nachtrag 14 des Prüfplans)
+
+Bis 30.10.2026, Stand `a157636`, ein Lauf, nach 0,05 % je Kauf und je Verkauf.
+
+| Regel | geprüft ab | Alpha in Dollar (t) | Hälften | Alpha in Euro (t) | Hälften | Urteil |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **Sell in May, alle drei Regionen** | 2003 | +2,6 % (1,41) | +3,0 % und +2,2 % | +1,4 % (0,88) | +1,3 % und +1,5 % | **offen** |
+| Europa | | +3,3 % (1,63) | +3,5 % und +3,2 % | +2,3 % (1,28) | +2,1 % und +2,4 % | |
+| Japan | | +1,4 % (0,83) | +2,4 % und +0,3 % | +0,4 % (0,22) | +1,0 % und -0,4 % | |
+| Asien-Pazifik ohne Japan | | +2,8 % (1,33) | +2,7 % und +3,4 % | +1,7 % (0,87) | +0,9 % und +2,6 % | |
+| **Monatswechsel, alle drei Regionen** | 04/2008 | -1,3 % (-0,84) | -0,6 % und -2,0 % | -0,7 % (-0,45) | +0,7 % und -2,0 % | **nicht bestätigt** |
+| Europa | | -0,4 % (-0,24) | +0,3 % und -1,1 % | +0,2 % (0,14) | +1,5 % und -1,1 % | |
+| Japan | | -4,0 % (-2,12) | -3,1 % und -5,1 % | -3,4 % (-1,76) | -1,7 % und -5,1 % | |
+| Asien-Pazifik ohne Japan | | +0,5 % (0,29) | +0,8 % und +0,1 % | +1,1 % (0,72) | +2,1 % und +0,2 % | |
+
+- **Sell in May zeigt überall in die richtige Richtung, ist aber nicht belegt.** Wer von Mai bis Oktober draußen war, bekam in Euro 6,7 statt 8,8 % pro Jahr, bei 30,9 statt 49,9 % größtem Rückgang. Mehr Rendite bringt die Regel also nicht.
+- **Der Monatswechsel ist verschwunden.** In Japan waren diese Tage seit 2008 sogar schlechter als andere, vor Kosten bleibt auch im Mittel aller Regionen nichts.
+- **Die Weihnachtsrallye bleibt damit die einzige bekannte Kalenderregel, die nach ihrem Erscheinen hielt.**
+
+**Geprüft:** Ein zweites, nur nach dem Plan geschriebenes Programm kommt auf dieselben Urteile. Beim Monatswechsel lässt das erste den 30.10.2026 weg, weil der November noch fehlt. Das verschiebt das Alpha um höchstens 0,07 Punkte. Es sind 24 Winter,
+nicht 23, weil der angefangene Winter 2003 mitläuft.
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.
@@ -377,7 +399,8 @@ Von den Mitgliedern des Index haben 2005 nur 48 % brauchbare Kurse, 2023 93 %. E
 5. **Nachmachen, was Berühmte kaufen, bringt höchstens den Markt.** Das zeigen die Fonds, die es mit echtem Geld tun, und die Nachrechnung mit den Meldungen selbst. Auch wer zuletzt vorn lag, ist kein besserer Wegweiser.
 6. **Rückrechnungen im Internet zählen erst ab dem Tag, an dem sie erschienen.** Von 13 bekannten Fondsdepots brachte danach eines mehr als der S&P 500, mit größerem Rückgang. Das einzige auffällige hielt auf anderen Jahren nicht.
 7. **Eine Regel hat gehalten, aber nicht dort, wo der Bot handelt.** Die Weihnachtsrallye besteht in Japan und Asien-Pazifik, bei US-Aktien seit 1999 nicht. Sell in May, Monatswechsel, Feiertage und Montag brachten nach
-   ihrem Erscheinen und nach Kosten nichts Belegbares.
+   ihrem Erscheinen und nach Kosten nichts Belegbares. Das gilt für Sell in May und Monatswechsel auch
+   außerhalb der USA.
 8. **Daytrading scheitert an den Kosten.** Vor Kosten bewegen sich alle drei Strategien leicht im Plus, keine davon belegbar. Wer mehrmals am Tag handelt, zahlt mehr, als dort zu holen ist.
 9. **Kein berühmtes Warnsignal ersetzt das Aushalten.** Neun Signale zusammen brachten seit 1989 gegenüber einem gleich stark investierten Depot nichts. Wer ruhiger schlafen will, investiert besser dauerhaft einen kleineren Teil.
 10. **Auszeichnungen und gute Geschichten sind kein Vorsprung.** Von 97 Fonds mit bekannter Strategie schlugen 9 den S&P 500, bei keinem ist Können belegt. Das gilt für ausgezeichnete Manager, KI-Fonds, Dividendenaristokraten und
