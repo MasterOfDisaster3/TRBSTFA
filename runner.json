@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.940499973820836,
+  "fx_rate_to_eur": 0.9402999864143898,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -3942,6 +3942,10 @@
     {
       "time": "2026-12-30T00:35:30+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T01:05:25+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4537,12 +4541,13 @@
       "dfbeea4d-dd87-3f12-b8ab-53c55cf9238c",
       "46eba8d3-5412-3467-8518-1b9d1cc25c23",
       "fe17c68a-762b-3a93-9341-b6418c71487e",
-      "cdfd65fe-71fe-302d-a106-0b9c296f17f1",
+      "2a9e0b12-f2ce-341d-81fd-59da2e6d8979",
       "f6d435b6-4f8c-390c-9522-abd3434a8df3",
       "a711452b-3746-3540-915d-8a586df3cefd",
       "b06e0380-44ee-3d45-b3e3-0ec8027cb7f3",
       "cdab1439-c98f-375b-869b-01279fb6ef9f",
       "afadaf2a-28a3-3a29-91f2-091d151a9d1d",
+      "cdfd65fe-71fe-302d-a106-0b9c296f17f1",
       "71e4c68b-4a57-39cf-8b39-21f6841b07a1",
       "1efd54b7-5643-35bb-9be9-b4ca514ebcbe",
       "c2013d37-0756-348d-a582-dcb054859ec4",
@@ -4821,8 +4826,7 @@
       "32a90b9f-2f1f-3642-9ba7-e749af0f3616",
       "6d5e2a8e-d6df-326d-bf45-c2097857c5dc",
       "0d85e924-dde0-39f0-a46f-9ca938d9b509",
-      "7bd4d2c4-b9bb-393f-b41a-4efbe15ed44e",
-      "9ab108a0-cee5-3e0b-871b-dbf143a23966"
+      "7bd4d2c4-b9bb-393f-b41a-4efbe15ed44e"
     ],
     "AMZN": [
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
@@ -5127,6 +5131,7 @@
       "0d0b28e8-1dbc-3f68-9d0b-71d09ad93c68"
     ],
     "GOOGL": [
+      "2a9e0b12-f2ce-341d-81fd-59da2e6d8979",
       "f6d435b6-4f8c-390c-9522-abd3434a8df3",
       "f455eb68-d33d-3b8c-a02d-c3c079d17b97",
       "634c0553-2a8b-374c-95af-52b5a1a7b281",
@@ -5425,8 +5430,7 @@
       "6be6fb54-c215-46d5-b6b1-884d03281699",
       "3deea55c-45a7-3438-9213-7e2d775ba0fa",
       "240189fe-7ea4-3799-8063-e4b0340e0600",
-      "25e01b5c-0327-3742-999a-086813760da6",
-      "0c0910e3-09e0-33ef-8ac5-01b24da18110"
+      "25e01b5c-0327-3742-999a-086813760da6"
     ],
     "META": [
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
@@ -5875,6 +5879,7 @@
       "f612f8f1-8117-3a29-bc40-937be07ceb0a"
     ],
     "XOM": [
+      "29f08e87-440d-3c36-9ab5-19872af69a0d",
       "e6d2bd37-117a-30b5-bf77-270d65059a6a",
       "0bd14f47-9760-3c5b-b846-bd123daae8a8",
       "d6551608-a841-3f8a-a650-341800b29400",
@@ -6201,8 +6206,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6508,6 +6513,7 @@
       "b02af6c1-003a-37f9-bd80-5fbaf4fe9c29"
     ],
     "TSLA": [
+      "af5123a8-14b5-3305-93fc-c4eae51f1f1c",
       "f37b0755-eefd-31c3-875c-de3b7ff09039",
       "e18abd2d-b564-3123-baec-6ba391b8edc5",
       "dfe24b4c-7f55-391c-bdc4-f5932e16609f",
@@ -6522,11 +6528,11 @@
       "fcf759dc-ebb4-353f-a24c-8e2d50faf679",
       "eed5fb5f-5be5-330a-bfe9-ab355139fc5a",
       "d77544b5-9871-39fc-8699-e7db24258712",
-      "ccc8b246-05e9-34bc-8a61-383ee337f25b",
       "8d6cf7a2-4b91-3aaa-9954-97b3af546dcd",
       "78645e64-f04b-3df0-b842-0fe154d5e023",
       "2ce571a4-50e3-3bb3-89ba-6cc316943e0e",
       "e9908c4a-ca20-33e0-9694-37c5a9d474b1",
+      "ccc8b246-05e9-34bc-8a61-383ee337f25b",
       "515eed3e-822c-35cd-8e02-b0d9e4347eef",
       "ef668dc1-05c5-3759-8418-e467ff971a93",
       "75ce7808-228e-3689-9f27-86744866abe4",
@@ -6891,43 +6897,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T16:31:43+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten nicht auf kürzfristig kursrelevantes Ereignis hin. Die Aktie ist nicht im Portfolio und die Strategie rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T16:41:12+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T16:41:14+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T16:41:15+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T16:41:22+00:00",
       "symbol": "ANT",
@@ -8803,6 +8772,44 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T01:05:03+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T01:05:05+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T01:05:10+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "Unusual Call Option Activity zeigt positive Marktmeinung, kein direktes Firmenergebnis.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T01:05:19+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Keine direkten Nachrichten über Tesla.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8861,7 +8868,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T00:35:30+00:00",
+    "time": "2026-12-30T01:05:25+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

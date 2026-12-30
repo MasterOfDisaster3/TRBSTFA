@@ -4,14 +4,14 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,405.00 |
-| Marktwert Portfolio | 601.36 | 565.58 |
-| Liquidität (Cash) | 9,435.28 | 8,873.88 |
-| **Depotwert gesamt** | **10,036.64** | **9,439.46** |
+| Startkapital | 10,000.00 | 9,403.00 |
+| Marktwert Portfolio | 601.36 | 565.46 |
+| Liquidität (Cash) | 9,435.28 | 8,871.99 |
+| **Depotwert gesamt** | **10,036.64** | **9,437.45** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9405 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9403 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
 - MSFT (aufwaerts): hold – Kurs 461.84
@@ -20,14 +20,14 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9405 EUR.
 - GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
 - JPM (seitwaerts): hold – Kurs 311.19
-- XOM (aufwaerts): hold – Kurs 162.84
+- XOM (aufwaerts): hold – Kurs 162.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Unusual Call Option Activity zeigt positive Marktmeinung, kein direktes Firmenergebnis.)
 - KO (aufwaerts): hold – Kurs 94.70
 - SPY (seitwaerts): hold – Kurs 736.27
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Auswirkungen auf Tesla, nur eine positive Prognose für Q4-Lieferungen.)
-- PLTR (aufwaerts): hold – Kurs 208.53; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Nachrichten für PLTR.)
+- TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Nachrichten über Tesla.)
+- PLTR (aufwaerts): hold – Kurs 208.53
 - COIN (abwaerts): hold – Kurs 96.40
 - AMD (aufwaerts): hold – Kurs 476.95
 - SMCI (abwaerts): hold – Kurs 26.34
