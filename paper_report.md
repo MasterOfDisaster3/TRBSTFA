@@ -4,39 +4,39 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,435.00 |
-| Marktwert Portfolio | 608.55 | 574.17 |
-| Liquidität (Cash) | 9,435.28 | 8,902.18 |
-| **Depotwert gesamt** | **10,043.83** | **9,476.35** |
-| **Performance seit Start** | **+43.83 (+0.44 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.56 % | |
+| Startkapital | 10,000.00 | 9,434.00 |
+| Marktwert Portfolio | 610.96 | 576.38 |
+| Liquidität (Cash) | 9,435.28 | 8,901.24 |
+| **Depotwert gesamt** | **10,046.24** | **9,477.62** |
+| **Performance seit Start** | **+46.24 (+0.46 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.62 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9435 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9434 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (FBI ermittelt im Cyber-Angriff auf Google, Unsicherheit erhöht.)
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kein Signal
-- PSQ (abwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.69–153.32 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeile bezieht sich auf Kosten bei Längst㎞, kein direkter Kursauswirkung.)
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 340.20
+- MSFT (aufwaerts): hold – Kurs 463.02
+- NVDA (volatil): hold – Kurs 137.07
+- AMZN (aufwaerts): hold – Kurs 273.32
+- GOOGL (abwaerts): hold – Kurs 281.69; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Fondsinvestor verkaufte Google und investierte in eine Videogames-Plattform.)
+- META (aufwaerts): hold – Kurs 707.10
+- JPM (seitwaerts): hold – Kurs 309.04
+- XOM (aufwaerts): hold – Kurs 162.01
+- KO (aufwaerts): hold – Kurs 94.22
+- SPY (seitwaerts): hold – Kurs 731.91
+- SH (abwaerts): hold – Kurs 33.53
+- PSQ (abwaerts): hold – Kurs 26.66
+- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.75–153.44 bei intaktem IPO-Trend (Anker 115.22)
+- TSLA (seitwaerts): hold – Kurs 385.26; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Faktoren für Tesla.)
+- PLTR (aufwaerts): hold – Kurs 212.83
+- COIN (abwaerts): hold – Kurs 93.93
+- AMD (aufwaerts): hold – Kurs 477.63
+- SMCI (abwaerts): hold – Kurs 26.02
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 152.14 | 608.55 | +1.15 |
+| ANT | 4 | 150.42 | 152.74 | 610.96 | +1.55 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

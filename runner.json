@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9434999443816278,
-  "last_equity": 10043.829285808562,
+  "fx_rate_to_eur": 0.9433999907106353,
+  "last_equity": 10046.238526531219,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -4450,6 +4450,10 @@
     {
       "time": "2026-12-30T17:12:36+00:00",
       "equity": 10043.83
+    },
+    {
+      "time": "2026-12-30T17:17:34+00:00",
+      "equity": 10046.24
     }
   ],
   "start_capital": 10000.0,
@@ -5653,6 +5657,7 @@
       "deebaa3a-3105-31b7-b9fb-0fe3a66724d2"
     ],
     "GOOGL": [
+      "992aa6d7-f986-3dc8-975a-67abc073a394",
       "01b691f4-dbbe-35a3-9387-f8af3cec2088",
       "8daddffb-e968-3b6e-b760-60afebfd7b7d",
       "2880222f-f88c-3a39-9e32-6e2db9964bcf",
@@ -5951,8 +5956,7 @@
       "3e7d7c2e-2d4c-38c5-a59e-3c04cfa2f46e",
       "8fe96dae-db6c-32e1-a5ba-bcdfa1e11088",
       "7c4631c6-cb15-3a77-aa35-6c6b6a4bbcbd",
-      "24d83061-9888-3e3d-bb5e-4f3c8f993552",
-      "7f9d393e-40ab-337f-9f9c-e941c3cb6d71"
+      "24d83061-9888-3e3d-bb5e-4f3c8f993552"
     ],
     "META": [
       "75d9a272-09ae-450d-a9d2-4b07d3eabd75",
@@ -7084,6 +7088,7 @@
       "bd5c600a-5408-49a7-a594-f0360331e9c3",
       "41a77e9b-1233-4aa1-a051-f0c3fb1e5595",
       "08263cf6-87f6-4ada-a386-b5f9ba3fd3ff",
+      "abc0cfb1-5e50-3851-80a9-fdabfd42c859",
       "b16580e5-8fec-321a-8b8a-3d2f75123612",
       "ce70639a-a5b3-3e82-b8fb-67e666c58fcc",
       "e7779dc4-09b6-3b83-b477-9e0256a55cbc",
@@ -7526,45 +7531,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-30T17:12:18+00:00",
-    "MSFT": "2026-12-30T17:12:16+00:00",
-    "NVDA": "2026-12-30T17:12:19+00:00",
-    "AMZN": "2026-12-30T17:12:20+00:00",
-    "GOOGL": "2026-12-30T17:12:17+00:00",
-    "META": "2026-12-30T17:12:23+00:00",
-    "JPM": "2026-12-30T17:12:10+00:00",
-    "XOM": "2026-12-30T17:12:15+00:00",
-    "KO": "2026-12-30T17:12:23+00:00",
-    "SPY": "2026-12-30T17:12:25+00:00",
-    "SH": "2026-12-30T17:12:21+00:00",
-    "PSQ": "2026-12-30T17:11:45+00:00",
-    "ANT": "2026-12-30T17:12:28+00:00",
-    "TSLA": "2026-12-30T17:12:27+00:00",
-    "PLTR": "2026-12-30T17:12:30+00:00",
-    "COIN": "2026-12-30T17:12:27+00:00",
-    "AMD": "2026-12-30T17:12:34+00:00",
-    "SMCI": "2026-12-30T17:12:29+00:00"
+    "AAPL": "2026-12-30T17:17:14+00:00",
+    "MSFT": "2026-12-30T17:17:18+00:00",
+    "NVDA": "2026-12-30T17:17:19+00:00",
+    "AMZN": "2026-12-30T17:17:18+00:00",
+    "GOOGL": "2026-12-30T17:17:12+00:00",
+    "META": "2026-12-30T17:17:18+00:00",
+    "JPM": "2026-12-30T17:17:21+00:00",
+    "XOM": "2026-12-30T17:17:22+00:00",
+    "KO": "2026-12-30T17:17:16+00:00",
+    "SPY": "2026-12-30T17:17:26+00:00",
+    "SH": "2026-12-30T17:15:48+00:00",
+    "PSQ": "2026-12-30T17:17:16+00:00",
+    "ANT": "2026-12-30T17:17:28+00:00",
+    "TSLA": "2026-12-30T17:17:26+00:00",
+    "PLTR": "2026-12-30T17:17:28+00:00",
+    "COIN": "2026-12-30T17:17:31+00:00",
+    "AMD": "2026-12-30T17:17:32+00:00",
+    "SMCI": "2026-12-30T17:17:28+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T13:47:19+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T13:47:19+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T13:47:20+00:00",
       "symbol": "AMZN",
@@ -9457,6 +9444,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T17:17:23+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "Fondsinvestor verkaufte Google und investierte in eine Videogames-Plattform.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T17:17:31+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Keine direkten negativen Faktoren für Tesla.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9464,15 +9471,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 152.14,
+      "last": 152.74,
       "anchor": 115.22,
       "zone": [
-        147.69,
-        153.32
+        147.75,
+        153.44
       ],
       "action": "kaufen",
-      "why": "Rücksetzer in die Kaufzone 147.69–153.32 bei intaktem IPO-Trend (Anker 115.22)",
-      "time": "2026-12-30T17:12:28+00:00"
+      "why": "Rücksetzer in die Kaufzone 147.75–153.44 bei intaktem IPO-Trend (Anker 115.22)",
+      "time": "2026-12-30T17:17:28+00:00"
     }
   },
   "news_block": {
@@ -9510,8 +9517,8 @@
     "GOOGL": {
       "since": "2026-12-29T21:46:44+00:00",
       "timeframe": "1d",
-      "count": 7,
-      "reason": "Hack bei Google und erhöhter AI-Sicherheitsrisiko haben negative Marktreaktion."
+      "count": 8,
+      "reason": "Fondsinvestor verkaufte Google und investierte in eine Videogames-Plattform."
     },
     "META": {
       "since": "2026-12-30T04:35:04+00:00",
@@ -9539,7 +9546,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T17:12:36+00:00",
+    "time": "2026-12-30T17:17:34+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
