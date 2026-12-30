@@ -108,6 +108,26 @@ class Kalender(unittest.TestCase):
         self.assertIn("Weihnachten -2", text)
         self.assertEqual(text.count("| 27 |"), 4 + 4 + 1 + 1)  # nur volle Fenster, in jeder Tabelle
 
+    def test_halbjahr(self):
+        usa = markt()
+        fx = pd.Series(1.1, usa.loc["1999-01-04":].index)
+        f = pd.Series(k.monatsfenster(usa.index, usa.index, 1, 3) > 0, usa.index)
+        np.testing.assert_array_equal(f["2008-04-01":"2026-09-30"], pd.Series(k.monatswechsel(usa), usa.index)["2008-04-01":"2026-09-30"])
+        urteile = []
+        for s in range(20):
+            e = k.halbjahr(usa.index, {n: markt(300 + 3 * s + i, "1990-07-02") for i, n in enumerate(k.REGIONEN)}, fx)
+            urteile += [k.urteil_halbjahr(e[:2]), k.urteil_halbjahr(e[2:])]
+        self.assertLessEqual(urteile.count("bestätigt"), 4)
+        daten = {n: markt(i + 5, "1990-07-02") for i, n in enumerate(k.REGIONEN)}
+        for d in daten.values():
+            d.loc[k.halloween(d), "ueber"] += 0.0008
+        e = k.halbjahr(usa.index, daten, fx)
+        self.assertEqual([(x["regel"], x["geld"], f"{x['zeilen'][-1]['von']:%Y-%m}") for x in e],
+                         [("Sell in May", "Dollar", "2003-01"), ("Sell in May", "Euro", "2003-01"), ("Monatswechsel", "Dollar", "2008-04"), ("Monatswechsel", "Euro", "2008-04")])
+        self.assertEqual(k.urteil_halbjahr(e[:2]), "bestätigt")
+        self.assertAlmostEqual(e[0]["zeilen"][-1]["alpha"], e[1]["zeilen"][-1]["alpha"], 9)  # bei festem Wechselkurs dasselbe
+        self.assertNotIn("nan", k.bericht_halbjahr(e))
+
 
 if __name__ == "__main__":
     unittest.main()

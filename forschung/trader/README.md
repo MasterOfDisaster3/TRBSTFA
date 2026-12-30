@@ -409,6 +409,18 @@ Was sie unterscheidet, ist nur der Umgang danach. Jede Position endet spätesten
 - **Nach dem ersten Lauf geändert:** vier falsche Firmen gestrichen (`FALSE_FIRMS`), Zukäufe am selben Tag einzeln gezählt, dazu zur Ansicht das Alpha des Depots und das Halten mit gleich großem Rückgang. Kein Urteil änderte sich.
 - **Nutzen für den Bot:** Er kauft ab Risikostufe 6 bei Panik einmal nach (`paper_runner.py`, `_dip_buy`). Schadet `verbilligen`, gehört das auf den Prüfstand. Hilft eine Regel, bekommt sie vor jedem Einbau einen zweiten Test auf anderen Aktien.
 
+## Nachtrag 14: Sell in May und Monatswechsel außerhalb der USA, festgelegt am 30.12.2026, bevor eine Rendite dieser Regeln gerechnet war
+
+Bei US-Aktien hielten beide Regeln nach ihrem Erscheinen nicht (Nachtrag 7). Beide Studien fanden sie aber in vielen Ländern, und die Weihnachtsrallye hielt ebenfalls nur außerhalb der USA. Gerechnet mit `kalender.py halbjahr`.
+
+- **Sell in May:** nur November bis April im Markt, sonst Geldzins. Geprüft ab 2003, nach [Bouman und Jacobsen 2002](https://ideas.repec.org/a/aea/aecrev/v92y2002i5p1618-1635.html) (37 Länder).
+- **Monatswechsel:** letzter Handelstag und die ersten drei des neuen Monats, nach dem US-Kalender. Geprüft ab April 2008, nach [McConnell und Xu 2008](https://ideas.repec.org/a/taf/ufajxx/v64y2008i2p49-64.html) (in 31 von 35 Ländern gefunden).
+- **Märkte:** Europa, Japan und Asien-Pazifik ohne Japan wie in Nachtrag 8, jeweils gegen den eigenen Markt, nach 0,05 % je Kauf und je Verkauf.
+- **Urteil** wie in Nachtrag 8 für das gleich gewichtete Mittel, aber in Dollar **und** in Euro, das schwächere zählt: „bestätigt“ ab t 2,0 mit beiden Hälften über null und mindestens zwei Regionen über null. „Belegt“ erst ab t 3,0.
+- **Schon bekannt:** Eine [Wiederholung von 2013](https://rpc.cfainstitute.org/research/financial-analysts-journal/2013/sell-in-may-and-go-away-just-wont-go-away) fand den Unterschied zwischen den Halbjahren weiter bei rund zehn Punkten. Aus Abschnitt 10
+  des Ergebnisses kenne ich die mittleren Tage um den Monatswechsel (7,0 gegen 1,5 Punkte je Tag, 1990 bis 2026, sieben statt vier Tage). Der Monatswechsel ist deshalb kein ganz unvoreingenommener Test.
+- **Grenze:** 23 Halbjahre sind wenig. Erst ein Vorteil von rund vier Punkten pro Jahr wäre deutlich zu erkennen.
+
 ## Nicht selbst gerechnet, weil andere es schon geprüft haben (30.12.2026)
 
 | Idee | was die Prüfung ergab |
@@ -429,7 +441,7 @@ python forschung/trader/fondsdepots.py laden ORDNER  # dann pruefen, dann rechne
 python forschung/trader/dauerdepot.py eichen ORDNER   # dann rechnen
 python forschung/trader/marktsignale.py laden ORDNER   # dann pruefen, dann rechnen, für Kandidaten regionen
 python forschung/trader/fondsmanager.py laden ORDNER   # dann pruefen, dann preise und fonds
-python forschung/trader/kalender.py usa ORDNER       # ebenso: regionen, euro
+python forschung/trader/kalender.py usa ORDNER       # ebenso: regionen, euro, halbjahr
 python forschung/trader/geldregeln.py ORDNER
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```

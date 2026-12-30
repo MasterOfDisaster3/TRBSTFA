@@ -3,6 +3,7 @@
     python kalender.py usa ORDNER [ERGEBNIS.md]
     python kalender.py regionen ORDNER [ERGEBNIS.md]    # Weihnachtsrallye außerhalb der USA, Nachtrag 8
     python kalender.py euro ORDNER [ERGEBNIS.md]        # dasselbe in Euro gerechnet, Nachtrag 9
+    python kalender.py halbjahr ORDNER [ERGEBNIS.md]    # Sell in May und Monatswechsel außerhalb der USA, Nachtrag 14
 
 ORDNER/french-taeglich enthält die Tagesfaktoren von Kenneth French (alle US-Aktien seit 1926), ORDNER/trader/kalender dieselben für Europa, Japan und
 Asien-Pazifik (seit 1990), dazu eurofxref-hist.csv, die Referenzkurse der EZB (seit 1999). Schreibt Ergebnisse, keine Kurse.
@@ -141,13 +142,13 @@ def bericht(d: pd.DataFrame) -> str:
 
 # ---------- Nachtrag 8: Weihnachtsrallye außerhalb der USA ----------
 
-def monatsfenster(usa: pd.DatetimeIndex, tage: pd.DatetimeIndex) -> np.ndarray:
+def monatsfenster(usa: pd.DatetimeIndex, tage: pd.DatetimeIndex, vorher: int = 5, nachher: int = 2) -> np.ndarray:
     """0 außerhalb, sonst der Monat, der gerade endet: vom fünftletzten US-Handelstag bis zum zweiten des neuen Monats, überall dieselben Kalendertage."""
     out, monate = np.zeros(len(tage), int), pd.Series(usa, usa).groupby(usa.to_period("M"))
     paare = list(monate)
     for (m, alt), (danach, neu) in zip(paare, paare[1:]):
-        if m + 1 == danach and len(alt) >= 5 and len(neu) >= 2:
-            out[(tage >= alt.iloc[-5]) & (tage <= neu.iloc[1])] = m.month
+        if m + 1 == danach and len(alt) >= vorher and len(neu) >= nachher:
+            out[(tage >= alt.iloc[-vorher]) & (tage <= neu.iloc[nachher - 1])] = m.month
     return out
 
 
@@ -209,6 +210,43 @@ def bericht_regionen(zeilen: list[dict], titel: str = "Weihnachtsrallye außerha
     return "\n".join(out) + f"\n\nUrteil: **{urteil_regionen(zeilen)}**. Punkte je Tag: hundertstel Prozent über dem Geldzins, ohne Kosten.\n"
 
 
+# ---------- Nachtrag 14: Sell in May und Monatswechsel außerhalb der USA ----------
+
+def halbjahr(usa: pd.DatetimeIndex, daten: dict[str, pd.DataFrame], dollar_je_euro: pd.Series, kosten: float = KOSTEN[0]) -> list[dict]:
+    """Beide Regeln ab ihrem Erscheinen, je Region und im gleich gewichteten Mittel, in Dollar und in Euro."""
+    out = []
+    for name, ab in (("Sell in May", "2003-01-01"), ("Monatswechsel", "2008-04-01")):
+        for geld, welt in (("Dollar", daten), ("Euro", {k: in_euro(d, dollar_je_euro) for k, d in daten.items()})):
+            gemeinsam = pd.concat({k: d["ueber"] for k, d in welt.items()}, axis=1).dropna()
+            drin = pd.Series(halloween(gemeinsam) if name == "Sell in May" else monatsfenster(usa, gemeinsam.index, 1, 3) > 0, gemeinsam.index).loc[ab:]
+            alle = {**{k: d.loc[drin.index] for k, d in welt.items()},
+                    "alle drei": pd.DataFrame({"ueber": gemeinsam.mean(axis=1), "geld": next(iter(welt.values()))["geld"].reindex(gemeinsam.index)}).loc[drin.index]}
+            zeilen = [{"name": k, "von": d.index[0], "bis": d.index[-1], **messen(d, drin.to_numpy(), kosten)} for k, d in alle.items()]
+            out.append({"regel": name, "geld": geld, "zeilen": zeilen, "ohne": messen(alle["alle drei"], drin.to_numpy(), 0.0)})
+    return out
+
+
+def urteil_halbjahr(ergebnisse: list[dict]) -> str:
+    """Dollar und Euro müssen beide bestehen, das schwächere zählt."""
+    stufen = ["nicht bestätigt", "offen", "bestätigt"]
+    return stufen[min(stufen.index(urteil_regionen(e["zeilen"])) for e in ergebnisse)]
+
+
+def bericht_halbjahr(ergebnisse: list[dict]) -> str:
+    p, z = md.pct, md.num
+    out = [f"## Sell in May und Monatswechsel außerhalb der USA, bis {ergebnisse[0]['zeilen'][-1]['bis']:%d.%m.%Y}, nach {p(KOSTEN[0], 2)} je Kauf und je Verkauf"]
+    for regel in dict.fromkeys(e["regel"] for e in ergebnisse):
+        teil = [e for e in ergebnisse if e["regel"] == regel]
+        out += ["", f"### {regel}, ab {teil[0]['zeilen'][-1]['von']:%d.%m.%Y}: {urteil_halbjahr(teil)}", "",
+                "| in | Region | pro Jahr | Markt | größter Rückgang | Markt | Punkte je Tag: dabei | sonst | Alpha (t) | Hälften |", "| --- |" + " --- |" * 9]
+        for t in teil:
+            for e in t["zeilen"]:
+                out.append(f"| {t['geld']} | {e['name']} | {p(e['jahr'][0])} | {p(e['markt'][0])} | {p(e['jahr'][1])} | {p(e['markt'][1])} | {z(e['je_tag'][0], 1)} | {z(e['je_tag'][1], 1)} | "
+                           f"{p(e['alpha'])} ({z(e['t'])}) | {p(e['haelften'][0])} und {p(e['haelften'][1])} |")
+            out.append(f"| {t['geld']} | alle drei ohne Kosten | | | | | | | {p(t['ohne']['alpha'])} ({z(t['ohne']['t'])}) | |")
+    return "\n".join(out) + "\n"
+
+
 def main() -> None:
     was, folder, *ziel = sys.argv[1:]
     folder = Path(folder).expanduser()
@@ -217,9 +255,9 @@ def main() -> None:
         text = bericht(usa)
     else:
         daten = {k: lies(folder / "trader" / "kalender", v) for k, v in REGIONEN.items()}
-        if was == "euro":
-            ezb = pd.read_csv(folder / "trader" / "kalender" / "eurofxref-hist.csv", index_col="Date", parse_dates=["Date"], na_values="N/A")["USD"]
-            text = bericht_euro(usa, daten, ezb.dropna().sort_index())
+        if was in ("euro", "halbjahr"):
+            ezb = pd.read_csv(folder / "trader" / "kalender" / "eurofxref-hist.csv", index_col="Date", parse_dates=["Date"], na_values="N/A")["USD"].dropna().sort_index()
+            text = bericht_euro(usa, daten, ezb) if was == "euro" else bericht_halbjahr(halbjahr(usa.index, daten, ezb))
         else:
             text = bericht_regionen(regionen(usa.index, daten))
     print(text)
