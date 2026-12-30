@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9426000639366432,
-  "last_equity": 10042.278504558562,
+  "fx_rate_to_eur": 0.942799971407853,
+  "last_equity": 10041.780884929656,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -4546,6 +4546,10 @@
     {
       "time": "2026-12-30T19:32:03+00:00",
       "equity": 10042.28
+    },
+    {
+      "time": "2026-12-30T19:37:01+00:00",
+      "equity": 10041.78
     }
   ],
   "start_capital": 10000.0,
@@ -5756,8 +5760,8 @@
     ],
     "GOOGL": [
       "ed4ffb6c-7bed-3ddc-b446-f471aa627fe4",
+      "74fb3e3f-4235-3131-bfbc-9d6f9c7252b9",
       "ddd88036-1b4a-44c2-8514-83e28f7c1ead",
-      "e4801987-5e9d-4f77-8730-c47a6347e3af",
       "ff095d8f-c9be-3f78-859d-7c8d11684520",
       "b7f28f6b-2c0d-3d34-87a0-d8dfe52d5848",
       "417b21d2-3b4f-3933-b1ce-11605bb5c280",
@@ -5769,6 +5773,7 @@
       "55ad5591-fa65-3003-83ed-ebc4f705c52c",
       "992aa6d7-f986-3dc8-975a-67abc073a394",
       "01b691f4-dbbe-35a3-9387-f8af3cec2088",
+      "e4801987-5e9d-4f77-8730-c47a6347e3af",
       "8daddffb-e968-3b6e-b760-60afebfd7b7d",
       "2880222f-f88c-3a39-9e32-6e2db9964bcf",
       "d85d6fe0-d16d-3a9c-8352-a45975317e9e",
@@ -6053,8 +6058,7 @@
       "c205029b-74f9-3ffc-ae0a-ccb8903f386e",
       "8f94dabb-05bd-3e45-877d-52e2ece5dfbf",
       "4e7b1454-7227-394b-b22c-39380243c83b",
-      "1cfb94cc-5463-3d80-841d-f8d6cc898c6e",
-      "7ff3cc43-f6ed-3489-b2d3-ea66b80cd18a"
+      "1cfb94cc-5463-3d80-841d-f8d6cc898c6e"
     ],
     "META": [
       "7fa28639-6ded-35de-b3d2-b59263dde4ea",
@@ -6882,8 +6886,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -7650,36 +7654,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-30T19:31:42+00:00",
-    "MSFT": "2026-12-30T19:31:43+00:00",
-    "NVDA": "2026-12-30T19:31:45+00:00",
-    "AMZN": "2026-12-30T19:31:45+00:00",
-    "GOOGL": "2026-12-30T19:31:45+00:00",
-    "META": "2026-12-30T19:31:47+00:00",
-    "JPM": "2026-12-30T19:31:36+00:00",
-    "XOM": "2026-12-30T19:31:48+00:00",
-    "KO": "2026-12-30T19:31:50+00:00",
-    "SPY": "2026-12-30T19:31:53+00:00",
-    "SH": "2026-12-30T19:31:11+00:00",
-    "PSQ": "2026-12-30T19:31:44+00:00",
-    "ANT": "2026-12-30T19:31:54+00:00",
-    "TSLA": "2026-12-30T19:31:55+00:00",
-    "PLTR": "2026-12-30T19:31:57+00:00",
-    "COIN": "2026-12-30T19:31:53+00:00",
-    "AMD": "2026-12-30T19:31:00+00:00",
-    "SMCI": "2026-12-30T19:32:01+00:00"
+    "AAPL": "2026-12-30T19:36:41+00:00",
+    "MSFT": "2026-12-30T19:36:43+00:00",
+    "NVDA": "2026-12-30T19:36:45+00:00",
+    "AMZN": "2026-12-30T19:36:45+00:00",
+    "GOOGL": "2026-12-30T19:36:46+00:00",
+    "META": "2026-12-30T19:36:47+00:00",
+    "JPM": "2026-12-30T19:36:45+00:00",
+    "XOM": "2026-12-30T19:36:48+00:00",
+    "KO": "2026-12-30T19:36:50+00:00",
+    "SPY": "2026-12-30T19:36:51+00:00",
+    "SH": "2026-12-30T19:36:36+00:00",
+    "PSQ": "2026-12-30T19:36:45+00:00",
+    "ANT": "2026-12-30T19:36:55+00:00",
+    "TSLA": "2026-12-30T19:36:55+00:00",
+    "PLTR": "2026-12-30T19:36:56+00:00",
+    "COIN": "2026-12-30T19:36:51+00:00",
+    "AMD": "2026-12-30T19:36:59+00:00",
+    "SMCI": "2026-12-30T19:36:59+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T14:52:25+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T14:52:43+00:00",
       "symbol": "COIN",
@@ -9582,6 +9577,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T19:36:48+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9589,15 +9593,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 151.75,
+      "last": 151.63,
       "anchor": 115.22,
       "zone": [
-        147.65,
-        153.24
+        147.64,
+        153.22
       ],
       "action": "kaufen",
-      "why": "Rücksetzer in die Kaufzone 147.65–153.24 bei intaktem IPO-Trend (Anker 115.22)",
-      "time": "2026-12-30T19:31:54+00:00"
+      "why": "Rücksetzer in die Kaufzone 147.64–153.22 bei intaktem IPO-Trend (Anker 115.22)",
+      "time": "2026-12-30T19:36:55+00:00"
     }
   },
   "news_block": {
@@ -9670,7 +9674,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T19:32:03+00:00",
+    "time": "2026-12-30T19:37:01+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

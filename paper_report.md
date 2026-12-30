@@ -4,39 +4,39 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,426.00 |
-| Marktwert Portfolio | 607.00 | 572.16 |
-| Liquidität (Cash) | 9,435.28 | 8,893.69 |
-| **Depotwert gesamt** | **10,042.28** | **9,465.85** |
-| **Performance seit Start** | **+42.28 (+0.42 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.05 % | |
+| Startkapital | 10,000.00 | 9,428.00 |
+| Marktwert Portfolio | 606.50 | 571.81 |
+| Liquidität (Cash) | 9,435.28 | 8,895.58 |
+| **Depotwert gesamt** | **10,041.78** | **9,467.39** |
+| **Performance seit Start** | **+41.78 (+0.42 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.04 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9426 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9428 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 338.71
-- MSFT (aufwaerts): hold – Kurs 458.76
-- NVDA (volatil): hold – Kurs 135.60
-- AMZN (aufwaerts): hold – Kurs 270.44
-- GOOGL (abwaerts): hold – Kurs 280.29
-- META (aufwaerts): hold – Kurs 700.70; 1 neue Meldung(en), Sprachmodell: unveraendert (Makrotrends sind gemischte und die Schlagzeile bezieht sich auf Herausforderungen, die sich noch nicht als Kursrelevant erweisen.)
-- JPM (seitwaerts): hold – Kurs 308.02
-- XOM (aufwaerts): hold – Kurs 161.75
-- KO (aufwaerts): hold – Kurs 94.25
-- SPY (seitwaerts): hold – Kurs 727.72
-- SH (seitwaerts): hold – Kurs 33.72
-- PSQ (abwaerts): hold – Kurs 26.88
-- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.65–153.24 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 382.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Nachrichten über Tesla.)
-- PLTR (aufwaerts): hold – Kurs 209.07
-- COIN (abwaerts): hold – Kurs 92.85
-- AMD (aufwaerts): hold – Kurs 470.30
-- SMCI (abwaerts): hold – Kurs 25.94
+- AAPL (aufwaerts): hold – Kurs 338.48
+- MSFT (aufwaerts): hold – Kurs 457.97
+- NVDA (volatil): hold – Kurs 135.38
+- AMZN (aufwaerts): hold – Kurs 269.95
+- GOOGL (abwaerts): hold – Kurs 280.06
+- META (aufwaerts): hold – Kurs 699.86
+- JPM (seitwaerts): hold – Kurs 307.80
+- XOM (aufwaerts): hold – Kurs 161.76
+- KO (aufwaerts): hold – Kurs 94.31
+- SPY (seitwaerts): hold – Kurs 727.07
+- SH (seitwaerts): hold – Kurs 33.76
+- PSQ (seitwaerts): hold – Kurs 26.91
+- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.64–153.22 bei intaktem IPO-Trend (Anker 115.22)
+- TSLA (seitwaerts): hold – Kurs 382.46
+- PLTR (aufwaerts): hold – Kurs 208.63
+- COIN (abwaerts): hold – Kurs 92.69
+- AMD (aufwaerts): hold – Kurs 469.30
+- SMCI (abwaerts): hold – Kurs 25.87
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 151.75 | 607.00 | +0.89 |
+| ANT | 4 | 150.42 | 151.63 | 606.50 | +0.80 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
