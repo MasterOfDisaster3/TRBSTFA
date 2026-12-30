@@ -17,19 +17,19 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9425 EUR.
 - MSFT (aufwaerts): hold – Kurs 461.84
 - NVDA (volatil): hold – Kurs 140.11
 - AMZN (aufwaerts): hold – Kurs 273.99
-- GOOGL (abwaerts): hold – Kurs 285.55
+- GOOGL (abwaerts): hold – Kurs 285.55; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Geschäftsrisiko infolge Hackerangriff und erhöhter AI-Sicherheitsbedenken bedarft einer Neu.prüfung.)
 - META (aufwaerts): hold – Kurs 722.07
-- JPM (seitwaerts): hold – Kurs 311.19
+- JPM (seitwaerts): hold – Kurs 311.19; 1 neue Meldung(en), Sprachmodell: unveraendert (Firmenereignis betrifft andere Unternehmen, keine direkte Auswirkung auf JPM.)
 - XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
 - SPY (seitwaerts): hold – Kurs 736.27
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Ereignisse für Tesla.)
+- TSLA (seitwaerts): hold – Kurs 384.24
 - PLTR (aufwaerts): hold – Kurs 208.53
 - COIN (abwaerts): hold – Kurs 96.40
-- AMD (aufwaerts): hold – Kurs 476.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Aktuelle Schlagzeilen vergleichen die Leistungen von AMD und INTEL, weisen jedoch kein firmenbezogenes Ereignis auf.)
+- AMD (aufwaerts): hold – Kurs 476.95
 - SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
