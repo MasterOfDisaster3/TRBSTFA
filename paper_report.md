@@ -14,8 +14,8 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9429 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
-- MSFT (aufwaerts): hold – Kurs 461.84
-- NVDA (volatil): hold – Kurs 140.11
+- MSFT (aufwaerts): hold – Kurs 461.84; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Mögliche Schwachstellen im Business und Konkurrenz in KI und Cloud-Dienstleistungen bedingen eine Neuprüfung.)
+- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Prognose von Analysten, keine offiziellen Neuigkeiten.)
 - AMZN (aufwaerts): hold – Kurs 273.99
 - GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
@@ -28,7 +28,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9429 EUR.
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
 - TSLA (seitwaerts): hold – Kurs 384.24
 - PLTR (aufwaerts): hold – Kurs 208.53
-- COIN (abwaerts): hold – Kurs 96.40; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen beziehen sich nicht direkt auf COIN und haben keine direkten Einflüsse in den nächsten Wochen.)
+- COIN (abwaerts): hold – Kurs 96.40
 - AMD (aufwaerts): hold – Kurs 476.95
 - SMCI (abwaerts): hold – Kurs 26.34
 
