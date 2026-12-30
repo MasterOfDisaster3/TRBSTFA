@@ -105,6 +105,12 @@ def oneil(d: dict) -> pd.Series:
     return pd.Series(out, k.index)
 
 
+def anleiherendite(diskont: pd.Series) -> pd.Series:
+    """^IRX ist der Diskontsatz eines Schatzwechsels über 91 Tage. Mit der Rendite einer Anleihe vergleichbar wird er erst umgerechnet."""
+    x = diskont / 100
+    return 100 * 365 * x / (360 - 91 * x)
+
+
 def zinskurve(d: dict) -> pd.Series:
     """Raus um ein Zwölftel je Monat der letzten zwölf, in dem zehnjährige Zinsen das dritte Mal in Folge unter dreimonatigen lagen."""
     s = (d["lang"] - d["kurz"]).dropna()
@@ -243,7 +249,7 @@ def lies(folder: Path) -> tuple[dict, pd.DataFrame]:
     yahoo = {k: tr.lies(o / f"{urllib.parse.quote(k)}.csv.gz") for k in YAHOO}
     s = pd.read_csv(o / "shiller.csv", parse_dates=["Date"])
     leitzins = pd.concat([reihe(o / "ziel_alt.csv").dropna(), reihe(o / "ziel_oben.csv").dropna()])
-    return {"tage": d.index, "markt": d["ueber"], "index": yahoo["^GSPC"], "lang": yahoo["^TNX"]["close"], "kurz": yahoo["^IRX"]["close"],
+    return {"tage": d.index, "markt": d["ueber"], "index": yahoo["^GSPC"], "lang": yahoo["^TNX"]["close"], "kurz": anleiherendite(yahoo["^IRX"]["close"]),
             "leitzins": leitzins, "sahm": reihe(o / "sahm.csv"), "kgv": pd.Series(s["PE10"].to_numpy(), s["Date"].dt.to_period("M"))}, d
 
 

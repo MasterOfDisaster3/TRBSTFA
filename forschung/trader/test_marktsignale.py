@@ -84,6 +84,10 @@ def test_zinskurve_zaehlt_ab_dem_dritten_monat():
     assert ende("1991-02") == pytest.approx(9 / 12) and ende("1991-05") == 1
 
 
+def test_diskontsatz_wird_zur_anleiherendite():
+    assert ms.anleiherendite(pd.Series([5.0])).iloc[0] == pytest.approx(5.134, abs=0.001)
+
+
 def test_shiller_und_sahm_kennen_nur_die_vergangenheit():
     monate = pd.period_range("1881-01", "2024-12", freq="M")
     k = pd.Series(np.where(monate >= pd.Period("2000-03"), 40.0, 15.0), monate)

@@ -340,6 +340,14 @@ US-Aktienmarkt (Tagesdaten von Kenneth French). Draußen liegt das Geld zum Geld
   „Hindenburg-Omen“ brauchen die Zahl steigender Aktien und neuer Hochs an der New Yorker Börse.
 - **Nutzen für den Bot:** Ein bestätigtes Signal könnte steuern, wie viel Geld überhaupt investiert ist. Die Aktienauswahl ersetzt es nicht.
 
+**Nach einer Datenprüfung ergänzt, vor der ersten Rendite:**
+- **Zinskurve:** Die Reihe für dreimonatige Zinsen ist ein Diskontsatz und liegt rechnerisch etwas unter der Rendite einer Anleihe. Sie wird deshalb umgerechnet (365·d / (360 − 91·d)). Seit 1996 sind damit 49 statt 43
+  Monate umgekehrt.
+- **Leitzins:** Seit 2017 steht das neue Ziel in der Reihe erst am Tag nach der Bekanntgabe. Das bleibt so, die Regel handelt dadurch höchstens einen Tag später.
+- **Shiller-KGV:** Seit 1998 war das Signal nur von Ende Dezember 2008 bis Ende Juli 2009 im Markt. Das ist ein einziger Fall, ein t-Wert beweist hier nichts, egal wie er ausfällt. Die Tabelle ist außerdem der heutige Stand.
+- **Volumen des S&P 500:** Ein Tag ohne Volumen (24.05.2023) und einer mit auffällig wenig (29.11.1996) ändern kein Signal. An elf Tagen zwischen 2004 und 2018 gleicht es dem Vortag, das könnte höchstens 41 Tage verschieben.
+- **Samstage** von 1950 bis 1952 fehlen dem Index, sie gehen nur in den Vorlauf der Coppock-Kurve ein.
+
 ## Laufen lassen
 
 ```bash
