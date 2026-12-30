@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.942499983146787,
+  "fx_rate_to_eur": 0.9426000639366432,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4246,6 +4246,10 @@
     {
       "time": "2026-12-30T12:57:28+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T13:02:31+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4835,6 +4839,7 @@
       "b4fef57c-4e88-36aa-984b-9c04adeeb20a"
     ],
     "NVDA": [
+      "a88be6af-a1d6-4fb1-95ed-1057b452f30f",
       "11fd18c4-c809-3df2-adbc-c4c2c330fe78",
       "b69d2880-a7ec-34e9-9733-a92756aa5495",
       "9aec8fde-04b5-30e0-83bf-7aeae6e66290",
@@ -4849,11 +4854,11 @@
       "f767d5de-11e4-33d2-a2cc-78ed41abe1b0",
       "24c181f5-f85b-31b9-ba38-8e677c468d43",
       "8322e213-348d-36ff-ba71-3638d8c25d77",
-      "e4cfa512-9c90-3dba-b6fd-52d3e17d8279",
       "e73a27f1-61af-3962-9228-7abe5c5cd68b",
       "51b3bb37-e72e-3f6c-beb6-340cd6622292",
       "cf69b475-684b-321e-8408-a62a125f4d03",
       "364ad807-ac9b-4aa3-b664-5d89d234f6ea",
+      "e4cfa512-9c90-3dba-b6fd-52d3e17d8279",
       "cbeb3725-7363-3d51-9ae6-025108bfd0ea",
       "aa6b31e6-67bd-3a4d-9407-f94a6a494f76",
       "943e2b47-bca6-31b9-9242-fd1106ff6935",
@@ -5133,8 +5138,7 @@
       "8504d49b-cdc2-4468-adae-9cb172a06055",
       "b8ce2589-ff72-34b9-bff7-4bf8513f6536",
       "525841c4-b57d-4494-bf7e-74969ddc84ce",
-      "adaae88c-923c-3069-9898-1c2c450bb49e",
-      "fe9a1c70-19c3-383b-b623-a877f5f2fae7"
+      "adaae88c-923c-3069-9898-1c2c450bb49e"
     ],
     "AMZN": [
       "cee5b0dd-efd8-355b-bf19-63acd3ee863f",
@@ -5441,6 +5445,7 @@
     "GOOGL": [
       "ef0380ca-0a03-4223-b3fc-cf39d3bc7403",
       "cd47080b-1ca5-3088-92a9-ce666561aedc",
+      "ed286b64-4ef3-3449-98a1-6728658bc547",
       "25551e92-d62a-34dc-a2e4-cb1ca009c9be",
       "a0726050-279a-4b65-87b6-8615cadfd050",
       "4bd86cad-5e89-3dc3-bc7b-6332d8e175c4",
@@ -5737,8 +5742,7 @@
       "c11fec29-e302-3e1e-91c8-325a296f921f",
       "eca5ac8f-3a34-318e-b5f4-7c19d156c7fd",
       "aaa37451-1769-3e3a-bc85-fd83608c546e",
-      "d9e16960-b3b8-3873-acfc-9d995160cc08",
-      "7a38e109-a982-463b-9141-db35e798db81"
+      "d9e16960-b3b8-3873-acfc-9d995160cc08"
     ],
     "META": [
       "f6cbc2c2-7eed-331e-b5f1-4045c58ec89b",
@@ -6261,6 +6265,7 @@
       "bb71b5fa-1fd9-37cc-b9f9-a7070546cd90",
       "6143264d-c8a6-3c40-a723-e1bf9efe587a",
       "61934344-48f1-3ae8-8c17-8d6ac1bd6d88",
+      "519e1a50-557e-311a-b4bc-5d137bd293ea",
       "dfbcb2f5-3271-3311-8134-efb9705d3ef9",
       "769b9085-aa25-3131-a9cd-72609835f559",
       "2922cff4-5d2d-4763-8c7a-400b8e1bc389",
@@ -7241,35 +7246,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T21:46:32+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "Mögliche Schwachstellen im Business von Microsoft, insbesondere bei KI und Cloud-Dienstleistungen, sowie Konkurrenz und Risiken wie Hackerangriffe und stärkere Konkurrenz in Cloud-Dienstleistungen. Die Tatsache, dass Azure's Anführung gegenüber Google Cloud verkleinert wurde, deutet auf wettbewerbsr",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T21:46:37+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T21:46:41+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 3 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T21:46:43+00:00",
       "symbol": "GOOGL",
@@ -9160,6 +9136,34 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T13:02:17+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Broadcom finanzt Oracle-AI-Chip-Deal, keine direkte Auswirkung auf Nvidia.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T13:02:21+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T13:02:24+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9230,7 +9234,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T12:57:28+00:00",
+    "time": "2026-12-30T13:02:31+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
