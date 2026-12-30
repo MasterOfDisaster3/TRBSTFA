@@ -17,7 +17,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9423 EUR.
 - MSFT (aufwaerts): hold – Kurs 461.84
 - NVDA (volatil): hold – Kurs 140.11
 - AMZN (aufwaerts): hold – Kurs 273.99
-- GOOGL (abwaerts): hold – Kurs 285.55; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (Neue Sicherheitslücke bei Google kann kurzfristig Unsicherheit verursachen.)
+- GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
 - JPM (seitwaerts): hold – Kurs 311.19
 - XOM (aufwaerts): hold – Kurs 162.84
