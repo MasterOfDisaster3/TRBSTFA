@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9424000294787607,
+  "fx_rate_to_eur": 0.942499983146787,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4142,6 +4142,10 @@
     {
       "time": "2026-12-30T10:47:29+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T10:52:28+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4149,6 +4153,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "e0dcc1e6-fb15-366e-88c4-277288f5930d",
       "28e0ecef-5944-39c2-9ee1-a44c4f8f235a",
       "0c171447-4722-3494-bd1f-1864e840e163",
       "d2d70c36-ea66-3fd5-9e4c-1f9faf767042",
@@ -4160,7 +4165,6 @@
       "7991b091-c856-3d4b-bec4-62adff782562",
       "d96dfe4b-632e-3319-922f-b6d324666fa3",
       "411ccacd-b030-3d5d-94f9-5104296a9c38",
-      "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
       "9572a960-d8f3-35bb-be91-64bf459e34f0",
       "958e3cf7-1641-33a1-9b81-d377a0e0cb90",
       "cdfd65fe-71fe-302d-a106-0b9c296f17f1",
@@ -4168,6 +4172,7 @@
       "77aecd26-5b6e-3147-80f9-4c6919eb5081",
       "09f33d45-961e-3095-aefb-4e09d849b323",
       "2c2d7312-943f-4153-a5bb-45ef6427e978",
+      "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
       "df88fd05-291a-3d40-93b3-fcd4446e6f8a",
       "fec7d174-023e-3389-aabc-738343fdf709",
       "3232e91e-8999-3366-a94b-96ac9ef36a7f",
@@ -7117,15 +7122,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-29T19:04:38+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2026-12-29T19:04:41+00:00",
       "symbol": "TSLA",
       "decision": "unveraendert",
@@ -9038,6 +9034,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T10:52:13+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht betrifft ein IRA-Regulierungsänderung und hat keinen direkten Einfluss auf Apple's Geschäftsergebnisse.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9102,7 +9108,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T10:47:29+00:00",
+    "time": "2026-12-30T10:52:28+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
