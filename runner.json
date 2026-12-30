@@ -113,7 +113,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9430999386377399,
-  "last_equity": 10049.4780895195,
+  "last_equity": 10049.558533855437,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -4582,6 +4582,10 @@
     {
       "time": "2026-12-30T20:23:38+00:00",
       "equity": 10049.48
+    },
+    {
+      "time": "2026-12-30T20:28:37+00:00",
+      "equity": 10049.56
     }
   ],
   "start_capital": 10000.0,
@@ -4886,6 +4890,7 @@
       "dceb4e1c-130a-388c-baec-452f2003cb3c"
     ],
     "MSFT": [
+      "98c2559b-74a4-3526-a08f-611e8a6b5e7b",
       "7cd43d50-db9e-3f5c-ad6c-2f751c49ba8b",
       "8daddffb-e968-3b6e-b760-60afebfd7b7d",
       "0aa91c33-3b0b-3c0e-a3d6-a4326462e30e",
@@ -5184,14 +5189,13 @@
       "67d1e731-4f53-3529-9986-013694068cfc",
       "98d76ab8-550d-3ac0-a1e2-36cb12539b6c",
       "efd244f7-3a0f-3845-8377-493c6be829ef",
-      "5a2c03cc-bcbe-3960-8074-367856c51f0b",
-      "7d168054-0094-3aea-bea8-fd42a51b07e0"
+      "5a2c03cc-bcbe-3960-8074-367856c51f0b"
     ],
     "NVDA": [
       "73454e5b-337c-316d-b3c6-1cb015e47341",
       "896ea9b6-1bee-33a2-b97d-fd63ce0b62ba",
-      "65472d10-b4de-3d8d-8910-bbafad729de4",
       "790b646b-d406-3949-95ce-4bf97233d3bb",
+      "65472d10-b4de-3d8d-8910-bbafad729de4",
       "52ceba29-44af-38a2-8ce6-bdcaf0ac1ef2",
       "92999ee4-a522-3f94-b61f-fc506303703a",
       "bd5e68ef-1868-374b-bcba-aa1dbe0ba1bc",
@@ -6406,6 +6410,7 @@
       "18e4729b-c9e2-32cc-99ef-4680e1eb27ee",
       "ea072127-f557-3a45-9649-a654a138ff39",
       "5fbda462-ce7a-353d-be19-da1d07dc2a42",
+      "98c2559b-74a4-3526-a08f-611e8a6b5e7b",
       "3b1717af-8961-30cd-8f0e-3a53aa88add5",
       "266a8153-628c-3592-8826-7c9496084047",
       "2d1a31ed-bac7-3448-b242-6c6f0bc3560b",
@@ -6557,6 +6562,7 @@
       "f612f8f1-8117-3a29-bc40-937be07ceb0a"
     ],
     "XOM": [
+      "5e78b04b-9a19-3431-a6b7-aa1bb459aa6e",
       "20d5ac1d-718f-3886-9dfa-5e88f1fb5302",
       "629f20be-ad5e-3775-90c9-d264f53c2e39",
       "29f08e87-440d-3c36-9ab5-19872af69a0d",
@@ -7694,55 +7700,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-30T20:23:14+00:00",
-    "MSFT": "2026-12-30T20:23:16+00:00",
-    "NVDA": "2026-12-30T20:23:19+00:00",
-    "AMZN": "2026-12-30T20:23:22+00:00",
-    "GOOGL": "2026-12-30T20:23:22+00:00",
-    "META": "2026-12-30T20:23:24+00:00",
-    "JPM": "2026-12-30T20:23:21+00:00",
-    "XOM": "2026-12-30T20:23:24+00:00",
-    "KO": "2026-12-30T20:23:22+00:00",
-    "SPY": "2026-12-30T20:23:27+00:00",
-    "SH": "2026-12-30T20:22:00+00:00",
-    "PSQ": "2026-12-30T20:22:58+00:00",
-    "ANT": "2026-12-30T20:23:31+00:00",
-    "TSLA": "2026-12-30T20:23:32+00:00",
-    "PLTR": "2026-12-30T20:23:33+00:00",
-    "COIN": "2026-12-30T20:23:32+00:00",
-    "AMD": "2026-12-30T20:23:33+00:00",
-    "SMCI": "2026-12-30T20:23:34+00:00"
+    "AAPL": "2026-12-30T20:28:16+00:00",
+    "MSFT": "2026-12-30T20:28:16+00:00",
+    "NVDA": "2026-12-30T20:28:20+00:00",
+    "AMZN": "2026-12-30T20:28:21+00:00",
+    "GOOGL": "2026-12-30T20:28:21+00:00",
+    "META": "2026-12-30T20:28:16+00:00",
+    "JPM": "2026-12-30T20:28:24+00:00",
+    "XOM": "2026-12-30T20:28:22+00:00",
+    "KO": "2026-12-30T20:28:27+00:00",
+    "SPY": "2026-12-30T20:28:28+00:00",
+    "SH": "2026-12-30T20:28:29+00:00",
+    "PSQ": "2026-12-30T20:27:00+00:00",
+    "ANT": "2026-12-30T20:28:31+00:00",
+    "TSLA": "2026-12-30T20:28:31+00:00",
+    "PLTR": "2026-12-30T20:28:31+00:00",
+    "COIN": "2026-12-30T20:28:27+00:00",
+    "AMD": "2026-12-30T20:28:34+00:00",
+    "SMCI": "2026-12-30T20:28:35+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T15:12:19+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T15:12:20+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T15:12:21+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Firmenereignis: Google Gemini Sicherheitslücke, ob dies langfristig negativ beeinflusst.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T15:12:25+00:00",
       "symbol": "JPM",
@@ -9625,6 +9603,35 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T20:28:19+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Neues Monetisierungsprojekt in AI hat bisher keinen direkten Einfluss.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T20:28:25+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T20:28:26+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "Positive Aufmerksamkeit durch Hedge-Fonds beeinträchtigt den Markt nicht.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9632,15 +9639,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 153.55,
+      "last": 153.57,
       "anchor": 115.22,
       "zone": [
-        147.83,
-        153.6
+        147.84,
+        153.61
       ],
       "action": "kaufen",
-      "why": "Rücksetzer in die Kaufzone 147.83–153.60 bei intaktem IPO-Trend (Anker 115.22)",
-      "time": "2026-12-30T20:23:31+00:00"
+      "why": "Rücksetzer in die Kaufzone 147.84–153.61 bei intaktem IPO-Trend (Anker 115.22)",
+      "time": "2026-12-30T20:28:31+00:00"
     }
   },
   "news_block": {
@@ -9713,7 +9720,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T20:23:38+00:00",
+    "time": "2026-12-30T20:28:37+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
