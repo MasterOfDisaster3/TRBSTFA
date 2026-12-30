@@ -26,7 +26,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9426 EUR.
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24
+- TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Record sales sind ein positiver Signal, ohne konkreten Einfluss auf die strategische Position.)
 - PLTR (aufwaerts): hold – Kurs 208.53
 - COIN (abwaerts): hold – Kurs 96.40
 - AMD (aufwaerts): hold – Kurs 476.95
