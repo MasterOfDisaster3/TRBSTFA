@@ -16,21 +16,21 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9423 EUR.
 - AAPL (aufwaerts): hold – Kurs 343.40
 - MSFT (aufwaerts): hold – Kurs 461.84
 - NVDA (volatil): hold – Kurs 140.11
-- AMZN (aufwaerts): hold – Kurs 273.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Positives Lagebild und wachsende Wertschätzung durch Anleger, obwohl AI-Risiko besteht.)
+- AMZN (aufwaerts): hold – Kurs 273.99
 - GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
 - JPM (seitwaerts): hold – Kurs 311.19
-- XOM (aufwaerts): hold – Kurs 162.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeile berichtet über Vergangenheit und betrifft keine aktuelle Krisensituation oder spezifische Firma.)
+- XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
 - SPY (seitwaerts): hold – Kurs 736.27
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24
+- TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein offizielles Firmenereignis, sondern Meinung eines Analysten.)
 - PLTR (aufwaerts): hold – Kurs 208.53
-- COIN (abwaerts): hold – Kurs 96.40
+- COIN (abwaerts): hold – Kurs 96.40; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Einflüsse der Nachricht auf COIN.)
 - AMD (aufwaerts): hold – Kurs 476.95
-- SMCI (abwaerts): hold – Kurs 26.34; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine spezifischen Firmenereignisse oder negative Trends, die die Aktie SMCI direkt beeinflussen.)
+- SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
 
