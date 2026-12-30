@@ -311,6 +311,35 @@ Abspaltungen und Aktivisten, Dividenden, gute und billige Firmen, KI wählt aus,
 
 **Daten:** Yahoo, langsam geladen nach 22:45 Uhr auf dem eigenen Rechner. Vor der ersten Rendite prüft `pruefen` Namen, Beginn, Lücken, Sprünge und Ausschüttungen. Was dabei auffällt, wird hier ergänzt.
 
+## Nachtrag 12: neun bekannte Marktsignale, festgelegt am 30.12.2026, bevor eine Rendite gerechnet war
+
+Wann soll man den ganzen Markt verlassen? Dafür gibt es berühmte Warnsignale, die nur alle paar Monate oder Jahre umschlagen. `marktsignale.py` rechnet jedes **erst ab seinem Erscheinen** auf dem ganzen
+US-Aktienmarkt (Tagesdaten von Kenneth French). Draußen liegt das Geld zum Geldzins.
+
+| Signal | Regel | Quelle | geprüft ab |
+| --- | --- | --- | --- |
+| **Coppock-Kurve** | gewichteter Zehnmonatsschnitt aus der Veränderung über 14 und 11 Monate. Rein, wenn sie unter null nach oben dreht, raus, wenn sie unter null fällt | [Edwin Coppock](https://en.wikipedia.org/wiki/Coppock_curve), Barron's, 10/1962. Er nannte nur Käufe, der [Ausstieg](https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/coppock-curve) kam später dazu | 11/1962 |
+| **4-%-Regel** | rein, wenn der Wochenschluss 4 % über dem tiefsten seit dem Ausstieg liegt, raus 4 % unter dem höchsten seit dem Einstieg | [Martin Zweig](https://www.cxoadvisory.com/technical-trading/martin-zweigs-four-percent-model-indicator/), „Winning on Wall Street“, 1986 | 01/1987 |
+| **Bestätigungstag** | raus nach fünf Verteilungstagen (mindestens 0,2 % Verlust mit mehr Volumen als am Vortag) in 25 Tagen. Rein ab dem vierten Tag eines Anlaufs bei 1 % Gewinn mit mehr Volumen, seit der Auflage von 2002 bei 1,7 % | William O'Neil, 1988, [Bestätigung](https://www.luxalgo.com/library/concept/follow-through-day.md) und [Verteilung](https://www.luxalgo.com/library/concept/distribution-days.md) | 01/1989 |
+| **Drei Erhöhungen und ein Stolpern** | raus nach der dritten Zinserhöhung ohne Senkung dazwischen, rein bei der ersten Senkung | [Edson Gould](https://sentimentrader.com/blog/the-third-federal-reserve-target-rate-increase), spätestens 1970er | 02/1994, seither nennt die Notenbank ihr Ziel am selben Tag |
+| **Umgekehrte Zinskurve** | für jeden der letzten zwölf Monate, in dem zehnjährige Zinsen mindestens das dritte Mal in Folge unter dreimonatigen lagen, ein Zwölftel weniger Aktien | [Estrella und Mishkin](https://www.newyorkfed.org/research/current_issues/ci2-7.html), 06/1996, Umsetzung nach [Fama und French](https://www.pwlcapital.com/wp-content/uploads/2023/11/inverted-yield-curves-and-expected-stock-returns-july-28-2019.pdf) | 01/1997 |
+| **Nicht gegen die Notenbank** | raus bei der ersten Zinserhöhung, rein bei der ersten Senkung | [Prather und Bertin](https://openjournals.libs.uga.edu/fsr/article/download/3837/3284/10861), 1997 | 01/1998 |
+| **Shiller-KGV** | nur drin, wenn es nicht über seinem Durchschnitt seit 1881 liegt | [Campbell und Shiller](https://www.nber.org/papers/w8221), 1998 | 07/1998 |
+| **Weniger bei Unruhe** | Anteil im Verhältnis zum Kehrwert der Varianz des letzten Monats, höchstens ganz investiert | [Moreira und Muir](https://amoreira2.github.io/alan-moreira.github.io/VolPortfolios_published.pdf), 08/2017 | 09/2017 |
+| **Sahm-Regel** | raus, solange die Arbeitslosigkeit im Dreimonatsschnitt mindestens 0,5 Punkte über ihrem Tief der letzten zwölf Monate liegt | [Claudia Sahm](https://www.hamiltonproject.org/papers/direct_stimulus_payments_to_individuals), 05/2019 | 06/2019 |
+
+- **Rechnung:** entschieden zum Schluss, gehandelt zum Schluss des nächsten Tages. 0,05 % je Kauf und je Verkauf. Die Kurssignale rechnen mit dem S&P 500, auch das von Zweig, der einen anderen Index nahm. Beim Leitzins zählt
+  das Ziel der Notenbank statt des Diskontsatzes. Das Shiller-KGV gilt mit einem Monat Verspätung, der Wert der Sahm-Regel ab dem 10. des Folgemonats, in der damals veröffentlichten Fassung.
+- **Entscheidend:** Alpha gegen den Markt. Wer nur seltener investiert ist, bekommt dafür nichts gutgeschrieben. t-Wert nach Newey-West über 63 Handelstage. „Kandidat“ ab t 2,0, „belegt“ ab t 3,0, jeweils mit beiden Hälften über null.
+- **Alle zusammen:** gleich gewichtetes Mittel aller Signale, die es am jeweiligen Tag schon gab, ab 1989.
+- **Wiederholung:** Wer besteht, wird mit denselben US-Signalen auf Aktien in Europa, Japan und Asien-Pazifik gerechnet (`regionen`, ab 1990) und gilt nur als bestätigt, wenn das Alpha in mindestens zwei der drei Regionen über null liegt.
+- **Schon bekannt:** Die Einbrüche 2000 bis 2002 und 2008 kenne ich. Signale, die damals draußen waren, sehen deshalb über den ganzen Zeitraum gut aus, darum zählen beide Hälften. Zinskurven brachten
+  [bei Fama und French bis 2018](https://www.pwlcapital.com/wp-content/uploads/2023/11/inverted-yield-curves-and-expected-stock-returns-july-28-2019.pdf) nichts, die 4-%-Regel lag auf vier Indexfonds bis 2014 zurück. Das
+  Shiller-KGV liegt seit Anfang der 1990er fast ständig über seinem Durchschnitt.
+- **Nicht dabei:** Der 200-Tage-Schnitt und das „Goldene Kreuz“ sind schon in `../marktanteil` geprüft. Yardenis „Fed-Modell“ braucht erwartete Gewinne, die es nicht frei gibt. Zweigs Schubsignal der Marktbreite und das
+  „Hindenburg-Omen“ brauchen die Zahl steigender Aktien und neuer Hochs an der New Yorker Börse.
+- **Nutzen für den Bot:** Ein bestätigtes Signal könnte steuern, wie viel Geld überhaupt investiert ist. Die Aktienauswahl ersetzt es nicht.
+
 ## Laufen lassen
 
 ```bash
@@ -320,6 +349,7 @@ python forschung/trader/intraday.py KERZENORDNER     # ebenso: tagehandel.py
 python forschung/trader/nachkaufen.py ORDNER
 python forschung/trader/fondsdepots.py laden ORDNER  # dann pruefen, dann rechnen
 python forschung/trader/dauerdepot.py eichen ORDNER   # dann rechnen
+python forschung/trader/marktsignale.py laden ORDNER   # dann pruefen, dann rechnen, für Kandidaten regionen
 python forschung/trader/fondsmanager.py laden ORDNER   # dann pruefen, dann preise und fonds
 python forschung/trader/kalender.py usa ORDNER       # ebenso: regionen, euro
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
