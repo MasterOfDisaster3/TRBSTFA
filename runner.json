@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9427000600438883,
-  "last_equity": 10044.237733074187,
+  "fx_rate_to_eur": 0.9429000099363757,
+  "last_equity": 10044.198487468719,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -4490,6 +4490,10 @@
     {
       "time": "2026-12-30T18:02:40+00:00",
       "equity": 10044.24
+    },
+    {
+      "time": "2026-12-30T18:07:36+00:00",
+      "equity": 10044.2
     }
   ],
   "start_capital": 10000.0,
@@ -5399,7 +5403,7 @@
       "a19a9a62-6218-3c4e-a71e-22357df91f5e",
       "42ea8edd-0d3e-3a25-b5d8-55bc1163d108",
       "cafd005a-b47f-30cb-858c-dd3dc29af0f3",
-      "566767e8-4f59-367f-bf01-a68a2e22885c",
+      "4d57be26-da7a-3080-affc-5f3076bb2862",
       "71a8cf74-2c3c-3f71-8a7a-2ce184b3e293",
       "0aa91c33-3b0b-3c0e-a3d6-a4326462e30e",
       "4a8ac7b5-09a0-3b08-8179-bb038449b7b3",
@@ -5413,6 +5417,7 @@
       "114e09b9-ad1c-3643-95f4-0543a66c1e54",
       "05a77578-7482-3dd8-9297-026326eda8a5",
       "f363310e-a9d0-309a-9202-f0eec4e5f528",
+      "566767e8-4f59-367f-bf01-a68a2e22885c",
       "a65e6bb0-0f65-3161-bd33-8e8a49c29b88",
       "4fa35c44-5eab-37bc-89d8-26ff8d6ccbc8",
       "883b9d4b-ef65-322d-a44c-def809c4f482",
@@ -5691,8 +5696,7 @@
       "d1380a26-e399-3678-85b7-c30af141c1a8",
       "ec500dfb-af17-330a-9dcf-ef8bda2700f1",
       "f8ddcd75-5b2b-3e18-9d3d-a0b4095855b8",
-      "2be1d918-c5de-3ee6-a61a-6ef3acbc6d25",
-      "05a36a36-fea7-3510-bc9d-3c64298eaaea"
+      "2be1d918-c5de-3ee6-a61a-6ef3acbc6d25"
     ],
     "GOOGL": [
       "c46850db-75b3-3549-bfaa-e9a4e37c821b",
@@ -6824,6 +6828,7 @@
     ],
     "ANT": [
       "e4801987-5e9d-4f77-8730-c47a6347e3af",
+      "4d57be26-da7a-3080-affc-5f3076bb2862",
       "5f8f81a7-c966-3ebf-87d9-a59a4c27cf84",
       "35a3c1a5-e03e-36b8-9e2f-f6c2a3844c6e",
       "e5d1e2c1-c0c7-3a3a-999f-d856531b545c",
@@ -6840,8 +6845,8 @@
       "c627f370-20d0-3b6a-8dcf-450e4b71789d",
       "1af15bb5-5421-379f-9378-dbb80767e6eb",
       "8daddffb-e968-3b6e-b760-60afebfd7b7d",
-      "639e44b2-b281-31d3-b62a-37001df011de",
       "201f5e48-0536-37ee-aca3-11aa9c3bb7ab",
+      "639e44b2-b281-31d3-b62a-37001df011de",
       "4562ce55-e807-488c-8197-5025c15e437c",
       "64dfb3c4-32c3-3e42-9d02-6b68017f3ef9",
       "7aa84ad7-9150-4404-8b78-893ff1b9daf0",
@@ -7121,8 +7126,7 @@
       "c7979254-8755-3703-959d-419a8a843a0f",
       "17800281-35cc-4f39-a5f7-0700e423958b",
       "6a20cb5d-53f7-4e92-b025-c7362cc413e3",
-      "d22e38bf-568c-4dda-9304-2ec179ea764d",
-      "c3a9a459-532a-31e7-9db6-d39b73ea8b34"
+      "d22e38bf-568c-4dda-9304-2ec179ea764d"
     ],
     "TSLA": [
       "bd5c600a-5408-49a7-a594-f0360331e9c3",
@@ -7136,6 +7140,7 @@
       "b65755fb-2f83-3fa0-ad4b-eb14131036c0",
       "22b7956c-a47f-3015-9596-ab3afa1f2447",
       "0904c9e0-b156-3090-844c-3642840fd63e",
+      "43025348-d324-3213-be77-e6377b1128d0",
       "e4801987-5e9d-4f77-8730-c47a6347e3af",
       "3545017c-a55e-3b5d-8109-7d8487098ad7",
       "453ea51f-bc6d-337c-8c46-b0ecfabac170",
@@ -7144,7 +7149,6 @@
       "7aafbaf2-e4f5-3777-928a-14666fabe3a2",
       "b7828896-e140-3f4d-b9eb-865614e10372",
       "b8511b9a-40ee-3a87-a184-3ceb27750c23",
-      "43025348-d324-3213-be77-e6377b1128d0",
       "c75eb098-24b3-3a07-abc5-7caec8748347",
       "2ae7f2fe-2429-3823-9dfe-07a05a209802",
       "842ced4d-f25b-4522-bbe4-9cc1e6bf62a8",
@@ -7574,47 +7578,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-30T18:02:17+00:00",
-    "MSFT": "2026-12-30T18:02:17+00:00",
-    "NVDA": "2026-12-30T18:02:20+00:00",
-    "AMZN": "2026-12-30T18:02:22+00:00",
-    "GOOGL": "2026-12-30T18:02:24+00:00",
-    "META": "2026-12-30T18:02:28+00:00",
-    "JPM": "2026-12-30T18:02:26+00:00",
-    "XOM": "2026-12-30T18:02:14+00:00",
-    "KO": "2026-12-30T18:02:29+00:00",
-    "SPY": "2026-12-30T18:02:27+00:00",
-    "SH": "2026-12-30T18:01:21+00:00",
-    "PSQ": "2026-12-30T18:02:29+00:00",
-    "ANT": "2026-12-30T18:02:33+00:00",
-    "TSLA": "2026-12-30T18:02:34+00:00",
-    "PLTR": "2026-12-30T18:02:34+00:00",
-    "COIN": "2026-12-30T18:02:28+00:00",
-    "AMD": "2026-12-30T18:02:34+00:00",
-    "SMCI": "2026-12-30T18:02:28+00:00"
+    "AAPL": "2026-12-30T18:07:18+00:00",
+    "MSFT": "2026-12-30T18:07:19+00:00",
+    "NVDA": "2026-12-30T18:07:20+00:00",
+    "AMZN": "2026-12-30T18:07:20+00:00",
+    "GOOGL": "2026-12-30T18:07:22+00:00",
+    "META": "2026-12-30T18:07:20+00:00",
+    "JPM": "2026-12-30T18:07:21+00:00",
+    "XOM": "2026-12-30T18:07:16+00:00",
+    "KO": "2026-12-30T18:07:26+00:00",
+    "SPY": "2026-12-30T18:07:25+00:00",
+    "SH": "2026-12-30T18:06:56+00:00",
+    "PSQ": "2026-12-30T18:06:53+00:00",
+    "ANT": "2026-12-30T18:07:28+00:00",
+    "TSLA": "2026-12-30T18:07:30+00:00",
+    "PLTR": "2026-12-30T18:07:29+00:00",
+    "COIN": "2026-12-30T18:07:32+00:00",
+    "AMD": "2026-12-30T18:07:31+00:00",
+    "SMCI": "2026-12-30T18:07:30+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T14:12:18+00:00",
-      "symbol": "MSFT",
-      "decision": "neu_pruefen",
-      "reason": "Kritik an AI-Unternehmungen und mögliche Probleme bei Microsofts Geschäftsmodell.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T14:12:20+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Analystenmeinungen und Prognosen haben keinen direkten Einfluss auf die Aktie.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T14:12:25+00:00",
       "symbol": "META",
@@ -9507,6 +9491,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T18:07:23+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Positiver Analysten-Hike ohne direktes Firmenereignis",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T18:07:31+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "Rosenblatt erhöht den Preisziel prognostiziert positive Entwicklung für ANT.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9514,7 +9518,7 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 152.24,
+      "last": 152.23,
       "anchor": 115.22,
       "zone": [
         147.7,
@@ -9522,7 +9526,7 @@
       ],
       "action": "kaufen",
       "why": "Rücksetzer in die Kaufzone 147.70–153.34 bei intaktem IPO-Trend (Anker 115.22)",
-      "time": "2026-12-30T18:02:33+00:00"
+      "time": "2026-12-30T18:07:28+00:00"
     }
   },
   "news_block": {
@@ -9584,12 +9588,12 @@
     "ANT": {
       "since": "2026-12-30T14:27:32+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Neue Threat von Ed Yardeni könnte indirekten Einfluss auf COIN haben."
+      "count": 2,
+      "reason": "Rosenblatt erhöht den Preisziel prognostiziert positive Entwicklung für ANT."
     }
   },
   "checked": {
-    "time": "2026-12-30T18:02:40+00:00",
+    "time": "2026-12-30T18:07:36+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
