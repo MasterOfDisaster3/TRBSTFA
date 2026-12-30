@@ -4034,6 +4034,10 @@
     {
       "time": "2026-12-30T07:55:30+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T08:00:22+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4619,6 +4623,7 @@
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307"
     ],
     "NVDA": [
+      "c97496a3-f576-30dc-8437-c4768d81acce",
       "45efcd79-5325-328d-8eb4-989b71145423",
       "95b9f7a3-ce01-3c4c-a0c7-b5a615a5153a",
       "5bffae3c-33c5-3175-ad2a-db3b5b3539a6",
@@ -4629,12 +4634,12 @@
       "cc04af8f-d4b4-3077-91f3-f8b0f86d15b0",
       "0d0c5eaa-c987-3345-84fa-8e7a8fe04387",
       "daa4f6c4-1d4e-35ba-a9e4-bacad380de6c",
-      "f6a9a681-1019-334a-b4bf-ce964bd6432a",
       "66671cf8-4b78-3d58-a4c6-c939335c01d9",
       "f47ce8a3-fbac-31e5-83dc-654030657e1a",
       "d0bfba1c-9edd-3c96-a8fb-22c3d5c19917",
       "9572a960-d8f3-35bb-be91-64bf459e34f0",
       "049cc30d-2869-396c-b8d1-ed8cf77dfa11",
+      "f6a9a681-1019-334a-b4bf-ce964bd6432a",
       "40ab357f-265f-33fc-bde5-42c1d69269d5",
       "887dd5a5-9ce1-3448-9944-33a39e944967",
       "88eb9945-30d4-34d8-8d16-5e439cae0564",
@@ -4917,8 +4922,7 @@
       "d39b86ff-4643-4507-b7e4-888b4f88eb62",
       "ec3f4ea9-782c-3009-92fb-396dd4828ded",
       "5c417590-9081-4129-9fd5-722cdd2b93a1",
-      "0d3fceb5-fa0b-3696-97e6-cfe0648bc539",
-      "821282a4-b422-389c-baf2-2ef27c94e4e4"
+      "0d3fceb5-fa0b-3696-97e6-cfe0648bc539"
     ],
     "AMZN": [
       "9aead264-edb5-356f-9a04-7435112ac944",
@@ -5231,7 +5235,6 @@
       "3b44040b-8c90-389b-b5ca-aedb38765862",
       "922b532d-4392-3059-9808-33e2a47dea5c",
       "f66bd141-de8a-3c1a-9d49-250426354c9e",
-      "2a9e0b12-f2ce-341d-81fd-59da2e6d8979",
       "f6d435b6-4f8c-390c-9522-abd3434a8df3",
       "f455eb68-d33d-3b8c-a02d-c3c079d17b97",
       "634c0553-2a8b-374c-95af-52b5a1a7b281",
@@ -5241,6 +5244,7 @@
       "13e594ee-713a-4597-9bbd-a106c37313e2",
       "86445b84-4ce5-3051-a835-bf4d3b6f0a1f",
       "c2013d37-0756-348d-a582-dcb054859ec4",
+      "2a9e0b12-f2ce-341d-81fd-59da2e6d8979",
       "b8134243-b4a3-372a-bb72-9768a38d62e3",
       "b4f0e67c-595d-448b-a2e0-687acc6b58c6",
       "30eed9fa-9f1d-3307-802f-dd043908c423",
@@ -6999,16 +7003,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T17:58:13+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "negatives Lagebild und Marktdepression, keine direkt betreffenden Firmenereignisse",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T18:03:42+00:00",
       "symbol": "NVDA",
@@ -8919,6 +8913,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T08:00:00+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Potentielle Auswirkungen der US-Chip-Sanktionen auf Nvidia und deren Nachfolgerentwicklungen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8966,8 +8970,8 @@
     "NVDA": {
       "since": "2026-12-29T21:46:38+00:00",
       "timeframe": "1d",
-      "count": 3,
-      "reason": "Mögliche negative Entwicklung für Nvidia durch mögliche Ermittlungen, was Unsicherheit in der Führungskraft hervorrufen könnte."
+      "count": 4,
+      "reason": "Potentielle Auswirkungen der US-Chip-Sanktionen auf Nvidia und deren Nachfolgerentwicklungen."
     },
     "GOOGL": {
       "since": "2026-12-29T21:46:44+00:00",
@@ -8983,7 +8987,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T07:55:30+00:00",
+    "time": "2026-12-30T08:00:22+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
