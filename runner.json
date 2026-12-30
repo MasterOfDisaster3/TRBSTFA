@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9411000244569546,
+  "fx_rate_to_eur": 0.9408999928775847,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -3974,6 +3974,10 @@
     {
       "time": "2026-12-30T04:35:21+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T05:05:24+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4257,6 +4261,7 @@
     ],
     "MSFT": [
       "d73d4d2e-37c1-4edb-9a78-d7faf51a019c",
+      "5d608ba4-827d-3ca1-bef4-956ca70306e8",
       "58c5a7b6-393e-3eed-8ed4-07728631851d",
       "d6dac9f1-d4ca-3c6f-9164-571178f14c85",
       "5896eade-87a3-3af3-82ae-7cc10353ebdf",
@@ -4554,11 +4559,10 @@
       "124c2693-5dea-3c10-bf8f-17f08129028a",
       "409b51f5-c3a1-3031-8dd9-1a3e276cf12a",
       "3db19ffe-bf2f-3642-a10f-8eb02a121131",
-      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307",
-      "72af1f8d-f04a-3b81-8c38-e67d5f4f3232"
+      "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307"
     ],
     "NVDA": [
-      "f447e4b0-9d4b-4c8c-8870-cacba104a71d",
+      "a161f4aa-ed08-3c0a-b603-6fda1431f954",
       "cc04af8f-d4b4-3077-91f3-f8b0f86d15b0",
       "0d0c5eaa-c987-3345-84fa-8e7a8fe04387",
       "daa4f6c4-1d4e-35ba-a9e4-bacad380de6c",
@@ -4571,12 +4575,14 @@
       "167cbf21-4648-32c1-88fb-7a686b44ad53",
       "634c0553-2a8b-374c-95af-52b5a1a7b281",
       "69e6a024-b360-341c-9855-031c7536174c",
-      "fe59e204-fb9e-3605-9204-1f949e0d07cd",
+      "d0bfba1c-9edd-3c96-a8fb-22c3d5c19917",
       "2a9e0b12-f2ce-341d-81fd-59da2e6d8979",
       "f6d435b6-4f8c-390c-9522-abd3434a8df3",
       "a711452b-3746-3540-915d-8a586df3cefd",
       "b06e0380-44ee-3d45-b3e3-0ec8027cb7f3",
       "887dd5a5-9ce1-3448-9944-33a39e944967",
+      "f447e4b0-9d4b-4c8c-8870-cacba104a71d",
+      "fe59e204-fb9e-3605-9204-1f949e0d07cd",
       "958e3cf7-1641-33a1-9b81-d377a0e0cb90",
       "fee9274c-3d10-3a6e-bbf2-ae4b00721b4a",
       "cdab1439-c98f-375b-869b-01279fb6ef9f",
@@ -4855,9 +4861,7 @@
       "bd30691d-1520-3d03-98a2-a033e49c11d6",
       "6cad1620-ad86-3169-b05d-511b9e4f61a6",
       "55799013-b3bd-4808-959b-fcdf90dc4fd3",
-      "e1095962-9511-37b7-ad3b-e2b3bbd5bb35",
-      "c414f3d7-5598-34f2-9f9a-29ca938d830d",
-      "a14e59bb-83dd-335a-8468-827a228fa771"
+      "e1095962-9511-37b7-ad3b-e2b3bbd5bb35"
     ],
     "AMZN": [
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
@@ -5162,6 +5166,7 @@
       "6e071ecc-30bc-3a82-990f-e45296639e6a"
     ],
     "GOOGL": [
+      "660976f9-e4a3-3add-853a-ee93b8884d79",
       "3b44040b-8c90-389b-b5ca-aedb38765862",
       "922b532d-4392-3059-9808-33e2a47dea5c",
       "f66bd141-de8a-3c1a-9d49-250426354c9e",
@@ -5460,8 +5465,7 @@
       "c3f0d6ea-fc85-3a90-a888-84cc9ffa3382",
       "bba1d831-9623-3c04-9c1f-538c8aab2a73",
       "27b7c243-90ab-3c78-8a85-117187bba9df",
-      "71074973-93ef-339e-8f24-94945e804f90",
-      "6be6fb54-c215-46d5-b6b1-884d03281699"
+      "71074973-93ef-339e-8f24-94945e804f90"
     ],
     "META": [
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
@@ -6070,6 +6074,7 @@
     "SPY": [
       "4fa6b11e-90f7-3ec6-8081-8004a558e559",
       "74bbf0af-4df6-39f5-8c31-f2360b2022b0",
+      "6b792133-fddd-3d61-9912-46ba60bee144",
       "634c0553-2a8b-374c-95af-52b5a1a7b281",
       "d37f3407-dedb-3aca-a645-5e01ba882a0d",
       "b2a23729-4096-371e-8783-39a2501cbab9",
@@ -6934,43 +6939,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T17:26:18+00:00",
-      "symbol": "AAPL",
-      "decision": "neu_pruefen",
-      "reason": "",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T17:32:48+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T17:32:50+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T17:37:48+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T17:37:49+00:00",
       "symbol": "NVDA",
@@ -8850,6 +8818,45 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T05:04:56+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "Negatives Ereignis mit potenziellen negativen Auswirkungen auf Microsofts Geschäft, da Anhänger von KI und Cloud-Dienstleistungen besorgt sind.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T05:05:01+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Mögliche negative Entwicklung für Nvidia durch mögliche Ermittlungen, was Unsicherheit in der Führungskraft hervorrufen könnte.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T05:05:04+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T05:05:11+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Das Sprachmodell nannte keinen verständlichen Grund",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8891,14 +8898,14 @@
     "MSFT": {
       "since": "2026-12-29T21:46:35+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Mögliche Schwachstellen im Business von Microsoft, insbesondere bei KI und Cloud-Dienstleistungen, sowie Konkurrenz und Risiken wie Hackerangriffe und stärkere Konkurrenz in Cloud-Dienstleistungen. Die Tatsache, dass Azure's Anführung gegenüber Google Cloud verkleinert wurde, deutet auf wettbewerbsr"
+      "count": 2,
+      "reason": "Negatives Ereignis mit potenziellen negativen Auswirkungen auf Microsofts Geschäft, da Anhänger von KI und Cloud-Dienstleistungen besorgt sind."
     },
     "NVDA": {
       "since": "2026-12-29T21:46:38+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": ""
+      "count": 3,
+      "reason": "Mögliche negative Entwicklung für Nvidia durch mögliche Ermittlungen, was Unsicherheit in der Führungskraft hervorrufen könnte."
     },
     "GOOGL": {
       "since": "2026-12-29T21:46:44+00:00",
@@ -8914,7 +8921,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T04:35:21+00:00",
+    "time": "2026-12-30T05:05:24+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

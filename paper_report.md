@@ -4,25 +4,25 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,411.00 |
-| Marktwert Portfolio | 601.36 | 565.94 |
-| Liquidität (Cash) | 9,435.28 | 8,879.54 |
-| **Depotwert gesamt** | **10,036.64** | **9,445.48** |
+| Startkapital | 10,000.00 | 9,409.00 |
+| Marktwert Portfolio | 601.36 | 565.82 |
+| Liquidität (Cash) | 9,435.28 | 8,877.65 |
+| **Depotwert gesamt** | **10,036.64** | **9,443.47** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9411 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9409 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
-- MSFT (aufwaerts): hold – Kurs 461.84
-- NVDA (volatil): hold – Kurs 140.11
-- AMZN (aufwaerts): hold – Kurs 273.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeile bezieht sich auf einen zukünftigen Prozess und hat bisher keinen direkten Einfluss auf die Aktie.)
+- MSFT (aufwaerts): hold – Kurs 461.84; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Negatives Ereignis mit potenziellen negativen Auswirkungen auf Microsofts Geschäft, da Anhänger von KI und Cloud-Dienstleistungen besorgt sind.)
+- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Mögliche negative Entwicklung für Nvidia durch mögliche Ermittlungen, was Unsicherheit in der Führungskraft hervorrufen könnte.)
+- AMZN (aufwaerts): hold – Kurs 273.99
 - GOOGL (abwaerts): hold – Kurs 285.55
-- META (aufwaerts): hold – Kurs 722.07; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Rechtliche Herausforderungen und AI-Potenziale bedingen eine Neuprüfung der Strategie.)
+- META (aufwaerts): hold – Kurs 722.07
 - JPM (seitwaerts): hold – Kurs 311.19
 - XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
-- SPY (seitwaerts): hold – Kurs 736.27
+- SPY (seitwaerts): hold – Kurs 736.27; 1 neue Meldung(en), Sprachmodell: unveraendert (Das Sprachmodell nannte keinen verständlichen Grund)
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
