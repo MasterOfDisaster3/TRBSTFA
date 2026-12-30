@@ -4,39 +4,39 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,418.00 |
-| Marktwert Portfolio | 612.16 | 576.53 |
-| Liquidität (Cash) | 9,435.28 | 8,886.15 |
-| **Depotwert gesamt** | **10,047.44** | **9,462.68** |
-| **Performance seit Start** | **+47.44 (+0.47 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +1.16 % | |
+| Startkapital | 10,000.00 | 9,419.00 |
+| Marktwert Portfolio | 607.20 | 571.93 |
+| Liquidität (Cash) | 9,435.28 | 8,887.09 |
+| **Depotwert gesamt** | **10,042.48** | **9,459.01** |
+| **Performance seit Start** | **+42.48 (+0.42 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +1.17 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9418 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9419 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 342.44
-- MSFT (aufwaerts): hold – Kurs 464.98
-- NVDA (abwaerts): hold – Kurs 138.57; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Nvidia verliert Marktanteile, was das Management und die Wettbewerbsstellung beeinträchtigen könnte.)
-- AMZN (aufwaerts): hold – Kurs 273.92
-- GOOGL (abwaerts): hold – Kurs 283.67
-- META (aufwaerts): hold – Kurs 711.78; 1 neue Meldung(en), Sprachmodell: unveraendert (Rechtsstreitigkeiten und potenzielle Werteinbußen sind vorhanden, aber nicht aktuell und die Makrolage zeigt gemischte, aber insgesamt stabilere Tendenzen.)
-- JPM (seitwaerts): hold – Kurs 310.61
-- XOM (aufwaerts): hold – Kurs 162.04
-- KO (aufwaerts): hold – Kurs 94.46
-- SPY (seitwaerts): hold – Kurs 735.89
-- SH (abwaerts): hold – Kurs 33.36
-- PSQ (abwaerts): hold – Kurs 26.50
-- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.78–153.50 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 388.11
-- PLTR (aufwaerts): hold – Kurs 213.60
-- COIN (abwaerts): hold – Kurs 95.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direkter Einfluss auf COIN.)
-- AMD (aufwaerts): hold – Kurs 484.52
-- SMCI (abwaerts): hold – Kurs 26.45
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (abwaerts): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Firmenereignis: Google Gemini Sicherheitslücke, ob dies langfristig negativ beeinflusst.)
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt betreffenden Firmenereignisse.)
+- SH (abwaerts): hold – Kein Signal
+- PSQ (abwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.66–153.25 bei intaktem IPO-Trend (Anker 115.22)
+- TSLA (seitwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen beziehen sich auf Elon Musks Aktivitäten und AI-Chips, was keinen direkten Einfluss auf Tesla hat.)
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Allgemeine Marktberichte ohne direktes Firmenereignis.)
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 153.04 | 612.16 | +1.75 |
+| ANT | 4 | 150.42 | 151.80 | 607.20 | +0.92 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
