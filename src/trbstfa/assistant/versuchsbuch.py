@@ -23,7 +23,7 @@ LEHREN = 6  # so viele der neuesten stehen am Anfang jedes Gesprächs
 MASSSTAB = "markt"  # Vorsprung gegen den Markt in denselben Tagen. Einträge ohne diese Angabe (bis 29.12.2026) verglichen mit der Aktie selbst.
 # Stand der eigenen Forschung (docs/ERKENNTNISSE.md und forschung/), damit niemand dieselben Sackgassen noch einmal abläuft.
 BEKANNT = (
-    "Käufe auf 5-Minuten-, 15-Minuten- und Stundenkerzen: 1.668 Varianten, keine verdient nach Kosten Geld.",
+    "Käufe auf Kerzen von 5 Minuten bis 1 Stunde und bekannte Strategien (Turtles, O'Neil, Minervini, Buffett, Fondsdepots, Kalender): nach Kosten nichts belegt.",
     "Boden und Bruch von Trendkanälen auf Tageskerzen: nicht besser als beliebige Tage.",
     "Ein Ziel vom Doppelten des Stops macht allein keinen Gewinn, die Trefferquote sinkt auf das Niveau von Zufallskäufen.",
     "Ausbrüche auf neue Hochs waren auf Tageskerzen in allen Marktlagen am schwächsten, Trendfolge mit Durchschnitten seitwärts klar negativ.",
@@ -32,20 +32,19 @@ BEKANNT = (
     "26 bekannte Lagen (RSI, neue Hochs und Tiefs, Kurslücken, Bollinger, MACD, Ichimoku, Fibonacci, Kreuzungen, Volumen, Panik) mit je vier Stops "
     "auf 35 Aktien, 2017 bis 2023: Mit Ziel im doppelten Abstand des Stops ist keine belegt. Weitere Stops machen es schlechter.",
     "Kauf nach Kursverlusten (5 % Minus in drei Tagen, RSI 2 unter 10 mit und ohne hohen Umsatz, 20 % unter dem Hoch mit Wende, Wochenverlust nach starkem Halbjahr, "
-    "über 3 % Minus am Freitag): auf 301 bis 585 neuen Aktien nicht belegt, nach Kosten -0,7 bis +0,4 % gegen den Markt. 20 oder 60 Tage zu halten hilft nicht, der "
-    "Freitag ist nicht belegbar besser als andere Tage. Was wie eine Erholung aussieht, ist meist die des ganzen Markts, kommt aus 2008/09 und 2020 oder von Aktien, die heute noch im Index sind.",
+    "Verlust am Freitag): auf 301 bis 585 neuen Aktien nicht belegt, nach Kosten -0,7 bis +0,4 % gegen den Markt, auch bei 20 oder 60 Tagen Haltedauer. Was wie eine "
+    "Erholung aussieht, ist meist die des ganzen Markts oder kommt aus 2008/09 und 2020.",
     "Jahreswechsel: Große Aktien über 30 % unter dem Jahreshoch erholen sich in den ersten fünf Handelstagen um Neujahr rund 1 % besser als an anderen "
     "Monatsenden, belegt ab 1927 und auf 301 anderen Aktien. Als Handelsregel (10 oder 20 Tage mit Stop) ab 2024 durchgefallen, diese Jahre sind verbraucht.",
     "Branchen, die nach einem starken Halbjahr pausieren: von 1946 bis 2002 nach 20 Tagen +0,53 % vor dem Markt, von 2003 bis 2023 nur noch +0,08 % (p 0,40). Was "
     "in den alten Jahren auffällt, ist ein Hinweis und braucht die Jahre ab 2003 als Bestätigung.",
     "Firmendaten bei großen US-Aktien: Ranglisten und Körbe aus Quartalszahlen, Käufe von Vorständen, Pflichtmeldungen (8-K), geänderte Berichtstexte, "
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
-    "Kurssturz ohne Pflichtmeldung und Rücksetzer nach gut aufgenommenen Quartalszahlen: auf 200 Aktien auffällig, auf 532 anderen Firmen nach festem Plan nicht "
-    "bestätigt. Auch Inhalt der Meldung, volle Berichtstage (18 Vermutungen) und Vergleich mit den Wettbewerbern (17) brachten nichts. Nicht mit anderen Schwellen "
-    "oder Haltedauern wiederholen.",
-    "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen über 5 Tage bis 12 Monate, Schwankung, Beta, größter Tagesgewinn, Marktbreite, VIX): "
-    "kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
-    "Bekannte Strategien (Turtles, O'Neil, Minervini, Connors, Buffetts Käufe, Fondsdepots, Kalenderregeln, Daytrading): bei US-Aktien nach Kosten nichts belegt.",
+    "153 veröffentlichte Signale in 14 Ländern, starke kleine Firmen in Europa, Aktien mit Leerverkäufern meiden, Führungskräften in Schweden nachkaufen, einen "
+    "Monat vor der Dividende kaufen: nach Kosten nichts belegt. Am besten waren kleine Firmen, +3,1 % im Jahr mit 270 Aktien, aber -4,1 % mit den 20 stärksten.",
+    "Kurssturz ohne Pflichtmeldung und Rücksetzer nach guten Quartalszahlen: auf 200 Aktien auffällig, auf 532 anderen nicht bestätigt. Auch Inhalt der Meldung, "
+    "volle Berichtstage und Vergleich mit Wettbewerbern (35 Vermutungen) brachten nichts. Nicht mit anderen Schwellen wiederholen.",
+    "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen, Schwankung, Beta, Marktbreite, VIX): kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
     "Belegt ist nur Unruhe: Der nächste Berichtstag liegt meist 364 Tage nach dem vom Vorjahr. Kurz davor ist der Verlust am Stop im Schnitt 14 % größer "
     "als geplant, sonst 7 %.",
     "Kauf und Verkauf zusammen kosten rund 0,3 %. Ein Vorsprung darunter ist keiner.",
