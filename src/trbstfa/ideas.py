@@ -15,6 +15,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import rules
 from .strategies import RULE, StrategySpec
 
 IDEAS_PROMPT = """Du bist Strategie-Berater eines regelbasierten Aktien-Bots. Du siehst sein Repertoire
@@ -130,6 +131,9 @@ def queue_idea(path: Path, spec: StrategySpec, why: str, rule: dict | None = Non
     mehr: weitere Angaben für die Auswertung, etwa welche KI die Idee hatte."""
     if waiting(path, spec, marktlage, experiment):
         raise ValueError("Genau diese Idee ist schon vorgemerkt")
+    if spec.family == RULE and rules.braucht_markt(rules.from_compact(spec.params[0])):
+        raise ValueError("Diese Regel braucht den Gesamtmarkt, die Branche oder Meldungen, und das sieht der Bot beim Handeln noch nicht. Halte das Ergebnis mit lehre_festhalten "
+                         "fest. Trägt sie auf den neuen Aktien, schreib das in den Bericht, dann lässt es sich einbauen")
     row = {"type": "idee", "id": uuid.uuid4().hex[:12], "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "family": spec.family, "params": list(spec.params), "name": name[:80], "why": str(why)[:500],
            "widerlegt_wenn": validate_falsification(rule), "versuche": versuche, "zufall_p": zufall_p,

@@ -41,7 +41,10 @@
 | Versuchsbuch | Alles, was der Denker je geprüft hat, mit Ergebnis und Lehre, auch das Gescheiterte |
 | Schlussprüfung | Einmaliger Test einer neuen Strategie auf den Jahren ab 2024, die beim Entwickeln verdeckt sind |
 | Experiment | Unbewiesene Strategie, die der Bot im Paper-Trading ausprobiert, solange keine bewährte dran ist |
-| Vorsprung | Was ein Trade nach Kosten mehr brachte als der Markt in denselben Tagen |
+| Vorsprung | Was ein Trade nach Kosten mehr brachte als der Markt in denselben Tagen. In der App: „0,31 % besser“ |
+| Könnte es bloß Glück sein? | Wie oft eine Idee ohne echten Vorteil genauso gut abgeschnitten hätte (`zufall_p`). Klein ist gut. Bis 5 von 100 ist es ein gutes Zeichen, über 25 startet kein Versuch |
+| Fazit | Steht in der App bei jeder Idee der KI: ob sie funktioniert und woran es liegt. Dazu, was die KI gelernt hat und ob der Bot die Idee verwendet |
+| Kontrolle | Dieselbe Lage ohne den vermuteten Grund. Läuft es dort genauso gut, war es nicht der Grund |
 | Entscheider | Schnelles, günstiges Modell für das Tagesgeschäft |
 | Stellschraube | Wert oder Anweisung, die der Denker selbst ändern darf, für alle Aktien oder für eine |
 | Einstellungen | Risikostufe, Horizont, Verlustgrenze, Ziel. Ändern sich nur mit Bestätigung durch einen Menschen |

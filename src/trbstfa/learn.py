@@ -106,21 +106,21 @@ def gelernt(state: Path | str) -> list[dict]:
     des Sprachmodells aus learnings.json: Das kleine Modell schreibt dort meist Allgemeinplätze.
 
     Felder: id, zeit, art (trade, test, verpasst, gebuehren), text, beleg, anzahl, sicher (belegt, hinweis, zu_wenig),
-    folge (oder None), symbole, von (heute immer Regel)."""
+    folge (oder None), symbole, von (heute immer Regel), strategie (Kennung und Marktlage, wenn es um eine bestimmte geht)."""
     from .lernen import pct, spec_title
     state, rows = Path(state), []
     book = _read(state / "lernbuch.json", {})
 
-    def add(key, time, kind, text, proof, count, sure, effect=None, symbols=()):
+    def add(key, time, kind, text, proof, count, sure, effect=None, symbols=(), strategy=None):
         rows.append({"id": key, "zeit": time, "art": kind, "text": text, "beleg": proof, "anzahl": count, "sicher": sure, "folge": effect,
-                     "symbole": list(symbols), "von": "Regel"})
+                     "symbole": list(symbols), "von": "Regel", "strategie": strategy})
 
     if all_ := book.get("ueberblick"):
         add("ueberblick", all_["zeit"], "test", all_["text"], all_["beleg"], all_["anzahl"], "belegt", all_["folge"])
     for c in book.get("aenderungen", []):
         regime = c["strategie"].rpartition("|")[2]
         add(f"stand:{c['strategie']}:{c['zeit']}", c["zeit"], "test", f"{spec_title(c['strategie'])} {PROVEN[c['stand']]} ({REGIME_NAMES.get(regime, regime)}).",
-            c["beleg"], c["anzahl"], "hinweis" if c["stand"] == "erprobung" else "belegt", EFFECT[c["stand"]], c["symbole"])
+            c["beleg"], c["anzahl"], "hinweis" if c["stand"] == "erprobung" else "belegt", EFFECT[c["stand"]], c["symbole"], c["strategie"])
     _attempts(book, add)
     trades = book.get("trades", [])
     for t in trades:
@@ -150,12 +150,13 @@ def _attempts(book: dict, add) -> None:
         edge, key, e = ahead
         add("versuche:vorn", book["zeit"], "test", f"Von {len(pool)} laufenden Versuchen liegt {spec_title(key)} vorn "
             f"({REGIME_NAMES[e['marktlage']]}).", f"{seen[key]['trades']} Trades auf dem Papier, je Trade {pct(edge)} gegen den Markt", seen[key]["trades"],
-            "belegt" if e["stand"] == "bewaehrt" else "zu_wenig", "Neue Versuche entstehen vor allem aus denen, die vorn liegen.")
+            "belegt" if e["stand"] == "bewaehrt" else "zu_wenig", "Neue Versuche entstehen vor allem aus denen, die vorn liegen.", strategy=key)
     for e in book.get("verworfen", []):
         gone.setdefault(e["bis"], []).append(e)
     for day, rows in gone.items():
         add(f"versuche:{day}", f"{day}T21:15:00+00:00", "test", f"{len(rows)} Versuch{'e' if len(rows) > 1 else ''} aussortiert.",
-            f"{spec_title(StrategySpec.of(rows[-1]).label() + '|')}: {rows[-1]['grund']}", sum(e["trades"] or 0 for e in rows), "hinweis", "Neue Versuche nehmen ihren Platz ein.")
+            f"{spec_title(StrategySpec.of(rows[-1]).label() + '|')}: {rows[-1]['grund']}", sum(e["trades"] or 0 for e in rows), "hinweis", "Neue Versuche nehmen ihren Platz ein.",
+            strategy=f"{StrategySpec.of(rows[-1]).label()}|{rows[-1]['marktlage']}")
 
 
 REGIME_NAMES = {"aufwaerts": "im Aufwärtstrend", "abwaerts": "im Abwärtstrend", "seitwaerts": "im Seitwärtsmarkt", "volatil": "bei starken Schwankungen"}

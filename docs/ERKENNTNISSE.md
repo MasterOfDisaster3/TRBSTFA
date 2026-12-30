@@ -36,8 +36,18 @@ Einzelheiten: [forschung/rundschau/ERGEBNIS.md](../forschung/rundschau/ERGEBNIS.
    anderen Aktien (2003 bis 2023) lag der Kauf nach Kosten 0,21 % je Trade hinter dem Markt: [forschung/ruecksetzer](../forschung/ruecksetzer/ERGEBNIS.md).
    Auch 20 oder 60 Tage zu halten hilft nicht belegbar (301 weitere Aktien): [forschung/haltedauer](../forschung/haltedauer/ERGEBNIS.md).
    Hoher Umsatz beim Ausverkauf, die stärkste Spur der KI, macht es nicht belegbar besser: [forschung/umsatz](../forschung/umsatz/ERGEBNIS.md).
+   Auch ein Verlust am Freitag erholt sich nicht belegbar besser als an anderen Tagen: [forschung/freitag](../forschung/freitag/ERGEBNIS.md).
    → Folge: Der Denker misst seine Ideen jetzt am Markt in denselben Tagen. Vorher hielt er Erholungen des ganzen Markts für ein Muster. Außerdem
    rechnet er jede Idee sofort auf 200 anderen Aktien nach ([forschung/gegenprobe](../forschung/gegenprobe/README.md)).
+
+## Jahreswechsel (2026-12-29, 1927 bis 2026)
+
+Einzelheiten: [forschung/jahreswechsel/ERGEBNIS.md](../forschung/jahreswechsel/ERGEBNIS.md)
+
+1. **Stark gefallene große US-Aktien erholen sich in den ersten Tagen um Neujahr,** nach fünf Tagen rund 1 % mehr als an anderen Monatsenden. Belegt auf 76
+   anderen Jahren und 301 anderen Aktien, der Grund sind vermutlich Steuerverkäufe im Dezember.
+2. **Eine Handelsregel wird daraus nicht.** In den drei Jahreswechseln ab 2023/24 lag sie mit 20 Tagen Haltedauer 0,76 % hinter dem Markt.
+   → Folge: Der Bot kauft nicht danach. Ob die Erholung 2026/27 wieder kommt, zeigen die Daten im Frühjahr 2027.
 
 ## Lernt das Labor? (2026-12-29, 613 Aktien, 2003 bis 2026, 669.416 Trades)
 

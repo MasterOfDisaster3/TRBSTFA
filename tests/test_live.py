@@ -12,7 +12,7 @@ from trbstfa.fees import FeeModel
 from trbstfa.ideas import validate
 from trbstfa.lab import robust_ok, robustness
 from trbstfa.models import Bar
-from trbstfa.news import model_review, rule_review
+from trbstfa.news import german, model_review, rule_review
 from trbstfa.paper_runner import run_lab, run_paper_step
 from trbstfa.regime import classify
 from trbstfa.strategies import StrategySpec
@@ -34,6 +34,47 @@ class NewsAndIdeasTests(unittest.TestCase):
         self.assertEqual(rule_review([{"title": "Regulators open probe into unit"}])["decision"], "kauf_pausieren")
         self.assertEqual(rule_review([{"title": "X agrees to acquire Y"}])["decision"], "neu_pruefen")
         self.assertEqual(rule_review([{"title": "Shares edge higher"}])["decision"], "unveraendert")
+
+    def test_a_long_reason_ends_with_a_whole_sentence(self):
+        class Chatty:
+            def _complete(self, system, user):
+                return json.dumps({"decision": "neu_pruefen", "reason": "Die Behörde prüft z. B. Verträge mit Kunden in Europa. " * 5 + "Offen bleibt, wie die Aufsichtsbehörde entscheidet"})
+        r = model_review(Chatty(), "AAA", "x", [{"title": "Probe widens", "time": ""}])
+        self.assertTrue(r["reason"].endswith("in Europa."))
+        self.assertLessEqual(len(r["reason"]), 300)
+
+    def test_a_missing_reason_is_asked_for_once(self):
+        def ask(*answers):
+            left, seen = list(answers), []
+
+            class Model:
+                def _complete(self, system, user):
+                    seen.append(user)
+                    if isinstance(got := left.pop(0), Exception):
+                        raise got
+                    return got
+            return model_review(Model(), "AAA", "x", [{"title": "Shares edge higher", "time": ""}]), seen
+        bare, full = '{"decision": "neu_pruefen"}', '{"decision": "kauf_pausieren", "reason": "Die Behörde ermittelt."}'
+        r, seen = ask(bare, full)
+        self.assertEqual((r["decision"], r["reason"], len(seen)), ("kauf_pausieren", "Die Behörde ermittelt.", 2))
+        self.assertIn("reason", seen[1])
+        self.assertEqual(len(ask(full)[1]), 1)
+        self.assertEqual(ask(OSError("HTTP Error 500"), full)[0]["by"], "Sprachmodell")
+        for answers in ((bare, OSError("HTTP Error 500")), (bare, bare), ("kein JSON", bare)):  # die Einschätzung zählt auch ohne Begründung
+            self.assertEqual((ask(*answers)[0]["decision"], ask(*answers)[0]["reason"]), ("neu_pruefen", "Das Sprachmodell nannte keinen verständlichen Grund"))
+        chinese = json.dumps({"decision": "neu_pruefen", "reason": "谷歌已修复漏洞，无风险。"})
+        self.assertEqual(ask(chinese, full)[0]["reason"], "Die Behörde ermittelt.")
+        self.assertEqual(ask(chinese, chinese)[0]["reason"], "Das Sprachmodell nannte keinen verständlichen Grund")
+        with mock.patch("trbstfa.news.time.monotonic", side_effect=[0.0, 170.0]):  # wer so lange brauchte, wird nicht noch einmal gefragt
+            r, seen = ask(OSError("timed out"), full)
+        self.assertEqual((r["by"], len(seen)), ("Regel", 1))
+
+    def test_it_tells_german_from_other_languages(self):
+        for text in ("Hackerangriff auf Google beeinträchtigt AI-Sicherheit", "Fremde Millionenfahrzeug-Rückrufe", "The Trade Desk meldet starke Zahlen",
+                     "Bank of America erhöht die Prognose für das Jahr", "Nvidia profitiert von der Nachfrage nach KI-Chips", ""):
+            self.assertTrue(german(text), text)
+        for text in ("Hacker attack on Google Gemini AI code", "Recall of vehicles could hurt the margin", "谷歌已修复漏洞", "Google устранил уязвимость"):
+            self.assertFalse(german(text), text)
 
     def test_model_review_falls_back_on_garbage(self):
         class Bad:

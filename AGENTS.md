@@ -22,9 +22,9 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 
 | Bereich | Dateien |
 | --- | --- |
-| Bot im Dauerbetrieb | `monitor.py`, `paper_runner.py`, `engine.py`, `risk.py`, `levels.py`, `betrieb.py` (welcher Bot läuft, und nur einer) |
+| Bot im Dauerbetrieb | `monitor.py`, `paper_runner.py`, `engine.py`, `risk.py`, `levels.py`, `spruenge.py` (Splits und falsche Kurssprünge), `betrieb.py` (welcher Bot läuft, und nur einer) |
 | Broker: Schnittstelle, Profile, Konten, Wechsel | `broker/`, `paths.py` (welcher Ordner öffentlich ist und welcher privat) |
-| Labor und Strategien | `lab.py`, `backtest.py`, `strategies.py`, `rules.py` (eigene Regeln der KI), `ideas.py`, `regime.py`, `lernen.py` (was taugt, was wird aussortiert), `testbetrieb.py` (Versuche im Paper-Trading, solange nichts bewährt ist), `learn.py` (Nachbetrachtung, Erkenntnisse in Sätzen) |
+| Labor und Strategien | `lab.py`, `backtest.py`, `strategies.py`, `rules.py` (eigene Regeln der KI), `ideas.py`, `regime.py`, `lernen.py` (was taugt, was wird aussortiert), `testbetrieb.py` (Versuche im Paper-Trading, solange nichts bewährt ist), `glueck.py` (höchstens ein Viertel Glück), `learn.py` (Nachbetrachtung, Erkenntnisse in Sätzen) |
 | Forschung des Denkers: Vermutungen messen, auf neuen Aktien nachrechnen, Versuchsbuch, welche KI forscht | `werkstatt.py`, `gegenprobe.py`, `assistant/forschung.py`, `assistant/versuchsbuch.py`, `assistant/forscher.py` |
 | Denker: Gespräch, Werkzeuge, Modelle | `assistant/` (`tools.py`, `session.py`, `providers.py`, `prompt.py`, `thinker.py`) |
 | KI-Anbieter: an und aus, Reihenfolge, Wechsel, Claude Code und Codex | `assistant/anbieter.py`, `assistant/programs.py`, `assistant/program_provider.py` |
@@ -32,7 +32,7 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 | Stellschrauben, die der Denker drehen darf | `tuning.py` |
 | Aktienauswahl, die der Denker ändern darf | `universe.py` |
 | Einstellungen, Profil, Zugänge | `settings.py`, `account.py`, `vault.py` |
-| Daten zum Anzeigen, für jede Oberfläche gleich | `view.py`, `plan.py`, `strategien.py`, `trades.py`, `mitteilungen.py`, `assistant/present.py` |
+| Daten zum Anzeigen, für jede Oberfläche gleich | `view.py`, `plan.py`, `strategien.py`, `klartext.py` (Strategien in einem Satz ohne Fachwörter), `trades.py`, `mitteilungen.py`, `assistant/present.py` |
 | App im Browser | `app.py`, `chart.py`, `assets/`, gestartet von `launcher.py` |
 | Eigenes Fenster und Mitteilungen auf dem Mac | `macapp.py`, `mac/Fenster.swift`, `notify.py` |
 | Oberfläche im Terminal | `tui/` |

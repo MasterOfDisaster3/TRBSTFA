@@ -7,6 +7,7 @@ Deshalb steht bei jedem Kauf, womit gerechnet wurde, und bei jedem Verkauf, was 
 from __future__ import annotations
 
 import re
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -38,10 +39,12 @@ def trade_rows(state: Path, fees: FeeModel | None = None) -> list[dict]:
     closed: dict[str, list[dict]] = {}
     for c in runner.get("closed", []):
         closed.setdefault(c["symbol"], []).append(c)
-    fills = Journal(state / "journal.sqlite").fills()
+    journal = Journal(state / "journal.sqlite")
+    fills = journal.fills()
     sells_left = {s: sum(f.side is Side.SELL for f in fills if f.symbol == s) for s in {f.symbol for f in fills}}
     count: dict[str, int] = {}
     entry: dict[str, dict] = {}
+    bought: dict[str, datetime] = {}
     out = []
     for f in fills:
         n = count[f.symbol] = count.get(f.symbol, 0) + 1
@@ -59,18 +62,24 @@ def trade_rows(state: Path, fees: FeeModel | None = None) -> list[dict]:
         deal = done[-left] if 0 < left <= len(done) else runner.get("open", {}).get(f.symbol, {}) if left == 0 else {}
         if buy:
             stop, target, known = deal.get("stop"), deal.get("target"), bool(deal.get("stop"))
+            if known:  # nach einem Split stehen sie umgerechnet da, der Kauf nicht
+                sold = next((x.time for x in fills if x.symbol == f.symbol and x.side is Side.SELL and x.time > f.time), None)
+                factor = journal.split_factor(f.symbol, f.time, sold)
+                stop, target = stop * factor, target * factor if target else None
             if not known and _STRATEGY.match(f.order_reason):  # früher nicht mitgeschrieben: aus der Risikostufe zurückgerechnet
                 stop, target = trigger * (1 - prof.stop_pct), trigger * (1 + prof.target_pct)
             if stop:
                 row |= {"stop": round(stop, 4), "target": round(target, 4) if target else None,
                         "ratio": ratio(f.price, stop, target), "assumed": not known}
-            entry.setdefault(f.symbol, row)
+            if f.symbol not in entry:
+                entry[f.symbol], bought[f.symbol] = row, f.time
         else:
             sells_left[f.symbol] -= 1
             first = entry.pop(f.symbol, None)
             row["entry"] = first["id"] if first else None
             if first and first.get("stop") and first["stop"] < first["price"]:
-                row["reached"] = round((f.price - first["price"]) / (first["price"] - first["stop"]), 2)  # erreicht je 1 Risiko
+                price = f.price * journal.split_factor(f.symbol, bought[f.symbol], f.time)
+                row["reached"] = round((price - first["price"]) / (first["price"] - first["stop"]), 2)  # erreicht je 1 Risiko
             if deal:
                 row["pnl"] = round(deal["pnl"], 2)
                 row["pnl_pct"] = round(deal["pnl"] / deal["cost"] * 100, 2) if deal.get("cost") else None

@@ -4,7 +4,7 @@ import math
 import random
 import statistics
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 import pytest
 
@@ -62,12 +62,27 @@ def close_to(got, want):
 CUTS = [0, 1, 2, 3, 9, 14, 15, 26, 27, 52, 77, 78, 79, 120, 199, 251, 333]
 
 
+GEMELDET = [b.time.date() for i, b in enumerate(make_bars(350)) if i % 23 == 0]
+
+
+TAGE = [b.time.date() for b in make_bars(350)]
+ANDRANG = {tag: i * 7 % 31 for i, tag in enumerate(TAGE)}
+
+
+def with_market(bars):
+    """Kerzen samt einem Gesamtmarkt, der täglich ein halbes Promille steigt, einer Marktbreite ab dem Tag n und Meldungen alle 23 Tage."""
+    return rules.Reihen(bars, [1.0005 ** i for i in range(len(bars))], lambda n: {b.time.date(): 40.0 + i % 7 for i, b in enumerate(bars) if i >= n - 1},
+                        {"bericht": GEMELDET[::3], "meldung": GEMELDET, "vorstand": [(tag, i % 4) for i, tag in enumerate(GEMELDET)],
+                         "inhalt": {name: GEMELDET[i % 3::3] for i, name in enumerate(rules.INHALTE)}, "andrang": ANDRANG},
+                        lambda: {"stand": [1.0003 ** i for i in range(len(bars))], "berichte": [(tag, i % 5 - 2.0) for i, tag in enumerate(TAGE)]})
+
+
 @pytest.mark.parametrize("name,params", list(variants()))
 def test_values_never_use_later_bars(name, params):
     bars = make_bars(350, seed=7)
-    full = rules.Reihen(bars).wert(name, **params)
+    full = with_market(bars).wert(name, **params)
     for k in CUTS:
-        assert rules.Reihen(bars[:k]).wert(name, **params) == full[:k], k
+        assert with_market(bars[:k]).wert(name, **params) == full[:k], k
 
 
 def random_value(rng):
@@ -102,10 +117,10 @@ def test_random_rules_never_use_later_bars():
     rng, bars, active = random.Random(11), make_bars(400, seed=3), 0
     for _ in range(150):
         r = rule(random_condition(rng), random_condition(rng))
-        full = rules.signal(r, bars)
+        full = rules.signal(r, bars, with_market(bars))
         active += 0 < sum(full) < len(full)
         for k in [*CUTS, *(rng.randrange(len(bars)) for _ in range(8))]:
-            assert rules.signal(r, bars[:k]) == full[:k], (rules.text(r), k)
+            assert rules.signal(r, bars[:k], with_market(bars[:k])) == full[:k], (rules.text(r), k)
     assert active > 50  # sonst prüft der Test nichts
 
 
@@ -369,10 +384,97 @@ def test_text_is_one_german_sentence():
 def test_warmup_matches_first_value(name, params):
     value = W(name, **params)
     r = rule(V(value, ">", 0), GOOD)
-    values = rules.Reihen(make_bars(400, gaps=False)).wert(name, **params)
+    values = with_market(make_bars(400, gaps=False)).wert(name, **params)
+    if name == "handelstag_im_monat":  # hängt davon ab, wo im Monat die Kerzen beginnen, höchstens 23 Handelstage
+        assert (rules.warmup(r), values[30], values[31]) == (24, None, 1)
+        return
     assert rules.warmup(r) == next(i for i, v in enumerate(values) if v is not None) + 1
     assert rules.warmup(rule(V({**value, "vor": 3}, "kreuzt_ueber", 0), GOOD)) == rules.warmup(r) + 4
     rules.text(r)
+
+
+def test_calendar_and_daily_moves():
+    days = [datetime(2026, 11, 25) + timedelta(i) for i in range(60)]
+    bars = [Bar(d, 100 + i, 120 + i, 90, 101 + i + (i % 3), 1.0) for i, d in enumerate(d for d in days if d.weekday() < 5)]
+    r, at = rules.Reihen(bars), {b.time.date().isoformat(): i for i, b in enumerate(bars)}
+    value = lambda name, day, **kw: r.wert(name, **kw)[at[day]]
+    assert [value("monat", d) for d in ("2026-11-30", "2027-01-04")] == [11, 1]
+    assert value("wochentag", "2026-12-04") == 5
+    assert [value("tage_bis_monatsende", d) for d in ("2026-12-30", "2026-12-31", "2026-11-30")] == [1, 0, 0]
+    assert [value("handelstag_im_monat", d) for d in ("2026-11-30", "2026-12-01", "2026-12-04")] == [None, 1, 4]
+    i, opens, closes = 20, [b.open for b in bars], [b.close for b in bars]
+    moves = [(b / a - 1) * 100 for a, b in zip(closes, closes[1:])]
+    assert r.wert("nacht_tag_pct", n=5)[i] == pytest.approx(sum((opens[k] / closes[k - 1] - 1) * 100 for k in range(i - 4, i + 1)))
+    assert r.wert("nacht_tag_pct", n=5, teil="tag")[i] == pytest.approx(sum((closes[k] / opens[k] - 1) * 100 for k in range(i - 4, i + 1)))
+    assert r.wert("schwankung_pct", n=10)[i] == pytest.approx(statistics.pstdev(moves[i - 10:i]))
+    assert (r.wert("sprungtag_pct", n=10)[i], r.wert("sprungtag_pct", n=10, richtung="verlust")[i]) == (max(moves[i - 10:i]), min(moves[i - 10:i]))
+    assert r.wert("gewinntage_pct", n=10)[i] == pytest.approx(100 * sum(m > 0 for m in moves[i - 10:i]) / 10)
+
+
+def test_market_values_need_the_market():
+    """Ohne Gesamtmarkt bleibt die Antwort offen, statt still etwas Falsches zu liefern."""
+    bars, bedingung = make_bars(80), V(W("gegen_markt_pct", n=10), "<", 0)
+    assert set(rules.trifft_zu(rules.bedingung(bedingung), rules.Reihen(bars))) == {None}
+    own, market = (with_market(bars).wert(name, n=10)[50] for name in ("veraenderung_pct", "markt_veraenderung_pct"))
+    assert with_market(bars).wert("gegen_markt_pct", n=10)[50] == pytest.approx(own - market)
+    assert market == pytest.approx((1.0005 ** 10 - 1) * 100)
+    assert rules.braucht_markt(rule({"nicht": bedingung}, GOOD)) and rules.braucht_markt(rule(GOOD, {"alle": [GOOD, bedingung]}))
+    assert not rules.braucht_markt(rule(GOOD, GOOD))
+
+
+def test_filings_and_insider_purchases():
+    """Zählt ab dem Tag der Veröffentlichung, am Wochenende ab dem nächsten Handelstag. Was niemand weiß, bleibt offen."""
+    days = [d for d in (datetime(2024, 1, 1) + timedelta(i) for i in range(28)) if d.weekday() < 5]
+    bars, tag = [Bar(d, 10, 11, 9, 10, 1.0) for d in days], lambda t: date(2024, 1, t)
+    r = rules.Reihen(bars, meldungen={"bericht": [tag(10)], "meldung": [date(2023, 12, 20), tag(4), tag(13), tag(14)],
+                                      "vorstand": [(date(2023, 12, 1), 0), (tag(9), 1), (tag(11), 1), (tag(13), 2)]})
+    at = {d.day: i for i, d in enumerate(days)}
+    value = lambda name, day, **kw: r.wert(name, **kw)[at[day]]
+    assert [value("tage_seit_bericht", d) for d in (9, 10, 11, 15)] == [None, 0, 1, 3]
+    assert [value("tage_seit_meldung", d) for d in (1, 3, 4, 12, 15, 16)] == [None, None, 0, 6, 0, 1]  # vom 20. Dezember an zu zählen wäre geraten
+    assert [value("vorstand_kaeufe", d, n=5) for d in (5, 8, 9, 12, 15, 17, 18, 19, 22)] == [None, 0, 1, 1, 2, 2, 1, 1, 0]
+    kinds = rules.Reihen(bars, meldungen={"meldung": [tag(2), tag(9)], "inhalt": {"spitze": [tag(9)], "umbau": []}})
+    assert [kinds.wert("tage_seit_meldung", inhalt=k)[at[10]] for k in ("alle", "spitze", "umbau")] == [1, 1, rules.NIE]
+    assert [kinds.wert("tage_seit_meldung", inhalt="spitze")[at[d]] for d in (1, 8, 9)] == [None, rules.NIE, 0]
+    assert set(rules.Reihen(bars, meldungen={"meldung": [tag(2)]}).wert("tage_seit_meldung", inhalt="spitze")) == {None}
+    ohne = rules.Reihen(make_bars(300), meldungen={"bericht": [], "meldung": [], "vorstand": []})
+    assert set(ohne.wert("vorstand_kaeufe")) == {None}
+    still = rules.Reihen(make_bars(300), meldungen={"meldung": GEMELDET[:1]}).wert("tage_seit_meldung")
+    assert (still[130], still[131]) == (130, None)
+    plunge = V(W("tage_seit_meldung"), "<=", 1)
+    assert set(rules.trifft_zu(rules.bedingung({"nicht": plunge}), rules.Reihen(bars))) == {None}  # unbekannt ist nicht „keine Meldung“
+    assert rules.braucht_markt(rule(plunge, GOOD)) and rules.felder(rules.bedingung(plunge)) == {"meldungen"}
+
+
+def test_competitors():
+    bars = make_bars(60)
+    tage, stand = [b.time.date() for b in bars], [None] * 5 + [1.01 ** i for i in range(55)]
+    r = rules.Reihen(bars, branche=lambda: {"stand": stand, "berichte": [(tage[20], 4.0), (tage[22], -2.0)]})
+    branche, gegen, eigen = (r.wert(name, n=10) for name in ("branche_veraenderung_pct", "gegen_branche_pct", "veraenderung_pct"))
+    assert branche[14] is None and branche[15] == pytest.approx((1.01 ** 10 - 1) * 100) and gegen[30] == pytest.approx(eigen[30] - branche[30])
+    assert r.wert("branchenberichte_pct", n=5)[19:28] == [None, 4, 4, 1, 1, 1, -2, -2, None]
+    luecke = rules.Reihen(bars, branche=lambda: {"stand": [None if i == 21 else x for i, x in enumerate(stand)], "berichte": [(tage[20], 4.0)]})
+    assert luecke.wert("branchenberichte_pct", n=5)[20:23] == [4, None, 4]  # an einem Tag mit zu wenigen Wettbewerbern unbekannt
+    fiel = V(W("gegen_branche_pct", n=5), "<", -3)
+    assert set(rules.Reihen(bars).wert("gegen_branche_pct")) == {None} and rules.braucht_markt(rule(fiel, GOOD))
+    assert "branche" in rules.felder(rules.bedingung(fiel))
+
+
+def test_busy_reporting_days():
+    """Rang unter den 250 Tagen davor, ohne den Tag selbst. Bevor die Daten beginnen, ist der Andrang unbekannt und nicht null."""
+    bars = make_bars(330)
+    tage = [b.time.date() for b in bars]
+    zahl = {tage[i]: i % 10 for i in range(20, 330)}
+    rang = rules.Reihen(bars, meldungen={"andrang": zahl}).wert("berichtsandrang_pct")
+    assert set(rang[:270]) == {None} and rang[270:280] == [100 * sum(i % 10 < k for i in range(20 + k, 270 + k)) / 250 for k in range(10)]
+
+
+def test_exactly_equal():
+    """„Im Februar“ schreibt jeder als monat = 2."""
+    bars = make_bars(300)
+    im_februar = rules.trifft_zu(rules.bedingung(V(W("monat"), "=", 2)), rules.Reihen(bars))
+    assert im_februar == [b.time.month == 2 for b in bars] and any(im_februar)
+    assert "genau bei 2" in rules.text(rule(V(W("monat"), "=", 2), GOOD))
 
 
 def test_catalog_and_register():
@@ -396,7 +498,7 @@ def test_catalog_and_register():
 def test_constant_price_never_crosses():
     bars = flat_bars(600)
     for name, params in variants():
-        if name == "rsi_kerzen_seit":  # zählt Kerzen und wächst deshalb auch bei stehendem Kurs
+        if name in ("rsi_kerzen_seit", "monat", "wochentag", "handelstag_im_monat", "tage_bis_monatsende"):  # hängt nicht am Kurs
             continue
         for op in ("kreuzt_ueber", "kreuzt_unter"):
             for other in (W("kurs"), W("sma", n=7), W("ema", n=33), 0):

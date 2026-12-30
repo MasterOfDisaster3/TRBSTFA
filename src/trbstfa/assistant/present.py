@@ -44,6 +44,7 @@ def strategy_name(label: str | None) -> str:
     return f"{STRATEGY.get(family, family)} {'/'.join(x.strip() for x in rest.rstrip(')').split(',') if x.strip())}"
 
 
+REPORT = {"forschen": "Forschung", "lehren": "Lehren nachgetragen"}
 KNOB = {"mathe.gewicht": "Positionsgröße", "mathe.stop_faktor": "Stop-Abstand",
         "anweisung.nachrichten": "Anweisung für Nachrichten", "anweisung.widerlegung": "Anweisung für die Widerlegung",
         "anweisung.lagebild": "Anweisung fürs Lagebild", "anweisung.ideen": "Anweisung für Strategie-Ideen",
@@ -60,7 +61,7 @@ def interventions(home: Home) -> list[dict]:
     """Was der Denker selbst geändert hat, samt Grund: Stellschrauben, Aktienauswahl, Rundgänge. Privat, nie in den state-Ordner."""
     out = [{"time": _when(r["time"]), "title": KNOB.get(r["key"], r["key"]), "symbol": r.get("symbol") or "", "text": f"{_knob_text(r)}\n{r.get('reason', '')}"}
            for r in tuning.history(tuning.default_path(home.state))]
-    out += [{"time": _when(r["time"]), "title": "Forschung" if r.get("auftrag") == "forschen" else "Rundgang", "symbol": "", "text": r["bericht"] or r.get("fehler", "")}
+    out += [{"time": _when(r["time"]), "title": REPORT.get(r.get("auftrag"), "Rundgang"), "symbol": "", "text": r["bericht"] or r.get("fehler", "")}
             for r in memory.reports(home.thinker_log)]
     return sorted(out + view.selection_history(home.state), key=lambda e: e["time"], reverse=True)
 

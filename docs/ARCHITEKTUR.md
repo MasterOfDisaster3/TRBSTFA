@@ -54,12 +54,24 @@ Klasse mit `update_price` und `place_order` und eine Zeile in `accounts.open_bro
   steigenden Markt jede Regel gut aus und jede Erholung nach einem Einbruch wie ein Fund.
 - Jeder Versuch wird sofort auf 200 Aktien nachgerechnet, auf denen niemand entwickelt (`gegenprobe.py`). Was dort nicht hält, war Zufall und kommt
   nicht in die Schlussprüfung. Was dort nach Kosten belegt hinter dem Markt liegt, wird auch kein Experiment.
+- Ein Experiment startet nur, wenn reines Glück höchstens in einem von vier Fällen so gut wäre, auf den eigenen und auf den neuen Aktien (`MAX_GLUECK`,
+  Vorgabe des Anwenders). Das ist der Einlass zum Ausprobieren, kein Beleg.
+- Vermutungen, die mit Schlusskursen auskommen, werden zusätzlich auf 49 Branchen von 1946 bis 2002 gerechnet (`data/frueher`): andere Jahre statt nur
+  anderer Aktien. Das steht im Urteil, sperrt aber nichts.
+- Neben dem Kurs kann er messen, wann eine Firma etwas gemeldet hat und ob Vorstände kaufen (`data/meldungen.json`, angelegt mit
+  `forschung/meldungen`), und die Aktie mit ihren Wettbewerbern vergleichen (`data/branchen.json`, `forschung/branchen`). Der Bot selbst bekommt das beim
+  Handeln noch nicht, solche Regeln lehnt er deshalb ab.
+- Zu einer Vermutung gehört eine Kontrolle: dieselbe Lage ohne den vermuteten Grund, etwa derselbe Kursverlust an anderen Tagen. Ist der Abstand
+  zwischen beiden nicht größer als Zufall, trägt der Grund nichts bei. Hier zählt jedes Jahr einmal. Eine zweite Kontrolle zur selben Bedingung zählt als
+  neuer Versuch, sonst ließe sich eine passende suchen.
 - Trades desselben Quartals zählen zusammen als ein Fall, weil Aktien gemeinsam fallen und steigen.
 - Alle Versuche stehen privat in `data/versuche.jsonl`. Ihre Zahl verschärft jedes weitere Urteil und geht mit der Idee ans Labor.
 - Was nur einleuchtet, geht als Experiment ins Paper-Trading (`experiment_starten`), auf Wunsch nur in einer Marktlage. Dort zählen Kurse, die
   noch niemand kennt. Die Schlussprüfung bleibt dafür zu, ein Experiment verbraucht sie nicht. Es muss oft genug kaufen, sonst endet es ohne
   Ergebnis. Bis zum Start am Abend kann der Denker es zurückziehen (`idee_zurueckziehen`).
 - Das Versuchsbuch zeigt jeden Versuch in einer Zeile und passt immer ganz in eine Antwort (`PLATZ`). Einzelheiten holt `suche`.
+- Zu jedem Versuch gehören zwei Sätze: die Lehre für die nächste Idee der KI und dieselbe in Alltagssprache für den Menschen. Vergisst die KI sie, fragt die
+  Forschungsrunde nach. Ältere trägt `trbstfa think lehren` nach.
 
 Welche KI forscht, entscheidet `assistant/forscher.py`: Jeder Versuch merkt sich, von wem er stammt. Zuerst bekommen alle Abos gleich viele Runden,
 danach forscht meist die KI, deren Strategien auf den neuen Aktien mehr taugten. Der Anwender kann mit `--mit` selbst wählen.
@@ -85,5 +97,8 @@ Vorwissen mit. Daraus folgt je Strategie und Marktlage der Stand: `erprobung` (u
 Das Labor nimmt keine pausierten auf, der Bot kauft damit nicht. Beobachtet werden sie weiter, damit sie das Gegenteil beweisen können.
 Solange nichts bewährt ist, läuft der Testbetrieb (`testbetrieb.py`): Er entwirft je Marktlage Versuche, wandelt vorhandene ab und wirft
 schwache hinaus. Der Bot kauft im Paper-Trading reihum danach, immer mit Grundregel 2:1 und Risikoprüfung, nie mit Echtgeld (`Broker.spielgeld`).
+Hinein kommt nur, was die Glücksgrenze hält (`glueck.py`): In den Jahren vor 2024 darf das Ergebnis zu höchstens 25 % auch Zufall sein
+(`werkstatt.MAX_GLUECK`), gemessen wie in der Werkstatt. Dasselbe gilt fürs Repertoire. Die Zahl gilt je Strategie. Da der Bot Hunderte
+Entwürfe durchsieht, sind unter den bestandenen trotzdem viele Glückstreffer, die Grenze ist kein Beweis. Die Zahlen merkt sich `data/glueck.json`.
 Weil unter Hunderten Versuchen immer einer gut aussieht, zählt für „bewährt“ nur, was nach dem Start eines Versuchs geschah.
 `learn.gelernt` macht daraus Sätze mit Beleg für App, Terminal und KI. In `state/lernbuch.json` stehen nur Mittelwerte und Prozentwerte, keine Kurse.
