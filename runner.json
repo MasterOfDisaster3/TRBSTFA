@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9420999782236593,
+  "fx_rate_to_eur": 0.9424000294787607,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4122,6 +4122,10 @@
     {
       "time": "2026-12-30T10:22:26+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T10:27:29+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -6392,8 +6396,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6869,6 +6873,7 @@
     ],
     "COIN": [
       "83300c45-9830-42a7-b310-bef30017be81",
+      "f4fc46e8-1b43-348c-ab12-6df5136a9be8",
       "2d8fc0fa-2cbb-33fe-99ea-f5cb5b96e9d0",
       "dffdd8bb-066d-35c3-a97b-f2b09940690b",
       "c9ad0de1-dcaf-3c03-9a06-b2f539a504d8",
@@ -6884,10 +6889,10 @@
       "4e54c7ed-21a4-3a21-a6af-c090d8b03f7d",
       "08b0d9ce-02e0-37c2-8e68-2c813a8b4df5",
       "dfbd0e62-5a5f-3e9b-bcc8-b717d09e8d30",
-      "5bb752b9-796c-3055-8b6d-cd3c6913810d",
       "26e616e8-c9f6-34b2-a5b6-93138fd4abf6",
       "2502de9b-32f5-46c3-a03a-b7a5bfadf4d6",
       "da5944bc-cdf7-3bf1-8619-3fb4484a4113",
+      "5bb752b9-796c-3055-8b6d-cd3c6913810d",
       "3e9f7dde-a35c-4fcc-a25f-6a314a3b39a3",
       "1a183ed6-c269-34ef-838e-9119797c75f2",
       "c81cbc05-c27f-34c7-b2ed-c4b53a7dd405",
@@ -7092,15 +7097,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T18:54:31+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T18:54:33+00:00",
       "symbol": "META",
@@ -9008,6 +9004,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T10:27:24+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Kein direkter Einfluss auf COIN, sondern Gerichtsverfahren gegen Kalshi und Coinbase.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9072,7 +9078,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T10:22:26+00:00",
+    "time": "2026-12-30T10:27:29+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
