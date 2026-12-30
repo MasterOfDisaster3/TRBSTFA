@@ -1,36 +1,36 @@
-# Paper-Trading 2026-12-29 (Spielgeld, keine echten Orders)
+# Paper-Trading 2026-12-30 (Spielgeld, keine echten Orders)
 
 Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,407.00 |
-| Marktwert Portfolio | 601.36 | 565.70 |
-| Liquidität (Cash) | 9,435.28 | 8,875.77 |
-| **Depotwert gesamt** | **10,036.64** | **9,441.47** |
+| Startkapital | 10,000.00 | 9,408.00 |
+| Marktwert Portfolio | 601.36 | 565.76 |
+| Liquidität (Cash) | 9,435.28 | 8,876.71 |
+| **Depotwert gesamt** | **10,036.64** | **9,442.47** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9407 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9408 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
 - MSFT (aufwaerts): hold – Kurs 461.84
-- NVDA (volatil): hold – Kurs 140.11; 4 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Nachrichten für Nvidia, technische Kursentwicklungen anderer Hersteller und geopolitische Unsicherheiten sind nicht genügend umstrittene Faktoren.)
+- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein offizielles Ereignis oder direkter Effekt auf Nvidia.)
 - AMZN (aufwaerts): hold – Kurs 273.99
-- GOOGL (abwaerts): hold – Kurs 285.55; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (Hack bei Google erhöht AI-Risiken und beeinflusst Markt negativ.)
+- GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
 - JPM (seitwaerts): hold – Kurs 311.19
 - XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
-- SPY (seitwaerts): hold – Kurs 736.27; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direkter Einfluss auf SPY.)
+- SPY (seitwaerts): hold – Kurs 736.27
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direkter Einfluss von Schlagzeile auf Tesla.)
+- TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Nachrichten für Tesla.)
 - PLTR (aufwaerts): hold – Kurs 208.53
 - COIN (abwaerts): hold – Kurs 96.40
-- AMD (aufwaerts): hold – Kurs 476.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Vergleich von AMD und Nvidia ohne direkten negativen Einfluss auf AMD.)
-- SMCI (abwaerts): hold – Kurs 26.34
+- AMD (aufwaerts): hold – Kurs 476.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Nachricht bezieht sich auf einen AI-Lab-Sicherheitsaspekt und trifft AMD nicht direkt.)
+- SMCI (abwaerts): hold – Kurs 26.34; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine spezifischen Firmenereignisse, die die Aktie SMCI direkt treffen.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
