@@ -14,7 +14,7 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9425 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
-- MSFT (aufwaerts): hold – Kurs 461.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur Hinweis, kein Nachkauf (nicht im Portfolio): Tiefschürfende Berichterstattung über Microsofts Geschäftsspitze und Konkurrenz, aber keine direkten Negativmeldungen. Strategie rechnet auf Kursbewegungen, die erst mit der nächsten Kerze sichtbar werden.)
+- MSFT (aufwaerts): hold – Kurs 461.84
 - NVDA (volatil): hold – Kurs 140.11
 - AMZN (aufwaerts): hold – Kurs 273.99
 - GOOGL (abwaerts): hold – Kurs 285.55
@@ -28,8 +28,8 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9425 EUR.
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
 - TSLA (seitwaerts): hold – Kurs 384.24
 - PLTR (aufwaerts): hold – Kurs 208.53
-- COIN (abwaerts): hold – Kurs 96.40
-- AMD (aufwaerts): hold – Kurs 476.95
+- COIN (abwaerts): hold – Kurs 96.40; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt betreffenden Firmenereignisse.)
+- AMD (aufwaerts): hold – Kurs 476.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Nichts Kursrelevantes für AMD.)
 - SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
