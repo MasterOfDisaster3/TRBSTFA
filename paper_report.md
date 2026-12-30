@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,429.00 |
-| Marktwert Portfolio | 601.36 | 567.02 |
-| Liquidität (Cash) | 9,435.28 | 8,896.52 |
-| **Depotwert gesamt** | **10,036.64** | **9,463.55** |
+| Startkapital | 10,000.00 | 9,424.00 |
+| Marktwert Portfolio | 601.36 | 566.72 |
+| Liquidität (Cash) | 9,435.28 | 8,891.81 |
+| **Depotwert gesamt** | **10,036.64** | **9,458.53** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9429 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9424 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
-- MSFT (aufwaerts): hold – Kurs 461.84; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Mögliche Schwachstellen im Business und Konkurrenz in KI und Cloud-Dienstleistungen bedingen eine Neuprüfung.)
-- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Prognose von Analysten, keine offiziellen Neuigkeiten.)
+- MSFT (aufwaerts): hold – Kurs 461.84
+- NVDA (volatil): hold – Kurs 140.11
 - AMZN (aufwaerts): hold – Kurs 273.99
 - GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
-- JPM (seitwaerts): hold – Kurs 311.19
+- JPM (seitwaerts): hold – Kurs 311.19; 1 neue Meldung(en), Sprachmodell: unveraendert (Teilnahme am J.P. Morgan Healthcare Conference hat bisher keinen negativen Einfluss.)
 - XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
 - SPY (seitwaerts): hold – Kurs 736.27
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9429 EUR.
 - TSLA (seitwaerts): hold – Kurs 384.24
 - PLTR (aufwaerts): hold – Kurs 208.53
 - COIN (abwaerts): hold – Kurs 96.40
-- AMD (aufwaerts): hold – Kurs 476.95
+- AMD (aufwaerts): hold – Kurs 476.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Nachricht bezieht sich auf zukünftige Investitionsstrategien und hat keinen direkten Einfluss auf AMD.)
 - SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
