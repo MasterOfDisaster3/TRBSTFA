@@ -13,24 +13,24 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9423 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Kritik an AI-Unternehmungen und mögliche Probleme bei Microsofts Geschäftsmodell.)
-- NVDA (volatil): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Analystenmeinungen und Prognosen haben keinen direkten Einfluss auf die Aktie.)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Meinung über zukünftige Profitabilität, keine aktuelle negative Entwicklung.)
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur ein allgemeiner Artikel, keine offizielle Ankündigung oder direkte Einflussfaktoren für Coca-Cola.)
-- SPY (seitwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kein Signal
-- PSQ (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 343.40
+- MSFT (aufwaerts): hold – Kurs 461.84
+- NVDA (volatil): hold – Kurs 140.11
+- AMZN (aufwaerts): hold – Kurs 273.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Positives Lagebild und wachsende Wertschätzung durch Anleger, obwohl AI-Risiko besteht.)
+- GOOGL (abwaerts): hold – Kurs 285.55
+- META (aufwaerts): hold – Kurs 722.07
+- JPM (seitwaerts): hold – Kurs 311.19
+- XOM (aufwaerts): hold – Kurs 162.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeile berichtet über Vergangenheit und betrifft keine aktuelle Krisensituation oder spezifische Firma.)
+- KO (aufwaerts): hold – Kurs 94.70
+- SPY (seitwaerts): hold – Kurs 736.27
+- SH (abwaerts): hold – Kurs 33.34
+- PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Positiver Bericht über das aktuelle Quartal, keine direkte Nachwirkung für die Strategie.)
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine konkreten Faktoren, die die Firma SMCI direkt betreffen.)
+- TSLA (seitwaerts): hold – Kurs 384.24
+- PLTR (aufwaerts): hold – Kurs 208.53
+- COIN (abwaerts): hold – Kurs 96.40
+- AMD (aufwaerts): hold – Kurs 476.95
+- SMCI (abwaerts): hold – Kurs 26.34; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine spezifischen Firmenereignisse oder negative Trends, die die Aktie SMCI direkt beeinflussen.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
