@@ -1,5 +1,6 @@
 """Selbsttests mit künstlichen Kursen: kauft die Rechnung erst nach dem Preis, und findet sie einen eingebauten Vorsprung?"""
 
+import json
 import sys
 from pathlib import Path
 
@@ -82,9 +83,22 @@ def test_luecke_im_fonds():
     assert abs(e["alpha"]) < 1e-9 and e["rendite"] == pytest.approx(e["markt"])
 
 
+def test_bereinigen_aendert_nur_den_fehlertag():
+    c = markt()
+    richtig, tag = c["F1998"].copy(), pd.Timestamp("2001-12-21")
+    c.loc[tag:, "F1998"] *= 0.9                                    # eine Ausschüttung von 10 % wurde nicht verrechnet
+    r = fm.bereinigt(c, {"USA": {"F1998": ["2001-12-21"]}}).pct_change()
+    assert r["F1998"][tag] == pytest.approx(r["VFINX"][tag])
+    rest = r.index[1:].difference([tag])
+    np.testing.assert_allclose(r["F1998"][rest], richtig.pct_change()[rest], atol=1e-12)
+    np.testing.assert_allclose(r["F1999"][rest], c["F1999"].pct_change()[rest], atol=1e-12)
+
+
 def test_listen():
     for x in fm.lies_liste("fondsmanager.json"):
         assert x["gebiet"] in fm.MARKT and 1987 <= x["jahr"] <= 2017
     k = [f["kuerzel"] for f in fm.lies_liste("fonds2.json")]
     alt = {f["kuerzel"] for f in fm.lies_liste("fonds.json")}
     assert len(set(k)) == len(k) and not alt & set(k)
+    fehler = json.loads((fm.HERE / "kursfehler.json").read_text())
+    assert set(fehler) == set(fm.MARKT) and {f for x in fehler.values() for f in x} <= set(fm.alle_kuerzel())

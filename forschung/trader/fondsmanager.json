@@ -30,7 +30,7 @@
  {"gebiet": "USA", "jahr": 2015, "manager": "Keith Lee und Team", "fonds": ["BCSIX"]},
  {"gebiet": "USA", "jahr": 2016, "manager": "David Wallack", "fonds": ["TRMCX"]},
  {"gebiet": "USA", "jahr": 2017, "manager": "Steven Wymer", "fonds": ["FDGRX"]},
- {"gebiet": "Ausland", "jahr": 1995, "manager": "Jack Mussey", "fonds": ["CNTAX"]},
+ {"gebiet": "Ausland", "jahr": 1995, "manager": "Jack Mussey", "fonds": []},
  {"gebiet": "Ausland", "jahr": 1996, "manager": "Hakan Castegren", "fonds": ["HAINX"]},
  {"gebiet": "Ausland", "jahr": 1997, "manager": "Helen Young Hayes", "fonds": ["JAOSX", "JAWWX"]},
  {"gebiet": "Ausland", "jahr": 1998, "manager": "Mark Yockey", "fonds": ["ARTIX"]},

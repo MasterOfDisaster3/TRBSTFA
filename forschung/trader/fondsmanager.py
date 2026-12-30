@@ -2,8 +2,8 @@
 
     python fondsmanager.py laden ORDNER      # Kurse nach ORDNER/trader/fonds2, langsam und nur auf dem eigenen Rechner
     python fondsmanager.py pruefen ORDNER    # Namen, Beginn, Lücken, Sprünge, Ausschüttungen, ohne Renditen
-    python fondsmanager.py preise ORDNER [ERGEBNIS.md]
-    python fondsmanager.py fonds ORDNER [ERGEBNIS.md]
+    python fondsmanager.py preise ORDNER [ERGEBNIS.md]       # ebenso: fonds. Beide mit bereinigten Kursen, sie entscheiden
+    python fondsmanager.py preise-roh ORDNER [ERGEBNIS.md]   # ebenso: fonds-roh. Kurse wie geladen, nur zur Ansicht
 """
 
 from __future__ import annotations
@@ -80,6 +80,9 @@ def pruefen(ordner: Path) -> None:
             continue
         d = pd.read_csv(datei, index_col="date", parse_dates=["date"])
         d = d[~d.index.duplicated(keep="last")]
+        if len(d) < 2:
+            print(f"{k}: zu wenig Kurse")
+            continue
         soll = tage[(tage >= d.index[0]) & (tage <= d.index[-1])]
         c, zahlung = d["adj"], (d["adj"] / d["close"]).pct_change().abs()
         sprung = c.pct_change().abs()
@@ -90,12 +93,30 @@ def pruefen(ordner: Path) -> None:
               f"hin und zurück {[f'{t:%d.%m.%Y}' for t in c.index[zurueck.fillna(False)]]}, Jahre ohne Ausschüttung {len(jahre)}: {jahre[:6]}")
 
 
-def kurse(ordner: Path) -> pd.DataFrame:
+def kurse(ordner: Path, roh: bool = False) -> pd.DataFrame:
     """Kurse mit Ausschüttungen auf dem Kalender des Vergleichsfonds, höchstens drei fehlende Tage überbrückt."""
     tage = tr.lies(ordner / f"{MARKT['USA']}.csv.gz").index
     tage = tage[tage <= tr.FONDS_BIS]
-    return pd.DataFrame({k: tr.lies(p, tage)["close"].ffill(limit=3) for k in alle_kuerzel()
-                         if k != "^IRX" and (p := ordner / f"{urllib.parse.quote(k)}.csv.gz").exists()})
+    close = pd.DataFrame({k: tr.lies(p, tage)["close"] for k in alle_kuerzel()
+                          if k != "^IRX" and (p := ordner / f"{urllib.parse.quote(k)}.csv.gz").exists()})
+    return (close if roh else bereinigt(close, json.loads((HERE / "kursfehler.json").read_text()))).ffill(limit=3)
+
+
+def bereinigt(close: pd.DataFrame, fehler: dict[str, dict[str, list[str]]]) -> pd.DataFrame:
+    """Tage mit falsch verrechneter Ausschüttung bekommen die Rendite des Vergleichsfonds, alles danach verschiebt sich mit. Liste: kursfehler.json, vor der ersten Rendite."""
+    close = close.copy()
+    if "BTAL" in close:
+        close.loc["2015-04-29", "BTAL"] = np.nan        # 12,96 zwischen zweimal 19,29
+    if "ARBFX" in close:
+        close.loc[:"2004-01-01", "ARBFX"] = np.nan      # 2000 bis 2002 Sprünge bis 20 %, für einen Übernahmefonds unmöglich
+    for gebiet, liste in fehler.items():
+        markt = close[MARKT[gebiet]].pct_change(fill_method=None)
+        for k, tage in liste.items():
+            for tag in pd.to_datetime(tage):
+                if k in close and tag in close.index:
+                    r = close[k].pct_change(fill_method=None)[tag]
+                    close.loc[tag:, k] *= (1 + markt[tag]) / (1 + r)
+    return close
 
 
 # ---------- Fondsmanager des Jahres ----------
@@ -212,9 +233,9 @@ def main() -> None:
     ordner = Path(folder).expanduser() / "trader" / "fonds2"
     if was in ("laden", "pruefen"):
         return {"laden": laden, "pruefen": pruefen}[was](ordner)
-    close = kurse(ordner)
+    close = kurse(ordner, roh=was.endswith("-roh"))
     zins = pd.Series(tr.zins_je_tag(ordner / "%5EIRX.csv.gz", close.index), close.index)
-    text = bericht_preise(close, zins, lies_liste("fondsmanager.json")) if was == "preise" else bericht_fonds(close, zins, lies_liste("fonds2.json"))
+    text = bericht_preise(close, zins, lies_liste("fondsmanager.json")) if was.startswith("preise") else bericht_fonds(close, zins, lies_liste("fonds2.json"))
     print(text)
     if ziel:
         Path(ziel[0]).write_text(text)

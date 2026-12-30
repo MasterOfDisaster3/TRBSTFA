@@ -309,7 +309,15 @@ Abspaltungen und Aktivisten, Dividenden, gute und billige Firmen, KI wählt aus,
   [2 bis 4 % pro Jahr](https://alphaarchitect.com/merger-spread/). Von zwölf KI-Fonds, die Morningstar verfolgte, sind [sieben geschlossen](https://finance.yahoo.com/news/ai-powered-etfs-aren-t-100000600.html),
   übrig sind eher die besseren. Long-Short-Fonds von AQR liefen seit 2021 sehr gut. SVXY halbierte im Februar 2018 nach einem Verlust von rund 90 % seinen Hebel.
 
-**Daten:** Yahoo, langsam geladen nach 22:45 Uhr auf dem eigenen Rechner. Vor der ersten Rendite prüft `pruefen` Namen, Beginn, Lücken, Sprünge und Ausschüttungen. Was dabei auffällt, wird hier ergänzt.
+**Daten:** Yahoo, langsam geladen nach 22:45 Uhr auf dem eigenen Rechner. Vor der ersten Rendite wurden Namen, Beginn, Lücken, Sprünge und Ausschüttungen geprüft.
+
+**Nach dieser Datenprüfung geändert, vor der ersten Rendite:**
+- **Falsch verrechnete Ausschüttungen:** An 27 Tagen bei zehn Fonds (`kursfehler.json`) passt die Tagesrendite nicht zum Markt, weil eine Ausschüttung fehlt, nur teilweise oder doppelt zählt. Das trifft vor allem den
+  Skyline-Fonds (SKSEX) und den Clipper Fund (CFIMX), meist Ende Dezember. An diesen Tagen bekommt der Fonds die Rendite seines Vergleichsfonds. Das hebt manche Fonds und senkt andere. **Die bereinigten Kurse entscheiden,**
+  die unbereinigten stehen zur Ansicht daneben (`preise-roh`, `fonds-roh`). Fehler unter etwa 2 % findet die Prüfung nicht.
+- **BTAL:** Der Kurs vom 29.04.2015 (12,96 zwischen zweimal 19,29) wird gestrichen. **ARBFX** zählt erst ab 2004, davor springt er bis zu 20 % am Tag.
+- **CNTAX** gehört heute einem anderen Fonds und fliegt aus der Liste. QRFT und AMOM führt Yahoo nur noch mit einer Kurszeile, die Gruppe „KI und Stimmung“ besteht deshalb nur aus zwei Fonds.
+- **Jahrgänge ohne Kurse:** USA 1989, 1990, 1994, 2010 und 2011, Ausland 1995 und 2002. Sie werden nicht ersetzt. Es bleiben 26 und 21. Für USA 2013 und Ausland 2012 fehlt je einer der ausgezeichneten Fonds.
 
 ## Nachtrag 12: neun bekannte Marktsignale, festgelegt am 30.12.2026, bevor eine Rendite gerechnet war
 
