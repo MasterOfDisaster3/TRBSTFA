@@ -15,10 +15,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9424 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
 - MSFT (aufwaerts): hold – Kurs 461.84
-- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direktes Firmenereignis, sondern Kundeninformation von SpaceX, das noch nicht die Abschätzungswerte beeinflusst.)
+- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Distributoren von Nvidia erleiden Cancellations, was ein negatives Firmenereignis ist.)
 - AMZN (aufwaerts): hold – Kurs 273.99
 - GOOGL (abwaerts): hold – Kurs 285.55
-- META (aufwaerts): hold – Kurs 722.07; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeile bezieht sich auf den Chef der AI-Abteilung und potenzielle Zukunftsentwicklungen, was keine direkte Firmenaktion ist.)
+- META (aufwaerts): hold – Kurs 722.07; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Rechtsstreitigkeiten mit Oracle könnten Meta negativ beeinflussen.)
 - JPM (seitwaerts): hold – Kurs 311.19
 - XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
@@ -27,10 +27,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9424 EUR.
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
 - TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direkter Einfluss auf Tesla.)
-- PLTR (aufwaerts): hold – Kurs 208.53
+- PLTR (aufwaerts): hold – Kurs 208.53; 1 neue Meldung(en), Sprachmodell: unveraendert (Cyberangriffe in Wyoming haben keinen direkten Einfluss auf PLTR.)
 - COIN (abwaerts): hold – Kurs 96.40
-- AMD (aufwaerts): hold – Kurs 476.95
-- SMCI (abwaerts): hold – Kurs 26.34; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direkt betroffener Firmenereignis.)
+- AMD (aufwaerts): hold – Kurs 476.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Nvidia-Verkaufsabstand hat keine direkte Auswirkung auf AMD.)
+- SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
 
