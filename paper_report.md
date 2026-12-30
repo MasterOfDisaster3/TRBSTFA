@@ -5,38 +5,38 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,429.00 |
-| Marktwert Portfolio | 606.28 | 571.66 |
+| Marktwert Portfolio | 605.37 | 570.80 |
 | Liquidität (Cash) | 9,435.28 | 8,896.52 |
-| **Depotwert gesamt** | **10,041.56** | **9,468.19** |
-| **Performance seit Start** | **+41.56 (+0.42 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.21 % | |
+| **Depotwert gesamt** | **10,040.64** | **9,467.32** |
+| **Performance seit Start** | **+40.64 (+0.41 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.17 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9429 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 338.51
-- MSFT (aufwaerts): hold – Kurs 459.86
-- NVDA (volatil): hold – Kurs 136.21; 1 neue Meldung(en), Sprachmodell: neu_pruefen (China-Beschränkungen auf Avancierte Mikrochips könnten das Geschäft von Nvidia beeinträchtigen.)
-- AMZN (aufwaerts): hold – Kurs 270.99
-- GOOGL (abwaerts): hold – Kurs 280.67
-- META (aufwaerts): hold – Kurs 701.48
-- JPM (seitwaerts): hold – Kurs 308.38
-- XOM (aufwaerts): hold – Kurs 161.87
-- KO (aufwaerts): hold – Kurs 94.17
-- SPY (seitwaerts): hold – Kurs 728.94
+- AAPL (aufwaerts): hold – Kurs 338.61
+- MSFT (aufwaerts): hold – Kurs 459.60
+- NVDA (volatil): hold – Kurs 136.13
+- AMZN (aufwaerts): hold – Kurs 270.95
+- GOOGL (abwaerts): hold – Kurs 280.70
+- META (aufwaerts): hold – Kurs 701.32
+- JPM (seitwaerts): hold – Kurs 308.32
+- XOM (aufwaerts): hold – Kurs 161.89
+- KO (aufwaerts): hold – Kurs 94.19
+- SPY (seitwaerts): hold – Kurs 728.78
 - SH (seitwaerts): hold – Kurs 33.67
-- PSQ (abwaerts): hold – Kurs 26.82
-- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.63–153.21 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 383.78
-- PLTR (aufwaerts): hold – Kurs 209.98; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Firmenereignis, da es sich um eine Analyse der zukünftigen Wachstumschancen handelt.)
-- COIN (abwaerts): hold – Kurs 93.51
-- AMD (aufwaerts): hold – Kurs 472.43; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Faktoren für AMD.)
-- SMCI (abwaerts): hold – Kurs 26.09
+- PSQ (abwaerts): hold – Kurs 26.83
+- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.61–153.16 bei intaktem IPO-Trend (Anker 115.22)
+- TSLA (seitwaerts): hold – Kurs 383.43
+- PLTR (aufwaerts): hold – Kurs 209.63
+- COIN (abwaerts): hold – Kurs 93.42
+- AMD (aufwaerts): hold – Kurs 472.00
+- SMCI (abwaerts): hold – Kurs 26.05
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 151.57 | 606.28 | +0.77 |
+| ANT | 4 | 150.42 | 151.34 | 605.37 | +0.62 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
