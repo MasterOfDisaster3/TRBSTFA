@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9415000258702941,
-  "last_equity": 10034.798524089812,
+  "fx_rate_to_eur": 0.9416000000897979,
+  "last_equity": 10039.518494792937,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -4382,6 +4382,10 @@
     {
       "time": "2026-12-30T15:47:34+00:00",
       "equity": 10034.8
+    },
+    {
+      "time": "2026-12-30T15:52:33+00:00",
+      "equity": 10039.52
     }
   ],
   "start_capital": 10000.0,
@@ -6696,8 +6700,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -7007,6 +7011,7 @@
       "41a77e9b-1233-4aa1-a051-f0c3fb1e5595",
       "08263cf6-87f6-4ada-a386-b5f9ba3fd3ff",
       "842ced4d-f25b-4522-bbe4-9cc1e6bf62a8",
+      "e7779dc4-09b6-3b83-b477-9e0256a55cbc",
       "b65755fb-2f83-3fa0-ad4b-eb14131036c0",
       "22b7956c-a47f-3015-9596-ab3afa1f2447",
       "0904c9e0-b156-3090-844c-3642840fd63e",
@@ -7016,13 +7021,13 @@
       "f66bd141-de8a-3c1a-9d49-250426354c9e",
       "af5123a8-14b5-3305-93fc-c4eae51f1f1c",
       "f37b0755-eefd-31c3-875c-de3b7ff09039",
-      "e18abd2d-b564-3123-baec-6ba391b8edc5",
       "7aafbaf2-e4f5-3777-928a-14666fabe3a2",
       "b7828896-e140-3f4d-b9eb-865614e10372",
       "b8511b9a-40ee-3a87-a184-3ceb27750c23",
       "c75eb098-24b3-3a07-abc5-7caec8748347",
       "6c6cffd2-db7d-333b-9c14-a60edd45cec2",
       "4fbe3b74-36cd-308d-ae62-5f997c24d8fb",
+      "e18abd2d-b564-3123-baec-6ba391b8edc5",
       "dfe24b4c-7f55-391c-bdc4-f5932e16609f",
       "2419e4ad-e2c6-36ad-a4e5-028affde77e7",
       "fe4c87be-1fe0-3957-a82d-c9a6b87136a0",
@@ -7146,15 +7151,15 @@
       "22a0c903-904b-3066-9e79-44c4d0442333",
       "4128899c-4cd7-3321-a663-3489fdccadc0",
       "39c7c028-6e4f-3017-b105-1dfe26c89dd6",
-      "c7cf6450-04d4-3d96-aa96-3870f6324e57",
       "189c0668-81d3-31b6-afc4-61134127ffc9",
       "f6d435b6-4f8c-390c-9522-abd3434a8df3",
       "3a872190-eea5-3e18-b00e-e4147228eaa1",
       "3e9f7dde-a35c-4fcc-a25f-6a314a3b39a3",
       "8d05ae72-8e3d-39ee-ba55-e55017224f8d",
       "35fd5b2f-d24f-3f6f-8c38-24c8b327928d",
-      "a245bc5c-dbb3-4f48-8a65-c96c7f3f33bc",
       "30762818-e7cb-36d8-88a6-0a5e90b477c4",
+      "a245bc5c-dbb3-4f48-8a65-c96c7f3f33bc",
+      "c7cf6450-04d4-3d96-aa96-3870f6324e57",
       "f9b1b2ac-7ce6-430e-b57a-ccc7124d1dfd",
       "33497614-34f9-3e18-861d-cc5e4d90887a",
       "ed4cc0ef-210f-3911-962d-1d4ce17516dd",
@@ -7430,37 +7435,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-30T15:47:16+00:00",
-    "MSFT": "2026-12-30T15:47:16+00:00",
-    "NVDA": "2026-12-30T15:47:19+00:00",
-    "AMZN": "2026-12-30T15:47:20+00:00",
-    "GOOGL": "2026-12-30T15:47:20+00:00",
-    "META": "2026-12-30T15:47:19+00:00",
-    "JPM": "2026-12-30T15:47:20+00:00",
-    "XOM": "2026-12-30T15:47:16+00:00",
-    "KO": "2026-12-30T15:47:24+00:00",
-    "SPY": "2026-12-30T15:47:24+00:00",
-    "SH": "2026-12-30T15:47:25+00:00",
-    "PSQ": "2026-12-30T15:47:21+00:00",
-    "ANT": "2026-12-30T15:47:27+00:00",
-    "TSLA": "2026-12-30T15:47:27+00:00",
-    "PLTR": "2026-12-30T15:47:26+00:00",
-    "COIN": "2026-12-30T15:47:26+00:00",
-    "AMD": "2026-12-30T15:47:31+00:00",
-    "SMCI": "2026-12-30T15:47:32+00:00"
+    "AAPL": "2026-12-30T15:52:17+00:00",
+    "MSFT": "2026-12-30T15:52:16+00:00",
+    "NVDA": "2026-12-30T15:52:18+00:00",
+    "AMZN": "2026-12-30T15:52:19+00:00",
+    "GOOGL": "2026-12-30T15:52:19+00:00",
+    "META": "2026-12-30T15:52:19+00:00",
+    "JPM": "2026-12-30T15:52:18+00:00",
+    "XOM": "2026-12-30T15:52:21+00:00",
+    "KO": "2026-12-30T15:52:14+00:00",
+    "SPY": "2026-12-30T15:52:23+00:00",
+    "SH": "2026-12-30T15:52:24+00:00",
+    "PSQ": "2026-12-30T15:52:24+00:00",
+    "ANT": "2026-12-30T15:52:27+00:00",
+    "TSLA": "2026-12-30T15:52:26+00:00",
+    "PLTR": "2026-12-30T15:52:28+00:00",
+    "COIN": "2026-12-30T15:52:27+00:00",
+    "AMD": "2026-12-30T15:52:30+00:00",
+    "SMCI": "2026-12-30T15:52:29+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T12:32:16+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Nur Hinweis, kein Nachkauf (nicht im Portfolio): Tiefschürfende Berichterstattung über Microsofts Geschäftsspitze und Konkurrenz, aber keine direkten Negativmeldungen. Strategie rechnet auf Kursbewegungen, die erst mit der nächsten Kerze sichtbar werden.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T12:32:19+00:00",
       "symbol": "NVDA",
@@ -9350,6 +9345,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T15:52:29+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Keine direkten Firmenereignisse oder Kursrelevantes.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9357,15 +9362,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 149.88,
+      "last": 151.06,
       "anchor": 115.22,
       "zone": [
-        147.47,
-        152.87
+        147.58,
+        153.1
       ],
       "action": "kaufen",
-      "why": "Rücksetzer in die Kaufzone 147.47–152.87 bei intaktem IPO-Trend (Anker 115.22)",
-      "time": "2026-12-30T15:47:27+00:00"
+      "why": "Rücksetzer in die Kaufzone 147.58–153.10 bei intaktem IPO-Trend (Anker 115.22)",
+      "time": "2026-12-30T15:52:27+00:00"
     }
   },
   "news_block": {
@@ -9432,7 +9437,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T15:47:34+00:00",
+    "time": "2026-12-30T15:52:33+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
