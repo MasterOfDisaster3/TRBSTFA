@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9421999740767772,
+  "fx_rate_to_eur": 0.9420999782236593,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4162,6 +4162,10 @@
     {
       "time": "2026-12-30T11:12:26+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T11:17:29+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -6434,8 +6438,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6741,6 +6745,7 @@
       "451425f6-c7ff-3462-a969-bdcc812ca26e"
     ],
     "TSLA": [
+      "c15f9092-ee7f-3eaf-bdcc-d3f6e98b43ec",
       "f66bd141-de8a-3c1a-9d49-250426354c9e",
       "af5123a8-14b5-3305-93fc-c4eae51f1f1c",
       "f37b0755-eefd-31c3-875c-de3b7ff09039",
@@ -6756,10 +6761,10 @@
       "b25b194f-2eaa-374e-b911-87fe98aab4c5",
       "6419432a-de16-37f8-b557-45c2991c0c6d",
       "fcf759dc-ebb4-353f-a24c-8e2d50faf679",
-      "eed5fb5f-5be5-330a-bfe9-ab355139fc5a",
       "8d6cf7a2-4b91-3aaa-9954-97b3af546dcd",
       "2ce571a4-50e3-3bb3-89ba-6cc316943e0e",
       "e9908c4a-ca20-33e0-9694-37c5a9d474b1",
+      "eed5fb5f-5be5-330a-bfe9-ab355139fc5a",
       "d77544b5-9871-39fc-8699-e7db24258712",
       "78645e64-f04b-3df0-b842-0fe154d5e023",
       "ccc8b246-05e9-34bc-8a61-383ee337f25b",
@@ -7138,16 +7143,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T19:11:26+00:00",
-      "symbol": "AMD",
-      "decision": "neu_pruefen",
-      "reason": "negative Trends im Chipmärkte und Risiken durch Exportregelungen könnten AMD beeinträchtigen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T19:16:05+00:00",
       "symbol": "NVDA",
@@ -9058,6 +9053,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T11:17:23+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht bezieht sich auf eine potenzielle Strategieänderung durch Analysten und nicht auf direkte Firmastrukturveränderungen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9122,7 +9127,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T11:12:26+00:00",
+    "time": "2026-12-30T11:17:29+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
