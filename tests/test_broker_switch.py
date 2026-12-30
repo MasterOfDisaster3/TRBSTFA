@@ -203,7 +203,7 @@ class MonitorTests(Base):
         self.put(self.state, "runner.json", accounts.empty_runner() | {"relab": ["AAPL", "MSFT"]})
         night = datetime(2026, 12, 24, 1, tzinfo=timezone.utc)
         with mock.patch.object(monitor, "run_paper_step") as step, mock.patch.object(monitor, "run_lab") as lab, \
-                mock.patch("trbstfa.dashboard.build_dashboard"):
+                mock.patch("trbstfa.dashboard.build_dashboard"), mock.patch.object(monitor, "fetch_bars", return_value=["Kerze"]):
             self.assertEqual(monitor.cycle(self.state, ["AAPL"], None, True, night), "tagesabschluss+labor")
         self.assertEqual(step.call_args.kwargs["no_buy"], {"AAPL", "MSFT"})
         self.assertEqual([c.args[1] for c in lab.call_args_list], [["AAPL"], ["MSFT"]])  # nichts doppelt
