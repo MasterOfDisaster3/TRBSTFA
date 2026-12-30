@@ -47,7 +47,7 @@ def langsam(regel, o, h, l, c, k, t0, kosten):  # noqa: E741
             geld += x * kurs
         aktien += neu
         zeilen.append((d, gewinn, basis, gebuehr))
-    return zeilen, geld
+    return zeilen, geld, 1 + stufe
 
 
 class Mechanik(unittest.TestCase):
@@ -60,8 +60,9 @@ class Mechanik(unittest.TestCase):
             for regel in g.REGELN:
                 e = g.positionen(regel, o, h, l, c, k, kauf, 0.0017)
                 for z, t0 in enumerate(kauf):
-                    zeilen, geld = langsam(regel, o, h, l, c, k, t0, 0.0017)
+                    zeilen, geld, einheiten = langsam(regel, o, h, l, c, k, t0, 0.0017)
                     self.assertEqual(e["tage"][z], len(zeilen), (regel, t0))
+                    self.assertEqual(e["einheiten"][z], einheiten, (regel, t0))
                     soll = np.array(zeilen)
                     m = e["laeuft"][z]
                     np.testing.assert_array_equal(e["ort"][z][m], soll[:, 0])
@@ -113,6 +114,12 @@ class Verhalten(unittest.TestCase):
     def test_mitnehmen_gewinnt_oft_und_wenig(self):
         j = ergebnis(markt(n_aktien=30, jahre=8, seed=7)[0])["je_kauf"]
         self.assertGreater(j["mitnehmen"]["gewinner"], j["halten"]["gewinner"] + 0.1)
+
+    def test_gleicher_rueckgang(self):
+        halten, zins = np.random.default_rng(1).normal(0.0004, 0.01, 2000), np.full(2000, 0.0001)
+        anteil, rendite = g.gleicher_rueckgang(halten, zins, g.tr.verlauf(0.3 * halten + 0.7 * zins)[1])
+        self.assertAlmostEqual(anteil, 0.3, 4)
+        self.assertAlmostEqual(rendite, g.tr.verlauf(0.3 * halten + 0.7 * zins)[0], 4)
 
     def test_bericht(self):
         text = g.bericht(ergebnis(markt(n_aktien=10, jahre=5, seed=8)[0], 0.0017))

@@ -23,7 +23,8 @@ COST = 0.0017                         # je Kauf und je Verkauf
 PARAMETER = {"trees": 300, "leaves": 31, "rate": 0.03, "min_rows": 500, "features": 0.5, "l2": 10.0}
 SEEDS = 5
 # Yahoo liefert unter diesen Kürzeln für die Indexzeit eine andere Firma oder kaputte Kurse. Wert: ab wann die Kurse stimmen.
-FALSE_FIRMS = {**dict.fromkeys(("CPWR", "PARA", "SII", "EP", "GR", "GENZ", "CCU", "WEN", "KG", "BBT", "ET", "SUN")), "IR": "2020-03-02"}
+FALSE_FIRMS = {**dict.fromkeys(("CPWR", "PARA", "SII", "EP", "GR", "GENZ", "CCU", "WEN", "KG", "BBT", "ET", "SUN")), "IR": "2020-03-02",
+               "WM": "2009-08-05", "MNST": "2012-06-29", "TT": "2020-03-03", "T": "2005-12-01"}  # diese vier erst seit 30.12.2026
 
 
 # ---------- Daten ----------

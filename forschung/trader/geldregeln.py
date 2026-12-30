@@ -77,6 +77,7 @@ def positionen(regel: str, o, h, l, c, k: dict, kauf: np.ndarray, kosten: float)
 
     tag = np.arange(TAGE)
     aktien_vortag, dazu_geld, dazu_gewinn = np.repeat(1 / preis, TAGE, axis=1), np.zeros(ort.shape), np.zeros(ort.shape)
+    einheiten = np.ones(len(kauf))
     for s in range(stufen.shape[1]):
         marke = stufen[:, s][:, None]
         beruehrt = (tief <= marke) if regel == "verbilligen" else (hoch >= marke)
@@ -85,6 +86,7 @@ def positionen(regel: str, o, h, l, c, k: dict, kauf: np.ndarray, kosten: float)
         z, t = zeile[ja], erster[ja]
         kurs = np.minimum(auf[z, t], marke[z, 0]) if regel == "verbilligen" else np.maximum(auf[z, t], marke[z, 0])
         stueck = 1 / preis[z, 0] if regel == "turtle_voll" else 1 / kurs
+        einheiten[z] += 1
         dazu_geld[z, t] += stueck * kurs
         dazu_gewinn[z, t] += stueck * (schluss[z, t] - kurs)
         spaeter = tag[None, :] > t[:, None]
@@ -100,7 +102,7 @@ def positionen(regel: str, o, h, l, c, k: dict, kauf: np.ndarray, kosten: float)
     gebuehr[:, 0] += kosten
     gebuehr[zeile, ende] += aktien_vortag[zeile, ende] * verkauf * kosten
     return {"ort": ort, "laeuft": laeuft, "gewinn": gewinn, "basis": basis, "gebuehr": gebuehr, "tage": ende + 1,
-            "netto": (gewinn - gebuehr).sum(axis=1) / (1 + dazu_geld.sum(axis=1)), "einheiten": 1 + (dazu_geld > 0).sum(axis=1)}
+            "netto": (gewinn - gebuehr).sum(axis=1) / (1 + dazu_geld.sum(axis=1)), "einheiten": einheiten}
 
 
 def eine_aktie(auftrag) -> tuple[np.ndarray, dict]:
@@ -166,7 +168,16 @@ def urteil(e: dict) -> str:
     return "schadet" if e["t"] <= -2 and max(e["haelften"]) < 0 else "kein Unterschied belegt"
 
 
-def schutz(regel: dict, halten: dict, zins: np.ndarray, vorher: np.ndarray) -> dict:
+def gleicher_rueckgang(halten: np.ndarray, zins: np.ndarray, rueckgang: float) -> tuple[float, float]:
+    """(fester Anteil, Rendite pro Jahr) des Haltens, das genauso tief fällt."""
+    unten, oben = 0.0, 1.0
+    for _ in range(40):
+        w = (unten + oben) / 2
+        unten, oben = (w, oben) if tr.verlauf(w * halten + (1 - w) * zins)[1] > rueckgang else (unten, w)
+    return unten, tr.verlauf(unten * halten + (1 - unten) * zins)[0]
+
+
+def schutz(regel: dict, halten: dict, markt: np.ndarray, zins: np.ndarray, vorher: np.ndarray) -> dict:
     """Ausgestopptes Geld liegt auf dem Konto. Verglichen mit Halten in derselben durchschnittlichen Höhe."""
     anteil = regel["offen"] / np.maximum(halten["offen"], 1)
     out = {"anteil": float(anteil.mean())}
@@ -174,6 +185,9 @@ def schutz(regel: dict, halten: dict, zins: np.ndarray, vorher: np.ndarray) -> d
     fest = anteil.mean() * halten["rendite"] + (1 - anteil.mean()) * zins
     out["regel"], out["fest"] = tr.verlauf(mit), tr.verlauf(fest)
     out["haelften"] = [tr.verlauf(mit[m])[1] / tr.verlauf(fest[m])[1] for m in (vorher, ~vorher)]
+    # Erst nach dem Ergebnis dazugekommen, nur zur Ansicht
+    out["alpha"] = unterschied(mit, zins, markt, vorher)
+    out["gleich"] = gleicher_rueckgang(halten["rendite"], zins, out["regel"][1])
     out["schuetzt"] = max(out["haelften"]) <= 0.9 and out["regel"][0] >= out["fest"][0]
     return out
 
@@ -193,7 +207,7 @@ def rechnen(wide: dict, mitglied: np.ndarray, zins: np.ndarray, kosten: float = 
     allein = {n: {**unterschied(e["rendite"], z, m, vorher), "verlauf": tr.verlauf(e["rendite"])} for n, e in alle.items()}
     je_kauf = {n: {"kaeufe": len(e["netto"]), "gewinner": float((e["netto"] > 0).mean()), "netto": float(e["netto"].mean()), "minus20": float((e["netto"] < -0.2).mean()),
                    "minus50": float((e["netto"] < -0.5).mean()), "tage": float(e["tage"].mean()), "einheiten": float(e["einheiten"].mean())} for n, e in alle.items()}
-    return {"vergleiche": vergleiche, "allein": allein, "je_kauf": je_kauf, "schutz": {n: schutz(alle[n], alle["halten"], z, vorher) for n in STOPS},
+    return {"vergleiche": vergleiche, "allein": allein, "je_kauf": je_kauf, "schutz": {n: schutz(alle[n], alle["halten"], m, z, vorher) for n in STOPS},
             "markt": tr.verlauf(markt[erster:]), "von": tage[erster], "bis": tage[-1]}
 
 
@@ -215,6 +229,11 @@ def bericht(e: dict) -> str:
         s = e["schutz"][n]
         out.append(f"| {n} | {z(s['anteil'] * 100, 1)} % | {p(s['regel'][0], 2)} | {p(s['regel'][1])} | {p(s['fest'][0], 2)} | {p(s['fest'][1])} | {z(s['haelften'][0])} und {z(s['haelften'][1])} | "
                    f"{'ja' if s['schuetzt'] else 'nein'} |")
+    out += ["", "| Regel, zur Ansicht | Alpha des Depots (t) | Hälften | Beta | Halten mit gleichem Rückgang: Anteil | Rendite pro Jahr |", "| --- |" + " --- |" * 5]
+    for n in STOPS:
+        s = e["schutz"][n]
+        a = s["alpha"]
+        out.append(f"| {n} | {p(a['alpha'], 2)} ({z(a['t'])}) | {p(a['haelften'][0], 2)} und {p(a['haelften'][1], 2)} | {z(a['beta'])} | {z(s['gleich'][0] * 100, 1)} % | {p(s['gleich'][1], 2)} |")
     return "\n".join(out)
 
 

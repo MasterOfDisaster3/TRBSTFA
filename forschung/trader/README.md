@@ -408,6 +408,15 @@ Was sie unterscheidet, ist nur der Umgang danach. Jede Position endet spätesten
   Bewegung, und das neue Geld verdünnte nur deren Rendite. Mit dem Wert vom Vortag liegen alle acht Vergleiche dort zwischen -0,2 und +0,2 %.
 - **Nutzen für den Bot:** Er kauft ab Risikostufe 6 bei Panik einmal nach (`paper_runner.py`, `_dip_buy`). Schadet `verbilligen`, gehört das auf den Prüfstand. Hilft eine Regel, bekommt sie vor jedem Einbau einen zweiten Test auf anderen Aktien.
 
+## Nicht selbst gerechnet, weil andere es schon geprüft haben (30.12.2026)
+
+| Idee | was die Prüfung ergab |
+| --- | --- |
+| Privaten Tradern auf Plattformen wie wikifolio folgen | Wer den Tradern mit der höchsten Rendite folgt, verliert viel. Nach Kosten schlägt [keine untersuchte Art zu folgen](https://ideas.repec.org/a/eee/quaeco/v70y2018icp160-171.html) den Markt (Dorfleitner und andere, 2018). |
+| Käufe von US-Abgeordneten nachmachen | Ihre Depots lagen von 2012 bis 2023 [höchstens gleichauf mit dem Markt](https://www.nber.org/papers/w35041) (NBER 2026). Wer 2016 bis 2026 nach der Meldung nachkaufte, lag nach zwölf Monaten im Schnitt [0,8 Punkte zurück](https://ieee-dataport.org/documents/does-congress-beat-market-returns-after-46000-congressional-stock-trades-2016-2026), vor Kosten. |
+| Nur über Nacht halten | Fast der ganze Anstieg des S&P 500 fiel in 30 Jahren in die Nacht. Kosten [fressen das auf](https://elmwealth.com/night-shift/), zwei Fonds dafür schlossen nach rund einem Jahr. |
+| Vor Sitzungen der US-Notenbank kaufen | Seit der Veröffentlichung 2011 nur noch [an Tagen mit Pressekonferenz](https://libertystreeteconomics.newyorkfed.org/2018/11/the-pre-fomc-announcement-drift-more-recent-evidence.html), rund 0,4 % je Sitzung bis Mitte 2018. Mit unseren Kosten von 0,34 % bleibt nichts. |
+
 ## Laufen lassen
 
 ```bash
