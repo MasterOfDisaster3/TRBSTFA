@@ -391,7 +391,7 @@ Was sie unterscheidet, ist nur der Umgang danach. Jede Position endet spätesten
 - **Ausführung:** Regeln gelten ab dem Tag nach dem Kauf, mit Marken aus Kursen bis zum Vortag. Liegt das Tagestief am oder unter dem Stop, wird zum Stop verkauft, bei tieferer Eröffnung zur Eröffnung. Erst danach zählt das Ziel (Tageshoch am
   oder über dem Ziel, bei höherer Eröffnung zur Eröffnung). Zukäufe genauso zur Marke oder zur schlechteren beziehungsweise besseren Eröffnung, jede Stufe einmal, mehrere am selben Tag sind möglich. Am Tag eines Verkaufs wird nichts
   dazugekauft, am letzten Tag auch nicht. Bei den Turtles gehen die Stufen vom ersten Kaufkurs aus (halbes, ganzes, anderthalbes N), der Stop liegt 2 N unter der höchsten erreichten Stufe, Stand Vortag, und N bleibt das vom Kauftag (Wilder, 20 Tage).
-- **Messung:** Rendite je Tag auf das eingesetzte Geld: Gewinn aller Positionen des Tages durch ihren Wert am Vortag, Zukäufe des Tages zählen dazu. 0,17 % je Kauf und je Verkauf auf den gehandelten Betrag, die Kosten des ersten Kaufs fallen auf den
+- **Messung:** Rendite je Tag auf das eingesetzte Geld: Gewinn aller Positionen des Tages durch ihren Wert am Vortag. Zukäufe zählen ab dem nächsten Tag zum Einsatz. 0,17 % je Kauf und je Verkauf auf den gehandelten Betrag, die Kosten des ersten Kaufs fallen auf den
   Tag danach. So zählt nicht, wie oft jemand investiert ist, sondern was jeder eingesetzte Dollar bringt.
 - **Entscheidend:** der Unterschied zur Vergleichsregel, bereinigt um das Marktrisiko (Alpha gegen alle Indexaktien gleich gewichtet, über dem Geldzins, Newey-West über 20 Tage). „Hilft“ ab t 2,0, „belegt“ ab t 3,0, jeweils mit beiden Hälften über null
   (bis und ab Mitte 2014). „Schadet“ ab t -2,0 mit beiden Hälften unter null. Sonst „kein Unterschied belegt“. Sechs Vergleiche entscheiden. Daneben steht jeder Unterschied ohne Kosten.
@@ -404,6 +404,8 @@ Was sie unterscheidet, ist nur der Umgang danach. Jede Position endet spätesten
   Trends haben.
 - **Grenze:** Von verschwundenen Firmen fehlen viele Kurse, gerade von Pleiten. Das schönt vor allem `verbilligen` und `mitnehmen`, die Verlierer behalten oder dazukaufen. Bestehen sie, heißt das nur „offen“. Fallen sie durch, zählt das.
 - **Abweichung:** O'Neil hält Aktien, die in drei Wochen 20 % steigen, mindestens acht Wochen. Das fehlt hier. Basso handelte in beide Richtungen und auf Terminmärkten, hier zählt nur die Kaufseite mit Aktien.
+- **Geändert vor der ersten Rendite:** Zuerst zählten Zukäufe schon am selben Tag zum Einsatz. Auf 48 künstlichen Zufallsmärkten verlor `turtle_voll` damit 3,1 % pro Jahr, obwohl dort nichts zu verlieren ist: Zugekauft wird an Tagen mit großer
+  Bewegung, und das neue Geld verdünnte nur deren Rendite. Mit dem Wert vom Vortag liegen alle acht Vergleiche dort zwischen -0,2 und +0,2 %.
 - **Nutzen für den Bot:** Er kauft ab Risikostufe 6 bei Panik einmal nach (`paper_runner.py`, `_dip_buy`). Schadet `verbilligen`, gehört das auf den Prüfstand. Hilft eine Regel, bekommt sie vor jedem Einbau einen zweiten Test auf anderen Aktien.
 
 ## Laufen lassen
