@@ -5,38 +5,38 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,431.00 |
-| Marktwert Portfolio | 608.80 | 574.16 |
+| Marktwert Portfolio | 607.82 | 573.24 |
 | Liquidität (Cash) | 9,435.28 | 8,898.41 |
-| **Depotwert gesamt** | **10,044.08** | **9,472.57** |
-| **Performance seit Start** | **+44.08 (+0.44 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.37 % | |
+| **Depotwert gesamt** | **10,043.10** | **9,471.65** |
+| **Performance seit Start** | **+43.10 (+0.43 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.38 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9431 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 338.69
-- MSFT (aufwaerts): hold – Kurs 460.39
-- NVDA (volatil): hold – Kurs 136.80; 2 neue Meldung(en), Sprachmodell: unveraendert (Keine offiziellen Firmenereignisse oder direkter Einfluss anderer Firmen.)
-- AMZN (aufwaerts): hold – Kurs 271.33; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Künftige Ausgabensteigerung könnte Marktansprüche nicht erfüllen.)
-- GOOGL (abwaerts): hold – Kurs 281.22
-- META (aufwaerts): hold – Kurs 704.25
-- JPM (seitwaerts): hold – Kurs 308.69
-- XOM (aufwaerts): hold – Kurs 161.97
-- KO (aufwaerts): hold – Kurs 94.20
-- SPY (seitwaerts): hold – Kurs 730.11
+- AAPL (aufwaerts): hold – Kurs 338.30
+- MSFT (aufwaerts): hold – Kurs 460.61
+- NVDA (volatil): hold – Kurs 136.81; 1 neue Meldung(en), Sprachmodell: unveraendert (keine offiziell angekündigten Firmenereignisse)
+- AMZN (aufwaerts): hold – Kurs 271.42
+- GOOGL (abwaerts): hold – Kurs 281.26
+- META (aufwaerts): hold – Kurs 703.78
+- JPM (seitwaerts): hold – Kurs 308.67
+- XOM (aufwaerts): hold – Kurs 161.98
+- KO (aufwaerts): hold – Kurs 94.18
+- SPY (seitwaerts): hold – Kurs 730.12
 - SH (abwaerts): hold – Kurs 33.62
 - PSQ (abwaerts): hold – Kurs 26.76
-- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.70–153.33 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 384.98; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direkter Einfluss auf Tesla, nur potentielle Langfristauswirkungen der Chipmärkte.)
-- PLTR (aufwaerts): hold – Kurs 210.73; 1 neue Meldung(en), Sprachmodell: unveraendert (Bill Ackman über AI-Sicherheitslücken warnet, keine direkten Nachrichten für PLTR.)
-- COIN (abwaerts): hold – Kurs 93.71
-- AMD (aufwaerts): hold – Kurs 473.61; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf Marvell und weist keine direkten negativen Auswirkungen auf AMD aus.)
-- SMCI (abwaerts): hold – Kurs 26.08
+- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.67–153.28 bei intaktem IPO-Trend (Anker 115.22)
+- TSLA (seitwaerts): hold – Kurs 384.64; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Nachrichten für Tesla.)
+- PLTR (aufwaerts): hold – Kurs 210.73
+- COIN (abwaerts): hold – Kurs 93.76
+- AMD (aufwaerts): hold – Kurs 473.61
+- SMCI (abwaerts): hold – Kurs 26.10
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 152.20 | 608.80 | +1.19 |
+| ANT | 4 | 150.42 | 151.96 | 607.82 | +1.02 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
