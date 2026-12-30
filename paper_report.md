@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,433.00 |
-| Marktwert Portfolio | 601.36 | 567.26 |
-| Liquidität (Cash) | 9,435.28 | 8,900.30 |
-| **Depotwert gesamt** | **10,036.64** | **9,467.56** |
+| Startkapital | 10,000.00 | 9,431.00 |
+| Marktwert Portfolio | 601.36 | 567.14 |
+| Liquidität (Cash) | 9,435.28 | 8,898.41 |
+| **Depotwert gesamt** | **10,036.64** | **9,465.55** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9433 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9431 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Ereignisse für Nvidia, nur allgemeine Marktdebatte und Prognose.)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal; 2 neue Meldung(en), Sprachmodell: unveraendert (Schlagzeilen weisen nur auf Teilnahmen an Conferenzen hin, die keinen direkten Einfluss haben.)
-- XOM (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (positive Schlagzeile zeigt, dass ExxonMobils Fuelprozess nicht von Shortage abhängig ist, was den Markt positiv beeinflussen könnte.)
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kein Signal
-- PSQ (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 343.40
+- MSFT (aufwaerts): hold – Kurs 461.84
+- NVDA (volatil): hold – Kurs 140.11
+- AMZN (aufwaerts): hold – Kurs 273.99
+- GOOGL (abwaerts): hold – Kurs 285.55
+- META (aufwaerts): hold – Kurs 722.07
+- JPM (seitwaerts): hold – Kurs 311.19
+- XOM (aufwaerts): hold – Kurs 162.84
+- KO (aufwaerts): hold – Kurs 94.70
+- SPY (seitwaerts): hold – Kurs 736.27
+- SH (abwaerts): hold – Kurs 33.34
+- PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur allgemeine Marktberichte, keine direkten Firmenereignisse.)
-- SMCI (abwaerts): hold – Kein Signal
+- TSLA (seitwaerts): hold – Kurs 384.24
+- PLTR (aufwaerts): hold – Kurs 208.53
+- COIN (abwaerts): hold – Kurs 96.40
+- AMD (aufwaerts): hold – Kurs 476.95
+- SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
 
