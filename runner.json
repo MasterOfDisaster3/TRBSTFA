@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9409999452581438,
+  "fx_rate_to_eur": 0.9411000244569546,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -3998,6 +3998,10 @@
     {
       "time": "2026-12-30T07:10:15+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T07:15:19+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4884,6 +4888,7 @@
       "ff393719-0716-3584-b9f1-9701c6747786"
     ],
     "AMZN": [
+      "9aead264-edb5-356f-9a04-7435112ac944",
       "e585ee3e-f0b3-3337-b2d6-ff35732fcfa7",
       "0f107ac2-d7eb-30bb-b325-69a7278ddf70",
       "f66bd141-de8a-3c1a-9d49-250426354c9e",
@@ -4892,7 +4897,6 @@
       "f6d435b6-4f8c-390c-9522-abd3434a8df3",
       "ee3c4efb-3ff9-3421-bd4a-ead64e0d9182",
       "ca9f3b25-1e92-3815-861a-198b3da1018c",
-      "5896eade-87a3-3af3-82ae-7cc10353ebdf",
       "2474b0ce-e020-39b1-9798-bce206925c0f",
       "e001b879-967f-33bd-97ce-3f9796c5e621",
       "865daab2-b4b0-3eda-a8a3-ba6aadd81a26",
@@ -4902,6 +4906,7 @@
       "d6dac9f1-d4ca-3c6f-9164-571178f14c85",
       "46eba8d3-5412-3467-8518-1b9d1cc25c23",
       "f26e90d8-5d5b-36ae-9d3f-2f52e97ba78a",
+      "5896eade-87a3-3af3-82ae-7cc10353ebdf",
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
       "d5504822-098f-3733-8af5-9a548b180ad0",
       "d73d4d2e-37c1-4edb-9a78-d7faf51a019c",
@@ -5182,8 +5187,7 @@
       "48faea7f-668d-3ff6-ab30-d3e0857813b7",
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1",
       "1bf41aec-9eee-3a96-8d99-85bc1df19d3d",
-      "e6219245-ae2f-3f31-8b37-3cc999558f7d",
-      "c6bdf77a-f395-358d-826c-1a2ae4eaf8a1"
+      "e6219245-ae2f-3f31-8b37-3cc999558f7d"
     ],
     "GOOGL": [
       "5a29b238-f24f-3232-9607-83d0f5e10b12",
@@ -6962,16 +6966,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T17:57:52+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beinhalten Meinungen und Prognosen, die noch keine offiziellen Ankündigungen sind. Die Makrodaten sind geringfügig und weisen keine klare Tendenz auf. Die Aktie ist nicht im Portfolio und es gibt keine direkten Firmenereignisse, die die Strategie beeinflussen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T17:57:55+00:00",
       "symbol": "AMZN",
@@ -8882,6 +8876,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T07:14:59+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Positivere Schlagzeile zeigt Wachstumspotenzial, keine direkten negativen Faktoren.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8946,7 +8950,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T07:10:15+00:00",
+    "time": "2026-12-30T07:15:19+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
