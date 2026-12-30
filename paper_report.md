@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,434.00 |
-| Marktwert Portfolio | 613.48 | 578.76 |
-| Liquidität (Cash) | 9,435.28 | 8,901.24 |
-| **Depotwert gesamt** | **10,048.76** | **9,480.00** |
+| Startkapital | 10,000.00 | 9,433.00 |
+| Marktwert Portfolio | 613.48 | 578.70 |
+| Liquidität (Cash) | 9,435.28 | 8,900.30 |
+| **Depotwert gesamt** | **10,048.76** | **9,478.99** |
 | **Performance seit Start** | **+48.76 (+0.49 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9434 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9433 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 339.98; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht betrifft den Preis für iPhone-Upgrade und könnte den Kurs verlangsamen, aber ist nicht direktes Firmenereignis und weder stark negativ noch positiv.)
-- MSFT (aufwaerts): hold – Kurs 462.17
-- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Offizielles Urteil über zukünftige Entwicklung von Nvidia wird die Strategie ändern.)
+- AAPL (aufwaerts): hold – Kurs 339.98; 1 neue Meldung(en), Sprachmodell: unveraendert (Spezifisches Preisniveau von Samsung auf Apple hat keinen breiten Einfluss.)
+- MSFT (aufwaerts): hold – Kurs 462.17; 3 neue Meldung(en), Sprachmodell: unveraendert (Keine offiziell angekündigten Ereignisse oder kursrelevanten Informationen.)
+- NVDA (volatil): hold – Kurs 136.67; 3 neue Meldung(en), Sprachmodell: unveraendert (Positivere Schlagzeilen in der AI-Branche und keine konkreten negativen Faktoren.)
 - AMZN (aufwaerts): hold – Kurs 271.84
-- GOOGL (abwaerts): hold – Kurs 282.05; 2 neue Meldung(en), Sprachmodell: unveraendert (Keine klaren negativen Tendenzen für Google.)
+- GOOGL (abwaerts): hold – Kurs 282.05; 4 neue Meldung(en), Sprachmodell: unveraendert (Keine klaren negative Tendenzen für Google.)
 - META (aufwaerts): hold – Kurs 705.19
 - JPM (seitwaerts): hold – Kurs 308.22
 - XOM (aufwaerts): hold – Kurs 161.81
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9434 EUR.
 - SH (seitwaerts): hold – Kurs 33.65
 - PSQ (abwaerts): hold – Kurs 26.76
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 387.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine spezifischen Firmenereignisse, sondern allgemeine Marktdepression.)
-- PLTR (aufwaerts): hold – Kurs 212.92; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet auf einen kurzfristigen Marktreaktion, die keinen direkten Einfluss auf Palantir hat.)
+- TSLA (seitwaerts): hold – Kurs 387.54; 4 neue Meldung(en), Sprachmodell: unveraendert (Keine neuen firmenbezogenen Ereignisse, nur allgemeine Marktprognosen und Kommentare.)
+- PLTR (aufwaerts): hold – Kurs 212.92
 - COIN (abwaerts): hold – Kurs 93.30
-- AMD (aufwaerts): hold – Kurs 473.05
+- AMD (aufwaerts): hold – Kurs 473.05; 1 neue Meldung(en), Sprachmodell: unveraendert (neutrale Entwicklungspotenziale für AMD)
 - SMCI (abwaerts): hold – Kurs 26.07
 
 ## Portfolio (gehaltene Wertpapiere)
