@@ -283,6 +283,34 @@ Minuten, 5 und 30 Minuten passen zueinander. Eine Prüfung ohne Renditen fand dr
   hinaus und mehr als das Dreifache (plus 0,3 Prozentpunkte) des größten Ausschlags der anderen, wird es gestutzt. Das trifft bei QQQ 7 von 74.659 Kerzen mit 5 Minuten. In den Minutenkerzen bleiben sie stehen, dort verschieben sie
   den Durchschnittskurs kaum.
 
+## Nachtrag 11: Fondsmanager des Jahres und 55 weitere Fonds, festgelegt am 30.12.2026, bevor Kurse geladen waren
+
+Zwei Fragen zu bekannten Strategien, die selten handeln. Beide rechnet `fondsmanager.py`.
+
+**A. Lohnt es sich, den Fonds eines ausgezeichneten Managers zu kaufen?** Morningstar ernennt seit 1987 den „Fund Manager of the Year“, darunter Peter Lynch, Bill Miller, Bruce Berkowitz und Will Danoff
+([Liste](https://newsroom.morningstar.com/news/news-details/2025/Morningstar-Hall-of-Fame-Fund-Manager-of-the-Year-Winners/default.aspx)). Eine
+[Studie](https://www.advisorperspectives.com/articles/2017/10/16/should-you-invest-with-the-fund-manager-of-the-year) fand für 1995 bis 2012 nach sechs Monaten keinen Vorsprung vor den anderen Kandidaten mehr.
+- **Regel:** Der Preis wird im Lauf des Januars bekannt gegeben. Gekauft wird zum Schluss des letzten Handelstags im Januar, alle ausgezeichneten Fonds zu gleichen Teilen, gehalten 36 Monate. Laufen mehrere
+  Jahrgänge, bekommt jeder den gleichen Anteil. 12 und 60 Monate nur zur Ansicht.
+- **Wer zählt:** alle Preise der Jahre 1987 bis 2017 für US-Aktien (`fondsmanager.json`). Danach änderte Morningstar den Preis. Wiederholung: die Preise für Aktien außerhalb der USA, 1995 bis 2017.
+- **Maßstab:** der Indexfonds, den man stattdessen hätte kaufen können: Vanguard 500 (VFINX), im Ausland Vanguard Total International (VGTSX).
+- **Urteil:** „belegt“ ab t 3,0, „Kandidat“ ab t 2,0, beide Hälften über null. „Bestätigt“ nur, wenn die Wiederholung im Ausland ebenfalls über null liegt.
+- **Bekannte Schwäche:** Verschwundene Fonds fehlen bei Yahoo. Welche Jahrgänge ausfallen, steht im Ergebnis. Ausgabeaufschläge und Steuern zählen nicht, das macht die Regel eher zu gut.
+
+**B. Was brachten weitere bekannte Strategien mit echtem Geld?** Wie Abschnitt 3 des Ergebnisses, mit 55 anderen Fonds in neun Gruppen (`fonds2.json`): geringe Schwankung, Optionsprämien, Übernahmen,
+Abspaltungen und Aktivisten, Dividenden, gute und billige Firmen, KI wählt aus, Käufe mit Leerverkäufen, Absicherung gegen Einbrüche.
+- **Rechnung:** vom ersten Tag bis 30.11.2026, nach allen Gebühren, mit Ausschüttungen, gegen den SPY. Alpha aus Wochenrenditen über dem Geldzins. Viele dieser Fonds schwanken weniger als der S&P 500, deshalb
+  entscheidet das Alpha und nicht die bloße Rendite.
+- **Urteil:** je Gruppe (alle Fonds gleich gewichtet, seit 2005) und je Fonds mit denselben Schwellen. Bei 55 Fonds und neun Gruppen ist ein t über 2 durch Zufall zu erwarten. Ein einzelner Fonds ist deshalb
+  höchstens ein Hinweis, auch über t 3.
+- **Folge:** Wer besteht, bekommt vor jedem Gebrauch einen zweiten, vorher festgelegten Test mit anderen Kursen. Der Bot kauft nur Aktien und Fonds, er verkauft nichts leer und handelt keine Optionen. Gruppen, die das
+  brauchen, sagen also nur, ob es die Quelle gibt.
+- **Schon bekannt, bevor gerechnet wurde:** Fonds mit verkauften Calls lagen von 2013 bis 2023 bei der Rendite [weit zurück](https://alphaarchitect.com/covered-calls/). Übernahmefonds brachten von 2009 bis 2023
+  [2 bis 4 % pro Jahr](https://alphaarchitect.com/merger-spread/). Von zwölf KI-Fonds, die Morningstar verfolgte, sind [sieben geschlossen](https://finance.yahoo.com/news/ai-powered-etfs-aren-t-100000600.html),
+  übrig sind eher die besseren. Long-Short-Fonds von AQR liefen seit 2021 sehr gut. SVXY halbierte im Februar 2018 nach einem Verlust von rund 90 % seinen Hebel.
+
+**Daten:** Yahoo, langsam geladen nach 22:45 Uhr auf dem eigenen Rechner. Vor der ersten Rendite prüft `pruefen` Namen, Beginn, Lücken, Sprünge und Ausschüttungen. Was dabei auffällt, wird hier ergänzt.
+
 ## Laufen lassen
 
 ```bash
@@ -292,6 +320,7 @@ python forschung/trader/intraday.py KERZENORDNER     # ebenso: tagehandel.py
 python forschung/trader/nachkaufen.py ORDNER
 python forschung/trader/fondsdepots.py laden ORDNER  # dann pruefen, dann rechnen
 python forschung/trader/dauerdepot.py eichen ORDNER   # dann rechnen
+python forschung/trader/fondsmanager.py laden ORDNER   # dann pruefen, dann preise und fonds
 python forschung/trader/kalender.py usa ORDNER       # ebenso: regionen, euro
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```
