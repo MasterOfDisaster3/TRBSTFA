@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9421999740767772,
+  "fx_rate_to_eur": 0.9424000294787607,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4066,6 +4066,10 @@
     {
       "time": "2026-12-30T09:12:25+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T09:17:26+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4659,14 +4663,16 @@
       "42e3188f-9adf-32de-8a32-ab064ebef519",
       "eb5afb9b-ecc8-3325-9ec8-6ee3889a804e",
       "0a7639be-f600-3b94-a0f6-96da3210e12b",
-      "a161f4aa-ed08-3c0a-b603-6fda1431f954",
-      "cc04af8f-d4b4-3077-91f3-f8b0f86d15b0",
+      "13f99820-8001-3533-8494-6edc91dd662c",
+      "c08348aa-e02b-3615-b10a-cac579a691e6",
       "f0481549-8b92-3b7a-8489-40626777727e",
       "66671cf8-4b78-3d58-a4c6-c939335c01d9",
       "f47ce8a3-fbac-31e5-83dc-654030657e1a",
       "d0bfba1c-9edd-3c96-a8fb-22c3d5c19917",
       "9572a960-d8f3-35bb-be91-64bf459e34f0",
       "049cc30d-2869-396c-b8d1-ed8cf77dfa11",
+      "a161f4aa-ed08-3c0a-b603-6fda1431f954",
+      "cc04af8f-d4b4-3077-91f3-f8b0f86d15b0",
       "0d0c5eaa-c987-3345-84fa-8e7a8fe04387",
       "daa4f6c4-1d4e-35ba-a9e4-bacad380de6c",
       "f6a9a681-1019-334a-b4bf-ce964bd6432a",
@@ -4948,9 +4954,7 @@
       "9eb96622-6401-3f7c-8cc1-5c51f0709eb2",
       "96c13d37-410f-310e-b035-1acb506aa887",
       "402f9ca9-48e0-3102-92ba-9bb357be92c1",
-      "bec8dcaf-0256-3d5a-bfb4-37fd61377164",
-      "d39b86ff-4643-4507-b7e4-888b4f88eb62",
-      "ec3f4ea9-782c-3009-92fb-396dd4828ded"
+      "bec8dcaf-0256-3d5a-bfb4-37fd61377164"
     ],
     "AMZN": [
       "f0481549-8b92-3b7a-8489-40626777727e",
@@ -7034,16 +7038,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-29T18:08:52+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen beziehen sich auf Anthropic und weisen keine direkten Auswirkungen auf die Firma ANT. Die Marktrückmeldungen sind gemischte Entwicklungen, mit steigenden und fallenden Kursen verschiedener Rohstoffe und Anleihen. Obwohl geopolitische Spannungen erwähnt werden, sind sie allgeme",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
       "time": "2026-12-29T18:08:59+00:00",
       "symbol": "COIN",
       "decision": "unveraendert",
@@ -8955,6 +8949,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T09:17:14+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9019,7 +9022,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T09:12:25+00:00",
+    "time": "2026-12-30T09:17:26+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

@@ -4,33 +4,33 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,422.00 |
-| Marktwert Portfolio | 601.36 | 566.60 |
-| Liquidität (Cash) | 9,435.28 | 8,889.92 |
-| **Depotwert gesamt** | **10,036.64** | **9,456.52** |
+| Startkapital | 10,000.00 | 9,424.00 |
+| Marktwert Portfolio | 601.36 | 566.72 |
+| Liquidität (Cash) | 9,435.28 | 8,891.81 |
+| **Depotwert gesamt** | **10,036.64** | **9,458.53** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9422 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9424 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (volatil): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (abwaerts): hold – Kein Signal
-- PSQ (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 343.40
+- MSFT (aufwaerts): hold – Kurs 461.84
+- NVDA (volatil): hold – Kurs 140.11
+- AMZN (aufwaerts): hold – Kurs 273.99
+- GOOGL (abwaerts): hold – Kurs 285.55
+- META (aufwaerts): hold – Kurs 722.07
+- JPM (seitwaerts): hold – Kurs 311.19
+- XOM (aufwaerts): hold – Kurs 162.84
+- KO (aufwaerts): hold – Kurs 94.70
+- SPY (seitwaerts): hold – Kurs 736.27
+- SH (abwaerts): hold – Kurs 33.34
+- PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- TSLA (seitwaerts): hold – Kurs 384.24
+- PLTR (aufwaerts): hold – Kurs 208.53
+- COIN (abwaerts): hold – Kurs 96.40
+- AMD (aufwaerts): hold – Kurs 476.95
+- SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
 
