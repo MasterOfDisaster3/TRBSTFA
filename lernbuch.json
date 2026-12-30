@@ -165,523 +165,547 @@
   },
   "seit": "2026-12-20",
   "beobachtet": {
+    "rsi_reversion(2, 30, 50)|abwaerts": {
+      "trades": 2,
+      "laufend": 2,
+      "netto_pct": -1.24,
+      "vorsprung_pct": -1.3,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(2, 30, 70)|abwaerts": {
+      "trades": 2,
+      "laufend": 2,
+      "netto_pct": -1.24,
+      "vorsprung_pct": -1.3,
+      "t": null,
+      "quartale": 1
+    },
     "breakout(20, 10)|aufwaerts": {
       "trades": 2,
       "laufend": 2,
-      "netto_pct": -0.68,
-      "vorsprung_pct": -0.15,
+      "netto_pct": -1.34,
+      "vorsprung_pct": 0.1,
       "t": null,
       "quartale": 1
     },
     "breakout(55, 10)|aufwaerts": {
       "trades": 2,
       "laufend": 2,
-      "netto_pct": -0.68,
-      "vorsprung_pct": -0.15,
+      "netto_pct": -1.34,
+      "vorsprung_pct": 0.1,
       "t": null,
       "quartale": 1
     },
     "breakout(100, 10)|aufwaerts": {
       "trades": 2,
       "laufend": 2,
-      "netto_pct": -0.68,
-      "vorsprung_pct": -0.15,
+      "netto_pct": -1.34,
+      "vorsprung_pct": 0.1,
       "t": null,
       "quartale": 1
     },
     "sma_cross(5, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(5, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "sma_cross(5, 200)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(5, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "sma_cross(10, 50)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(10, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(10, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "sma_cross(10, 200)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(10, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "sma_cross(20, 30)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(20, 30)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "sma_cross(20, 50)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(20, 50)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "sma_cross(20, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(20, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "sma_cross(20, 200)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(20, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "sma_cross(50, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(50, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "sma_cross(50, 200)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "sma_cross(50, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(2, 10, 70)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(2, 10, 70)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(2, 20, 70)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(2, 20, 70)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
-      "t": null,
-      "quartale": 1
-    },
-    "rsi_reversion(2, 30, 50)|abwaerts": {
-      "trades": 1,
-      "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
-      "t": null,
-      "quartale": 1
-    },
-    "rsi_reversion(2, 30, 70)|abwaerts": {
-      "trades": 1,
-      "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(2, 30, 70)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(5, 20, 50)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(5, 20, 50)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(5, 20, 70)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(5, 20, 70)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(5, 30, 50)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(5, 30, 50)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(5, 30, 70)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "rsi_reversion(5, 30, 70)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "breakout(55, 50)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "breakout(55, 50)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "breakout(100, 50)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "breakout(100, 50)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(2, 10, 70, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(2, 10, 70, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(2, 10, 70, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(2, 20, 70, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(2, 20, 70, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(2, 20, 70, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(2, 30, 50, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(2, 30, 70, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(2, 30, 70, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(2, 30, 70, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 20, 50, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 20, 50, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 20, 50, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 20, 70, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 20, 70, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 20, 70, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 30, 50, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 30, 50, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 30, 50, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 30, 70, 100)|abwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.36,
-      "vorsprung_pct": -1.4,
+      "netto_pct": -2.14,
+      "vorsprung_pct": -2.27,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 30, 70, 100)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
       "t": null,
       "quartale": 1
     },
     "trend_rsi(5, 30, 70, 200)|seitwaerts": {
       "trades": 1,
       "laufend": 1,
-      "netto_pct": -0.66,
-      "vorsprung_pct": -0.91,
+      "netto_pct": -2.43,
+      "vorsprung_pct": -1.77,
+      "t": null,
+      "quartale": 1
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 120}, \"vergleich\": \">\", \"rechts\": 0}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 30}}})|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.34,
+      "vorsprung_pct": -0.34,
+      "t": null,
+      "quartale": 1
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 30}}})|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.34,
+      "vorsprung_pct": -0.34,
+      "t": null,
+      "quartale": 1
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"hoch\", \"n\": 120}}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \">\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"tief\", \"n\": 50}}})|seitwaerts": {
+      "trades": 1,
+      "laufend": 1,
+      "netto_pct": -0.34,
+      "vorsprung_pct": -0.34,
       "t": null,
       "quartale": 1
     }
@@ -1854,6 +1878,167 @@
       "seit": "2026-12-29",
       "stand": "laeuft",
       "zufall_p": 0.083
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 65}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 65}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "aus": "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 5}, \"vergleich\": \">\", \"rechts\": 65}})",
+      "zufall_p": 0.126
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"macd\", \"schnell\": 8, \"signal\": 5}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 8, \"signal\": 5, \"linie\": \"signal\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"macd\", \"schnell\": 8, \"signal\": 5}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 8, \"signal\": 5, \"linie\": \"signal\"}}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"macd\", \"schnell\": 8, \"signal\": 5}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 8, \"signal\": 5, \"linie\": \"signal\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"macd\", \"schnell\": 8, \"signal\": 5}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 8, \"signal\": 5, \"linie\": \"signal\"}}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "zufall_p": 0.163
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -7.2}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -7.2}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "aus": "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}})",
+      "zufall_p": 0.099
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 75}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 75}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "zufall_p": 0.128
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 12}, \"vergleich\": \">\", \"rechts\": 6}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 12}, \"vergleich\": \">\", \"rechts\": 6}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "aus": "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}})",
+      "zufall_p": 0.033
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"macd\", \"schnell\": 8}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 8, \"linie\": \"signal\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"macd\", \"schnell\": 8}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 8, \"linie\": \"signal\"}}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"macd\", \"schnell\": 8}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 8, \"linie\": \"signal\"}}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"macd\", \"schnell\": 8}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 8, \"linie\": \"signal\"}}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "zufall_p": 0.119
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\", \"n\": 8}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\", \"n\": 8}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "aus": "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}})",
+      "zufall_p": 0.093
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"stochastik\"}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"stochastik\"}, \"vergleich\": \">\", \"rechts\": 80}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"stochastik\"}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"stochastik\"}, \"vergleich\": \">\", \"rechts\": 80}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "zufall_p": 0.235
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 50}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "aus": "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \"<\", \"rechts\": -12}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}]}, \"ausstieg\": {\"links\": {\"groesse\": \"veraenderung_pct\", \"n\": 10}, \"vergleich\": \">\", \"rechts\": 6}})",
+      "zufall_p": 0.081
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"stochastik\"}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"stochastik\"}, \"vergleich\": \">\", \"rechts\": 80}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"stochastik\"}, \"vergleich\": \"<\", \"rechts\": 20}, {\"links\": {\"groesse\": \"rsi\"}, \"vergleich\": \"<\", \"rechts\": 50}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \">\", \"rechts\": {\"groesse\": \"kurs\", \"feld\": \"open\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"stochastik\"}, \"vergleich\": \">\", \"rechts\": 80}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "zufall_p": 0.129
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "aus": "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}})",
+      "zufall_p": 0.196
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34, \"linie\": \"kijun\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34, \"linie\": \"kijun\"}}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34, \"linie\": \"kijun\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"ichimoku\", \"tenkan\": 7, \"kijun\": 34, \"linie\": \"kijun\"}}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "zufall_p": 0.162
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 62}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 62}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "geschaerft",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "aus": "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}})",
+      "zufall_p": 0.107
+    },
+    "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"macd\", \"schnell\": 5}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 5, \"linie\": \"signal\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"macd\", \"schnell\": 5}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 5, \"linie\": \"signal\"}}})|abwaerts": {
+      "family": "regel",
+      "params": [
+        "{\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"macd\", \"schnell\": 5}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 5, \"linie\": \"signal\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"macd\", \"schnell\": 5}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 5, \"linie\": \"signal\"}}}"
+      ],
+      "marktlage": "abwaerts",
+      "herkunft": "neu",
+      "seit": "2026-12-30",
+      "stand": "laeuft",
+      "zufall_p": 0.196
     }
   },
   "verworfen": [
@@ -2168,20 +2353,20 @@
   ],
   "entwuerfe": {
     "aufwaerts": {
-      "geprueft": 56,
-      "aufgenommen": 24
+      "geprueft": 0,
+      "aufgenommen": 0
     },
     "abwaerts": {
-      "geprueft": 417,
-      "aufgenommen": 10
+      "geprueft": 231,
+      "aufgenommen": 14
     },
     "seitwaerts": {
-      "geprueft": 162,
-      "aufgenommen": 24
+      "geprueft": 0,
+      "aufgenommen": 0
     },
     "volatil": {
-      "geprueft": 220,
-      "aufgenommen": 24
+      "geprueft": 0,
+      "aufgenommen": 0
     }
   },
   "vorgemerkt": [],
@@ -2192,5 +2377,5 @@
     "folge": "Die schlechteren kommen nicht mehr ins Repertoire.",
     "beleg": "669 416 nachgerechnete Trades auf 613 Aktien seit 2003, nach Kosten"
   },
-  "zeit": "2026-12-29T21:33:30+00:00"
+  "zeit": "2026-12-30T21:15:17+00:00"
 }

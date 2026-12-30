@@ -5031,5 +5031,96 @@
     "missing_info": [],
     "missed": [],
     "time": "2026-12-29T21:33:30+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [
+        {
+          "symbol": "GOOGL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel"
+        },
+        {
+          "symbol": "SPY",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 2 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "unveraendert",
+          "reason": "Keine direkt betreffenden Firmenereignisse."
+        },
+        {
+          "symbol": "TSLA",
+          "decision": "unveraendert",
+          "reason": "Keine direkten negativen Auswirkungen auf Tesla."
+        },
+        {
+          "symbol": "AAPL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "SPY",
+          "decision": "unveraendert",
+          "reason": "Keine direkten Firmenereignisse oder Marktprognosen."
+        },
+        {
+          "symbol": "ANT",
+          "decision": "unveraendert",
+          "reason": "Neue Schlagzeile bezieht sich auf andere Unternehmen und hat keinen direkten Einfluss auf COIN."
+        },
+        {
+          "symbol": "TSLA",
+          "decision": "unveraendert",
+          "reason": "Positiver Bericht über TSLA-Werke, aber kein direkter Einfluss."
+        },
+        {
+          "symbol": "PLTR",
+          "decision": "unveraendert",
+          "reason": "Nur ein Vergleich von Aktien im Titel, kein direkter Einfluss auf PLTR"
+        },
+        {
+          "symbol": "COIN",
+          "decision": "unveraendert",
+          "reason": "Kein direkter Einfluss auf COIN durch die Nachricht."
+        },
+        {
+          "symbol": "SMCI",
+          "decision": "unveraendert",
+          "reason": "Keine konkreten Faktoren, die die Firma direkt betreffen oder ihre Lage negativ beeinflussen."
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Keine offiziellen Firmenereignisse, nur eine Meinung eines Kommentators."
+        },
+        {
+          "symbol": "AMD",
+          "decision": "unveraendert",
+          "reason": "Nur ein Vergleich von AI-Computing-Stocks, kein direkter Einfluss auf AMD."
+        }
+      ],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Regel",
+    "lessons": [],
+    "missing_info": [],
+    "missed": [],
+    "time": "2026-12-30T21:15:17+00:00"
   }
 ]

@@ -1,23 +1,23 @@
 {
   "processed": {
-    "AAPL": "2026-12-29",
-    "MSFT": "2026-12-29",
-    "NVDA": "2026-12-29",
-    "AMZN": "2026-12-29",
-    "GOOGL": "2026-12-29",
-    "META": "2026-12-29",
-    "JPM": "2026-12-29",
-    "XOM": "2026-12-29",
-    "KO": "2026-12-29",
-    "SPY": "2026-12-29",
-    "SH": "2026-12-29",
-    "PSQ": "2026-12-29",
-    "ANT": "2026-12-29",
-    "TSLA": "2026-12-29",
-    "PLTR": "2026-12-29",
-    "COIN": "2026-12-29",
-    "AMD": "2026-12-29",
-    "SMCI": "2026-12-29"
+    "AAPL": "2026-12-30",
+    "MSFT": "2026-12-30",
+    "NVDA": "2026-12-30",
+    "AMZN": "2026-12-30",
+    "GOOGL": "2026-12-30",
+    "META": "2026-12-30",
+    "JPM": "2026-12-30",
+    "XOM": "2026-12-30",
+    "KO": "2026-12-30",
+    "SPY": "2026-12-30",
+    "SH": "2026-12-30",
+    "PSQ": "2026-12-30",
+    "ANT": "2026-12-30",
+    "TSLA": "2026-12-30",
+    "PLTR": "2026-12-30",
+    "COIN": "2026-12-30",
+    "AMD": "2026-12-30",
+    "SMCI": "2026-12-30"
   },
   "open": {
     "ANT": {
@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9433999907106353,
+  "fx_rate_to_eur": 0.9433000582154322,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4613,6 +4613,10 @@
     },
     {
       "time": "2026-12-30T21:03:40+00:00",
+      "equity": 10048.76
+    },
+    {
+      "time": "2026-12-30T21:15:12+00:00",
       "equity": 10048.76
     }
   ],
@@ -9683,14 +9687,14 @@
     "ANT": {
       "losses_in_row": 0,
       "last": 153.37,
-      "anchor": 115.22,
+      "anchor": 115.85,
       "zone": [
         147.82,
         153.57
       ],
       "action": "kaufen",
-      "why": "Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)",
-      "time": "2026-12-30T21:00:00+00:00"
+      "why": "Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.85)",
+      "time": "2026-12-30T14:30:00+00:00"
     }
   },
   "news_block": {
@@ -9703,7 +9707,7 @@
     "MSFT": "2026-12-31",
     "PLTR": "2027-01-01"
   },
-  "daily_done": "2026-12-29",
+  "daily_done": "2026-12-30",
   "dip_buys": {},
   "sold_on": {
     "AAPL": "2026-12-21",
@@ -9712,56 +9716,7 @@
     "KO": "2026-12-23",
     "JPM": "2026-12-24"
   },
-  "relab_pending": {
-    "MSFT": {
-      "since": "2026-12-29T21:46:35+00:00",
-      "timeframe": "1d",
-      "count": 10,
-      "reason": "Mögliche massenhafte Kürzungen bei Microsoft betreffen das Unternehmen direkt und erfordern eine neue Prüfung der Strategie."
-    },
-    "NVDA": {
-      "since": "2026-12-29T21:46:38+00:00",
-      "timeframe": "1d",
-      "count": 9,
-      "reason": "China-Beschränkungen auf Avancierte Mikrochips könnten das Geschäft von Nvidia beeinträchtigen."
-    },
-    "GOOGL": {
-      "since": "2026-12-29T21:46:44+00:00",
-      "timeframe": "1d",
-      "count": 8,
-      "reason": "Fondsinvestor verkaufte Google und investierte in eine Videogames-Plattform."
-    },
-    "META": {
-      "since": "2026-12-30T04:35:04+00:00",
-      "timeframe": "1d",
-      "count": 4,
-      "reason": "Rechtsstreitigkeiten und Mitarbeiterkürzungen haben einen negativen Einfluss auf Meta."
-    },
-    "AMZN": {
-      "since": "2026-12-30T12:07:21+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": "Künftige Ausgabensteigerung könnte Marktansprüche nicht erfüllen."
-    },
-    "TSLA": {
-      "since": "2026-12-30T14:07:33+00:00",
-      "timeframe": "1d",
-      "count": 1,
-      "reason": "Potentielle Erinnerung von 3,7 Millionen Fahrzeugen könnte Tesla erheblich beeinträchtigen."
-    },
-    "ANT": {
-      "since": "2026-12-30T14:27:32+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": "Rosenblatt erhöht den Preisziel prognostiziert positive Entwicklung für ANT."
-    },
-    "PLTR": {
-      "since": "2026-12-30T18:57:34+00:00",
-      "timeframe": "1d",
-      "count": 1,
-      "reason": "Firmenereignis, da es sich um eine Analyse der zukünftigen Wachstumschancen handelt."
-    }
-  },
+  "relab_pending": {},
   "checked": {
     "time": "2026-12-30T21:03:40+00:00",
     "by": "Rechner"
