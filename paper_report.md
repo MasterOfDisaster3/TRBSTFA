@@ -4,14 +4,14 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,412.00 |
-| Marktwert Portfolio | 601.36 | 566.00 |
-| Liquidität (Cash) | 9,435.28 | 8,880.48 |
-| **Depotwert gesamt** | **10,036.64** | **9,446.48** |
+| Startkapital | 10,000.00 | 9,415.00 |
+| Marktwert Portfolio | 601.36 | 566.18 |
+| Liquidität (Cash) | 9,435.28 | 8,883.31 |
+| **Depotwert gesamt** | **10,036.64** | **9,449.50** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9412 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9415 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
 - MSFT (aufwaerts): hold – Kurs 461.84
