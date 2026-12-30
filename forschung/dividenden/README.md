@@ -57,7 +57,7 @@ Der Verlauf nutzt eine Auswahl, die erst am Kauftag feststeht, er taugt nur zur 
 Jahr etwa ein Sechstel zu klein aus, der t-Wert bleibt brauchbar.
 
 Schwelle, Steuern und die Kursberichtigung (krumme Kurse werden nur in Europa gedeutet) wurden am 29.12.2026 nach einer Prüfung der Termine und vor jeder
-Rendite so festgelegt.
+Rendite so festgelegt. Am 30.12.2026 kam, ebenfalls vor jeder europäischen Rendite, die Berichtigung der Londoner Dividenden dazu (`../nebenwerte`).
 
 Gerechnet wird je Gruppe einmal, die USA zuerst, weil ihre Kurse schon da sind. Der Plan für Europa ändert sich dadurch nicht mehr. Danach rechnet ein
 zweites, unabhängig geschriebenes Programm nach. Jede spätere Variante zählt als weiterer Versuch.

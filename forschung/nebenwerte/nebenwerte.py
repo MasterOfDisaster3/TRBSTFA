@@ -88,6 +88,18 @@ def firm_sizes(t: dict[str, pd.DataFrame]) -> list[str]:
 
 # Teil B: ein Datensatz je Aktie und Monat
 
+def in_pence(close: np.ndarray, adj: np.ndarray) -> np.ndarray:
+    """Yahoo verrechnet bei Londoner Kursen in Pence die Dividende in Pfund, also hundertmal zu klein. Betroffene Reihen werden neu verrechnet."""
+    ratio = adj / close
+    paid = np.append(0.0, 1 - ratio[:-1] / ratio[1:])
+    real = paid > 1e-5  # darunter ist es Rundung
+    if not real.any() or np.median(paid[real]) >= 0.003:
+        return adj
+    paid = np.where(real, np.where(paid < 0.003, 100 * paid, paid), 0.0)
+    keep = np.append((1 - paid[1:])[::-1].cumprod()[::-1], 1.0)
+    return close * ratio[-1] * keep
+
+
 def dividends(close: np.ndarray, adj: np.ndarray) -> tuple[np.ndarray, int]:
     """(Kurse, falsche Ausschüttungen). Nach Abspaltungen rechnet Yahoo alte Kurse herunter, alte Dividenden aber nicht.
 
@@ -126,7 +138,7 @@ def clean(adj: np.ndarray, volume: np.ndarray | None = None) -> tuple[np.ndarray
 
     Ein bleibender Sprung um mehr als das Vierfache oder um mehr als -95 % ist fast immer eine vergessene Umrechnung. Er zählt als Rendite null.
     Mit volume bleibt ein Sprung nach oben stehen, wenn an dem Tag mindestens zehnmal so viel gehandelt wurde wie sonst, dann war er echt."""
-    adj, ok, bridged = adj.copy(), np.ones(len(adj), bool), 0
+    adj, ok, bridged, fell = adj.copy(), np.ones(len(adj), bool), 0, -99
     move = adj[1:] / adj[:-1]
     for i in np.flatnonzero((move > 2.5) | (move < 0.25)) + 1:
         if not ok[i]:
@@ -135,7 +147,8 @@ def clean(adj: np.ndarray, volume: np.ndarray | None = None) -> tuple[np.ndarray
         back = np.flatnonzero(np.abs(adj[i:i + 6] / before - 1) < 0.3)
         if len(back) and back[0] > 0:
             ok[i:i + back[0]] = False
-        elif not 0.05 < adj[i] / before < 4 and not (volume is not None and adj[i] > before and lively(volume, i)):
+        elif not 0.05 < adj[i] / before < 4 and not (volume is not None and adj[i] > before and i - fell > 10 and lively(volume, i)):
+            fell = i if adj[i] < before else fell  # der Rücksprung nach einem falschen Sturz ist nicht echt
             adj[:i] *= adj[i] / before
             bridged += 1
     return adj, ok, int((~ok).sum()), bridged
@@ -233,7 +246,8 @@ def judge(net: np.ndarray, gross: np.ndarray, base: np.ndarray, free: np.ndarray
 class Panel:
     """Monate mal Aktien. x: Felder aus features()."""
 
-    def __init__(self, x: dict[str, np.ndarray], country: np.ndarray, months: pd.PeriodIndex, loss: float = 0.0, late: bool = False):
+    def __init__(self, x: dict[str, np.ndarray], country: np.ndarray, months: pd.PeriodIndex, loss: float = 0.0, late: bool = False,
+                 cap: float = np.inf):
         self.x, self.country, self.months = x, country, months
         p = x["late" if late else "exec"]
         with np.errstate(invalid="ignore", divide="ignore"):
@@ -245,6 +259,7 @@ class Panel:
         if loss:
             first = gone[1:] & ~gone[:-1]
             self.r = np.where(first, (1 + np.nan_to_num(self.r)) * (1 - loss) - 1, self.r)
+        self.r = np.fmin(self.r, cap) if np.isfinite(cap) else self.r
         self.can = x["alive"] == 1
         self.stamp = np.array([TAXES[c][0][1] if c in ALWAYS else 0.0 for c in country])
 
@@ -323,6 +338,11 @@ def read(path: Path) -> pd.DataFrame:
     return d[~d.index.duplicated(keep="last")].sort_index()
 
 
+def european(path: Path, currency: str) -> pd.DataFrame:
+    d = read(path)
+    return d.assign(adj=in_pence(d["close"].to_numpy(), d["adj"].to_numpy())) if currency == "GBp" else d
+
+
 def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodIndex, list[str]]:
     """europa/aktien-mit-kursen.json: Kürzel -> {land, waehrung}. europa/kurse/KÜRZEL.csv.gz. Währungen als EURSEK=X und so weiter in derselben Ablage."""
     info = json.loads((folder / "europa" / "aktien-mit-kursen.json").read_text())
@@ -337,7 +357,7 @@ def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodInde
     parts, country, errors, short = [], [], np.zeros(4, int), 0
     for s, v in info.items():
         path = folder / "europa" / "kurse" / f"{s}.csv.gz"
-        d = read(path) if path.exists() else pd.DataFrame()
+        d = european(path, v["waehrung"]) if path.exists() else pd.DataFrame()
         if len(d) < WINDOW + 60:
             short += 1
             continue
@@ -406,7 +426,8 @@ def part_b(folder: Path) -> tuple[str, dict]:
     main = {s: p.run(s, free, deduct=deduct) for s in SIZES}
     areas = {g: small(countries=c) for g, c in GROUPS.items()}
     more = {"Depot aus 20 Aktien": small(limit=20), "Kauf eine Woche später": small(Panel(x, country, months, late=True)),
-            "30 % Abschlag auf Verschwundene": small(Panel(x, country, months, loss=0.3))}
+            "30 % Abschlag auf Verschwundene": small(Panel(x, country, months, loss=0.3)),
+            "Monatsgewinne auf 100 % gekappt": small(Panel(x, country, months, cap=1.0))}
     word = words(main, areas, more["Depot aus 20 Aktien"])
     out = ["# Kleine europäische Firmen, einzelne Aktien, nach Kosten", "", f"{main['klein']['von']} bis {main['klein']['bis']}", "", *HEAD]
     out[3:3] = [f"Eichung: Kauf der stärksten 20 % jeden Monat, kleine Firmen, vor Kosten: {pct(same['vor_kosten'])} pro Jahr. Bei French mit allen Pleiten: "

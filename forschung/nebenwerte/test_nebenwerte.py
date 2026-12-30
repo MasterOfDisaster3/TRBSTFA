@@ -197,3 +197,22 @@ def test_real_jump_with_heavy_trading_stays():
     assert bridged == 0 and kept[80] / kept[79] == 5
     assert nw.clean(price[::-1] / 60, busy)[3] == 0 and nw.clean(np.where(price > 10, 0.2, price), busy)[3] == 1  # nach unten gilt die Ausnahme nicht
     assert nw.clean(price, np.where(np.arange(160) == 80, 500.0, 0.0))[3] == 1  # vorher gar kein Handel
+
+
+def test_london_dividends_are_a_hundred_times_too_small():
+    close = np.full(300, 200.0)
+    paid = np.zeros(300)
+    paid[[50, 180]] = 0.02
+    true = close * np.append(np.cumprod((1 - paid[1:])[::-1])[::-1], 1.0)
+    wrong = close * np.append(np.cumprod((1 - paid[1:] / 100)[::-1])[::-1], 1.0)
+    assert np.allclose(nw.in_pence(close, wrong), true) and np.allclose(nw.in_pence(close, true), true)
+    assert np.allclose(nw.in_pence(close, close), close)
+
+
+def test_return_after_a_false_fall_is_not_real():
+    price = np.concatenate([np.full(80, 10.0), np.full(3, 0.1), np.full(77, 1.5)])
+    volume = np.full(160, 1000.0)
+    volume[83] = 50000
+    fixed, _, _, bridged = nw.clean(price, volume)
+    assert bridged == 2 and np.allclose(fixed, fixed[-1])
+

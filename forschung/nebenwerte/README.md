@@ -72,5 +72,9 @@ Woche später, und ein Abschlag von 30 % auf jede Aktie, die von der Börse vers
   und erfindet Gewinne. Fällt der Kurs bei einer Ausschüttung über 8 % nicht einmal halb so stark wie nötig, zählt nur die Bewegung des Kurses. Seit 2024
   rechnet Yahoo Kapitalerhöhungen einige Tage zu früh ein und erfindet einen Sturz. Der Wechsel von echten zu krummen Kursen verrät den Tag, er zählt null.
   Nach oben bleibt ein Sprung stehen, wenn an dem Tag mindestens zehnmal so viel gehandelt wurde wie sonst (ergänzt am 29.12.2026 vor der ersten Rendite, weil
-  bei US-Firmen auch echte Kurssprünge verschwunden waren). Alles wird gezählt. Kleine falsche Ausschüttungen bleiben und schönen die Renditen aller Aktien um
-  geschätzt 0,2 % pro Jahr.
+  bei US-Firmen auch echte Kurssprünge verschwunden waren). Direkt nach einem überbrückten Sturz gilt das zehn Tage lang nicht.
+- Bei Londoner Aktien verrechnet Yahoo die Dividende hundertmal zu klein (Pfund statt Pence). Reihen in Pence, deren mittlere Ausschüttung unter 0,3 % liegt,
+  werden neu verrechnet (gefunden am 30.12.2026 bei der Zählung, vor der ersten Rendite).
+- Von 1.725 verschwundenen Firmen der Liste haben 1.666 keine Kurse. Der Abschlag von 30 % greift deshalb fast nie, es bleibt der Vergleich mit French. Dazu
+  gezeigt wird ein Lauf, in dem kein Monatsgewinn über 100 % zählt, weil Datenfehler vor allem dort stecken. Alles wird gezählt. Kleine falsche Ausschüttungen
+  bleiben und schönen die Renditen aller Aktien um geschätzt 0,2 % pro Jahr.

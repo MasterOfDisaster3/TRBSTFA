@@ -144,7 +144,9 @@ def test_all_four_areas_from_files(tmp_path, capsys):
     flat = pd.DataFrame({k: 1.0 for k in ("high", "low", "close", "adj", "volume")}, DAYS)
     big, middle = stocks(45, 3), stocks(45, 4, rise=0.15)
     for s, x in big.items():
-        write(tmp_path / "europa" / "kurse", f"{s}.L", x.assign(**{k: x[k] * 100 for k in ("high", "low", "close", "adj")}))
+        paid = d.payouts(x["close"].to_numpy(), x["adj"].to_numpy()) / 100  # so liefert es Yahoo für London
+        pence = x.assign(**{k: x[k] * 100 for k in ("high", "low", "close")})
+        write(tmp_path / "europa" / "kurse", f"{s}.L", pence.assign(adj=pence["close"] * np.append(np.cumprod((1 - paid[1:])[::-1])[::-1], 1.0)))
         write(tmp_path / "kurse", s, x)
         write(tmp_path / "kurse-neu", s, x)
     for s, x in middle.items():

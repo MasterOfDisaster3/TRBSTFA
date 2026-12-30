@@ -169,7 +169,7 @@ def europe(folder: Path) -> tuple[Area, list[str]]:
     parts, errors = {}, np.zeros(4, int)
     for s, v in info.items():
         path = folder / "europa" / "kurse" / f"{s}.csv.gz"
-        d = nw.read(path) if path.exists() else pd.DataFrame()
+        d = nw.european(path, v["waehrung"]) if path.exists() else pd.DataFrame()
         if len(d) < 260:
             continue
         p, found = column(d)
