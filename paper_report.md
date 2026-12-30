@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,426.00 |
-| Marktwert Portfolio | 601.36 | 566.84 |
-| Liquidität (Cash) | 9,435.28 | 8,893.69 |
-| **Depotwert gesamt** | **10,036.64** | **9,460.54** |
+| Startkapital | 10,000.00 | 9,425.00 |
+| Marktwert Portfolio | 601.36 | 566.78 |
+| Liquidität (Cash) | 9,435.28 | 8,892.75 |
+| **Depotwert gesamt** | **10,036.64** | **9,459.53** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9426 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9425 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
-- MSFT (aufwaerts): hold – Kurs 461.84
-- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine offiziellen Ereignisse oder direkten Effekt auf Nvidia.)
+- MSFT (aufwaerts): hold – Kurs 461.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur Hinweis, kein Nachkauf (nicht im Portfolio): Tiefschürfende Berichterstattung über Microsofts Geschäftsspitze und Konkurrenz, aber keine direkten Negativmeldungen. Strategie rechnet auf Kursbewegungen, die erst mit der nächsten Kerze sichtbar werden.)
+- NVDA (volatil): hold – Kurs 140.11
 - AMZN (aufwaerts): hold – Kurs 273.99
 - GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
@@ -26,7 +26,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9426 EUR.
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt relevanten Firmenereignisse oder Markteinflüsse.)
+- TSLA (seitwaerts): hold – Kurs 384.24
 - PLTR (aufwaerts): hold – Kurs 208.53
 - COIN (abwaerts): hold – Kurs 96.40
 - AMD (aufwaerts): hold – Kurs 476.95
