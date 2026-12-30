@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9424000294787607,
+  "fx_rate_to_eur": 0.9422999911595572,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4294,6 +4294,10 @@
     {
       "time": "2026-12-30T13:58:07+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T14:03:02+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -6409,6 +6413,7 @@
       "b5256d93-8801-3700-9930-a67bdb295094"
     ],
     "SPY": [
+      "1e99c854-5e50-3920-9128-04d71799913f",
       "0755b3fe-33f2-31ab-95e2-8c90a0c20362",
       "b8511b9a-40ee-3a87-a184-3ceb27750c23",
       "490b9551-59d5-3730-bce8-8482caf4f18b",
@@ -7314,16 +7319,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T02:35:19+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Analysten unterstützen die Wachstumspotential von Anthropic, was den Kurs positiv beeinflusst, but not directly relevant to COIN's performance.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T02:35:25+00:00",
       "symbol": "COIN",
@@ -9225,6 +9220,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T14:02:42+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Kein direkter Einfluss auf SPY.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9295,7 +9300,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T13:58:07+00:00",
+    "time": "2026-12-30T14:03:02+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
