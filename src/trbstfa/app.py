@@ -377,6 +377,7 @@ class _Handler(BaseHTTPRequestHandler):
             now = account(data.state, data.now())
             now["feed"] += thinker_feed(self.app.home)
             now["betrieb"] = betrieb.overview(data.state, self.app.home.data, data.now(), self.app.version, self.app.newest.commit)
+            now["pruefung"] = betrieb.explain(now["pruefung"], now["betrieb"], [p["symbol"] for p in now["positions"]], data.now())
             return self._json({**now, "chat": chat is not None, "ki": self.app.engines is not None, "transcribe": _transcriber() is not None})
         if path == "/api/market":
             return self._json(data.market())

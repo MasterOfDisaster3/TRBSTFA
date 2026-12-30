@@ -36,6 +36,8 @@ from .schedule import next_evaluation
 
 VIENNA = ZoneInfo("Europe/Vienna")
 LAPTOP, LAPTOP_SILENT = "trbstfa-laptop", 1800
+RETRY, RETRIES = 30, 4  # Sekunden und Versuche ohne Kurse. Nach dem Einschalten ist der Bot oft schneller als das WLAN.
+NO_PRICES = "ohne Kurse, Tagesabschluss folgt"
 
 
 def brain_from_config(path: str | Path | None):
@@ -119,6 +121,19 @@ def trading(now: datetime) -> bool:
 def pause(local: datetime, usual: float) -> float:
     """Sekunden bis zum nächsten Durchlauf. Läge der Tagesabschluss dazwischen, wacht der Bot pünktlich dafür auf."""
     return min(usual, (next_evaluation(local) - local).total_seconds() + 5)
+
+
+def got_prices(account: Path, since: float) -> bool:
+    """Hat der Durchlauf, der um since begann, Kurse für das ganze Portfolio bekommen?"""
+    checked = (_load(account / "runner.json", {}).get("checked") or {}).get("time")
+    return bool(checked) and datetime.fromisoformat(checked).timestamp() >= int(since)
+
+
+def _reachable() -> bool:
+    try:
+        return bool(fetch_bars("SPY"))
+    except Exception:
+        return False
 
 
 def last_close(now: datetime) -> str:
@@ -252,6 +267,8 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
                        **options, recorder=recorder, sell_excluded=auswahl["aussteigen"] if auswahl else ())
         kind = "handel"
     elif runner.get(done, "") < last_close(now):
+        if not _reachable():  # sonst gälte der Abschluss als erledigt, obwohl nichts gerechnet wurde
+            return NO_PRICES
         run_paper_step(state, watchlist, **options, recorder=recorder)
         if think is not None:
             think()
@@ -326,9 +343,9 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
     settings, cfg, shown = settings_from_config(config), accounts.config(config), None
     print(f"TRBSTFA Dauerbetrieb: Takt {interval} s, Strategie-Entscheidung alle {decide_minutes} Min., "
           f"Sprachmodell: {'ja' if brain else 'nein (Stichwortregel)'}", flush=True)
-    last_decision = 0.0
+    last_decision, missed = 0.0, 0  # missed: Durchläufe in Folge ohne Kurse
     while True:
-        started = time.time()
+        started, missed = time.time(), missed + 1
         now = datetime.now(timezone.utc)
         local = now.astimezone(VIENNA)
         trading = local.weekday() < 5 and 8 <= local.hour < 22
@@ -347,7 +364,9 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
             account = account_dir(state, cfg.broker)
             symbols, auswahl = selected(account, watchlist, settings.risk_level)
             kind = cycle(account, symbols, brain, decide, now, settings, recorder, lambda: daily(config, account), auswahl, cfg)
-            if kind.startswith("handel") and decide:
+            if kind.startswith("tagesabschluss") or got_prices(account, started):
+                missed = 0
+            if kind.startswith("handel") and decide and not 0 < missed <= RETRIES:
                 last_decision = started
             wind_down(state, cfg.broker, brain, decide, settings, cfg)
             sync_up(state, kind)
@@ -362,4 +381,5 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
             traceback.print_exc()
         if once:
             return
-        time.sleep(max(10, pause(local, interval if trading else 1800) - (time.time() - started)))
+        usual = RETRY if 0 < missed <= RETRIES else interval if trading else 1800
+        time.sleep(max(10, pause(local, usual) - (time.time() - started)))

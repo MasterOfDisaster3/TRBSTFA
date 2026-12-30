@@ -58,6 +58,46 @@ def test_running_service_is_shown_until_it_dies(home, service):
     assert betrieb.service(home / "data") is None
 
 
+@pytest.mark.parametrize("ohne_kurse, pausen, entscheidet", [
+    (2, [30, 30, 300, 300], [True, True, True, False]),        # nach dem Einschalten ist der Bot schneller als das WLAN
+    (99, [30] * 4 + [300, 300], [True] * 5 + [False])])        # bleibt es weg, fragt er im üblichen Takt weiter
+def test_without_prices_it_tries_again_soon(home, ohne_kurse, pausen, entscheidet):
+    slept, decided = [], []
+
+    def cycle(state, symbols, brain, decide, now, *_):
+        decided.append(decide)
+        if len(decided) > ohne_kurse:
+            (home / "state" / "runner.json").write_text(json.dumps({"checked": {"time": now.isoformat(), "by": "Rechner"}}))
+        return "handel"
+
+    def sleep(seconds):
+        slept.append(round(seconds))
+        if len(slept) == len(pausen):
+            raise KeyboardInterrupt
+
+    class Noon(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return NOW
+    with mock.patch.object(monitor, "cycle", cycle), mock.patch.object(monitor, "datetime", Noon), mock.patch.multiple(monitor, sync_down=mock.DEFAULT, sync_up=mock.DEFAULT), \
+            mock.patch.object(monitor, "time", mock.Mock(sleep=sleep, time=lambda: NOW.timestamp())), pytest.raises(KeyboardInterrupt):
+        monitor.watch(home / "state", ["AAPL"], config=None)
+    assert slept == pausen and decided == entscheidet
+
+
+def test_the_app_says_why_nobody_checked():
+    check = {"zuletzt": (NOW - timedelta(minutes=48)).isoformat(), "minuten": 48, "wer": "Rechner", "warnung": True, "text": "alt"}
+    before, after, morning = ({"seit": (NOW - timedelta(minutes=m)).isoformat()} for m in (600, 1)), None, NOW.replace(hour=9)
+    old, new = before
+    text = lambda running, held=("AAPL",), now=NOW, **more: betrieb.explain({**check, **more}, running, list(held), now)["text"]
+    assert "holt gleich die Kurse" in text(new) and "Stops und Ziele" in text(new)  # 16 Uhr, die Börse ist offen
+    assert "seit 48 Min. keine Kurse" in text(old) and "läuft nicht" in text({})
+    early = {"now": morning, "zuletzt": (morning - timedelta(minutes=48)).isoformat()}
+    assert text(new, **early).endswith("Verpasst ist nichts, die US-Börse war seitdem geschlossen.")
+    assert "Stops und Ziele" in text(new, held=("RHM.DE",), **early)  # Frankfurt ist da schon offen
+    assert betrieb.explain(None, {}, [], NOW) is None and betrieb.explain({**check, "warnung": False}, {}, [], NOW)["text"] == "alt"
+
+
 def test_second_service_does_not_start(home, service, capsys):
     assert betrieb.begin(home / "data", home / "state", wait=0) is None
     with mock.patch.object(betrieb, "HANDOVER", 0), mock.patch.object(monitor.betrieb, "begin", return_value=None), \
