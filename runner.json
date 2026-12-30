@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9421999740767772,
+  "fx_rate_to_eur": 0.9424000294787607,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4130,6 +4130,10 @@
     {
       "time": "2026-12-30T10:32:25+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T10:37:56+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -5019,6 +5023,7 @@
       "535b6b1e-c4b7-3d0b-8aba-4113e970ab7a"
     ],
     "AMZN": [
+      "d499ebd9-ad07-33d8-90f0-fc56f12cd725",
       "f0481549-8b92-3b7a-8489-40626777727e",
       "9aead264-edb5-356f-9a04-7435112ac944",
       "e585ee3e-f0b3-3337-b2d6-ff35732fcfa7",
@@ -5317,8 +5322,7 @@
       "392713ba-1c62-327d-a91c-36138ab0bb0d",
       "e14e2d6c-d408-39e2-a9b9-5366ae422ceb",
       "6b2ad7d2-463f-336c-b39a-3d49dd6d2501",
-      "1cc78726-f145-304b-b6fd-4f857957c884",
-      "48faea7f-668d-3ff6-ab30-d3e0857813b7"
+      "1cc78726-f145-304b-b6fd-4f857957c884"
     ],
     "GOOGL": [
       "3d87e468-e4d2-3065-9c6a-c0c4df675c69",
@@ -6400,8 +6404,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6877,6 +6881,7 @@
     ],
     "COIN": [
       "83300c45-9830-42a7-b310-bef30017be81",
+      "88d6312d-1ac5-3d21-a2de-87bfacf93519",
       "f4fc46e8-1b43-348c-ab12-6df5136a9be8",
       "2d8fc0fa-2cbb-33fe-99ea-f5cb5b96e9d0",
       "dffdd8bb-066d-35c3-a97b-f2b09940690b",
@@ -6892,10 +6897,10 @@
       "f9b38b08-8246-3c2b-9c6b-629216766240",
       "4e54c7ed-21a4-3a21-a6af-c090d8b03f7d",
       "08b0d9ce-02e0-37c2-8e68-2c813a8b4df5",
-      "dfbd0e62-5a5f-3e9b-bcc8-b717d09e8d30",
       "26e616e8-c9f6-34b2-a5b6-93138fd4abf6",
       "2502de9b-32f5-46c3-a03a-b7a5bfadf4d6",
       "da5944bc-cdf7-3bf1-8619-3fb4484a4113",
+      "dfbd0e62-5a5f-3e9b-bcc8-b717d09e8d30",
       "5bb752b9-796c-3055-8b6d-cd3c6913810d",
       "3e9f7dde-a35c-4fcc-a25f-6a314a3b39a3",
       "1a183ed6-c269-34ef-838e-9119797c75f2",
@@ -7101,25 +7106,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T18:54:40+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T18:59:27+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Das Ereignis bezieht sich auf einen historischen Leistungsfortschritt von Microsoft und hat keinen direkten Einfluss auf die laufende Strategie. Es ist weder eine offizielle Ankündigung noch ein Firmenereignis, das die laufende Analyse beeinflusst.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T18:59:35+00:00",
       "symbol": "GOOGL",
@@ -9018,6 +9004,26 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T10:37:42+00:00",
+      "symbol": "AMZN",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen sprechen von Elon Musk, was Amazon nicht betrifft.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T10:37:53+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Kein direkter Einfluss auf COIN durch diese Nachricht.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9082,7 +9088,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T10:32:25+00:00",
+    "time": "2026-12-30T10:37:56+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
