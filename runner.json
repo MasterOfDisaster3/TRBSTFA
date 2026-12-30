@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9424000294787607,
+  "fx_rate_to_eur": 0.9426000639366432,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4218,6 +4218,10 @@
     {
       "time": "2026-12-30T12:22:31+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T12:27:30+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4806,6 +4810,7 @@
       "82a6cab0-4b24-3e76-acf3-4ff82b3f87c3"
     ],
     "NVDA": [
+      "11fd18c4-c809-3df2-adbc-c4c2c330fe78",
       "b69d2880-a7ec-34e9-9733-a92756aa5495",
       "9aec8fde-04b5-30e0-83bf-7aeae6e66290",
       "59224789-4239-3d64-a9fb-5c83a3bd066a",
@@ -4824,8 +4829,8 @@
       "aa6b31e6-67bd-3a4d-9407-f94a6a494f76",
       "cf69b475-684b-321e-8408-a62a125f4d03",
       "364ad807-ac9b-4aa3-b664-5d89d234f6ea",
-      "dfbcb2f5-3271-3311-8134-efb9705d3ef9",
       "2c2d7312-943f-4153-a5bb-45ef6427e978",
+      "dfbcb2f5-3271-3311-8134-efb9705d3ef9",
       "302ebecc-688c-32ae-ae01-47435925f33a",
       "081fb570-b10d-3797-a5d0-08585f6b8851",
       "13f99820-8001-3533-8494-6edc91dd662c",
@@ -5104,8 +5109,7 @@
       "c7e8a59f-1eb5-3c79-97d9-85883ba3e6de",
       "b47740b1-3961-332b-9f7d-987ec711355f",
       "627a0b29-9590-34c0-b55e-ddfdf9c534e6",
-      "abfa8427-b01b-332a-90f2-5270469a1ead",
-      "9eb7b031-9ea2-329f-8420-6988f1d636c7"
+      "abfa8427-b01b-332a-90f2-5270469a1ead"
     ],
     "AMZN": [
       "0b64700d-fb51-3c6c-b7c7-a87bbd55789d",
@@ -5120,6 +5124,7 @@
       "f6a9a681-1019-334a-b4bf-ce964bd6432a",
       "e215880c-a110-31fa-a5c9-0eff5e074610",
       "f6d435b6-4f8c-390c-9522-abd3434a8df3",
+      "6c6cffd2-db7d-333b-9c14-a60edd45cec2",
       "2c2d7312-943f-4153-a5bb-45ef6427e978",
       "2474b0ce-e020-39b1-9798-bce206925c0f",
       "ef0380ca-0a03-4223-b3fc-cf39d3bc7403",
@@ -5406,8 +5411,7 @@
       "85e682da-50e4-35d0-850b-43e1b89d0d81",
       "06de5cff-b908-3397-a20f-06f90d264610",
       "5a8d137c-59e5-3319-a7a7-29522e6fadbb",
-      "741be27d-70ee-3d74-b56b-455202f6c0e4",
-      "1f01ac8e-df0a-3f12-bc66-d6b99d3355e5"
+      "741be27d-70ee-3d74-b56b-455202f6c0e4"
     ],
     "GOOGL": [
       "ef0380ca-0a03-4223-b3fc-cf39d3bc7403",
@@ -6494,8 +6498,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6818,6 +6822,7 @@
       "39d5f041-83a1-3e1e-9820-855bdf17176e",
       "b25b194f-2eaa-374e-b911-87fe98aab4c5",
       "8d6cf7a2-4b91-3aaa-9954-97b3af546dcd",
+      "6c6cffd2-db7d-333b-9c14-a60edd45cec2",
       "2ce571a4-50e3-3bb3-89ba-6cc316943e0e",
       "e9908c4a-ca20-33e0-9694-37c5a9d474b1",
       "6419432a-de16-37f8-b557-45c2991c0c6d",
@@ -7204,34 +7209,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T20:08:43+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "Die neuen Schlagzeilen deuten auf allgemeine Schwierigkeiten in den Technologie- und Chipmärkten hin, insbesondere bei NVIDIA. Allerdings betreffen diese Nachrichten andere Unternehmen und weisen keine direkten negativen Auswirkungen auf AMD hin. Die Makroindikatoren zeigen allgemeine Schwächepunkte",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T20:13:16+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T20:13:19+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T20:13:20+00:00",
       "symbol": "AMZN",
@@ -9128,6 +9105,35 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T12:27:16+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine offiziellen Ereignisse oder direkten Effekt auf Nvidia.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T12:27:18+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T12:27:26+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Keine direkt relevanten Firmenereignisse oder Markteinflüsse.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9198,7 +9204,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T12:22:31+00:00",
+    "time": "2026-12-30T12:27:30+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
