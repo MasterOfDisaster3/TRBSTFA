@@ -16,7 +16,7 @@ davon nach Kosten etwas übrig?
   schönt, zeigt der Vergleich mit dem Fonds RSP (S&P 500 gleichgewichtet).
 - Falsche Firmen (ergänzt am 23.12.2026 nach der Datenprüfung, vor dem ersten Training): Yahoo vergibt alte Kürzel neu. Wo die Kurse zu
   einer anderen Firma gehören oder kaputt sind, zählt die Aktie nicht mit (`FALSE_FIRMS` in `modell.py`; seit
-  30.12.2026 auch WM, MNST, TT und T in ihren alten Indexjahren, alle Ergebnisse davor enthalten sie noch, das betrifft 0,14 % der Käufe). Ebenso fällt eine
+  30.12.2026 auch WM, MNST, TT und T in ihren alten Indexjahren, alle Ergebnisse davor enthalten sie noch; in `../trader` waren das 0,14 % der Käufe, am Urteil änderte sich nichts). Ebenso fällt eine
   Indexzeit weg, wenn für mehr als 5 % ihrer Tage Kurse fehlen, denn dann begann dort meist eine andere Firma.
 
 **Modell**

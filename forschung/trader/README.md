@@ -406,6 +406,7 @@ Was sie unterscheidet, ist nur der Umgang danach. Jede Position endet spätesten
 - **Abweichung:** O'Neil hält Aktien, die in drei Wochen 20 % steigen, mindestens acht Wochen. Das fehlt hier. Basso handelte in beide Richtungen und auf Terminmärkten, hier zählt nur die Kaufseite mit Aktien.
 - **Geändert vor der ersten Rendite:** Zuerst zählten Zukäufe schon am selben Tag zum Einsatz. Auf 48 künstlichen Zufallsmärkten verlor `turtle_voll` damit 3,1 % pro Jahr, obwohl dort nichts zu verlieren ist: Zugekauft wird an Tagen mit großer
   Bewegung, und das neue Geld verdünnte nur deren Rendite. Mit dem Wert vom Vortag liegen alle acht Vergleiche dort zwischen -0,2 und +0,2 %.
+- **Nach dem ersten Lauf geändert:** vier falsche Firmen gestrichen (`FALSE_FIRMS`), Zukäufe am selben Tag einzeln gezählt, dazu zur Ansicht das Alpha des Depots und das Halten mit gleich großem Rückgang. Kein Urteil änderte sich.
 - **Nutzen für den Bot:** Er kauft ab Risikostufe 6 bei Panik einmal nach (`paper_runner.py`, `_dip_buy`). Schadet `verbilligen`, gehört das auf den Prüfstand. Hilft eine Regel, bekommt sie vor jedem Einbau einen zweiten Test auf anderen Aktien.
 
 ## Nicht selbst gerechnet, weil andere es schon geprüft haben (30.12.2026)

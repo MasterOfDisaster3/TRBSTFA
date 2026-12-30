@@ -13,6 +13,8 @@ Die Wiederholung auf anderen Aktien und die Jahre ab 2024 blieben deshalb zu.
 
 **Fondsmanagern des Jahres zu folgen bringt nichts.** Vor dem Preis lagen ihre Fonds im Schnitt 7,2 Punkte pro Jahr vorn, danach 0,7 zurück. Von 53 weiteren Fonds mit bekannter Strategie schlugen 3 den S&P 500.
 
+**Keine der sechs berühmten Geldregeln schlägt schlichtes Halten.** Der eng nachgezogene Stop schadet belegt, weil er ständig neue Kosten auslöst. Nachkaufen bringt nichts, weder bei Verlierern noch bei Gewinnern.
+
 ## 1. Regeln auf Aktien des S&P 500, 2005 bis 2023
 
 586 Aktien, Kosten 0,17 % je Kauf und je Verkauf. Alpha gegen den Durchschnitt derselben Aktien. „Depot“: höchstens 20 Aktien zu je 5 %.
@@ -314,6 +316,56 @@ Bis 30.11.2026, Stand `1a23d65`, Selbsttests 7 von 7 bestanden, je ein Lauf.
 - **Bereinigt und nachgerechnet:** 27 Tage mit falsch verrechneten Ausschüttungen sind ersetzt, mit den rohen Kursen bleiben alle Urteile gleich. Ein zweites Programm trifft 694 von 706 Zahlen genau. Der Rest kam von einem Fehler
   im ersten: Tage ohne laufenden Jahrgang zählten für den Indexfonds mit. Das ist behoben und neu gerechnet, seither stimmen 704 von 706. Es betraf fast nur die 12 Monate.
 
+## 15. Geldregeln berühmter Trader auf Käufen ohne Meinung (Nachtrag 13 des Prüfplans)
+
+04.01.2005 bis 29.12.2023, jede Woche jede Aktie des S&P 500 mit Kursen, 349.162 Käufe, 0,17 % je Kauf und je Verkauf. Alle Regeln bekommen dieselben Käufe, sie unterscheiden sich nur im Umgang danach.
+
+| Regel | gegen | Unterschied pro Jahr | t | Hälften | ohne Kosten (t) | Urteil |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Stop 3 ATR nachziehen (Basso, Tharp) | Halten | -4,18 % | -6,01 | -5,19 % und -3,12 % | -0,82 % (-1,17) | **schadet** |
+| 8 % Verlust oder 20 % Gewinn (O'Neil) | Halten | +0,42 % | 0,51 | -0,37 % und +1,04 % | +1,58 % (1,97) | kein Unterschied belegt |
+| Gewinne bei 10 % mitnehmen, kein Stop | Halten | +0,33 % | 0,51 | +0,82 % und -0,31 % | +0,94 % (1,43) | kein Unterschied belegt |
+| Verlierer verbilligen | Halten | -0,48 % | -1,04 | +0,03 % und -0,99 % | -0,40 % (-0,86) | kein Unterschied belegt |
+| Gewinner aufstocken | Halten | -0,42 % | -1,30 | -0,59 % und -0,17 % | -0,31 % (-0,97) | kein Unterschied belegt |
+| Turtles mit Zukäufen | Turtles ohne | +0,19 % | 0,25 | +0,24 % und +0,18 % | +0,65 % (0,82) | kein Unterschied belegt |
+| zur Ansicht: Turtles ohne Zukäufe | Halten | -5,25 % | -4,36 | -7,67 % und -2,72 % | -1,53 % (-1,30) | schadet |
+| zur Ansicht: Stop 8 %, Ziel 16 % | Halten | +0,38 % | 0,46 | -0,29 % und +0,89 % | +1,87 % (2,29) | kein Unterschied belegt |
+
+„Halten“ verkauft nach 252 Handelstagen. Der Unterschied ist um das Marktrisiko bereinigt und gilt je eingesetztem Dollar.
+
+| Regel | Rendite pro Jahr auf das eingesetzte Geld | Gewinner | netto je Kauf | über 20 % Verlust | über 50 % Verlust | Tage |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Halten | +10,6 % | 67 % | +12,2 % | 12,3 % | 2,0 % | 243 |
+| Stop nachziehen | +5,7 % | 40 % | +0,7 % | 0,4 % | 0,0 % | 23 |
+| O'Neil | +9,0 % | 42 % | +2,8 % | 0,1 % | 0,0 % | 72 |
+| Gewinne mitnehmen | +10,6 % | 83 % | +4,5 % | 7,0 % | 1,1 % | 100 |
+| Verlierer verbilligen | +10,6 % | 77 % | +18,6 % | 5,8 % | 1,1 % | 243 |
+| Gewinner aufstocken | +10,3 % | 58 % | +3,1 % | 14,4 % | 2,3 % | 243 |
+| Turtles mit Zukäufen | +4,4 % | 20 % | -0,9 % | 0,2 % | 0,0 % | 19 |
+| Stop 8 %, Ziel 16 % | +9,0 % | 46 % | +2,3 % | 0,1 % | 0,0 % | 59 |
+
+- **Bassos Münzwurf trägt bei Aktien nicht.** Der nachgezogene Stop verkauft im Schnitt nach 23 Tagen. Vier Fünftel seines Rückstands sind Gebühren, und auch ohne Gebühren bringt er nichts.
+- **83 % Gewinner und trotzdem kein Vorteil:** Wer jeden Gewinn bei 10 % mitnimmt, hat fast immer recht und verdient genauso viel wie jemand, der liegen lässt.
+- **Verbilligen sieht je Kauf am besten aus und ist es nicht.** Die Zukäufe fallen oft mitten in Einbrüche, nach denen sich der ganze Markt erholte. Gegen andere Aktien an denselben Tagen war nichts gewonnen. Von Firmen, die pleitegingen,
+  fehlen die Kurse, der echte Wert liegt also eher tiefer.
+
+**Schützen Stops das Depot?** Ausgestopptes Geld bleibt liegen, bis wieder gekauft wird. Nach dem Plan nein: Die Rückgänge sind klein, die Rendite aber auch.
+
+| Regel | im Schnitt investiert | Rendite pro Jahr | größter Rückgang | Halten mit demselben festen Anteil | Halten mit gleich großem Rückgang | Alpha (t) | Hälften |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| O'Neil | 31 % | +3,7 % | -6,5 % | +4,7 %, Rückgang -19,9 % | +2,5 % | +0,7 % (1,27) | +1,4 % und 0,0 % |
+| Stop 8 %, Ziel 16 % | 26 % | +3,3 % | -5,3 % | +4,1 %, Rückgang -16,5 % | +2,4 % | +0,6 % (1,26) | +1,2 % und +0,1 % |
+| Stop nachziehen | 11 % | +1,8 % | -4,5 % | +2,5 %, Rückgang -6,5 % | +2,2 % | -0,4 % (-1,56) | -0,6 % und -0,2 % |
+| Turtles ohne Zukäufe | 10 % | +1,7 % | -3,3 % | +2,5 %, Rückgang -6,2 % | +2,0 % | -0,4 % (-1,60) | -0,5 % und -0,3 % |
+
+Bei gleich großem Rückgang brachten feste Stops mit Ziel rund einen Punkt pro Jahr mehr als Halten. Das ist nicht belegt, stammt ganz aus der Hälfte mit der Finanzkrise und war erst nach dem Ergebnis dazugekommen. Deshalb gibt es keinen zweiten Test.
+
+**Geprüft:** Ein zweites, nur nach dem Plan geschriebenes Programm kommt auf dieselben Urteile und trifft nach zwei geklärten Kleinigkeiten jede Zelle. Es fand dabei zwei Fehler. Zukäufe am selben Tag zählten in einer Anzeigespalte als einer. Und bei
+vier Kürzeln (WM, MNST, TT, T) gehörten die Kurse in frühen Jahren zu einer anderen Firma, zusammen 472 Käufe. Die Tabellen zeigen den berichtigten zweiten Lauf, im ersten (`8f4fdbb`) waren alle Urteile gleich und jede Zahl der ersten Tabelle höchstens 0,12 Punkte anders.
+Von den Mitgliedern des Index haben 2005 nur 48 % brauchbare Kurse, 2023 93 %. Es fehlen vor allem Firmen, die es nicht mehr gibt.
+
+**Für den Bot:** Sein Ausstieg mit 2:1 ist nicht schlechter als Halten, solange er nicht zu oft handelt. Den Stop enger nachzuziehen wäre ein Fehler. Der Nachkauf bei Panik ab Risikostufe 6 ist weder als schädlich noch als nützlich belegt.
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.
@@ -330,6 +382,8 @@ Bis 30.11.2026, Stand `1a23d65`, Selbsttests 7 von 7 bestanden, je ein Lauf.
 9. **Kein berühmtes Warnsignal ersetzt das Aushalten.** Neun Signale zusammen brachten seit 1989 gegenüber einem gleich stark investierten Depot nichts. Wer ruhiger schlafen will, investiert besser dauerhaft einen kleineren Teil.
 10. **Auszeichnungen und gute Geschichten sind kein Vorsprung.** Von 97 Fonds mit bekannter Strategie schlugen 9 den S&P 500, bei keinem ist Können belegt. Das gilt für ausgezeichnete Manager, KI-Fonds, Dividendenaristokraten und
     Optionsprämien gleichermaßen.
+11. **Der Umgang mit der Position macht aus einem beliebigen Kauf keinen guten.** Stops, Ziele, Verbilligen und Aufstocken verschieben nur, wie oft und wie hoch man gewinnt. Unterm Strich zählt, wie viel man handelt: Wer alle paar Wochen
+    ausgestoppt wird, zahlt das mit rund vier Punkten pro Jahr.
 
 ## Was es nicht beweist
 
