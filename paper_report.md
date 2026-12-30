@@ -4,32 +4,32 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,424.00 |
-| Marktwert Portfolio | 601.36 | 566.72 |
-| Liquidität (Cash) | 9,435.28 | 8,891.81 |
-| **Depotwert gesamt** | **10,036.64** | **9,458.53** |
+| Startkapital | 10,000.00 | 9,423.00 |
+| Marktwert Portfolio | 601.36 | 566.66 |
+| Liquidität (Cash) | 9,435.28 | 8,890.86 |
+| **Depotwert gesamt** | **10,036.64** | **9,457.52** |
 | **Performance seit Start** | **+36.64 (+0.37 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +1.22 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9424 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9423 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 343.40
+- AAPL (aufwaerts): hold – Kurs 343.40; 1 neue Meldung(en), Sprachmodell: unveraendert (Meinung von Kommentator, kein direktes Firmenereignis.)
 - MSFT (aufwaerts): hold – Kurs 461.84
-- NVDA (volatil): hold – Kurs 140.11
+- NVDA (volatil): hold – Kurs 140.11; 2 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse, sondern zukünftige Ausblick und rechtliche Kosten.)
 - AMZN (aufwaerts): hold – Kurs 273.99
-- GOOGL (abwaerts): hold – Kurs 285.55
+- GOOGL (abwaerts): hold – Kurs 285.55; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Angemeldeter Hack bei Google erhöht AI-Risiken und beeinflusst Börsenpreise.)
 - META (aufwaerts): hold – Kurs 722.07
-- JPM (seitwaerts): hold – Kurs 311.19; 1 neue Meldung(en), Sprachmodell: unveraendert (Teilnahme am J.P. Morgan Healthcare Conference hat bisher keinen negativen Einfluss.)
+- JPM (seitwaerts): hold – Kurs 311.19
 - XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
 - SPY (seitwaerts): hold – Kurs 736.27
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
-- TSLA (seitwaerts): hold – Kurs 384.24
+- TSLA (seitwaerts): hold – Kurs 384.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeile bezieht sich auf Elon Musks Aktivitäten und ist nicht direkt relevant für TSLA.)
 - PLTR (aufwaerts): hold – Kurs 208.53
 - COIN (abwaerts): hold – Kurs 96.40
-- AMD (aufwaerts): hold – Kurs 476.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Nachricht bezieht sich auf zukünftige Investitionsstrategien und hat keinen direkten Einfluss auf AMD.)
+- AMD (aufwaerts): hold – Kurs 476.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur ein positiver Prognoseartikel über eine andere Firma, ohne direkten Einfluss auf AMD.)
 - SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
