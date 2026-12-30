@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9409999452581438,
+  "fx_rate_to_eur": 0.9408000617285197,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4006,6 +4006,10 @@
     {
       "time": "2026-12-30T07:20:24+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T07:25:24+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4025,13 +4029,14 @@
       "411ccacd-b030-3d5d-94f9-5104296a9c38",
       "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
       "df88fd05-291a-3d40-93b3-fcd4446e6f8a",
-      "3232e91e-8999-3366-a94b-96ac9ef36a7f",
+      "9572a960-d8f3-35bb-be91-64bf459e34f0",
       "958e3cf7-1641-33a1-9b81-d377a0e0cb90",
       "cdfd65fe-71fe-302d-a106-0b9c296f17f1",
       "7da725ce-547e-34d1-a953-efed496769a2",
       "77aecd26-5b6e-3147-80f9-4c6919eb5081",
       "09f33d45-961e-3095-aefb-4e09d849b323",
       "fec7d174-023e-3389-aabc-738343fdf709",
+      "3232e91e-8999-3366-a94b-96ac9ef36a7f",
       "f80991db-dba4-374e-b2d5-06a724e97a16",
       "289db476-f13a-386e-9238-00dbbf3ae8f9",
       "05c395db-a9ec-3954-afc6-a3dead7390ec",
@@ -4590,6 +4595,7 @@
       "1f4b35cb-1269-3cb8-a8cf-f4a5451d8307"
     ],
     "NVDA": [
+      "45efcd79-5325-328d-8eb4-989b71145423",
       "95b9f7a3-ce01-3c4c-a0c7-b5a615a5153a",
       "5bffae3c-33c5-3175-ad2a-db3b5b3539a6",
       "42e3188f-9adf-32de-8a32-ab064ebef519",
@@ -4600,11 +4606,12 @@
       "0d0c5eaa-c987-3345-84fa-8e7a8fe04387",
       "daa4f6c4-1d4e-35ba-a9e4-bacad380de6c",
       "f6a9a681-1019-334a-b4bf-ce964bd6432a",
-      "40ab357f-265f-33fc-bde5-42c1d69269d5",
       "66671cf8-4b78-3d58-a4c6-c939335c01d9",
       "f47ce8a3-fbac-31e5-83dc-654030657e1a",
       "d0bfba1c-9edd-3c96-a8fb-22c3d5c19917",
+      "9572a960-d8f3-35bb-be91-64bf459e34f0",
       "049cc30d-2869-396c-b8d1-ed8cf77dfa11",
+      "40ab357f-265f-33fc-bde5-42c1d69269d5",
       "887dd5a5-9ce1-3448-9944-33a39e944967",
       "88eb9945-30d4-34d8-8d16-5e439cae0564",
       "9a7ab116-597a-33c9-8ebb-2122c6177270",
@@ -4887,9 +4894,7 @@
       "ec3f4ea9-782c-3009-92fb-396dd4828ded",
       "5c417590-9081-4129-9fd5-722cdd2b93a1",
       "0d3fceb5-fa0b-3696-97e6-cfe0648bc539",
-      "821282a4-b422-389c-baf2-2ef27c94e4e4",
-      "3a2dce36-f731-320a-b839-20fd6fc233f7",
-      "ff393719-0716-3584-b9f1-9701c6747786"
+      "821282a4-b422-389c-baf2-2ef27c94e4e4"
     ],
     "AMZN": [
       "9aead264-edb5-356f-9a04-7435112ac944",
@@ -5194,6 +5199,8 @@
       "e6219245-ae2f-3f31-8b37-3cc999558f7d"
     ],
     "GOOGL": [
+      "9572a960-d8f3-35bb-be91-64bf459e34f0",
+      "84a6028b-408a-3334-9527-e327b6d41ac7",
       "5a29b238-f24f-3232-9607-83d0f5e10b12",
       "c7cf6450-04d4-3d96-aa96-3870f6324e57",
       "660976f9-e4a3-3add-853a-ee93b8884d79",
@@ -5491,9 +5498,7 @@
       "95aca39e-f349-4eb8-9905-808ebc5bcdd4",
       "af894dd2-87ba-3bad-b754-8002db05d6c7",
       "73443330-ea78-32eb-969a-8d377ec132fd",
-      "b5a460bc-a952-30a7-9cb0-d0a73cfb7bca",
-      "c3f0d6ea-fc85-3a90-a888-84cc9ffa3382",
-      "bba1d831-9623-3c04-9c1f-538c8aab2a73"
+      "b5a460bc-a952-30a7-9cb0-d0a73cfb7bca"
     ],
     "META": [
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
@@ -6970,34 +6975,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T17:57:55+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T17:57:56+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen beziehen sich auf einen Vergleich zwischen Alphabet (GOOGL) und Apple im Kontext der AI-Stocks und stellen keine firmenspezifischen Ereignisse dar, sondern generelle Marktdebatte. Die makroökonomischen Indikatoren zeigen eine gemischte Tendenz ohne eindeutigen negativen Trend, der d",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T17:58:01+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T17:58:08+00:00",
       "symbol": "ANT",
@@ -8890,6 +8867,33 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T07:24:56+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T07:25:02+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T07:25:04+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -8954,7 +8958,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T07:20:24+00:00",
+    "time": "2026-12-30T07:25:24+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
