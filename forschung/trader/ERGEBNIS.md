@@ -11,6 +11,8 @@ Die Wiederholung auf anderen Aktien und die Jahre ab 2024 blieben deshalb zu.
 
 **Neun berühmte Marktsignale (Coppock, Zweig, O'Neil, Zinskurve, Shiller und andere) sagen nicht belegbar, wann man aussteigen soll.** Manche dämpfen Einbrüche, kosten dafür aber Rendite.
 
+**Fondsmanagern des Jahres zu folgen bringt nichts.** Vor dem Preis lagen ihre Fonds im Schnitt 7,2 Punkte pro Jahr vorn, danach 0,7 zurück. Von 53 weiteren Fonds mit bekannter Strategie schlugen 3 den S&P 500.
+
 ## 1. Regeln auf Aktien des S&P 500, 2005 bis 2023
 
 586 Aktien, Kosten 0,17 % je Kauf und je Verkauf. Alpha gegen den Durchschnitt derselben Aktien. „Depot“: höchstens 20 Aktien zu je 5 %.
@@ -272,6 +274,46 @@ Bei der Zinskurve und bei „Weniger bei Unruhe“ sind Teilschritte zu ganzen W
 - **Nachgerechnet:** Ein zweites Programm, fertig vor dem ersten Ergebnis, trifft jede Zahl der Tabelle. Sein Autor kannte den Code vom Laden der Daten, ganz unabhängig ist es also nicht. „Weniger bei Unruhe“ wich beim Anteil um höchstens
   0,0007 ab, weil es Monatsrenditen anders verzinst.
 
+## 14. Fondsmanager des Jahres und 53 weitere Fonds (Nachtrag 11 des Prüfplans)
+
+Bis 30.11.2026, Stand `1a23d65`, Selbsttests 7 von 7 bestanden, je ein Lauf.
+
+**A. Den Fonds nach dem Preis kaufen und 36 Monate halten**
+
+| Preise für | Zeitraum | Jahrgänge | pro Jahr | Indexfonds | Alpha (t) | Hälften | drei Jahre davor | drei Jahre danach | danach vorn | Urteil |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| US-Aktien, gegen Vanguard 500 | 02/1988 bis 01/2021 | 26 | +10,6 % | +10,7 % | +0,1 % (0,11) | -1,2 % und +1,4 % | +7,2 % | -0,7 % | 13 von 26 | nein |
+| Aktien im Ausland, gegen Vanguard Total International | 02/1997 bis 01/2021 | 21 | +6,8 % | +5,4 % | +1,5 % (1,11) | +2,9 % und -0,7 % | +6,4 % | +0,3 % | 14 von 21 | nein |
+
+„Davor“ und „danach“ ist der Vorsprung pro Jahr vor dem Indexfonds. Auch mit 12 oder 60 Monaten ist nichts belegt (USA t = 0,32 und -0,02, Ausland 0,80 und 1,91).
+
+- **Der Preis belohnt, was schon war.** In den USA lag danach genau die Hälfte vorn, wie beim Münzwurf. Wie gut ein Fonds vorher war, sagte nichts über nachher (Rangkorrelation +0,01).
+- **Die bekanntesten Fälle gehen in beide Richtungen:** Peter Lynch lag danach 4,1 Punkte pro Jahr vorn, Bill Miller 5,1. Bruce Berkowitz lag 8,8 zurück, Jim Callinan 18,0.
+- **Sieben Jahrgänge fehlen,** weil Yahoo ihre Fonds nicht führt (USA 1989, 1990, 1994, 2010, 2011, Ausland 1995, 2002). In welche Richtung das wirkt, ist offen.
+
+**B. 53 weitere Fonds gegen den S&P 500, vom ersten Tag an**
+
+| Gruppe, gleich gewichtet, ab 2005 | Fonds | vor dem S&P 500 | pro Jahr | S&P 500 | Alpha (t) | Hälften | Urteil |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Geringe Schwankung | 5 | 0 | +10,5 % | +13,5 % | 0,0 % (-0,02) | +4,2 % und -4,0 % | nein |
+| Optionsprämien und Angst verkaufen | 10 | 0 | +9,3 % | +10,6 % | +1,0 % (0,55) | +3,8 % und -2,1 % | nein |
+| Übernahmen | 5 | 0 | +3,6 % | +10,6 % | +0,3 % (0,58) | +0,7 % und +0,1 % | nein |
+| Abspaltungen, Börsengänge, Aktivisten | 4 | 1 | +10,4 % | +11,0 % | -1,0 % (-0,46) | +1,7 % und -4,1 % | nein |
+| Dividenden | 8 | 0 | +9,6 % | +10,6 % | 0,0 % (0,01) | +0,2 % und 0,0 % | nein |
+| Gute und billige Firmen | 8 | 1 | +10,1 % | +10,7 % | -0,8 % (-0,55) | -0,4 % und -0,8 % | nein |
+| KI und Stimmung wählen aus | 2 | 0 | +8,9 % | +14,0 % | -5,4 % (-1,41) | -6,6 % und -4,5 % | nein |
+| Mit Leerverkäufen | 9 | 1 | +3,8 % | +10,6 % | +0,7 % (0,40) | +0,7 % und +1,8 % | nein |
+| Absicherung gegen Einbrüche | 2 | 0 | -1,6 % | +14,3 % | -2,4 % (-0,97) | +1,4 % und -5,9 % | nein |
+
+- **Zwei Fonds erreichen die Vorstufe „Kandidat“, keiner ist belegt:** The Merger Fund (Übernahmen, Alpha +1,7 %, t = 2,70) und Boston Partners Long/Short (+5,6 %, t = 2,23). Bei beiden ist seit 2016 wenig übrig (+0,3 %, t = 0,38
+  und +2,1 %, t = 0,65). Gabelli ABC hat t = 2,54, aber eine negative zweite Hälfte.
+- **So viele entstehen auch durch Zufall:** Drei von 53 Fonds liegen über t 2, zu erwarten wären ein bis zwei. Über 3 liegt keiner.
+- **Beide Kandidaten passen nicht zum Bot.** Er verkauft nichts leer. Und wer auf angekündigte Übernahmen setzt, gewinnt meist wenig und verliert selten viel, das Gegenteil der Grundregel 2:1. Ein zweiter Test entfällt deshalb.
+- **KI als Aktienwähler** (AIEQ, seit 2017) brachte +8,7 % pro Jahr, der S&P 500 +14,0 %. Die Aktien, die im Netz am besten ankommen (BUZZ), brachten +4,5 % gegen +13,8 %.
+- **Das Bild ist eher zu gut:** Geschlossene Fonds fehlen, bei den KI-Fonds war das über die Hälfte.
+- **Bereinigt und nachgerechnet:** 27 Tage mit falsch verrechneten Ausschüttungen sind ersetzt, mit den rohen Kursen bleiben alle Urteile gleich. Ein zweites Programm trifft 694 von 706 Zahlen genau. Der Rest kam von einem Fehler
+  im ersten: Tage ohne laufenden Jahrgang zählten für den Indexfonds mit. Das ist behoben und neu gerechnet, seither stimmen 704 von 706. Es betraf fast nur die 12 Monate.
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.
@@ -286,6 +328,8 @@ Bei der Zinskurve und bei „Weniger bei Unruhe“ sind Teilschritte zu ganzen W
    ihrem Erscheinen und nach Kosten nichts Belegbares.
 8. **Daytrading scheitert an den Kosten.** Vor Kosten bewegen sich alle drei Strategien leicht im Plus, keine davon belegbar. Wer mehrmals am Tag handelt, zahlt mehr, als dort zu holen ist.
 9. **Kein berühmtes Warnsignal ersetzt das Aushalten.** Neun Signale zusammen brachten seit 1989 gegenüber einem gleich stark investierten Depot nichts. Wer ruhiger schlafen will, investiert besser dauerhaft einen kleineren Teil.
+10. **Auszeichnungen und gute Geschichten sind kein Vorsprung.** Von 97 Fonds mit bekannter Strategie schlugen 9 den S&P 500, bei keinem ist Können belegt. Das gilt für ausgezeichnete Manager, KI-Fonds, Dividendenaristokraten und
+    Optionsprämien gleichermaßen.
 
 ## Was es nicht beweist
 

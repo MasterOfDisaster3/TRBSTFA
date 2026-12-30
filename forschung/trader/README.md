@@ -319,6 +319,15 @@ Abspaltungen und Aktivisten, Dividenden, gute und billige Firmen, KI wählt aus,
 - **CNTAX** gehört heute einem anderen Fonds und fliegt aus der Liste. QRFT und AMOM führt Yahoo nur noch mit einer Kurszeile, die Gruppe „KI und Stimmung“ besteht deshalb nur aus zwei Fonds.
 - **Jahrgänge ohne Kurse:** USA 1989, 1990, 1994, 2010 und 2011, Ausland 1995 und 2002. Sie werden nicht ersetzt. Es bleiben 26 und 21. Für USA 2013 und Ausland 2012 fehlt je einer der ausgezeichneten Fonds.
 
+**Nach der Rechnung berichtigt:** Tage, an denen kein Jahrgang läuft, zählten für den Indexfonds mit und für das Depot nicht. Das ist behoben (`c654e82`) und noch einmal gerechnet. Es betraf fast nur die 12 Monate zur Ansicht,
+beim Urteil über 36 Monate änderte sich das Alpha in den USA von +0,2 auf +0,1 %.
+
+**Nicht gerechnet, weil die Daten es nicht hergeben:**
+- **Aktien kaufen, die aus dem S&P 500 fliegen** ([Research Affiliates 2024](https://www.advisorperspectives.com/commentaries/2024/08/13/nixed-upside-getting-dumped)): Von 580 Abgängen seit 2005 gibt es nur für 111 brauchbare Kurse danach, fast nur von
+  Firmen, die überlebt haben. Der Test sähe zu gut aus. Auch nach der Studie selbst lagen die Abgänge bis 2023 hinter dem S&P 500.
+- **Aktien nach einem Split kaufen** ([Ikenberry 1996](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/what-do-stock-splits-really-signal/46D1B882F218BBED33C37FA9C4ED1709)): Die Tage der Splits fehlen in unseren Kursen. Der
+  bekannteste [Börsenbrief](https://cabotwealth.com/premium/2-for-1-stock-split-newsletter) dazu nennt selbst nur rund 11 % pro Jahr seit 1996.
+
 ## Nachtrag 12: neun bekannte Marktsignale, festgelegt am 30.12.2026, bevor eine Rendite gerechnet war
 
 Wann soll man den ganzen Markt verlassen? Dafür gibt es berühmte Warnsignale, die nur alle paar Monate oder Jahre umschlagen. `marktsignale.py` rechnet jedes **erst ab seinem Erscheinen** auf dem ganzen
