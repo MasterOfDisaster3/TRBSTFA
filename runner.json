@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.942499983146787,
+  "fx_rate_to_eur": 0.9424000294787607,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4210,6 +4210,10 @@
     {
       "time": "2026-12-30T12:12:31+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T12:17:28+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4798,6 +4802,7 @@
       "409b51f5-c3a1-3031-8dd9-1a3e276cf12a"
     ],
     "NVDA": [
+      "9aec8fde-04b5-30e0-83bf-7aeae6e66290",
       "59224789-4239-3d64-a9fb-5c83a3bd066a",
       "f0373da9-4304-3e35-b3ec-399ff023001f",
       "1b93850a-813e-3eb9-94a7-9735c2798633",
@@ -4817,7 +4822,6 @@
       "302ebecc-688c-32ae-ae01-47435925f33a",
       "dfbcb2f5-3271-3311-8134-efb9705d3ef9",
       "2c2d7312-943f-4153-a5bb-45ef6427e978",
-      "9aec8fde-04b5-30e0-83bf-7aeae6e66290",
       "081fb570-b10d-3797-a5d0-08585f6b8851",
       "13f99820-8001-3533-8494-6edc91dd662c",
       "c08348aa-e02b-3615-b10a-cac579a691e6",
@@ -5404,6 +5408,7 @@
     "GOOGL": [
       "ef0380ca-0a03-4223-b3fc-cf39d3bc7403",
       "59224789-4239-3d64-a9fb-5c83a3bd066a",
+      "5082d347-2cca-39cd-8032-0839bc1c59d3",
       "3d8f0d8f-2367-3360-a1e2-7716a7a3f2a1",
       "0d47915c-5c3d-3adc-81b2-6eb8e9fa1562",
       "e1715588-14fa-31c1-8c6c-9b9a168ffa91",
@@ -5700,8 +5705,7 @@
       "dacc9f12-c071-351c-b46c-a7053b5a2eb2",
       "668a6c77-d184-496f-92e4-e656d05a1054",
       "aa1d2faf-f2db-3c25-a7d6-8dc87e826f2c",
-      "09e307ac-fa5c-3d0d-aa95-473a8a935a38",
-      "6af182f0-c743-38c2-a930-baa01d808ac1"
+      "09e307ac-fa5c-3d0d-aa95-473a8a935a38"
     ],
     "META": [
       "cf1b3ec2-2d39-371f-b216-62a459c50f3f",
@@ -5710,8 +5714,8 @@
       "5c7b0f82-0cbf-313a-aa6c-e864b42908b4",
       "837de34b-baee-3fdd-a668-d932b02b1dc8",
       "a3cbead2-19de-38ad-a505-cb358968ccd4",
-      "cc231e1f-8324-3c08-ad6f-ad64d7095019",
       "ee3c4efb-3ff9-3421-bd4a-ead64e0d9182",
+      "bddaea98-2e53-3455-9e08-05ea981e7a68",
       "922b532d-4392-3059-9808-33e2a47dea5c",
       "bc2369ba-fdc8-36e5-9254-011116b7fcdd",
       "f447e4b0-9d4b-4c8c-8870-cacba104a71d",
@@ -5722,6 +5726,7 @@
       "ac73f80e-a5fc-37a1-9def-e8c1c9e4b213",
       "659a89f9-b562-3b7c-8263-6c87d9751683",
       "46eba8d3-5412-3467-8518-1b9d1cc25c23",
+      "cc231e1f-8324-3c08-ad6f-ad64d7095019",
       "0376fa95-30bc-4812-9e32-d5d6238d3147",
       "968ce73d-42aa-3396-88c5-98cbff6540cf",
       "f9b0d2d7-c908-33ec-9463-a4bf74aba955",
@@ -6002,8 +6007,7 @@
       "a824f5ef-508a-3bc1-bf25-ff8bd85347a8",
       "be73331e-82f3-3995-96b6-c8cc1cd0dbcd",
       "669d8335-7224-3e6b-a48d-4ccedb69dcd5",
-      "b37a47c3-3cf3-397d-b2ce-204a60c7ec77",
-      "55b54d0b-e361-3006-8f8c-4c2523778753"
+      "b37a47c3-3cf3-397d-b2ce-204a60c7ec77"
     ],
     "JPM": [
       "01da8571-9b7a-39a0-b60d-2637e12ff234",
@@ -6314,6 +6318,8 @@
     "SPY": [
       "4fa6b11e-90f7-3ec6-8081-8004a558e559",
       "0755b3fe-33f2-31ab-95e2-8c90a0c20362",
+      "e44f6a5a-e113-3d49-bf93-912ffe7e743a",
+      "bddaea98-2e53-3455-9e08-05ea981e7a68",
       "6b792133-fddd-3d61-9912-46ba60bee144",
       "634c0553-2a8b-374c-95af-52b5a1a7b281",
       "d37f3407-dedb-3aca-a645-5e01ba882a0d",
@@ -6965,7 +6971,6 @@
     ],
     "COIN": [
       "cf99d502-289e-4643-9d47-67d442375835",
-      "83300c45-9830-42a7-b310-bef30017be81",
       "c8544ede-0df8-3a32-b2ae-a22180afd097",
       "88d6312d-1ac5-3d21-a2de-87bfacf93519",
       "f4fc46e8-1b43-348c-ab12-6df5136a9be8",
@@ -6976,6 +6981,7 @@
       "b6338030-b367-36d4-a3fc-d3b5d51dd437",
       "ebf2a7f1-a13e-34a2-866f-eefd3cf78254",
       "737e9d98-65ce-3dad-8658-b1b7d8ca3caf",
+      "83300c45-9830-42a7-b310-bef30017be81",
       "bb54a264-c589-3718-a60e-42f310b2c544",
       "1f82e604-f8c8-3f38-8957-2ca3a1b802fe",
       "df43355d-9f7f-3585-ac38-1bd22e429815",
@@ -7193,34 +7199,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T19:58:19+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T19:58:29+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T20:03:30+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeilen deuten weder entschieden positiv noch negativ auf, sondern berichten über unterschiedliche Themen, die unterschiedliche Auswirkungen auf das Unternehmen haben können. Die Makroindikatoren weisen gemischte Trends auf, und der Kurs der Tesla-Aktie ist eher neutral. Ein Ereignis für Te",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T20:08:16+00:00",
       "symbol": "MSFT",
@@ -9116,6 +9094,34 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T12:17:17+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T12:17:18+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T12:17:22+00:00",
+      "symbol": "SPY",
+      "decision": "unveraendert",
+      "reason": "Death Crosses bei Indikatoren haben kurzfristigen Einfluss, nicht direkt auf SPY.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9186,7 +9192,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T12:12:31+00:00",
+    "time": "2026-12-30T12:17:28+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
