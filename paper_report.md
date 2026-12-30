@@ -15,21 +15,21 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9424 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 343.40
 - MSFT (aufwaerts): hold – Kurs 461.84
-- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Jim Cramer's Meinung trägt keine direkte Wirkung auf Nvidia.)
+- NVDA (volatil): hold – Kurs 140.11; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Nachrichten beziehen sich auf zukünftige Risiken und nicht auf aktuelle Ereignisse der Firma.)
 - AMZN (aufwaerts): hold – Kurs 273.99
 - GOOGL (abwaerts): hold – Kurs 285.55
 - META (aufwaerts): hold – Kurs 722.07
 - JPM (seitwaerts): hold – Kurs 311.19
 - XOM (aufwaerts): hold – Kurs 162.84
 - KO (aufwaerts): hold – Kurs 94.70
-- SPY (seitwaerts): hold – Kurs 736.27; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse oder Kursrelevantes Ereignis im Text.)
+- SPY (seitwaerts): hold – Kurs 736.27
 - SH (abwaerts): hold – Kurs 33.34
 - PSQ (abwaerts): hold – Kurs 26.56
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 114.48)
 - TSLA (seitwaerts): hold – Kurs 384.24
 - PLTR (aufwaerts): hold – Kurs 208.53
 - COIN (abwaerts): hold – Kurs 96.40
-- AMD (aufwaerts): hold – Kurs 476.95; 1 neue Meldung(en), Sprachmodell: unveraendert (Prognose, keine kürzfristige Einflussfaktoren.)
+- AMD (aufwaerts): hold – Kurs 476.95
 - SMCI (abwaerts): hold – Kurs 26.34
 
 ## Portfolio (gehaltene Wertpapiere)
