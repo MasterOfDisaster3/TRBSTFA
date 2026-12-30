@@ -171,10 +171,13 @@ def vorher(close: pd.DataFrame, fonds: list[str], markt: str, jahr: int) -> floa
     return float((d[da].iloc[-1] / d[da].iloc[0]).mean() ** (1 / 3) - (d[markt].iloc[-1] / d[markt].iloc[0]) ** (1 / 3))
 
 
-def messen(r: pd.Series, markt: pd.Series, zins: pd.Series) -> dict:
-    """`markt` sind die Tagesrenditen des Vergleichsfonds. Hat der Fonds Lücken, zählt der Vergleich über dieselbe Lücke."""
-    m, z = (1 + markt.fillna(0)).cumprod().reindex(r.index).pct_change(), zins.reindex(r.index).fillna(0)
-    m.iloc[0] = markt.fillna(0)[r.index[0]]
+def messen(r: pd.Series, markt: pd.Series, zins: pd.Series, depot: bool = False) -> dict:
+    """`markt` sind die Tagesrenditen des Vergleichsfonds. Fehlen einem Fonds Kurse, zählt der Vergleich über dieselbe Lücke. Ein Depot ohne laufenden
+    Jahrgang ist dagegen nicht investiert, solche Tage zählen für beide nicht."""
+    m, z = markt.fillna(0).reindex(r.index), zins.reindex(r.index).fillna(0)
+    if not depot:
+        ueber_luecken = (1 + markt.fillna(0)).cumprod().reindex(r.index).pct_change()
+        m = ueber_luecken.fillna(m)
     halb = len(r) // 2
     a, t, beta = tr.wochen_alpha(r, m, z)
     e = {"rendite": tr.verlauf(r.to_numpy())[0], "markt": tr.verlauf(m.to_numpy())[0], "rueckgang": tr.verlauf(r.to_numpy())[1], "alpha": a, "t": t, "beta": beta,
@@ -188,7 +191,7 @@ def bericht_preise(close: pd.DataFrame, zins: pd.Series, liste: list[dict]) -> s
         out.append(f"## Fondsmanager des Jahres, {gebiet}, gegen {markt}\n\n| Haltedauer | Zeitraum | pro Jahr | Vergleich | Alpha (t) | Beta | erste, zweite Hälfte | Urteil |\n|" + " --- |" * 8)
         for monate in MONATE:
             r, zeilen = folgen(close, liste, gebiet, monate)
-            e = messen(r, close[markt].pct_change(fill_method=None), zins)
+            e = messen(r, close[markt].pct_change(fill_method=None), zins, depot=True)
             out.append(f"| {monate} Monate | {e['von']:%m/%Y} bis {e['bis']:%m/%Y} | {p(e['rendite'])} | {p(e['markt'])} | {p(e['alpha'])} ({n(e['t'])}) | {n(e['beta'])} | "
                        f"{p(e['haelften'][0])}, {p(e['haelften'][1])} | {e['urteil'] if monate == MONATE[0] else 'zur Ansicht'} |")
             if monate == MONATE[0]:

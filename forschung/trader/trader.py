@@ -422,7 +422,7 @@ def main_indexfonds(folder: Path) -> str:
 
 def wochen_alpha(x: pd.Series, s: pd.Series, zins: pd.Series) -> tuple[float, float, float]:
     """Alpha pro Jahr aus Wochenrenditen: Manche Fonds schließen in Europa, Tagesrenditen passen dann nicht zum S&P 500."""
-    d = pd.DataFrame({"x": np.log1p(x), "s": np.log1p(s), "z": zins}).dropna().resample("W-FRI").sum()
+    d = pd.DataFrame({"x": np.log1p(x), "s": np.log1p(s), "z": zins}).dropna().resample("W-FRI").sum(min_count=1).dropna()
     a, t, beta = md.alpha((np.expm1(d["x"]) - d["z"]).to_numpy(), (np.expm1(d["s"]) - d["z"]).to_numpy(), lag=8)
     return a * 52 / 252, t, beta
 

@@ -83,6 +83,15 @@ def test_luecke_im_fonds():
     assert abs(e["alpha"]) < 1e-9 and e["rendite"] == pytest.approx(e["markt"])
 
 
+def test_tage_ohne_jahrgang_zaehlen_nicht():
+    """Zwischen zwei Jahrgängen ist das Depot leer. Der Anstieg des Marktes in dieser Zeit darf nicht als verpasst gelten."""
+    c = markt()
+    c["F1998"] = c["F2003"] = c["VFINX"]
+    r, _ = fm.folgen(c, [LISTE[0], LISTE[5]], "USA", 12)
+    e = fm.messen(r, c["VFINX"].pct_change(), ZINS, depot=True)
+    assert abs(e["alpha"]) < 1e-9 and e["beta"] == pytest.approx(1) and e["rendite"] == pytest.approx(e["markt"])
+
+
 def test_bereinigen_aendert_nur_den_fehlertag():
     c = markt()
     richtig, tag = c["F1998"].copy(), pd.Timestamp("2001-12-21")
