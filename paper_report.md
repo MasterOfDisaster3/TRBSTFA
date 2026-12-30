@@ -15,22 +15,22 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9433 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 339.98
 - MSFT (aufwaerts): hold – Kurs 462.17
-- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse, nur allgemeine positive Nachrichten.)
-- AMZN (aufwaerts): hold – Kurs 271.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Prognose für Amazons AI-Geschäft ist positiv, aber nicht direkt kursrelevant für die aktuelle Tageskerze.)
+- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Positive Stimmung in der AI-Branche und keine konkreten negativen Faktoren.)
+- AMZN (aufwaerts): hold – Kurs 271.84
 - GOOGL (abwaerts): hold – Kurs 282.05
 - META (aufwaerts): hold – Kurs 705.19
-- JPM (seitwaerts): hold – Kurs 308.22; 5 neue Meldung(en), Sprachmodell: unveraendert (Firmenpräsentationen auf der Konferenz haben keinen direkten Einfluss auf JPM.)
+- JPM (seitwaerts): hold – Kurs 308.22
 - XOM (aufwaerts): hold – Kurs 161.81
 - KO (aufwaerts): hold – Kurs 94.11
 - SPY (seitwaerts): hold – Kurs 729.61
 - SH (seitwaerts): hold – Kurs 33.65
 - PSQ (abwaerts): hold – Kurs 26.76
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 387.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Positivere Auseinandersetzung von Musk, keine direkt negativen Faktoren für Tesla.)
-- PLTR (aufwaerts): hold – Kurs 212.92; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Kursprognose ohne direkten Einfluss auf die Aktie.)
-- COIN (abwaerts): hold – Kurs 93.30; 1 neue Meldung(en), Sprachmodell: unveraendert (nebenberichtender Negativbericht über COIN, kein direkter Nachteil für die Aktie)
-- AMD (aufwaerts): hold – Kurs 473.05; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen beziehen sich auf Super Micro, haben keine direkten Auswirkungen auf AMD.)
-- SMCI (abwaerts): hold – Kurs 26.07; 1 neue Meldung(en), Sprachmodell: unveraendert (Mischtesignale in Schlagzeilen und stabiler Kurs ohne spezifisches Firmenereignis.)
+- TSLA (seitwaerts): hold – Kurs 387.54
+- PLTR (aufwaerts): hold – Kurs 212.92
+- COIN (abwaerts): hold – Kurs 93.30
+- AMD (aufwaerts): hold – Kurs 473.05
+- SMCI (abwaerts): hold – Kurs 26.07
 
 ## Portfolio (gehaltene Wertpapiere)
 
