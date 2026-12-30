@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9421999740767772,
+  "fx_rate_to_eur": 0.9422999911595572,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4082,6 +4082,10 @@
     {
       "time": "2026-12-30T09:32:27+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T09:37:25+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -5272,6 +5276,7 @@
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1"
     ],
     "GOOGL": [
+      "547adb41-a69d-314f-8c0f-a27842d11f97",
       "c129d04e-986c-3856-a63d-064c10e7f6ea",
       "9572a960-d8f3-35bb-be91-64bf459e34f0",
       "84a6028b-408a-3334-9527-e327b6d41ac7",
@@ -5570,8 +5575,7 @@
       "e6b6146d-7da1-30b2-85f6-b5eb43120254",
       "a1daf2e4-c17d-382c-b49c-c778aa225d33",
       "95aca39e-f349-4eb8-9905-808ebc5bcdd4",
-      "af894dd2-87ba-3bad-b754-8002db05d6c7",
-      "73443330-ea78-32eb-969a-8d377ec132fd"
+      "af894dd2-87ba-3bad-b754-8002db05d6c7"
     ],
     "META": [
       "cf1b3ec2-2d39-371f-b216-62a459c50f3f",
@@ -7051,16 +7055,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T18:33:54+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "die Schlagzeile bezieht sich auf eine zukünftige Prognose und betrifft keine aktuelle Entwicklung der Firma ANT. Das Marktgespräch ist eher ziemlich irrelevant für die aktuelle Strategie, die auf Tageskerzen basiert.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T18:34:01+00:00",
       "symbol": "COIN",
@@ -8970,6 +8964,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T09:37:15+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9034,7 +9037,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T09:32:27+00:00",
+    "time": "2026-12-30T09:37:25+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
