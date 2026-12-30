@@ -30,9 +30,11 @@ def test_auswahl():
 
 def test_dieselbe_firma_an_zwei_boersen():
     info, _ = pick(("ABC.V", "Alpha Gold Corp.", "Canada"), ("ABC.TO", "Alpha Gold Corporation", "Canada"), ("TECK-A.TO", "Teck Resources Limited Class A", "Canada"),
-                   ("TECK-B.TO", "Teck Resources Limited Class B", "Canada"), ("ABC.AX", "Alpha Gold Ltd", "Australia"), ("CSX.V", "Clean Seed Capital", "Canada"), ("CSX-H.V", "Clean Seed", "Canada"))
+                   ("TECK-B.TO", "Teck Resources Limited Class B", "Canada"), ("ABC.AX", "Alpha Gold Ltd", "Australia"), ("CSX.V", "Clean Seed Capital", "Canada"), ("CSX-H.V", "Clean Seed", "Canada"),
+                   ("NA.TO", "National Bank of Canada", "Canada"), ("NA.V", "LaSalle Exploration Corp.", "Canada"))
     firm = {s: v["firma"] for s, v in info.items()}
     assert firm["ABC.V"] == firm["ABC.TO"] != firm["ABC.AX"] and firm["TECK-A.TO"] == firm["TECK-B.TO"] and firm["CSX.V"] == firm["CSX-H.V"]
+    assert firm["NA.TO"] != firm["NA.V"]
 
 
 def answer(days, close, splits=()):

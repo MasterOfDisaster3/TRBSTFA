@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "nebenwerte"))
 import kurse_europa as ke  # noqa: E402
 
 PLACES = {".AX": ("AU", "Australia"), ".TO": ("CA", "Canada"), ".V": ("CA", "Canada")}
-FUND = re.compile(r"\betf\b|\bcdr\b|\bphysical (?:uranium|gold|silver|platinum)|\bselect income\b|\bmulti-family\b|\bsplit (?:banc |share )?corp|\b(?:opportunities|equities|shares) fund\b", re.I)
+FUND = re.compile(r"\betf\b|\bcdr\b|\bphysical (?:uranium|gold|silver|platinum)|\bselect income\b|\bmulti-family\b|\buranium participation\b|\bgrowth portfolio\b|^test security|\bsplit (?:banc |share )?corp|\b(?:opportunities|equities|shares) fund\b", re.I)
 VEHICLE = re.compile(r"\b(?:funds?|trusts?|split|income)\b", re.I)  # nur zusammen mit einer Finanzbranche oder ohne Angabe
 FINANCE = "Investing, Lending & Payments"
 # Vorzugsaktien, Dollar-Notierungen, Bezugsrechte und Optionsscheine, Mantelfirmen an der Venture. In Australien haben Stammaktien drei Zeichen.
@@ -47,7 +47,8 @@ def choose(d: pd.DataFrame) -> tuple[dict[str, dict], list[str]]:
     d["name"] = d["name"].fillna("").str.lower().str.replace(r"\(.*?\)", " ", regex=True).str.replace(r"[^a-z0-9]+", " ", regex=True).str.replace(
         FORM, " ", regex=True).str.split().str.join(" ")
     d["firma"] = ke.same_firm(d)
-    root = d["symbol"].str.extract(r"^([^.-]+)")[0].where(d["land"] == "CA", d["symbol"])  # Toronto und Venture teilen sich die Kürzel
+    # Toronto und Venture teilen sich die Kürzel, vergeben sie aber auch neu. Dieselbe Firma ist es nur, wenn auch der Name gleich beginnt.
+    root = d["symbol"].str.extract(r"^([^.-]+)")[0].where(d["land"] == "CA", d["symbol"]) + " " + d["name"].str.split().str[0].fillna("")
     d["firma"] = ke.same_firm(d.assign(isin=root, lei=None, name=d["firma"].astype(str)))
     gone = d["delisted"].astype(str) == "True"
     notes += [f"{e}: {len(g)} Zeilen, {g['firma'].nunique()} Firmen, {int(gone[g.index].sum())} Zeilen verschwunden" for e, g in d.groupby("endung")]
