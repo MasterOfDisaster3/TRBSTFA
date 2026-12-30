@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9422999911595572,
+  "fx_rate_to_eur": 0.9421999740767772,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4086,6 +4086,10 @@
     {
       "time": "2026-12-30T09:37:25+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T09:42:29+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -5276,6 +5280,7 @@
       "ff8e56b4-c013-36e7-bc4f-286a59c673d1"
     ],
     "GOOGL": [
+      "fda532a4-08ad-3007-89a3-6d5b4be4f272",
       "547adb41-a69d-314f-8c0f-a27842d11f97",
       "c129d04e-986c-3856-a63d-064c10e7f6ea",
       "9572a960-d8f3-35bb-be91-64bf459e34f0",
@@ -5574,8 +5579,7 @@
       "7f84093c-6053-3a70-aa5b-09cccaa1656f",
       "e6b6146d-7da1-30b2-85f6-b5eb43120254",
       "a1daf2e4-c17d-382c-b49c-c778aa225d33",
-      "95aca39e-f349-4eb8-9905-808ebc5bcdd4",
-      "af894dd2-87ba-3bad-b754-8002db05d6c7"
+      "95aca39e-f349-4eb8-9905-808ebc5bcdd4"
     ],
     "META": [
       "cf1b3ec2-2d39-371f-b216-62a459c50f3f",
@@ -6371,6 +6375,7 @@
       "69c0eab9-d703-3716-84ef-4050ade9eec3",
       "ec029fb4-fbfd-3ef5-bbea-05d12e7a09b2",
       "96070561-ba59-34d8-9ebb-d03bc53031d8",
+      "9bc66c38-2bcd-302d-8060-2788c04787dc",
       "5bffae3c-33c5-3175-ad2a-db3b5b3539a6",
       "b4f0e67c-595d-448b-a2e0-687acc6b58c6",
       "cd530e6f-3b12-3193-973e-b25d4c18c321",
@@ -6658,8 +6663,7 @@
       "3fa2a385-835d-33c1-88ed-876a2dd8328c",
       "451425f6-c7ff-3462-a969-bdcc812ca26e",
       "f2472e92-7eeb-3e7f-bf84-f253a7036f1b",
-      "c071d20c-e35b-34a6-8763-41cd17dc6552",
-      "d3dfd8dc-3c89-3eaa-8a92-e85ce7a161a6"
+      "c071d20c-e35b-34a6-8763-41cd17dc6552"
     ],
     "TSLA": [
       "f66bd141-de8a-3c1a-9d49-250426354c9e",
@@ -7055,26 +7059,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-29T18:34:01+00:00",
-      "symbol": "COIN",
-      "decision": "neu_pruefen",
-      "reason": "COIN (Coinbase) wurde vor der Tagesabschlusskerze mit einem wichtigen Firmenereignis betroffen, da das Gericht die Single-Stock Perp Trading auf Kalshi und Coinbase für den Augenblick verboten hat. Dies betrifft die Firma selbst und könnte ihre Marktposition stark beeinflussen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-29T18:39:29+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "nichts Kursrelevantes oder schon eingepreist",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-29T18:39:42+00:00",
       "symbol": "ANT",
@@ -8973,6 +8957,25 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T09:42:15+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T09:42:22+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Keine klaren negativen Trends im Lagebild und keine offensichtlichen Faktoren, die die aktuelle Strategie beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9037,7 +9040,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-30T09:37:25+00:00",
+    "time": "2026-12-30T09:42:29+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
