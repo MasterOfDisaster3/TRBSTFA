@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9422999911595572,
+  "fx_rate_to_eur": 0.9420000035934448,
   "last_equity": 10036.638489910125,
   "equity_curve": [
     {
@@ -4298,6 +4298,10 @@
     {
       "time": "2026-12-30T14:03:02+00:00",
       "equity": 10036.64
+    },
+    {
+      "time": "2026-12-30T14:07:37+00:00",
+      "equity": 10036.64
     }
   ],
   "start_capital": 10000.0,
@@ -4901,13 +4905,14 @@
       "dfa5e0b9-9637-394d-82f2-87a7cd961388",
       "570b2a61-8eb1-3c40-ab0c-d9e1728037bf",
       "5425513b-6829-31c8-9e05-f4919925f5ef",
+      "7ca5ae6d-4b8f-3a7e-b2c9-cd9d10528801",
       "3be0b03a-cd0e-3dc0-9d6d-e65c35f9f57d",
       "c101fb3e-ddc9-3ed4-b583-dd81c03d83e6",
-      "2ae7f2fe-2429-3823-9dfe-07a05a209802",
       "7e9671cd-d51c-3744-bfeb-8ee8fad6e97c",
       "b77103ca-3f11-3fb6-b9ec-e0f5ecf64c3d",
       "279fb822-fd9f-30a7-bc8d-a50037ffe96a",
       "a65e6bb0-0f65-3161-bd33-8e8a49c29b88",
+      "2ae7f2fe-2429-3823-9dfe-07a05a209802",
       "1aa1cb4e-ce59-3cb7-9f29-8b130339e4bc",
       "e73a27f1-61af-3962-9228-7abe5c5cd68b",
       "ed9f42d2-f280-3d15-94a5-79b751785392",
@@ -5188,8 +5193,7 @@
       "3b0c127c-2128-3f85-a6fb-d7d08d187bdb",
       "d2ccca7a-a17d-3cd9-a962-410ebcce30df",
       "6173cd6c-b772-3349-b54b-b3497604aa27",
-      "9f555c91-5720-3c6e-8372-d7e4b77b4183",
-      "16031dfc-33ce-3c7b-9d6c-75e3237c2c6b"
+      "9f555c91-5720-3c6e-8372-d7e4b77b4183"
     ],
     "AMZN": [
       "566767e8-4f59-367f-bf01-a68a2e22885c",
@@ -6320,17 +6324,18 @@
       "ee054e90-3772-394d-8959-a7d9289c5512",
       "bb71b5fa-1fd9-37cc-b9f9-a7070546cd90",
       "6143264d-c8a6-3c40-a723-e1bf9efe587a",
-      "61934344-48f1-3ae8-8c17-8d6ac1bd6d88",
       "519e1a50-557e-311a-b4bc-5d137bd293ea",
       "dfbcb2f5-3271-3311-8134-efb9705d3ef9",
       "769b9085-aa25-3131-a9cd-72609835f559",
       "2922cff4-5d2d-4763-8c7a-400b8e1bc389",
       "068e94c1-bf38-3d6a-9b10-4590cd978eca",
+      "1e99c854-5e50-3920-9128-04d71799913f",
       "2c796aa3-a135-3cf5-9282-e593624cc653",
       "77aecd26-5b6e-3147-80f9-4c6919eb5081",
       "4102e3c6-e0f6-3f3c-afb5-23fc072cc118",
       "ea58585c-d7a5-3d65-aafa-2d076c302802",
       "4d7436cc-f632-3dae-9428-38b64047243f",
+      "61934344-48f1-3ae8-8c17-8d6ac1bd6d88",
       "8e52c305-699e-37d3-b8ed-44acba7418ec",
       "bec8dcaf-0256-3d5a-bfb4-37fd61377164",
       "83a15ab0-9567-3c09-aece-2378647bd70e",
@@ -6590,8 +6595,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -6899,6 +6904,7 @@
     "TSLA": [
       "08263cf6-87f6-4ada-a386-b5f9ba3fd3ff",
       "842ced4d-f25b-4522-bbe4-9cc1e6bf62a8",
+      "0904c9e0-b156-3090-844c-3642840fd63e",
       "2ae7f2fe-2429-3823-9dfe-07a05a209802",
       "c15f9092-ee7f-3eaf-bdcc-d3f6e98b43ec",
       "cdac0b29-3a7b-3bd9-aa3f-f8af7d38d2ff",
@@ -7319,35 +7325,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T02:35:25+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Keine direkten Kursrelevanten Ereignisse.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T03:05:01+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T03:05:02+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Positiv schlagende Nachrichten ohne direkter Firmaeinfluss",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T03:05:09+00:00",
       "symbol": "GOOGL",
@@ -9230,6 +9207,34 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-30T14:07:21+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T14:07:27+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-30T14:07:32+00:00",
+      "symbol": "TSLA",
+      "decision": "neu_pruefen",
+      "reason": "Potentielle Erinnerung von 3,7 Millionen Fahrzeugen könnte Tesla erheblich beeinträchtigen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9297,10 +9302,16 @@
       "timeframe": "1d",
       "count": 1,
       "reason": "Amazon faces potential $12.6 billion blow in California trial, was firmenbezogen und neu angemeldet."
+    },
+    "TSLA": {
+      "since": "2026-12-30T14:07:33+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "Potentielle Erinnerung von 3,7 Millionen Fahrzeugen könnte Tesla erheblich beeinträchtigen."
     }
   },
   "checked": {
-    "time": "2026-12-30T14:03:02+00:00",
+    "time": "2026-12-30T14:07:37+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
