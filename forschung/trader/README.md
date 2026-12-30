@@ -348,6 +348,9 @@ US-Aktienmarkt (Tagesdaten von Kenneth French). Draußen liegt das Geld zum Geld
 - **Volumen des S&P 500:** Ein Tag ohne Volumen (24.05.2023) und einer mit auffällig wenig (29.11.1996) ändern kein Signal. An elf Tagen zwischen 2004 und 2018 gleicht es dem Vortag, das könnte höchstens 41 Tage verschieben.
 - **Samstage** von 1950 bis 1952 fehlen dem Index, sie gehen nur in den Vorlauf der Coppock-Kurve ein.
 
+**Nach der Rechnung genauer beschrieben, am Code nichts geändert:** Bei der Zinskurve zählt das Monatsmittel der täglichen Differenz. Verteilungstage zählen erst seit dem letzten Einstieg. Am Tag des Ausstiegs beginnt noch
+kein neuer Anlauf, ein neues Tief und Tag 1 dürfen auf denselben Tag fallen. Die 1,7 % gelten ab 01.01.2003. „Dreht nach oben“ heißt bei der Coppock-Kurve höher als im Vormonat, der unter null lag.
+
 ## Laufen lassen
 
 ```bash

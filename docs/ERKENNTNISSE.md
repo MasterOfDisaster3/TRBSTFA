@@ -23,6 +23,7 @@
 | 13 bekannte Fondsdepots (All Weather, Permanent Portfolio, Faber, Antonacci, Keller, 3-fach gehebelt), erst ab ihrem Erscheinen | zusammen -0,6 % pro Jahr, t = -0,34. Einziger Kandidat Permanent Portfolio, 1988 bis 2004 nicht bestätigt | ebenso |
 | 7 bekannte Kalenderregeln (Sell in May, Monatswechsel, Januar-Barometer und andere), erst ab ihrem Erscheinen | nur die Weihnachtsrallye hält: Japan, Asien-Pazifik und Europa zusammen +1,2 % pro Jahr, t = 3,02 in Euro. Bei US-Aktien seit 1999 nichts, t = 0,10 | ebenso |
 | 3 bekannte Daytrading-Strategien (Beat the Market, Ausbruch der ersten fünf Minuten, VWAP von Zarattini und Aziz), nur mit Kursen nach ihren Studien | bei 0,02 % je Order -7,0 %, -5,1 % und -77,1 % pro Jahr. Fast ohne Kosten leicht im Plus, keine belegt | ebenso |
+| 9 bekannte Marktsignale (Coppock, Zweig, O'Neil, Zinskurve, Notenbank, Shiller-KGV, Sahm-Regel und andere), erst ab ihrem Erscheinen | zusammen -0,1 % pro Jahr, t = -0,16. Am besten Coppock mit +2,2 %, t = 1,99, seit 2010 -0,4 %. Weniger Rückgang nur gegen weniger Rendite | ebenso |
 | Boden und Bruch von Trendkanälen, Käufe auf 5 Minuten bis 1 Stunde | nicht besser als zufällige Tage, verliert nach Kosten | [timeframes](../forschung/timeframes/ERGEBNIS.md) |
 
 Belegt sind nur Aussagen über Unruhe, nicht über die Richtung:

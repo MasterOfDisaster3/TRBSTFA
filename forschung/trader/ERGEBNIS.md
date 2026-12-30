@@ -9,6 +9,8 @@ Die Wiederholung auf anderen Aktien und die Jahre ab 2024 blieben deshalb zu.
 
 **Drei bekannte Daytrading-Strategien verlieren seit ihrem Erscheinen**, sobald man 0,02 % je Order rechnet.
 
+**Neun berühmte Marktsignale (Coppock, Zweig, O'Neil, Zinskurve, Shiller und andere) sagen nicht belegbar, wann man aussteigen soll.** Manche dämpfen Einbrüche, kosten dafür aber Rendite.
+
 ## 1. Regeln auf Aktien des S&P 500, 2005 bis 2023
 
 586 Aktien, Kosten 0,17 % je Kauf und je Verkauf. Alpha gegen den Durchschnitt derselben Aktien. „Depot“: höchstens 20 Aktien zu je 5 %.
@@ -242,6 +244,34 @@ Bis 29.12.2026, Stand `6cbdd28`, ein Lauf, Selbsttests 9 von 9 bestanden. Ein Tr
 - **Nachgerechnet:** Ein zweites, unabhängiges Programm trifft den Durchschnittskurs genau und den Ausbruch auf jeden Tag genau, wenn beide die zwei gestutzten Fehlkurse gleich behandeln (ohne Stutzen -5,9 % statt
   -5,1 %). Bei „Beat the Market“ kommt es auf -6,2 % statt -6,5 % Alpha, weil es nach halben Handelstagen anders zählt. Mit den Rohdaten ohne jede Bereinigung bleiben alle Urteile gleich.
 
+## 13. Neun bekannte Marktsignale, jedes erst ab seinem Erscheinen (Nachtrag 12 des Prüfplans)
+
+Bis 30.10.2026, Stand `88f5e8f`, ein Lauf, Selbsttests 20 von 20 bestanden. Ganzer US-Aktienmarkt, draußen Geldzins, 0,05 % je Kauf und je Verkauf.
+
+| Signal | ab | im Markt | Wechsel | pro Jahr | Markt | größter Rückgang | Markt | Alpha (t) | Hälften | Urteil |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Coppock-Kurve, 1962 | 11/1962 | 88 % | 25 | +11,9 % | +11,1 % | -45,1 % | -54,6 % | +2,2 % (1,99) | +1,7 % und +2,7 % | nein |
+| 4-%-Regel, Martin Zweig, 1986 | 01/1987 | 76 % | 212 | +7,2 % | +11,3 % | -39,6 % | -54,6 % | +0,0 % (0,02) | +0,8 % und -0,7 % | nein |
+| Bestätigungstag, William O'Neil, 1988 | 01/1989 | 36 % | 217 | +6,0 % | +11,4 % | -33,1 % | -54,6 % | +0,5 % (0,35) | -0,7 % und +1,6 % | nein |
+| Drei Erhöhungen und ein Stolpern, Edson Gould | 02/1994 | 70 % | 10 | +7,7 % | +10,8 % | -54,6 % | -54,6 % | -1,4 % (-1,16) | -1,5 % und -1,1 % | nein |
+| Umgekehrte Zinskurve, Estrella und Mishkin, 1996 | 01/1997 | 89 % | 4 | +9,6 % | +10,2 % | -51,2 % | -54,6 % | +0,1 % (0,09) | +1,0 % und -0,3 % | nein |
+| Nicht gegen die Notenbank, Prather und Bertin, 1997 | 01/1998 | 59 % | 10 | +6,9 % | +9,6 % | -54,6 % | -54,6 % | -0,5 % (-0,35) | -0,6 % und +0,4 % | nein |
+| Shiller-KGV, 1998 | 07/1998 | 2 % | 2 | +2,5 % | +9,2 % | -26,9 % | -54,6 % | 0,0 % (-0,02) | +0,6 % und 0,0 % | nein |
+| Weniger bei Unruhe, Moreira und Muir, 2017 | 09/2017 | 64 % | 27 | +8,5 % | +14,7 % | -13,8 % | -34,2 % | +0,5 % (0,33) | -0,5 % und +1,6 % | nein |
+| Sahm-Regel, 2019 | 06/2019 | 83 % | 4 | +8,4 % | +16,2 % | -34,2 % | -34,2 % | -5,4 % (-2,46) | -9,5 % und -2,0 % | nein |
+| **alle zusammen** | 01/1989 | 65 % | 81 | +8,2 % | +11,4 % | -37,5 % | -54,6 % | -0,1 % (-0,16) | -0,1 % und -0,1 % | nein |
+
+Bei der Zinskurve und bei „Weniger bei Unruhe“ sind Teilschritte zu ganzen Wechseln zusammengezählt.
+
+- **Die Coppock-Kurve verfehlt die Vorstufe knapp** (t = 1,994, nötig 2,0), dabei bleibt es. Ihr Vorsprung stammt vor allem aus den 1970ern (+5,4 % pro Jahr, t = 2,16). Seit 2010 sind es -0,4 % (t = -0,94). Bei neun Signalen landet
+  auch durch Zufall leicht eines nahe 2.
+- **Wer auf die Warnungen hörte, war oft zur falschen Zeit draußen.** Die Sahm-Regel verkaufte im Mai 2020 nach dem Einbruch und verpasste die Erholung. Das sind aber nur zwei Ausstiege. Das Shiller-KGV hielt Anleger seit 1998 bis
+  auf sieben Monate vom Markt fern, das kostete 6,7 Punkte pro Jahr.
+- **Zinsschritte schützten nicht.** Beide Regeln stiegen bei der ersten Senkung wieder ein und nahmen den Einbruch von 2008 voll mit.
+- **Weniger Rückgang gab es nur gegen weniger Rendite.** O'Neils Signal fiel höchstens um 33 statt 55 %, brachte aber 6,0 statt 11,4 % pro Jahr. Dasselbe erreicht man etwa auch, wenn man dauerhaft weniger investiert.
+- **Nachgerechnet:** Ein zweites Programm, fertig vor dem ersten Ergebnis, trifft jede Zahl der Tabelle. Sein Autor kannte den Code vom Laden der Daten, ganz unabhängig ist es also nicht. „Weniger bei Unruhe“ wich beim Anteil um höchstens
+  0,0007 ab, weil es Monatsrenditen anders verzinst.
+
 ## Was das heißt
 
 1. **Die Regel allein war nicht das Geheimnis.** Was von diesen Methoden im Kurs steht und sich programmieren lässt, bringt bei großen US-Aktien keinen belegbaren Vorteil.
@@ -255,6 +285,7 @@ Bis 29.12.2026, Stand `6cbdd28`, ein Lauf, Selbsttests 9 von 9 bestanden. Ein Tr
 7. **Eine Regel hat gehalten, aber nicht dort, wo der Bot handelt.** Die Weihnachtsrallye besteht in Japan und Asien-Pazifik, bei US-Aktien seit 1999 nicht. Sell in May, Monatswechsel, Feiertage und Montag brachten nach
    ihrem Erscheinen und nach Kosten nichts Belegbares.
 8. **Daytrading scheitert an den Kosten.** Vor Kosten bewegen sich alle drei Strategien leicht im Plus, keine davon belegbar. Wer mehrmals am Tag handelt, zahlt mehr, als dort zu holen ist.
+9. **Kein berühmtes Warnsignal ersetzt das Aushalten.** Neun Signale zusammen brachten seit 1989 gegenüber einem gleich stark investierten Depot nichts. Wer ruhiger schlafen will, investiert besser dauerhaft einen kleineren Teil.
 
 ## Was es nicht beweist
 
