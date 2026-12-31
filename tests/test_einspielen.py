@@ -487,6 +487,8 @@ def test_it_stops_before_touching_anything(world, grund, tmp_path):
     assert world.head() == head and world.started == [world.first]
     if grund == "ein Ordner":
         assert "getrennt vom Ordner des Bots" in (more["bot"] / "data" / "einspielen.log").read_text()
+    if grund == "Umgebung ist kein Link":
+        assert "muss .venv ein Link sein" in world.log()
 
 
 def test_saturday_mode_waits_and_catches_up():
