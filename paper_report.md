@@ -4,19 +4,19 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,484.00 |
-| Marktwert Portfolio | 2,175.86 | 2,063.59 |
-| Liquidität (Cash) | 7,838.01 | 7,433.57 |
-| **Depotwert gesamt** | **10,013.87** | **9,497.16** |
+| Startkapital | 10,000.00 | 9,488.00 |
+| Marktwert Portfolio | 2,175.86 | 2,064.46 |
+| Liquidität (Cash) | 7,838.01 | 7,436.70 |
+| **Depotwert gesamt** | **10,013.87** | **9,501.16** |
 | **Performance seit Start** | **+13.87 (+0.14 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | -0.55 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9488 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.33
-- MSFT (aufwaerts): hold – Kurs 457.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Meinung des Analysten, keine direkt anstehenden Firmenereignisse.)
-- NVDA (abwaerts): hold – Kurs 134.85; 4 neue Meldung(en), Sprachmodell: neu_pruefen (Nvidia hat seine schlechtesten Ergebnisse seit 2022 und gibt ein $95-Warning, was das Geschäft potenziell beeinträchtigen könnte.)
-- AMZN (aufwaerts): hold – Kurs 270.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt auf Amazon einwirkenden negative Nachrichten.)
+- MSFT (aufwaerts): hold – Kurs 457.31
+- NVDA (abwaerts): hold – Kurs 134.85
+- AMZN (aufwaerts): hold – Kurs 270.02
 - GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 - SH (seitwaerts): hold – Kurs 33.98
 - PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 389.99
+- TSLA (seitwaerts): hold – Kurs 389.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Neues Roboterspielzeug von Tesla hat positive Aufmerksamkeit, aber keine direkte Kurswirkung.)
 - PLTR (aufwaerts): hold – Kurs 210.54
-- COIN (abwaerts): hold – Kurs 94.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Prognose für Bitcoin hat keinen direkten Einfluss auf COIN.)
-- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine firmenspezifischen Ereignisse, nur allgemeine Marktbewegungen.)
+- COIN (abwaerts): hold – Kurs 94.46
+- AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
 - HD (abwaerts): hold – Kurs 319.86
