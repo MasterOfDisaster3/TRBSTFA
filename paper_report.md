@@ -5,38 +5,38 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,483.00 |
-| Marktwert Portfolio | 571.11 | 541.59 |
+| Marktwert Portfolio | 573.26 | 543.62 |
 | Liquidität (Cash) | 9,435.28 | 8,947.47 |
-| **Depotwert gesamt** | **10,006.39** | **9,489.06** |
-| **Performance seit Start** | **+6.39 (+0.06 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -1.00 % | |
+| **Depotwert gesamt** | **10,008.54** | **9,491.10** |
+| **Performance seit Start** | **+8.54 (+0.09 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.90 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9483 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 336.29
-- MSFT (aufwaerts): hold – Kurs 454.08
-- NVDA (abwaerts): hold – Kurs 134.23
-- AMZN (aufwaerts): hold – Kurs 268.34
-- GOOGL (abwaerts): hold – Kurs 278.42
-- META (aufwaerts): hold – Kurs 694.85
-- JPM (seitwaerts): hold – Kurs 304.42
-- XOM (aufwaerts): hold – Kurs 162.75
+- AAPL (aufwaerts): hold – Kurs 336.65
+- MSFT (aufwaerts): hold – Kurs 455.07
+- NVDA (abwaerts): hold – Kurs 134.50
+- AMZN (aufwaerts): hold – Kurs 268.83
+- GOOGL (abwaerts): hold – Kurs 278.89
+- META (aufwaerts): hold – Kurs 696.57
+- JPM (seitwaerts): hold – Kurs 304.53
+- XOM (aufwaerts): hold – Kurs 162.80
 - KO (aufwaerts): hold – Kurs 93.24
-- SPY (seitwaerts): hold – Kurs 720.16
-- SH (volatil): hold – Kurs 34.10
-- PSQ (seitwaerts): hold – Kurs 27.22
-- ANT (ipo): hold – IPO: abwarten – Kurs 142.78 außerhalb der Kaufzone 148.95–151.54, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.00
-- PLTR (aufwaerts): hold – Kurs 208.46
-- COIN (abwaerts): hold – Kurs 93.47
-- AMD (seitwaerts): hold – Kurs 461.55
-- SMCI (abwaerts): hold – Kurs 25.36; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Neues AI Storage Hardware von SMCI wurde vorgestellt, ob dies langfristig positiv einwirkt, muss geprüft werden.)
+- SPY (seitwaerts): hold – Kurs 720.93
+- SH (seitwaerts): hold – Kurs 34.08
+- PSQ (seitwaerts): hold – Kurs 27.19
+- ANT (ipo): hold – IPO: abwarten – Kurs 143.32 außerhalb der Kaufzone 149.01–151.65, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.36; 1 neue Meldung(en), Sprachmodell: unveraendert (Tom Lee hat keine direkten negative Prognose für Tesla gegeben.)
+- PLTR (aufwaerts): hold – Kurs 208.83
+- COIN (abwaerts): hold – Kurs 93.54
+- AMD (seitwaerts): hold – Kurs 462.86
+- SMCI (abwaerts): hold – Kurs 25.41
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 142.78 | 571.11 | -5.08 |
+| ANT | 4 | 150.42 | 143.32 | 573.26 | -4.72 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
