@@ -1,4 +1,4 @@
-# Paper-Trading 2026-12-30 (Spielgeld, keine echten Orders)
+# Paper-Trading 2026-12-31 (Spielgeld, keine echten Orders)
 
 Depot eröffnet am 2026-12-20.
 
@@ -13,23 +13,23 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9433 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 339.98; 1 neue Meldung(en), Sprachmodell: unveraendert (Spezifisches Preisniveau von Samsung auf Apple hat keinen breiten Einfluss.)
-- MSFT (aufwaerts): hold – Kurs 462.17; 3 neue Meldung(en), Sprachmodell: unveraendert (Keine offiziell angekündigten Ereignisse oder kursrelevanten Informationen.)
-- NVDA (volatil): hold – Kurs 136.67; 3 neue Meldung(en), Sprachmodell: unveraendert (Positivere Schlagzeilen in der AI-Branche und keine konkreten negativen Faktoren.)
+- AAPL (aufwaerts): hold – Kurs 339.98
+- MSFT (aufwaerts): hold – Kurs 462.17
+- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine spezifischen Firmenereignisse, lediglich allgemeine Techn-Marktdepression.)
 - AMZN (aufwaerts): hold – Kurs 271.84
-- GOOGL (abwaerts): hold – Kurs 282.05; 4 neue Meldung(en), Sprachmodell: unveraendert (Keine klaren negative Tendenzen für Google.)
+- GOOGL (abwaerts): hold – Kurs 282.05
 - META (aufwaerts): hold – Kurs 705.19
 - JPM (seitwaerts): hold – Kurs 308.22
 - XOM (aufwaerts): hold – Kurs 161.81
 - KO (aufwaerts): hold – Kurs 94.11
-- SPY (seitwaerts): hold – Kurs 729.61
+- SPY (seitwaerts): hold – Kurs 729.61; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine eindeutig negativen Nachrichten für SPY.)
 - SH (seitwaerts): hold – Kurs 33.65
 - PSQ (abwaerts): hold – Kurs 26.76
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 387.54; 4 neue Meldung(en), Sprachmodell: unveraendert (Keine neuen firmenbezogenen Ereignisse, nur allgemeine Marktprognosen und Kommentare.)
+- TSLA (seitwaerts): hold – Kurs 387.54; 3 neue Meldung(en), Sprachmodell: unveraendert (Positivere Schlagzeilen und stabile Makrolage unterstreichen die positive Lage.)
 - PLTR (aufwaerts): hold – Kurs 212.92
 - COIN (abwaerts): hold – Kurs 93.30
-- AMD (aufwaerts): hold – Kurs 473.05; 1 neue Meldung(en), Sprachmodell: unveraendert (neutrale Entwicklungspotenziale für AMD)
+- AMD (aufwaerts): hold – Kurs 473.05
 - SMCI (abwaerts): hold – Kurs 26.07
 
 ## Portfolio (gehaltene Wertpapiere)
