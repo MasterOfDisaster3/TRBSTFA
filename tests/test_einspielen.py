@@ -108,7 +108,7 @@ class World:
                                 restart=self.restart, build=self.build, wait=0.5, **more)
 
     def run(self, mode="abends", **more):
-        return einspielen.locked(self.setup(**more), lambda s: einspielen.run(s, mode))
+        return einspielen.locked(self.setup(**more), lambda s: einspielen.run(s, mode), einspielen.copy_private)
 
     def back(self, target=None):
         return einspielen.locked(self.setup(), lambda s: einspielen.go_back(s, target))
@@ -371,6 +371,32 @@ def test_a_failed_precheck_never_restarts_even_on_the_same_commit(world, fall, m
     assert world.started == [world.first] and "Rückweg" not in world.log()
 
 
+@pytest.mark.parametrize("fall", ["offener Wechsel", "Verweis", "Abschluss"])
+def test_a_failed_save_neither_restarts_nor_publishes(world, fall):
+    """Auftrag: Was sich nicht speichern oder umstellen lässt, startet nichts neu und gilt nicht als eingespielt."""
+    new = world.commit({"neu.txt": "1"})
+    replace, failed = os.replace, []
+
+    def full(source, target):
+        name = Path(target).name
+        notes = json.loads(Path(source).read_text()) if name == einspielen.STATE else {}
+        hit = {"offener Wechsel": bool(notes.get("offen")), "Verweis": name == "aktuell", "Abschluss": notes.get("fassung") == new}[fall]
+        if hit and not failed:
+            failed.append(name)
+            raise OSError("kein Platz")
+        replace(source, target)
+    with mock.patch.object(einspielen.os, "replace", full):
+        assert world.run() == 1
+    state = world.bot / "data" / einspielen.STATE
+    saved = json.loads(state.read_text()) if state.exists() else {}
+    assert failed and "Rückweg" not in world.log()
+    assert (world.program / "dienst").resolve().name == world.first and world.branch() != new
+    if fall == "Abschluss":
+        assert saved["offen"]["neu"] == new  # der nächste Lauf holt erst die bestätigte Fassung zurück
+    else:
+        assert world.started == [world.first] and world.head() == world.first and not saved.get("offen")
+
+
 @pytest.mark.parametrize("weg", ["Rückweg von Hand", "Abbruch nach dem Abschluss"])
 def test_the_installer_follows_the_confirmed_version(world, weg):
     """Aufbauentscheidung: Der Dienst läuft aus der bestätigten Fassung, ohne dafür den Bot neu zu starten."""
@@ -392,11 +418,15 @@ def test_the_installer_follows_the_confirmed_version(world, weg):
     assert service() == world.first and world.run() == 0 and service() == new and len(world.started) == starts
 
 
-def test_a_way_back_cut_short_still_blocks_the_faulty_version(world):
+@pytest.mark.parametrize("schaden", ["config.toml", "Buch abgeschnitten", "Buch fehlt"])
+def test_a_way_back_cut_short_still_blocks_the_faulty_version(world, schaden):
     """Auftrag: Rückweg. Der schon festgestellte Datenfehler überlebt den Abbruch."""
     assert world.run() == 0
     new = world.commit({"neu.txt": "1"})
-    world.side_effect = lambda commit: commit == new and (world.bot / "config.toml").write_text("anders\n")
+    book = world.bot / "state" / "broker.json"
+    damage = {"config.toml": lambda: (world.bot / "config.toml").write_text("anders\n"),
+              "Buch abgeschnitten": lambda: book.write_text("{"), "Buch fehlt": book.unlink}[schaden]
+    world.side_effect = lambda commit: commit == new and damage()
 
     def cut(*_, **__):
         raise PowerCut
@@ -406,13 +436,43 @@ def test_a_way_back_cut_short_still_blocks_the_faulty_version(world):
     assert world.head() == world.first == world.started[-1] and "gesperrt" in world.log() and world.started.count(new) == 1
 
 
-def test_the_way_back_by_hand_needs_no_github(world):
+@pytest.mark.parametrize("github", ["lehnt ab", "schweigt"])
+def test_the_way_back_by_hand_needs_no_github(world, github):
+    """Auftrag: Rückweg von Hand, nie zur Handelszeit: Auf GitHub wartet er erst, wenn die vorige Fassung läuft."""
     new = world.commit({"neu.txt": "1"})
     assert world.run() == 0
     sh(world.setup().repo, "remote", "set-url", "origin", str(world.program / "weg.git"))
-    assert world.back() == 1  # nur der Zweig betrieb bleibt offen und wird gemeldet
+    fetch = einspielen.fetch
+
+    def silent(setup):
+        world.now = world.now.replace(day=31, hour=15, minute=30)  # die Netzfrist lief bis zum Handelsbeginn
+        fetch(setup)
+    world.now = world.now.replace(day=31, hour=15, minute=15)
+    with mock.patch.object(einspielen, "fetch", silent if github == "schweigt" else fetch):
+        assert world.back() == 1  # nur der Zweig betrieb bleibt offen und wird gemeldet
     assert world.head() == world.first == world.started[-1] != new
     assert "GitHub nicht erreichbar" in world.log() and "noch nicht nachgeführt" in world.log()
+
+
+def test_a_version_published_since_the_last_run_does_not_undo_the_way_back(world):
+    """Auftrag: Rückweg von Hand. Auch was dieser Rechner erst danach von GitHub erfährt, spielt der nächste Lauf nicht ein."""
+    world.commit({"neu.txt": "1"})
+    assert world.run() == 0
+    newer = world.commit({"neu.txt": "2"})
+    assert world.back() == 0 and world.run() == 0, world.log()
+    assert world.head() == world.first and newer not in world.started
+
+
+@pytest.mark.parametrize("befehl", ["lauf", "zurueck"])
+def test_each_command_settles_with_github_once(world, befehl):
+    """Auftrag: ein Abschluss je Lauf. Ein zweiter Abruf wartete noch einmal die Netzfrist ab oder machte den fertigen Lauf rot."""
+    world.commit({"neu.txt": "1"})
+    assert world.run() == 0
+    world.commit({"neu.txt": "2"})
+    real, asked = einspielen.publish, []
+    with mock.patch.object(einspielen, "publish", lambda s: asked.append(1) or real(s)):
+        assert (world.run() if befehl == "lauf" else world.back()) == 0, world.log()
+    assert asked == [1]
 
 
 def test_the_stand_in_branch_does_not_wait_for_the_second_copy(world, tmp_path):
@@ -424,25 +484,35 @@ def test_the_stand_in_branch_does_not_wait_for_the_second_copy(world, tmp_path):
     assert seen == [new]
 
 
-def test_a_check_of_the_copy_that_hangs_gives_the_bot_back_its_lock(world, monkeypatch):
-    """Aufbauentscheidung: kurze Pause. Die Frist gilt für den ganzen Schritt, nicht nur für rsync."""
+@pytest.mark.parametrize("stelle", ["Prüfung", "Abschluss"])
+def test_a_backup_that_hangs_outside_rsync_gives_the_bot_back_its_lock(world, stelle, monkeypatch):
+    """Aufbauentscheidung: kurze Pause. Die Frist gilt für den ganzen Schritt, und was sie riss, gilt auch später nicht als fertig."""
     world.commit({"neu.txt": "1"})
     monkeypatch.setattr(einspielen, "PAUSE", 1)
-    hang, check = threading.Event(), einspielen.unreadable
+    hang, check, rename = threading.Event(), einspielen.unreadable, Path.rename
     late = []
 
-    def stuck(*args):
+    def wait():
         hang.wait(10)
         late.append(threading.current_thread())
+
+    def stuck_check(*args):
+        wait()
         return check(*args)
-    with mock.patch.object(einspielen, "unreadable", stuck):
+
+    def stuck_rename(path, target):
+        if path.name.endswith("-unvollstaendig") and not late:
+            wait()
+        return rename(path, target)
+    stuck = mock.patch.object(einspielen, "unreadable", stuck_check) if stelle == "Prüfung" else mock.patch.object(Path, "rename", stuck_rename)
+    with stuck:
         assert world.run() == 1
         assert free(world.bot) and world.started == [world.first] and "dauert länger als 1 s" in world.log()
         hang.set()
         while not late:
             time.sleep(0.01)
         late[0].join()
-    assert all(p.name.endswith("-unvollstaendig") for p in world.backups.iterdir())
+    assert all(p.name.endswith("-unvollstaendig") for p in world.backups.iterdir()) and "Gesichert:" not in world.log()
 
 
 def test_missing_packages_leave_the_bot_alone(world):
@@ -701,6 +771,26 @@ def test_a_hanging_second_target_ends_the_run_and_frees_the_way_back(world, tmp_
         assert world.run(private=target) == 1
     assert world.head() == new and free(world.bot)
     assert world.back() == 0, world.log()
+    assert world.head() == world.first
+
+
+def test_a_second_target_that_hangs_before_the_copy_frees_the_way_back(world, tmp_path, monkeypatch):
+    """Auftrag: Rückweg von Hand. Ein eingehängter Ordner kann schon beim Anlegen hängen, nicht erst in rsync."""
+    world.commit({"neu.txt": "1"})
+    target = tmp_path / "ablage" / "trbstfa"
+    target.parent.mkdir()
+    monkeypatch.setattr(einspielen, "COPY", 0.2)
+    hang, mkdir = threading.Event(), Path.mkdir
+
+    def stuck(path, *args, **more):
+        if path.is_relative_to(target):
+            hang.wait(10)
+        return mkdir(path, *args, **more)
+    with mock.patch.object(Path, "mkdir", stuck):
+        started = time.monotonic()
+        assert world.run(private=target) == 1 and time.monotonic() - started < 8
+        assert world.back() == 0, world.log()
+        hang.set()
     assert world.head() == world.first
 
 

@@ -52,7 +52,7 @@ class Halt(Exception):
 
 
 class Deviation(Halt):
-    """Die neue Fassung hat Daten verändert: Das liegt an ihr, auch wenn der Rückweg erst später gelingt."""
+    """Die neue Fassung hat Daten verändert oder unlesbar gemacht: Das liegt an ihr, auch wenn der Rückweg erst später gelingt."""
 
 
 def restart_service(label: str) -> None:
@@ -104,10 +104,11 @@ def say(s: Setup, text: str) -> None:
 
 
 def remember(s: Setup, **changes) -> None:
-    s.notes.update(changes)
+    notes = s.notes | changes
     tmp = s.data / f"{STATE}.neu"
-    tmp.write_text(json.dumps(s.notes, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.write_text(json.dumps(notes, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, s.data / STATE)
+    s.notes = notes  # erst jetzt: Danach richten sich Neustart, `dienst` und betrieb
 
 
 # Zeit
@@ -346,6 +347,9 @@ def copy_all(s: Setup, commit: str, end: float) -> Path:
     if time.monotonic() >= end:  # der Bot bucht womöglich schon wieder, die Kopie gilt dann nicht als vollständig
         raise Halt("Die Sicherung wurde nicht rechtzeitig fertig.")
     partial.rename(s.backups / name)
+    if time.monotonic() >= end:  # das Umbenennen selbst hing, der Lauf hat die Sicherung schon als gescheitert behandelt
+        (s.backups / name).rename(partial)
+        raise Halt("Die Sicherung wurde nicht rechtzeitig fertig.")
     say(s, f"Gesichert: {name}")
     return s.backups / name
 
@@ -364,19 +368,23 @@ def copy_private(s: Setup) -> bool:
     """Private Daten an den zweiten Ort, nur die in PRIVATE genannten. Dort wird nichts gelöscht."""
     if not s.private:
         return True
-    names = list(PRIVATE)
-    if any((s.data / ACCOUNTS).glob("*")):  # dann steht in den Trainingsdaten auch das Depot eines Brokerkontos
-        names.remove("training")
     try:
-        if not s.private.parent.is_dir():  # zum Beispiel ein nicht eingehängtes Laufwerk, dort nichts anlegen
-            raise Halt(f"{s.private.parent} gibt es nicht")
-        (s.private / "data").mkdir(parents=True, exist_ok=True)
-        if found := [s.data / n for n in names if (s.data / n).exists()]:
-            rsync(found, s.private / "data", *(f"--exclude={p}" for p in PRIVATE_OFF), timeout=COPY)
+        bounded(lambda: copy_second(s), COPY)  # auch ein hängendes Laufwerk gibt die Einspielsperre wieder frei
     except (Halt, OSError) as exc:
         say(s, f"Zweite Sicherung der privaten Daten fehlgeschlagen: {exc}")
         return False
     return True
+
+
+def copy_second(s: Setup) -> None:
+    names = list(PRIVATE)
+    if any((s.data / ACCOUNTS).glob("*")):  # dann steht in den Trainingsdaten auch das Depot eines Brokerkontos
+        names.remove("training")
+    if not s.private.parent.is_dir():  # zum Beispiel ein nicht eingehängtes Laufwerk, dort nichts anlegen
+        raise Halt(f"{s.private.parent} gibt es nicht")
+    (s.private / "data").mkdir(parents=True, exist_ok=True)
+    if found := [s.data / n for n in names if (s.data / n).exists()]:
+        rsync(found, s.private / "data", *(f"--exclude={p}" for p in PRIVATE_OFF), timeout=COPY)
 
 
 # Vergleich
@@ -399,6 +407,14 @@ def differences(before: dict, after: dict) -> list[str]:
     return [n for n in before | after if (not after[n].startswith(before[n]) if n in RECORDS else after.get(n) != before.get(n))]
 
 
+def deviations(before: dict, bot: Path) -> list[str]:
+    """Wie differences; ein Buch, das sich nicht mehr lesen lässt, ist selbst eine Abweichung."""
+    try:
+        return differences(before, snapshot(bot))
+    except (OSError, ValueError) as broken:
+        return [str(broken)]
+
+
 # Umstellen
 
 def in_window(s: Setup) -> None:
@@ -415,9 +431,14 @@ def start(s: Setup, commit: str, switch: dict | None = None) -> tuple[int, tuple
     """Verweis umsetzen und Dienst neu starten, nur bei angehaltenem Bot. Gibt zurück, ab wo der neue Start zu erkennen ist."""
     in_window(s)  # das Warten auf den Bot und die Sicherung dauern, inzwischen kann die Börse offen sein
     log = s.bot / "logs" / "watch.log"
+    previous = s.notes.get("offen")
     if switch:
         remember(s, offen=switch)  # bricht der Lauf ab, kennt der nächste die letzte bestätigte Fassung
-    relink(s.current, s.release(commit))
+    try:
+        relink(s.current, s.release(commit))
+    except OSError:
+        remember(s, offen=previous)  # nichts umgestellt, also steht auch kein Wechsel offen
+        raise
     mark = log.stat().st_size if log.exists() else 0, registration(s)
     s.restart(s.label)
     return mark
@@ -472,7 +493,7 @@ def change(s: Setup, old: str, new: str, tested: bool = False, leaving: tuple = 
             before = snapshot(s.bot)  # nach der letzten Buchung des alten Bots, vor der ersten des neuen
             mark = start(s, new, switch)
         await_pass(s, new, mark)
-        if changed := differences(before, snapshot(s.bot)):
+        if changed := deviations(before, s.bot):
             raise Deviation(f"Nach dem Neustart weicht ab: {', '.join(changed)}.")
     except Exception as exc:
         if s.notes.get("offen") is not switch:  # nichts umgestellt, also auch kein Neustart als Rückweg
@@ -481,11 +502,7 @@ def change(s: Setup, old: str, new: str, tested: bool = False, leaving: tuple = 
         if isinstance(exc, Deviation):  # wird der Rückweg unterbrochen, bleibt new trotzdem als fehlerhaft bekannt
             remember(s, offen={**switch, "fehler": True})
         way_back(s, old, block=(new,))  # nur wenn die alte läuft: sonst lag es nicht an der neuen
-        try:
-            changed = differences(before, snapshot(s.bot))
-        except (OSError, ValueError) as broken:
-            changed = [str(broken)]
-        if changed:
+        if changed := deviations(before, s.bot):
             say(s, f"BOT PRÜFEN: Die Daten weichen ab ({', '.join(changed)}). Sie bleiben, wie sie sind.")
         return False
     remember(s, offen=None, fassung=new, vorige=old, bestaetigt=[*s.notes.get("bestaetigt", []), old, new][-20:],
@@ -531,11 +548,7 @@ def go_back(s: Setup, target: str | None) -> bool:
     if not target and (offen := s.notes.get("offen")):  # ein abgebrochener Wechsel: zurück heißt zur letzten bestätigten Fassung
         way_back(s, offen["alt"], block=(offen["neu"],))
         return True
-    try:
-        fetch(s)
-    except (Halt, subprocess.TimeoutExpired) as exc:  # was bestätigt lief, liegt samt Paketen hier
-        say(s, f"GitHub nicht erreichbar, der Rückweg nimmt den Stand von hier: {exc}")
-    head, newest = s.head(), rev(s, "refs/remotes/origin/main")
+    head = s.head()
     target = target or s.notes.get("vorige")
     if not target:
         raise Halt("Keine vorige Fassung bekannt, bitte eine nennen.")
@@ -547,7 +560,20 @@ def go_back(s: Setup, target: str | None) -> bool:
     fallback = (s.notes.get("offen") or {}).get("alt") or head
     # Was schon einmal bestätigt lief, braucht keine Tests: Rote Tests von damals dürfen den Rückweg nicht aufhalten.
     # leaving: sonst hebt der nächste Lauf den Rückweg gleich wieder auf
-    return change(s, fallback, target, tested=target in s.notes.get("bestaetigt", []), leaving=(head, newest))
+    # Bis zum Umschalten ohne Netz: Ein schweigendes GitHub schöbe den Rückweg sonst in die Handelszeit
+    if not change(s, fallback, target, tested=target in s.notes.get("bestaetigt", []), leaving=(head, newest_main(s))):
+        return False
+    try:
+        fetch(s)
+    except (Halt, subprocess.TimeoutExpired) as exc:
+        say(s, f"GitHub nicht erreichbar, gesperrt ist nur, was hier schon bekannt war: {exc}")
+    remember(s, gesperrt=[*s.notes.get("gesperrt", []), newest_main(s)])
+    return True
+
+
+def newest_main(s: Setup) -> str:
+    """Stand von origin/main beim letzten Abruf."""
+    return rev(s, "refs/remotes/origin/main")
 
 
 def set_up(s: Setup, url: str) -> bool:
@@ -567,32 +593,27 @@ def set_up(s: Setup, url: str) -> bool:
 
 
 def run(s: Setup, mode: str) -> bool:
-    """Ein Lauf des Dienstes: einspielen oder nur sichern, dazu immer die zweite Sicherung der privaten Daten."""
+    """Ein Lauf des Dienstes: einspielen oder nur sichern."""
     ok = True
-    try:
-        offen = s.notes.get("offen")  # ein abgebrochener Wechsel: erst die bestätigte Fassung, dann alles Weitere
-        if offen and mode != "sichern":
-            clean(s)
-            way_back(s, offen["alt"], block=(offen["neu"],) if offen.get("fehler") else ())
-        if mode == "sichern":
-            if offen:  # ohne Frage wird in diesem Modus nichts neu gestartet
-                say(s, f"BOT PRÜFEN: Ein Wechsel auf {offen['neu'][:7]} ist offen. Hier wird nur gesichert, der Rückweg ist `zurueck` oder ein Lauf, der einspielt.")
-                ok = False
-            clean(s)  # der Bot steht während der Sicherung
-            with paused(s):
-                backup(s, s.head())
-        elif due(mode, s.clock(), s.notes.get("geprueft")):
-            ok = install(s)
-            remember(s, geprueft=s.clock().isoformat(timespec="seconds"))
-    finally:
-        ok = attempt(s, follow) and ok
-        ok = attempt(s, publish) and ok  # die Vertretung wartet nicht auf die zweite Kopie
-        ok = copy_private(s) and ok
+    offen = s.notes.get("offen")  # ein abgebrochener Wechsel: erst die bestätigte Fassung, dann alles Weitere
+    if offen and mode != "sichern":
+        clean(s)
+        way_back(s, offen["alt"], block=(offen["neu"],) if offen.get("fehler") else ())
+    if mode == "sichern":
+        if offen:  # ohne Frage wird in diesem Modus nichts neu gestartet
+            say(s, f"BOT PRÜFEN: Ein Wechsel auf {offen['neu'][:7]} ist offen. Hier wird nur gesichert, der Rückweg ist `zurueck` oder ein Lauf, der einspielt.")
+            ok = False
+        clean(s)  # der Bot steht während der Sicherung
+        with paused(s):
+            backup(s, s.head())
+    elif due(mode, s.clock(), s.notes.get("geprueft")):
+        ok = install(s)
+        remember(s, geprueft=s.clock().isoformat(timespec="seconds"))
     return ok
 
 
-def locked(s: Setup, action: Callable[[Setup], bool]) -> int:
-    """Nur ein Lauf zur Zeit. Jedes Ende steht im Protokoll in data."""
+def locked(s: Setup, action: Callable[[Setup], bool], then: Callable[[Setup], bool] | None = None) -> int:
+    """Nur ein Lauf zur Zeit. Jedes Ende steht im Protokoll in data. then läuft nach dem Abschluss, die Vertretung wartet nicht darauf."""
     s.data.mkdir(parents=True, exist_ok=True)
     for folder in (s.backups, s.private):
         if folder and any(folder.is_relative_to(source) for source in (s.program, s.bot)):
@@ -606,7 +627,10 @@ def locked(s: Setup, action: Callable[[Setup], bool]) -> int:
         s.notes = load(s.data / STATE, {})
         ok = attempt(s, action)
         ok = attempt(s, follow) and ok
-        return 0 if attempt(s, publish) and ok else 1  # auch nach einem Halt: GitHub zeigt, was hier läuft
+        ok = attempt(s, publish) and ok  # auch nach einem Halt: GitHub zeigt, was hier läuft
+        if then:
+            ok = then(s) and ok
+        return 0 if ok else 1
     finally:
         lock.close()
 
@@ -642,7 +666,7 @@ def main(argv: list[str] | None = None) -> int:
               backups=Path(a.sicherungen).expanduser().resolve() if a.sicherungen else bot.parent / f"{bot.name}-Sicherungen",
               private=Path(a.privat_ziel).expanduser().resolve() if a.privat_ziel else None, label=a.dienst)
     actions = {"lauf": lambda s: run(s, a.modus), "zurueck": lambda s: go_back(s, a.fassung), "einrichten": lambda s: set_up(s, a.quelle)}
-    return locked(s, actions[a.command])
+    return locked(s, actions[a.command], copy_private if a.command == "lauf" else None)
 
 
 if __name__ == "__main__":
