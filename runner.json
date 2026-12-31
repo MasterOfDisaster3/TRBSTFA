@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9433999907106353,
+  "fx_rate_to_eur": 0.9436000253768165,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4854,6 +4854,10 @@
     {
       "time": "2026-12-31T10:27:15+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T10:32:11+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5474,7 +5478,7 @@
       "76a48f8d-2829-3d37-bb39-65999656988f",
       "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
       "db270d58-b384-3623-b1f1-d8c0dfba7dce",
-      "56b8ff37-e3c1-323e-9ddc-7024f5de3e7d",
+      "058b80b1-1ef9-3ce2-b8d6-eee7f421c0c8",
       "f3550f13-0b63-357a-aa62-3683ece538dd",
       "92e506ff-4e04-32ed-b301-304a9aa00cd6",
       "80e39833-331e-342a-b1b9-588171e7200c",
@@ -5485,6 +5489,7 @@
       "80063ef1-466d-30af-856c-2399fed6cd3f",
       "a94a5cd5-f157-3161-bdfe-5b130980097b",
       "f3dd67ae-7f84-3a78-82db-d35ded47666b",
+      "56b8ff37-e3c1-323e-9ddc-7024f5de3e7d",
       "eba85a11-05fc-341a-9d50-282d8884ba87",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
       "9bed433c-c5fe-323e-9d30-6fcccfa9d68a",
@@ -5763,8 +5768,7 @@
       "898f95f4-d1bc-4978-a1b4-5667d0237549",
       "930185db-5b3e-323a-b02a-17f8fbf2e567",
       "2889b8eb-1f4c-35e9-aa85-8a04825d5a1b",
-      "cde6db55-e8af-3728-b902-2407a351c9fe",
-      "f26194a6-cf70-3654-9ba2-cc317626079f"
+      "cde6db55-e8af-3728-b902-2407a351c9fe"
     ],
     "AMZN": [
       "b6a3b2d0-b586-3900-92bd-49bd42ccabb0",
@@ -8060,15 +8064,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-30T18:52:34+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2026-12-30T18:57:23+00:00",
       "symbol": "NVDA",
       "decision": "neu_pruefen",
@@ -9975,6 +9970,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T10:31:53+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10046,7 +10050,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T10:27:15+00:00",
+    "time": "2026-12-31T10:32:11+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
