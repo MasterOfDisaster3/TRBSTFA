@@ -4,39 +4,39 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,463.00 |
-| Marktwert Portfolio | 575.92 | 544.99 |
-| Liquidität (Cash) | 9,435.28 | 8,928.60 |
-| **Depotwert gesamt** | **10,011.20** | **9,473.60** |
-| **Performance seit Start** | **+11.20 (+0.11 %)** | |
+| Startkapital | 10,000.00 | 9,466.00 |
+| Marktwert Portfolio | 576.75 | 545.95 |
+| Liquidität (Cash) | 9,435.28 | 8,931.43 |
+| **Depotwert gesamt** | **10,012.03** | **9,477.39** |
+| **Performance seit Start** | **+12.03 (+0.12 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | -0.75 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9463 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9466 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (abwaerts): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (seitwaerts): hold – Kein Signal
-- PSQ (seitwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Kurs 143.98 außerhalb der Kaufzone 149.07–151.78, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (seitwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 336.52
+- MSFT (aufwaerts): hold – Kurs 456.26
+- NVDA (abwaerts): hold – Kurs 135.12; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein offizielles Ereignis der Firma Nvidia, sondern eine Meinung eines Analysten.)
+- AMZN (aufwaerts): hold – Kurs 268.64
+- GOOGL (abwaerts): hold – Kurs 279.25
+- META (aufwaerts): hold – Kurs 696.89
+- JPM (seitwaerts): hold – Kurs 305.31
+- XOM (aufwaerts): hold – Kurs 162.43; 1 neue Meldung(en), Sprachmodell: unveraendert (Fehlen spezifische Firmenereignisse; Trend im Rohöl-Preis negativ, aber keine direkten negativen Faktoren für XOM.)
+- KO (aufwaerts): hold – Kurs 93.43
+- SPY (seitwaerts): hold – Kurs 721.97
+- SH (seitwaerts): hold – Kurs 34.03
+- PSQ (seitwaerts): hold – Kurs 27.16
+- ANT (ipo): hold – IPO: abwarten – Kurs 144.19 außerhalb der Kaufzone 149.09–151.82, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 383.74
+- PLTR (aufwaerts): hold – Kurs 208.91
+- COIN (abwaerts): hold – Kurs 95.05
+- AMD (seitwaerts): hold – Kurs 462.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Auswirkungen auf AMD.)
+- SMCI (abwaerts): hold – Kurs 25.53
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 143.98 | 575.92 | -4.28 |
+| ANT | 4 | 150.42 | 144.19 | 576.75 | -4.14 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
