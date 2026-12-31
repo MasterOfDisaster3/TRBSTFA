@@ -1,23 +1,23 @@
 {
   "processed": {
-    "AAPL": "2026-12-30",
-    "MSFT": "2026-12-30",
-    "NVDA": "2026-12-30",
-    "AMZN": "2026-12-30",
-    "GOOGL": "2026-12-30",
-    "META": "2026-12-30",
-    "JPM": "2026-12-30",
-    "XOM": "2026-12-30",
-    "KO": "2026-12-30",
-    "SPY": "2026-12-30",
-    "SH": "2026-12-30",
-    "PSQ": "2026-12-30",
-    "ANT": "2026-12-30",
-    "TSLA": "2026-12-30",
-    "PLTR": "2026-12-30",
-    "COIN": "2026-12-30",
-    "AMD": "2026-12-30",
-    "SMCI": "2026-12-30"
+    "AAPL": "2026-12-31",
+    "MSFT": "2026-12-31",
+    "NVDA": "2026-12-31",
+    "AMZN": "2026-12-31",
+    "GOOGL": "2026-12-31",
+    "META": "2026-12-31",
+    "JPM": "2026-12-31",
+    "XOM": "2026-12-31",
+    "KO": "2026-12-31",
+    "SPY": "2026-12-31",
+    "SH": "2026-12-31",
+    "PSQ": "2026-12-31",
+    "ANT": "2026-12-31",
+    "TSLA": "2026-12-31",
+    "PLTR": "2026-12-31",
+    "COIN": "2026-12-31",
+    "AMD": "2026-12-31",
+    "SMCI": "2026-12-31"
   },
   "open": {
     "ANT": {
@@ -124,7 +124,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9485999665729821,
-  "last_equity": 10013.400532775879,
+  "last_equity": 10013.87045388794,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -5361,6 +5361,10 @@
     {
       "time": "2026-12-31T21:02:24+00:00",
       "equity": 10013.4
+    },
+    {
+      "time": "2026-12-31T21:15:11+00:00",
+      "equity": 10013.87
     }
   ],
   "start_capital": 10000.0,
@@ -10608,14 +10612,14 @@
     "ANT": {
       "losses_in_row": 0,
       "last": 144.7,
-      "anchor": 115.92,
+      "anchor": 116.45,
       "zone": [
         149.15,
         151.92
       ],
       "action": "abwarten",
       "why": "Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch",
-      "time": "2026-12-31T21:00:00+00:00"
+      "time": "2026-12-31T14:30:00+00:00"
     }
   },
   "news_block": {
@@ -10629,7 +10633,7 @@
     "PLTR": "2027-01-01",
     "JPM": "2027-01-02"
   },
-  "daily_done": "2026-12-30",
+  "daily_done": "2026-12-31",
   "dip_buys": {},
   "sold_on": {
     "AAPL": "2026-12-21",
@@ -10638,56 +10642,7 @@
     "KO": "2026-12-23",
     "JPM": "2026-12-24"
   },
-  "relab_pending": {
-    "NVDA": {
-      "since": "2026-12-30T23:16:52+00:00",
-      "timeframe": "1d",
-      "count": 3,
-      "reason": "Klage gegen Nvidia suggeriert möglichen Manipulationsschuldsache."
-    },
-    "ANT": {
-      "since": "2026-12-31T00:47:01+00:00",
-      "timeframe": "1d",
-      "count": 7,
-      "reason": "AnthropicFacesQuestionsOverLargeDealdrawsattentiontopotentialissues."
-    },
-    "TSLA": {
-      "since": "2026-12-31T03:47:14+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": "Optimus V3 debütiert: neues Produkt, könnte zukunftsweisend sein."
-    },
-    "GOOGL": {
-      "since": "2026-12-31T05:47:03+00:00",
-      "timeframe": "1d",
-      "count": 4,
-      "reason": "Gemini-Cyberangriff könnte langfristige Auswirkungen auf GOOGL haben."
-    },
-    "SMCI": {
-      "since": "2026-12-31T07:27:09+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": "Neues AI Storage Hardware von SMCI wurde vorgestellt, ob dies langfristig positiv einwirkt, muss geprüft werden."
-    },
-    "COIN": {
-      "since": "2026-12-31T12:17:18+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": "Ein Gerichtsbeschluss behindert die Aktivitäten von Coinbase, was das Unternehmen direkt betrifft."
-    },
-    "JPM": {
-      "since": "2026-12-31T14:22:24+00:00",
-      "timeframe": "1d",
-      "count": 1,
-      "reason": "Celestica hat mehr von JPMorgan abhängig, was potenzielle positive Auswirkungen auf JPM haben könnte."
-    },
-    "MSFT": {
-      "since": "2026-12-31T17:47:05+00:00",
-      "timeframe": "1d",
-      "count": 2,
-      "reason": "Regulative Risiken infolge der AI-Zentralen des Geschäftsführers von Microsoft könnten die Strategie beeinflussen."
-    }
-  },
+  "relab_pending": {},
   "checked": {
     "time": "2026-12-31T21:02:24+00:00",
     "by": "Rechner"

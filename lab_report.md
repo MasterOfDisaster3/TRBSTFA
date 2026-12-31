@@ -1,4 +1,4 @@
-# Laborbericht 2026-12-30 21:19 UTC
+# Laborbericht 2026-12-31 21:19 UTC
 
 Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie auch früher funktioniert?).
 
@@ -76,23 +76,23 @@ Gegenprobe = Netto-Ergebnis in vier früheren Zeitfenstern (hätte die Strategie
 
 ## Nachbetrachtung (Regel)
 
-Neu abgeschlossene Trades: 0, Ergebnis +0.00 USD, Gebühren 0.00 USD.
+Neu abgeschlossene Trades: 0, Ergebnis +0.00 USD, Gebühren 0.35 USD.
 
 ## IPO-Analyse ANT
 
-Seit Börsengang 2026-11-19 (28 Handelstage): Kurs 153.37 USD, Ausgabepreis 83.0 USD (+84.8 %).
-Schwankung (annualisiert) 95 %, durchschnittliche Tagesspanne (ATR) 11.37 USD.
+Seit Börsengang 2026-11-19 (29 Handelstage): Kurs 144.70 USD, Ausgabepreis 83.0 USD (+74.3 %).
+Schwankung (annualisiert) 96 %, durchschnittliche Tagesspanne (ATR) 11.52 USD.
 
 | Marke | USD |
 | --- | --- |
 | Allzeithoch | 161.87 |
-| 5-Tage-Schnitt | 153.57 |
-| 10-Tage-Schnitt | 147.82 |
-| Anker (VWAP seit IPO) | 115.85 |
-| Kaufzone | 147.82–153.57 |
-| Stop-Abstand (2 x ATR) | 22.73 |
+| 5-Tage-Schnitt | 151.92 |
+| 10-Tage-Schnitt | 149.15 |
+| Anker (VWAP seit IPO) | 116.45 |
+| Kaufzone | 149.15–151.92 |
+| Stop-Abstand (2 x ATR) | 23.05 |
 
-**Entscheidung jetzt:** kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.85)
+**Entscheidung jetzt:** abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
 
 **Termine:**
 - 2026-12-21: Aufnahme in den Nasdaq-100 (Indexfonds kaufen vorher, danach oft Gegenbewegung)
@@ -102,55 +102,55 @@ Schwankung (annualisiert) 95 %, durchschnittliche Tagesspanne (ATR) 11.37 USD.
 
 | Strategie | Training % | Test % | Trades Test | max. Rückgang Test % | Kaufen und Halten Test % |
 | --- | --- | --- | --- | --- | --- |
-| sma_cross(5, 20) | +32.5 | -6.5 | 4 | 9.1 | +6.3 |
-| sma_cross(8, 35) | +31.2 | +5.4 | 4 | 8.2 | +6.3 |
-| rsi_reversion(2, 10, 60) | +1.5 | +11.3 | 6 | 1.5 | +6.3 |
-| rsi_reversion(5, 25, 70) | +4.9 | +1.8 | 1 | 0.8 | +6.3 |
-| breakout(20, 10) | +20.8 | -6.8 | 4 | 11.2 | +6.3 |
-| breakout(35, 14) | +23.5 | -11.2 | 4 | 13.7 | +6.3 |
+| sma_cross(5, 20) | +38.1 | -9.2 | 4 | 9.2 | -2.5 |
+| sma_cross(8, 35) | +36.8 | +2.3 | 4 | 8.3 | -2.5 |
+| rsi_reversion(2, 10, 60) | +1.5 | +11.9 | 8 | 2.2 | -2.5 |
+| rsi_reversion(5, 25, 70) | +4.9 | -3.9 | 1 | 7.1 | -2.5 |
+| breakout(20, 10) | +25.9 | -9.5 | 4 | 11.3 | -2.5 |
+| breakout(35, 14) | +28.7 | -13.8 | 4 | 13.8 | -2.5 |
 
 Nullhypothese: IPO-Aufwärtstrend intakt. Widerlegt bei Schluss unter dem Anker oder zwei Verlusttrades in Folge.
 
 
 ## Lagebild (Makro, Geopolitik, Abhängigkeiten)
 
-Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) -9.5 %, Rohöl Brent (BZ=F) -10.1 %, Weizen (ZW=F) +0.9 %, Gold (GC=F) -2.1 %, Erdgas (NG=F) -22.9 %, Volatilitätsindex VIX (^VIX) -2.8 %, US-Zinsen 10 Jahre (^TNX) +0.9 %, Euro in Dollar (EURUSD=X) -1.0 %
+Makro, Veränderung 5 Tage: Rohöl WTI (CL=F) -0.7 %, Rohöl Brent (BZ=F) -0.5 %, Weizen (ZW=F) -1.0 %, Gold (GC=F) -0.8 %, Erdgas (NG=F) -23.9 %, Volatilitätsindex VIX (^VIX) +12.8 %, US-Zinsen 10 Jahre (^TNX) +3.4 %, Euro in Dollar (EURUSD=X) -1.5 %
 
 | Aktie | Einschätzung | Begründung | verfolgt |
 | --- | --- | --- | --- |
-| AAPL | neutral | Die Schlagzeilen weisen weder besonders positive noch negative Trends auf. Apple bezieht sich eher auf spezifische Geschäftsfelder, wie den Markt für Mobilfunkspeicher, was den Kurs verlangsamt, aber keine direkten Bedrohungen darstellt. Im Allgemeinen zeigt der Markt und die verwandten Firmen keine klaren positive oder negativen Trends, die den Kurs von Apple beeinflussen würden. | TSLA, AMZN, NVDA, GOOGL, CL=F, Semiconductor Industry, Electric Vehicles, E-commerce, Cloud Computing |
-| MSFT | neutral | Die Schlagzeilen weisen eine Mischung von positiven und negativen Aspekten auf, aber kein eindeutiger negativer Trend für die nächsten Wochen existiert. Der 5-Tage-Kurs von Microsoft ist stabil, und die makroökonomischen Indikatoren zeigen gemischte Trends, ohne dass ein klarer negativer Einfluss erkennbar ist. | INTC, AMD, GOOGL, AAPL, FB, Semiconductor Supply Chain, Cloud Computing Market Trends, AI and Machine Learning Developments, 5G Technology Advancements |
-| NVDA | positiv | Die Schlagzeilen deuten auf eine positive Stimmung in der AI-Branche hin, die Nvidia positiv beeinflusst. Darüber hinaus gibt es keine konkreten negativen Faktoren, die die Aktie in den nächsten Wochen bedrohen. | AMD, MSFT, INTC, APPL, CL=F, Semikonductoren-Markt, Technologie-Branche, Microchips, Globaler Wirtschaftswuch |
-| AMZN | neutral | Die Schlagzeilen beziehen sich auf verschiedene Themen und haben keinen direkten Einfluss auf die Amazon-Aktie. Der Kurs hat in den letzten 5 Tagen leicht abgenommen, aber das Makroenvironment zeigt gemischte Indikatoren, ohne einen deutlichen Negativimpuls.  | AMZN, AMZN.DE, ADOBE, GOOGL, FB, CL=F, NFTs, Wolkenrechnung, E-Commerce, Versanddienste |
-| GOOGL | neutral | Die Schlagzeilen weisen keinerlei klare negative Tendenzen auf, die den direkten Geschäftsbereich von Google direkt bedrohen würden. Der Fallende Kurs von Google ist im Vergleich zu anderen Tech-Unternehmen eher moderat, was darauf hindeutet, dass die Aktie eine stabilere Entwicklung durchlaufen könnte. | GOOGL, AMZN, FB, NFLX, MSFT, AMD, Cloud-Dienste, E-Commerce, Social Media, Streaming |
-| META | negativ | Meta Faces new scrutiny ahead of crucial hearing and faces challenges in the digital advertising market, which could impact its revenues. The broader tech sector is also experiencing volatility, which may affect Meta's stock performance. | FB, AMZN, NFLX, INTC, CL=F, Technologie-Sektorenbewegung, Digitalisierung, Social Media Regulation, Cloud Computing Trends |
-| JPM | neutral | Die aktuellen Schlagzeilen deuten auf Wachstumspotenziale hin, da JPMorgan Conferenzen bei der Presse vertreten ist. Allerdings zeigen die makroökonomischen Daten ein gemischtes Bild, da das Erdgas-Mineralöl-Index stark abgefallen ist, was in der Bankbranche typisch für eine stärkere Wirtschaft zu sprechen ist. Der derzeitige Kursverlauf ist neutral, was eine stabilere Entwicklung vermuten lässt. | JPM, US-Wirtschaft, Banksolvency, Bonds |
-| XOM | neutral | Der aktuelle Trend im Rohöl-Preis ist negativ, was XOM kurzfristig beeinträchtigen könnte, trotz positiver Nachrichten über Expansionsprojekte. Die geopolitischen Risiken und die Klimapolitik könnten langfristig negative Auswirkungen haben, aber im Moment gibt es keine spezifischen, aktuellen negativen Faktoren, die das Geschäft direkt beeinträchtigen. | CVX, CVX, SLB, BP, CL=F, OIL, Kohlentragbarkeit, Energiepolitik, Klimapolitik |
-| KO | neutral | Der Kurs von Coca-Cola (KO) hat in den letzten 5 Tagen stabil geblieben, was eine positive Indikation ist. Der Schwerpunkt der Schlagzeilen liegt im Vergleich zu Blue Chip-Stocks und Dividenden, was für KO in Ordnung ist, da diese Aspekte für die Firma relevant sind. Das Makroumfeld ist variabel, da es sowohl positive (Gold, Weizen) als auch negative (Rohöl, Erdgas) Indikatoren beinhaltet, was den Kursneutral macht. | AAPL, ADM, PEP, CL=F, OIL, Apple, Sachrahmenpreise, Getränkeindustrie, Ölpreise |
-| SPY | neutral | Die schlagzeilen weisen weder eindeutig positive noch negative Indikationen für die Aktie SPY auf. Die kurzfristigen Kursbewegungen sind flach, und die makroökonomischen Indikatoren weisen auf eine Mischung von positiven und negativen Trends hin, ohne dass ein klarer Einfluss auf SPY deutlich wird. | QQQ, DIA, IWM, TLT, IEF, US-Elektronik-Markt, US-Größen, US-Mid-Cap, Langfristiger-Rate-Index |
-| SH | positiv | Der Fallende US-Markt und die erhöhte Marktangst (VIX) profitieren SH, der täglich das Gegenteil des S&P 500 abbildet. Der Rückgang des Erdgaspreises und die schwebenden geopolitischen Risiken (Anschlag auf Drohnen-Zulieferer) könnten auch zusätzlichen Druck auf den S&P 500 und SH ausüben. | HSY, PG, Zulieferer, Großkunden |
-| PSQ | negativ | Die Schlagzeilen weisen auf negative Entwicklungen im Technologie-Sektor hin, die für PSQ negative Auswirkungen haben könnten. Darüber hinaus gibt es keine positiven Indikatoren, die eine verbesserte Position des Nasdaq-100 vermuten lassen würden. | APPL, GOOGL, NFLX, CL=F, Semikondensator-Markt, Globaler Wirtschaftswachstum, Chinas Wirtschaft, Energiepreisentwicklung |
-| ANT | neutral | Die Schlagzeilen weisen keine direkten, negativen Indikatoren auf, die das Geschäft von Anthropic direkt beeinflussen würden. Der Kurzterminkurs ist positiv, aber das Makroenvironment weist auch einige negativere Tendenzen hin, wie beispielsweise der Erdgas-Kurs. Allerdings sind diese Indikatoren im Moment eher unspezifisch für Anthropic. | ANTG, AMZN, GOOGL, CL=F, OIL, Amazon, Google, Crude Oil Futures, Oil Prices |
-| TSLA | positiv | Die Schlagzeilen weisen auf stärkere Verkaufszahlen und positive Aussagen von Elon Musk hin, was die Zukunftsaussichten von Tesla positiv beeinflusst. Zusätzlich zu den bereits guten Kursentwicklungen in den letzten 5 Tagen gibt es keine konkreten negativen Faktoren, die das Unternehmen direkt treffen. | GM, CATL, GOOGL, CAT, CL=F, elektromobilität, einsparungen und kostenreduktionen, nebenmärkter política, ölpreise |
-| PLTR | neutral | Die Aktie von Palantir Technologies (PLTR) zeigt im Vorteil, aber die Schlagzeilen beziehen sich eher auf Vergleiche mit anderen Unternehmen oder positive Aussichten, was keinen direkten Einfluss auf die Aktie hat. Die Makro-Faktoren wie Erdgas und Rohöl haben keinen direkten Einfluss auf Palantir, da es sich um eine Technologiefirma handelt. | VRTX, ZIOP, SQ, AMD, CL=F, Biotechnologie, Medizintechnik, Mobile Payment, Semikondukteure |
-| COIN | negativ | Die aktuellen Schlagzeilen zeigen, dass Coinbase Probleme hat und TAO Token, ein wichtiger Token, einen erheblichen Rückgang erlebt. Diese negativen Ereignisse könnten die Aktie weiter drücken. | VLSI, AMD, NVDA, CL=F, OIH, Semikonditorbranche, Microchip-Produktion, Energiepreisentwicklung, Semikonditor-Markt |
-| AMD | neutral | Die aktuellen Makroindikatoren haben keine direkten Auswirkungen auf AMD, und die Schlagzeilen verweisen auf zukünftige Entwicklungspotenziale, die aber nicht unbedingt in den kommenden Wochen realisiert werden. | INTC, NVDA, TXN, CL=F, Semikondensatoren, Chip-Markt, Höchsttemperaturöl, Geopolitik |
-| SMCI | neutral | Die Schlagzeilen zeigen gemischte Tendenzen, ohne einen klaren positiven oder negativen Trend. Der Kurs von SMCI hat sich in den letzten fünf Tagen stabil gehalten, und es gibt keine spezifischen Ereignisse oder Entwicklungen, die eindeutig negativ oder positiv einwirken. | SHLD, LLL, HIG, OIH, US-Dollar-Stärke, Hydraulik-Markt, Klimaschutz-Politik, Erdöl-Preise |
+| AAPL | neutral | Apple's performance in the tech sector is mixed, with recent articles focusing on AI and cybersecurity, which could present both opportunities and challenges. The 5-day performance of the stock is slightly negative, but this is not unusual given the market's volatility. | TSLA, GOOGL, AMZN, NFLX, CL=F, Semiconductor Futures, Tech Sector Performance, Consumer Electronics Trends, Electric Vehicle Industry |
+| MSFT | neutral | Die Schlagzeilen und Makrolage deuten weder auf klare positive noch negative Trends hin. Die Verbindung zu anderen Unternehmen, insbesondere zu Intel und AMD, zeigt eher einen stabilen Markt, ohne deutliche Vorteile oder Nachteile für Microsoft. | INTC, AMD, GOOGL, FB, CL=F, Semiconductor Trade War, Cloud Services Market Trends, Global Economic Growth, Tech Regulation and Privacy |
+| NVDA | neutral | Die aktuelle Entwicklung des Erdgases hat nur einen geringen Einfluss auf die Semiconductor- und Technology-Branche, bei der die Firma Nvidia dominierend ist. Der Markt für Druckspeicherchips (Memory Chips) zeigt Anzeichen von Schwierigkeiten, was NVDAs Geschäft potenziell beeinflussen könnte. Allerdings gibt es keine offensichtlichen negativen Faktoren, die die Unternehmensprognose direkt beeinträchtigen. | AMD, MSFT, AAPL, INTC, Semiconductor Industry, Technology Sector Performance, US-China Trade Relations, Memory Chip Market |
+| AMZN | neutral | Die Schlagzeilen beziehen sich hauptsächlich auf allgemeine Markt- und Wirtschaftsthemen, ohne einen direkt auf Amazon einwirkenden Grund zu nennen. Die Kursentwicklung von Amazon im letzten 5 Tagen war gemäß den gegebenen Daten negativ, aber es gibt keine spezifischen negative Nachrichten, die die Aktie negativ beeinflussen würden. | AMZN.DE, NFLX, GOOGL, CL=F, OIL, Konzernzusammenschlüsse, Streaming-Dienste, Wolkenrechnung, Erdölpreise |
+| GOOGL | neutral | Die Schlagzeilen beziehen sich hauptsächlich auf Produkte und Technologien anderer Unternehmen und haben keinen direkten Einfluss auf Google. Der Kurs der Aktie hat in den letzten 5 Tagen gemäßigtes Rückgangs erfahren, was im Rahmen normaler Schwankungen liegt. | GOOGL, GOOGL-C, AMZN, MSFT, FB, Konzernwettbewerb, Wirtschaftswachstum, Digitalisierung, Datenschutzgesetzgebung |
+| META | neutral | Der Kurs von META hat sich in den letzten fünf Tagen nicht signifikant verändert, und es gibt positive Schlagzeilen, die die stabilen Investoren in der AI-Strategie bestätigen. Allerdings gibt es auch keine negative Nachrichten, die einen negativen Einfluss hätten. Der Markt in allgemeiner Perspektive ist auch stabil, da die Volatilität und die US-Zinsen in normalen Grenzen liegen. | FB, AMZN, NFLX, GOOGL, CL=F, Digitalisierung, Digitale Werbung, VR/AR, Chips |
+| JPM | neutral | Der Kurs von JPM hat sich in den letzten fünf Tagen negativ entwickelt, aber der Makroökonomische Hintergrund, insbesondere die Erdgaspreisbewegungen, haben keinen direkten Einfluss auf JPM. Andere Banken wie BAC und MS haben ähnliche Trends, was indirekt JPM zugutekommen kann. Derzeit gibt es keine spezifischen negativen Faktoren, die JPM direkt treffen. | JPM.C, AXP, BAC, MS, CL=F, ES=F, US-Fed-Schlussel, Banken-Sektorsmitteilungen, ölpreise, Energemarkt |
+| XOM | neutral | Die aktuellen Schlagzeilen weisen weder stark positive noch negative Trends auf, die die Aktie ExxonMobil (XOM) direkt und deutlich beeinflussen. Die wöchentliche Entwicklung des Anteils an der Aktie ist positiv, obwohl die makroökonomischen Indikatoren schwankend sind, insbesondere die Erdgaspreise, die stark gefallen sind, was indirekt eine positive Entwicklung für XOM bedeuten könnte, da es sich um eine Öl- und Gasfirma handelt. | CL=F, OXY, CVX, BP, Oleodanken-Spannungen, Energiepreise, Klimapolitik |
+| KO | positiv | Die Schlagzeilen deuten auf stärkere Dividenden und positive langfristige Perspektiven für Coca-Cola hin, während die wirtschaftlichen Indikatoren und die Verbindung zu anderen Aktien wie Apple und PepsiCo neutral oder leicht negativ bleiben. | AAPL, PEP, MNST, CL=F, OIH, Semiconductor shortage, Supply chain disruptions, Consumer spending trends, Interest rates |
+| SPY | neutral | Die Schlagzeilen weisen keine klaren negativen Indikatoren für SPY aus, aber auch keine positiven. Das makroökonomische Szenario zeigt eine Mischung von positiven und negativen Indikatoren, die sich auf verschiedene Aktiensektoren auswirken können, ohne einen klaren Einfluss auf SPY zu haben. | QQQ, DIA, IVV, EFA, US-Economical Indicators, Geopolitical Tensions, Trade War, Interest Rates |
+| SH | neutral | Die Marktangst (VIX) ist niedrig, was SH positiv auswirkt. Allerdings haben die US-Aktien einen geringfügig positiven Trends, was SH negativ beeinflussen könnte, da der S&P 500 steigt. Der Fonds profitiert aber auch von weiteren steigenden Rohstoffpreisen, insbesondere Erdgas, was ein ambivalentes Bild ergeben kann. | HSY, KO, MDLZ, PEP, Corona-Virus-Entwicklung, Hygiene-Produkte, Getränke-Industrie |
+| PSQ | positiv | Die aktuellen makroökonomischen Indikatoren wie die fallenden Rohstoffpreise und die niedrige Volatilität spricht für eine positive Entwicklung. Die Schlagzeilen deuten auf mögliche technologische Herausforderungen hin, was für PSQ als Gegenteil des Nasdaq-100 vorteilhaft ist. | UV, GILD, MRK, CL=F, OIH, US-Präsidialwahlen, Corona-Impfung, Pharmazeutische Marktpreise, Erdölpreise |
+| ANT | neutral | Die Schlagzeilen weisen auf einen Allgemeinfall hin und geben keinen direkten Einblick in die Geschäftsentwicklung von COIN. Die 5-Tage-Kursbewegung von -5.37% ist moderat, aber ohne konkrete negative Faktoren, die das Geschäft von COIN direkt treffen, ist die Einschätzung neutral. | ANTG, CCL, Fintech-Markt, Haushaltskrisen |
+| TSLA | neutral | Die Schlagzeilen deuten auf positive Entwicklungen hin, wie die Debüts von Optimus V3 und die Fortschritte in der Robotik und Autonomie. Allerdings besteht ein Risiko durch die Semikolonien, da diese Themen die volatilitätsempfindliche Aktie beeinflussen können. Die Verbundenheit mit anderen Unternehmen wie CAT, GOOGL und MSFT bleibt neutrale, da die Entwicklung von TSLA unabhängig von diesen Unternehmen ist. | CAT, GOOGL, MSFT, UWTTF, Semiconductor shortages, Electric vehicle sector, Battery technology advancements, Trade tensions |
+| PLTR | positiv | Palantir erzielt kontinuierliche Rekordhöhe und hat starkes Geschäftliche Potential. Die Zusammenhänge zu anderen Aktien sind neutral. | VRTX, AMZN, SHOP, META, TLT, Remote Work Trends, Healthcare Tech, Consumer Spending, Social Media Ad Revenue |
+| COIN | negativ | Der aktuelle Richtungswechsel in mehreren relevanten Märkten und negative Schlagzeilen beeinträchtigen die Aktie von Coinbase. Zudem gibt es Beziehungen zu anderen Unternehmen, die negativ beeinflusst sind. | AMD, NVDA, INTC, CL=F, GC=F, Semikundenschach, Mikroprozessortechnologie, Währungsgold |
+| AMD | negativ | Die Schlagzeilen deuten auf mögliche Herausforderungen hin, insbesondere in Bezug auf den Konkurrenten Intel. Darüber hinaus zeigt der fallende Kurs in den letzten fünf Tagen auf, dass investor sentiment negativ ist. | INTC, NVDA, TSM, CL=F, EURUSD=X, Semikondensatoren, AI und Datenzentren, 5G, Währungsrate EUR/USD |
+| SMCI | neutral | Die Schlagzeilen deuten weder stark positiv noch negativ auf die Zukunft der Aktie ein. Das Unternehmen hat neues AI-Storage-Hardware-Veröffentlichungen, aber es gibt auch Ängste um eine mögliche Verurteilung. Die recenten Kursentwicklungen sind im Bereich des Normalkreises, was keinen klaren Trendsignal erzeugt. | MMM, NEM, ABBV, CL=F, DBC, Deutsche Börse, Metallpreise, Pharmaindustrie, Energiepreise |
 
 ## Vorgemerkte Neuprüfungen erledigt
 
-- MSFT: 10 Meldung(en) seit 2026-12-29T21:46, zuletzt: Mögliche massenhafte Kürzungen bei Microsoft betreffen das Unternehmen direkt und erfordern eine neue Prüfung der Strategie.
-- NVDA: 9 Meldung(en) seit 2026-12-29T21:46, zuletzt: China-Beschränkungen auf Avancierte Mikrochips könnten das Geschäft von Nvidia beeinträchtigen.
-- GOOGL: 8 Meldung(en) seit 2026-12-29T21:46, zuletzt: Fondsinvestor verkaufte Google und investierte in eine Videogames-Plattform.
-- META: 4 Meldung(en) seit 2026-12-30T04:35, zuletzt: Rechtsstreitigkeiten und Mitarbeiterkürzungen haben einen negativen Einfluss auf Meta.
-- AMZN: 2 Meldung(en) seit 2026-12-30T12:07, zuletzt: Künftige Ausgabensteigerung könnte Marktansprüche nicht erfüllen.
-- TSLA: 1 Meldung(en) seit 2026-12-30T14:07, zuletzt: Potentielle Erinnerung von 3,7 Millionen Fahrzeugen könnte Tesla erheblich beeinträchtigen.
-- ANT: 2 Meldung(en) seit 2026-12-30T14:27, zuletzt: Rosenblatt erhöht den Preisziel prognostiziert positive Entwicklung für ANT.
-- PLTR: 1 Meldung(en) seit 2026-12-30T18:57, zuletzt: Firmenereignis, da es sich um eine Analyse der zukünftigen Wachstumschancen handelt.
+- NVDA: 3 Meldung(en) seit 2026-12-30T23:16, zuletzt: Klage gegen Nvidia suggeriert möglichen Manipulationsschuldsache.
+- ANT: 7 Meldung(en) seit 2026-12-31T00:47, zuletzt: AnthropicFacesQuestionsOverLargeDealdrawsattentiontopotentialissues.
+- TSLA: 2 Meldung(en) seit 2026-12-31T03:47, zuletzt: Optimus V3 debütiert: neues Produkt, könnte zukunftsweisend sein.
+- GOOGL: 4 Meldung(en) seit 2026-12-31T05:47, zuletzt: Gemini-Cyberangriff könnte langfristige Auswirkungen auf GOOGL haben.
+- SMCI: 2 Meldung(en) seit 2026-12-31T07:27, zuletzt: Neues AI Storage Hardware von SMCI wurde vorgestellt, ob dies langfristig positiv einwirkt, muss geprüft werden.
+- COIN: 2 Meldung(en) seit 2026-12-31T12:17, zuletzt: Ein Gerichtsbeschluss behindert die Aktivitäten von Coinbase, was das Unternehmen direkt betrifft.
+- JPM: 1 Meldung(en) seit 2026-12-31T14:22, zuletzt: Celestica hat mehr von JPMorgan abhängig, was potenzielle positive Auswirkungen auf JPM haben könnte.
+- MSFT: 2 Meldung(en) seit 2026-12-31T17:47, zuletzt: Regulative Risiken infolge der AI-Zentralen des Geschäftsführers von Microsoft könnten die Strategie beeinflussen.
 
 ## Ideen des Sprachmodells
 
-Basierend auf den gelernten Lehren, werde ich neue Strategien schlagen, die auf größere Kursbewegungen und höhere Gewinntreffer konzentriert sind, um Gebühren zu minimieren. Es wird auch versucht, Schlagzeilen und Nachrichten zu integrieren, die relevant für die Kursentwicklung sind.
+Betrachtungen der Strategie-Berater haben gezeigt, dass die Handelsaktivität in der vergangenen Periode überwiegend durch fehlende relevante Nachrichten und Firmenspezifität beeinträchtigt wurde. Es ist notwendig, neue Strategien zu erarbeiten, die diese Defizite beseitigen können.
 
 
 Jede Idee wurde wie alle Kandidaten im Backtest geprüft; übernommen nur, was besteht (siehe Tabelle oben).

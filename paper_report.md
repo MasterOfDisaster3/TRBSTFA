@@ -5,39 +5,39 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,486.00 |
-| Marktwert Portfolio | 2,175.39 | 2,063.57 |
+| Marktwert Portfolio | 2,175.86 | 2,064.02 |
 | Liquidität (Cash) | 7,838.01 | 7,435.14 |
-| **Depotwert gesamt** | **10,013.40** | **9,498.71** |
-| **Performance seit Start** | **+13.40 (+0.13 %)** | |
+| **Depotwert gesamt** | **10,013.87** | **9,499.16** |
+| **Performance seit Start** | **+13.87 (+0.14 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | -0.55 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9486 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.33
-- MSFT (aufwaerts): hold – Kurs 457.31
-- NVDA (abwaerts): hold – Kurs 134.85
-- AMZN (aufwaerts): hold – Kurs 270.02
-- GOOGL (abwaerts): hold – Kurs 281.25
-- META (aufwaerts): hold – Kurs 703.13
-- JPM (seitwaerts): hold – Kurs 305.30
-- XOM (aufwaerts): hold – Kurs 163.51
-- KO (aufwaerts): hold – Kurs 93.26
-- SPY (seitwaerts): hold – Kurs 723.38
-- SH (seitwaerts): hold – Kurs 33.97
-- PSQ (seitwaerts): hold – Kurs 27.07
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (abwaerts): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (seitwaerts): hold – Im Portfolio, Verkauf am Stop oder am Ziel
+- PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 389.99
-- PLTR (aufwaerts): hold – Kurs 210.54
-- COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37
-- SMCI (abwaerts): hold – Kurs 25.65
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
 | ANT | 4 | 150.42 | 144.70 | 578.80 | -3.80 |
-| SH | 47 | 33.98 | 33.97 | 1,596.59 | -0.02 |
+| SH | 47 | 33.98 | 33.98 | 1,597.06 | +0.01 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
