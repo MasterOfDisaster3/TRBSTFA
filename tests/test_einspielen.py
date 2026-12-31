@@ -1,21 +1,27 @@
 """Einspieldienst (Auftrag „eine Stelle für Änderungen“): nur vorwärts, geprüft, gesichert, mit Rückweg; Daten nie zurück.
 
 Git, rsync und pytest in der Wegwerfkopie sind echt. Nachgestellt sind nur GitHub (ein nacktes Repo daneben) und der Dienst: Er schreibt
-wie `trbstfa watch` seine betrieb.json und sein Protokoll.
+wie `trbstfa watch` seine betrieb.json, hält dessen Sperre, meldet geprüfte Kurse in runner.json und schreibt sein Protokoll.
+Das Bauen einer neuen Paket-Umgebung ist nachgestellt, es bräuchte das Netz.
 """
 
 import json
 import os
 import plistlib
 import re
+import shutil
+import sqlite3
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
 import pytest
 
-from trbstfa import einspielen
+from trbstfa import betrieb, einspielen
+from trbstfa.journal import Journal
+from trbstfa.monitor import NO_PRICES
 from trbstfa.view import VIENNA
 
 REPO = Path(__file__).resolve().parents[1]
@@ -34,24 +40,35 @@ class World:
     def __init__(self, tmp):
         self.origin, self.work, self.program, self.bot = tmp / "origin.git", tmp / "werkstatt", tmp / "programm", tmp / "bot"
         self.backups, self.now = tmp / "sicherungen", ABEND
-        self.broken: set[str] = set()     # Fassungen, deren Bot keinen Durchlauf schafft
+        self.broken: dict[str, str] = {}  # Fassung → wie ihr Start scheitert: Absturz, ohne Kurse, alte Kurse oder danach beendet
+        self.builds: list[tuple[Path, int]] = []  # gebaute Umgebungen und wie oft der Bot bis dahin gestartet war
         self.side_effect = lambda commit: None
         self.started: list[str] = []
         subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(self.origin)], check=True)
         subprocess.run(["git", "clone", "-q", str(self.origin), str(self.work)], check=True, capture_output=True)
-        files = {".gitignore": ".venv/\n__pycache__/\n", "src/trbstfa/einspielen.py": "", "tests/test_ok.py": "def test_ok():\n    pass\n"}
+        files = {".gitignore": ".venv/\n__pycache__/\n", "pyproject.toml": "[project]\nname = 'bot'\n", "src/trbstfa/einspielen.py": "", "tests/test_ok.py": "def test_ok():\n    pass\n"}
         self.first = self.commit(files)
         subprocess.run(["git", "clone", "-q", str(self.origin), str(self.program)], check=True)
-        (self.program / ".venv" / "bin").mkdir(parents=True)
-        python = self.program / ".venv" / "bin" / "python"  # ein Link allein verlöre die Pakete des Testlaufs
-        python.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
-        python.chmod(0o755)
+        self.environment(self.program / ".venv")
         for name, text in {"state/broker.json": json.dumps(DEPOT), "config.toml": "[trading]\nrisk_level = 3\n", "data/ki.json": "{}",
                            "data/versuche.jsonl": '{"id":1}\n', "data/app.json": '{"token":"geheim"}', "data/app.log": "x",
                            "data/konten/ibkr/broker.json": "{}", "data/training/kerzen.jsonl": "{}\n", "logs/watch.log": ""}.items():
             (self.bot / name).parent.mkdir(parents=True, exist_ok=True)
             (self.bot / name).write_text(text)
+        journal = Journal(self.bot / "state" / "journal.sqlite")
+        journal.conn.close()
+        self.lock = betrieb.Lock(self.bot / "data" / betrieb.LOCK)
         self.boot(self.first)
+
+    def environment(self, folder):
+        (folder / "bin").mkdir(parents=True, exist_ok=True)
+        python = folder / "bin" / "python"  # ein Link allein verlöre die Pakete des Testlaufs
+        python.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+        python.chmod(0o755)
+
+    def build(self, setup, target, work, env):
+        self.builds.append((target, len(self.started)))
+        self.environment(target)
 
     def commit(self, files, message="neu"):
         for name, text in files.items():
@@ -63,15 +80,23 @@ class World:
         return sh(self.work, "rev-parse", "HEAD")
 
     def boot(self, commit):
-        """Was monitor.watch beim Start hinterlässt, bei einer kaputten Fassung nur ein Traceback."""
+        """Was monitor.watch beim Start und im ersten Durchlauf hinterlässt, oder wie er scheitert."""
         self.started.append(commit)
+        how = self.broken.get(commit)
         log = self.bot / "logs" / "watch.log"
+        self.lock.close()
+        self.lock = betrieb.Lock(self.bot / "data" / betrieb.LOCK)
         with log.open("a") as fh:
-            if commit in self.broken:
+            if how == "Absturz":
                 fh.write("Traceback (most recent call last):\n  ImportError: kaputt\n")
                 return
-            (self.bot / "data" / "betrieb.json").write_text(json.dumps({"seit": self.now.astimezone(timezone.utc).isoformat(timespec="seconds"), "fassung": {"commit": commit}}))
-            fh.write(f"TRBSTFA Dauerbetrieb: Takt 300 s\n{self.now:%Y-%m-%d %H:%M:%S} handel, 1 Kurs\n")
+            now = self.now.astimezone(timezone.utc).isoformat(timespec="seconds")
+            (self.bot / "data" / betrieb.INFO).write_text(json.dumps({"seit": now, "fassung": {"commit": commit}}))
+            checked = "2026-12-29T21:00:00+00:00" if how == "alte Kurse" else now
+            (self.bot / "state" / "runner.json").write_text(json.dumps({"checked": {"time": checked, "by": "Rechner"}}))
+            fh.write(f"TRBSTFA Dauerbetrieb: Takt 300 s\n{self.now:%Y-%m-%d %H:%M:%S} {NO_PRICES if how == 'ohne Kurse' else 'nachrichten'}\n")
+        if how != "beendet":
+            assert self.lock.take()
 
     def restart(self, label):
         commit = sh(self.program, "rev-parse", "HEAD")
@@ -80,7 +105,7 @@ class World:
 
     def setup(self, **more):
         return einspielen.Setup(program=self.program, bot=self.bot, backups=self.backups, clock=lambda: self.now.astimezone(timezone.utc),
-                                restart=self.restart, wait=0.5, **more)
+                                restart=self.restart, build=self.build, wait=0.5, **more)
 
     def run(self, mode="abends", **more):
         return einspielen.locked(self.setup(**more), lambda s: einspielen.run(s, mode))
@@ -140,42 +165,74 @@ def test_failing_tests_leave_the_bot_alone(world):
 
 
 def test_tests_get_no_keys_and_cannot_open_windows(world, monkeypatch):
+    monkeypatch.setenv("XDG_CONFIG_HOME", "/echte/anmeldung")
+    monkeypatch.setenv("PYTEST_ADDOPTS", "--deselect tests/test_ok.py::test_zwei")
     monkeypatch.setenv("TRBSTFA_TWELVEDATA_KEY", "geheim")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "geheim")
     monkeypatch.setenv("GIT_COMMITTER_NAME", "jemand")
-    world.commit({"tests/test_ok.py": "import os, shutil\n\ndef test_ok():\n    assert not [k for k in os.environ if k.endswith('_KEY') or k.startswith('GIT_')]\n"
-                                      "    assert 'ersatz' in shutil.which('osascript') and 'ersatz' in shutil.which('open')\n"})
+    test = ("import os, shutil\n\ndef test_ok():\n"
+            "    assert not [k for k in os.environ if k.endswith('_KEY') or k.startswith('GIT_')]\n"
+            "    assert os.environ['XDG_CONFIG_HOME'].startswith(os.environ['HOME']) and 'PYTEST_ADDOPTS' not in os.environ\n"
+            "    assert 'ersatz' in shutil.which('osascript') and 'ersatz' in shutil.which('open')\n")
+    world.commit({"tests/test_ok.py": test})
     assert world.run() == 0, world.log()
 
 
-@pytest.mark.parametrize("fehler", ["kein Durchlauf", "Portfolio", "Einstellungen", "Aufzeichnung gekürzt"])
-def test_a_bad_start_goes_back_and_keeps_the_data(world, fehler):
-    assert world.run() == 0
+@pytest.mark.parametrize("fehler", ["Absturz", "ohne Kurse", "alte Kurse", "beendet"])
+def test_a_start_without_a_successful_pass_goes_back(world, fehler):
+    """Freigegeben ist ein sauberer Durchlauf binnen 150 s, sonst läuft wieder die vorige Fassung."""
     new = world.commit({"neu.txt": "1"})
-
-    def damage(commit):
-        if commit != new:
-            return
-        if fehler == "Portfolio":
-            (world.bot / "state" / "broker.json").write_text(json.dumps({**DEPOT, "cash": 1.0}))
-        elif fehler == "Einstellungen":
-            (world.bot / "config.toml").write_text("[trading]\nrisk_level = 9\n")
-        elif fehler == "Aufzeichnung gekürzt":
-            (world.bot / "data" / "versuche.jsonl").write_text("")
-    world.side_effect = damage
-    if fehler == "kein Durchlauf":
-        world.broken.add(new)
+    world.broken[new] = fehler
     assert world.run() == 1
     assert world.head() == world.first == world.started[-1] == world.branch()
-    assert f"Rückweg zu {world.first[:7]}" in world.log()
-    if fehler != "kein Durchlauf":  # die Daten bleiben, wie die neue Fassung sie hinterlassen hat
-        assert "BOT PRÜFEN" in world.log()
-        assert json.loads((world.bot / "state" / "broker.json").read_text())["cash"] == (1.0 if fehler == "Portfolio" else DEPOT["cash"])
+    assert f"Der Bot läuft wieder mit {world.first[:7]}" in world.log() and "BOT PRÜFEN" not in world.log()
+
+
+@pytest.mark.parametrize("fehler", ["Portfolio", "Brokerkonto", "Einstellungen", "Aufzeichnung gekürzt"])
+def test_changed_data_goes_back_and_keeps_the_data(world, fehler):
+    """Auftrag: Portfolio und Einstellungen vergleichen, Daten nie von selbst zurückspielen. Auch Konten im Auslauf zählen."""
+    assert world.run() == 0
+    new = world.commit({"neu.txt": "1"})
+    path, text = {"Portfolio": ("state/broker.json", json.dumps({**DEPOT, "cash": 1.0})),
+                  "Brokerkonto": ("data/konten/ibkr/broker.json", json.dumps({"cash": 2.0})),
+                  "Einstellungen": ("config.toml", "[trading]\nrisk_level = 9\n"),
+                  "Aufzeichnung gekürzt": ("data/versuche.jsonl", "")}[fehler]
+    world.side_effect = lambda commit: commit == new and (world.bot / path).write_text(text)
+    assert world.run() == 1
+    assert world.head() == world.first == world.started[-1] == world.branch()
+    assert "BOT PRÜFEN: Die Daten weichen ab" in world.log() and (world.bot / path).read_text() == text
+
+
+def test_an_unconfirmed_way_back_is_repeated_before_anything_else(world):
+    assert world.run() == 0
+    new = world.commit({"neu.txt": "1"})
+    world.broken = {new: "Absturz", world.first: "ohne Kurse"}  # auch die alte schafft gerade keinen Durchlauf
+    assert world.run() == 1
+    notes = json.loads((world.bot / "data" / "einspielen.json").read_text())
+    assert notes["offen"] == {"alt": world.first, "neu": new} and "gesperrt" not in notes
+    del world.broken[world.first]
+    del world.broken[new]
+    starts = len(world.started)
+    assert world.run() == 0, world.log()
+    assert world.started[starts:] == [world.first, new] and world.head() == new == world.branch()
+
+
+def test_an_interrupted_switch_returns_even_if_the_next_candidate_is_red(world):
+    assert world.run() == 0
+    new = world.commit({"neu.txt": "1"})
+    sh(world.program, "fetch", "-q", "origin")
+    sh(world.program, "checkout", "-q", "--detach", new)
+    world.boot(new)  # Strom weg nach dem Neustart, vor dem Vergleich
+    (world.bot / "data" / "einspielen.json").write_text(json.dumps({"offen": {"alt": world.first, "neu": new}, "fassung": world.first}))
+    world.commit({"tests/test_ok.py": "def test_ok():\n    assert False\n"})
+    assert world.run() == 1
+    assert world.head() == world.first == world.started[-1] == world.branch()
+    assert "Tests nicht bestanden" in world.log()
 
 
 def test_a_failed_version_is_not_tried_again_until_a_newer_one(world):
     new = world.commit({"neu.txt": "1"})
-    world.broken.add(new)
+    world.broken[new] = "Absturz"
     assert world.run() == 1
     starts = len(world.started)
     assert world.run() == 0 and len(world.started) == starts and "gesperrt" in world.log()
@@ -184,22 +241,69 @@ def test_a_failed_version_is_not_tried_again_until_a_newer_one(world):
     assert world.head() == fixed == world.branch()
 
 
+def test_a_rejected_push_is_a_failure_and_made_up_later(world):
+    hook = world.origin / "hooks" / "update"
+    hook.write_text('#!/bin/sh\n[ "$1" != refs/heads/betrieb ]\n')
+    hook.chmod(0o755)
+    new = world.commit({"neu.txt": "1"})
+    assert world.run() == 1
+    assert world.head() == new and world.branch() == "" and "noch nicht nachgeführt" in world.log() and f"Eingespielt: {new[:7]}" in world.log()
+    hook.unlink()
+    assert world.run("sichern") == 0, world.log()  # unabhängig vom nächsten Einspielen
+    assert world.branch() == new
+
+
+def test_packages_are_ready_before_the_bot_is_touched_and_the_old_ones_stay(world):
+    """Auftrag: Fehler nach dem Neustart, vorige Fassung starten. Sie braucht ihre alten Pakete, ohne erneutes Installieren."""
+    new = world.commit({"pyproject.toml": "[project]\nname = 'bot'\nversion = '2'\n"})
+    world.broken[new] = "Absturz"
+    assert world.run() == 1
+    link = world.program / ".venv"
+    ((built, starts_before),) = world.builds
+    assert starts_before == 1 and built.name == sh(world.program, "rev-parse", f"{new}:pyproject.toml")
+    assert link.is_symlink() and link.resolve().name == sh(world.program, "rev-parse", f"{world.first}:pyproject.toml")
+    assert world.head() == world.first == world.started[-1]
+    newer = world.commit({"neu.txt": "1"})
+    assert world.run() == 0, world.log()
+    assert world.head() == newer and link.resolve() == built.resolve() and len(world.builds) == 1
+
+
+def test_missing_packages_leave_the_bot_alone(world):
+    world.commit({"pyproject.toml": "[project]\nname = 'anders'\n"})
+
+    def offline(*_):
+        raise einspielen.Halt("Pakete ließen sich nicht vorbereiten: kein Netz")
+    setup = world.setup()
+    setup.build = offline
+    assert einspielen.locked(setup, lambda s: einspielen.run(s, "abends")) == 1
+    assert world.head() == world.first and world.started == [world.first] and not (world.program / ".venv").is_symlink()
+
+
+@pytest.mark.parametrize("datei", ["state/broker.json", "state/journal.sqlite"])
+def test_an_unreadable_backup_stops_before_the_switch(world, datei):
+    """Auftrag: Scheitern die Tests oder die Sicherung, bleibt der Bot unverändert."""
+    world.commit({"neu.txt": "1"})
+    (world.bot / datei).write_bytes((world.bot / datei).read_bytes()[:40])  # mitten im Schreiben kopiert
+    assert world.run() == 1
+    assert world.head() == world.first and world.started == [world.first] and "Sicherung unbrauchbar" in world.log()
+    assert all(p.name.endswith("-unvollstaendig") for p in world.backups.iterdir())
+
+
+def test_the_backup_holds_a_readable_book_and_journal(world):
+    world.commit({"neu.txt": "1"})
+    assert world.run() == 0, world.log()
+    (copy,) = world.backups.iterdir()
+    assert json.loads((copy / "bot" / "state" / "broker.json").read_text()) == DEPOT
+    db = sqlite3.connect(copy / "bot" / "state" / "journal.sqlite")
+    assert db.execute("SELECT count(*) FROM fills").fetchone() == (0,)
+    db.close()
+
+
 def test_new_records_are_no_deviation(world):
     new = world.commit({"neu.txt": "1"})
     world.side_effect = lambda commit: (world.bot / "data" / "versuche.jsonl").open("a").write('{"id":2}\n')
     assert world.run() == 0, world.log()
     assert world.head() == new
-
-
-def test_an_interrupted_run_is_checked_again_and_can_go_back(world):
-    new = world.commit({"neu.txt": "1"})
-    world.broken.add(new)
-    sh(world.program, "fetch", "-q", "origin")
-    sh(world.program, "checkout", "-q", "--detach", new)
-    (world.bot / "data" / "betrieb.json").write_text(json.dumps({"fassung": {"commit": new}}))  # Strom weg nach dem Neustart, vor dem Vergleich
-    (world.bot / "data" / "einspielen.json").write_text(json.dumps({"offen": {"alt": world.first, "neu": new}}))
-    assert world.run() == 1
-    assert world.head() == world.first == world.started[-1]
 
 
 def test_manual_way_back_stays_until_a_newer_version(world):
@@ -210,6 +314,15 @@ def test_manual_way_back_stays_until_a_newer_version(world):
     assert world.run() == 0 and world.head() == world.first
     newer = world.commit({"neu.txt": "2"})
     assert world.run() == 0 and world.head() == newer != new
+
+
+def test_manual_way_back_tests_a_version_that_never_ran(world):
+    """Ein nächtliches Einspielen überspringt Fassungen. Nur bestätigt gelaufene gehen ungeprüft zurück."""
+    skipped = world.commit({"tests/test_ok.py": "def test_ok():\n    assert False\n"})
+    new = world.commit({"tests/test_ok.py": "def test_ok():\n    pass\n"})
+    assert world.run() == 0, world.log()
+    assert world.back(skipped) == 1 and world.head() == new and "Tests nicht bestanden" in world.log()
+    assert world.back(world.first) == 0 and world.head() == world.first
 
 
 def test_manual_way_back_refuses_a_version_without_the_service(world):
@@ -275,17 +388,23 @@ def test_backup_only_mode_works_before_the_bot_has_its_own_folder(world):
     assert einspielen.locked(both, lambda s: einspielen.run(s, "sichern")) == 0, world.log()
 
 
-def test_private_copy_leaves_out_access_and_accounts_and_deletes_nothing(world, tmp_path):
-    for name in ("data/chatgpt.json", "data/schluessel.json", "data/x.key"):
-        (world.bot / name).write_text("geheim")
+@pytest.mark.parametrize("konto", [False, True])
+def test_private_copy_takes_only_listed_data_and_deletes_nothing(world, tmp_path, konto):
+    """Auftrag: zweiter Zielordner ohne config.toml, app.json, konten und Zugänge. Freigabekarte: Kontodaten kommen nicht mit."""
+    if not konto:
+        (world.bot / "data" / "konten" / "ibkr" / "broker.json").unlink()
+        (world.bot / "data" / "konten" / "ibkr").rmdir()
+    for name, text in {"data/dashboard.html": '<script>{"broker":"ibkr","cash":98765}</script>', "data/chatgpt.json": "geheim",
+                       "data/werkstatt/x.key": "geheim", "data/werkstatt/regel.json": "{}", "data/gedaechtnis.jsonl": "{}\n"}.items():
+        (world.bot / name).parent.mkdir(exist_ok=True)
+        (world.bot / name).write_text(text)
     target = tmp_path / "ablage" / "trbstfa"
-    target.parent.mkdir()
     (target / "data").mkdir(parents=True)
     (target / "data" / "frueher.txt").write_text("alt")
     assert world.run(private=target) == 0, world.log()
     copied = {p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file()}
-    assert {"data/frueher.txt", "data/ki.json", "data/versuche.jsonl", "data/training/kerzen.jsonl", "data/einspielen.log"} <= copied
-    assert not [n for n in copied if re.search(r"app\.|konten|config\.toml|chatgpt|schluessel|\.key|state", n)]
+    training = set() if konto else {"data/training/kerzen.jsonl"}  # mit Brokerkonto steht dessen Depot darin
+    assert copied == {"data/frueher.txt", "data/ki.json", "data/versuche.jsonl", "data/gedaechtnis.jsonl", "data/werkstatt/regel.json"} | training
 
 
 def test_missing_second_target_is_reported_but_nothing_is_created(world, tmp_path):
@@ -305,16 +424,31 @@ def test_template_matches_the_script():
         assert job["StartCalendarInterval"] == {"Hour": 22, "Minute": 50}
 
 
+def stand_in_step(world, tmp_path, url):
+    """Der Schritt „Code holen“ aus paper-trading.yml, mit url als GitHub."""
+    flow = (REPO / ".github" / "workflows" / "paper-trading.yml").read_text()
+    step = flow.split("- name: Code holen")[1].split("run: |\n")[1].split("\n      - ")[0]
+    step = re.sub(r'URL="https://[^"]+"', f'URL="{url}"', step)
+    env = {**os.environ, "GITHUB_WORKSPACE": str(tmp_path), "GITHUB_ENV": str(tmp_path / "env"), "GITHUB_STEP_SUMMARY": str(tmp_path / "summary")}
+    return subprocess.run(["bash", "-e", "-c", step], cwd=tmp_path, env=env, capture_output=True, text=True)
+
+
 @pytest.mark.parametrize("zweig", [True, False])
 def test_github_stand_in_clones_the_installed_version(world, tmp_path, zweig):
-    """Der Schritt „Code holen“ aus paper-trading.yml, mit dem lokalen Repo als GitHub."""
     installed = world.first
     world.commit({"neu.txt": "noch nicht eingespielt"})
     if zweig:
         sh(world.work, "push", "-q", "origin", f"{installed}:refs/heads/betrieb")
-    flow = (REPO / ".github" / "workflows" / "paper-trading.yml").read_text()
-    step = flow.split("- name: Code holen")[1].split("run: |\n")[1].split("\n      - ")[0]
-    step = re.sub(r'URL="https://[^"]+"', f'URL="file://{world.origin}"', step)
-    env = {**os.environ, "GITHUB_WORKSPACE": str(tmp_path), "GITHUB_ENV": str(tmp_path / "env"), "GITHUB_STEP_SUMMARY": str(tmp_path / "summary")}
-    subprocess.run(["bash", "-e", "-c", step], cwd=tmp_path, env=env, check=True, capture_output=True)
+    done = stand_in_step(world, tmp_path, f"file://{world.origin}")
+    assert done.returncode == 0, done.stderr
     assert sh(tmp_path / "repo", "rev-parse", "HEAD") == (installed if zweig else sh(world.origin, "rev-parse", "main"))
+
+
+def test_github_stand_in_stops_when_it_cannot_ask_for_the_branch(world, tmp_path):
+    bin_ = tmp_path / "bin"
+    bin_.mkdir()
+    (bin_ / "git").write_text(f'#!/bin/sh\n[ "$1" = ls-remote ] && exit 128\nexec {shutil.which("git")} "$@"\n')
+    (bin_ / "git").chmod(0o755)
+    with mock.patch.dict(os.environ, {"PATH": f"{bin_}{os.pathsep}{os.environ['PATH']}"}):
+        done = stand_in_step(world, tmp_path, f"file://{world.origin}")
+    assert done.returncode == 128 and not (tmp_path / "repo").exists()

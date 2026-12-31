@@ -173,6 +173,7 @@ def test_newest_version_is_asked_rarely(home):
 def test_newest_version_is_the_installed_one(home, zweige, gilt):
     """Verglichen wird mit dem Zweig betrieb, den der Einspieldienst setzt, ohne ihn mit main (Auftrag „eine Stelle für Änderungen“)."""
     newest = betrieb.Newest(home / "data")
-    with mock.patch.object(betrieb, "_git", return_value=zweige):
+    with mock.patch.object(betrieb, "_git", return_value=zweige) as git:
         newest.ask(NOW)
+    assert git.call_args.args == ("ls-remote", "origin", "refs/heads/betrieb", "refs/heads/main")
     assert newest.commit(NOW) == gilt
