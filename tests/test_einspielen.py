@@ -11,6 +11,7 @@ import json
 import os
 import plistlib
 import re
+import resource
 import shutil
 import sqlite3
 import subprocess
@@ -635,6 +636,22 @@ def test_a_backup_that_hangs_gives_the_bot_back_its_lock(world):
     assert free(world.bot) and len(world.started) == 2 and "dauert länger als" in world.log()
     (partial,) = {p.name for p in world.backups.iterdir()} - complete
     assert partial.endswith("-unvollstaendig") and complete <= {p.name for p in world.backups.iterdir()}
+
+
+def test_the_next_backup_works_within_the_file_limit_of_a_launchd_service(world):
+    """Auftrag: Sicherung mit --link-dest durch den launchd-Dienst. Im Probelauf brach die zweite an „Too many open files“ ab."""
+    records = world.bot / "data" / "training"
+    for i in range(600):
+        (records / f"tag{i}.jsonl").write_text(f"{i}\n")
+    soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    resource.setrlimit(resource.RLIMIT_NOFILE, (256, hard))  # so startet launchd einen Dienst auf macOS
+    try:
+        assert world.run("sichern") == 0, world.log()
+        for record in records.iterdir():
+            os.utime(record, (0, 0))  # gleicher Inhalt, neue Zeit: wie der Programmordner nach einer neuen Fassung
+        assert world.run("sichern") == 0, world.log()
+    finally:
+        resource.setrlimit(resource.RLIMIT_NOFILE, (soft, hard))
 
 
 @pytest.mark.parametrize("warten", ["auf den Bot", "auf die Sicherung"])

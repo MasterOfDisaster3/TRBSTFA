@@ -12,6 +12,7 @@ import argparse
 import contextlib
 import json
 import os
+import resource
 import sqlite3
 import subprocess
 import sys
@@ -42,6 +43,7 @@ PRIVATE = ("denker.jsonl", "denker-auftraege.jsonl", "notizen.jsonl", "gedaechtn
            "gegenprobe", "training", "stellschrauben.jsonl", "universum.jsonl", "ki.json", "termine.json", "vorschlag.json",
            "branchen.json", "glueck.json")
 PRIVATE_OFF = ("*.key", ".env*", "schluessel.json", "chatgpt.json")
+FILES = 65536  # offene Dateien je Lauf, siehe allow_files
 EXTRAS = {"sprache": "faster_whisper", "ibkr": "ib_async"}  # Zusätze, die eine neue Umgebung wieder braucht, wenn die alte sie hat
 RECORDS = ("data/versuche.jsonl", "data/ideen.jsonl", "data/stellschrauben.jsonl", "data/gedaechtnis.jsonl")
 SETTINGS = ("config.toml", "data/ki.json")
@@ -623,9 +625,18 @@ def run(s: Setup, mode: str) -> bool:
     return ok
 
 
+def allow_files() -> None:
+    """launchd gibt Diensten nur 256 offene Dateien. Das rsync von macOS hält mit --link-dest für jede Datei eine offen, die es aus der
+    vorigen Sicherung neu kopiert, und bräche damit ab der zweiten Sicherung ab. rsync erbt die Grenze."""
+    soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    if soft < FILES:
+        resource.setrlimit(resource.RLIMIT_NOFILE, (min(FILES, hard), hard))
+
+
 def locked(s: Setup, action: Callable[[Setup], bool], then: Callable[[Setup], bool] | None = None) -> int:
     """Nur ein Lauf zur Zeit. Jedes Ende steht im Protokoll in data. then läuft nach dem Abschluss, die Vertretung wartet nicht darauf."""
     s.data.mkdir(parents=True, exist_ok=True)
+    allow_files()
     for folder in (s.backups, s.private):
         if folder and any(folder.is_relative_to(source) for source in (s.program, s.bot)):
             say(s, f"{folder} liegt im Programm- oder Bot-Ordner und würde sich selbst mitsichern.")
