@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9445000091763438,
+  "fx_rate_to_eur": 0.9444000561555324,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4938,6 +4938,10 @@
     {
       "time": "2026-12-31T12:12:19+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T12:17:20+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5254,18 +5258,19 @@
       "3fa95e01-9390-333b-83f6-d0488061e0c8",
       "f839a6a6-9259-3896-a748-262f3cb9d3f4",
       "98c2559b-74a4-3526-a08f-611e8a6b5e7b",
-      "7cd43d50-db9e-3f5c-ad6c-2f751c49ba8b",
       "3fd7ba9d-b640-33de-82f6-e5871711bbe6",
       "ded4d8a9-13c3-407d-b742-fbd46f819ae6",
       "95e0f899-0476-36fa-a049-16358be75d7c",
       "4c5dc9b1-304d-3343-8991-74ac4bb58cee",
       "73454e5b-337c-316d-b3c6-1cb015e47341",
+      "94fb1000-3dbc-3a87-99e6-97c82712366e",
       "1db8096c-ab89-36a2-a769-190fd503685e",
       "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
       "2e6e0f01-f9e0-338c-96f0-90ecefb4d148",
       "798a3257-54ea-3a90-9d3d-359a6a85b8fd",
       "e9f607de-ee45-33ad-a839-0a093f8fce3c",
       "c0c52826-d57f-3aa7-9c99-fe04546bda3b",
+      "7cd43d50-db9e-3f5c-ad6c-2f751c49ba8b",
       "ddd88036-1b4a-44c2-8514-83e28f7c1ead",
       "166aea25-ab6e-43bb-8436-0d13db2c56e8",
       "417b21d2-3b4f-3933-b1ce-11605bb5c280",
@@ -5545,8 +5550,7 @@
       "27b7c243-90ab-3c78-8a85-117187bba9df",
       "105fb08f-5af8-3979-8748-cc17edf1bd1b",
       "521c5789-4d08-3795-a542-1893ee6dcc68",
-      "8533ddb5-fabf-3c92-abfd-a6d4c4ab6bfa",
-      "3deea55c-45a7-3438-9213-7e2d775ba0fa"
+      "8533ddb5-fabf-3c92-abfd-a6d4c4ab6bfa"
     ],
     "NVDA": [
       "ded4d8a9-13c3-407d-b742-fbd46f819ae6",
@@ -5559,15 +5563,16 @@
       "3fd7ba9d-b640-33de-82f6-e5871711bbe6",
       "5f5ff6d1-8944-319e-b494-af0c5dbfc5d7",
       "96fe8aeb-fd66-3a02-b74d-38c231d096a0",
-      "1469a781-5291-36f8-9ffd-182a30327234",
       "37f2a71c-30ca-3091-8ee2-ca76fa0643d8",
       "c285d3bb-1584-3fb0-bc85-752e8e895687",
       "909a5652-33fe-330a-81d5-86258547733c",
       "a432d944-dbc3-356b-aef3-7373e114f4ea",
       "451cd2ae-f127-3c08-87f9-83fe5f42f4c4",
       "10a526c7-9d75-44e8-8f82-5f2817b84733",
+      "56fc1891-47ba-3610-a953-47d04258f158",
       "e001d9dc-6a71-3b90-9e6a-b570f3616c4b",
       "a79881ba-5b0b-39d0-9b60-b1a5b3e566b2",
+      "1469a781-5291-36f8-9ffd-182a30327234",
       "a2a45623-91af-3eb7-b9b2-acac17179e21",
       "058b80b1-1ef9-3ce2-b8d6-eee7f421c0c8",
       "5cad6ff2-5e72-3119-948f-93af6440c7a4",
@@ -5847,8 +5852,7 @@
       "78645e64-f04b-3df0-b842-0fe154d5e023",
       "dd77637b-6c7b-30c8-a529-7d8d880a4fc1",
       "6896bbb0-03bb-3b01-ab61-6c9599402814",
-      "abb0c216-ffb9-36ff-b448-8dfeb163fe89",
-      "07d44e9b-ed1a-337e-8b6e-af5956e56b9a"
+      "abb0c216-ffb9-36ff-b448-8dfeb163fe89"
     ],
     "AMZN": [
       "df927de1-ab21-4383-9738-2f5a99c3d048",
@@ -5860,6 +5864,7 @@
       "f8684c77-a2d3-3f49-a9fe-9f4cedf9c4fe",
       "145496f1-484d-300d-ae64-d1b2fa8b2e1c",
       "c0c52826-d57f-3aa7-9c99-fe04546bda3b",
+      "56fc1891-47ba-3610-a953-47d04258f158",
       "8212bd2a-c608-3542-a42c-ae52c4379e4c",
       "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
       "99a91ce1-9071-3042-8c8f-9215571ccc14",
@@ -5867,8 +5872,8 @@
       "dea313c0-f785-3d1e-85cc-61c51c8a25e7",
       "37f2a71c-30ca-3091-8ee2-ca76fa0643d8",
       "4bb149ed-0d9a-3c09-8278-b2da48258c83",
-      "285fc9de-a775-3cb4-97a5-b6d1c5a6ba0a",
       "1762b403-9035-3702-8652-0b7c96be439b",
+      "285fc9de-a775-3cb4-97a5-b6d1c5a6ba0a",
       "1a442656-d34c-3d1b-8248-fec767f946fa",
       "7cd43d50-db9e-3f5c-ad6c-2f751c49ba8b",
       "3b1717af-8961-30cd-8f0e-3a53aa88add5",
@@ -6149,8 +6154,7 @@
       "21c0680b-7715-38c5-834c-6ef780c6cb21",
       "23809524-a270-354e-a402-54a5fa821332",
       "4d384042-e60b-3c60-babc-8345a2b558d3",
-      "e3255b52-0d30-396e-8fa6-2a0479f592b3",
-      "bd3116ad-05ff-3898-9e61-73d5807e7ff4"
+      "e3255b52-0d30-396e-8fa6-2a0479f592b3"
     ],
     "GOOGL": [
       "662a55ba-4fa4-495a-95c7-a1fa673bb373",
@@ -6464,7 +6468,7 @@
       "7fa28639-6ded-35de-b3d2-b59263dde4ea",
       "80063ef1-466d-30af-856c-2399fed6cd3f",
       "7dbc120c-3ef5-3e0a-b025-a0e1718bbf99",
-      "8f92298b-5100-351e-8684-f2200694f9b5",
+      "c34d929d-a6b2-3ba4-aa31-fbab8d2759d5",
       "10a526c7-9d75-44e8-8f82-5f2817b84733",
       "ed5bb518-059b-3321-9e45-5c9098a82aef",
       "2e6e0f01-f9e0-338c-96f0-90ecefb4d148",
@@ -6472,6 +6476,7 @@
       "bc1c33a3-19e7-3598-86f3-1c00144c15d1",
       "417b21d2-3b4f-3933-b1ce-11605bb5c280",
       "1762b403-9035-3702-8652-0b7c96be439b",
+      "8f92298b-5100-351e-8684-f2200694f9b5",
       "dc4b6105-ec61-3053-9d90-dad580597e54",
       "090452b4-c978-45ea-81f1-5a0f56293be3",
       "57dbf08b-8b25-3988-891d-7e1a71369636",
@@ -6753,8 +6758,7 @@
       "fb0ebc1d-d415-33f5-9284-9215a9d0ae89",
       "6431c90c-f958-4c5a-86be-f3f8af9303f5",
       "92e80596-9251-3beb-9ed1-a315b311a25c",
-      "b927a552-d72b-3654-b925-2f3e0a04edd4",
-      "c2dbd63e-b26a-35fc-a234-8364cb49585d"
+      "b927a552-d72b-3654-b925-2f3e0a04edd4"
     ],
     "JPM": [
       "93993556-b309-3d32-90f0-8af825edfd66",
@@ -7311,8 +7315,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -7864,6 +7868,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "e50a0035-d9cd-3daa-acc9-2ae8cda8d585",
       "6060bd7d-ad37-3e86-9e65-fff1473ee7ce",
       "3ec518db-d294-3e51-b8ff-927df1060724",
       "30bbcfba-c64e-354f-8296-7310f916e41c",
@@ -7879,10 +7884,10 @@
       "a5cffb44-7585-3b95-a3de-150333591d05",
       "04defe4d-e4b5-3d5e-8651-107be5ed7c22",
       "010b6df3-5c95-336e-a7b5-5c866e06a9c9",
-      "e940f623-e934-30d2-8ac9-3875e594185c",
       "553e20ed-d986-3ed6-a7de-61f3e232a613",
       "6796b085-0e40-3e0e-85ff-1a17ca0273c0",
       "bd94affe-a148-34be-8f91-80613211de1c",
+      "e940f623-e934-30d2-8ac9-3875e594185c",
       "d0d29cbf-ceb8-3d7b-9888-8876e44a70f8",
       "c8544ede-0df8-3a32-b2ae-a22180afd097",
       "cf99d502-289e-4643-9d47-67d442375835",
@@ -8158,53 +8163,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T20:53:18+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T20:53:21+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T20:53:22+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T20:53:28+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Keine direkten Firmenereignisse oder Marktprognosen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T20:58:30+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Neue Schlagzeile bezieht sich auf andere Unternehmen und hat keinen direkten Einfluss auf COIN.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T20:58:34+00:00",
       "symbol": "TSLA",
@@ -10073,6 +10031,52 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:16:55+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:16:57+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:16:59+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:17:03+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:17:16+00:00",
+      "symbol": "COIN",
+      "decision": "neu_pruefen",
+      "reason": "Probleme bei Coinbase könnten die Aktie weiter drücken.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10141,10 +10145,16 @@
       "timeframe": "1d",
       "count": 1,
       "reason": "Alleged Smuggling Scheme könnte negativer Einfluss auf Firma haben."
+    },
+    "COIN": {
+      "since": "2026-12-31T12:17:18+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "Probleme bei Coinbase könnten die Aktie weiter drücken."
     }
   },
   "checked": {
-    "time": "2026-12-31T12:12:19+00:00",
+    "time": "2026-12-31T12:17:20+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
