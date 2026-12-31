@@ -4874,6 +4874,10 @@
     {
       "time": "2026-12-31T10:52:11+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T10:57:14+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -7789,6 +7793,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "6060bd7d-ad37-3e86-9e65-fff1473ee7ce",
       "3ec518db-d294-3e51-b8ff-927df1060724",
       "30bbcfba-c64e-354f-8296-7310f916e41c",
       "f3cda97e-a33d-3740-8cf9-17e26ca4118f",
@@ -7798,7 +7803,6 @@
       "2aad77cb-a2be-372f-bb84-9eddf817a23a",
       "86cd66aa-c6b0-3d89-9870-24c5fae2b986",
       "9b0235b5-ba3d-384d-96d5-399d0ad7b38c",
-      "c8544ede-0df8-3a32-b2ae-a22180afd097",
       "0923b990-93ab-3a2a-bfaa-f1bb245c5943",
       "a5cffb44-7585-3b95-a3de-150333591d05",
       "04defe4d-e4b5-3d5e-8651-107be5ed7c22",
@@ -7808,6 +7812,7 @@
       "6796b085-0e40-3e0e-85ff-1a17ca0273c0",
       "bd94affe-a148-34be-8f91-80613211de1c",
       "d0d29cbf-ceb8-3d7b-9888-8876e44a70f8",
+      "c8544ede-0df8-3a32-b2ae-a22180afd097",
       "cf99d502-289e-4643-9d47-67d442375835",
       "88d6312d-1ac5-3d21-a2de-87bfacf93519",
       "f4fc46e8-1b43-348c-ab12-6df5136a9be8",
@@ -8079,16 +8084,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:57:36+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "Keine direkten negativen Faktoren für AMD.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T19:26:45+00:00",
       "symbol": "MSFT",
@@ -9993,6 +9988,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T10:57:09+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Bitcoin-Trend und Zinsschnellungen haben keinen direkten Einfluss auf COIN.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10064,7 +10069,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T10:52:11+00:00",
+    "time": "2026-12-31T10:57:14+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
