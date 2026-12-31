@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9444000561555324,
+  "fx_rate_to_eur": 0.9445000091763438,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4706,6 +4706,10 @@
     {
       "time": "2026-12-31T07:22:04+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T07:27:09+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5318,6 +5322,7 @@
     ],
     "NVDA": [
       "b2d9660c-b830-33a3-99da-b1212e334f26",
+      "15b3cc40-92f4-30c9-9122-c66fb4749a33",
       "1284eec2-a082-366e-a6e9-40f38f6bb349",
       "76a48f8d-2829-3d37-bb39-65999656988f",
       "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
@@ -5332,11 +5337,11 @@
       "bc7c7f19-d738-3227-95c5-31c76802584c",
       "bcd575a8-cb8d-34f2-954d-0e3cedfa049b",
       "137e5828-b971-37b8-84da-ec77cf408a6b",
-      "f5b4b4e3-9d20-371d-a57b-dc3bb28bc38a",
       "a94a5cd5-f157-3161-bdfe-5b130980097b",
       "f3dd67ae-7f84-3a78-82db-d35ded47666b",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
       "798a3257-54ea-3a90-9d3d-359a6a85b8fd",
+      "f5b4b4e3-9d20-371d-a57b-dc3bb28bc38a",
       "e9f607de-ee45-33ad-a839-0a093f8fce3c",
       "e8d72345-c0ef-3d74-a038-6c7673672a29",
       "f839a6a6-9259-3896-a748-262f3cb9d3f4",
@@ -5615,8 +5620,7 @@
       "40f043b1-f0ad-3531-8bd3-24f220c5404a",
       "3f30a06d-01ee-3494-a0b9-75a2e4e70c9c",
       "73604a15-b101-4e59-8322-9469defd8b6a",
-      "8f5575e6-d1fe-422f-b7d7-3c93c7d7eb09",
-      "3e9f7dde-a35c-4fcc-a25f-6a314a3b39a3"
+      "8f5575e6-d1fe-422f-b7d7-3c93c7d7eb09"
     ],
     "AMZN": [
       "b6a3b2d0-b586-3900-92bd-49bd42ccabb0",
@@ -7838,6 +7842,7 @@
       "6539cfaa-3bec-3738-b7b1-ebadd423cc84"
     ],
     "SMCI": [
+      "15b3cc40-92f4-30c9-9122-c66fb4749a33",
       "d0f2c761-804d-31dd-bfb7-6248daefa32b",
       "f48ef4c3-afd5-37be-83b4-1f180e3c0cb8",
       "c3ec69b2-112d-318c-9fe2-2a6d71d59eeb",
@@ -7850,12 +7855,12 @@
       "5440dd83-76fa-3c79-9135-a7b110ed9a99",
       "1a37ad9e-c634-3286-950e-2d42a7cb0498",
       "32a90b9f-2f1f-3642-9ba7-e749af0f3616",
-      "16a5828a-8953-39d9-a0bb-4a184376f34a",
       "006f8c84-0eac-3f87-97e7-54f19f8b7ff5",
       "8c602a52-3e98-3462-b994-7fe99c493c69",
       "8b953c82-42c8-3b6b-869e-b34e6ad3b871",
       "c9700b3c-1475-39bd-aed9-1627d6810ffb",
       "0ecb598b-1f05-38d8-b2eb-c26b40e76c71",
+      "16a5828a-8953-39d9-a0bb-4a184376f34a",
       "c51f1007-d4ba-3565-b8c9-fb4d78208c66",
       "b8a3ea80-9984-3dbc-94cf-6708482f4aca",
       "956bd5ee-ab52-37a1-bff3-30e85fa098a6",
@@ -7905,25 +7910,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:22:31+00:00",
-      "symbol": "PLTR",
-      "decision": "unveraendert",
-      "reason": "Positiver Kommentar zu AI-Stock, trotz Short-Positions von Investmentgurus, kein direkter Einfluss auf PLTR",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:27:21+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T18:27:22+00:00",
       "symbol": "MSFT",
@@ -9820,6 +9806,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T07:26:49+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Allegierte Smuggling-Skandal um Nvidia wird neue Risiken eröffnen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T07:27:08+00:00",
+      "symbol": "SMCI",
+      "decision": "neu_pruefen",
+      "reason": "Alleged Smuggling Scheme könnte negativer Einfluss auf Firma haben.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9862,8 +9868,8 @@
     "NVDA": {
       "since": "2026-12-30T23:16:52+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Offizielles Urteil über zukünftige Entwicklung von Nvidia wird die Strategie ändern."
+      "count": 2,
+      "reason": "Allegierte Smuggling-Skandal um Nvidia wird neue Risiken eröffnen."
     },
     "ANT": {
       "since": "2026-12-31T00:47:01+00:00",
@@ -9882,10 +9888,16 @@
       "timeframe": "1d",
       "count": 1,
       "reason": "Google wird Anrechtsmittel wegen eines Rechtsentscheids über addictive Social Media-Features erörtern."
+    },
+    "SMCI": {
+      "since": "2026-12-31T07:27:09+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "Alleged Smuggling Scheme könnte negativer Einfluss auf Firma haben."
     }
   },
   "checked": {
-    "time": "2026-12-31T07:22:04+00:00",
+    "time": "2026-12-31T07:27:09+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
