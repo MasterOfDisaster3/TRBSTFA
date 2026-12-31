@@ -4882,6 +4882,10 @@
     {
       "time": "2026-12-31T11:02:13+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T11:07:19+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5493,6 +5497,8 @@
       "2be1d918-c5de-3ee6-a61a-6ef3acbc6d25"
     ],
     "NVDA": [
+      "ded4d8a9-13c3-407d-b742-fbd46f819ae6",
+      "96fe8aeb-fd66-3a02-b74d-38c231d096a0",
       "1469a781-5291-36f8-9ffd-182a30327234",
       "5cad6ff2-5e72-3119-948f-93af6440c7a4",
       "87b3d8fd-e186-3ecd-8143-fb086ae7fda1",
@@ -5501,18 +5507,18 @@
       "15b3cc40-92f4-30c9-9122-c66fb4749a33",
       "1284eec2-a082-366e-a6e9-40f38f6bb349",
       "76a48f8d-2829-3d37-bb39-65999656988f",
-      "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
       "10a526c7-9d75-44e8-8f82-5f2817b84733",
       "a2a45623-91af-3eb7-b9b2-acac17179e21",
       "058b80b1-1ef9-3ce2-b8d6-eee7f421c0c8",
       "f3550f13-0b63-357a-aa62-3683ece538dd",
       "92e506ff-4e04-32ed-b301-304a9aa00cd6",
       "80e39833-331e-342a-b1b9-588171e7200c",
-      "1a8e29ad-d677-3781-80e2-43931254e5e8",
       "fdb6f261-191b-3fc4-9c7c-a9cbb4c78822",
       "80063ef1-466d-30af-856c-2399fed6cd3f",
       "a94a5cd5-f157-3161-bdfe-5b130980097b",
       "f3dd67ae-7f84-3a78-82db-d35ded47666b",
+      "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
+      "1a8e29ad-d677-3781-80e2-43931254e5e8",
       "cc3823c7-c316-3be8-aaef-cfb37e18cef5",
       "db270d58-b384-3623-b1f1-d8c0dfba7dce",
       "bc7c7f19-d738-3227-95c5-31c76802584c",
@@ -5790,9 +5796,7 @@
       "721ab5d2-8398-32eb-8b2e-e2126c2ae939",
       "09f33d45-961e-3095-aefb-4e09d849b323",
       "d11359d2-562e-3d06-9fa3-81f66875ba11",
-      "94ffe0c3-ada3-30c4-b2c2-245fc11f82fe",
-      "9f3489e7-050f-300b-8548-73715606cf1e",
-      "898f95f4-d1bc-4978-a1b4-5667d0237549"
+      "94ffe0c3-ada3-30c4-b2c2-245fc11f82fe"
     ],
     "AMZN": [
       "b6a3b2d0-b586-3900-92bd-49bd42ccabb0",
@@ -7250,8 +7254,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8089,16 +8093,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T19:31:58+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Keine direkten Nachrichten über Tesla.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T19:36:48+00:00",
       "symbol": "GOOGL",
@@ -9999,6 +9993,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T11:06:53+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht deutet lediglich auf einen kurzfristigen Marktseinfluss hin und ist keinesfalls konkret auf Nvidia eingegangen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10070,7 +10074,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T11:02:13+00:00",
+    "time": "2026-12-31T11:07:19+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
