@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9483000286119863,
-  "last_equity": 10004.298524089812,
+  "fx_rate_to_eur": 0.948000065998082,
+  "last_equity": 10005.158509441375,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -5202,6 +5202,10 @@
     {
       "time": "2026-12-31T17:57:24+00:00",
       "equity": 10004.3
+    },
+    {
+      "time": "2026-12-31T18:02:19+00:00",
+      "equity": 10005.16
     }
   ],
   "start_capital": 10000.0,
@@ -7907,7 +7911,7 @@
       "4e031707-38b7-302d-96ad-94dd1757e36a"
     ],
     "TSLA": [
-      "2e84fd32-9ee2-4f36-bf39-541f656484a4",
+      "d405937d-4067-4d2f-afd8-5ef10f236b95",
       "b082320e-4fab-3e7e-bf8b-ae11b5aa0105",
       "73bb4033-c0ff-3b82-b0c3-e7dfa96a2810",
       "2bd04a29-ad8e-33f0-813b-1a62c6a8f892",
@@ -7926,6 +7930,7 @@
       "957b9664-9742-34e8-839f-78fc22694689",
       "161ffcf1-106d-37cc-9dd9-aab6c4ddd5e4",
       "ce6ec614-f9ee-42ce-8a5a-a4bb456c6769",
+      "2e84fd32-9ee2-4f36-bf39-541f656484a4",
       "96f72ca6-0785-3bbd-9786-0966c9bc434c",
       "e4d773f2-f27d-3723-bd00-077e7a5c1c4b",
       "d9c4628b-c854-33a1-8d7c-c6301365ed78",
@@ -8490,37 +8495,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-31T17:56:58+00:00",
-    "MSFT": "2026-12-31T17:56:59+00:00",
-    "NVDA": "2026-12-31T17:57:03+00:00",
-    "AMZN": "2026-12-31T17:57:04+00:00",
-    "GOOGL": "2026-12-31T17:57:05+00:00",
-    "META": "2026-12-31T17:57:06+00:00",
-    "JPM": "2026-12-31T17:57:10+00:00",
-    "XOM": "2026-12-31T17:57:07+00:00",
-    "KO": "2026-12-31T17:57:07+00:00",
-    "SPY": "2026-12-31T17:57:10+00:00",
-    "SH": "2026-12-31T17:57:14+00:00",
-    "PSQ": "2026-12-31T17:57:07+00:00",
-    "ANT": "2026-12-31T17:57:16+00:00",
-    "TSLA": "2026-12-31T17:57:16+00:00",
-    "PLTR": "2026-12-31T17:57:17+00:00",
-    "COIN": "2026-12-31T17:57:18+00:00",
-    "AMD": "2026-12-31T17:57:20+00:00",
-    "SMCI": "2026-12-31T17:57:22+00:00"
+    "AAPL": "2026-12-31T18:01:57+00:00",
+    "MSFT": "2026-12-31T18:01:59+00:00",
+    "NVDA": "2026-12-31T18:02:01+00:00",
+    "AMZN": "2026-12-31T18:02:01+00:00",
+    "GOOGL": "2026-12-31T18:02:01+00:00",
+    "META": "2026-12-31T18:02:03+00:00",
+    "JPM": "2026-12-31T18:02:04+00:00",
+    "XOM": "2026-12-31T18:02:03+00:00",
+    "KO": "2026-12-31T18:02:04+00:00",
+    "SPY": "2026-12-31T18:02:08+00:00",
+    "SH": "2026-12-31T18:01:59+00:00",
+    "PSQ": "2026-12-31T18:02:09+00:00",
+    "ANT": "2026-12-31T18:02:11+00:00",
+    "TSLA": "2026-12-31T18:02:12+00:00",
+    "PLTR": "2026-12-31T18:02:11+00:00",
+    "COIN": "2026-12-31T18:02:14+00:00",
+    "AMD": "2026-12-31T18:02:15+00:00",
+    "SMCI": "2026-12-31T18:02:15+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T13:36:56+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Positives Lagebild und kein offizielles Firmenergebnis.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T13:37:10+00:00",
       "symbol": "PLTR",
@@ -10432,6 +10427,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T18:02:14+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Optimus Gen 3-Spiel ist ein Marketingstreich ohne direkten Geschäftsaußenwirkung.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10439,15 +10444,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.26,
+      "last": 142.47,
       "anchor": 115.91,
       "zone": [
-        148.9,
-        151.44
+        148.92,
+        151.48
       ],
       "action": "abwarten",
-      "why": "Kurs 142.26 außerhalb der Kaufzone 148.90–151.44, kein Ausbruch",
-      "time": "2026-12-31T17:57:16+00:00"
+      "why": "Kurs 142.47 außerhalb der Kaufzone 148.92–151.48, kein Ausbruch",
+      "time": "2026-12-31T18:02:11+00:00"
     }
   },
   "news_block": {
@@ -10521,7 +10526,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T17:57:24+00:00",
+    "time": "2026-12-31T18:02:19+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

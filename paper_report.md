@@ -4,39 +4,39 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,483.00 |
-| Marktwert Portfolio | 569.02 | 539.60 |
-| Liquidität (Cash) | 9,435.28 | 8,947.47 |
-| **Depotwert gesamt** | **10,004.30** | **9,487.08** |
-| **Performance seit Start** | **+4.30 (+0.04 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -1.06 % | |
+| Startkapital | 10,000.00 | 9,480.00 |
+| Marktwert Portfolio | 569.88 | 540.25 |
+| Liquidität (Cash) | 9,435.28 | 8,944.64 |
+| **Depotwert gesamt** | **10,005.16** | **9,484.89** |
+| **Performance seit Start** | **+5.16 (+0.05 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.99 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9483 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9480 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 335.39
-- MSFT (aufwaerts): hold – Kurs 453.51; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Regulative Risiken infolge der AI-Zentralen des Geschäftsführers von Microsoft könnten die Strategie beeinflussen.)
-- NVDA (abwaerts): hold – Kurs 134.27
-- AMZN (aufwaerts): hold – Kurs 267.91
-- GOOGL (abwaerts): hold – Kurs 278.54
-- META (aufwaerts): hold – Kurs 694.45
-- JPM (seitwaerts): hold – Kurs 304.00
-- XOM (aufwaerts): hold – Kurs 162.29
-- KO (aufwaerts): hold – Kurs 93.21
-- SPY (seitwaerts): hold – Kurs 719.59
-- SH (volatil): hold – Kurs 34.13
-- PSQ (seitwaerts): hold – Kurs 27.25
-- ANT (ipo): hold – IPO: abwarten – Kurs 142.26 außerhalb der Kaufzone 148.90–151.44, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 385.46
-- PLTR (aufwaerts): hold – Kurs 207.72
-- COIN (abwaerts): hold – Kurs 93.53
-- AMD (seitwaerts): hold – Kurs 461.96; 1 neue Meldung(en), Sprachmodell: unveraendert (Hedge Funds kaufen während des Marktstimmungsabfalls - langfristig potenziell positiv, aber kurzfristig keine sichtbaren Auswirkungen.)
-- SMCI (abwaerts): hold – Kurs 25.38
+- AAPL (aufwaerts): hold – Kurs 335.69
+- MSFT (aufwaerts): hold – Kurs 453.86
+- NVDA (abwaerts): hold – Kurs 134.46
+- AMZN (aufwaerts): hold – Kurs 268.36
+- GOOGL (abwaerts): hold – Kurs 278.84
+- META (aufwaerts): hold – Kurs 694.50
+- JPM (seitwaerts): hold – Kurs 304.24
+- XOM (aufwaerts): hold – Kurs 162.32
+- KO (aufwaerts): hold – Kurs 93.27
+- SPY (seitwaerts): hold – Kurs 720.18
+- SH (volatil): hold – Kurs 34.11
+- PSQ (seitwaerts): hold – Kurs 27.22
+- ANT (ipo): hold – IPO: abwarten – Kurs 142.47 außerhalb der Kaufzone 148.92–151.48, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 386.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Optimus Gen 3-Spiel ist ein Marketingstreich ohne direkten Geschäftsaußenwirkung.)
+- PLTR (aufwaerts): hold – Kurs 208.10
+- COIN (abwaerts): hold – Kurs 93.87
+- AMD (seitwaerts): hold – Kurs 462.40
+- SMCI (abwaerts): hold – Kurs 25.42
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 142.26 | 569.02 | -5.43 |
+| ANT | 4 | 150.42 | 142.47 | 569.88 | -5.28 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
