@@ -15,9 +15,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9435 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 339.98
 - MSFT (aufwaerts): hold – Kurs 462.17
-- NVDA (volatil): hold – Kurs 136.67
+- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine aktuelle Firmenmitteilung, nur Prognose.)
 - AMZN (aufwaerts): hold – Kurs 271.84
-- GOOGL (abwaerts): hold – Kurs 282.05; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Chip Curbs und Gemini AI Hack bedrohen die Branche, aber nicht Google direkt.)
+- GOOGL (abwaerts): hold – Kurs 282.05; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Google wurde in einen Hacking-Angriff involviert, der ähnlich war wie der, der bei Google selbst stattgefunden hat.)
 - META (aufwaerts): hold – Kurs 705.19
 - JPM (seitwaerts): hold – Kurs 308.22
 - XOM (aufwaerts): hold – Kurs 161.81

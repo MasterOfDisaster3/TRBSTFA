@@ -4810,6 +4810,10 @@
     {
       "time": "2026-12-31T09:32:23+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T09:37:24+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5421,6 +5425,7 @@
       "0c0910e3-09e0-33ef-8ac5-01b24da18110"
     ],
     "NVDA": [
+      "87b3d8fd-e186-3ecd-8143-fb086ae7fda1",
       "5dac78a2-e908-3ac6-870f-4b907457f5aa",
       "b2d9660c-b830-33a3-99da-b1212e334f26",
       "15b3cc40-92f4-30c9-9122-c66fb4749a33",
@@ -5430,17 +5435,18 @@
       "db270d58-b384-3623-b1f1-d8c0dfba7dce",
       "56b8ff37-e3c1-323e-9ddc-7024f5de3e7d",
       "eba85a11-05fc-341a-9d50-282d8884ba87",
-      "9bed433c-c5fe-323e-9d30-6fcccfa9d68a",
       "92e506ff-4e04-32ed-b301-304a9aa00cd6",
       "80e39833-331e-342a-b1b9-588171e7200c",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
       "cc3823c7-c316-3be8-aaef-cfb37e18cef5",
       "bc7c7f19-d738-3227-95c5-31c76802584c",
-      "bcd575a8-cb8d-34f2-954d-0e3cedfa049b",
+      "fdb6f261-191b-3fc4-9c7c-a9cbb4c78822",
       "80063ef1-466d-30af-856c-2399fed6cd3f",
       "a94a5cd5-f157-3161-bdfe-5b130980097b",
       "f3dd67ae-7f84-3a78-82db-d35ded47666b",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
+      "9bed433c-c5fe-323e-9d30-6fcccfa9d68a",
+      "bcd575a8-cb8d-34f2-954d-0e3cedfa049b",
       "f36fc75d-f1e1-3206-a7f4-2f83cd3e2a74",
       "798a3257-54ea-3a90-9d3d-359a6a85b8fd",
       "137e5828-b971-37b8-84da-ec77cf408a6b",
@@ -5718,9 +5724,7 @@
       "cde6db55-e8af-3728-b902-2407a351c9fe",
       "f26194a6-cf70-3654-9ba2-cc317626079f",
       "f14295df-b02c-31d5-8862-3ad315609dd2",
-      "0bc30d7c-8b2c-3b8d-87dd-fd7eb73f7333",
-      "188b96b3-760c-3914-994d-fd010d3df997",
-      "8a1b6f34-b82e-32af-a109-361c3fb25b32"
+      "0bc30d7c-8b2c-3b8d-87dd-fd7eb73f7333"
     ],
     "AMZN": [
       "b6a3b2d0-b586-3900-92bd-49bd42ccabb0",
@@ -6025,6 +6029,7 @@
       "4479f623-29f3-3b8b-9d67-e9fd50221e5f"
     ],
     "GOOGL": [
+      "d3eb4332-c5f7-3745-8a81-744d7b28c089",
       "80063ef1-466d-30af-856c-2399fed6cd3f",
       "cc3823c7-c316-3be8-aaef-cfb37e18cef5",
       "6b3a4fae-e887-39e9-af0a-07f037205bbe",
@@ -6323,8 +6328,7 @@
       "1250df03-1af5-3498-9cc2-4f9188012ad3",
       "d7f1c04e-0b4d-38bd-a4b7-8529f9480b67",
       "9dfd1f75-fd80-3a47-b3c4-98a2f36087f4",
-      "8c419f46-2ef0-34ea-8918-c8221fcd4d9f",
-      "ed19554a-745b-306f-a449-be793f0d0fbd"
+      "8c419f46-2ef0-34ea-8918-c8221fcd4d9f"
     ],
     "META": [
       "6b3a4fae-e887-39e9-af0a-07f037205bbe",
@@ -6878,10 +6882,10 @@
       "1e62e9f2-2e00-3a73-9010-91ce14e4dbc6",
       "a848d4e5-3a8d-3509-944f-e89c6622fb93",
       "abdaa8ea-e246-330c-94f9-c3f46ddcb6bc",
+      "fdb6f261-191b-3fc4-9c7c-a9cbb4c78822",
       "519e1a50-557e-311a-b4bc-5d137bd293ea",
       "dfbcb2f5-3271-3311-8134-efb9705d3ef9",
       "769b9085-aa25-3131-a9cd-72609835f559",
-      "2922cff4-5d2d-4763-8c7a-400b8e1bc389",
       "02cfad29-2bde-3f43-8d06-5de05a79c8d5",
       "970a5ec5-eda5-3627-b671-1554db809ff4",
       "fd4b6155-49ea-37d7-824b-ca1e922c4272",
@@ -6890,6 +6894,7 @@
       "77aecd26-5b6e-3147-80f9-4c6919eb5081",
       "4102e3c6-e0f6-3f3c-afb5-23fc072cc118",
       "ea58585c-d7a5-3d65-aafa-2d076c302802",
+      "2922cff4-5d2d-4763-8c7a-400b8e1bc389",
       "16ed7f90-07cd-33f6-bc74-4b3ef6c688ac",
       "f755126e-bac6-3e61-8ecb-751996559309",
       "ee054e90-3772-394d-8959-a7d9289c5512",
@@ -7181,6 +7186,7 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "d3eb4332-c5f7-3745-8a81-744d7b28c089",
       "92e506ff-4e04-32ed-b301-304a9aa00cd6",
       "cd8a4a60-405d-3219-810a-3b7546193930",
       "533db92b-3442-3931-8daf-5ca006b38a32",
@@ -7479,8 +7485,7 @@
       "35bb6fec-7061-32db-ad10-015041f802ce",
       "7779bb3d-532a-3f57-b911-6ba66a4f33ea",
       "0407b1d5-0084-3591-bb67-03a3e6712c5c",
-      "fafc355d-89c8-471a-9564-b51155134cc8",
-      "19473963-839a-3eb0-b93d-6b98715083f1"
+      "fafc355d-89c8-471a-9564-b51155134cc8"
     ],
     "TSLA": [
       "99a91ce1-9071-3042-8c8f-9215571ccc14",
@@ -8011,45 +8016,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:32:29+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:32:30+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Keine direkten Firma-COIN-Ereignisse, SpaceX-Schlagzeile irrelevant.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:32:33+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Keine direkten negativen Nachrichten für Tesla.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:37:30+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Kein directes Firmenereignis oder Kursrelevantes Ereignis.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T18:37:31+00:00",
       "symbol": "TSLA",
@@ -9927,6 +9893,45 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T09:36:57+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine aktuelle Firmenmitteilung, nur Prognose.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T09:37:02+00:00",
+      "symbol": "GOOGL",
+      "decision": "neu_pruefen",
+      "reason": "Google wurde in einen Hacking-Angriff involviert, der ähnlich war wie der, der bei Google selbst stattgefunden hat.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T09:37:08+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T09:37:14+00:00",
+      "symbol": "ANT",
+      "decision": "kauf_pausieren",
+      "reason": "Hacking-Angriff auf Anthropic könnte kurzfristige Unsicherheit verursachen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9987,8 +9992,8 @@
     "GOOGL": {
       "since": "2026-12-31T05:47:03+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Google wird Anrechtsmittel wegen eines Rechtsentscheids über addictive Social Media-Features erörtern."
+      "count": 2,
+      "reason": "Google wurde in einen Hacking-Angriff involviert, der ähnlich war wie der, der bei Google selbst stattgefunden hat."
     },
     "SMCI": {
       "since": "2026-12-31T07:27:09+00:00",
@@ -9998,7 +10003,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T09:32:23+00:00",
+    "time": "2026-12-31T09:37:24+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
