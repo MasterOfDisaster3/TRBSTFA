@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9430000696969084,
+  "fx_rate_to_eur": 0.9433000582154322,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4650,6 +4650,10 @@
     {
       "time": "2026-12-31T00:47:08+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T01:17:11+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5273,13 +5277,14 @@
       "59d7a37b-77ac-3961-a8ad-578347eb03db",
       "a786fb06-ebf0-3cd1-809e-278ef37438b0",
       "4fc3e755-325f-361e-b1a8-43269d50676e",
+      "bcd575a8-cb8d-34f2-954d-0e3cedfa049b",
       "137e5828-b971-37b8-84da-ec77cf408a6b",
-      "f5b4b4e3-9d20-371d-a57b-dc3bb28bc38a",
       "e8d72345-c0ef-3d74-a038-6c7673672a29",
       "61405c10-1df5-3620-a8c7-bb99e2136de7",
       "798a3257-54ea-3a90-9d3d-359a6a85b8fd",
       "5d8c46dd-8291-3ac1-ab2d-28e8d72416fe",
       "061b1f75-528e-33c2-a7cc-68c9c00d4a21",
+      "f5b4b4e3-9d20-371d-a57b-dc3bb28bc38a",
       "85246aea-8872-3656-8455-fe990fe55543",
       "bf6b31a0-0671-3255-b2d0-a2d584edd71d",
       "9d8d2866-9cc1-384b-b791-e80d2db78f6c",
@@ -5559,8 +5564,7 @@
       "df88fd05-291a-3d40-93b3-fcd4446e6f8a",
       "104bfb74-27dd-3f71-a796-e402f12839f0",
       "ca7225b9-7582-3a4e-ac3c-35335e2e7419",
-      "ed04e280-37d8-35a9-8908-9ca88e1050ec",
-      "bc9a8ece-25e5-3a99-a9ee-a7d09c3cbfc8"
+      "ed04e280-37d8-35a9-8908-9ca88e1050ec"
     ],
     "AMZN": [
       "c0c52826-d57f-3aa7-9c99-fe04546bda3b",
@@ -5865,6 +5869,8 @@
       "b5a460bc-a952-30a7-9cb0-d0a73cfb7bca"
     ],
     "GOOGL": [
+      "bcd575a8-cb8d-34f2-954d-0e3cedfa049b",
+      "40301305-1e1c-3bff-bc72-412d2f30ca67",
       "0b8f855f-64d8-3d6e-a8cd-fa9216083305",
       "e9a8efb9-9afe-3f0f-b5fe-643e84bfb8df",
       "4e2798e8-0780-30f0-a0e4-85577fcd4e49",
@@ -6162,9 +6168,7 @@
       "59fb8370-a541-3204-baf2-487f01b1a42e",
       "e615f758-f4fe-3ad8-82c2-6306d2ae9044",
       "383a70ba-197d-4eea-9141-292a81b3aa8b",
-      "63b34baa-0d9a-3004-b688-73ad5861125f",
-      "0ce03ca8-eeba-3ef6-a126-11ee694e3e17",
-      "27028b62-b6f0-3aed-b008-d44ad0da385f"
+      "63b34baa-0d9a-3004-b688-73ad5861125f"
     ],
     "META": [
       "30739543-eee0-3d8f-8ca2-dda6b9f723ff",
@@ -6641,6 +6645,7 @@
       "f612f8f1-8117-3a29-bc40-937be07ceb0a"
     ],
     "XOM": [
+      "de3b8dd6-ce12-39fb-b3e5-59fe9881a52c",
       "5e78b04b-9a19-3431-a6b7-aa1bb459aa6e",
       "20d5ac1d-718f-3886-9dfa-5e88f1fb5302",
       "629f20be-ad5e-3775-90c9-d264f53c2e39",
@@ -7837,34 +7842,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T16:47:27+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T16:47:35+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Kein direkter Einfluss auf COIN.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T16:52:29+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T16:52:32+00:00",
       "symbol": "AMD",
@@ -9750,6 +9727,34 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T01:16:48+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T01:16:52+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T01:16:56+00:00",
+      "symbol": "XOM",
+      "decision": "unveraendert",
+      "reason": "Neue Nachricht bezieht sich auf mögliche zukünftige Entwicklung und bet trifft keine aktuelle, kursrelevanten Ereignisse der Firma.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9802,7 +9807,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T00:47:08+00:00",
+    "time": "2026-12-31T01:17:11+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
