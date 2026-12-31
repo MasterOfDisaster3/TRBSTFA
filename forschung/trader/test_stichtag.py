@@ -14,6 +14,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "rangliste")]
+import intraday as it  # noqa: E402
 import modell as md  # noqa: E402
 import nachkaufen as nk  # noqa: E402
 import regeln as r  # noqa: E402
@@ -59,6 +60,16 @@ class Kurse(unittest.TestCase):
         md.clean(kurz), md.clean(lang)
         pd.testing.assert_frame_equal(kurz["close"], lang["close"].iloc[:11])
         self.assertEqual(lang["close"]["A"].max(), 50.0)  # der falsche Kurs bleibt draußen
+
+
+    def test_hoch_vor_der_naechsten_kerze(self):
+        """Ein Hoch, das herausragt, und erst die nächste Kerze eröffnet dort."""
+        zeit = pd.date_range("2025-03-03 09:30", periods=4, freq="30min")
+        ruhig = pd.DataFrame({"open": 100.0, "high": 100.1, "low": 99.9, "close": 100.0}, zeit)
+        d = ruhig.copy()
+        d.loc[zeit[2], "high"], d.loc[zeit[3], ["open", "high"]] = 101.5, 101.5
+        kurz = it.ohne_fehlkurse(d.iloc[:3], [ruhig.iloc[:3]])
+        pd.testing.assert_frame_equal(kurz, it.ohne_fehlkurse(d, [ruhig]).iloc[:3])
 
 
 class Signale(unittest.TestCase):

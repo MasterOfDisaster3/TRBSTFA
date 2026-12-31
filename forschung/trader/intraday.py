@@ -37,9 +37,9 @@ def volumen_deckeln(d: pd.DataFrame) -> pd.DataFrame:
 
 
 def _dochte(d: pd.DataFrame) -> tuple[pd.Series, pd.Series, pd.DataFrame]:
-    """(wie weit das Hoch, wie weit das Tief über die eigenen Kurse und die der Nachbarkerzen hinausgeht, diese Kurse)."""
+    """(wie weit das Hoch, wie weit das Tief über die eigenen Kurse und den Schluss davor hinausgeht, diese Kurse)."""
     tag = d.index.normalize()
-    rand = pd.concat([d["open"], d["close"], d["close"].groupby(tag).shift(1), d["open"].groupby(tag).shift(-1)], axis=1)
+    rand = pd.concat([d["open"], d["close"], d["close"].groupby(tag).shift(1)], axis=1)  # die nächste Kerze gibt es noch nicht
     return d["high"] / rand.max(axis=1) - 1, 1 - d["low"] / rand.min(axis=1), rand
 
 

@@ -459,6 +459,7 @@ Nachträge bleiben, wie sie festgelegt waren, wo sie sich widersprechen, gilt ab
 - Fehlende Tage werden höchstens drei Tage lang aufgefüllt, auch wenn die Aktie dort endet. Mindestlängen zählen nur bis zum jeweiligen Tag, gekauft wird ab dem 300. Kurstag.
 - Die Ranglisten sind vom Anfang her gezählt, neue Tage verschieben keine alte.
 - Meldungen: Es gilt die erste Einreichung eines Quartals, spätere Berichtigungen nicht. Verglichen wird mit dem jüngsten früheren Quartal, das am Meldetag vorlag.
+- Ob ein Hoch oder Tief einer Tageshandels-Kerze falsch gemeldet ist, entscheidet sich ohne die Eröffnung der nächsten Kerze.
 - Ein nachgekaufter Wert ohne Kurs wird sofort zum letzten bekannten verkauft, auch wenn er später wieder Kurse hat.
 
 Weiterhin mit Wissen von später, offen: die von Hand gepflegte Liste falscher Kürzel (`FALSE_FIRMS`, `kursfehler.json`), die Zuordnung von CUSIP zu Kürzel, die
