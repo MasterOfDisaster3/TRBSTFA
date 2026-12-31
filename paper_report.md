@@ -14,13 +14,13 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9488 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.33
-- MSFT (aufwaerts): hold – Kurs 457.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt betreffenden Firmenereignisse.)
-- NVDA (abwaerts): hold – Kurs 134.85; 3 neue Meldung(en), Sprachmodell: unveraendert (Keine offensichtlichen firmenbezogenen Ereignisse oder Kursrelevante Neuigkeiten.)
-- AMZN (aufwaerts): hold – Kurs 270.02
+- MSFT (aufwaerts): hold – Kurs 457.31
+- NVDA (abwaerts): hold – Kurs 134.85
+- AMZN (aufwaerts): hold – Kurs 270.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur positiver Vergleich mit anderen Hyperscalern, kein direkter Einfluss auf Amazon.)
 - GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
-- XOM (aufwaerts): hold – Kurs 163.73; 1 neue Meldung(en), Sprachmodell: unveraendert (keine direkten Firmenereignisse oder stark kursrelevanten Nachrichten)
+- XOM (aufwaerts): hold – Kurs 163.73
 - KO (aufwaerts): hold – Kurs 93.24
 - SPY (seitwaerts): hold – Kurs 723.41
 - SH (seitwaerts): hold – Kurs 33.98
@@ -29,10 +29,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9488 EUR.
 - TSLA (seitwaerts): hold – Kurs 389.99
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt relevanten Nachrichten für AMD.)
+- AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
-- HD (abwaerts): hold – Kurs 319.86
+- HD (abwaerts): hold – Kurs 319.86; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein firmenrelevanter Nachrichteninhalt.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
