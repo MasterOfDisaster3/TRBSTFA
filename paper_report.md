@@ -14,10 +14,10 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9444 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 339.98
-- MSFT (aufwaerts): hold – Kurs 462.17; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur ein Vergleich von Firmen im Titel, kein direkter Einfluss.)
-- NVDA (volatil): hold – Kurs 136.67; 2 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negative Nachrichten für Nvidia.)
-- AMZN (aufwaerts): hold – Kurs 271.84; 2 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse oder kursrelevanten Nachrichten.)
-- GOOGL (abwaerts): hold – Kurs 282.05; 2 neue Meldung(en), Sprachmodell: unveraendert (Keine klaren negativen Ereignisse für Google.)
+- MSFT (aufwaerts): hold – Kurs 462.17
+- NVDA (volatil): hold – Kurs 136.67
+- AMZN (aufwaerts): hold – Kurs 271.84
+- GOOGL (abwaerts): hold – Kurs 282.05
 - META (aufwaerts): hold – Kurs 705.19
 - JPM (seitwaerts): hold – Kurs 308.22
 - XOM (aufwaerts): hold – Kurs 161.81
