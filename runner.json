@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9433000582154322,
+  "fx_rate_to_eur": 0.9433999907106353,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4842,6 +4842,10 @@
     {
       "time": "2026-12-31T10:12:10+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T10:17:12+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -6057,6 +6061,7 @@
       "4479f623-29f3-3b8b-9d67-e9fd50221e5f"
     ],
     "GOOGL": [
+      "85ef43b0-f804-31b2-9a60-51c646820401",
       "d3eb4332-c5f7-3745-8a81-744d7b28c089",
       "80063ef1-466d-30af-856c-2399fed6cd3f",
       "cc3823c7-c316-3be8-aaef-cfb37e18cef5",
@@ -6355,8 +6360,7 @@
       "a96bc338-af03-39fa-86ed-bf1d6d620151",
       "1250df03-1af5-3498-9cc2-4f9188012ad3",
       "d7f1c04e-0b4d-38bd-a4b7-8529f9480b67",
-      "9dfd1f75-fd80-3a47-b3c4-98a2f36087f4",
-      "8c419f46-2ef0-34ea-8918-c8221fcd4d9f"
+      "9dfd1f75-fd80-3a47-b3c4-98a2f36087f4"
     ],
     "META": [
       "6b3a4fae-e887-39e9-af0a-07f037205bbe",
@@ -7685,6 +7689,7 @@
       "e67e9550-324f-3ca3-9588-232b5cae85f2"
     ],
     "PLTR": [
+      "a0a32cc6-f34a-3490-b2e1-8e7c3a14cc47",
       "298b6e6d-c056-3893-80ad-d4e62ab690a4",
       "76650d38-de1a-310e-8180-682fea6e237a",
       "9a5a84cd-63af-324c-8c16-e1896e703289",
@@ -8045,26 +8050,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:42:25+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Neue Schlagzeilen beziehen sich nicht direkt auf Google und sind eher allgemeine Marktreaktionen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:42:33+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "keine direkten Firmenereignisse",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T18:47:32+00:00",
       "symbol": "ANT",
@@ -9959,6 +9944,26 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T10:16:54+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Kursentwicklung im Vergleich zu anderen Tech-Unternehmen stabil, Schlagzeile bezieht sich nicht auf ein offizielles Ereignis.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T10:17:08+00:00",
+      "symbol": "PLTR",
+      "decision": "unveraendert",
+      "reason": "Vergleich mit anderen Unternehmen hat keinen direkten Einfluss.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10030,7 +10035,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T10:12:10+00:00",
+    "time": "2026-12-31T10:17:12+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
