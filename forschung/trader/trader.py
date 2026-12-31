@@ -79,7 +79,7 @@ def kleines_depot(alle: dict[int, list], close: np.ndarray, rang: np.ndarray, zi
         for g in gruppen(trades):
             neu.setdefault(g[0][0], []).append((-np.nan_to_num(rang[max(g[0][0] - 1, 0), j]), j, g))
     n = len(close)
-    geld, frei_ab, wert, stand = 1.0, [], 1.0, np.ones(n)
+    geld, wert, stand = 1.0, 1.0, np.ones(n)
     laufend: list[tuple[int, float, list]] = []  # (Aktie, Einsatz, Teile)
     for d in range(erster, n):
         geld *= 1 + zins[d]

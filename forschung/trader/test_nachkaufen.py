@@ -83,7 +83,8 @@ class Nachkaufen(unittest.TestCase):
         tage = pd.bdate_range("2015-01-01", "2016-12-31")
         lebt = np.ones((len(tage), 3), bool)
         kaeufe, fehlt = nk.neue_kaeufe(liste, tage, {"X": 0, "V": 1, "W": 2}, lebt)
-        self.assertEqual((kaeufe, fehlt), ([(nk.tag_danach(tage, pd.Timestamp("2015-11-15")), 0), (nk.tag_danach(tage, pd.Timestamp("2015-11-15")), 1)], 0))
+        # Im November ist März das letzte bekannte Quartal: X war dort schon gemeldet, neu ist nur V
+        self.assertEqual((kaeufe, fehlt), ([(nk.tag_danach(tage, pd.Timestamp("2015-11-15")), 1)], 0))
 
     def test_depot_von_hand(self):
         rend = np.array([[0, 0], [0, 0], [0.1, -0.1], [0.0, 0.2]])
