@@ -57,7 +57,7 @@ class Lock:
 
 @contextlib.contextmanager
 def passing(data: Path, wait: float = float("inf")):
-    """Buchen und Sichern schließen sich aus: Journal und Buch werden nacheinander geschrieben. TimeoutError, wenn der andere nach wait Sekunden noch läuft."""
+    """Durchlauf und Einspieldienst schließen sich aus: Journal und Buch werden nacheinander geschrieben. TimeoutError, wenn der andere nach wait Sekunden noch läuft."""
     lock = Lock(data / PASSING)
     try:
         end = time.monotonic() + wait

@@ -105,41 +105,57 @@ Weil unter Hunderten Versuchen immer einer gut aussieht, zählt für „bewährt
 
 ## Einspielen
 
-`einspielen.py` bringt eine neue Fassung von `origin/main` zum laufenden Bot, ohne KI. Er braucht zwei Ordner: den **Programmordner**, einen
-eigenen Klon, den nur dieser Dienst umstellt, und den **Ordner des Bots** mit `state`, `data`, `config.toml` und `logs`.
+`einspielen.py` bringt eine neue Fassung von `origin/main` zum laufenden Bot, ohne KI. Er braucht zwei getrennte Ordner: den **Ordner des
+Bots** mit `state`, `data`, `config.toml` und `logs`, und den **Programmordner**, den nur dieser Dienst anfasst:
 
-Ein Lauf: nur vorwärts, Pakete vorbereiten, Tests in einer Wegwerfkopie ohne Zugänge, Sicherung (`rsync --link-dest`, ohne `.venv` und
-`data/app.json`; Bücher und Journale werden kopiert, während der Bot kurz nicht bucht, und müssen in der Kopie lesbar sein),
-Programmordner umstellen und Dienst neu starten, während der Bot nicht bucht, höchstens 150 s auf einen
-Durchlauf warten, den der neu gestartete Bot selbst gebucht und gemeldet hat, Portfolios aller Konten und Einstellungen vergleichen.
+```
+<Programmordner>/
+  quelle/               Klon zum Holen, daraus läuft nichts
+  fassungen/<Commit>/   eine Fassung samt eigener .venv, nach dem Bau unverändert
+  aktuell  -> fassungen/<Commit>   daraus läuft der Bot
+  dienst   -> fassungen/<Commit>   daraus läuft der Einspieldienst: die zuletzt bestätigte Fassung
+```
 
-- **Rückweg:** Geht nach dem Umstellen etwas schief, startet wieder die letzte bestätigte Fassung, und die fehlgeschlagene wird erst mit
-  einer neueren erneut versucht. Läuft auch die alte nicht sauber, steht `BOT PRÜFEN` im Protokoll, und jeder weitere Lauf versucht zuerst
-  sie wieder, ebenso nach einem abgebrochenen Wechsel. Ein mitten im Checkout abgebrochener Wechsel wird
-  dabei zurückgesetzt, andere Änderungen im Programmordner halten ihn an. Nur `sichern` startet nichts neu, sondern meldet den offenen Wechsel. Die Daten
-  spielt der Dienst nie zurück und Sicherungen löscht er nie.
-- **Pakete:** Ändert sich `pyproject.toml`, entsteht die neue Umgebung vor dem Wechsel in `<Programmordner>-Umgebungen`, nur der Link
-  `.venv` wird umgesetzt und die bisherige bleibt für den Rückweg. Deshalb muss `.venv` von Anfang an ein Link sein (Einrichten unten).
+Ein Lauf: nur vorwärts, neue Fassung samt Paketen in ihren Ordner bauen, Tests in einer Wegwerfkopie ohne Zugänge. Erst dann, nur
+außerhalb der Handelszeit, **steht der Bot kurz**: Er hält während jedes Durchlaufs eine Sperre, der Dienst wartet auf sie (höchstens
+10 Minuten) und der Bot danach auf ihn. In dieser Pause sichert der Dienst (`rsync --link-dest`, ohne `.venv` und `data/app.json`, höchstens
+10 Minuten, Bücher und Journale müssen in der Kopie lesbar sein), vergleicht Portfolios und Einstellungen, liest die Uhr noch einmal, setzt
+`aktuell` um und startet den Dienst neu. Dann höchstens 150 s auf einen Durchlauf warten, den der neue Bot selbst mit geprüften Kursen
+gebucht hat, und Portfolios aller Konten und Einstellungen vergleichen. Die zweite Kopie läuft erst danach.
+
+- **Rückweg:** Geht nach dem Umstellen etwas schief, zeigt `aktuell` wieder auf die letzte bestätigte Fassung, und die fehlgeschlagene wird
+  erst mit einer neueren erneut versucht. Läuft auch die alte nicht sauber, steht `BOT PRÜFEN` im Protokoll, und jeder weitere Lauf versucht
+  zuerst sie wieder, ebenso nach einem abgebrochenen Wechsel. Nur `sichern` startet nichts neu, sondern meldet den offenen Wechsel. Alte
+  Fassungen bleiben mit ihren Paketen liegen, der Rückweg braucht kein Netz. Der Dienst ändert und löscht in ihnen nichts, auch keine
+  Änderungen von Hand. Die Daten spielt er nie zurück und Sicherungen löscht er nie.
 - **Zeit:** Zwischen 15:30 und 22:45 Uhr an Werktagen (und solange die US-Börse offen ist) rührt er den Bot nicht an.
 - **GitHub:** Der Zweig `betrieb` steht auf der bestätigten Fassung. Lässt er sich nicht setzen, endet der Lauf mit Fehler und jeder
   weitere holt es nach. Die Vertretung klont ihn, solange es ihn nicht gibt `main`.
-
-Läuft noch ein Bot ohne den Einspieldienst in seiner Fassung (vor der Umstellung), sichert der Dienst nicht, während dieser arbeitet:
-vorher anhalten (`launchctl bootout gui/$(id -u)/at.trbstfa.watch`), sichern, wieder laden (`launchctl bootstrap gui/$(id -u) <Datei>`).
+- **Platz:** Jede Fassung belegt ihren eigenen Ordner samt Paketen. Nicht mehr benötigte löscht der Mensch.
 
 Alles, was der Dienst tut, steht in `data/einspielen.log`.
 
+### Einrichten
+
+1. `einrichten` aus einem beliebigen Klon mit dieser Datei aufrufen, am besten mit dem Python der bisherigen Umgebung, dann bekommt die neue
+   dieselben Zusätze (Sprache, IBKR). Der laufende Bot bleibt dabei unberührt.
+2. Den alten Bot-Dienst anhalten (`launchctl bootout gui/$(id -u)/at.trbstfa.watch`): Er kennt die Pause noch nicht.
+3. In seiner plist das Programm auf `<Programmordner>/aktuell/.venv/bin/python -m trbstfa watch …` setzen, Arbeitsordner und `--state`
+   bleiben im Ordner des Bots. Einmal `lauf --modus sichern`.
+4. Wieder laden: `launchctl bootstrap gui/$(id -u) <Datei>`.
+
 ```bash
 P=<Programmordner>; B=<Ordner des Bots>
-# einmal beim Einrichten
-E="$P-Umgebungen/$(git -C "$P" rev-parse HEAD:pyproject.toml)"; python3 -m venv "$E" && ln -s "$E" "$P/.venv" && "$E/bin/pip" install -e "$P[cli]" pytest
-# danach
-$P/.venv/bin/python -m trbstfa.einspielen --bot "$B" lauf --modus abends     # oder samstags, oder sichern (nur Sicherung)
-$P/.venv/bin/python -m trbstfa.einspielen --bot "$B" zurueck                 # Rückweg von Hand, auch mit Commit; nach einem Abbruch zur letzten bestätigten
+PYTHONPATH=<Klon>/src <bisheriges Python> -m trbstfa.einspielen --programm "$P" --bot "$B" einrichten <Adresse des Repositorys>
+# danach immer aus `dienst`
+E="$P/dienst/.venv/bin/python -m trbstfa.einspielen --programm $P --bot $B"
+$E lauf --modus abends     # oder samstags, oder sichern (nur Sicherung)
+$E zurueck                 # Rückweg von Hand, auch mit Commit; nach einem Abbruch zur letzten bestätigten
 ```
 
 Sicherungen liegen in `<Ordner des Bots>-Sicherungen` (sonst `--sicherungen`). `--privat-ziel <Ordner>` legt nach jedem Lauf zusätzlich
 Gespräche, Gedächtnis, Versuchsbuch, Trainingsdaten und eigene Vorgaben aus `data` dort ab, sonst nichts: keine Konten, Zugänge, Dashboard,
-`config.toml` oder den Namen aus dem Profil. Mit einem Brokerkonto bleiben auch die Trainingsdaten hier, weil dessen Depot darin steht. Der tägliche Start um
-22:50 Uhr steht als launchd-Vorlage in `src/trbstfa/mac/einspielen.plist`. Nach einem Rückweg von Hand bleiben die verlassene Fassung und
-der damalige `main` gesperrt, bis `main` weitergeht. Ohne neue Tests geht er nur auf Fassungen, die schon bestätigt liefen.
+`config.toml` oder den Namen aus dem Profil. Mit einem Brokerkonto bleiben auch die Trainingsdaten hier, weil dessen Depot darin steht. Der
+tägliche Start um 22:50 Uhr steht als launchd-Vorlage in `src/trbstfa/mac/einspielen.plist`. Nach einem Rückweg von Hand bleiben die
+verlassene Fassung und der damalige `main` gesperrt, bis `main` weitergeht. Ohne neue Tests geht er nur auf Fassungen, die schon bestätigt
+liefen.

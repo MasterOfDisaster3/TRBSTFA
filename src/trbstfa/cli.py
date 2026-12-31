@@ -7,10 +7,11 @@ import sys
 
 from pathlib import Path
 
-from . import universe
+from . import betrieb, universe
 from .config import load_config
 from .paper_runner import DEFAULT_WATCHLIST, run_lab, run_paper_step
 from .journal import Journal
+from .paths import data_dir
 from .tax_at import build_report
 
 
@@ -194,16 +195,17 @@ def main(argv: list[str] | None = None) -> int:
         from .monitor import broker_options, settings_from_config, step_options
         options = step_options(settings_from_config("config.toml")) | {"no_buy": _excluded(args.state)}
         options |= broker_options(Path(args.state), accounts.config("config.toml"))
-        if args.live:
-            from .data import fetch_live
-            from .monitor import brain_from_config
-            from .news import fetch_news
-            print(run_paper_step(Path(args.state), _symbols(args), live_price=fetch_live,
-                                 news_fetch=fetch_news, news_brain=brain_from_config("config.toml"),
-                                 **options))
-        else:
-            print(run_paper_step(Path(args.state), _symbols(args), intraday=args.intraday,
-                                 **options))
+        with betrieb.passing(data_dir(args.state)):  # nicht während der Einspieldienst sichert
+            if args.live:
+                from .data import fetch_live
+                from .monitor import brain_from_config
+                from .news import fetch_news
+                print(run_paper_step(Path(args.state), _symbols(args), live_price=fetch_live,
+                                     news_fetch=fetch_news, news_brain=brain_from_config("config.toml"),
+                                     **options))
+            else:
+                print(run_paper_step(Path(args.state), _symbols(args), intraday=args.intraday,
+                                     **options))
         return 0
     if args.command == "check-config":
         cfg = load_config(args.path)

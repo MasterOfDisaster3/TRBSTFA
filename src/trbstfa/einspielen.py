@@ -1,8 +1,9 @@
 """Einspieldienst: bringt die Fassung von origin/main zum laufenden Bot, geprüft, gesichert und mit Rückweg. Ohne KI.
 
-Zwei Ordner: der Programmordner (eigener Klon mit .venv, nur dieses Skript stellt ihn um) und der Ordner des Bots (state, data,
-config.toml, logs), dessen Daten es liest und sichert, aber nie zurückspielt: Sonst gingen Trades verloren, die nach der Sicherung
-entstanden sind. Sicherungen werden nie gelöscht. Anleitung in docs/ARCHITEKTUR.md.
+Zwei Ordner: der Programmordner, in dem jede Fassung samt .venv in einem eigenen, danach unveränderten Ordner liegt, und der Ordner
+des Bots (state, data, config.toml, logs), dessen Daten es liest und sichert, aber nie zurückspielt: Sonst gingen Trades verloren, die
+nach der Sicherung entstanden sind. Umgeschaltet wird nur ein Verweis: `aktuell` für den Bot, `dienst` für diesen Dienst, der so nie Code
+lädt, der gerade entsteht oder wechselt. Sicherungen und Fassungen werden nie gelöscht. Anleitung in docs/ARCHITEKTUR.md.
 """
 
 from __future__ import annotations
@@ -29,9 +30,9 @@ from .view import VIENNA, load
 STATE, LOG, LOCK = "einspielen.json", "einspielen.log", "einspielen.sperre"  # alle in data
 BRANCH = "betrieb"      # zeigt auf GitHub die eingespielte Fassung, die Vertretung klont ihn
 WAIT = 150              # Sekunden bis zum ersten sauberen Durchlauf
-PASS_WAIT = 600         # so lange darf der Bot noch buchen, bevor die Sicherung aufgibt
-LOCKED = 60             # so lange darf das Kopieren der Bücher höchstens dauern, der Bot wartet währenddessen
-COPY = 1800             # so lange darf eine Kopie ans Sicherungsziel dauern, sonst blockierte ein hängendes Ziel auch den Rückweg
+PASS_WAIT = 600         # so lange darf der Bot seinen Durchlauf noch beenden, bevor es ohne Änderung endet
+PAUSE = 600             # so lange darf die Sicherung dauern, während der Bot angehalten ist: nicht länger als MARGIN
+COPY = 1800             # so lange darf die zweite Kopie dauern, sonst blockierte ein hängendes Ziel auch den Rückweg
 MARGIN = timedelta(minutes=10)  # Neustart samt Rückweg darf nicht in die Handelszeit hineinreichen
 BANNER = "TRBSTFA Dauerbetrieb:"  # erste Zeile von monitor.watch
 # Was an den zweiten Ort darf: Gespräche, Gedächtnis, Versuchsbuch, Trainingsdaten, eigene Vorgaben. Alles andere in data bleibt hier,
@@ -71,8 +72,23 @@ class Setup:
         return self.bot / "data"
 
     @property
-    def python(self) -> str:
-        return str(self.program / ".venv" / "bin" / "python")
+    def repo(self) -> Path:
+        return self.program / "quelle"  # Klon zum Holen und für den Zweig betrieb, aus ihm läuft nichts
+
+    @property
+    def current(self) -> Path:
+        return self.program / "aktuell"
+
+    @property
+    def service(self) -> Path:
+        return self.program / "dienst"
+
+    def release(self, commit: str) -> Path:
+        return self.program / "fassungen" / commit
+
+    def head(self) -> str:
+        """Fassung, auf die `aktuell` zeigt."""
+        return self.current.resolve().name
 
 
 def say(s: Setup, text: str) -> None:
@@ -122,11 +138,11 @@ def git(folder: Path, *args: str, check: bool = True) -> subprocess.CompletedPro
 
 
 def rev(s: Setup, name: str) -> str:
-    return git(s.program, "rev-parse", "--verify", f"{name}^{{commit}}").stdout.strip()
+    return git(s.repo, "rev-parse", "--verify", f"{name}^{{commit}}").stdout.strip()
 
 
 def ancestor(s: Setup, older: str, newer: str) -> bool:
-    return git(s.program, "merge-base", "--is-ancestor", older, newer, check=False).returncode == 0
+    return git(s.repo, "merge-base", "--is-ancestor", older, newer, check=False).returncode == 0
 
 
 def running(s: Setup) -> str | None:
@@ -140,23 +156,24 @@ def publish(s: Setup) -> bool:
     commit = s.notes.get("fassung")
     if not commit:
         return True
-    there = git(s.program, "ls-remote", "origin", f"refs/heads/{BRANCH}", check=False)
+    there = git(s.repo, "ls-remote", "origin", f"refs/heads/{BRANCH}", check=False)
     if there.returncode == 0 and there.stdout.partition("\t")[0] == commit:
         return True
-    done = git(s.program, "push", "--quiet", "origin", f"+{commit}:refs/heads/{BRANCH}", check=False)
+    done = git(s.repo, "push", "--quiet", "origin", f"+{commit}:refs/heads/{BRANCH}", check=False)
     say(s, f"Zweig {BRANCH} steht auf {commit[:7]}." if done.returncode == 0
         else f"Zweig {BRANCH} noch nicht nachgeführt, die Vertretung hat eine andere Fassung als dieser Rechner: {done.stderr.strip()[-200:]}")
     return done.returncode == 0
 
 
-# Prüfen und sichern
+# Fassungen: ein Ordner je Commit mit eigener .venv. Fertig gebaut wird er nie mehr verändert, so bleibt jeder frühere Stand ohne Netz
+# startfähig.
 
 @contextlib.contextmanager
-def worktree(s: Setup, commit: str):
-    """Die Fassung als Wegwerfkopie in einem eigenen Ordner, dazu eine Umgebung ohne Zugänge: Nichts aus der des Aufrufers außer
-    PATH, Sprache und Temp-Ordner, sonst fänden Tests Anmeldungen (XDG_CONFIG_HOME) oder ließen sich kürzen (PYTEST_ADDOPTS)."""
+def isolated():
+    """Wegwerfordner und eine Umgebung ohne Zugänge: Nichts aus der des Aufrufers außer PATH, Sprache und Temp-Ordner, sonst fänden
+    Tests Anmeldungen (XDG_CONFIG_HOME) oder ließen sich kürzen (PYTEST_ADDOPTS)."""
     with tempfile.TemporaryDirectory() as tmp:
-        work, stubs = Path(tmp) / "kopie", Path(tmp) / "ersatz"
+        stubs = Path(tmp) / "ersatz"
         stubs.mkdir()
         for name in ("open", "osascript"):
             (stubs / name).write_text("#!/bin/sh\nexit 0\n")
@@ -164,93 +181,67 @@ def worktree(s: Setup, commit: str):
         env = {k: v for k, v in os.environ.items() if k in ("LANG", "LC_ALL", "LC_CTYPE", "TMPDIR")}
         env |= {"PATH": f"{stubs}{os.pathsep}{os.environ.get('PATH', '/usr/bin:/bin')}", "HOME": tmp, "XDG_CONFIG_HOME": str(Path(tmp) / "config"),
                 "TRBSTFA_KEYSTORE": str(Path(tmp) / "keine-schluessel.json"), "TRBSTFA_CACHE_DIR": str(Path(tmp) / "cache")}
-        git(s.program, "worktree", "add", "--quiet", "--detach", str(work), commit)
-        try:
-            yield work, env
-        finally:
-            git(s.program, "worktree", "remove", "--force", str(work))
+        yield Path(tmp), env
 
 
-# Pakete: Je Stand von pyproject.toml liegt eine Umgebung neben dem Programmordner, .venv ist ein Link darauf. So ist vor dem Wechsel
-# alles installiert, der Rückweg braucht kein Netz, und der Startpfad der Dienste ist in jedem Augenblick benutzbar.
-
-def environments(s: Setup) -> Path:
-    return s.program.parent / f"{s.program.name}-Umgebungen"
-
-
-def packages(s: Setup, commit: str) -> str:
-    return git(s.program, "rev-parse", "--verify", "--quiet", f"{commit}:pyproject.toml", check=False).stdout.strip() or "ohne"
+def checkout(s: Setup, commit: str, folder: Path) -> None:
+    """Ein eigener Klon mit GitHub als origin, damit der Bot darin seine Fassung kennt und nach neuen fragt."""
+    git(s.program, "clone", "--quiet", "--no-checkout", str(s.repo), str(folder))
+    git(folder, "remote", "set-url", "origin", git(s.repo, "remote", "get-url", "origin").stdout.strip())
+    git(folder, "checkout", "--quiet", "--detach", commit)
 
 
-def current_packages(s: Setup) -> str:
-    return (s.program / ".venv").readlink().name
-
-
-def build_environment(s: Setup, target: Path, work: Path, env: dict) -> None:
-    python = str(target / "bin" / "python")
-    extras = ["cli", *(e for e, module in EXTRAS.items() if subprocess.run([s.python, "-c", f"import {module}"], capture_output=True).returncode == 0)]
-    for command in ([s.python, "-m", "venv", "--clear", str(target)],
-                    [python, "-m", "pip", "install", "--quiet", "-e", f"{work}[{','.join(extras)}]", "pytest"]):
+def build_environment(s: Setup, folder: Path, env: dict) -> None:
+    python = str(folder / ".venv" / "bin" / "python")
+    probe = s.current / ".venv" / "bin" / "python" if s.current.exists() else sys.executable  # welche Zusätze bisher da sind
+    extras = ["cli", *(e for e, module in EXTRAS.items() if subprocess.run([probe, "-c", f"import {module}"], capture_output=True).returncode == 0)]
+    for command in ([sys.executable, "-m", "venv", str(folder / ".venv")],
+                    [python, "-m", "pip", "install", "--quiet", "-e", f"{folder}[{','.join(extras)}]", "pytest"]):
         done = subprocess.run(command, env=env, capture_output=True, text=True, errors="replace", timeout=900)
         if done.returncode:
             raise Halt(f"Pakete ließen sich nicht vorbereiten: {done.stderr.strip()[-300:]}")
-    repoint(target, work, s.program)
-
-
-def repoint(environment: Path, work: Path, program: Path) -> None:
-    """Die Installation der neuen Fassung (Metadaten, Befehle) bleibt, wie sie geprüft wird. Nur ihr Verweis auf den Quelltext zeigt
-    statt auf die Wegwerfkopie auf den Programmordner."""
-    found = False
-    for path in environment.glob("lib/python*/site-packages/*.pth"):
-        text = path.read_text(encoding="utf-8")
-        new = text.replace(str(work.resolve()), str(program)).replace(str(work), str(program))  # auf macOS /private/var und /var
-        if new != text:
-            path.write_text(new, encoding="utf-8")
-            found = True
-    if not found:
-        raise Halt("Pakete ließen sich nicht vorbereiten: kein Verweis auf den Quelltext gefunden.")
 
 
 def prepare(s: Setup, commit: str) -> Path:
-    """Die Umgebung, mit der commit laufen wird. Fehlt sie, entsteht sie jetzt, während der Bot unberührt weiterläuft."""
-    wanted = packages(s, commit)
-    if wanted == current_packages(s):
-        return s.program / ".venv"
-    target = environments(s) / wanted
-    if not (target / ".fertig").exists():
-        say(s, f"{commit[:7]} braucht andere Pakete, sie werden vorbereitet.")
-        target.parent.mkdir(exist_ok=True)
-        with worktree(s, commit) as (work, env):
-            (s.build or build_environment)(s, target, work, env)
-        (target / ".fertig").touch()
-    return target
+    """Der fertige Ordner zu commit. Fehlt er, entsteht er jetzt, während der Bot unberührt weiterläuft."""
+    folder = s.release(commit)
+    done = folder.with_name(f"{commit}.fertig")  # neben dem Ordner, darin ändert sich nichts mehr
+    if done.exists():
+        return folder
+    if folder.exists():  # ein abgebrochener Bau: beiseite, nicht löschen
+        folder.rename(folder.with_name(f"{commit}-abgebrochen-{s.clock():%Y%m%d%H%M%S%f}"))
+    say(s, f"{commit[:7]} wird vorbereitet.")
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    checkout(s, commit, folder)
+    with isolated() as (_, env):
+        (s.build or build_environment)(s, folder, env)
+    done.touch()
+    return folder
 
 
-def use_environment(s: Setup, commit: str) -> None:
-    wanted, current, link = packages(s, commit), current_packages(s), s.program / ".venv"
-    if wanted == current:
-        return
-    if not (environments(s) / wanted / ".fertig").exists():
-        raise Halt(f"Die Pakete für {commit[:7]} sind nicht vorbereitet.")
-    environments(s).mkdir(exist_ok=True)
-    (link / ".fertig").touch()  # die laufende ist erprobt, auch die von Hand eingerichtete: dahin führt der Rückweg
-    fresh = environments(s) / ".neu"  # außerhalb des Programmordners: Ein Rest nach einem Abbruch macht ihn nicht unsauber
+def relink(link: Path, target: Path) -> None:
+    """In einem Schritt: Der Verweis zeigt zu jeder Zeit auf einen vollständigen Ordner."""
+    fresh = link.with_name(f"{link.name}.neu")
     fresh.unlink(missing_ok=True)
-    fresh.symlink_to(environments(s) / wanted)
+    fresh.symlink_to(target)
     os.replace(fresh, link)
 
 
-def run_tests(s: Setup, commit: str, environment: Path) -> None:
-    """Alle Tests in einer Wegwerfkopie, ohne Schlüssel, ohne Fenster, ohne Mitteilungen."""
-    with worktree(s, commit) as (work, env):
-        done = subprocess.run([str(environment / "bin" / "python"), "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], cwd=work,
+# Prüfen und sichern
+
+def run_tests(s: Setup, commit: str) -> None:
+    """Alle Tests in einer Wegwerfkopie mit den Paketen der Fassung, ohne Schlüssel, ohne Fenster, ohne Mitteilungen."""
+    python = str(prepare(s, commit) / ".venv" / "bin" / "python")
+    with isolated() as (tmp, env):
+        work = tmp / "kopie"
+        checkout(s, commit, work)
+        done = subprocess.run([python, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], cwd=work,
                               env=env | {"PYTHONPATH": str(work / "src")}, capture_output=True, text=True, errors="replace", timeout=1800)
     if done.returncode:
         raise Halt("Tests nicht bestanden, der Bot bleibt, wie er ist:\n" + "\n".join((done.stdout + done.stderr).strip().splitlines()[-12:]))
 
 
-def rsync(sources: list, target: Path, *options: str, timeout: float | None = None) -> None:
-    timeout = timeout or COPY
+def rsync(sources: list, target: Path, *options: str, timeout: float) -> None:
     try:
         done = subprocess.run(["rsync", "-a", *options, *map(str, sources), f"{target}/"], capture_output=True, text=True, errors="replace",
                               timeout=timeout)
@@ -282,26 +273,21 @@ def unreadable(source: Path, copy: Path) -> list[str]:
     return bad
 
 
+def has_installer(s: Setup, commit: str) -> bool:
+    return git(s.repo, "cat-file", "-e", f"{commit}:src/trbstfa/einspielen.py", check=False).returncode == 0
+
+
 def check_writer(s: Setup) -> None:
-    """Die Sperre kennt erst ein Bot, dessen Fassung den Einspieldienst enthält. Ein älterer schriebe mitten in die Kopie."""
+    """Anhalten lässt sich erst ein Bot, dessen Fassung den Einspieldienst enthält. Ein älterer buchte mitten in die Kopie."""
     if (alive := betrieb.service(s.data)) is None:
         return
     commit = (alive.get("fassung") or {}).get("commit")
-    if not commit or git(s.program, "cat-file", "-e", f"{commit}:src/trbstfa/einspielen.py", check=False).returncode:
-        raise Halt("Der laufende Bot kennt die Sicherungssperre noch nicht: Dienst anhalten, sichern, dann wieder starten.")
-
-
-def copy_books(s: Setup, target: Path) -> None:
-    """Bücher und Journale in einen lokalen Zwischenordner. Nur dafür wartet der Bot, nicht auf das Ziel der Sicherung."""
-    with paused(s):
-        for part in ("state", f"data/{ACCOUNTS}"):
-            if (s.bot / part).is_dir():
-                (target / part).mkdir(parents=True)
-                rsync([f"{s.bot / part}/"], target / part, timeout=LOCKED)
+    if not commit or not has_installer(s, commit):
+        raise Halt("Der laufende Bot lässt sich noch nicht anhalten: erst seinen Dienst beenden.")
 
 
 def backup(s: Setup, commit: str) -> Path:
-    """Programm, state, data und Einstellungen. Was seit der letzten Sicherung gleich blieb, ist nur verlinkt."""
+    """Programm, state, data und Einstellungen, nur bei angehaltenem Bot. Was seit der letzten Sicherung gleich blieb, ist nur verlinkt."""
     check_writer(s)
     name = f"sicherung-vor-{commit[:7]}-{s.clock().astimezone(VIENNA):%Y%m%d-%H%M%S}"
     stem, count = name, 1
@@ -312,20 +298,12 @@ def backup(s: Setup, commit: str) -> Path:
     complete = [p for p in s.backups.glob("sicherung-vor-*") if (p / "bot").is_dir() and not p.name.endswith("-unvollstaendig")]
     previous = max(complete, key=lambda p: p.stat().st_mtime, default=None)
     partial.mkdir(parents=True)
-    for part, source in (("bot", s.bot), ("programm", s.program)):
-        if part == "programm" and s.program == s.bot:
-            continue
+    end = time.monotonic() + PAUSE
+    for part, source in (("bot", s.bot), ("programm", s.current.resolve())):
         link = [f"--link-dest={previous / part}"] if previous and (previous / part).is_dir() else []
-        skip = ["--exclude=.venv", "--exclude=/data/app.json"]
-        if part == "programm":
-            rsync([f"{source}/"], partial / part, *skip, *link)
-            continue
-        with tempfile.TemporaryDirectory() as books:
-            copy_books(s, Path(books))
-            rsync([f"{source}/"], partial / part, *skip, "--exclude=/state", f"--exclude=/data/{ACCOUNTS}", *link)
-            rsync([f"{books}/"], partial / part, *link)
-        if bad := unreadable(source, partial / part):
-            raise Halt(f"Sicherung unbrauchbar, nicht lesbar: {', '.join(bad)}")
+        rsync([f"{source}/"], partial / part, "--exclude=.venv", "--exclude=/data/app.json", *link, timeout=max(1, end - time.monotonic()))
+    if bad := unreadable(s.bot, partial / "bot"):
+        raise Halt(f"Sicherung unbrauchbar, nicht lesbar: {', '.join(bad)}")
     partial.rename(s.backups / name)
     say(s, f"Gesichert: {name}")
     return s.backups / name
@@ -333,7 +311,7 @@ def backup(s: Setup, commit: str) -> Path:
 
 @contextlib.contextmanager
 def paused(s: Setup):
-    """Zwischen zwei Durchläufen: Journal und Buch schreibt der Bot nacheinander, nur dann gehören beide zusammen."""
+    """Der Bot steht an einer Buchungsgrenze: Er hält die Sperre während jedes Durchlaufs und wartet solange vor dem nächsten."""
     try:
         with betrieb.passing(s.data, PASS_WAIT):
             yield
@@ -353,7 +331,7 @@ def copy_private(s: Setup) -> bool:
             raise Halt(f"{s.private.parent} gibt es nicht")
         (s.private / "data").mkdir(parents=True, exist_ok=True)
         if found := [s.data / n for n in names if (s.data / n).exists()]:
-            rsync(found, s.private / "data", *(f"--exclude={p}" for p in PRIVATE_OFF))
+            rsync(found, s.private / "data", *(f"--exclude={p}" for p in PRIVATE_OFF), timeout=COPY)
     except (Halt, OSError) as exc:
         say(s, f"Zweite Sicherung der privaten Daten fehlgeschlagen: {exc}")
         return False
@@ -376,42 +354,40 @@ def snapshot(bot: Path) -> dict:
 
 
 def differences(before: dict, after: dict) -> list[str]:
-    """Aufzeichnungen dürfen wachsen (die App läuft weiter), alles andere muss gleich sein."""
-    return [n for n, old in before.items() if (not after[n].startswith(old) if n in RECORDS else after.get(n) != old)]
+    """Aufzeichnungen dürfen wachsen (die App läuft weiter), alles andere muss gleich sein. Auch ein neu hinzugekommenes Konto zählt."""
+    return [n for n in before | after if (not after[n].startswith(before[n]) if n in RECORDS else after.get(n) != before.get(n))]
 
 
 # Umstellen
 
-def switch(s: Setup, commit: str) -> None:
-    """Stellt auf commit um, startet den Dienst neu und wartet, bis der neue, noch lebende Prozess selbst einen Durchlauf meldet."""
+def in_window(s: Setup) -> None:
+    if not quiet(s.clock()):
+        raise Halt("Handelszeit, der Bot bleibt, wie er ist.")
+
+
+def start(s: Setup, commit: str) -> tuple[int, datetime]:
+    """Verweis umsetzen und Dienst neu starten, nur bei angehaltenem Bot. Gibt zurück, ab wo der neue Start zu erkennen ist."""
+    in_window(s)  # das Warten auf den Bot und die Sicherung dauern, inzwischen kann die Börse offen sein
     log = s.bot / "logs" / "watch.log"
-    offset, since = 0, s.clock()
+    relink(s.current, s.release(commit))
+    mark = log.stat().st_size if log.exists() else 0, s.clock().replace(microsecond=0)
+    s.restart(s.label)
+    return mark
 
-    def crashed() -> bool:
-        if not log.exists():
-            return False
-        with log.open("rb") as fh:
-            fh.seek(offset)
-            return "Traceback" in fh.read().decode("utf-8", "replace").partition(BANNER)[2]
 
-    def started() -> dict:
-        """Angaben der neuen Instanz, sobald sie sich angemeldet hat. Die alte ist dann beendet."""
-        alive = betrieb.service(s.data) or {}
-        mine = (alive.get("fassung") or {}).get("commit") == commit and datetime.fromisoformat(alive["seit"]) >= since
-        return alive if mine else {}
-
-    with paused(s):  # der alte Bot bucht nicht, während er umgestellt und beendet wird, der neue wartet so lange
-        use_environment(s, commit)
-        git(s.program, "checkout", "--quiet", "--detach", commit)
-        offset, since = log.stat().st_size if log.exists() else 0, s.clock().replace(microsecond=0)
-        s.restart(s.label)
-        end = time.monotonic() + s.wait
-        while not (started() or crashed()) and time.monotonic() < end:
-            time.sleep(min(2.0, s.wait / 10))
+def await_pass(s: Setup, commit: str, mark: tuple[int, datetime]) -> None:
+    """Wartet, bis der neue, noch lebende Prozess selbst einen sauberen Durchlauf meldet."""
+    offset, since = mark
+    log = s.bot / "logs" / "watch.log"
+    end = time.monotonic() + s.wait
     while True:
-        if crashed():
-            raise Halt("Der erste Durchlauf endete mit einem Fehler, siehe logs/watch.log.")
-        if started().get("durchlauf"):
+        if log.exists():
+            with log.open("rb") as fh:
+                fh.seek(offset)
+                if "Traceback" in fh.read().decode("utf-8", "replace").partition(BANNER)[2]:
+                    raise Halt("Der erste Durchlauf endete mit einem Fehler, siehe logs/watch.log.")
+        alive = betrieb.service(s.data) or {}
+        if (alive.get("fassung") or {}).get("commit") == commit and datetime.fromisoformat(alive["seit"]) >= since and alive.get("durchlauf"):
             return
         if time.monotonic() >= end:
             raise Halt(f"Kein sauberer Durchlauf in {s.wait:.0f} s.")
@@ -422,9 +398,12 @@ def way_back(s: Setup, old: str, block: tuple = ()) -> None:
     """Bringt die letzte bestätigte Fassung wieder zum Laufen. Bis das nachgewiesen ist, bleibt `offen` stehen."""
     say(s, f"Rückweg zu {old[:7]}.")
     try:
-        switch(s, old)
+        prepare(s, old)
+        with paused(s):
+            mark = start(s, old)
+        await_pass(s, old, mark)
     except Exception as exc:
-        raise Halt(f"BOT PRÜFEN: Auch {old[:7]} läuft nicht sauber. Der nächste Lauf versucht es zuerst wieder. {exc}") from exc
+        raise Halt(f"BOT PRÜFEN: {old[:7]} läuft noch nicht sauber. Der nächste Lauf versucht es zuerst wieder. {exc}") from exc
     remember(s, offen=None, fassung=old, gesperrt=[*s.notes.get("gesperrt", []), *block])
     say(s, f"Der Bot läuft wieder mit {old[:7]}.")
 
@@ -432,20 +411,25 @@ def way_back(s: Setup, old: str, block: tuple = ()) -> None:
 def change(s: Setup, old: str, new: str, tested: bool = False, leaving: tuple = ()) -> bool:
     """Von old auf new. Geht nach dem Umstellen etwas schief, läuft wieder old und new ist gesperrt. True, wenn new läuft, dann sind
     die Fassungen in leaving gesperrt. Die Sperre steht immer im selben Schreiben wie der Abschluss, sonst hebt ein Abbruch sie auf."""
-    environment = prepare(s, new)
+    prepare(s, old)  # der Rückweg steht, bevor etwas geschieht
+    prepare(s, new)
     if not tested:
-        run_tests(s, new, environment)
-    backup(s, new)
-    with paused(s):
-        before = snapshot(s.bot)
-    if not quiet(s.clock()):  # Pakete, Tests und Sicherung dauern, inzwischen kann die Börse offen sein
-        raise Halt("Inzwischen ist Handelszeit, der Bot bleibt, wie er ist.")
-    remember(s, offen={"alt": old, "neu": new})  # bricht der Lauf ab, kennt der nächste die letzte bestätigte Fassung
+        run_tests(s, new)
+    open_before, mark, before = s.notes.get("offen"), None, None
     try:
-        switch(s, new)
+        with paused(s):
+            in_window(s)
+            backup(s, new)
+            before = snapshot(s.bot)  # nach der letzten Buchung des alten Bots, vor der ersten des neuen
+            remember(s, offen={"alt": old, "neu": new})  # bricht der Lauf ab, kennt der nächste die letzte bestätigte Fassung
+            mark = start(s, new)
+        await_pass(s, new, mark)
         if changed := differences(before, snapshot(s.bot)):
             raise Halt(f"Nach dem Neustart weicht ab: {', '.join(changed)}.")
     except Exception as exc:
+        if mark is None and s.head() != new:  # nichts umgestellt, also auch kein Neustart als Rückweg
+            remember(s, offen=open_before)
+            raise
         say(s, f"Fehler mit {new[:7]}: {exc}")
         way_back(s, old, block=(new,))  # nur wenn die alte läuft: sonst lag es nicht an der neuen
         try:
@@ -458,50 +442,27 @@ def change(s: Setup, old: str, new: str, tested: bool = False, leaving: tuple = 
     remember(s, offen=None, fassung=new, vorige=old, bestaetigt=[*s.notes.get("bestaetigt", []), old, new][-20:],
              gesperrt=[*s.notes.get("gesperrt", []), *leaving])
     say(s, f"Eingespielt: {new[:7]}, vorher {old[:7]}.")
-    if git(s.program, "diff", "--quiet", old, new, "--", "src/trbstfa/mac/Fenster.swift", "src/trbstfa/macapp.py", check=False).returncode:
+    if git(s.repo, "diff", "--quiet", old, new, "--", "src/trbstfa/mac/Fenster.swift", "src/trbstfa/macapp.py", check=False).returncode:
         say(s, "Die Mac-App hat sich geändert: einmal `trading-bot einrichten` ausführen.")
     return True
 
 
-def finish_own_switch(s: Setup) -> None:
-    """Nach einem Abbruch mitten im Checkout: halb geschriebene Dateien und liegen gebliebene Git-Sperren. Zurückgesetzt wird nur, wenn
-    alles Geänderte zu den Dateien gehört, in denen sich die beiden Fassungen des offenen Wechsels unterscheiden."""
-    if not (offen := s.notes.get("offen")):
-        return
-    for name in ("index.lock", "HEAD.lock"):  # den Programmordner stellt nur dieser Dienst um, und er läuft nur einmal
-        (s.program / ".git" / name).unlink(missing_ok=True)
-    own = set(git(s.program, "diff", "--name-only", "--no-renames", "-z", offen["alt"], offen["neu"]).stdout.split("\0"))
-    entries = git(s.program, "status", "--porcelain", "-z", "--no-renames", "--untracked-files=all", "--", ".", ":(exclude).venv").stdout
-    dirty = {e[3:]: e[:2] for e in entries.split("\0") if e}
-    if dirty and set(dirty) <= own:
-        for name, status in dirty.items():
-            if status == "??":
-                (s.program / name).unlink()
-        git(s.program, "checkout", "--quiet", "--force", "--detach", offen["alt"])
-
-
 def clean(s: Setup) -> None:
-    """Darf der Programmordner jetzt umgestellt werden?"""
-    if s.program == s.bot or not (s.program / ".git").exists():
-        raise Halt("Der Programmordner muss ein eigener Klon sein, getrennt vom Ordner des Bots.")
-    if not (s.program / ".venv").is_symlink():
-        raise Halt("Im Programmordner muss .venv ein Link sein, siehe docs/ARCHITEKTUR.md, Einspielen.")
-    if not quiet(s.clock()):
-        raise Halt("Handelszeit, der Bot bleibt, wie er ist.")
-    finish_own_switch(s)
-    if dirty := git(s.program, "status", "--porcelain", "--", ".", ":(exclude).venv").stdout.strip():  # .venv kann ein Link sein
-        raise Halt(f"Im Programmordner liegen Änderungen:\n{dirty[:500]}")
+    """Darf jetzt umgestellt werden?"""
+    if not s.current.is_symlink():
+        raise Halt("Der Programmordner ist noch nicht eingerichtet, siehe docs/ARCHITEKTUR.md, Einspielen.")
+    in_window(s)
 
 
 def fetch(s: Setup) -> None:
-    git(s.program, "fetch", "--quiet", "origin", "+refs/heads/main:refs/remotes/origin/main")
+    git(s.repo, "fetch", "--quiet", "origin", "+refs/heads/main:refs/remotes/origin/main")
 
 
 def install(s: Setup) -> bool:
     """Spielt origin/main ein, falls es etwas Neues gibt. False, wenn etwas schiefging."""
     clean(s)
     fetch(s)
-    head, new, started = rev(s, "HEAD"), rev(s, "refs/remotes/origin/main"), running(s)
+    head, new, started = s.head(), rev(s, "refs/remotes/origin/main"), running(s)
     old = rev(s, s.notes.get("fassung") or started or head)
     if new in s.notes.get("gesperrt", []):
         say(s, f"{new[:7]} ist gesperrt, weil damit ein Fehler oder ein Rückweg war. Es geht erst mit einer neueren Fassung weiter.")
@@ -512,7 +473,11 @@ def install(s: Setup) -> bool:
         remember(s, fassung=new)
         say(s, f"Nichts Neues, es läuft {new[:7]}.")
         return True
-    return change(s, old, new)
+    if not change(s, old, new):
+        return False
+    if has_installer(s, new):
+        relink(s.service, s.release(new))  # der Dienst selbst läuft immer aus der zuletzt bestätigten Fassung
+    return True
 
 
 def go_back(s: Setup, target: str | None) -> bool:
@@ -522,19 +487,35 @@ def go_back(s: Setup, target: str | None) -> bool:
         way_back(s, offen["alt"], block=(offen["neu"],))
         return True
     fetch(s)
-    head, newest = rev(s, "HEAD"), rev(s, "refs/remotes/origin/main")
+    head, newest = s.head(), rev(s, "refs/remotes/origin/main")
     target = target or s.notes.get("vorige")
     if not target:
         raise Halt("Keine vorige Fassung bekannt, bitte eine nennen.")
     target = rev(s, target)
     if target == head or not ancestor(s, target, head):
         raise Halt(f"{target[:7]} ist keine ältere Fassung als {head[:7]}.")
-    if git(s.program, "cat-file", "-e", f"{target}:src/trbstfa/einspielen.py", check=False).returncode:
-        raise Halt(f"In {target[:7]} gibt es den Einspieldienst noch nicht, danach liefe er nicht mehr.")
+    if not has_installer(s, target):
+        raise Halt(f"In {target[:7]} gibt es den Einspieldienst noch nicht, danach ließe sich der Bot nicht mehr anhalten.")
     fallback = (s.notes.get("offen") or {}).get("alt") or head
     # Was schon einmal bestätigt lief, braucht keine Tests: Rote Tests von damals dürfen den Rückweg nicht aufhalten.
     # leaving: sonst hebt der nächste Lauf den Rückweg gleich wieder auf
     return change(s, fallback, target, tested=target in s.notes.get("bestaetigt", []), leaving=(head, newest))
+
+
+def set_up(s: Setup, url: str) -> bool:
+    """Einmalig: Klon, erste geprüfte Fassung und die beiden Verweise. Der laufende Bot bleibt unberührt."""
+    if s.current.is_symlink():
+        raise Halt("Schon eingerichtet.")
+    if not s.repo.exists():
+        s.program.mkdir(parents=True, exist_ok=True)
+        git(s.program, "clone", "--quiet", url, str(s.repo))
+    fetch(s)
+    new = rev(s, "refs/remotes/origin/main")
+    run_tests(s, new)
+    relink(s.service, s.release(new))
+    relink(s.current, s.release(new))  # zuletzt: erst er heißt „eingerichtet“
+    say(s, f"Eingerichtet mit {new[:7]}.")
+    return True
 
 
 def run(s: Setup, mode: str) -> bool:
@@ -549,7 +530,9 @@ def run(s: Setup, mode: str) -> bool:
             if offen:  # ohne Frage wird in diesem Modus nichts neu gestartet
                 say(s, f"BOT PRÜFEN: Ein Wechsel auf {offen['neu'][:7]} ist offen. Hier wird nur gesichert, der Rückweg ist `zurueck` oder ein Lauf, der einspielt.")
                 ok = False
-            backup(s, rev(s, "HEAD"))
+            clean(s)  # der Bot steht während der Sicherung
+            with paused(s):
+                backup(s, s.head())
         elif due(mode, s.clock(), s.notes.get("geprueft")):
             ok = install(s)
             remember(s, geprueft=s.clock().isoformat(timespec="seconds"))
@@ -590,12 +573,13 @@ def attempt(s: Setup, action: Callable[[Setup], bool]) -> bool:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m trbstfa.einspielen", description="Neue Fassung geprüft und gesichert zum laufenden Bot bringen.")
     p.add_argument("--bot", required=True, help="Ordner mit state, data, config.toml und logs")
-    p.add_argument("--programm", default=str(Path(__file__).resolve().parents[2]), help="eigener Klon mit .venv, sonst der dieses Skripts")
+    p.add_argument("--programm", required=True, help="Ordner mit quelle, fassungen und den Verweisen aktuell und dienst")
     p.add_argument("--sicherungen", help="Ordner für die Sicherungen, sonst <bot>-Sicherungen")
     p.add_argument("--privat-ziel", help="zweiter Ordner für eine Kopie der privaten Daten")
     p.add_argument("--dienst", default="at.trbstfa.watch", help="Label des launchd-Dienstes")
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("lauf", help="ein Lauf des Dienstes").add_argument("--modus", choices=("abends", "samstags", "sichern"), default="abends")
+    sub.add_parser("einrichten", help="einmalig").add_argument("quelle", help="Adresse des Repositorys auf GitHub")
     sub.add_parser("zurueck", help="Rückweg von Hand").add_argument("fassung", nargs="?", help="Commit, sonst die vorige Fassung")
     return p
 
@@ -606,7 +590,8 @@ def main(argv: list[str] | None = None) -> int:
     s = Setup(program=Path(a.programm).expanduser().resolve(), bot=bot,
               backups=Path(a.sicherungen).expanduser().resolve() if a.sicherungen else bot.parent / f"{bot.name}-Sicherungen",
               private=Path(a.privat_ziel).expanduser().resolve() if a.privat_ziel else None, label=a.dienst)
-    return locked(s, (lambda s: run(s, a.modus)) if a.command == "lauf" else (lambda s: go_back(s, a.fassung)))
+    actions = {"lauf": lambda s: run(s, a.modus), "zurueck": lambda s: go_back(s, a.fassung), "einrichten": lambda s: set_up(s, a.quelle)}
+    return locked(s, actions[a.command])
 
 
 if __name__ == "__main__":

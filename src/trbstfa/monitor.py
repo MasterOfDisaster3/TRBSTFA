@@ -24,12 +24,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import betrieb, notify, paper_runner, testbetrieb, twelve, universe
+from . import betrieb, notify, testbetrieb, twelve, universe
 from .broker import accounts
 from .config import Config
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
 from .news import fetch_news
-from .paper_runner import _load, _save, run_lab, run_paper_step
+from .paper_runner import Report, _load, _save, run_lab, run_paper_step
 from .paths import account_dir, broker_of, data_dir
 from .risk_profile import watchlist_for
 from .schedule import next_evaluation
@@ -62,8 +62,7 @@ def sync_down(state: Path) -> None:
         return
     _git(state, "fetch", "--quiet", "origin", "paper-state:refs/remotes/origin/paper-state")
     if _git(state, "merge-base", "--is-ancestor", "refs/remotes/origin/paper-state", "HEAD").returncode != 0:
-        with betrieb.passing(data_dir(state)):  # ersetzt auch Buch und Journal, eine Sicherung sähe sonst zwei Stände
-            _git(state, "reset", "--quiet", "--hard", "refs/remotes/origin/paper-state")
+        _git(state, "reset", "--quiet", "--hard", "refs/remotes/origin/paper-state")
 
 
 def without_headlines(runner: dict) -> dict:
@@ -271,13 +270,13 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
     # Die Vertretung merkt sich ihren Abschluss getrennt: Nur der Rechner schreibt Trainingsdaten und lässt den Denker laufen.
     done = "daily_done" if recorder is not None else "daily_stand_in"
     if trading(now):
-        run_paper_step(state, watchlist, live_price=_live(state, decide), news_fetch=fetch_news, news_brain=brain, decide=decide,
-                       **options, recorder=recorder, sell_excluded=auswahl["aussteigen"] if auswahl else ())
+        done_step = run_paper_step(state, watchlist, live_price=_live(state, decide), news_fetch=fetch_news, news_brain=brain, decide=decide,
+                                   **options, recorder=recorder, sell_excluded=auswahl["aussteigen"] if auswahl else ())
         kind = "handel"
     elif runner.get(done, "") < last_close(now):
         if not _reachable():  # sonst gälte der Abschluss als erledigt, obwohl nichts gerechnet wurde
             return NO_PRICES
-        run_paper_step(state, watchlist, **options, recorder=recorder)
+        done_step = run_paper_step(state, watchlist, **options, recorder=recorder)
         if think is not None:
             think()
         run_lab(state, watchlist, fees=options["fees"], brain=brain, recorder=recorder)
@@ -289,8 +288,8 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
             recorder.end_of_day(watchlist, fetch_bars, lambda s: fetch_intraday(s, "1m"), fetch_events)
         kind = "tagesabschluss"
     else:
-        run_paper_step(state, watchlist, live_price=_live(state, False), news_fetch=fetch_news, news_brain=brain, decide=False,
-                       **options, recorder=recorder)
+        done_step = run_paper_step(state, watchlist, live_price=_live(state, False), news_fetch=fetch_news, news_brain=brain, decide=False,
+                                   **options, recorder=recorder)
         kind = "nachrichten"
     runner = _load(state / "runner.json", {})
     relab = runner.pop("relab", [])
@@ -302,7 +301,9 @@ def cycle(state: Path, watchlist: list[str], brain, decide: bool, now: datetime,
     _remember_selection(state, watchlist, auswahl)
     from .dashboard import build_dashboard
     build_dashboard(state, watchlist, fetch_bars)
-    return kind
+    result = Report(kind)
+    result.complete = getattr(done_step, "complete", False) is True
+    return result
 
 
 def _remember_selection(state: Path, watchlist: list[str], auswahl: dict | None) -> None:
@@ -353,44 +354,44 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
           f"Sprachmodell: {'ja' if brain else 'nein (Stichwortregel)'}", flush=True)
     last_decision, missed = 0.0, 0  # missed: Durchläufe in Folge ohne Kurse
     while True:
-        started, missed = time.time(), missed + 1
-        now = datetime.now(timezone.utc)
-        local = now.astimezone(VIENNA)
-        trading = local.weekday() < 5 and 8 <= local.hour < 22
-        decide = started - last_decision >= decide_minutes * 60 - 5
-        try:
-            settings, cfg = settings_from_config(config), accounts.config(config)  # Änderungen gelten ab dem nächsten Durchlauf
-        except (OSError, ValueError) as exc:
-            print(f"config.toml nicht lesbar, bisherige Einstellungen gelten weiter: {exc}", flush=True)
-        if settings != shown:
-            print(f"Risikostufe {settings.risk_level}/10, Anlagehorizont {horizon_text(settings)}, "
-                  f"Verlustgrenze {loss_text(settings)}. {DISCLAIMER}", flush=True)
-            shown = settings
-        try:
-            sync_down(state)
-            accounts.follow(state, cfg)
-            account = account_dir(state, cfg.broker)
-            symbols, auswahl = selected(account, watchlist, settings.risk_level)
-            paper_runner.clean_steps.discard(account.resolve())
-            kind = cycle(account, symbols, brain, decide, now, settings, recorder, lambda: daily(config, account), auswahl, cfg)
-            if kind.startswith("tagesabschluss") or got_prices(account, started):
-                missed = 0
-            if kind.startswith("handel") and decide and not 0 < missed <= RETRIES:
-                last_decision = started
-            wind_down(state, cfg.broker, brain, decide, settings, cfg)
-            sync_up(state, kind)
-            # Nachweis für den Einspieldienst: nur der eigene Buchungslauf, weder die Art des Laufs noch gemeinsam genutzte Dateien
-            if account.resolve() in paper_runner.clean_steps:
-                betrieb.proof(data_dir(state))
-            from .shadow import step
-            if judged := step(account, recorder):
-                kind += f", Entscheider im Schatten: {judged}"
-            from .world import step as world_step
-            if important := world_step(account, recorder):
-                kind += f", wichtige Weltnachrichten: {important}"
-            print(f"{local:%Y-%m-%d %H:%M:%S} {kind}", flush=True)
-        except Exception:
-            traceback.print_exc()
+        with betrieb.passing(data_dir(state)):  # solange der Einspieldienst sie hält, steht der Bot vor dem nächsten Durchlauf
+            started, missed = time.time(), missed + 1
+            now = datetime.now(timezone.utc)
+            local = now.astimezone(VIENNA)
+            trading = local.weekday() < 5 and 8 <= local.hour < 22
+            decide = started - last_decision >= decide_minutes * 60 - 5
+            try:
+                settings, cfg = settings_from_config(config), accounts.config(config)  # Änderungen gelten ab dem nächsten Durchlauf
+            except (OSError, ValueError) as exc:
+                print(f"config.toml nicht lesbar, bisherige Einstellungen gelten weiter: {exc}", flush=True)
+            if settings != shown:
+                print(f"Risikostufe {settings.risk_level}/10, Anlagehorizont {horizon_text(settings)}, "
+                      f"Verlustgrenze {loss_text(settings)}. {DISCLAIMER}", flush=True)
+                shown = settings
+            try:
+                sync_down(state)
+                accounts.follow(state, cfg)
+                account = account_dir(state, cfg.broker)
+                symbols, auswahl = selected(account, watchlist, settings.risk_level)
+                kind = cycle(account, symbols, brain, decide, now, settings, recorder, lambda: daily(config, account), auswahl, cfg)
+                if kind.startswith("tagesabschluss") or got_prices(account, started):
+                    missed = 0
+                if kind.startswith("handel") and decide and not 0 < missed <= RETRIES:
+                    last_decision = started
+                wind_down(state, cfg.broker, brain, decide, settings, cfg)
+                sync_up(state, kind)
+                # Nachweis für den Einspieldienst: nur der eigene Buchungslauf, weder die Art des Laufs noch gemeinsam genutzte Dateien
+                if getattr(kind, "complete", False):
+                    betrieb.proof(data_dir(state))
+                from .shadow import step
+                if judged := step(account, recorder):
+                    kind += f", Entscheider im Schatten: {judged}"
+                from .world import step as world_step
+                if important := world_step(account, recorder):
+                    kind += f", wichtige Weltnachrichten: {important}"
+                print(f"{local:%Y-%m-%d %H:%M:%S} {kind}", flush=True)
+            except Exception:
+                traceback.print_exc()
         if once:
             return
         usual = RETRY if 0 < missed <= RETRIES else interval if trading else 1800

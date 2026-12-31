@@ -27,7 +27,7 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 | Denker im Bot | `data` ändern | den Code oder `state` von Hand ändern |
 | Einspieldienst (`einspielen.py`) | den Bot einspielen und zurückholen, den Zweig `betrieb` setzen | Daten zurückspielen oder Sicherungen löschen |
 
-Der Programmordner des Bots ist ein eigener Klon. Nur der Einspieldienst stellt ihn um.
+Im Programmordner legt nur der Einspieldienst Fassungen an und schaltet um, darin ändert niemand etwas von Hand.
 
 ## Wo was liegt
 

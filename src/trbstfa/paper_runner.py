@@ -16,7 +16,6 @@ from datetime import datetime, timedelta, timezone
 from itertools import groupby
 from pathlib import Path
 
-from . import betrieb
 from .brain.base import Brain
 from .broker import Broker, BrokerError, BrokerOffline, profiles
 from .broker.accounts import empty_runner, open_broker
@@ -846,7 +845,9 @@ def _broker_problem(state_dir: Path, problem: str, notify=None) -> None:
     _save(state_dir / "runner.json", runner)
 
 
-clean_steps: set[Path] = set()  # Ordner, deren letzter Buchungslauf in diesem Prozess vollständig war, für die Durchlaufmeldung
+class Report(str):
+    """Text eines Durchlaufs. complete: Das ganze Portfolio hatte einen geprüften Kurs und der Broker war durchgehend erreichbar."""
+    complete = False
 
 
 def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
@@ -856,16 +857,15 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     fees = fees or FeeModel()
     state_dir.mkdir(parents=True, exist_ok=True)
     starting_cash = _load(state_dir / "runner.json", {}).get("start_capital", starting_cash)  # gilt nur beim Eröffnen des Depots
-    with betrieb.passing(data_dir(state_dir)):  # einziger Schreiber von Journal und Buch, eine Sicherung wartet
-        try:
-            broker = open_broker(state_dir, fees, starting_cash, port)
-        except BrokerError as exc:
-            _broker_problem(state_dir, str(exc), notify)
-            return f"Kein Durchlauf: {exc}\n"
-        try:
-            return _step(broker, state_dir, watchlist, fetch, fees, starting_cash, notify=notify, **options)
-        finally:
-            broker.close()
+    try:
+        broker = open_broker(state_dir, fees, starting_cash, port)
+    except BrokerError as exc:
+        _broker_problem(state_dir, str(exc), notify)
+        return f"Kein Durchlauf: {exc}\n"
+    try:
+        return _step(broker, state_dir, watchlist, fetch, fees, starting_cash, notify=notify, **options)
+    finally:
+        broker.close()
 
 
 def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: FeeModel, starting_cash: float,
@@ -943,7 +943,7 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
     log = [f"# {_title(broker)} {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC (Spielgeld, keine echten Orders)", ""]
     log += [f"- Kein Kauf möglich: {reason}" for reason in refused.values()]
     checked: set[str] = set()  # Aktien mit aktuellem Kurs in diesem Lauf
-    fetched: set[str] = set()  # Aktien mit Tageskerzen, was beim Tagesabschluss zählt
+    believed: set[str] = set()  # Aktien mit geprüftem Kurs, auch dem Tagesschluss
     aborted = False
 
     def handle(symbol: str) -> None:
@@ -954,7 +954,6 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
         except Exception as exc:
             log.append(f"- {symbol}: keine Kursdaten ({exc})")
             return
-        fetched.add(symbol)
         prof = tuned_profile(level, knobs, symbol)  # Stellschrauben des Denkers für diese Aktie
         brain.profile, engine.risk = prof, risk_for(prof)
         held_before = broker.open_positions().get(symbol, 0)
@@ -1000,6 +999,7 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
         elif not _believable(symbol, bars, bars[-1].close, bars[-1].time, runner.get("last_check", {}).get(symbol) or runner["processed"].get(symbol),
                              broker, journal, runner, log, notify):
             return
+        believed.add(symbol)
         last_day = bars[-1].time.date().isoformat()
         if symbol in ipo_cfg:  # frischer Börsengang: eigene, feste IPO-Regeln statt Repertoire
             if live_price is None and not intraday and runner["processed"].get(symbol) == last_day:
@@ -1186,7 +1186,6 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
     _save(state_dir / "runner.json", runner)
     text = "\n".join(log) + "\n"
     (state_dir / "paper_report.md").write_text(text)
-    priced = checked if live_price is not None else fetched
-    if not aborted and priced and priced.issuperset(broker.open_positions()):
-        clean_steps.add(state_dir.resolve())
-    return text
+    report = Report(text)
+    report.complete = not aborted and bool(believed) and believed.issuperset(broker.open_positions())
+    return report
