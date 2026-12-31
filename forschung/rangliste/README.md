@@ -15,8 +15,11 @@ davon nach Kosten etwas übrig?
 - Schwäche: Yahoo fehlen viele Aktien, die es nicht mehr gibt. Der Lader zählt sie je Jahr. Wie stark das
   schönt, zeigt der Vergleich mit dem Fonds RSP (S&P 500 gleichgewichtet).
 - Falsche Firmen (ergänzt am 23.12.2026 nach der Datenprüfung, vor dem ersten Training): Yahoo vergibt alte Kürzel neu. Wo die Kurse zu
-  einer anderen Firma gehören oder kaputt sind, zählt die Aktie nicht mit (`FALSE_FIRMS` in `modell.py`). Ebenso fällt eine
+  einer anderen Firma gehören oder kaputt sind, zählt die Aktie nicht mit (`FALSE_FIRMS` in `modell.py`; seit
+  30.12.2026 auch WM, MNST, TT und T in ihren alten Indexjahren, alle Ergebnisse davor enthalten sie noch; in `../trader` waren das 0,14 % der Käufe, am Urteil änderte sich nichts). Ebenso fällt eine
   Indexzeit weg, wenn für mehr als 5 % ihrer Tage Kurse fehlen, denn dann begann dort meist eine andere Firma.
+- Stichtag (ergänzt nach allen Rechnungen, frühere Ergebnisse sind damit nicht neu gerechnet): Die 5 % zählen nur noch bis zum jeweiligen Tag.
+  Kurssprünge, Kurslücken und die Tage der Ranglisten verwenden nichts von später (`../trader/README.md`, Nachtrag 15).
 
 **Modell**
 - Ziel: Rang der Rendite von Tag t+1 bis t+21 unter allen Aktien desselben Tages.

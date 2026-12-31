@@ -23,7 +23,7 @@ LEHREN = 6  # so viele der neuesten stehen am Anfang jedes Gesprächs
 MASSSTAB = "markt"  # Vorsprung gegen den Markt in denselben Tagen. Einträge ohne diese Angabe (bis 29.12.2026) verglichen mit der Aktie selbst.
 # Stand der eigenen Forschung (docs/ERKENNTNISSE.md und forschung/), damit niemand dieselben Sackgassen noch einmal abläuft.
 BEKANNT = (
-    "Käufe auf 5-Minuten-, 15-Minuten- und Stundenkerzen: 1.668 Varianten, keine verdient nach Kosten Geld.",
+    "Kerzen von 5 Min. bis 1 Std. und bekannte Strategien (Turtles, O'Neil, Minervini, Buffett, Fondsdepots, Kalender, Stops): US-Aktien ohne Beleg.",
     "Boden und Bruch von Trendkanälen auf Tageskerzen: nicht besser als beliebige Tage.",
     "Ein Ziel vom Doppelten des Stops macht allein keinen Gewinn, die Trefferquote sinkt auf das Niveau von Zufallskäufen.",
     "Ausbrüche auf neue Hochs waren auf Tageskerzen in allen Marktlagen am schwächsten, Trendfolge mit Durchschnitten seitwärts klar negativ.",
@@ -32,8 +32,8 @@ BEKANNT = (
     "26 bekannte Lagen (RSI, Hochs und Tiefs, Kurslücken, Bollinger, MACD, Ichimoku, Fibonacci, Kreuzungen, Volumen, Panik) auf 35 Aktien, 2017 bis 2023: "
     "Mit Ziel im doppelten Abstand des Stops ist keine belegt, weitere Stops machen es schlechter.",
     "Kauf nach Kursverlusten (5 % Minus in drei Tagen, RSI 2 unter 10 mit und ohne hohen Umsatz, 20 % unter dem Hoch mit Wende, Wochenverlust nach starkem Halbjahr, "
-    "Verlust am Freitag): auf 301 bis 585 neuen Aktien nicht belegt, nach Kosten -0,7 bis +0,4 % gegen den Markt, auch bei 20 oder 60 Tagen Haltedauer. Was wie eine "
-    "Erholung aussieht, ist meist die des ganzen Markts oder kommt aus 2008/09 und 2020.",
+    "Verlust am Freitag): auf 301 bis 585 neuen Aktien nicht belegt, nach Kosten -0,7 bis +0,4 % gegen den Markt, auch bei 20 oder 60 Tagen Haltedauer. Scheinbare Erholung ist "
+    "meist die des Markts oder aus 2008/09 und 2020.",
     "Jahreswechsel: Große Aktien über 30 % unter dem Jahreshoch erholen sich in den ersten fünf Handelstagen um Neujahr rund 1 % besser als an anderen "
     "Monatsenden, belegt ab 1927 und auf 301 anderen Aktien. Als Handelsregel (10 oder 20 Tage mit Stop) ab 2024 durchgefallen, diese Jahre sind verbraucht.",
     "Branchen, die nach einem starken Halbjahr pausieren: von 1946 bis 2002 nach 20 Tagen +0,53 % vor dem Markt, von 2003 bis 2023 nur noch +0,08 % (p 0,40). Was "
@@ -42,7 +42,7 @@ BEKANNT = (
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
     "153 veröffentlichte Signale in 14 Ländern, starke kleine Firmen in Europa, Aktien mit Leerverkäufern meiden, Führungskräften in Schweden nachkaufen, einen "
     "Monat vor der Dividende kaufen: nach Kosten nichts belegt. Am besten waren kleine Firmen, +3,1 % im Jahr mit 270 Aktien, aber -4,1 % mit den 20 stärksten. "
-    "In Australien und Kanada nicht belegt (+0,6 %), diese Kurse sind verbraucht.",
+    "Australien und Kanada: +0,6 %, unbelegt, Kurse verbraucht.",
     "Kurssturz ohne Pflichtmeldung und Rücksetzer nach guten Quartalszahlen: auf 200 Aktien auffällig, auf 532 anderen nicht bestätigt. Auch Inhalt der Meldung, "
     "volle Berichtstage und Vergleich mit Wettbewerbern (35 Vermutungen) brachten nichts. Nicht mit anderen Schwellen wiederholen.",
     "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen, Schwankung, Beta, Marktbreite, VIX): kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",

@@ -36,7 +36,21 @@
 | Kaum geänderter Text in Jahres- und Quartalsberichten | -0,1 % pro Jahr | ebenso |
 | Trendregeln für Fonds (Anlageklassen, Länder, Branchen) | größter Rückgang nur ein Drittel bis die Hälfte, aber weniger Rendite | [fondstrend](../forschung/fondstrend/ERGEBNIS.md) |
 | Investierten Anteil nach Schwankung oder Trend des Markts steuern | Trend hilft in 10 von 20 Ländern und schadet seit 2012, Schwankung bringt seit 2012 nichts | [marktanteil](../forschung/marktanteil/ERGEBNIS.md) |
+| 14 Regeln bekannter Trader (Turtles, O'Neil, Minervini, Weinstein, Clenow und andere) | bester +2,5 % pro Jahr, t = 0,94, seit Mitte 2014 -0,6 %. Kurze Haltedauer verliert belegt | [trader](../forschung/trader/ERGEBNIS.md) |
+| 8 kurzfristige Regeln für Indexfonds (Connors, Williams) | höchstens +0,7 % pro Jahr, t = 0,49 | ebenso |
+| Nachkaufen, was Buffett, Ackman, Einhorn und andere melden | die zehn größten Positionen -3,1 % pro Jahr, t = -1,42 | ebenso |
+| Den zuletzt besten von 3.497 US-Verwaltern folgen, dazu Aktien mit größter Überzeugung oder den meisten neuen Haltern | -1,6 % bis -3,3 % pro Jahr gegen den S&P 500. Wer vorn lag, blieb es nicht | ebenso |
+| 13 bekannte Fondsdepots (All Weather, Permanent Portfolio, Faber, Antonacci, Keller, 3-fach gehebelt), erst ab ihrem Erscheinen | zusammen -0,6 % pro Jahr, t = -0,34. Einziger Kandidat Permanent Portfolio, 1988 bis 2004 nicht bestätigt | ebenso |
+| 7 bekannte Kalenderregeln (Sell in May, Monatswechsel, Januar-Barometer und andere), erst ab ihrem Erscheinen | nur die Weihnachtsrallye hält: Japan, Asien-Pazifik und Europa zusammen +1,2 % pro Jahr, t = 3,02 in Euro. Bei US-Aktien seit 1999 nichts, t = 0,10 | ebenso |
+| 3 bekannte Daytrading-Strategien (Beat the Market, Ausbruch der ersten fünf Minuten, VWAP von Zarattini und Aziz), nur mit Kursen nach ihren Studien | bei 0,02 % je Order -7,0 %, -5,1 % und -77,1 % pro Jahr. Fast ohne Kosten leicht im Plus, keine belegt | ebenso |
+| 9 bekannte Marktsignale (Coppock, Zweig, O'Neil, Zinskurve, Notenbank, Shiller-KGV, Sahm-Regel und andere), erst ab ihrem Erscheinen | zusammen -0,1 % pro Jahr, t = -0,16. Am besten Coppock mit +2,2 %, t = 1,99, seit 2010 -0,4 %. Weniger Rückgang nur gegen weniger Rendite | ebenso |
+| Den Fonds des „Fondsmanagers des Jahres“ kaufen (Morningstar, 47 Jahrgänge seit 1987) und 53 weitere Fonds (Optionsprämien, geringe Schwankung, Dividenden, Übernahmen, KI wählt aus und andere) | in den USA vor dem Preis +7,2 % pro Jahr, danach -0,7 %. 3 von 53 Fonds vor dem S&P 500, keine der neun Gruppen mit Vorteil | ebenso |
+| Geldregeln berühmter Trader (Stop nachziehen, verbilligen, Gewinner aufstocken, 8/20 von O'Neil) | keine belegt besser als Halten, eng nachgezogener Stop -4,2 % pro Jahr (t -6,0), vor allem Kosten | ebenso |
+| „Sell in May“ und Monatswechsel in Europa, Japan und Asien-Pazifik, ab ihrem Erscheinen | Sell in May +1,4 % in Euro (t 0,88), offen. Monatswechsel -0,7 % (t -0,45), verschwunden | ebenso |
 | Boden und Bruch von Trendkanälen, Käufe auf 5 Minuten bis 1 Stunde | nicht besser als zufällige Tage, verliert nach Kosten | [timeframes](../forschung/timeframes/ERGEBNIS.md) |
+
+Die Zeilen mit [trader](../forschung/trader/ERGEBNIS.md) und „ebenso“ darunter heißen: In den untersuchten US-Tests kein belastbarer Vorteil für den Bot. Ihre Zahlen sind
+vor der Korrektur auf Wissen des Stichtags gerechnet und nicht neu gerechnet.
 
 Belegt sind nur Aussagen über Unruhe, nicht über die Richtung:
 
