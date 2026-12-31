@@ -163,15 +163,15 @@ def pick(draws: list[dict], rules: dict[str, dict]) -> tuple[str, dict[str, int]
     return max(good, key=lambda k: rules[k]["alpha"]) if good else "zufall", beaten
 
 
-def ended(adj: np.ndarray) -> np.ndarray:
-    """Wahr ab dem Monat, nach dem kein Kurs mehr kommt."""
-    return np.isfinite(adj)[::-1].cumsum(axis=0)[::-1] == 0
+def ended(there: np.ndarray) -> np.ndarray:
+    """Wahr ab dem Monat, ab dem es nichts mehr gibt."""
+    return there[::-1].cumsum(axis=0)[::-1] == 0
 
 
 def europe(folder: Path) -> tuple[Field, list[str]]:
     x, country, months, notes = nw.load(folder)
     p = nw.Panel(x, country, months)
-    return Field(p, nw.riskless(folder), ended(x["adj"]), np.full(p.can.shape, nw.SIZES["klein"][2])), notes
+    return Field(p, nw.riskless(folder), ended(np.isfinite(x["adj"])), np.full(p.can.shape, nw.SIZES["klein"][2])), notes
 
 
 HEAD = ["| | Alpha pro Jahr | t | bis 2015 und ab 2016 | ab 2019 (t) | vor Kosten | Handel im Jahr | Rendite | Vergleich | größter Rückgang | Aktien | Geld |",
@@ -207,6 +207,7 @@ def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodInde
     months, days = pd.period_range("2004-01", "2026-11", freq="M"), pd.date_range("2003-01-01", "2026-12-31")
     fx = {c: 1 / nw.read(base / "kurse" / f"EUR{c}=X.csv.gz")["close"].reindex(days, method="ffill").bfill() for c, _ in LEAST.values()}
     ends = (months + 1).to_timestamp() - pd.Timedelta(days=1)
+    # Yahoo schreibt nach dem letzten Handel oft Zeilen mit gleichem Kurs weiter, deshalb zählt für das Ende der Handel und nicht der Kurs
     parts, land, gone, errors, short, on_step, seen = [], [], [], np.zeros(4, int), 0, 0, 0
     for s, v in info.items():
         d = nw.read(base / "kurse" / f"{s}.csv.gz")
@@ -223,7 +224,7 @@ def load(folder: Path) -> tuple[dict[str, np.ndarray], np.ndarray, pd.PeriodInde
         gone.append(listed[s]["weg"])
         errors += count
     x = {k: np.column_stack([p[k] for p in parts]) for k in parts[0]}
-    return x, np.array(land), months, ended(x["adj"]) & np.array(gone), {c: float(f.iloc[-1]) for c, f in fx.items()}, [
+    return x, np.array(land), months, ended(x["alive"] == 1) & np.array(gone), {c: float(f.iloc[-1]) for c, f in fx.items()}, [
         f"{len(parts)} Aktien mit Kursen, {short} mit zu kurzer Reihe", f"{errors[0]} Tage als Ausreißer entfernt, {errors[1]} bleibende Sprünge überbrückt, "
         f"{errors[2]} falsch verrechnete Ausschüttungen und {errors[3]} zu früh umgerechnete Tage berichtigt",
         f"{pct(on_step / seen)} der zurückgerechneten Kurse liegen auf einem Kursschritt der Börse"]
@@ -319,9 +320,9 @@ def coverage(f: Field) -> list[str]:
     out = [f"Mindestkurs {num(floor)}: im Mittel zulässig " + ", ".join(f"{n:.0f} ab {num(k)}" for k, n in count.items())]
     for c, name in LANDS.items():
         out.append(f"{name}, zulässig: " + ", ".join(f"{y}: {f.member[p.months.year == y][:, p.country == c].sum(axis=1).mean():.0f}" for y in years))
-    stopped = ended(p.x["adj"])[-1] & np.isfinite(p.x["adj"]).any(axis=0)
+    stopped = ended(p.can)[-1] & p.can.any(axis=0)
     lost = ((f.r == -1.0) & (p.r != -1.0)).any(axis=0)
-    return out + [f"{stopped.sum()} Aktien enden vor November 2026, {lost.sum()} gelten nach zwölf Monaten ohne Handel als wertlos"]
+    return out + [f"{stopped.sum()} Aktien werden im Dezember 2026 nicht mehr gehandelt, {lost.sum()} gelten nach zwölf Monaten ohne Handel als wertlos"]
 
 
 def main(folder: Path, what: str) -> None:

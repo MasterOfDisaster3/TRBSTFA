@@ -1,6 +1,7 @@
 import json
 from datetime import datetime, timezone
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -61,8 +62,17 @@ def test_laden_und_einlesen_passen_zusammen(tmp_path, monkeypatch):
     at = int(datetime(2006, 1, 2, tzinfo=timezone.utc).timestamp())
     monkeypatch.setattr(kurse.ke, "ask", lambda s: answer(days, [0.62 if "EUR" in s else 6.0] * 700, [(at, 1, 10)] if s == "A.AX" else ()) | (
         {"meta": {"currency": "CAD"}} if s == "B.TO" else {}))
+    full = kurse.ke.ask
+    def ask(s):
+        res = full(s)
+        if s == "B.TO":  # letzter Handel nach 400 Tagen, danach nur noch gleiche Kurse ohne Umsatz
+            res["indicators"]["quote"][0]["volume"] = [100] * 400 + [0] * 300
+        return res
+    monkeypatch.setattr(kurse.ke, "ask", ask)
     kurse.main(tmp_path, "laden")
     x, land, months, over, euro, notes = ue.load(tmp_path)
     i = months.get_loc(pd.Period("2005-10"))
     assert land.tolist() == ["AU", "CA"] and x["price"][i] == pytest.approx([0.6, 6.0]) and euro["AUD"] == pytest.approx(1 / 0.62)
-    assert not over[i].any() and over[-1].tolist() == [False, True] and "100,0 %" in notes[2]
+    assert not over[i].any() and over[-1].tolist() == [False, True]
+    assert np.isfinite(x["adj"][months.get_loc(pd.Period("2007-06")), 1])
+    assert over[:, 1].argmax() == months.get_loc(pd.Period("2006-07"))  # gehandelt bis 14. Juli, danach nicht mehr verkäuflich and "100,0 %" in notes[2]

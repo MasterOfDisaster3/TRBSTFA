@@ -83,6 +83,11 @@ Abschlag auf jede verschwundene Aktie, dazu die Zahl der Verkäufe zum letzten K
 Zwei Bedingungen sind am 30.12.2026 nach Stufe 1 und vor dem Laden der Kurse strenger gefasst worden: der mittlere t-Wert statt des t-Werts eines Depots und
 95 statt 80 Depots.
 
+**Nach der Zählung, vor der ersten Rendite (31.12.2026):** 3.273 Aktien haben brauchbare Kurse. Im Mittel sind 226 ab 50 Cent und 267 ab 20 Cent zulässig,
+also gelten 20 Cent. Bis 2019 erfüllen im Mittel weniger als hundert Aktien die Regel (58 bis 99). Ob hundert reichen, prüft der Test deshalb fast nur ab
+2020, davor sind die hundert Depots beinahe gleich. Schärfer greift die Grenze beim gezeigten Lauf mit 50 Aktien. Berichtigt wurde das Ende verschwundener
+Aktien: Yahoo schreibt nach dem letzten Handel gleiche Kurse weiter, deshalb zählt jetzt der letzte Handel.
+
 ## Bekannte Schwächen
 
 - **Der Test ist nicht besonders scharf.** Wäre der wahre Vorsprung so groß wie in Europa (3 % pro Jahr), schwankt ein Depot aus hundert so kleinen Aktien so
@@ -91,6 +96,9 @@ Zwei Bedingungen sind am 30.12.2026 nach Stufe 1 und vor dem Laden der Kurse str
   des europäischen Tests. Einzelne Aktien hat hier noch niemand angesehen.
 - Dass eine Aktie für immer verschwindet, weiß man an dem Tag noch nicht. Der Test verkauft sie trotzdem gleich zum letzten Kurs. Pleiten nach einer
   Aussetzung zählen dadurch zu gut.
+- Von 1.588 verschwundenen Aktien der Liste haben nur 72 Kurse. Der Abschlag nach French trägt also die ganze Last.
+- Der zurückgerechnete Kurs stimmt in Kanada fast immer. In Australien liegt er bis 2015 oft unter dem echten, vermutlich weil Yahoo Bezugsrechte einrechnet.
+  An der Grenze von 20 Cent fehlen dadurch ein paar Aktien, die später Kapital brauchten.
 - Für Kanada gibt es keine Vergleichszahlen mit allen Pleiten. Der Abschlag stammt nur aus Asien-Pazifik.
 - Viele dieser Firmen suchen Rohstoffe. Das Muster kann ein Rohstoffmuster sein. Gezeigt wird das nicht, weil Yahoo keine früheren Branchen kennt.
 - Steuern auf Kursgewinne und Quellensteuern auf Dividenden fehlen. Wer oft verkauft, zahlt früher als jemand, der hält.
