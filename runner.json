@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.945500064865981,
+  "fx_rate_to_eur": 0.9452999695628259,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4754,6 +4754,10 @@
     {
       "time": "2026-12-31T08:22:09+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T08:27:11+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -7125,6 +7129,7 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "cd8a4a60-405d-3219-810a-3b7546193930",
       "533db92b-3442-3931-8daf-5ca006b38a32",
       "552700a9-74ca-38c8-b27f-b5f7cc1dc063",
       "33c58597-ad85-3725-b74b-4a77e23c261e",
@@ -7133,7 +7138,6 @@
       "3bd533a1-cdbd-33a4-956e-efb45d948dff",
       "5903ace4-d3cd-3909-bc68-dd09709d988d",
       "4b3a65a5-7976-39e8-959e-d934166e523e",
-      "2e6e0f01-f9e0-338c-96f0-90ecefb4d148",
       "678c7082-7aa3-3bd9-b8b9-809267954f3a",
       "ee580e99-83cc-3388-9a0b-f23304325147",
       "9693ed48-bee7-3da9-a70b-539f624a8768",
@@ -7144,6 +7148,7 @@
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
       "74593e9f-9246-3f61-bb05-84eccf4ebf31",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
+      "2e6e0f01-f9e0-338c-96f0-90ecefb4d148",
       "aac4ae9c-088a-3f57-b1e4-45e106e3cf4a",
       "95e0f899-0476-36fa-a049-16358be75d7c",
       "7d6dfb2a-e0f1-33fa-9600-f65adc07c37c",
@@ -7423,8 +7428,7 @@
       "19473963-839a-3eb0-b93d-6b98715083f1",
       "4daca130-18c0-4a52-84db-c71a799990e3",
       "a23f2a95-e83a-3cda-8220-7d0724769307",
-      "e4329bcf-fce8-3dd8-a018-a7e5b3c248d8",
-      "ae3e1902-dad8-3645-8291-a8a98a36486b"
+      "e4329bcf-fce8-3dd8-a018-a7e5b3c248d8"
     ],
     "TSLA": [
       "99a91ce1-9071-3042-8c8f-9215571ccc14",
@@ -7954,16 +7958,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:27:24+00:00",
-      "symbol": "AMZN",
-      "decision": "neu_pruefen",
-      "reason": "Künftige Ausgabensteigerung könnte Marktansprüche nicht erfüllen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T18:27:26+00:00",
       "symbol": "GOOGL",
@@ -9870,6 +9864,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T08:27:03+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "ANT könnte 94% überbewertet sein nach Partnerschaftsneuigkeiten.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9918,8 +9922,8 @@
     "ANT": {
       "since": "2026-12-31T00:47:01+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": "Futurum CEO spricht über Anthropic und SpaceX, was das Unternehmen direkt betrifft."
+      "count": 3,
+      "reason": "ANT könnte 94% überbewertet sein nach Partnerschaftsneuigkeiten."
     },
     "TSLA": {
       "since": "2026-12-31T03:47:14+00:00",
@@ -9941,7 +9945,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T08:22:09+00:00",
+    "time": "2026-12-31T08:27:11+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
