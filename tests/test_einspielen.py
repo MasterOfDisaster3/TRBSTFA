@@ -15,6 +15,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -91,7 +92,7 @@ class World:
                 fh.write("Traceback (most recent call last):\n  ImportError: kaputt\n")
                 return
             now = self.now.astimezone(timezone.utc).isoformat(timespec="seconds")
-            info = {"seit": now, "fassung": {"commit": commit}} | ({} if how == "ohne Kurse" else {"durchlauf": now})
+            info = {"pid": len(self.started), "seit": now, "fassung": {"commit": commit}} | ({} if how == "ohne Kurse" else {"durchlauf": now})
             (self.bot / "data" / betrieb.INFO).write_text(json.dumps(info))
             fh.write(f"TRBSTFA Dauerbetrieb: Takt 300 s\n{self.now:%Y-%m-%d %H:%M:%S} nachrichten\n")
         if how != "beendet":
@@ -330,8 +331,11 @@ def test_the_way_back_starts_from_a_fresh_process_even_if_the_new_version_is_bro
 import sys, datetime, pathlib
 from trbstfa import einspielen
 program, bot, now = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), datetime.datetime.fromisoformat(sys.argv[3])
-setup = einspielen.Setup(program, bot, bot.parent / "s", clock=lambda: now, restart=lambda _: None, wait=0.1)
-einspielen.locked(setup, lambda s: einspielen.go_back(s, None))
+def restart(_):
+    info = {"pid": 4711, "seit": now.isoformat(), "fassung": {"commit": (program / "aktuell").resolve().name}, "durchlauf": now.isoformat()}
+    (bot / "data" / "betrieb.json").write_text(__import__("json").dumps(info))
+setup = einspielen.Setup(program, bot, bot.parent / "s", clock=lambda: now, restart=restart, wait=0.1)
+assert einspielen.locked(setup, lambda s: einspielen.go_back(s, None)) == 0
 print(einspielen.__file__)
 """
     code = (world.program / "dienst").resolve() / "src"  # wie der Verweis, den pip in dessen .venv schreibt
@@ -339,7 +343,106 @@ print(einspielen.__file__)
     done = subprocess.run([sys.executable, "-c", driver, str(world.program), str(world.bot), ABEND.isoformat()], capture_output=True, text=True,
                           env={**os.environ, "PYTHONPATH": str(code)}, cwd=world.bot)
     assert done.stdout.strip().endswith(str(world.release(good).resolve() / "src" / "trbstfa" / "einspielen.py")), done.stderr
-    assert world.head() == good and f"Rückweg zu {good[:7]}" in world.log()
+    assert world.head() == good and f"Der Bot läuft wieder mit {good[:7]}" in world.log()
+
+
+def test_the_predecessor_of_the_same_version_is_no_proof_of_a_restart(world):
+    """Freigegeben ist ein sauberer Durchlauf des neu gestarteten Bots, nicht die Meldung des alten aus derselben Sekunde."""
+    new = world.commit({"neu.txt": "1"})
+    assert world.run() == 0, world.log()
+    (world.bot / "data" / "einspielen.json").write_text(json.dumps({"offen": {"alt": new, "neu": world.first}, "fassung": new}))
+    world.restart = lambda _: None
+    assert world.back() == 1 and "BOT PRÜFEN" in world.log()
+
+
+@pytest.mark.parametrize("fall", ["Sicherung scheitert", "Bot bucht endlos"])
+def test_a_failed_precheck_never_restarts_even_on_the_same_commit(world, fall, monkeypatch):
+    """Auftrag: Scheitert die Sicherung, bleibt der Bot unverändert, auch wenn `aktuell` schon auf dem Ziel steht."""
+    new = world.commit({"neu.txt": "1"})
+    world.switch_by_hand(new, boot=False)  # der Bot läuft noch mit der vorigen Fassung
+    running = betrieb.Lock(world.bot / "data" / betrieb.PASSING)
+    if fall == "Sicherung scheitert":
+        (world.bot / "state" / "broker.json").write_text("{")
+    else:
+        monkeypatch.setattr(einspielen, "PASS_WAIT", 0)
+        assert running.take()
+    assert world.run() == 1
+    running.close()
+    assert world.started == [world.first] and "Rückweg" not in world.log()
+
+
+@pytest.mark.parametrize("weg", ["Rückweg von Hand", "Abbruch nach dem Abschluss"])
+def test_the_installer_follows_the_confirmed_version(world, weg):
+    """Aufbauentscheidung: Der Dienst läuft aus der bestätigten Fassung, ohne dafür den Bot neu zu starten."""
+    new = world.commit({"neu.txt": "1"})
+    service = lambda: (world.program / "dienst").resolve().name
+    if weg == "Rückweg von Hand":
+        assert world.run() == 0 and service() == new
+        assert world.back() == 0 and service() == world.first
+        return
+    said = einspielen.say
+
+    def cut(setup, text):
+        said(setup, text)
+        if text.startswith("Eingespielt:"):
+            raise PowerCut
+    with mock.patch.object(einspielen, "say", cut), mock.patch.object(einspielen, "follow", lambda _: True), pytest.raises(PowerCut):
+        world.run()
+    starts = len(world.started)
+    assert service() == world.first and world.run() == 0 and service() == new and len(world.started) == starts
+
+
+def test_a_way_back_cut_short_still_blocks_the_faulty_version(world):
+    """Auftrag: Rückweg. Der schon festgestellte Datenfehler überlebt den Abbruch."""
+    assert world.run() == 0
+    new = world.commit({"neu.txt": "1"})
+    world.side_effect = lambda commit: commit == new and (world.bot / "config.toml").write_text("anders\n")
+
+    def cut(*_, **__):
+        raise PowerCut
+    with mock.patch.object(einspielen, "way_back", cut), pytest.raises(PowerCut):
+        world.run()
+    assert world.run() == 0, world.log()
+    assert world.head() == world.first == world.started[-1] and "gesperrt" in world.log() and world.started.count(new) == 1
+
+
+def test_the_way_back_by_hand_needs_no_github(world):
+    new = world.commit({"neu.txt": "1"})
+    assert world.run() == 0
+    sh(world.setup().repo, "remote", "set-url", "origin", str(world.program / "weg.git"))
+    assert world.back() == 1  # nur der Zweig betrieb bleibt offen und wird gemeldet
+    assert world.head() == world.first == world.started[-1] != new
+    assert "GitHub nicht erreichbar" in world.log() and "noch nicht nachgeführt" in world.log()
+
+
+def test_the_stand_in_branch_does_not_wait_for_the_second_copy(world, tmp_path):
+    new = world.commit({"neu.txt": "1"})
+    (tmp_path / "ablage").mkdir()
+    seen, copy = [], einspielen.copy_private
+    with mock.patch.object(einspielen, "copy_private", lambda s: seen.append(world.branch()) or copy(s)):
+        assert world.run(private=tmp_path / "ablage" / "trbstfa") == 0, world.log()
+    assert seen == [new]
+
+
+def test_a_check_of_the_copy_that_hangs_gives_the_bot_back_its_lock(world, monkeypatch):
+    """Aufbauentscheidung: kurze Pause. Die Frist gilt für den ganzen Schritt, nicht nur für rsync."""
+    world.commit({"neu.txt": "1"})
+    monkeypatch.setattr(einspielen, "PAUSE", 1)
+    hang, check = threading.Event(), einspielen.unreadable
+    late = []
+
+    def stuck(*args):
+        hang.wait(10)
+        late.append(threading.current_thread())
+        return check(*args)
+    with mock.patch.object(einspielen, "unreadable", stuck):
+        assert world.run() == 1
+        assert free(world.bot) and world.started == [world.first] and "dauert länger als 1 s" in world.log()
+        hang.set()
+        while not late:
+            time.sleep(0.01)
+        late[0].join()
+    assert all(p.name.endswith("-unvollstaendig") for p in world.backups.iterdir())
 
 
 def test_missing_packages_leave_the_bot_alone(world):
@@ -451,7 +554,8 @@ def test_a_wait_that_runs_into_market_hours_switches_nothing(world, warten):
     with mock.patch.object(*target, late):
         assert world.run() == 1
     assert world.head() == world.first and world.started == [world.first] and "Handelszeit" in world.log()
-    assert not json.loads((world.bot / "data" / "einspielen.json").read_text()).get("offen")
+    notes = world.bot / "data" / "einspielen.json"
+    assert not notes.exists() or not json.loads(notes.read_text()).get("offen")
 
 
 def test_a_bot_that_does_not_know_the_lock_is_not_copied_while_it_runs(world):
@@ -524,6 +628,47 @@ def test_the_bot_reports_only_a_pass_with_checked_prices(tmp_path, fall, gemelde
     stubs = {"run_paper_step": booked, "run_lab": mock.DEFAULT, "_reachable": lambda: True, "trading": lambda _: False}
     with mock.patch.multiple(monitor, **stubs), mock.patch("trbstfa.dashboard.build_dashboard"):
         assert report_of_one_pass(tmp_path, monitor.cycle) is gemeldet
+
+
+@pytest.mark.parametrize("fall", ["Kurse des Vorgängers", "Kurse der Vertretung", "paper-step nebenher"])
+def test_prices_checked_by_others_are_no_proof(tmp_path, fall):
+    """Ein Nachweis derselben Sekunde von Vorgänger, Vertretung oder einem zweiten Befehl zählt nicht."""
+    def checked(state, by="Rechner"):
+        stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        (state / "runner.json").write_text(json.dumps({"checked": {"time": stamp, "by": by}}))
+
+    def sync_down(state):
+        if fall != "paper-step nebenher":
+            checked(state, "GitHub" if fall == "Kurse der Vertretung" else "Rechner")
+
+    def cycle(state, *_):
+        if fall == "paper-step nebenher":
+            checked(state)
+        return "nachrichten"
+    assert not report_of_one_pass(tmp_path, cycle, sync_down)
+
+
+@pytest.mark.parametrize("fall, gemeldet", [("alles da", True), ("Konto nicht erreichbar", False), ("Kurs fehlt", False),
+                                           ("Fehler danach", False)])
+def test_accounts_winding_down_and_later_steps_belong_to_the_clean_pass(tmp_path, fall, gemeldet):
+    """Freigegeben ist ein sauberer Durchlauf: auch das alte Brokerkonto mit Aktien, und gemeldet wird erst am Ende."""
+    old = tmp_path / "data" / "konten" / "ibkr"
+    old.mkdir(parents=True)
+    (old / "broker.json").write_text(json.dumps(DEPOT))
+    done = paper_runner.Report("x")
+    done.complete = True
+
+    def step(folder, *_, **__):
+        incomplete = paper_runner.Report("x")
+        return {"Konto nicht erreichbar": "Kein Durchlauf", "Kurs fehlt": incomplete}.get(fall, done)
+
+    def cycle(*_):
+        kind = paper_runner.Report("nachrichten")
+        kind.complete = True
+        return kind
+    later = mock.patch("trbstfa.shadow.step", side_effect=OSError("kaputt") if fall == "Fehler danach" else None, return_value=None)
+    with mock.patch.object(monitor, "run_paper_step", step), mock.patch.object(monitor.accounts, "winding_down", lambda *_: [old]), later:
+        assert report_of_one_pass(tmp_path, cycle) is gemeldet
 
 
 def test_the_bot_does_not_start_a_pass_while_the_installer_holds_it(tmp_path):

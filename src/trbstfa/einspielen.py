@@ -16,6 +16,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -48,6 +49,10 @@ SETTINGS = ("config.toml", "data/ki.json")
 
 class Halt(Exception):
     """Hier geht es nicht weiter. Der Text steht im Protokoll."""
+
+
+class Deviation(Halt):
+    """Die neue Fassung hat Daten verändert: Das liegt an ihr, auch wenn der Rückweg erst später gelingt."""
 
 
 def restart_service(label: str) -> None:
@@ -227,6 +232,15 @@ def relink(link: Path, target: Path) -> None:
     os.replace(fresh, link)
 
 
+def follow(s: Setup) -> bool:
+    """`dienst` zeigt auf die bestätigte Fassung, auch nach einem Rückweg oder einem Abbruch gleich nach dem Abschluss. Der Bot bleibt
+    davon unberührt. Eine Fassung von vor dem Einspieldienst kommt dafür nicht in Frage."""
+    commit = s.notes.get("fassung")
+    if commit and s.release(commit).with_name(f"{commit}.fertig").exists() and has_installer(s, commit):
+        relink(s.service, s.release(commit))
+    return True
+
+
 # Prüfen und sichern
 
 def run_tests(s: Setup, commit: str) -> None:
@@ -286,7 +300,33 @@ def check_writer(s: Setup) -> None:
         raise Halt("Der laufende Bot lässt sich noch nicht anhalten: erst seinen Dienst beenden.")
 
 
+def bounded(work: Callable, seconds: float):
+    """work mit Frist, auch wenn es nicht in einem Unterprozess hängt (Zugriff aufs Ziel, Prüfung der Kopie)."""
+    result = []
+
+    def call():
+        try:
+            result.append((True, work()))
+        except BaseException as exc:  # auch er gehört zum Aufrufer
+            result.append((False, exc))
+    thread = threading.Thread(target=call, daemon=True)
+    thread.start()
+    thread.join(seconds)
+    if not result:
+        raise Halt(f"Die Sicherung dauert länger als {seconds:.0f} s.")
+    done, value = result[0]
+    if not done:
+        raise value
+    return value
+
+
 def backup(s: Setup, commit: str) -> Path:
+    """Sichert, solange der Bot steht, höchstens PAUSE Sekunden."""
+    end = time.monotonic() + PAUSE
+    return bounded(lambda: copy_all(s, commit, end), PAUSE)
+
+
+def copy_all(s: Setup, commit: str, end: float) -> Path:
     """Programm, state, data und Einstellungen, nur bei angehaltenem Bot. Was seit der letzten Sicherung gleich blieb, ist nur verlinkt."""
     check_writer(s)
     name = f"sicherung-vor-{commit[:7]}-{s.clock().astimezone(VIENNA):%Y%m%d-%H%M%S}"
@@ -298,12 +338,13 @@ def backup(s: Setup, commit: str) -> Path:
     complete = [p for p in s.backups.glob("sicherung-vor-*") if (p / "bot").is_dir() and not p.name.endswith("-unvollstaendig")]
     previous = max(complete, key=lambda p: p.stat().st_mtime, default=None)
     partial.mkdir(parents=True)
-    end = time.monotonic() + PAUSE
     for part, source in (("bot", s.bot), ("programm", s.current.resolve())):
         link = [f"--link-dest={previous / part}"] if previous and (previous / part).is_dir() else []
         rsync([f"{source}/"], partial / part, "--exclude=.venv", "--exclude=/data/app.json", *link, timeout=max(1, end - time.monotonic()))
     if bad := unreadable(s.bot, partial / "bot"):
         raise Halt(f"Sicherung unbrauchbar, nicht lesbar: {', '.join(bad)}")
+    if time.monotonic() >= end:  # der Bot bucht womöglich schon wieder, die Kopie gilt dann nicht als vollständig
+        raise Halt("Die Sicherung wurde nicht rechtzeitig fertig.")
     partial.rename(s.backups / name)
     say(s, f"Gesichert: {name}")
     return s.backups / name
@@ -365,19 +406,26 @@ def in_window(s: Setup) -> None:
         raise Halt("Handelszeit, der Bot bleibt, wie er ist.")
 
 
-def start(s: Setup, commit: str) -> tuple[int, datetime]:
+def registration(s: Setup) -> tuple:
+    info = load(s.data / betrieb.INFO, {})
+    return info.get("pid"), info.get("seit")
+
+
+def start(s: Setup, commit: str, switch: dict | None = None) -> tuple[int, tuple]:
     """Verweis umsetzen und Dienst neu starten, nur bei angehaltenem Bot. Gibt zurück, ab wo der neue Start zu erkennen ist."""
     in_window(s)  # das Warten auf den Bot und die Sicherung dauern, inzwischen kann die Börse offen sein
     log = s.bot / "logs" / "watch.log"
+    if switch:
+        remember(s, offen=switch)  # bricht der Lauf ab, kennt der nächste die letzte bestätigte Fassung
     relink(s.current, s.release(commit))
-    mark = log.stat().st_size if log.exists() else 0, s.clock().replace(microsecond=0)
+    mark = log.stat().st_size if log.exists() else 0, registration(s)
     s.restart(s.label)
     return mark
 
 
-def await_pass(s: Setup, commit: str, mark: tuple[int, datetime]) -> None:
+def await_pass(s: Setup, commit: str, mark: tuple[int, tuple]) -> None:
     """Wartet, bis der neue, noch lebende Prozess selbst einen sauberen Durchlauf meldet."""
-    offset, since = mark
+    offset, predecessor = mark
     log = s.bot / "logs" / "watch.log"
     end = time.monotonic() + s.wait
     while True:
@@ -387,7 +435,8 @@ def await_pass(s: Setup, commit: str, mark: tuple[int, datetime]) -> None:
                 if "Traceback" in fh.read().decode("utf-8", "replace").partition(BANNER)[2]:
                     raise Halt("Der erste Durchlauf endete mit einem Fehler, siehe logs/watch.log.")
         alive = betrieb.service(s.data) or {}
-        if (alive.get("fassung") or {}).get("commit") == commit and datetime.fromisoformat(alive["seit"]) >= since and alive.get("durchlauf"):
+        fresh = (alive.get("pid"), alive.get("seit")) != predecessor  # der Vorgänger kann dieselbe Fassung haben
+        if fresh and (alive.get("fassung") or {}).get("commit") == commit and alive.get("durchlauf"):
             return
         if time.monotonic() >= end:
             raise Halt(f"Kein sauberer Durchlauf in {s.wait:.0f} s.")
@@ -415,22 +464,22 @@ def change(s: Setup, old: str, new: str, tested: bool = False, leaving: tuple = 
     prepare(s, new)
     if not tested:
         run_tests(s, new)
-    open_before, mark, before = s.notes.get("offen"), None, None
+    switch, before = {"alt": old, "neu": new}, None
     try:
         with paused(s):
             in_window(s)
             backup(s, new)
             before = snapshot(s.bot)  # nach der letzten Buchung des alten Bots, vor der ersten des neuen
-            remember(s, offen={"alt": old, "neu": new})  # bricht der Lauf ab, kennt der nächste die letzte bestätigte Fassung
-            mark = start(s, new)
+            mark = start(s, new, switch)
         await_pass(s, new, mark)
         if changed := differences(before, snapshot(s.bot)):
-            raise Halt(f"Nach dem Neustart weicht ab: {', '.join(changed)}.")
+            raise Deviation(f"Nach dem Neustart weicht ab: {', '.join(changed)}.")
     except Exception as exc:
-        if mark is None and s.head() != new:  # nichts umgestellt, also auch kein Neustart als Rückweg
-            remember(s, offen=open_before)
+        if s.notes.get("offen") is not switch:  # nichts umgestellt, also auch kein Neustart als Rückweg
             raise
         say(s, f"Fehler mit {new[:7]}: {exc}")
+        if isinstance(exc, Deviation):  # wird der Rückweg unterbrochen, bleibt new trotzdem als fehlerhaft bekannt
+            remember(s, offen={**switch, "fehler": True})
         way_back(s, old, block=(new,))  # nur wenn die alte läuft: sonst lag es nicht an der neuen
         try:
             changed = differences(before, snapshot(s.bot))
@@ -473,11 +522,7 @@ def install(s: Setup) -> bool:
         remember(s, fassung=new)
         say(s, f"Nichts Neues, es läuft {new[:7]}.")
         return True
-    if not change(s, old, new):
-        return False
-    if has_installer(s, new):
-        relink(s.service, s.release(new))  # der Dienst selbst läuft immer aus der zuletzt bestätigten Fassung
-    return True
+    return change(s, old, new)
 
 
 def go_back(s: Setup, target: str | None) -> bool:
@@ -486,7 +531,10 @@ def go_back(s: Setup, target: str | None) -> bool:
     if not target and (offen := s.notes.get("offen")):  # ein abgebrochener Wechsel: zurück heißt zur letzten bestätigten Fassung
         way_back(s, offen["alt"], block=(offen["neu"],))
         return True
-    fetch(s)
+    try:
+        fetch(s)
+    except (Halt, subprocess.TimeoutExpired) as exc:  # was bestätigt lief, liegt samt Paketen hier
+        say(s, f"GitHub nicht erreichbar, der Rückweg nimmt den Stand von hier: {exc}")
     head, newest = s.head(), rev(s, "refs/remotes/origin/main")
     target = target or s.notes.get("vorige")
     if not target:
@@ -525,7 +573,7 @@ def run(s: Setup, mode: str) -> bool:
         offen = s.notes.get("offen")  # ein abgebrochener Wechsel: erst die bestätigte Fassung, dann alles Weitere
         if offen and mode != "sichern":
             clean(s)
-            way_back(s, offen["alt"])
+            way_back(s, offen["alt"], block=(offen["neu"],) if offen.get("fehler") else ())
         if mode == "sichern":
             if offen:  # ohne Frage wird in diesem Modus nichts neu gestartet
                 say(s, f"BOT PRÜFEN: Ein Wechsel auf {offen['neu'][:7]} ist offen. Hier wird nur gesichert, der Rückweg ist `zurueck` oder ein Lauf, der einspielt.")
@@ -537,6 +585,8 @@ def run(s: Setup, mode: str) -> bool:
             ok = install(s)
             remember(s, geprueft=s.clock().isoformat(timespec="seconds"))
     finally:
+        ok = attempt(s, follow) and ok
+        ok = attempt(s, publish) and ok  # die Vertretung wartet nicht auf die zweite Kopie
         ok = copy_private(s) and ok
     return ok
 
@@ -555,6 +605,7 @@ def locked(s: Setup, action: Callable[[Setup], bool]) -> int:
             return 1
         s.notes = load(s.data / STATE, {})
         ok = attempt(s, action)
+        ok = attempt(s, follow) and ok
         return 0 if attempt(s, publish) and ok else 1  # auch nach einem Halt: GitHub zeigt, was hier läuft
     finally:
         lock.close()

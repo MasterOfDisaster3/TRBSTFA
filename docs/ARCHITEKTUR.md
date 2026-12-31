@@ -148,9 +148,9 @@ Alles, was der Dienst tut, steht in `data/einspielen.log`.
 P=<Programmordner>; B=<Ordner des Bots>
 PYTHONPATH=<Klon>/src <bisheriges Python> -m trbstfa.einspielen --programm "$P" --bot "$B" einrichten <Adresse des Repositorys>
 # danach immer aus `dienst`
-E="$P/dienst/.venv/bin/python -m trbstfa.einspielen --programm $P --bot $B"
-$E lauf --modus abends     # oder samstags, oder sichern (nur Sicherung)
-$E zurueck                 # Rückweg von Hand, auch mit Commit; nach einem Abbruch zur letzten bestätigten
+einspielen() { "$P/dienst/.venv/bin/python" -m trbstfa.einspielen --programm "$P" --bot "$B" "$@"; }
+einspielen lauf --modus abends     # oder samstags, oder sichern (nur Sicherung)
+einspielen zurueck                 # Rückweg von Hand, auch mit Commit und ohne GitHub; nach einem Abbruch zur letzten bestätigten
 ```
 
 Sicherungen liegen in `<Ordner des Bots>-Sicherungen` (sonst `--sicherungen`). `--privat-ziel <Ordner>` legt nach jedem Lauf zusätzlich

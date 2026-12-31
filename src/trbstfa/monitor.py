@@ -239,12 +239,16 @@ def broker_options(state: Path, cfg: Config | None) -> dict:
     return {"fees": accounts.fees_for(broker_of(state), cfg), "port": cfg.broker_port}
 
 
-def wind_down(state: Path, active: str, brain, decide: bool, settings, cfg: Config | None) -> None:
-    """Nach einem Brokerwechsel: Was im alten Konto noch liegt, läuft bis zum Verkauf weiter. Gekauft wird dort nichts."""
+def wind_down(state: Path, active: str, brain, decide: bool, settings, cfg: Config | None) -> bool:
+    """Nach einem Brokerwechsel: Was im alten Konto noch liegt, läuft bis zum Verkauf weiter. Gekauft wird dort nichts.
+    True, wenn jedes solche Konto einen vollständigen Durchlauf hatte."""
+    complete = True
     for folder in accounts.winding_down(state, active):
         held = _held(folder)
-        run_paper_step(folder, held, live_price=_live(folder, decide), news_fetch=fetch_news, news_brain=brain, decide=decide, no_buy=held,
-                       notify=notify.fuer(folder), **step_options(settings), **broker_options(folder, cfg))
+        report = run_paper_step(folder, held, live_price=_live(folder, decide), news_fetch=fetch_news, news_brain=brain, decide=decide,
+                                no_buy=held, notify=notify.fuer(folder), **step_options(settings), **broker_options(folder, cfg))
+        complete = getattr(report, "complete", False) is True and complete
+    return complete
 
 
 def _live(state: Path, decide: bool):
@@ -378,17 +382,17 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
                     missed = 0
                 if kind.startswith("handel") and decide and not 0 < missed <= RETRIES:
                     last_decision = started
-                wind_down(state, cfg.broker, brain, decide, settings, cfg)
+                complete = wind_down(state, cfg.broker, brain, decide, settings, cfg) and getattr(kind, "complete", False)
                 sync_up(state, kind)
-                # Nachweis für den Einspieldienst: nur der eigene Buchungslauf, weder die Art des Laufs noch gemeinsam genutzte Dateien
-                if getattr(kind, "complete", False):
-                    betrieb.proof(data_dir(state))
                 from .shadow import step
                 if judged := step(account, recorder):
                     kind += f", Entscheider im Schatten: {judged}"
                 from .world import step as world_step
                 if important := world_step(account, recorder):
                     kind += f", wichtige Weltnachrichten: {important}"
+                # Nachweis für den Einspieldienst: nur die eigenen Buchungsläufe, und erst wenn der ganze Durchlauf gelang
+                if complete:
+                    betrieb.proof(data_dir(state))
                 print(f"{local:%Y-%m-%d %H:%M:%S} {kind}", flush=True)
             except Exception:
                 traceback.print_exc()
