@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9443000179885797,
+  "fx_rate_to_eur": 0.944899926490582,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4982,6 +4982,10 @@
     {
       "time": "2026-12-31T13:07:11+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T13:12:13+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5908,12 +5912,13 @@
       "56fc1891-47ba-3610-a953-47d04258f158",
       "8212bd2a-c608-3542-a42c-ae52c4379e4c",
       "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
-      "99a91ce1-9071-3042-8c8f-9215571ccc14",
+      "a72be168-8128-336e-9004-fcaabed3ecf8",
       "bc30e7e0-b5f2-36f4-8217-e2f4652e167a",
       "d8a1fb4c-4880-384c-9ac1-907525e54104",
       "fe307aa9-b132-3819-9c83-f7f20ae2a7ca",
       "37f2a71c-30ca-3091-8ee2-ca76fa0643d8",
       "1762b403-9035-3702-8652-0b7c96be439b",
+      "99a91ce1-9071-3042-8c8f-9215571ccc14",
       "b6a3b2d0-b586-3900-92bd-49bd42ccabb0",
       "f8684c77-a2d3-3f49-a9fe-9f4cedf9c4fe",
       "342a8085-be2a-34c7-9fb5-40613a049024",
@@ -6193,8 +6198,7 @@
       "957d539d-9d79-3a63-8b7f-dd967a42d505",
       "8bee1427-8258-3f28-98d6-49197ed54932",
       "cac0986c-4f5d-372f-948a-f40d3a2c15f8",
-      "ee79092f-a0a2-350a-b41b-9aac1c537595",
-      "501a6335-0668-351d-80dc-8a4fbe966134"
+      "ee79092f-a0a2-350a-b41b-9aac1c537595"
     ],
     "GOOGL": [
       "662a55ba-4fa4-495a-95c7-a1fa673bb373",
@@ -7358,8 +7362,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8016,7 +8020,7 @@
       "a1aa05e0-0b0d-385d-8fcc-4ebe711e6cbb",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
       "5d8c46dd-8291-3ac1-ab2d-28e8d72416fe",
-      "e152baba-c751-3003-ab15-9e4fc166dcf2",
+      "200bafe8-f394-3c76-9d09-4d801075eafa",
       "576ddf71-c5c3-398b-88d4-1c54ad1ecbd0",
       "058b80b1-1ef9-3ce2-b8d6-eee7f421c0c8",
       "eb1816e2-10ba-456a-846c-e1d3a7690597",
@@ -8026,6 +8030,7 @@
       "95c6b4a9-45de-31e2-8a60-67bf625a3b3c",
       "f5e379a5-f532-4d7e-9444-cfe5571f866f",
       "73454e5b-337c-316d-b3c6-1cb015e47341",
+      "e152baba-c751-3003-ab15-9e4fc166dcf2",
       "e3d90bf4-1276-3f94-8a0d-48d0dc141204",
       "2915e8ad-d081-3ac1-b15e-ae3b5b72b3ad",
       "51c5edb9-7e83-3794-8b0f-d42d93362a12",
@@ -8213,25 +8218,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T23:16:54+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Keine klaren negativen Tendenzen für Google.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T23:17:03+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T23:17:04+00:00",
       "symbol": "TSLA",
@@ -10122,6 +10108,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T13:11:56+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T13:12:09+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "keine direkten Auswirkungen auf AMD, zukünftige Entwicklungspotenziale.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10199,7 +10204,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T13:07:11+00:00",
+    "time": "2026-12-31T13:12:13+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
