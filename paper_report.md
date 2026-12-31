@@ -4,39 +4,39 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,454.00 |
-| Marktwert Portfolio | 613.48 | 579.98 |
-| Liquidität (Cash) | 9,435.28 | 8,920.11 |
-| **Depotwert gesamt** | **10,048.76** | **9,500.10** |
-| **Performance seit Start** | **+48.76 (+0.49 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
+| Startkapital | 10,000.00 | 9,459.00 |
+| Marktwert Portfolio | 593.12 | 561.03 |
+| Liquidität (Cash) | 9,435.28 | 8,924.83 |
+| **Depotwert gesamt** | **10,028.40** | **9,485.86** |
+| **Performance seit Start** | **+28.40 (+0.28 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | +0.03 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9454 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9459 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 339.98
-- MSFT (aufwaerts): hold – Kurs 462.17
-- NVDA (volatil): hold – Kurs 136.67
-- AMZN (aufwaerts): hold – Kurs 271.84
-- GOOGL (abwaerts): hold – Kurs 282.05
-- META (aufwaerts): hold – Kurs 705.19
-- JPM (seitwaerts): hold – Kurs 308.22
-- XOM (aufwaerts): hold – Kurs 161.81
-- KO (aufwaerts): hold – Kurs 94.11
-- SPY (seitwaerts): hold – Kurs 729.61
-- SH (seitwaerts): hold – Kurs 33.65
-- PSQ (abwaerts): hold – Kurs 26.76
-- ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 387.54
-- PLTR (aufwaerts): hold – Kurs 212.92
-- COIN (abwaerts): hold – Kurs 93.30
-- AMD (aufwaerts): hold – Kurs 473.05
-- SMCI (abwaerts): hold – Kurs 26.07
+- AAPL (aufwaerts): hold – Kurs 338.03
+- MSFT (aufwaerts): hold – Kurs 460.74
+- NVDA (abwaerts): hold – Kurs 136.40; 2 neue Meldung(en), Sprachmodell: unveraendert (Meinungen und Prognosen von Kommentatoren, keine direkten Firmenereignisse.)
+- AMZN (aufwaerts): hold – Kurs 270.78; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt betreffenden Firmenereignisse.)
+- GOOGL (abwaerts): hold – Kurs 281.61; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Gemini-Cyberangriff könnte langfristige Auswirkungen auf GOOGL haben.)
+- META (aufwaerts): hold – Kurs 702.47
+- JPM (seitwaerts): hold – Kurs 307.30
+- XOM (aufwaerts): hold – Kurs 162.35
+- KO (aufwaerts): hold – Kurs 93.86
+- SPY (seitwaerts): hold – Kurs 727.89
+- SH (seitwaerts): hold – Kurs 33.73
+- PSQ (abwaerts): hold – Kurs 26.84
+- ANT (ipo): hold – IPO: abwarten – Kurs 148.28 außerhalb der Kaufzone 149.50–152.64, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 390.09; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein Ereignis, das Tesla selbst betrifft.)
+- PLTR (aufwaerts): hold – Kurs 213.89
+- COIN (abwaerts): hold – Kurs 97.93
+- AMD (aufwaerts): hold – Kurs 473.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Auswirkungen auf AMD.)
+- SMCI (abwaerts): hold – Kurs 26.12; 1 neue Meldung(en), Sprachmodell: unveraendert (Makroindikatoren weisen gemischte Tendenzen auf, Schlagzeile bezieht sich auf Dell und hat keinen direkten Einfluss auf SMCI.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 153.37 | 613.48 | +1.96 |
+| ANT | 4 | 150.42 | 148.28 | 593.12 | -1.42 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
