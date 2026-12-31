@@ -143,7 +143,9 @@ class Newest:
         if not self._busy.acquire(blocking=False):
             return
         try:
-            commit = _git("ls-remote", "origin", "refs/heads/main").partition("\t")[0]
+            heads = _git("ls-remote", "origin", "refs/heads/betrieb", "refs/heads/main")
+            found = dict(line.split("\t")[::-1] for line in heads.splitlines())
+            commit = found.get("refs/heads/betrieb") or found.get("refs/heads/main")  # betrieb: was der Einspieldienst eingespielt hat
             if commit:
                 self.path.parent.mkdir(parents=True, exist_ok=True)
                 self.path.write_text(json.dumps({"commit": commit, "geprueft": now.isoformat(timespec="seconds")}), encoding="utf-8")

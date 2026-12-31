@@ -167,3 +167,12 @@ def test_newest_version_is_asked_rarely(home):
     with mock.patch.object(betrieb, "_git", return_value=""):  # ohne Netz bleibt der letzte Stand
         newest.ask(NOW + timedelta(hours=1))
     assert newest.commit(NOW + timedelta(minutes=6)) == "abc"
+
+
+@pytest.mark.parametrize("zweige, gilt", [("m\trefs/heads/main\nb\trefs/heads/betrieb", "b"), ("m\trefs/heads/main", "m")])
+def test_newest_version_is_the_installed_one(home, zweige, gilt):
+    """Verglichen wird mit dem Zweig betrieb, den der Einspieldienst setzt, ohne ihn mit main (Auftrag „eine Stelle für Änderungen“)."""
+    newest = betrieb.Newest(home / "data")
+    with mock.patch.object(betrieb, "_git", return_value=zweige):
+        newest.ask(NOW)
+    assert newest.commit(NOW) == gilt

@@ -102,3 +102,26 @@ Hinein kommt nur, was die Glücksgrenze hält (`glueck.py`): In den Jahren vor 2
 Entwürfe durchsieht, sind unter den bestandenen trotzdem viele Glückstreffer, die Grenze ist kein Beweis. Die Zahlen merkt sich `data/glueck.json`.
 Weil unter Hunderten Versuchen immer einer gut aussieht, zählt für „bewährt“ nur, was nach dem Start eines Versuchs geschah.
 `learn.gelernt` macht daraus Sätze mit Beleg für App, Terminal und KI. In `state/lernbuch.json` stehen nur Mittelwerte und Prozentwerte, keine Kurse.
+
+## Einspielen
+
+`einspielen.py` bringt eine neue Fassung von `origin/main` zum laufenden Bot, ohne KI. Er braucht zwei Ordner: den **Programmordner**, einen
+eigenen Klon mit `.venv` (samt `pytest`), den nur dieser Dienst umstellt, und den **Ordner des Bots** mit `state`, `data`, `config.toml` und `logs`.
+
+Ein Lauf: nur vorwärts, Tests in einer Wegwerfkopie ohne Schlüssel, Sicherung (`rsync --link-dest`, ohne `.venv` und `data/app.json`),
+Programmordner umstellen, Dienst neu starten, höchstens 150 s auf einen sauberen Durchlauf warten, Portfolio und Einstellungen vergleichen.
+Geht nach dem Umstellen etwas schief, startet wieder die vorige Fassung, und die fehlgeschlagene wird erst mit einer neueren erneut versucht.
+Die Daten spielt der Dienst nie zurück und Sicherungen löscht er nie. Zwischen 15:30 und 22:45 Uhr an Werktagen (und solange die US-Börse
+offen ist) rührt er den Bot nicht an. Nach Erfolg und nach einem Rückweg steht der Zweig `betrieb` auf GitHub auf der laufenden Fassung; die
+GitHub-Vertretung klont ihn, solange es ihn nicht gibt `main`. Alles, was er tut, steht in `data/einspielen.log`.
+
+```bash
+P=<Programmordner>; B=<Ordner des Bots>
+$P/.venv/bin/python -m trbstfa.einspielen --bot "$B" lauf --modus abends     # oder samstags, oder sichern (nur Sicherung)
+$P/.venv/bin/python -m trbstfa.einspielen --bot "$B" zurueck                 # Rückweg von Hand, auch mit Commit
+```
+
+Sicherungen liegen in `<Ordner des Bots>-Sicherungen` (sonst `--sicherungen`). `--privat-ziel <Ordner>` legt nach jedem Lauf zusätzlich eine
+Kopie von `data` dort ab, ohne Konten, Zugänge, `app.*` und `config.toml`. Der tägliche Start um 22:50 Uhr steht als launchd-Vorlage in
+`src/trbstfa/mac/einspielen.plist`. Nach einem Rückweg bleiben die verlassene Fassung und der damalige `main` gesperrt, bis `main` weitergeht.
+

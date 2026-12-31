@@ -1,6 +1,6 @@
 ---
 name: pruefen-und-freigeben
-description: Eine Änderung an TRB-STFA prüfen, als Pull Request vorlegen und auf dem Rechner des Anwenders einspielen.
+description: Eine Änderung an TRB-STFA prüfen und als Pull Request vorlegen; eingespielt wird sie nur vom Einspieldienst.
 ---
 # Prüfen und freigeben
 
@@ -9,8 +9,9 @@ description: Eine Änderung an TRB-STFA prüfen, als Pull Request vorlegen und a
    aushebeln, ohne dass ein Test anschlägt.
 3. Oberfläche ansehen, nicht nur testen: App hell und dunkel, breit und schmal, leeres Depot, fehlende Kurse.
 4. Vor dem Push: `git diff origin/main` nach Schlüsseln, Namen, Kontodaten und fremden Daten durchsehen. Alles darin ist für immer öffentlich.
-5. Pull Request mit dem, was sich für den Anwender ändert, was geprüft ist und was nicht. Zusammengeführt wird mit seiner Zustimmung.
-6. Einspielen: Im Ordner des Bots `git pull --ff-only`, bei neuen Paketen `pip install -e ".[cli]"`, dann den Dienst neu starten. Danach im Log
-   prüfen, dass der nächste Durchlauf klappt und Portfolio und Einstellungen unverändert sind. Das Fenster holt sich die neue Fassung selbst.
-   Hat sich `mac/Fenster.swift` oder `macapp.py` geändert, zusätzlich `trading-bot einrichten`.
+5. Pull Request mit dem, was sich für den Anwender ändert, was geprüft ist und was nicht. Zusammenführen darf nur Infinitary (AGENTS.md,
+   „Wer ändert was“). Claude und Codex öffnen den Pull Request und hören dort auf.
+6. Nicht selbst einspielen: Kein `git pull` und kein Neustart im Ordner des Bots. Das macht der Einspieldienst (docs/ARCHITEKTUR.md,
+   „Einspielen“), täglich außerhalb der Handelszeit. Schlägt er fehl, steht der Grund in `data/einspielen.log`, die Ursache wird mit einem
+   neuen Pull Request behoben. Hat sich `mac/Fenster.swift` oder `macapp.py` geändert, sagt das Protokoll, dass `trading-bot einrichten` fällig ist.
 7. Im Bericht trennen: eingerichtet, tatsächlich ausgeführt, überprüft.

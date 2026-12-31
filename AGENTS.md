@@ -18,10 +18,22 @@ Für jede KI und jeden Menschen, der hier Code ändert. Was das Programm tut, st
 - **Offen statt festverdrahtet.** Wünsche des Anwenders (Branchen, Ausschlüsse, Stil) sagt er der KI im Gespräch, sie merkt sie sich. Dafür
   baut niemand Schalter oder Filter. Keine Methode (Fibonacci, RSI, Ichimoku) ist bevorzugt, entscheiden soll der Test.
 
+## Wer ändert was
+
+| Wer | Darf | Darf nicht |
+| --- | --- | --- |
+| Infinitary | den Code ändern und Pull Requests zusammenführen | den Bot selbst einspielen |
+| Claude und Codex | prüfen, forschen, Pull Requests öffnen | zusammenführen oder einspielen |
+| Denker im Bot | `data` ändern | den Code oder `state` von Hand ändern |
+| Einspieldienst (`einspielen.py`) | den Bot einspielen und zurückholen, den Zweig `betrieb` setzen | Daten zurückspielen oder Sicherungen löschen |
+
+Der Programmordner des Bots ist ein eigener Klon. Nur der Einspieldienst stellt ihn um.
+
 ## Wo was liegt
 
 | Bereich | Dateien |
 | --- | --- |
+| Einspielen: prüfen, sichern, neu starten, Rückweg | `einspielen.py`, Vorlage `mac/einspielen.plist` |
 | Bot im Dauerbetrieb | `monitor.py`, `paper_runner.py`, `engine.py`, `risk.py`, `levels.py`, `spruenge.py` (Splits und falsche Kurssprünge), `betrieb.py` (welcher Bot läuft, und nur einer) |
 | Broker: Schnittstelle, Profile, Konten, Wechsel | `broker/`, `paths.py` (welcher Ordner öffentlich ist und welcher privat) |
 | Labor und Strategien | `lab.py`, `backtest.py`, `strategies.py`, `rules.py` (eigene Regeln der KI), `ideas.py`, `regime.py`, `lernen.py` (was taugt, was wird aussortiert), `testbetrieb.py` (Versuche im Paper-Trading, solange nichts bewährt ist), `glueck.py` (höchstens ein Viertel Glück), `learn.py` (Nachbetrachtung, Erkenntnisse in Sätzen) |
@@ -55,7 +67,8 @@ pip install -e ".[cli]" pytest pytest-xdist
 python -m pytest -q -n 4
 ```
 
-Jede Änderung kommt als Pull Request, nicht direkt nach `main`. Auf dem Rechner des Anwenders läuft der Bot aus `main`.
+Jede Änderung kommt als Pull Request, nicht direkt nach `main`. Auf dem Rechner des Anwenders läuft die Fassung, die der Einspieldienst
+zuletzt eingespielt hat (Zweig `betrieb`), nicht von selbst der neueste `main`.
 
 Anleitungen für wiederkehrende Arbeiten, auch ohne Claude Code lesbar:
 [Werkzeug für die KI](.claude/skills/werkzeug-fuer-die-ki/SKILL.md),

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+Vorlage für den Einspieldienst, täglich 22:50 Uhr Ortszeit, ohne KI. Ersetzen: PROGRAMM (eigener Klon mit .venv samt pytest), BOT (Ordner
+mit state, data, config.toml, logs), SICHERUNGEN, MODUS (abends, samstags oder sichern). Zweiter Ort für private Daten: die zwei Zeilen
+mit privat-ziel behalten und PRIVAT ersetzen, sonst streichen. Ablage als ~/Library/LaunchAgents/at.trbstfa.einspielen.plist, laden mit
+launchctl bootstrap gui/$(id -u) <Datei>. Verschläft der Mac den Zeitpunkt, holt launchd ihn beim Aufwachen nach; in der Handelszeit
+tut der Lauf dann nichts und wartet auf den nächsten Abend.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>at.trbstfa.einspielen</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/caffeinate</string>
+		<string>-i</string>
+		<string>PROGRAMM/.venv/bin/python</string>
+		<string>-m</string>
+		<string>trbstfa.einspielen</string>
+		<string>--programm</string>
+		<string>PROGRAMM</string>
+		<string>--bot</string>
+		<string>BOT</string>
+		<string>--sicherungen</string>
+		<string>SICHERUNGEN</string>
+		<string>--privat-ziel</string>
+		<string>PRIVAT</string>
+		<string>lauf</string>
+		<string>--modus</string>
+		<string>MODUS</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PYTHONIOENCODING</key>
+		<string>utf-8</string>
+	</dict>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>22</integer>
+		<key>Minute</key>
+		<integer>50</integer>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>/dev/null</string>
+	<key>StandardErrorPath</key>
+	<string>BOT/data/einspielen.log</string>
+</dict>
+</plist>

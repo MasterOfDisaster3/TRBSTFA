@@ -50,7 +50,14 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: |
-          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Die Vertretung führt dasselbe Depot wie der Rechner, also mit der dort eingespielten Fassung: Zweig betrieb.
+          # Gibt es ihn noch nicht (Antwort 2), gilt main. Bei jedem anderen Fehler lieber abbrechen als eine nicht eingespielte Fassung.
+          rc=0
+          git ls-remote --exit-code --heads "$URL" betrieb >/dev/null || rc=$?
+          case $rc in 0) BRANCH=betrieb ;; 2) BRANCH=main ;; *) exit $rc ;; esac
+          git clone --depth 1 --branch "$BRANCH" "$URL" repo
+          echo "Fassung aus $BRANCH: $(git -C repo log -1 --format=%h)" >> "$GITHUB_STEP_SUMMARY"
           echo "REPO=$GITHUB_WORKSPACE/repo" >> "$GITHUB_ENV"
 
       - uses: actions/setup-python@v5
