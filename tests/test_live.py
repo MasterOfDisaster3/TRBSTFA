@@ -126,15 +126,15 @@ class LiveTests(unittest.TestCase):
             self.assertIn("AAA: kein aktueller Kurs (noch keine Minutenkerzen)", report)
             self.assertIn("BBB", json.loads((Path(tmp) / "runner.json").read_text())["last_check"])
 
-    def after_a_break(self, minutes):
-        """AAA liegt im Portfolio (Kauf 100, Stop 90, Ziel 120). Letzte Prüfung an Tag 0, der Bot wacht an Tag 2 wieder auf."""
+    def after_a_break(self, minutes, trail=None):
+        """AAA liegt im Portfolio (Kauf 100, Stop 90, Ziel 120, mit trail zieht der Stop nach). Letzte Prüfung an Tag 0, der Bot wacht an Tag 2 wieder auf."""
         first = datetime(2026, 12, 21, 15, tzinfo=timezone.utc)
         bars = [Bar(first + timedelta(days=d, minutes=m), o, h, l, c, 1) for d, m, o, h, l, c in minutes]
         daily = [Bar(first - timedelta(days=300 - i), 100, 101, 99, 100, 1) for i in range(300)]
         with tempfile.TemporaryDirectory() as tmp:
             state = Path(tmp)
             (state / "broker.json").write_text(json.dumps({"cash": 9000.0, "last_prices": {"AAA": 100.0}, "positions": {"AAA": {
-                "quantity": 10.0, "avg_price": 100.0, "stop_loss": 90.0, "take_profit": 120.0, "trail_pct": None, "high_water": None}}}))
+                "quantity": 10.0, "avg_price": 100.0, "stop_loss": 90.0, "take_profit": 120.0, "trail_pct": trail, "high_water": None}}}))
             (state / "runner.json").write_text(json.dumps({
                 "processed": {}, "regime_stats": {}, "closed": [], "last_check": {"AAA": first.isoformat()}, "open": {
                 "AAA": {"regime": "seitwaerts", "strategy": "rsi_reversion(2, 10, 70)", "direction": "long", "cost": 1000.0}}}))
@@ -152,6 +152,23 @@ class LiveTests(unittest.TestCase):
     def test_gap_over_night_counts_the_opening_price(self):
         runner, _ = self.after_a_break([(1, 0, 95, 96, 94, 95), (2, 0, 80, 82, 79, 81)])
         self.assertLess(runner["closed"][-1]["pnl"], -195)
+
+    def test_catching_up_books_the_order_that_was_reached_first(self):
+        """Fehler vom 31.12.2026: Der nachgeholte Tag galt als eine einzige Kerze, dann zählte immer der Stop, auch wenn das Ziel zuerst erreicht war."""
+        up, down = (118, 121, 117, 119), (92, 93, 88, 91)
+        for name, first, second, pnl in (("Ziel zuerst", up, down, 200), ("Stop zuerst", down, up, -100), ("in derselben Minute", (100, 121, 88, 100), up, -100)):
+            for day in (1, 2):  # verpasster Tag und laufender Tag
+                with self.subTest(name, day=day):
+                    runner, broker = self.after_a_break([(day, 0, *first), (day, 60, *second), (day, 120, 101, 102, 100, 101)])
+                    self.assertEqual(broker["positions"], {})
+                    self.assertAlmostEqual(runner["closed"][-1]["pnl"], pnl, delta=15)  # Gebühren und Slippage
+                    self.assertEqual(runner["closed"][-1]["day"], f"2026-12-{21 + day}")
+
+    def test_catching_up_moves_the_trailing_stop_before_the_fall(self):
+        """Derselbe Fehler: Steigt der Kurs auf 118, liegt der Stop bei 106,20. Der Rückgang danach fiel nicht auf."""
+        runner, broker = self.after_a_break([(1, 0, 110, 118, 109, 117), (1, 60, 108, 109, 104, 105), (1, 120, 110, 112, 109, 111)], trail=0.1)
+        self.assertEqual(broker["positions"], {})
+        self.assertAlmostEqual(runner["closed"][-1]["pnl"], 62, delta=5)  # Gebühren und Slippage
 
     def test_low_before_the_last_check_does_not_count(self):
         runner, broker = self.after_a_break([(0, -5, 100, 100, 80, 100), (0, 0, 100, 100, 80, 100), (2, 0, 101, 102, 100, 101)])

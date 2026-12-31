@@ -84,18 +84,22 @@ def choose(d: pd.DataFrame) -> tuple[dict[str, dict], list[str]]:
 HEAD = ["date", "high", "low", "close", "adj", "volume"]
 
 
-def fetch(symbol: str) -> tuple[list[list], str]:
-    """(Tageskurse wie in HEAD, Währung)"""
+def ask(symbol: str) -> dict:
+    """Antwort der Quelle für eine Aktie."""
     q = urllib.parse.urlencode({"period1": int(START.timestamp()), "period2": int(time.time()), "interval": "1d",
                                 "events": "div,splits", "includeAdjustedClose": "true"})
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?{q}"
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": net.BOT}), timeout=30) as r:
-            res = json.loads(r.read())["chart"]["result"][0]
+            return json.loads(r.read())["chart"]["result"][0]
     except urllib.error.HTTPError as exc:
         if exc.code in (401, 403, 429, 999):
             raise Refused(f"Quelle lehnt ab ({exc.code})") from exc
         raise
+
+
+def prices(res: dict) -> tuple[list[list], str]:
+    """(Tageskurse wie in HEAD, Währung)"""
     quote, off = res["indicators"]["quote"][0], res["meta"].get("gmtoffset", 0)
     adj = (res["indicators"].get("adjclose") or [{}])[0].get("adjclose") or quote.get("close") or []
     out = []
@@ -106,7 +110,11 @@ def fetch(symbol: str) -> tuple[list[list], str]:
     return out, res["meta"].get("currency") or ""
 
 
-def load_all(folder: Path, symbols: list[str], rounds: int = 3) -> None:
+def fetch(symbol: str) -> tuple[list[list], str]:
+    return prices(ask(symbol))
+
+
+def load_all(folder: Path, symbols: list[str], rounds: int = 3, get=None, head: list[str] = HEAD) -> None:
     """Lädt nach folder/kurse und merkt sich den Stand in folder/stand.json. Endgültig fehlt nur, was die Quelle nicht kennt. Störungen kommen später noch einmal dran."""
     target, state = folder / "kurse", folder / "stand.json"
     target.mkdir(parents=True, exist_ok=True)
@@ -115,11 +123,11 @@ def load_all(folder: Path, symbols: list[str], rounds: int = 3) -> None:
         todo, troubled = [s for s in symbols if s not in done], 0
         for n, s in enumerate(todo, 1):
             try:
-                rows, currency = fetch(s)
+                rows, currency = (get or fetch)(s)
                 if len(rows) < 30:
                     raise ValueError("zu wenig Kurse")
                 with gzip.open(target / f"{s}.csv.gz", "wt", newline="") as fh:
-                    csv.writer(fh).writerows([HEAD, *rows])
+                    csv.writer(fh).writerows([head, *rows])
                 done[s], troubled = currency, 0
             except Refused as exc:
                 state.write_text(json.dumps(done))
@@ -146,7 +154,7 @@ def load_all(folder: Path, symbols: list[str], rounds: int = 3) -> None:
             return
 
 
-def finish(folder: Path) -> list[str]:
+def finish(folder: Path, currencies: tuple[str, ...] = ("EUR", "GBp", "GBP", "SEK", "NOK", "DKK", "CHF", "USD")) -> list[str]:
     """Trägt die Währung ein und behält je Firma die Aktie mit dem höheren Umsatz. Ohne Kurse bleibt die Firma in der Liste und zählt als fehlend."""
     info, done = json.loads((folder / "aktien.json").read_text()), json.loads((folder / "stand.json").read_text())
     volume = {}
@@ -157,7 +165,7 @@ def finish(folder: Path) -> list[str]:
     best: dict[tuple, str] = {}
     for s in sorted(volume, key=volume.get, reverse=True):
         best.setdefault((info[s]["land"], info[s]["firma"]), s)
-    keep = {s: {"land": info[s]["land"], "waehrung": done[s]} for s in best.values() if done[s] in ("EUR", "GBp", "GBP", "SEK", "NOK", "DKK", "CHF", "USD")}
+    keep = {s: {"land": info[s]["land"], "waehrung": done[s]} for s in best.values() if done[s] in currencies}
     (folder / "aktien-mit-kursen.json").write_text(json.dumps(keep))
     firms, gone = {(v["land"], v["firma"]) for v in info.values()}, [s for s, v in info.items() if v["weg"]]
     return [f"{land}: {sum(k[0] == land for k in firms)} Firmen auf der Liste, {sum(v['land'] == land for v in keep.values())} mit Kursen"

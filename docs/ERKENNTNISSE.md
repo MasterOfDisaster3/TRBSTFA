@@ -1,6 +1,6 @@
 # Erkenntnisse aus Backtests
 
-## Länder, kleine Firmen, Leerverkäufer und Firmentermine (29. und 30.12.2026, netto)
+## Länder, kleine Firmen, Leerverkäufer und Firmentermine (29. bis 31.12.2026, netto)
 
 **Auch hier ist keine Kaufregel belegt.** Pläne standen vorher fest, jedes Programm lief je Frage einmal und wurde mit einem zweiten nachgerechnet.
 
@@ -8,12 +8,14 @@
 | --- | --- | --- |
 | 153 veröffentlichte Signale in 14 Ländern, nur Kaufseite | im Schnitt vor Kosten rund +1 % pro Jahr, danach nichts | [landkarte](../forschung/landkarte/ERGEBNIS.md) |
 | Stark gestiegene kleine Firmen in Europa | +3,1 % pro Jahr (t 2,44) mit rund 270 Aktien, -4,1 % mit den 20 stärksten | [nebenwerte](../forschung/nebenwerte/ERGEBNIS.md) |
+| Dieselbe Regel in Australien und Kanada, höchstens hundert Aktien | +0,6 % pro Jahr (t 0,20), lohnt sich bei keiner Depotgröße | [uebersee](../forschung/uebersee/ERGEBNIS.md) |
 | Aktien mit Leerverkäufern meiden (Frankreich, Schweden, Niederlande) | sie liefen 3,8 % pro Jahr schlechter, t -2,51, nicht belegt | [leerverkaeufer](../forschung/leerverkaeufer/ERGEBNIS.md) |
 | Führungskräften in Schweden nachkaufen | -2,1 bis +1,0 % pro Jahr, vom Zufall nicht zu trennen | [insider](../forschung/insider/ERGEBNIS.md) |
 | Einen Monat vor der Dividende kaufen (USA, Europa) | Kurs steigt 0,1 bis 0,2 % mehr, der Handel kostet 0,3 bis 1 % | [dividenden](../forschung/dividenden/ERGEBNIS.md) |
 
-1. **Das Muster bei kleinen Firmen ist das bisher beste:** Es hielt auch in Europa vor 2006 und in Asien-Pazifik. Handeln lässt es sich nur breit gestreut,
-   also mit viel Geld.
+1. **Das Muster bei kleinen Firmen ist das bisher beste:** Vor Kosten hielt es auch in Europa vor 2006 und in Asien-Pazifik. Mit einzelnen
+   Aktien in Australien und Kanada blieb davon nach Kosten nichts Nachweisbares übrig. In Europa lässt es sich nur breit gestreut handeln. Bei hundert Aktien
+   kosten allein die Mindestgebühren rund 4 Punkte pro Jahr mit 10.000 Euro und 1,4 Punkte mit 25.000 Euro.
 2. **Viele bekannte Vorteile gibt es wirklich, sie sind nur kleiner als die Handelskosten.** Regeln, die jeden Monat umschichten, haben es deshalb schwer.
 3. **Yahoo-Kurse haben Fehler, die wie Gewinne oder Stürze aussehen:** Londoner Dividenden sind hundertmal zu klein, Kapitalerhöhungen werden seit 2024 einige
    Tage zu früh umgerechnet, von verschwundenen Firmen fehlen fast alle Kurse. Berichtigungen stehen in `forschung/nebenwerte/nebenwerte.py`.

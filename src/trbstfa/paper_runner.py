@@ -953,7 +953,7 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
         fills_before = len(journal.recorded)
         before = {"qty": held_before, "cash": round(broker.cash, 2)}
         news_note = ""
-        missed: set[datetime] = set()  # Zeiten von Orders, die an einem verpassten Handelstag ausgelöst wurden
+        missed: set[datetime] = set()  # Zeiten von Orders, die schon vor dem aktuellen Kurs ausgelöst wurden
         if live_price is not None:
             try:
                 minute_bars = live_price(symbol)
@@ -974,10 +974,13 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
                 new = [m for m in new if 0.8 < m.close / price < 1.25]
             checked.add(symbol)
             bars = [b for b in bars if b.time.date() < t.date()] + [Bar(t, price, price, price, price, 0.0)]
-            # Stehende Orders gegen Hoch und Tief seit der letzten Prüfung. Nach einer Pause Tag für Tag, sonst fiele ein
-            # Stop am verpassten Tag nicht auf oder eine Kurslücke über Nacht würde zum Stopkurs statt zur Eröffnung verbucht.
-            for _, day in groupby(new, key=lambda m: m.time.date()):
-                seg = list(day)
+            # Stehende Orders gegen Hoch und Tief seit der letzten Prüfung, Minute für Minute: In einer Tageskerze gewänne immer der
+            # Stop, auch wenn das Ziel zuerst erreicht war, und ein nachgezogener Stop griffe zu spät. Ein echter Broker meldet seine
+            # Ausführungen selbst, jeder Aufruf kostet dort eine Abfrage: je Tag einer. Ebenso nach einem Split: Er steht mit dem
+            # letzten Kurs im Journal, ein Verkauf am selben Tag davor hätte im Steuerbericht zu wenig Stücke.
+            by_minute = broker.id == "paper" and split == 1
+            for _, group in groupby(new, key=lambda m: m.time if by_minute else m.time.date()):
+                seg = list(group)
                 for fill in broker.update_price(symbol, seg[-1].close, seg[-1].time, high=max(m.high for m in seg),
                                                 low=min(m.low for m in seg), open_=seg[0].open):
                     journal.record_fill(fill)
