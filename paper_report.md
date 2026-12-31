@@ -15,9 +15,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9443 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 339.98
 - MSFT (aufwaerts): hold – Kurs 462.17
-- NVDA (volatil): hold – Kurs 136.67
+- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine offiziellen Ereignisse, nur Meinungen von Analysten.)
 - AMZN (aufwaerts): hold – Kurs 271.84
-- GOOGL (abwaerts): hold – Kurs 282.05
+- GOOGL (abwaerts): hold – Kurs 282.05; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine klare negative Tendenz im direkten Geschäftsbereich.)
 - META (aufwaerts): hold – Kurs 705.19
 - JPM (seitwaerts): hold – Kurs 308.22
 - XOM (aufwaerts): hold – Kurs 161.81
@@ -26,11 +26,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9443 EUR.
 - SH (seitwaerts): hold – Kurs 33.65
 - PSQ (abwaerts): hold – Kurs 26.76
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 387.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Nachricht bezieht sich auf eine Energiespeicherprojekt und beeinflusst keine direkten Geschäftsprozesse von Tesla.)
+- TSLA (seitwaerts): hold – Kurs 387.54
 - PLTR (aufwaerts): hold – Kurs 212.92
 - COIN (abwaerts): hold – Kurs 93.30
 - AMD (aufwaerts): hold – Kurs 473.05
-- SMCI (abwaerts): hold – Kurs 26.07
+- SMCI (abwaerts): hold – Kurs 26.07; 1 neue Meldung(en), Sprachmodell: unveraendert (Mischtesignale und keine spezifischen Firmenereignisse.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
