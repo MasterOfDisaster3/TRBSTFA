@@ -11,7 +11,6 @@ import argparse
 import contextlib
 import json
 import os
-import re
 import sqlite3
 import subprocess
 import sys
@@ -23,18 +22,17 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import betrieb
-from .broker import accounts
-from .monitor import NO_PRICES, got_prices
-from .paths import ACCOUNTS, account_dir
+from .paths import ACCOUNTS
 from .twelve import session_open
 from .view import VIENNA, load
 
 STATE, LOG, LOCK = "einspielen.json", "einspielen.log", "einspielen.sperre"  # alle in data
 BRANCH = "betrieb"      # zeigt auf GitHub die eingespielte Fassung, die Vertretung klont ihn
 WAIT = 150              # Sekunden bis zum ersten sauberen Durchlauf
-PASS_WAIT = 1800        # so lange darf ein laufender Durchlauf (mit Labor und Denker) die Sicherung aufschieben
+PASS_WAIT = 600         # so lange darf der Bot noch buchen, bevor die Sicherung aufgibt
+LOCKED = 60             # so lange darf das Kopieren der Bücher höchstens dauern, der Bot wartet währenddessen
 MARGIN = timedelta(minutes=10)  # Neustart samt Rückweg darf nicht in die Handelszeit hineinreichen
-BANNER, PASS = "TRBSTFA Dauerbetrieb:", re.compile(r"^20\d\d-\d\d-\d\d \d\d:\d\d:\d\d (.*)$", re.M)  # Zeilen aus monitor.watch
+BANNER = "TRBSTFA Dauerbetrieb:"  # erste Zeile von monitor.watch
 # Was an den zweiten Ort darf: Gespräche, Gedächtnis, Versuchsbuch, Trainingsdaten, eigene Vorgaben. Alles andere in data bleibt hier,
 # vor allem konten, Zugänge, profil.json (der Name bleibt auf diesem Rechner) und dashboard.html mit den Kontoständen aller Broker.
 PRIVATE = ("denker.jsonl", "denker-auftraege.jsonl", "notizen.jsonl", "gedaechtnis.jsonl", "versuche.jsonl", "ideen.jsonl", "werkstatt",
@@ -250,14 +248,18 @@ def run_tests(s: Setup, commit: str, environment: Path) -> None:
         raise Halt("Tests nicht bestanden, der Bot bleibt, wie er ist:\n" + "\n".join((done.stdout + done.stderr).strip().splitlines()[-12:]))
 
 
-def rsync(sources: list, target: Path, *options: str) -> None:
-    done = subprocess.run(["rsync", "-a", *options, *map(str, sources), f"{target}/"], capture_output=True, text=True, errors="replace")
+def rsync(sources: list, target: Path, *options: str, timeout: float | None = None) -> None:
+    try:
+        done = subprocess.run(["rsync", "-a", *options, *map(str, sources), f"{target}/"], capture_output=True, text=True, errors="replace",
+                              timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise Halt(f"rsync nach {target.name} dauert länger als {timeout:.0f} s.") from None
     if done.returncode not in (0, 24):  # 24: eine Datei des laufenden Bots war schon wieder weg, ob ein Buch fehlt, prüft unreadable
         raise Halt(f"rsync nach {target.name} fehlgeschlagen: {done.stderr.strip()[-300:]}")
 
 
 def unreadable(source: Path, copy: Path) -> list[str]:
-    """Bücher und Journale, die in der Kopie fehlen oder halb geschrieben sind: Der Bot schreibt sie, während kopiert wird."""
+    """Bücher und Journale, die in der Kopie fehlen oder beschädigt sind."""
     bad = []
     for pattern in ("state/*.json", "state/*.sqlite", f"data/{ACCOUNTS}/*/*.json", f"data/{ACCOUNTS}/*/*.sqlite"):
         for original in source.glob(pattern):
@@ -278,8 +280,27 @@ def unreadable(source: Path, copy: Path) -> list[str]:
     return bad
 
 
+def check_writer(s: Setup) -> None:
+    """Die Sperre kennt erst ein Bot, dessen Fassung den Einspieldienst enthält. Ein älterer schriebe mitten in die Kopie."""
+    if (alive := betrieb.service(s.data)) is None:
+        return
+    commit = (alive.get("fassung") or {}).get("commit")
+    if not commit or git(s.program, "cat-file", "-e", f"{commit}:src/trbstfa/einspielen.py", check=False).returncode:
+        raise Halt("Der laufende Bot kennt die Sicherungssperre noch nicht: Dienst anhalten, sichern, dann wieder starten.")
+
+
+def copy_books(s: Setup, target: Path) -> None:
+    """Bücher und Journale in einen lokalen Zwischenordner. Nur dafür wartet der Bot, nicht auf das Ziel der Sicherung."""
+    with paused(s):
+        for part in ("state", f"data/{ACCOUNTS}"):
+            if (s.bot / part).is_dir():
+                (target / part).mkdir(parents=True)
+                rsync([f"{s.bot / part}/"], target / part, timeout=LOCKED)
+
+
 def backup(s: Setup, commit: str) -> Path:
     """Programm, state, data und Einstellungen. Was seit der letzten Sicherung gleich blieb, ist nur verlinkt."""
+    check_writer(s)
     name = f"sicherung-vor-{commit[:7]}-{s.clock().astimezone(VIENNA):%Y%m%d-%H%M%S}"
     stem, count = name, 1
     while (s.backups / name).exists() or (s.backups / f"{name}-unvollstaendig").exists():  # zwei in derselben Sekunde
@@ -293,14 +314,16 @@ def backup(s: Setup, commit: str) -> Path:
         if part == "programm" and s.program == s.bot:
             continue
         link = [f"--link-dest={previous / part}"] if previous and (previous / part).is_dir() else []
-        for attempt in (1, 2):  # beim zweiten Mal ist der Bot mit dem Schreiben fertig
-            rsync([f"{source}/"], partial / part, "--exclude=.venv", "--exclude=/data/app.json", *link)
-            bad = unreadable(source, partial / part) if part == "bot" else []
-            if not bad:
-                break
-            if attempt == 2:
-                raise Halt(f"Sicherung unbrauchbar, nicht lesbar: {', '.join(bad)}")
-            time.sleep(min(2.0, s.wait))
+        skip = ["--exclude=.venv", "--exclude=/data/app.json"]
+        if part == "programm":
+            rsync([f"{source}/"], partial / part, *skip, *link)
+            continue
+        with tempfile.TemporaryDirectory() as books:
+            copy_books(s, Path(books))
+            rsync([f"{source}/"], partial / part, *skip, "--exclude=/state", f"--exclude=/data/{ACCOUNTS}", *link)
+            rsync([f"{books}/"], partial / part, *link)
+        if bad := unreadable(source, partial / part):
+            raise Halt(f"Sicherung unbrauchbar, nicht lesbar: {', '.join(bad)}")
     partial.rename(s.backups / name)
     say(s, f"Gesichert: {name}")
     return s.backups / name
@@ -357,19 +380,8 @@ def differences(before: dict, after: dict) -> list[str]:
 
 # Umstellen
 
-def passed(s: Setup, kind: str, since: datetime) -> bool:
-    """Ein Durchlauf zählt wie im Dauerbetrieb selbst: Kurse für das Portfolio oder ein Tagesabschluss."""
-    if kind.startswith(NO_PRICES):
-        return False
-    if kind.startswith("tagesabschluss"):
-        return True
-    account = account_dir(s.bot / "state", accounts.config(s.bot / "config.toml").broker)
-    by = (load(account / "runner.json", {}).get("checked") or {}).get("by")  # die Vertretung prüft auch, ihr Stand kommt mit herunter
-    return by == "Rechner" and got_prices(account, since.timestamp())
-
-
 def start_and_wait(s: Setup, commit: str) -> None:
-    """Startet den Dienst und wartet, bis der neue, noch lebende Prozess mit commit einen Durchlauf geschafft hat."""
+    """Startet den Dienst und wartet, bis der neue, noch lebende Prozess mit commit selbst einen Durchlauf meldet."""
     log = s.bot / "logs" / "watch.log"
     offset, since = log.stat().st_size if log.exists() else 0, s.clock().replace(microsecond=0)
     s.restart(s.label)
@@ -380,13 +392,11 @@ def start_and_wait(s: Setup, commit: str) -> None:
             with log.open("rb") as fh:
                 fh.seek(offset)
                 new = fh.read()
-        after = new.decode("utf-8", "replace").partition(BANNER)[2]
-        lines = list(PASS.finditer(after))
-        good = next((m for m in lines if passed(s, m[1], since)), None)
-        if "Traceback" in (after[:good.start()] if good else after):
+        if "Traceback" in new.decode("utf-8", "replace").partition(BANNER)[2]:
             raise Halt("Der erste Durchlauf endete mit einem Fehler, siehe logs/watch.log.")
-        alive = betrieb.service(s.data)
-        if good and alive and (alive.get("fassung") or {}).get("commit") == commit and datetime.fromisoformat(alive["seit"]) >= since:
+        alive = betrieb.service(s.data) or {}
+        if (alive.get("durchlauf") and (alive.get("fassung") or {}).get("commit") == commit
+                and datetime.fromisoformat(alive["seit"]) >= since):
             return
         if time.monotonic() >= end:
             raise Halt(f"Kein sauberer Durchlauf in {s.wait:.0f} s.")
@@ -416,8 +426,8 @@ def change(s: Setup, old: str, new: str, tested: bool = False, leaving: tuple = 
     environment = prepare(s, new)
     if not tested:
         run_tests(s, new, environment)
+    backup(s, new)
     with paused(s):
-        backup(s, new)
         before = snapshot(s.bot)
     if not quiet(s.clock()):  # Pakete, Tests und Sicherung dauern, inzwischen kann die Börse offen sein
         raise Halt("Inzwischen ist Handelszeit, der Bot bleibt, wie er ist.")
@@ -481,6 +491,9 @@ def install(s: Setup) -> bool:
 def go_back(s: Setup, target: str | None) -> bool:
     """Rückweg von Hand, auf die vorige oder eine genannte Fassung."""
     clean(s)
+    if not target and (offen := s.notes.get("offen")):  # ein abgebrochener Wechsel: zurück heißt zur letzten bestätigten Fassung
+        way_back(s, offen["alt"], block=(offen["neu"],))
+        return True
     fetch(s)
     head, newest = rev(s, "HEAD"), rev(s, "refs/remotes/origin/main")
     target = target or s.notes.get("vorige")
@@ -509,8 +522,7 @@ def run(s: Setup, mode: str) -> bool:
             if offen:  # ohne Frage wird in diesem Modus nichts neu gestartet
                 say(s, f"BOT PRÜFEN: Ein Wechsel auf {offen['neu'][:7]} ist offen. Hier wird nur gesichert, der Rückweg ist `zurueck` oder ein Lauf, der einspielt.")
                 ok = False
-            with paused(s):
-                backup(s, rev(s, "HEAD"))
+            backup(s, rev(s, "HEAD"))
         elif due(mode, s.clock(), s.notes.get("geprueft")):
             ok = install(s)
             remember(s, geprueft=s.clock().isoformat(timespec="seconds"))

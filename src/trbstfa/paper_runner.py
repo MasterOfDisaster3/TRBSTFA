@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 from itertools import groupby
 from pathlib import Path
 
+from . import betrieb
 from .brain.base import Brain
 from .broker import Broker, BrokerError, BrokerOffline, profiles
 from .broker.accounts import empty_runner, open_broker
@@ -852,15 +853,16 @@ def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees
     fees = fees or FeeModel()
     state_dir.mkdir(parents=True, exist_ok=True)
     starting_cash = _load(state_dir / "runner.json", {}).get("start_capital", starting_cash)  # gilt nur beim Eröffnen des Depots
-    try:
-        broker = open_broker(state_dir, fees, starting_cash, port)
-    except BrokerError as exc:
-        _broker_problem(state_dir, str(exc), notify)
-        return f"Kein Durchlauf: {exc}\n"
-    try:
-        return _step(broker, state_dir, watchlist, fetch, fees, starting_cash, notify=notify, **options)
-    finally:
-        broker.close()
+    with betrieb.passing(data_dir(state_dir)):  # einziger Schreiber von Journal und Buch, eine Sicherung wartet
+        try:
+            broker = open_broker(state_dir, fees, starting_cash, port)
+        except BrokerError as exc:
+            _broker_problem(state_dir, str(exc), notify)
+            return f"Kein Durchlauf: {exc}\n"
+        try:
+            return _step(broker, state_dir, watchlist, fetch, fees, starting_cash, notify=notify, **options)
+        finally:
+            broker.close()
 
 
 def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: FeeModel, starting_cash: float,

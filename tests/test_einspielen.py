@@ -1,7 +1,7 @@
 """Einspieldienst (Auftrag „eine Stelle für Änderungen“): nur vorwärts, geprüft, gesichert, mit Rückweg; Daten nie zurück.
 
 Git, rsync und pytest in der Wegwerfkopie sind echt. Nachgestellt sind nur GitHub (ein nacktes Repo daneben) und der Dienst: Er schreibt
-wie `trbstfa watch` seine betrieb.json, hält dessen Sperre, meldet geprüfte Kurse in runner.json und schreibt sein Protokoll.
+wie `trbstfa watch` seine betrieb.json samt Durchlaufmeldung, hält dessen Sperre und schreibt sein Protokoll.
 Das Bauen einer neuen Paket-Umgebung ist nachgestellt, es bräuchte das Netz.
 """
 
@@ -20,10 +20,9 @@ from unittest import mock
 
 import pytest
 
-from trbstfa import betrieb, einspielen, monitor
+from trbstfa import betrieb, einspielen, monitor, paper_runner
 from trbstfa.journal import Journal
 from trbstfa.models import Fill, Side
-from trbstfa.monitor import NO_PRICES
 from trbstfa.view import VIENNA
 
 REPO = Path(__file__).resolve().parents[1]
@@ -95,11 +94,9 @@ class World:
                 fh.write("Traceback (most recent call last):\n  ImportError: kaputt\n")
                 return
             now = self.now.astimezone(timezone.utc).isoformat(timespec="seconds")
-            (self.bot / "data" / betrieb.INFO).write_text(json.dumps({"seit": now, "fassung": {"commit": commit}}))
-            checked = "2026-12-29T21:00:00+00:00" if how == "alte Kurse" else now
-            by = "GitHub" if how == "Kurse der Vertretung" else "Rechner"  # deren Stand holt sync_down herunter
-            (self.bot / "state" / "runner.json").write_text(json.dumps({"checked": {"time": checked, "by": by}}))
-            fh.write(f"TRBSTFA Dauerbetrieb: Takt 300 s\n{self.now:%Y-%m-%d %H:%M:%S} {NO_PRICES if how == 'ohne Kurse' else 'nachrichten'}\n")
+            info = {"seit": now, "fassung": {"commit": commit}} | ({} if how == "ohne Kurse" else {"durchlauf": now})
+            (self.bot / "data" / betrieb.INFO).write_text(json.dumps(info))
+            fh.write(f"TRBSTFA Dauerbetrieb: Takt 300 s\n{self.now:%Y-%m-%d %H:%M:%S} nachrichten\n")
         if how != "beendet":
             assert self.lock.take()
 
@@ -183,7 +180,7 @@ def test_tests_get_no_keys_and_cannot_open_windows(world, monkeypatch):
     assert world.run() == 0, world.log()
 
 
-@pytest.mark.parametrize("fehler", ["Absturz", "ohne Kurse", "alte Kurse", "Kurse der Vertretung", "beendet"])
+@pytest.mark.parametrize("fehler", ["Absturz", "ohne Kurse", "beendet"])
 def test_a_start_without_a_successful_pass_goes_back(world, fehler):
     """Freigegeben ist ein sauberer Durchlauf binnen 150 s, sonst läuft wieder die vorige Fassung."""
     new = world.commit({"neu.txt": "1"})
@@ -337,7 +334,7 @@ def test_the_backup_holds_a_readable_book_and_journal(world):
     db.close()
 
 
-def test_the_backup_waits_for_the_running_pass(world):
+def test_the_backup_waits_until_the_bot_has_booked(world):
     """Auftrag: Sicherung als Rückhalt fürs Portfolio. Erst das Journal, dann das Buch: Beides muss aus demselben Durchlauf stammen."""
     world.commit({"neu.txt": "1"})
     running = betrieb.Lock(world.bot / "data" / betrieb.PASSING)
@@ -358,33 +355,112 @@ def test_the_backup_waits_for_the_running_pass(world):
         assert world.run() == 0, world.log()
     (copy,) = world.backups.iterdir()
     assert json.loads((copy / "bot" / "state" / "broker.json").read_text()) == sold
+    db = sqlite3.connect(copy / "bot" / "state" / "journal.sqlite")
+    assert db.execute("SELECT symbol, side, quantity FROM fills").fetchall() == [("AAPL", "sell", 6.0)]
+    db.close()
 
 
-def test_a_pass_that_never_ends_stops_before_the_switch(world, monkeypatch):
+def free(bot):
+    lock = betrieb.Lock(bot / "data" / betrieb.PASSING)
+    try:
+        return lock.take()
+    finally:
+        lock.close()
+
+
+def test_the_bot_can_book_while_the_backup_target_hangs(world):
+    """Auftrag: den laufenden Bot nicht aufhalten. Gesperrt ist nur das Kopieren der Bücher in den lokalen Zwischenordner, mit Frist."""
+    world.commit({"neu.txt": "1"})
+    real, seen = einspielen.rsync, []
+
+    def watched(sources, target, *options, timeout=None):
+        seen.append((target.is_relative_to(world.backups), free(world.bot), timeout))
+        real(sources, target, *options, timeout=timeout)
+    with mock.patch.object(einspielen, "rsync", watched):
+        assert world.run("sichern") == 0, world.log()
+    assert {(False, False, einspielen.LOCKED), (True, True, None)} == set(seen)
+
+
+def test_a_copy_of_the_books_that_hangs_gives_the_bot_back_its_lock(world):
+    world.commit({"neu.txt": "1"})
+    run = subprocess.run
+
+    def hang(command, **more):
+        if command[0] == "rsync":
+            raise subprocess.TimeoutExpired(command, more["timeout"])
+        return run(command, **more)
+    with mock.patch.object(einspielen.subprocess, "run", hang):
+        assert world.run() == 1
+    assert free(world.bot) and world.started == [world.first] and "dauert länger als 60 s" in world.log()
+
+
+def test_a_bot_that_does_not_know_the_lock_is_not_copied_while_it_runs(world):
+    """Die erste Sicherung vor der Umstellung: Ein älterer Bot schriebe mitten in die Kopie."""
+    sh(world.work, "rm", "-q", "src/trbstfa/einspielen.py")
+    older = world.commit({"a": "1"})
+    sh(world.program, "fetch", "-q", "origin")
+    world.boot(older)
+    assert world.run("sichern") == 1 and not world.backups.exists() and "Dienst anhalten" in world.log()
+    world.lock.close()
+    assert world.run("sichern") == 0, world.log()
+
+
+def test_a_book_step_that_never_ends_stops_before_the_switch(world, monkeypatch):
     world.commit({"neu.txt": "1"})
     monkeypatch.setattr(einspielen, "PASS_WAIT", 0)
     running = betrieb.Lock(world.bot / "data" / betrieb.PASSING)
     assert running.take()
     assert world.run() == 1 and world.run("sichern") == 1
     running.close()
-    assert world.head() == world.first and world.started == [world.first] and not world.backups.exists()
+    assert world.head() == world.first and world.started == [world.first]
+    assert all(p.name.endswith("-unvollstaendig") for p in world.backups.iterdir())
     assert "Der Durchlauf des Bots endet nicht" in world.log()
 
 
-def test_the_bot_holds_the_pass_lock_while_it_writes(tmp_path):
-    """Gegenstück zur Sicherung: monitor.watch hält die Sperre vom Holen bis zum Hochladen des Stands."""
-    free = []
+def test_every_book_step_holds_the_lock(tmp_path):
+    """Gegenstück zur Sicherung: auch `trbstfa paper-step` und der Auslauf alter Konten schreiben über run_paper_step."""
+    seen = []
+    with mock.patch.object(paper_runner, "_step", lambda *a, **k: seen.append(free(tmp_path)) or ""):
+        paper_runner.run_paper_step(tmp_path / "state", ["AAPL"])
+    assert seen == [False] and free(tmp_path)
 
-    def look(*_args, **_more):
-        other = betrieb.Lock(tmp_path / "data" / betrieb.PASSING)
-        free.append(other.take())
-        other.close()
-        return "nachrichten"
-    with mock.patch.multiple(monitor, sync_down=look, cycle=look, sync_up=look):
-        monitor.watch(tmp_path / "state", ["AAPL"], config=None, once=True)
-    assert free == [False, False, False]
-    look()
-    assert free[-1] is True
+
+@pytest.mark.parametrize("fall, gemeldet", [("eigene Kurse", True), ("Tagesabschluss", True), ("Kurse des Vorgängers", False),
+                                            ("Kurse der Vertretung", False)])
+def test_the_bot_reports_only_a_pass_it_checked_itself(tmp_path, fall, gemeldet):
+    """Freigegeben ist ein sauberer Durchlauf des neu gestarteten Bots. Ein Nachweis derselben Sekunde von anderen zählt nicht."""
+    state = tmp_path / "state"
+    state.mkdir()
+
+    def checked(by):
+        stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        (state / "runner.json").write_text(json.dumps({"checked": {"time": stamp, "by": by}}))
+
+    def sync_down(_):
+        if fall in ("Kurse des Vorgängers", "Kurse der Vertretung"):
+            checked("GitHub" if fall == "Kurse der Vertretung" else "Rechner")
+
+    def cycle(*_args, **_more):
+        if fall == "eigene Kurse":
+            checked("Rechner")
+        return "tagesabschluss" if fall == "Tagesabschluss" else "nachrichten"
+    with mock.patch.multiple(monitor, sync_down=sync_down, cycle=cycle, sync_up=mock.DEFAULT, _wait=mock.Mock(side_effect=PowerCut)), \
+            pytest.raises(PowerCut):
+        monitor.watch(state, ["AAPL"], config=None)
+    assert ("durchlauf" in json.loads((tmp_path / "data" / betrieb.INFO).read_text())) is gemeldet
+
+
+@pytest.mark.parametrize("vorige", [None, "noch älter"])
+def test_way_back_by_hand_after_a_cut_returns_to_the_last_confirmed_version(world, vorige):
+    """Auftrag: Rückweg von Hand. Bei offenem Wechsel ist das die bestätigte Fassung, nicht die davor."""
+    new = world.commit({"neu.txt": "1"})
+    sh(world.program, "pull", "-q")
+    world.boot(new)
+    notes = {"offen": {"alt": world.first, "neu": new}, "fassung": world.first} | ({"vorige": "0" * 40} if vorige else {})
+    (world.bot / "data" / "einspielen.json").write_text(json.dumps(notes))
+    assert world.back() == 0, world.log()
+    assert world.head() == world.first == world.started[-1] == world.branch()
+    assert world.run() == 0 and world.head() == world.first
 
 
 def test_backup_only_mode_reports_an_open_switch_and_starts_nothing(world):
@@ -509,6 +585,7 @@ def test_backup_only_mode_works_before_the_bot_has_its_own_folder(world):
     both = einspielen.Setup(**{**setup.__dict__, "program": world.bot, "bot": world.bot})
     sh(world.bot, "init", "-q")
     sh(world.bot, "commit", "--allow-empty", "-qm", "x")
+    world.lock.close()  # der alte Bot ist angehalten, er kennt die Sicherungssperre noch nicht
     assert einspielen.locked(both, lambda s: einspielen.run(s, "sichern")) == 0, world.log()
 
 

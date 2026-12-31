@@ -57,7 +57,7 @@ class Lock:
 
 @contextlib.contextmanager
 def passing(data: Path, wait: float = float("inf")):
-    """Ein Durchlauf des Bots und eine Sicherung schließen sich aus. TimeoutError, wenn der andere nach wait Sekunden noch läuft."""
+    """Buchen und Sichern schließen sich aus: Journal und Buch werden nacheinander geschrieben. TimeoutError, wenn der andere nach wait Sekunden noch läuft."""
     lock = Lock(data / PASSING)
     try:
         end = time.monotonic() + wait
@@ -107,6 +107,16 @@ def begin(data: Path, state: Path, wait: float = HANDOVER) -> Lock | None:
     tmp.write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, data / INFO)
     return lock
+
+
+def proof(data: Path) -> None:
+    """Der Dauerbetrieb hat einen sauberen Durchlauf geschafft. begin schreibt betrieb.json bei jedem Start neu, ohne diesen Eintrag."""
+    info = load(data / INFO, {})
+    if info.get("pid") != os.getpid():
+        return
+    tmp = data / f"{INFO}.neu"
+    tmp.write_text(json.dumps(info | {"durchlauf": datetime.now(timezone.utc).isoformat(timespec="seconds")}, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, data / INFO)
 
 
 def service(data: Path) -> dict | None:

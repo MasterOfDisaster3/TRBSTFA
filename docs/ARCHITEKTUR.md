@@ -109,9 +109,9 @@ Weil unter Hunderten Versuchen immer einer gut aussieht, zählt für „bewährt
 eigenen Klon, den nur dieser Dienst umstellt, und den **Ordner des Bots** mit `state`, `data`, `config.toml` und `logs`.
 
 Ein Lauf: nur vorwärts, Pakete vorbereiten, Tests in einer Wegwerfkopie ohne Zugänge, Sicherung (`rsync --link-dest`, ohne `.venv` und
-`data/app.json`, zwischen zwei Durchläufen des Bots, damit Buch und Journal zusammenpassen; beide müssen in der Kopie lesbar sein),
+`data/app.json`; Bücher und Journale werden kopiert, während der Bot kurz nicht bucht, und müssen in der Kopie lesbar sein),
 Programmordner umstellen, Dienst neu starten, höchstens 150 s auf einen
-Durchlauf warten, dessen Kurse dieser Rechner selbst geprüft hat, Portfolios aller Konten und Einstellungen vergleichen.
+Durchlauf warten, den der neu gestartete Bot selbst meldet, Portfolios aller Konten und Einstellungen vergleichen.
 
 - **Rückweg:** Geht nach dem Umstellen etwas schief, startet wieder die letzte bestätigte Fassung, und die fehlgeschlagene wird erst mit
   einer neueren erneut versucht. Läuft auch die alte nicht sauber, steht `BOT PRÜFEN` im Protokoll, und jeder weitere Lauf versucht zuerst
@@ -123,6 +123,9 @@ Durchlauf warten, dessen Kurse dieser Rechner selbst geprüft hat, Portfolios al
 - **GitHub:** Der Zweig `betrieb` steht auf der bestätigten Fassung. Lässt er sich nicht setzen, endet der Lauf mit Fehler und jeder
   weitere holt es nach. Die Vertretung klont ihn, solange es ihn nicht gibt `main`.
 
+Läuft noch ein Bot ohne den Einspieldienst in seiner Fassung (vor der Umstellung), sichert der Dienst nicht, während dieser arbeitet:
+vorher anhalten (`launchctl bootout gui/$(id -u)/at.trbstfa.watch`), sichern, wieder laden (`launchctl bootstrap gui/$(id -u) <Datei>`).
+
 Alles, was der Dienst tut, steht in `data/einspielen.log`.
 
 ```bash
@@ -131,7 +134,7 @@ P=<Programmordner>; B=<Ordner des Bots>
 E="$P-Umgebungen/$(git -C "$P" rev-parse HEAD:pyproject.toml)"; python3 -m venv "$E" && ln -s "$E" "$P/.venv" && "$E/bin/pip" install -e "$P[cli]" pytest
 # danach
 $P/.venv/bin/python -m trbstfa.einspielen --bot "$B" lauf --modus abends     # oder samstags, oder sichern (nur Sicherung)
-$P/.venv/bin/python -m trbstfa.einspielen --bot "$B" zurueck                 # Rückweg von Hand, auch mit Commit
+$P/.venv/bin/python -m trbstfa.einspielen --bot "$B" zurueck                 # Rückweg von Hand, auch mit Commit; nach einem Abbruch zur letzten bestätigten
 ```
 
 Sicherungen liegen in `<Ordner des Bots>-Sicherungen` (sonst `--sicherungen`). `--privat-ziel <Ordner>` legt nach jedem Lauf zusätzlich
