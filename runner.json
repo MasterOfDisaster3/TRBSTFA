@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9442000010130167,
+  "fx_rate_to_eur": 0.9443000179885797,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4918,6 +4918,10 @@
     {
       "time": "2026-12-31T11:47:28+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T11:52:20+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -4933,10 +4937,10 @@
       "895a6401-ccbc-4deb-afe0-b194f27b89f0",
       "3d419f96-ea17-3659-bc4c-391d0d477463",
       "187ebb75-0aef-4c7f-a3a6-829e16b772cc",
-      "4a8ac7b5-09a0-3b08-8179-bb038449b7b3",
       "5819c6bb-421b-30ad-839b-92877233c984",
       "634e6749-d2cd-32a6-8d9c-ef02c6ebc789",
       "5fc5238f-e365-3f9e-8d3a-d4593d8cb83d",
+      "1db8096c-ab89-36a2-a769-190fd503685e",
       "ded4d8a9-13c3-407d-b742-fbd46f819ae6",
       "7ecf257f-9a47-372e-908f-8f57b95256c0",
       "e9a8efb9-9afe-3f0f-b5fe-643e84bfb8df",
@@ -4945,6 +4949,7 @@
       "673dffd3-4117-33bd-a3cd-ad6ca1409c7d",
       "71a8cf74-2c3c-3f71-8a7a-2ce184b3e293",
       "166aea25-ab6e-43bb-8436-0d13db2c56e8",
+      "4a8ac7b5-09a0-3b08-8179-bb038449b7b3",
       "42ea8edd-0d3e-3a25-b5d8-55bc1163d108",
       "7e9671cd-d51c-3744-bfeb-8ee8fad6e97c",
       "a10ab947-0000-3796-9caf-2fe76559c251",
@@ -5223,8 +5228,7 @@
       "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
       "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6",
       "10aa1fae-0329-3474-ab6c-fb58eb183739",
-      "e03606a0-adb3-332a-b075-cf38e3720338",
-      "dec4816d-7665-371c-9d45-afcb0d30a1c6"
+      "e03606a0-adb3-332a-b075-cf38e3720338"
     ],
     "MSFT": [
       "76a48f8d-2829-3d37-bb39-65999656988f",
@@ -5240,6 +5244,7 @@
       "95e0f899-0476-36fa-a049-16358be75d7c",
       "4c5dc9b1-304d-3343-8991-74ac4bb58cee",
       "73454e5b-337c-316d-b3c6-1cb015e47341",
+      "1db8096c-ab89-36a2-a769-190fd503685e",
       "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
       "2e6e0f01-f9e0-338c-96f0-90ecefb4d148",
       "798a3257-54ea-3a90-9d3d-359a6a85b8fd",
@@ -5525,11 +5530,11 @@
       "105fb08f-5af8-3979-8748-cc17edf1bd1b",
       "521c5789-4d08-3795-a542-1893ee6dcc68",
       "8533ddb5-fabf-3c92-abfd-a6d4c4ab6bfa",
-      "3deea55c-45a7-3438-9213-7e2d775ba0fa",
-      "01120e2e-2b72-3dbc-8956-fc94d847e96f"
+      "3deea55c-45a7-3438-9213-7e2d775ba0fa"
     ],
     "NVDA": [
       "ded4d8a9-13c3-407d-b742-fbd46f819ae6",
+      "add055e6-dd89-3e37-a937-5487ce709552",
       "4e6a502f-2e1e-3863-8c36-8c450de3e543",
       "081331bc-0d51-3625-800d-074aa5ec2a64",
       "c6454db1-aea7-3f33-b32b-0076c103c1bf",
@@ -5827,8 +5832,7 @@
       "3617cc2e-e81a-346a-8da2-4c0d63a2de66",
       "8e0c954b-3f53-3767-b499-4c0ea95f1688",
       "bc0d733c-2ad6-343f-ae2e-7708455c7ba5",
-      "d96dfe4b-632e-3319-922f-b6d324666fa3",
-      "7cacf002-4464-3b4c-be9f-4e95bf22b623"
+      "d96dfe4b-632e-3319-922f-b6d324666fa3"
     ],
     "AMZN": [
       "df927de1-ab21-4383-9738-2f5a99c3d048",
@@ -7290,8 +7294,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8134,35 +8138,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T20:28:26+00:00",
-      "symbol": "XOM",
-      "decision": "unveraendert",
-      "reason": "Positive Aufmerksamkeit durch Hedge-Fonds beeinträchtigt den Markt nicht.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T20:33:19+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T20:33:20+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Meinung von Kommentator, kein direkter Einfluss auf Nvidia",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T20:33:28+00:00",
       "symbol": "KO",
@@ -10049,6 +10024,34 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T11:51:53+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T11:51:55+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T11:51:57+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Neuigkeiten beziehen sich auf einen Kunden von Neocloud, nicht direkt auf Nvidia.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10120,7 +10123,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T11:47:28+00:00",
+    "time": "2026-12-31T11:52:20+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

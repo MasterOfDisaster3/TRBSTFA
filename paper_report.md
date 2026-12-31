@@ -4,19 +4,19 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,442.00 |
-| Marktwert Portfolio | 613.48 | 579.25 |
-| Liquidität (Cash) | 9,435.28 | 8,908.79 |
-| **Depotwert gesamt** | **10,048.76** | **9,488.04** |
+| Startkapital | 10,000.00 | 9,443.00 |
+| Marktwert Portfolio | 613.48 | 579.31 |
+| Liquidität (Cash) | 9,435.28 | 8,909.73 |
+| **Depotwert gesamt** | **10,048.76** | **9,489.04** |
 | **Performance seit Start** | **+48.76 (+0.49 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9442 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9443 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 339.98
 - MSFT (aufwaerts): hold – Kurs 462.17
-- NVDA (volatil): hold – Kurs 136.67
-- AMZN (aufwaerts): hold – Kurs 271.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Es handelt sich um eine Prognose und hat keinen direkten Einfluss auf die Aktie.)
+- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Neuigkeiten beziehen sich auf einen Kunden von Neocloud, nicht direkt auf Nvidia.)
+- AMZN (aufwaerts): hold – Kurs 271.84
 - GOOGL (abwaerts): hold – Kurs 282.05
 - META (aufwaerts): hold – Kurs 705.19
 - JPM (seitwaerts): hold – Kurs 308.22
