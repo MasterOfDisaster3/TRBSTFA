@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9464999978561998,
+  "fx_rate_to_eur": 0.9461999987366867,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4738,6 +4738,10 @@
     {
       "time": "2026-12-31T08:02:06+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T08:07:05+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5359,7 +5363,7 @@
       "eba85a11-05fc-341a-9d50-282d8884ba87",
       "9bed433c-c5fe-323e-9d30-6fcccfa9d68a",
       "f36fc75d-f1e1-3206-a7f4-2f83cd3e2a74",
-      "e9a8efb9-9afe-3f0f-b5fe-643e84bfb8df",
+      "80e39833-331e-342a-b1b9-588171e7200c",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
       "cc3823c7-c316-3be8-aaef-cfb37e18cef5",
       "bc7c7f19-d738-3227-95c5-31c76802584c",
@@ -5369,6 +5373,7 @@
       "f3dd67ae-7f84-3a78-82db-d35ded47666b",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
       "798a3257-54ea-3a90-9d3d-359a6a85b8fd",
+      "e9a8efb9-9afe-3f0f-b5fe-643e84bfb8df",
       "f5b4b4e3-9d20-371d-a57b-dc3bb28bc38a",
       "e9f607de-ee45-33ad-a839-0a093f8fce3c",
       "e8d72345-c0ef-3d74-a038-6c7673672a29",
@@ -5647,8 +5652,7 @@
       "8a1b6f34-b82e-32af-a109-361c3fb25b32",
       "40f043b1-f0ad-3531-8bd3-24f220c5404a",
       "3f30a06d-01ee-3494-a0b9-75a2e4e70c9c",
-      "73604a15-b101-4e59-8322-9469defd8b6a",
-      "8f5575e6-d1fe-422f-b7d7-3c93c7d7eb09"
+      "73604a15-b101-4e59-8322-9469defd8b6a"
     ],
     "AMZN": [
       "b6a3b2d0-b586-3900-92bd-49bd42ccabb0",
@@ -7940,15 +7944,6 @@
   "news_log": [
     {
       "time": "2026-12-30T18:27:22+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:27:22+00:00",
       "symbol": "NVDA",
       "decision": "unveraendert",
       "reason": "Keine offiziellen Firmenereignisse oder direkter Einfluss anderer Firmen.",
@@ -9854,6 +9849,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T08:06:50+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9925,7 +9929,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T08:02:06+00:00",
+    "time": "2026-12-31T08:07:05+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
