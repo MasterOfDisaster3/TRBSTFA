@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.948000065998082,
-  "last_equity": 10013.571290203094,
+  "fx_rate_to_eur": 0.9480999252922475,
+  "last_equity": 10013.798524089812,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -5298,6 +5298,10 @@
     {
       "time": "2026-12-31T19:57:24+00:00",
       "equity": 10013.57
+    },
+    {
+      "time": "2026-12-31T20:02:23+00:00",
+      "equity": 10013.8
     }
   ],
   "start_capital": 10000.0,
@@ -7700,8 +7704,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -7716,7 +7720,7 @@
       "5f392c8a-bcc6-30ec-81ef-5fcc754d4421",
       "54e10f8a-99c7-3d9d-9388-15c7cc0533f7",
       "1bd46981-9d43-3dfc-902c-79ec0b95691b",
-      "bf65c346-c263-3a11-b1c1-25ddf26a149d",
+      "5d9611f7-8d76-3445-acd8-8fbb2851e6fb",
       "fd6cdeb6-9556-368b-9272-362d9d33e6ed",
       "67bbc13a-474d-34b1-b2f2-fcbdca8c5488",
       "73222392-51a1-36b9-ae9b-1110dd330792",
@@ -7725,6 +7729,7 @@
       "e89f52d1-d8f9-3c1c-9e3b-f33670a66b9d",
       "8b9e3190-c58e-3586-9881-54a732a3830c",
       "d1b4d470-3833-45b5-8dd1-f87f6dc34daf",
+      "bf65c346-c263-3a11-b1c1-25ddf26a149d",
       "b5ebbb4d-4242-3ae0-9f87-06c912dda99f",
       "b25942b3-f775-39d0-bede-34f137fb9f36",
       "9fb4845e-d023-463f-8e53-647e206d5a8d",
@@ -8003,8 +8008,7 @@
       "63b34baa-0d9a-3004-b688-73ad5861125f",
       "eb5e8413-e0d9-3979-a544-601594e4b3a7",
       "099893a8-245a-3a55-8898-548669d950b3",
-      "5842000b-765f-3833-ba0e-5e7580f2b140",
-      "440d86d9-6ec0-37e2-a631-b1161b0d83be"
+      "5842000b-765f-3833-ba0e-5e7580f2b140"
     ],
     "TSLA": [
       "b76dd515-5c31-403a-9f00-8a542f456168",
@@ -8603,37 +8607,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-31T19:57:01+00:00",
-    "MSFT": "2026-12-31T19:57:01+00:00",
-    "NVDA": "2026-12-31T19:57:03+00:00",
-    "AMZN": "2026-12-31T19:57:05+00:00",
-    "GOOGL": "2026-12-31T19:57:08+00:00",
-    "META": "2026-12-31T19:57:11+00:00",
-    "JPM": "2026-12-31T19:57:03+00:00",
-    "XOM": "2026-12-31T19:57:11+00:00",
-    "KO": "2026-12-31T19:57:07+00:00",
-    "SPY": "2026-12-31T19:57:08+00:00",
-    "SH": "2026-12-31T19:57:14+00:00",
-    "PSQ": "2026-12-31T19:56:54+00:00",
-    "ANT": "2026-12-31T19:57:17+00:00",
-    "TSLA": "2026-12-31T19:57:19+00:00",
-    "PLTR": "2026-12-31T19:57:20+00:00",
-    "COIN": "2026-12-31T19:57:14+00:00",
-    "AMD": "2026-12-31T19:57:22+00:00",
-    "SMCI": "2026-12-31T19:57:22+00:00"
+    "AAPL": "2026-12-31T20:01:58+00:00",
+    "MSFT": "2026-12-31T20:02:02+00:00",
+    "NVDA": "2026-12-31T20:02:03+00:00",
+    "AMZN": "2026-12-31T20:02:01+00:00",
+    "GOOGL": "2026-12-31T20:02:06+00:00",
+    "META": "2026-12-31T20:02:05+00:00",
+    "JPM": "2026-12-31T20:02:03+00:00",
+    "XOM": "2026-12-31T20:02:09+00:00",
+    "KO": "2026-12-31T20:01:52+00:00",
+    "SPY": "2026-12-31T20:02:11+00:00",
+    "SH": "2026-12-31T20:01:40+00:00",
+    "PSQ": "2026-12-31T20:02:01+00:00",
+    "ANT": "2026-12-31T20:02:14+00:00",
+    "TSLA": "2026-12-31T20:02:16+00:00",
+    "PLTR": "2026-12-31T20:02:18+00:00",
+    "COIN": "2026-12-31T20:02:18+00:00",
+    "AMD": "2026-12-31T20:02:16+00:00",
+    "SMCI": "2026-12-31T20:02:20+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T14:32:37+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Nutzung von Anthropic von Elon Musk erwähnt, aber nicht als negativer Faktor.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T14:32:39+00:00",
       "symbol": "TSLA",
@@ -10533,6 +10527,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T20:02:16+00:00",
+      "symbol": "ANT",
+      "decision": "kauf_pausieren",
+      "reason": "Kurzfristige Unsicherheit durch Claude Privacy Scandal",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10540,19 +10544,19 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.57,
+      "last": 144.63,
       "anchor": 115.92,
       "zone": [
-        149.13,
-        151.9
+        149.14,
+        151.91
       ],
       "action": "abwarten",
-      "why": "Kurs 144.57 außerhalb der Kaufzone 149.13–151.90, kein Ausbruch",
-      "time": "2026-12-31T19:57:17+00:00"
+      "why": "Kurs 144.63 außerhalb der Kaufzone 149.14–151.91, kein Ausbruch",
+      "time": "2026-12-31T20:02:14+00:00"
     }
   },
   "news_block": {
-    "ANT": "2027-01-02",
+    "ANT": "2027-01-03",
     "NVDA": "2026-12-31",
     "GOOGL": "2027-01-02",
     "AAPL": "2026-12-26",
@@ -10622,7 +10626,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T19:57:24+00:00",
+    "time": "2026-12-31T20:02:23+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
