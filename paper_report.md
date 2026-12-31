@@ -4,39 +4,39 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,456.00 |
-| Marktwert Portfolio | 587.48 | 555.52 |
-| Liquidität (Cash) | 9,435.28 | 8,922.00 |
-| **Depotwert gesamt** | **10,022.76** | **9,477.52** |
-| **Performance seit Start** | **+22.76 (+0.23 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.21 % | |
+| Startkapital | 10,000.00 | 9,454.00 |
+| Marktwert Portfolio | 592.05 | 559.72 |
+| Liquidität (Cash) | 9,435.28 | 8,920.11 |
+| **Depotwert gesamt** | **10,027.33** | **9,479.83** |
+| **Performance seit Start** | **+27.33 (+0.27 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.26 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9456 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9454 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.36
-- MSFT (aufwaerts): hold – Kurs 459.44; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine Rente und weist keine Kursrelevanten Aspekte für Microsoft auf.)
-- NVDA (abwaerts): hold – Kurs 135.74; 1 neue Meldung(en), Sprachmodell: unveraendert (Positiver Marktstand und Mangel an konkreten negativen Faktoren.)
-- AMZN (aufwaerts): hold – Kurs 269.15
-- GOOGL (abwaerts): hold – Kurs 280.95
-- META (aufwaerts): hold – Kurs 698.52
-- JPM (seitwaerts): hold – Kurs 306.38
-- XOM (aufwaerts): hold – Kurs 162.45
-- KO (aufwaerts): hold – Kurs 93.82
-- SPY (seitwaerts): hold – Kurs 725.83
-- SH (seitwaerts): hold – Kurs 33.85
-- PSQ (seitwaerts): hold – Kurs 26.95
-- ANT (ipo): hold – IPO: abwarten – Kurs 146.87 außerhalb der Kaufzone 149.36–152.36, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 387.58
-- PLTR (aufwaerts): hold – Kurs 212.94; 1 neue Meldung(en), Sprachmodell: unveraendert (Meinungen und Prognosen von Kommentatoren haben keinen direkten Einfluss auf die Aktie.)
-- COIN (abwaerts): hold – Kurs 97.52
-- AMD (aufwaerts): hold – Kurs 465.37
-- SMCI (abwaerts): hold – Kurs 25.76
+- AAPL (aufwaerts): hold – Kurs 337.81
+- MSFT (aufwaerts): hold – Kurs 458.83; 1 neue Meldung(en), Sprachmodell: unveraendert (Mischung von positiven und negativen Aspekten, keine eindeutige Nachwirkung auf MSFT in Sicht.)
+- NVDA (abwaerts): hold – Kurs 135.60
+- AMZN (aufwaerts): hold – Kurs 269.23
+- GOOGL (abwaerts): hold – Kurs 280.65
+- META (aufwaerts): hold – Kurs 698.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Prognosen über Hyperscaler-Zuwachse haben keinen direkten Einfluss auf Meta.)
+- JPM (seitwaerts): hold – Kurs 306.17
+- XOM (aufwaerts): hold – Kurs 162.20
+- KO (aufwaerts): hold – Kurs 93.73
+- SPY (seitwaerts): hold – Kurs 725.42
+- SH (seitwaerts): hold – Kurs 33.86
+- PSQ (seitwaerts): hold – Kurs 26.96
+- ANT (ipo): hold – IPO: abwarten – Kurs 148.01 außerhalb der Kaufzone 149.48–152.59, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 386.69; 1 neue Meldung(en), Sprachmodell: unveraendert (Positive Aussagen von Musk und starker Rohölpreissenkung beeinflussen das Unternehmen positiv.)
+- PLTR (aufwaerts): hold – Kurs 212.55
+- COIN (abwaerts): hold – Kurs 96.07; 1 neue Meldung(en), Sprachmodell: unveraendert (Nichts Kursrelevantes für COIN.)
+- AMD (aufwaerts): hold – Kurs 465.23; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Auswirkungen auf AMD.)
+- SMCI (abwaerts): hold – Kurs 25.66; 1 neue Meldung(en), Sprachmodell: unveraendert (Makroindikatoren weisen gemischte Tendenzen auf, Schlagzeile bezieht sich auf allgemeine Firmen, keine direkten Ereignisse für SMCI.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 146.87 | 587.48 | -2.36 |
+| ANT | 4 | 150.42 | 148.01 | 592.05 | -1.60 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
