@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.948000065998082,
-  "last_equity": 10004.278504558562,
+  "fx_rate_to_eur": 0.9483000286119863,
+  "last_equity": 10004.298524089812,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -5198,6 +5198,10 @@
     {
       "time": "2026-12-31T17:52:19+00:00",
       "equity": 10004.28
+    },
+    {
+      "time": "2026-12-31T17:57:24+00:00",
+      "equity": 10004.3
     }
   ],
   "start_capital": 10000.0,
@@ -5508,6 +5512,7 @@
     ],
     "MSFT": [
       "9fc500de-d123-4424-9010-12bcb5930c4b",
+      "7b6a159a-7033-3d81-985e-3afa566e3015",
       "6bd220fa-f6e1-3fad-aeca-5c3e3ac1f919",
       "b853fd4e-659d-35a3-bf7f-db6ffc1d3501",
       "7d20c947-5219-3ef6-9681-386c0544117e",
@@ -5524,9 +5529,9 @@
       "070ee392-5b85-3256-ab52-c31941b3ad73",
       "7bcd25bd-a7f4-34cb-81e7-479bfaae289a",
       "6ee4c2db-7a62-32fa-91bb-c4372a4c9048",
-      "6711f0cf-0482-3f88-8075-cdce71324c22",
       "f9130c9e-f152-421f-9600-921dd047f718",
       "5910131b-4451-4c42-ad3e-0169b20c4ac2",
+      "6711f0cf-0482-3f88-8075-cdce71324c22",
       "c6a19a1d-b53f-341c-b381-cdc296e470c0",
       "2720df46-2d6c-31b2-9023-87ae9034bdca",
       "2d98a17c-8f0e-306c-9826-d23a0102a059",
@@ -5805,8 +5810,7 @@
       "e8c7ff8f-d013-3a9f-9101-1692334d1d71",
       "19bec8ed-6659-3d78-97e0-8e739921965f",
       "eca5ac8f-3a34-318e-b5f4-7c19d156c7fd",
-      "1be3a6c2-923f-36b8-8ba9-9351d54fa652",
-      "853cca68-8067-3a4a-b009-0e2796ace74e"
+      "1be3a6c2-923f-36b8-8ba9-9351d54fa652"
     ],
     "NVDA": [
       "956cea25-9712-31ce-b529-23ee1e8eaba8",
@@ -8286,11 +8290,11 @@
       "2720df46-2d6c-31b2-9023-87ae9034bdca",
       "b5f920b4-3dae-3d05-8f10-35092eb966d0",
       "a432d944-dbc3-356b-aef3-7373e114f4ea",
-      "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
       "4f1098a7-ec94-3677-8741-502b14d2d2aa",
       "a1aa05e0-0b0d-385d-8fcc-4ebe711e6cbb",
       "09ff6445-e150-33d7-9871-3f136ab3591e",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
+      "24f686c4-4052-3c52-b4d8-e2843130446a",
       "8b44ccab-53e0-34b8-b5ea-4d0681d1ef22",
       "d1b4d470-3833-45b5-8dd1-f87f6dc34daf",
       "0baad28a-fb4b-3c2f-bce7-7ca924bdad6c",
@@ -8301,6 +8305,7 @@
       "576ddf71-c5c3-398b-88d4-1c54ad1ecbd0",
       "5535e7ce-8fa9-3294-8bdb-9445c0aad422",
       "058b80b1-1ef9-3ce2-b8d6-eee7f421c0c8",
+      "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
       "f8684c77-a2d3-3f49-a9fe-9f4cedf9c4fe",
       "5d8c46dd-8291-3ac1-ab2d-28e8d72416fe",
       "f5e379a5-f532-4d7e-9444-cfe5571f866f",
@@ -8485,46 +8490,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-31T17:51:58+00:00",
-    "MSFT": "2026-12-31T17:51:00+00:00",
-    "NVDA": "2026-12-31T17:51:00+00:00",
-    "AMZN": "2026-12-31T17:52:01+00:00",
-    "GOOGL": "2026-12-31T17:52:02+00:00",
-    "META": "2026-12-31T17:52:03+00:00",
-    "JPM": "2026-12-31T17:52:04+00:00",
-    "XOM": "2026-12-31T17:52:04+00:00",
-    "KO": "2026-12-31T17:52:07+00:00",
-    "SPY": "2026-12-31T17:52:08+00:00",
-    "SH": "2026-12-31T17:51:53+00:00",
-    "PSQ": "2026-12-31T17:52:06+00:00",
-    "ANT": "2026-12-31T17:52:11+00:00",
-    "TSLA": "2026-12-31T17:52:11+00:00",
-    "PLTR": "2026-12-31T17:52:13+00:00",
-    "COIN": "2026-12-31T17:52:15+00:00",
-    "AMD": "2026-12-31T17:52:17+00:00",
-    "SMCI": "2026-12-31T17:52:14+00:00"
+    "AAPL": "2026-12-31T17:56:58+00:00",
+    "MSFT": "2026-12-31T17:56:59+00:00",
+    "NVDA": "2026-12-31T17:57:03+00:00",
+    "AMZN": "2026-12-31T17:57:04+00:00",
+    "GOOGL": "2026-12-31T17:57:05+00:00",
+    "META": "2026-12-31T17:57:06+00:00",
+    "JPM": "2026-12-31T17:57:10+00:00",
+    "XOM": "2026-12-31T17:57:07+00:00",
+    "KO": "2026-12-31T17:57:07+00:00",
+    "SPY": "2026-12-31T17:57:10+00:00",
+    "SH": "2026-12-31T17:57:14+00:00",
+    "PSQ": "2026-12-31T17:57:07+00:00",
+    "ANT": "2026-12-31T17:57:16+00:00",
+    "TSLA": "2026-12-31T17:57:16+00:00",
+    "PLTR": "2026-12-31T17:57:17+00:00",
+    "COIN": "2026-12-31T17:57:18+00:00",
+    "AMD": "2026-12-31T17:57:20+00:00",
+    "SMCI": "2026-12-31T17:57:22+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T13:32:03+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T13:32:06+00:00",
-      "symbol": "ANT",
-      "decision": "neu_pruefen",
-      "reason": "Das Ereignis betroffenen CEOs und Hack-Threat beeinflusst potenziell das Geschäft von Anthropic und erfordert eine neue Prüfung.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T13:36:56+00:00",
       "symbol": "NVDA",
@@ -10426,6 +10412,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T17:57:01+00:00",
+      "symbol": "MSFT",
+      "decision": "neu_pruefen",
+      "reason": "Regulative Risiken infolge der AI-Zentralen des Geschäftsführers von Microsoft könnten die Strategie beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T17:57:22+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Hedge Funds kaufen während des Marktstimmungsabfalls - langfristig potenziell positiv, aber kurzfristig keine sichtbaren Auswirkungen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10433,15 +10439,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.25,
+      "last": 142.26,
       "anchor": 115.91,
       "zone": [
         148.9,
-        151.43
+        151.44
       ],
       "action": "abwarten",
-      "why": "Kurs 142.25 außerhalb der Kaufzone 148.90–151.43, kein Ausbruch",
-      "time": "2026-12-31T17:52:11+00:00"
+      "why": "Kurs 142.26 außerhalb der Kaufzone 148.90–151.44, kein Ausbruch",
+      "time": "2026-12-31T17:57:16+00:00"
     }
   },
   "news_block": {
@@ -10510,12 +10516,12 @@
     "MSFT": {
       "since": "2026-12-31T17:47:05+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Eine liquidierung dueziärer Kapitalausgaben wurde angekündigt, was die künftige finanzielle Situation der Firma beeinflussen könnte."
+      "count": 2,
+      "reason": "Regulative Risiken infolge der AI-Zentralen des Geschäftsführers von Microsoft könnten die Strategie beeinflussen."
     }
   },
   "checked": {
-    "time": "2026-12-31T17:52:19+00:00",
+    "time": "2026-12-31T17:57:24+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
