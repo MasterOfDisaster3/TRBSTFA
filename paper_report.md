@@ -4,19 +4,19 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,438.00 |
-| Marktwert Portfolio | 613.48 | 579.00 |
-| Liquidität (Cash) | 9,435.28 | 8,905.02 |
-| **Depotwert gesamt** | **10,048.76** | **9,484.02** |
+| Startkapital | 10,000.00 | 9,439.00 |
+| Marktwert Portfolio | 613.48 | 579.06 |
+| Liquidität (Cash) | 9,435.28 | 8,905.96 |
+| **Depotwert gesamt** | **10,048.76** | **9,485.02** |
 | **Performance seit Start** | **+48.76 (+0.49 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9438 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9439 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 339.98
 - MSFT (aufwaerts): hold – Kurs 462.17
-- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Positives Lagebild und keine konkreten negativen Faktoren.)
-- AMZN (aufwaerts): hold – Kurs 271.84
+- NVDA (volatil): hold – Kurs 136.67
+- AMZN (aufwaerts): hold – Kurs 271.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet nur auf einen kleinen Verkaufsimpact und strategische Vorteile hin, was noch nicht im Kern der Geschäftsaktivität Amazon einfließt.)
 - GOOGL (abwaerts): hold – Kurs 282.05
 - META (aufwaerts): hold – Kurs 705.19
 - JPM (seitwaerts): hold – Kurs 308.22
@@ -26,7 +26,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9438 EUR.
 - SH (seitwaerts): hold – Kurs 33.65
 - PSQ (abwaerts): hold – Kurs 26.76
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 387.54; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Elon Musks Aussage über verlorenes und wiederhergestelltes Zugangskomitee könnte die Zukunftsaussichten von Tesla beeinflussen.)
+- TSLA (seitwaerts): hold – Kurs 387.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Nachrichten für Tesla.)
 - PLTR (aufwaerts): hold – Kurs 212.92
 - COIN (abwaerts): hold – Kurs 93.30
 - AMD (aufwaerts): hold – Kurs 473.05
