@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9432000408375567,
+  "fx_rate_to_eur": 0.9433999907106353,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4850,6 +4850,10 @@
     {
       "time": "2026-12-31T10:22:14+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T10:27:15+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -6065,6 +6069,7 @@
       "4479f623-29f3-3b8b-9d67-e9fd50221e5f"
     ],
     "GOOGL": [
+      "01a67065-ec6b-32f4-8f08-ed18647a949f",
       "85ef43b0-f804-31b2-9a60-51c646820401",
       "d3eb4332-c5f7-3745-8a81-744d7b28c089",
       "80063ef1-466d-30af-856c-2399fed6cd3f",
@@ -6363,8 +6368,7 @@
       "783d4da8-4595-34cc-bcb6-7f41058b6ed0",
       "a96bc338-af03-39fa-86ed-bf1d6d620151",
       "1250df03-1af5-3498-9cc2-4f9188012ad3",
-      "d7f1c04e-0b4d-38bd-a4b7-8529f9480b67",
-      "9dfd1f75-fd80-3a47-b3c4-98a2f36087f4"
+      "d7f1c04e-0b4d-38bd-a4b7-8529f9480b67"
     ],
     "META": [
       "6b3a4fae-e887-39e9-af0a-07f037205bbe",
@@ -7218,8 +7222,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -7231,17 +7235,18 @@
       "33c58597-ad85-3725-b74b-4a77e23c261e",
       "48c8d273-6a69-3f09-8a0c-ec55f02d3131",
       "91c51e48-45bc-34b6-b99e-139f69ca1786",
-      "3bd533a1-cdbd-33a4-956e-efb45d948dff",
       "678c7082-7aa3-3bd9-b8b9-809267954f3a",
       "ee580e99-83cc-3388-9a0b-f23304325147",
       "9693ed48-bee7-3da9-a70b-539f624a8768",
       "d594c592-8751-3fc1-8751-93a473ce7870",
       "81657e9a-4a08-39b5-af6c-84b53df1083e",
       "f2a160bc-e776-300b-aee3-bc8bc9e5ba47",
+      "01a67065-ec6b-32f4-8f08-ed18647a949f",
       "80063ef1-466d-30af-856c-2399fed6cd3f",
       "c9d5473f-830a-3e76-adf1-c63453919ab1",
       "efffa748-35c8-3f8f-a08f-f5d7dcd7188d",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
+      "3bd533a1-cdbd-33a4-956e-efb45d948dff",
       "74593e9f-9246-3f61-bb05-84eccf4ebf31",
       "5903ace4-d3cd-3909-bc68-dd09709d988d",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
@@ -7521,8 +7526,7 @@
       "440b9f67-4538-311c-a5a6-1932fd6d2aaf",
       "35bb6fec-7061-32db-ad10-015041f802ce",
       "7779bb3d-532a-3f57-b911-6ba66a4f33ea",
-      "0407b1d5-0084-3591-bb67-03a3e6712c5c",
-      "fafc355d-89c8-471a-9564-b51155134cc8"
+      "0407b1d5-0084-3591-bb67-03a3e6712c5c"
     ],
     "TSLA": [
       "99a91ce1-9071-3042-8c8f-9215571ccc14",
@@ -7864,7 +7868,7 @@
       "5d8c46dd-8291-3ac1-ab2d-28e8d72416fe",
       "e152baba-c751-3003-ab15-9e4fc166dcf2",
       "51c5edb9-7e83-3794-8b0f-d42d93362a12",
-      "5b3f32fc-6406-3999-9157-4a006daec092",
+      "058b80b1-1ef9-3ce2-b8d6-eee7f421c0c8",
       "eb1816e2-10ba-456a-846c-e1d3a7690597",
       "162b566f-8bfd-3bc5-97ac-7d6c6f3104bd",
       "d0f2c761-804d-31dd-bfb7-6248daefa32b",
@@ -7875,6 +7879,7 @@
       "6446f745-a0fb-38ec-8e4b-b2340c0c60ea",
       "f5e379a5-f532-4d7e-9444-cfe5571f866f",
       "73454e5b-337c-316d-b3c6-1cb015e47341",
+      "5b3f32fc-6406-3999-9157-4a006daec092",
       "7d00e017-e9de-39a8-9496-499a02be542a",
       "b6f6de2e-082a-3674-8c84-c8c93ad332a6",
       "5e5cb39d-1878-3b5b-bc9f-9a5799b57600",
@@ -8054,34 +8059,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:47:32+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:52:24+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Backlog vs. Circular AI Funding könnte Nvidia betreffen, was die Firma ändern könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:52:27+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T18:52:34+00:00",
       "symbol": "ANT",
@@ -9968,6 +9945,36 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T10:26:55+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Keine direkten negativen Nachrichten über Google.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T10:27:06+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Cybersecurity stocks rally aufgrund von Anthropic-Sicherheitsgefahren, aber kein direkt negativer Einfluss auf Anthropic selbst.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T10:27:13+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "zukünftige Entwicklungspotenziale ohne direktes Einfluss auf AMD",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10039,7 +10046,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T10:22:14+00:00",
+    "time": "2026-12-31T10:27:15+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
