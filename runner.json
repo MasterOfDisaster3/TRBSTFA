@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9445000091763438,
+  "fx_rate_to_eur": 0.9445999833569673,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4962,6 +4962,10 @@
     {
       "time": "2026-12-31T12:42:23+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T12:47:21+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -6178,6 +6182,7 @@
     ],
     "GOOGL": [
       "662a55ba-4fa4-495a-95c7-a1fa673bb373",
+      "2e9ed7f0-f72a-360f-aa6b-7fd1912d65fc",
       "bc4260fd-76dd-31e7-8dd3-365553cabc87",
       "fe307aa9-b132-3819-9c83-f7f20ae2a7ca",
       "001f79de-5cb1-3be4-afe8-72a3909ff096",
@@ -6475,8 +6480,7 @@
       "844b99cf-7b81-38f5-acc8-d8363899fc3d",
       "e2e14009-5bc5-3407-ba1a-0aab0d0f212b",
       "6b9ffb4e-8dcf-3c22-b951-05fe96fcc3ed",
-      "d9eed03c-6c24-3029-bfae-db1f59d6d607",
-      "0109fdf6-0b9d-3da5-a432-5463e1883a87"
+      "d9eed03c-6c24-3029-bfae-db1f59d6d607"
     ],
     "META": [
       "3fd7ba9d-b640-33de-82f6-e5871711bbe6",
@@ -7347,12 +7351,12 @@
       "1f671668-e3a3-32b3-a5fb-931178704cd7",
       "eaab67ee-d2e5-369a-963e-62dcf586cc28",
       "2aad317f-713e-3269-af8c-6d8ed81c3de5",
+      "2e9ed7f0-f72a-360f-aa6b-7fd1912d65fc",
       "d3eb4332-c5f7-3745-8a81-744d7b28c089",
       "92e506ff-4e04-32ed-b301-304a9aa00cd6",
       "cd8a4a60-405d-3219-810a-3b7546193930",
       "533db92b-3442-3931-8daf-5ca006b38a32",
       "552700a9-74ca-38c8-b27f-b5f7cc1dc063",
-      "33c58597-ad85-3725-b74b-4a77e23c261e",
       "1469a781-5291-36f8-9ffd-182a30327234",
       "7d8643a2-bf59-3188-a019-6d2a997453f2",
       "662a55ba-4fa4-495a-95c7-a1fa673bb373",
@@ -7362,6 +7366,7 @@
       "c9d5473f-830a-3e76-adf1-c63453919ab1",
       "efffa748-35c8-3f8f-a08f-f5d7dcd7188d",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
+      "33c58597-ad85-3725-b74b-4a77e23c261e",
       "48c8d273-6a69-3f09-8a0c-ec55f02d3131",
       "678c7082-7aa3-3bd9-b8b9-809267954f3a",
       "ee580e99-83cc-3388-9a0b-f23304325147",
@@ -7640,8 +7645,7 @@
       "b1a62c74-1452-337d-872e-b52a56b890a2",
       "2d4d552c-3e1a-38e6-bfb5-5c97ea72c82d",
       "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2",
-      "8d35b632-419c-36f1-9a46-7ecbe74b660d",
-      "6feccef6-b366-37dd-b9d7-bca1d02cb80f"
+      "8d35b632-419c-36f1-9a46-7ecbe74b660d"
     ],
     "TSLA": [
       "d6552c21-4998-371c-b7b8-748ef65e90e5",
@@ -8191,25 +8195,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T22:16:52+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Keine direkten negative Nachrichten für Google.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T22:16:55+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T22:16:56+00:00",
       "symbol": "JPM",
@@ -10100,6 +10085,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:47:02+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Keine direkten Firmenereignisse, nur ein Versuch, Anthropic zu entehren.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:47:12+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Keine direkten negativen Indikatoren für Anthropic.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10177,7 +10182,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T12:42:23+00:00",
+    "time": "2026-12-31T12:47:21+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,445.00 |
-| Marktwert Portfolio | 613.48 | 579.43 |
-| Liquidität (Cash) | 9,435.28 | 8,911.62 |
-| **Depotwert gesamt** | **10,048.76** | **9,491.05** |
+| Startkapital | 10,000.00 | 9,446.00 |
+| Marktwert Portfolio | 613.48 | 579.49 |
+| Liquidität (Cash) | 9,435.28 | 8,912.56 |
+| **Depotwert gesamt** | **10,048.76** | **9,492.06** |
 | **Performance seit Start** | **+48.76 (+0.49 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9445 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9446 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 339.98; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf Micron und potenzielle Vorräte von Apple, was keine direkten negativen Auswirkungen auf Apple hat.)
+- AAPL (aufwaerts): hold – Kurs 339.98
 - MSFT (aufwaerts): hold – Kurs 462.17
 - NVDA (volatil): hold – Kurs 136.67
-- AMZN (aufwaerts): hold – Kurs 271.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeile bezieht sich auf die Wertstellung eines Stakes und hat keinen direkten Einfluss auf die Aktie.)
-- GOOGL (abwaerts): hold – Kurs 282.05
+- AMZN (aufwaerts): hold – Kurs 271.84
+- GOOGL (abwaerts): hold – Kurs 282.05; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse, nur ein Versuch, Anthropic zu entehren.)
 - META (aufwaerts): hold – Kurs 705.19
 - JPM (seitwaerts): hold – Kurs 308.22
 - XOM (aufwaerts): hold – Kurs 161.81
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9445 EUR.
 - TSLA (seitwaerts): hold – Kurs 387.54
 - PLTR (aufwaerts): hold – Kurs 212.92
 - COIN (abwaerts): hold – Kurs 93.30
-- AMD (aufwaerts): hold – Kurs 473.05; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur ein Vergleich zweier Unternehmen, kein direkter Einfluss auf AMD.)
+- AMD (aufwaerts): hold – Kurs 473.05
 - SMCI (abwaerts): hold – Kurs 26.07
 
 ## Portfolio (gehaltene Wertpapiere)
