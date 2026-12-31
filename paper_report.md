@@ -4,39 +4,39 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,459.00 |
-| Marktwert Portfolio | 593.12 | 561.03 |
-| Liquidität (Cash) | 9,435.28 | 8,924.83 |
-| **Depotwert gesamt** | **10,028.40** | **9,485.86** |
-| **Performance seit Start** | **+28.40 (+0.28 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | +0.03 % | |
+| Startkapital | 10,000.00 | 9,456.00 |
+| Marktwert Portfolio | 594.12 | 561.80 |
+| Liquidität (Cash) | 9,435.28 | 8,922.00 |
+| **Depotwert gesamt** | **10,029.40** | **9,483.80** |
+| **Performance seit Start** | **+29.40 (+0.29 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.19 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9459 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9456 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 338.03
-- MSFT (aufwaerts): hold – Kurs 460.74
-- NVDA (abwaerts): hold – Kurs 136.40; 2 neue Meldung(en), Sprachmodell: unveraendert (Meinungen und Prognosen von Kommentatoren, keine direkten Firmenereignisse.)
-- AMZN (aufwaerts): hold – Kurs 270.78; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt betreffenden Firmenereignisse.)
-- GOOGL (abwaerts): hold – Kurs 281.61; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Gemini-Cyberangriff könnte langfristige Auswirkungen auf GOOGL haben.)
-- META (aufwaerts): hold – Kurs 702.47
-- JPM (seitwaerts): hold – Kurs 307.30
-- XOM (aufwaerts): hold – Kurs 162.35
-- KO (aufwaerts): hold – Kurs 93.86
-- SPY (seitwaerts): hold – Kurs 727.89
-- SH (seitwaerts): hold – Kurs 33.73
-- PSQ (abwaerts): hold – Kurs 26.84
-- ANT (ipo): hold – IPO: abwarten – Kurs 148.28 außerhalb der Kaufzone 149.50–152.64, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 390.09; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein Ereignis, das Tesla selbst betrifft.)
-- PLTR (aufwaerts): hold – Kurs 213.89
-- COIN (abwaerts): hold – Kurs 97.93
-- AMD (aufwaerts): hold – Kurs 473.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Auswirkungen auf AMD.)
-- SMCI (abwaerts): hold – Kurs 26.12; 1 neue Meldung(en), Sprachmodell: unveraendert (Makroindikatoren weisen gemischte Tendenzen auf, Schlagzeile bezieht sich auf Dell und hat keinen direkten Einfluss auf SMCI.)
+- AAPL (aufwaerts): hold – Kurs 337.80
+- MSFT (aufwaerts): hold – Kurs 459.24
+- NVDA (abwaerts): hold – Kurs 135.66
+- AMZN (aufwaerts): hold – Kurs 269.41
+- GOOGL (abwaerts): hold – Kurs 281.11
+- META (aufwaerts): hold – Kurs 701.14
+- JPM (seitwaerts): hold – Kurs 306.63
+- XOM (aufwaerts): hold – Kurs 162.37
+- KO (aufwaerts): hold – Kurs 93.94
+- SPY (seitwaerts): hold – Kurs 726.18
+- SH (seitwaerts): hold – Kurs 33.83
+- PSQ (seitwaerts): hold – Kurs 26.94
+- ANT (ipo): hold – IPO: abwarten – Kurs 148.53 außerhalb der Kaufzone 149.53–152.69, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 386.79
+- PLTR (aufwaerts): hold – Kurs 213.01
+- COIN (abwaerts): hold – Kurs 97.79
+- AMD (aufwaerts): hold – Kurs 468.30
+- SMCI (abwaerts): hold – Kurs 25.77
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 148.28 | 593.12 | -1.42 |
+| ANT | 4 | 150.42 | 148.53 | 594.12 | -1.25 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
