@@ -5,38 +5,39 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,485.00 |
-| Marktwert Portfolio | 576.76 | 547.06 |
-| Liquidität (Cash) | 9,435.28 | 8,949.36 |
-| **Depotwert gesamt** | **10,012.04** | **9,496.42** |
-| **Performance seit Start** | **+12.04 (+0.12 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.59 % | |
+| Marktwert Portfolio | 2,172.00 | 2,060.14 |
+| Liquidität (Cash) | 7,838.01 | 7,434.35 |
+| **Depotwert gesamt** | **10,010.01** | **9,494.49** |
+| **Performance seit Start** | **+10.01 (+0.10 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -0.55 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9485 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.39
-- MSFT (aufwaerts): hold – Kurs 456.58
-- NVDA (abwaerts): hold – Kurs 134.91
-- AMZN (aufwaerts): hold – Kurs 270.04
-- GOOGL (abwaerts): hold – Kurs 280.48
-- META (aufwaerts): hold – Kurs 700.98
-- JPM (seitwaerts): hold – Kurs 305.28; 1 neue Meldung(en), Sprachmodell: unveraendert (Veranstaltungstermin ohne direkten Einfluss.)
-- XOM (aufwaerts): hold – Kurs 163.00
-- KO (aufwaerts): hold – Kurs 93.30; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse oder Marktbedrohung.)
-- SPY (seitwaerts): hold – Kurs 722.95
-- SH (seitwaerts): hold – Kurs 33.98
-- PSQ (seitwaerts): hold – Kurs 27.07
-- ANT (ipo): hold – IPO: abwarten – Kurs 144.19 außerhalb der Kaufzone 149.09–151.82, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 390.51
-- PLTR (aufwaerts): hold – Kurs 210.53
-- COIN (abwaerts): hold – Kurs 94.29
-- AMD (aufwaerts): hold – Kurs 465.95
-- SMCI (abwaerts): hold – Kurs 25.75
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- NVDA (abwaerts): hold – Kein Signal
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine eindeutig kursrelevanten Nachrichten für SPY.)
+- **SH** (seitwaerts): executed – seitwaerts: regel({"einstieg": {"alle": [{"links": {"groesse": "rsi", "n": 2}, "vergleich": "kreuzt_ueber", "rechts": 50}]}, "ausstieg": {"links": {"groesse": "rsi", "n": 2}, "vergleich": "<", "rechts": 45}})
+- PSQ (seitwaerts): hold – Kein Signal
+- ANT (ipo): hold – IPO: abwarten – Kurs 143.97 außerhalb der Kaufzone 149.07–151.78, kein Ausbruch
+- TSLA (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse, nur allgemeine Marktsicht.)
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 144.19 | 576.76 | -4.14 |
+| ANT | 4 | 150.42 | 143.97 | 575.88 | -4.28 |
+| SH | 47 | 33.98 | 33.96 | 1,596.12 | -0.05 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
@@ -44,13 +45,16 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9485 EUR.
 | --- | --- | --- | --- |
 | ANT | Trailing-Stop-Order (Verkauf), 15 % unter Höchstkurs 154.88 | 4 | bei 131.50 USD oder tiefer |
 | ANT | Take-Profit-Order (Limit-Verkauf) | 4 | bei 195.73 USD oder höher |
+| SH | Stop-Loss-Order (Verkauf) | 47 | bei 32.96 USD oder tiefer |
+| SH | Take-Profit-Order (Limit-Verkauf) | 47 | bei 36.10 USD oder höher |
 
 ## Transaktionen (Trades: ausgeführte Käufe und Verkäufe)
 
-Bisher 11 Transaktionen: 6 Käufe, 5 Verkäufe.
+Bisher 12 Transaktionen: 7 Käufe, 5 Verkäufe.
 
 | Datum | Wertpapier | Art | Stück | Ausführungskurs USD | Kurswert USD | Gebühr USD | Grund |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-31 | SH | Kauf | 47 | 33.98 | 1,596.92 | 0.35 | Marktlage: Seitwärtsphase (kein klarer Trend). Kaufsignal: Eigene Regel: RSI 2 kreuzt nach oben durch 50. Verkaufsbedingung: RSI 2 liegt unter 45. |
 | 2026-12-29 | ANT | Kauf | 4 | 150.42 | 601.66 | 0.35 | IPO-Regel: Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 115.21) |
 | 2026-12-24 | JPM | Verkauf | 3 | 310.63 | 931.90 | 0.35 | Marktlage: Seitwärtsphase (kein klarer Trend). Verkaufssignal: RSI steigt über 70 (Erholung abgeschlossen). |
 | 2026-12-23 | KO | Verkauf | 10 | 93.52 | 935.23 | 0.35 | Marktlage: Aufwärtstrend (Kurs über dem steigenden 200-Tage-Durchschnitt). Verkaufssignal: RSI steigt über 50 oder Kurs fällt unter diesen Durchschnitt. |
