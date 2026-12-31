@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.948000065998082,
-  "last_equity": 10011.018494792937,
+  "fx_rate_to_eur": 0.9480999252922475,
+  "last_equity": 10010.858521648406,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -5278,6 +5278,10 @@
     {
       "time": "2026-12-31T19:32:24+00:00",
       "equity": 10011.02
+    },
+    {
+      "time": "2026-12-31T19:37:23+00:00",
+      "equity": 10010.86
     }
   ],
   "start_capital": 10000.0,
@@ -5902,13 +5906,14 @@
       "9ba441d1-3cfb-3a83-bed2-1a5fdcec7fa5",
       "4965ae7f-7050-3651-ae4a-77a192af6d45",
       "587bb629-b601-3f6c-9763-aebfb4943fd1",
-      "25943dfd-c732-37be-88f7-8219ed59691c",
+      "eb9f4cae-b7d7-401d-8d2f-5fa7bf6fbfca",
       "20cd7bdd-a5b2-3ee7-b503-8be36e30aa00",
       "171c3eb6-0b66-31e6-be43-2fba9c3f9124",
       "6a0bdb0e-48b0-3968-adda-740725817c7b",
       "e7be1761-c1c3-36ea-b71f-4fda240db814",
       "ce0e852f-4806-3b3d-a0f3-58b002f63a9e",
       "26c3dc8c-3d13-38da-bf41-edae9ea46851",
+      "25943dfd-c732-37be-88f7-8219ed59691c",
       "90354232-04d8-3720-bb02-ecb0bbfc459e",
       "5a466432-9815-3733-aa95-1332e61dffe7",
       "812f6a95-d85d-30d3-bd25-4cdf1bd1239b",
@@ -6187,8 +6192,7 @@
       "f47ce8a3-fbac-31e5-83dc-654030657e1a",
       "42e3188f-9adf-32de-8a32-ab064ebef519",
       "eb5afb9b-ecc8-3325-9ec8-6ee3889a804e",
-      "0a7639be-f600-3b94-a0f6-96da3210e12b",
-      "049cc30d-2869-396c-b8d1-ed8cf77dfa11"
+      "0a7639be-f600-3b94-a0f6-96da3210e12b"
     ],
     "AMZN": [
       "f9130c9e-f152-421f-9600-921dd047f718",
@@ -7680,8 +7684,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8583,37 +8587,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-31T19:32:01+00:00",
-    "MSFT": "2026-12-31T19:31:00+00:00",
-    "NVDA": "2026-12-31T19:32:05+00:00",
-    "AMZN": "2026-12-31T19:32:05+00:00",
-    "GOOGL": "2026-12-31T19:32:06+00:00",
-    "META": "2026-12-31T19:32:05+00:00",
-    "JPM": "2026-12-31T19:32:09+00:00",
-    "XOM": "2026-12-31T19:32:04+00:00",
-    "KO": "2026-12-31T19:32:13+00:00",
-    "SPY": "2026-12-31T19:32:14+00:00",
-    "SH": "2026-12-31T19:31:01+00:00",
-    "PSQ": "2026-12-31T19:31:23+00:00",
-    "ANT": "2026-12-31T19:32:16+00:00",
-    "TSLA": "2026-12-31T19:32:17+00:00",
-    "PLTR": "2026-12-31T19:32:17+00:00",
-    "COIN": "2026-12-31T19:32:15+00:00",
-    "AMD": "2026-12-31T19:32:21+00:00",
-    "SMCI": "2026-12-31T19:32:19+00:00"
+    "AAPL": "2026-12-31T19:36:00+00:00",
+    "MSFT": "2026-12-31T19:36:00+00:00",
+    "NVDA": "2026-12-31T19:37:03+00:00",
+    "AMZN": "2026-12-31T19:37:05+00:00",
+    "GOOGL": "2026-12-31T19:37:05+00:00",
+    "META": "2026-12-31T19:37:05+00:00",
+    "JPM": "2026-12-31T19:37:02+00:00",
+    "XOM": "2026-12-31T19:37:08+00:00",
+    "KO": "2026-12-31T19:36:57+00:00",
+    "SPY": "2026-12-31T19:37:12+00:00",
+    "SH": "2026-12-31T19:37:01+00:00",
+    "PSQ": "2026-12-31T19:37:09+00:00",
+    "ANT": "2026-12-31T19:37:15+00:00",
+    "TSLA": "2026-12-31T19:37:17+00:00",
+    "PLTR": "2026-12-31T19:37:07+00:00",
+    "COIN": "2026-12-31T19:37:18+00:00",
+    "AMD": "2026-12-31T19:37:20+00:00",
+    "SMCI": "2026-12-31T19:37:16+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T14:22:23+00:00",
-      "symbol": "JPM",
-      "decision": "neu_pruefen",
-      "reason": "Celestica hat mehr von JPMorgan abhängig, was potenzielle positive Auswirkungen auf JPM haben könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T14:27:20+00:00",
       "symbol": "GOOGL",
@@ -10516,6 +10510,15 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T19:37:04+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10523,15 +10526,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 143.93,
-      "anchor": 115.91,
+      "last": 143.9,
+      "anchor": 115.92,
       "zone": [
-        149.07,
-        151.77
+        149.06,
+        151.76
       ],
       "action": "abwarten",
-      "why": "Kurs 143.93 außerhalb der Kaufzone 149.07–151.77, kein Ausbruch",
-      "time": "2026-12-31T19:32:16+00:00"
+      "why": "Kurs 143.90 außerhalb der Kaufzone 149.06–151.76, kein Ausbruch",
+      "time": "2026-12-31T19:37:15+00:00"
     }
   },
   "news_block": {
@@ -10605,7 +10608,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T19:32:24+00:00",
+    "time": "2026-12-31T19:37:23+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
