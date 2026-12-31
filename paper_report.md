@@ -4,39 +4,39 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,480.00 |
-| Marktwert Portfolio | 570.58 | 540.91 |
-| Liquidität (Cash) | 9,435.28 | 8,944.64 |
-| **Depotwert gesamt** | **10,005.86** | **9,485.55** |
-| **Performance seit Start** | **+5.86 (+0.06 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -1.01 % | |
+| Startkapital | 10,000.00 | 9,483.00 |
+| Marktwert Portfolio | 571.11 | 541.59 |
+| Liquidität (Cash) | 9,435.28 | 8,947.47 |
+| **Depotwert gesamt** | **10,006.39** | **9,489.06** |
+| **Performance seit Start** | **+6.39 (+0.06 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -1.00 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9480 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9483 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (abwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile dehnt sich positive Entwicklung in der AI-Branche aus und betroffene Aktie nicht direkt.)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt relevanten Firmenereignisse oder stark beeinflussende Ereignisse für SPY.)
-- SH (volatil): hold – Kein Signal
-- PSQ (seitwaerts): hold – Kein Signal
-- ANT (ipo): hold – IPO: abwarten – Kurs 142.65 außerhalb der Kaufzone 148.94–151.51, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal; 3 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen besprechen andere Firmen und generelle Marktentwicklungen, die TSLA nicht direkt betreffen.)
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (seitwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 336.29
+- MSFT (aufwaerts): hold – Kurs 454.08
+- NVDA (abwaerts): hold – Kurs 134.23
+- AMZN (aufwaerts): hold – Kurs 268.34
+- GOOGL (abwaerts): hold – Kurs 278.42
+- META (aufwaerts): hold – Kurs 694.85
+- JPM (seitwaerts): hold – Kurs 304.42
+- XOM (aufwaerts): hold – Kurs 162.75
+- KO (aufwaerts): hold – Kurs 93.24
+- SPY (seitwaerts): hold – Kurs 720.16
+- SH (volatil): hold – Kurs 34.10
+- PSQ (seitwaerts): hold – Kurs 27.22
+- ANT (ipo): hold – IPO: abwarten – Kurs 142.78 außerhalb der Kaufzone 148.95–151.54, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.00
+- PLTR (aufwaerts): hold – Kurs 208.46
+- COIN (abwaerts): hold – Kurs 93.47
+- AMD (seitwaerts): hold – Kurs 461.55
+- SMCI (abwaerts): hold – Kurs 25.36; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Neues AI Storage Hardware von SMCI wurde vorgestellt, ob dies langfristig positiv einwirkt, muss geprüft werden.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 142.65 | 570.58 | -5.17 |
+| ANT | 4 | 150.42 | 142.78 | 571.11 | -5.08 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 

@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.948000065998082,
-  "last_equity": 10005.858521648406,
+  "fx_rate_to_eur": 0.9483000286119863,
+  "last_equity": 10006.391724773406,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -5222,6 +5222,10 @@
     {
       "time": "2026-12-31T18:22:26+00:00",
       "equity": 10005.86
+    },
+    {
+      "time": "2026-12-31T18:27:20+00:00",
+      "equity": 10006.39
     }
   ],
   "start_capital": 10000.0,
@@ -5841,6 +5845,7 @@
       "5a466432-9815-3733-aa95-1332e61dffe7",
       "812f6a95-d85d-30d3-bd25-4cdf1bd1239b",
       "73222392-51a1-36b9-ae9b-1110dd330792",
+      "9ba441d1-3cfb-3a83-bed2-1a5fdcec7fa5",
       "4965ae7f-7050-3651-ae4a-77a192af6d45",
       "587bb629-b601-3f6c-9763-aebfb4943fd1",
       "25943dfd-c732-37be-88f7-8219ed59691c",
@@ -6131,8 +6136,7 @@
       "0d0c5eaa-c987-3345-84fa-8e7a8fe04387",
       "daa4f6c4-1d4e-35ba-a9e4-bacad380de6c",
       "f6a9a681-1019-334a-b4bf-ce964bd6432a",
-      "40ab357f-265f-33fc-bde5-42c1d69269d5",
-      "887dd5a5-9ce1-3448-9944-33a39e944967"
+      "40ab357f-265f-33fc-bde5-42c1d69269d5"
     ],
     "AMZN": [
       "f9130c9e-f152-421f-9600-921dd047f718",
@@ -7621,8 +7625,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8464,6 +8468,7 @@
       "6539cfaa-3bec-3738-b7b1-ebadd423cc84"
     ],
     "SMCI": [
+      "5f3b5364-ee2c-3be2-9aaf-e1bc4bcc9379",
       "b1e90c15-1500-3a43-8e02-bbc21be2bed2",
       "385790d6-d8ca-3c10-8c7c-fb659c2555bf",
       "15b3cc40-92f4-30c9-9122-c66fb4749a33",
@@ -8471,7 +8476,6 @@
       "f48ef4c3-afd5-37be-83b4-1f180e3c0cb8",
       "c3ec69b2-112d-318c-9fe2-2a6d71d59eeb",
       "88eb9945-30d4-34d8-8d16-5e439cae0564",
-      "0985cd51-af90-35fa-b222-f0a085b47649",
       "423cd681-b2bf-3a8a-b71e-760c26a7a809",
       "544560f3-530a-316f-881b-dac196f107c8",
       "006f8c84-0eac-3f87-97e7-54f19f8b7ff5",
@@ -8481,6 +8485,7 @@
       "8c602a52-3e98-3462-b994-7fe99c493c69",
       "8b953c82-42c8-3b6b-869e-b34e6ad3b871",
       "c9700b3c-1475-39bd-aed9-1627d6810ffb",
+      "0985cd51-af90-35fa-b222-f0a085b47649",
       "867242be-f42b-38ec-bbf9-068a184b9ff9",
       "930185db-5b3e-323a-b02a-17f8fbf2e567",
       "19e96ca6-35f9-3844-983d-39cbc78ffaf6",
@@ -8518,46 +8523,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-31T18:21:55+00:00",
-    "MSFT": "2026-12-31T18:21:00+00:00",
-    "NVDA": "2026-12-31T18:22:01+00:00",
-    "AMZN": "2026-12-31T18:22:03+00:00",
-    "GOOGL": "2026-12-31T18:22:04+00:00",
-    "META": "2026-12-31T18:22:06+00:00",
-    "JPM": "2026-12-31T18:22:07+00:00",
-    "XOM": "2026-12-31T18:22:07+00:00",
-    "KO": "2026-12-31T18:22:10+00:00",
-    "SPY": "2026-12-31T18:22:10+00:00",
-    "SH": "2026-12-31T18:22:04+00:00",
-    "PSQ": "2026-12-31T18:22:05+00:00",
-    "ANT": "2026-12-31T18:22:16+00:00",
-    "TSLA": "2026-12-31T18:22:16+00:00",
-    "PLTR": "2026-12-31T18:22:20+00:00",
-    "COIN": "2026-12-31T18:22:12+00:00",
-    "AMD": "2026-12-31T18:22:23+00:00",
-    "SMCI": "2026-12-31T18:22:16+00:00"
+    "AAPL": "2026-12-31T18:26:59+00:00",
+    "MSFT": "2026-12-31T18:26:59+00:00",
+    "NVDA": "2026-12-31T18:27:01+00:00",
+    "AMZN": "2026-12-31T18:27:02+00:00",
+    "GOOGL": "2026-12-31T18:27:02+00:00",
+    "META": "2026-12-31T18:27:05+00:00",
+    "JPM": "2026-12-31T18:27:05+00:00",
+    "XOM": "2026-12-31T18:27:05+00:00",
+    "KO": "2026-12-31T18:27:07+00:00",
+    "SPY": "2026-12-31T18:27:09+00:00",
+    "SH": "2026-12-31T18:27:08+00:00",
+    "PSQ": "2026-12-31T18:26:40+00:00",
+    "ANT": "2026-12-31T18:27:11+00:00",
+    "TSLA": "2026-12-31T18:27:10+00:00",
+    "PLTR": "2026-12-31T18:27:09+00:00",
+    "COIN": "2026-12-31T18:27:13+00:00",
+    "AMD": "2026-12-31T18:27:16+00:00",
+    "SMCI": "2026-12-31T18:27:16+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T13:47:13+00:00",
-      "symbol": "SMCI",
-      "decision": "unveraendert",
-      "reason": "Mischtesignale und keine klaren Ereignisse, die die Aktie betreffen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T13:51:55+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T13:51:57+00:00",
       "symbol": "AMZN",
@@ -10457,6 +10443,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T18:27:03+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T18:27:18+00:00",
+      "symbol": "SMCI",
+      "decision": "neu_pruefen",
+      "reason": "Neues AI Storage Hardware von SMCI wurde vorgestellt, ob dies langfristig positiv einwirkt, muss geprüft werden.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10464,15 +10469,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.65,
+      "last": 142.78,
       "anchor": 115.91,
       "zone": [
-        148.94,
-        151.51
+        148.95,
+        151.54
       ],
       "action": "abwarten",
-      "why": "Kurs 142.65 außerhalb der Kaufzone 148.94–151.51, kein Ausbruch",
-      "time": "2026-12-31T18:22:16+00:00"
+      "why": "Kurs 142.78 außerhalb der Kaufzone 148.95–151.54, kein Ausbruch",
+      "time": "2026-12-31T18:27:11+00:00"
     }
   },
   "news_block": {
@@ -10523,8 +10528,8 @@
     "SMCI": {
       "since": "2026-12-31T07:27:09+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Alleged Smuggling Scheme könnte negativer Einfluss auf Firma haben."
+      "count": 2,
+      "reason": "Neues AI Storage Hardware von SMCI wurde vorgestellt, ob dies langfristig positiv einwirkt, muss geprüft werden."
     },
     "COIN": {
       "since": "2026-12-31T12:17:18+00:00",
@@ -10546,7 +10551,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T18:22:26+00:00",
+    "time": "2026-12-31T18:27:20+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
