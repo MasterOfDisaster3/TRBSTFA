@@ -110,12 +110,13 @@ eigenen Klon, den nur dieser Dienst umstellt, und den **Ordner des Bots** mit `s
 
 Ein Lauf: nur vorwärts, Pakete vorbereiten, Tests in einer Wegwerfkopie ohne Zugänge, Sicherung (`rsync --link-dest`, ohne `.venv` und
 `data/app.json`; Bücher und Journale werden kopiert, während der Bot kurz nicht bucht, und müssen in der Kopie lesbar sein),
-Programmordner umstellen, Dienst neu starten, höchstens 150 s auf einen
-Durchlauf warten, den der neu gestartete Bot selbst meldet, Portfolios aller Konten und Einstellungen vergleichen.
+Programmordner umstellen und Dienst neu starten, während der Bot nicht bucht, höchstens 150 s auf einen
+Durchlauf warten, den der neu gestartete Bot selbst gebucht und gemeldet hat, Portfolios aller Konten und Einstellungen vergleichen.
 
 - **Rückweg:** Geht nach dem Umstellen etwas schief, startet wieder die letzte bestätigte Fassung, und die fehlgeschlagene wird erst mit
   einer neueren erneut versucht. Läuft auch die alte nicht sauber, steht `BOT PRÜFEN` im Protokoll, und jeder weitere Lauf versucht zuerst
-  sie wieder, ebenso nach einem abgebrochenen Wechsel. Nur `sichern` startet nichts neu, sondern meldet den offenen Wechsel. Die Daten
+  sie wieder, ebenso nach einem abgebrochenen Wechsel. Ein mitten im Checkout abgebrochener Wechsel wird
+  dabei zurückgesetzt, andere Änderungen im Programmordner halten ihn an. Nur `sichern` startet nichts neu, sondern meldet den offenen Wechsel. Die Daten
   spielt der Dienst nie zurück und Sicherungen löscht er nie.
 - **Pakete:** Ändert sich `pyproject.toml`, entsteht die neue Umgebung vor dem Wechsel in `<Programmordner>-Umgebungen`, nur der Link
   `.venv` wird umgesetzt und die bisherige bleibt für den Rückweg. Deshalb muss `.venv` von Anfang an ein Link sein (Einrichten unten).

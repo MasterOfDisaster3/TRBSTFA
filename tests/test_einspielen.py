@@ -5,6 +5,7 @@ wie `trbstfa watch` seine betrieb.json samt Durchlaufmeldung, hält dessen Sperr
 Das Bauen einer neuen Paket-Umgebung ist nachgestellt, es bräuchte das Netz.
 """
 
+import contextlib
 import json
 import os
 import plistlib
@@ -21,8 +22,9 @@ from unittest import mock
 import pytest
 
 from trbstfa import betrieb, einspielen, monitor, paper_runner
+from trbstfa.broker import BrokerError
 from trbstfa.journal import Journal
-from trbstfa.models import Fill, Side
+from trbstfa.models import Bar, Fill, Side
 from trbstfa.view import VIENNA
 
 REPO = Path(__file__).resolve().parents[1]
@@ -425,29 +427,143 @@ def test_every_book_step_holds_the_lock(tmp_path):
     assert seen == [False] and free(tmp_path)
 
 
-@pytest.mark.parametrize("fall, gemeldet", [("eigene Kurse", True), ("Tagesabschluss", True), ("Kurse des Vorgängers", False),
-                                            ("Kurse der Vertretung", False)])
-def test_the_bot_reports_only_a_pass_it_checked_itself(tmp_path, fall, gemeldet):
-    """Freigegeben ist ein sauberer Durchlauf des neu gestarteten Bots. Ein Nachweis derselben Sekunde von anderen zählt nicht."""
+KERZEN = [Bar(datetime(2026, 12, day, 21, tzinfo=timezone.utc), 250.0, 256.0, 248.0, 255.0, 1e6) for day in (28, 29, 30)]
+
+
+def report_of_one_pass(tmp_path, cycle, sync_down=lambda _: None) -> bool:
+    """Ein Durchlauf des echten monitor.watch. True, wenn er sich für den Einspieldienst als sauber gemeldet hat."""
     state = tmp_path / "state"
-    state.mkdir()
-
-    def checked(by):
-        stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        (state / "runner.json").write_text(json.dumps({"checked": {"time": stamp, "by": by}}))
-
-    def sync_down(_):
-        if fall in ("Kurse des Vorgängers", "Kurse der Vertretung"):
-            checked("GitHub" if fall == "Kurse der Vertretung" else "Rechner")
-
-    def cycle(*_args, **_more):
-        if fall == "eigene Kurse":
-            checked("Rechner")
-        return "tagesabschluss" if fall == "Tagesabschluss" else "nachrichten"
+    state.mkdir(exist_ok=True)
     with mock.patch.multiple(monitor, sync_down=sync_down, cycle=cycle, sync_up=mock.DEFAULT, _wait=mock.Mock(side_effect=PowerCut)), \
             pytest.raises(PowerCut):
         monitor.watch(state, ["AAPL"], config=None)
-    assert ("durchlauf" in json.loads((tmp_path / "data" / betrieb.INFO).read_text())) is gemeldet
+    return "durchlauf" in json.loads((tmp_path / "data" / betrieb.INFO).read_text())
+
+
+def checked(folder, by="Rechner"):
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    (folder / "runner.json").write_text(json.dumps({"checked": {"time": stamp, "by": by}}))
+
+
+@pytest.mark.parametrize("fall, gemeldet", [("Kurse da", True), ("keine Kurse", False), ("Broker nicht erreichbar", False)])
+def test_the_bot_reports_only_a_pass_its_own_booking_completed(tmp_path, fall, gemeldet):
+    """Freigegeben ist ein sauberer Durchlauf. Die Art „tagesabschluss“ allein sagt nicht, dass er gelang."""
+    def fetch(_symbol):
+        if fall == "keine Kurse":
+            raise OSError("kein Netz")
+        return KERZEN
+
+    def cycle(state, symbols, *_):
+        opened = mock.patch.object(paper_runner, "open_broker", side_effect=BrokerError("keine Verbindung"))
+        with opened if fall == "Broker nicht erreichbar" else contextlib.nullcontext():
+            paper_runner.run_paper_step(state, ["AAPL"], fetch=fetch)
+        return "tagesabschluss"
+    assert report_of_one_pass(tmp_path, cycle) is gemeldet
+
+
+@pytest.mark.parametrize("fall", ["Kurse des Vorgängers", "Kurse der Vertretung", "paper-step nebenher"])
+def test_prices_checked_by_others_are_no_proof(tmp_path, fall):
+    """Ein Nachweis derselben Sekunde von Vorgänger, Vertretung oder einem zweiten Befehl zählt nicht."""
+    def sync_down(state):
+        if fall != "paper-step nebenher":
+            checked(state, "GitHub" if fall == "Kurse der Vertretung" else "Rechner")
+
+    def cycle(state, *_):
+        if fall == "paper-step nebenher":
+            checked(state)
+        return "nachrichten"
+    assert not report_of_one_pass(tmp_path, cycle, sync_down)
+
+
+def test_taking_over_the_stand_in_state_waits_for_the_backup(tmp_path):
+    """Auftrag: brauchbare Sicherung. `git reset` ersetzt Buch und Journal, das Holen davor darf ungesperrt laufen."""
+    origin, other, state = tmp_path / "origin.git", tmp_path / "vertretung", tmp_path / "state"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "paper-state", str(origin)], check=True)
+    subprocess.run(["git", "clone", "-q", str(origin), str(other)], check=True, capture_output=True)
+    (other / "broker.json").write_text("alt")
+    for folder, text in ((other, "alt"), (other, "neu")):
+        (folder / "broker.json").write_text(text)
+        sh(folder, "add", "-A")
+        sh(folder, "commit", "-qm", text)
+        sh(folder, "push", "-q", "origin", "HEAD:paper-state")
+        if text == "alt":
+            subprocess.run(["git", "clone", "-q", str(origin), str(state)], check=True)
+    backup = betrieb.Lock(tmp_path / "data" / betrieb.PASSING)
+    assert backup.take()
+    pause, during = time.sleep, []
+
+    def copy_done(seconds):
+        if not during:
+            during.append((state / "broker.json").read_text())
+            backup.close()
+        pause(seconds)
+    with mock.patch.object(betrieb.time, "sleep", copy_done):
+        monitor.sync_down(state)
+    assert during == ["alt"] and (state / "broker.json").read_text() == "neu"
+
+
+def test_the_bot_is_not_switched_or_killed_while_it_books(world):
+    """Auftrag: Portfolio unversehrt. Zwischen Vergleichsstand und Neustart beginnt der alte Bot eine Buchung."""
+    new = world.commit({"neu.txt": "1"})
+    booking = betrieb.Lock(world.bot / "data" / betrieb.PASSING)
+    remember, pause, at_switch, free_at_restart = einspielen.remember, time.sleep, [], []
+
+    def start_booking(s, **changes):
+        remember(s, **changes)
+        if changes.get("offen"):
+            assert booking.take()
+
+    def finish_booking(seconds):
+        if not at_switch:
+            at_switch.append(world.head())
+            booking.close()
+        pause(seconds)
+    world.side_effect = lambda commit: free_at_restart.append(free(world.bot))
+    with mock.patch.object(einspielen, "remember", start_booking), mock.patch.object(betrieb.time, "sleep", finish_booking):
+        assert world.run() == 0, world.log()
+    assert at_switch == [world.first] and free_at_restart == [False] and world.head() == new
+
+
+@pytest.mark.parametrize("fremd", [False, True])
+def test_a_cut_inside_the_checkout_keeps_the_way_back_open(world, fremd):
+    """Auftrag: Rückweg. Halb geschriebene eigene Dateien und eine liegen gebliebene Git-Sperre; fremde Änderungen bleiben."""
+    new = world.commit({"tests/test_ok.py": "def test_ok():\n    assert 1\n", "neu.txt": "ganz"})
+    sh(world.program, "fetch", "-q", "origin")
+    (world.program / "tests" / "test_ok.py").write_text("def test_ok():\n    ass")
+    (world.program / "neu.txt").write_text("ga")
+    (world.program / ".git" / "index.lock").write_text("")
+    if fremd:
+        (world.program / "src" / "trbstfa" / "einspielen.py").write_text("# von Hand\n")
+    (world.bot / "data" / "einspielen.json").write_text(json.dumps({"offen": {"alt": world.first, "neu": new}, "fassung": world.first}))
+    if fremd:
+        assert world.back() == 1 and (world.program / "neu.txt").read_text() == "ga" and "liegen Änderungen" in world.log()
+    else:
+        assert world.back() == 0, world.log()
+        assert world.head() == world.first == world.started[-1] and not (world.program / "neu.txt").exists()
+
+
+def test_a_hanging_backup_target_ends_the_run_and_frees_the_way_back(world, tmp_path):
+    """Auftrag: Rückweg von Hand. Ein hängendes Ziel darf weder den nächsten Lauf noch die zweite Kopie sperren."""
+    assert world.run() == 0
+    world.commit({"neu.txt": "1"})
+    assert world.run() == 0, world.log()
+    world.commit({"neu.txt": "2"})
+    run, seen = subprocess.run, []
+
+    def hang(command, **more):
+        if command[0] == "rsync" and command[-1].startswith(str(world.backups)):
+            seen.append(more["timeout"])
+            raise subprocess.TimeoutExpired(command, more["timeout"])
+        return run(command, **more)
+    target = tmp_path / "ablage" / "trbstfa"
+    target.parent.mkdir()
+    complete = sorted(p.name for p in world.backups.iterdir())
+    with mock.patch.object(einspielen.subprocess, "run", hang):
+        assert world.run(private=target) == 1
+    assert seen == [einspielen.COPY] and (target / "data" / "ki.json").exists()
+    assert [p.name for p in world.backups.iterdir() if not p.name.endswith("-unvollstaendig")].sort() == complete.sort()
+    assert world.back() == 0, world.log()
+    assert world.head() == world.first
 
 
 @pytest.mark.parametrize("vorige", [None, "noch älter"])

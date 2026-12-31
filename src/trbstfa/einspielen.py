@@ -31,6 +31,7 @@ BRANCH = "betrieb"      # zeigt auf GitHub die eingespielte Fassung, die Vertret
 WAIT = 150              # Sekunden bis zum ersten sauberen Durchlauf
 PASS_WAIT = 600         # so lange darf der Bot noch buchen, bevor die Sicherung aufgibt
 LOCKED = 60             # so lange darf das Kopieren der Bücher höchstens dauern, der Bot wartet währenddessen
+COPY = 1800             # so lange darf eine Kopie ans Sicherungsziel dauern, sonst blockierte ein hängendes Ziel auch den Rückweg
 MARGIN = timedelta(minutes=10)  # Neustart samt Rückweg darf nicht in die Handelszeit hineinreichen
 BANNER = "TRBSTFA Dauerbetrieb:"  # erste Zeile von monitor.watch
 # Was an den zweiten Ort darf: Gespräche, Gedächtnis, Versuchsbuch, Trainingsdaten, eigene Vorgaben. Alles andere in data bleibt hier,
@@ -249,6 +250,7 @@ def run_tests(s: Setup, commit: str, environment: Path) -> None:
 
 
 def rsync(sources: list, target: Path, *options: str, timeout: float | None = None) -> None:
+    timeout = timeout or COPY
     try:
         done = subprocess.run(["rsync", "-a", *options, *map(str, sources), f"{target}/"], capture_output=True, text=True, errors="replace",
                               timeout=timeout)
@@ -336,7 +338,7 @@ def paused(s: Setup):
         with betrieb.passing(s.data, PASS_WAIT):
             yield
     except TimeoutError:
-        raise Halt("Der Durchlauf des Bots endet nicht, ohne Sicherung wird nichts geändert.") from None
+        raise Halt("Der Durchlauf des Bots endet nicht, es wird nichts geändert.") from None
 
 
 def copy_private(s: Setup) -> bool:
@@ -380,33 +382,40 @@ def differences(before: dict, after: dict) -> list[str]:
 
 # Umstellen
 
-def start_and_wait(s: Setup, commit: str) -> None:
-    """Startet den Dienst und wartet, bis der neue, noch lebende Prozess mit commit selbst einen Durchlauf meldet."""
+def switch(s: Setup, commit: str) -> None:
+    """Stellt auf commit um, startet den Dienst neu und wartet, bis der neue, noch lebende Prozess selbst einen Durchlauf meldet."""
     log = s.bot / "logs" / "watch.log"
-    offset, since = log.stat().st_size if log.exists() else 0, s.clock().replace(microsecond=0)
-    s.restart(s.label)
-    end = time.monotonic() + s.wait
-    while True:
-        new = b""
-        if log.exists():
-            with log.open("rb") as fh:
-                fh.seek(offset)
-                new = fh.read()
-        if "Traceback" in new.decode("utf-8", "replace").partition(BANNER)[2]:
-            raise Halt("Der erste Durchlauf endete mit einem Fehler, siehe logs/watch.log.")
+    offset, since = 0, s.clock()
+
+    def crashed() -> bool:
+        if not log.exists():
+            return False
+        with log.open("rb") as fh:
+            fh.seek(offset)
+            return "Traceback" in fh.read().decode("utf-8", "replace").partition(BANNER)[2]
+
+    def started() -> dict:
+        """Angaben der neuen Instanz, sobald sie sich angemeldet hat. Die alte ist dann beendet."""
         alive = betrieb.service(s.data) or {}
-        if (alive.get("durchlauf") and (alive.get("fassung") or {}).get("commit") == commit
-                and datetime.fromisoformat(alive["seit"]) >= since):
+        mine = (alive.get("fassung") or {}).get("commit") == commit and datetime.fromisoformat(alive["seit"]) >= since
+        return alive if mine else {}
+
+    with paused(s):  # der alte Bot bucht nicht, während er umgestellt und beendet wird, der neue wartet so lange
+        use_environment(s, commit)
+        git(s.program, "checkout", "--quiet", "--detach", commit)
+        offset, since = log.stat().st_size if log.exists() else 0, s.clock().replace(microsecond=0)
+        s.restart(s.label)
+        end = time.monotonic() + s.wait
+        while not (started() or crashed()) and time.monotonic() < end:
+            time.sleep(min(2.0, s.wait / 10))
+    while True:
+        if crashed():
+            raise Halt("Der erste Durchlauf endete mit einem Fehler, siehe logs/watch.log.")
+        if started().get("durchlauf"):
             return
         if time.monotonic() >= end:
             raise Halt(f"Kein sauberer Durchlauf in {s.wait:.0f} s.")
         time.sleep(min(2.0, s.wait / 10))
-
-
-def switch(s: Setup, commit: str) -> None:
-    use_environment(s, commit)
-    git(s.program, "checkout", "--quiet", "--detach", commit)
-    start_and_wait(s, commit)
 
 
 def way_back(s: Setup, old: str, block: tuple = ()) -> None:
@@ -454,6 +463,23 @@ def change(s: Setup, old: str, new: str, tested: bool = False, leaving: tuple = 
     return True
 
 
+def finish_own_switch(s: Setup) -> None:
+    """Nach einem Abbruch mitten im Checkout: halb geschriebene Dateien und liegen gebliebene Git-Sperren. Zurückgesetzt wird nur, wenn
+    alles Geänderte zu den Dateien gehört, in denen sich die beiden Fassungen des offenen Wechsels unterscheiden."""
+    if not (offen := s.notes.get("offen")):
+        return
+    for name in ("index.lock", "HEAD.lock"):  # den Programmordner stellt nur dieser Dienst um, und er läuft nur einmal
+        (s.program / ".git" / name).unlink(missing_ok=True)
+    own = set(git(s.program, "diff", "--name-only", "--no-renames", "-z", offen["alt"], offen["neu"]).stdout.split("\0"))
+    entries = git(s.program, "status", "--porcelain", "-z", "--no-renames", "--untracked-files=all", "--", ".", ":(exclude).venv").stdout
+    dirty = {e[3:]: e[:2] for e in entries.split("\0") if e}
+    if dirty and set(dirty) <= own:
+        for name, status in dirty.items():
+            if status == "??":
+                (s.program / name).unlink()
+        git(s.program, "checkout", "--quiet", "--force", "--detach", offen["alt"])
+
+
 def clean(s: Setup) -> None:
     """Darf der Programmordner jetzt umgestellt werden?"""
     if s.program == s.bot or not (s.program / ".git").exists():
@@ -462,6 +488,7 @@ def clean(s: Setup) -> None:
         raise Halt("Im Programmordner muss .venv ein Link sein, siehe docs/ARCHITEKTUR.md, Einspielen.")
     if not quiet(s.clock()):
         raise Halt("Handelszeit, der Bot bleibt, wie er ist.")
+    finish_own_switch(s)
     if dirty := git(s.program, "status", "--porcelain", "--", ".", ":(exclude).venv").stdout.strip():  # .venv kann ein Link sein
         raise Halt(f"Im Programmordner liegen Änderungen:\n{dirty[:500]}")
 

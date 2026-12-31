@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import betrieb, notify, testbetrieb, twelve, universe
+from . import betrieb, notify, paper_runner, testbetrieb, twelve, universe
 from .broker import accounts
 from .config import Config
 from .data import fetch_bars, fetch_events, fetch_intraday, fetch_live
@@ -62,7 +62,8 @@ def sync_down(state: Path) -> None:
         return
     _git(state, "fetch", "--quiet", "origin", "paper-state:refs/remotes/origin/paper-state")
     if _git(state, "merge-base", "--is-ancestor", "refs/remotes/origin/paper-state", "HEAD").returncode != 0:
-        _git(state, "reset", "--quiet", "--hard", "refs/remotes/origin/paper-state")
+        with betrieb.passing(data_dir(state)):  # ersetzt auch Buch und Journal, eine Sicherung sähe sonst zwei Stände
+            _git(state, "reset", "--quiet", "--hard", "refs/remotes/origin/paper-state")
 
 
 def without_headlines(runner: dict) -> dict:
@@ -121,10 +122,6 @@ def trading(now: datetime) -> bool:
 def pause(local: datetime, usual: float) -> float:
     """Sekunden bis zum nächsten Durchlauf. Läge der Tagesabschluss dazwischen, wacht der Bot pünktlich dafür auf."""
     return min(usual, (next_evaluation(local) - local).total_seconds() + 5)
-
-
-def _checked(account: Path) -> dict | None:
-    return _load(account / "runner.json", {}).get("checked")
 
 
 def got_prices(account: Path, since: float) -> bool:
@@ -374,7 +371,7 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
             accounts.follow(state, cfg)
             account = account_dir(state, cfg.broker)
             symbols, auswahl = selected(account, watchlist, settings.risk_level)
-            before = _checked(account)
+            paper_runner.clean_steps.discard(account.resolve())
             kind = cycle(account, symbols, brain, decide, now, settings, recorder, lambda: daily(config, account), auswahl, cfg)
             if kind.startswith("tagesabschluss") or got_prices(account, started):
                 missed = 0
@@ -382,8 +379,8 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
                 last_decision = started
             wind_down(state, cfg.broker, brain, decide, settings, cfg)
             sync_up(state, kind)
-            # Nachweis für den Einspieldienst: nur, was dieser Prozess selbst geprüft hat, nicht Vorgänger oder Vertretung
-            if kind.startswith("tagesabschluss") or _checked(account) != before:
+            # Nachweis für den Einspieldienst: nur der eigene Buchungslauf, weder die Art des Laufs noch gemeinsam genutzte Dateien
+            if account.resolve() in paper_runner.clean_steps:
                 betrieb.proof(data_dir(state))
             from .shadow import step
             if judged := step(account, recorder):
