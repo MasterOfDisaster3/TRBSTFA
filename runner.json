@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9473000348605538,
-  "last_equity": 10004.8784801445,
+  "fx_rate_to_eur": 0.9472000231250005,
+  "last_equity": 10005.118531414031,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -5162,6 +5162,10 @@
     {
       "time": "2026-12-31T16:52:40+00:00",
       "equity": 10004.88
+    },
+    {
+      "time": "2026-12-31T16:57:34+00:00",
+      "equity": 10005.12
     }
   ],
   "start_capital": 10000.0,
@@ -5181,6 +5185,7 @@
       "6e76eab6-1b05-364e-8cdb-e0b060b01b9a",
       "879e013f-36b4-3a61-bdfe-4534a130b0e0",
       "bc4260fd-76dd-31e7-8dd3-365553cabc87",
+      "eeb2fdcf-0830-38ae-8f2f-dc068e02e285",
       "9cb1da36-5091-3321-b827-325d377c9407",
       "2d82ab79-6b47-35c5-97b1-1ea4705ffcc0",
       "4f1098a7-ec94-3677-8741-502b14d2d2aa",
@@ -5467,8 +5472,7 @@
       "45e63ea4-d53a-31ab-906e-b86aaf656d28",
       "9d2abd50-f393-39a7-a031-a7ff5da90d6c",
       "92f99598-f30f-3258-8609-3816b4ffe7da",
-      "7a73256f-e539-3344-a5ac-33ee2c386cea",
-      "7cf8d1e7-358b-3ee1-8a54-369222d78e8e"
+      "7a73256f-e539-3344-a5ac-33ee2c386cea"
     ],
     "MSFT": [
       "9fc500de-d123-4424-9010-12bcb5930c4b",
@@ -6377,6 +6381,7 @@
       "b14ea230-89fd-3319-b0a1-8a588a7cdb48"
     ],
     "GOOGL": [
+      "eeb2fdcf-0830-38ae-8f2f-dc068e02e285",
       "a63f30f6-6503-3d6d-87f8-40248187f991",
       "54e10f8a-99c7-3d9d-9388-15c7cc0533f7",
       "e89f52d1-d8f9-3c1c-9e3b-f33670a66b9d",
@@ -6675,8 +6680,7 @@
       "150c9a64-6cb8-3724-9573-e762f9d7c956",
       "6c5e3c3c-2617-3816-8055-0e51d5bd10cd",
       "9b80b237-484c-3367-b68d-3f02dfb7ddff",
-      "22a68149-ab21-389d-9fa2-0adb62217a98",
-      "4799f803-b1c8-33b4-9b88-2571c9208f5a"
+      "22a68149-ab21-389d-9fa2-0adb62217a98"
     ],
     "META": [
       "f9130c9e-f152-421f-9600-921dd047f718",
@@ -8442,46 +8446,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-31T16:52:14+00:00",
-    "MSFT": "2026-12-31T16:52:16+00:00",
-    "NVDA": "2026-12-31T16:52:17+00:00",
-    "AMZN": "2026-12-31T16:52:22+00:00",
-    "GOOGL": "2026-12-31T16:52:23+00:00",
-    "META": "2026-12-31T16:52:25+00:00",
-    "JPM": "2026-12-31T16:52:25+00:00",
-    "XOM": "2026-12-31T16:52:16+00:00",
-    "KO": "2026-12-31T16:52:27+00:00",
-    "SPY": "2026-12-31T16:52:29+00:00",
-    "SH": "2026-12-31T16:52:16+00:00",
-    "PSQ": "2026-12-31T16:52:15+00:00",
-    "ANT": "2026-12-31T16:52:32+00:00",
-    "TSLA": "2026-12-31T16:52:33+00:00",
-    "PLTR": "2026-12-31T16:52:35+00:00",
-    "COIN": "2026-12-31T16:52:36+00:00",
-    "AMD": "2026-12-31T16:52:36+00:00",
-    "SMCI": "2026-12-31T16:52:38+00:00"
+    "AAPL": "2026-12-31T16:57:13+00:00",
+    "MSFT": "2026-12-31T16:57:15+00:00",
+    "NVDA": "2026-12-31T16:57:18+00:00",
+    "AMZN": "2026-12-31T16:57:19+00:00",
+    "GOOGL": "2026-12-31T16:57:20+00:00",
+    "META": "2026-12-31T16:57:17+00:00",
+    "JPM": "2026-12-31T16:57:13+00:00",
+    "XOM": "2026-12-31T16:57:18+00:00",
+    "KO": "2026-12-31T16:57:07+00:00",
+    "SPY": "2026-12-31T16:57:25+00:00",
+    "SH": "2026-12-31T16:56:45+00:00",
+    "PSQ": "2026-12-31T16:57:26+00:00",
+    "ANT": "2026-12-31T16:57:27+00:00",
+    "TSLA": "2026-12-31T16:57:28+00:00",
+    "PLTR": "2026-12-31T16:57:30+00:00",
+    "COIN": "2026-12-31T16:57:30+00:00",
+    "AMD": "2026-12-31T16:57:32+00:00",
+    "SMCI": "2026-12-31T16:57:33+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T12:52:09+00:00",
-      "symbol": "SPY",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T12:52:13+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Kein direktes Firmenereignis, sondern Marktnachricht.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T12:57:01+00:00",
       "symbol": "MSFT",
@@ -10381,6 +10366,24 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T16:57:17+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T16:57:22+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10388,15 +10391,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 142.4,
+      "last": 142.46,
       "anchor": 115.91,
       "zone": [
         148.92,
-        151.46
+        151.48
       ],
       "action": "abwarten",
-      "why": "Kurs 142.40 außerhalb der Kaufzone 148.92–151.46, kein Ausbruch",
-      "time": "2026-12-31T16:52:32+00:00"
+      "why": "Kurs 142.46 außerhalb der Kaufzone 148.92–151.48, kein Ausbruch",
+      "time": "2026-12-31T16:57:27+00:00"
     }
   },
   "news_block": {
@@ -10464,7 +10467,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T16:52:40+00:00",
+    "time": "2026-12-31T16:57:34+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
