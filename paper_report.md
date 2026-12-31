@@ -4,39 +4,39 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,480.00 |
-| Marktwert Portfolio | 569.88 | 540.25 |
-| Liquidität (Cash) | 9,435.28 | 8,944.64 |
-| **Depotwert gesamt** | **10,005.16** | **9,484.89** |
-| **Performance seit Start** | **+5.16 (+0.05 %)** | |
-| Vergleich S&P 500 (SPY) seit Start | -0.99 % | |
+| Startkapital | 10,000.00 | 9,479.00 |
+| Marktwert Portfolio | 570.08 | 540.38 |
+| Liquidität (Cash) | 9,435.28 | 8,943.70 |
+| **Depotwert gesamt** | **10,005.36** | **9,484.08** |
+| **Performance seit Start** | **+5.36 (+0.05 %)** | |
+| Vergleich S&P 500 (SPY) seit Start | -1.01 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9480 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9479 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 335.69
-- MSFT (aufwaerts): hold – Kurs 453.86
-- NVDA (abwaerts): hold – Kurs 134.46
-- AMZN (aufwaerts): hold – Kurs 268.36
-- GOOGL (abwaerts): hold – Kurs 278.84
-- META (aufwaerts): hold – Kurs 694.50
-- JPM (seitwaerts): hold – Kurs 304.24
-- XOM (aufwaerts): hold – Kurs 162.32
-- KO (aufwaerts): hold – Kurs 93.27
-- SPY (seitwaerts): hold – Kurs 720.18
-- SH (volatil): hold – Kurs 34.11
+- AAPL (aufwaerts): hold – Kurs 335.90
+- MSFT (aufwaerts): hold – Kurs 453.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Positives Ergebnis mit starker Cloud-Momentum-Unterstützung, keine direkten Risiken im Short-Term.)
+- NVDA (abwaerts): hold – Kurs 134.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen deuten nur auf einen Wettbewerbsaspekt hin und tritt noch nicht in der Firma nach.)
+- AMZN (aufwaerts): hold – Kurs 268.66
+- GOOGL (abwaerts): hold – Kurs 278.65
+- META (aufwaerts): hold – Kurs 695.04; 2 neue Meldung(en), Sprachmodell: unveraendert (Neue Nachrichten betreffen Meta, aber positiv und im Rahmen der routine liegen.)
+- JPM (seitwaerts): hold – Kurs 304.07
+- XOM (aufwaerts): hold – Kurs 162.29
+- KO (aufwaerts): hold – Kurs 93.28
+- SPY (seitwaerts): hold – Kurs 720.09
+- SH (volatil): hold – Kurs 34.12
 - PSQ (seitwaerts): hold – Kurs 27.22
-- ANT (ipo): hold – IPO: abwarten – Kurs 142.47 außerhalb der Kaufzone 148.92–151.48, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 386.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Optimus Gen 3-Spiel ist ein Marketingstreich ohne direkten Geschäftsaußenwirkung.)
-- PLTR (aufwaerts): hold – Kurs 208.10
-- COIN (abwaerts): hold – Kurs 93.87
-- AMD (seitwaerts): hold – Kurs 462.40
-- SMCI (abwaerts): hold – Kurs 25.42
+- ANT (ipo): hold – IPO: abwarten – Kurs 142.52 außerhalb der Kaufzone 148.93–151.49, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 385.69; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse, nur Aktien- und Meinungsnachrichten.)
+- PLTR (aufwaerts): hold – Kurs 208.01
+- COIN (abwaerts): hold – Kurs 93.61
+- AMD (seitwaerts): hold – Kurs 462.08
+- SMCI (abwaerts): hold – Kurs 25.39
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
-| ANT | 4 | 150.42 | 142.47 | 569.88 | -5.28 |
+| ANT | 4 | 150.42 | 142.52 | 570.08 | -5.25 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
 
