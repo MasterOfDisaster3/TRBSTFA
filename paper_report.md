@@ -4,33 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,486.00 |
-| Marktwert Portfolio | 2,175.86 | 2,064.02 |
-| Liquidität (Cash) | 7,838.01 | 7,435.14 |
-| **Depotwert gesamt** | **10,013.87** | **9,499.16** |
+| Startkapital | 10,000.00 | 9,484.00 |
+| Marktwert Portfolio | 2,175.86 | 2,063.59 |
+| Liquidität (Cash) | 7,838.01 | 7,433.57 |
+| **Depotwert gesamt** | **10,013.87** | **9,497.16** |
 | **Performance seit Start** | **+13.87 (+0.14 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | -0.55 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9486 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (abwaerts): hold – Kein Signal
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (seitwaerts): hold – Im Portfolio, Verkauf am Stop oder am Ziel
-- PSQ (seitwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 337.33
+- MSFT (aufwaerts): hold – Kurs 457.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Meinung des Analysten, keine direkt anstehenden Firmenereignisse.)
+- NVDA (abwaerts): hold – Kurs 134.85; 4 neue Meldung(en), Sprachmodell: neu_pruefen (Nvidia hat seine schlechtesten Ergebnisse seit 2022 und gibt ein $95-Warning, was das Geschäft potenziell beeinträchtigen könnte.)
+- AMZN (aufwaerts): hold – Kurs 270.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt auf Amazon einwirkenden negative Nachrichten.)
+- GOOGL (abwaerts): hold – Kurs 281.25
+- META (aufwaerts): hold – Kurs 703.13
+- JPM (seitwaerts): hold – Kurs 305.29
+- XOM (aufwaerts): hold – Kurs 163.73
+- KO (aufwaerts): hold – Kurs 93.24
+- SPY (seitwaerts): hold – Kurs 723.41
+- SH (seitwaerts): hold – Kurs 33.98
+- PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
+- TSLA (seitwaerts): hold – Kurs 389.99
+- PLTR (aufwaerts): hold – Kurs 210.54
+- COIN (abwaerts): hold – Kurs 94.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Prognose für Bitcoin hat keinen direkten Einfluss auf COIN.)
+- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine firmenspezifischen Ereignisse, nur allgemeine Marktbewegungen.)
+- SMCI (abwaerts): hold – Kurs 25.65
+- CAT (abwaerts): hold – Kurs 567.74
+- HD (abwaerts): hold – Kurs 319.86
 
 ## Portfolio (gehaltene Wertpapiere)
 
