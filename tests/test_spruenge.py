@@ -58,10 +58,11 @@ class Running(unittest.TestCase):
             "open": {"AAPL": {"regime": "aufwaerts", "strategy": "x", "direction": "long", "cost": 1000.0, "price": 100.0, "stop": 92.0, "target": 116.0}}}))
         Journal(self.state / "journal.sqlite").record_fill(Fill(bought, "AAPL", Side.BUY, 10, 100.0, "USD", 0.0, 0.9, "x"))
 
-    def step(self, history, price):
+    def step(self, history, *prices):
+        """prices: Minutenkerzen seit der letzten Prüfung, die letzte ist von jetzt."""
         daily = bars(history, self.now - timedelta(days=1))
-        return run_paper_step(self.state, ["AAPL"], fetch=lambda s: daily, live_price=lambda s: [Bar(self.now, price, price, price, price, 1.0)],
-                              decide=False, notify=self.told)
+        live = [Bar(self.now - timedelta(minutes=len(prices) - 1 - i), p, p, p, p, 1.0) for i, p in enumerate(prices)]
+        return run_paper_step(self.state, ["AAPL"], fetch=lambda s: daily, live_price=lambda s: live, decide=False, notify=self.told)
 
     def told(self, title, body, stamp):
         self.messages.append(title)
@@ -86,6 +87,14 @@ class Running(unittest.TestCase):
         self.assertAlmostEqual(sell["reached"], -1.25, delta=0.05)
         sale, = build_report(Journal(self.state / "journal.sqlite"), self.now.year).sales
         self.assertAlmostEqual(sale.cost_basis_eur, 900.0)
+
+    def test_stop_in_the_minutes_before_the_split_was_noticed_keeps_the_tax_report(self):
+        """Der Split steht mit der letzten Minute im Journal. Trüge der Verkauf eine frühere, fehlten im Steuerbericht 90 Stücke."""
+        self.now = self.now.replace(hour=12)  # beide Minuten am selben Tag, auch wenn der Test um Mitternacht läuft
+        self.step([10.0] * 299 + [10.1], 9.0, 10.2)
+        self.assertEqual(self.broker()["positions"], {})
+        sale, = build_report(Journal(self.state / "journal.sqlite"), self.now.year).sales
+        self.assertEqual(sale.quantity, 100)
 
     def test_split_before_the_source_noticed_sells_nothing(self):
         self.messages = []
