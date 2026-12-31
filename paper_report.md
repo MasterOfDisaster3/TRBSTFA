@@ -4,18 +4,18 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,450.00 |
-| Marktwert Portfolio | 613.48 | 579.74 |
-| Liquidität (Cash) | 9,435.28 | 8,916.34 |
-| **Depotwert gesamt** | **10,048.76** | **9,496.08** |
+| Startkapital | 10,000.00 | 9,452.00 |
+| Marktwert Portfolio | 613.48 | 579.86 |
+| Liquidität (Cash) | 9,435.28 | 8,918.23 |
+| **Depotwert gesamt** | **10,048.76** | **9,498.09** |
 | **Performance seit Start** | **+48.76 (+0.49 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9450 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9452 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 339.98
 - MSFT (aufwaerts): hold – Kurs 462.17
-- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Aktie nicht im Portfolio und keine direkten Firmenereignisse.)
+- NVDA (volatil): hold – Kurs 136.67
 - AMZN (aufwaerts): hold – Kurs 271.84
 - GOOGL (abwaerts): hold – Kurs 282.05
 - META (aufwaerts): hold – Kurs 705.19
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9450 EUR.
 - SH (seitwaerts): hold – Kurs 33.65
 - PSQ (abwaerts): hold – Kurs 26.76
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 387.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse, sondern allgemeine Empfehlungen für die Zukunft.)
+- TSLA (seitwaerts): hold – Kurs 387.54
 - PLTR (aufwaerts): hold – Kurs 212.92
 - COIN (abwaerts): hold – Kurs 93.30
-- AMD (aufwaerts): hold – Kurs 473.05; 1 neue Meldung(en), Sprachmodell: unveraendert (Nicht genügend Kursrelevantes Ereignis.)
+- AMD (aufwaerts): hold – Kurs 473.05
 - SMCI (abwaerts): hold – Kurs 26.07
 
 ## Portfolio (gehaltene Wertpapiere)

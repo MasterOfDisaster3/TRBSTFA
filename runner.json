@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.944999985355139,
+  "fx_rate_to_eur": 0.9452000601693191,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4998,6 +4998,10 @@
     {
       "time": "2026-12-31T13:27:15+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T13:32:13+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -6216,6 +6220,7 @@
       "662a55ba-4fa4-495a-95c7-a1fa673bb373",
       "2e9ed7f0-f72a-360f-aa6b-7fd1912d65fc",
       "7264f039-20b9-3d33-b60f-c3620989db10",
+      "92bb2a25-2fd1-3398-bf3c-4f667e89d840",
       "bf71a8a7-4bb6-323a-8abe-0eb22a06142e",
       "c6a19a1d-b53f-341c-b381-cdc296e470c0",
       "57881fc0-3a29-3047-bb4c-ca8bd2c6442b",
@@ -6511,8 +6516,7 @@
       "7aab1953-5c91-399b-bf19-812e9652f73c",
       "c99b83d9-3789-3c4e-b750-2297fc4eeb11",
       "9f207871-5dfb-3dac-aee8-c2d1fd270d8c",
-      "0065960f-db96-373a-ba33-07bf0549faaa",
-      "da9d49c3-7502-39df-a056-d6b4b8019148"
+      "0065960f-db96-373a-ba33-07bf0549faaa"
     ],
     "META": [
       "3fd7ba9d-b640-33de-82f6-e5871711bbe6",
@@ -7180,6 +7184,7 @@
       "cbee35d3-0ff5-3df7-aea8-aabff9249141",
       "bfe5d7ee-ee37-36f7-83f4-ec8929ab1832",
       "89ff35cf-47c1-3853-b40b-825e10e32e4f",
+      "6aa4d4ef-96bc-36bc-abc2-51c3f076ccf9",
       "57881fc0-3a29-3047-bb4c-ca8bd2c6442b",
       "b4f92fb5-162e-3f96-a624-d783856551ac",
       "0891df8d-1347-3bc8-8f3f-0adef7149cae",
@@ -7376,12 +7381,13 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "10a526c7-9d75-44e8-8f82-5f2817b84733",
+      "92bb2a25-2fd1-3398-bf3c-4f667e89d840",
       "2f142806-cfd7-399a-ae89-af9a1c9d3ccd",
       "e2ecfb11-0f10-370a-8163-702ad6142358",
       "0fffb551-2634-3aec-9c81-7c1ff2b14a64",
@@ -7679,8 +7685,7 @@
       "94299dd5-2564-379a-a8b1-b2be0013c542",
       "847acdc1-7147-39e4-a834-3ec1341f7928",
       "43fdfbbe-5281-3236-b83a-450d78f16341",
-      "b1a62c74-1452-337d-872e-b52a56b890a2",
-      "2d4d552c-3e1a-38e6-bfb5-5c97ea72c82d"
+      "b1a62c74-1452-337d-872e-b52a56b890a2"
     ],
     "TSLA": [
       "7264f039-20b9-3d33-b60f-c3620989db10",
@@ -8236,34 +8241,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T00:16:45+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T00:16:47+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Keine spezifischen Firmenereignisse, lediglich allgemeine Techn-Marktdepression.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T00:16:51+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T00:16:56+00:00",
       "symbol": "SPY",
@@ -10141,6 +10118,34 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T13:31:58+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T13:32:03+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T13:32:06+00:00",
+      "symbol": "ANT",
+      "decision": "neu_pruefen",
+      "reason": "Das Ereignis betroffenen CEOs und Hack-Threat beeinflusst potenziell das Geschäft von Anthropic und erfordert eine neue Prüfung.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10189,8 +10194,8 @@
     "ANT": {
       "since": "2026-12-31T00:47:01+00:00",
       "timeframe": "1d",
-      "count": 4,
-      "reason": "Anthropic erhält Budgets, was potenziell ihre finanzielle Stabilität beeinflussen könnte."
+      "count": 5,
+      "reason": "Das Ereignis betroffenen CEOs und Hack-Threat beeinflusst potenziell das Geschäft von Anthropic und erfordert eine neue Prüfung."
     },
     "TSLA": {
       "since": "2026-12-31T03:47:14+00:00",
@@ -10218,7 +10223,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T13:27:15+00:00",
+    "time": "2026-12-31T13:32:13+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
