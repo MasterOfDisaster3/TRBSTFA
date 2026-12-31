@@ -80,9 +80,23 @@ def test_without_prices_it_tries_again_soon(home, ohne_kurse, pausen, entscheide
         def now(cls, tz=None):
             return NOW
     with mock.patch.object(monitor, "cycle", cycle), mock.patch.object(monitor, "datetime", Noon), mock.patch.multiple(monitor, sync_down=mock.DEFAULT, sync_up=mock.DEFAULT), \
-            mock.patch.object(monitor, "time", mock.Mock(sleep=sleep, time=lambda: NOW.timestamp())), pytest.raises(KeyboardInterrupt):
+            mock.patch.object(monitor, "_wait", sleep), mock.patch.object(monitor, "time", mock.Mock(time=lambda: NOW.timestamp())), pytest.raises(KeyboardInterrupt):
         monitor.watch(home / "state", ["AAPL"], config=None)
     assert slept == pausen and decided == entscheidet
+
+
+def test_after_sleep_it_does_not_wait_for_the_rest_of_the_pause():
+    clock, slept = [0.0], []
+
+    def sleep(seconds):
+        slept.append(seconds)
+        clock[0] += 1200 if len(slept) == 3 else seconds  # beim dritten Mal ist der Mac zugeklappt
+    with mock.patch.object(monitor, "time", mock.Mock(sleep=sleep, time=lambda: clock[0])):
+        monitor._wait(300)
+        assert slept == [10] * 3
+        slept.clear()
+        monitor._wait(25)
+    assert slept[:2] == [10, 10] and slept[2] == pytest.approx(5)
 
 
 def test_the_app_says_why_nobody_checked():

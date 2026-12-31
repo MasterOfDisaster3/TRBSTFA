@@ -136,6 +136,13 @@ def _reachable() -> bool:
         return False
 
 
+def _wait(seconds: float) -> None:
+    """Wartet nach der Uhrzeit. Bei zugeklapptem Mac steht time.sleep still, der Bot würde die restliche Pause sonst nach dem Aufklappen nachholen."""
+    end = time.time() + seconds
+    while (rest := end - time.time()) > 0:
+        time.sleep(min(rest, 10))
+
+
 def last_close(now: datetime) -> str:
     """Der letzte Börsentag, dessen Tagesabschluss (ab 22:15 Wien) fällig ist. So holt ein Rechner, der abends schlief, ihn nach."""
     day = now.astimezone(VIENNA) - timedelta(hours=22, minutes=15)
@@ -382,4 +389,4 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
         if once:
             return
         usual = RETRY if 0 < missed <= RETRIES else interval if trading else 1800
-        time.sleep(max(10, pause(local, usual) - (time.time() - started)))
+        _wait(max(10, pause(local, usual) - (time.time() - started)))
