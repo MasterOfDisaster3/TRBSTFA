@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9436000253768165,
+  "fx_rate_to_eur": 0.9433000582154322,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4802,6 +4802,10 @@
     {
       "time": "2026-12-31T09:22:27+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T09:27:19+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -7714,6 +7718,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "3ec518db-d294-3e51-b8ff-927df1060724",
       "30bbcfba-c64e-354f-8296-7310f916e41c",
       "f3cda97e-a33d-3740-8cf9-17e26ca4118f",
       "5d0965c4-af65-301c-afc0-07826c1bcae8",
@@ -7723,7 +7728,6 @@
       "86cd66aa-c6b0-3d89-9870-24c5fae2b986",
       "9b0235b5-ba3d-384d-96d5-399d0ad7b38c",
       "c8544ede-0df8-3a32-b2ae-a22180afd097",
-      "cf99d502-289e-4643-9d47-67d442375835",
       "0923b990-93ab-3a2a-bfaa-f1bb245c5943",
       "a5cffb44-7585-3b95-a3de-150333591d05",
       "04defe4d-e4b5-3d5e-8651-107be5ed7c22",
@@ -7733,6 +7737,7 @@
       "6796b085-0e40-3e0e-85ff-1a17ca0273c0",
       "bd94affe-a148-34be-8f91-80613211de1c",
       "d0d29cbf-ceb8-3d7b-9888-8876e44a70f8",
+      "cf99d502-289e-4643-9d47-67d442375835",
       "88d6312d-1ac5-3d21-a2de-87bfacf93519",
       "f4fc46e8-1b43-348c-ab12-6df5136a9be8",
       "2d8fc0fa-2cbb-33fe-99ea-f5cb5b96e9d0",
@@ -8002,16 +8007,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:27:35+00:00",
-      "symbol": "PLTR",
-      "decision": "unveraendert",
-      "reason": "Bill Ackman über AI-Sicherheitslücken warnet, keine direkten Nachrichten für PLTR.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T18:27:38+00:00",
       "symbol": "AMD",
@@ -9919,6 +9914,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T09:27:13+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Prognosen und Meinungen von Strategen ohne direkten Einfluss.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9990,7 +9995,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T09:22:27+00:00",
+    "time": "2026-12-31T09:27:19+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
