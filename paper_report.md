@@ -4,20 +4,20 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,441.00 |
-| Marktwert Portfolio | 613.48 | 579.19 |
-| Liquidität (Cash) | 9,435.28 | 8,907.85 |
-| **Depotwert gesamt** | **10,048.76** | **9,487.03** |
+| Startkapital | 10,000.00 | 9,437.00 |
+| Marktwert Portfolio | 613.48 | 578.94 |
+| Liquidität (Cash) | 9,435.28 | 8,904.07 |
+| **Depotwert gesamt** | **10,048.76** | **9,483.01** |
 | **Performance seit Start** | **+48.76 (+0.49 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9441 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9437 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 339.98
-- MSFT (aufwaerts): hold – Kurs 462.17; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein offizielles Firmenereignis, sondern Meinung von IREN Co-CEO.)
-- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Positiver Marktstimmungsbefund und keine direkten Firmenereignisse.)
+- MSFT (aufwaerts): hold – Kurs 462.17
+- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein konkretes Firmenereignis, sondern eine Meinung eines Analysten.)
 - AMZN (aufwaerts): hold – Kurs 271.84
-- GOOGL (abwaerts): hold – Kurs 282.05; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Google wird Anrechtsmittel wegen eines Rechtsentscheids über addictive Social Media-Features erörtern.)
+- GOOGL (abwaerts): hold – Kurs 282.05
 - META (aufwaerts): hold – Kurs 705.19
 - JPM (seitwaerts): hold – Kurs 308.22
 - XOM (aufwaerts): hold – Kurs 161.81
@@ -27,9 +27,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9441 EUR.
 - PSQ (abwaerts): hold – Kurs 26.76
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)
 - TSLA (seitwaerts): hold – Kurs 387.54
-- PLTR (aufwaerts): hold – Kurs 212.92; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf positive Entwicklung bei Palantir und pentagonale AI-Verbindungen, was keinen direkten Einfluss auf den Kurs hat, da die Strategie auf Tageskerzen wartet.)
+- PLTR (aufwaerts): hold – Kurs 212.92
 - COIN (abwaerts): hold – Kurs 93.30
-- AMD (aufwaerts): hold – Kurs 473.05; 1 neue Meldung(en), Sprachmodell: unveraendert (keine direkten Auswirkungen auf AMD)
+- AMD (aufwaerts): hold – Kurs 473.05
 - SMCI (abwaerts): hold – Kurs 26.07
 
 ## Portfolio (gehaltene Wertpapiere)
