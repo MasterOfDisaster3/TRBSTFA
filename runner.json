@@ -112,8 +112,8 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9480999252922475,
-  "last_equity": 10013.798524089812,
+  "fx_rate_to_eur": 0.9483000286119863,
+  "last_equity": 10013.598511882781,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -5302,6 +5302,10 @@
     {
       "time": "2026-12-31T20:02:23+00:00",
       "equity": 10013.8
+    },
+    {
+      "time": "2026-12-31T20:07:37+00:00",
+      "equity": 10013.6
     }
   ],
   "start_capital": 10000.0,
@@ -5321,6 +5325,7 @@
       "6e76eab6-1b05-364e-8cdb-e0b060b01b9a",
       "879e013f-36b4-3a61-bdfe-4534a130b0e0",
       "bc4260fd-76dd-31e7-8dd3-365553cabc87",
+      "21f6b7f8-a2c7-39dc-87ef-71d31e11e2b8",
       "55ba8f7f-383f-3211-8cef-f95b8d2fdc51",
       "eeb2fdcf-0830-38ae-8f2f-dc068e02e285",
       "9cb1da36-5091-3321-b827-325d377c9407",
@@ -5607,8 +5612,7 @@
       "d3481e82-e910-3849-898c-f6e02ddd5e29",
       "4cb2111a-3464-4e0e-83b8-23553396eeda",
       "d51559f5-299e-3396-af3d-5ee7c5f6f406",
-      "45e63ea4-d53a-31ab-906e-b86aaf656d28",
-      "9d2abd50-f393-39a7-a031-a7ff5da90d6c"
+      "45e63ea4-d53a-31ab-906e-b86aaf656d28"
     ],
     "MSFT": [
       "07f039ac-d13f-3536-9234-0af9a8e47c73",
@@ -5618,19 +5622,20 @@
       "b853fd4e-659d-35a3-bf7f-db6ffc1d3501",
       "7d20c947-5219-3ef6-9681-386c0544117e",
       "957b9664-9742-34e8-839f-78fc22694689",
-      "ed233de6-1805-3392-80ad-c2189b1fe6d9",
       "20cd7bdd-a5b2-3ee7-b503-8be36e30aa00",
       "118a378c-d2f6-3cee-a1c0-b7effc9bc3d0",
       "171c3eb6-0b66-31e6-be43-2fba9c3f9124",
       "058218ce-2c8c-3181-a23f-1cd36ba432d5",
       "88703d7d-6431-3d9d-a61b-0e35582c6707",
       "e92142be-bfb3-3ac2-8078-02bc2f6ed5e1",
+      "7fd22eb0-c733-3205-ad3b-31c0ff624fc0",
       "26c3dc8c-3d13-38da-bf41-edae9ea46851",
       "52239cbf-3c00-3d3b-8021-f04f3f206f04",
       "464371dd-72fa-35d0-b0ed-51540a4ba21f",
       "070ee392-5b85-3256-ab52-c31941b3ad73",
       "f9130c9e-f152-421f-9600-921dd047f718",
       "5910131b-4451-4c42-ad3e-0169b20c4ac2",
+      "ed233de6-1805-3392-80ad-c2189b1fe6d9",
       "8cfdce17-99a6-3a16-b7f7-414583b8c6d1",
       "7bcd25bd-a7f4-34cb-81e7-479bfaae289a",
       "e7653b49-d892-33ba-873b-a2add555bccf",
@@ -5909,8 +5914,7 @@
       "3df4a095-626c-4920-be10-0cca7dbae254",
       "fdb01125-74da-3d0a-9a0e-60870d7465ae",
       "d23aba76-450b-3448-8648-4849b5d6bac7",
-      "08359d63-0109-3fce-8a00-98ee2aed2c17",
-      "94bf6c6b-b24a-32ce-95d3-cb9b7ff13bca"
+      "08359d63-0109-3fce-8a00-98ee2aed2c17"
     ],
     "NVDA": [
       "8096a50b-9a08-3c29-aa8c-dce187551d27",
@@ -6226,6 +6230,7 @@
       "0312ae18-bdae-309f-9a0a-f41ad8b95542",
       "7e7c1628-c74f-33a8-9636-9a11eaecb052",
       "7448d426-200a-3caa-845a-d30390ad7653",
+      "21f6b7f8-a2c7-39dc-87ef-71d31e11e2b8",
       "3a13f462-f01b-3116-aefa-84da94e0485a",
       "52239cbf-3c00-3d3b-8021-f04f3f206f04",
       "8a484151-87e6-3532-8168-fc90fe850f2e",
@@ -6513,8 +6518,7 @@
       "efe95df9-7144-3937-8973-73348987bdb7",
       "c9a94d34-1927-3ea7-b780-db80edb4ece7",
       "9e9d3b98-76c6-38c1-8f23-f3252101b742",
-      "5c15a18f-f8bb-3935-b8ee-6d550d804671",
-      "6027361c-7736-3a63-81c4-82ded0620558"
+      "5c15a18f-f8bb-3935-b8ee-6d550d804671"
     ],
     "GOOGL": [
       "8be44955-290a-3bc9-8ed1-f0a8d15dc24a",
@@ -7494,11 +7498,11 @@
       "b5256d93-8801-3700-9930-a67bdb295094"
     ],
     "SPY": [
+      "21f6b7f8-a2c7-39dc-87ef-71d31e11e2b8",
       "8132de29-a3f0-3c43-beb8-dc664daa76bb",
       "dbbb1f1e-75b9-31c1-875f-722c601e7fb6",
       "c6454db1-aea7-3f33-b32b-0076c103c1bf",
       "e9a8efb9-9afe-3f0f-b5fe-643e84bfb8df",
-      "cbee35d3-0ff5-3df7-aea8-aabff9249141",
       "5c34c543-5a2a-3036-b71a-5003e477483d",
       "956cea25-9712-31ce-b529-23ee1e8eaba8",
       "1e85f02c-d7bf-3a16-adcd-000ec31636f8",
@@ -7514,6 +7518,7 @@
       "4bb149ed-0d9a-3c09-8278-b2da48258c83",
       "abb42777-e203-362d-a2c8-4a038319d1d8",
       "3a317af6-575c-3dfb-9973-b895336064d9",
+      "cbee35d3-0ff5-3df7-aea8-aabff9249141",
       "bd4c6c95-1a43-3d1b-b5ea-372d7fbabedd",
       "bfe5d7ee-ee37-36f7-83f4-ec8929ab1832",
       "ffd86ae5-6b10-3bdd-a38a-2983bb39af50",
@@ -7704,8 +7709,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -7719,7 +7724,6 @@
       "ce0e852f-4806-3b3d-a0f3-58b002f63a9e",
       "5f392c8a-bcc6-30ec-81ef-5fcc754d4421",
       "54e10f8a-99c7-3d9d-9388-15c7cc0533f7",
-      "1bd46981-9d43-3dfc-902c-79ec0b95691b",
       "5d9611f7-8d76-3445-acd8-8fbb2851e6fb",
       "fd6cdeb6-9556-368b-9272-362d9d33e6ed",
       "67bbc13a-474d-34b1-b2f2-fcbdca8c5488",
@@ -7727,8 +7731,10 @@
       "777fc4e5-05de-392c-9970-f39f23e9e09d",
       "0baad28a-fb4b-3c2f-bce7-7ca924bdad6c",
       "e89f52d1-d8f9-3c1c-9e3b-f33670a66b9d",
+      "1f0287a3-01f6-4298-9c53-222162a4d8b7",
       "8b9e3190-c58e-3586-9881-54a732a3830c",
       "d1b4d470-3833-45b5-8dd1-f87f6dc34daf",
+      "1bd46981-9d43-3dfc-902c-79ec0b95691b",
       "bf65c346-c263-3a11-b1c1-25ddf26a149d",
       "b5ebbb4d-4242-3ae0-9f87-06c912dda99f",
       "b25942b3-f775-39d0-bede-34f137fb9f36",
@@ -8007,8 +8013,7 @@
       "0e610491-68bc-31f7-a8fe-37b0788fa704",
       "63b34baa-0d9a-3004-b688-73ad5861125f",
       "eb5e8413-e0d9-3979-a544-601594e4b3a7",
-      "099893a8-245a-3a55-8898-548669d950b3",
-      "5842000b-765f-3833-ba0e-5e7580f2b140"
+      "099893a8-245a-3a55-8898-548669d950b3"
     ],
     "TSLA": [
       "b76dd515-5c31-403a-9f00-8a542f456168",
@@ -8607,77 +8612,27 @@
     ]
   },
   "last_check": {
-    "AAPL": "2026-12-31T20:01:58+00:00",
-    "MSFT": "2026-12-31T20:02:02+00:00",
-    "NVDA": "2026-12-31T20:02:03+00:00",
-    "AMZN": "2026-12-31T20:02:01+00:00",
-    "GOOGL": "2026-12-31T20:02:06+00:00",
-    "META": "2026-12-31T20:02:05+00:00",
-    "JPM": "2026-12-31T20:02:03+00:00",
-    "XOM": "2026-12-31T20:02:09+00:00",
-    "KO": "2026-12-31T20:01:52+00:00",
-    "SPY": "2026-12-31T20:02:11+00:00",
-    "SH": "2026-12-31T20:01:40+00:00",
-    "PSQ": "2026-12-31T20:02:01+00:00",
-    "ANT": "2026-12-31T20:02:14+00:00",
-    "TSLA": "2026-12-31T20:02:16+00:00",
-    "PLTR": "2026-12-31T20:02:18+00:00",
-    "COIN": "2026-12-31T20:02:18+00:00",
-    "AMD": "2026-12-31T20:02:16+00:00",
-    "SMCI": "2026-12-31T20:02:20+00:00"
+    "AAPL": "2026-12-31T20:06:59+00:00",
+    "MSFT": "2026-12-31T20:07:02+00:00",
+    "NVDA": "2026-12-31T20:07:04+00:00",
+    "AMZN": "2026-12-31T20:07:05+00:00",
+    "GOOGL": "2026-12-31T20:07:06+00:00",
+    "META": "2026-12-31T20:07:07+00:00",
+    "JPM": "2026-12-31T20:07:09+00:00",
+    "XOM": "2026-12-31T20:06:39+00:00",
+    "KO": "2026-12-31T20:07:11+00:00",
+    "SPY": "2026-12-31T20:07:14+00:00",
+    "SH": "2026-12-31T20:06:09+00:00",
+    "PSQ": "2026-12-31T20:06:47+00:00",
+    "ANT": "2026-12-31T20:07:19+00:00",
+    "TSLA": "2026-12-31T20:07:20+00:00",
+    "PLTR": "2026-12-31T20:07:19+00:00",
+    "COIN": "2026-12-31T20:07:29+00:00",
+    "AMD": "2026-12-31T20:07:32+00:00",
+    "SMCI": "2026-12-31T20:07:35+00:00"
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T14:32:39+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Kein Ereignis, das Tesla selbst betrifft.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T14:32:44+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "Keine direkten Auswirkungen auf AMD.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T14:32:46+00:00",
-      "symbol": "SMCI",
-      "decision": "unveraendert",
-      "reason": "Makroindikatoren weisen gemischte Tendenzen auf, Schlagzeile bezieht sich auf Dell und hat keinen direkten Einfluss auf SMCI.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T14:42:19+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Kein direkt betroffenes Firmenereignis, sondern ein potenzieller Vertragston mit SpaceX.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T14:42:35+00:00",
-      "symbol": "PLTR",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf einen historischen Kursrekord, der keinen direkten Einfluss auf die zukünftige Entwicklung hat.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T14:47:16+00:00",
       "symbol": "MSFT",
@@ -10537,6 +10492,51 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T20:07:04+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T20:07:05+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T20:07:07+00:00",
+      "symbol": "AMZN",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T20:07:16+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T20:07:21+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10544,15 +10544,15 @@
   "ipo": {
     "ANT": {
       "losses_in_row": 0,
-      "last": 144.63,
+      "last": 144.58,
       "anchor": 115.92,
       "zone": [
-        149.14,
-        151.91
+        149.13,
+        151.9
       ],
       "action": "abwarten",
-      "why": "Kurs 144.63 außerhalb der Kaufzone 149.14–151.91, kein Ausbruch",
-      "time": "2026-12-31T20:02:14+00:00"
+      "why": "Kurs 144.58 außerhalb der Kaufzone 149.13–151.90, kein Ausbruch",
+      "time": "2026-12-31T20:07:19+00:00"
     }
   },
   "news_block": {
@@ -10626,7 +10626,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T20:02:23+00:00",
+    "time": "2026-12-31T20:07:37+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
