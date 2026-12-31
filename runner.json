@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9445999833569673,
+  "fx_rate_to_eur": 0.9444000561555324,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -5030,6 +5030,10 @@
     {
       "time": "2026-12-31T14:11:48+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T14:12:33+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -7909,6 +7913,7 @@
       "b4ef816e-0d99-35ca-b557-9d924612de5b",
       "4fb7ec66-9810-3c56-9651-974b7b3ef165",
       "cc64cfb0-79b6-3c0b-84c5-debfdbc2948e",
+      "e7653b49-d892-33ba-873b-a2add555bccf",
       "6422570b-fb90-35aa-8177-d2c908bf4b6a",
       "e15431b8-d4bb-3cd4-ae24-7fddaa00f06a",
       "bc1c33a3-19e7-3598-86f3-1c00144c15d1",
@@ -8279,15 +8284,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T04:46:46+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T04:46:49+00:00",
       "symbol": "MSFT",
@@ -10189,6 +10185,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T14:12:29+00:00",
+      "symbol": "PLTR",
+      "decision": "unveraendert",
+      "reason": "Keine direkten Firmenereignisse oder Kursrelevantes.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10266,7 +10272,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T14:11:48+00:00",
+    "time": "2026-12-31T14:12:33+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
