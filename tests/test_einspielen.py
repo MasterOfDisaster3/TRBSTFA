@@ -371,30 +371,40 @@ def test_a_failed_precheck_never_restarts_even_on_the_same_commit(world, fall, m
     assert world.started == [world.first] and "Rückweg" not in world.log()
 
 
-@pytest.mark.parametrize("fall", ["offener Wechsel", "Verweis", "Abschluss"])
-def test_a_failed_save_neither_restarts_nor_publishes(world, fall):
-    """Auftrag: Was sich nicht speichern oder umstellen lässt, startet nichts neu und gilt nicht als eingespielt."""
+@pytest.mark.parametrize("fall", ["offener Wechsel", "Verweis", "Abschluss", "Abschluss bei voller Platte", "Fehlermarke"])
+def test_a_failed_save_leaves_the_confirmed_version_running(world, fall):
+    """Auftrag: Was sich nicht speichern oder umstellen lässt, gilt nicht als eingespielt: Vorher startet nichts neu, danach geht es
+    noch im selben Lauf zurück."""
     new = world.commit({"neu.txt": "1"})
+    if fall == "Fehlermarke":
+        world.side_effect = lambda commit: commit == new and (world.bot / "config.toml").write_text("anders\n")
     replace, failed = os.replace, []
 
     def full(source, target):
         name = Path(target).name
         notes = json.loads(Path(source).read_text()) if name == einspielen.STATE else {}
-        hit = {"offener Wechsel": bool(notes.get("offen")), "Verweis": name == "aktuell", "Abschluss": notes.get("fassung") == new}[fall]
+        hit = {"offener Wechsel": bool(notes.get("offen")), "Verweis": name == "aktuell",
+               "Fehlermarke": bool((notes.get("offen") or {}).get("fehler"))}.get(fall, notes.get("fassung") == new)
         if hit and not failed:
             failed.append(name)
             raise OSError("kein Platz")
         replace(source, target)
-    with mock.patch.object(einspielen.os, "replace", full):
+
+    def log(path, *args, **more):
+        if failed and fall == "Abschluss bei voller Platte" and Path(path).name == einspielen.LOG:
+            raise OSError("kein Platz")
+        return open(path, *args, **more)
+    with mock.patch.object(einspielen.os, "replace", full), mock.patch.object(einspielen, "open", log, create=True):
         assert world.run() == 1
     state = world.bot / "data" / einspielen.STATE
     saved = json.loads(state.read_text()) if state.exists() else {}
-    assert failed and "Rückweg" not in world.log()
+    assert failed and world.head() == world.first == world.started[-1] and not saved.get("offen")
     assert (world.program / "dienst").resolve().name == world.first and world.branch() != new
-    if fall == "Abschluss":
-        assert saved["offen"]["neu"] == new  # der nächste Lauf holt erst die bestätigte Fassung zurück
-    else:
-        assert world.started == [world.first] and world.head() == world.first and not saved.get("offen")
+    if fall in ("offener Wechsel", "Verweis"):
+        assert world.started == [world.first] and "Rückweg" not in world.log()
+    else:  # ein reiner Speicherfehler sperrt die neue Fassung nicht
+        assert world.started == [world.first, new, world.first]
+        assert (new in saved.get("gesperrt", [])) == (fall == "Fehlermarke")
 
 
 @pytest.mark.parametrize("weg", ["Rückweg von Hand", "Abbruch nach dem Abschluss"])
@@ -418,14 +428,15 @@ def test_the_installer_follows_the_confirmed_version(world, weg):
     assert service() == world.first and world.run() == 0 and service() == new and len(world.started) == starts
 
 
-@pytest.mark.parametrize("schaden", ["config.toml", "Buch abgeschnitten", "Buch fehlt"])
+@pytest.mark.parametrize("schaden", ["config.toml", "Buch abgeschnitten", "Buch fehlt", "Buch ist null", "Buch ist eine Liste"])
 def test_a_way_back_cut_short_still_blocks_the_faulty_version(world, schaden):
     """Auftrag: Rückweg. Der schon festgestellte Datenfehler überlebt den Abbruch."""
     assert world.run() == 0
     new = world.commit({"neu.txt": "1"})
     book = world.bot / "state" / "broker.json"
     damage = {"config.toml": lambda: (world.bot / "config.toml").write_text("anders\n"),
-              "Buch abgeschnitten": lambda: book.write_text("{"), "Buch fehlt": book.unlink}[schaden]
+              "Buch abgeschnitten": lambda: book.write_text("{"), "Buch fehlt": book.unlink,
+              "Buch ist null": lambda: book.write_text("null"), "Buch ist eine Liste": lambda: book.write_text("[]")}[schaden]
     world.side_effect = lambda commit: commit == new and damage()
 
     def cut(*_, **__):
@@ -484,7 +495,7 @@ def test_the_stand_in_branch_does_not_wait_for_the_second_copy(world, tmp_path):
     assert seen == [new]
 
 
-@pytest.mark.parametrize("stelle", ["Prüfung", "Abschluss"])
+@pytest.mark.parametrize("stelle", ["Anlegen", "Prüfung", "Abschluss"])
 def test_a_backup_that_hangs_outside_rsync_gives_the_bot_back_its_lock(world, stelle, monkeypatch):
     """Aufbauentscheidung: kurze Pause. Die Frist gilt für den ganzen Schritt, und was sie riss, gilt auch später nicht als fertig."""
     world.commit({"neu.txt": "1"})
@@ -500,18 +511,33 @@ def test_a_backup_that_hangs_outside_rsync_gives_the_bot_back_its_lock(world, st
         wait()
         return check(*args)
 
+    mkdir, real_rsync, sent = Path.mkdir, einspielen.subprocess.run, []
+
+    def stuck_mkdir(path, *args, **more):
+        if path.name.endswith("-unvollstaendig") and not late:
+            wait()
+        return mkdir(path, *args, **more)
+
+    def watched(command, **more):
+        if command[0] == "rsync":
+            sent.append(command)
+        return real_rsync(command, **more)
+
     def stuck_rename(path, target):
         if path.name.endswith("-unvollstaendig") and not late:
             wait()
         return rename(path, target)
-    stuck = mock.patch.object(einspielen, "unreadable", stuck_check) if stelle == "Prüfung" else mock.patch.object(Path, "rename", stuck_rename)
-    with stuck:
+    stuck = {"Anlegen": mock.patch.object(Path, "mkdir", stuck_mkdir), "Prüfung": mock.patch.object(einspielen, "unreadable", stuck_check),
+             "Abschluss": mock.patch.object(Path, "rename", stuck_rename)}[stelle]
+    with stuck, mock.patch.object(einspielen.subprocess, "run", watched):
         assert world.run() == 1
         assert free(world.bot) and world.started == [world.first] and "dauert länger als 1 s" in world.log()
+        before = len(sent)
         hang.set()
         while not late:
             time.sleep(0.01)
         late[0].join()
+        assert len(sent) == before  # nach dem gemeldeten Abbruch wird nichts mehr übertragen
     assert all(p.name.endswith("-unvollstaendig") for p in world.backups.iterdir()) and "Gesichert:" not in world.log()
 
 
@@ -782,16 +808,25 @@ def test_a_second_target_that_hangs_before_the_copy_frees_the_way_back(world, tm
     monkeypatch.setattr(einspielen, "COPY", 0.2)
     hang, mkdir = threading.Event(), Path.mkdir
 
+    late, run, sent = [], einspielen.subprocess.run, []
+
     def stuck(path, *args, **more):
-        if path.is_relative_to(target):
+        if path.is_relative_to(target) and not late:
+            late.append(threading.current_thread())
             hang.wait(10)
         return mkdir(path, *args, **more)
-    with mock.patch.object(Path, "mkdir", stuck):
+
+    def watched(command, **more):
+        if command[0] == "rsync" and command[-1].startswith(str(target)):
+            sent.append(command)
+        return run(command, **more)
+    with mock.patch.object(Path, "mkdir", stuck), mock.patch.object(einspielen.subprocess, "run", watched):
         started = time.monotonic()
         assert world.run(private=target) == 1 and time.monotonic() - started < 8
         assert world.back() == 0, world.log()
         hang.set()
-    assert world.head() == world.first
+        late[0].join()
+    assert world.head() == world.first and not sent  # die freigegebene Sperre gehört schon anderen
 
 
 @pytest.mark.parametrize("vorige", [None, "noch älter"])

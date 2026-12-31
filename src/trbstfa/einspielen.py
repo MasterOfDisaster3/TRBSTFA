@@ -99,7 +99,7 @@ class Setup:
 def say(s: Setup, text: str) -> None:
     line = f"{s.clock().astimezone(VIENNA):%Y-%m-%d %H:%M:%S} {text}"
     print(line, flush=True)
-    with open(s.data / LOG, "a", encoding="utf-8") as fh:
+    with contextlib.suppress(OSError), open(s.data / LOG, "a", encoding="utf-8") as fh:  # eine volle Platte hält keinen Rückweg auf
         fh.write(line + "\n")
 
 
@@ -257,6 +257,8 @@ def run_tests(s: Setup, commit: str) -> None:
 
 
 def rsync(sources: list, target: Path, *options: str, timeout: float) -> None:
+    if timeout <= 0:  # der Aufrufer hat schon aufgegeben, der Bot bucht womöglich wieder
+        raise Halt(f"Frist abgelaufen, nach {target.name} wird nichts mehr übertragen.")
     try:
         done = subprocess.run(["rsync", "-a", *options, *map(str, sources), f"{target}/"], capture_output=True, text=True, errors="replace",
                               timeout=timeout)
@@ -341,7 +343,7 @@ def copy_all(s: Setup, commit: str, end: float) -> Path:
     partial.mkdir(parents=True)
     for part, source in (("bot", s.bot), ("programm", s.current.resolve())):
         link = [f"--link-dest={previous / part}"] if previous and (previous / part).is_dir() else []
-        rsync([f"{source}/"], partial / part, "--exclude=.venv", "--exclude=/data/app.json", *link, timeout=max(1, end - time.monotonic()))
+        rsync([f"{source}/"], partial / part, "--exclude=.venv", "--exclude=/data/app.json", *link, timeout=end - time.monotonic())
     if bad := unreadable(s.bot, partial / "bot"):
         raise Halt(f"Sicherung unbrauchbar, nicht lesbar: {', '.join(bad)}")
     if time.monotonic() >= end:  # der Bot bucht womöglich schon wieder, die Kopie gilt dann nicht als vollständig
@@ -369,14 +371,15 @@ def copy_private(s: Setup) -> bool:
     if not s.private:
         return True
     try:
-        bounded(lambda: copy_second(s), COPY)  # auch ein hängendes Laufwerk gibt die Einspielsperre wieder frei
+        end = time.monotonic() + COPY
+        bounded(lambda: copy_second(s, end), COPY)  # auch ein hängendes Laufwerk gibt die Einspielsperre wieder frei
     except (Halt, OSError) as exc:
         say(s, f"Zweite Sicherung der privaten Daten fehlgeschlagen: {exc}")
         return False
     return True
 
 
-def copy_second(s: Setup) -> None:
+def copy_second(s: Setup, end: float) -> None:
     names = list(PRIVATE)
     if any((s.data / ACCOUNTS).glob("*")):  # dann steht in den Trainingsdaten auch das Depot eines Brokerkontos
         names.remove("training")
@@ -384,7 +387,7 @@ def copy_second(s: Setup) -> None:
         raise Halt(f"{s.private.parent} gibt es nicht")
     (s.private / "data").mkdir(parents=True, exist_ok=True)
     if found := [s.data / n for n in names if (s.data / n).exists()]:
-        rsync(found, s.private / "data", *(f"--exclude={p}" for p in PRIVATE_OFF), timeout=COPY)
+        rsync(found, s.private / "data", *(f"--exclude={p}" for p in PRIVATE_OFF), timeout=end - time.monotonic())
 
 
 # Vergleich
@@ -396,6 +399,8 @@ def snapshot(bot: Path) -> dict:
     out = {}
     for path in books:
         depot = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(depot, dict):  # gültiges JSON, aber kein Buch
+            raise ValueError(f"{path.relative_to(bot)} ist kein Buch")
         depot.pop("last_prices", None)
         out[f"Portfolio {path.parent.name}"] = depot
     read = lambda name: (bot / name).read_bytes() if (bot / name).exists() else b""
@@ -500,13 +505,19 @@ def change(s: Setup, old: str, new: str, tested: bool = False, leaving: tuple = 
             raise
         say(s, f"Fehler mit {new[:7]}: {exc}")
         if isinstance(exc, Deviation):  # wird der Rückweg unterbrochen, bleibt new trotzdem als fehlerhaft bekannt
-            remember(s, offen={**switch, "fehler": True})
+            with contextlib.suppress(OSError):  # der Rückweg geht vor, auch wenn die Marke nicht zu speichern ist
+                remember(s, offen={**switch, "fehler": True})
         way_back(s, old, block=(new,))  # nur wenn die alte läuft: sonst lag es nicht an der neuen
         if changed := deviations(before, s.bot):
             say(s, f"BOT PRÜFEN: Die Daten weichen ab ({', '.join(changed)}). Sie bleiben, wie sie sind.")
         return False
-    remember(s, offen=None, fassung=new, vorige=old, bestaetigt=[*s.notes.get("bestaetigt", []), old, new][-20:],
-             gesperrt=[*s.notes.get("gesperrt", []), *leaving])
+    try:
+        remember(s, offen=None, fassung=new, vorige=old, bestaetigt=[*s.notes.get("bestaetigt", []), old, new][-20:],
+                 gesperrt=[*s.notes.get("gesperrt", []), *leaving])
+    except OSError as exc:  # unbestätigt läuft nichts weiter; gesperrt wird new nicht, es liegt nicht an ihm
+        say(s, f"Der Abschluss ließ sich nicht speichern: {exc}")
+        way_back(s, old)
+        return False
     say(s, f"Eingespielt: {new[:7]}, vorher {old[:7]}.")
     if git(s.repo, "diff", "--quiet", old, new, "--", "src/trbstfa/mac/Fenster.swift", "src/trbstfa/macapp.py", check=False).returncode:
         say(s, "Die Mac-App hat sich geändert: einmal `trading-bot einrichten` ausführen.")
