@@ -126,6 +126,11 @@ def auswerten(name: str, ueber: np.ndarray, markt: np.ndarray, zins: np.ndarray,
     return {"name": name, **tr.auswerten(ueber[a], (markt - zins)[a], tage[a], 0, MITTE), "depot": tr.verlauf((ueber + zins)[a]), "spy": tr.verlauf(markt[a]), **mehr}
 
 
+def zusammenlegen(reihen: dict[str, pd.Series], tage: pd.DatetimeIndex) -> pd.DataFrame:
+    close = pd.DataFrame(reihen).reindex(tage)
+    return close.ffill(limit=3).where(close.bfill().notna())
+
+
 def rechnen(d: pd.DataFrame, close: pd.DataFrame, spy: pd.Series, zins: np.ndarray, auswaehler=AUSWAEHLER) -> tuple[list[dict], list[dict]]:
     """(entscheidend, zur Ansicht). close: bereinigte Schlusskurse je Kürzel, SPY ist eine Spalte davon."""
     tage, spalte = close.index, {s: j for j, s in enumerate(close.columns)}
@@ -188,8 +193,7 @@ def main() -> None:
                       if (o / f"{urllib.parse.quote(s, safe='')}.csv.gz").exists()), None)
         if datei is not None:
             reihen[s] = tr.lies(datei).loc[AB:BIS, "close"]
-    close = pd.DataFrame(reihen).reindex(spy.index)
-    close = close.ffill(limit=3).where(close.bfill().notna())
+    close = zusammenlegen(reihen, spy.index)
     haupt, ansicht = rechnen(d, close, spy, tr.zins_je_tag(fonds / "%5EIRX.csv.gz", spy.index))
     text = (f"## Käufe bekannter Investoren nachkaufen, bis {spy.index[-1]:%d.%m.%Y}\n\n{len(reihen)} Aktien mit Kursen, Kosten {md.pct(tr.KOSTEN, 2)} je Kauf und je Verkauf.\n\n"
             f"### Entscheidet\n\n{tabelle(haupt, True)}\n\n### Nur zur Ansicht\n\n{tabelle(ansicht, False)}\n")
