@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9437000214420824,
+  "fx_rate_to_eur": 0.9433999907106353,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4666,6 +4666,10 @@
     {
       "time": "2026-12-31T02:47:21+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T03:17:17+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -6188,10 +6192,10 @@
       "14e2efbc-28df-3dc9-9082-9fc785a47978",
       "7fa28639-6ded-35de-b3d2-b59263dde4ea",
       "e5cb9f63-f231-371d-98a8-ba499f204d68",
+      "7dbc120c-3ef5-3e0a-b025-a0e1718bbf99",
       "8f92298b-5100-351e-8684-f2200694f9b5",
       "dc4b6105-ec61-3053-9d90-dad580597e54",
       "090452b4-c978-45ea-81f1-5a0f56293be3",
-      "f7b945dc-e5a4-3935-8004-a3c9f400f364",
       "ed5bb518-059b-3321-9e45-5c9098a82aef",
       "2e6e0f01-f9e0-338c-96f0-90ecefb4d148",
       "162b566f-8bfd-3bc5-97ac-7d6c6f3104bd",
@@ -6199,6 +6203,7 @@
       "417b21d2-3b4f-3933-b1ce-11605bb5c280",
       "57dbf08b-8b25-3988-891d-7e1a71369636",
       "06e3af09-c45d-3a1c-933c-727174468591",
+      "f7b945dc-e5a4-3935-8004-a3c9f400f364",
       "0aa91c33-3b0b-3c0e-a3d6-a4326462e30e",
       "3d419f96-ea17-3659-bc4c-391d0d477463",
       "7a05b1f7-a789-34b8-a5a3-65121bdfa9a4",
@@ -6481,10 +6486,10 @@
       "e1f2d7b0-92e5-3d9d-84fc-a4028adc1318",
       "1cd3486b-94cd-31d5-97e9-d8bcacf70fcf",
       "97230a4a-8fa7-3f0c-9939-5f9f880d9699",
-      "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30",
-      "b6787274-aeec-30fa-8f76-0dd1132e74b4"
+      "e7bc8e0c-2841-35d2-b591-bdaf5fa78d30"
     ],
     "JPM": [
+      "af372f97-cadb-315f-9b49-9153cc07fbe8",
       "8fee4697-e14e-39f6-87ad-1959ce827f8a",
       "c6f93ec8-718d-39c3-9e91-9327d22e2bdb",
       "62ebf48b-edb6-34d5-a697-ec23c13836a6",
@@ -6492,7 +6497,6 @@
       "6edd3b41-5865-3b29-a28f-e306bc7bc931",
       "86852a60-4193-3216-87bd-75691e64e55b",
       "b56e93e2-d7fb-302c-8eea-5da296e45832",
-      "c5400cd5-1974-32d2-88f7-234c98932f78",
       "bc1c33a3-19e7-3598-86f3-1c00144c15d1",
       "cb39b1e5-ec16-3424-92f5-78ae86c05ede",
       "c206773f-4c48-31b6-9263-e076c8101741",
@@ -6505,6 +6509,7 @@
       "88fe629f-d992-344d-a2cf-786274bc659f",
       "114e09b9-ad1c-3643-95f4-0543a66c1e54",
       "8e699075-2cb1-3ef1-8f6f-0184f570b964",
+      "c5400cd5-1974-32d2-88f7-234c98932f78",
       "bde4ed79-55c2-3062-8a4e-fbab9b3ac1e1",
       "e4dd1dce-e25c-3814-b682-9433b3b49464",
       "77c7929d-f875-3403-a856-f481a91a6051",
@@ -7029,8 +7034,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -7046,13 +7051,14 @@
       "30739543-eee0-3d8f-8ca2-dda6b9f723ff",
       "913102d5-22d1-36ee-8497-d6af8d63ac29",
       "8344270d-de96-394c-ba43-817e92593e58",
-      "2deb9ac9-911c-3530-ae21-f65b6cfd9aa6",
       "a97c4e2c-1fba-47ed-90be-c126fad159b3",
       "89937631-119d-39b9-b139-deda242fa4f0",
       "3f327ea0-1b5e-3810-bbe4-54849306e9a4",
+      "74593e9f-9246-3f61-bb05-84eccf4ebf31",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
       "f5e379a5-f532-4d7e-9444-cfe5571f866f",
       "5befdbcf-1008-33b2-9e72-bf4c48ec8770",
+      "2deb9ac9-911c-3530-ae21-f65b6cfd9aa6",
       "a16303ef-f1f5-3acf-abc6-9bb315d5092f",
       "f4bd102c-c6b2-3d55-bb10-d211931bf4c0",
       "30bbcfba-c64e-354f-8296-7310f916e41c",
@@ -7332,8 +7338,7 @@
       "05661026-9615-3fc4-9224-7647414954f3",
       "611956b7-ec12-3db2-9ef2-209132f11f7e",
       "c73ec179-de43-300e-ae48-c84b2532e6a4",
-      "77290ea3-ef61-33a2-88d9-3df4ca07ea44",
-      "90cbd908-9c85-3a02-b7d6-1e8c7ffb5a19"
+      "77290ea3-ef61-33a2-88d9-3df4ca07ea44"
     ],
     "TSLA": [
       "f36fc75d-f1e1-3206-a7f4-2f83cd3e2a74",
@@ -7572,7 +7577,6 @@
     ],
     "COIN": [
       "0dca234c-5a32-4f72-b115-492187deb74a",
-      "cf99d502-289e-4643-9d47-67d442375835",
       "30bbcfba-c64e-354f-8296-7310f916e41c",
       "f3cda97e-a33d-3740-8cf9-17e26ca4118f",
       "5d0965c4-af65-301c-afc0-07826c1bcae8",
@@ -7581,6 +7585,7 @@
       "86cd66aa-c6b0-3d89-9870-24c5fae2b986",
       "9b0235b5-ba3d-384d-96d5-399d0ad7b38c",
       "c8544ede-0df8-3a32-b2ae-a22180afd097",
+      "cf99d502-289e-4643-9d47-67d442375835",
       "0923b990-93ab-3a2a-bfaa-f1bb245c5943",
       "a5cffb44-7585-3b95-a3de-150333591d05",
       "04defe4d-e4b5-3d5e-8651-107be5ed7c22",
@@ -7856,36 +7861,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T17:12:31+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Neue Schlagzeile bezieht sich auf Kosten bei Längst㎞, kein direkter Kursauswirkung.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T17:17:23+00:00",
-      "symbol": "GOOGL",
-      "decision": "neu_pruefen",
-      "reason": "Fondsinvestor verkaufte Google und investierte in eine Videogames-Plattform.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T17:17:31+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Keine direkten negativen Faktoren für Tesla.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T17:22:22+00:00",
       "symbol": "NVDA",
@@ -9766,6 +9741,34 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T03:16:58+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T03:17:00+00:00",
+      "symbol": "JPM",
+      "decision": "kauf_pausieren",
+      "reason": "Unsicherheit wegen angekündigter Risiken für Retired.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T03:17:09+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9792,7 +9795,8 @@
     "AMZN": "2026-12-26",
     "META": "2026-12-26",
     "MSFT": "2026-12-31",
-    "PLTR": "2027-01-01"
+    "PLTR": "2027-01-01",
+    "JPM": "2027-01-02"
   },
   "daily_done": "2026-12-30",
   "dip_buys": {},
@@ -9818,7 +9822,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T02:47:21+00:00",
+    "time": "2026-12-31T03:17:17+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

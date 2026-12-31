@@ -4,22 +4,22 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,437.00 |
-| Marktwert Portfolio | 613.48 | 578.94 |
-| Liquidität (Cash) | 9,435.28 | 8,904.07 |
-| **Depotwert gesamt** | **10,048.76** | **9,483.01** |
+| Startkapital | 10,000.00 | 9,434.00 |
+| Marktwert Portfolio | 613.48 | 578.76 |
+| Liquidität (Cash) | 9,435.28 | 8,901.24 |
+| **Depotwert gesamt** | **10,048.76** | **9,480.00** |
 | **Performance seit Start** | **+48.76 (+0.49 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9437 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9434 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 339.98
 - MSFT (aufwaerts): hold – Kurs 462.17
-- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine firmenbetroffenen Ereignisse, positiver Branchenbackground.)
+- NVDA (volatil): hold – Kurs 136.67
 - AMZN (aufwaerts): hold – Kurs 271.84
 - GOOGL (abwaerts): hold – Kurs 282.05
 - META (aufwaerts): hold – Kurs 705.19
-- JPM (seitwaerts): hold – Kurs 308.22
+- JPM (seitwaerts): hold – Kurs 308.22; 1 neue Meldung(en), Sprachmodell: kauf_pausieren (Unsicherheit wegen angekündigter Risiken für Retired.)
 - XOM (aufwaerts): hold – Kurs 161.81
 - KO (aufwaerts): hold – Kurs 94.11
 - SPY (seitwaerts): hold – Kurs 729.61
