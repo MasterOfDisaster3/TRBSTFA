@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9444000561555324,
+  "fx_rate_to_eur": 0.9443000179885797,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4942,6 +4942,10 @@
     {
       "time": "2026-12-31T12:17:20+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T12:22:17+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5554,6 +5558,7 @@
     ],
     "NVDA": [
       "ded4d8a9-13c3-407d-b742-fbd46f819ae6",
+      "81a5a4ca-dcad-36b0-a67c-1884aa37c018",
       "a6f31fff-8a93-322a-8c6b-4085015005a2",
       "91a906a7-c8f6-3274-865f-18ed1aa58fe6",
       "add055e6-dd89-3e37-a937-5487ce709552",
@@ -5562,7 +5567,6 @@
       "c6454db1-aea7-3f33-b32b-0076c103c1bf",
       "3fd7ba9d-b640-33de-82f6-e5871711bbe6",
       "5f5ff6d1-8944-319e-b494-af0c5dbfc5d7",
-      "96fe8aeb-fd66-3a02-b74d-38c231d096a0",
       "37f2a71c-30ca-3091-8ee2-ca76fa0643d8",
       "c285d3bb-1584-3fb0-bc85-752e8e895687",
       "909a5652-33fe-330a-81d5-86258547733c",
@@ -5572,6 +5576,7 @@
       "56fc1891-47ba-3610-a953-47d04258f158",
       "e001d9dc-6a71-3b90-9e6a-b570f3616c4b",
       "a79881ba-5b0b-39d0-9b60-b1a5b3e566b2",
+      "96fe8aeb-fd66-3a02-b74d-38c231d096a0",
       "1469a781-5291-36f8-9ffd-182a30327234",
       "a2a45623-91af-3eb7-b9b2-acac17179e21",
       "058b80b1-1ef9-3ce2-b8d6-eee7f421c0c8",
@@ -5851,8 +5856,7 @@
       "1fe4393d-8584-4260-ac74-ddb6da7976bd",
       "78645e64-f04b-3df0-b842-0fe154d5e023",
       "dd77637b-6c7b-30c8-a529-7d8d880a4fc1",
-      "6896bbb0-03bb-3b01-ab61-6c9599402814",
-      "abb0c216-ffb9-36ff-b448-8dfeb163fe89"
+      "6896bbb0-03bb-3b01-ab61-6c9599402814"
     ],
     "AMZN": [
       "df927de1-ab21-4383-9738-2f5a99c3d048",
@@ -7315,8 +7319,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8105,13 +8109,14 @@
       "19e96ca6-35f9-3844-983d-39cbc78ffaf6",
       "23e16283-4d13-38b4-aeab-a48c1942fe6d",
       "5440dd83-76fa-3c79-9135-a7b110ed9a99",
-      "1a37ad9e-c634-3286-950e-2d42a7cb0498",
       "006f8c84-0eac-3f87-97e7-54f19f8b7ff5",
       "a6f31fff-8a93-322a-8c6b-4085015005a2",
+      "76c24e04-5d0c-30a4-aba0-c3f878fc18ac",
       "8c602a52-3e98-3462-b994-7fe99c493c69",
       "8b953c82-42c8-3b6b-869e-b34e6ad3b871",
       "c9700b3c-1475-39bd-aed9-1627d6810ffb",
       "0ecb598b-1f05-38d8-b2eb-c26b40e76c71",
+      "1a37ad9e-c634-3286-950e-2d42a7cb0498",
       "32a90b9f-2f1f-3642-9ba7-e749af0f3616",
       "16a5828a-8953-39d9-a0bb-4a184376f34a",
       "c51f1007-d4ba-3565-b8c9-fb4d78208c66",
@@ -8163,26 +8168,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T20:58:34+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Positiver Bericht über TSLA-Werke, aber kein direkter Einfluss.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T20:58:36+00:00",
-      "symbol": "PLTR",
-      "decision": "unveraendert",
-      "reason": "Nur ein Vergleich von Aktien im Titel, kein direkter Einfluss auf PLTR",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T20:58:39+00:00",
       "symbol": "COIN",
@@ -10077,6 +10062,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:21:57+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:22:15+00:00",
+      "symbol": "SMCI",
+      "decision": "unveraendert",
+      "reason": "Makroindicatorn weisen gemischte Tendenzen auf, Schlagzeilen zeigen keinen klaren Einfluss auf SMCI.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10154,7 +10158,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T12:17:20+00:00",
+    "time": "2026-12-31T12:22:17+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
