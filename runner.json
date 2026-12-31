@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9443000179885797,
+  "fx_rate_to_eur": 0.9445000091763438,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4946,6 +4946,10 @@
     {
       "time": "2026-12-31T12:22:17+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T12:27:22+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -4960,9 +4964,9 @@
       "420a6ae3-b918-4c39-a54c-395febcde265",
       "895a6401-ccbc-4deb-afe0-b194f27b89f0",
       "3d419f96-ea17-3659-bc4c-391d0d477463",
-      "187ebb75-0aef-4c7f-a3a6-829e16b772cc",
       "5819c6bb-421b-30ad-839b-92877233c984",
       "634e6749-d2cd-32a6-8d9c-ef02c6ebc789",
+      "7a444507-2526-3fb2-b676-c9866c1aeea5",
       "b4f92fb5-162e-3f96-a624-d783856551ac",
       "1db8096c-ab89-36a2-a769-190fd503685e",
       "ded4d8a9-13c3-407d-b742-fbd46f819ae6",
@@ -4973,6 +4977,7 @@
       "673dffd3-4117-33bd-a3cd-ad6ca1409c7d",
       "71a8cf74-2c3c-3f71-8a7a-2ce184b3e293",
       "166aea25-ab6e-43bb-8436-0d13db2c56e8",
+      "187ebb75-0aef-4c7f-a3a6-829e16b772cc",
       "5fc5238f-e365-3f9e-8d3a-d4593d8cb83d",
       "4a8ac7b5-09a0-3b08-8179-bb038449b7b3",
       "42ea8edd-0d3e-3a25-b5d8-55bc1163d108",
@@ -5251,8 +5256,7 @@
       "4f4b3b49-ce36-3763-a2d1-e2349af460df",
       "f082e4ae-b59c-3101-93c1-e0968c304e59",
       "c9f3dca4-fe4c-329a-9b5d-f23e31ae7ac8",
-      "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6",
-      "10aa1fae-0329-3474-ab6c-fb58eb183739"
+      "92d8c2a3-68a1-3b57-8187-aa5f1c058eb6"
     ],
     "MSFT": [
       "76a48f8d-2829-3d37-bb39-65999656988f",
@@ -7975,6 +7979,7 @@
       "5d8c46dd-8291-3ac1-ab2d-28e8d72416fe",
       "e152baba-c751-3003-ab15-9e4fc166dcf2",
       "51c5edb9-7e83-3794-8b0f-d42d93362a12",
+      "576ddf71-c5c3-398b-88d4-1c54ad1ecbd0",
       "058b80b1-1ef9-3ce2-b8d6-eee7f421c0c8",
       "eb1816e2-10ba-456a-846c-e1d3a7690597",
       "162b566f-8bfd-3bc5-97ac-7d6c6f3104bd",
@@ -7982,9 +7987,9 @@
       "69eb5705-4da3-3c74-9830-6ea511e53ff3",
       "95c6b4a9-45de-31e2-8a60-67bf625a3b3c",
       "2915e8ad-d081-3ac1-b15e-ae3b5b72b3ad",
-      "7a05b1f7-a789-34b8-a5a3-65121bdfa9a4",
       "f5e379a5-f532-4d7e-9444-cfe5571f866f",
       "73454e5b-337c-316d-b3c6-1cb015e47341",
+      "7a05b1f7-a789-34b8-a5a3-65121bdfa9a4",
       "6446f745-a0fb-38ec-8e4b-b2340c0c60ea",
       "5b3f32fc-6406-3999-9157-4a006daec092",
       "7d00e017-e9de-39a8-9496-499a02be542a",
@@ -8168,26 +8173,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T20:58:39+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Kein direkter Einfluss auf COIN durch die Nachricht.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T20:58:42+00:00",
-      "symbol": "SMCI",
-      "decision": "unveraendert",
-      "reason": "Keine konkreten Faktoren, die die Firma direkt betreffen oder ihre Lage negativ beeinflussen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T21:03:21+00:00",
       "symbol": "NVDA",
@@ -10081,6 +10066,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:26:55+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T12:27:16+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf zukünftige Analystenempfehlungen und hat keine direkten Auswirkungen auf AMD.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10158,7 +10162,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T12:22:17+00:00",
+    "time": "2026-12-31T12:27:22+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
