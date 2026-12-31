@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.945500064865981,
+  "fx_rate_to_eur": 0.9454000066267872,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4766,6 +4766,10 @@
     {
       "time": "2026-12-31T08:37:10+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T08:42:07+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -7145,17 +7149,18 @@
       "91c51e48-45bc-34b6-b99e-139f69ca1786",
       "3bd533a1-cdbd-33a4-956e-efb45d948dff",
       "5903ace4-d3cd-3909-bc68-dd09709d988d",
-      "4b3a65a5-7976-39e8-959e-d934166e523e",
       "678c7082-7aa3-3bd9-b8b9-809267954f3a",
       "ee580e99-83cc-3388-9a0b-f23304325147",
       "9693ed48-bee7-3da9-a70b-539f624a8768",
       "d594c592-8751-3fc1-8751-93a473ce7870",
       "81657e9a-4a08-39b5-af6c-84b53df1083e",
       "f2a160bc-e776-300b-aee3-bc8bc9e5ba47",
+      "c9d5473f-830a-3e76-adf1-c63453919ab1",
       "efffa748-35c8-3f8f-a08f-f5d7dcd7188d",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
       "74593e9f-9246-3f61-bb05-84eccf4ebf31",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
+      "4b3a65a5-7976-39e8-959e-d934166e523e",
       "2e6e0f01-f9e0-338c-96f0-90ecefb4d148",
       "aac4ae9c-088a-3f57-b1e4-45e106e3cf4a",
       "95e0f899-0476-36fa-a049-16358be75d7c",
@@ -7435,8 +7440,7 @@
       "fafc355d-89c8-471a-9564-b51155134cc8",
       "19473963-839a-3eb0-b93d-6b98715083f1",
       "4daca130-18c0-4a52-84db-c71a799990e3",
-      "a23f2a95-e83a-3cda-8220-7d0724769307",
-      "e4329bcf-fce8-3dd8-a018-a7e5b3c248d8"
+      "a23f2a95-e83a-3cda-8220-7d0724769307"
     ],
     "TSLA": [
       "99a91ce1-9071-3042-8c8f-9215571ccc14",
@@ -7966,15 +7970,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:27:26+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T18:27:27+00:00",
       "symbol": "META",
@@ -9882,6 +9877,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T08:42:02+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9953,7 +9957,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T08:37:10+00:00",
+    "time": "2026-12-31T08:42:07+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
