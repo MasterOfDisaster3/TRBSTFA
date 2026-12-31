@@ -4862,6 +4862,10 @@
     {
       "time": "2026-12-31T10:37:18+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T10:42:10+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5473,6 +5477,7 @@
       "0c0910e3-09e0-33ef-8ac5-01b24da18110"
     ],
     "NVDA": [
+      "1469a781-5291-36f8-9ffd-182a30327234",
       "5cad6ff2-5e72-3119-948f-93af6440c7a4",
       "87b3d8fd-e186-3ecd-8143-fb086ae7fda1",
       "5dac78a2-e908-3ac6-870f-4b907457f5aa",
@@ -5481,18 +5486,19 @@
       "1284eec2-a082-366e-a6e9-40f38f6bb349",
       "76a48f8d-2829-3d37-bb39-65999656988f",
       "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
-      "db270d58-b384-3623-b1f1-d8c0dfba7dce",
+      "a2a45623-91af-3eb7-b9b2-acac17179e21",
       "058b80b1-1ef9-3ce2-b8d6-eee7f421c0c8",
       "f3550f13-0b63-357a-aa62-3683ece538dd",
       "92e506ff-4e04-32ed-b301-304a9aa00cd6",
       "80e39833-331e-342a-b1b9-588171e7200c",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
       "cc3823c7-c316-3be8-aaef-cfb37e18cef5",
-      "bc7c7f19-d738-3227-95c5-31c76802584c",
       "fdb6f261-191b-3fc4-9c7c-a9cbb4c78822",
       "80063ef1-466d-30af-856c-2399fed6cd3f",
       "a94a5cd5-f157-3161-bdfe-5b130980097b",
       "f3dd67ae-7f84-3a78-82db-d35ded47666b",
+      "db270d58-b384-3623-b1f1-d8c0dfba7dce",
+      "bc7c7f19-d738-3227-95c5-31c76802584c",
       "56b8ff37-e3c1-323e-9ddc-7024f5de3e7d",
       "eba85a11-05fc-341a-9d50-282d8884ba87",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
@@ -5770,9 +5776,7 @@
       "94ffe0c3-ada3-30c4-b2c2-245fc11f82fe",
       "9f3489e7-050f-300b-8548-73715606cf1e",
       "898f95f4-d1bc-4978-a1b4-5667d0237549",
-      "930185db-5b3e-323a-b02a-17f8fbf2e567",
-      "2889b8eb-1f4c-35e9-aa85-8a04825d5a1b",
-      "cde6db55-e8af-3728-b902-2407a351c9fe"
+      "930185db-5b3e-323a-b02a-17f8fbf2e567"
     ],
     "AMZN": [
       "b6a3b2d0-b586-3900-92bd-49bd42ccabb0",
@@ -7230,8 +7234,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -7242,7 +7246,7 @@
       "552700a9-74ca-38c8-b27f-b5f7cc1dc063",
       "33c58597-ad85-3725-b74b-4a77e23c261e",
       "48c8d273-6a69-3f09-8a0c-ec55f02d3131",
-      "91c51e48-45bc-34b6-b99e-139f69ca1786",
+      "1469a781-5291-36f8-9ffd-182a30327234",
       "678c7082-7aa3-3bd9-b8b9-809267954f3a",
       "ee580e99-83cc-3388-9a0b-f23304325147",
       "9693ed48-bee7-3da9-a70b-539f624a8768",
@@ -7254,6 +7258,7 @@
       "c9d5473f-830a-3e76-adf1-c63453919ab1",
       "efffa748-35c8-3f8f-a08f-f5d7dcd7188d",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
+      "91c51e48-45bc-34b6-b99e-139f69ca1786",
       "3bd533a1-cdbd-33a4-956e-efb45d948dff",
       "74593e9f-9246-3f61-bb05-84eccf4ebf31",
       "5903ace4-d3cd-3909-bc68-dd09709d988d",
@@ -7533,8 +7538,7 @@
       "7f9d393e-40ab-337f-9f9c-e941c3cb6d71",
       "440b9f67-4538-311c-a5a6-1932fd6d2aaf",
       "35bb6fec-7061-32db-ad10-015041f802ce",
-      "7779bb3d-532a-3f57-b911-6ba66a4f33ea",
-      "0407b1d5-0084-3591-bb67-03a3e6712c5c"
+      "7779bb3d-532a-3f57-b911-6ba66a4f33ea"
     ],
     "TSLA": [
       "99a91ce1-9071-3042-8c8f-9215571ccc14",
@@ -8067,26 +8071,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:57:23+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "China-Beschränkungen auf Avancierte Mikrochips könnten das Geschäft von Nvidia beeinträchtigen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:57:32+00:00",
-      "symbol": "PLTR",
-      "decision": "neu_pruefen",
-      "reason": "Firmenereignis, da es sich um eine Analyse der zukünftigen Wachstumschancen handelt.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T18:57:36+00:00",
       "symbol": "AMD",
@@ -9983,6 +9967,24 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T10:41:53+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T10:42:05+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10054,7 +10056,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T10:37:18+00:00",
+    "time": "2026-12-31T10:42:10+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
