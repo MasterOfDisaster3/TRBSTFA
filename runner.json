@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.944899926490582,
+  "fx_rate_to_eur": 0.944999985355139,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4986,6 +4986,10 @@
     {
       "time": "2026-12-31T13:12:13+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T13:17:11+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -6820,6 +6824,7 @@
       "c7cf498c-b47d-3743-a117-32d24e3df151",
       "98c2559b-74a4-3526-a08f-611e8a6b5e7b",
       "3b1717af-8961-30cd-8f0e-3a53aa88add5",
+      "67cd10ba-a99f-3d38-9d14-427cfcb16a20",
       "9dc64c61-09a3-3bb4-9cb5-6615c29d2d9e",
       "266a8153-628c-3592-8826-7c9496084047",
       "2d1a31ed-bac7-3448-b242-6c6f0bc3560b",
@@ -7362,8 +7367,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8218,16 +8223,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T23:17:04+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Keine spezifischen Firmenereignisse, sondern allgemeine Marktdepression.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T23:17:06+00:00",
       "symbol": "PLTR",
@@ -10127,6 +10122,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T13:17:00+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10204,7 +10208,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T13:12:13+00:00",
+    "time": "2026-12-31T13:17:11+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
