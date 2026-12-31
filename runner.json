@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9437000214420824,
+  "fx_rate_to_eur": 0.9441000052221108,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4694,6 +4694,10 @@
     {
       "time": "2026-12-31T06:17:22+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T06:47:18+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5305,6 +5309,7 @@
       "0c0910e3-09e0-33ef-8ac5-01b24da18110"
     ],
     "NVDA": [
+      "b2d9660c-b830-33a3-99da-b1212e334f26",
       "1284eec2-a082-366e-a6e9-40f38f6bb349",
       "76a48f8d-2829-3d37-bb39-65999656988f",
       "4ed87938-b2e8-3d97-ad5f-8d1d5d43359e",
@@ -5313,19 +5318,19 @@
       "eba85a11-05fc-341a-9d50-282d8884ba87",
       "9bed433c-c5fe-323e-9d30-6fcccfa9d68a",
       "f36fc75d-f1e1-3206-a7f4-2f83cd3e2a74",
-      "e9f607de-ee45-33ad-a839-0a093f8fce3c",
+      "e9a8efb9-9afe-3f0f-b5fe-643e84bfb8df",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
       "cc3823c7-c316-3be8-aaef-cfb37e18cef5",
       "bc7c7f19-d738-3227-95c5-31c76802584c",
       "bcd575a8-cb8d-34f2-954d-0e3cedfa049b",
       "137e5828-b971-37b8-84da-ec77cf408a6b",
       "f5b4b4e3-9d20-371d-a57b-dc3bb28bc38a",
-      "e8d72345-c0ef-3d74-a038-6c7673672a29",
       "a94a5cd5-f157-3161-bdfe-5b130980097b",
       "f3dd67ae-7f84-3a78-82db-d35ded47666b",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
       "798a3257-54ea-3a90-9d3d-359a6a85b8fd",
-      "e9a8efb9-9afe-3f0f-b5fe-643e84bfb8df",
+      "e9f607de-ee45-33ad-a839-0a093f8fce3c",
+      "e8d72345-c0ef-3d74-a038-6c7673672a29",
       "f839a6a6-9259-3896-a748-262f3cb9d3f4",
       "79aea620-66d5-3a5d-8827-5272fa875107",
       "44cbfaf1-e089-3fe1-9c9f-622c4ae56ab0",
@@ -5603,8 +5608,7 @@
       "3f30a06d-01ee-3494-a0b9-75a2e4e70c9c",
       "73604a15-b101-4e59-8322-9469defd8b6a",
       "8f5575e6-d1fe-422f-b7d7-3c93c7d7eb09",
-      "3e9f7dde-a35c-4fcc-a25f-6a314a3b39a3",
-      "8d05ae72-8e3d-39ee-ba55-e55017224f8d"
+      "3e9f7dde-a35c-4fcc-a25f-6a314a3b39a3"
     ],
     "AMZN": [
       "b6a3b2d0-b586-3900-92bd-49bd42ccabb0",
@@ -6692,6 +6696,7 @@
       "629f20be-ad5e-3775-90c9-d264f53c2e39",
       "29f08e87-440d-3c36-9ab5-19872af69a0d",
       "e6d2bd37-117a-30b5-bf77-270d65059a6a",
+      "fcaf46bc-f6ff-3d8c-9c4e-4b0076cc9054",
       "0bd14f47-9760-3c5b-b846-bd123daae8a8",
       "417b21d2-3b4f-3933-b1ce-11605bb5c280",
       "cf5fe641-88a6-30ae-b986-8871a6a68d8e",
@@ -6761,11 +6766,11 @@
       "1e62e9f2-2e00-3a73-9010-91ce14e4dbc6",
       "a848d4e5-3a8d-3509-944f-e89c6622fb93",
       "abdaa8ea-e246-330c-94f9-c3f46ddcb6bc",
-      "16ed7f90-07cd-33f6-bc74-4b3ef6c688ac",
       "519e1a50-557e-311a-b4bc-5d137bd293ea",
       "dfbcb2f5-3271-3311-8134-efb9705d3ef9",
       "769b9085-aa25-3131-a9cd-72609835f559",
       "2922cff4-5d2d-4763-8c7a-400b8e1bc389",
+      "02cfad29-2bde-3f43-8d06-5de05a79c8d5",
       "970a5ec5-eda5-3627-b671-1554db809ff4",
       "fd4b6155-49ea-37d7-824b-ca1e922c4272",
       "1e99c854-5e50-3920-9128-04d71799913f",
@@ -6773,6 +6778,7 @@
       "77aecd26-5b6e-3147-80f9-4c6919eb5081",
       "4102e3c6-e0f6-3f3c-afb5-23fc072cc118",
       "ea58585c-d7a5-3d65-aafa-2d076c302802",
+      "16ed7f90-07cd-33f6-bc74-4b3ef6c688ac",
       "f755126e-bac6-3e61-8ecb-751996559309",
       "ee054e90-3772-394d-8959-a7d9289c5512",
       "068e94c1-bf38-3d6a-9b10-4590cd978eca",
@@ -7891,33 +7897,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:17:21+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:17:22+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:22:24+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T18:22:27+00:00",
       "symbol": "SPY",
@@ -9804,6 +9783,34 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T06:46:55+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Nur allgemeine Nachrichten und keine spezifischen Firmenereignisse.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T06:47:03+00:00",
+      "symbol": "XOM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt XOM (Exxon, ExxonMobil) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T06:47:05+00:00",
+      "symbol": "KO",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9869,7 +9876,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T06:17:22+00:00",
+    "time": "2026-12-31T06:47:18+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
