@@ -32,12 +32,13 @@ from .view import VIENNA, load
 STATE, LOG, LOCK = "einspielen.json", "einspielen.log", "einspielen.sperre"  # alle in data
 BRANCH = "betrieb"      # zeigt auf GitHub die eingespielte Fassung, die Vertretung klont ihn
 WAIT = 150              # Sekunden bis zum ersten sauberen Durchlauf
+PASS_WAIT = 1800        # so lange darf ein laufender Durchlauf (mit Labor und Denker) die Sicherung aufschieben
 MARGIN = timedelta(minutes=10)  # Neustart samt Rückweg darf nicht in die Handelszeit hineinreichen
 BANNER, PASS = "TRBSTFA Dauerbetrieb:", re.compile(r"^20\d\d-\d\d-\d\d \d\d:\d\d:\d\d (.*)$", re.M)  # Zeilen aus monitor.watch
 # Was an den zweiten Ort darf: Gespräche, Gedächtnis, Versuchsbuch, Trainingsdaten, eigene Vorgaben. Alles andere in data bleibt hier,
-# vor allem konten, Zugänge und dashboard.html, das die Kontostände aller Broker enthält.
+# vor allem konten, Zugänge, profil.json (der Name bleibt auf diesem Rechner) und dashboard.html mit den Kontoständen aller Broker.
 PRIVATE = ("denker.jsonl", "denker-auftraege.jsonl", "notizen.jsonl", "gedaechtnis.jsonl", "versuche.jsonl", "ideen.jsonl", "werkstatt",
-           "gegenprobe", "training", "stellschrauben.jsonl", "universum.jsonl", "ki.json", "profil.json", "termine.json", "vorschlag.json",
+           "gegenprobe", "training", "stellschrauben.jsonl", "universum.jsonl", "ki.json", "termine.json", "vorschlag.json",
            "branchen.json", "glueck.json")
 PRIVATE_OFF = ("*.key", ".env*", "schluessel.json", "chatgpt.json")
 EXTRAS = {"sprache": "faster_whisper", "ibkr": "ib_async"}  # Zusätze, die eine neue Umgebung wieder braucht, wenn die alte sie hat
@@ -171,8 +172,8 @@ def worktree(s: Setup, commit: str):
             git(s.program, "worktree", "remove", "--force", str(work))
 
 
-# Pakete: program/.venv bleibt, bis eine Fassung andere braucht. Dann liegt je Stand von pyproject.toml eine Umgebung neben dem
-# Programmordner und .venv ist ein Link darauf. So ist vor dem Wechsel alles installiert und der Rückweg braucht kein Netz.
+# Pakete: Je Stand von pyproject.toml liegt eine Umgebung neben dem Programmordner, .venv ist ein Link darauf. So ist vor dem Wechsel
+# alles installiert, der Rückweg braucht kein Netz, und der Startpfad der Dienste ist in jedem Augenblick benutzbar.
 
 def environments(s: Setup) -> Path:
     return s.program.parent / f"{s.program.name}-Umgebungen"
@@ -183,19 +184,32 @@ def packages(s: Setup, commit: str) -> str:
 
 
 def current_packages(s: Setup) -> str:
-    link = s.program / ".venv"
-    return link.readlink().name if link.is_symlink() else packages(s, "HEAD")
+    return (s.program / ".venv").readlink().name
 
 
 def build_environment(s: Setup, target: Path, work: Path, env: dict) -> None:
     python = str(target / "bin" / "python")
     extras = ["cli", *(e for e, module in EXTRAS.items() if subprocess.run([s.python, "-c", f"import {module}"], capture_output=True).returncode == 0)]
     for command in ([s.python, "-m", "venv", "--clear", str(target)],
-                    [python, "-m", "pip", "install", "--quiet", f"{work}[{','.join(extras)}]", "pytest"],
-                    [python, "-m", "pip", "install", "--quiet", "--no-deps", "-e", str(s.program)]):  # ab jetzt zählt der Programmordner
+                    [python, "-m", "pip", "install", "--quiet", "-e", f"{work}[{','.join(extras)}]", "pytest"]):
         done = subprocess.run(command, env=env, capture_output=True, text=True, errors="replace", timeout=900)
         if done.returncode:
             raise Halt(f"Pakete ließen sich nicht vorbereiten: {done.stderr.strip()[-300:]}")
+    repoint(target, work, s.program)
+
+
+def repoint(environment: Path, work: Path, program: Path) -> None:
+    """Die Installation der neuen Fassung (Metadaten, Befehle) bleibt, wie sie geprüft wird. Nur ihr Verweis auf den Quelltext zeigt
+    statt auf die Wegwerfkopie auf den Programmordner."""
+    found = False
+    for path in environment.glob("lib/python*/site-packages/*.pth"):
+        text = path.read_text(encoding="utf-8")
+        new = text.replace(str(work.resolve()), str(program)).replace(str(work), str(program))  # auf macOS /private/var und /var
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+            found = True
+    if not found:
+        raise Halt("Pakete ließen sich nicht vorbereiten: kein Verweis auf den Quelltext gefunden.")
 
 
 def prepare(s: Setup, commit: str) -> Path:
@@ -219,11 +233,9 @@ def use_environment(s: Setup, commit: str) -> None:
         return
     if not (environments(s) / wanted / ".fertig").exists():
         raise Halt(f"Die Pakete für {commit[:7]} sind nicht vorbereitet.")
-    if not link.is_symlink():  # die bisherige Umgebung bleibt erhalten, für den Rückweg
-        environments(s).mkdir(exist_ok=True)
-        (link / ".fertig").touch()
-        link.rename(environments(s) / current)
-    fresh = s.program / ".venv.neu"
+    environments(s).mkdir(exist_ok=True)
+    (link / ".fertig").touch()  # die laufende ist erprobt, auch die von Hand eingerichtete: dahin führt der Rückweg
+    fresh = environments(s) / ".neu"  # außerhalb des Programmordners: Ein Rest nach einem Abbruch macht ihn nicht unsauber
     fresh.unlink(missing_ok=True)
     fresh.symlink_to(environments(s) / wanted)
     os.replace(fresh, link)
@@ -294,6 +306,16 @@ def backup(s: Setup, commit: str) -> Path:
     return s.backups / name
 
 
+@contextlib.contextmanager
+def paused(s: Setup):
+    """Zwischen zwei Durchläufen: Journal und Buch schreibt der Bot nacheinander, nur dann gehören beide zusammen."""
+    try:
+        with betrieb.passing(s.data, PASS_WAIT):
+            yield
+    except TimeoutError:
+        raise Halt("Der Durchlauf des Bots endet nicht, ohne Sicherung wird nichts geändert.") from None
+
+
 def copy_private(s: Setup) -> bool:
     """Private Daten an den zweiten Ort, nur die in PRIVATE genannten. Dort wird nichts gelöscht."""
     if not s.private:
@@ -339,8 +361,11 @@ def passed(s: Setup, kind: str, since: datetime) -> bool:
     """Ein Durchlauf zählt wie im Dauerbetrieb selbst: Kurse für das Portfolio oder ein Tagesabschluss."""
     if kind.startswith(NO_PRICES):
         return False
-    broker = accounts.config(s.bot / "config.toml").broker
-    return kind.startswith("tagesabschluss") or got_prices(account_dir(s.bot / "state", broker), since.timestamp())
+    if kind.startswith("tagesabschluss"):
+        return True
+    account = account_dir(s.bot / "state", accounts.config(s.bot / "config.toml").broker)
+    by = (load(account / "runner.json", {}).get("checked") or {}).get("by")  # die Vertretung prüft auch, ihr Stand kommt mit herunter
+    return by == "Rechner" and got_prices(account, since.timestamp())
 
 
 def start_and_wait(s: Setup, commit: str) -> None:
@@ -374,26 +399,28 @@ def switch(s: Setup, commit: str) -> None:
     start_and_wait(s, commit)
 
 
-def way_back(s: Setup, old: str) -> None:
+def way_back(s: Setup, old: str, block: tuple = ()) -> None:
     """Bringt die letzte bestätigte Fassung wieder zum Laufen. Bis das nachgewiesen ist, bleibt `offen` stehen."""
     say(s, f"Rückweg zu {old[:7]}.")
     try:
         switch(s, old)
     except Exception as exc:
         raise Halt(f"BOT PRÜFEN: Auch {old[:7]} läuft nicht sauber. Der nächste Lauf versucht es zuerst wieder. {exc}") from exc
-    remember(s, offen=None, fassung=old)
+    remember(s, offen=None, fassung=old, gesperrt=[*s.notes.get("gesperrt", []), *block])
     say(s, f"Der Bot läuft wieder mit {old[:7]}.")
 
 
-def change(s: Setup, old: str, new: str, tested: bool = False) -> bool:
-    """Von old auf new. Geht nach dem Umstellen etwas schief, läuft wieder old. True, wenn new läuft."""
+def change(s: Setup, old: str, new: str, tested: bool = False, leaving: tuple = ()) -> bool:
+    """Von old auf new. Geht nach dem Umstellen etwas schief, läuft wieder old und new ist gesperrt. True, wenn new läuft, dann sind
+    die Fassungen in leaving gesperrt. Die Sperre steht immer im selben Schreiben wie der Abschluss, sonst hebt ein Abbruch sie auf."""
     environment = prepare(s, new)
     if not tested:
         run_tests(s, new, environment)
-    backup(s, new)
-    if not quiet(s.clock()):  # Pakete und Tests dauern, inzwischen kann die Börse offen sein
+    with paused(s):
+        backup(s, new)
+        before = snapshot(s.bot)
+    if not quiet(s.clock()):  # Pakete, Tests und Sicherung dauern, inzwischen kann die Börse offen sein
         raise Halt("Inzwischen ist Handelszeit, der Bot bleibt, wie er ist.")
-    before = snapshot(s.bot)
     remember(s, offen={"alt": old, "neu": new})  # bricht der Lauf ab, kennt der nächste die letzte bestätigte Fassung
     try:
         switch(s, new)
@@ -401,7 +428,7 @@ def change(s: Setup, old: str, new: str, tested: bool = False) -> bool:
             raise Halt(f"Nach dem Neustart weicht ab: {', '.join(changed)}.")
     except Exception as exc:
         say(s, f"Fehler mit {new[:7]}: {exc}")
-        way_back(s, old)
+        way_back(s, old, block=(new,))  # nur wenn die alte läuft: sonst lag es nicht an der neuen
         try:
             changed = differences(before, snapshot(s.bot))
         except (OSError, ValueError) as broken:
@@ -409,7 +436,8 @@ def change(s: Setup, old: str, new: str, tested: bool = False) -> bool:
         if changed:
             say(s, f"BOT PRÜFEN: Die Daten weichen ab ({', '.join(changed)}). Sie bleiben, wie sie sind.")
         return False
-    remember(s, offen=None, fassung=new, vorige=old, bestaetigt=[*s.notes.get("bestaetigt", []), old, new][-20:])
+    remember(s, offen=None, fassung=new, vorige=old, bestaetigt=[*s.notes.get("bestaetigt", []), old, new][-20:],
+             gesperrt=[*s.notes.get("gesperrt", []), *leaving])
     say(s, f"Eingespielt: {new[:7]}, vorher {old[:7]}.")
     if git(s.program, "diff", "--quiet", old, new, "--", "src/trbstfa/mac/Fenster.swift", "src/trbstfa/macapp.py", check=False).returncode:
         say(s, "Die Mac-App hat sich geändert: einmal `trading-bot einrichten` ausführen.")
@@ -420,6 +448,8 @@ def clean(s: Setup) -> None:
     """Darf der Programmordner jetzt umgestellt werden?"""
     if s.program == s.bot or not (s.program / ".git").exists():
         raise Halt("Der Programmordner muss ein eigener Klon sein, getrennt vom Ordner des Bots.")
+    if not (s.program / ".venv").is_symlink():
+        raise Halt("Im Programmordner muss .venv ein Link sein, siehe docs/ARCHITEKTUR.md, Einspielen.")
     if not quiet(s.clock()):
         raise Halt("Handelszeit, der Bot bleibt, wie er ist.")
     if dirty := git(s.program, "status", "--porcelain", "--", ".", ":(exclude).venv").stdout.strip():  # .venv kann ein Link sein
@@ -445,10 +475,7 @@ def install(s: Setup) -> bool:
         remember(s, fassung=new)
         say(s, f"Nichts Neues, es läuft {new[:7]}.")
         return True
-    if change(s, old, new):
-        return True
-    remember(s, gesperrt=[*s.notes.get("gesperrt", []), new])  # nur hierher, wenn die alte lief: sonst lag es nicht an der neuen
-    return False
+    return change(s, old, new)
 
 
 def go_back(s: Setup, target: str | None) -> bool:
@@ -466,21 +493,24 @@ def go_back(s: Setup, target: str | None) -> bool:
         raise Halt(f"In {target[:7]} gibt es den Einspieldienst noch nicht, danach liefe er nicht mehr.")
     fallback = (s.notes.get("offen") or {}).get("alt") or head
     # Was schon einmal bestätigt lief, braucht keine Tests: Rote Tests von damals dürfen den Rückweg nicht aufhalten.
-    done = change(s, fallback, target, tested=target in s.notes.get("bestaetigt", []))
-    if done:  # sonst hebt der nächste Lauf den Rückweg gleich wieder auf
-        remember(s, gesperrt=[*s.notes.get("gesperrt", []), head, newest])
-    return done
+    # leaving: sonst hebt der nächste Lauf den Rückweg gleich wieder auf
+    return change(s, fallback, target, tested=target in s.notes.get("bestaetigt", []), leaving=(head, newest))
 
 
 def run(s: Setup, mode: str) -> bool:
     """Ein Lauf des Dienstes: einspielen oder nur sichern, dazu immer die zweite Sicherung der privaten Daten."""
     ok = True
     try:
-        if offen := s.notes.get("offen"):  # ein abgebrochener Wechsel: erst die bestätigte Fassung, dann alles Weitere
+        offen = s.notes.get("offen")  # ein abgebrochener Wechsel: erst die bestätigte Fassung, dann alles Weitere
+        if offen and mode != "sichern":
             clean(s)
             way_back(s, offen["alt"])
         if mode == "sichern":
-            backup(s, rev(s, "HEAD"))
+            if offen:  # ohne Frage wird in diesem Modus nichts neu gestartet
+                say(s, f"BOT PRÜFEN: Ein Wechsel auf {offen['neu'][:7]} ist offen. Hier wird nur gesichert, der Rückweg ist `zurueck` oder ein Lauf, der einspielt.")
+                ok = False
+            with paused(s):
+                backup(s, rev(s, "HEAD"))
         elif due(mode, s.clock(), s.notes.get("geprueft")):
             ok = install(s)
             remember(s, geprueft=s.clock().isoformat(timespec="seconds"))

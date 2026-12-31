@@ -106,17 +106,19 @@ Weil unter Hunderten Versuchen immer einer gut aussieht, zählt für „bewährt
 ## Einspielen
 
 `einspielen.py` bringt eine neue Fassung von `origin/main` zum laufenden Bot, ohne KI. Er braucht zwei Ordner: den **Programmordner**, einen
-eigenen Klon mit `.venv` (samt `pytest`), den nur dieser Dienst umstellt, und den **Ordner des Bots** mit `state`, `data`, `config.toml` und `logs`.
+eigenen Klon, den nur dieser Dienst umstellt, und den **Ordner des Bots** mit `state`, `data`, `config.toml` und `logs`.
 
 Ein Lauf: nur vorwärts, Pakete vorbereiten, Tests in einer Wegwerfkopie ohne Zugänge, Sicherung (`rsync --link-dest`, ohne `.venv` und
-`data/app.json`; Bücher und Journale der Kopie müssen lesbar sein), Programmordner umstellen, Dienst neu starten, höchstens 150 s auf einen
-Durchlauf mit Kursen warten, Portfolios aller Konten und Einstellungen vergleichen.
+`data/app.json`, zwischen zwei Durchläufen des Bots, damit Buch und Journal zusammenpassen; beide müssen in der Kopie lesbar sein),
+Programmordner umstellen, Dienst neu starten, höchstens 150 s auf einen
+Durchlauf warten, dessen Kurse dieser Rechner selbst geprüft hat, Portfolios aller Konten und Einstellungen vergleichen.
 
 - **Rückweg:** Geht nach dem Umstellen etwas schief, startet wieder die letzte bestätigte Fassung, und die fehlgeschlagene wird erst mit
   einer neueren erneut versucht. Läuft auch die alte nicht sauber, steht `BOT PRÜFEN` im Protokoll, und jeder weitere Lauf versucht zuerst
-  sie wieder, ebenso nach einem abgebrochenen Wechsel. Die Daten spielt der Dienst nie zurück und Sicherungen löscht er nie.
-- **Pakete:** Ändert sich `pyproject.toml`, entsteht die neue Umgebung vor dem Wechsel in `<Programmordner>-Umgebungen`, `.venv` wird ein
-  Link darauf und die bisherige bleibt für den Rückweg.
+  sie wieder, ebenso nach einem abgebrochenen Wechsel. Nur `sichern` startet nichts neu, sondern meldet den offenen Wechsel. Die Daten
+  spielt der Dienst nie zurück und Sicherungen löscht er nie.
+- **Pakete:** Ändert sich `pyproject.toml`, entsteht die neue Umgebung vor dem Wechsel in `<Programmordner>-Umgebungen`, nur der Link
+  `.venv` wird umgesetzt und die bisherige bleibt für den Rückweg. Deshalb muss `.venv` von Anfang an ein Link sein (Einrichten unten).
 - **Zeit:** Zwischen 15:30 und 22:45 Uhr an Werktagen (und solange die US-Börse offen ist) rührt er den Bot nicht an.
 - **GitHub:** Der Zweig `betrieb` steht auf der bestätigten Fassung. Lässt er sich nicht setzen, endet der Lauf mit Fehler und jeder
   weitere holt es nach. Die Vertretung klont ihn, solange es ihn nicht gibt `main`.
@@ -125,12 +127,15 @@ Alles, was der Dienst tut, steht in `data/einspielen.log`.
 
 ```bash
 P=<Programmordner>; B=<Ordner des Bots>
+# einmal beim Einrichten
+E="$P-Umgebungen/$(git -C "$P" rev-parse HEAD:pyproject.toml)"; python3 -m venv "$E" && ln -s "$E" "$P/.venv" && "$E/bin/pip" install -e "$P[cli]" pytest
+# danach
 $P/.venv/bin/python -m trbstfa.einspielen --bot "$B" lauf --modus abends     # oder samstags, oder sichern (nur Sicherung)
 $P/.venv/bin/python -m trbstfa.einspielen --bot "$B" zurueck                 # Rückweg von Hand, auch mit Commit
 ```
 
 Sicherungen liegen in `<Ordner des Bots>-Sicherungen` (sonst `--sicherungen`). `--privat-ziel <Ordner>` legt nach jedem Lauf zusätzlich
-Gespräche, Gedächtnis, Versuchsbuch, Trainingsdaten und eigene Vorgaben aus `data` dort ab, sonst nichts: keine Konten, Zugänge, Dashboard
-oder `config.toml`. Mit einem Brokerkonto bleiben auch die Trainingsdaten hier, weil dessen Depot darin steht. Der tägliche Start um
+Gespräche, Gedächtnis, Versuchsbuch, Trainingsdaten und eigene Vorgaben aus `data` dort ab, sonst nichts: keine Konten, Zugänge, Dashboard,
+`config.toml` oder den Namen aus dem Profil. Mit einem Brokerkonto bleiben auch die Trainingsdaten hier, weil dessen Depot darin steht. Der tägliche Start um
 22:50 Uhr steht als launchd-Vorlage in `src/trbstfa/mac/einspielen.plist`. Nach einem Rückweg von Hand bleiben die verlassene Fassung und
 der damalige `main` gesperrt, bis `main` weitergeht. Ohne neue Tests geht er nur auf Fassungen, die schon bestätigt liefen.

@@ -366,17 +366,18 @@ def watch(state: Path, watchlist: list[str], interval: int = 300, decide_minutes
                   f"Verlustgrenze {loss_text(settings)}. {DISCLAIMER}", flush=True)
             shown = settings
         try:
-            sync_down(state)
-            accounts.follow(state, cfg)
-            account = account_dir(state, cfg.broker)
-            symbols, auswahl = selected(account, watchlist, settings.risk_level)
-            kind = cycle(account, symbols, brain, decide, now, settings, recorder, lambda: daily(config, account), auswahl, cfg)
-            if kind.startswith("tagesabschluss") or got_prices(account, started):
-                missed = 0
-            if kind.startswith("handel") and decide and not 0 < missed <= RETRIES:
-                last_decision = started
-            wind_down(state, cfg.broker, brain, decide, settings, cfg)
-            sync_up(state, kind)
+            with betrieb.passing(data_dir(state)):  # eine Sicherung wartet, bis Journal und Buch zusammenpassen
+                sync_down(state)
+                accounts.follow(state, cfg)
+                account = account_dir(state, cfg.broker)
+                symbols, auswahl = selected(account, watchlist, settings.risk_level)
+                kind = cycle(account, symbols, brain, decide, now, settings, recorder, lambda: daily(config, account), auswahl, cfg)
+                if kind.startswith("tagesabschluss") or got_prices(account, started):
+                    missed = 0
+                if kind.startswith("handel") and decide and not 0 < missed <= RETRIES:
+                    last_decision = started
+                wind_down(state, cfg.broker, brain, decide, settings, cfg)
+                sync_up(state, kind)
             from .shadow import step
             if judged := step(account, recorder):
                 kind += f", Entscheider im Schatten: {judged}"

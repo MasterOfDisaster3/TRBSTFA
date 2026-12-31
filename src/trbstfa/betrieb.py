@@ -7,6 +7,7 @@ Benutzer. Ob GitHub vertritt, steht im Zustand (`checked`).
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -22,6 +23,7 @@ from .twelve import last_close, session_open
 from .view import ago, load
 
 INFO, LOCK, LATEST = "betrieb.json", "betrieb.sperre", "fassung.json"
+PASSING = "durchlauf.sperre"
 LOOK_AGAIN = 1800    # so oft wird höchstens nach der neuesten Fassung gefragt
 HANDOVER = 60.0      # so lange darf der Vorgänger nach einem Update noch zu Ende arbeiten
 SILENT = timedelta(minutes=45)  # nachts prüft der Dauerbetrieb alle 30 Minuten
@@ -51,6 +53,21 @@ class Lock:
 
     def close(self) -> None:
         os.close(self._fd)
+
+
+@contextlib.contextmanager
+def passing(data: Path, wait: float = float("inf")):
+    """Ein Durchlauf des Bots und eine Sicherung schließen sich aus. TimeoutError, wenn der andere nach wait Sekunden noch läuft."""
+    lock = Lock(data / PASSING)
+    try:
+        end = time.monotonic() + wait
+        while not lock.take():
+            if time.monotonic() >= end:
+                raise TimeoutError
+            time.sleep(min(0.2, wait))
+        yield
+    finally:
+        lock.close()
 
 
 def _git(*args: str) -> str:
