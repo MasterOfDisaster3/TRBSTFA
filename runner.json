@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9430000696969084,
+  "fx_rate_to_eur": 0.942499983146787,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4822,6 +4822,10 @@
     {
       "time": "2026-12-31T09:47:40+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T09:52:08+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -4830,10 +4834,10 @@
   "news_seen": {
     "AAPL": [
       "420a6ae3-b918-4c39-a54c-395febcde265",
-      "895a6401-ccbc-4deb-afe0-b194f27b89f0",
       "798a3257-54ea-3a90-9d3d-359a6a85b8fd",
       "7b926acd-6e4d-3010-a4ac-de7aa56bf1b1",
       "65940a62-a868-3d0f-bafc-ad7cea781ff2",
+      "895a6401-ccbc-4deb-afe0-b194f27b89f0",
       "3d419f96-ea17-3659-bc4c-391d0d477463",
       "187ebb75-0aef-4c7f-a3a6-829e16b772cc",
       "4a8ac7b5-09a0-3b08-8179-bb038449b7b3",
@@ -10011,7 +10015,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T09:47:40+00:00",
+    "time": "2026-12-31T09:52:08+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
