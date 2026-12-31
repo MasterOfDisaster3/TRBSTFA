@@ -75,4 +75,5 @@ def test_laden_und_einlesen_passen_zusammen(tmp_path, monkeypatch):
     assert land.tolist() == ["AU", "CA"] and x["price"][i] == pytest.approx([0.6, 6.0]) and euro["AUD"] == pytest.approx(1 / 0.62)
     assert not over[i].any() and over[-1].tolist() == [False, True]
     assert np.isfinite(x["adj"][months.get_loc(pd.Period("2007-06")), 1])
-    assert over[:, 1].argmax() == months.get_loc(pd.Period("2006-07"))  # gehandelt bis 14. Juli, danach nicht mehr verkäuflich and "100,0 %" in notes[2]
+    assert over[:, 1].argmax() == months.get_loc(pd.Period("2006-07"))  # gehandelt bis 14. Juli, danach nicht mehr verkäuflich
+    assert "100,0 %" in notes[2]
