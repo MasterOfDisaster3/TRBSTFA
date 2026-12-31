@@ -18,7 +18,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9488 EUR.
 - NVDA (abwaerts): hold – Kurs 134.85
 - AMZN (aufwaerts): hold – Kurs 270.02
 - GOOGL (abwaerts): hold – Kurs 281.25
-- META (aufwaerts): hold – Kurs 703.13
+- META (aufwaerts): hold – Kurs 703.13; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf zukünftige Aussagen des AI-Chefs und hat keinen direkten Einfluss auf den aktuellen Kurs.)
 - JPM (seitwaerts): hold – Kurs 305.29
 - XOM (aufwaerts): hold – Kurs 163.73
 - KO (aufwaerts): hold – Kurs 93.24
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9488 EUR.
 - SH (seitwaerts): hold – Kurs 33.98
 - PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 389.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Neues Roboterspielzeug von Tesla hat positive Aufmerksamkeit, aber keine direkte Kurswirkung.)
+- TSLA (seitwaerts): hold – Kurs 389.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Gary Marcus' Meinung ist keine direkte Firmen Mitteilung.)
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37
+- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen betreffen Meta, nicht AMD.)
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
 - HD (abwaerts): hold – Kurs 319.86
