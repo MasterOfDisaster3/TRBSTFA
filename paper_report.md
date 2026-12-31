@@ -4,32 +4,32 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,440.00 |
-| Marktwert Portfolio | 613.48 | 579.13 |
-| Liquidität (Cash) | 9,435.28 | 8,906.90 |
-| **Depotwert gesamt** | **10,048.76** | **9,486.03** |
+| Startkapital | 10,000.00 | 9,438.00 |
+| Marktwert Portfolio | 613.48 | 579.00 |
+| Liquidität (Cash) | 9,435.28 | 8,905.02 |
+| **Depotwert gesamt** | **10,048.76** | **9,484.02** |
 | **Performance seit Start** | **+48.76 (+0.49 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9440 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9438 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 339.98
 - MSFT (aufwaerts): hold – Kurs 462.17
-- NVDA (volatil): hold – Kurs 136.67
+- NVDA (volatil): hold – Kurs 136.67; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Prognose von Evercore beeinflusst den S&P 500 im Allgemeinen und steht noch in der Zukunft.)
 - AMZN (aufwaerts): hold – Kurs 271.84
-- GOOGL (abwaerts): hold – Kurs 282.05
-- META (aufwaerts): hold – Kurs 705.19; 1 neue Meldung(en), Sprachmodell: unveraendert (Major Legal Fight ist ein existierendes Risiko und rechtfertigt keine Eile.)
-- JPM (seitwaerts): hold – Kurs 308.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue ETF-Erwägung ohne direktes Unternehmensereignis.)
+- GOOGL (abwaerts): hold – Kurs 282.05; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direkter Einfluss auf Google durch dieses Gerichtsbeschluss.)
+- META (aufwaerts): hold – Kurs 705.19
+- JPM (seitwaerts): hold – Kurs 308.22
 - XOM (aufwaerts): hold – Kurs 161.81
 - KO (aufwaerts): hold – Kurs 94.11
 - SPY (seitwaerts): hold – Kurs 729.61
 - SH (seitwaerts): hold – Kurs 33.65
 - PSQ (abwaerts): hold – Kurs 26.76
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)
-- TSLA (seitwaerts): hold – Kurs 387.54
-- PLTR (aufwaerts): hold – Kurs 212.92; 1 neue Meldung(en), Sprachmodell: unveraendert (Meinung von Analysten ohne direkten Einfluss)
+- TSLA (seitwaerts): hold – Kurs 387.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein offizielles Firmenereignis, nur eine Meinung von Elon Musk.)
+- PLTR (aufwaerts): hold – Kurs 212.92
 - COIN (abwaerts): hold – Kurs 93.30
-- AMD (aufwaerts): hold – Kurs 473.05; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur Hinweis, kein Nachkauf (nicht im Portfolio): Die Nachricht verweist auf ein Exportkontrollen-Ereignis, das bereits eingetreten ist, und zeigt zukünftige Potenziale. Obwohl kurzfristig negativ, beeinträchtigt dies nicht die Unternehmensfundamentale im Vorfeld.)
+- AMD (aufwaerts): hold – Kurs 473.05
 - SMCI (abwaerts): hold – Kurs 26.07
 
 ## Portfolio (gehaltene Wertpapiere)
