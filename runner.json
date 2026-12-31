@@ -4790,6 +4790,10 @@
     {
       "time": "2026-12-31T09:07:12+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T09:12:21+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5412,6 +5416,7 @@
       "eba85a11-05fc-341a-9d50-282d8884ba87",
       "9bed433c-c5fe-323e-9d30-6fcccfa9d68a",
       "f36fc75d-f1e1-3206-a7f4-2f83cd3e2a74",
+      "92e506ff-4e04-32ed-b301-304a9aa00cd6",
       "80e39833-331e-342a-b1b9-588171e7200c",
       "1a8e29ad-d677-3781-80e2-43931254e5e8",
       "cc3823c7-c316-3be8-aaef-cfb37e18cef5",
@@ -5699,8 +5704,7 @@
       "0bc30d7c-8b2c-3b8d-87dd-fd7eb73f7333",
       "188b96b3-760c-3914-994d-fd010d3df997",
       "8a1b6f34-b82e-32af-a109-361c3fb25b32",
-      "40f043b1-f0ad-3531-8bd3-24f220c5404a",
-      "3f30a06d-01ee-3494-a0b9-75a2e4e70c9c"
+      "40f043b1-f0ad-3531-8bd3-24f220c5404a"
     ],
     "AMZN": [
       "b6a3b2d0-b586-3900-92bd-49bd42ccabb0",
@@ -7156,11 +7160,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "92e506ff-4e04-32ed-b301-304a9aa00cd6",
       "cd8a4a60-405d-3219-810a-3b7546193930",
       "533db92b-3442-3931-8daf-5ca006b38a32",
       "552700a9-74ca-38c8-b27f-b5f7cc1dc063",
@@ -7459,8 +7464,7 @@
       "0407b1d5-0084-3591-bb67-03a3e6712c5c",
       "fafc355d-89c8-471a-9564-b51155134cc8",
       "19473963-839a-3eb0-b93d-6b98715083f1",
-      "4daca130-18c0-4a52-84db-c71a799990e3",
-      "a23f2a95-e83a-3cda-8220-7d0724769307"
+      "4daca130-18c0-4a52-84db-c71a799990e3"
     ],
     "TSLA": [
       "99a91ce1-9071-3042-8c8f-9215571ccc14",
@@ -7990,25 +7994,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-30T18:27:28+00:00",
-      "symbol": "XOM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt XOM (Exxon, ExxonMobil) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-30T18:27:33+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Kein direkter Einfluss auf Tesla, nur potentielle Langfristauswirkungen der Chipmärkte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-30T18:27:35+00:00",
       "symbol": "PLTR",
@@ -9907,6 +9892,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T09:11:55+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T09:12:12+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Neuigkeit betrifft weitere Anbieten und war bereits bekannt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9978,7 +9982,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T09:07:12+00:00",
+    "time": "2026-12-31T09:12:21+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
