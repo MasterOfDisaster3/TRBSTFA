@@ -215,9 +215,10 @@ def aktien(wide: dict, mitglied: np.ndarray, spy: np.ndarray, tage: pd.DatetimeI
     out, darf = {}, mitglied & np.asarray(tage >= ab)[:, None]
     for j in np.flatnonzero(darf.any(axis=0)):
         i = np.flatnonzero(np.isfinite(felder["close"][:, j]) & np.isfinite(felder["open"][:, j]))
-        if len(i) < 300:
+        reif = darf[i, j] & (np.arange(len(i)) >= 299)  # gekauft wird erst ab dem 300. Kurstag, gezählt nur bis zum jeweiligen Tag
+        if not reif.any():
             continue
-        out[int(j)] = i, r.Aktie(*(felder[k][i, j] for k in ("open", "high", "low", "close")), np.nan_to_num(felder["volume"][i, j]), darf[i, j],
+        out[int(j)] = i, r.Aktie(*(felder[k][i, j] for k in ("open", "high", "low", "close")), np.nan_to_num(felder["volume"][i, j]), reif,
                                  np.nan_to_num(staerke[i, j]), np.nan_to_num(rang[i, j]), markt[i], kurz[i], spy[i], woche[i])
     return out
 
@@ -348,9 +349,8 @@ def lies(datei: Path, tage: pd.DatetimeIndex | None = None) -> pd.DataFrame:
 
 def breit(frames: dict[str, pd.DataFrame], tage: pd.DatetimeIndex) -> dict[str, pd.DataFrame]:
     wide = {k: pd.DataFrame({s: d[k] for s, d in frames.items()}).reindex(tage).astype(float) for k in ("open", "high", "low", "close", "volume")}
-    # Nur Lücken von höchstens drei Tagen füllen, nicht über das Ende hinaus
-    lebt = wide["close"].bfill().notna()
-    return {k: v.ffill(limit=3).where(lebt) for k, v in wide.items()}
+    # Höchstens drei fehlende Tage füllen, auch am Ende: Ob eine Aktie dort aufhört, weiß am selben Tag niemand
+    return {k: v.ffill(limit=3) for k, v in wide.items()}
 
 
 def grenzen(e: dict) -> str:
@@ -373,7 +373,7 @@ def main_aktien(folder: Path) -> str:
 def main_neu(folder: Path, namen: list[str]) -> str:
     spy = lies(folder / "kurse" / "SPY.csv.gz").loc[:BIS, "close"]
     frames = {urllib.parse.unquote(p.name[:-7]): lies(p).loc[:BIS] for p in sorted((folder / "kurse-neu").glob("*.csv.gz"))}
-    wide = breit({s: d for s, d in frames.items() if len(d) > 300 and s != "SPY"}, spy.index)
+    wide = breit({s: d for s, d in frames.items() if s != "SPY"}, spy.index)
     fehler = md.clean(wide)
     dabei = wide["close"].notna().to_numpy()
     zins = zins_je_tag(folder / "trader" / "fonds" / "%5EIRX.csv.gz", spy.index)
@@ -386,7 +386,7 @@ def indexfonds(frames: dict[str, pd.DataFrame], tage: pd.DatetimeIndex, zins: np
     """Jeder Fonds hat einen festen gleichen Anteil und liegt ohne Signal in Geld. Vergleich: alle Fonds der Gruppe gleich gewichtet."""
     wide = breit(frames, tage)
     dabei = wide["close"].notna().to_numpy()
-    papiere = aktien(wide, dabei, wide["close"].iloc[:, 0].ffill().bfill().to_numpy(), tage, ab="1900-01-01")
+    papiere = aktien(wide, dabei, wide["close"].iloc[:, 0].ffill().to_numpy(), tage, ab="1900-01-01")
     handel, erster = handeln(papiere, r.FONDS, 1), int(np.searchsorted(tage, pd.Timestamp(ab)))
     rend = wide["close"].pct_change(fill_method=None).to_numpy()
     markt = np.nan_to_num(np.nanmean(np.where(np.isfinite(rend).any(axis=1)[:, None], rend, 0.0), axis=1))

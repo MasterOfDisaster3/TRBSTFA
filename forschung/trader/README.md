@@ -446,5 +446,20 @@ python forschung/trader/geldregeln.py ORDNER
 python forschung/trader/meldungen_bauen.py QUELLE ORDNER/trader/13f-alle && python forschung/trader/folgen.py ORDNER
 ```
 
-Die Selbsttests prüfen auch, dass aus reinem Zufall kein Gewinn wird. Beim Bauen fiel damit ein Fehler auf: Waren die künstlichen Tageshochs zu klein, fehlten
+Die Selbsttests prüfen auch, dass aus reinem Zufall kein Gewinn wird und dass später angehängte Zeilen weder Auswahl noch Signale davor ändern (`test_stichtag.py`). Beim Bauen fiel damit ein Fehler auf: Waren die künstlichen Tageshochs zu klein, fehlten
 die Fehlausbrüche, und die Turtles sahen gut aus.
+
+## Nachtrag 15: Auswahl und Signale nur mit dem Wissen des Tages
+
+Nach allen Rechnungen geändert, deshalb gelten die Zahlen in [ERGEBNIS.md](ERGEBNIS.md) für den früheren Stand. Nichts davon ist neu gerechnet. Die früheren
+Nachträge bleiben, wie sie festgelegt waren, wo sie sich widersprechen, gilt ab jetzt dieser.
+
+- Die 95 % Kursabdeckung einer Indexzeit zählt nur bis zum jeweiligen Tag, nicht über die ganze Zeit im Index.
+- Kurssprünge um mehr als das Dreifache werden am Tag selbst zurückgehalten, ohne auf den nächsten Tag zu schauen. Echte Sprünge zählen dadurch einen Tag später.
+- Fehlende Tage werden höchstens drei Tage lang aufgefüllt, auch wenn die Aktie dort endet. Mindestlängen zählen nur bis zum jeweiligen Tag, gekauft wird ab dem 300. Kurstag.
+- Die Ranglisten sind vom Anfang her gezählt, neue Tage verschieben keine alte.
+- Meldungen: Es gilt die erste Einreichung eines Quartals, spätere Berichtigungen nicht. Verglichen wird mit dem jüngsten früheren Quartal, das am Meldetag vorlag.
+- Ein nachgekaufter Wert ohne Kurs wird sofort zum letzten bekannten verkauft, auch wenn er später wieder Kurse hat.
+
+Weiterhin mit Wissen von später, offen: die von Hand gepflegte Liste falscher Kürzel (`FALSE_FIRMS`, `kursfehler.json`), die Zuordnung von CUSIP zu Kürzel, die
+rückwirkende Bereinigung der Kurse um Splits und Dividenden durch die Quelle und die fehlenden verschwundenen Firmen.

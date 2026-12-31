@@ -134,7 +134,7 @@ def sammeln(wide: dict, mitglied: np.ndarray, kosten: float, kerne: int = tr.KER
     auftraege = []
     for j in np.flatnonzero(darf.any(axis=0)):
         i = np.flatnonzero(np.isfinite(np.column_stack([f[:, j] for f in felder.values()])).all(axis=1))
-        if len(i) > 30:
+        if len(i) > 20:  # ein Kauf braucht 20 Kurstage, kürzere Reihen können keinen haben
             auftraege.append((i, *(felder[x][i, j] for x in ("open", "high", "low", "close")), darf[i, j], kosten))
     if kerne > 1:
         with ProcessPoolExecutor(kerne) as pool:

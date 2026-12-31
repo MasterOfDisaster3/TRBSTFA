@@ -1,4 +1,8 @@
-# Ergebnis: Strategien erfolgreicher Trader
+# Bekannte Trader-Regeln: In den untersuchten US-Tests kein belastbarer Vorteil für den Bot
+
+**Vorbehalt, ergänzt nach einer Prüfung der Rechnung:** Alle Zahlen hier stammen aus dem Programmstand mit späterem Wissen in Auswahl und Bereinigung. Das ist behoben
+([README.md](README.md), Nachtrag 15), die Zahlen sind aber **nicht neu gerechnet**. Dazu fehlen viele verschwundene Firmen. Die Studie zeigt, dass hier kein Vorteil belegt
+wurde, nicht, dass keine dieser Regeln je besser als Kaufen und Halten sein kann.
 
 Gerechnet am 29.12.2026 nach dem Prüfplan in [README.md](README.md), Stand `dfe2b09`, jedes Programm genau einmal, Selbsttests 11 von 11 bestanden.
 
@@ -13,7 +17,7 @@ Die Wiederholung auf anderen Aktien und die Jahre ab 2024 blieben deshalb zu.
 
 **Fondsmanagern des Jahres zu folgen bringt nichts.** Vor dem Preis lagen ihre Fonds im Schnitt 7,2 Punkte pro Jahr vorn, danach 0,7 zurück. Von 53 weiteren Fonds mit bekannter Strategie schlugen 3 den S&P 500.
 
-**Keine der sechs berühmten Geldregeln schlägt schlichtes Halten.** Der eng nachgezogene Stop schadet belegt, weil er ständig neue Kosten auslöst. Nachkaufen bringt nichts, weder bei Verlierern noch bei Gewinnern.
+**Bei keiner der sechs berühmten Geldregeln ist belegt, dass sie schlichtes Halten schlägt.** Der eng nachgezogene Stop schadet belegt, weil er ständig neue Kosten auslöst. Für Nachkaufen ist kein Vorteil belegt, weder bei Verlierern noch bei Gewinnern.
 
 ## 1. Regeln auf Aktien des S&P 500, 2005 bis 2023
 
@@ -396,7 +400,7 @@ nicht 23, weil der angefangene Winter 2003 mitläuft.
    hält, verliert auf Aktien nachweislich.
 3. **Der Vorsprung ist verschwunden, falls es ihn gab.** Alle fünf lagen bis Mitte 2014 vorn und danach nicht mehr.
 4. **Viele Gewinner heißt nicht Gewinn.** Connors' Regeln gewinnen bis zu 71 % der Trades, verlieren aber beim Verlust mehr als sie sonst gewinnen.
-5. **Nachmachen, was Berühmte kaufen, bringt höchstens den Markt.** Das zeigen die Fonds, die es mit echtem Geld tun, und die Nachrechnung mit den Meldungen selbst. Auch wer zuletzt vorn lag, ist kein besserer Wegweiser.
+5. **Für das Nachmachen, was Berühmte kaufen, ist kein Vorsprung vor dem Markt belegt,** weder bei den Fonds, die es mit echtem Geld tun, noch in der Nachrechnung mit den Meldungen. Auch dem zuletzt Besten zu folgen, belegte keinen.
 6. **Rückrechnungen im Internet zählen erst ab dem Tag, an dem sie erschienen.** Von 13 bekannten Fondsdepots brachte danach eines mehr als der S&P 500, mit größerem Rückgang. Das einzige auffällige hielt auf anderen Jahren nicht.
 7. **Eine Regel hat gehalten, aber nicht dort, wo der Bot handelt.** Die Weihnachtsrallye besteht in Japan und Asien-Pazifik, bei US-Aktien seit 1999 nicht. Sell in May, Monatswechsel, Feiertage und Montag brachten nach
    ihrem Erscheinen und nach Kosten nichts Belegbares. Das gilt für Sell in May und Monatswechsel auch
@@ -408,8 +412,16 @@ nicht 23, weil der angefangene Winter 2003 mitläuft.
 11. **Der Umgang mit der Position macht aus einem beliebigen Kauf keinen guten.** Stops, Ziele, Verbilligen und Aufstocken verschieben nur, wie oft und wie hoch man gewinnt. Unterm Strich zählt, wie viel man handelt: Wer alle paar Wochen
     ausgestoppt wird, zahlt das mit rund vier Punkten pro Jahr.
 
+## Schluss
+
+In den untersuchten US-Tests hat keine der Regeln einen belastbaren Vorteil für den Bot gezeigt. Einzelne Regeln, Fonds und Depots lagen in ihrem Zeitraum vor dem S&P 500,
+ohne dass daraus Können belegt wäre. Die Weihnachtsrallye ist außerhalb der USA belegt. Ein Grund, eine der vier vom Bot abgelehnten Regeln zu aktivieren, ergibt sich nicht.
+
 ## Was es nicht beweist
 
+- **Nicht stichtagsgetreu nachgerechnet.** Mit dem korrigierten Programm können die Zahlen anders ausfallen. Ein Vergleich mit Kaufen und Halten über dieselben Tage, mit
+  gleichem Startkapital und gleicher Währung und mit Handelskosten und Steuern getrennt ist offen, weil dafür keine Kurse vorliegen, die zulässig genutzt werden können.
+  Alle Ergebnisse sind vor Steuern.
 - **Nicht mit den Zahlen des Bots vergleichen.** Hier steigt jede Regel so aus, wie es der Trader beschreibt. Im Paper-Trading und in der Gegenprobe des Bots gelten immer Stop und Ziel
   im Verhältnis 2:1, der Ausstieg der Regel kommt nur dazu. Trendfolge, die Gewinne lange laufen lässt, ist dort eine andere Strategie.
 - Bei kleineren, wilderen Firmen kann es anders sein. Minervini und Kullamägi handeln dort. Der Maßstab dafür fehlt: Pleitegegangene kleine Firmen haben wir nicht.

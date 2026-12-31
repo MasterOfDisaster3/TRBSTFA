@@ -71,7 +71,7 @@ class Signale(unittest.TestCase):
         tage = spy.index
         wide = tr.breit({s: d.loc[:tage[-1]] for s, d in frames.items()}, tage)
         md.clean(wide)
-        dabei = md.trusted(pd.DataFrame(True, tage, wide["close"].columns), wide["close"]).to_numpy()
+        dabei = md.trusted(wide["close"].notna().cummax(), wide["close"]).to_numpy()  # im Index ab dem ersten Kurs
         handel = tr.handeln(tr.aktien(wide, dabei, spy.to_numpy(), tage), {**r.AKTIEN, **r.FONDS}, kerne=1)
         depots = [tr.clenow(wide, dabei, tr.marktlage(spy.to_numpy())[0], tage, 0.001, 520)[0], tr.hoch52(wide, dabei, tage, 0.001, 520)[0]]
         return dabei, handel, depots

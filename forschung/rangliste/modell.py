@@ -37,14 +37,12 @@ def read_prices(folder: Path):
         d = d[~d.index.duplicated(keep="last")]
         (extra if name in {"SPY", "RSP", "^VIX", *SECTOR_ETFS} else frames)[name] = d
     days = extra["SPY"].index
-    frames = {s: d for s, d in frames.items() if d.index.isin(days).sum() > 260}
+    frames = {s: d for s, d in frames.items() if d.index.isin(days).any()}
     ratio = {s: d["adj"] / d["close"] for s, d in frames.items()}
     wide = {k: pd.DataFrame({s: d[k] * ratio[s] for s, d in frames.items()}).reindex(days) for k in ("open", "high", "low", "close")}
     wide["volume"] = pd.DataFrame({s: d["volume"] for s, d in frames.items()}).reindex(days)
-    # einzelne fehlende Tage auffüllen, aber nicht über das Ende einer Aktie hinaus
-    last = wide["close"].apply(pd.Series.last_valid_index)
-    alive = pd.DataFrame(days.to_numpy()[:, None] <= last.to_numpy()[None, :], days, wide["close"].columns)
-    wide = {k: v.ffill(limit=3).where(alive).astype(float) for k, v in wide.items()}
+    # Höchstens drei fehlende Tage auffüllen, auch am Ende: Ob eine Aktie dort aufhört, weiß am selben Tag niemand
+    wide = {k: v.ffill(limit=3).astype(float) for k, v in wide.items()}
     adj = pd.DataFrame({s: d["adj"] for s, d in extra.items()}).reindex(days).ffill()
     return wide, adj
 
@@ -64,7 +62,7 @@ def member_table(members, days, symbols) -> tuple[pd.DataFrame, pd.Series]:
 
 
 def trusted(member: pd.DataFrame, close: pd.DataFrame) -> pd.DataFrame:
-    """Streicht Indexzeiten ab 2005, deren Kurse nicht zur Firma gehören oder zu große Lücken haben."""
+    """Streicht ab 2005 Tage, an denen die Kurse nicht zur Firma gehören oder die Indexzeit bis dahin zu große Lücken hat."""
     out = member.copy()
     for s, start in FALSE_FIRMS.items():
         if s in out:
@@ -75,15 +73,15 @@ def trusted(member: pd.DataFrame, close: pd.DataFrame) -> pd.DataFrame:
         edge = np.flatnonzero(np.diff(np.concatenate([[False], m[:, j], [False]]).astype(int)))
         for a, b in zip(edge[::2], edge[1::2]):
             a = max(a, since)
-            if a < b and has[a:b, j].mean() < 0.95:
-                m[a:b, j] = False
+            if a < b:  # nur die Abdeckung bis zum jeweiligen Tag zählt, spätere Lücken kennt an ihm niemand
+                m[a:b, j] &= np.cumsum(has[a:b, j]) >= 0.95 * np.arange(1, b - a + 1)
     return pd.DataFrame(m, out.index, out.columns)
 
 
 def clean(wide) -> int:
-    """Offensichtliche Datenfehler: Sprung um mehr als das Dreifache, der am nächsten Tag zurückgeht."""
-    r = np.log(wide["close"]).diff()
-    bad = (r.abs() > np.log(3)) & ((r + r.shift(-1)).abs() < 0.3)
+    """Sprung um mehr als das Dreifache: Der Tag bleibt leer, weil erst der nächste zeigt, ob der Kurs stimmt. Ein echter Sprung zählt so einen Tag später."""
+    log = np.log(wide["close"])
+    bad = (log.diff().abs() > np.log(3)) & ~(log.diff(2).abs() < 0.3)  # die Rückkehr nach einem falschen Kurs ist kein neuer Fehler
     for k in ("open", "high", "low", "close"):
         wide[k][bad] = np.nan
         wide[k] = wide[k].ffill(limit=1)
@@ -127,7 +125,9 @@ class Panel:
         feats, market, group, extra = mk.build(o, h, l, c, v, self.member, spy, adj["^VIX"], adj[SECTOR_ETFS])
         self.raw = feats
         start = int(np.searchsorted(self.days, pd.Timestamp(f"{first_year}-01-01")))
-        self.weeks = np.arange(len(self.days) - 1, max(start, 260) - 1, -STEP)[::-1]  # der letzte Tag ist immer dabei
+        # Vom Anfang her gezählt, damit neue Tage keine alte Rangliste verschieben. Der letzte Tag ist immer dabei.
+        grid = np.arange(max(start, 260), len(self.days), STEP)
+        self.weeks = np.union1d(grid, [len(self.days) - 1])
         m = self.member.to_numpy()[self.weeks]
         self.row_week, self.row_stock = np.nonzero(m)
         pick = lambda f: mk.rank_row(f.to_numpy()[self.weeks], m)[self.row_week, self.row_stock]

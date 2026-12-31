@@ -29,6 +29,7 @@ ZEHN, NEU_GEWICHT, NEU_TAGE = 10, 0.02, 252
 def lies_meldungen(datei: Path, kuerzel: pd.DataFrame) -> pd.DataFrame:
     """Eine Zeile je Verwalter, Quartal und Wertpapier: nur Aktien, keine Optionen, keine verkauften Positionen."""
     d = pd.read_csv(datei, dtype={"cusip": str, "put_call": str}, parse_dates=["period", "filed"], low_memory=False)
+    d = d[d["filed"] == d.groupby(["fund_slug", "period"])["filed"].transform("min")]  # Berichtigungen kennt am ersten Meldetag niemand
     gesamt = d[d["value_usd"] > 0].groupby(["fund_slug", "period"])["value_usd"].sum()
     d = d[d["put_call"].isna() & (d["shares"] > 0) & (d["value_usd"] > 0) & d["share_type"].fillna("SH").eq("SH")]
     d = d.groupby(["fund_slug", "period", "filed", "cusip"], as_index=False).agg(value_usd=("value_usd", "sum"), issuer=("issuer", "first"))
@@ -39,16 +40,18 @@ def lies_meldungen(datei: Path, kuerzel: pd.DataFrame) -> pd.DataFrame:
 
 
 def berichte(d: pd.DataFrame) -> dict[str, list[tuple[pd.Timestamp, pd.DataFrame, set]]]:
-    """Je Verwalter (Meldetag, Positionen, Firmen im Quartal davor) nach Meldetag. Kommt ein älteres Quartal später nach, zählt es nicht mehr."""
+    """Je Verwalter (Meldetag, Positionen, Firmen im Quartal davor) nach Meldetag. Kommt ein älteres Quartal später nach, zählt es nicht mehr.
+    Verglichen wird mit dem jüngsten früheren Quartal, das am Meldetag schon eingereicht war."""
     out = {}
     for name, g in d.groupby("fund_slug"):
         quartale = {p: x for p, x in g.groupby("period")}
-        liste, neuestes, vorige = [], pd.Timestamp.min, sorted(quartale)
+        liste, neuestes = [], pd.Timestamp.min
         for p, x in sorted(quartale.items(), key=lambda q: (q[1]["filed"].iloc[0], q[0])):
             if p > neuestes:
-                i = vorige.index(p)
-                davor = quartale[vorige[i - 1]] if i else None
-                liste.append((x["filed"].iloc[0], x.sort_values("value_usd", ascending=False),
+                gemeldet = x["filed"].iloc[0]
+                bekannt = [q for q, y in quartale.items() if q < p and y["filed"].iloc[0] <= gemeldet]
+                davor = quartale[max(bekannt)] if bekannt else None
+                liste.append((gemeldet, x.sort_values("value_usd", ascending=False),
                               None if davor is None else set(davor["cusip"]) | set(davor["kuerzel"].dropna())))
                 neuestes = p
         out[name] = liste
@@ -109,10 +112,17 @@ def neue_kaeufe(liste: list, tage: pd.DatetimeIndex, spalte: dict[str, int], leb
     return out, fehlt
 
 
+def verkaufstag(close: np.ndarray, t: int, j: int) -> int:
+    """Nach einem Jahr, oder am ersten Tag ohne Kurs zum letzten bekannten. Ob der Kurs je wiederkommt, weiß man dann nicht."""
+    ende = min(t + NEU_TAGE, len(close) - 1)
+    ohne = np.flatnonzero(~np.isfinite(close[t + 1:ende + 1, j]))
+    return t + 1 + int(ohne[0]) if len(ohne) else ende
+
+
 def kaufdepot(kaeufe: list, close: np.ndarray, zins: np.ndarray, kosten: float = tr.KOSTEN) -> tuple[np.ndarray, np.ndarray]:
     summe, anteil = np.zeros(len(close)), np.zeros(len(close))
     for t, j in kaeufe:
-        ende = min(t + NEU_TAGE, len(close) - 1, int(np.flatnonzero(np.isfinite(close[:, j]))[-1]))
+        ende = verkaufstag(close, t, j)
         if ende <= t:
             continue
         c = pd.Series(close[:, j]).ffill().to_numpy()
@@ -127,8 +137,7 @@ def auswerten(name: str, ueber: np.ndarray, markt: np.ndarray, zins: np.ndarray,
 
 
 def zusammenlegen(reihen: dict[str, pd.Series], tage: pd.DatetimeIndex) -> pd.DataFrame:
-    close = pd.DataFrame(reihen).reindex(tage)
-    return close.ffill(limit=3).where(close.bfill().notna())
+    return pd.DataFrame(reihen).reindex(tage).ffill(limit=3)
 
 
 def rechnen(d: pd.DataFrame, close: pd.DataFrame, spy: pd.Series, zins: np.ndarray, auswaehler=AUSWAEHLER) -> tuple[list[dict], list[dict]]:
@@ -159,7 +168,7 @@ def rechnen(d: pd.DataFrame, close: pd.DataFrame, spy: pd.Series, zins: np.ndarr
         anzahl = len(kaeufe) - (fehlt if e is not None else 0)
         ueber, _ = kaufdepot(kaeufe, c, zins)
         index = np.cumprod(1 + markt)
-        je = [voll[b, j] / voll[t, j] - index[b] / index[t] for t, j in kaeufe if (b := min(t + NEU_TAGE, len(c) - 1)) > t]
+        je = [voll[verkaufstag(c, t, j), j] / voll[t, j] - index[b] / index[t] for t, j in kaeufe if (b := min(t + NEU_TAGE, len(c) - 1)) > t]
         gruppe.append(auswerten("neue Käufe ab 2 % des Depots, ein Jahr gehalten", ueber, markt, zins, tage, min(t for t, _ in kaeufe), kaeufe=anzahl,
                                 deckung=anzahl / (anzahl + fehlt), je_kauf=float(np.mean(je)), besser=float(np.mean(np.array(je) > 0))))
         (haupt if e is None else ansicht).extend(gruppe if e is None else [{**g, "name": f"{g['name']}, Lücken durch SPY ersetzt"} for g in gruppe])
