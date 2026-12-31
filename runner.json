@@ -112,7 +112,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9454000066267872,
+  "fx_rate_to_eur": 0.9452999695628259,
   "last_equity": 10048.758485027312,
   "equity_curve": [
     {
@@ -4770,6 +4770,10 @@
     {
       "time": "2026-12-31T08:42:07+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T08:47:13+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -5381,6 +5385,7 @@
       "0c0910e3-09e0-33ef-8ac5-01b24da18110"
     ],
     "NVDA": [
+      "5dac78a2-e908-3ac6-870f-4b907457f5aa",
       "b2d9660c-b830-33a3-99da-b1212e334f26",
       "15b3cc40-92f4-30c9-9122-c66fb4749a33",
       "1284eec2-a082-366e-a6e9-40f38f6bb349",
@@ -5396,11 +5401,11 @@
       "cc3823c7-c316-3be8-aaef-cfb37e18cef5",
       "bc7c7f19-d738-3227-95c5-31c76802584c",
       "bcd575a8-cb8d-34f2-954d-0e3cedfa049b",
-      "137e5828-b971-37b8-84da-ec77cf408a6b",
       "a94a5cd5-f157-3161-bdfe-5b130980097b",
       "f3dd67ae-7f84-3a78-82db-d35ded47666b",
       "9f00ad4c-ade4-344f-81d1-026a3a26f099",
       "798a3257-54ea-3a90-9d3d-359a6a85b8fd",
+      "137e5828-b971-37b8-84da-ec77cf408a6b",
       "e9a8efb9-9afe-3f0f-b5fe-643e84bfb8df",
       "f5b4b4e3-9d20-371d-a57b-dc3bb28bc38a",
       "e9f607de-ee45-33ad-a839-0a093f8fce3c",
@@ -5679,8 +5684,7 @@
       "188b96b3-760c-3914-994d-fd010d3df997",
       "8a1b6f34-b82e-32af-a109-361c3fb25b32",
       "40f043b1-f0ad-3531-8bd3-24f220c5404a",
-      "3f30a06d-01ee-3494-a0b9-75a2e4e70c9c",
-      "73604a15-b101-4e59-8322-9469defd8b6a"
+      "3f30a06d-01ee-3494-a0b9-75a2e4e70c9c"
     ],
     "AMZN": [
       "b6a3b2d0-b586-3900-92bd-49bd42ccabb0",
@@ -7971,15 +7975,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-30T18:27:27+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2026-12-30T18:27:28+00:00",
       "symbol": "XOM",
       "decision": "nicht_gefragt",
@@ -9886,6 +9881,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T08:46:51+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Positiver Marktstimmungseffekt und keine direkten negativen Faktoren.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -9957,7 +9962,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T08:42:07+00:00",
+    "time": "2026-12-31T08:47:13+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
