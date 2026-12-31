@@ -16,10 +16,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9454 EUR.
 - AAPL (aufwaerts): hold – Kurs 339.98
 - MSFT (aufwaerts): hold – Kurs 462.17
 - NVDA (volatil): hold – Kurs 136.67
-- AMZN (aufwaerts): hold – Kurs 271.84; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Nachricht bezieht sich auf ein potenzielles Geschäftspotenzial und hat keinen direkten Kurseinfluss.)
+- AMZN (aufwaerts): hold – Kurs 271.84
 - GOOGL (abwaerts): hold – Kurs 282.05
 - META (aufwaerts): hold – Kurs 705.19
-- JPM (seitwaerts): hold – Kurs 308.22; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Celestica hat mehr von JPMorgan abhängig, was potenzielle positive Auswirkungen auf JPM haben könnte.)
+- JPM (seitwaerts): hold – Kurs 308.22
 - XOM (aufwaerts): hold – Kurs 161.81
 - KO (aufwaerts): hold – Kurs 94.11
 - SPY (seitwaerts): hold – Kurs 729.61

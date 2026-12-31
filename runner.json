@@ -5042,6 +5042,10 @@
     {
       "time": "2026-12-31T14:22:35+00:00",
       "equity": 10048.76
+    },
+    {
+      "time": "2026-12-31T14:27:33+00:00",
+      "equity": 10048.76
     }
   ],
   "start_capital": 10000.0,
@@ -6258,6 +6262,7 @@
     ],
     "GOOGL": [
       "7264f039-20b9-3d33-b60f-c3620989db10",
+      "bb4785d5-8ed0-4614-aad5-fba30deb794b",
       "83a36232-d382-3ae6-b1c4-dcdc88efc296",
       "0312ae18-bdae-309f-9a0a-f41ad8b95542",
       "daba1ec3-ea81-4cbd-8053-2d33b2851b18",
@@ -6555,8 +6560,7 @@
       "a0eb64cb-3ff3-3222-a2ac-3e4406654f97",
       "ac8cc758-1aea-31e0-9614-023e16a376a4",
       "f18fe5d3-2736-3a1e-8e03-8ca9e09fae11",
-      "c151d334-eaba-361d-8f2e-e4a9627d703d",
-      "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f"
+      "c151d334-eaba-361d-8f2e-e4a9627d703d"
     ],
     "META": [
       "9fc500de-d123-4424-9010-12bcb5930c4b",
@@ -7426,11 +7430,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "bb4785d5-8ed0-4614-aad5-fba30deb794b",
       "10a526c7-9d75-44e8-8f82-5f2817b84733",
       "faa66012-91b6-37a5-b529-ffe3fb249297",
       "5ecaff88-ae85-3c0c-b898-98deb8c4c4c4",
@@ -7444,12 +7449,12 @@
       "eaab67ee-d2e5-369a-963e-62dcf586cc28",
       "2aad317f-713e-3269-af8c-6d8ed81c3de5",
       "c379d452-a4c0-4ae6-9aed-0e3835c810d4",
-      "1469a781-5291-36f8-9ffd-182a30327234",
       "83a36232-d382-3ae6-b1c4-dcdc88efc296",
       "96a07226-fd69-370f-b69e-8b4ce6c82de5",
       "ea91764a-0191-3f41-af21-f682ddfa2c03",
       "662a55ba-4fa4-495a-95c7-a1fa673bb373",
       "a6f31fff-8a93-322a-8c6b-4085015005a2",
+      "1469a781-5291-36f8-9ffd-182a30327234",
       "2e9ed7f0-f72a-360f-aa6b-7fd1912d65fc",
       "01a67065-ec6b-32f4-8f08-ed18647a949f",
       "d3eb4332-c5f7-3745-8a81-744d7b28c089",
@@ -7729,8 +7734,7 @@
       "50060188-4439-3630-9da9-0774f972f06d",
       "414cb033-a8ea-39ae-85d5-6394ee119492",
       "4e7b1454-7227-394b-b22c-39380243c83b",
-      "5321c5fc-5cfb-3951-9ee4-a07a0cf71b97",
-      "d870c290-d96e-4f63-b251-d25bbba9fe05"
+      "5321c5fc-5cfb-3951-9ee4-a07a0cf71b97"
     ],
     "TSLA": [
       "d9c4628b-c854-33a1-8d7c-c6301365ed78",
@@ -8296,26 +8300,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T05:17:20+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "Prognosen und Meinungen von Analysten, keine direkten Firmenereignisse.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T05:46:49+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Kein offizielles Firmenereignis, sondern Meinung von IREN Co-CEO.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T05:46:52+00:00",
       "symbol": "NVDA",
@@ -10207,6 +10191,24 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2026-12-31T14:27:20+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2026-12-31T14:27:28+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10290,7 +10292,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T14:22:35+00:00",
+    "time": "2026-12-31T14:27:33+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
