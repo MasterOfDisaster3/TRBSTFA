@@ -29,8 +29,8 @@ BEKANNT = (
     "Ausbrüche auf neue Hochs waren auf Tageskerzen in allen Marktlagen am schwächsten, Trendfolge mit Durchschnitten seitwärts klar negativ.",
     "Rücksetzer mit kurzem RSI (2 bis 5 Tage) schnitten noch am besten ab, vor allem im Aufwärtstrend. Belegt ist der Vorteil nicht.",
     "Keine getestete Regel schlug einfaches Halten aller Indexaktien (rund 12 % im Jahr).",
-    "26 bekannte Lagen (RSI, neue Hochs und Tiefs, Kurslücken, Bollinger, MACD, Ichimoku, Fibonacci, Kreuzungen, Volumen, Panik) mit je vier Stops "
-    "auf 35 Aktien, 2017 bis 2023: Mit Ziel im doppelten Abstand des Stops ist keine belegt. Weitere Stops machen es schlechter.",
+    "26 bekannte Lagen (RSI, Hochs und Tiefs, Kurslücken, Bollinger, MACD, Ichimoku, Fibonacci, Kreuzungen, Volumen, Panik) auf 35 Aktien, 2017 bis 2023: "
+    "Mit Ziel im doppelten Abstand des Stops ist keine belegt, weitere Stops machen es schlechter.",
     "Kauf nach Kursverlusten (5 % Minus in drei Tagen, RSI 2 unter 10 mit und ohne hohen Umsatz, 20 % unter dem Hoch mit Wende, Wochenverlust nach starkem Halbjahr, "
     "Verlust am Freitag): auf 301 bis 585 neuen Aktien nicht belegt, nach Kosten -0,7 bis +0,4 % gegen den Markt, auch bei 20 oder 60 Tagen Haltedauer. Was wie eine "
     "Erholung aussieht, ist meist die des ganzen Markts oder kommt aus 2008/09 und 2020.",
@@ -41,7 +41,8 @@ BEKANNT = (
     "Firmendaten bei großen US-Aktien: Ranglisten und Körbe aus Quartalszahlen, Käufe von Vorständen, Pflichtmeldungen (8-K), geänderte Berichtstexte, "
     "Kauf vor dem Quartalsbericht oder nach starken Zahlen: nichts belegt. Trendregeln für Fonds senken den Rückgang, aber auch die Rendite.",
     "153 veröffentlichte Signale in 14 Ländern, starke kleine Firmen in Europa, Aktien mit Leerverkäufern meiden, Führungskräften in Schweden nachkaufen, einen "
-    "Monat vor der Dividende kaufen: nach Kosten nichts belegt. Am besten waren kleine Firmen, +3,1 % im Jahr mit 270 Aktien, aber -4,1 % mit den 20 stärksten.",
+    "Monat vor der Dividende kaufen: nach Kosten nichts belegt. Am besten waren kleine Firmen, +3,1 % im Jahr mit 270 Aktien, aber -4,1 % mit den 20 stärksten. "
+    "In Australien und Kanada nicht belegt (+0,6 %), diese Kurse sind verbraucht.",
     "Kurssturz ohne Pflichtmeldung und Rücksetzer nach guten Quartalszahlen: auf 200 Aktien auffällig, auf 532 anderen nicht bestätigt. Auch Inhalt der Meldung, "
     "volle Berichtstage und Vergleich mit Wettbewerbern (35 Vermutungen) brachten nichts. Nicht mit anderen Schwellen wiederholen.",
     "Rangliste aller Indexaktien aus 43 Kurskennzahlen (Renditen, Schwankung, Beta, Marktbreite, VIX): kein Vorteil. Nach Sprungtagen mit hohem Umsatz wird es unruhiger, eine Richtung gibt es nicht.",
