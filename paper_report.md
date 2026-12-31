@@ -4,32 +4,32 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,450.00 |
-| Marktwert Portfolio | 613.48 | 579.74 |
-| Liquidität (Cash) | 9,435.28 | 8,916.34 |
-| **Depotwert gesamt** | **10,048.76** | **9,496.08** |
+| Startkapital | 10,000.00 | 9,446.00 |
+| Marktwert Portfolio | 613.48 | 579.49 |
+| Liquidität (Cash) | 9,435.28 | 8,912.56 |
+| **Depotwert gesamt** | **10,048.76** | **9,492.06** |
 | **Performance seit Start** | **+48.76 (+0.49 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | +0.31 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9450 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9446 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 339.98; 1 neue Meldung(en), Sprachmodell: unveraendert (Spezifische AI-Erforderlichkeiten für Apple haben keinen sichtbaren Kurseinfluss.)
-- MSFT (aufwaerts): hold – Kurs 462.17
+- AAPL (aufwaerts): hold – Kurs 339.98; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeilen beziehen sich auf ETFs und nicht direkt auf Apple. Das Lagebild zeigt keine klaren negative Trends.)
+- MSFT (aufwaerts): hold – Kurs 462.17; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt beeinflussenden Ereignisse oder Kursrelevantes vorhanden.)
 - NVDA (volatil): hold – Kurs 136.67
 - AMZN (aufwaerts): hold – Kurs 271.84
 - GOOGL (abwaerts): hold – Kurs 282.05
 - META (aufwaerts): hold – Kurs 705.19
-- JPM (seitwaerts): hold – Kurs 308.22; 1 neue Meldung(en), Sprachmodell: unveraendert (Aktie nicht im Portfolio und Schlagzeile vergleicht JPM mit BAC, was keinen direkten Einfluss auf JPM hat.)
-- XOM (aufwaerts): hold – Kurs 161.81
+- JPM: kein aktueller Kurs (The read operation timed out)
+- XOM: keine Kursdaten (<urlopen error _ssl.c:993: The handshake operation timed out>)
 - KO (aufwaerts): hold – Kurs 94.11
-- SPY (seitwaerts): hold – Kurs 729.61
+- SPY (seitwaerts): hold – Kurs 729.61; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine eindeutig kursrelevanten Nachrichten.)
 - SH (seitwaerts): hold – Kurs 33.65
 - PSQ (abwaerts): hold – Kurs 26.76
 - ANT (ipo): hold – IPO: kaufen – Rücksetzer in die Kaufzone 147.82–153.57 bei intaktem IPO-Trend (Anker 115.22)
 - TSLA (seitwaerts): hold – Kurs 387.54
-- PLTR (aufwaerts): hold – Kurs 212.92
-- COIN (abwaerts): hold – Kurs 93.30
-- AMD (aufwaerts): hold – Kurs 473.05
+- PLTR: keine Kursdaten (The read operation timed out)
+- COIN: keine Kursdaten (<urlopen error [Errno 65] No route to host>)
+- AMD: keine Kursdaten (<urlopen error [Errno 8] nodename nor servname provided, or not known>)
 - SMCI (abwaerts): hold – Kurs 26.07
 
 ## Portfolio (gehaltene Wertpapiere)
