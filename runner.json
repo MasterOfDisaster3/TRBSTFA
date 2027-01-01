@@ -6031,6 +6031,10 @@
     {
       "time": "2027-01-01T18:50:42+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T18:55:42+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -7246,6 +7250,7 @@
       "f593761f-72f6-3fd0-91fb-48ac16768d1f"
     ],
     "GOOGL": [
+      "6b0b33c6-e437-38bc-b3da-f163315b213f",
       "4087e163-0ac9-3e55-bc11-431ebe993882",
       "23a23b4c-11da-3b27-86f8-2e7846be06d5",
       "15b16794-a96b-3d55-ae4c-6d29a6ff1adb",
@@ -7544,8 +7549,7 @@
       "944be3e9-72b2-3708-82ca-4a2cd56d9899",
       "3f30a06d-01ee-3494-a0b9-75a2e4e70c9c",
       "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
-      "a43e3537-5438-407e-84cd-f935bff16238",
-      "a49c7ada-c1c8-38a0-9de2-95e309504d76"
+      "a43e3537-5438-407e-84cd-f935bff16238"
     ],
     "META": [
       "860b01e0-46cb-3147-9efe-e99d15d0f5b2",
@@ -7556,6 +7560,7 @@
       "b40bca36-db76-3958-b2ac-6a032c7f2edc",
       "411eca03-614c-4bef-b9cd-e17c7e2abac8",
       "021a829f-5f18-30d0-b79f-e7afae5dfd27",
+      "6b0b33c6-e437-38bc-b3da-f163315b213f",
       "1391c5d9-7354-3bdd-a463-52eb131455f0",
       "5980b00d-3870-3451-a742-4079478e4119",
       "b586a9d2-719c-3f08-9b1f-ccdac975b314",
@@ -7846,8 +7851,7 @@
       "d842b887-dde6-355f-9b8d-987399201d2e",
       "3107117d-25e0-3015-a3c4-e5846d8ed7f7",
       "7f84093c-6053-3a70-aa5b-09cccaa1656f",
-      "bd7c6288-4d49-336b-b8af-29ae8ec0dfeb",
-      "be31370b-d55b-304e-a056-c0aba66bc6fa"
+      "bd7c6288-4d49-336b-b8af-29ae8ec0dfeb"
     ],
     "JPM": [
       "89c425ee-e804-37d9-be75-722d1c30cecb",
@@ -7859,7 +7863,6 @@
       "93993556-b309-3d32-90f0-8af825edfd66",
       "f064bb30-d9a4-3d5c-9d08-70e594a3e6ee",
       "af372f97-cadb-315f-9b49-9153cc07fbe8",
-      "8fee4697-e14e-39f6-87ad-1959ce827f8a",
       "81f85cfd-ad58-32b5-a336-c2b0f5cceae3",
       "e1207b5f-d26c-33de-980a-9fe280825144",
       "1c09ea62-150a-3552-b9a3-47e2026cd890",
@@ -7869,6 +7872,7 @@
       "67cd10ba-a99f-3d38-9d14-427cfcb16a20",
       "9dc64c61-09a3-3bb4-9cb5-6615c29d2d9e",
       "65942125-22a0-31cd-8f1a-9c2ec5bcf0d5",
+      "8fee4697-e14e-39f6-87ad-1959ce827f8a",
       "c8577cbf-7d14-3553-85da-e121f3b01a7d",
       "c6f93ec8-718d-39c3-9e91-9327d22e2bdb",
       "62ebf48b-edb6-34d5-a697-ec23c13836a6",
@@ -8468,8 +8472,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -9510,25 +9514,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T02:45:31+00:00",
-      "symbol": "COIN",
-      "decision": "neu_pruefen",
-      "reason": "Sicherheitsprobleme könnten das Geschäft von Coinbase fundamental verändern.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T03:15:14+00:00",
-      "symbol": "JPM",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T03:45:10+00:00",
       "symbol": "NVDA",
@@ -11429,6 +11414,24 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:55:27+00:00",
+      "symbol": "GOOGL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:55:28+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11506,7 +11509,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T18:50:42+00:00",
+    "time": "2027-01-01T18:55:42+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
