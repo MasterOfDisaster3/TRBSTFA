@@ -20,7 +20,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
-- XOM (aufwaerts): hold – Kurs 163.73; 1 neue Meldung(en), Sprachmodell: unveraendert (Schlagzeile weist positiven Trend auf, aber kein direktes Firmenereignis.)
+- XOM (aufwaerts): hold – Kurs 163.73
 - KO (aufwaerts): hold – Kurs 93.24
 - SPY (seitwaerts): hold – Kurs 723.41
 - SH (seitwaerts): hold – Kurs 33.98
