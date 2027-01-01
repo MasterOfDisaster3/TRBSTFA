@@ -13,23 +13,23 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue ETF-Verwendung Apple ist firmenunabhängig und hat bisher keine direkten Auswirkungen.)
-- MSFT (aufwaerts): hold – Kurs 457.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen deuten lediglich auf einen ETF mit hohem Microsoft-anteil hin, was die strategische Position bestätigt, aber keine direkten Firmenereignisse oder Marktpreismeldungen enthält.)
-- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Nachricht bezieht sich auf einen ETF und hat keinen direkten Einfluss auf Nvidia.)
+- AAPL (aufwaerts): hold – Kurs 337.33
+- MSFT (aufwaerts): hold – Kurs 457.31
+- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Nachrichten beziehen sich auf allgemeine Investorenlesungen und betreffen Nvidia nicht direkt.)
 - AMZN (aufwaerts): hold – Kurs 270.02
 - GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
-- XOM (aufwaerts): hold – Kurs 163.73
+- XOM (aufwaerts): hold – Kurs 163.73; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf einen generellen Marktzustand und nicht auf ExxonMobil direkt.)
 - KO (aufwaerts): hold – Kurs 93.24
 - SPY (seitwaerts): hold – Kurs 723.41
 - SH (seitwaerts): hold – Kurs 33.98
 - PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 389.99
+- TSLA (seitwaerts): hold – Kurs 389.99; 2 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen beziehen sich auf allgemeine Investierungslektionen und nicht direkt auf Tesla.)
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37
+- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse oder Kursrelevantes passiert.)
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
 - HD (abwaerts): hold – Kurs 319.86
