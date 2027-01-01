@@ -15,8 +15,8 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.33
 - MSFT (aufwaerts): hold – Kurs 457.31
-- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Es handelt sich um eine Meinung eines Analysten und betrifft keine direkten Firmenereignisse.)
-- AMZN (aufwaerts): hold – Kurs 270.02
+- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein offizielles Ereignis der Firma Nvidia erwähnt.)
+- AMZN (aufwaerts): hold – Kurs 270.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt auf Amazon einwirkenden Nachrichten.)
 - GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
@@ -28,11 +28,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
 - TSLA (seitwaerts): hold – Kurs 389.99
 - PLTR (aufwaerts): hold – Kurs 210.54
-- COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse oder kürzlich eingetretenen negativen Ereignisse.)
+- COIN (abwaerts): hold – Kurs 94.46; 1 neue Meldung(en), Sprachmodell: neu_pruefen (COIN-Aktie steht im Mittelpunkt großer Crypto-Markt-Entwicklungen, die die Firmenlage beeinflussen könnten.)
+- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (NVIDIA-Preisrichtung betrifft nicht AMD direkt.)
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
-- HD (abwaerts): hold – Kurs 319.86
+- HD (abwaerts): hold – Kurs 319.86; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Negativereignisse für Home Depot. Makroindikatoren weisen gemischtes Bild hin, jedoch keine deutlichen Trends.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
