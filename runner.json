@@ -5719,6 +5719,10 @@
     {
       "time": "2027-01-01T12:20:38+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T12:25:38+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -8135,8 +8139,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8150,7 +8154,7 @@
       "5d32e90c-d6ef-3d8d-9f90-e836bdcf67ac",
       "1280027e-d838-3cd8-a61a-0e27a509a74e",
       "f80fe981-e39b-3fa3-a171-cde5d83089bb",
-      "8be44955-290a-3bc9-8ed1-f0a8d15dc24a",
+      "42826ee5-6eb0-373d-8d2b-1c0af23ea629",
       "c4757171-62a2-387c-abef-2125dc108e8a",
       "2a3ef44a-7f8d-3e19-878f-cbbbbabdb675",
       "f4367803-3c3d-3307-a88e-a810ee56b66c",
@@ -8159,6 +8163,7 @@
       "e14d66cb-cc7b-35e0-93b7-28f99bd1bbd3",
       "97a06e19-8e5d-4739-8532-1e9476561c2f",
       "e34557db-58e3-39ac-8d2c-75574ab8cfb2",
+      "8be44955-290a-3bc9-8ed1-f0a8d15dc24a",
       "5d9611f7-8d76-3445-acd8-8fbb2851e6fb",
       "48c11ddc-c738-3d68-b53d-bd07315a959e",
       "fd6cdeb6-9556-368b-9272-362d9d33e6ed",
@@ -8438,8 +8443,7 @@
       "bb5df31c-81ec-3f73-947e-2f2f00820645",
       "b82775e6-95a7-31ce-9e31-e10ffc00c299",
       "2d31b009-a662-3100-b28d-ec672362fa1b",
-      "4d1e76d2-8c37-3b9a-9fff-251d4837c685",
-      "c37f579c-c37e-37ba-85ed-82cf7a59c12e"
+      "4d1e76d2-8c37-3b9a-9fff-251d4837c685"
     ],
     "TSLA": [
       "b53afee6-0bf6-404e-adc1-8ca87ce56539",
@@ -9135,16 +9139,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T17:37:02+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Positiver Nachrichtenfluss in der AI-Branche ohne konkretes Firmenergebnis.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T17:37:04+00:00",
       "symbol": "AMZN",
@@ -11037,6 +11031,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T12:25:30+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11102,7 +11105,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T12:20:38+00:00",
+    "time": "2027-01-01T12:25:38+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
