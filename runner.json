@@ -5999,6 +5999,10 @@
     {
       "time": "2027-01-01T18:10:43+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T18:15:44+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -8435,8 +8439,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -9064,6 +9068,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "b8e4e3b0-b8a0-3505-89ea-6d97c68f5568",
       "1e47458e-a4ec-3506-8427-34b89539fc03",
       "ebad19c0-81e7-34ca-8cbb-3156fa3c43bc",
       "f2220398-1f48-3a17-aa35-36aab7a70537",
@@ -9078,12 +9083,12 @@
       "42c5cc48-1b94-32dd-9736-46df0ed68231",
       "ce6e89ba-9cdc-3eb0-9ff0-2b24b980fab2",
       "3a46f8ce-60f7-3217-ad56-ed6447eecaca",
-      "841cef1b-5aa2-3a1d-9e8d-4b3dfbba9a13",
       "19759706-2b61-36c3-a93d-44626370295e",
       "1a454548-9b76-305f-9f34-f0bd1dc46a65",
       "334a247a-0d3a-3212-9edc-cb96ba538574",
       "a20df9c7-db87-4532-8ecd-2d637502c88a",
       "4aefaee9-50ad-36f9-9b6f-82d8c9c2d2b8",
+      "841cef1b-5aa2-3a1d-9e8d-4b3dfbba9a13",
       "0923b990-93ab-3a2a-bfaa-f1bb245c5943",
       "553e20ed-d986-3ed6-a7de-61f3e232a613",
       "30bbcfba-c64e-354f-8296-7310f916e41c",
@@ -9476,16 +9481,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T01:45:24+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Kein direktes Firmenereignis, sondern Aktienbewegungen anderer Unternehmen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T01:45:27+00:00",
       "symbol": "TSLA",
@@ -11394,6 +11389,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:15:37+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Keine direkten Firmenereignisse oder Einflüsse auf Coinbase, lediglich Marktunterschiede und Vorsichtskaufsieber.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11471,7 +11476,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T18:10:43+00:00",
+    "time": "2027-01-01T18:15:44+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
