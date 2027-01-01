@@ -5747,6 +5747,10 @@
     {
       "time": "2027-01-01T12:55:54+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T13:00:53+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -5754,6 +5758,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "ca36b5bc-08ba-311f-9a9a-9a6ebe0b8267",
       "d20e9634-2934-3cb3-bc6e-8cf4bce35e5a",
       "3b92aba4-5d69-3688-b76c-9be4691f39e0",
       "6f2cdd9a-e9c2-32e1-8eaf-4e9efcf3da7e",
@@ -6052,10 +6057,10 @@
       "8ac8b3f7-c784-364c-9798-71cf2b0be6bc",
       "9c6b257e-009a-304d-9330-67585681898a",
       "7911a8d5-fdd4-3f9d-8a34-434a2e396427",
-      "bcba770f-147d-362a-82e8-fe08f90db90c",
-      "a26c8237-f701-3d0e-bffb-685080180634"
+      "bcba770f-147d-362a-82e8-fe08f90db90c"
     ],
     "MSFT": [
+      "ca36b5bc-08ba-311f-9a9a-9a6ebe0b8267",
       "97c56d3e-de46-3ae8-9ca0-846655bc3410",
       "8881ac68-2855-3614-83f4-4d4c0bebedf7",
       "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
@@ -6074,8 +6079,8 @@
       "7fd22eb0-c733-3205-ad3b-31c0ff624fc0",
       "26c3dc8c-3d13-38da-bf41-edae9ea46851",
       "52239cbf-3c00-3d3b-8021-f04f3f206f04",
-      "07aa8195-5b57-31e9-a71f-ee7739a2c716",
       "a8837cce-c9e2-3ec6-a4e6-e7742a70abfa",
+      "07aa8195-5b57-31e9-a71f-ee7739a2c716",
       "058218ce-2c8c-3181-a23f-1cd36ba432d5",
       "88703d7d-6431-3d9d-a61b-0e35582c6707",
       "e92142be-bfb3-3ac2-8078-02bc2f6ed5e1",
@@ -6354,10 +6359,10 @@
       "c318d527-98a7-4c0a-bf2f-45186aab3874",
       "e53ba61b-8626-3c93-b28b-620f9477d260",
       "5ddc0b47-e628-3643-a6bf-f04495548821",
-      "5c15a18f-f8bb-3935-b8ee-6d550d804671",
-      "7ff69057-7d40-3d49-84a1-a0cf7431f04d"
+      "5c15a18f-f8bb-3935-b8ee-6d550d804671"
     ],
     "NVDA": [
+      "ca36b5bc-08ba-311f-9a9a-9a6ebe0b8267",
       "e13ace09-a4ae-3406-9701-8aaaeb7cae75",
       "3b188a62-f016-34ef-97c5-5c5db7b00a04",
       "c64a9847-e6ea-3279-9c7a-64b4a09a472b",
@@ -6374,10 +6379,10 @@
       "abc52be2-6ed0-30d3-9fe5-aac1c6424fb1",
       "e66d27b0-af68-374b-a99d-3a812d4dc87e",
       "a8837cce-c9e2-3ec6-a4e6-e7742a70abfa",
-      "4b8c2ad9-a6e5-3a9c-96b9-c43b405967f7",
       "b53afee6-0bf6-404e-adc1-8ca87ce56539",
       "3c7f23a3-41f4-3c5d-95d1-8f4c2ea5e8b8",
       "06eaf7a8-79a5-3f6f-b601-7b4b040b04d7",
+      "4b8c2ad9-a6e5-3a9c-96b9-c43b405967f7",
       "a55bac91-fdd4-36f7-a311-d81baf0db722",
       "4f21fe61-3ded-35ba-8cc6-e5e2ac1ed1a8",
       "876c4151-3be4-3704-9d27-407ce3dabb25",
@@ -6656,8 +6661,7 @@
       "1dcb6123-bb84-3b54-9a4d-f75df6f27899",
       "279fb822-fd9f-30a7-bc8d-a50037ffe96a",
       "bae9c43a-e655-3a21-a4d4-34a0a808d1d6",
-      "8b953c82-42c8-3b6b-869e-b34e6ad3b871",
-      "006f8c84-0eac-3f87-97e7-54f19f8b7ff5"
+      "8b953c82-42c8-3b6b-869e-b34e6ad3b871"
     ],
     "AMZN": [
       "860b01e0-46cb-3147-9efe-e99d15d0f5b2",
@@ -9170,33 +9174,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-31T18:17:05+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T18:17:16+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T18:22:01+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2026-12-31T18:22:03+00:00",
       "symbol": "NVDA",
       "decision": "unveraendert",
@@ -11068,6 +11045,36 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T13:00:18+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Neue ETF-Verwendung Apple ist firmenunabhängig und hat bisher keine direkten Auswirkungen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T13:00:22+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Neue Schlagzeilen deuten lediglich auf einen ETF mit hohem Microsoft-anteil hin, was die strategische Position bestätigt, aber keine direkten Firmenereignisse oder Marktpreismeldungen enthält.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T13:00:27+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Neue Nachricht bezieht sich auf einen ETF und hat keinen direkten Einfluss auf Nvidia.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11133,7 +11140,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T12:55:54+00:00",
+    "time": "2027-01-01T13:00:53+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

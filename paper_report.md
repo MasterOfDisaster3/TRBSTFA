@@ -13,12 +13,12 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.33
-- MSFT (aufwaerts): hold – Kurs 457.31
-- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmaseinwirkungen.)
-- AMZN (aufwaerts): hold – Kurs 270.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine spezifischen negativen Nachrichten für Amazon.)
-- GOOGL (abwaerts): hold – Kurs 281.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse oder Kursrelevantes für Google.)
-- META (aufwaerts): hold – Kurs 703.13; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt betreffenden Firmenereignisse, sondern ein Allgemeinwissen über Kooperationen in den Staaten.)
+- AAPL (aufwaerts): hold – Kurs 337.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue ETF-Verwendung Apple ist firmenunabhängig und hat bisher keine direkten Auswirkungen.)
+- MSFT (aufwaerts): hold – Kurs 457.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Schlagzeilen deuten lediglich auf einen ETF mit hohem Microsoft-anteil hin, was die strategische Position bestätigt, aber keine direkten Firmenereignisse oder Marktpreismeldungen enthält.)
+- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Nachricht bezieht sich auf einen ETF und hat keinen direkten Einfluss auf Nvidia.)
+- AMZN (aufwaerts): hold – Kurs 270.02
+- GOOGL (abwaerts): hold – Kurs 281.25
+- META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
 - XOM (aufwaerts): hold – Kurs 163.73
 - KO (aufwaerts): hold – Kurs 93.24
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - TSLA (seitwaerts): hold – Kurs 389.99
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Negativiteiten für AMD.)
+- AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
 - HD (abwaerts): hold – Kurs 319.86
