@@ -15,14 +15,14 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.33
 - MSFT (aufwaerts): hold – Kurs 457.31
-- NVDA (abwaerts): hold – Kurs 134.85
+- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein offizielles Firmenergebnis oder Ereignis, sondern Vergleich mit anderen Aktien.)
 - AMZN (aufwaerts): hold – Kurs 270.02
 - GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
 - XOM (aufwaerts): hold – Kurs 163.73
 - KO (aufwaerts): hold – Kurs 93.24
-- SPY (seitwaerts): hold – Kurs 723.41
+- SPY (seitwaerts): hold – Kurs 723.41; 1 neue Meldung(en), Sprachmodell: unveraendert (keine klaren negativen Indikatoren und positiver Anruf zum Investieren, aber keine direkten Firmenereignisse.)
 - SH (seitwaerts): hold – Kurs 33.98
 - PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
