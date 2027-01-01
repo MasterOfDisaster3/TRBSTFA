@@ -5723,6 +5723,10 @@
     {
       "time": "2027-01-01T12:25:38+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T12:30:46+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -6334,6 +6338,7 @@
       "6027361c-7736-3a63-81c4-82ded0620558"
     ],
     "NVDA": [
+      "3b188a62-f016-34ef-97c5-5c5db7b00a04",
       "c64a9847-e6ea-3279-9c7a-64b4a09a472b",
       "a0c38e06-74e9-3565-a8dd-5056b18a692a",
       "2c961a0a-3c8d-361f-a61b-caa3d7ec72aa",
@@ -6342,17 +6347,19 @@
       "fb6bf85b-b0b1-33f3-92ea-bc52d785f64c",
       "e1b0a531-3d83-38c6-b693-bccd2ee5f97d",
       "61100700-862b-360b-a964-f5c9f21f2352",
+      "88033971-c0d4-3346-b597-f611ec192142",
+      "a01d35f5-b3a3-35fa-8e7b-f7261e108e3a",
       "fea2aa56-0438-3900-bbe9-6515a8e17aa6",
       "abc52be2-6ed0-30d3-9fe5-aac1c6424fb1",
       "e66d27b0-af68-374b-a99d-3a812d4dc87e",
       "a8837cce-c9e2-3ec6-a4e6-e7742a70abfa",
       "4b8c2ad9-a6e5-3a9c-96b9-c43b405967f7",
-      "4f21fe61-3ded-35ba-8cc6-e5e2ac1ed1a8",
-      "876c4151-3be4-3704-9d27-407ce3dabb25",
       "b53afee6-0bf6-404e-adc1-8ca87ce56539",
       "3c7f23a3-41f4-3c5d-95d1-8f4c2ea5e8b8",
       "06eaf7a8-79a5-3f6f-b601-7b4b040b04d7",
       "a55bac91-fdd4-36f7-a311-d81baf0db722",
+      "4f21fe61-3ded-35ba-8cc6-e5e2ac1ed1a8",
+      "876c4151-3be4-3704-9d27-407ce3dabb25",
       "e90a383e-ef87-3a62-8739-b288bcbb4807",
       "b32964a9-a4f0-30f2-81d0-0f06b4b6b1da",
       "e1074ba3-096e-39d0-afac-08e9ab3ee5fd",
@@ -6630,10 +6637,7 @@
       "bae9c43a-e655-3a21-a4d4-34a0a808d1d6",
       "8b953c82-42c8-3b6b-869e-b34e6ad3b871",
       "006f8c84-0eac-3f87-97e7-54f19f8b7ff5",
-      "6525dc60-99b5-3fb6-86d2-a9a217610130",
-      "c101fb3e-ddc9-3ed4-b583-dd81c03d83e6",
-      "a65e6bb0-0f65-3161-bd33-8e8a49c29b88",
-      "dfa5e0b9-9637-394d-82f2-87a7cd961388"
+      "6525dc60-99b5-3fb6-86d2-a9a217610130"
     ],
     "AMZN": [
       "71b97865-cb83-3d65-99f7-fb9652976587",
@@ -7804,6 +7808,7 @@
       "e3597dde-fd0b-38bc-aa0c-76db5bc4dcfc"
     ],
     "KO": [
+      "7451d9bb-cb01-3658-bb21-41f395fed86c",
       "f7664cd2-9f37-3cdd-aca0-8a2a3138ea8e",
       "3bbb81fc-6d4e-30ea-a52a-327706ad8578",
       "23a62ad9-5226-32ad-8125-0260f4be62c8",
@@ -9139,25 +9144,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T17:37:04+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T17:37:05+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Keine direkten negativen Firmenereignisse.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T17:47:01+00:00",
       "symbol": "MSFT",
@@ -11040,6 +11026,25 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T12:30:20+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T12:30:26+00:00",
+      "symbol": "KO",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile bezieht sich auf einen Vergleich von Coca-Cola und AI und zeigt eine positive Entwicklung, ist aber nicht firmenbezogen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11105,7 +11110,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T12:25:38+00:00",
+    "time": "2027-01-01T12:30:46+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
