@@ -5499,6 +5499,10 @@
     {
       "time": "2027-01-01T07:55:28+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T08:00:33+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -5506,12 +5510,12 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
-      "d1b4d470-3833-45b5-8dd1-f87f6dc34daf",
       "3b92aba4-5d69-3688-b76c-9be4691f39e0",
       "6f2cdd9a-e9c2-32e1-8eaf-4e9efcf3da7e",
       "067ffe94-1c4b-3137-8aee-4a807eda793b",
       "a251bed6-4f63-32e8-b851-78c1634ec5d8",
       "1a1743bc-8ef4-37dd-9fac-75b9fdbeba48",
+      "d1b4d470-3833-45b5-8dd1-f87f6dc34daf",
       "b0bd755f-3c32-3615-8546-c31ef6d925c1",
       "daba1ec3-ea81-4cbd-8053-2d33b2851b18",
       "19169886-5d77-3db1-b7c9-80530b9cbec2",
@@ -6118,17 +6122,18 @@
       "240813e9-8bc6-3ebc-9713-b408722736a6",
       "a3d4dcca-9d05-3d7c-a3af-9767967c23c4",
       "f575a27f-00d5-3f9e-abcb-047f45c6d094",
-      "20e8c684-1571-3d94-8e3a-994b0d0bf440",
       "4f21fe61-3ded-35ba-8cc6-e5e2ac1ed1a8",
       "876c4151-3be4-3704-9d27-407ce3dabb25",
       "b32964a9-a4f0-30f2-81d0-0f06b4b6b1da",
       "e1074ba3-096e-39d0-afac-08e9ab3ee5fd",
       "d33be53b-84d1-3345-ad65-9b0289f8cb4c",
       "71d52080-b111-3251-88d4-279c438cc593",
+      "a55bac91-fdd4-36f7-a311-d81baf0db722",
       "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
       "97a06e19-8e5d-4739-8532-1e9476561c2f",
       "f4367803-3c3d-3307-a88e-a810ee56b66c",
       "411eca03-614c-4bef-b9cd-e17c7e2abac8",
+      "20e8c684-1571-3d94-8e3a-994b0d0bf440",
       "18271714-23bd-36ba-9f29-53e7b18babd7",
       "3ce8efaf-1ce7-3156-9492-bc08169112af",
       "db243181-4df8-3477-85b5-667543af11cc",
@@ -6408,8 +6413,7 @@
       "59224789-4239-3d64-a9fb-5c83a3bd066a",
       "f767d5de-11e4-33d2-a2cc-78ed41abe1b0",
       "24c181f5-f85b-31b9-ba38-8e677c468d43",
-      "cf69b475-684b-321e-8408-a62a125f4d03",
-      "f0373da9-4304-3e35-b3ec-399ff023001f"
+      "cf69b475-684b-321e-8408-a62a125f4d03"
     ],
     "AMZN": [
       "02e43979-99aa-3ca6-81a0-ad7f164b0661",
@@ -8530,16 +8534,17 @@
       "30bbcfba-c64e-354f-8296-7310f916e41c",
       "f3cda97e-a33d-3740-8cf9-17e26ca4118f",
       "5d0965c4-af65-301c-afc0-07826c1bcae8",
+      "a55bac91-fdd4-36f7-a311-d81baf0db722",
       "42c5cc48-1b94-32dd-9736-46df0ed68231",
       "ce6e89ba-9cdc-3eb0-9ff0-2b24b980fab2",
       "3a46f8ce-60f7-3217-ad56-ed6447eecaca",
       "841cef1b-5aa2-3a1d-9e8d-4b3dfbba9a13",
       "0923b990-93ab-3a2a-bfaa-f1bb245c5943",
-      "a5cffb44-7585-3b95-a3de-150333591d05",
       "334a247a-0d3a-3212-9edc-cb96ba538574",
       "a20df9c7-db87-4532-8ecd-2d637502c88a",
       "4aefaee9-50ad-36f9-9b6f-82d8c9c2d2b8",
       "553e20ed-d986-3ed6-a7de-61f3e232a613",
+      "a5cffb44-7585-3b95-a3de-150333591d05",
       "04defe4d-e4b5-3d5e-8651-107be5ed7c22",
       "6796b085-0e40-3e0e-85ff-1a17ca0273c0",
       "bd94affe-a148-34be-8f91-80613211de1c",
@@ -8907,24 +8912,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T16:32:19+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T16:32:19+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T16:32:21+00:00",
       "symbol": "AMZN",
@@ -10808,6 +10795,25 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T08:00:12+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T08:00:26+00:00",
+      "symbol": "COIN",
+      "decision": "neu_pruefen",
+      "reason": "Bitcoin-Kursbewegungen beeinträchtigen Coinbase und signalisieren mögliche weitere Schwierigkeiten im Crypto-Bereich.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10856,8 +10862,8 @@
     "COIN": {
       "since": "2027-01-01T02:45:32+00:00",
       "timeframe": "1d",
-      "count": 1,
-      "reason": "Sicherheitsprobleme könnten das Geschäft von Coinbase fundamental verändern."
+      "count": 2,
+      "reason": "Bitcoin-Kursbewegungen beeinträchtigen Coinbase und signalisieren mögliche weitere Schwierigkeiten im Crypto-Bereich."
     },
     "TSLA": {
       "since": "2027-01-01T04:15:23+00:00",
@@ -10867,7 +10873,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T07:55:28+00:00",
+    "time": "2027-01-01T08:00:33+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
