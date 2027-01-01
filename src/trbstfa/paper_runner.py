@@ -845,6 +845,11 @@ def _broker_problem(state_dir: Path, problem: str, notify=None) -> None:
     _save(state_dir / "runner.json", runner)
 
 
+class Report(str):
+    """Text eines Durchlaufs. complete: Das ganze Portfolio hatte einen geprüften Kurs und der Broker war durchgehend erreichbar."""
+    complete = False
+
+
 def run_paper_step(state_dir: Path, watchlist: list[str], fetch=fetch_bars, fees: FeeModel | None = None,
                    starting_cash: float = 10_000.0, *, port: int = 4002, notify=None, **options) -> str:
     """Ein Durchlauf beim Broker, dem der Ordner gehört (paths.broker_of). Die übrigen Angaben erklärt `_step`.
@@ -938,6 +943,8 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
     log = [f"# {_title(broker)} {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC (Spielgeld, keine echten Orders)", ""]
     log += [f"- Kein Kauf möglich: {reason}" for reason in refused.values()]
     checked: set[str] = set()  # Aktien mit aktuellem Kurs in diesem Lauf
+    believed: set[str] = set()  # Aktien mit geprüftem Kurs, auch dem Tagesschluss
+    aborted = False
 
     def handle(symbol: str) -> None:
         try:
@@ -992,6 +999,7 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
         elif not _believable(symbol, bars, bars[-1].close, bars[-1].time, runner.get("last_check", {}).get(symbol) or runner["processed"].get(symbol),
                              broker, journal, runner, log, notify):
             return
+        believed.add(symbol)
         last_day = bars[-1].time.date().isoformat()
         if symbol in ipo_cfg:  # frischer Börsengang: eigene, feste IPO-Regeln statt Repertoire
             if live_price is None and not intraday and runner["processed"].get(symbol) == last_day:
@@ -1109,6 +1117,7 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
             handle(symbol)
         except BrokerOffline as exc:  # was schon ausgeführt ist, steht im Journal und wird unten gesichert
             log.append(f"- Abgebrochen bei {symbol}: {exc}")
+            aborted = True
             break
 
     if checked and checked.issuperset(broker.open_positions()):  # ohne Kurs für das ganze Portfolio wäre kein Stop geprüft
@@ -1177,4 +1186,6 @@ def _step(broker: Broker, state_dir: Path, watchlist: list[str], fetch, fees: Fe
     _save(state_dir / "runner.json", runner)
     text = "\n".join(log) + "\n"
     (state_dir / "paper_report.md").write_text(text)
-    return text
+    report = Report(text)
+    report.complete = not aborted and bool(believed) and believed.issuperset(broker.open_positions())
+    return report

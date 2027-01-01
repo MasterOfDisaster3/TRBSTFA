@@ -7,6 +7,7 @@ Benutzer. Ob GitHub vertritt, steht im Zustand (`checked`).
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -22,6 +23,7 @@ from .twelve import last_close, session_open
 from .view import ago, load
 
 INFO, LOCK, LATEST = "betrieb.json", "betrieb.sperre", "fassung.json"
+PASSING = "durchlauf.sperre"
 LOOK_AGAIN = 1800    # so oft wird höchstens nach der neuesten Fassung gefragt
 HANDOVER = 60.0      # so lange darf der Vorgänger nach einem Update noch zu Ende arbeiten
 SILENT = timedelta(minutes=45)  # nachts prüft der Dauerbetrieb alle 30 Minuten
@@ -51,6 +53,21 @@ class Lock:
 
     def close(self) -> None:
         os.close(self._fd)
+
+
+@contextlib.contextmanager
+def passing(data: Path, wait: float = float("inf")):
+    """Durchlauf und Einspieldienst schließen sich aus: Journal und Buch werden nacheinander geschrieben. TimeoutError, wenn der andere nach wait Sekunden noch läuft."""
+    lock = Lock(data / PASSING)
+    try:
+        end = time.monotonic() + wait
+        while not lock.take():
+            if time.monotonic() >= end:
+                raise TimeoutError
+            time.sleep(min(0.2, wait))
+        yield
+    finally:
+        lock.close()
 
 
 def _git(*args: str) -> str:
@@ -90,6 +107,16 @@ def begin(data: Path, state: Path, wait: float = HANDOVER) -> Lock | None:
     tmp.write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, data / INFO)
     return lock
+
+
+def proof(data: Path) -> None:
+    """Der Dauerbetrieb hat einen sauberen Durchlauf geschafft. begin schreibt betrieb.json bei jedem Start neu, ohne diesen Eintrag."""
+    info = load(data / INFO, {})
+    if info.get("pid") != os.getpid():
+        return
+    tmp = data / f"{INFO}.neu"
+    tmp.write_text(json.dumps(info | {"durchlauf": datetime.now(timezone.utc).isoformat(timespec="seconds")}, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, data / INFO)
 
 
 def service(data: Path) -> dict | None:
@@ -143,7 +170,9 @@ class Newest:
         if not self._busy.acquire(blocking=False):
             return
         try:
-            commit = _git("ls-remote", "origin", "refs/heads/main").partition("\t")[0]
+            heads = _git("ls-remote", "origin", "refs/heads/betrieb", "refs/heads/main")
+            found = dict(line.split("\t")[::-1] for line in heads.splitlines())
+            commit = found.get("refs/heads/betrieb") or found.get("refs/heads/main")  # betrieb: was der Einspieldienst eingespielt hat
             if commit:
                 self.path.parent.mkdir(parents=True, exist_ok=True)
                 self.path.write_text(json.dumps({"commit": commit, "geprueft": now.isoformat(timespec="seconds")}), encoding="utf-8")

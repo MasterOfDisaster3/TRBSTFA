@@ -102,3 +102,60 @@ Hinein kommt nur, was die Glücksgrenze hält (`glueck.py`): In den Jahren vor 2
 Entwürfe durchsieht, sind unter den bestandenen trotzdem viele Glückstreffer, die Grenze ist kein Beweis. Die Zahlen merkt sich `data/glueck.json`.
 Weil unter Hunderten Versuchen immer einer gut aussieht, zählt für „bewährt“ nur, was nach dem Start eines Versuchs geschah.
 `learn.gelernt` macht daraus Sätze mit Beleg für App, Terminal und KI. In `state/lernbuch.json` stehen nur Mittelwerte und Prozentwerte, keine Kurse.
+
+## Einspielen
+
+`einspielen.py` bringt eine neue Fassung von `origin/main` zum laufenden Bot, ohne KI. Er braucht zwei getrennte Ordner: den **Ordner des
+Bots** mit `state`, `data`, `config.toml` und `logs`, und den **Programmordner**, den nur dieser Dienst anfasst:
+
+```
+<Programmordner>/
+  quelle/               Klon zum Holen, daraus läuft nichts
+  fassungen/<Commit>/   eine Fassung samt eigener .venv, nach dem Bau unverändert
+  aktuell  -> fassungen/<Commit>   daraus läuft der Bot
+  dienst   -> fassungen/<Commit>   daraus läuft der Einspieldienst: die zuletzt bestätigte Fassung
+```
+
+Ein Lauf: nur vorwärts, neue Fassung samt Paketen in ihren Ordner bauen, Tests in einer Wegwerfkopie ohne Zugänge. Erst dann, nur
+außerhalb der Handelszeit, **steht der Bot kurz**: Er hält während jedes Durchlaufs eine Sperre, der Dienst wartet auf sie (höchstens
+10 Minuten) und der Bot danach auf ihn. In dieser Pause sichert der Dienst (`rsync --link-dest`, ohne `.venv` und `data/app.json`, höchstens
+10 Minuten, Bücher und Journale müssen in der Kopie lesbar sein), vergleicht Portfolios und Einstellungen, liest die Uhr noch einmal, setzt
+`aktuell` um und startet den Dienst neu. Dann höchstens 150 s auf einen Durchlauf warten, den der neue Bot selbst mit geprüften Kursen
+gebucht hat, und Portfolios aller Konten und Einstellungen vergleichen. Die zweite Kopie läuft erst danach.
+
+- **Rückweg:** Geht nach dem Umstellen etwas schief, zeigt `aktuell` wieder auf die letzte bestätigte Fassung, und die fehlgeschlagene wird
+  erst mit einer neueren erneut versucht. Läuft auch die alte nicht sauber, steht `BOT PRÜFEN` im Protokoll, und jeder weitere Lauf versucht
+  zuerst sie wieder, ebenso nach einem abgebrochenen Wechsel. Nur `sichern` startet nichts neu, sondern meldet den offenen Wechsel. Alte
+  Fassungen bleiben mit ihren Paketen liegen, der Rückweg braucht kein Netz. Der Dienst ändert und löscht in ihnen nichts, auch keine
+  Änderungen von Hand. Die Daten spielt er nie zurück und Sicherungen löscht er nie.
+- **Zeit:** Zwischen 15:30 und 22:45 Uhr an Werktagen (und solange die US-Börse offen ist) rührt er den Bot nicht an.
+- **GitHub:** Der Zweig `betrieb` steht auf der bestätigten Fassung. Lässt er sich nicht setzen, endet der Lauf mit Fehler und jeder
+  weitere holt es nach. Die Vertretung klont ihn, solange es ihn nicht gibt `main`.
+- **Platz:** Jede Fassung belegt ihren eigenen Ordner samt Paketen. Nicht mehr benötigte löscht der Mensch.
+
+Alles, was der Dienst tut, steht in `data/einspielen.log`.
+
+### Einrichten
+
+1. `einrichten` aus einem beliebigen Klon mit dieser Datei aufrufen, am besten mit dem Python der bisherigen Umgebung, dann bekommt die neue
+   dieselben Zusätze (Sprache, IBKR). Der laufende Bot bleibt dabei unberührt.
+2. Den alten Bot-Dienst anhalten (`launchctl bootout gui/$(id -u)/at.trbstfa.watch`): Er kennt die Pause noch nicht.
+3. In seiner plist das Programm auf `<Programmordner>/aktuell/.venv/bin/python -m trbstfa watch …` setzen, Arbeitsordner und `--state`
+   bleiben im Ordner des Bots. Einmal `lauf --modus sichern`.
+4. Wieder laden: `launchctl bootstrap gui/$(id -u) <Datei>`.
+
+```bash
+P=<Programmordner>; B=<Ordner des Bots>
+PYTHONPATH=<Klon>/src <bisheriges Python> -m trbstfa.einspielen --programm "$P" --bot "$B" einrichten <Adresse des Repositorys>
+# danach immer aus `dienst`
+einspielen() { "$P/dienst/.venv/bin/python" -m trbstfa.einspielen --programm "$P" --bot "$B" "$@"; }
+einspielen lauf --modus abends     # oder samstags, oder sichern (nur Sicherung)
+einspielen zurueck                 # Rückweg von Hand, auch mit Commit und ohne GitHub; nach einem Abbruch zur letzten bestätigten
+```
+
+Sicherungen liegen in `<Ordner des Bots>-Sicherungen` (sonst `--sicherungen`). `--privat-ziel <Ordner>` legt nach jedem Lauf zusätzlich
+Gespräche, Gedächtnis, Versuchsbuch, Trainingsdaten und eigene Vorgaben aus `data` dort ab, sonst nichts: keine Konten, Zugänge, Dashboard,
+`config.toml` oder den Namen aus dem Profil. Mit einem Brokerkonto bleiben auch die Trainingsdaten hier, weil dessen Depot darin steht. Der
+tägliche Start um 22:50 Uhr steht als launchd-Vorlage in `src/trbstfa/mac/einspielen.plist`. Nach einem Rückweg von Hand bleiben die
+verlassene Fassung und der damalige `main` gesperrt, bis `main` weitergeht. Ohne neue Tests geht er nur auf Fassungen, die schon bestätigt
+liefen.
