@@ -6023,6 +6023,10 @@
     {
       "time": "2027-01-01T18:40:43+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T18:45:46+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -7238,6 +7242,7 @@
       "f593761f-72f6-3fd0-91fb-48ac16768d1f"
     ],
     "GOOGL": [
+      "4087e163-0ac9-3e55-bc11-431ebe993882",
       "23a23b4c-11da-3b27-86f8-2e7846be06d5",
       "15b16794-a96b-3d55-ae4c-6d29a6ff1adb",
       "f3e66b87-8fec-33b3-9d99-b355b2ff980f",
@@ -7536,8 +7541,7 @@
       "3f30a06d-01ee-3494-a0b9-75a2e4e70c9c",
       "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
       "a43e3537-5438-407e-84cd-f935bff16238",
-      "a49c7ada-c1c8-38a0-9de2-95e309504d76",
-      "3e28a956-6db1-4248-8202-6d73a19c4c07"
+      "a49c7ada-c1c8-38a0-9de2-95e309504d76"
     ],
     "META": [
       "860b01e0-46cb-3147-9efe-e99d15d0f5b2",
@@ -8460,19 +8464,19 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
       "79a98f20-6392-4254-aa77-aabda5f113fd",
       "b53afee6-0bf6-404e-adc1-8ca87ce56539",
+      "28db8f3b-e968-33ef-935e-f2a613a109df",
       "da5d65be-6d19-3539-b487-6d90f5389c5c",
       "13a99f26-2877-3397-ad7e-97bf997e40a6",
       "b17e8c07-b80d-3cef-8216-cd7467a19ada",
       "34671c91-2ad2-36fe-94ff-f15e95579856",
       "eb5f37ed-0319-3574-8355-c0f50f025715",
-      "5d32e90c-d6ef-3d8d-9f90-e836bdcf67ac",
       "08f6f6d0-c157-3d99-8a4f-4db6bd613032",
       "656f0282-affa-326f-abe2-5705a994f2f2",
       "42826ee5-6eb0-373d-8d2b-1c0af23ea629",
@@ -8484,6 +8488,7 @@
       "e90a383e-ef87-3a62-8739-b288bcbb4807",
       "ad34c371-94aa-3b90-b434-24b2842a9809",
       "e14d66cb-cc7b-35e0-93b7-28f99bd1bbd3",
+      "5d32e90c-d6ef-3d8d-9f90-e836bdcf67ac",
       "411eca03-614c-4bef-b9cd-e17c7e2abac8",
       "f4367803-3c3d-3307-a88e-a810ee56b66c",
       "97a06e19-8e5d-4739-8532-1e9476561c2f",
@@ -8763,8 +8768,7 @@
       "9f207871-5dfb-3dac-aee8-c2d1fd270d8c",
       "59670786-a834-314a-a4ba-06313988fc8b",
       "da9d49c3-7502-39df-a056-d6b4b8019148",
-      "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e",
-      "da49d592-6d04-3d94-b2da-561f31a41754"
+      "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e"
     ],
     "TSLA": [
       "79a98f20-6392-4254-aa77-aabda5f113fd",
@@ -9502,24 +9506,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T02:45:19+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T02:45:28+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T02:45:31+00:00",
       "symbol": "COIN",
@@ -11419,6 +11405,26 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:45:28+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Kein Ereignis betroffen, das die Firma selbst direkt trägt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:45:38+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Kein direkter Einfluss auf COIN.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11496,7 +11502,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T18:40:43+00:00",
+    "time": "2027-01-01T18:45:46+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
