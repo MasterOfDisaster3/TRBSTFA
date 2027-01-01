@@ -5855,6 +5855,10 @@
     {
       "time": "2027-01-01T15:10:44+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T15:15:52+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -6467,6 +6471,7 @@
     ],
     "NVDA": [
       "79a98f20-6392-4254-aa77-aabda5f113fd",
+      "5469f528-3f1a-383a-96fd-1a374a9bceaa",
       "20b25e0d-ed0e-33b0-86cf-2bdd06ea1d22",
       "254e06ec-8a59-3d4e-a536-e0f2a7646cb0",
       "cd0c2b6a-8aff-3ed3-a5af-cc1d5c6b0c8e",
@@ -6475,7 +6480,6 @@
       "ca36b5bc-08ba-311f-9a9a-9a6ebe0b8267",
       "fa946639-74cd-3706-b7fa-db646495ea97",
       "e13ace09-a4ae-3406-9701-8aaaeb7cae75",
-      "3b188a62-f016-34ef-97c5-5c5db7b00a04",
       "fd981778-5176-3a20-8499-5304b28e5f47",
       "d55061d8-449e-3bcd-9d90-824433377eca",
       "47c5e768-e18f-3760-89db-c1677e92279a",
@@ -6485,6 +6489,7 @@
       "a01d35f5-b3a3-35fa-8e7b-f7261e108e3a",
       "9d09dda9-cd0a-3d2f-bccf-5c2f0cd56eb7",
       "89e7c062-a0fd-3469-81a4-d20a2b056168",
+      "3b188a62-f016-34ef-97c5-5c5db7b00a04",
       "c64a9847-e6ea-3279-9c7a-64b4a09a472b",
       "b53afee6-0bf6-404e-adc1-8ca87ce56539",
       "3c7f23a3-41f4-3c5d-95d1-8f4c2ea5e8b8",
@@ -6764,8 +6769,7 @@
       "b096798a-1920-3d07-b48a-936926faded9",
       "5e5cb39d-1878-3b5b-bc9f-9a5799b57600",
       "42ea8edd-0d3e-3a25-b5d8-55bc1163d108",
-      "508d8031-f3c3-3a27-bf5b-9ffe652b710a",
-      "01bedd5f-4f79-3cfc-a1bc-a9ea4418536a"
+      "508d8031-f3c3-3a27-bf5b-9ffe652b710a"
     ],
     "AMZN": [
       "860b01e0-46cb-3147-9efe-e99d15d0f5b2",
@@ -9307,15 +9311,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-31T20:52:11+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2026-12-31T20:52:20+00:00",
       "symbol": "ANT",
       "decision": "nicht_gefragt",
@@ -11220,6 +11215,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T15:15:24+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Meinung von Analysten kann die Unternehmensprognose beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11262,8 +11267,8 @@
     "NVDA": {
       "since": "2026-12-31T21:45:15+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": "Positiver Markt Kommentar für Nvidia, potenzielle An∽kaufs-Motivation."
+      "count": 3,
+      "reason": "Meinung von Analysten kann die Unternehmensprognose beeinflussen."
     },
     "COIN": {
       "since": "2027-01-01T02:45:32+00:00",
@@ -11291,7 +11296,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T15:10:44+00:00",
+    "time": "2027-01-01T15:15:52+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
