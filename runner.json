@@ -5527,6 +5527,10 @@
     {
       "time": "2027-01-01T08:30:32+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T08:35:33+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -5836,6 +5840,7 @@
       "0f133e5f-648f-381d-8acb-a0e0122a9c89"
     ],
     "MSFT": [
+      "8881ac68-2855-3614-83f4-4d4c0bebedf7",
       "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
       "68aeefd1-4af4-3d2c-84e6-3fc0de952515",
       "07f039ac-d13f-3536-9234-0af9a8e47c73",
@@ -6134,8 +6139,7 @@
       "7ff69057-7d40-3d49-84a1-a0cf7431f04d",
       "530f6a25-30c4-3594-aa42-327b7c341551",
       "6027361c-7736-3a63-81c4-82ded0620558",
-      "fc38e664-e2b2-3139-b2c8-676845a560f6",
-      "82c1f873-b68a-3a6a-98e5-e1fa96083f61"
+      "fc38e664-e2b2-3139-b2c8-676845a560f6"
     ],
     "NVDA": [
       "e90a383e-ef87-3a62-8739-b288bcbb4807",
@@ -7942,8 +7946,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8936,16 +8940,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T16:32:21+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Positivere Degradation des Amazon-Immunsystems, keine direkten Risiken.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T16:32:23+00:00",
       "symbol": "GOOGL",
@@ -10838,6 +10832,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T08:35:11+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Nicht genügend relevante Firmenereignisse.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10897,7 +10901,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T08:30:32+00:00",
+    "time": "2027-01-01T08:35:33+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
