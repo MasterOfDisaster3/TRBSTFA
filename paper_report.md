@@ -1,22 +1,22 @@
-# Paper-Trading 2026-12-31 (Spielgeld, keine echten Orders)
+# Paper-Trading 2027-01-01 (Spielgeld, keine echten Orders)
 
 Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,488.00 |
-| Marktwert Portfolio | 2,175.86 | 2,064.46 |
-| Liquidität (Cash) | 7,838.01 | 7,436.70 |
-| **Depotwert gesamt** | **10,013.87** | **9,501.16** |
+| Startkapital | 10,000.00 | 9,436.50 |
+| Marktwert Portfolio | 2,175.86 | 2,053.25 |
+| Liquidität (Cash) | 7,838.01 | 7,396.34 |
+| **Depotwert gesamt** | **10,013.87** | **9,449.59** |
 | **Performance seit Start** | **+13.87 (+0.14 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | -0.55 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9488 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9437 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.33
 - MSFT (aufwaerts): hold – Kurs 457.31
 - NVDA (abwaerts): hold – Kurs 134.85
-- AMZN (aufwaerts): hold – Kurs 270.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur positiver Vergleich mit anderen Hyperscalern, kein direkter Einfluss auf Amazon.)
+- AMZN (aufwaerts): hold – Kurs 270.02
 - GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
@@ -32,7 +32,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9488 EUR.
 - AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
-- HD (abwaerts): hold – Kurs 319.86; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein firmenrelevanter Nachrichteninhalt.)
+- HD (abwaerts): hold – Kurs 319.86
 
 ## Portfolio (gehaltene Wertpapiere)
 

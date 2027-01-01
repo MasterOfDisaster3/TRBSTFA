@@ -123,7 +123,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9488000664157151,
+  "fx_rate_to_eur": 0.9436500207603706,
   "last_equity": 10013.87045388794,
   "equity_curve": [
     {
@@ -5385,6 +5385,10 @@
     {
       "time": "2026-12-31T23:45:35+00:00",
       "equity": 10013.87
+    },
+    {
+      "time": "2027-01-01T00:15:28+00:00",
+      "equity": 10013.87
     }
   ],
   "start_capital": 10000.0,
@@ -5699,7 +5703,6 @@
       "6a0bdb0e-48b0-3968-adda-740725817c7b",
       "7b6a159a-7033-3d81-985e-3afa566e3015",
       "6bd220fa-f6e1-3fad-aeca-5c3e3ac1f919",
-      "b853fd4e-659d-35a3-bf7f-db6ffc1d3501",
       "71d875d0-7c81-3a63-a853-202a7dfeca9f",
       "20cd7bdd-a5b2-3ee7-b503-8be36e30aa00",
       "118a378c-d2f6-3cee-a1c0-b7effc9bc3d0",
@@ -5707,6 +5710,7 @@
       "058218ce-2c8c-3181-a23f-1cd36ba432d5",
       "88703d7d-6431-3d9d-a61b-0e35582c6707",
       "e92142be-bfb3-3ac2-8078-02bc2f6ed5e1",
+      "b11fa802-b47c-3fa6-b480-e04950df52d3",
       "38653662-6887-3c91-a990-7d119a5a2d10",
       "7fd22eb0-c733-3205-ad3b-31c0ff624fc0",
       "26c3dc8c-3d13-38da-bf41-edae9ea46851",
@@ -5714,6 +5718,7 @@
       "07aa8195-5b57-31e9-a71f-ee7739a2c716",
       "464371dd-72fa-35d0-b0ed-51540a4ba21f",
       "070ee392-5b85-3256-ab52-c31941b3ad73",
+      "b853fd4e-659d-35a3-bf7f-db6ffc1d3501",
       "7d20c947-5219-3ef6-9681-386c0544117e",
       "f9130c9e-f152-421f-9600-921dd047f718",
       "5910131b-4451-4c42-ad3e-0169b20c4ac2",
@@ -5992,8 +5997,7 @@
       "6027361c-7736-3a63-81c4-82ded0620558",
       "fc38e664-e2b2-3139-b2c8-676845a560f6",
       "82c1f873-b68a-3a6a-98e5-e1fa96083f61",
-      "7bfc478e-035f-3246-8f4b-a3a7a886e112",
-      "c2cedcb4-1906-31f2-bad3-3f7f71a1a72a"
+      "7bfc478e-035f-3246-8f4b-a3a7a886e112"
     ],
     "NVDA": [
       "456d5e00-71a4-3f76-9f88-3fa74d5b9f72",
@@ -7799,8 +7803,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8783,15 +8787,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T15:52:21+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T15:52:23+00:00",
       "symbol": "JPM",
@@ -10682,6 +10677,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T00:15:08+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10729,7 +10733,7 @@
     }
   },
   "checked": {
-    "time": "2026-12-31T23:45:35+00:00",
+    "time": "2027-01-01T00:15:28+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
