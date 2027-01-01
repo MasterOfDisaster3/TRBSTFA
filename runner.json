@@ -5711,6 +5711,10 @@
     {
       "time": "2027-01-01T12:14:45+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T12:15:50+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -6322,13 +6326,14 @@
       "6027361c-7736-3a63-81c4-82ded0620558"
     ],
     "NVDA": [
+      "c64a9847-e6ea-3279-9c7a-64b4a09a472b",
       "a0c38e06-74e9-3565-a8dd-5056b18a692a",
       "2c961a0a-3c8d-361f-a61b-caa3d7ec72aa",
       "95832576-7a2e-351b-a9ef-534a8c6e1660",
       "7c0294ef-932c-3592-85dd-0bc49540ac3c",
       "fb6bf85b-b0b1-33f3-92ea-bc52d785f64c",
+      "e1b0a531-3d83-38c6-b693-bccd2ee5f97d",
       "61100700-862b-360b-a964-f5c9f21f2352",
-      "e90a383e-ef87-3a62-8739-b288bcbb4807",
       "fea2aa56-0438-3900-bbe9-6515a8e17aa6",
       "abc52be2-6ed0-30d3-9fe5-aac1c6424fb1",
       "e66d27b0-af68-374b-a99d-3a812d4dc87e",
@@ -6336,11 +6341,13 @@
       "4b8c2ad9-a6e5-3a9c-96b9-c43b405967f7",
       "4f21fe61-3ded-35ba-8cc6-e5e2ac1ed1a8",
       "876c4151-3be4-3704-9d27-407ce3dabb25",
-      "b32964a9-a4f0-30f2-81d0-0f06b4b6b1da",
-      "e1074ba3-096e-39d0-afac-08e9ab3ee5fd",
+      "b53afee6-0bf6-404e-adc1-8ca87ce56539",
       "3c7f23a3-41f4-3c5d-95d1-8f4c2ea5e8b8",
       "06eaf7a8-79a5-3f6f-b601-7b4b040b04d7",
       "a55bac91-fdd4-36f7-a311-d81baf0db722",
+      "e90a383e-ef87-3a62-8739-b288bcbb4807",
+      "b32964a9-a4f0-30f2-81d0-0f06b4b6b1da",
+      "e1074ba3-096e-39d0-afac-08e9ab3ee5fd",
       "d33be53b-84d1-3345-ad65-9b0289f8cb4c",
       "b76ebac1-f580-337e-9a18-b5dde088638b",
       "42e16097-bad5-387c-8fd9-294c79796c71",
@@ -6618,10 +6625,7 @@
       "6525dc60-99b5-3fb6-86d2-a9a217610130",
       "c101fb3e-ddc9-3ed4-b583-dd81c03d83e6",
       "a65e6bb0-0f65-3161-bd33-8e8a49c29b88",
-      "dfa5e0b9-9637-394d-82f2-87a7cd961388",
-      "570b2a61-8eb1-3c40-ab0c-d9e1728037bf",
-      "a88be6af-a1d6-4fb1-95ed-1057b452f30f",
-      "5425513b-6829-31c8-9e05-f4919925f5ef"
+      "dfa5e0b9-9637-394d-82f2-87a7cd961388"
     ],
     "AMZN": [
       "71b97865-cb83-3d65-99f7-fb9652976587",
@@ -6926,6 +6930,8 @@
       "57b2eaf1-4b2a-3982-ab99-08f8f2ff518d"
     ],
     "GOOGL": [
+      "c64a9847-e6ea-3279-9c7a-64b4a09a472b",
+      "b53afee6-0bf6-404e-adc1-8ca87ce56539",
       "fea2aa56-0438-3900-bbe9-6515a8e17aa6",
       "06eaf7a8-79a5-3f6f-b601-7b4b040b04d7",
       "d357d4ca-2c43-3616-8d94-7eaa19178d75",
@@ -7223,9 +7229,7 @@
       "f68167a6-a84e-3e8c-94ab-7943298743aa",
       "8234e0f7-7a0b-334a-995b-cbf5e54ade6c",
       "7095335d-e911-3d2d-80ae-1e8dbd871411",
-      "375d3184-48dd-3b1b-94c6-933c216648eb",
-      "03c3a0f5-6a41-3652-a420-7a0729161081",
-      "0e16c32b-1cff-3604-ab62-b88491b03e18"
+      "375d3184-48dd-3b1b-94c6-933c216648eb"
     ],
     "META": [
       "3a730969-3a0f-4a14-a4b4-a2e1f3ac4175",
@@ -8127,11 +8131,12 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "b53afee6-0bf6-404e-adc1-8ca87ce56539",
       "411eca03-614c-4bef-b9cd-e17c7e2abac8",
       "3a730969-3a0f-4a14-a4b4-a2e1f3ac4175",
       "188bf75c-3707-46d1-a7c9-c86c791fc440",
@@ -8145,12 +8150,12 @@
       "c4757171-62a2-387c-abef-2125dc108e8a",
       "2a3ef44a-7f8d-3e19-878f-cbbbbabdb675",
       "f4367803-3c3d-3307-a88e-a810ee56b66c",
-      "5d9611f7-8d76-3445-acd8-8fbb2851e6fb",
       "e90a383e-ef87-3a62-8739-b288bcbb4807",
       "ad34c371-94aa-3b90-b434-24b2842a9809",
       "e14d66cb-cc7b-35e0-93b7-28f99bd1bbd3",
       "97a06e19-8e5d-4739-8532-1e9476561c2f",
       "e34557db-58e3-39ac-8d2c-75574ab8cfb2",
+      "5d9611f7-8d76-3445-acd8-8fbb2851e6fb",
       "48c11ddc-c738-3d68-b53d-bd07315a959e",
       "fd6cdeb6-9556-368b-9272-362d9d33e6ed",
       "1f0287a3-01f6-4298-9c53-222162a4d8b7",
@@ -8430,10 +8435,10 @@
       "b82775e6-95a7-31ce-9e31-e10ffc00c299",
       "2d31b009-a662-3100-b28d-ec672362fa1b",
       "4d1e76d2-8c37-3b9a-9fff-251d4837c685",
-      "c37f579c-c37e-37ba-85ed-82cf7a59c12e",
-      "f85cccb7-c937-3e1f-92bc-9c131c29ef7a"
+      "c37f579c-c37e-37ba-85ed-82cf7a59c12e"
     ],
     "TSLA": [
+      "b53afee6-0bf6-404e-adc1-8ca87ce56539",
       "e66d27b0-af68-374b-a99d-3a812d4dc87e",
       "8c325b9e-02f4-393a-8e3e-c6e1d0ee78da",
       "f0b5f913-9233-361a-a6ed-36e1fb239938",
@@ -9001,6 +9006,7 @@
       "6539cfaa-3bec-3738-b7b1-ebadd423cc84"
     ],
     "SMCI": [
+      "e1b0a531-3d83-38c6-b693-bccd2ee5f97d",
       "5f3b5364-ee2c-3be2-9aaf-e1bc4bcc9379",
       "b1e90c15-1500-3a43-8e02-bbc21be2bed2",
       "385790d6-d8ca-3c10-8c7c-fb659c2555bf",
@@ -9008,7 +9014,6 @@
       "d0f2c761-804d-31dd-bfb7-6248daefa32b",
       "f48ef4c3-afd5-37be-83b4-1f180e3c0cb8",
       "c3ec69b2-112d-318c-9fe2-2a6d71d59eeb",
-      "88eb9945-30d4-34d8-8d16-5e439cae0564",
       "423cd681-b2bf-3a8a-b71e-760c26a7a809",
       "544560f3-530a-316f-881b-dac196f107c8",
       "006f8c84-0eac-3f87-97e7-54f19f8b7ff5",
@@ -9018,6 +9023,7 @@
       "8c602a52-3e98-3462-b994-7fe99c493c69",
       "8b953c82-42c8-3b6b-869e-b34e6ad3b871",
       "c9700b3c-1475-39bd-aed9-1627d6810ffb",
+      "88eb9945-30d4-34d8-8d16-5e439cae0564",
       "0985cd51-af90-35fa-b222-f0a085b47649",
       "867242be-f42b-38ec-bbf9-068a184b9ff9",
       "930185db-5b3e-323a-b02a-17f8fbf2e567",
@@ -9125,55 +9131,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T17:31:17+00:00",
-      "symbol": "ANT",
-      "decision": "unveraendert",
-      "reason": "Es wird berichtet, dass SpaceX Anthropic bezahlt, um den Bot zu betreiben, was keinen direkten negativen Einfluss auf Anthropic suggeriert.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T17:31:22+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Keine direkten negativen Faktoren für Tesla.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T17:31:26+00:00",
-      "symbol": "COIN",
-      "decision": "neu_pruefen",
-      "reason": "Ein Gerichtsbeschluss behindert die Aktivitäten von Coinbase, was das Unternehmen direkt betrifft.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T17:32:00+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Kein offizielles Firmenergebnis oder direkter Einfluss auf Apple, sondern nur eine Berichterstattung über ein zukünftiges Zahlen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T17:32:03+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T17:37:02+00:00",
       "symbol": "NVDA",
@@ -11027,6 +10984,55 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T12:15:22+00:00",
+      "symbol": "NVDA",
+      "decision": "nachkaufen",
+      "reason": "Unsicherheit durch potenzielle Wettbewerber und Anklage wegen Korruption, aber kein direkter NegativEinfluss auf Nvidia.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T12:15:28+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Neue Schlagzeilen beziehen sich auf Potenziale von Alphabet in Bezug auf AI-Chips und haben keinen direkten Einfluss auf Google.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T12:15:38+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T12:15:39+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Positiv aussehende AI-Prediction ohne direkten Einfluss auf Tesla.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T12:15:44+00:00",
+      "symbol": "SMCI",
+      "decision": "neu_pruefen",
+      "reason": "Eine Klage gegen Super Micro könnte das Unternehmen belasten und den Kurs negativ beeinflussen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11083,10 +11089,16 @@
       "timeframe": "1d",
       "count": 1,
       "reason": "Tesla wurde mit einem batteriebezogenen Problem konfrontiert, was die Aktie direkt betrifft."
+    },
+    "SMCI": {
+      "since": "2027-01-01T12:15:48+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "Eine Klage gegen Super Micro könnte das Unternehmen belasten und den Kurs negativ beeinflussen."
     }
   },
   "checked": {
-    "time": "2027-01-01T12:00:42+00:00",
+    "time": "2027-01-01T12:15:50+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
