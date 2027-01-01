@@ -639,7 +639,8 @@ def test_a_backup_that_hangs_gives_the_bot_back_its_lock(world):
 
 
 def test_the_next_backup_works_within_the_file_limit_of_a_launchd_service(world):
-    """Auftrag: Sicherung mit --link-dest durch den launchd-Dienst. Im Probelauf brach die zweite an „Too many open files“ ab."""
+    """Auftrag: Sicherung mit --link-dest durch den launchd-Dienst. Im Probelauf brach so die dritte mit „Too many open files“ ab,
+    hier mit 600 geänderten Dateien schon die zweite."""
     records = world.bot / "data" / "training"
     for i in range(600):
         (records / f"tag{i}.jsonl").write_text(f"{i}\n")

@@ -627,7 +627,7 @@ def run(s: Setup, mode: str) -> bool:
 
 def allow_files() -> None:
     """launchd gibt Diensten nur 256 offene Dateien. Das rsync von macOS hält mit --link-dest für jede Datei eine offen, die es aus der
-    vorigen Sicherung neu kopiert, und bräche damit ab der zweiten Sicherung ab. rsync erbt die Grenze."""
+    vorigen Sicherung neu kopiert. Sind das zu viele, scheitert sie daran, frühestens die zweite Sicherung. rsync erbt die Grenze."""
     soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
     if soft < FILES:
         resource.setrlimit(resource.RLIMIT_NOFILE, (min(FILES, hard), hard))
