@@ -6007,6 +6007,10 @@
     {
       "time": "2027-01-01T18:20:41+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T18:25:44+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -7222,6 +7226,7 @@
       "f593761f-72f6-3fd0-91fb-48ac16768d1f"
     ],
     "GOOGL": [
+      "23a23b4c-11da-3b27-86f8-2e7846be06d5",
       "15b16794-a96b-3d55-ae4c-6d29a6ff1adb",
       "f3e66b87-8fec-33b3-9d99-b355b2ff980f",
       "5980b00d-3870-3451-a742-4079478e4119",
@@ -7520,8 +7525,7 @@
       "a4b1faaf-43c4-3d2c-9bb0-fa234bf2d57b",
       "a43e3537-5438-407e-84cd-f935bff16238",
       "a49c7ada-c1c8-38a0-9de2-95e309504d76",
-      "3e28a956-6db1-4248-8202-6d73a19c4c07",
-      "2609bc6a-0d81-334b-ab0a-072cfdc1831a"
+      "3e28a956-6db1-4248-8202-6d73a19c4c07"
     ],
     "META": [
       "860b01e0-46cb-3147-9efe-e99d15d0f5b2",
@@ -8219,7 +8223,7 @@
       "fd33ec11-1a01-3cb1-810a-20ff88328470",
       "21f6b7f8-a2c7-39dc-87ef-71d31e11e2b8",
       "8132de29-a3f0-3c43-beb8-dc664daa76bb",
-      "dbbb1f1e-75b9-31c1-875f-722c601e7fb6",
+      "308ae5a8-52f0-3761-be02-1d2c9149d7f5",
       "e9f6f43a-182b-324c-88b3-a9c48ee18497",
       "41f3c8fe-be12-32fc-b10e-2e642be8c49a",
       "b0a6d3b2-3d27-37da-87a7-9ac35baf0ada",
@@ -8236,6 +8240,7 @@
       "50cae20f-ef63-3fc8-a1e3-98c30bc95b0a",
       "c80c6a05-e160-34d9-b10d-b90456553eab",
       "5c34c543-5a2a-3036-b71a-5003e477483d",
+      "dbbb1f1e-75b9-31c1-875f-722c601e7fb6",
       "956cea25-9712-31ce-b529-23ee1e8eaba8",
       "1e85f02c-d7bf-3a16-adcd-000ec31636f8",
       "329cf585-cd38-38c1-a4a3-ecb0162dccdc",
@@ -9485,25 +9490,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T02:15:10+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T02:45:11+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf eine Meinung und Prognose und betrifft Nvidia nicht direkt.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T02:45:19+00:00",
       "symbol": "GOOGL",
@@ -11402,6 +11388,25 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:25:26+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Keine direkten Firmenereignisse.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:25:34+00:00",
+      "symbol": "SPY",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt SPY (S&P 500, S&P) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11479,7 +11484,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T18:20:41+00:00",
+    "time": "2027-01-01T18:25:44+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
