@@ -5779,6 +5779,10 @@
     {
       "time": "2027-01-01T13:35:52+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T13:40:43+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -8217,7 +8221,7 @@
       "eb5f37ed-0319-3574-8355-c0f50f025715",
       "5d32e90c-d6ef-3d8d-9f90-e836bdcf67ac",
       "3a730969-3a0f-4a14-a4b4-a2e1f3ac4175",
-      "188bf75c-3707-46d1-a7c9-c86c791fc440",
+      "656f0282-affa-326f-abe2-5705a994f2f2",
       "42826ee5-6eb0-373d-8d2b-1c0af23ea629",
       "c4757171-62a2-387c-abef-2125dc108e8a",
       "2a3ef44a-7f8d-3e19-878f-cbbbbabdb675",
@@ -8228,6 +8232,7 @@
       "ad34c371-94aa-3b90-b434-24b2842a9809",
       "e14d66cb-cc7b-35e0-93b7-28f99bd1bbd3",
       "97a06e19-8e5d-4739-8532-1e9476561c2f",
+      "188bf75c-3707-46d1-a7c9-c86c791fc440",
       "1280027e-d838-3cd8-a61a-0e27a509a74e",
       "e34557db-58e3-39ac-8d2c-75574ab8cfb2",
       "f80fe981-e39b-3fa3-a171-cde5d83089bb",
@@ -8507,8 +8512,7 @@
       "982f0858-8bfc-32ed-9e39-1dcfb860865a",
       "1558d134-1db2-3a27-90bd-b5937a47817a",
       "520c9c79-27c6-3847-bf0f-8c5f878616fb",
-      "5dc431d9-b51a-3eb9-932c-cd217a2c28f6",
-      "bb5df31c-81ec-3f73-947e-2f2f00820645"
+      "5dc431d9-b51a-3eb9-932c-cd217a2c28f6"
     ],
     "TSLA": [
       "79a98f20-6392-4254-aa77-aabda5f113fd",
@@ -9216,15 +9220,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T19:27:03+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T19:27:05+00:00",
       "symbol": "NVDA",
@@ -11121,6 +11116,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T13:40:33+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Kein direkt relevantes Ereignis für COIN.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11192,7 +11197,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T13:35:52+00:00",
+    "time": "2027-01-01T13:40:43+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
