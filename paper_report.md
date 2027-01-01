@@ -15,10 +15,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.33
 - MSFT (aufwaerts): hold – Kurs 457.31
-- NVDA (abwaerts): hold – Kurs 134.85
+- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Positives Kommentar zu Nvidia von Analysten gibt keine direkten Kursbewegungen.)
 - AMZN (aufwaerts): hold – Kurs 270.02
-- GOOGL (abwaerts): hold – Kurs 281.25
-- META (aufwaerts): hold – Kurs 703.13
+- GOOGL (abwaerts): hold – Kurs 281.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Einflüsse auf Google.)
+- META (aufwaerts): hold – Kurs 703.13; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse, sondern politische Aussagen über die Wettbewerbslage.)
 - JPM (seitwaerts): hold – Kurs 305.29
 - XOM (aufwaerts): hold – Kurs 163.73
 - KO (aufwaerts): hold – Kurs 93.24
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - SH (seitwaerts): hold – Kurs 33.98
 - PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 389.99
+- TSLA (seitwaerts): hold – Kurs 389.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Positiveres Statement über Nvidia hat keine direkte Auswirkung auf TSLA.)
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37
+- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Das Sprachmodell nannte keinen verständlichen Grund)
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
 - HD (abwaerts): hold – Kurs 319.86
