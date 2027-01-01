@@ -5735,6 +5735,10 @@
     {
       "time": "2027-01-01T12:40:45+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T12:45:45+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -8152,8 +8156,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8471,7 +8475,6 @@
       "bdda7860-c2b8-3212-8be4-209e5009b3f6",
       "20cd7bdd-a5b2-3ee7-b503-8be36e30aa00",
       "e34557db-58e3-39ac-8d2c-75574ab8cfb2",
-      "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
       "c76d9a58-9298-4885-a574-9656b34f4f2b",
       "02492892-2991-37e8-bbc9-1190a56216b6",
       "50cae20f-ef63-3fc8-a1e3-98c30bc95b0a",
@@ -8479,6 +8482,7 @@
       "77ac031e-1f9f-3a3f-afc1-aa54d27c01a9",
       "171c3eb6-0b66-31e6-be43-2fba9c3f9124",
       "6a0bdb0e-48b0-3968-adda-740725817c7b",
+      "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
       "d405937d-4067-4d2f-afd8-5ef10f236b95",
       "ce0e852f-4806-3b3d-a0f3-58b002f63a9e",
       "08133558-fd40-34df-b94d-9cac4f8ba283",
@@ -8762,6 +8766,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "ebad19c0-81e7-34ca-8cbb-3156fa3c43bc",
       "f2220398-1f48-3a17-aa35-36aab7a70537",
       "02928c83-0c31-397f-ab29-48595c41213c",
       "78f0aea1-ad19-3dd9-9ec6-9d89dfe8270a",
@@ -9152,16 +9157,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T17:47:15+00:00",
-      "symbol": "SPY",
-      "decision": "unveraendert",
-      "reason": "Kein offizielles Firmenergebnis oder direkter Einfluss des AI-Spending-Rückgangs auf SPY.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T17:47:20+00:00",
       "symbol": "ANT",
@@ -11052,6 +11047,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T12:45:35+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Prognose des Analysten und Vergleich mit anderen Unternehmen, keine direkte Beteiligung zur Firma.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11117,7 +11122,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T12:40:45+00:00",
+    "time": "2027-01-01T12:45:45+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
