@@ -5803,6 +5803,10 @@
     {
       "time": "2027-01-01T14:05:40+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T14:10:47+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -6425,7 +6429,7 @@
       "a0c38e06-74e9-3565-a8dd-5056b18a692a",
       "2c961a0a-3c8d-361f-a61b-caa3d7ec72aa",
       "95832576-7a2e-351b-a9ef-534a8c6e1660",
-      "1c5f2328-87fc-3c6f-8833-0ad87d81406e",
+      "97da7541-95bb-3118-8cf3-a0780566938e",
       "f8e21145-9ff4-39f0-80bf-ba269ac70d22",
       "88033971-c0d4-3346-b597-f611ec192142",
       "a01d35f5-b3a3-35fa-8e7b-f7261e108e3a",
@@ -6434,6 +6438,7 @@
       "89e7c062-a0fd-3469-81a4-d20a2b056168",
       "b53afee6-0bf6-404e-adc1-8ca87ce56539",
       "3c7f23a3-41f4-3c5d-95d1-8f4c2ea5e8b8",
+      "1c5f2328-87fc-3c6f-8833-0ad87d81406e",
       "abc52be2-6ed0-30d3-9fe5-aac1c6424fb1",
       "e66d27b0-af68-374b-a99d-3a812d4dc87e",
       "7c0294ef-932c-3592-85dd-0bc49540ac3c",
@@ -6712,8 +6717,7 @@
       "c3ec69b2-112d-318c-9fe2-2a6d71d59eeb",
       "dd524346-dda5-3dac-8faf-aa96cb60a261",
       "27747e9b-9b61-3e08-bec1-630e50fef1dd",
-      "b8511b9a-40ee-3a87-a184-3ceb27750c23",
-      "7e9671cd-d51c-3744-bfeb-8ee8fad6e97c"
+      "b8511b9a-40ee-3a87-a184-3ceb27750c23"
     ],
     "AMZN": [
       "860b01e0-46cb-3147-9efe-e99d15d0f5b2",
@@ -8237,11 +8241,11 @@
     "ANT": [
       "79a98f20-6392-4254-aa77-aabda5f113fd",
       "b53afee6-0bf6-404e-adc1-8ca87ce56539",
-      "411eca03-614c-4bef-b9cd-e17c7e2abac8",
       "b17e8c07-b80d-3cef-8216-cd7467a19ada",
       "34671c91-2ad2-36fe-94ff-f15e95579856",
       "eb5f37ed-0319-3574-8355-c0f50f025715",
       "5d32e90c-d6ef-3d8d-9f90-e836bdcf67ac",
+      "411eca03-614c-4bef-b9cd-e17c7e2abac8",
       "656f0282-affa-326f-abe2-5705a994f2f2",
       "42826ee5-6eb0-373d-8d2b-1c0af23ea629",
       "c4757171-62a2-387c-abef-2125dc108e8a",
@@ -9246,15 +9250,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T20:07:21+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T20:12:06+00:00",
       "symbol": "NVDA",
@@ -11156,6 +11151,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T14:10:22+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11227,7 +11231,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T14:05:40+00:00",
+    "time": "2027-01-01T14:10:47+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
