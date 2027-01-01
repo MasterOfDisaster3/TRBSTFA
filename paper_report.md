@@ -13,14 +13,14 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine spezifischen negativen Nachrichten für Apple.)
-- MSFT (aufwaerts): hold – Kurs 457.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Firmenhistorie ohne direkten Einfluss auf aktuelle Strategie)
-- NVDA (abwaerts): hold – Kurs 134.85; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Kundenerwartungen fallen und alternative Lösungen werden betrachtet, was die Zukunft der Firma beeinflussen könnte.)
-- AMZN (aufwaerts): hold – Kurs 270.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Positiver Nachrichtenbericht, aber kein direkter Einfluss auf Amazon.)
-- GOOGL (abwaerts): hold – Kurs 281.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direktes Firmenereignis oder Markteinfluss.)
-- META (aufwaerts): hold – Kurs 703.13; 3 neue Meldung(en), Sprachmodell: unveraendert (Keine spezifischen negativen Faktoren für Meta, eher gemischte Nachrichten.)
+- AAPL (aufwaerts): hold – Kurs 337.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine negativen Firmenmitteilungen oder marktrelevanten Ereignisse.)
+- MSFT (aufwaerts): hold – Kurs 457.31
+- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine offiziellen Risiken oder veränderten Fundamentalzahlen, nur Analystenmeinungen.)
+- AMZN (aufwaerts): hold – Kurs 270.02
+- GOOGL (abwaerts): hold – Kurs 281.25
+- META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
-- XOM (aufwaerts): hold – Kurs 163.73; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direktes Firmenereignis oder negativer Faktor.)
+- XOM (aufwaerts): hold – Kurs 163.73
 - KO (aufwaerts): hold – Kurs 93.24
 - SPY (seitwaerts): hold – Kurs 723.41
 - SH (seitwaerts): hold – Kurs 33.98
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 - TSLA (seitwaerts): hold – Kurs 389.99
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Herausforderung durch steigende Konkurrenz in der AI-CPU-Szene.)
+- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile beschreibt einen Rückblick und keine aktuelle Herausforderung für AMD.)
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
 - HD (abwaerts): hold – Kurs 319.86
