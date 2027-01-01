@@ -5619,6 +5619,10 @@
     {
       "time": "2027-01-01T10:25:35+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T10:30:38+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -6230,6 +6234,7 @@
       "6027361c-7736-3a63-81c4-82ded0620558"
     ],
     "NVDA": [
+      "fb6bf85b-b0b1-33f3-92ea-bc52d785f64c",
       "61100700-862b-360b-a964-f5c9f21f2352",
       "e90a383e-ef87-3a62-8739-b288bcbb4807",
       "b76ebac1-f580-337e-9a18-b5dde088638b",
@@ -6528,8 +6533,7 @@
       "11fd18c4-c809-3df2-adbc-c4c2c330fe78",
       "f6cbc2c2-7eed-331e-b5f1-4045c58ec89b",
       "b69d2880-a7ec-34e9-9733-a92756aa5495",
-      "9aec8fde-04b5-30e0-83bf-7aeae6e66290",
-      "59224789-4239-3d64-a9fb-5c83a3bd066a"
+      "9aec8fde-04b5-30e0-83bf-7aeae6e66290"
     ],
     "AMZN": [
       "02e43979-99aa-3ca6-81a0-ad7f164b0661",
@@ -8034,8 +8038,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -9028,16 +9032,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T16:42:19+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Positive Nachrichten für die Branche, keine direkten Ereignisse für NVDA.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T16:42:23+00:00",
       "symbol": "GOOGL",
@@ -10929,6 +10923,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T10:30:19+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10988,7 +10991,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T10:25:35+00:00",
+    "time": "2027-01-01T10:30:38+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
