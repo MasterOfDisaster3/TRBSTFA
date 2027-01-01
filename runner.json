@@ -5987,6 +5987,10 @@
     {
       "time": "2027-01-01T17:55:41+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T18:00:45+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -5994,6 +5998,7 @@
   "benchmark_start": 727.3900146484375,
   "news_seen": {
     "AAPL": [
+      "1755eb57-54bd-3008-a440-7f798356e204",
       "b0a6d3b2-3d27-37da-87a7-9ac35baf0ada",
       "ca36b5bc-08ba-311f-9a9a-9a6ebe0b8267",
       "3f28f0e0-013e-3c6f-baca-2f19b0d4e2a5",
@@ -6292,8 +6297,7 @@
       "a09a3159-9dfa-3231-8621-9acc188cc6b8",
       "9d8dbb4b-07de-3dae-ab63-7a1ed94f1318",
       "d598f257-391f-3a91-8fbf-f38fd8b962c1",
-      "f2df3611-077e-3164-b6fd-d41d70031779",
-      "0f32b3af-f13b-3620-8bac-0ebbd1c99575"
+      "f2df3611-077e-3164-b6fd-d41d70031779"
     ],
     "MSFT": [
       "73f2ffa3-e2d6-36a3-9d63-74c96a2475d2",
@@ -6303,7 +6307,7 @@
       "1c5f2328-87fc-3c6f-8833-0ad87d81406e",
       "8881ac68-2855-3614-83f4-4d4c0bebedf7",
       "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
-      "68aeefd1-4af4-3d2c-84e6-3fc0de952515",
+      "1755eb57-54bd-3008-a440-7f798356e204",
       "fa946639-74cd-3706-b7fa-db646495ea97",
       "d72588ee-8149-3726-bbf3-6ea79ca66496",
       "254e06ec-8a59-3d4e-a536-e0f2a7646cb0",
@@ -6316,6 +6320,7 @@
       "75ef9a56-c000-328d-bc98-e70def18f811",
       "b11fa802-b47c-3fa6-b480-e04950df52d3",
       "a8837cce-c9e2-3ec6-a4e6-e7742a70abfa",
+      "68aeefd1-4af4-3d2c-84e6-3fc0de952515",
       "71d875d0-7c81-3a63-a853-202a7dfeca9f",
       "38653662-6887-3c91-a990-7d119a5a2d10",
       "7fd22eb0-c733-3205-ad3b-31c0ff624fc0",
@@ -6594,8 +6599,7 @@
       "8fe96dae-db6c-32e1-a5ba-bcdfa1e11088",
       "5ce11980-054e-3cae-a173-02713b6ab2a9",
       "9b225e06-e002-39c9-8459-49ee780458e3",
-      "440b9f67-4538-311c-a5a6-1932fd6d2aaf",
-      "23534ec3-c99c-30bb-9908-20549ed49f30"
+      "440b9f67-4538-311c-a5a6-1932fd6d2aaf"
     ],
     "NVDA": [
       "f5ce4b27-62ce-3533-81f0-fc9e19f3af5e",
@@ -6613,11 +6617,12 @@
       "dd4e09a3-1938-389a-a3a5-ec6dbde047b2",
       "f10f6f63-e3ea-3d0f-90b7-b5ef4e7bbd26",
       "890528db-ed9d-381f-982c-36356e000a70",
-      "afd13762-96b5-3ef9-8f24-5378c39a50ec",
+      "1755eb57-54bd-3008-a440-7f798356e204",
       "f3e66b87-8fec-33b3-9d99-b355b2ff980f",
       "f8c3c5b7-0657-38c1-ab39-5de65384f14b",
       "ac31f3c0-cb35-3d67-9134-b7eb24336a7a",
       "d72588ee-8149-3726-bbf3-6ea79ca66496",
+      "afd13762-96b5-3ef9-8f24-5378c39a50ec",
       "5469f528-3f1a-383a-96fd-1a374a9bceaa",
       "20b25e0d-ed0e-33b0-86cf-2bdd06ea1d22",
       "254e06ec-8a59-3d4e-a536-e0f2a7646cb0",
@@ -6896,8 +6901,7 @@
       "bf72316a-f635-369e-82bd-0927c510950c",
       "201f5e48-0536-37ee-aca3-11aa9c3bb7ab",
       "87bceb43-81c0-38e2-933b-cc68d9419f99",
-      "5b3f32fc-6406-3999-9157-4a006daec092",
-      "7d00e017-e9de-39a8-9496-499a02be542a"
+      "5b3f32fc-6406-3999-9157-4a006daec092"
     ],
     "AMZN": [
       "d5629871-5b61-3b29-84ad-742bbf09f75e",
@@ -8731,6 +8735,7 @@
     "TSLA": [
       "79a98f20-6392-4254-aa77-aabda5f113fd",
       "b53afee6-0bf6-404e-adc1-8ca87ce56539",
+      "7743108c-15d4-331d-9a01-28976f3d2789",
       "2a685a70-394a-3a82-ae61-6aafe0586740",
       "291153c3-5622-367e-bf81-530896ddd532",
       "9fb731ad-a6e2-3a36-a4a5-44c540da7e86",
@@ -9461,44 +9466,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T01:15:13+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T01:15:15+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Neues Produkt von Musk bezieht sich auf Gemini, kein direkter Einfluss auf Google.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T01:15:26+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T01:15:30+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "Nur Aktienvergleich, kein direkter Einfluss auf AMD.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T01:45:09+00:00",
       "symbol": "AAPL",
@@ -11379,6 +11346,44 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:00:22+00:00",
+      "symbol": "AAPL",
+      "decision": "unveraendert",
+      "reason": "Positiver Artikel über Apple, der keinen direkten Einfluss auf die Aktie hat.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:00:25+00:00",
+      "symbol": "MSFT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:00:26+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:00:38+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Kein offizielles Firmenergebnis oder direkter Einfluss der genannten Ereignisse auf TSLA.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11456,7 +11461,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T17:55:41+00:00",
+    "time": "2027-01-01T18:00:45+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
