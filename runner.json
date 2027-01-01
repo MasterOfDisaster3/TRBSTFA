@@ -123,7 +123,7 @@
       "strategy": "rsi_reversion(5, 10, 70)"
     }
   ],
-  "fx_rate_to_eur": 0.9436500207603706,
+  "fx_rate_to_eur": 0.9476999718919095,
   "last_equity": 10013.87045388794,
   "equity_curve": [
     {
@@ -5409,6 +5409,10 @@
     {
       "time": "2027-01-01T02:45:38+00:00",
       "equity": 10013.87
+    },
+    {
+      "time": "2027-01-01T03:15:27+00:00",
+      "equity": 10013.87
     }
   ],
   "start_capital": 10000.0,
@@ -7240,13 +7244,14 @@
       "c6f93ec8-718d-39c3-9e91-9327d22e2bdb",
       "62ebf48b-edb6-34d5-a697-ec23c13836a6",
       "c8577cbf-7d14-3553-85da-e121f3b01a7d",
-      "6edd3b41-5865-3b29-a28f-e306bc7bc931",
+      "81f85cfd-ad58-32b5-a336-c2b0f5cceae3",
       "1c09ea62-150a-3552-b9a3-47e2026cd890",
       "a8f36cb7-5980-354b-965f-20025df3e52d",
       "03e14719-397a-3143-b13d-067ca5e054c3",
       "8f0ac594-349f-37aa-8e97-24787d596e30",
       "67cd10ba-a99f-3d38-9d14-427cfcb16a20",
       "9dc64c61-09a3-3bb4-9cb5-6615c29d2d9e",
+      "6edd3b41-5865-3b29-a28f-e306bc7bc931",
       "bc1c33a3-19e7-3598-86f3-1c00144c15d1",
       "cb39b1e5-ec16-3424-92f5-78ae86c05ede",
       "c206773f-4c48-31b6-9263-e076c8101741",
@@ -7823,8 +7828,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8811,15 +8816,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T16:07:26+00:00",
-      "symbol": "KO",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T16:12:18+00:00",
       "symbol": "MSFT",
@@ -10712,6 +10708,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T03:15:14+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10765,7 +10770,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T02:45:38+00:00",
+    "time": "2027-01-01T03:15:27+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
