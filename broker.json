@@ -1,5 +1,5 @@
 {
-  "cash": 5217.171024978637,
+  "cash": 3616.7214482574464,
   "positions": {
     "ANT": {
       "quantity": 4,
@@ -30,6 +30,14 @@
       "avg_price": 568.0238602294922,
       "stop_loss": 555.21,
       "take_profit": 604.6699829101562,
+      "trail_pct": null,
+      "high_water": null
+    },
+    "HD": {
+      "quantity": 5.0,
+      "avg_price": 320.01991534423826,
+      "stop_loss": 314.79810485839846,
+      "take_profit": 358.3599853515625,
       "trail_pct": null,
       "high_water": null
     }

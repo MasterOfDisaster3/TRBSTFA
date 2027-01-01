@@ -165,51 +165,11 @@
   },
   "seit": "2026-12-20",
   "beobachtet": {
-    "rsi_reversion(2, 30, 50)|abwaerts": {
-      "trades": 2,
-      "laufend": 1,
-      "netto_pct": -1.05,
-      "vorsprung_pct": -0.26,
-      "t": null,
-      "quartale": 1
-    },
-    "rsi_reversion(2, 30, 70)|abwaerts": {
-      "trades": 2,
-      "laufend": 1,
-      "netto_pct": -1.05,
-      "vorsprung_pct": -0.26,
-      "t": null,
-      "quartale": 1
-    },
-    "breakout(20, 10)|aufwaerts": {
-      "trades": 2,
-      "laufend": 2,
-      "netto_pct": -2.97,
-      "vorsprung_pct": -0.69,
-      "t": null,
-      "quartale": 1
-    },
-    "breakout(55, 10)|aufwaerts": {
-      "trades": 2,
-      "laufend": 2,
-      "netto_pct": -2.97,
-      "vorsprung_pct": -0.69,
-      "t": null,
-      "quartale": 1
-    },
-    "breakout(100, 10)|aufwaerts": {
-      "trades": 2,
-      "laufend": 2,
-      "netto_pct": -2.97,
-      "vorsprung_pct": -0.69,
-      "t": null,
-      "quartale": 1
-    },
     "sma_cross(5, 100)|abwaerts": {
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -225,7 +185,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -241,7 +201,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -249,7 +209,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -265,7 +225,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -281,7 +241,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -297,7 +257,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -313,7 +273,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -329,7 +289,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -345,7 +305,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -361,7 +321,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -369,7 +329,7 @@
       "trades": 2,
       "laufend": 1,
       "netto_pct": -1.82,
-      "vorsprung_pct": -1.06,
+      "vorsprung_pct": -1.07,
       "t": null,
       "quartale": 1
     },
@@ -377,7 +337,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -393,7 +353,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -402,6 +362,22 @@
       "laufend": 0,
       "netto_pct": -3.3,
       "vorsprung_pct": -1.79,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(2, 30, 50)|abwaerts": {
+      "trades": 1,
+      "laufend": 0,
+      "netto_pct": -3.01,
+      "vorsprung_pct": -2.29,
+      "t": null,
+      "quartale": 1
+    },
+    "rsi_reversion(2, 30, 70)|abwaerts": {
+      "trades": 1,
+      "laufend": 0,
+      "netto_pct": -3.01,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -417,7 +393,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -433,7 +409,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -449,7 +425,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -465,7 +441,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -481,7 +457,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -497,7 +473,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -513,7 +489,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -537,7 +513,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -561,7 +537,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -569,7 +545,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -593,7 +569,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -617,7 +593,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -641,7 +617,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -665,7 +641,7 @@
       "trades": 1,
       "laufend": 0,
       "netto_pct": -3.01,
-      "vorsprung_pct": -2.28,
+      "vorsprung_pct": -2.29,
       "t": null,
       "quartale": 1
     },
@@ -682,6 +658,30 @@
       "laufend": 0,
       "netto_pct": -3.3,
       "vorsprung_pct": -1.79,
+      "t": null,
+      "quartale": 1
+    },
+    "breakout(20, 10)|aufwaerts": {
+      "trades": 2,
+      "laufend": 2,
+      "netto_pct": -2.97,
+      "vorsprung_pct": -0.7,
+      "t": null,
+      "quartale": 1
+    },
+    "breakout(55, 10)|aufwaerts": {
+      "trades": 2,
+      "laufend": 2,
+      "netto_pct": -2.97,
+      "vorsprung_pct": -0.7,
+      "t": null,
+      "quartale": 1
+    },
+    "breakout(100, 10)|aufwaerts": {
+      "trades": 2,
+      "laufend": 2,
+      "netto_pct": -2.97,
+      "vorsprung_pct": -0.7,
       "t": null,
       "quartale": 1
     },
@@ -2369,10 +2369,7 @@
       "aufgenommen": 0
     }
   },
-  "vorgemerkt": [
-    "CAT",
-    "HD"
-  ],
+  "vorgemerkt": [],
   "ueberblick": {
     "zeit": "2026-12-29T21:33:30+00:00",
     "text": "Von 228 geprüften Kombinationen aus Strategie und Marktlage war keine nachweislich besser als der Markt, 140 waren nachweislich schlechter.",
@@ -2380,5 +2377,5 @@
     "folge": "Die schlechteren kommen nicht mehr ins Repertoire.",
     "beleg": "669 416 nachgerechnete Trades auf 613 Aktien seit 2003, nach Kosten"
   },
-  "zeit": "2026-12-31T21:15:16+00:00"
+  "zeit": "2027-01-01T21:37:01+00:00"
 }

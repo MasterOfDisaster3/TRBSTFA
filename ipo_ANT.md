@@ -8,7 +8,7 @@ Schwankung (annualisiert) 96 %, durchschnittliche Tagesspanne (ATR) 11.52 USD.
 | Allzeithoch | 161.87 |
 | 5-Tage-Schnitt | 151.92 |
 | 10-Tage-Schnitt | 149.15 |
-| Anker (VWAP seit IPO) | 116.45 |
+| Anker (VWAP seit IPO) | 116.46 |
 | Kaufzone | 149.15–151.92 |
 | Stop-Abstand (2 x ATR) | 23.05 |
 

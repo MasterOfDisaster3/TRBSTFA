@@ -5213,5 +5213,96 @@
     "missing_info": [],
     "missed": [],
     "time": "2026-12-31T21:15:16+00:00"
+  },
+  {
+    "facts": {
+      "closed_trades": [],
+      "pnl_total": 0,
+      "big_moves": [],
+      "news": [
+        {
+          "symbol": "GOOGL",
+          "decision": "unveraendert",
+          "reason": "Kein Ereignis betroffen, das die Firma selbst direkt trägt."
+        },
+        {
+          "symbol": "ANT",
+          "decision": "unveraendert",
+          "reason": "Kein direkter Einfluss auf COIN."
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel"
+        },
+        {
+          "symbol": "META",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel"
+        },
+        {
+          "symbol": "ANT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "unveraendert",
+          "reason": "Meinung über zukünftige Leistungen, keine direkte Nachricht über Nvidia"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "META",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel"
+        },
+        {
+          "symbol": "TSLA",
+          "decision": "unveraendert",
+          "reason": "Keine neuen negativen Ereignisse, sondern eher neutrale oder positive Entwicklungen der Firma."
+        },
+        {
+          "symbol": "AAPL",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel"
+        },
+        {
+          "symbol": "MSFT",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel"
+        },
+        {
+          "symbol": "NVDA",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel"
+        },
+        {
+          "symbol": "AMZN",
+          "decision": "nicht_gefragt",
+          "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel"
+        },
+        {
+          "symbol": "GOOGL",
+          "decision": "unveraendert",
+          "reason": "Kein direkter Einfluss auf Google."
+        }
+      ],
+      "falsified": []
+    },
+    "fees_paid": 0,
+    "by": "Regel",
+    "lessons": [],
+    "missing_info": [],
+    "missed": [],
+    "time": "2027-01-01T21:37:01+00:00"
   }
 ]

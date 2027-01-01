@@ -17,7 +17,9 @@
     "PLTR": "2026-12-31",
     "COIN": "2026-12-31",
     "AMD": "2026-12-31",
-    "SMCI": "2026-12-31"
+    "SMCI": "2026-12-31",
+    "CAT": "2026-12-31",
+    "HD": "2026-12-31"
   },
   "open": {
     "ANT": {
@@ -62,6 +64,17 @@
       "stop": 555.21,
       "target": 604.67,
       "ratio": 2.86
+    },
+    "HD": {
+      "regime": "abwaerts",
+      "strategy": "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 200}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 50}})",
+      "direction": "long",
+      "cost": 1600.449576721191,
+      "versuch": true,
+      "price": 320.0199,
+      "stop": 314.7981,
+      "target": 358.36,
+      "ratio": 7.34
     }
   },
   "regime_stats": {
@@ -146,7 +159,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9476999718919095,
-  "last_equity": 10011.861038864135,
+  "last_equity": 10010.711388900756,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -6051,6 +6064,10 @@
     {
       "time": "2027-01-01T19:34:39+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T21:36:57+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -11487,12 +11504,6 @@
     "JPM": "2026-12-24"
   },
   "relab_pending": {
-    "NVDA": {
-      "since": "2026-12-31T21:45:15+00:00",
-      "timeframe": "1d",
-      "count": 3,
-      "reason": "Meinung von Analysten kann die Unternehmensprognose beeinflussen."
-    },
     "COIN": {
       "since": "2027-01-01T02:45:32+00:00",
       "timeframe": "1d",
@@ -11528,8 +11539,7 @@
     "time": "2027-01-01T19:34:39+00:00",
     "by": "Rechner"
   },
-  "daily_stand_in": "2026-12-25",
-  "horizon_end": "2027-03-28",
+  "daily_stand_in": "2027-01-01",
   "spruenge": {},
   "relab": []
 }

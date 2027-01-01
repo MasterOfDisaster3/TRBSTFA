@@ -1,15 +1,15 @@
 {
   "_makro": {
-    "time": "2026-12-31T21:15:19+00:00",
+    "time": "2027-01-01T21:37:04+00:00",
     "werte": {
-      "Rohöl WTI (CL=F)": -0.73,
-      "Rohöl Brent (BZ=F)": -0.54,
+      "Rohöl WTI (CL=F)": -0.52,
+      "Rohöl Brent (BZ=F)": -0.35,
       "Weizen (ZW=F)": -0.99,
-      "Gold (GC=F)": -0.85,
-      "Erdgas (NG=F)": -23.91,
+      "Gold (GC=F)": -0.61,
+      "Erdgas (NG=F)": -24.1,
       "Volatilitätsindex VIX (^VIX)": 12.82,
       "US-Zinsen 10 Jahre (^TNX)": 3.42,
-      "Euro in Dollar (EURUSD=X)": -1.51
+      "Euro in Dollar (EURUSD=X)": -1.15
     }
   },
   "NVDA": {
