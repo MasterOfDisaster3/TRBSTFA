@@ -4,15 +4,35 @@ Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,477.00 |
-| Marktwert Portfolio | 6,393.99 | 6,059.58 |
-| Liquidität (Cash) | 3,616.72 | 3,427.57 |
-| **Depotwert gesamt** | **10,010.71** | **9,487.15** |
+| Startkapital | 10,000.00 | 9,484.00 |
+| Marktwert Portfolio | 6,393.99 | 6,064.06 |
+| Liquidität (Cash) | 3,616.72 | 3,430.10 |
+| **Depotwert gesamt** | **10,010.71** | **9,494.16** |
 | **Performance seit Start** | **+10.71 (+0.11 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | -0.55 % | |
 
-EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
+EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 
+- AAPL (aufwaerts): hold – Kurs 337.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine spezifischen negativen Nachrichten für Apple.)
+- MSFT (aufwaerts): hold – Kurs 457.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Firmenhistorie ohne direkten Einfluss auf aktuelle Strategie)
+- NVDA (abwaerts): hold – Kurs 134.85; 2 neue Meldung(en), Sprachmodell: neu_pruefen (Kundenerwartungen fallen und alternative Lösungen werden betrachtet, was die Zukunft der Firma beeinflussen könnte.)
+- AMZN (aufwaerts): hold – Kurs 270.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Positiver Nachrichtenbericht, aber kein direkter Einfluss auf Amazon.)
+- GOOGL (abwaerts): hold – Kurs 281.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direktes Firmenereignis oder Markteinfluss.)
+- META (aufwaerts): hold – Kurs 703.13; 3 neue Meldung(en), Sprachmodell: unveraendert (Keine spezifischen negativen Faktoren für Meta, eher gemischte Nachrichten.)
+- JPM (seitwaerts): hold – Kurs 305.29
+- XOM (aufwaerts): hold – Kurs 163.73; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direktes Firmenereignis oder negativer Faktor.)
+- KO (aufwaerts): hold – Kurs 93.24
+- SPY (seitwaerts): hold – Kurs 723.41
+- SH (seitwaerts): hold – Kurs 33.98
+- PSQ (seitwaerts): hold – Kurs 27.07
+- ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
+- TSLA (seitwaerts): hold – Kurs 389.99
+- PLTR (aufwaerts): hold – Kurs 210.54
+- COIN (abwaerts): hold – Kurs 94.46
+- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Herausforderung durch steigende Konkurrenz in der AI-CPU-Szene.)
+- SMCI (abwaerts): hold – Kurs 25.65
+- CAT (abwaerts): hold – Kurs 567.74
+- HD (abwaerts): hold – Kurs 319.86
 
 ## Portfolio (gehaltene Wertpapiere)
 
