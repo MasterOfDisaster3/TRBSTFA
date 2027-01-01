@@ -1,6 +1,6 @@
 {
   "_makro": {
-    "time": "2027-01-01T21:37:04+00:00",
+    "time": "2027-01-01T21:59:23+00:00",
     "werte": {
       "Rohöl WTI (CL=F)": -0.52,
       "Rohöl Brent (BZ=F)": -0.35,
@@ -13,390 +13,434 @@
     }
   },
   "NVDA": {
-    "time": "2026-12-31T21:15:58+00:00",
+    "time": "2027-01-01T22:25:09+00:00",
     "bias": "neutral",
-    "reason": "Die aktuelle Entwicklung des Erdgases hat nur einen geringen Einfluss auf die Semiconductor- und Technology-Branche, bei der die Firma Nvidia dominierend ist. Der Markt für Druckspeicherchips (Memory Chips) zeigt Anzeichen von Schwierigkeiten, was NVDAs Geschäft potenziell beeinflussen könnte. Allerdings gibt es keine offensichtlichen negativen Faktoren, die die Unternehmensprognose direkt beeinträchtigen.",
+    "reason": "Der Kurs der Aktie NVDA hat sich negativ entwickelt, jedoch gibt es momentan keine spezifischen, aktiven Risiken oder positive Trends, die die Entwicklung stark beeinflussen würden.",
     "risks": [
-      "Niedrigere Memory-Chip-Preise könnten das Gewinnpotenzial der Firma beeinträchtigen.",
-      "Wettbewerbsdruck von AMD und anderen Herstellern könnte das Marktpositionsvermögen von Nvidia stärken."
+      "Niedriger Börsenkursvergleich",
+      "Geographische Abhängigkeiten in der Chip-Branche"
     ],
     "related": [
       "AMD",
       "MSFT",
       "AAPL",
-      "INTC"
+      "GOOGL"
     ],
     "topics": [
-      "Semiconductor Industry",
-      "Technology Sector Performance",
-      "US-China Trade Relations",
-      "Memory Chip Market"
+      "半導体供应链",
+      "科技行业并购",
+      "云计算服务",
+      "半导体行业政策"
     ]
   },
   "JPM": {
-    "time": "2026-12-31T21:16:47+00:00",
+    "time": "2027-01-01T23:20:50+00:00",
     "bias": "neutral",
-    "reason": "Der Kurs von JPM hat sich in den letzten fünf Tagen negativ entwickelt, aber der Makroökonomische Hintergrund, insbesondere die Erdgaspreisbewegungen, haben keinen direkten Einfluss auf JPM. Andere Banken wie BAC und MS haben ähnliche Trends, was indirekt JPM zugutekommen kann. Derzeit gibt es keine spezifischen negativen Faktoren, die JPM direkt treffen.",
+    "reason": "Die Schlagzeilen weisen auf verschiedene Entwicklungsfelder hin, aber keiner dieser Faktoren deutet auf ein eindeutiges Negativgeschehen hin, das JPMorgan direkt beeinträchtigen würde.",
     "risks": [
-      "Mögliche volatilere Marktbewegungen aufgrund der allgemeinen Marktkonjunktur",
-      "Schwankungen im Kurs, da der Kurs in den letzten fünf Tagen leicht negativ ausgefallen ist"
+      "Marktrisiken durch mögliche Rückgänge des US-Elektronik-Markts",
+      "Risiken aus dem Globalhandel, da JPMorgan international operiert",
+      "Zinserhöhungskontraktion im Finanzsektor, obwohl die aktuellen Zinsraten noch kein starkes Hindernis darstellen"
     ],
     "related": [
-      "JPM.C",
-      "AXP",
-      "BAC",
-      "MS",
-      "CL=F",
-      "ES=F"
+      "JPMW",
+      "JPM"
     ],
     "topics": [
-      "US-Fed-Schlussel",
-      "Banken-Sektorsmitteilungen",
-      "ölpreise",
-      "Energemarkt"
+      "US-Elektronik-Markt",
+      "Globaler Handel",
+      "Zinsraten"
     ]
   },
   "MSFT": {
-    "time": "2026-12-31T21:15:45+00:00",
-    "bias": "neutral",
-    "reason": "Die Schlagzeilen und Makrolage deuten weder auf klare positive noch negative Trends hin. Die Verbindung zu anderen Unternehmen, insbesondere zu Intel und AMD, zeigt eher einen stabilen Markt, ohne deutliche Vorteile oder Nachteile für Microsoft.",
+    "time": "2027-01-01T22:24:52+00:00",
+    "bias": "positiv",
+    "reason": "Microsoft profitiert von Stärken in Cloud-Diensten und AI-Technologien, während der Markt allgemein positive Entwicklung zeigt. Die Cloud-Abgabe, die niemand beschlossen hat, könnte zu weiterer Nutzung von Microsofts Azure führen.",
     "risks": [
-      "Konzentration auf Cloud-Dienste: Die zunehmende Konkurrenz von AWS und Azure sowie die regulatorischen Herausforderungen im Bereich Datenschutz und AI können Risiken darstellen.",
-      "Geopolitische Unsicherheit: Die Drohung eines Handelskriegs durch die USA und die potenziellen Reaktionen darauf könnten negative Auswirkungen haben."
+      "Risiko des Wettbewerbs: Microsofts Konkurrenten wie Snowflake und AMD erwähnten negativere Nachrichten, was mögliche Markteintrittshürden darstellen könnte.",
+      "Risiko von AI-Märkten: Konzentration im AI-Markt könnte als Risiko angesehen werden, da es potenziell zu Konkurrenz in dieser Branche führen könnte."
     ],
     "related": [
       "INTC",
       "AMD",
       "GOOGL",
-      "FB",
-      "CL=F"
+      "AAPL",
+      "NVDA"
     ],
     "topics": [
-      "Semiconductor Trade War",
-      "Cloud Services Market Trends",
-      "Global Economic Growth",
-      "Tech Regulation and Privacy"
+      "Semikonductoren-Markt",
+      "Cloud-Dienste",
+      "AI-Technologien",
+      "US-Elektronik-Export"
     ]
   },
   "AMZN": {
-    "time": "2026-12-31T21:16:09+00:00",
+    "time": "2027-01-01T22:58:16+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen beziehen sich hauptsächlich auf allgemeine Markt- und Wirtschaftsthemen, ohne einen direkt auf Amazon einwirkenden Grund zu nennen. Die Kursentwicklung von Amazon im letzten 5 Tagen war gemäß den gegebenen Daten negativ, aber es gibt keine spezifischen negative Nachrichten, die die Aktie negativ beeinflussen würden.",
-    "risks": [
-      "Konzenschiebung im Streaming-Markt",
-      "Wettbewerbsdruck durch andere Streaming-Dienste"
-    ],
+    "reason": "Derzeit gibt es keine spezifischen negativen Faktoren, die das Geschäft von Amazon direkt beeinträchtigen. Der Kurs ist leicht abgewichen, aber dies kann auch auf allgemeine Marktbewegungen zurückzuführen sein. Das Fokus liegt auf positiven Nachrichten und Themen wie Cloud Services und E-Commerce, die für Amazon relevant sind.",
+    "risks": [],
     "related": [
-      "AMZN.DE",
-      "NFLX",
+      "AMZN",
       "GOOGL",
+      "NFLX",
+      "ADBE",
       "CL=F",
-      "OIL"
+      "GC=F"
     ],
     "topics": [
-      "Konzernzusammenschlüsse",
-      "Streaming-Dienste",
-      "Wolkenrechnung",
-      "Erdölpreise"
+      "NFT",
+      "Cloud Services",
+      "E-commerce",
+      "AI"
     ]
   },
   "GOOGL": {
-    "time": "2026-12-31T21:16:21+00:00",
+    "time": "2027-01-01T23:20:29+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen beziehen sich hauptsächlich auf Produkte und Technologien anderer Unternehmen und haben keinen direkten Einfluss auf Google. Der Kurs der Aktie hat in den letzten 5 Tagen gemäßigtes Rückgangs erfahren, was im Rahmen normaler Schwankungen liegt.",
+    "reason": "Die Schlagzeilen und Trends sind verstreut und wirken sich nicht direkt auf Google aus. Die Cloud-Dienstleistungen sind ein Thema, aber es gibt aktuell keine spezifischen negativen oder positiven Faktoren.",
     "risks": [
-      "Regressionsgefahr des Kurses",
-      "Wettbewerbsdruck durch andere Tech-Giants"
+      "Risiko der Währungsstabilität: Die Meldungen über Geldpolitiken und Stagflation könnten die Währungseinflüsse auf Google's internationalen Geschäft beeinflussen."
     ],
     "related": [
       "GOOGL",
-      "GOOGL-C",
       "AMZN",
       "MSFT",
+      "NFLX",
       "FB"
     ],
     "topics": [
-      "Konzernwettbewerb",
-      "Wirtschaftswachstum",
-      "Digitalisierung",
-      "Datenschutzgesetzgebung"
+      "Cloud-Dienstleistungen",
+      "E-Commerce",
+      "Währungsstabilität",
+      "Handelskrieg China-US"
     ]
   },
   "XOM": {
-    "time": "2026-12-31T21:17:00+00:00",
+    "time": "2027-01-01T23:21:04+00:00",
     "bias": "neutral",
-    "reason": "Die aktuellen Schlagzeilen weisen weder stark positive noch negative Trends auf, die die Aktie ExxonMobil (XOM) direkt und deutlich beeinflussen. Die wöchentliche Entwicklung des Anteils an der Aktie ist positiv, obwohl die makroökonomischen Indikatoren schwankend sind, insbesondere die Erdgaspreise, die stark gefallen sind, was indirekt eine positive Entwicklung für XOM bedeuten könnte, da es sich um eine Öl- und Gasfirma handelt.",
+    "reason": "Die aktuellen Schlagzeilen weisen auf mehrere positive Aspekte hin, wie die Überlebensfähigkeit von ExxonMobil in einem schwierigen Markt und die mögliche Nachfragesteigerung für Erdöl. Allerdings gibt es keine spezifischen negativen Faktoren, die direkt auf ExxonMobil einwirken.",
     "risks": [
-      "Geopolitische Spannungen in den Oleodanken, da Iran wieder eine Rolle spielt, obwohl die Falle für XOM relativ gering erscheint.",
-      "Hohe Energiepreise, die in den Schlagzeilen erwähnt wurden, könnten langfristig auf Schwellenpreise und -konsum reagieren, was für XOM potenziell ein negatives Risiko ist."
+      "Die volatiles Erdgas-Sektorumfeld könnte indirekt durch steigende Preise eine zusätzliche Last für die Finanznähere der Firma bedeuten, ohne dass dies direkt auf ExxonMobil abzielt."
     ],
     "related": [
       "CL=F",
-      "OXY",
+      "PTR",
       "CVX",
       "BP"
     ],
     "topics": [
-      "Oleodanken-Spannungen",
-      "Energiepreise",
-      "Klimapolitik"
+      "Kohlentiefenkontrakt",
+      "Zulieferer",
+      "Konkurrenten",
+      "Petroleum-Preise"
     ]
   },
   "ANT": {
-    "time": "2026-12-31T21:17:56+00:00",
+    "time": "2027-01-01T23:22:02+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen weisen auf einen Allgemeinfall hin und geben keinen direkten Einblick in die Geschäftsentwicklung von COIN. Die 5-Tage-Kursbewegung von -5.37% ist moderat, aber ohne konkrete negative Faktoren, die das Geschäft von COIN direkt treffen, ist die Einschätzung neutral.",
+    "reason": "Die aktuellen Schlagzeilen und Makroindikatoren deuten weder auf klare Chancen noch auf offensichtliche Risiken hin, die direkt auf die Aktie ANT Einfluss haben. Die Schlagzeilen beziehen sich vor allem auf Allgemeinwissen oder allgemeine Tendenzen im Markt, die nicht unmittelbar auf ANT einwirken.",
     "risks": [
-      "Haushaltskrisen in Kommunen könnten den Bedarf an Fintech-Dienstleistungen eindämmen.",
-      "Der Allgemeinkurs der Aktie ist moderat negativ, was möglicherweise auf allgemeine Marktbedenken schließen lässt, ohne direkte Zusammenhänge zum Unternehmen."
+      "Fallender Kurs der Aktie ANT, der sich in den letzten fünf Tagen um 5.37% reduziert hat",
+      "Keine spezifischen negativen oder positiven Ereignisse, die einen eindeutigen Trend erzeugen würden"
     ],
     "related": [
       "ANTG",
-      "CCL"
-    ],
-    "topics": [
-      "Fintech-Markt",
-      "Haushaltskrisen"
-    ]
-  },
-  "META": {
-    "time": "2026-12-31T21:16:35+00:00",
-    "bias": "neutral",
-    "reason": "Der Kurs von META hat sich in den letzten fünf Tagen nicht signifikant verändert, und es gibt positive Schlagzeilen, die die stabilen Investoren in der AI-Strategie bestätigen. Allerdings gibt es auch keine negative Nachrichten, die einen negativen Einfluss hätten. Der Markt in allgemeiner Perspektive ist auch stabil, da die Volatilität und die US-Zinsen in normalen Grenzen liegen.",
-    "risks": [
-      "Gescheiterte Projekte in VR/AR und Digitalisierung: Einige der Projekte, wie VR-Gläser und Digitalisierung, haben bisher nur begrenzte Erfolgsgeschichten.",
-      "Wettbewerbsdruck: Meta muss stets im Wettbewerbsfeld der Big Tech-Unternehmen agieren, insbesondere von Google, Amazon und Netflix."
-    ],
-    "related": [
-      "FB",
+      "ZTS",
       "AMZN",
-      "NFLX",
       "GOOGL",
       "CL=F"
     ],
     "topics": [
+      "Metaverse",
+      "Augmented Reality",
+      "Cloud Computing",
+      "Oil Prices"
+    ]
+  },
+  "META": {
+    "time": "2027-01-01T23:20:43+00:00",
+    "bias": "neutral",
+    "reason": "Die letzten 5 Tage zeigten eine negative Entwicklung für META, was durch die Schlagzeilen unterstützt wird. Allerdings gibt es keine spezifischen negativen Faktoren, die das Geschäft von Meta direkt treffen würden, wie es zum Beispiel bei den Zulieferern oder in der Digitalisierung der Industrie der Fall sein könnte.",
+    "risks": [
+      "Schwache Schlagzeilen: Eine der Schlagzeilen deutet darauf hin, dass Meta potenziell von einem AI-Bust profitieren könnte, aber andere schlagen eher Kritik an der Firma vor.",
+      "Unbestimmtes Kurspotential: Der Kurs von Meta hat sich in den letzten Tagen vermindert, aber es gibt keine klare Indikation, dass dies einen langfristigen Trendschatz oder negative Auswirkungen auf da"
+    ],
+    "related": [
+      "FB",
+      "GOOGL",
+      "AMZN",
+      "INTC",
+      "AAPL"
+    ],
+    "topics": [
+      "Zuliefererentwicklung",
       "Digitalisierung",
-      "Digitale Werbung",
-      "VR/AR",
-      "Chips"
+      "Kommunikationstechnologien",
+      "Weltwirtschaft"
     ]
   },
   "SPY": {
-    "time": "2026-12-31T21:17:25+00:00",
+    "time": "2027-01-01T23:21:27+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen weisen keine klaren negativen Indikatoren für SPY aus, aber auch keine positiven. Das makroökonomische Szenario zeigt eine Mischung von positiven und negativen Indikatoren, die sich auf verschiedene Aktiensektoren auswirken können, ohne einen klaren Einfluss auf SPY zu haben.",
+    "reason": "Die Schlagzeilen sind größtenteils positiv und beziehen sich auf die S&P 500 im Allgemeinen, ohne einen spezifischen Einfluss auf SPY zu haben. Die technologischen Unternehmen, die mit SPY verbunden sind, zeigen gemischte Ergebnisse, ohne dass ein klarer negativer oder positiver Trend abzulesen ist.",
     "risks": [
-      "Niedriger Erdgaspreis: Obwohl dieser Faktor kein direkter Einfluss auf SPY hat, kann er die Aktien des Energiesektors negativ beeinflussen, was durch Abhängigkeiten in ETFs wie QQQ und DIA deutlich wi",
-      "Geopolitische Spannungen: Diese könnten potenziell negative Auswirkungen auf verschiedene Sektoren haben, aber es gibt aktuell keine spezifischen negativen Indikatoren für SPY.",
-      "Interessensatzentwicklung: Obwohl Interessensätze im Allgemeinen steigen, gibt es keine spezifischen Indikatoren, die den Kurs von SPY negativ beeinflussen."
+      "Mikro-Movements in Tech Stocks: ",
+      "Veränderungen in der Technologiebranche könnten die Preise beeinflussen, aber es gibt keinen klar negativen Trend."
     ],
     "related": [
-      "QQQ",
-      "DIA",
-      "IVV",
-      "EFA"
+      "GOOG",
+      "AAPL",
+      "MSFT",
+      "NFLX",
+      "QQQ"
     ],
     "topics": [
-      "US-Economical Indicators",
-      "Geopolitical Tensions",
-      "Trade War",
-      "Interest Rates"
+      "Technologie",
+      "Fonds",
+      "Digitalisierung",
+      "Wirtschaftsentwicklung"
     ]
   },
   "AAPL": {
-    "time": "2026-12-31T21:15:33+00:00",
+    "time": "2027-01-01T22:00:22+00:00",
     "bias": "neutral",
-    "reason": "Apple's performance in the tech sector is mixed, with recent articles focusing on AI and cybersecurity, which could present both opportunities and challenges. The 5-day performance of the stock is slightly negative, but this is not unusual given the market's volatility.",
+    "reason": "Die Schlagzeilen weisen keinerlei negativen Auswirkungen auf Apple aus. Die Verbindung zu anderen Unternehmen wie Tesla oder Google zeigt, dass es im großen Umfeld der Technologiebranche keine spezifischen Bedrohungen gibt, die Apple treffen könnten.",
     "risks": [
-      "Negative performance of related tech stocks, particularly Google and Amazon, could indicate broader market concerns.",
-      "Cybersecurity and AI developments may introduce regulatory or competitive risks that could impact Apple's business."
+      "Der Markt für Cloud-Dienste, in dem Microsoft MSFT eine starke Position hat, könnte als Risiko betrachtet werden, da dies Apple auch potenziell negative Auswirkungen auf die Wachstumsperspektiven der ",
+      "Die Bedenken hinsichtlich der Konzentration des AI-Markts könnten als potenzielles Risiko angesehen werden, da sie möglicherweise die Wachstumsmöglichkeiten von Apple einschränken könnten."
     ],
     "related": [
       "TSLA",
       "GOOGL",
-      "AMZN",
-      "NFLX",
+      "MSFT",
+      "NVDA",
       "CL=F"
     ],
     "topics": [
-      "Semiconductor Futures",
-      "Tech Sector Performance",
-      "Consumer Electronics Trends",
-      "Electric Vehicle Industry"
+      "Semikundenschäden",
+      "Autoschlumpfen",
+      "Cloud-Dienste",
+      "Innovation"
     ]
   },
   "KO": {
-    "time": "2026-12-31T21:17:11+00:00",
-    "bias": "positiv",
-    "reason": "Die Schlagzeilen deuten auf stärkere Dividenden und positive langfristige Perspektiven für Coca-Cola hin, während die wirtschaftlichen Indikatoren und die Verbindung zu anderen Aktien wie Apple und PepsiCo neutral oder leicht negativ bleiben.",
+    "time": "2027-01-01T23:21:16+00:00",
+    "bias": "neutral",
+    "reason": "Die aktuellen Schlagzeilen betreffen hauptsächlich andere Unternehmen und Themen wie Digitalisierung und Ernährungsindustrie, ohne einen direkten Einfluss auf Coca-Cola. Die makroökonomischen Indikatoren zeigen keine deutlichen Anzeichen von Schwierigkeiten, aber der 5-Tage-Kursverfall deutet auf eine Vorsicht bei der aktuellen Entwicklung hin.",
     "risks": [
-      "Die volatilere Entwicklung von Rohstoffpreisen kann kurzfristig negativer Auswirkungen unterliegen, obwohl dies im langfristigen Kontext eher stabil ist."
+      "Kursrückgang in den letzten Tagen",
+      "Allgemeine Marktrisiken und politische Unsicherheit"
     ],
     "related": [
       "AAPL",
       "PEP",
       "MNST",
       "CL=F",
-      "OIH"
+      "OIL"
     ],
     "topics": [
-      "Semiconductor shortage",
-      "Supply chain disruptions",
-      "Consumer spending trends",
-      "Interest rates"
+      "Digitalisierung",
+      "Verbraucherpsychologie",
+      "Ernährungsindustrie",
+      "Energiepreise"
     ]
   },
   "SH": {
-    "time": "2026-12-31T21:17:37+00:00",
+    "time": "2027-01-01T23:21:39+00:00",
     "bias": "neutral",
-    "reason": "Die Marktangst (VIX) ist niedrig, was SH positiv auswirkt. Allerdings haben die US-Aktien einen geringfügig positiven Trends, was SH negativ beeinflussen könnte, da der S&P 500 steigt. Der Fonds profitiert aber auch von weiteren steigenden Rohstoffpreisen, insbesondere Erdgas, was ein ambivalentes Bild ergeben kann.",
+    "reason": "SH ist ein Fonds, der das Gegenteil des S&P 500 abbildet. Der aktuelle Marktindikator VIX ist relativ niedrig, was einen steigenden S&P 500 signalisiert, aber es gibt keinen klaren positiven Indikator für einen starken Markt. Die Schlagzeilen weisen auf Varianz im Markt hin, ohne einen klaren Trend zu deuten.",
     "risks": [
-      "Mögliche Korrektur des S&P 500, was SH negativ beeinflussen könnte.",
-      "Weitere steigende Rohstoffpreise könnten den Fonds in die negative Richtung drücken."
+      "Marktanstiege des S&P 500 könnte SH negativ beeinflussen",
+      "Unbestimmtheiten in der Automobilbranche könnten SH beeinträchtigen",
+      "Klimaschutzmaßnahmen könnten die Wirtschaft allgemein beeinträchtigen",
+      "Geopolitische Unsicherheiten könnten den Markt instabil machen"
     ],
     "related": [
-      "HSY",
-      "KO",
-      "MDLZ",
-      "PEP"
+      "SHG",
+      "VOW3.DE",
+      "BMW.DE",
+      "VZ.DE",
+      "COF"
     ],
     "topics": [
-      "Corona-Virus-Entwicklung",
-      "Hygiene-Produkte",
-      "Getränke-Industrie"
+      "Deutsche Börse",
+      "Automobile Branchen",
+      "Digitalisierung",
+      "Klimaschutz"
     ]
   },
   "PSQ": {
-    "time": "2026-12-31T21:17:49+00:00",
+    "time": "2027-01-01T23:21:50+00:00",
     "bias": "positiv",
-    "reason": "Die aktuellen makroökonomischen Indikatoren wie die fallenden Rohstoffpreise und die niedrige Volatilität spricht für eine positive Entwicklung. Die Schlagzeilen deuten auf mögliche technologische Herausforderungen hin, was für PSQ als Gegenteil des Nasdaq-100 vorteilhaft ist.",
+    "reason": "Die Schlagzeilen deuten auf Befürchtungen bei Tech-Unternehmen hin, was PSQ, der den Nasdaq-100 in entgegengesetzter Richtung abbildet, positiv auswirken könnte. Zusätzlich steigt der Volatilitätsindex, was ebenfalls für PSQ spricht.",
     "risks": [
-      "Steigende Zinsen könnten das Risiko erhöhen, da sie generell den Markt negativ beeinflussen können.",
-      "Schlechte Nachrichten für große Technologiefirmen könnten PSQ positiv beeinflussen, aber es gibt auch negative Nachrichten, die einen leichten Druck auf den Markt ausüben könnten."
+      "Steigende Zinsen könnten im Long-Only-Markt negative Auswirkungen haben, was PSQ jedoch positiv beeinflusst.",
+      "Negativschlagzeilen für große Technologiefirmen könnten PSQ in der kurzen Sicht negative Schwankungen verursachen, obwohl die langfristige Tendenz für PSQ positiv ist."
     ],
     "related": [
-      "UV",
-      "GILD",
-      "MRK",
+      "TSLA",
+      "GM",
+      "CATL",
       "CL=F",
-      "OIH"
+      "OIL"
     ],
     "topics": [
-      "US-Präsidialwahlen",
-      "Corona-Impfung",
-      "Pharmazeutische Marktpreise",
-      "Erdölpreise"
+      "Autobranche",
+      "Energiesektor",
+      "Elektromobilität",
+      "Braunkohlepreise"
     ]
   },
   "TSLA": {
-    "time": "2026-12-31T21:18:08+00:00",
-    "bias": "neutral",
-    "reason": "Die Schlagzeilen deuten auf positive Entwicklungen hin, wie die Debüts von Optimus V3 und die Fortschritte in der Robotik und Autonomie. Allerdings besteht ein Risiko durch die Semikolonien, da diese Themen die volatilitätsempfindliche Aktie beeinflussen können. Die Verbundenheit mit anderen Unternehmen wie CAT, GOOGL und MSFT bleibt neutrale, da die Entwicklung von TSLA unabhängig von diesen Unternehmen ist.",
+    "time": "2027-01-01T23:22:13+00:00",
+    "bias": "negativ",
+    "reason": "Tesla hat im letzten Jahr schwere Herausforderungen und niedrige Aktienkurse. Zudem gibt es aktuelle Schwierigkeiten in der Chipmangel-Kette, die direkt die Produktion beeinträchtigen können.",
     "risks": [
-      "Semikolonien und AI-Trade-Bekanntschaften",
-      "Semikolonien und AI-Trade-Bekanntschaften"
+      "Niedrige Aktienkurse trotz wachsender Verkaufsdaten",
+      "Chipmangel beeinträchtigen Produktion",
+      "Geopolitische Risiken in der Energiebranche"
     ],
     "related": [
       "CAT",
-      "GOOGL",
-      "MSFT",
-      "UWTTF"
+      "GM",
+      "AAPL",
+      "UBER",
+      "OIL"
     ],
     "topics": [
       "Semiconductor shortages",
-      "Electric vehicle sector",
-      "Battery technology advancements",
-      "Trade tensions"
+      "Automotive industry regulations",
+      "Electric vehicle market trends",
+      "Oil prices"
     ]
   },
   "PLTR": {
-    "time": "2026-12-31T21:18:19+00:00",
-    "bias": "positiv",
-    "reason": "Palantir erzielt kontinuierliche Rekordhöhe und hat starkes Geschäftliche Potential. Die Zusammenhänge zu anderen Aktien sind neutral.",
+    "time": "2027-01-01T23:22:25+00:00",
+    "bias": "neutral",
+    "reason": "Die Schlagzeilen deuten weder deutlich positiv noch negativ auf Palantir. Die Makrolage zeigt eine stabilisierte Volatilität und steigende US-Zinsen, was kein direkter Einfluss auf die Aktie ist. Die mitgeteilten Abhängigkeiten von verbundenen Unternehmen sind ebenfalls neutral, da keine direkten Auswirkungen auf Palantir identifiziert werden.",
     "risks": [
-      "Ausschlaggebende Verbindung zu VRTX: Verfall des Börsenpreises von VRTX könnte negative Rückwirkungen haben."
+      "Risiko des allgemeinen Tech-Markts: Die Schlagzeilen deuten darauf hin, dass das tech-Bereich generell variiert, aber keine spezifischen Risiken für Palantir identifiziert werden."
     ],
     "related": [
       "VRTX",
-      "AMZN",
-      "SHOP",
-      "META",
-      "TLT"
+      "AMRN",
+      "VRTX",
+      "NFLX",
+      "AAPL"
     ],
     "topics": [
-      "Remote Work Trends",
-      "Healthcare Tech",
-      "Consumer Spending",
-      "Social Media Ad Revenue"
+      "Biotechnologie",
+      "Heilmittelentwicklung",
+      "Digitale Gesundheitsversorgung",
+      "Online-Streaming"
     ]
   },
   "COIN": {
-    "time": "2026-12-31T21:18:31+00:00",
-    "bias": "negativ",
-    "reason": "Der aktuelle Richtungswechsel in mehreren relevanten Märkten und negative Schlagzeilen beeinträchtigen die Aktie von Coinbase. Zudem gibt es Beziehungen zu anderen Unternehmen, die negativ beeinflusst sind.",
+    "time": "2027-01-01T23:22:36+00:00",
+    "bias": "neutral",
+    "reason": "Die schlagzeilen deuten sowohl auf positive Entwicklungen (Käufer, wachsender Markt) als auch auf negative (60% Abfall im Jahr). Die technischen Kursentwicklungen in den letzten 5 Tagen sind negativ, während die Makroindikatoren neutral bleiben. Die abhängigkeiten zeigen keine klaren Risiken oder Chancen für COIN.",
     "risks": [
-      "Rechtsbeschluss gegen Perpetual Trading: Ein Gericht hat eine Anordnung gegen Coinbase erlassen, was als Setback für die Firma interpretiert werden könnte.",
-      "Bitcoin-Kursbewegungen: Obwohl Bitcoin kurz gestiegen ist, gibt es immer noch Unsicherheiten in der Marktpreisentwicklung.",
-      "Konkurrenz: AMD und NVIDIA, von denen Coinbase Abhängigkeiten hat, leiden unter negativen Entwicklungen.",
-      "Mikroprozessortechnologie: Beziehungen zu diesem Thema sind negativ, da AMD und Intel negativen Trend zeigen."
+      "60% Kursabfall in 12 Monaten",
+      "Unbestimmte Marktentwicklung ohne klarer Tendenz"
     ],
     "related": [
-      "AMD",
-      "NVDA",
-      "INTC",
-      "CL=F",
-      "GC=F"
+      "BNBR",
+      "DOT",
+      "ETH",
+      "AAVE",
+      "LUNC"
     ],
     "topics": [
-      "Semikundenschach",
-      "Mikroprozessortechnologie",
-      "Währungsgold"
+      "DeFi",
+      "Blockchain",
+      "Smart Contracts",
+      "Crypto Regulations"
     ]
   },
   "AMD": {
-    "time": "2026-12-31T21:18:45+00:00",
-    "bias": "negativ",
-    "reason": "Die Schlagzeilen deuten auf mögliche Herausforderungen hin, insbesondere in Bezug auf den Konkurrenten Intel. Darüber hinaus zeigt der fallende Kurs in den letzten fünf Tagen auf, dass investor sentiment negativ ist.",
+    "time": "2027-01-01T23:22:47+00:00",
+    "bias": "neutral",
+    "reason": "Die Schlagzeilen deuten auf wachsende Konkurrenz in der AI-CPU-Szene hin, was für AMD potenziell eine Herausforderung darstellen könnte. Allerdings bleibt die Marktkapitalisierung von AMD im Vergleich zu Konkurrenten wie Nvidia und TSMC relativ stabil, was ein weiteres Zeichen für eine neutralere Entwicklung ist.",
     "risks": [
-      "Wettbewerbsdruck von Intel",
-      "Finanzierungsschwierigkeiten bei Competitors",
-      "Steigende Zinsraten könnten Investitionen bremsen",
-      "Fallschirmspringer-Effect: AND (AMD) könnte mit fallendem Kurs von investor sentiment negativ beeinflusst werden"
+      "Steigerung der Konkurrenz durch Nvidia und TSMC",
+      "Unbestimmtes Outperformen von AMD gegenüber Konkurrenten in künftigen Quartalsberichten"
     ],
     "related": [
       "INTC",
       "NVDA",
       "TSM",
       "CL=F",
-      "EURUSD=X"
+      "GC=F"
     ],
     "topics": [
-      "Semikondensatoren",
-      "AI und Datenzentren",
-      "5G",
-      "Währungsrate EUR/USD"
+      "Semiconductor Industry",
+      "Chip Shortages",
+      "Tech Trade Relations",
+      "Global Economic Growth"
     ]
   },
   "SMCI": {
-    "time": "2026-12-31T21:18:57+00:00",
+    "time": "2027-01-01T23:22:58+00:00",
     "bias": "neutral",
-    "reason": "Die Schlagzeilen deuten weder stark positiv noch negativ auf die Zukunft der Aktie ein. Das Unternehmen hat neues AI-Storage-Hardware-Veröffentlichungen, aber es gibt auch Ängste um eine mögliche Verurteilung. Die recenten Kursentwicklungen sind im Bereich des Normalkreises, was keinen klaren Trendsignal erzeugt.",
+    "reason": "Der aktuelle Makroenvironment ist stabil mit geringer Volatilität, und es gibt keine direkt auf Super Micro Computer (SMCI) einwirkenden Negativbewertungen oder spezifische Risiken im Short-Term. Die Schlagzeilen deuten eher auf potenzielle positive Entwicklungen hin.",
     "risks": [
-      "Rechtliche Bedenken: Die Veröffentlichung von Klagen könnte das Unternehmen belasten und den Kurs negativ beeinflussen.",
-      "Wettbewerbsbedingungen: Die Frage, ob die AI-Revenuen zu positiveren Cashflows führen, bleibt offen und könnte den Kurs beeinflussen."
+      "Ein potenzielles Rechtsschicksal im Zusammenhang mit einer Nvidia-Inspektion könnte die Firma beeinträchtigen."
     ],
     "related": [
-      "MMM",
-      "NEM",
-      "ABBV",
+      "COG.N",
+      "LMI",
+      "GE",
       "CL=F",
-      "DBC"
+      "OIL"
     ],
     "topics": [
+      "US-Elektrizitätspreise",
+      "Automobilindustrie",
+      "Globaler Ölmarktpreis",
+      "US-Wirtschaftsentwicklung"
+    ]
+  },
+  "CAT": {
+    "time": "2027-01-01T23:23:09+00:00",
+    "bias": "neutral",
+    "reason": "Die Schlagzeilen zeigen gemischte Meinungen, wobei einige vermuten, dass die Aktie nicht mehr überbewertet ist, während andere sie als ansehenswert betrachten. Innerhalb der induktiven Abhängigkeiten gibt es keinerlei eindeutige negativen Faktoren, die die Aktie derzeit direkt beeinträchtigen.",
+    "risks": [
+      "Der Fallende Kurs von Caterpillar (CAT) in den letzten fünf Tagen deutet auf mögliche Sorge bei Analysten und Anlegern hinsichtlich der zukünftigen Wettbewerbsfähigkeit.",
+      "Bereits einen 45% tiefere Kurs von CATs historischem Hochspricht mögliche Anlegermakrounsicherheit oder Wachstumseinschränkungen."
+    ],
+    "related": [
+      "DELL",
+      "GM",
+      "CATX",
+      "OIH"
+    ],
+    "topics": [
+      "Automobile Produktion",
+      "Infrastruktur Investitionen",
+      "US-Elektrifizierungsplan",
+      "Erdöl und Erdgas"
+    ]
+  },
+  "HD": {
+    "time": "2027-01-01T23:23:19+00:00",
+    "bias": "negativ",
+    "reason": "Die Schlagzeilen deuten auf mögliche Stärkungen der Konkurrenz hin, da Home Depot und Lowe’s in den letzten beiden Jahren schwere Verluste erlitten. Dies könnte auf wachsende Konkurrenz und mögliche Preissenkungen hinweisen, die die Gewinnm Margen einschränken könnten.",
+    "risks": [
+      "Schwache Ergebnisse in den letzten beiden Jahren",
+      "Verstärkte Konkurrenz"
+    ],
+    "related": [
+      "DEUG",
+      "BMKA.DE",
+      "VW.DE",
+      "RWE.DE",
+      "CL=F"
+    ],
+    "topics": [
+      "Energiewende",
+      "Autobranche",
       "Deutsche Börse",
-      "Metallpreise",
-      "Pharmaindustrie",
-      "Energiepreise"
+      "Automobilproduktion"
     ]
   }
 }

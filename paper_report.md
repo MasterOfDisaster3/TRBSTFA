@@ -13,8 +13,6 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
-- CAT (abwaerts): hold – Im Portfolio, Verkauf am Stop oder am Ziel
-- **HD** (abwaerts): executed – abwaerts: regel({"einstieg": {"alle": [{"links": {"groesse": "rsi", "n": 2}, "vergleich": "<", "rechts": 10}, {"links": {"groesse": "kurs"}, "vergleich": "<", "rechts": {"groesse": "sma", "n": 200}}]}, "ausstieg": {"links": {"groesse": "rsi", "n": 2}, "vergleich": ">", "rechts": 50}})
 
 ## Portfolio (gehaltene Wertpapiere)
 
