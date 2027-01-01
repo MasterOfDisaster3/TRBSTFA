@@ -5421,6 +5421,10 @@
     {
       "time": "2027-01-01T04:15:29+00:00",
       "equity": 10013.87
+    },
+    {
+      "time": "2027-01-01T04:45:29+00:00",
+      "equity": 10013.87
     }
   ],
   "start_capital": 10000.0,
@@ -7836,8 +7840,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8145,6 +8149,7 @@
     "TSLA": [
       "b76dd515-5c31-403a-9f00-8a542f456168",
       "d405937d-4067-4d2f-afd8-5ef10f236b95",
+      "e4258268-bd7d-38f2-8e1d-04bf548a4202",
       "c816f7af-1aa9-390a-ad0b-3350bc09eb97",
       "fd54a947-e7c0-3f8a-bb5e-4698e714c57f",
       "8a114b18-eee9-3e83-9ff1-fa66bb3798c4",
@@ -8161,7 +8166,6 @@
       "171c3eb6-0b66-31e6-be43-2fba9c3f9124",
       "6a0bdb0e-48b0-3968-adda-740725817c7b",
       "ce0e852f-4806-3b3d-a0f3-58b002f63a9e",
-      "e4258268-bd7d-38f2-8e1d-04bf548a4202",
       "b082320e-4fab-3e7e-bf8b-ae11b5aa0105",
       "73bb4033-c0ff-3b82-b0c3-e7dfa96a2810",
       "2bd04a29-ad8e-33f0-813b-1a62c6a8f892",
@@ -8441,6 +8445,7 @@
       "d61e642a-fff3-3849-95d2-08a584ad0768"
     ],
     "COIN": [
+      "f2220398-1f48-3a17-aa35-36aab7a70537",
       "02928c83-0c31-397f-ab29-48595c41213c",
       "78f0aea1-ad19-3dd9-9ec6-9d89dfe8270a",
       "e50a0035-d9cd-3daa-acc9-2ae8cda8d585",
@@ -8455,11 +8460,11 @@
       "841cef1b-5aa2-3a1d-9e8d-4b3dfbba9a13",
       "0923b990-93ab-3a2a-bfaa-f1bb245c5943",
       "a5cffb44-7585-3b95-a3de-150333591d05",
-      "04defe4d-e4b5-3d5e-8651-107be5ed7c22",
       "334a247a-0d3a-3212-9edc-cb96ba538574",
       "a20df9c7-db87-4532-8ecd-2d637502c88a",
       "4aefaee9-50ad-36f9-9b6f-82d8c9c2d2b8",
       "553e20ed-d986-3ed6-a7de-61f3e232a613",
+      "04defe4d-e4b5-3d5e-8651-107be5ed7c22",
       "6796b085-0e40-3e0e-85ff-1a17ca0273c0",
       "bd94affe-a148-34be-8f91-80613211de1c",
       "0541f515-d418-3e3a-b226-236424847652",
@@ -8826,16 +8831,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T16:22:19+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Kein offizielles Ereignis der Firma Nvidia, sondern eine Meinung eines Analysten.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T16:22:25+00:00",
       "symbol": "GOOGL",
@@ -10729,6 +10724,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T04:45:23+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Keine direkt relevanten Firmenereignisse oder Kursbeeinflussende Nachrichten.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10788,7 +10793,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T04:15:29+00:00",
+    "time": "2027-01-01T04:45:29+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
