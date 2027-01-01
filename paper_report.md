@@ -21,7 +21,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
 - XOM (aufwaerts): hold – Kurs 163.73
-- KO (aufwaerts): hold – Kurs 93.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile bezieht sich auf einen Vergleich von Coca-Cola und AI und zeigt eine positive Entwicklung, ist aber nicht firmenbezogen.)
+- KO (aufwaerts): hold – Kurs 93.24
 - SPY (seitwaerts): hold – Kurs 723.41
 - SH (seitwaerts): hold – Kurs 33.98
 - PSQ (seitwaerts): hold – Kurs 27.07
