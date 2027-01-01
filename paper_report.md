@@ -14,9 +14,9 @@ Depot eröffnet am 2026-12-20.
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.33
-- MSFT (aufwaerts): hold – Kurs 457.31
-- NVDA (abwaerts): hold – Kurs 134.85
-- AMZN (aufwaerts): hold – Kurs 270.02
+- MSFT (aufwaerts): hold – Kurs 457.31; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direktes Firmenergebnis, sondern positiver Kommentar zu zukünftigen Potenzialen.)
+- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Positiv Nachricht für Nvidia, ohne direkten Einfluss auf Kurs.)
+- AMZN (aufwaerts): hold – Kurs 270.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse.)
 - GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
@@ -31,7 +31,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - COIN (abwaerts): hold – Kurs 94.46
 - AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
-- CAT (abwaerts): hold – Kurs 567.74
+- CAT (abwaerts): hold – Kurs 567.74; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direkter Einfluss auf Caterpillar.)
 - HD (abwaerts): hold – Kurs 319.86
 
 ## Portfolio (gehaltene Wertpapiere)
