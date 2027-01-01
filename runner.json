@@ -5429,6 +5429,10 @@
     {
       "time": "2027-01-01T05:15:27+00:00",
       "equity": 10013.87
+    },
+    {
+      "time": "2027-01-01T05:45:30+00:00",
+      "equity": 10013.87
     }
   ],
   "start_capital": 10000.0,
@@ -6050,7 +6054,7 @@
       "f575a27f-00d5-3f9e-abcb-047f45c6d094",
       "20e8c684-1571-3d94-8e3a-994b0d0bf440",
       "18271714-23bd-36ba-9f29-53e7b18babd7",
-      "71d875d0-7c81-3a63-a853-202a7dfeca9f",
+      "876c4151-3be4-3704-9d27-407ce3dabb25",
       "b32964a9-a4f0-30f2-81d0-0f06b4b6b1da",
       "e1074ba3-096e-39d0-afac-08e9ab3ee5fd",
       "d33be53b-84d1-3345-ad65-9b0289f8cb4c",
@@ -6060,6 +6064,7 @@
       "3ce8efaf-1ce7-3156-9492-bc08169112af",
       "db243181-4df8-3477-85b5-667543af11cc",
       "411eca03-614c-4bef-b9cd-e17c7e2abac8",
+      "71d875d0-7c81-3a63-a853-202a7dfeca9f",
       "37b954fe-84de-3764-853f-88725f51d48e",
       "b92cda32-7a1c-35dd-b2eb-dc04bc24bdde",
       "bc9a8ece-25e5-3a99-a9ee-a7d09c3cbfc8",
@@ -6338,8 +6343,7 @@
       "cf69b475-684b-321e-8408-a62a125f4d03",
       "f0373da9-4304-3e35-b3ec-399ff023001f",
       "b058cbc1-6940-36d5-a26e-448d0ab26903",
-      "6900c860-4b97-3147-984b-b455dda688f4",
-      "8322e213-348d-36ff-ba71-3638d8c25d77"
+      "6900c860-4b97-3147-984b-b455dda688f4"
     ],
     "AMZN": [
       "02e43979-99aa-3ca6-81a0-ad7f164b0661",
@@ -8153,6 +8157,7 @@
     "TSLA": [
       "b76dd515-5c31-403a-9f00-8a542f456168",
       "d405937d-4067-4d2f-afd8-5ef10f236b95",
+      "8c325b9e-02f4-393a-8e3e-c6e1d0ee78da",
       "e4258268-bd7d-38f2-8e1d-04bf548a4202",
       "c816f7af-1aa9-390a-ad0b-3350bc09eb97",
       "fd54a947-e7c0-3f8a-bb5e-4698e714c57f",
@@ -8161,7 +8166,6 @@
       "20cd7bdd-a5b2-3ee7-b503-8be36e30aa00",
       "e34557db-58e3-39ac-8d2c-75574ab8cfb2",
       "08133558-fd40-34df-b94d-9cac4f8ba283",
-      "5f392c8a-bcc6-30ec-81ef-5fcc754d4421",
       "c76d9a58-9298-4885-a574-9656b34f4f2b",
       "02492892-2991-37e8-bbc9-1190a56216b6",
       "50cae20f-ef63-3fc8-a1e3-98c30bc95b0a",
@@ -8170,6 +8174,7 @@
       "171c3eb6-0b66-31e6-be43-2fba9c3f9124",
       "6a0bdb0e-48b0-3968-adda-740725817c7b",
       "ce0e852f-4806-3b3d-a0f3-58b002f63a9e",
+      "5f392c8a-bcc6-30ec-81ef-5fcc754d4421",
       "b082320e-4fab-3e7e-bf8b-ae11b5aa0105",
       "73bb4033-c0ff-3b82-b0c3-e7dfa96a2810",
       "2bd04a29-ad8e-33f0-813b-1a62c6a8f892",
@@ -8367,11 +8372,11 @@
     ],
     "PLTR": [
       "e5752aee-110e-44a2-a563-268a8a70852b",
-      "c379d452-a4c0-4ae6-9aed-0e3835c810d4",
       "d334d0cd-2425-3915-ac82-6a4dee12689b",
       "26c3dc8c-3d13-38da-bf41-edae9ea46851",
       "bfac48e2-130a-3b58-99ed-ec1b2f0f3566",
       "7c240350-66a6-383c-b162-08b28720ea8c",
+      "c379d452-a4c0-4ae6-9aed-0e3835c810d4",
       "4b9b916a-5002-346b-97bf-45da3cfd821c",
       "9c8e81aa-3e5a-382e-8dd3-b3f45e2fa7a7",
       "9b691ee6-9e14-389b-81a9-630e32b1cb99",
@@ -8835,25 +8840,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T16:22:25+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T16:22:29+00:00",
-      "symbol": "XOM",
-      "decision": "unveraendert",
-      "reason": "Fehlen spezifische Firmenereignisse; Trend im Rohöl-Preis negativ, aber keine direkten negativen Faktoren für XOM.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T16:22:35+00:00",
       "symbol": "ANT",
@@ -10738,6 +10724,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T05:45:10+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T05:45:21+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeile deutet lediglich auf ein potenzielles Risiko hin und ist noch nicht offiziell bestätigt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10797,7 +10802,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T05:15:27+00:00",
+    "time": "2027-01-01T05:45:30+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
