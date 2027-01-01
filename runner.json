@@ -5417,6 +5417,10 @@
     {
       "time": "2027-01-01T03:45:34+00:00",
       "equity": 10013.87
+    },
+    {
+      "time": "2027-01-01T04:15:29+00:00",
+      "equity": 10013.87
     }
   ],
   "start_capital": 10000.0,
@@ -7832,8 +7836,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8146,7 +8150,6 @@
       "8a114b18-eee9-3e83-9ff1-fa66bb3798c4",
       "bdda7860-c2b8-3212-8be4-209e5009b3f6",
       "20cd7bdd-a5b2-3ee7-b503-8be36e30aa00",
-      "b082320e-4fab-3e7e-bf8b-ae11b5aa0105",
       "e34557db-58e3-39ac-8d2c-75574ab8cfb2",
       "08133558-fd40-34df-b94d-9cac4f8ba283",
       "5f392c8a-bcc6-30ec-81ef-5fcc754d4421",
@@ -8158,6 +8161,8 @@
       "171c3eb6-0b66-31e6-be43-2fba9c3f9124",
       "6a0bdb0e-48b0-3968-adda-740725817c7b",
       "ce0e852f-4806-3b3d-a0f3-58b002f63a9e",
+      "e4258268-bd7d-38f2-8e1d-04bf548a4202",
+      "b082320e-4fab-3e7e-bf8b-ae11b5aa0105",
       "73bb4033-c0ff-3b82-b0c3-e7dfa96a2810",
       "2bd04a29-ad8e-33f0-813b-1a62c6a8f892",
       "e89f52d1-d8f9-3c1c-9e3b-f33670a66b9d",
@@ -8821,16 +8826,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T16:12:32+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Meinungen von Kommentatoren beeinflussen die Stimmung, aber tragen nicht zu einem direkten Unternehmensrisiko bei.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T16:22:19+00:00",
       "symbol": "NVDA",
@@ -10724,6 +10719,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T04:15:21+00:00",
+      "symbol": "TSLA",
+      "decision": "neu_pruefen",
+      "reason": "Tesla wurde mit einem batteriebezogenen Problem konfrontiert, was die Aktie direkt betrifft.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10774,10 +10779,16 @@
       "timeframe": "1d",
       "count": 1,
       "reason": "Sicherheitsprobleme könnten das Geschäft von Coinbase fundamental verändern."
+    },
+    "TSLA": {
+      "since": "2027-01-01T04:15:23+00:00",
+      "timeframe": "1d",
+      "count": 1,
+      "reason": "Tesla wurde mit einem batteriebezogenen Problem konfrontiert, was die Aktie direkt betrifft."
     }
   },
   "checked": {
-    "time": "2027-01-01T03:45:34+00:00",
+    "time": "2027-01-01T04:15:29+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
