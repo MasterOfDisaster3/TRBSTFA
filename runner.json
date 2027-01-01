@@ -40,6 +40,28 @@
       "stop": 32.9644,
       "target": 36.1,
       "ratio": 2.1
+    },
+    "NVDA": {
+      "regime": "abwaerts",
+      "strategy": "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"macd\", \"schnell\": 5}, \"vergleich\": \"kreuzt_ueber\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 5, \"linie\": \"signal\"}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"macd\", \"schnell\": 5}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"macd\", \"schnell\": 5, \"linie\": \"signal\"}}})",
+      "direction": "long",
+      "cost": 1484.4417421722412,
+      "versuch": true,
+      "price": 134.9174,
+      "stop": 129.6983,
+      "target": 145.93,
+      "ratio": 2.11
+    },
+    "CAT": {
+      "regime": "abwaerts",
+      "strategy": "regel({\"einstieg\": {\"alle\": [{\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \"<\", \"rechts\": 10}, {\"links\": {\"groesse\": \"kurs\"}, \"vergleich\": \"<\", \"rechts\": {\"groesse\": \"sma\", \"n\": 100}}]}, \"ausstieg\": {\"links\": {\"groesse\": \"rsi\", \"n\": 2}, \"vergleich\": \">\", \"rechts\": 60}})",
+      "direction": "long",
+      "cost": 1136.3977204589844,
+      "versuch": true,
+      "price": 568.0239,
+      "stop": 555.21,
+      "target": 604.67,
+      "ratio": 2.86
     }
   },
   "regime_stats": {
@@ -124,7 +146,7 @@
     }
   ],
   "fx_rate_to_eur": 0.9476999718919095,
-  "last_equity": 10013.87045388794,
+  "last_equity": 10011.861038864135,
   "equity_curve": [
     {
       "time": "2026-12-20T13:55:52+00:00",
@@ -5441,6 +5463,10 @@
     {
       "time": "2027-01-01T06:45:29+00:00",
       "equity": 10013.87
+    },
+    {
+      "time": "2027-01-01T07:15:28+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -5449,13 +5475,13 @@
   "news_seen": {
     "AAPL": [
       "d1b4d470-3833-45b5-8dd1-f87f6dc34daf",
+      "3b92aba4-5d69-3688-b76c-9be4691f39e0",
       "6f2cdd9a-e9c2-32e1-8eaf-4e9efcf3da7e",
       "067ffe94-1c4b-3137-8aee-4a807eda793b",
       "a251bed6-4f63-32e8-b851-78c1634ec5d8",
       "1a1743bc-8ef4-37dd-9fac-75b9fdbeba48",
       "b0bd755f-3c32-3615-8546-c31ef6d925c1",
       "daba1ec3-ea81-4cbd-8053-2d33b2851b18",
-      "7b176124-18c7-3dfe-8ed5-dcb636928e21",
       "19169886-5d77-3db1-b7c9-80530b9cbec2",
       "6a48fce4-8128-36ba-94fa-cfad87ccd02c",
       "6e76eab6-1b05-364e-8cdb-e0b060b01b9a",
@@ -5468,6 +5494,7 @@
       "9cb1da36-5091-3321-b827-325d377c9407",
       "2d82ab79-6b47-35c5-97b1-1ea4705ffcc0",
       "4f1098a7-ec94-3677-8741-502b14d2d2aa",
+      "7b176124-18c7-3dfe-8ed5-dcb636928e21",
       "e7653b49-d892-33ba-873b-a2add555bccf",
       "00abb30d-892a-3e55-ba34-8bd927d635f9",
       "cf73cfd6-833a-3986-91dc-ad33d3b7cd6e",
@@ -5746,8 +5773,7 @@
       "a26c8237-f701-3d0e-bffb-685080180634",
       "4eb69a93-66e0-3386-b48b-26aa60248ba1",
       "4b23bbfc-f543-3e58-a59e-4d0abb7fc4e3",
-      "0f133e5f-648f-381d-8acb-a0e0122a9c89",
-      "4c9d12e9-0d78-365a-9a82-382380d77862"
+      "0f133e5f-648f-381d-8acb-a0e0122a9c89"
     ],
     "MSFT": [
       "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
@@ -6061,7 +6087,6 @@
       "a3d4dcca-9d05-3d7c-a3af-9767967c23c4",
       "f575a27f-00d5-3f9e-abcb-047f45c6d094",
       "20e8c684-1571-3d94-8e3a-994b0d0bf440",
-      "18271714-23bd-36ba-9f29-53e7b18babd7",
       "4f21fe61-3ded-35ba-8cc6-e5e2ac1ed1a8",
       "876c4151-3be4-3704-9d27-407ce3dabb25",
       "b32964a9-a4f0-30f2-81d0-0f06b4b6b1da",
@@ -6072,6 +6097,7 @@
       "97a06e19-8e5d-4739-8532-1e9476561c2f",
       "f4367803-3c3d-3307-a88e-a810ee56b66c",
       "411eca03-614c-4bef-b9cd-e17c7e2abac8",
+      "18271714-23bd-36ba-9f29-53e7b18babd7",
       "3ce8efaf-1ce7-3156-9492-bc08169112af",
       "db243181-4df8-3477-85b5-667543af11cc",
       "71d875d0-7c81-3a63-a853-202a7dfeca9f",
@@ -6959,12 +6985,12 @@
     ],
     "META": [
       "3a730969-3a0f-4a14-a4b4-a2e1f3ac4175",
-      "f9130c9e-f152-421f-9600-921dd047f718",
       "566b28c6-0bdf-3f3b-9f24-0f31ba39f6dc",
       "582a98fb-fd6f-324b-b734-2ac7ba375b6a",
       "171c3eb6-0b66-31e6-be43-2fba9c3f9124",
       "5d182d79-fd1d-3628-b85d-8110d923ce3d",
       "19689065-526c-3142-ac30-26d74eaa6ca3",
+      "f9130c9e-f152-421f-9600-921dd047f718",
       "8b67c567-3993-35aa-b807-ca1717a26904",
       "411eca03-614c-4bef-b9cd-e17c7e2abac8",
       "021a829f-5f18-30d0-b79f-e7afae5dfd27",
@@ -8849,16 +8875,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T16:27:34+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Bitcoin-Relief hat keinen direkten Einfluss auf COIN.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T16:32:19+00:00",
       "symbol": "MSFT",
@@ -10751,6 +10767,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T07:15:09+00:00",
+      "symbol": "AAPL",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10810,7 +10835,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T06:45:29+00:00",
+    "time": "2027-01-01T07:15:28+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",

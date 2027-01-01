@@ -5,40 +5,42 @@ Depot eröffnet am 2026-12-20.
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
 | Startkapital | 10,000.00 | 9,477.00 |
-| Marktwert Portfolio | 2,175.86 | 2,062.06 |
-| Liquidität (Cash) | 7,838.01 | 7,428.08 |
-| **Depotwert gesamt** | **10,013.87** | **9,490.14** |
-| **Performance seit Start** | **+13.87 (+0.14 %)** | |
+| Marktwert Portfolio | 4,794.69 | 4,543.93 |
+| Liquidität (Cash) | 5,217.17 | 4,944.31 |
+| **Depotwert gesamt** | **10,011.86** | **9,488.24** |
+| **Performance seit Start** | **+11.86 (+0.12 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | -0.55 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.33
-- MSFT (aufwaerts): hold – Kurs 457.31
-- NVDA (abwaerts): hold – Kurs 134.85
-- AMZN (aufwaerts): hold – Kurs 270.02
-- GOOGL (abwaerts): hold – Kurs 281.25
-- META (aufwaerts): hold – Kurs 703.13
-- JPM (seitwaerts): hold – Kurs 305.29
-- XOM (aufwaerts): hold – Kurs 163.73
-- KO (aufwaerts): hold – Kurs 93.24
-- SPY (seitwaerts): hold – Kurs 723.41
-- SH (seitwaerts): hold – Kurs 33.98
-- PSQ (seitwaerts): hold – Kurs 27.07
+- AAPL (aufwaerts): hold – Kein Signal
+- MSFT (aufwaerts): hold – Kein Signal
+- **NVDA** (abwaerts): executed – abwaerts: regel({"einstieg": {"alle": [{"links": {"groesse": "macd", "schnell": 5}, "vergleich": "kreuzt_ueber", "rechts": {"groesse": "macd", "schnell": 5, "linie": "signal"}}]}, "ausstieg": {"links": {"groesse": "macd", "schnell": 5}, "vergleich": "<", "rechts": {"groesse": "macd", "schnell": 5, "linie": "signal"}}})
+- AMZN (aufwaerts): hold – Kein Signal
+- GOOGL (abwaerts): hold – Kein Signal
+- META (aufwaerts): hold – Kein Signal
+- JPM (seitwaerts): hold – Kein Signal
+- XOM (aufwaerts): hold – Kein Signal
+- KO (aufwaerts): hold – Kein Signal
+- SPY (seitwaerts): hold – Kein Signal
+- SH (seitwaerts): hold – Im Portfolio, Verkauf am Stop oder am Ziel
+- PSQ (seitwaerts): hold – Kein Signal
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 389.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Positiv ausgerichtete Nachrichten und neutraler Firmenstatus lassen keine Änderung der Strategie zu.)
-- PLTR (aufwaerts): hold – Kurs 210.54
-- COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37
-- SMCI (abwaerts): hold – Kurs 25.65
-- CAT (abwaerts): hold – Kurs 567.74
-- HD (abwaerts): hold – Kurs 319.86
+- TSLA (seitwaerts): hold – Kein Signal
+- PLTR (aufwaerts): hold – Kein Signal
+- COIN (abwaerts): hold – Kein Signal
+- AMD (aufwaerts): hold – Kein Signal
+- SMCI (abwaerts): hold – Kein Signal
+- **CAT** (abwaerts): executed – abwaerts: regel({"einstieg": {"alle": [{"links": {"groesse": "rsi", "n": 2}, "vergleich": "<", "rechts": 10}, {"links": {"groesse": "kurs"}, "vergleich": "<", "rechts": {"groesse": "sma", "n": 100}}]}, "ausstieg": {"links": {"groesse": "rsi", "n": 2}, "vergleich": ">", "rechts": 60}})
+- HD (abwaerts): hold – Kein Signal
 
 ## Portfolio (gehaltene Wertpapiere)
 
 | Wertpapier | Stück | Einstandskurs USD | Aktueller Kurs USD | Marktwert USD | Unrealisierter G/V % |
 | --- | --- | --- | --- | --- | --- |
 | ANT | 4 | 150.42 | 144.70 | 578.80 | -3.80 |
+| CAT | 2 | 568.02 | 567.74 | 1,135.48 | -0.05 |
+| NVDA | 11 | 134.92 | 134.85 | 1,483.35 | -0.05 |
 | SH | 47 | 33.98 | 33.98 | 1,597.06 | +0.01 |
 
 ## Offene Orders (erteilt, noch nicht ausgeführt)
@@ -47,15 +49,21 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 | --- | --- | --- | --- |
 | ANT | Trailing-Stop-Order (Verkauf), 15 % unter Höchstkurs 154.88 | 4 | bei 131.50 USD oder tiefer |
 | ANT | Take-Profit-Order (Limit-Verkauf) | 4 | bei 195.73 USD oder höher |
+| CAT | Stop-Loss-Order (Verkauf) | 2 | bei 555.21 USD oder tiefer |
+| CAT | Take-Profit-Order (Limit-Verkauf) | 2 | bei 604.67 USD oder höher |
+| NVDA | Stop-Loss-Order (Verkauf) | 11 | bei 129.70 USD oder tiefer |
+| NVDA | Take-Profit-Order (Limit-Verkauf) | 11 | bei 145.93 USD oder höher |
 | SH | Stop-Loss-Order (Verkauf) | 47 | bei 32.96 USD oder tiefer |
 | SH | Take-Profit-Order (Limit-Verkauf) | 47 | bei 36.10 USD oder höher |
 
 ## Transaktionen (Trades: ausgeführte Käufe und Verkäufe)
 
-Bisher 12 Transaktionen: 7 Käufe, 5 Verkäufe.
+Bisher 14 Transaktionen: 9 Käufe, 5 Verkäufe.
 
 | Datum | Wertpapier | Art | Stück | Ausführungskurs USD | Kurswert USD | Gebühr USD | Grund |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-31 | CAT | Kauf | 2 | 568.02 | 1,136.05 | 0.35 | Marktlage: Abwärtstrend (Kurs unter dem fallenden 200-Tage-Durchschnitt). Kaufsignal: Eigene Regel: RSI 2 liegt unter 10 und Schlusskurs liegt unter Durchschnitt 100. Verkaufsbedingung: RSI 2 liegt über 60. |
+| 2026-12-31 | NVDA | Kauf | 11 | 134.92 | 1,484.09 | 0.35 | Marktlage: Abwärtstrend (Kurs unter dem fallenden 200-Tage-Durchschnitt). Kaufsignal: Eigene Regel: MACD-Linie (5/26/9) kreuzt nach oben durch MACD-Signallinie (5/26/9). Verkaufsbedingung: MACD-Linie (5/26/9) liegt unter MACD-Signallinie (5/26/9). |
 | 2026-12-31 | SH | Kauf | 47 | 33.98 | 1,596.92 | 0.35 | Marktlage: Seitwärtsphase (kein klarer Trend). Kaufsignal: Eigene Regel: RSI 2 kreuzt nach oben durch 50. Verkaufsbedingung: RSI 2 liegt unter 45. |
 | 2026-12-29 | ANT | Kauf | 4 | 150.42 | 601.66 | 0.35 | IPO-Regel: Rücksetzer in die Kaufzone 145.40–150.46 bei intaktem IPO-Trend (Anker 115.21) |
 | 2026-12-24 | JPM | Verkauf | 3 | 310.63 | 931.90 | 0.35 | Marktlage: Seitwärtsphase (kein klarer Trend). Verkaufssignal: RSI steigt über 70 (Erholung abgeschlossen). |

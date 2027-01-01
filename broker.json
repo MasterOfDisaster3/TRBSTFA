@@ -1,5 +1,5 @@
 {
-  "cash": 7838.010487609863,
+  "cash": 5217.171024978637,
   "positions": {
     "ANT": {
       "quantity": 4,
@@ -14,6 +14,22 @@
       "avg_price": 33.97697908401489,
       "stop_loss": 32.96435106277466,
       "take_profit": 36.099998474121094,
+      "trail_pct": null,
+      "high_water": null
+    },
+    "NVDA": {
+      "quantity": 11.0,
+      "avg_price": 134.9174311065674,
+      "stop_loss": 129.69825607299805,
+      "take_profit": 145.92999267578125,
+      "trail_pct": null,
+      "high_water": null
+    },
+    "CAT": {
+      "quantity": 2.0,
+      "avg_price": 568.0238602294922,
+      "stop_loss": 555.21,
+      "take_profit": 604.6699829101562,
       "trail_pct": null,
       "high_water": null
     }
