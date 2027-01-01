@@ -5401,6 +5401,10 @@
     {
       "time": "2027-01-01T01:45:34+00:00",
       "equity": 10013.87
+    },
+    {
+      "time": "2027-01-01T02:15:29+00:00",
+      "equity": 10013.87
     }
   ],
   "start_capital": 10000.0,
@@ -6023,8 +6027,8 @@
       "71d875d0-7c81-3a63-a853-202a7dfeca9f",
       "37b954fe-84de-3764-853f-88725f51d48e",
       "b92cda32-7a1c-35dd-b2eb-dc04bc24bdde",
-      "bc9a8ece-25e5-3a99-a9ee-a7d09c3cbfc8",
-      "f80fe981-e39b-3fa3-a171-cde5d83089bb",
+      "b32964a9-a4f0-30f2-81d0-0f06b4b6b1da",
+      "e1074ba3-096e-39d0-afac-08e9ab3ee5fd",
       "d33be53b-84d1-3345-ad65-9b0289f8cb4c",
       "71d52080-b111-3251-88d4-279c438cc593",
       "97a06e19-8e5d-4739-8532-1e9476561c2f",
@@ -6032,6 +6036,8 @@
       "3ce8efaf-1ce7-3156-9492-bc08169112af",
       "db243181-4df8-3477-85b5-667543af11cc",
       "411eca03-614c-4bef-b9cd-e17c7e2abac8",
+      "bc9a8ece-25e5-3a99-a9ee-a7d09c3cbfc8",
+      "f80fe981-e39b-3fa3-a171-cde5d83089bb",
       "d6d1defd-aa83-3272-b3b5-38d7484fba77",
       "4d2432d3-7dde-3be1-b9e3-842f4882ab14",
       "8096a50b-9a08-3c29-aa8c-dce187551d27",
@@ -6309,9 +6315,7 @@
       "6900c860-4b97-3147-984b-b455dda688f4",
       "8322e213-348d-36ff-ba71-3638d8c25d77",
       "1b93850a-813e-3eb9-94a7-9735c2798633",
-      "364ad807-ac9b-4aa3-b664-5d89d234f6ea",
-      "63600ec1-c204-3b95-8005-e75204e5d06e",
-      "e4cfa512-9c90-3dba-b6fd-52d3e17d8279"
+      "364ad807-ac9b-4aa3-b664-5d89d234f6ea"
     ],
     "AMZN": [
       "02e43979-99aa-3ca6-81a0-ad7f164b0661",
@@ -8803,15 +8807,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-31T16:07:16+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2026-12-31T16:07:18+00:00",
       "symbol": "NVDA",
       "decision": "unveraendert",
@@ -10702,6 +10697,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T02:15:10+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10749,7 +10753,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T01:45:34+00:00",
+    "time": "2027-01-01T02:15:29+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
