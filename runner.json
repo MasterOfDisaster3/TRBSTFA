@@ -6003,6 +6003,10 @@
     {
       "time": "2027-01-01T18:15:44+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T18:20:41+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -6623,17 +6627,18 @@
       "59d564ed-cd26-3b7d-970f-e7ea152cbdd4",
       "dc01d057-79d5-3014-b46f-18cc4fac78fb",
       "c7cb72ff-e175-386e-9b28-70f1473d7583",
+      "aef0d6fa-9138-3fe8-b6ed-6ed186ed9d5d",
       "77b2e970-b5b3-3a55-8d3f-e1530eccf505",
       "e0623844-1f2c-3981-86ae-6b69d9c5d2cc",
       "ed920bd1-a96a-34ed-a68f-83cd56277375",
       "dd4e09a3-1938-389a-a3a5-ec6dbde047b2",
       "f10f6f63-e3ea-3d0f-90b7-b5ef4e7bbd26",
-      "890528db-ed9d-381f-982c-36356e000a70",
       "1755eb57-54bd-3008-a440-7f798356e204",
       "f3e66b87-8fec-33b3-9d99-b355b2ff980f",
       "f8c3c5b7-0657-38c1-ab39-5de65384f14b",
       "ac31f3c0-cb35-3d67-9134-b7eb24336a7a",
       "d72588ee-8149-3726-bbf3-6ea79ca66496",
+      "890528db-ed9d-381f-982c-36356e000a70",
       "afd13762-96b5-3ef9-8f24-5378c39a50ec",
       "5469f528-3f1a-383a-96fd-1a374a9bceaa",
       "20b25e0d-ed0e-33b0-86cf-2bdd06ea1d22",
@@ -6912,8 +6917,7 @@
       "14fac3c1-0361-3f2a-8536-15b779efd187",
       "bf72316a-f635-369e-82bd-0927c510950c",
       "201f5e48-0536-37ee-aca3-11aa9c3bb7ab",
-      "87bceb43-81c0-38e2-933b-cc68d9419f99",
-      "5b3f32fc-6406-3999-9157-4a006daec092"
+      "87bceb43-81c0-38e2-933b-cc68d9419f99"
     ],
     "AMZN": [
       "d5629871-5b61-3b29-84ad-742bbf09f75e",
@@ -8439,8 +8443,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -9481,16 +9485,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T01:45:27+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "neue Nachricht bezieht sich auf andere Aktie und hat keinen direkten Einfluss auf TSLA.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T02:15:10+00:00",
       "symbol": "NVDA",
@@ -11399,6 +11393,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T18:20:24+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11476,7 +11479,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T18:15:44+00:00",
+    "time": "2027-01-01T18:20:41+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
