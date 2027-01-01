@@ -5927,6 +5927,10 @@
     {
       "time": "2027-01-01T16:40:50+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T16:45:44+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -9104,6 +9108,7 @@
       "99550981-4ad9-35ad-a4a4-05169ae0b3a6",
       "e13ace09-a4ae-3406-9701-8aaaeb7cae75",
       "0c4e88c9-8c99-3fb3-a4a0-ec2f71e89ba7",
+      "f8d8f6bb-811d-38e8-8ddb-16c2215237eb",
       "e9db0ecf-4f62-3ba6-be25-5ed14fb4f7ac",
       "20b25e0d-ed0e-33b0-86cf-2bdd06ea1d22",
       "ff0f2ade-27e5-3972-8825-5e3ceeec5032",
@@ -9392,16 +9397,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T23:15:30+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "Keine direkt relevanten Nachrichten für AMD.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T23:45:08+00:00",
       "symbol": "MSFT",
@@ -11309,6 +11304,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T16:45:39+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Keine direkten negativen Nachrichten für AMD, sondern allgemeine Chip-Branchenentwicklung.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11386,7 +11391,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T16:40:50+00:00",
+    "time": "2027-01-01T16:45:44+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
