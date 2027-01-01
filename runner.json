@@ -5879,6 +5879,10 @@
     {
       "time": "2027-01-01T15:41:06+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T15:45:45+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -6188,6 +6192,7 @@
       "28f5d789-c831-3c9e-8380-9ede78678b8d"
     ],
     "MSFT": [
+      "73f2ffa3-e2d6-36a3-9d63-74c96a2475d2",
       "539c4a93-50e9-3a8e-a880-7cab928a275d",
       "ca36b5bc-08ba-311f-9a9a-9a6ebe0b8267",
       "97c56d3e-de46-3ae8-9ca0-846655bc3410",
@@ -6206,8 +6211,8 @@
       "b40bca36-db76-3958-b2ac-6a032c7f2edc",
       "75ef9a56-c000-328d-bc98-e70def18f811",
       "b11fa802-b47c-3fa6-b480-e04950df52d3",
-      "38653662-6887-3c91-a990-7d119a5a2d10",
       "a8837cce-c9e2-3ec6-a4e6-e7742a70abfa",
+      "38653662-6887-3c91-a990-7d119a5a2d10",
       "7fd22eb0-c733-3205-ad3b-31c0ff624fc0",
       "07f039ac-d13f-3536-9234-0af9a8e47c73",
       "20cd7bdd-a5b2-3ee7-b503-8be36e30aa00",
@@ -6486,8 +6491,7 @@
       "9b225e06-e002-39c9-8459-49ee780458e3",
       "440b9f67-4538-311c-a5a6-1932fd6d2aaf",
       "23534ec3-c99c-30bb-9908-20549ed49f30",
-      "c6799445-46d8-4da8-9c6d-82acea47c405",
-      "9e1cbc13-45d6-3aa9-b96d-f981a8243362"
+      "c6799445-46d8-4da8-9c6d-82acea47c405"
     ],
     "NVDA": [
       "79a98f20-6392-4254-aa77-aabda5f113fd",
@@ -8323,7 +8327,7 @@
       "34671c91-2ad2-36fe-94ff-f15e95579856",
       "eb5f37ed-0319-3574-8355-c0f50f025715",
       "5d32e90c-d6ef-3d8d-9f90-e836bdcf67ac",
-      "411eca03-614c-4bef-b9cd-e17c7e2abac8",
+      "08f6f6d0-c157-3d99-8a4f-4db6bd613032",
       "656f0282-affa-326f-abe2-5705a994f2f2",
       "42826ee5-6eb0-373d-8d2b-1c0af23ea629",
       "c4757171-62a2-387c-abef-2125dc108e8a",
@@ -8334,6 +8338,7 @@
       "e90a383e-ef87-3a62-8739-b288bcbb4807",
       "ad34c371-94aa-3b90-b434-24b2842a9809",
       "e14d66cb-cc7b-35e0-93b7-28f99bd1bbd3",
+      "411eca03-614c-4bef-b9cd-e17c7e2abac8",
       "f4367803-3c3d-3307-a88e-a810ee56b66c",
       "97a06e19-8e5d-4739-8532-1e9476561c2f",
       "3a730969-3a0f-4a14-a4b4-a2e1f3ac4175",
@@ -8613,8 +8618,7 @@
       "59670786-a834-314a-a4ba-06313988fc8b",
       "da9d49c3-7502-39df-a056-d6b4b8019148",
       "95e5f8e2-dcad-3164-af6d-84fad4f8ee3e",
-      "da49d592-6d04-3d94-b2da-561f31a41754",
-      "982f0858-8bfc-32ed-9e39-1dcfb860865a"
+      "da49d592-6d04-3d94-b2da-561f31a41754"
     ],
     "TSLA": [
       "79a98f20-6392-4254-aa77-aabda5f113fd",
@@ -8936,7 +8940,6 @@
       "e50a0035-d9cd-3daa-acc9-2ae8cda8d585",
       "6060bd7d-ad37-3e86-9e65-fff1473ee7ce",
       "3ec518db-d294-3e51-b8ff-927df1060724",
-      "30bbcfba-c64e-354f-8296-7310f916e41c",
       "3e65653c-5822-324d-ac4f-3982cfc68b31",
       "1ae36834-99ba-331c-a956-8d79154583ab",
       "a55bac91-fdd4-36f7-a311-d81baf0db722",
@@ -8945,10 +8948,12 @@
       "3a46f8ce-60f7-3217-ad56-ed6447eecaca",
       "841cef1b-5aa2-3a1d-9e8d-4b3dfbba9a13",
       "0923b990-93ab-3a2a-bfaa-f1bb245c5943",
+      "1a454548-9b76-305f-9f34-f0bd1dc46a65",
       "334a247a-0d3a-3212-9edc-cb96ba538574",
       "a20df9c7-db87-4532-8ecd-2d637502c88a",
       "4aefaee9-50ad-36f9-9b6f-82d8c9c2d2b8",
       "553e20ed-d986-3ed6-a7de-61f3e232a613",
+      "30bbcfba-c64e-354f-8296-7310f916e41c",
       "f3cda97e-a33d-3740-8cf9-17e26ca4118f",
       "5d0965c4-af65-301c-afc0-07826c1bcae8",
       "a5cffb44-7585-3b95-a3de-150333591d05",
@@ -9331,36 +9336,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T21:45:09+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Meinung des Analysten, keine direkt anstehenden Firmenereignisse.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T21:45:13+00:00",
-      "symbol": "NVDA",
-      "decision": "neu_pruefen",
-      "reason": "Nvidia hat seine schlechtesten Ergebnisse seit 2022 und gibt ein $95-Warning, was das Geschäft potenziell beeinträchtigen könnte.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T21:45:16+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Keine direkt auf Amazon einwirkenden negative Nachrichten.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T21:45:18+00:00",
       "symbol": "GOOGL",
@@ -11245,6 +11220,35 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T15:45:21+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Neue Nachricht bezieht sich auf ein unverbindliches Lehrangebot und hat keinen direkten Einfluss auf die Aktie.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T15:45:36+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T15:45:39+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Keine direkten Firmenereignisse, sondern Meinungsräume und allgemeine Marktdepression.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11316,7 +11320,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T15:41:06+00:00",
+    "time": "2027-01-01T15:45:45+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
