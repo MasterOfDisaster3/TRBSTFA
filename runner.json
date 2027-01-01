@@ -5663,6 +5663,10 @@
     {
       "time": "2027-01-01T11:20:34+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T11:25:42+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -8388,6 +8392,7 @@
     "TSLA": [
       "e66d27b0-af68-374b-a99d-3a812d4dc87e",
       "8c325b9e-02f4-393a-8e3e-c6e1d0ee78da",
+      "f0b5f913-9233-361a-a6ed-36e1fb239938",
       "e4258268-bd7d-38f2-8e1d-04bf548a4202",
       "c816f7af-1aa9-390a-ad0b-3350bc09eb97",
       "fd54a947-e7c0-3f8a-bb5e-4698e714c57f",
@@ -8395,7 +8400,6 @@
       "8a114b18-eee9-3e83-9ff1-fa66bb3798c4",
       "bdda7860-c2b8-3212-8be4-209e5009b3f6",
       "20cd7bdd-a5b2-3ee7-b503-8be36e30aa00",
-      "d405937d-4067-4d2f-afd8-5ef10f236b95",
       "e34557db-58e3-39ac-8d2c-75574ab8cfb2",
       "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
       "c76d9a58-9298-4885-a574-9656b34f4f2b",
@@ -8405,6 +8409,7 @@
       "77ac031e-1f9f-3a3f-afc1-aa54d27c01a9",
       "171c3eb6-0b66-31e6-be43-2fba9c3f9124",
       "6a0bdb0e-48b0-3968-adda-740725817c7b",
+      "d405937d-4067-4d2f-afd8-5ef10f236b95",
       "ce0e852f-4806-3b3d-a0f3-58b002f63a9e",
       "08133558-fd40-34df-b94d-9cac4f8ba283",
       "5f392c8a-bcc6-30ec-81ef-5fcc754d4421",
@@ -8695,7 +8700,7 @@
       "3ec518db-d294-3e51-b8ff-927df1060724",
       "30bbcfba-c64e-354f-8296-7310f916e41c",
       "f3cda97e-a33d-3740-8cf9-17e26ca4118f",
-      "5d0965c4-af65-301c-afc0-07826c1bcae8",
+      "1ae36834-99ba-331c-a956-8d79154583ab",
       "a55bac91-fdd4-36f7-a311-d81baf0db722",
       "42c5cc48-1b94-32dd-9736-46df0ed68231",
       "ce6e89ba-9cdc-3eb0-9ff0-2b24b980fab2",
@@ -8706,6 +8711,7 @@
       "a20df9c7-db87-4532-8ecd-2d637502c88a",
       "4aefaee9-50ad-36f9-9b6f-82d8c9c2d2b8",
       "553e20ed-d986-3ed6-a7de-61f3e232a613",
+      "5d0965c4-af65-301c-afc0-07826c1bcae8",
       "a5cffb44-7585-3b95-a3de-150333591d05",
       "04defe4d-e4b5-3d5e-8651-107be5ed7c22",
       "6796b085-0e40-3e0e-85ff-1a17ca0273c0",
@@ -9074,26 +9080,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T16:47:34+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Negativer Bericht über Coinbase, aber keine direkten Firmenereignisse.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T16:52:19+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Neue Produktanzeige ohne direkten negativen Einfluss auf die Aktie.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T16:52:24+00:00",
       "symbol": "AMZN",
@@ -10975,6 +10961,26 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T11:25:28+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Uber-Meldung bezieht sich auf eine andere Firma und hat keinen direkten Einfluss auf Tesla.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T11:25:35+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Neue Schlagzeilen beziehen sich auf potentielle zukünftige Projekte und sind daher zu weit in der Zukunft und spekulativ, um eine Handlung zu rechtfertigen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11034,7 +11040,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T11:20:34+00:00",
+    "time": "2027-01-01T11:25:42+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
