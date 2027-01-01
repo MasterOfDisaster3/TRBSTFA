@@ -13,11 +13,11 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9437 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.33
+- AAPL (aufwaerts): hold – Kurs 337.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Neues Memory-Chip-Payments hat keine direkten negativen Auswirkungen und bezieht sich auf Services-Business.)
 - MSFT (aufwaerts): hold – Kurs 457.31
 - NVDA (abwaerts): hold – Kurs 134.85
 - AMZN (aufwaerts): hold – Kurs 270.02
-- GOOGL (abwaerts): hold – Kurs 281.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Neues Produkt von Musk bezieht sich auf Gemini, kein direkter Einfluss auf Google.)
+- GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
 - XOM (aufwaerts): hold – Kurs 163.73
@@ -26,10 +26,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9437 EUR.
 - SH (seitwaerts): hold – Kurs 33.98
 - PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 389.99
+- TSLA (seitwaerts): hold – Kurs 389.99; 1 neue Meldung(en), Sprachmodell: unveraendert (neue Nachricht bezieht sich auf andere Aktie und hat keinen direkten Einfluss auf TSLA.)
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur Aktienvergleich, kein direkter Einfluss auf AMD.)
+- AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
 - HD (abwaerts): hold – Kurs 319.86
