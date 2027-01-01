@@ -16,9 +16,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - AAPL (aufwaerts): hold – Kurs 337.33
 - MSFT (aufwaerts): hold – Kurs 457.31
 - NVDA (abwaerts): hold – Kurs 134.85
-- AMZN (aufwaerts): hold – Kurs 270.02
+- AMZN (aufwaerts): hold – Kurs 270.02; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt auf Amazon einwirkenden Nachrichten.)
 - GOOGL (abwaerts): hold – Kurs 281.25
-- META (aufwaerts): hold – Kurs 703.13
+- META (aufwaerts): hold – Kurs 703.13; 1 neue Meldung(en), Sprachmodell: unveraendert (Die neuen Nachrichten beziehen sich auf Rivalen und potenzielle Konkurrenz, was keine direkte Auswirkung auf META hat.)
 - JPM (seitwaerts): hold – Kurs 305.29
 - XOM (aufwaerts): hold – Kurs 163.73
 - KO (aufwaerts): hold – Kurs 93.24
