@@ -15,7 +15,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9437 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.33
 - MSFT (aufwaerts): hold – Kurs 457.31
-- NVDA (abwaerts): hold – Kurs 134.85
+- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine Meinung und Prognose und betrifft Nvidia nicht direkt.)
 - AMZN (aufwaerts): hold – Kurs 270.02
 - GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
@@ -28,7 +28,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9437 EUR.
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
 - TSLA (seitwaerts): hold – Kurs 389.99
 - PLTR (aufwaerts): hold – Kurs 210.54
-- COIN (abwaerts): hold – Kurs 94.46
+- COIN (abwaerts): hold – Kurs 94.46; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Sicherheitsprobleme könnten das Geschäft von Coinbase fundamental verändern.)
 - AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
