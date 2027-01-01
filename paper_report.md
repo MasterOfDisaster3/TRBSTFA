@@ -13,13 +13,13 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.33
+- AAPL (aufwaerts): hold – Kurs 337.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Neuigkeiten über Apple's AI und Services sind positiv, aber ohne Einfluss auf die aktuelle Strategie.)
 - MSFT (aufwaerts): hold – Kurs 457.31
 - NVDA (abwaerts): hold – Kurs 134.85
 - AMZN (aufwaerts): hold – Kurs 270.02
-- GOOGL (abwaerts): hold – Kurs 281.25
+- GOOGL (abwaerts): hold – Kurs 281.25; 1 neue Meldung(en), Sprachmodell: unveraendert (Neue Zusammenarbeit mit Ecer.com hat keinen direkten Einfluss auf Google.)
 - META (aufwaerts): hold – Kurs 703.13
-- JPM (seitwaerts): hold – Kurs 305.29
+- JPM (seitwaerts): hold – Kurs 305.29; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direktes Firmenereignis, nur eine fragende Nachricht über die Widerstandsfähigkeit in einer Marktreaktion.)
 - XOM (aufwaerts): hold – Kurs 163.73
 - KO (aufwaerts): hold – Kurs 93.24
 - SPY (seitwaerts): hold – Kurs 723.41
@@ -28,10 +28,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
 - TSLA (seitwaerts): hold – Kurs 389.99
 - PLTR (aufwaerts): hold – Kurs 210.54
-- COIN (abwaerts): hold – Kurs 94.46; 1 neue Meldung(en), Sprachmodell: unveraendert (Prognose des Analysten und Vergleich mit anderen Unternehmen, keine direkte Beteiligung zur Firma.)
+- COIN (abwaerts): hold – Kurs 94.46
 - AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
-- CAT (abwaerts): hold – Kurs 567.74
+- CAT (abwaerts): hold – Kurs 567.74; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Nachricht bezieht sich auf eine Meinung und keine offiziell angekündigte oder bereits eingetretenen Ereignisse der Firma Caterpillar.)
 - HD (abwaerts): hold – Kurs 319.86
 
 ## Portfolio (gehaltene Wertpapiere)
