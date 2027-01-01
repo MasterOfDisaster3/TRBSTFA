@@ -13,26 +13,26 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
-- AAPL (aufwaerts): hold – Kein Signal
-- MSFT (aufwaerts): hold – Kein Signal
-- NVDA (abwaerts): hold – Im Portfolio, Verkauf am Stop oder am Ziel; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Meinung von Analysten kann die Unternehmensprognose beeinflussen.)
-- AMZN (aufwaerts): hold – Kein Signal
-- GOOGL (abwaerts): hold – Kein Signal
-- META (aufwaerts): hold – Kein Signal
-- JPM (seitwaerts): hold – Kein Signal
-- XOM (aufwaerts): hold – Kein Signal
-- KO (aufwaerts): hold – Kein Signal
-- SPY (seitwaerts): hold – Kein Signal
-- SH (seitwaerts): hold – Im Portfolio, Verkauf am Stop oder am Ziel
-- PSQ (seitwaerts): hold – Kein Signal
+- AAPL (aufwaerts): hold – Kurs 337.33
+- MSFT (aufwaerts): hold – Kurs 457.31
+- NVDA (abwaerts): hold – Kurs 134.85
+- AMZN (aufwaerts): hold – Kurs 270.02
+- GOOGL (abwaerts): hold – Kurs 281.25
+- META (aufwaerts): hold – Kurs 703.13
+- JPM (seitwaerts): hold – Kurs 305.29
+- XOM (aufwaerts): hold – Kurs 163.73
+- KO (aufwaerts): hold – Kurs 93.24
+- SPY (seitwaerts): hold – Kurs 723.41
+- SH (seitwaerts): hold – Kurs 33.98
+- PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kein Signal
-- PLTR (aufwaerts): hold – Kein Signal
-- COIN (abwaerts): hold – Kein Signal
-- AMD (aufwaerts): hold – Kein Signal
-- SMCI (abwaerts): hold – Kein Signal
-- CAT (abwaerts): hold – Im Portfolio, Verkauf am Stop oder am Ziel
-- HD (abwaerts): hold – Kein Signal
+- TSLA (seitwaerts): hold – Kurs 389.99
+- PLTR (aufwaerts): hold – Kurs 210.54
+- COIN (abwaerts): hold – Kurs 94.46
+- AMD (aufwaerts): hold – Kurs 466.37
+- SMCI (abwaerts): hold – Kurs 25.65
+- CAT (abwaerts): hold – Kurs 567.74
+- HD (abwaerts): hold – Kurs 319.86
 
 ## Portfolio (gehaltene Wertpapiere)
 
