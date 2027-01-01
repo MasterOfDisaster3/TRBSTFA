@@ -5943,6 +5943,10 @@
     {
       "time": "2027-01-01T17:00:47+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T17:05:46+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -6563,16 +6567,17 @@
       "5469f528-3f1a-383a-96fd-1a374a9bceaa",
       "20b25e0d-ed0e-33b0-86cf-2bdd06ea1d22",
       "254e06ec-8a59-3d4e-a536-e0f2a7646cb0",
+      "ed920bd1-a96a-34ed-a68f-83cd56277375",
       "dd4e09a3-1938-389a-a3a5-ec6dbde047b2",
       "f10f6f63-e3ea-3d0f-90b7-b5ef4e7bbd26",
       "890528db-ed9d-381f-982c-36356e000a70",
       "afd13762-96b5-3ef9-8f24-5378c39a50ec",
       "fd981778-5176-3a20-8499-5304b28e5f47",
-      "d55061d8-449e-3bcd-9d90-824433377eca",
       "f3e66b87-8fec-33b3-9d99-b355b2ff980f",
       "f8c3c5b7-0657-38c1-ab39-5de65384f14b",
       "ac31f3c0-cb35-3d67-9134-b7eb24336a7a",
       "d72588ee-8149-3726-bbf3-6ea79ca66496",
+      "d55061d8-449e-3bcd-9d90-824433377eca",
       "cd0c2b6a-8aff-3ed3-a5af-cc1d5c6b0c8e",
       "47c5e768-e18f-3760-89db-c1677e92279a",
       "97da7541-95bb-3118-8cf3-a0780566938e",
@@ -6852,8 +6857,7 @@
       "869e95e2-55c5-305b-aecf-a49e5a9f73f5",
       "8ab71456-3a4a-3c73-a6e5-c50781d5794b",
       "6d1c8927-bd3d-34dc-be11-357e255e564a",
-      "8f0e5307-3656-3fbb-8a86-bde2376a8079",
-      "d9dc5468-860c-3c08-9e55-a8bf3d5b7ee9"
+      "8f0e5307-3656-3fbb-8a86-bde2376a8079"
     ],
     "AMZN": [
       "5dee2cdd-6e23-38e9-bf80-845ea56d0853",
@@ -7780,6 +7784,7 @@
       "8f0ac594-349f-37aa-8e97-24787d596e30",
       "67cd10ba-a99f-3d38-9d14-427cfcb16a20",
       "9dc64c61-09a3-3bb4-9cb5-6615c29d2d9e",
+      "65942125-22a0-31cd-8f1a-9c2ec5bcf0d5",
       "c8577cbf-7d14-3553-85da-e121f3b01a7d",
       "c6f93ec8-718d-39c3-9e91-9327d22e2bdb",
       "62ebf48b-edb6-34d5-a697-ec23c13836a6",
@@ -8376,8 +8381,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8692,6 +8697,7 @@
       "8c325b9e-02f4-393a-8e3e-c6e1d0ee78da",
       "f0b5f913-9233-361a-a6ed-36e1fb239938",
       "e4258268-bd7d-38f2-8e1d-04bf548a4202",
+      "70890b84-3747-3d36-8c42-ad4fb1ce2185",
       "d952e6a2-b8ac-3639-a96a-ff99d8b14973",
       "e193fd8d-8c56-3776-9695-06a1e2f1ce29",
       "5dee2cdd-6e23-38e9-bf80-845ea56d0853",
@@ -9017,6 +9023,7 @@
       "3a46f8ce-60f7-3217-ad56-ed6447eecaca",
       "841cef1b-5aa2-3a1d-9e8d-4b3dfbba9a13",
       "0923b990-93ab-3a2a-bfaa-f1bb245c5943",
+      "19759706-2b61-36c3-a93d-44626370295e",
       "1a454548-9b76-305f-9f34-f0bd1dc46a65",
       "334a247a-0d3a-3212-9edc-cb96ba538574",
       "a20df9c7-db87-4532-8ecd-2d637502c88a",
@@ -9409,43 +9416,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T23:45:08+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T23:45:09+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T23:45:10+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Nur positiver Vergleich mit anderen Hyperscalern, kein direkter Einfluss auf Amazon.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2026-12-31T23:45:14+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T23:45:15+00:00",
       "symbol": "META",
@@ -11326,6 +11296,44 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T17:05:24+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T17:05:28+00:00",
+      "symbol": "JPM",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt JPM (JPMorgan, JP Morgan) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T17:05:36+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Neuigkeiten beziehen sich auf Rivian und haben keinen direkten Einfluss auf Tesla.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-01T17:05:40+00:00",
+      "symbol": "COIN",
+      "decision": "unveraendert",
+      "reason": "Keine Ereignisse betreffen Coinbase direkt.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11403,7 +11411,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T17:00:47+00:00",
+    "time": "2027-01-01T17:05:46+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
