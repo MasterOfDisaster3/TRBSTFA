@@ -21,12 +21,12 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - META (aufwaerts): hold – Kurs 703.13
 - JPM (seitwaerts): hold – Kurs 305.29
 - XOM (aufwaerts): hold – Kurs 163.73
-- KO (aufwaerts): hold – Kurs 93.24
+- KO (aufwaerts): hold – Kurs 93.24; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein offizielles Firmenergebnis oder direkter Einfluss, nur Meinung eines Analysten.)
 - SPY (seitwaerts): hold – Kurs 723.41
 - SH (seitwaerts): hold – Kurs 33.98
 - PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 389.99
+- TSLA (seitwaerts): hold – Kurs 389.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Nur ein Vergleich von Investitionsmöglichkeiten, keine direkte Beeinflussung von Tesla.)
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
 - AMD (aufwaerts): hold – Kurs 466.37
