@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 from trbstfa.advisor import unusual_days, usual_day
 from trbstfa.decider_report import report
@@ -100,10 +101,15 @@ class ShadowTests(unittest.TestCase):
         self.assertEqual(parse_reports(xml), [{"title": "A b", "source": "Reuters"}])
 
     def test_outcome_is_labelled_for_weekend_news(self):
-        self.rec.write("entscheider", {"id": "KO-1", "symbol": "KO", "news_time": "x", "price": 100.0, "price_time": "2026-12-19T10:00:00+00:00"})
+        """Eine Nachricht vom Wochenende zählt ab dem letzten Handelstag davor. Schreiben und Nachtragen brauchen dieselbe Uhr, sonst liegt
+        die Entscheidung in einem Monat, den das Nachtragen nicht liest."""
+        wann = datetime(2026, 12, 23, tzinfo=timezone.utc)
         bars = [Bar(datetime(2026, 12, d, tzinfo=timezone.utc), c, c, c, c, 1) for d, c in ((18, 100.0), (21, 110.0))]
-        self.rec.label_outcomes(lambda s: bars, datetime(2026, 12, 23, tzinfo=timezone.utc))
-        row = self.rec.read(self.rec._file("outcomes", when=datetime(2026, 12, 23, tzinfo=timezone.utc)))[0]
+        with mock.patch("trbstfa.record.datetime", wraps=datetime) as uhr:
+            uhr.now.return_value = wann
+            self.rec.write("entscheider", {"id": "KO-1", "symbol": "KO", "news_time": "x", "price": 100.0, "price_time": "2026-12-19T10:00:00+00:00"})
+            self.rec.label_outcomes(lambda s: bars, wann)
+        row = self.rec.read(self.rec._file("outcomes", when=wann))[0]
         self.assertEqual((row["id"], row["days"], row["return_pct"]), ("KO-1", 1, 10.0))
 
 
