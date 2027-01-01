@@ -26,7 +26,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - SH (seitwaerts): hold – Kurs 33.98
 - PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 389.99
+- TSLA (seitwaerts): hold – Kurs 389.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Positiv ausgerichtete Nachrichten und neutraler Firmenstatus lassen keine Änderung der Strategie zu.)
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
 - AMD (aufwaerts): hold – Kurs 466.37
