@@ -5891,6 +5891,10 @@
     {
       "time": "2027-01-01T15:55:51+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T16:00:49+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -9060,7 +9064,7 @@
       "99550981-4ad9-35ad-a4a4-05169ae0b3a6",
       "e13ace09-a4ae-3406-9701-8aaaeb7cae75",
       "0c4e88c9-8c99-3fb3-a4a0-ec2f71e89ba7",
-      "4f1098a7-ec94-3677-8741-502b14d2d2aa",
+      "e9db0ecf-4f62-3ba6-be25-5ed14fb4f7ac",
       "20b25e0d-ed0e-33b0-86cf-2bdd06ea1d22",
       "ff0f2ade-27e5-3972-8825-5e3ceeec5032",
       "240813e9-8bc6-3ebc-9713-b408722736a6",
@@ -9069,6 +9073,7 @@
       "8b44ccab-53e0-34b8-b5ea-4d0681d1ef22",
       "d1b4d470-3833-45b5-8dd1-f87f6dc34daf",
       "0baad28a-fb4b-3c2f-bce7-7ca924bdad6c",
+      "4f1098a7-ec94-3677-8741-502b14d2d2aa",
       "423cd681-b2bf-3a8a-b71e-760c26a7a809",
       "f3e3fb6d-d5d7-39d3-a239-74940a1cb4e1",
       "8cfdce17-99a6-3a16-b7f7-414583b8c6d1",
@@ -9346,16 +9351,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T22:15:22+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Neues Roboterspielzeug von Tesla hat positive Aufmerksamkeit, aber keine direkte Kurswirkung.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T22:45:07+00:00",
       "symbol": "AAPL",
@@ -11261,6 +11256,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T16:00:44+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Kein direktes Firmenergebnis oder Ereignis, sondern Vergleich von TSMC-Sätzen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11338,7 +11343,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T15:55:51+00:00",
+    "time": "2027-01-01T16:00:49+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
