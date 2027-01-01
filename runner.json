@@ -5667,6 +5667,10 @@
     {
       "time": "2027-01-01T11:25:42+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T11:30:36+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -7185,13 +7189,13 @@
     ],
     "META": [
       "3a730969-3a0f-4a14-a4b4-a2e1f3ac4175",
+      "4d69fe44-b32b-3a7b-800e-818ec79df576",
       "566b28c6-0bdf-3f3b-9f24-0f31ba39f6dc",
       "582a98fb-fd6f-324b-b734-2ac7ba375b6a",
       "171c3eb6-0b66-31e6-be43-2fba9c3f9124",
       "5d182d79-fd1d-3628-b85d-8110d923ce3d",
       "19689065-526c-3142-ac30-26d74eaa6ca3",
       "f9130c9e-f152-421f-9600-921dd047f718",
-      "8b67c567-3993-35aa-b807-ca1717a26904",
       "411eca03-614c-4bef-b9cd-e17c7e2abac8",
       "021a829f-5f18-30d0-b79f-e7afae5dfd27",
       "6a0bdb0e-48b0-3968-adda-740725817c7b",
@@ -7204,6 +7208,7 @@
       "20cd7bdd-a5b2-3ee7-b503-8be36e30aa00",
       "118a378c-d2f6-3cee-a1c0-b7effc9bc3d0",
       "0b00b692-ec1d-44c4-8d1d-0c022d245336",
+      "8b67c567-3993-35aa-b807-ca1717a26904",
       "5910131b-4451-4c42-ad3e-0169b20c4ac2",
       "0312ae18-bdae-309f-9a0a-f41ad8b95542",
       "daba1ec3-ea81-4cbd-8053-2d33b2851b18",
@@ -7482,8 +7487,7 @@
       "df90b418-bedc-3786-9374-63a666bb9675",
       "3a88860a-d731-3eab-a111-e5afc46dcaea",
       "0804bbef-c57e-3117-85c2-ab714240e530",
-      "c3f0d6ea-fc85-3a90-a888-84cc9ffa3382",
-      "c3b49ca8-ac75-31fa-b968-2f3704ee8d67"
+      "c3f0d6ea-fc85-3a90-a888-84cc9ffa3382"
     ],
     "JPM": [
       "2cd40ebe-b469-31f8-a14f-6de1027af7c5",
@@ -9080,16 +9084,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2026-12-31T16:52:24+00:00",
-      "symbol": "AMZN",
-      "decision": "unveraendert",
-      "reason": "Keine direkt betroffene Firmenmeldung.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2026-12-31T16:52:35+00:00",
       "symbol": "TSLA",
@@ -10981,6 +10975,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T11:30:19+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11040,7 +11043,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T11:25:42+00:00",
+    "time": "2027-01-01T11:30:36+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
