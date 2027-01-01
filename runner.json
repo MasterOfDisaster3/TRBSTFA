@@ -5551,6 +5551,10 @@
     {
       "time": "2027-01-01T09:00:34+00:00",
       "equity": 10011.86
+    },
+    {
+      "time": "2027-01-01T09:05:34+00:00",
+      "equity": 10011.86
     }
   ],
   "start_capital": 10000.0,
@@ -6766,6 +6770,7 @@
       "5599ba0d-5a25-3b9a-b046-7b52467b951d"
     ],
     "GOOGL": [
+      "d357d4ca-2c43-3616-8d94-7eaa19178d75",
       "a8837cce-c9e2-3ec6-a4e6-e7742a70abfa",
       "e90a383e-ef87-3a62-8739-b288bcbb4807",
       "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
@@ -7064,8 +7069,7 @@
       "0e16c32b-1cff-3604-ab62-b88491b03e18",
       "3b614c9f-f572-3ad2-b086-10da31236b0d",
       "1855ae7b-39e5-3751-86e8-6c0de7337fb7",
-      "ecea6b22-1192-3d29-9232-16963d459972",
-      "3db81760-cf55-3e06-9418-2d5656e20951"
+      "ecea6b22-1192-3d29-9232-16963d459972"
     ],
     "META": [
       "3a730969-3a0f-4a14-a4b4-a2e1f3ac4175",
@@ -8961,15 +8965,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2026-12-31T16:37:25+00:00",
-      "symbol": "GOOGL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2026-12-31T16:37:34+00:00",
       "symbol": "ANT",
       "decision": "unveraendert",
@@ -10860,6 +10855,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt GOOGL (Alphabet, Google) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2027-01-01T09:05:16+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Die Schlagzeilen beziehen sich auf eine Vergleichsanalyse und haben keinen direkten Einfluss auf Google.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -10919,7 +10924,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-01T09:00:34+00:00",
+    "time": "2027-01-01T09:05:34+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2026-12-25",
