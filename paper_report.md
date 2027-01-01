@@ -13,7 +13,7 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Positiver Artikel über Apple, der keinen direkten Einfluss auf die Aktie hat.)
+- AAPL (aufwaerts): hold – Kurs 337.33
 - MSFT (aufwaerts): hold – Kurs 457.31
 - NVDA (abwaerts): hold – Kurs 134.85
 - AMZN (aufwaerts): hold – Kurs 270.02
@@ -26,7 +26,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9477 EUR.
 - SH (seitwaerts): hold – Kurs 33.98
 - PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
-- TSLA (seitwaerts): hold – Kurs 389.99; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein offizielles Firmenergebnis oder direkter Einfluss der genannten Ereignisse auf TSLA.)
+- TSLA (seitwaerts): hold – Kurs 389.99
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
 - AMD (aufwaerts): hold – Kurs 466.37
