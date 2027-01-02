@@ -6164,6 +6164,10 @@
     {
       "time": "2027-01-02T10:25:33+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T10:55:29+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6775,6 +6779,7 @@
       "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2"
     ],
     "NVDA": [
+      "4cb586fd-30c5-31a0-9873-7cfc10de10bf",
       "4a7695d6-35d2-35d8-b8c8-131f0236706b",
       "76fe6b30-c57d-3d79-9eff-4fab043a3c77",
       "f5456950-a7ae-32bb-850c-2b45b741c595",
@@ -6790,6 +6795,7 @@
       "bb35aef2-91f6-3972-b7f3-92be2eb73a3a",
       "c0f89c1e-25fd-39f2-9576-88cab3dd106a",
       "ad047d39-031a-38ad-9544-b8b28ba3d947",
+      "4bc07026-e13f-3747-b097-d38f519898b9",
       "d4f858c4-adc1-301e-a07f-92511da8ce07",
       "fd0dace4-74f6-3d0e-86a2-c2254630b69e",
       "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
@@ -7072,9 +7078,7 @@
       "8edae846-0420-4911-b697-880b400a99d4",
       "9d413fee-b841-3793-845b-712e2779a7cf",
       "95c6b4a9-45de-31e2-8a60-67bf625a3b3c",
-      "e152baba-c751-3003-ab15-9e4fc166dcf2",
-      "547207a1-9e3a-3147-93c9-0e77c91348de",
-      "e510e7f7-d1a0-3456-b234-a76f9d56a739"
+      "e152baba-c751-3003-ab15-9e4fc166dcf2"
     ],
     "AMZN": [
       "442e6592-846f-38a2-93a6-8f0050431f1b",
@@ -8605,8 +8609,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "13374024-347a-3361-bf6b-6062bed378ce",
       "1af5bc54-1235-3f07-af49-98c832766391",
+      "13374024-347a-3361-bf6b-6062bed378ce",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -9658,16 +9662,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T12:40:22+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf zukünftige monetäre Potenziale von Google und hat keinen direkten Einfluss auf die aktuelle Tageskerze.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T12:45:35+00:00",
       "symbol": "COIN",
@@ -11580,6 +11574,16 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T10:55:10+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Keine aktiven Firmener.Magentaendliche Nachrichten beeinflussen den Kurs erst mit der nächsten Kerze.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11663,7 +11667,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T10:25:33+00:00",
+    "time": "2027-01-02T10:55:29+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",
