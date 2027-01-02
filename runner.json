@@ -6092,6 +6092,10 @@
     {
       "time": "2027-01-02T01:25:25+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T01:55:27+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6401,15 +6405,16 @@
       "8fce78f5-659b-3678-ab53-282b196cfeca"
     ],
     "MSFT": [
+      "ad047d39-031a-38ad-9544-b8b28ba3d947",
       "e12aa4b2-8270-33b7-a373-7f2a16820275",
       "73f2ffa3-e2d6-36a3-9d63-74c96a2475d2",
       "539c4a93-50e9-3a8e-a880-7cab928a275d",
       "ca36b5bc-08ba-311f-9a9a-9a6ebe0b8267",
       "97c56d3e-de46-3ae8-9ca0-846655bc3410",
-      "1c5f2328-87fc-3c6f-8833-0ad87d81406e",
       "b105172e-c240-3ef1-84a8-0814f9d7fdfd",
       "1755eb57-54bd-3008-a440-7f798356e204",
       "fa946639-74cd-3706-b7fa-db646495ea97",
+      "76325202-d12d-30e4-8a42-d6888b8fa5f4",
       "c9610477-77c8-3dde-99b3-d885a5800571",
       "d72588ee-8149-3726-bbf3-6ea79ca66496",
       "254e06ec-8a59-3d4e-a536-e0f2a7646cb0",
@@ -6420,6 +6425,7 @@
       "a159d52b-d5c6-3c2e-b8f0-7e5993d6f801",
       "b40bca36-db76-3958-b2ac-6a032c7f2edc",
       "75ef9a56-c000-328d-bc98-e70def18f811",
+      "1c5f2328-87fc-3c6f-8833-0ad87d81406e",
       "a8837cce-c9e2-3ec6-a4e6-e7742a70abfa",
       "8881ac68-2855-3614-83f4-4d4c0bebedf7",
       "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
@@ -6698,9 +6704,7 @@
       "9fb3029b-dd8f-3939-9b5b-28334dc3728e",
       "0ef28540-9360-4616-943a-e80d811f41ea",
       "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2",
-      "2046ae88-1419-3835-a6ce-228eabd8d4f9",
-      "a285b7bb-2564-387c-969f-9e9f151a5d91",
-      "8fe96dae-db6c-32e1-a5ba-bcdfa1e11088"
+      "2046ae88-1419-3835-a6ce-228eabd8d4f9"
     ],
     "NVDA": [
       "8609b640-871a-3510-8f50-7f2c0d2148c5",
@@ -6712,15 +6716,16 @@
       "06054877-29cb-30cc-aeff-ad25c077f803",
       "d2953b77-bba4-35e0-87b8-3dc7fe2aa6bb",
       "b105172e-c240-3ef1-84a8-0814f9d7fdfd",
+      "ad047d39-031a-38ad-9544-b8b28ba3d947",
       "aac39cc7-b882-3cd4-aa8d-bbd4e40b6343",
       "69169607-3dbe-31f1-a1dd-1841b45e8b3d",
       "aef0d6fa-9138-3fe8-b6ed-6ed186ed9d5d",
-      "77b2e970-b5b3-3a55-8d3f-e1530eccf505",
       "fd0dace4-74f6-3d0e-86a2-c2254630b69e",
       "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
       "5b854a5a-1582-3754-9e60-05ba9aa4781d",
       "47303585-db7a-3be6-b62d-32dce65a0b46",
       "1755eb57-54bd-3008-a440-7f798356e204",
+      "77b2e970-b5b3-3a55-8d3f-e1530eccf505",
       "f5ce4b27-62ce-3533-81f0-fc9e19f3af5e",
       "e0623844-1f2c-3981-86ae-6b69d9c5d2cc",
       "1391c5d9-7354-3bdd-a463-52eb131455f0",
@@ -7001,8 +7006,7 @@
       "e2b76b69-436c-3ece-bd0b-3b32eee21a00",
       "71a8cf74-2c3c-3f71-8a7a-2ce184b3e293",
       "dc299a86-ef29-33fc-ba4f-9aecfebe9054",
-      "5d704ccc-a9df-3007-9589-bb40beafec26",
-      "51c5edb9-7e83-3794-8b0f-d42d93362a12"
+      "5d704ccc-a9df-3007-9589-bb40beafec26"
     ],
     "AMZN": [
       "442e6592-846f-38a2-93a6-8f0050431f1b",
@@ -7307,6 +7311,7 @@
       "f4b51335-0d5e-319b-b594-b59b38acfeb5"
     ],
     "GOOGL": [
+      "76325202-d12d-30e4-8a42-d6888b8fa5f4",
       "e5fafd29-03ec-395d-913c-81094f9e8a82",
       "7b57144b-950b-3ad9-af99-574158fae266",
       "81e07fbd-81a2-341e-b28e-018f222b428c",
@@ -7605,8 +7610,7 @@
       "7fe717c7-1804-4ecf-8f49-e696569ddf03",
       "ce2ccffe-e3d6-3ce6-a990-ee531d6b2a91",
       "09f33d45-961e-3095-aefb-4e09d849b323",
-      "94ffe0c3-ada3-30c4-b2c2-245fc11f82fe",
-      "e2497d1f-7924-3a65-97eb-359707ee873e"
+      "94ffe0c3-ada3-30c4-b2c2-245fc11f82fe"
     ],
     "META": [
       "a67a146f-4664-3306-a515-1ffd3690de74",
@@ -7615,9 +7619,9 @@
       "4d69fe44-b32b-3a7b-800e-818ec79df576",
       "566b28c6-0bdf-3f3b-9f24-0f31ba39f6dc",
       "3a730969-3a0f-4a14-a4b4-a2e1f3ac4175",
-      "582a98fb-fd6f-324b-b734-2ac7ba375b6a",
       "b40bca36-db76-3958-b2ac-6a032c7f2edc",
       "411eca03-614c-4bef-b9cd-e17c7e2abac8",
+      "76325202-d12d-30e4-8a42-d6888b8fa5f4",
       "0f9ea1ba-aaa6-375c-939d-c8f58baddc79",
       "c9610477-77c8-3dde-99b3-d885a5800571",
       "6b0b33c6-e437-38bc-b3da-f163315b213f",
@@ -7627,6 +7631,7 @@
       "a3247c46-c550-3152-839e-81cca064c1d2",
       "fa946639-74cd-3706-b7fa-db646495ea97",
       "c4757171-62a2-387c-abef-2125dc108e8a",
+      "582a98fb-fd6f-324b-b734-2ac7ba375b6a",
       "021a829f-5f18-30d0-b79f-e7afae5dfd27",
       "3a13f462-f01b-3116-aefa-84da94e0485a",
       "52239cbf-3c00-3d3b-8021-f04f3f206f04",
@@ -7907,8 +7912,7 @@
       "54b38a4c-5770-3bbc-bd6c-dc1d352b3462",
       "e42bc167-b70f-3b5d-a0d1-c85bf936f41c",
       "09e307ac-fa5c-3d0d-aa95-473a8a935a38",
-      "7d991b47-e01a-364f-8d2b-4eb59c02387a",
-      "e3a6e859-bd4c-36a1-98fd-50f469600488"
+      "7d991b47-e01a-364f-8d2b-4eb59c02387a"
     ],
     "JPM": [
       "89c425ee-e804-37d9-be75-722d1c30cecb",
@@ -8549,6 +8553,7 @@
       "da5d65be-6d19-3539-b487-6d90f5389c5c",
       "13a99f26-2877-3397-ad7e-97bf997e40a6",
       "b17e8c07-b80d-3cef-8216-cd7467a19ada",
+      "76325202-d12d-30e4-8a42-d6888b8fa5f4",
       "08f6f6d0-c157-3d99-8a4f-4db6bd613032",
       "656f0282-affa-326f-abe2-5705a994f2f2",
       "42826ee5-6eb0-373d-8d2b-1c0af23ea629",
@@ -8836,8 +8841,7 @@
       "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f",
       "4c6671a3-648a-375d-8dde-6a3e48a690cd",
       "f74d9f2d-4e5a-38cb-a486-43dc023800c9",
-      "03411e24-6b30-3755-a762-9a6ae11fac56",
-      "dd21bfbb-8483-3305-ae7c-bcef7d527c4d"
+      "03411e24-6b30-3755-a762-9a6ae11fac56"
     ],
     "TSLA": [
       "79a98f20-6392-4254-aa77-aabda5f113fd",
@@ -9580,55 +9584,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T10:55:16+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T10:55:22+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "Kein offizielles Firmenergebnis oder direkter Einfluss, nur Meinung eines Analysten.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T10:55:33+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Nur ein Vergleich von Investitionsmöglichkeiten, keine direkte Beeinflussung von Tesla.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T11:25:28+00:00",
-      "symbol": "TSLA",
-      "decision": "unveraendert",
-      "reason": "Uber-Meldung bezieht sich auf eine andere Firma und hat keinen direkten Einfluss auf Tesla.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T11:25:35+00:00",
-      "symbol": "COIN",
-      "decision": "unveraendert",
-      "reason": "Neue Schlagzeilen beziehen sich auf potentielle zukünftige Projekte und sind daher zu weit in der Zukunft und spekulativ, um eine Handlung zu rechtfertigen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T11:30:19+00:00",
       "symbol": "META",
@@ -11500,6 +11455,53 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T01:55:06+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Keine direkten Firmenereignisse, nur ein Informationsbericht über mögliche Zuteilung von Teilen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T01:55:10+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T01:55:12+00:00",
+      "symbol": "GOOGL",
+      "decision": "unveraendert",
+      "reason": "Kein direktes Firmenereignis, sondern generelle AI-Regulierung.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T01:55:14+00:00",
+      "symbol": "META",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T01:55:21+00:00",
+      "symbol": "ANT",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11583,7 +11585,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T01:25:25+00:00",
+    "time": "2027-01-02T01:55:27+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",
