@@ -6116,6 +6116,10 @@
     {
       "time": "2027-01-02T04:25:25+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T04:55:24+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6727,6 +6731,7 @@
       "2046ae88-1419-3835-a6ce-228eabd8d4f9"
     ],
     "NVDA": [
+      "b09bb24a-cfcf-314f-b0f8-428146691a98",
       "c93b47ec-293c-3d28-bdbf-22044c18d5aa",
       "8609b640-871a-3510-8f50-7f2c0d2148c5",
       "81af80e0-0173-3ce8-bbc9-c678272413a0",
@@ -6740,11 +6745,11 @@
       "ad047d39-031a-38ad-9544-b8b28ba3d947",
       "aac39cc7-b882-3cd4-aa8d-bbd4e40b6343",
       "69169607-3dbe-31f1-a1dd-1841b45e8b3d",
-      "aef0d6fa-9138-3fe8-b6ed-6ed186ed9d5d",
       "fd0dace4-74f6-3d0e-86a2-c2254630b69e",
       "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
       "5b854a5a-1582-3754-9e60-05ba9aa4781d",
       "47303585-db7a-3be6-b62d-32dce65a0b46",
+      "aef0d6fa-9138-3fe8-b6ed-6ed186ed9d5d",
       "b105172e-c240-3ef1-84a8-0814f9d7fdfd",
       "1755eb57-54bd-3008-a440-7f798356e204",
       "77b2e970-b5b3-3a55-8d3f-e1530eccf505",
@@ -7025,8 +7030,7 @@
       "06e3af09-c45d-3a1c-933c-727174468591",
       "e3d90bf4-1276-3f94-8a0d-48d0dc141204",
       "2915e8ad-d081-3ac1-b15e-ae3b5b72b3ad",
-      "e2b76b69-436c-3ece-bd0b-3b32eee21a00",
-      "71a8cf74-2c3c-3f71-8a7a-2ce184b3e293"
+      "e2b76b69-436c-3ece-bd0b-3b32eee21a00"
     ],
     "AMZN": [
       "442e6592-846f-38a2-93a6-8f0050431f1b",
@@ -9605,15 +9609,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2027-01-01T11:35:21+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2027-01-01T11:35:22+00:00",
       "symbol": "GOOGL",
       "decision": "unveraendert",
@@ -11523,6 +11518,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T04:55:08+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11606,7 +11610,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T04:25:25+00:00",
+    "time": "2027-01-02T04:55:24+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",
