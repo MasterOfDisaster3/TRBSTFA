@@ -6156,6 +6156,10 @@
     {
       "time": "2027-01-02T09:25:29+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T09:55:28+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6767,6 +6771,7 @@
       "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2"
     ],
     "NVDA": [
+      "76fe6b30-c57d-3d79-9eff-4fab043a3c77",
       "f5456950-a7ae-32bb-850c-2b45b741c595",
       "2b2aa4d5-e85c-3ef7-8d7e-c609aab490b1",
       "8c790f1d-891f-35c4-aab9-c32e2f345e93",
@@ -6775,17 +6780,18 @@
       "c93b47ec-293c-3d28-bdbf-22044c18d5aa",
       "8609b640-871a-3510-8f50-7f2c0d2148c5",
       "81af80e0-0173-3ce8-bbc9-c678272413a0",
-      "5e0b7fe8-51a3-3283-98ad-1d2ccff99e70",
+      "8c490e09-0568-30cc-817c-0745eb78b862",
       "cf18e153-661c-3ebc-bd3e-16602286435a",
       "4993f033-1c46-3fb7-b366-b36160d9b84f",
       "bb35aef2-91f6-3972-b7f3-92be2eb73a3a",
       "c0f89c1e-25fd-39f2-9576-88cab3dd106a",
       "ad047d39-031a-38ad-9544-b8b28ba3d947",
-      "aac39cc7-b882-3cd4-aa8d-bbd4e40b6343",
       "d4f858c4-adc1-301e-a07f-92511da8ce07",
       "fd0dace4-74f6-3d0e-86a2-c2254630b69e",
       "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
       "5b854a5a-1582-3754-9e60-05ba9aa4781d",
+      "5e0b7fe8-51a3-3283-98ad-1d2ccff99e70",
+      "aac39cc7-b882-3cd4-aa8d-bbd4e40b6343",
       "c9610477-77c8-3dde-99b3-d885a5800571",
       "69169607-3dbe-31f1-a1dd-1841b45e8b3d",
       "f759cf04-82ad-3e1b-81a1-c07b19f8f543",
@@ -7064,9 +7070,7 @@
       "547207a1-9e3a-3147-93c9-0e77c91348de",
       "e510e7f7-d1a0-3456-b234-a76f9d56a739",
       "5f8f81a7-c966-3ebf-87d9-a59a4c27cf84",
-      "5995f85d-e07f-3812-8977-4d49aadf3e3c",
-      "970a5ec5-eda5-3627-b671-1554db809ff4",
-      "f6a22903-d767-3e36-87e4-3cfb3e63531e"
+      "5995f85d-e07f-3812-8977-4d49aadf3e3c"
     ],
     "AMZN": [
       "442e6592-846f-38a2-93a6-8f0050431f1b",
@@ -9339,13 +9343,13 @@
       "e2faa2f5-5ffb-30d4-8251-bd172a5e0d5f"
     ],
     "AMD": [
+      "03e4944b-c5d1-3acb-bad8-43a182769936",
       "5b854a5a-1582-3754-9e60-05ba9aa4781d",
       "1391c5d9-7354-3bdd-a463-52eb131455f0",
       "f59c527f-5628-396a-8685-3a29dcf359a0",
       "b40bca36-db76-3958-b2ac-6a032c7f2edc",
       "3c7f23a3-41f4-3c5d-95d1-8f4c2ea5e8b8",
       "7581148e-0368-3f95-899a-689cb6cc4a00",
-      "a478919a-01d2-3110-b0a2-e65f1af36fb2",
       "1b7215e5-375b-328a-a3d9-9698e204da1c",
       "d926ae8c-cf62-3146-b6f0-0a827c7e235f",
       "99550981-4ad9-35ad-a4a4-05169ae0b3a6",
@@ -9357,6 +9361,7 @@
       "ff0f2ade-27e5-3972-8825-5e3ceeec5032",
       "240813e9-8bc6-3ebc-9713-b408722736a6",
       "582a98fb-fd6f-324b-b734-2ac7ba375b6a",
+      "a478919a-01d2-3110-b0a2-e65f1af36fb2",
       "849ce05e-e1f1-3c09-8b00-c3116b93fae9",
       "abfcb30e-92c8-33a3-86be-2f042b30f518",
       "0c4e88c9-8c99-3fb3-a4a0-ec2f71e89ba7",
@@ -9647,24 +9652,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T12:25:30+00:00",
-      "symbol": "ANT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T12:30:20+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 3 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T12:30:26+00:00",
       "symbol": "KO",
@@ -11566,6 +11553,25 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T09:55:09+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T09:55:23+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Die Nachricht deutet nur auf wachsende Konkurrenz hin und ist zu früh, um die Strategie zu ändern.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11649,7 +11655,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T09:25:29+00:00",
+    "time": "2027-01-02T09:55:28+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",
