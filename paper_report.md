@@ -29,9 +29,9 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 - TSLA (seitwaerts): hold – Kurs 389.99
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Kein direkter Einfluss auf AMD.)
+- AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
-- CAT (abwaerts): hold – Kurs 567.74
+- CAT (abwaerts): hold – Kurs 567.74; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile deutet auf mögliche Vorteile für Caterpillar bei erhöhten Zölle hin, ohne direkte negativen Auswirkungen zu signalisieren.)
 - HD (abwaerts): hold – Kurs 319.86
 
 ## Portfolio (gehaltene Wertpapiere)
