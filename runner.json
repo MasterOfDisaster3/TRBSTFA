@@ -6172,6 +6172,10 @@
     {
       "time": "2027-01-02T11:25:32+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T11:55:28+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6783,25 +6787,29 @@
       "0ef28540-9360-4616-943a-e80d811f41ea"
     ],
     "NVDA": [
+      "550f2245-acba-30ee-8204-bc919a5f2136",
+      "1ab787b2-91b0-3e3e-bea6-85ec26034ef3",
       "4cb586fd-30c5-31a0-9873-7cfc10de10bf",
       "4a7695d6-35d2-35d8-b8c8-131f0236706b",
       "76fe6b30-c57d-3d79-9eff-4fab043a3c77",
       "f5456950-a7ae-32bb-850c-2b45b741c595",
       "2b2aa4d5-e85c-3ef7-8d7e-c609aab490b1",
       "8c790f1d-891f-35c4-aab9-c32e2f345e93",
-      "f9184877-bd0e-3cb3-bc3a-98947fb1be3d",
-      "b09bb24a-cfcf-314f-b0f8-428146691a98",
-      "c93b47ec-293c-3d28-bdbf-22044c18d5aa",
+      "99047969-ffb0-38ee-9469-ddb7d92a490b",
       "5a9ce25b-4356-36c2-9e53-5936afc25893",
       "3ee6c27b-85b9-3fc3-9d05-f7cf43228a93",
       "8c490e09-0568-30cc-817c-0745eb78b862",
       "cf18e153-661c-3ebc-bd3e-16602286435a",
       "4993f033-1c46-3fb7-b366-b36160d9b84f",
       "bb35aef2-91f6-3972-b7f3-92be2eb73a3a",
-      "c0f89c1e-25fd-39f2-9576-88cab3dd106a",
+      "56555bc3-19b2-3bcb-8ab4-d2d47f6a9e7b",
       "d23f4fa3-3724-32e4-819d-a3eb78586e9a",
       "4bc07026-e13f-3747-b097-d38f519898b9",
       "d4f858c4-adc1-301e-a07f-92511da8ce07",
+      "f9184877-bd0e-3cb3-bc3a-98947fb1be3d",
+      "b09bb24a-cfcf-314f-b0f8-428146691a98",
+      "c93b47ec-293c-3d28-bdbf-22044c18d5aa",
+      "c0f89c1e-25fd-39f2-9576-88cab3dd106a",
       "ad047d39-031a-38ad-9544-b8b28ba3d947",
       "fd0dace4-74f6-3d0e-86a2-c2254630b69e",
       "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
@@ -7078,11 +7086,7 @@
       "bd5e68ef-1868-374b-bcba-aa1dbe0ba1bc",
       "5714a691-a2fc-326f-9588-67f2a371b6b9",
       "69eb5705-4da3-3c74-9830-6ea511e53ff3",
-      "33c59663-57ce-3ec6-a42b-5b41093c9a42",
-      "5819c6bb-421b-30ad-839b-92877233c984",
-      "ae0bdcea-c37d-33ed-88e1-427575fb67ac",
-      "8edae846-0420-4911-b697-880b400a99d4",
-      "9d413fee-b841-3793-845b-712e2779a7cf"
+      "33c59663-57ce-3ec6-a42b-5b41093c9a42"
     ],
     "AMZN": [
       "5a9ce25b-4356-36c2-9e53-5936afc25893",
@@ -7094,7 +7098,6 @@
       "13a99f26-2877-3397-ad7e-97bf997e40a6",
       "71b97865-cb83-3d65-99f7-fb9652976587",
       "9f99e7eb-e47a-389a-8c86-14a3b99cb3c2",
-      "02e43979-99aa-3ca6-81a0-ad7f164b0661",
       "c9610477-77c8-3dde-99b3-d885a5800571",
       "80727cb7-fac4-371b-bb61-95d6c7ed0dc4",
       "b105172e-c240-3ef1-84a8-0814f9d7fdfd",
@@ -7104,6 +7107,7 @@
       "11ff484b-0d9e-39d3-b2ab-e3d83af014d1",
       "fa946639-74cd-3706-b7fa-db646495ea97",
       "75ef9a56-c000-328d-bc98-e70def18f811",
+      "02e43979-99aa-3ca6-81a0-ad7f164b0661",
       "566b28c6-0bdf-3f3b-9f24-0f31ba39f6dc",
       "a3d4dcca-9d05-3d7c-a3af-9767967c23c4",
       "59e87ee6-7fac-3971-a663-af949a69446e",
@@ -9668,15 +9672,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2027-01-01T12:50:39+00:00",
-      "symbol": "KO",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt KO (Coca-Cola, Coke) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2027-01-01T12:50:51+00:00",
       "symbol": "CAT",
       "decision": "unveraendert",
@@ -11587,6 +11582,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T11:55:10+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 4 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11670,7 +11674,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T11:25:32+00:00",
+    "time": "2027-01-02T11:55:28+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",
