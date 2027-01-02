@@ -6100,6 +6100,10 @@
     {
       "time": "2027-01-02T02:26:34+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T02:57:03+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6720,6 +6724,7 @@
       "06054877-29cb-30cc-aeff-ad25c077f803",
       "d2953b77-bba4-35e0-87b8-3dc7fe2aa6bb",
       "b105172e-c240-3ef1-84a8-0814f9d7fdfd",
+      "c0f89c1e-25fd-39f2-9576-88cab3dd106a",
       "ad047d39-031a-38ad-9544-b8b28ba3d947",
       "aac39cc7-b882-3cd4-aa8d-bbd4e40b6343",
       "69169607-3dbe-31f1-a1dd-1841b45e8b3d",
@@ -7009,8 +7014,7 @@
       "2915e8ad-d081-3ac1-b15e-ae3b5b72b3ad",
       "e2b76b69-436c-3ece-bd0b-3b32eee21a00",
       "71a8cf74-2c3c-3f71-8a7a-2ce184b3e293",
-      "dc299a86-ef29-33fc-ba4f-9aecfebe9054",
-      "5d704ccc-a9df-3007-9589-bb40beafec26"
+      "dc299a86-ef29-33fc-ba4f-9aecfebe9054"
     ],
     "AMZN": [
       "442e6592-846f-38a2-93a6-8f0050431f1b",
@@ -9589,15 +9593,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2027-01-01T11:30:19+00:00",
-      "symbol": "META",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt META (Meta, Facebook) im Titel",
-      "headlines": []
-    },
-    {
       "time": "2027-01-01T11:35:16+00:00",
       "symbol": "NVDA",
       "decision": "unveraendert",
@@ -11506,6 +11501,16 @@
       "asked": false,
       "reason": "Keine der 1 neuen Schlagzeilen nennt ANT (Anthropic, Claude) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T02:55:23+00:00",
+      "symbol": "NVDA",
+      "decision": "unveraendert",
+      "reason": "Cathie Wood veräußerte Nvidia-Aktien, was kein direkter Firmeneinfluss ist.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11589,7 +11594,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T02:26:34+00:00",
+    "time": "2027-01-02T02:57:03+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",
