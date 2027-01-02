@@ -6180,6 +6180,10 @@
     {
       "time": "2027-01-02T12:25:32+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T13:05:18+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6791,6 +6795,7 @@
       "9fb3029b-dd8f-3939-9b5b-28334dc3728e"
     ],
     "NVDA": [
+      "0a6c020b-3338-3168-a651-586de6ab3be6",
       "550f2245-acba-30ee-8204-bc919a5f2136",
       "1ab787b2-91b0-3e3e-bea6-85ec26034ef3",
       "4cb586fd-30c5-31a0-9873-7cfc10de10bf",
@@ -6798,7 +6803,6 @@
       "76fe6b30-c57d-3d79-9eff-4fab043a3c77",
       "f5456950-a7ae-32bb-850c-2b45b741c595",
       "2b2aa4d5-e85c-3ef7-8d7e-c609aab490b1",
-      "8c790f1d-891f-35c4-aab9-c32e2f345e93",
       "99047969-ffb0-38ee-9469-ddb7d92a490b",
       "5a9ce25b-4356-36c2-9e53-5936afc25893",
       "3ee6c27b-85b9-3fc3-9d05-f7cf43228a93",
@@ -6811,6 +6815,7 @@
       "d23f4fa3-3724-32e4-819d-a3eb78586e9a",
       "4bc07026-e13f-3747-b097-d38f519898b9",
       "d4f858c4-adc1-301e-a07f-92511da8ce07",
+      "8c790f1d-891f-35c4-aab9-c32e2f345e93",
       "f9184877-bd0e-3cb3-bc3a-98947fb1be3d",
       "b09bb24a-cfcf-314f-b0f8-428146691a98",
       "c93b47ec-293c-3d28-bdbf-22044c18d5aa",
@@ -7089,8 +7094,7 @@
       "52ceba29-44af-38a2-8ce6-bdcaf0ac1ef2",
       "92999ee4-a522-3f94-b61f-fc506303703a",
       "bd5e68ef-1868-374b-bcba-aa1dbe0ba1bc",
-      "5714a691-a2fc-326f-9588-67f2a371b6b9",
-      "69eb5705-4da3-3c74-9830-6ea511e53ff3"
+      "5714a691-a2fc-326f-9588-67f2a371b6b9"
     ],
     "AMZN": [
       "5a9ce25b-4356-36c2-9e53-5936afc25893",
@@ -8628,6 +8632,7 @@
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
+      "a1f478fa-7340-3311-812c-7ebc77c22e62",
       "d4f858c4-adc1-301e-a07f-92511da8ce07",
       "675771fb-f080-332d-b291-469d99537819",
       "42cf4eb3-39d0-3aa4-b869-31db4bd3dbca",
@@ -8639,7 +8644,6 @@
       "79a98f20-6392-4254-aa77-aabda5f113fd",
       "b53afee6-0bf6-404e-adc1-8ca87ce56539",
       "13a99f26-2877-3397-ad7e-97bf997e40a6",
-      "b17e8c07-b80d-3cef-8216-cd7467a19ada",
       "76325202-d12d-30e4-8a42-d6888b8fa5f4",
       "08f6f6d0-c157-3d99-8a4f-4db6bd613032",
       "656f0282-affa-326f-abe2-5705a994f2f2",
@@ -8648,6 +8652,7 @@
       "9d09dda9-cd0a-3d2f-bccf-5c2f0cd56eb7",
       "505b03af-df7e-3ab7-bbd1-bb6158ee2a65",
       "11ff484b-0d9e-39d3-b2ab-e3d83af014d1",
+      "b17e8c07-b80d-3cef-8216-cd7467a19ada",
       "e90a383e-ef87-3a62-8739-b288bcbb4807",
       "ad34c371-94aa-3b90-b434-24b2842a9809",
       "34671c91-2ad2-36fe-94ff-f15e95579856",
@@ -8926,8 +8931,7 @@
       "6f93ee9b-f207-36f6-b741-4009e3ff5d3f",
       "f18fe5d3-2736-3a1e-8e03-8ca9e09fae11",
       "531c508e-45dc-31e4-b6bc-e7b7aa2b5a7f",
-      "4c6671a3-648a-375d-8dde-6a3e48a690cd",
-      "f74d9f2d-4e5a-38cb-a486-43dc023800c9"
+      "4c6671a3-648a-375d-8dde-6a3e48a690cd"
     ],
     "TSLA": [
       "a9d9505c-1837-30a9-8916-bac34b8f9055",
@@ -9368,6 +9372,7 @@
       "e2faa2f5-5ffb-30d4-8251-bd172a5e0d5f"
     ],
     "AMD": [
+      "9aa443ca-a9a0-4426-bc76-6e1ff4b7897d",
       "3ee6c27b-85b9-3fc3-9d05-f7cf43228a93",
       "03e4944b-c5d1-3acb-bad8-43a182769936",
       "5b854a5a-1582-3754-9e60-05ba9aa4781d",
@@ -9600,6 +9605,7 @@
       "e4951175-e446-34ec-a552-8b8e490fa3d7"
     ],
     "CAT": [
+      "9aa443ca-a9a0-4426-bc76-6e1ff4b7897d",
       "47c5e768-e18f-3760-89db-c1677e92279a",
       "16441de5-8160-3476-a875-7c3b0251a1cf",
       "ae32cb51-600c-3b29-a55a-dfae378d4a67",
@@ -9626,6 +9632,7 @@
       "8aef8c02-4f68-3969-bf9d-400231be4906"
     ],
     "HD": [
+      "9fcac147-f1c7-387a-986d-8ae25db416ae",
       "8c790f1d-891f-35c4-aab9-c32e2f345e93",
       "0651e224-62e6-3326-99e6-adce8e1667ad",
       "c73a6201-6725-31fe-97c8-f0b42a9720d2",
@@ -9678,55 +9685,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T12:55:49+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "Keine direkten Negativiteiten für AMD.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T13:00:18+00:00",
-      "symbol": "AAPL",
-      "decision": "unveraendert",
-      "reason": "Neue ETF-Verwendung Apple ist firmenunabhängig und hat bisher keine direkten Auswirkungen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T13:00:22+00:00",
-      "symbol": "MSFT",
-      "decision": "unveraendert",
-      "reason": "Neue Schlagzeilen deuten lediglich auf einen ETF mit hohem Microsoft-anteil hin, was die strategische Position bestätigt, aber keine direkten Firmenereignisse oder Marktpreismeldungen enthält.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T13:00:27+00:00",
-      "symbol": "NVDA",
-      "decision": "unveraendert",
-      "reason": "Neue Nachricht bezieht sich auf einen ETF und hat keinen direkten Einfluss auf Nvidia.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T13:05:18+00:00",
-      "symbol": "AAPL",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AAPL (Apple, iPhone) im Titel",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T13:05:20+00:00",
       "symbol": "MSFT",
@@ -11595,6 +11553,55 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T12:55:10+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T12:55:22+00:00",
+      "symbol": "ANT",
+      "decision": "unveraendert",
+      "reason": "Keine Ereignisse, die die Firma ANT direkt betreffen.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (4 Stück)",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T13:05:12+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Nichts Kursrelevantes für AMD.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T13:05:15+00:00",
+      "symbol": "CAT",
+      "decision": "unveraendert",
+      "reason": "Mischmenschliche Schlagzeilen und keine firmenspezifischen Ereignisse.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (2 Stück)",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T13:05:17+00:00",
+      "symbol": "HD",
+      "decision": "unveraendert",
+      "reason": "Keine direkten negativen Nachrichten für HD.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (5 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11678,7 +11685,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T12:25:32+00:00",
+    "time": "2027-01-02T13:05:18+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",

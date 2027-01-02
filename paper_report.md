@@ -13,7 +13,7 @@ Depot eröffnet am 2026-12-20.
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine negativen Auswirkungen auf Apple.)
+- AAPL (aufwaerts): hold – Kurs 337.33
 - MSFT (aufwaerts): hold – Kurs 457.31
 - NVDA (abwaerts): hold – Kurs 134.85
 - AMZN (aufwaerts): hold – Kurs 270.02
@@ -27,12 +27,12 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 - PSQ (seitwaerts): hold – Kurs 27.07
 - ANT (ipo): hold – IPO: abwarten – Kurs 144.70 außerhalb der Kaufzone 149.15–151.92, kein Ausbruch
 - TSLA (seitwaerts): hold – Kurs 389.99
-- PLTR (aufwaerts): hold – Kurs 210.54; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten Firmenereignisse oder Kursrelevantes deutet auf Palantir.)
+- PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37
+- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Nichts Kursrelevantes für AMD.)
 - SMCI (abwaerts): hold – Kurs 25.65
-- CAT (abwaerts): hold – Kurs 567.74
-- HD (abwaerts): hold – Kurs 319.86
+- CAT (abwaerts): hold – Kurs 567.74; 1 neue Meldung(en), Sprachmodell: unveraendert (Mischmenschliche Schlagzeilen und keine firmenspezifischen Ereignisse.)
+- HD (abwaerts): hold – Kurs 319.86; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Nachrichten für HD.)
 
 ## Portfolio (gehaltene Wertpapiere)
 
