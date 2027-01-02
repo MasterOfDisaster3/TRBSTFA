@@ -6136,6 +6136,10 @@
     {
       "time": "2027-01-02T06:55:33+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T07:25:27+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6747,6 +6751,7 @@
       "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2"
     ],
     "NVDA": [
+      "2b2aa4d5-e85c-3ef7-8d7e-c609aab490b1",
       "8c790f1d-891f-35c4-aab9-c32e2f345e93",
       "f9184877-bd0e-3cb3-bc3a-98947fb1be3d",
       "b09bb24a-cfcf-314f-b0f8-428146691a98",
@@ -6756,8 +6761,7 @@
       "5e0b7fe8-51a3-3283-98ad-1d2ccff99e70",
       "c9610477-77c8-3dde-99b3-d885a5800571",
       "f759cf04-82ad-3e1b-81a1-c07b19f8f543",
-      "1b7215e5-375b-328a-a3d9-9698e204da1c",
-      "06054877-29cb-30cc-aeff-ad25c077f803",
+      "bb35aef2-91f6-3972-b7f3-92be2eb73a3a",
       "c0f89c1e-25fd-39f2-9576-88cab3dd106a",
       "ad047d39-031a-38ad-9544-b8b28ba3d947",
       "aac39cc7-b882-3cd4-aa8d-bbd4e40b6343",
@@ -6766,6 +6770,8 @@
       "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
       "5b854a5a-1582-3754-9e60-05ba9aa4781d",
       "47303585-db7a-3be6-b62d-32dce65a0b46",
+      "1b7215e5-375b-328a-a3d9-9698e204da1c",
+      "06054877-29cb-30cc-aeff-ad25c077f803",
       "d2953b77-bba4-35e0-87b8-3dc7fe2aa6bb",
       "aef0d6fa-9138-3fe8-b6ed-6ed186ed9d5d",
       "b105172e-c240-3ef1-84a8-0814f9d7fdfd",
@@ -7044,9 +7050,7 @@
       "61101262-30d8-3f01-a127-0867c47c331e",
       "a373e608-3e6b-33fb-bef1-7756bd4b002d",
       "7e67cf8e-ada2-30db-9881-db6802118138",
-      "a4eb2f7c-5038-3d8e-821d-bd31a9808e2f",
-      "06e3af09-c45d-3a1c-933c-727174468591",
-      "e3d90bf4-1276-3f94-8a0d-48d0dc141204"
+      "a4eb2f7c-5038-3d8e-821d-bd31a9808e2f"
     ],
     "AMZN": [
       "442e6592-846f-38a2-93a6-8f0050431f1b",
@@ -9626,16 +9630,6 @@
   "unusual": {},
   "news_log": [
     {
-      "time": "2027-01-01T12:00:33+00:00",
-      "symbol": "AMD",
-      "decision": "unveraendert",
-      "reason": "Geopolitische Faktoren beeinflussen AI-Chip-Stocks, was noch nicht spezifisch für AMD ist.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
       "time": "2027-01-01T12:15:22+00:00",
       "symbol": "NVDA",
       "decision": "nachkaufen",
@@ -11545,6 +11539,15 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (5 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T07:25:10+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11628,7 +11631,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T06:55:33+00:00",
+    "time": "2027-01-02T07:25:27+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",
