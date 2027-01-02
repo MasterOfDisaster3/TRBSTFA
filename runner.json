@@ -6140,6 +6140,10 @@
     {
       "time": "2027-01-02T07:25:27+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T07:55:27+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6760,7 +6764,8 @@
       "81af80e0-0173-3ce8-bbc9-c678272413a0",
       "5e0b7fe8-51a3-3283-98ad-1d2ccff99e70",
       "c9610477-77c8-3dde-99b3-d885a5800571",
-      "f759cf04-82ad-3e1b-81a1-c07b19f8f543",
+      "cf18e153-661c-3ebc-bd3e-16602286435a",
+      "4993f033-1c46-3fb7-b366-b36160d9b84f",
       "bb35aef2-91f6-3972-b7f3-92be2eb73a3a",
       "c0f89c1e-25fd-39f2-9576-88cab3dd106a",
       "ad047d39-031a-38ad-9544-b8b28ba3d947",
@@ -6769,6 +6774,7 @@
       "fd0dace4-74f6-3d0e-86a2-c2254630b69e",
       "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
       "5b854a5a-1582-3754-9e60-05ba9aa4781d",
+      "f759cf04-82ad-3e1b-81a1-c07b19f8f543",
       "47303585-db7a-3be6-b62d-32dce65a0b46",
       "1b7215e5-375b-328a-a3d9-9698e204da1c",
       "06054877-29cb-30cc-aeff-ad25c077f803",
@@ -7048,9 +7054,7 @@
       "970a5ec5-eda5-3627-b671-1554db809ff4",
       "f6a22903-d767-3e36-87e4-3cfb3e63531e",
       "61101262-30d8-3f01-a127-0867c47c331e",
-      "a373e608-3e6b-33fb-bef1-7756bd4b002d",
-      "7e67cf8e-ada2-30db-9881-db6802118138",
-      "a4eb2f7c-5038-3d8e-821d-bd31a9808e2f"
+      "a373e608-3e6b-33fb-bef1-7756bd4b002d"
     ],
     "AMZN": [
       "442e6592-846f-38a2-93a6-8f0050431f1b",
@@ -9330,17 +9334,18 @@
       "3c7f23a3-41f4-3c5d-95d1-8f4c2ea5e8b8",
       "7581148e-0368-3f95-899a-689cb6cc4a00",
       "a478919a-01d2-3110-b0a2-e65f1af36fb2",
-      "849ce05e-e1f1-3c09-8b00-c3116b93fae9",
       "1b7215e5-375b-328a-a3d9-9698e204da1c",
       "d926ae8c-cf62-3146-b6f0-0a827c7e235f",
       "99550981-4ad9-35ad-a4a4-05169ae0b3a6",
       "e13ace09-a4ae-3406-9701-8aaaeb7cae75",
+      "cf18e153-661c-3ebc-bd3e-16602286435a",
       "f8d8f6bb-811d-38e8-8ddb-16c2215237eb",
       "e9db0ecf-4f62-3ba6-be25-5ed14fb4f7ac",
       "20b25e0d-ed0e-33b0-86cf-2bdd06ea1d22",
       "ff0f2ade-27e5-3972-8825-5e3ceeec5032",
       "240813e9-8bc6-3ebc-9713-b408722736a6",
       "582a98fb-fd6f-324b-b734-2ac7ba375b6a",
+      "849ce05e-e1f1-3c09-8b00-c3116b93fae9",
       "abfcb30e-92c8-33a3-86be-2f042b30f518",
       "0c4e88c9-8c99-3fb3-a4a0-ec2f71e89ba7",
       "7219bc00-31d8-3294-b4e1-1203f62d9cdc",
@@ -9629,26 +9634,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T12:15:22+00:00",
-      "symbol": "NVDA",
-      "decision": "nachkaufen",
-      "reason": "Unsicherheit durch potenzielle Wettbewerber und Anklage wegen Korruption, aber kein direkter NegativEinfluss auf Nvidia.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T12:15:28+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Neue Schlagzeilen beziehen sich auf Potenziale von Alphabet in Bezug auf AI-Chips und haben keinen direkten Einfluss auf Google.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T12:15:38+00:00",
       "symbol": "ANT",
@@ -11548,6 +11533,25 @@
       "asked": false,
       "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T07:55:09+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T07:55:22+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Kein direkter Einfluss auf AMD.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11631,7 +11635,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T07:25:27+00:00",
+    "time": "2027-01-02T07:55:27+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",
