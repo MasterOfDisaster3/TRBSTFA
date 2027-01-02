@@ -1,21 +1,21 @@
-# Paper-Trading 2027-01-01 (Spielgeld, keine echten Orders)
+# Paper-Trading 2027-01-02 (Spielgeld, keine echten Orders)
 
 Depot eröffnet am 2026-12-20.
 
 | Kennzahl | USD | EUR |
 | --- | --- | --- |
-| Startkapital | 10,000.00 | 9,484.00 |
-| Marktwert Portfolio | 6,393.99 | 6,064.06 |
-| Liquidität (Cash) | 3,616.72 | 3,430.10 |
-| **Depotwert gesamt** | **10,010.71** | **9,494.16** |
+| Startkapital | 10,000.00 | 9,484.07 |
+| Marktwert Portfolio | 6,393.99 | 6,064.10 |
+| Liquidität (Cash) | 3,616.72 | 3,430.12 |
+| **Depotwert gesamt** | **10,010.71** | **9,494.23** |
 | **Performance seit Start** | **+10.71 (+0.11 %)** | |
 | Vergleich S&P 500 (SPY) seit Start | -0.55 % | |
 
 EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 
-- AAPL (aufwaerts): hold – Kurs 337.33; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine negativen Firmenmitteilungen oder marktrelevanten Ereignisse.)
+- AAPL (aufwaerts): hold – Kurs 337.33
 - MSFT (aufwaerts): hold – Kurs 457.31
-- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine offiziellen Risiken oder veränderten Fundamentalzahlen, nur Analystenmeinungen.)
+- NVDA (abwaerts): hold – Kurs 134.85
 - AMZN (aufwaerts): hold – Kurs 270.02
 - GOOGL (abwaerts): hold – Kurs 281.25
 - META (aufwaerts): hold – Kurs 703.13
@@ -29,7 +29,7 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 - TSLA (seitwaerts): hold – Kurs 389.99
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Die Schlagzeile beschreibt einen Rückblick und keine aktuelle Herausforderung für AMD.)
+- AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
 - CAT (abwaerts): hold – Kurs 567.74
 - HD (abwaerts): hold – Kurs 319.86
