@@ -6132,6 +6132,10 @@
     {
       "time": "2027-01-02T06:25:25+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T06:55:33+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6441,6 +6445,7 @@
       "8fce78f5-659b-3678-ab53-282b196cfeca"
     ],
     "MSFT": [
+      "d373a0da-8806-3ad3-89b9-ec4b5c02f4c2",
       "ad047d39-031a-38ad-9544-b8b28ba3d947",
       "e12aa4b2-8270-33b7-a373-7f2a16820275",
       "73f2ffa3-e2d6-36a3-9d63-74c96a2475d2",
@@ -6739,10 +6744,10 @@
       "ab064d96-c538-37ea-9511-0a713add5e6c",
       "9fb3029b-dd8f-3939-9b5b-28334dc3728e",
       "0ef28540-9360-4616-943a-e80d811f41ea",
-      "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2",
-      "2046ae88-1419-3835-a6ce-228eabd8d4f9"
+      "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2"
     ],
     "NVDA": [
+      "8c790f1d-891f-35c4-aab9-c32e2f345e93",
       "f9184877-bd0e-3cb3-bc3a-98947fb1be3d",
       "b09bb24a-cfcf-314f-b0f8-428146691a98",
       "c93b47ec-293c-3d28-bdbf-22044c18d5aa",
@@ -6753,7 +6758,6 @@
       "f759cf04-82ad-3e1b-81a1-c07b19f8f543",
       "1b7215e5-375b-328a-a3d9-9698e204da1c",
       "06054877-29cb-30cc-aeff-ad25c077f803",
-      "d2953b77-bba4-35e0-87b8-3dc7fe2aa6bb",
       "c0f89c1e-25fd-39f2-9576-88cab3dd106a",
       "ad047d39-031a-38ad-9544-b8b28ba3d947",
       "aac39cc7-b882-3cd4-aa8d-bbd4e40b6343",
@@ -6762,6 +6766,7 @@
       "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
       "5b854a5a-1582-3754-9e60-05ba9aa4781d",
       "47303585-db7a-3be6-b62d-32dce65a0b46",
+      "d2953b77-bba4-35e0-87b8-3dc7fe2aa6bb",
       "aef0d6fa-9138-3fe8-b6ed-6ed186ed9d5d",
       "b105172e-c240-3ef1-84a8-0814f9d7fdfd",
       "1755eb57-54bd-3008-a440-7f798356e204",
@@ -7041,8 +7046,7 @@
       "7e67cf8e-ada2-30db-9881-db6802118138",
       "a4eb2f7c-5038-3d8e-821d-bd31a9808e2f",
       "06e3af09-c45d-3a1c-933c-727174468591",
-      "e3d90bf4-1276-3f94-8a0d-48d0dc141204",
-      "2915e8ad-d081-3ac1-b15e-ae3b5b72b3ad"
+      "e3d90bf4-1276-3f94-8a0d-48d0dc141204"
     ],
     "AMZN": [
       "442e6592-846f-38a2-93a6-8f0050431f1b",
@@ -9569,6 +9573,7 @@
       "8aef8c02-4f68-3969-bf9d-400231be4906"
     ],
     "HD": [
+      "8c790f1d-891f-35c4-aab9-c32e2f345e93",
       "0651e224-62e6-3326-99e6-adce8e1667ad",
       "c73a6201-6725-31fe-97c8-f0b42a9720d2",
       "6653f0d6-be7b-326d-8df9-4067ea1a357c",
@@ -9581,7 +9586,6 @@
       "4033b2ba-344c-3a70-8e2b-de78c615d565",
       "afc576b7-6341-3c8c-9ac6-8cde6b01ed17",
       "6b51f488-cf84-340e-91ed-825675e0a8a7",
-      "bf2ea803-bffa-31a1-b140-d0e2a1a74226",
       "55174443-7bbd-3d94-9f33-ae7e8cc6e10f",
       "6ac25b51-2cab-3276-91cc-c0f9b1e16b3f",
       "f3dd67ae-7f84-3a78-82db-d35ded47666b",
@@ -9589,6 +9593,7 @@
       "6c6cffd2-db7d-333b-9c14-a60edd45cec2",
       "77aecd26-5b6e-3147-80f9-4c6919eb5081",
       "7b135481-31cc-3b84-b89e-94b8d1c9b9ec",
+      "bf2ea803-bffa-31a1-b140-d0e2a1a74226",
       "46f0a435-9f56-34fe-80d2-17fd4cc54d87",
       "fbbc7a72-ef21-30e7-939b-81d8f96a89db",
       "c76f7eec-e6be-3e6f-9eed-e1d49091e163",
@@ -9620,34 +9625,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T11:45:16+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 2 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T11:45:18+00:00",
-      "symbol": "GOOGL",
-      "decision": "unveraendert",
-      "reason": "Die Nachricht bezieht sich auf ein anderes Unternehmen und hat keinen direkten Einfluss auf Google.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T12:00:17+00:00",
-      "symbol": "NVDA",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T12:00:33+00:00",
       "symbol": "AMD",
@@ -11539,6 +11516,35 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T06:55:08+00:00",
+      "symbol": "MSFT",
+      "decision": "unveraendert",
+      "reason": "Meinung von Analysten, keine direkte Firmeneinwirkung.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T06:55:15+00:00",
+      "symbol": "NVDA",
+      "decision": "nicht_gefragt",
+      "by": "Vorfilter",
+      "asked": false,
+      "reason": "Keine der 1 neuen Schlagzeilen nennt NVDA (Nvidia, NVIDIA) im Titel",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T06:55:32+00:00",
+      "symbol": "HD",
+      "decision": "unveraendert",
+      "reason": "Keine direkten Firmenereignisse oder Kursrelevantes.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (5 Stück)",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11622,7 +11628,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T06:25:25+00:00",
+    "time": "2027-01-02T06:55:33+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",
