@@ -15,11 +15,11 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 
 - AAPL (aufwaerts): hold – Kurs 337.33
 - MSFT (aufwaerts): hold – Kurs 457.31
-- NVDA (abwaerts): hold – Kurs 134.85
+- NVDA (abwaerts): hold – Kurs 134.85; 1 neue Meldung(en), Sprachmodell: unveraendert (Prognose für zukünftige Leistungen, keine aktiven Risiken.)
 - AMZN (aufwaerts): hold – Kurs 270.02
-- GOOGL (abwaerts): hold – Kurs 281.25
+- GOOGL (abwaerts): hold – Kurs 281.25; 1 neue Meldung(en), Sprachmodell: neu_pruefen (Alphabet wird durch Anhaltungen zu seinem Cloud-Deal infrage gestellt.)
 - META (aufwaerts): hold – Kurs 703.13
-- JPM (seitwaerts): hold – Kurs 305.29
+- JPM (seitwaerts): hold – Kurs 305.29; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkt betroffenen Firmenereignisse.)
 - XOM (aufwaerts): hold – Kurs 163.73
 - KO (aufwaerts): hold – Kurs 93.24
 - SPY (seitwaerts): hold – Kurs 723.41
@@ -29,10 +29,10 @@ EUR umgerechnet zum aktuellen Kurs 1 USD = 0.9484 EUR.
 - TSLA (seitwaerts): hold – Kurs 389.99
 - PLTR (aufwaerts): hold – Kurs 210.54
 - COIN (abwaerts): hold – Kurs 94.46
-- AMD (aufwaerts): hold – Kurs 466.37; 1 neue Meldung(en), Sprachmodell: unveraendert (Nichts Kursrelevantes für AMD.)
+- AMD (aufwaerts): hold – Kurs 466.37
 - SMCI (abwaerts): hold – Kurs 25.65
-- CAT (abwaerts): hold – Kurs 567.74; 1 neue Meldung(en), Sprachmodell: unveraendert (Mischmenschliche Schlagzeilen und keine firmenspezifischen Ereignisse.)
-- HD (abwaerts): hold – Kurs 319.86; 1 neue Meldung(en), Sprachmodell: unveraendert (Keine direkten negativen Nachrichten für HD.)
+- CAT (abwaerts): hold – Kurs 567.74
+- HD (abwaerts): hold – Kurs 319.86
 
 ## Portfolio (gehaltene Wertpapiere)
 
