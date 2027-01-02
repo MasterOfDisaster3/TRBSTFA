@@ -6160,6 +6160,10 @@
     {
       "time": "2027-01-02T09:55:28+00:00",
       "equity": 10010.71
+    },
+    {
+      "time": "2027-01-02T10:25:33+00:00",
+      "equity": 10010.71
     }
   ],
   "start_capital": 10000.0,
@@ -6771,6 +6775,7 @@
       "da3b669f-1fce-33f8-a3ab-d6bd3945e1c2"
     ],
     "NVDA": [
+      "4a7695d6-35d2-35d8-b8c8-131f0236706b",
       "76fe6b30-c57d-3d79-9eff-4fab043a3c77",
       "f5456950-a7ae-32bb-850c-2b45b741c595",
       "2b2aa4d5-e85c-3ef7-8d7e-c609aab490b1",
@@ -6778,8 +6783,7 @@
       "f9184877-bd0e-3cb3-bc3a-98947fb1be3d",
       "b09bb24a-cfcf-314f-b0f8-428146691a98",
       "c93b47ec-293c-3d28-bdbf-22044c18d5aa",
-      "8609b640-871a-3510-8f50-7f2c0d2148c5",
-      "81af80e0-0173-3ce8-bbc9-c678272413a0",
+      "3ee6c27b-85b9-3fc3-9d05-f7cf43228a93",
       "8c490e09-0568-30cc-817c-0745eb78b862",
       "cf18e153-661c-3ebc-bd3e-16602286435a",
       "4993f033-1c46-3fb7-b366-b36160d9b84f",
@@ -6790,6 +6794,8 @@
       "fd0dace4-74f6-3d0e-86a2-c2254630b69e",
       "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
       "5b854a5a-1582-3754-9e60-05ba9aa4781d",
+      "8609b640-871a-3510-8f50-7f2c0d2148c5",
+      "81af80e0-0173-3ce8-bbc9-c678272413a0",
       "5e0b7fe8-51a3-3283-98ad-1d2ccff99e70",
       "aac39cc7-b882-3cd4-aa8d-bbd4e40b6343",
       "c9610477-77c8-3dde-99b3-d885a5800571",
@@ -7068,9 +7074,7 @@
       "95c6b4a9-45de-31e2-8a60-67bf625a3b3c",
       "e152baba-c751-3003-ab15-9e4fc166dcf2",
       "547207a1-9e3a-3147-93c9-0e77c91348de",
-      "e510e7f7-d1a0-3456-b234-a76f9d56a739",
-      "5f8f81a7-c966-3ebf-87d9-a59a4c27cf84",
-      "5995f85d-e07f-3812-8977-4d49aadf3e3c"
+      "e510e7f7-d1a0-3456-b234-a76f9d56a739"
     ],
     "AMZN": [
       "442e6592-846f-38a2-93a6-8f0050431f1b",
@@ -8601,8 +8605,8 @@
       "b0f8ed76-b0e2-3407-acff-06a7fb22f09f",
       "414c4594-90df-3aa5-b5c2-9cb8e25263e9",
       "1c63d493-1b30-3681-b129-49c501499158",
-      "1af5bc54-1235-3f07-af49-98c832766391",
       "13374024-347a-3361-bf6b-6062bed378ce",
+      "1af5bc54-1235-3f07-af49-98c832766391",
       "09266654-3cbd-3e95-b37e-fdc7e4513f11"
     ],
     "ANT": [
@@ -8908,6 +8912,7 @@
       "f74d9f2d-4e5a-38cb-a486-43dc023800c9"
     ],
     "TSLA": [
+      "d637099e-928e-3a56-8131-37c20f591b6b",
       "5e411ff4-4e2c-3f33-aaae-859906292079",
       "32d688b2-1886-3fa9-8578-e71963addc32",
       "7743108c-15d4-331d-9a01-28976f3d2789",
@@ -8917,7 +8922,6 @@
       "79a98f20-6392-4254-aa77-aabda5f113fd",
       "b53afee6-0bf6-404e-adc1-8ca87ce56539",
       "e66d27b0-af68-374b-a99d-3a812d4dc87e",
-      "8c325b9e-02f4-393a-8e3e-c6e1d0ee78da",
       "a870ae18-646f-34f1-bc35-2336a8d154e5",
       "70890b84-3747-3d36-8c42-ad4fb1ce2185",
       "d952e6a2-b8ac-3639-a96a-ff99d8b14973",
@@ -8928,6 +8932,7 @@
       "dc01d057-79d5-3014-b46f-18cc4fac78fb",
       "89e7c062-a0fd-3469-81a4-d20a2b056168",
       "d9886407-895e-3714-aa48-debf88984ead",
+      "8c325b9e-02f4-393a-8e3e-c6e1d0ee78da",
       "f0b5f913-9233-361a-a6ed-36e1fb239938",
       "e4258268-bd7d-38f2-8e1d-04bf548a4202",
       "b8c31cce-6e8e-3b50-9c9d-cff30ac381ed",
@@ -9343,6 +9348,7 @@
       "e2faa2f5-5ffb-30d4-8251-bd172a5e0d5f"
     ],
     "AMD": [
+      "3ee6c27b-85b9-3fc3-9d05-f7cf43228a93",
       "03e4944b-c5d1-3acb-bad8-43a182769936",
       "5b854a5a-1582-3754-9e60-05ba9aa4781d",
       "1391c5d9-7354-3bdd-a463-52eb131455f0",
@@ -9652,34 +9658,6 @@
   },
   "unusual": {},
   "news_log": [
-    {
-      "time": "2027-01-01T12:30:26+00:00",
-      "symbol": "KO",
-      "decision": "unveraendert",
-      "reason": "Die Schlagzeile bezieht sich auf einen Vergleich von Coca-Cola und AI und zeigt eine positive Entwicklung, ist aber nicht firmenbezogen.",
-      "by": "Sprachmodell",
-      "asked": true,
-      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T12:40:18+00:00",
-      "symbol": "MSFT",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt MSFT (Microsoft) im Titel",
-      "headlines": []
-    },
-    {
-      "time": "2027-01-01T12:40:20+00:00",
-      "symbol": "AMZN",
-      "decision": "nicht_gefragt",
-      "by": "Vorfilter",
-      "asked": false,
-      "reason": "Keine der 1 neuen Schlagzeilen nennt AMZN (Amazon) im Titel",
-      "headlines": []
-    },
     {
       "time": "2027-01-01T12:40:22+00:00",
       "symbol": "GOOGL",
@@ -11572,6 +11550,36 @@
       "asked": true,
       "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
       "headlines": []
+    },
+    {
+      "time": "2027-01-02T10:25:09+00:00",
+      "symbol": "NVDA",
+      "decision": "neu_pruefen",
+      "reason": "Analysten erwarten einen Anstieg des Aktienpreises, was ein neues Firmenereignis ist und die Strategie auf die laufende Entwicklung anpassen muss.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie im Portfolio (11 Stück)",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T10:25:23+00:00",
+      "symbol": "TSLA",
+      "decision": "unveraendert",
+      "reason": "Kritik von Analysten hat keine kürzfristige Auswirkung.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
+    },
+    {
+      "time": "2027-01-02T10:25:27+00:00",
+      "symbol": "AMD",
+      "decision": "unveraendert",
+      "reason": "Die Prognose ist ein Meinungssatz und wird erst in zukünftigen Tageskerzen sichtbar.",
+      "by": "Sprachmodell",
+      "asked": true,
+      "context": "keine aktive Strategie; rechnet auf Tageskerzen, die nächste Kerze kommt erst zum Tagesabschluss; Aktie nicht im Portfolio",
+      "headlines": []
     }
   ],
   "risk_level": 8,
@@ -11644,8 +11652,8 @@
     "NVDA": {
       "since": "2027-01-01T23:25:11+00:00",
       "timeframe": "1d",
-      "count": 2,
-      "reason": "Offizieller Wechsel an der Spitze bei Nvidia angekündigt."
+      "count": 3,
+      "reason": "Analysten erwarten einen Anstieg des Aktienpreises, was ein neues Firmenereignis ist und die Strategie auf die laufende Entwicklung anpassen muss."
     },
     "ANT": {
       "since": "2027-01-01T23:25:28+00:00",
@@ -11655,7 +11663,7 @@
     }
   },
   "checked": {
-    "time": "2027-01-02T09:55:28+00:00",
+    "time": "2027-01-02T10:25:33+00:00",
     "by": "Rechner"
   },
   "daily_stand_in": "2027-01-01",
